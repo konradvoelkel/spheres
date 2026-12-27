@@ -498,6 +498,9 @@ Page images unless "text layer" is said. No proof was checked.
 - **Thompson 1990**, Theorem 1.3 (p. 537) and (3.4) to (3.8) (p. 552), rendered: the summand of the unstable alpha family in the stems 58 and 70.
 - **`stable_elements_62_to_92`.** Isaksen–Wang–Xu, `Adams-classical-Einfty.csv`, stems 61 to 95, read by a program; Lin–Wang–Xu, `S0_AdamsE2_ss.csv`, for each of the seven classes left out; Ravenel, second edition online (sha256 `f3a092a9ba02c5df`), Tables A3.4 and A3.5 (pp. 369–370), rendered.
 - **Names in stem 32.** Miyauchi–Mukai 2017 (sha256 `46ebb68741842bbb`), Theorem 1.1 (pp. 320–321), and Ravenel 3.3.1 to 3.3.6 (pp. 77–78, text layer). The matching is our conclusion, not refereed.
+- **`metastable_groups_stems_51_89`, `metastable_groups_stems_61_67`, `metastable_stabilization_iso`** (2026-12-27). Mahowald, Memoir 72, Theorem I (p. 1, page image) and Table 4.1 (p. 6); Isaksen–Wang–Xu (2001.04511v3), Table 10 (the rows with $\theta_5$) and Lemma 6.24, text layer; Ravenel, 1.5.8 to 1.5.12 (pp. 26–29) and 3.3.14 (p. 83), text layer; Baer's data set v1.0.0. 233 groups and four families, our conclusion. Two independent programs found the same groups; the second reading repaired two steps.
+- **`unstable_groups_stems_33_50`** (2026-12-27). Amelotte (1707.04185v2), introduction (p. 1), Theorems 1.1 and 2.1 and the proof of Theorem 2.5 (p. 4); Theriault (0804.2359v1), Theorem 1.2 and Corollary 1.3 (p. 2) with the proof in §§2 and 3, text layer; the papers of Cohen, Cohen–Selick and Richter that they name were not read. Baer's data set v1.0.0, read by programs. 217 groups, our conclusion. Two programs of ours, and two of second readers who tried to refute them, agree in every group; five were done by hand.
+- **`integral_unstable_stems_33_42`** (2026-12-27): 182 integral groups, the sum of parts that the atlas holds; `tests/test_integral_assembly.py` adds them again. No source was read again for it.
 - **`near_stable_groups_stems_35_87`.** Thomeier 1966 (sha256 `bc9c5e91ef2ca31c`), pp. 227–228, 231–233, 243–247, page images; the proofs were not checked. Ravenel, Theorem 3.3.5 and (3.3.6) (pp. 77–78), Theorem 3.4.1 (p. 86), rendered; Theorem 1.2.12 (p. 9), text layer. 57 groups, our conclusion.
   A second reading, with a program of its own for the lambda algebra, found no wrong group; two steps of the argument were completed after it.
 - **Baer**, arXiv 2609.23984v1, Tables 4 and 5 (pp. 16–17), page images: 52 orders for $n\geq36$; 75 others agree with the groups of the atlas.
@@ -704,6 +707,41 @@ Each argument of our own named here was read by a second instance of Claude with
 - **First spheres at the prime 3** (`odd-primes`). Read on page images: Toda 1967, pp. 841–842 (a list whose proof is deferred), Toda 2003, p. 3. Compared with our tables of generators, which come from Toda's papers too: all ten classes and all three relations agree (`tests/test_three_primary_births.py`).
 - **The mod 3 Hopf invariant** (`hopf-fibrations`). Read on page images: Toda 1958 II, pp. 146–147 and 155–156; Nakaoka–Toda 1954, pp. 9 and 12. The proofs were read only for Proposition 2.5. **Ours:** which elements the triple products on $S^4$ and $S^6$ are.
 
+## Log, 2026-12-26 (Claude: Sp(2) and SU(4) in degrees 30 to 36)
+
+- Read as rendered: Mimura–Toda 1964 (SHA-256 begins `775ff7c84e1d51d4`), Lemma 2.3 (p. 220) and p. 239 with (5.2), the splitting of $\operatorname{Sp}(2)$ at every $p\geq5$; Harris 1961, (1) (p. 407); Toda 2003 (`43f6d32f0313`), pp. 4, 5, 7–10, 42, 48, 51, 60. The proofs in Toda's report were not checked.
+- **Our own steps**, unrefereed: steps 2 to 9 at 3 of `sp2_degrees_30_to_36_integral`, and `su4_degrees_30_to_36_integral`, `sp3_degrees_30_to_35_odd_part`. A second instance of Claude read them again and found a second proof for the degrees 30 and 31. Degree 36 has one proof.
+- **Compared:** `tests/test_sp2_odd_parts.py`: the 3-primary orders in degrees 8 to 29 come out as known.
+
+## Log, 2026-12-26 (Claude: nine groups at 3, stems 76, 77 and 79)
+
+- Read as rendered: Toda 2003 (`43f6d32f0313`), pp. 4–74; Thompson 1990, (2.1) and Theorem 1.3 (p. 537), pp. 538–539, 552; Behrens 2012 (arXiv v2), p. 38; Ravenel, second edition online, Table A3.4 (p. 369), Theorem 7.5.3 (pp. 278–279), p. 281.
+- **Ours**, unrefereed: `toda_2003_3_primary_s5_to_s8_stems_76_77`, `toda_2003_3_primary_s4_to_s6_stem_79` and the erratum `toda_2003_theorem_6_4_cell_5_79`. Three instances of Claude read the argument one after the other; the second replaced a quoted step of Toda (the extension on $S^5$) by a proof, the third proved the step on the top cell, which the literature states at 2 only. The orders of Proposition 6.3 are Toda's.
+
+## Log, 2026-12-26 (Claude: stable stems over C₂ from ℝ)
+
+- `c2_stems_adams_8_11`. Read as rendered: Belmont–Guillou–Isaksen, arXiv 2001.02251v1, Theorem 1.1 (p. 2), Proposition 4.2 (p. 8); Heller–Ormsby, arXiv 1401.4728v3, Proposition 2.8 and Lemma 2.9 (p. 9). Our steps: that both completions are the 2-completion, and the groups over $\mathbb{R}$, which were not derived again. A second instance of Claude recomputed the 24 groups from the last page.
+- `mahowald_1967_table_4_1_three_entries`. Table 4.1, rows 13 to 24 in the columns 3 and 4, and the entries $(14,10)$, $(21,6)$, as rendered. Calculation in `tests/test_c2_stems_from_r.py`; a second argument for the two extensions in `research/ext-r-groups.md`, §8.
+
+## Log, 2026-12-26 (Claude: reasons in the stems 81 to 92, p-adic fields, comparisons)
+
+- Notes `two_primary_outside_j_81_and_82` to `_91_and_92`, `two_primary_stem_71_order_8`, and changes in `_45_and_46`, `_71_to_73`. Read as rendered: Isaksen–Wang–Xu v3, pp. 54, 64, 74, 75, 81, 90, 117–119, 125, 131, 132, 134; Burklund–Isaksen–Xu v1, pp. 3, 9, 14, 18, 19; Xu v1, p. 6; Carrick–Davies v2, pp. 19–20; Behrens–Hill–Hopkins–Mahowald v4, p. 45. Products in Ext by a program from the data of Lin, Wang and Xu. A second instance of Claude read the notes against the pages.
+- Base `p_adic_field`, `finite_cd_level_4`. Scharlau 1985, Chapter 6, Theorem 4.2 with its proof (pp. 217–218): forms of dimension $\geq5$ are isotropic; applied to $\langle1,1,1,1,1\rangle$ (our step), $-1$ is a sum of four squares. Ormsby–Østvær, arXiv 1310.2970v2, pp. 1, 3; Ormsby–Röndigs, arXiv 1906.11670v2, Corollary 4.9 (p. 12), for the seven cells of `or_eta_periodic_witt`.
+- Adams $d_2$ against Zenodo 8021736, stems 1 to 112 (`scripts/tables/ext_d2_compare.py`): 898 bidegrees equal, 0 different, 154 compatible in part, 186 not decided by us.
+- OEIS A048648, revision 48 with its b-file (`tests/test_stem_orders_oeis.py`): 81 of 83 orders agree; 70 and 71 are twice ours. The b-file is partly made from the same sources, so this is not an independent check.
+- Efforts: the nine partly unconfirmed records read again, eight settled; open pull requests and roadmap files as of that day.
+
+## Log, 2026-12-26 (Claude: unstable groups over C₂, and two papers)
+
+- `c2_unstable_split_groups`, `c2_unstable_projective_groups`, two rules and one family. Read as rendered: Bredon 1968, pp. 286–289 (p. 291 as text); Toda 1962, pp. 31, 39–50 (Propositions 5.1 to 5.15). **The splittings are our own argument**, unrefereed (`research/c2-unstable-splitting.md`). A second instance of Claude derived them again and recomputed all 284 cells with a program of its own.
+- Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, pp. 33–38, as rendered: `beyond_ko_c2_homotopy_ring`, `ghir_2020_remark_11_27_order`. Belmont–Isaksen–Kong, arXiv 2204.05937v1, pp. 4–5, as rendered: `c2_v1_periodic_stems`. Balderrama, arXiv 2103.13895v3, Table 1 (p. 22), as rendered. The published versions were not compared.
+
+## Log, 2026-12-26 (Claude: the Adams spectral sequence over C₂)
+
+- `c2_stems_adams`, `data/ext/c2-adams-2.json`. Guillou–Isaksen, arXiv 2404.14627v1, read as rendered: Propositions 3.6, 3.7 (p. 10), 8.1 (p. 27), 11.4 (p. 45), Theorems 11.7 (p. 46), 11.10 (p. 49), 11.14 (p. 51), §12 (p. 52), 12.6 with Table 12.1 (pp. 54–55), 13.1 with Table 13.1 (pp. 57–58), 13.11 with Table 13.2 (p. 60), Figure 14.5 (pp. 91–98): statements, proofs only in part. Landweber 1969, Theorem 2.2 (pp. 125–126), from the earlier reading; Heller–Ormsby, arXiv 1401.4728v3, Lemma 2.9.
+- **The groups are our conclusion**, unrefereed. A second instance of Claude found all 15 right, with a second proof (`research/ext-c2-groups.md`, §7); $(20,15)$, $(21,15)$ and $(22,16)$ rest on a step of ours over $\mathbb{R}$ (`research/ext-r-groups.md`, step (d)).
+- `guillou_isaksen_table_12_1_c_0`: Tables 12.1 (p. 55) and 13.2 (p. 60), as rendered.
+
 ## Log, 2026-12-26 (Claude: after works of Frederick R. Cohen)
 
 - **Braids** (`braids`). Read on page images: Cohen–Wu, arXiv math/0409307v1 (`ba60c64c1f84e64a`), p. 10; Cohen–May–Taylor 1981 (`89522e7e42af14fe`), pp. 99, 101, 102, 104; Cohen–Lada–May (`26e48725614cbc2d`), pp. 235, 346–349. In the text layer: Cohen–Wu 2008, arXiv 0904.0783v1 (`7915663480a7ef4b`), pp. 169, 179–184, 187–188. The exact sequence: Berrick–Cohen–Wong–Wu 2006, Theorem 1.2, read with pp. 265–270 and 313–322 in the published version; its proof was not checked. **Ours:** that $[x_2,x_1]=(\sigma_2^{-1}\sigma_1)^3$, computed with Artin's action; the rank 5 of the level 4 subgroup; the count by powers of 2 (`tests/test_braids.py`).
@@ -724,3 +762,19 @@ Each argument of our own named here was read by a second instance of Claude with
 - **The root invariant**. Read: Miller 1990 (`6487a685d4981171`), pp. 211–212. The paper of Jones was not read. The table of the essay is tested against the bound.
 - **The circle transfer** (`image-of-j`). Read on page images: Miller 1982 (`1b75b15b092d34d9`), pp. 438–441, 448. **Ours:** the stems $8k+3$.
 - **The odd edge** (`odd-primes`). Read: Miller 1981, Theorem 8.10, p. 306, on the page image; Harper–Miller 1982 (`2e7f0fe55374c12e`), pp. 319–321. The edge is tested in the eight tables.
+
+## Log, 2026-12-27 (Claude: after works of Daniel Quillen)
+
+The checksums are the first 16 digits of SHA-256. The notebooks are scans of handwriting without a text layer; every page named was read on the page image.
+
+- **K-theory of the integers** (`image-of-j`). Read: the letter of 26 July 1972, notebook 1972-6 (`97bcc71c6bcf3624`), pp. 49–55, in full; *Cohomology of groups* (`8e2649486d0dd6e4`), pp. 50–51; Mitchell 1994 (`3c4315e7b40cfaee`), pp. 182–183; Weibel, Chapter VI (`efca16d77ed59873`), pp. 7 and 60 on page images, pp. 55 and 61 in the text layer. The letter as printed in LNM 551 was not compared. Browder, Waldhausen 1982 and Lee–Szczarba are cited from Mitchell. **Ours:** the table of the finite fields (`tests/test_quillen_works.py`).
+- **Permutations** (`permutations`). Read: Epa–Ganter, arXiv 1605.09192v1 (`70fbdb0d46db2898`), pp. 17 and 21 on page images, pp. 2 and 16 in the text layer; Segal 1971, p. 62; notebooks 1970-7 (`75d717e6d956d9aa`), p. 7, and 1972-8 (`8661d192e3e0ab63`), pp. 9 and 46. Hausmann 1978, the source of Lemma 5.3, was not read. **Ours:** the commuting permutations as $\eta^2$ (the commutator pairing of the double cover), the classes of the subgroups, and $5\nu$ for Poincaré's sphere, by the degrees of coverings. The group, its map to $A_4$ and the orders of its subgroups are computed in the test.
+- **Heights** (`the-chromatic-picture`, `history`). Read: notebooks 1969-2 (`ed0754150ab71a5d`), p. 38, and 1969-5 (`ed4aacaffa0a0008`), pp. 1–10. The four coefficients are computed again. Whether these sheets have been discussed in print was looked for once and not found.
+- **Algebraic cobordism** (`history`). Read: notebook 1969-12 (`0f9d19c106ea173c`), pp. 1, 2 and 18; Levine, arXiv math/0304206v1 (`61766e19ae811c03`), pp. 1–3, in the text layer. The comparison of the two is ours.
+- **Spinors** (`from-unstable-to-stable`). Read: Quillen 1971 (`b8be486423d10df3`, the whole volume), pp. 210–211. The fields from the Clifford algebra are the usual argument, written out by us; the numbers are tested.
+- **Loops and Witten's table** (`bott-periodicity`). Read: notebooks 1975-1 (`a9ec1285a79c3d4d`), p. 28, and 1983-14 (`336b9c7f45b3824d`), pp. 16–18; Zhu, arXiv 1603.05593 (`86fbada481347c63`), p. 21 on the page image; Lam, arXiv 0906.0385v1 (`4e8723018109f4f5`), pp. 1–3, in the text layer. **Ours:** the formula for the dimensions of the cells, compared with the homology for $n\leq5$ to dimension 12; that the rows of Witten's table are Bott's, shifted by 2. Witten's papers were not read.
+- **One erratum** (`weibel_kbook_k_groups_of_z`). The author's list of errata was not to be had: its address answers "not found".
+## Log, 2026-12-27 (Claude: the stable stems 105 and 106, short lists for 95, 98 and 101)
+
+- **Read by scripts:** the rows of the data set of Lin, Wang and Xu named in the entries, for the sphere and the cofibres of 2, η, ν and σ. **Read in the text layer:** Ravenel 2003, Tables A3.4 and A3.5, pp. 369–370, for stem 105.
+- **Ours, unrefereed:** the group in 105, the $\mathbb{Z}/4$ in 106, the lists, and five ranges (`research/stems-push.md` §§18 to 21). A second instance of Claude built each argument again with a program of its own. For 105 it replaced the last step by a shorter one. The reduction of stem 98 to three differentials holds in one direction only and is used in that direction.

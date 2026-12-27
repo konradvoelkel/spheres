@@ -24432,4 +24432,6734 @@ theorem unstable_last_page_groups_stems_36_45.n9_i53 :
   sorry
 -- ATLAS-STUB-END: unstable_last_page_groups_stems_36_45.n9_i53
 
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_s4_to_s6_stem_79.n4_i83  sha256:e80fd9c077f18a45
+/-- Atlas table cell `toda_2003_3_primary_s4_to_s6_stem_79.n4_i83`: 3-primary groups of $`S^4`, $`S^5` and $`S^6` in stem 79.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^6; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_s4_to_s6_stem_79/). -/
+theorem toda_2003_3_primary_s4_to_s6_stem_79.n4_i83 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 4 83)) ℤ_[3] ≃+ ZMod 3 × ZMod 3 × ZMod 3 × ZMod 3 × ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_s4_to_s6_stem_79.n4_i83
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_s4_to_s6_stem_79.n5_i84  sha256:bd5b3ae6a749ed2f
+/-- Atlas table cell `toda_2003_3_primary_s4_to_s6_stem_79.n5_i84`: 3-primary groups of $`S^4`, $`S^5` and $`S^6` in stem 79.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_s4_to_s6_stem_79/). -/
+theorem toda_2003_3_primary_s4_to_s6_stem_79.n5_i84 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 84)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_s4_to_s6_stem_79.n5_i84
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_s4_to_s6_stem_79.n6_i85  sha256:f63777932e8e6c5a
+/-- Atlas table cell `toda_2003_3_primary_s4_to_s6_stem_79.n6_i85`: 3-primary groups of $`S^4`, $`S^5` and $`S^6` in stem 79.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_s4_to_s6_stem_79/). -/
+theorem toda_2003_3_primary_s4_to_s6_stem_79.n6_i85 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 6 85)) ℤ_[3] ≃+ ZMod 3 × ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_s4_to_s6_stem_79.n6_i85
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_s5_to_s8_stems_76_77.n5_i81  sha256:4e7ed145a14f86bd
+/-- Atlas table cell `toda_2003_3_primary_s5_to_s8_stems_76_77.n5_i81`: 3-primary groups of $`S^5` to $`S^8` in the stems 76 and 77.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/9 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_s5_to_s8_stems_76_77/). -/
+theorem toda_2003_3_primary_s5_to_s8_stems_76_77.n5_i81 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 81)) ℤ_[3] ≃+ ZMod 9 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_s5_to_s8_stems_76_77.n5_i81
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_s5_to_s8_stems_76_77.n5_i82  sha256:89e165261c3f28d7
+/-- Atlas table cell `toda_2003_3_primary_s5_to_s8_stems_76_77.n5_i82`: 3-primary groups of $`S^5` to $`S^8` in the stems 76 and 77.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_s5_to_s8_stems_76_77/). -/
+theorem toda_2003_3_primary_s5_to_s8_stems_76_77.n5_i82 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 82)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_s5_to_s8_stems_76_77.n5_i82
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_s5_to_s8_stems_76_77.n6_i82  sha256:851cd904f55cca20
+/-- Atlas table cell `toda_2003_3_primary_s5_to_s8_stems_76_77.n6_i82`: 3-primary groups of $`S^5` to $`S^8` in the stems 76 and 77.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/27 + Z/9 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_s5_to_s8_stems_76_77/). -/
+theorem toda_2003_3_primary_s5_to_s8_stems_76_77.n6_i82 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 6 82)) ℤ_[3] ≃+ ZMod 27 × ZMod 9 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_s5_to_s8_stems_76_77.n6_i82
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_s5_to_s8_stems_76_77.n6_i83  sha256:26ebc4174449501d
+/-- Atlas table cell `toda_2003_3_primary_s5_to_s8_stems_76_77.n6_i83`: 3-primary groups of $`S^5` to $`S^8` in the stems 76 and 77.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_s5_to_s8_stems_76_77/). -/
+theorem toda_2003_3_primary_s5_to_s8_stems_76_77.n6_i83 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 6 83)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_s5_to_s8_stems_76_77.n6_i83
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_s5_to_s8_stems_76_77.n7_i83  sha256:5cb1e60194f71667
+/-- Atlas table cell `toda_2003_3_primary_s5_to_s8_stems_76_77.n7_i83`: 3-primary groups of $`S^5` to $`S^8` in the stems 76 and 77.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_s5_to_s8_stems_76_77/). -/
+theorem toda_2003_3_primary_s5_to_s8_stems_76_77.n7_i83 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 83)) ℤ_[3] ≃+ ZMod 3 × ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_s5_to_s8_stems_76_77.n7_i83
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_s5_to_s8_stems_76_77.n8_i84  sha256:b2fa6cb1c13026ca
+/-- Atlas table cell `toda_2003_3_primary_s5_to_s8_stems_76_77.n8_i84`: 3-primary groups of $`S^5` to $`S^8` in the stems 76 and 77.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^5; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_s5_to_s8_stems_76_77/). -/
+theorem toda_2003_3_primary_s5_to_s8_stems_76_77.n8_i84 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 8 84)) ℤ_[3] ≃+ ZMod 3 × ZMod 3 × ZMod 3 × ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_s5_to_s8_stems_76_77.n8_i84
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n39_i90  sha256:cd5a0cf91ef3b203
+/-- Atlas table cell `metastable_groups_stems_51_89.n39_i90`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/8)^2 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n39_i90 :
+    Nonempty (Additive (SpherePi 39 90) ≃+ ZMod 2 × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n39_i90
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n40_i91  sha256:7c25235611115539
+/-- Atlas table cell `metastable_groups_stems_51_89.n40_i91`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/8)^2 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n40_i91 :
+    Nonempty (Additive (SpherePi 40 91) ≃+ ZMod 2 × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n40_i91
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n40_i92  sha256:26364c356118e986
+/-- Atlas table cell `metastable_groups_stems_51_89.n40_i92`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n40_i92 :
+    Nonempty (Additive (SpherePi 40 92) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n40_i92
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n41_i92  sha256:f6b783199d254bb5
+/-- Atlas table cell `metastable_groups_stems_51_89.n41_i92`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/8)^2 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n41_i92 :
+    Nonempty (Additive (SpherePi 41 92) ≃+ ZMod 2 × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n41_i92
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n41_i93  sha256:e4b28c1b29f6e3de
+/-- Atlas table cell `metastable_groups_stems_51_89.n41_i93`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n41_i93 :
+    Nonempty (Additive (SpherePi 41 93) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n41_i93
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n41_i94  sha256:aef543de6c6de3c6
+/-- Atlas table cell `metastable_groups_stems_51_89.n41_i94`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n41_i94 :
+    Nonempty (Additive (SpherePi 41 94) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n41_i94
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n42_i93  sha256:53249e40351c5858
+/-- Atlas table cell `metastable_groups_stems_51_89.n42_i93`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/8)^2 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n42_i93 :
+    Nonempty (Additive (SpherePi 42 93) ≃+ ZMod 2 × (ZMod 8 × ZMod 8) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n42_i93
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n42_i94  sha256:1fc91b82e3611592
+/-- Atlas table cell `metastable_groups_stems_51_89.n42_i94`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/8 + Z/3 + Z/9 + Z/7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n42_i94 :
+    Nonempty (Additive (SpherePi 42 94) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3 × ZMod 9 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n42_i94
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n42_i95  sha256:8b149386a0af7e07
+/-- Atlas table cell `metastable_groups_stems_51_89.n42_i95`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n42_i95 :
+    Nonempty (Additive (SpherePi 42 95) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n42_i95
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n42_i96  sha256:95c878df3dabfe38
+/-- Atlas table cell `metastable_groups_stems_51_89.n42_i96`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + Z/4 + Z/16 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n42_i96 :
+    Nonempty (Additive (SpherePi 42 96) ≃+ ZMod 2 × ZMod 4 × ZMod 16 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n42_i96
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n43_i94  sha256:40d99b5424d91fcf
+/-- Atlas table cell `metastable_groups_stems_51_89.n43_i94`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + (Z/8)^2 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n43_i94 :
+    Nonempty (Additive (SpherePi 43 94) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n43_i94
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n43_i95  sha256:a2372eccf8c7c9ef
+/-- Atlas table cell `metastable_groups_stems_51_89.n43_i95`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n43_i95 :
+    Nonempty (Additive (SpherePi 43 95) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n43_i95
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n43_i96  sha256:ba5a4f7e8087f8bf
+/-- Atlas table cell `metastable_groups_stems_51_89.n43_i96`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n43_i96 :
+    Nonempty (Additive (SpherePi 43 96) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n43_i96
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n43_i97  sha256:852c99cc244e8b48
+/-- Atlas table cell `metastable_groups_stems_51_89.n43_i97`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + Z/4 + Z/16. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n43_i97 :
+    Nonempty (Additive (SpherePi 43 97) ≃+ ZMod 2 × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n43_i97
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n43_i98  sha256:42b98da582d59c1e
+/-- Atlas table cell `metastable_groups_stems_51_89.n43_i98`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + Z/16 + (Z/3)^2 + Z/5 + Z/29. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n43_i98 :
+    Nonempty (Additive (SpherePi 43 98) ≃+ ZMod 2 × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5 × ZMod 29) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n43_i98
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n44_i100  sha256:91404d94e81aae28
+/-- Atlas table cell `metastable_groups_stems_51_89.n44_i100`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n44_i100 :
+    Nonempty (Additive (SpherePi 44 100) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n44_i100
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n44_i95  sha256:5f4d36c507a72866
+/-- Atlas table cell `metastable_groups_stems_51_89.n44_i95`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/8)^2 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n44_i95 :
+    Nonempty (Additive (SpherePi 44 95) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n44_i95
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n44_i96  sha256:c6b9a118f4f562ed
+/-- Atlas table cell `metastable_groups_stems_51_89.n44_i96`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n44_i96 :
+    Nonempty (Additive (SpherePi 44 96) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n44_i96
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n44_i97  sha256:90e0044661409507
+/-- Atlas table cell `metastable_groups_stems_51_89.n44_i97`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n44_i97 :
+    Nonempty (Additive (SpherePi 44 97) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n44_i97
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n44_i98  sha256:474024eb662cb7dc
+/-- Atlas table cell `metastable_groups_stems_51_89.n44_i98`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/4)^2 + Z/32 + Z/9 + Z/7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n44_i98 :
+    Nonempty (Additive (SpherePi 44 98) ≃+ ZMod 2 × (ZMod 4 × ZMod 4) × ZMod 32 × ZMod 9 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n44_i98
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n44_i99  sha256:1cc1e22cfc6f9394
+/-- Atlas table cell `metastable_groups_stems_51_89.n44_i99`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + Z/16 + (Z/3)^2 + Z/5 + Z/29. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n44_i99 :
+    Nonempty (Additive (SpherePi 44 99) ≃+ ZMod 2 × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5 × ZMod 29) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n44_i99
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n45_i100  sha256:7830ac11bbae171f
+/-- Atlas table cell `metastable_groups_stems_51_89.n45_i100`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + Z/16 + (Z/3)^2 + Z/5 + Z/29. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n45_i100 :
+    Nonempty (Additive (SpherePi 45 100) ≃+ ZMod 2 × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5 × ZMod 29) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n45_i100
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n45_i101  sha256:5d27059b7ccaaba3
+/-- Atlas table cell `metastable_groups_stems_51_89.n45_i101`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n45_i101 :
+    Nonempty (Additive (SpherePi 45 101) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n45_i101
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n45_i102  sha256:387f7ce99dc27bc7
+/-- Atlas table cell `metastable_groups_stems_51_89.n45_i102`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n45_i102 :
+    Nonempty (Additive (SpherePi 45 102) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n45_i102
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n45_i96  sha256:bf0121a493d0c499
+/-- Atlas table cell `metastable_groups_stems_51_89.n45_i96`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + (Z/8)^2 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n45_i96 :
+    Nonempty (Additive (SpherePi 45 96) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n45_i96
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n45_i97  sha256:c0a6ea487804ad3f
+/-- Atlas table cell `metastable_groups_stems_51_89.n45_i97`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n45_i97 :
+    Nonempty (Additive (SpherePi 45 97) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n45_i97
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n45_i98  sha256:71d2a66a184365e7
+/-- Atlas table cell `metastable_groups_stems_51_89.n45_i98`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n45_i98 :
+    Nonempty (Additive (SpherePi 45 98) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n45_i98
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n45_i99  sha256:ecfa492c24b82608
+/-- Atlas table cell `metastable_groups_stems_51_89.n45_i99`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + Z/4 + Z/16. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n45_i99 :
+    Nonempty (Additive (SpherePi 45 99) ≃+ ZMod 2 × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n45_i99
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n46_i100  sha256:3c076c9c22f303d9
+/-- Atlas table cell `metastable_groups_stems_51_89.n46_i100`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/16. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n46_i100 :
+    Nonempty (Additive (SpherePi 46 100) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n46_i100
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n46_i101  sha256:d89b94567e35afa3
+/-- Atlas table cell `metastable_groups_stems_51_89.n46_i101`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + Z/16 + (Z/3)^3 + Z/5 + Z/29. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n46_i101 :
+    Nonempty (Additive (SpherePi 46 101) ≃+ ZMod 2 × ZMod 16 × (ZMod 3 × ZMod 3 × ZMod 3) × ZMod 5 × ZMod 29) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n46_i101
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n46_i102  sha256:8a9e305a06f6aeb2
+/-- Atlas table cell `metastable_groups_stems_51_89.n46_i102`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/8 + Z/9 + Z/7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n46_i102 :
+    Nonempty (Additive (SpherePi 46 102) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 9 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n46_i102
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n46_i103  sha256:b2b613578ebb8f05
+/-- Atlas table cell `metastable_groups_stems_51_89.n46_i103`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n46_i103 :
+    Nonempty (Additive (SpherePi 46 103) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n46_i103
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n46_i104  sha256:df0e13ae20b7d72f
+/-- Atlas table cell `metastable_groups_stems_51_89.n46_i104`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n46_i104 :
+    Nonempty (Additive (SpherePi 46 104) ≃+ (ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n46_i104
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n46_i97  sha256:7a8bc9d82b8777dc
+/-- Atlas table cell `metastable_groups_stems_51_89.n46_i97`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + Z/4 + (Z/8)^2 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n46_i97 :
+    Nonempty (Additive (SpherePi 46 97) ≃+ ZMod 2 × ZMod 4 × (ZMod 8 × ZMod 8) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n46_i97
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n46_i98  sha256:0531702fe8349f3f
+/-- Atlas table cell `metastable_groups_stems_51_89.n46_i98`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/16 + (Z/3)^2 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n46_i98 :
+    Nonempty (Additive (SpherePi 46 98) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n46_i98
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n46_i99  sha256:c8d39eb9e8e2105c
+/-- Atlas table cell `metastable_groups_stems_51_89.n46_i99`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n46_i99 :
+    Nonempty (Additive (SpherePi 46 99) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n46_i99
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n47_i100  sha256:02a549c006b1d29c
+/-- Atlas table cell `metastable_groups_stems_51_89.n47_i100`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n47_i100 :
+    Nonempty (Additive (SpherePi 47 100) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n47_i100
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n47_i101  sha256:8b74285b8779f388
+/-- Atlas table cell `metastable_groups_stems_51_89.n47_i101`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/16. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n47_i101 :
+    Nonempty (Additive (SpherePi 47 101) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n47_i101
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n47_i102  sha256:23a18f14ab8e501a
+/-- Atlas table cell `metastable_groups_stems_51_89.n47_i102`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/16 + (Z/3)^2 + Z/5 + Z/29. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n47_i102 :
+    Nonempty (Additive (SpherePi 47 102) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5 × ZMod 29) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n47_i102
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n47_i103  sha256:27e8a7a96681d5fc
+/-- Atlas table cell `metastable_groups_stems_51_89.n47_i103`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n47_i103 :
+    Nonempty (Additive (SpherePi 47 103) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n47_i103
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n47_i104  sha256:fdfcd2e745988d1e
+/-- Atlas table cell `metastable_groups_stems_51_89.n47_i104`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n47_i104 :
+    Nonempty (Additive (SpherePi 47 104) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n47_i104
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n47_i105  sha256:5d980ea8020b5b2d
+/-- Atlas table cell `metastable_groups_stems_51_89.n47_i105`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n47_i105 :
+    Nonempty (Additive (SpherePi 47 105) ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n47_i105
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n47_i106  sha256:109954931c586580
+/-- Atlas table cell `metastable_groups_stems_51_89.n47_i106`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n47_i106 :
+    Nonempty (Additive (SpherePi 47 106) ≃+ (ZMod 2 × ZMod 2) × ZMod 8 × ZMod 9 × ZMod 7 × ZMod 11 × ZMod 31) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n47_i106
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n47_i107  sha256:4ef280f1131dad5e
+/-- Atlas table cell `metastable_groups_stems_51_89.n47_i107`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n47_i107 :
+    Nonempty (Additive (SpherePi 47 107) ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n47_i107
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n48_i101  sha256:deaa19e94db8f87f
+/-- Atlas table cell `metastable_groups_stems_51_89.n48_i101`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n48_i101 :
+    Nonempty (Additive (SpherePi 48 101) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n48_i101
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n48_i102  sha256:eadcb005466f7db4
+/-- Atlas table cell `metastable_groups_stems_51_89.n48_i102`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + (Z/16)^2 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n48_i102 :
+    Nonempty (Additive (SpherePi 48 102) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 16 × ZMod 16) × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n48_i102
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n48_i103  sha256:084ccf0050395bfc
+/-- Atlas table cell `metastable_groups_stems_51_89.n48_i103`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/16 + (Z/3)^2 + Z/5 + Z/29. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n48_i103 :
+    Nonempty (Additive (SpherePi 48 103) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5 × ZMod 29) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n48_i103
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n48_i104  sha256:66e93f9e25d863b5
+/-- Atlas table cell `metastable_groups_stems_51_89.n48_i104`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n48_i104 :
+    Nonempty (Additive (SpherePi 48 104) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n48_i104
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n48_i105  sha256:c3c92d60a58f410c
+/-- Atlas table cell `metastable_groups_stems_51_89.n48_i105`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n48_i105 :
+    Nonempty (Additive (SpherePi 48 105) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n48_i105
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n48_i106  sha256:4d008baaa949f908
+/-- Atlas table cell `metastable_groups_stems_51_89.n48_i106`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + (Z/8)^2 + Z/9 + Z/7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n48_i106 :
+    Nonempty (Additive (SpherePi 48 106) ≃+ (ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 9 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n48_i106
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n48_i107  sha256:695dd688de1f3a4d
+/-- Atlas table cell `metastable_groups_stems_51_89.n48_i107`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n48_i107 :
+    Nonempty (Additive (SpherePi 48 107) ≃+ (ZMod 2 × ZMod 2) × ZMod 8 × ZMod 9 × ZMod 7 × ZMod 11 × ZMod 31) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n48_i107
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n48_i108  sha256:c3cf372e1f69c99c
+/-- Atlas table cell `metastable_groups_stems_51_89.n48_i108`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n48_i108 :
+    Nonempty (Additive (SpherePi 48 108) ≃+ ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n48_i108
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n49_i103  sha256:7c332a13a7d8984f
+/-- Atlas table cell `metastable_groups_stems_51_89.n49_i103`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/16. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n49_i103 :
+    Nonempty (Additive (SpherePi 49 103) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n49_i103
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n49_i104  sha256:6ceafc831c8873ac
+/-- Atlas table cell `metastable_groups_stems_51_89.n49_i104`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/16 + (Z/3)^2 + Z/5 + Z/29. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n49_i104 :
+    Nonempty (Additive (SpherePi 49 104) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5 × ZMod 29) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n49_i104
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n49_i105  sha256:455af18fe0c075b7
+/-- Atlas table cell `metastable_groups_stems_51_89.n49_i105`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n49_i105 :
+    Nonempty (Additive (SpherePi 49 105) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n49_i105
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n49_i106  sha256:6cd4d9d75f759980
+/-- Atlas table cell `metastable_groups_stems_51_89.n49_i106`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n49_i106 :
+    Nonempty (Additive (SpherePi 49 106) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n49_i106
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n49_i107  sha256:e82210df359610ed
+/-- Atlas table cell `metastable_groups_stems_51_89.n49_i107`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n49_i107 :
+    Nonempty (Additive (SpherePi 49 107) ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n49_i107
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n49_i108  sha256:921748b109e788e6
+/-- Atlas table cell `metastable_groups_stems_51_89.n49_i108`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n49_i108 :
+    Nonempty (Additive (SpherePi 49 108) ≃+ (ZMod 2 × ZMod 2) × ZMod 8 × ZMod 9 × ZMod 7 × ZMod 11 × ZMod 31) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n49_i108
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n49_i109  sha256:b446a4b15e66129c
+/-- Atlas table cell `metastable_groups_stems_51_89.n49_i109`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n49_i109 :
+    Nonempty (Additive (SpherePi 49 109) ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n49_i109
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n50_i105  sha256:4863d01c5857c8de
+/-- Atlas table cell `metastable_groups_stems_51_89.n50_i105`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/16 + (Z/3)^2 + Z/5 + Z/29. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n50_i105 :
+    Nonempty (Additive (SpherePi 50 105) ≃+ (ZMod 2 × ZMod 2) × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5 × ZMod 29) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n50_i105
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n50_i106  sha256:7a7348e3ea0a25f3
+/-- Atlas table cell `metastable_groups_stems_51_89.n50_i106`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/16 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n50_i106 :
+    Nonempty (Additive (SpherePi 50 106) ≃+ (ZMod 2 × ZMod 2) × ZMod 16 × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n50_i106
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n50_i107  sha256:baa05b10bc2fc32a
+/-- Atlas table cell `metastable_groups_stems_51_89.n50_i107`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n50_i107 :
+    Nonempty (Additive (SpherePi 50 107) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n50_i107
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n50_i108  sha256:71872fc8220959c8
+/-- Atlas table cell `metastable_groups_stems_51_89.n50_i108`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n50_i108 :
+    Nonempty (Additive (SpherePi 50 108) ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n50_i108
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n50_i109  sha256:fe447a825a193666
+/-- Atlas table cell `metastable_groups_stems_51_89.n50_i109`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8 + Z/3 + Z/9 + Z/7 + Z/11 + Z/31. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n50_i109 :
+    Nonempty (Additive (SpherePi 50 109) ≃+ (ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3 × ZMod 9 × ZMod 7 × ZMod 11 × ZMod 31) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n50_i109
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n50_i110  sha256:d080273ef87a11fa
+/-- Atlas table cell `metastable_groups_stems_51_89.n50_i110`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + Z/8 + Z/9 + Z/7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n50_i110 :
+    Nonempty (Additive (SpherePi 50 110) ≃+ ZMod 4 × ZMod 8 × ZMod 9 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n50_i110
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n51_i107  sha256:23b382d18e2654da
+/-- Atlas table cell `metastable_groups_stems_51_89.n51_i107`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n51_i107 :
+    Nonempty (Additive (SpherePi 51 107) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n51_i107
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n51_i108  sha256:f61e1d153f5e0923
+/-- Atlas table cell `metastable_groups_stems_51_89.n51_i108`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n51_i108 :
+    Nonempty (Additive (SpherePi 51 108) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n51_i108
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n51_i109  sha256:ed0bb0c507180e58
+/-- Atlas table cell `metastable_groups_stems_51_89.n51_i109`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n51_i109 :
+    Nonempty (Additive (SpherePi 51 109) ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n51_i109
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n51_i110  sha256:3fbc79f67dccdb57
+/-- Atlas table cell `metastable_groups_stems_51_89.n51_i110`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n51_i110 :
+    Nonempty (Additive (SpherePi 51 110) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 9 × ZMod 7 × ZMod 11 × ZMod 31) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n51_i110
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n51_i111  sha256:6a1b18ba1cd92878
+/-- Atlas table cell `metastable_groups_stems_51_89.n51_i111`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n51_i111 :
+    Nonempty (Additive (SpherePi 51 111) ≃+ (ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n51_i111
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n52_i110  sha256:bbb04acb496a91e6
+/-- Atlas table cell `metastable_groups_stems_51_89.n52_i110`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/16 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n52_i110 :
+    Nonempty (Additive (SpherePi 52 110) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16 × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n52_i110
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n52_i111  sha256:32625f609ba9598d
+/-- Atlas table cell `metastable_groups_stems_51_89.n52_i111`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n52_i111 :
+    Nonempty (Additive (SpherePi 52 111) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 9 × ZMod 7 × ZMod 11 × ZMod 31) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n52_i111
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n52_i112  sha256:0a47c0438794a1f3
+/-- Atlas table cell `metastable_groups_stems_51_89.n52_i112`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n52_i112 :
+    Nonempty (Additive (SpherePi 52 112) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n52_i112
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n53_i111  sha256:ceb45327cc34b7be
+/-- Atlas table cell `metastable_groups_stems_51_89.n53_i111`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n53_i111 :
+    Nonempty (Additive (SpherePi 53 111) ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n53_i111
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n53_i112  sha256:553d66543d74e191
+/-- Atlas table cell `metastable_groups_stems_51_89.n53_i112`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n53_i112 :
+    Nonempty (Additive (SpherePi 53 112) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 9 × ZMod 7 × ZMod 11 × ZMod 31) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n53_i112
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n53_i113  sha256:dfd71acb29e8bee9
+/-- Atlas table cell `metastable_groups_stems_51_89.n53_i113`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n53_i113 :
+    Nonempty (Additive (SpherePi 53 113) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n53_i113
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n54_i113  sha256:f41ef8dbe0a48f1b
+/-- Atlas table cell `metastable_groups_stems_51_89.n54_i113`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n54_i113 :
+    Nonempty (Additive (SpherePi 54 113) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 9 × ZMod 7 × ZMod 11 × ZMod 31) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n54_i113
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n54_i114  sha256:6dd13cf53fc6feb4
+/-- Atlas table cell `metastable_groups_stems_51_89.n54_i114`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + Z/16 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n54_i114 :
+    Nonempty (Additive (SpherePi 54 114) ≃+ ZMod 4 × ZMod 16 × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n54_i114
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n56_i124  sha256:58e325c72c728f06
+/-- Atlas table cell `metastable_groups_stems_51_89.n56_i124`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n56_i124 :
+    Nonempty (Additive (SpherePi 56 124) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n56_i124
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n57_i125  sha256:c0424d3b536b1f93
+/-- Atlas table cell `metastable_groups_stems_51_89.n57_i125`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n57_i125 :
+    Nonempty (Additive (SpherePi 57 125) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n57_i125
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n58_i126  sha256:5206259ff85b1530
+/-- Atlas table cell `metastable_groups_stems_51_89.n58_i126`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/8 + Z/3 + Z/9 + Z/7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n58_i126 :
+    Nonempty (Additive (SpherePi 58 126) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3 × ZMod 9 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n58_i126
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n58_i127  sha256:52c24efda91a60a6
+/-- Atlas table cell `metastable_groups_stems_51_89.n58_i127`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n58_i127 :
+    Nonempty (Additive (SpherePi 58 127) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n58_i127
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n59_i126  sha256:1aaab8aea52a88a7
+/-- Atlas table cell `metastable_groups_stems_51_89.n59_i126`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n59_i126 :
+    Nonempty (Additive (SpherePi 59 126) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n59_i126
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n59_i127  sha256:e59c4b03422a4125
+/-- Atlas table cell `metastable_groups_stems_51_89.n59_i127`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n59_i127 :
+    Nonempty (Additive (SpherePi 59 127) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n59_i127
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n60_i127  sha256:0122fe7c76308ef5
+/-- Atlas table cell `metastable_groups_stems_51_89.n60_i127`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n60_i127 :
+    Nonempty (Additive (SpherePi 60 127) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n60_i127
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n60_i128  sha256:64724526e94ccb2f
+/-- Atlas table cell `metastable_groups_stems_51_89.n60_i128`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n60_i128 :
+    Nonempty (Additive (SpherePi 60 128) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n60_i128
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n60_i132  sha256:3fca1e3c70481a10
+/-- Atlas table cell `metastable_groups_stems_51_89.n60_i132`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^10 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n60_i132 :
+    Nonempty (Additive (SpherePi 60 132) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n60_i132
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n61_i128  sha256:2b9409d63a869a63
+/-- Atlas table cell `metastable_groups_stems_51_89.n61_i128`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n61_i128 :
+    Nonempty (Additive (SpherePi 61 128) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n61_i128
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n61_i129  sha256:d6e55c467174819d
+/-- Atlas table cell `metastable_groups_stems_51_89.n61_i129`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n61_i129 :
+    Nonempty (Additive (SpherePi 61 129) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n61_i129
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n61_i132  sha256:116082c963c43728
+/-- Atlas table cell `metastable_groups_stems_51_89.n61_i132`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n61_i132 :
+    Nonempty (Additive (SpherePi 61 132) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 16 × ZMod 27 × ZMod 5 × ZMod 7 × ZMod 13 × ZMod 19 × ZMod 37) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n61_i132
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n61_i133  sha256:c9087e7caaba691f
+/-- Atlas table cell `metastable_groups_stems_51_89.n61_i133`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^10 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n61_i133 :
+    Nonempty (Additive (SpherePi 61 133) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n61_i133
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n61_i134  sha256:fc73dc1377173aa3
+/-- Atlas table cell `metastable_groups_stems_51_89.n61_i134`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n61_i134 :
+    Nonempty (Additive (SpherePi 61 134) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n61_i134
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n62_i129  sha256:f0021b3f19653197
+/-- Atlas table cell `metastable_groups_stems_51_89.n62_i129`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + (Z/4)^2 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n62_i129 :
+    Nonempty (Additive (SpherePi 62 129) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n62_i129
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n62_i130  sha256:baac2d5963f9008d
+/-- Atlas table cell `metastable_groups_stems_51_89.n62_i130`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/16 + (Z/3)^2 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n62_i130 :
+    Nonempty (Additive (SpherePi 62 130) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n62_i130
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n62_i131  sha256:318f541762db5359
+/-- Atlas table cell `metastable_groups_stems_51_89.n62_i131`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n62_i131 :
+    Nonempty (Additive (SpherePi 62 131) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n62_i131
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n62_i132  sha256:f50f1f7777490845
+/-- Atlas table cell `metastable_groups_stems_51_89.n62_i132`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/16. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n62_i132 :
+    Nonempty (Additive (SpherePi 62 132) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n62_i132
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n62_i133  sha256:d462495933a48e01
+/-- Atlas table cell `metastable_groups_stems_51_89.n62_i133`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/8 + Z/16 + Z/3 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n62_i133 :
+    Nonempty (Additive (SpherePi 62 133) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 16 × ZMod 3 × ZMod 27 × ZMod 5 × ZMod 7 × ZMod 13 × ZMod 19 × ZMod 37) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n62_i133
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n62_i134  sha256:829d442c412f38ca
+/-- Atlas table cell `metastable_groups_stems_51_89.n62_i134`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^10 + Z/8 + Z/3 + Z/9 + Z/7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n62_i134 :
+    Nonempty (Additive (SpherePi 62 134) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3 × ZMod 9 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n62_i134
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n62_i135  sha256:c7bfe36a56a2fa80
+/-- Atlas table cell `metastable_groups_stems_51_89.n62_i135`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n62_i135 :
+    Nonempty (Additive (SpherePi 62 135) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n62_i135
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n63_i132  sha256:2997bab768e66558
+/-- Atlas table cell `metastable_groups_stems_51_89.n63_i132`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n63_i132 :
+    Nonempty (Additive (SpherePi 63 132) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n63_i132
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n63_i133  sha256:68f1a3a45fea2f78
+/-- Atlas table cell `metastable_groups_stems_51_89.n63_i133`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/16. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n63_i133 :
+    Nonempty (Additive (SpherePi 63 133) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n63_i133
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n63_i134  sha256:58f8cb09b29f490a
+/-- Atlas table cell `metastable_groups_stems_51_89.n63_i134`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n63_i134 :
+    Nonempty (Additive (SpherePi 63 134) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 16 × ZMod 27 × ZMod 5 × ZMod 7 × ZMod 13 × ZMod 19 × ZMod 37) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n63_i134
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n63_i135  sha256:7363393c5eab8b7b
+/-- Atlas table cell `metastable_groups_stems_51_89.n63_i135`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^12 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n63_i135 :
+    Nonempty (Additive (SpherePi 63 135) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n63_i135
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n63_i139  sha256:6dace0298c03bedf
+/-- Atlas table cell `metastable_groups_stems_51_89.n63_i139`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n63_i139 :
+    Nonempty (Additive (SpherePi 63 139) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n63_i139
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n64_i133  sha256:1e7ceee92b0b516a
+/-- Atlas table cell `metastable_groups_stems_51_89.n64_i133`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n64_i133 :
+    Nonempty (Additive (SpherePi 64 133) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n64_i133
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n64_i134  sha256:71442a4be57ad8aa
+/-- Atlas table cell `metastable_groups_stems_51_89.n64_i134`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + (Z/16)^2 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n64_i134 :
+    Nonempty (Additive (SpherePi 64 134) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 16 × ZMod 16) × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n64_i134
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n64_i135  sha256:e2b2bbfc035ddf92
+/-- Atlas table cell `metastable_groups_stems_51_89.n64_i135`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^10 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n64_i135 :
+    Nonempty (Additive (SpherePi 64 135) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 16 × ZMod 27 × ZMod 5 × ZMod 7 × ZMod 13 × ZMod 19 × ZMod 37) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n64_i135
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n64_i136  sha256:f7b63fb7a7ffd18c
+/-- Atlas table cell `metastable_groups_stems_51_89.n64_i136`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^15 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n64_i136 :
+    Nonempty (Additive (SpherePi 64 136) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n64_i136
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n64_i140  sha256:a67bc9fff6d0960b
+/-- Atlas table cell `metastable_groups_stems_51_89.n64_i140`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n64_i140 :
+    Nonempty (Additive (SpherePi 64 140) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n64_i140
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n65_i135  sha256:60e5b86d0ef3bfd7
+/-- Atlas table cell `metastable_groups_stems_51_89.n65_i135`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/16. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n65_i135 :
+    Nonempty (Additive (SpherePi 65 135) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n65_i135
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n65_i136  sha256:894181c7a15570e0
+/-- Atlas table cell `metastable_groups_stems_51_89.n65_i136`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n65_i136 :
+    Nonempty (Additive (SpherePi 65 136) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 16 × ZMod 27 × ZMod 5 × ZMod 7 × ZMod 13 × ZMod 19 × ZMod 37) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n65_i136
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n65_i137  sha256:68fadfb5c6f19d78
+/-- Atlas table cell `metastable_groups_stems_51_89.n65_i137`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^12 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n65_i137 :
+    Nonempty (Additive (SpherePi 65 137) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n65_i137
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n65_i138  sha256:1c0a59bc5b7ee47c
+/-- Atlas table cell `metastable_groups_stems_51_89.n65_i138`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n65_i138 :
+    Nonempty (Additive (SpherePi 65 138) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n65_i138
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n65_i141  sha256:a8b20151ab90a6eb
+/-- Atlas table cell `metastable_groups_stems_51_89.n65_i141`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n65_i141 :
+    Nonempty (Additive (SpherePi 65 141) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n65_i141
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n65_i142  sha256:f048f8d29f5a9fc9
+/-- Atlas table cell `metastable_groups_stems_51_89.n65_i142`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n65_i142 :
+    Nonempty (Additive (SpherePi 65 142) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n65_i142
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n66_i137  sha256:71bd9477d452d332
+/-- Atlas table cell `metastable_groups_stems_51_89.n66_i137`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n66_i137 :
+    Nonempty (Additive (SpherePi 66 137) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 16 × ZMod 27 × ZMod 5 × ZMod 7 × ZMod 13 × ZMod 19 × ZMod 37) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n66_i137
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n66_i138  sha256:9d143161eac2bd99
+/-- Atlas table cell `metastable_groups_stems_51_89.n66_i138`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^9 + Z/16 + (Z/3)^2 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n66_i138 :
+    Nonempty (Additive (SpherePi 66 138) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n66_i138
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n66_i139  sha256:3312d7caba169340
+/-- Atlas table cell `metastable_groups_stems_51_89.n66_i139`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n66_i139 :
+    Nonempty (Additive (SpherePi 66 139) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n66_i139
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n66_i140  sha256:13e10725da62b628
+/-- Atlas table cell `metastable_groups_stems_51_89.n66_i140`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/4)^3 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n66_i140 :
+    Nonempty (Additive (SpherePi 66 140) ≃+ ZMod 2 × (ZMod 4 × ZMod 4 × ZMod 4) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n66_i140
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n66_i141  sha256:aff68fc27b09eb66
+/-- Atlas table cell `metastable_groups_stems_51_89.n66_i141`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + Z/8 + (Z/3)^2 + Z/9. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n66_i141 :
+    Nonempty (Additive (SpherePi 66 141) ≃+ ZMod 2 × ZMod 8 × (ZMod 3 × ZMod 3) × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n66_i141
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n67_i139  sha256:c4b0334077f8445c
+/-- Atlas table cell `metastable_groups_stems_51_89.n67_i139`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^9 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n67_i139 :
+    Nonempty (Additive (SpherePi 67 139) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n67_i139
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n67_i140  sha256:26094592a765cb0c
+/-- Atlas table cell `metastable_groups_stems_51_89.n67_i140`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n67_i140 :
+    Nonempty (Additive (SpherePi 67 140) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n67_i140
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n67_i141  sha256:d560bbc8a54cb421
+/-- Atlas table cell `metastable_groups_stems_51_89.n67_i141`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/4)^3 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n67_i141 :
+    Nonempty (Additive (SpherePi 67 141) ≃+ ZMod 2 × (ZMod 4 × ZMod 4 × ZMod 4) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n67_i141
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n67_i142  sha256:429f551dcc4e3ff3
+/-- Atlas table cell `metastable_groups_stems_51_89.n67_i142`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/8 + Z/3 + Z/9. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n67_i142 :
+    Nonempty (Additive (SpherePi 67 142) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n67_i142
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n67_i143  sha256:171a3ffe98b74d59
+/-- Atlas table cell `metastable_groups_stems_51_89.n67_i143`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/4 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n67_i143 :
+    Nonempty (Additive (SpherePi 67 143) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n67_i143
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n68_i142  sha256:9ccf0fde53b744f0
+/-- Atlas table cell `metastable_groups_stems_51_89.n68_i142`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/4)^4 + Z/16 + (Z/3)^2 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n68_i142 :
+    Nonempty (Additive (SpherePi 68 142) ≃+ ZMod 2 × (ZMod 4 × ZMod 4 × ZMod 4 × ZMod 4) × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n68_i142
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n68_i143  sha256:96893d99d822ba57
+/-- Atlas table cell `metastable_groups_stems_51_89.n68_i143`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/8 + Z/3 + Z/9. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n68_i143 :
+    Nonempty (Additive (SpherePi 68 143) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n68_i143
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n68_i144  sha256:54f183339943ea4b
+/-- Atlas table cell `metastable_groups_stems_51_89.n68_i144`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n68_i144 :
+    Nonempty (Additive (SpherePi 68 144) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n68_i144
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n69_i143  sha256:45498ca963e23e82
+/-- Atlas table cell `metastable_groups_stems_51_89.n69_i143`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/4)^3 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n69_i143 :
+    Nonempty (Additive (SpherePi 69 143) ≃+ ZMod 2 × (ZMod 4 × ZMod 4 × ZMod 4) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n69_i143
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n69_i144  sha256:e5384da73f699a12
+/-- Atlas table cell `metastable_groups_stems_51_89.n69_i144`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/8 + Z/3 + Z/9. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n69_i144 :
+    Nonempty (Additive (SpherePi 69 144) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n69_i144
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n69_i145  sha256:0183b33d3ffd63a4
+/-- Atlas table cell `metastable_groups_stems_51_89.n69_i145`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n69_i145 :
+    Nonempty (Additive (SpherePi 69 145) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n69_i145
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n70_i145  sha256:2c1e28df9164dd1e
+/-- Atlas table cell `metastable_groups_stems_51_89.n70_i145`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2 + Z/4 + Z/8 + Z/3 + Z/9. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n70_i145 :
+    Nonempty (Additive (SpherePi 70 145) ≃+ ZMod 2 × ZMod 4 × ZMod 8 × ZMod 3 × ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n70_i145
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n70_i146  sha256:7954d9863e50a5ee
+/-- Atlas table cell `metastable_groups_stems_51_89.n70_i146`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/16 + Z/3 + (Z/5)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n70_i146 :
+    Nonempty (Additive (SpherePi 70 146) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16 × ZMod 3 × (ZMod 5 × ZMod 5)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n70_i146
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n70_i147  sha256:308c7873b3f651e5
+/-- Atlas table cell `metastable_groups_stems_51_89.n70_i147`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/4)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n70_i147 :
+    Nonempty (Additive (SpherePi 70 147) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n70_i147
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n71_i148  sha256:f8d877fa92715597
+/-- Atlas table cell `metastable_groups_stems_51_89.n71_i148`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n71_i148 :
+    Nonempty (Additive (SpherePi 71 148) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n71_i148
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n71_i149  sha256:72246ca4026b19eb
+/-- Atlas table cell `metastable_groups_stems_51_89.n71_i149`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + (Z/4)^2 + Z/32 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n71_i149 :
+    Nonempty (Additive (SpherePi 71 149) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × ZMod 32 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n71_i149
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n72_i149  sha256:d082b8710c1d99bc
+/-- Atlas table cell `metastable_groups_stems_51_89.n72_i149`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n72_i149 :
+    Nonempty (Additive (SpherePi 72 149) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n72_i149
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n72_i150  sha256:3fde886cde7beb49
+/-- Atlas table cell `metastable_groups_stems_51_89.n72_i150`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + (Z/4)^2 + Z/8 + Z/32 + (Z/3)^2 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n72_i150 :
+    Nonempty (Additive (SpherePi 72 150) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × ZMod 8 × ZMod 32 × (ZMod 3 × ZMod 3) × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n72_i150
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n72_i156  sha256:6452e77871c67db4
+/-- Atlas table cell `metastable_groups_stems_51_89.n72_i156`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/3)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n72_i156 :
+    Nonempty (Additive (SpherePi 72 156) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n72_i156
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n73_i151  sha256:9e8daa34fc47a785
+/-- Atlas table cell `metastable_groups_stems_51_89.n73_i151`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + (Z/4)^2 + Z/16 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n73_i151 :
+    Nonempty (Additive (SpherePi 73 151) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × ZMod 16 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n73_i151
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n73_i152  sha256:b1ec0ae819c883c2
+/-- Atlas table cell `metastable_groups_stems_51_89.n73_i152`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^9 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n73_i152 :
+    Nonempty (Additive (SpherePi 73 152) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 32 × ZMod 3 × ZMod 25 × ZMod 11 × ZMod 41) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n73_i152
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n73_i157  sha256:deba099971a0d249
+/-- Atlas table cell `metastable_groups_stems_51_89.n73_i157`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n73_i157 :
+    Nonempty (Additive (SpherePi 73 157) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n73_i157
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n73_i158  sha256:9705e17764ba293a
+/-- Atlas table cell `metastable_groups_stems_51_89.n73_i158`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/4)^2 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n73_i158 :
+    Nonempty (Additive (SpherePi 73 158) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n73_i158
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n74_i153  sha256:2c3c767f251ed972
+/-- Atlas table cell `metastable_groups_stems_51_89.n74_i153`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n74_i153 :
+    Nonempty (Additive (SpherePi 74 153) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 32 × ZMod 3 × ZMod 25 × ZMod 11 × ZMod 41) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n74_i153
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n75_i155  sha256:9cbeb031c18f61e8
+/-- Atlas table cell `metastable_groups_stems_51_89.n75_i155`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^10. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n75_i155 :
+    Nonempty (Additive (SpherePi 75 155) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n75_i155
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n75_i156  sha256:045ce87f9d9ed18c
+/-- Atlas table cell `metastable_groups_stems_51_89.n75_i156`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/8 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n75_i156 :
+    Nonempty (Additive (SpherePi 75 156) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n75_i156
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n75_i157  sha256:b7134c9e069c55cf
+/-- Atlas table cell `metastable_groups_stems_51_89.n75_i157`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/8)^2 + Z/3 + Z/7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n75_i157 :
+    Nonempty (Additive (SpherePi 75 157) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 3 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n75_i157
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n75_i158  sha256:2750226a87b8c261
+/-- Atlas table cell `metastable_groups_stems_51_89.n75_i158`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n75_i158 :
+    Nonempty (Additive (SpherePi 75 158) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 9 × ZMod 5 × ZMod 49 × ZMod 43) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n75_i158
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n76_i158  sha256:3414ca68c4c6b904
+/-- Atlas table cell `metastable_groups_stems_51_89.n76_i158`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/8 + Z/16 + (Z/3)^2 + Z/5 + Z/7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n76_i158 :
+    Nonempty (Additive (SpherePi 76 158) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n76_i158
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n76_i159  sha256:0c715424371e7f43
+/-- Atlas table cell `metastable_groups_stems_51_89.n76_i159`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n76_i159 :
+    Nonempty (Additive (SpherePi 76 159) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 9 × ZMod 5 × ZMod 49 × ZMod 43) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n76_i159
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n76_i164  sha256:a6286df8eccdb784
+/-- Atlas table cell `metastable_groups_stems_51_89.n76_i164`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n76_i164 :
+    Nonempty (Additive (SpherePi 76 164) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n76_i164
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n77_i159  sha256:ae2789bc29f081a6
+/-- Atlas table cell `metastable_groups_stems_51_89.n77_i159`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/8)^2 + Z/3 + Z/7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n77_i159 :
+    Nonempty (Additive (SpherePi 77 159) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 3 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n77_i159
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n77_i160  sha256:07033584688fcd17
+/-- Atlas table cell `metastable_groups_stems_51_89.n77_i160`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n77_i160 :
+    Nonempty (Additive (SpherePi 77 160) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 9 × ZMod 5 × ZMod 49 × ZMod 43) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n77_i160
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n77_i161  sha256:aef1b6d8297b8cf6
+/-- Atlas table cell `metastable_groups_stems_51_89.n77_i161`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n77_i161 :
+    Nonempty (Additive (SpherePi 77 161) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n77_i161
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n77_i165  sha256:6f9fdc50c4b7df30
+/-- Atlas table cell `metastable_groups_stems_51_89.n77_i165`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n77_i165 :
+    Nonempty (Additive (SpherePi 77 165) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n77_i165
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n77_i166  sha256:ebf40853a8cec292
+/-- Atlas table cell `metastable_groups_stems_51_89.n77_i166`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n77_i166 :
+    Nonempty (Additive (SpherePi 77 166) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n77_i166
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n78_i161  sha256:3faeac66c7b7104c
+/-- Atlas table cell `metastable_groups_stems_51_89.n78_i161`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + (Z/8)^2 + Z/9 + Z/5 + Z/49 + Z/43. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n78_i161 :
+    Nonempty (Additive (SpherePi 78 161) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 8 × ZMod 8) × ZMod 9 × ZMod 5 × ZMod 49 × ZMod 43) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n78_i161
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n78_i162  sha256:2317d856615a54a5
+/-- Atlas table cell `metastable_groups_stems_51_89.n78_i162`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/16 + (Z/3)^3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n78_i162 :
+    Nonempty (Additive (SpherePi 78 162) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × (ZMod 3 × ZMod 3 × ZMod 3) × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n78_i162
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n78_i163  sha256:3af42b49a7f74717
+/-- Atlas table cell `metastable_groups_stems_51_89.n78_i163`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/4)^3 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n78_i163 :
+    Nonempty (Additive (SpherePi 78 163) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n78_i163
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n78_i166  sha256:bc1c7e6fd07881c5
+/-- Atlas table cell `metastable_groups_stems_51_89.n78_i166`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/8 + Z/9 + Z/7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n78_i166 :
+    Nonempty (Additive (SpherePi 78 166) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 9 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n78_i166
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n78_i167  sha256:466396f908e3787a
+/-- Atlas table cell `metastable_groups_stems_51_89.n78_i167`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n78_i167 :
+    Nonempty (Additive (SpherePi 78 167) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n78_i167
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n79_i164  sha256:27c30e633cd914ed
+/-- Atlas table cell `metastable_groups_stems_51_89.n79_i164`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/4)^2 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n79_i164 :
+    Nonempty (Additive (SpherePi 79 164) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n79_i164
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n79_i165  sha256:910050cfb4b7763d
+/-- Atlas table cell `metastable_groups_stems_51_89.n79_i165`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/8)^2 + Z/16 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n79_i165 :
+    Nonempty (Additive (SpherePi 79 165) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 16 × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n79_i165
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n79_i166  sha256:28bef11f3a4d6239
+/-- Atlas table cell `metastable_groups_stems_51_89.n79_i166`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n79_i166 :
+    Nonempty (Additive (SpherePi 79 166) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16 × ZMod 3 × ZMod 5 × ZMod 23) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n79_i166
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n79_i167  sha256:09826237013e0a5b
+/-- Atlas table cell `metastable_groups_stems_51_89.n79_i167`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^9 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n79_i167 :
+    Nonempty (Additive (SpherePi 79 167) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n79_i167
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n79_i168  sha256:36f878844da04128
+/-- Atlas table cell `metastable_groups_stems_51_89.n79_i168`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n79_i168 :
+    Nonempty (Additive (SpherePi 79 168) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n79_i168
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n80_i165  sha256:582de0e8a93b9483
+/-- Atlas table cell `metastable_groups_stems_51_89.n80_i165`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + (Z/4)^2 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n80_i165 :
+    Nonempty (Additive (SpherePi 80 165) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n80_i165
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n80_i166  sha256:3c9a7636df3e3e4a
+/-- Atlas table cell `metastable_groups_stems_51_89.n80_i166`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/8)^2 + (Z/16)^2 + (Z/3)^2 + (Z/5)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n80_i166 :
+    Nonempty (Additive (SpherePi 80 166) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × (ZMod 16 × ZMod 16) × (ZMod 3 × ZMod 3) × (ZMod 5 × ZMod 5)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n80_i166
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n80_i167  sha256:2a8e83f992b4c98c
+/-- Atlas table cell `metastable_groups_stems_51_89.n80_i167`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^10 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n80_i167 :
+    Nonempty (Additive (SpherePi 80 167) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16 × ZMod 3 × ZMod 5 × ZMod 23) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n80_i167
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n80_i168  sha256:8b906706101c1e76
+/-- Atlas table cell `metastable_groups_stems_51_89.n80_i168`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^12 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n80_i168 :
+    Nonempty (Additive (SpherePi 80 168) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n80_i168
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n80_i169  sha256:00f5c510cf6e7c70
+/-- Atlas table cell `metastable_groups_stems_51_89.n80_i169`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n80_i169 :
+    Nonempty (Additive (SpherePi 80 169) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n80_i169
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n81_i166  sha256:04a608ea05979d39
+/-- Atlas table cell `metastable_groups_stems_51_89.n81_i166`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/4)^2 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n81_i166 :
+    Nonempty (Additive (SpherePi 81 166) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n81_i166
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n81_i167  sha256:1b0a0d8eed5f5b2d
+/-- Atlas table cell `metastable_groups_stems_51_89.n81_i167`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/8)^2 + Z/16 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n81_i167 :
+    Nonempty (Additive (SpherePi 81 167) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 16 × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n81_i167
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n81_i168  sha256:eb89e6b56db7e906
+/-- Atlas table cell `metastable_groups_stems_51_89.n81_i168`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n81_i168 :
+    Nonempty (Additive (SpherePi 81 168) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16 × ZMod 3 × ZMod 5 × ZMod 23) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n81_i168
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n81_i169  sha256:e867c19b4eeaaa00
+/-- Atlas table cell `metastable_groups_stems_51_89.n81_i169`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^9 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n81_i169 :
+    Nonempty (Additive (SpherePi 81 169) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n81_i169
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n81_i170  sha256:c5b049f84fa14e39
+/-- Atlas table cell `metastable_groups_stems_51_89.n81_i170`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n81_i170 :
+    Nonempty (Additive (SpherePi 81 170) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n81_i170
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n82_i167  sha256:fc4ef07316a1b75a
+/-- Atlas table cell `metastable_groups_stems_51_89.n82_i167`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/4)^2 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n82_i167 :
+    Nonempty (Additive (SpherePi 82 167) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n82_i167
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n82_i168  sha256:bf469b534cf327c3
+/-- Atlas table cell `metastable_groups_stems_51_89.n82_i168`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + (Z/8)^2 + Z/16 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n82_i168 :
+    Nonempty (Additive (SpherePi 82 168) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 16 × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n82_i168
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n82_i169  sha256:152e718140d0ca91
+/-- Atlas table cell `metastable_groups_stems_51_89.n82_i169`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n82_i169 :
+    Nonempty (Additive (SpherePi 82 169) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16 × ZMod 3 × ZMod 5 × ZMod 23) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n82_i169
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n82_i170  sha256:55365db7d7d835dc
+/-- Atlas table cell `metastable_groups_stems_51_89.n82_i170`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/16 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n82_i170 :
+    Nonempty (Additive (SpherePi 82 170) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16 × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n82_i170
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n82_i171  sha256:2991482ab931394b
+/-- Atlas table cell `metastable_groups_stems_51_89.n82_i171`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n82_i171 :
+    Nonempty (Additive (SpherePi 82 171) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n82_i171
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n83_i168  sha256:db4fa6696e8520c0
+/-- Atlas table cell `metastable_groups_stems_51_89.n83_i168`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + (Z/4)^2 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n83_i168 :
+    Nonempty (Additive (SpherePi 83 168) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n83_i168
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n83_i169  sha256:c1a8b4ae9b37b555
+/-- Atlas table cell `metastable_groups_stems_51_89.n83_i169`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + (Z/8)^2 + Z/16 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n83_i169 :
+    Nonempty (Additive (SpherePi 83 169) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 16 × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n83_i169
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n83_i171  sha256:d2aad15cf2957aa3
+/-- Atlas table cell `metastable_groups_stems_51_89.n83_i171`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n83_i171 :
+    Nonempty (Additive (SpherePi 83 171) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n83_i171
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n83_i172  sha256:d28dfad824c4d93e
+/-- Atlas table cell `metastable_groups_stems_51_89.n83_i172`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n83_i172 :
+    Nonempty (Additive (SpherePi 83 172) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n83_i172
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n84_i169  sha256:6df7d899f4c5cd9c
+/-- Atlas table cell `metastable_groups_stems_51_89.n84_i169`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + (Z/4)^2 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n84_i169 :
+    Nonempty (Additive (SpherePi 84 169) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n84_i169
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n84_i170  sha256:26a0100d2e136203
+/-- Atlas table cell `metastable_groups_stems_51_89.n84_i170`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/4 + (Z/8)^2 + Z/16 + (Z/3)^2 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n84_i170 :
+    Nonempty (Additive (SpherePi 84 170) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 8 × ZMod 8) × ZMod 16 × (ZMod 3 × ZMod 3) × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n84_i170
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n85_i170  sha256:098a82bb635b0b6e
+/-- Atlas table cell `metastable_groups_stems_51_89.n85_i170`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/4)^2 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n85_i170 :
+    Nonempty (Additive (SpherePi 85 170) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n85_i170
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n85_i171  sha256:1a17ef540dcbf09f
+/-- Atlas table cell `metastable_groups_stems_51_89.n85_i171`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + (Z/8)^3 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n85_i171 :
+    Nonempty (Additive (SpherePi 85 171) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8 × ZMod 8) × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n85_i171
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n86_i171  sha256:4980fc9e7e13afd2
+/-- Atlas table cell `metastable_groups_stems_51_89.n86_i171`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^5 + (Z/4)^2 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n86_i171 :
+    Nonempty (Additive (SpherePi 86 171) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n86_i171
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n86_i172  sha256:edf4f0b267a5913a
+/-- Atlas table cell `metastable_groups_stems_51_89.n86_i172`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/4 + (Z/8)^2 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n86_i172 :
+    Nonempty (Additive (SpherePi 86 172) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 8 × ZMod 8) × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n86_i172
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_51_89.n87_i173  sha256:078652142115a724
+/-- Atlas table cell `metastable_groups_stems_51_89.n87_i173`: Groups near the stable range, stems 51 to 89.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/8)^2 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_51_89/). -/
+theorem metastable_groups_stems_51_89.n87_i173 :
+    Nonempty (Additive (SpherePi 87 173) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_51_89.n87_i173
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n52_i116  sha256:eeaa4ebf919d3468
+/-- Atlas table cell `metastable_groups_stems_61_67.n52_i116`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n52_i116 :
+    Nonempty (Additive (SpherePi 52 116) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n52_i116
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n53_i117  sha256:34e9b38521ae1444
+/-- Atlas table cell `metastable_groups_stems_61_67.n53_i117`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n53_i117 :
+    Nonempty (Additive (SpherePi 53 117) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n53_i117
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n53_i118  sha256:81bce4db6e772088
+/-- Atlas table cell `metastable_groups_stems_61_67.n53_i118`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n53_i118 :
+    Nonempty (Additive (SpherePi 53 118) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n53_i118
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n54_i117  sha256:36277bb048607727
+/-- Atlas table cell `metastable_groups_stems_61_67.n54_i117`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/128 + (Z/3)^2 + Z/5 + Z/17. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n54_i117 :
+    Nonempty (Additive (SpherePi 54 117) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 128 × (ZMod 3 × ZMod 3) × ZMod 5 × ZMod 17) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n54_i117
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n54_i118  sha256:dd6f0fedc5bdf33a
+/-- Atlas table cell `metastable_groups_stems_61_67.n54_i118`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/8 + Z/9 + Z/7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n54_i118 :
+    Nonempty (Additive (SpherePi 54 118) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 9 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n54_i118
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n54_i119  sha256:717207658194c319
+/-- Atlas table cell `metastable_groups_stems_61_67.n54_i119`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n54_i119 :
+    Nonempty (Additive (SpherePi 54 119) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n54_i119
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n55_i116  sha256:f8eb4efe19dba608
+/-- Atlas table cell `metastable_groups_stems_61_67.n55_i116`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n55_i116 :
+    Nonempty (Additive (SpherePi 55 116) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n55_i116
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n55_i117  sha256:86fce62a868b67a2
+/-- Atlas table cell `metastable_groups_stems_61_67.n55_i117`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/64 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n55_i117 :
+    Nonempty (Additive (SpherePi 55 117) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 64 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n55_i117
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n55_i118  sha256:a2b92f4e8f712e68
+/-- Atlas table cell `metastable_groups_stems_61_67.n55_i118`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n55_i118 :
+    Nonempty (Additive (SpherePi 55 118) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 128 × ZMod 3 × ZMod 5 × ZMod 17) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n55_i118
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n55_i120  sha256:fd6f4c22a29e2bff
+/-- Atlas table cell `metastable_groups_stems_61_67.n55_i120`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/4 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n55_i120 :
+    Nonempty (Additive (SpherePi 55 120) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n55_i120
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n55_i122  sha256:a30269e60f834a87
+/-- Atlas table cell `metastable_groups_stems_61_67.n55_i122`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n55_i122 :
+    Nonempty (Additive (SpherePi 55 122) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n55_i122
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n56_i117  sha256:3becfbe33123d464
+/-- Atlas table cell `metastable_groups_stems_61_67.n56_i117`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n56_i117 :
+    Nonempty (Additive (SpherePi 56 117) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n56_i117
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n56_i118  sha256:41e1a98121f7830b
+/-- Atlas table cell `metastable_groups_stems_61_67.n56_i118`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/8 + Z/64 + (Z/3)^2 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n56_i118 :
+    Nonempty (Additive (SpherePi 56 118) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 64 × (ZMod 3 × ZMod 3) × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n56_i118
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n56_i119  sha256:14760d5e71645623
+/-- Atlas table cell `metastable_groups_stems_61_67.n56_i119`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n56_i119 :
+    Nonempty (Additive (SpherePi 56 119) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 128 × ZMod 3 × ZMod 5 × ZMod 17) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n56_i119
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n56_i121  sha256:589aa4a19522b549
+/-- Atlas table cell `metastable_groups_stems_61_67.n56_i121`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^9 + Z/4 + Z/8 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n56_i121 :
+    Nonempty (Additive (SpherePi 56 121) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n56_i121
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n56_i123  sha256:b934f8eea3b7ec24
+/-- Atlas table cell `metastable_groups_stems_61_67.n56_i123`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n56_i123 :
+    Nonempty (Additive (SpherePi 56 123) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n56_i123
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n57_i119  sha256:e9c2f716ed43979c
+/-- Atlas table cell `metastable_groups_stems_61_67.n57_i119`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/32 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n57_i119 :
+    Nonempty (Additive (SpherePi 57 119) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 32 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n57_i119
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n57_i120  sha256:6b95e5bdafb5db71
+/-- Atlas table cell `metastable_groups_stems_61_67.n57_i120`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n57_i120 :
+    Nonempty (Additive (SpherePi 57 120) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 128 × ZMod 3 × ZMod 5 × ZMod 17) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n57_i120
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n57_i121  sha256:ce1037929b9bcc35
+/-- Atlas table cell `metastable_groups_stems_61_67.n57_i121`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^10. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n57_i121 :
+    Nonempty (Additive (SpherePi 57 121) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n57_i121
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n57_i122  sha256:09e5515849fd5b39
+/-- Atlas table cell `metastable_groups_stems_61_67.n57_i122`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/4 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n57_i122 :
+    Nonempty (Additive (SpherePi 57 122) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n57_i122
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n57_i123  sha256:2e9681d9bc4d12a8
+/-- Atlas table cell `metastable_groups_stems_61_67.n57_i123`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/8)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n57_i123 :
+    Nonempty (Additive (SpherePi 57 123) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n57_i123
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n57_i124  sha256:2ef9991ac8025e86
+/-- Atlas table cell `metastable_groups_stems_61_67.n57_i124`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n57_i124 :
+    Nonempty (Additive (SpherePi 57 124) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n57_i124
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n58_i120  sha256:aaa940d7d8bee58c
+/-- Atlas table cell `metastable_groups_stems_61_67.n58_i120`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/32 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n58_i120 :
+    Nonempty (Additive (SpherePi 58 120) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 32 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n58_i120
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n58_i121  sha256:26a0aea3472492a7
+/-- Atlas table cell `metastable_groups_stems_61_67.n58_i121`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n58_i121 :
+    Nonempty (Additive (SpherePi 58 121) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 128 × ZMod 3 × ZMod 5 × ZMod 17) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n58_i121
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n58_i122  sha256:7b0c0959c36ff03f
+/-- Atlas table cell `metastable_groups_stems_61_67.n58_i122`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/16 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n58_i122 :
+    Nonempty (Additive (SpherePi 58 122) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n58_i122
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n58_i123  sha256:9ecaff35110f3bda
+/-- Atlas table cell `metastable_groups_stems_61_67.n58_i123`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n58_i123 :
+    Nonempty (Additive (SpherePi 58 123) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n58_i123
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n58_i124  sha256:4f4f35e1b347a56e
+/-- Atlas table cell `metastable_groups_stems_61_67.n58_i124`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/8)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n58_i124 :
+    Nonempty (Additive (SpherePi 58 124) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n58_i124
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n58_i125  sha256:ad565460afe0729e
+/-- Atlas table cell `metastable_groups_stems_61_67.n58_i125`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/8 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n58_i125 :
+    Nonempty (Additive (SpherePi 58 125) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n58_i125
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n59_i121  sha256:011f77e18958b6ca
+/-- Atlas table cell `metastable_groups_stems_61_67.n59_i121`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/32 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n59_i121 :
+    Nonempty (Additive (SpherePi 59 121) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 32 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n59_i121
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n59_i122  sha256:f35c72e839b258e6
+/-- Atlas table cell `metastable_groups_stems_61_67.n59_i122`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n59_i122 :
+    Nonempty (Additive (SpherePi 59 122) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 128 × ZMod 3 × ZMod 5 × ZMod 17) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n59_i122
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n59_i123  sha256:ff1b7767281b1e5f
+/-- Atlas table cell `metastable_groups_stems_61_67.n59_i123`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n59_i123 :
+    Nonempty (Additive (SpherePi 59 123) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n59_i123
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n59_i124  sha256:7e0a5fb0d8cf0a42
+/-- Atlas table cell `metastable_groups_stems_61_67.n59_i124`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + (Z/4)^2 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n59_i124 :
+    Nonempty (Additive (SpherePi 59 124) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n59_i124
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n59_i125  sha256:e4c28895927349c2
+/-- Atlas table cell `metastable_groups_stems_61_67.n59_i125`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/8)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n59_i125 :
+    Nonempty (Additive (SpherePi 59 125) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n59_i125
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n60_i122  sha256:cdb103dc3cae399b
+/-- Atlas table cell `metastable_groups_stems_61_67.n60_i122`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/32 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n60_i122 :
+    Nonempty (Additive (SpherePi 60 122) ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 32 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n60_i122
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n60_i123  sha256:681a0e0133e8ff76
+/-- Atlas table cell `metastable_groups_stems_61_67.n60_i123`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n60_i123 :
+    Nonempty (Additive (SpherePi 60 123) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 128 × ZMod 3 × ZMod 5 × ZMod 17) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n60_i123
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n60_i124  sha256:85617a1ff46d213f
+/-- Atlas table cell `metastable_groups_stems_61_67.n60_i124`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n60_i124 :
+    Nonempty (Additive (SpherePi 60 124) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n60_i124
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n60_i126  sha256:53162b8ee3028b57
+/-- Atlas table cell `metastable_groups_stems_61_67.n60_i126`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/8 + Z/16 + Z/3 + Z/5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n60_i126 :
+    Nonempty (Additive (SpherePi 60 126) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 16 × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n60_i126
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n61_i124  sha256:8230dd0ac49060c7
+/-- Atlas table cell `metastable_groups_stems_61_67.n61_i124`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n61_i124 :
+    Nonempty (Additive (SpherePi 61 124) ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 128 × ZMod 3 × ZMod 5 × ZMod 17) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n61_i124
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n61_i125  sha256:1ed52b633cda946d
+/-- Atlas table cell `metastable_groups_stems_61_67.n61_i125`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n61_i125 :
+    Nonempty (Additive (SpherePi 61 125) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n61_i125
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n61_i127  sha256:fcf3f398abb368f7
+/-- Atlas table cell `metastable_groups_stems_61_67.n61_i127`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + (Z/8)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n61_i127 :
+    Nonempty (Additive (SpherePi 61 127) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n61_i127
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_61_67.n62_i126  sha256:5dad93d2d6f8ad40
+/-- Atlas table cell `metastable_groups_stems_61_67.n62_i126`: Groups near the stable range around θ₅, stems 61 to 67.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/8 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_61_67/). -/
+theorem metastable_groups_stems_61_67.n62_i126 :
+    Nonempty (Additive (SpherePi 62 126) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_61_67.n62_i126
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n10_i46  sha256:40b4ca19d6b2c624
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n10_i46`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n10_i46 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 10 46)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n10_i46
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n10_i47  sha256:8d53f326dd96eec2
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n10_i47`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n10_i47 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 10 47)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n10_i47
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n11_i47  sha256:ee76665d0ad4fb45
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n11_i47`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n11_i47 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 47)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n11_i47
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n11_i48  sha256:1e6b364928f8f4dc
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n11_i48`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n11_i48 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 48)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n11_i48
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n15_i58  sha256:8dfbbbca75181125
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n15_i58`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n15_i58 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 15 58)) ℤ_[2] ≃+ ZMod 2 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n15_i58
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n16_i59  sha256:2f518582750b71cb
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n16_i59`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n16_i59 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 16 59)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n16_i59
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n17_i60  sha256:f07b2ffd39305211
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n17_i60`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n17_i60 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 60)) ℤ_[2] ≃+ ZMod 2 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n17_i60
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n19_i63  sha256:2bcb0033a3f0dc7e
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n19_i63`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n19_i63 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 63)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n19_i63
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n21_i58  sha256:82665d46dfea663a
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n21_i58`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n21_i58 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 58)) ℤ_[2] ≃+ ZMod 2 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n21_i58
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n21_i65  sha256:c7b3ba61f8259442
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n21_i65`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n21_i65 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 65)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n21_i65
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n2_i36  sha256:3714d2f3f6c8b3f1
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n2_i36`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n2_i36 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 36)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n2_i36
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n2_i44  sha256:fa131175914548d9
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n2_i44`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n2_i44 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 44)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n2_i44
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n2_i48  sha256:a5a30b2cdbc0bb8e
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n2_i48`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n2_i48 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 48)) ℤ_[2] ≃+ ZMod 2 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n2_i48
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n30_i67  sha256:7cf293d9e43bb242
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n30_i67`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n30_i67 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 30 67)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n30_i67
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n30_i68  sha256:b6a0b878dfd20587
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n30_i68`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n30_i68 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 30 68)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n30_i68
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n30_i74  sha256:042f32f406b68047
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n30_i74`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + Z/32; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n30_i74 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 30 74)) ℤ_[2] ≃+ ZMod 8 × ZMod 32) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n30_i74
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n31_i68  sha256:5d1e99da4a84130c
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n31_i68`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n31_i68 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 68)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n31_i68
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n31_i69  sha256:86031ef492f12d7e
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n31_i69`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n31_i69 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 69)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n31_i69
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n32_i69  sha256:83c6da681466a0ef
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n32_i69`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n32_i69 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 32 69)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n32_i69
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n32_i70  sha256:c7be3289fded001e
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n32_i70`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4 + (Z/16)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n32_i70 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 32 70)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 16 × ZMod 16)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n32_i70
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n33_i71  sha256:77a959529ec7b1bc
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n33_i71`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n33_i71 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 71)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n33_i71
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n34_i78  sha256:85f302b70d554b47
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n34_i78`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n34_i78 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 34 78)) ℤ_[2] ≃+ ZMod 8 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n34_i78
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n35_i78  sha256:ab8b3d38fb5daa9f
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n35_i78`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n35_i78 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 78)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n35_i78
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n37_i80  sha256:a9d3be7d62b482af
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n37_i80`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n37_i80 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 80)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n37_i80
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n37_i86  sha256:71e281eb867c5302
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n37_i86`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n37_i86 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 86)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n37_i86
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n38_i87  sha256:99d31d65cd820c09
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n38_i87`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n38_i87 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 38 87)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n38_i87
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n3_i44  sha256:622cdc1e682a61a1
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n3_i44`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n3_i44 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 44)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n3_i44
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n3_i48  sha256:fd9a88ab0e2f08e0
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n3_i48`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n3_i48 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 48)) ℤ_[2] ≃+ ZMod 2 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n3_i48
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n42_i91  sha256:816aea8cde0b3288
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n42_i91`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n42_i91 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 42 91)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n42_i91
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n43_i92  sha256:159bdbd8ff766dd9
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n43_i92`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n43_i92 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 43 92)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n43_i92
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n9_i46  sha256:271c9ec181ca852e
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n9_i46`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n9_i46 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 46)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n9_i46
+
+-- ATLAS-STUB-BEGIN: unstable_compared_groups_stems_34_49.n9_i54  sha256:9fb5a40532613031
+/-- Atlas table cell `unstable_compared_groups_stems_34_49.n9_i54`: 2-primary groups from comparing spheres, stems 34 to 49.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_compared_groups_stems_34_49/). -/
+theorem unstable_compared_groups_stems_34_49.n9_i54 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 54)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_compared_groups_stems_34_49.n9_i54
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n10_i43  sha256:d5d7bc2ef8193e52
+/-- Atlas table cell `unstable_groups_stems_33_50.n10_i43`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n10_i43 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 10 43)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n10_i43
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n10_i44  sha256:7d33cef5f3647dd7
+/-- Atlas table cell `unstable_groups_stems_33_50.n10_i44`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n10_i44 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 10 44)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n10_i44
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n10_i49  sha256:cae6cabb3a14a7ad
+/-- Atlas table cell `unstable_groups_stems_33_50.n10_i49`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/16 + Z/64; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n10_i49 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 10 49)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × ZMod 64) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n10_i49
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n11_i44  sha256:9a43b843ce0e7e34
+/-- Atlas table cell `unstable_groups_stems_33_50.n11_i44`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n11_i44 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 44)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n11_i44
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n11_i45  sha256:d3aa0438711646d1
+/-- Atlas table cell `unstable_groups_stems_33_50.n11_i45`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n11_i45 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 45)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n11_i45
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n11_i46  sha256:0d02f2d2e5e02ce0
+/-- Atlas table cell `unstable_groups_stems_33_50.n11_i46`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n11_i46 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 46)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n11_i46
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n11_i50  sha256:a8e6bd7cef32d0b0
+/-- Atlas table cell `unstable_groups_stems_33_50.n11_i50`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n11_i50 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 11 50)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n11_i50
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n12_i48  sha256:d569d9a8fd4889d0
+/-- Atlas table cell `unstable_groups_stems_33_50.n12_i48`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n12_i48 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 12 48)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n12_i48
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n12_i51  sha256:be5413890bb14460
+/-- Atlas table cell `unstable_groups_stems_33_50.n12_i51`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n12_i51 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 12 51)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n12_i51
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n13_i46  sha256:439babd23031251c
+/-- Atlas table cell `unstable_groups_stems_33_50.n13_i46`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n13_i46 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 46)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n13_i46
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n13_i47  sha256:f8efb9e5d89b60a7
+/-- Atlas table cell `unstable_groups_stems_33_50.n13_i47`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n13_i47 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 47)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n13_i47
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n13_i48  sha256:0440313f79118605
+/-- Atlas table cell `unstable_groups_stems_33_50.n13_i48`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n13_i48 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 48)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n13_i48
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n13_i49  sha256:16a5727d2f3fd11a
+/-- Atlas table cell `unstable_groups_stems_33_50.n13_i49`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n13_i49 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 49)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n13_i49
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n13_i50  sha256:a4ad3b134869ef00
+/-- Atlas table cell `unstable_groups_stems_33_50.n13_i50`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n13_i50 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 50)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n13_i50
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n13_i52  sha256:22039dbbdc554d9c
+/-- Atlas table cell `unstable_groups_stems_33_50.n13_i52`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n13_i52 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 52)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n13_i52
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n13_i55  sha256:bcf797efd69a7bfd
+/-- Atlas table cell `unstable_groups_stems_33_50.n13_i55`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n13_i55 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 13 55)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n13_i55
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n14_i47  sha256:2c38c5574d24eedc
+/-- Atlas table cell `unstable_groups_stems_33_50.n14_i47`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n14_i47 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 14 47)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n14_i47
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n14_i48  sha256:0d65e647450b3128
+/-- Atlas table cell `unstable_groups_stems_33_50.n14_i48`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n14_i48 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 14 48)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n14_i48
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n14_i53  sha256:fc9f25819e6a17e3
+/-- Atlas table cell `unstable_groups_stems_33_50.n14_i53`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n14_i53 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 14 53)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n14_i53
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n14_i56  sha256:82495a6e98eadb01
+/-- Atlas table cell `unstable_groups_stems_33_50.n14_i56`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n14_i56 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 14 56)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n14_i56
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n15_i52  sha256:d3346fdaca293bdd
+/-- Atlas table cell `unstable_groups_stems_33_50.n15_i52`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n15_i52 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 15 52)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n15_i52
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n15_i53  sha256:c6b05444c42203a8
+/-- Atlas table cell `unstable_groups_stems_33_50.n15_i53`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n15_i53 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 15 53)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n15_i53
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n15_i54  sha256:7f9c3250ba6bac06
+/-- Atlas table cell `unstable_groups_stems_33_50.n15_i54`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n15_i54 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 15 54)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n15_i54
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n15_i60  sha256:84f3fd83d3c0a2aa
+/-- Atlas table cell `unstable_groups_stems_33_50.n15_i60`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n15_i60 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 15 60)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n15_i60
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n16_i53  sha256:cf22f9de97aeeefe
+/-- Atlas table cell `unstable_groups_stems_33_50.n16_i53`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n16_i53 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 16 53)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n16_i53
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n16_i55  sha256:8219dc08e812ae34
+/-- Atlas table cell `unstable_groups_stems_33_50.n16_i55`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n16_i55 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 16 55)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n16_i55
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n16_i61  sha256:2df3a87d9fdde61d
+/-- Atlas table cell `unstable_groups_stems_33_50.n16_i61`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n16_i61 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 16 61)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n16_i61
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n17_i50  sha256:153de7771b7a20ae
+/-- Atlas table cell `unstable_groups_stems_33_50.n17_i50`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n17_i50 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 50)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n17_i50
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n17_i53  sha256:3b717a6e94891422
+/-- Atlas table cell `unstable_groups_stems_33_50.n17_i53`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n17_i53 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 53)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n17_i53
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n17_i54  sha256:34711e2f643c245f
+/-- Atlas table cell `unstable_groups_stems_33_50.n17_i54`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n17_i54 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 54)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n17_i54
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n17_i55  sha256:5cd84af51c3e5383
+/-- Atlas table cell `unstable_groups_stems_33_50.n17_i55`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n17_i55 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 55)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n17_i55
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n17_i56  sha256:4729dd1cad53559b
+/-- Atlas table cell `unstable_groups_stems_33_50.n17_i56`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n17_i56 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 56)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n17_i56
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n17_i62  sha256:17b2903f88fd0c62
+/-- Atlas table cell `unstable_groups_stems_33_50.n17_i62`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n17_i62 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 17 62)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n17_i62
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n18_i51  sha256:420538da9e64e332
+/-- Atlas table cell `unstable_groups_stems_33_50.n18_i51`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + (Z/4)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n18_i51 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 18 51)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n18_i51
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n18_i54  sha256:8c0ec45b20147872
+/-- Atlas table cell `unstable_groups_stems_33_50.n18_i54`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n18_i54 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 18 54)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n18_i54
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n18_i56  sha256:b0f7720e80d58145
+/-- Atlas table cell `unstable_groups_stems_33_50.n18_i56`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n18_i56 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 18 56)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n18_i56
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n18_i57  sha256:2f0bda1fb4548fe4
+/-- Atlas table cell `unstable_groups_stems_33_50.n18_i57`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n18_i57 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 18 57)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n18_i57
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n18_i62  sha256:749484c5d7552245
+/-- Atlas table cell `unstable_groups_stems_33_50.n18_i62`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n18_i62 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 18 62)) ℤ_[2] ≃+ ZMod 8 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n18_i62
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n18_i63  sha256:05ad41801bdbe12f
+/-- Atlas table cell `unstable_groups_stems_33_50.n18_i63`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n18_i63 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 18 63)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n18_i63
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n19_i52  sha256:55657a3d711b01c9
+/-- Atlas table cell `unstable_groups_stems_33_50.n19_i52`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n19_i52 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 52)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n19_i52
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n19_i55  sha256:6a33017fb1b32d05
+/-- Atlas table cell `unstable_groups_stems_33_50.n19_i55`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n19_i55 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 55)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n19_i55
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n19_i56  sha256:93c63255b81c8edd
+/-- Atlas table cell `unstable_groups_stems_33_50.n19_i56`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n19_i56 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 56)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n19_i56
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n19_i57  sha256:d64fd6a3bfe402da
+/-- Atlas table cell `unstable_groups_stems_33_50.n19_i57`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n19_i57 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 57)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n19_i57
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n19_i58  sha256:082eecc021763493
+/-- Atlas table cell `unstable_groups_stems_33_50.n19_i58`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n19_i58 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 58)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n19_i58
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n19_i62  sha256:f669350f67efae99
+/-- Atlas table cell `unstable_groups_stems_33_50.n19_i62`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n19_i62 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 62)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n19_i62
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n19_i64  sha256:638a37c336325586
+/-- Atlas table cell `unstable_groups_stems_33_50.n19_i64`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n19_i64 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 19 64)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n19_i64
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n20_i53  sha256:312cc52bf0f5634a
+/-- Atlas table cell `unstable_groups_stems_33_50.n20_i53`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n20_i53 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 20 53)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n20_i53
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n20_i56  sha256:ed641c612b069331
+/-- Atlas table cell `unstable_groups_stems_33_50.n20_i56`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n20_i56 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 20 56)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n20_i56
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n20_i57  sha256:20f5add0e9894f62
+/-- Atlas table cell `unstable_groups_stems_33_50.n20_i57`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n20_i57 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 20 57)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n20_i57
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n20_i58  sha256:4f2d7739c1c74728
+/-- Atlas table cell `unstable_groups_stems_33_50.n20_i58`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/2 + Z/4 + Z/32; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n20_i58 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 20 58)) ℤ_[2] ≃+ ZMod 2 × ZMod 4 × ZMod 32) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n20_i58
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n20_i59  sha256:278a32793de6c5cf
+/-- Atlas table cell `unstable_groups_stems_33_50.n20_i59`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n20_i59 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 20 59)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n20_i59
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n21_i54  sha256:22bec3ced28f3326
+/-- Atlas table cell `unstable_groups_stems_33_50.n21_i54`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n21_i54 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 54)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n21_i54
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n21_i55  sha256:2db132657a53eb2d
+/-- Atlas table cell `unstable_groups_stems_33_50.n21_i55`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n21_i55 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 55)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n21_i55
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n21_i57  sha256:4aac7082c220bec9
+/-- Atlas table cell `unstable_groups_stems_33_50.n21_i57`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n21_i57 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 57)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n21_i57
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n21_i64  sha256:788e9d10e2dc4b55
+/-- Atlas table cell `unstable_groups_stems_33_50.n21_i64`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n21_i64 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 64)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n21_i64
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n21_i70  sha256:464bf65b1a5857e3
+/-- Atlas table cell `unstable_groups_stems_33_50.n21_i70`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n21_i70 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 21 70)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n21_i70
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n22_i55  sha256:c72dd21c451eac61
+/-- Atlas table cell `unstable_groups_stems_33_50.n22_i55`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n22_i55 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 22 55)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n22_i55
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n22_i56  sha256:0c37c5119edc4e1a
+/-- Atlas table cell `unstable_groups_stems_33_50.n22_i56`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n22_i56 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 22 56)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n22_i56
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n22_i57  sha256:331a10dd3e674ddc
+/-- Atlas table cell `unstable_groups_stems_33_50.n22_i57`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n22_i57 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 22 57)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n22_i57
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n23_i56  sha256:a14c730d0ff24a18
+/-- Atlas table cell `unstable_groups_stems_33_50.n23_i56`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n23_i56 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 56)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n23_i56
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n23_i57  sha256:b2b0a29082b7143b
+/-- Atlas table cell `unstable_groups_stems_33_50.n23_i57`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n23_i57 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 57)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n23_i57
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n23_i58  sha256:932eb3b48f31ecee
+/-- Atlas table cell `unstable_groups_stems_33_50.n23_i58`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n23_i58 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 58)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n23_i58
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n23_i72  sha256:59604ab0622d57bf
+/-- Atlas table cell `unstable_groups_stems_33_50.n23_i72`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n23_i72 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 72)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n23_i72
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n24_i57  sha256:75a31320c3604abc
+/-- Atlas table cell `unstable_groups_stems_33_50.n24_i57`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n24_i57 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 24 57)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n24_i57
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n24_i58  sha256:6600e2cb1c4ee9a5
+/-- Atlas table cell `unstable_groups_stems_33_50.n24_i58`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n24_i58 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 24 58)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n24_i58
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n24_i59  sha256:1ee0533f17079c2f
+/-- Atlas table cell `unstable_groups_stems_33_50.n24_i59`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n24_i59 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 24 59)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n24_i59
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n24_i73  sha256:e88d481a495250cb
+/-- Atlas table cell `unstable_groups_stems_33_50.n24_i73`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n24_i73 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 24 73)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n24_i73
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n25_i58  sha256:726867b882f1d558
+/-- Atlas table cell `unstable_groups_stems_33_50.n25_i58`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n25_i58 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 58)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n25_i58
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n25_i59  sha256:75010690eebba84a
+/-- Atlas table cell `unstable_groups_stems_33_50.n25_i59`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n25_i59 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 59)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n25_i59
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n25_i60  sha256:dab545814ac82aed
+/-- Atlas table cell `unstable_groups_stems_33_50.n25_i60`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n25_i60 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 60)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n25_i60
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n25_i62  sha256:54a11a69fe8a7e2a
+/-- Atlas table cell `unstable_groups_stems_33_50.n25_i62`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n25_i62 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 62)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n25_i62
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n25_i69  sha256:887d70ef7e3b60c4
+/-- Atlas table cell `unstable_groups_stems_33_50.n25_i69`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n25_i69 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 69)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n25_i69
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n25_i74  sha256:db6d856c857a9e0c
+/-- Atlas table cell `unstable_groups_stems_33_50.n25_i74`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n25_i74 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 74)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n25_i74
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n26_i59  sha256:67a6e5290bf61034
+/-- Atlas table cell `unstable_groups_stems_33_50.n26_i59`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n26_i59 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 26 59)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n26_i59
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n26_i60  sha256:8f5580c99327a663
+/-- Atlas table cell `unstable_groups_stems_33_50.n26_i60`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n26_i60 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 26 60)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n26_i60
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n26_i61  sha256:eb4532e5c6b46a39
+/-- Atlas table cell `unstable_groups_stems_33_50.n26_i61`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n26_i61 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 26 61)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n26_i61
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n26_i63  sha256:b9b1ed9c3e5e760b
+/-- Atlas table cell `unstable_groups_stems_33_50.n26_i63`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n26_i63 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 26 63)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n26_i63
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n26_i67  sha256:c9026ce1dd0fb820
+/-- Atlas table cell `unstable_groups_stems_33_50.n26_i67`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + (Z/4)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n26_i67 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 26 67)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n26_i67
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n26_i70  sha256:531153b3fd66487d
+/-- Atlas table cell `unstable_groups_stems_33_50.n26_i70`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n26_i70 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 26 70)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n26_i70
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n27_i60  sha256:7d6db3494c14bba0
+/-- Atlas table cell `unstable_groups_stems_33_50.n27_i60`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n27_i60 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 60)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n27_i60
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n27_i61  sha256:15962094a33530a7
+/-- Atlas table cell `unstable_groups_stems_33_50.n27_i61`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n27_i61 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 61)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n27_i61
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n27_i62  sha256:eb030947da3c7651
+/-- Atlas table cell `unstable_groups_stems_33_50.n27_i62`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n27_i62 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 62)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n27_i62
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n27_i64  sha256:47bac57349e226ac
+/-- Atlas table cell `unstable_groups_stems_33_50.n27_i64`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n27_i64 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 64)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n27_i64
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n27_i68  sha256:d47ec9a7b92dd9a9
+/-- Atlas table cell `unstable_groups_stems_33_50.n27_i68`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n27_i68 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 68)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n27_i68
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n27_i71  sha256:7a2b95db48379104
+/-- Atlas table cell `unstable_groups_stems_33_50.n27_i71`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n27_i71 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 71)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n27_i71
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n27_i76  sha256:25511b77fb0b3ee3
+/-- Atlas table cell `unstable_groups_stems_33_50.n27_i76`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n27_i76 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 27 76)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n27_i76
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n28_i63  sha256:c22024177332fece
+/-- Atlas table cell `unstable_groups_stems_33_50.n28_i63`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n28_i63 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 28 63)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n28_i63
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n28_i64  sha256:e374242acc1fe0d6
+/-- Atlas table cell `unstable_groups_stems_33_50.n28_i64`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n28_i64 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 28 64)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n28_i64
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n28_i65  sha256:11d5d34735f74b6b
+/-- Atlas table cell `unstable_groups_stems_33_50.n28_i65`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n28_i65 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 28 65)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n28_i65
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n28_i69  sha256:5bb6638252ca08c4
+/-- Atlas table cell `unstable_groups_stems_33_50.n28_i69`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n28_i69 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 28 69)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n28_i69
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n28_i72  sha256:e25b529a988bdfe8
+/-- Atlas table cell `unstable_groups_stems_33_50.n28_i72`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n28_i72 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 28 72)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n28_i72
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n29_i63  sha256:a804594e3e79d386
+/-- Atlas table cell `unstable_groups_stems_33_50.n29_i63`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n29_i63 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 63)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n29_i63
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n29_i64  sha256:7fb1b0d5352b59f9
+/-- Atlas table cell `unstable_groups_stems_33_50.n29_i64`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n29_i64 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 64)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n29_i64
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n29_i65  sha256:c8040eca746810c7
+/-- Atlas table cell `unstable_groups_stems_33_50.n29_i65`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n29_i65 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 65)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n29_i65
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n29_i66  sha256:d881aa0b668c11ff
+/-- Atlas table cell `unstable_groups_stems_33_50.n29_i66`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n29_i66 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 66)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n29_i66
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n29_i68  sha256:f73b199c3eaf6c6a
+/-- Atlas table cell `unstable_groups_stems_33_50.n29_i68`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n29_i68 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 68)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n29_i68
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n29_i70  sha256:577ae5fb2bbdc6d7
+/-- Atlas table cell `unstable_groups_stems_33_50.n29_i70`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n29_i70 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 70)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n29_i70
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n29_i71  sha256:9fc7ffbe2a87fdac
+/-- Atlas table cell `unstable_groups_stems_33_50.n29_i71`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n29_i71 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 71)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n29_i71
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n29_i73  sha256:c5a8b99605004d70
+/-- Atlas table cell `unstable_groups_stems_33_50.n29_i73`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n29_i73 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 73)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n29_i73
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n29_i74  sha256:806fc87d9dbeaed2
+/-- Atlas table cell `unstable_groups_stems_33_50.n29_i74`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n29_i74 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 29 74)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n29_i74
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n2_i37  sha256:eaf32dee688ad0ed
+/-- Atlas table cell `unstable_groups_stems_33_50.n2_i37`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n2_i37 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 37)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n2_i37
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n2_i38  sha256:8b3a42a1c6a745c1
+/-- Atlas table cell `unstable_groups_stems_33_50.n2_i38`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n2_i38 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 38)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n2_i38
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n2_i39  sha256:8605dd05546840cf
+/-- Atlas table cell `unstable_groups_stems_33_50.n2_i39`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n2_i39 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 39)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n2_i39
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n2_i40  sha256:66bc22fcdbce8d89
+/-- Atlas table cell `unstable_groups_stems_33_50.n2_i40`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n2_i40 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 40)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n2_i40
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n2_i43  sha256:990a1667c9b3f7c8
+/-- Atlas table cell `unstable_groups_stems_33_50.n2_i43`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n2_i43 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 43)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n2_i43
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n2_i45  sha256:45ccb2680ef86887
+/-- Atlas table cell `unstable_groups_stems_33_50.n2_i45`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n2_i45 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 45)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n2_i45
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n2_i46  sha256:d824b335b1fcb2b9
+/-- Atlas table cell `unstable_groups_stems_33_50.n2_i46`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + (Z/4)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n2_i46 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 46)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n2_i46
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n2_i47  sha256:37b8e9ac438f5c43
+/-- Atlas table cell `unstable_groups_stems_33_50.n2_i47`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n2_i47 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 47)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n2_i47
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n2_i51  sha256:5bfb517106d281ee
+/-- Atlas table cell `unstable_groups_stems_33_50.n2_i51`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n2_i51 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 2 51)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n2_i51
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n30_i65  sha256:a1646d9c4ec80022
+/-- Atlas table cell `unstable_groups_stems_33_50.n30_i65`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n30_i65 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 30 65)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n30_i65
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n30_i69  sha256:cc899a46c28a96bd
+/-- Atlas table cell `unstable_groups_stems_33_50.n30_i69`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n30_i69 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 30 69)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n30_i69
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n30_i71  sha256:e2ac1c7ef5669c75
+/-- Atlas table cell `unstable_groups_stems_33_50.n30_i71`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n30_i71 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 30 71)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n30_i71
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n30_i72  sha256:29f896ba23f4b8ed
+/-- Atlas table cell `unstable_groups_stems_33_50.n30_i72`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n30_i72 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 30 72)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n30_i72
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n30_i73  sha256:c2319a10b4444556
+/-- Atlas table cell `unstable_groups_stems_33_50.n30_i73`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n30_i73 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 30 73)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n30_i73
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n30_i75  sha256:fcd45d7e34597bf8
+/-- Atlas table cell `unstable_groups_stems_33_50.n30_i75`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n30_i75 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 30 75)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n30_i75
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n30_i79  sha256:a8eae21e655ee41d
+/-- Atlas table cell `unstable_groups_stems_33_50.n30_i79`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + (Z/4)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n30_i79 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 30 79)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n30_i79
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n31_i70  sha256:f034d837a3f33a3f
+/-- Atlas table cell `unstable_groups_stems_33_50.n31_i70`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^8 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n31_i70 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 70)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n31_i70
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n31_i72  sha256:badfbcf23bcca01b
+/-- Atlas table cell `unstable_groups_stems_33_50.n31_i72`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n31_i72 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 72)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n31_i72
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n31_i73  sha256:0edc84ce31a034a5
+/-- Atlas table cell `unstable_groups_stems_33_50.n31_i73`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n31_i73 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 73)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n31_i73
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n31_i76  sha256:87f68d8c5b140fb8
+/-- Atlas table cell `unstable_groups_stems_33_50.n31_i76`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n31_i76 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 76)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n31_i76
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n32_i71  sha256:9ad51b6759c45171
+/-- Atlas table cell `unstable_groups_stems_33_50.n32_i71`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^10 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n32_i71 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 32 71)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n32_i71
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n32_i74  sha256:5db74c459aff4203
+/-- Atlas table cell `unstable_groups_stems_33_50.n32_i74`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + (Z/8)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n32_i74 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 32 74)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n32_i74
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n33_i72  sha256:bf704bb8f6e90ed0
+/-- Atlas table cell `unstable_groups_stems_33_50.n33_i72`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^8 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n33_i72 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 72)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n33_i72
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n33_i74  sha256:2f6f832346150fbb
+/-- Atlas table cell `unstable_groups_stems_33_50.n33_i74`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n33_i74 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 74)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n33_i74
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n33_i75  sha256:4afcf1259f511ac1
+/-- Atlas table cell `unstable_groups_stems_33_50.n33_i75`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n33_i75 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 75)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n33_i75
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n33_i78  sha256:5f7f795b011ff372
+/-- Atlas table cell `unstable_groups_stems_33_50.n33_i78`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n33_i78 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 78)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n33_i78
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n33_i82  sha256:1944245bd240bde2
+/-- Atlas table cell `unstable_groups_stems_33_50.n33_i82`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n33_i82 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 33 82)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n33_i82
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n34_i73  sha256:b5f4c6b68117fad5
+/-- Atlas table cell `unstable_groups_stems_33_50.n34_i73`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n34_i73 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 34 73)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n34_i73
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n34_i75  sha256:aba97729ad80f992
+/-- Atlas table cell `unstable_groups_stems_33_50.n34_i75`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n34_i75 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 34 75)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n34_i75
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n34_i76  sha256:c541844954f3e6e0
+/-- Atlas table cell `unstable_groups_stems_33_50.n34_i76`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n34_i76 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 34 76)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n34_i76
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n34_i79  sha256:63ab9432a019ae80
+/-- Atlas table cell `unstable_groups_stems_33_50.n34_i79`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n34_i79 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 34 79)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n34_i79
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n34_i83  sha256:2289738a6a0cb24e
+/-- Atlas table cell `unstable_groups_stems_33_50.n34_i83`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n34_i83 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 34 83)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n34_i83
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n35_i76  sha256:de1db24419b495d8
+/-- Atlas table cell `unstable_groups_stems_33_50.n35_i76`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n35_i76 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 76)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n35_i76
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n35_i77  sha256:f4bb22bbd47a698b
+/-- Atlas table cell `unstable_groups_stems_33_50.n35_i77`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n35_i77 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 77)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n35_i77
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n35_i80  sha256:09bcf7fa54df1756
+/-- Atlas table cell `unstable_groups_stems_33_50.n35_i80`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n35_i80 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 80)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n35_i80
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n35_i83  sha256:7df1a8017026a36a
+/-- Atlas table cell `unstable_groups_stems_33_50.n35_i83`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + (Z/4)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n35_i83 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 35 83)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n35_i83
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n36_i80  sha256:a577144807a25b3c
+/-- Atlas table cell `unstable_groups_stems_33_50.n36_i80`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n36_i80 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 36 80)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n36_i80
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n36_i81  sha256:5ac8555c94d9ab5c
+/-- Atlas table cell `unstable_groups_stems_33_50.n36_i81`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n36_i81 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 36 81)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n36_i81
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n36_i84  sha256:24bc39ea2b050b4f
+/-- Atlas table cell `unstable_groups_stems_33_50.n36_i84`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n36_i84 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 36 84)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n36_i84
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n36_i85  sha256:bdb3bb1154b72a98
+/-- Atlas table cell `unstable_groups_stems_33_50.n36_i85`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n36_i85 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 36 85)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n36_i85
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n37_i79  sha256:eff1b27fa5e5e70d
+/-- Atlas table cell `unstable_groups_stems_33_50.n37_i79`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n37_i79 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 79)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n37_i79
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n37_i81  sha256:06de3a9f1c375586
+/-- Atlas table cell `unstable_groups_stems_33_50.n37_i81`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n37_i81 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 81)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n37_i81
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n37_i82  sha256:31cdadda318b9cc3
+/-- Atlas table cell `unstable_groups_stems_33_50.n37_i82`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n37_i82 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 82)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n37_i82
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n37_i83  sha256:e3df7a23fef743fc
+/-- Atlas table cell `unstable_groups_stems_33_50.n37_i83`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/32; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n37_i83 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 83)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 32) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n37_i83
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n37_i85  sha256:fe315f72e81a41c4
+/-- Atlas table cell `unstable_groups_stems_33_50.n37_i85`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n37_i85 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 37 85)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n37_i85
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n38_i81  sha256:ba717ab7ebbd3d83
+/-- Atlas table cell `unstable_groups_stems_33_50.n38_i81`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n38_i81 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 38 81)) ℤ_[2] ≃+ ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n38_i81
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n38_i83  sha256:054128c2fa9b4e05
+/-- Atlas table cell `unstable_groups_stems_33_50.n38_i83`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n38_i83 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 38 83)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n38_i83
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n38_i86  sha256:be64ed845dca66db
+/-- Atlas table cell `unstable_groups_stems_33_50.n38_i86`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n38_i86 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 38 86)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n38_i86
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n39_i84  sha256:debebcaaa0be3392
+/-- Atlas table cell `unstable_groups_stems_33_50.n39_i84`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n39_i84 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 39 84)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n39_i84
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n39_i87  sha256:bb4fd2aca0fa7c9c
+/-- Atlas table cell `unstable_groups_stems_33_50.n39_i87`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^8 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n39_i87 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 39 87)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n39_i87
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n39_i88  sha256:8224095d0d0fadbd
+/-- Atlas table cell `unstable_groups_stems_33_50.n39_i88`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n39_i88 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 39 88)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n39_i88
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n3_i37  sha256:d1af3e820607987d
+/-- Atlas table cell `unstable_groups_stems_33_50.n3_i37`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n3_i37 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 37)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n3_i37
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n3_i38  sha256:788f63ee8f5d2761
+/-- Atlas table cell `unstable_groups_stems_33_50.n3_i38`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n3_i38 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 38)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n3_i38
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n3_i39  sha256:b87591b8ac1f27b3
+/-- Atlas table cell `unstable_groups_stems_33_50.n3_i39`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n3_i39 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 39)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n3_i39
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n3_i40  sha256:0e2a2fca7adf5022
+/-- Atlas table cell `unstable_groups_stems_33_50.n3_i40`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n3_i40 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 40)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n3_i40
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n3_i43  sha256:91e99d01c5443dee
+/-- Atlas table cell `unstable_groups_stems_33_50.n3_i43`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n3_i43 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 43)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n3_i43
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n3_i45  sha256:05d0e7f99ee02642
+/-- Atlas table cell `unstable_groups_stems_33_50.n3_i45`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n3_i45 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 45)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n3_i45
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n3_i46  sha256:5a72d35ab90aa1f8
+/-- Atlas table cell `unstable_groups_stems_33_50.n3_i46`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + (Z/4)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n3_i46 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 46)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n3_i46
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n3_i47  sha256:7efb03cc93369dd9
+/-- Atlas table cell `unstable_groups_stems_33_50.n3_i47`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n3_i47 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 47)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n3_i47
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n3_i51  sha256:c131138d1af523f2
+/-- Atlas table cell `unstable_groups_stems_33_50.n3_i51`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n3_i51 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 51)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n3_i51
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n3_i53  sha256:6b9dcaf7e98eeea9
+/-- Atlas table cell `unstable_groups_stems_33_50.n3_i53`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + (Z/4)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n3_i53 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 53)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n3_i53
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n40_i85  sha256:ff65a4008e0bbf0a
+/-- Atlas table cell `unstable_groups_stems_33_50.n40_i85`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n40_i85 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 40 85)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n40_i85
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n40_i88  sha256:4fa60514d707da28
+/-- Atlas table cell `unstable_groups_stems_33_50.n40_i88`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^11 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n40_i88 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 40 88)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n40_i88
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n40_i89  sha256:b7b9b2f08769298d
+/-- Atlas table cell `unstable_groups_stems_33_50.n40_i89`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n40_i89 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 40 89)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n40_i89
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n41_i89  sha256:5848597e04d07ad4
+/-- Atlas table cell `unstable_groups_stems_33_50.n41_i89`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^8 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n41_i89 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 41 89)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n41_i89
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n41_i90  sha256:2524dc296980016f
+/-- Atlas table cell `unstable_groups_stems_33_50.n41_i90`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n41_i90 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 41 90)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n41_i90
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n41_i91  sha256:87add7b73a14fd5b
+/-- Atlas table cell `unstable_groups_stems_33_50.n41_i91`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n41_i91 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 41 91)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n41_i91
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n42_i92  sha256:b1743112194267b2
+/-- Atlas table cell `unstable_groups_stems_33_50.n42_i92`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n42_i92 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 42 92)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n42_i92
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n43_i91  sha256:bf4db7a5f9e405a6
+/-- Atlas table cell `unstable_groups_stems_33_50.n43_i91`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n43_i91 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 43 91)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n43_i91
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n43_i93  sha256:1b7f0d2f5b3f8989
+/-- Atlas table cell `unstable_groups_stems_33_50.n43_i93`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n43_i93 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 43 93)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n43_i93
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n45_i95  sha256:6820dbc1c5af2192
+/-- Atlas table cell `unstable_groups_stems_33_50.n45_i95`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n45_i95 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 45 95)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n45_i95
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n4_i38  sha256:54f3f3c391131d00
+/-- Atlas table cell `unstable_groups_stems_33_50.n4_i38`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n4_i38 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 4 38)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n4_i38
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n4_i39  sha256:a9827234f1f05c8e
+/-- Atlas table cell `unstable_groups_stems_33_50.n4_i39`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n4_i39 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 4 39)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n4_i39
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n4_i40  sha256:8d0b4dafbe053521
+/-- Atlas table cell `unstable_groups_stems_33_50.n4_i40`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n4_i40 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 4 40)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n4_i40
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n4_i43  sha256:569bdaededb7ef4c
+/-- Atlas table cell `unstable_groups_stems_33_50.n4_i43`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n4_i43 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 4 43)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n4_i43
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n4_i44  sha256:9be32b4cb04f0a48
+/-- Atlas table cell `unstable_groups_stems_33_50.n4_i44`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n4_i44 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 4 44)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n4_i44
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n4_i45  sha256:8e180203f36fa79a
+/-- Atlas table cell `unstable_groups_stems_33_50.n4_i45`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n4_i45 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 4 45)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n4_i45
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n4_i46  sha256:ec067fb95349c9cd
+/-- Atlas table cell `unstable_groups_stems_33_50.n4_i46`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^11 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n4_i46 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 4 46)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n4_i46
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n4_i50  sha256:90a2af104aacf0ea
+/-- Atlas table cell `unstable_groups_stems_33_50.n4_i50`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n4_i50 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 4 50)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n4_i50
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n4_i51  sha256:a67736a0b78ccb5a
+/-- Atlas table cell `unstable_groups_stems_33_50.n4_i51`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n4_i51 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 4 51)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n4_i51
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n4_i52  sha256:18bc6ad453e12915
+/-- Atlas table cell `unstable_groups_stems_33_50.n4_i52`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n4_i52 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 4 52)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n4_i52
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i39  sha256:4e4e9c5eb5b1e965
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i39`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i39 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 39)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i39
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i40  sha256:0970a863c92c905a
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i40`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i40 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 40)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i40
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i41  sha256:45f449eb2b562636
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i41`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i41 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 41)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i41
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i42  sha256:6550d6a894a62261
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i42`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i42 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 42)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i42
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i43  sha256:4f0a6b0d189b4515
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i43`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i43 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 43)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i43
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i44  sha256:f7801917523e1bee
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i44`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i44 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 44)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i44
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i45  sha256:b76dc6d0787a3fc4
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i45`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i45 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 45)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i45
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i46  sha256:81bfa17e6dbdcdad
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i46`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i46 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 46)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i46
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i47  sha256:fe7e88853ac36ae5
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i47`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i47 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 47)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i47
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i48  sha256:76e064183513a92f
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i48`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i48 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 48)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i48
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i49  sha256:89f8814e6bbac944
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i49`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i49 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 49)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i49
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i50  sha256:55dbf16e806848dd
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i50`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i50 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 50)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i50
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i51  sha256:2e3c3789bee8805b
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i51`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i51 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 51)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i51
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i52  sha256:799104f982d175f3
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i52`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i52 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 52)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i52
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n5_i53  sha256:b9fd07702a69530b
+/-- Atlas table cell `unstable_groups_stems_33_50.n5_i53`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n5_i53 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 53)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n5_i53
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n6_i43  sha256:cdcfbfe75f8a5db3
+/-- Atlas table cell `unstable_groups_stems_33_50.n6_i43`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n6_i43 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 6 43)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n6_i43
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n6_i44  sha256:d2a54d9bec6f58d6
+/-- Atlas table cell `unstable_groups_stems_33_50.n6_i44`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n6_i44 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 6 44)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n6_i44
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n6_i45  sha256:a40ddafa19b4bb41
+/-- Atlas table cell `unstable_groups_stems_33_50.n6_i45`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n6_i45 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 6 45)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n6_i45
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n6_i46  sha256:ae1fb42ad92589e7
+/-- Atlas table cell `unstable_groups_stems_33_50.n6_i46`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n6_i46 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 6 46)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n6_i46
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n6_i47  sha256:a4f505900eac84ee
+/-- Atlas table cell `unstable_groups_stems_33_50.n6_i47`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n6_i47 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 6 47)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n6_i47
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n6_i50  sha256:6c7d76e4277f3aaf
+/-- Atlas table cell `unstable_groups_stems_33_50.n6_i50`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n6_i50 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 6 50)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n6_i50
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n7_i43  sha256:5c87253c41dc15a5
+/-- Atlas table cell `unstable_groups_stems_33_50.n7_i43`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n7_i43 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 43)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n7_i43
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n7_i45  sha256:18fd5804af053d4d
+/-- Atlas table cell `unstable_groups_stems_33_50.n7_i45`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n7_i45 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 45)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n7_i45
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n7_i46  sha256:9d44e558cfd540d7
+/-- Atlas table cell `unstable_groups_stems_33_50.n7_i46`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n7_i46 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 46)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n7_i46
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n7_i50  sha256:5ecd23d71c413aea
+/-- Atlas table cell `unstable_groups_stems_33_50.n7_i50`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n7_i50 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 50)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n7_i50
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n7_i51  sha256:09666650fbbf0456
+/-- Atlas table cell `unstable_groups_stems_33_50.n7_i51`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n7_i51 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 51)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n7_i51
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n7_i53  sha256:655cbe3ddb5efdb5
+/-- Atlas table cell `unstable_groups_stems_33_50.n7_i53`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n7_i53 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 53)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n7_i53
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n8_i44  sha256:ac56a02a720f8dcc
+/-- Atlas table cell `unstable_groups_stems_33_50.n8_i44`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n8_i44 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 8 44)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n8_i44
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n8_i45  sha256:8300cbcb9a1b81c9
+/-- Atlas table cell `unstable_groups_stems_33_50.n8_i45`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/64; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n8_i45 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 8 45)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 64) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n8_i45
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n8_i46  sha256:fcff0d388d6ec464
+/-- Atlas table cell `unstable_groups_stems_33_50.n8_i46`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^10 + Z/8 + Z/64; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n8_i46 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 8 46)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 64) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n8_i46
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n8_i52  sha256:72b402913f4061e4
+/-- Atlas table cell `unstable_groups_stems_33_50.n8_i52`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^8 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n8_i52 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 8 52)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n8_i52
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n8_i53  sha256:2edcdf069ed15114
+/-- Atlas table cell `unstable_groups_stems_33_50.n8_i53`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/8 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n8_i53 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 8 53)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n8_i53
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n8_i54  sha256:27e02fbc9dc4d82e
+/-- Atlas table cell `unstable_groups_stems_33_50.n8_i54`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^8 + Z/8 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n8_i54 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 8 54)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n8_i54
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n9_i43  sha256:a54dbc67c94cb4c0
+/-- Atlas table cell `unstable_groups_stems_33_50.n9_i43`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n9_i43 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 43)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n9_i43
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n9_i48  sha256:4adf645f1300ad1c
+/-- Atlas table cell `unstable_groups_stems_33_50.n9_i48`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^7 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n9_i48 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 48)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n9_i48
+
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_33_50.n9_i52  sha256:5d89385fbcce5c45
+/-- Atlas table cell `unstable_groups_stems_33_50.n9_i52`: 2-primary groups from all spheres at once, stems 33 to 50.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_33_50/). -/
+theorem unstable_groups_stems_33_50.n9_i52 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 52)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unstable_groups_stems_33_50.n9_i52
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n10_i43  sha256:1e0de7bffeb7fcfc
+/-- Atlas table cell `integral_unstable_stems_33_42.n10_i43`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n10_i43 :
+    Nonempty (Additive (SpherePi 10 43) ≃+ ZMod 12 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n10_i43
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n10_i44  sha256:d5359e36dba64f58
+/-- Atlas table cell `integral_unstable_stems_33_42.n10_i44`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/216 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n10_i44 :
+    Nonempty (Additive (SpherePi 10 44) ≃+ ZMod 216 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n10_i44
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n10_i46  sha256:de778c233958a72a
+/-- Atlas table cell `integral_unstable_stems_33_42.n10_i46`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/6)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n10_i46 :
+    Nonempty (Additive (SpherePi 10 46) ≃+ ZMod 24 × (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n10_i46
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n10_i47  sha256:ee6d5a810ddf37b9
+/-- Atlas table cell `integral_unstable_stems_33_42.n10_i47`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n10_i47 :
+    Nonempty (Additive (SpherePi 10 47) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n10_i47
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n10_i49  sha256:04ac0dbc4b89273d
+/-- Atlas table cell `integral_unstable_stems_33_42.n10_i49`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/52800 + Z/48 + (Z/6)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n10_i49 :
+    Nonempty (Additive (SpherePi 10 49) ≃+ ZMod 52800 × ZMod 48 × (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n10_i49
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n11_i44  sha256:e36b43f9b5c78344
+/-- Atlas table cell `integral_unstable_stems_33_42.n11_i44`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n11_i44 :
+    Nonempty (Additive (SpherePi 11 44) ≃+ ZMod 24 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n11_i44
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n11_i45  sha256:66d0500bdf021947
+/-- Atlas table cell `integral_unstable_stems_33_42.n11_i45`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/216 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n11_i45 :
+    Nonempty (Additive (SpherePi 11 45) ≃+ ZMod 216 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n11_i45
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n11_i46  sha256:4e4a10d2b12b39ff
+/-- Atlas table cell `integral_unstable_stems_33_42.n11_i46`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/28728 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n11_i46 :
+    Nonempty (Additive (SpherePi 11 46) ≃+ ZMod 28728 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n11_i46
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n11_i47  sha256:1e0d8f0a05b3aae0
+/-- Atlas table cell `integral_unstable_stems_33_42.n11_i47`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/6)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n11_i47 :
+    Nonempty (Additive (SpherePi 11 47) ≃+ (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n11_i47
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n11_i48  sha256:2b71a8bd4d1f76b1
+/-- Atlas table cell `integral_unstable_stems_33_42.n11_i48`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n11_i48 :
+    Nonempty (Additive (SpherePi 11 48) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n11_i48
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n11_i50  sha256:e2a1abc120166f39
+/-- Atlas table cell `integral_unstable_stems_33_42.n11_i50`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n11_i50 :
+    Nonempty (Additive (SpherePi 11 50) ≃+ ZMod 13200 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n11_i50
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n12_i48  sha256:d1fe733d757c0bc8
+/-- Atlas table cell `integral_unstable_stems_33_42.n12_i48`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/6)^2 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n12_i48 :
+    Nonempty (Additive (SpherePi 12 48) ≃+ (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n12_i48
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n12_i51  sha256:1c07de89bb9f1c7e
+/-- Atlas table cell `integral_unstable_stems_33_42.n12_i51`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/6 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n12_i51 :
+    Nonempty (Additive (SpherePi 12 51) ≃+ ZMod 13200 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n12_i51
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n13_i46  sha256:fe32b1b7997e5d72
+/-- Atlas table cell `integral_unstable_stems_33_42.n13_i46`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/72 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n13_i46 :
+    Nonempty (Additive (SpherePi 13 46) ≃+ ZMod 72 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n13_i46
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n13_i47  sha256:d473bb2e654c3671
+/-- Atlas table cell `integral_unstable_stems_33_42.n13_i47`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/216 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n13_i47 :
+    Nonempty (Additive (SpherePi 13 47) ≃+ ZMod 216 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n13_i47
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n13_i48  sha256:87ef5b90ae7d10b0
+/-- Atlas table cell `integral_unstable_stems_33_42.n13_i48`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/28728 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n13_i48 :
+    Nonempty (Additive (SpherePi 13 48) ≃+ ZMod 28728 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n13_i48
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n13_i49  sha256:3c886a6c27197aa6
+/-- Atlas table cell `integral_unstable_stems_33_42.n13_i49`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/6)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n13_i49 :
+    Nonempty (Additive (SpherePi 13 49) ≃+ (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n13_i49
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n13_i50  sha256:6fe09aba22deb944
+/-- Atlas table cell `integral_unstable_stems_33_42.n13_i50`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n13_i50 :
+    Nonempty (Additive (SpherePi 13 50) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n13_i50
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n13_i52  sha256:51fa15698861485b
+/-- Atlas table cell `integral_unstable_stems_33_42.n13_i52`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n13_i52 :
+    Nonempty (Additive (SpherePi 13 52) ≃+ ZMod 13200 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n13_i52
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n13_i55  sha256:41491a7cc525030e
+/-- Atlas table cell `integral_unstable_stems_33_42.n13_i55`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n13_i55 :
+    Nonempty (Additive (SpherePi 13 55) ≃+ ZMod 24 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n13_i55
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n14_i47  sha256:3a68740be51baad4
+/-- Atlas table cell `integral_unstable_stems_33_42.n14_i47`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/72 + Z/12 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n14_i47 :
+    Nonempty (Additive (SpherePi 14 47) ≃+ ZMod 72 × ZMod 12 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n14_i47
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n14_i48  sha256:6be99ec22a52f095
+/-- Atlas table cell `integral_unstable_stems_33_42.n14_i48`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/216 + Z/4 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n14_i48 :
+    Nonempty (Additive (SpherePi 14 48) ≃+ ZMod 216 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n14_i48
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n14_i53  sha256:01bad9b6230692ff
+/-- Atlas table cell `integral_unstable_stems_33_42.n14_i53`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/12 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n14_i53 :
+    Nonempty (Additive (SpherePi 14 53) ≃+ ZMod 13200 × ZMod 12 × ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n14_i53
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n14_i56  sha256:060f184094da1470
+/-- Atlas table cell `integral_unstable_stems_33_42.n14_i56`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/6)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n14_i56 :
+    Nonempty (Additive (SpherePi 14 56) ≃+ ZMod 24 × (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n14_i56
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n15_i52  sha256:9181c5826af5eb2f
+/-- Atlas table cell `integral_unstable_stems_33_42.n15_i52`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n15_i52 :
+    Nonempty (Additive (SpherePi 15 52) ≃+ ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n15_i52
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n15_i53  sha256:8f7005eb7910d6e7
+/-- Atlas table cell `integral_unstable_stems_33_42.n15_i53`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/240 + Z/24 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n15_i53 :
+    Nonempty (Additive (SpherePi 15 53) ≃+ ZMod 240 × ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n15_i53
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n15_i54  sha256:7ad460cdcf4c3531
+/-- Atlas table cell `integral_unstable_stems_33_42.n15_i54`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/6 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n15_i54 :
+    Nonempty (Additive (SpherePi 15 54) ≃+ ZMod 13200 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n15_i54
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n16_i53  sha256:f055be87b96d676a
+/-- Atlas table cell `integral_unstable_stems_33_42.n16_i53`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n16_i53 :
+    Nonempty (Additive (SpherePi 16 53) ≃+ ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n16_i53
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n16_i55  sha256:4447ae73543f68df
+/-- Atlas table cell `integral_unstable_stems_33_42.n16_i55`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/6 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n16_i55 :
+    Nonempty (Additive (SpherePi 16 55) ≃+ ZMod 13200 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n16_i55
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n17_i50  sha256:e3e1afa67f564e15
+/-- Atlas table cell `integral_unstable_stems_33_42.n17_i50`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + Z/4 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n17_i50 :
+    Nonempty (Additive (SpherePi 17 50) ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n17_i50
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n17_i53  sha256:e8feae0ab8c2ee0c
+/-- Atlas table cell `integral_unstable_stems_33_42.n17_i53`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n17_i53 :
+    Nonempty (Additive (SpherePi 17 53) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n17_i53
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n17_i54  sha256:673f86a1bec464ab
+/-- Atlas table cell `integral_unstable_stems_33_42.n17_i54`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n17_i54 :
+    Nonempty (Additive (SpherePi 17 54) ≃+ ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n17_i54
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n17_i55  sha256:7960c151a1c5e92b
+/-- Atlas table cell `integral_unstable_stems_33_42.n17_i55`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/240 + Z/24 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n17_i55 :
+    Nonempty (Additive (SpherePi 17 55) ≃+ ZMod 240 × ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n17_i55
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n17_i56  sha256:059db9b400a8d060
+/-- Atlas table cell `integral_unstable_stems_33_42.n17_i56`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/6 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n17_i56 :
+    Nonempty (Additive (SpherePi 17 56) ≃+ ZMod 13200 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n17_i56
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n18_i51  sha256:574c68a80167109a
+/-- Atlas table cell `integral_unstable_stems_33_42.n18_i51`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/4)^2 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n18_i51 :
+    Nonempty (Additive (SpherePi 18 51) ≃+ (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n18_i51
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n18_i54  sha256:709ce4216e2c4357
+/-- Atlas table cell `integral_unstable_stems_33_42.n18_i54`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/264 + Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n18_i54 :
+    Nonempty (Additive (SpherePi 18 54) ≃+ ZMod 264 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n18_i54
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n18_i56  sha256:1c84caac8f9ea69a
+/-- Atlas table cell `integral_unstable_stems_33_42.n18_i56`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/240 + Z/12 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n18_i56 :
+    Nonempty (Additive (SpherePi 18 56) ≃+ ZMod 240 × ZMod 12 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n18_i56
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n18_i57  sha256:bf41dfcb57399af4
+/-- Atlas table cell `integral_unstable_stems_33_42.n18_i57`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n18_i57 :
+    Nonempty (Additive (SpherePi 18 57) ≃+ ZMod 13200 × ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n18_i57
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n19_i52  sha256:60bd1bcb764fc649
+/-- Atlas table cell `integral_unstable_stems_33_42.n19_i52`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n19_i52 :
+    Nonempty (Additive (SpherePi 19 52) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n19_i52
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n19_i55  sha256:16377b38bab86890
+/-- Atlas table cell `integral_unstable_stems_33_42.n19_i55`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n19_i55 :
+    Nonempty (Additive (SpherePi 19 55) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n19_i55
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n19_i56  sha256:5aa2005edb2498df
+/-- Atlas table cell `integral_unstable_stems_33_42.n19_i56`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n19_i56 :
+    Nonempty (Additive (SpherePi 19 56) ≃+ ZMod 24 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n19_i56
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n19_i57  sha256:8ef40f8626146496
+/-- Atlas table cell `integral_unstable_stems_33_42.n19_i57`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/240 + Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n19_i57 :
+    Nonempty (Additive (SpherePi 19 57) ≃+ ZMod 240 × ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n19_i57
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n19_i58  sha256:a113358be70103ca
+/-- Atlas table cell `integral_unstable_stems_33_42.n19_i58`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n19_i58 :
+    Nonempty (Additive (SpherePi 19 58) ≃+ ZMod 13200 × ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n19_i58
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n20_i53  sha256:0f062483934726a1
+/-- Atlas table cell `integral_unstable_stems_33_42.n20_i53`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n20_i53 :
+    Nonempty (Additive (SpherePi 20 53) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n20_i53
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n20_i56  sha256:638e38a39bc93d74
+/-- Atlas table cell `integral_unstable_stems_33_42.n20_i56`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n20_i56 :
+    Nonempty (Additive (SpherePi 20 56) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n20_i56
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n20_i57  sha256:bebdf8a167faab59
+/-- Atlas table cell `integral_unstable_stems_33_42.n20_i57`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n20_i57 :
+    Nonempty (Additive (SpherePi 20 57) ≃+ ZMod 24 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n20_i57
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n20_i58  sha256:be8c999f1b985587
+/-- Atlas table cell `integral_unstable_stems_33_42.n20_i58`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/5280 + Z/12 + Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n20_i58 :
+    Nonempty (Additive (SpherePi 20 58) ≃+ ZMod 5280 × ZMod 12 × ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n20_i58
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n20_i59  sha256:a794491801f8ea08
+/-- Atlas table cell `integral_unstable_stems_33_42.n20_i59`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/12 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n20_i59 :
+    Nonempty (Additive (SpherePi 20 59) ≃+ ZMod 13200 × ZMod 12 × ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n20_i59
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n21_i54  sha256:353e2d7eb2d8d163
+/-- Atlas table cell `integral_unstable_stems_33_42.n21_i54`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n21_i54 :
+    Nonempty (Additive (SpherePi 21 54) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n21_i54
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n21_i55  sha256:d86a4eae81072277
+/-- Atlas table cell `integral_unstable_stems_33_42.n21_i55`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n21_i55 :
+    Nonempty (Additive (SpherePi 21 55) ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n21_i55
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n21_i57  sha256:5064e81eb90478f3
+/-- Atlas table cell `integral_unstable_stems_33_42.n21_i57`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n21_i57 :
+    Nonempty (Additive (SpherePi 21 57) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n21_i57
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n21_i58  sha256:b0ee73d7a558b510
+/-- Atlas table cell `integral_unstable_stems_33_42.n21_i58`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n21_i58 :
+    Nonempty (Additive (SpherePi 21 58) ≃+ ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n21_i58
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n22_i55  sha256:83ea5e0a248b8883
+/-- Atlas table cell `integral_unstable_stems_33_42.n22_i55`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n22_i55 :
+    Nonempty (Additive (SpherePi 22 55) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n22_i55
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n22_i56  sha256:9c18422167af07ee
+/-- Atlas table cell `integral_unstable_stems_33_42.n22_i56`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n22_i56 :
+    Nonempty (Additive (SpherePi 22 56) ≃+ ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n22_i56
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n22_i57  sha256:cc6c69426739a19b
+/-- Atlas table cell `integral_unstable_stems_33_42.n22_i57`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/28728 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n22_i57 :
+    Nonempty (Additive (SpherePi 22 57) ≃+ ZMod 28728 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n22_i57
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n22_i58  sha256:5e61be18297db654
+/-- Atlas table cell `integral_unstable_stems_33_42.n22_i58`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/480 + Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n22_i58 :
+    Nonempty (Additive (SpherePi 22 58) ≃+ ZMod 480 × ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n22_i58
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n22_i59  sha256:4b24fbdc72ea2383
+/-- Atlas table cell `integral_unstable_stems_33_42.n22_i59`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n22_i59 :
+    Nonempty (Additive (SpherePi 22 59) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n22_i59
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n23_i56  sha256:6392900a5d17bd9a
+/-- Atlas table cell `integral_unstable_stems_33_42.n23_i56`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n23_i56 :
+    Nonempty (Additive (SpherePi 23 56) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n23_i56
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n23_i57  sha256:39f1f33d5bbc8cbd
+/-- Atlas table cell `integral_unstable_stems_33_42.n23_i57`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n23_i57 :
+    Nonempty (Additive (SpherePi 23 57) ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n23_i57
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n23_i58  sha256:301d4c2f4161d0f2
+/-- Atlas table cell `integral_unstable_stems_33_42.n23_i58`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/28728 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n23_i58 :
+    Nonempty (Additive (SpherePi 23 58) ≃+ ZMod 28728 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n23_i58
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n23_i59  sha256:c9d07256cdb6774f
+/-- Atlas table cell `integral_unstable_stems_33_42.n23_i59`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n23_i59 :
+    Nonempty (Additive (SpherePi 23 59) ≃+ ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n23_i59
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n23_i60  sha256:f3db94130ac0146f
+/-- Atlas table cell `integral_unstable_stems_33_42.n23_i60`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n23_i60 :
+    Nonempty (Additive (SpherePi 23 60) ≃+ ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n23_i60
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n24_i57  sha256:603411ae009b7be4
+/-- Atlas table cell `integral_unstable_stems_33_42.n24_i57`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n24_i57 :
+    Nonempty (Additive (SpherePi 24 57) ≃+ ZMod 12 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n24_i57
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n24_i58  sha256:f8f12902d1ff659a
+/-- Atlas table cell `integral_unstable_stems_33_42.n24_i58`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/504 + Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n24_i58 :
+    Nonempty (Additive (SpherePi 24 58) ≃+ ZMod 504 × ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n24_i58
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n24_i59  sha256:05c44374ac84fa27
+/-- Atlas table cell `integral_unstable_stems_33_42.n24_i59`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/28728 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n24_i59 :
+    Nonempty (Additive (SpherePi 24 59) ≃+ ZMod 28728 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n24_i59
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n24_i60  sha256:3f996e94a61fec2c
+/-- Atlas table cell `integral_unstable_stems_33_42.n24_i60`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n24_i60 :
+    Nonempty (Additive (SpherePi 24 60) ≃+ ZMod 6 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n24_i60
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n25_i58  sha256:527570e3255ad694
+/-- Atlas table cell `integral_unstable_stems_33_42.n25_i58`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n25_i58 :
+    Nonempty (Additive (SpherePi 25 58) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n25_i58
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n25_i59  sha256:a5770cf084bfce81
+/-- Atlas table cell `integral_unstable_stems_33_42.n25_i59`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n25_i59 :
+    Nonempty (Additive (SpherePi 25 59) ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n25_i59
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n25_i60  sha256:ffc892c370fb035d
+/-- Atlas table cell `integral_unstable_stems_33_42.n25_i60`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/28728 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n25_i60 :
+    Nonempty (Additive (SpherePi 25 60) ≃+ ZMod 28728 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n25_i60
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n25_i62  sha256:ae945d4454a3aa18
+/-- Atlas table cell `integral_unstable_stems_33_42.n25_i62`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n25_i62 :
+    Nonempty (Additive (SpherePi 25 62) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n25_i62
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n26_i59  sha256:180db2faa29295cb
+/-- Atlas table cell `integral_unstable_stems_33_42.n26_i59`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n26_i59 :
+    Nonempty (Additive (SpherePi 26 59) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n26_i59
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n26_i60  sha256:b63ea71ca43ff604
+/-- Atlas table cell `integral_unstable_stems_33_42.n26_i60`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n26_i60 :
+    Nonempty (Additive (SpherePi 26 60) ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n26_i60
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n26_i61  sha256:d60bbbba9d030660
+/-- Atlas table cell `integral_unstable_stems_33_42.n26_i61`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/28728 + Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n26_i61 :
+    Nonempty (Additive (SpherePi 26 61) ≃+ ZMod 28728 × ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n26_i61
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n26_i62  sha256:e667e1b3e150ff5b
+/-- Atlas table cell `integral_unstable_stems_33_42.n26_i62`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/504 + Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n26_i62 :
+    Nonempty (Additive (SpherePi 26 62) ≃+ ZMod 504 × ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n26_i62
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n26_i63  sha256:8f753d8598b465c1
+/-- Atlas table cell `integral_unstable_stems_33_42.n26_i63`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n26_i63 :
+    Nonempty (Additive (SpherePi 26 63) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n26_i63
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n26_i67  sha256:4a2e6d209b07bbfe
+/-- Atlas table cell `integral_unstable_stems_33_42.n26_i67`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/4)^2 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n26_i67 :
+    Nonempty (Additive (SpherePi 26 67) ≃+ (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n26_i67
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n27_i60  sha256:12af407ccf2c29e8
+/-- Atlas table cell `integral_unstable_stems_33_42.n27_i60`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n27_i60 :
+    Nonempty (Additive (SpherePi 27 60) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n27_i60
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n27_i61  sha256:50e4d53d4912126d
+/-- Atlas table cell `integral_unstable_stems_33_42.n27_i61`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n27_i61 :
+    Nonempty (Additive (SpherePi 27 61) ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n27_i61
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n27_i62  sha256:e1c2ba5f8c857266
+/-- Atlas table cell `integral_unstable_stems_33_42.n27_i62`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/28728 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n27_i62 :
+    Nonempty (Additive (SpherePi 27 62) ≃+ ZMod 28728 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n27_i62
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n27_i63  sha256:614c6a46e166388f
+/-- Atlas table cell `integral_unstable_stems_33_42.n27_i63`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n27_i63 :
+    Nonempty (Additive (SpherePi 27 63) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n27_i63
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n27_i64  sha256:c440b618b79aa063
+/-- Atlas table cell `integral_unstable_stems_33_42.n27_i64`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n27_i64 :
+    Nonempty (Additive (SpherePi 27 64) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n27_i64
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n27_i68  sha256:c9372d98cfea35c5
+/-- Atlas table cell `integral_unstable_stems_33_42.n27_i68`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n27_i68 :
+    Nonempty (Additive (SpherePi 27 68) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n27_i68
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n28_i63  sha256:90c64efffb8e32f3
+/-- Atlas table cell `integral_unstable_stems_33_42.n28_i63`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/28728 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n28_i63 :
+    Nonempty (Additive (SpherePi 28 63) ≃+ ZMod 28728 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n28_i63
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n28_i64  sha256:be510e84fbe0b1a2
+/-- Atlas table cell `integral_unstable_stems_33_42.n28_i64`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n28_i64 :
+    Nonempty (Additive (SpherePi 28 64) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n28_i64
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n28_i65  sha256:5c9793f4ec375790
+/-- Atlas table cell `integral_unstable_stems_33_42.n28_i65`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/6)^2 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n28_i65 :
+    Nonempty (Additive (SpherePi 28 65) ≃+ (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n28_i65
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n28_i69  sha256:a5328056f974a7fc
+/-- Atlas table cell `integral_unstable_stems_33_42.n28_i69`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n28_i69 :
+    Nonempty (Additive (SpherePi 28 69) ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n28_i69
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n29_i63  sha256:3acd0730eba10754
+/-- Atlas table cell `integral_unstable_stems_33_42.n29_i63`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n29_i63 :
+    Nonempty (Additive (SpherePi 29 63) ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n29_i63
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n29_i64  sha256:1b38e625191026a2
+/-- Atlas table cell `integral_unstable_stems_33_42.n29_i64`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/28728 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n29_i64 :
+    Nonempty (Additive (SpherePi 29 64) ≃+ ZMod 28728 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n29_i64
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n29_i65  sha256:9b77b6d09302e55c
+/-- Atlas table cell `integral_unstable_stems_33_42.n29_i65`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n29_i65 :
+    Nonempty (Additive (SpherePi 29 65) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n29_i65
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n29_i66  sha256:f831cf827254c189
+/-- Atlas table cell `integral_unstable_stems_33_42.n29_i66`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n29_i66 :
+    Nonempty (Additive (SpherePi 29 66) ≃+ ZMod 12 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n29_i66
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n29_i67  sha256:a4c52185a0dcbd42
+/-- Atlas table cell `integral_unstable_stems_33_42.n29_i67`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/240 + Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n29_i67 :
+    Nonempty (Additive (SpherePi 29 67) ≃+ ZMod 240 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n29_i67
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n29_i68  sha256:a5f42b91616f29af
+/-- Atlas table cell `integral_unstable_stems_33_42.n29_i68`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/6 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n29_i68 :
+    Nonempty (Additive (SpherePi 29 68) ≃+ ZMod 13200 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n29_i68
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n29_i70  sha256:9e99816d6891d527
+/-- Atlas table cell `integral_unstable_stems_33_42.n29_i70`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n29_i70 :
+    Nonempty (Additive (SpherePi 29 70) ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n29_i70
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n29_i71  sha256:a653845701a71c9f
+/-- Atlas table cell `integral_unstable_stems_33_42.n29_i71`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + Z/8 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n29_i71 :
+    Nonempty (Additive (SpherePi 29 71) ≃+ ZMod 24 × ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n29_i71
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n2_i35  sha256:9384a5b61f57eb10
+/-- Atlas table cell `integral_unstable_stems_33_42.n2_i35`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n2_i35 :
+    Nonempty (Additive (SpherePi 2 35) ≃+ ZMod 12 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n2_i35
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n2_i36  sha256:73f5fdc277a7223f
+/-- Atlas table cell `integral_unstable_stems_33_42.n2_i36`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/6)^2 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n2_i36 :
+    Nonempty (Additive (SpherePi 2 36) ≃+ (ZMod 6 × ZMod 6) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n2_i36
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n2_i37  sha256:78d6ba1eb569489a
+/-- Atlas table cell `integral_unstable_stems_33_42.n2_i37`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/84 + Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n2_i37 :
+    Nonempty (Additive (SpherePi 2 37) ≃+ ZMod 84 × ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n2_i37
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n2_i38  sha256:0c70417945e41cd2
+/-- Atlas table cell `integral_unstable_stems_33_42.n2_i38`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/1596 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n2_i38 :
+    Nonempty (Additive (SpherePi 2 38) ≃+ ZMod 1596 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n2_i38
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n2_i39  sha256:944de161e8973d9b
+/-- Atlas table cell `integral_unstable_stems_33_42.n2_i39`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n2_i39 :
+    Nonempty (Additive (SpherePi 2 39) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n2_i39
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n2_i40  sha256:9bfd5e31264b662b
+/-- Atlas table cell `integral_unstable_stems_33_42.n2_i40`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n2_i40 :
+    Nonempty (Additive (SpherePi 2 40) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n2_i40
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n2_i41  sha256:56c845433b4fdc81
+/-- Atlas table cell `integral_unstable_stems_33_42.n2_i41`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/330. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n2_i41 :
+    Nonempty (Additive (SpherePi 2 41) ≃+ ZMod 330) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n2_i41
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n2_i42  sha256:0f44363e3b3b2fb2
+/-- Atlas table cell `integral_unstable_stems_33_42.n2_i42`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/330 + Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n2_i42 :
+    Nonempty (Additive (SpherePi 2 42) ≃+ ZMod 330 × ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n2_i42
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n2_i43  sha256:c90bc9c2975f34bf
+/-- Atlas table cell `integral_unstable_stems_33_42.n2_i43`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n2_i43 :
+    Nonempty (Additive (SpherePi 2 43) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n2_i43
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n2_i44  sha256:6d21bf382d6feb53
+/-- Atlas table cell `integral_unstable_stems_33_42.n2_i44`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n2_i44 :
+    Nonempty (Additive (SpherePi 2 44) ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n2_i44
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n30_i65  sha256:369a966d3168087a
+/-- Atlas table cell `integral_unstable_stems_33_42.n30_i65`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/28728 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n30_i65 :
+    Nonempty (Additive (SpherePi 30 65) ≃+ ZMod 28728 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n30_i65
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n30_i66  sha256:7f337261c8421839
+/-- Atlas table cell `integral_unstable_stems_33_42.n30_i66`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/240 + Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n30_i66 :
+    Nonempty (Additive (SpherePi 30 66) ≃+ ZMod 240 × ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n30_i66
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n30_i67  sha256:4b846ad400f6aa4f
+/-- Atlas table cell `integral_unstable_stems_33_42.n30_i67`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n30_i67 :
+    Nonempty (Additive (SpherePi 30 67) ≃+ ZMod 12 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n30_i67
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n30_i68  sha256:407364f71bd26dbf
+/-- Atlas table cell `integral_unstable_stems_33_42.n30_i68`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/240 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n30_i68 :
+    Nonempty (Additive (SpherePi 30 68) ≃+ ZMod 240 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n30_i68
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n30_i69  sha256:26a4a53ac8d2e614
+/-- Atlas table cell `integral_unstable_stems_33_42.n30_i69`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + (Z/6)^2 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n30_i69 :
+    Nonempty (Additive (SpherePi 30 69) ≃+ ZMod 13200 × (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n30_i69
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n30_i71  sha256:bb37adf5736abb1a
+/-- Atlas table cell `integral_unstable_stems_33_42.n30_i71`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n30_i71 :
+    Nonempty (Additive (SpherePi 30 71) ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n30_i71
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n30_i72  sha256:c2b0770be78dcb63
+/-- Atlas table cell `integral_unstable_stems_33_42.n30_i72`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/24)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n30_i72 :
+    Nonempty (Additive (SpherePi 30 72) ≃+ (ZMod 24 × ZMod 24) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n30_i72
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n31_i64  sha256:4919eea46ed2b46b
+/-- Atlas table cell `integral_unstable_stems_33_42.n31_i64`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n31_i64 :
+    Nonempty (Additive (SpherePi 31 64) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n31_i64
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n31_i68  sha256:dd8a8197d346f9c0
+/-- Atlas table cell `integral_unstable_stems_33_42.n31_i68`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n31_i68 :
+    Nonempty (Additive (SpherePi 31 68) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n31_i68
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n31_i69  sha256:ee4f08e7be7b7c29
+/-- Atlas table cell `integral_unstable_stems_33_42.n31_i69`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/240 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n31_i69 :
+    Nonempty (Additive (SpherePi 31 69) ≃+ ZMod 240 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n31_i69
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n31_i70  sha256:91ad1bef1a3445fa
+/-- Atlas table cell `integral_unstable_stems_33_42.n31_i70`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/6 + (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n31_i70 :
+    Nonempty (Additive (SpherePi 31 70) ≃+ ZMod 13200 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n31_i70
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n31_i72  sha256:53cd64c30eb45fbf
+/-- Atlas table cell `integral_unstable_stems_33_42.n31_i72`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n31_i72 :
+    Nonempty (Additive (SpherePi 31 72) ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n31_i72
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n31_i73  sha256:b71482f03342ad86
+/-- Atlas table cell `integral_unstable_stems_33_42.n31_i73`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n31_i73 :
+    Nonempty (Additive (SpherePi 31 73) ≃+ ZMod 24 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n31_i73
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n32_i65  sha256:23ac7d91c3673d5b
+/-- Atlas table cell `integral_unstable_stems_33_42.n32_i65`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n32_i65 :
+    Nonempty (Additive (SpherePi 32 65) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n32_i65
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n32_i69  sha256:44fecbd4600ad350
+/-- Atlas table cell `integral_unstable_stems_33_42.n32_i69`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n32_i69 :
+    Nonempty (Additive (SpherePi 32 69) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n32_i69
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n32_i70  sha256:5502573e8b28ba5b
+/-- Atlas table cell `integral_unstable_stems_33_42.n32_i70`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/240)^2 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n32_i70 :
+    Nonempty (Additive (SpherePi 32 70) ≃+ (ZMod 240 × ZMod 240) × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n32_i70
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n32_i71  sha256:76c7127746d69dae
+/-- Atlas table cell `integral_unstable_stems_33_42.n32_i71`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/6 + (Z/2)^9. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n32_i71 :
+    Nonempty (Additive (SpherePi 32 71) ≃+ ZMod 13200 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n32_i71
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n32_i74  sha256:64b59ada5892026f
+/-- Atlas table cell `integral_unstable_stems_33_42.n32_i74`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/504 + Z/24 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n32_i74 :
+    Nonempty (Additive (SpherePi 32 74) ≃+ ZMod 504 × ZMod 24 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n32_i74
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n33_i66  sha256:e9ff73684b846fc0
+/-- Atlas table cell `integral_unstable_stems_33_42.n33_i66`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n33_i66 :
+    Nonempty (Additive (SpherePi 33 66) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n33_i66
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n33_i71  sha256:d61a2a3263052872
+/-- Atlas table cell `integral_unstable_stems_33_42.n33_i71`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/240 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n33_i71 :
+    Nonempty (Additive (SpherePi 33 71) ≃+ ZMod 240 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n33_i71
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n33_i72  sha256:4af93deee1958d53
+/-- Atlas table cell `integral_unstable_stems_33_42.n33_i72`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/6 + (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n33_i72 :
+    Nonempty (Additive (SpherePi 33 72) ≃+ ZMod 13200 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n33_i72
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n33_i74  sha256:2809c3a03714383b
+/-- Atlas table cell `integral_unstable_stems_33_42.n33_i74`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n33_i74 :
+    Nonempty (Additive (SpherePi 33 74) ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n33_i74
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n33_i75  sha256:e6664ba71050b1d5
+/-- Atlas table cell `integral_unstable_stems_33_42.n33_i75`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n33_i75 :
+    Nonempty (Additive (SpherePi 33 75) ≃+ ZMod 24 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n33_i75
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n34_i67  sha256:799edf0aaedf1a66
+/-- Atlas table cell `integral_unstable_stems_33_42.n34_i67`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n34_i67 :
+    Nonempty (Additive (SpherePi 34 67) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n34_i67
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n34_i73  sha256:9fb2a9dceb005777
+/-- Atlas table cell `integral_unstable_stems_33_42.n34_i73`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + Z/6 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n34_i73 :
+    Nonempty (Additive (SpherePi 34 73) ≃+ ZMod 13200 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n34_i73
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n34_i75  sha256:2eda85d6ee36029c
+/-- Atlas table cell `integral_unstable_stems_33_42.n34_i75`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n34_i75 :
+    Nonempty (Additive (SpherePi 34 75) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n34_i75
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n34_i76  sha256:2b59c7242c7d95a1
+/-- Atlas table cell `integral_unstable_stems_33_42.n34_i76`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n34_i76 :
+    Nonempty (Additive (SpherePi 34 76) ≃+ ZMod 24 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n34_i76
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n35_i76  sha256:6bc3deaabfefb5cf
+/-- Atlas table cell `integral_unstable_stems_33_42.n35_i76`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n35_i76 :
+    Nonempty (Additive (SpherePi 35 76) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n35_i76
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n35_i77  sha256:9d3d9263397ec554
+/-- Atlas table cell `integral_unstable_stems_33_42.n35_i77`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n35_i77 :
+    Nonempty (Additive (SpherePi 35 77) ≃+ ZMod 24 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n35_i77
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n37_i79  sha256:4c3af8fb652edc9d
+/-- Atlas table cell `integral_unstable_stems_33_42.n37_i79`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n37_i79 :
+    Nonempty (Additive (SpherePi 37 79) ≃+ ZMod 24 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n37_i79
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n3_i36  sha256:96d34451823a0f87
+/-- Atlas table cell `integral_unstable_stems_33_42.n3_i36`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/6)^2 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n3_i36 :
+    Nonempty (Additive (SpherePi 3 36) ≃+ (ZMod 6 × ZMod 6) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n3_i36
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n3_i37  sha256:0b7d43c8318469e0
+/-- Atlas table cell `integral_unstable_stems_33_42.n3_i37`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/84 + Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n3_i37 :
+    Nonempty (Additive (SpherePi 3 37) ≃+ ZMod 84 × ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n3_i37
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n3_i38  sha256:cbca2669f376773a
+/-- Atlas table cell `integral_unstable_stems_33_42.n3_i38`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/1596 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n3_i38 :
+    Nonempty (Additive (SpherePi 3 38) ≃+ ZMod 1596 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n3_i38
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n3_i39  sha256:cb5fe017e1e7a6c4
+/-- Atlas table cell `integral_unstable_stems_33_42.n3_i39`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n3_i39 :
+    Nonempty (Additive (SpherePi 3 39) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n3_i39
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n3_i40  sha256:989a4e97521aea38
+/-- Atlas table cell `integral_unstable_stems_33_42.n3_i40`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n3_i40 :
+    Nonempty (Additive (SpherePi 3 40) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n3_i40
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n3_i41  sha256:1b8aff2f0d3e1ec8
+/-- Atlas table cell `integral_unstable_stems_33_42.n3_i41`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/330. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n3_i41 :
+    Nonempty (Additive (SpherePi 3 41) ≃+ ZMod 330) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n3_i41
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n3_i42  sha256:00ff3a4121b48cfe
+/-- Atlas table cell `integral_unstable_stems_33_42.n3_i42`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/330 + Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n3_i42 :
+    Nonempty (Additive (SpherePi 3 42) ≃+ ZMod 330 × ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n3_i42
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n3_i43  sha256:bcd2296238907a19
+/-- Atlas table cell `integral_unstable_stems_33_42.n3_i43`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n3_i43 :
+    Nonempty (Additive (SpherePi 3 43) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n3_i43
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n3_i44  sha256:e555c9ad0c938ece
+/-- Atlas table cell `integral_unstable_stems_33_42.n3_i44`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n3_i44 :
+    Nonempty (Additive (SpherePi 3 44) ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n3_i44
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n3_i45  sha256:b44b7a6b0702965a
+/-- Atlas table cell `integral_unstable_stems_33_42.n3_i45`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n3_i45 :
+    Nonempty (Additive (SpherePi 3 45) ≃+ ZMod 12 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n3_i45
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n4_i37  sha256:bb233ec7aa081aa8
+/-- Atlas table cell `integral_unstable_stems_33_42.n4_i37`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/120 + Z/24 + (Z/6)^2 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n4_i37 :
+    Nonempty (Additive (SpherePi 4 37) ≃+ ZMod 120 × ZMod 24 × (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n4_i37
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n4_i38  sha256:0e5fd88f03cde413
+/-- Atlas table cell `integral_unstable_stems_33_42.n4_i38`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/14280 + Z/12 + (Z/6)^2 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n4_i38 :
+    Nonempty (Additive (SpherePi 4 38) ≃+ ZMod 14280 × ZMod 12 × (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n4_i38
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n4_i39  sha256:722b3b29eeb48f0d
+/-- Atlas table cell `integral_unstable_stems_33_42.n4_i39`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/3192 + Z/4 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n4_i39 :
+    Nonempty (Additive (SpherePi 4 39) ≃+ ZMod 3192 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n4_i39
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n4_i40  sha256:776bd6585f54ca89
+/-- Atlas table cell `integral_unstable_stems_33_42.n4_i40`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + Z/6 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n4_i40 :
+    Nonempty (Additive (SpherePi 4 40) ≃+ ZMod 12 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n4_i40
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n4_i43  sha256:e92da4088abfc9fc
+/-- Atlas table cell `integral_unstable_stems_33_42.n4_i43`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/330 + (Z/6)^2 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n4_i43 :
+    Nonempty (Additive (SpherePi 4 43) ≃+ ZMod 330 × (ZMod 6 × ZMod 6) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n4_i43
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n4_i44  sha256:a6941f496a8fc537
+/-- Atlas table cell `integral_unstable_stems_33_42.n4_i44`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/6)^2 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n4_i44 :
+    Nonempty (Additive (SpherePi 4 44) ≃+ (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n4_i44
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n4_i45  sha256:29aa02d08b09b20a
+/-- Atlas table cell `integral_unstable_stems_33_42.n4_i45`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/600 + Z/4 + (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n4_i45 :
+    Nonempty (Additive (SpherePi 4 45) ≃+ ZMod 600 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n4_i45
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n4_i46  sha256:601869967b9067f5
+/-- Atlas table cell `integral_unstable_stems_33_42.n4_i46`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6600 + Z/12 + (Z/6)^2 + (Z/2)^9. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n4_i46 :
+    Nonempty (Additive (SpherePi 4 46) ≃+ ZMod 6600 × ZMod 12 × (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n4_i46
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n5_i38  sha256:ff8134d9dc27df37
+/-- Atlas table cell `integral_unstable_stems_33_42.n5_i38`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n5_i38 :
+    Nonempty (Additive (SpherePi 5 38) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n5_i38
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n5_i39  sha256:62c3deb6943233b4
+/-- Atlas table cell `integral_unstable_stems_33_42.n5_i39`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/504 + Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n5_i39 :
+    Nonempty (Additive (SpherePi 5 39) ≃+ ZMod 504 × ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n5_i39
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n5_i40  sha256:41d1006f846d2412
+/-- Atlas table cell `integral_unstable_stems_33_42.n5_i40`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/9576 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n5_i40 :
+    Nonempty (Additive (SpherePi 5 40) ≃+ ZMod 9576 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n5_i40
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n5_i41  sha256:00231b4360644e48
+/-- Atlas table cell `integral_unstable_stems_33_42.n5_i41`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n5_i41 :
+    Nonempty (Additive (SpherePi 5 41) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n5_i41
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n5_i42  sha256:6a16083a2d2e6d55
+/-- Atlas table cell `integral_unstable_stems_33_42.n5_i42`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n5_i42 :
+    Nonempty (Additive (SpherePi 5 42) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n5_i42
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n5_i43  sha256:f124ea644624c4ad
+/-- Atlas table cell `integral_unstable_stems_33_42.n5_i43`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/150 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n5_i43 :
+    Nonempty (Additive (SpherePi 5 43) ≃+ ZMod 150 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n5_i43
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n5_i44  sha256:0a5287c8347a7a2e
+/-- Atlas table cell `integral_unstable_stems_33_42.n5_i44`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/1650 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n5_i44 :
+    Nonempty (Additive (SpherePi 5 44) ≃+ ZMod 1650 × ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n5_i44
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n5_i45  sha256:77d998a00553b730
+/-- Atlas table cell `integral_unstable_stems_33_42.n5_i45`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/6)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n5_i45 :
+    Nonempty (Additive (SpherePi 5 45) ≃+ (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n5_i45
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n5_i46  sha256:187261a2307bbaf8
+/-- Atlas table cell `integral_unstable_stems_33_42.n5_i46`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n5_i46 :
+    Nonempty (Additive (SpherePi 5 46) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n5_i46
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n5_i47  sha256:c59ceef9bebe90de
+/-- Atlas table cell `integral_unstable_stems_33_42.n5_i47`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n5_i47 :
+    Nonempty (Additive (SpherePi 5 47) ≃+ ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n5_i47
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n6_i39  sha256:5d8f986d5b563722
+/-- Atlas table cell `integral_unstable_stems_33_42.n6_i39`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n6_i39 :
+    Nonempty (Additive (SpherePi 6 39) ≃+ ZMod 12 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n6_i39
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n6_i43  sha256:4584f35a8984b2a3
+/-- Atlas table cell `integral_unstable_stems_33_42.n6_i43`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n6_i43 :
+    Nonempty (Additive (SpherePi 6 43) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n6_i43
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n6_i44  sha256:285cd95b7cc472e8
+/-- Atlas table cell `integral_unstable_stems_33_42.n6_i44`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/600 + Z/12 + Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n6_i44 :
+    Nonempty (Additive (SpherePi 6 44) ≃+ ZMod 600 × ZMod 12 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n6_i44
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n6_i45  sha256:87d2e258974ee7c0
+/-- Atlas table cell `integral_unstable_stems_33_42.n6_i45`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/59400 + Z/12 + Z/6 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n6_i45 :
+    Nonempty (Additive (SpherePi 6 45) ≃+ ZMod 59400 × ZMod 12 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n6_i45
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n6_i46  sha256:1615291fea097eda
+/-- Atlas table cell `integral_unstable_stems_33_42.n6_i46`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/28728 + (Z/6)^2 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n6_i46 :
+    Nonempty (Additive (SpherePi 6 46) ≃+ ZMod 28728 × (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n6_i46
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n6_i47  sha256:ae1dd3b504d04404
+/-- Atlas table cell `integral_unstable_stems_33_42.n6_i47`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/6)^2 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n6_i47 :
+    Nonempty (Additive (SpherePi 6 47) ≃+ ZMod 12 × (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n6_i47
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n7_i40  sha256:f5ac1e2c566cf1a6
+/-- Atlas table cell `integral_unstable_stems_33_42.n7_i40`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n7_i40 :
+    Nonempty (Additive (SpherePi 7 40) ≃+ ZMod 12 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n7_i40
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n7_i43  sha256:af1f9b1eba8b6a8d
+/-- Atlas table cell `integral_unstable_stems_33_42.n7_i43`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n7_i43 :
+    Nonempty (Additive (SpherePi 7 43) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n7_i43
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n7_i44  sha256:bf3e7d71971ddfaa
+/-- Atlas table cell `integral_unstable_stems_33_42.n7_i44`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n7_i44 :
+    Nonempty (Additive (SpherePi 7 44) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n7_i44
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n7_i45  sha256:aa81751cfea83f98
+/-- Atlas table cell `integral_unstable_stems_33_42.n7_i45`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/600 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n7_i45 :
+    Nonempty (Additive (SpherePi 7 45) ≃+ ZMod 600 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n7_i45
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n7_i46  sha256:b36316fef908956a
+/-- Atlas table cell `integral_unstable_stems_33_42.n7_i46`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6600 + Z/6 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n7_i46 :
+    Nonempty (Additive (SpherePi 7 46) ≃+ ZMod 6600 × ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n7_i46
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n8_i41  sha256:85a18c049f908f35
+/-- Atlas table cell `integral_unstable_stems_33_42.n8_i41`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/24 + Z/12 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n8_i41 :
+    Nonempty (Additive (SpherePi 8 41) ≃+ ZMod 24 × ZMod 12 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n8_i41
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n8_i44  sha256:85c81d475114c9b2
+/-- Atlas table cell `integral_unstable_stems_33_42.n8_i44`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/6)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n8_i44 :
+    Nonempty (Additive (SpherePi 8 44) ≃+ (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n8_i44
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n8_i45  sha256:3263db3ee0c7debc
+/-- Atlas table cell `integral_unstable_stems_33_42.n8_i45`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/192 + (Z/6)^2 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n8_i45 :
+    Nonempty (Additive (SpherePi 8 45) ≃+ ZMod 192 × (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n8_i45
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n8_i46  sha256:f2e93281024a5445
+/-- Atlas table cell `integral_unstable_stems_33_42.n8_i46`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/81600 + Z/120 + (Z/2)^10. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n8_i46 :
+    Nonempty (Additive (SpherePi 8 46) ≃+ ZMod 81600 × ZMod 120 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n8_i46
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n9_i42  sha256:d5935fd6be4148f5
+/-- Atlas table cell `integral_unstable_stems_33_42.n9_i42`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n9_i42 :
+    Nonempty (Additive (SpherePi 9 42) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n9_i42
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n9_i43  sha256:3c67e83b0c56987d
+/-- Atlas table cell `integral_unstable_stems_33_42.n9_i43`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/216 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n9_i43 :
+    Nonempty (Additive (SpherePi 9 43) ≃+ ZMod 216 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n9_i43
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n9_i45  sha256:f5929a935509e950
+/-- Atlas table cell `integral_unstable_stems_33_42.n9_i45`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/6)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n9_i45 :
+    Nonempty (Additive (SpherePi 9 45) ≃+ ZMod 6 × ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n9_i45
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n9_i46  sha256:1d776e97cb5f8000
+/-- Atlas table cell `integral_unstable_stems_33_42.n9_i46`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n9_i46 :
+    Nonempty (Additive (SpherePi 9 46) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n9_i46
+
+-- ATLAS-STUB-BEGIN: integral_unstable_stems_33_42.n9_i48  sha256:5d3a6c73a23e7400
+/-- Atlas table cell `integral_unstable_stems_33_42.n9_i48`: Integral unstable groups in the 33- to 42-stems, from primary parts.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/13200 + (Z/6)^2 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/integral_unstable_stems_33_42/). -/
+theorem integral_unstable_stems_33_42.n9_i48 :
+    Nonempty (Additive (SpherePi 9 48) ≃+ ZMod 13200 × (ZMod 6 × ZMod 6) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: integral_unstable_stems_33_42.n9_i48
+
 end AtlasOfSpheres.ClassicalUnstable

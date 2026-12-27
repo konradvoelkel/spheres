@@ -104,6 +104,33 @@ The class stands for a generator of the image of J at the prime 2, except in the
 
 Miller found the reason in one line of numbers. On the first line of the Adams–Novikov spectral sequence the transfer hits a subgroup of index 2, except in the stems 1 and 3, where it hits everything [@Miller1982Bernoulli, Theorem 4.6, p. 448]. It is given by Bernoulli numbers, once more. They can be formed for every formal group in place of the exponential function, and the denominators of $B_n/n$ are never worse than the classical ones [@Miller1982Bernoulli, Theorem 1.3, p. 438]. How formal groups govern the stems is told in [the chromatic picture](/notes/the-chromatic-picture/).
 
+## What the K-theory of the integers keeps
+
+A finite set spans a free abelian group. As the stems are built from [finite sets and their permutations](/notes/permutations/), this gives a map $\pi^s_n\to K_n(\mathbb{Z})$ to the algebraic K-theory of the integers. What survives? Most of the answer is in a letter that Quillen wrote to Milnor in 1972 [@Quillen1976LetterMilnor, p. 5]. The whole answer is known today [@Mitchell1994LQ, Theorem 3.1, p. 182; @Weibel2013KBook, Ch. VI, Remark 2.1.3, p. 7, and Table 10.1.1, p. 60]:
+
+| Stem | Classes | In $K_*(\mathbb{Z})$ | First groups $K_n(\mathbb{Z})$ |
+|---|---|---|---|
+| $8k+3$ | image of J, order $a$ | $\mathbb{Z}/a$, of index 2 in $\mathbb{Z}/2a$ | $\mathbb{Z}/48$, $\mathbb{Z}/1008$, $\mathbb{Z}/528$ |
+| $8k+7$ | image of J, order $a$ | the whole group | $\mathbb{Z}/240$, $\mathbb{Z}/480$, $\mathbb{Z}/65520$ |
+| $8k+1$, $8k+2$ | $\mu$, $\eta\mu$ | a summand $\mathbb{Z}/2$ | $\mathbb{Z}/2$ in degrees 1 and 2 |
+| $8k$, $8k+1$, $k\geq1$ | image of J, order 2 | zero | |
+
+Here $\mu=\eta$ for $k=0$. All other classes go to zero, because the map factors through the image of J taken together with the $\mu$ [@Mitchell1994LQ, p. 183]. So $K_*(\mathbb{Z})$ sees the regular part of the stems and nothing else.
+
+Two of these lines Quillen could not decide. The letter leaves open if the image of J is a summand in the stems $8k+3$, and suspects that it dies in the stems $8k$ and $8k+1$. Lee and Szczarba (stem 3) and Browder showed the first to be false, and Waldhausen showed in 1982 that the suspicion was right [@Mitchell1994LQ, Theorem 3.1].
+
+**Finite fields** already see most of it. Quillen had found their K-groups two years before, $K_{2i-1}(\mathbb{F}_q)=\mathbb{Z}/(q^i-1)$ and zero in even degrees $2i>0$ [@Quillen1971Cohomology, Theorem 1, p. 51]. On the stem $4n-1$ the map to $K_{4n-1}(\mathbb{F}_p)=\mathbb{Z}/(p^{2n}-1)$ is, up to sign, the complex e-invariant without its $p$-part [@Quillen1976LetterMilnor, pp. 5–7]. So we can compute how large the image of J remains over each field:
+
+| Stem | image of J | $\mathbb{F}_2$ | $\mathbb{F}_3$ | $\mathbb{F}_5$ | $\mathbb{F}_7$ | $\mathbb{F}_{11}$ |
+|---|---|---|---|---|---|---|
+| 3 | 24 | 3 | 4 | 12 | 12 | 12 |
+| 7 | 240 | 15 | 80 | 48 | 240 | 240 |
+| 11 | 504 | 63 | 28 | 252 | 36 | 252 |
+| 15 | 480 | 15 | 160 | 96 | 480 | 480 |
+| 19 | 264 | 33 | 44 | 132 | 132 | 12 |
+
+In the stems 7 and 15 one field is enough: $7^4-1=2400$ is divisible by 240, and $7^8-1$ by 480. In the stems $8k+3$ no finite field sees the element of order 2, for example $12\nu=\eta^3$ in stem 3. The integers do see it, through their embedding into the real numbers.
+
 ## Where the classes are born
 
 At an odd prime $p$, an element of order $p^t$ in the image of J exists already on $S^{2t+1}$ and not on $S^{2t}$ ([Gray 1969](/refs/#ref-Gray1969), Main Theorem 6.2; the second half is Hoffman's). Large order needs a large

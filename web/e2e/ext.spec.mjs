@@ -171,7 +171,7 @@ test("Ext over ℝ: a chart for each coweight, and every circle leads to its cla
   expect(w.errors).toEqual([]);
 });
 
-test("Ext over C₂: charts and lists of the negative cone, the counts link the groups, the printed tables", async ({ page, baseURL }) => {
+test("Ext over C₂: charts and lists of the negative cone, the counts link the groups, the Adams spectral sequence, the printed tables", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/ext/c2/");
   await expect(page.locator("main svg.ext-chart[viewBox]")).toHaveCount(22);
@@ -185,6 +185,11 @@ test("Ext over C₂: charts and lists of the negative cone, the counts link the 
   const cell = page.locator("#counts-negative + .tablewrap tbody tr").nth(15).locator("td").last();
   await expect(cell).toHaveText("0 + 12");
   await expect(cell.locator("a")).toHaveAttribute("href", /#cell=/);
+  // the Adams spectral sequence: a differential, and the group at (18,16), which entered the atlas from here
+  await expect(page.locator("#differentials ~ details").first().locator("tbody tr")).toHaveCount(5);
+  const group = page.locator("#groups ~ .tablewrap").first().locator("tbody tr").nth(17).locator("td").nth(3);
+  await expect(group).toHaveText("(ℤ/8)² ⊕ (ℤ/2)²");
+  await expect(group.locator("a")).toHaveAttribute("href", /#cell=/);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect(w.errors).toEqual([]);
@@ -265,13 +270,13 @@ test("the page of a stable stem to 60 names its generators and products (SPEC §
 
 test("the drawer gives the order of the 2-primary part on the integral base too (SPEC §2.3.2)", async ({ page }) => {
   const dd = page.locator("#drawer dt", { hasText: /^Known$/ }).locator("xpath=following-sibling::dd[1]");
-  await page.goto("/classical-unstable/#cell=8_46"); // after Baer; the integral base has the 5-primary part only
+  await page.goto("/classical-unstable/#cell=4_49"); // after Baer; the integral base has the 5-primary part only
   await expect(dd).toContainText("2-primary torsion of order between");
   await expect(dd.locator('a[href*="baer_orders_stems_33_50"]')).toBeVisible();
   // ... which our own argument narrows: that order first, both with their source
   await expect(dd.locator("a").first()).toHaveAttribute("href", /baer_orders_narrowed_stems_36_50/);
   await expect(dd).toContainText("; concluded here)");
-  await page.goto("/classical-unstable/?base=two_primary#cell=8_46");
+  await page.goto("/classical-unstable/?base=two_primary#cell=4_49");
   await expect(dd).toContainText("by counting in the isomorphism with");
   await expect(dd).toHaveCount(1); // once, on its own base
   const row = (name) => page.locator("#drawer dt", { hasText: name }).locator("xpath=following-sibling::dd[1]");

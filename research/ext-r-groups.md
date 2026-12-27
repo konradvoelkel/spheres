@@ -99,6 +99,9 @@ Cells are (coweight, stem). The last column lists the cells where another group 
   independent of the rules, but not of the $E_\infty$-page. The known groups open if rules 1, 3, 4 or 5 are left out, so they test these. **Rules 2, 6, 7, 8 and (a) to (d) are not tested by them.**
 - **Orders over ℂ.** By Corollary 3.8 the orders over ℝ and the ranks of ρ give the orders over ℂ. In 124 cells with stems to 22 they agree with `motivic-c-adams-2.json`. A further hidden extension by ρ would make the numbers too small, so this confirms, in these cells, that Table 14 is complete. BI prove Proposition 9.1 by the same count; ours is a separate calculation.
 - **Groups over ℂ.** The same sequence restricts the groups, by the Littlewood–Richardson rule for subgroups and quotients of abelian 2-groups. It uses the orders and Table 14 and none of the rules. All 158 results fit. Of the 966 other groups of the right order in 39 cells of `r_stems_adams_8_11`, changed one at a time, 205 also fit; in 9 cells none does: (8,15), (8,17), (8,20), (9,16), (9,18), (9,19), (9,22), (10,14), (11,20).
+- **Mahowald's table of 1967.** For $s\geq2w$ the $C_2$-equivariant group, which is ours over ℝ when $2w-s<5$, is $\pi_c\oplus\pi_c(P_{-w})$, with the stunted projective space $P_{-w}$ (`fixed_points_split`, `fixed_points_split_2w`). Table 4.1 of *The metastable homotopy of $S^n$* has these groups ($k=s$, $n\equiv-w$ mod 16) and uses neither ℝ nor $C_2$.
+  In the coweights 8 to 11, stems 14 to 22, it gives our group in 22 of 24 cells. In (8,14) and (11,21) the order agrees, and the table lacks an extension by 2 that is a product on our last page: $h_0\cdot\tau^2h_3^2$, and $(h_0+\rho h_1)\cdot\tau^2h_2^2h_4=\rho^2\tau h_4c_0$. For $s<2w$ the orders fit, except in (11,23), where the printed $2^{12}$ does not fit its neighbours and $2^{11}$, ours, does.
+  For these two §8 has a second argument, without ℝ. So most groups of coweights 8 to 11 from stem 14 on have an independent test, (11,19) among them, where (c) and (d) are used; for (a), in stem 23, only the order is tested. Test: `tests/test_c2_stems_from_r.py`; correction: `mahowald_1967_table_4_1_three_entries`.
 - **Names.** A printed name fixes a class up to multiples of ρ. With each other choice for the names in Tables 14 to 16 either a row contradicts the page or the groups are the same.
 - **Multiples of rows.** Each product of a row of Tables 14 to 16 with a class of the page that is not 0 lies in the image that the page and the tables allow (35 products). One row is missing as a row: ρ times that of $h_2f_0$ in Table 16; the program adds it.
 
@@ -142,3 +145,23 @@ In place of the first paragraph of "Which groups follow":
 And after the paragraph on the 95 known groups:
 
 > These known groups do not test every rule. A second test does not use the rules at all: multiplication by ρ ties the groups over ℝ to those over ℂ in a long exact sequence. All our groups fit it.
+
+## 8. Two entries of Mahowald's table, without ℝ
+
+Table 4.1 prints $(\mathbb Z/2)^3$ for $\pi_8(P_{-6})$ ($k=14$, $n\equiv10$) and $\mathbb Z/8\oplus(\mathbb Z/2)^3$ for $\pi_{11}(P_{-10})$ ($k=21$, $n\equiv6$). **Both are impossible if the printed orders are right.** The argument is ours, by Claude; nobody has refereed it. It uses the printed orders, classical stems, and Ext of $P_n$ over the Steenrod algebra, computed in `tests/test_stunted_projective_ext.py`. $f$ is the filtration.
+
+**$\pi_8(P_{-6})$, order $2^3$.**
+
+1. Ext in this stem has dimension 1 in each $f=1,\dots,6$, and as an $h_0$-module it is two towers, $f=1,2,3$ and $f=4,5,6$.
+2. The differentials commute with $h_0$. So the cycles in a tower, and the boundaries, are closed under $h_0$, and what survives of a tower is an interval.
+3. Three classes survive in two towers, so two of them are neighbours in one tower: some $x$ has $2x\neq0$.
+
+**$\pi_{11}(P_{-10})$, order $2^6$.** Ext in this stem: $a$ in $f=2$; $h_0a\neq0$ and one more class in $f=3$; one class in $f=4$; a tower $g,h_0g,h_0^2g$ in $f=9,10,11$.
+
+1. *The tower survives.* Nothing in stem 10 is above $f=6$, so its classes are cycles. In stem 11 the map $P_{-10}\to P_{-9}$ is an isomorphism on Ext for $f\geq9$, as the sphere $S^{-10}$ has nothing there (the classical stems 21 and 20, $f\geq9$). In $\pi_{11}(P_{-9})$ ($k=20$, $n\equiv7$) the printed order $2^6$ is that of Ext, so no differential enters. So none enters the tower of $P_{-10}$ either.
+2. *There is $\alpha$ of the class $a$.* The connecting map $t\colon\pi_c(P_{-w})\to\pi_{c+w}$ of $S^{-w-1}\to P_{-w-1}\to P_{-w}$ is the forgetful map from the kernel of the fixed point map in $\pi^{C_2}_{c+w,w}$. The orders printed for $n\equiv7,8$, $13\leq k\leq18$, give that $t\colon\pi_{10}(P_{-8})\to\pi_{18}$ is onto. So $\nu_4=t(\beta)$. Multiply $\beta$ by the Hopf map in $\pi^{C_2}_{3,2}$, which lies over $\nu$:
+   as the kernels form an ideal, $\nu\nu_4=t(\alpha)$ with $\alpha\in\pi_{11}(P_{-10})$. $\nu\nu_4$ has the class $h_2^2h_4$ in filtration 3, and $t$ is 0 in mod 2 cohomology, so it raises the filtration. So $\alpha$ has filtration at most 2, and $a$ is the only class there.
+3. *$2\alpha$ has filtration 3.* $h_0a$ could only be hit from stem 12, $f\leq1$, where there is nothing.
+4. Let $\gamma$ be an element of the class $g$. Then $2\gamma$ has order at least 4, and each non-zero multiple of it has filtration at least 10. So $2\alpha$ is not one of them, and twice the group has more than 4 elements. Twice $\mathbb Z/8\oplus(\mathbb Z/2)^3$ has 4.
+
+Step 2 uses the $C_2$-equivariant stems for the multiplication only, not their groups.
