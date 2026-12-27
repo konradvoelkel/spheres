@@ -293,8 +293,10 @@ test("the drawer gives the order of the 2-primary part on the integral base too 
   await expect(dd).toContainText("by counting in the isomorphism with");
   await expect(dd).toHaveCount(1); // once, on its own base
   const row = (name) => page.locator("#drawer dt", { hasText: name }).locator("xpath=following-sibling::dd[1]");
-  await expect(row(/^Status$/)).toContainText("its order is concluded here");
+  await expect(row(/^Status$/)).toContainText("the bounds on its order are concluded here");
   await expect(row(/^All values here$/)).toContainText("2-primary torsion of order between");
+  await page.goto("/classical-unstable/?base=two_primary#cell=13_61"); // narrowed to one order
+  await expect(row(/^Status$/)).toContainText("its order is concluded here");
   await page.goto("/classical-unstable/#cell=8_15"); // a whole group: nothing to add
   await expect(page.locator("#drawer")).toBeVisible();
   await expect(dd).toHaveCount(0);
