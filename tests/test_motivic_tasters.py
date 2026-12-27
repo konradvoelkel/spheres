@@ -123,7 +123,9 @@ def test_the_cycle_on_three_axes() -> None:
     # the printed matrix is conjugate: the same trace and determinant, and of order 3
     m = ((0, -1), (1, -1))
 
-    def mul(a: tuple, b: tuple) -> tuple:
+    def mul(
+        a: tuple[tuple[int, ...], ...], b: tuple[tuple[int, ...], ...]
+    ) -> tuple[tuple[int, ...], ...]:
         return tuple(
             tuple(sum(a[i][k] * b[k][j] for k in range(2)) for j in range(2))
             for i in range(2)

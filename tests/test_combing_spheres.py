@@ -105,7 +105,7 @@ def fields(n: int) -> int:
     m, e = n + 1, 0
     while m % 2 == 0:
         m, e = m // 2, e + 1
-    return 2 ** (e % 4) + 8 * (e // 4) - 1
+    return int(2 ** (e % 4) + 8 * (e // 4) - 1)
 
 
 def test_vector_fields() -> None:
