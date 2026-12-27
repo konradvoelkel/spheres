@@ -255,6 +255,20 @@ def test_submit(api: tuple[str, Store, web.App]) -> None:
     assert len(store.submissions()) == 1  # the honeypot one was dropped
 
 
+def test_the_form_says_what_is_wrong(api: tuple[str, Store, web.App]) -> None:
+    base, store, _ = api
+    for wrong, said in (
+        ({"proposed_status": "certain"}, "<li>status</li>"),
+        ({"description": ""}, "reference and description are required"),
+        ({"description": "", "about": "mistake"}, "a description is required"),
+        ({"about": "praise"}, "kind of submission"),
+        ({"name": "n" * 201}, "<li>name</li>"),
+    ):
+        st, body = req(base + "/api/submit", {**FORM, **wrong})
+        assert st == 400 and said in body, (wrong, body)
+    assert store.submissions() == []
+
+
 def test_submit_rate_limit(api: tuple[str, Store, web.App]) -> None:
     base, _store, _ = api
     codes = [req(base + "/api/submit", FORM)[0] for _ in range(11)]
@@ -639,6 +653,127 @@ def test_rebuild_request_is_served_once(
     (inc / "rebuild").touch()
     assert p.run_once() and not p.run_once()
     assert calls.read_text().count("x") == 1 and "built" in p.marker.read_text()
+
+
+def push_from_elsewhere(seed: Path, name: str) -> str:
+    """Somebody else's commit on origin/main, which the publisher's clone does not have yet."""
+    (seed / name).write_text("x\n", encoding="utf-8")
+    git(seed, "fetch", "-q", "origin")
+    git(seed, "reset", "-q", "--soft", "origin/main")
+    git(seed, "add", name)
+    who = ("-c", "user.name=t", "-c", "user.email=t@t")
+    git(seed, *who, "commit", "-qm", name, "--", name)
+    git(seed, "push", "-q", "origin", "main")
+    return git(seed, "rev-parse", "HEAD").strip()
+
+
+def test_publisher_starts_from_origin_whatever_its_clone_holds(
+    store: Store, repos: tuple[Path, Path], tmp_path: Path
+) -> None:
+    """Left over from a run that broke off: a changed file, a commit never pushed, a new file. None of it
+    may reach the site or the repository, and what others pushed meanwhile must."""
+    origin, clone = repos
+    other = push_from_elsewhere(tmp_path / "seed", "other.txt")
+    (clone / "unpushed.txt").write_text("x\n", encoding="utf-8")
+    git(clone, "add", "unpushed.txt")
+    who = ("-c", "user.name=t", "-c", "user.email=t@t")
+    git(clone, *who, "commit", "-qm", "never pushed")
+    with (clone / "data/atlas.yaml").open("a", encoding="utf-8") as fh:
+        fh.write("broken: [\n")
+    (clone / "untracked.txt").write_text("x\n", encoding="utf-8")
+    sid = store.add_submission({"reference": "R", "description": "D"})
+    store.decide(sid, "accepted", None, CONTRIB)
+    p = Publisher(store, clone, tmp_path / "www", build_cmd=["true"])
+    p.run_once()
+    s = sub(store, sid)
+    assert s["status"] == "published", s["error"]
+    assert git(origin, "rev-parse", "main~1").strip() == other
+    files = git(origin, "ls-tree", "--name-only", "main").split()
+    assert "other.txt" in files and "unpushed.txt" not in files
+    assert not (clone / "untracked.txt").exists()
+
+
+@pytest.mark.parametrize("times", [1, 2])
+def test_a_rejected_push_starts_over_once(
+    store: Store,
+    repos: tuple[Path, Path],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    times: int,
+) -> None:
+    """Somebody pushes between the publisher's fetch and its push: once, and it commits again on top of that;
+    twice, and the submission fails with the reason, nothing is built and nothing of it is on main."""
+    origin, clone = repos
+    built = tmp_path / "built"
+    p = Publisher(
+        store, clone, tmp_path / "www", build_cmd=["touch", str(built)]
+    )
+    plain = p.git
+    others: list[str] = []
+
+    def git_with_a_rival(
+        *args: str, check: bool = True
+    ) -> subprocess.CompletedProcess[str]:
+        if args[0] == "push" and len(others) < times:
+            name = f"other{len(others)}.txt"
+            others.append(push_from_elsewhere(tmp_path / "seed", name))
+        return plain(*args, check=check)
+
+    monkeypatch.setattr(p, "git", git_with_a_rival)
+    sid = store.add_submission({"reference": "R", "description": "D"})
+    store.decide(sid, "accepted", None, CONTRIB)
+    p.run_once()
+    s, head = sub(store, sid), git(origin, "rev-parse", "main").strip()
+    if times == 1:
+        assert s["status"] == "published" and s["commit_sha"] == head
+        assert git(origin, "rev-parse", "main~1").strip() == others[0]
+    else:
+        assert s["status"] == "failed" and "push:" in s["error"]
+        assert not s["commit_sha"]  # so a retry commits again
+        assert head == others[1] and not built.exists()
+
+
+def test_publisher_refuses_what_the_validator_refuses_today(
+    store: Store, repos: tuple[Path, Path], tmp_path: Path
+) -> None:
+    """The moderator validated against an older state; the check before the commit is the one that counts."""
+    origin, clone = repos
+    before = git(origin, "rev-parse", "main")
+    bad = CONTRIB.replace("{ref: TestRef2026", "{ref: NoSuchRef2026")
+    assert bad != CONTRIB
+    sid = store.add_submission({"reference": "R", "description": "D"})
+    store.decide(sid, "accepted", None, bad)
+    p = Publisher(store, clone, tmp_path / "www", build_cmd=["true"])
+    p.run_once()
+    s = sub(store, sid)
+    assert s["status"] == "failed", s
+    assert "invalid on the current dataset" in s["error"]
+    assert git(origin, "rev-parse", "main") == before
+
+
+def test_a_rebuild_takes_origin_and_a_failing_one_is_not_repeated(
+    store: Store, repos: tuple[Path, Path], tmp_path: Path
+) -> None:
+    """A deploy builds what is on GitHub now. If the build fails, the marker says so and the request counts as
+    served: it is written before the build, so that a publisher killed in the middle does not loop either."""
+    _origin, clone = repos
+    inc = tmp_path / "incoming"
+    inc.mkdir()
+    p = Publisher(store, clone, tmp_path / "www", incoming=inc)
+    push_from_elsewhere(tmp_path / "seed", "other.txt")
+    p.build_cmd = ["sh", "-c", f"test -f other.txt && test -s {p.marker}"]
+    (inc / "rebuild").touch()
+    assert p.run_once()
+    assert "built" in p.marker.read_text(), p.marker.read_text()
+    p.build_cmd = ["sh", "-c", "echo no room >&2; exit 1"]
+    asked = (
+        (inc / "rebuild").stat().st_mtime
+    )  # a second deploy, after the first
+    os.utime(p.marker, (asked - 5, asked - 5))
+    assert p.run_once()
+    said = p.marker.read_text()
+    assert "FAILED" in said and "no room" in said
+    assert not p.run_once()
 
 
 def test_contacts_are_purged_after_the_decision(store: Store) -> None:
