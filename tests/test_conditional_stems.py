@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -1009,6 +1010,132 @@ def test_the_facts_for_the_stem_86_are_in_the_data_set() -> None:
     assert two["2", 86, 7, "0"] == ("[NULL]", 9997)
 
 
+def data_set() -> tuple[
+    Callable[[str, int], list[tuple[int, str, int, str]]],
+    dict[tuple[str, int, int, str], tuple[str, int]],
+]:
+    """The spectral sequences, and the maps of the cofibre sequence of 2."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    def stem(name: str, n: int) -> list[tuple[int, str, int, str]]:
+        return [
+            (int(r["s"]), r["base"], int(r["level"]), r["diff"])
+            for r in lines(f"{name}_AdamsE2_ss.csv")
+            if r["stem"] == str(n)
+        ]
+
+    return stem, {
+        (r["iC"], int(r["stem"]), int(r["s"]), r["base"]): (
+            r["diff"],
+            int(r["level"]),
+        )
+        for r in lines("cofseq_S0__C2__S0.csv")
+    }
+
+
+def compare_rows(
+    n: int, sphere: list[tuple[int, str, int, str]], own: dict[int, str]
+) -> None:
+    """The list `rows<n>` against the table; `own` has our values, by filtration."""
+
+    def fate(s: int, to: str, level: int) -> str:
+        if (s in own and to == "[NULL]" and level != 9000) or own.get(
+            s
+        ) == "hit 8":
+            return own[s]
+        if level == 9000:
+            return "permanent"
+        assert to != "[NULL]"
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    text = (
+        ROOT / f"lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary{n}.lean"
+    ).read_text(encoding="utf-8")
+    block = text[text.index(f"def rows{n}") : text.index("/-! ## The hypo")]
+    ours = re.findall(r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block)
+    assert Counter((int(s), f) for s, f in ours) == Counter(
+        (s, fate(s, to, level)) for s, _, level, to in sphere
+    )
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_98_are_in_the_data_set() -> None:
+    """The rows and the fields of Stem98Two marked as table (TwoPrimary98.lean)."""
+    stem, two = data_set()
+    sphere, above = stem("S0", 98), stem("S0", 99)
+    # the class of (98,15) is permanent and not hit in the table; ours: hit by a d_8
+    assert [x[2] for x in sphere if x[0] == 15] == [9000]
+    compare_rows(98, sphere, {15: "hit 8"})
+    # card_in and seven: the open line of the stem 99
+    assert [
+        (s, b, 10000 - level)
+        for s, b, level, to in above
+        if to == "[NULL]" and level != 9000
+    ] == [(7, "0", 7)]
+    assert sorted(x[2] for x in above if x[0] == 7) == [9000, 9993, 9997]
+    # lines and detects_f: permanent classes of S/2 with jump 0
+    moore = {(s, b): level for s, b, level, _ in stem("C2", 99)}
+    left = {(s, b) for s, b, level, _ in sphere if level == 9000}
+    assert left == {
+        (6, "0"),
+        (8, "1"),
+        (11, "0"),
+        (14, "0"),
+        (14, "1"),
+        (15, "0"),
+        (50, "0"),
+    }
+    for s in (6, 11, 14, 50):
+        assert two["1", 99, s, "0"] == ("0", 10000)
+        assert moore[s, "0"] == 9000
+    # detects_g: the source and the jump are not named, the jump is at most 7
+    assert two["2", 98, 14, "1"] == ("[NULL]", 7)
+    # the question that is left open
+    assert two["2", 98, 8, "1"] == ("[NULL]", 9997)
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_101_are_in_the_data_set() -> None:
+    """The rows and the fields of Stem101Two marked as table (TwoPrimary101.lean)."""
+    stem, two = data_set()
+    sphere, above = stem("S0", 101), stem("S0", 102)
+    compare_rows(101, sphere, {7: "permanent", 34: "hit 4"})
+    # card_out and seven: the open line; the d_4 onto (101,34)
+    assert [x for x in sphere if x[3] == "[NULL]" and x[2] != 9000] == [
+        (7, "0", 9991, "[NULL]"),
+        (34, "0", 4, "[NULL]"),
+    ]
+    assert [x for x in above if x[3] == "[NULL]" and x[2] != 9000] == [
+        (30, "0", 9996, "[NULL]")
+    ]
+    assert sum(x[0] == 34 and x[2] == 4 for x in sphere) == 2
+    assert sum(x[0] == 30 and x[2] == 9996 for x in above) == 2
+    # i_ne_zero
+    moore = {(s, b): level for s, b, level, _ in stem("C2", 101)}
+    left = [(s, b) for s, b, level, _ in sphere if level == 9000]
+    assert sorted(left) == [
+        (7, "2"),
+        (9, "1"),
+        (9, "2"),
+        (11, "1"),
+        (14, "0"),
+        (15, "0"),
+    ]
+    for s, base, target, jump in [
+        (9, "1", "3", 0),
+        (9, "2", "0", 1),
+        (11, "1", "3", 0),
+        (14, "0", "1", 0),
+    ]:
+        assert two["0", 101, s, base] == (target, 10000 - jump)
+        assert moore[s + jump, target] == 9000
+
+
 def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
     """The conclusions in WholeStems.lean are those of ClassicalStable/Entries.lean."""
     folder = ROOT / "lean/AtlasOfSpheres"
@@ -1039,7 +1166,7 @@ def test_the_cards_of_the_hypotheses_are_up_to_date() -> None:
     )
 
 
-# Fields of the structures for the stems 86, 93, 94, 96, 102, 105 and 106 that need no card: spectral sequences, groups,
+# Fields of the structures for the stems 86 to 106 that need no card: spectral sequences, groups,
 # maps and elements that the other fields speak about, and the general facts of the cards
 # `convergence` and `finite` (finite filtrations and pages, one spectral sequence for two stems).
 DATA_FIELDS = set(
@@ -1109,7 +1236,7 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "Stem109Two.tower",
         "HasOddPart.odd",
     } <= cards
-    # the stems 86, 93, 94, 96, 102, 105 and 106: a field with a type of its own is data, the others are statements
+    # the stems 86 to 106: a field with a type of its own is data, the others are statements
     for file, structures in [
         (
             "TwoPrimary105.lean",
@@ -1121,6 +1248,8 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         ("TwoPrimary102.lean", ["Stem102Two"]),
         ("TwoPrimary96.lean", ["Stem96Two"]),
         ("TwoPrimary86.lean", ["Stem86Two"]),
+        ("TwoPrimary98.lean", ["Stem98Two"]),
+        ("TwoPrimary101.lean", ["Stem101Two"]),
     ]:
         shown = {
             x.split("#")[1]
