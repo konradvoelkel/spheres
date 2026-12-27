@@ -86,7 +86,7 @@ function openGuess(c) {
     .map(
       (g) =>
         `<p class="open-guess"><span class="guess-val">${tex(g.latex, false, "open guess")}` +
-        '<span class="glyph" aria-hidden="true">⚂</span></span> <span class="legend">wild guess, not mathematics: ' +
+        '<span class="glyph" aria-hidden="true">⚂</span></span> <span class="legend">' +
         `${esc(g.why)}` +
         (gs.size > 1 || [...gs.values()][0].bases.length < c.bases.length
           ? ` (over ${g.bases.map(baseLabel).join(", ")})`
@@ -149,8 +149,8 @@ const problemTable =
   UNSETTLED.map(
     (p) =>
       `<tr><th scope="row"><a href="#problem-${esc(p.id)}">${inline(p.title, p.id)}</a> ${problemBadge(p.status)}</th>` +
-      `<td>${theories(p)}</td><td>${p.asked ? esc(p.asked) : `steps since ${esc(String(p.history[0].date).slice(0, 4))}`}</td>` +
-      `<td>${lastYear(p)}</td><td>${inline(p.remaining || "", p.id)}</td></tr>`,
+      `<td>${theories(p)}</td><td data-l="Asked by">${p.asked ? esc(p.asked) : `steps since ${esc(String(p.history[0].date).slice(0, 4))}`}</td>` +
+      `<td data-l="Last step">${lastYear(p)}</td><td data-l="What is left">${inline(p.remaining || "", p.id)}</td></tr>`,
   ).join("") +
   "</tbody></table></div>";
 const problemSection = (p) =>
@@ -308,6 +308,7 @@ function openPages(aid) {
   ];
 }
 for (const [aid, path, cs, part, other] of openAtlases.flatMap((aid) => openPages(aid).map((p) => [aid, ...p]))) {
+  const allOpen = cs.every((c) => c.status === "open_unknown"); // then the page says it once
   page(path, {
     title: `Open cells: ${atlasHead(aid)}${part}`,
     description:
@@ -323,16 +324,17 @@ for (const [aid, path, cs, part, other] of openAtlases.flatMap((aid) => openPage
       ` of this atlas${part ? " on these spheres" : ""} whose group is open, with the constraints coming from the other atlases ` +
       `through the maps.${other} The <a href="/open/">open problems</a> page has the problems of the field and the ` +
       `conjectures; the <a href="${atlasPath(aid)}">atlas</a> shows them in the grid.</p>\n` +
-      `${partsText(aid)}${GUESS_INTRO}<div class="tablewrap"><table class="open-cells"><thead><tr><th scope="col">Cell</th><th ` +
+      `${partsText(aid)}${allOpen ? "<p>The status of every cell in this table is “open / unknown”.</p>\n" : ""}${GUESS_INTRO}<div class="tablewrap"><table class="open-cells"><thead><tr><th scope="col">Cell</th><th ` +
       'scope="col"><span aria-hidden="true">⚂ </span>Wild guess <span class="legend">(not mathematics)</span>' +
-      '</th><th scope="col">Bases</th><th scope="col">Status</th>' +
+      '</th><th scope="col">Bases</th>' +
+      (allOpen ? "" : '<th scope="col">Status</th>') +
       '<th scope="col">What the other atlases say</th></tr></thead><tbody>' +
       cs
         .map(
           (c) =>
             `<tr${openRowId(aid, c)}><td><a href="${cellUrl(aid, c.page, c.target, c.source)}">` +
-            `${tex(c.group_tex, false, "open")}</a> = ${tex(c.latex, false, "open")}</td><td>${openGuess(c)}</td>` +
-            `<td>${c.bases.map(baseLabel).join(", ")}</td><td>${statusBadge(c.status)}</td><td>` +
+            `${tex(c.group_tex, false, "open")}</a>${allOpen && c.latex.trim() === "?" ? "" : ` = ${tex(c.latex, false, "open")}`}</td><td data-l="Wild guess">${openGuess(c)}</td>` +
+            `<td data-l="Over">${c.bases.map(baseLabel).join(", ")}</td>${allOpen ? "" : `<td>${statusBadge(c.status)}</td>`}<td data-l="The other atlases">` +
             (c.links.length ? linksHtml(c.links, "open") : "nothing yet") +
             "</td></tr>",
         )

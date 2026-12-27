@@ -38,7 +38,7 @@ export const C2_ADAMS = load("c2-adams-2");
 /** The printed differentials and hidden extensions over ℂ to its `last_stem`, and what follows (scripts/tables/ext_motivic_c_adams.py). */
 export const C_ADAMS = load("motivic-c-adams-2");
 /** The files under /data/ext/, by the page they belong to. */
-export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", "/ext/motivic-r/": "motivic-r-belmont-isaksen.json", "/ext/motivic-r/classes/": "motivic-r-generators-2.json", "/ext/c2/": "c2-2.json", ...Object.fromEntries(ODD.map((t) => [t.path, `adams-novikov-${t.prime}.json`])), ...Object.fromEntries(
+export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", "/ext/motivic-r/": "motivic-r-belmont-isaksen.json", "/ext/motivic-r/classes/": "motivic-r-generators-2.json", "/ext/c2/": "c2-2.json", "/ext/c2/tables/": "c2-guillou-isaksen.json", ...Object.fromEntries(ODD.map((t) => [t.path, `adams-novikov-${t.prime}.json`])), ...Object.fromEntries(
     [["", "2"], ["2/", "cofibre-2"], ["eta/", "cofibre-eta"], ["nu/", "cofibre-nu"]].flatMap(([p, f]) =>
       ["", "higher/"].map((h) => [`/ext/mod-tau/${p}${h}`, `mod-tau-${f}.json`]),
     ),

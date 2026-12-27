@@ -39,6 +39,13 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
   that the "Data" issue template sets, more topics. On already: secret scanning, Dependabot's security updates, private vulnerability reporting.
 - [ ] Konrad: the announcement (where, when).
 - [ ] Strike what will never be done in `research/site-wishes.md`.
+- [ ] Five questions of the maintenance of December 2026, left open by Konrad on 2026-12-27, each with our recommendation:
+  1. A command that deletes one submission, for a contributor who withdraws consent: yes, after v0.11.0.
+  2. Handover: who is the second person that can run the atlas, and where a copy of the files that are only on Konrad's computer goes: one person
+     tries the instructions once, and an encrypted copy is kept elsewhere.
+  3. Rehearse "Go back" (`docs/MAINTENANCE.md`) once on the live site: yes, right after v0.11.0.
+  4. Who may mark a citation as checked once others contribute: whoever has read the statement at its place, with their name in `docs/VERIFICATION.md`.
+  5. The grid's data as JSON (`research/site-wishes.md`): no, since the grid would stay a fixed table whenever submissions are off.
 - [ ] A question from the data below: whether the kernel-checked comparator statements of the 2026 resolution release change the rule of
   2026-12-07.
 
@@ -58,7 +65,8 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 ### Faults
 
-- [ ] Server repo (role `spheres`), not here: `immutable` with a year's max-age for the font files, a redirect for `//about/` (answers 200), HSTS
+- [ ] The full SEO audit of the live site before v0.11.0, once the lighter pages are deployed (Konrad, 2026-12-27).
+- [ ] Server repo (role `spheres`), not here: a redirect for `//about/` (answers 200), HSTS
   `includeSubDomains`, `security.txt`.
 
 ### Accessibility (Google's Modern Web Guidance at `64a6d70`, read 2026-12-21; the quick fixes are in)
