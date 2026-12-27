@@ -1101,3 +1101,9 @@ The checksums are the first 16 digits of SHA-256. The cited pages were read on p
 
 - **How far must a sphere stretch?** (new essay) and the problem `small_dilation_of_homotopy_classes`: Guth, arXiv 1211.1057v3 (SHA-256 `ed44a4710c44391a`), pp. 1–3, 67 and 68; Berdnikov–Manin, arXiv 1912.00590v3 (`c85c1c2bb90126fa`), pp. 1–3; Chambers–Manin–Weinberger, arXiv 1611.03513v3 (`26fc2131771a8477`), pp. 2 and 3; all on page images. **Ours:** the example with $\eta$ and a map of degree $d$, and the count of 10 open elements in $\pi_6(S^3)$. Gromov's papers were not read; his results are cited from the three papers. `tests/test_stretching_spheres.py` compares the table with the theorems.
 - **Erratum** `guth_2013_torsion_elements`.
+
+## Log, 2026-12-27 (Claude: the 2-primary group in stem 101)
+
+- **`classical_stable_pi_101_two_primary`**, `conclusion: atlas`; it supersedes the entry for the order. **Read by scripts:** the rows of the data set of Lin, Wang and Xu named there, for the sphere, the cofibre of 2 and the complex CW_2_eta_nu_sigma, and their files of the maps between them.
+- **Ours, unrefereed:** the argument, `research/stems-push.md` §23. Two instances of Claude read it with the task to refute it and found no gap in the last version; the products with $h_3$ and $h_0^2h_5^2$ and the images in the complex were computed three times.
+- **Not claimed:** the 3-primary part. Ravenel's Table A3.4 and Theorem 7.5.3 differ in this stem.
