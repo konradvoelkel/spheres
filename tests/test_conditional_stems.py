@@ -4,6 +4,7 @@ atlas's table of the Adams-Novikov E_2 term, with the image of J on line 1; at 2
 import csv
 import functools
 import gzip
+import importlib
 import io
 import json
 import os
@@ -1875,20 +1876,26 @@ def test_the_bounds_for_the_orders_contain_those_of_the_atlas() -> None:
     }
     table = {n: (a, b) for n, a, b in order_lists("orderBounds")}
     settled = {n: (a, b) for n, a, b in order_lists("settledBounds")}
-    assert list(table) == list(settled) == list(range(91, 125))
+    capped = {n: (a, b) for n, a, b in order_lists("cappedBounds")}
+    assert list(table) == list(settled) == list(capped) == list(range(91, 125))
+    better = {}
     for n, (low, high) in ranges.items():
         if n in table:
             assert table[n][0] <= settled[n][0] <= low, n
             assert high <= settled[n][1] <= table[n][1], n
+            assert low <= capped[n][0] <= capped[n][1] == high, n
+            if low < capped[n][0]:
+                better[n] = (low, capped[n][0])
+    assert better == {100: (5, 6), 107: (6, 7), 117: (4, 5), 121: (3, 7)}
     # §25 has the stems without a theorem on the group
     note = (ROOT / "research/conditional-stems.md").read_text(encoding="utf-8")
     rows = re.findall(
-        r"^\| (\d+) \| (\d+) to (\d+) \| (\d+) to (\d+) \|$",
+        r"^\| (\d+) \| (\d+) to (\d+) \| (\d+) to (\d+) \| (\d+) to (\d+) \|$",
         note[note.index("## 25.") :],
         re.M,
     )
     assert [tuple(map(int, row)) for row in rows] == [
-        (n, *table[n], *settled[n])
+        (n, *table[n], *settled[n], *capped[n])
         for n in [99, 100, 103, 104, 107, *range(111, 125)]
     ]
 
@@ -1937,3 +1944,63 @@ def test_the_counts_for_the_orders_are_those_of_the_data_set() -> None:
         assert known2 == known + sum(SETTLED_LINES[x] for x in here)
         assert open2 == open_ - len(here)
     assert met == SETTLED_LINES.keys()
+
+
+# classes that tmf sees, so no differential hits them (one in each place)
+SEEN_BY_TMF = {
+    *((100, 20), (105, 21), (105, 53), (106, 54), (110, 22), (113, 57)),
+    *((114, 58), (117, 21), (121, 61), (122, 62)),
+}
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_caps_for_the_orders_count_the_targets(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The last number of `cappedCounts`: how many open lines of a stem can have targets of their own in the stem below."""
+    monkeypatch.syspath_prepend(str(ROOT / "scripts/tables"))
+    ranges = importlib.import_module("ext_published_ranges")
+    stem, _ = data_set()
+
+    def left(n: int) -> tuple[list[int], list[tuple[int, int]]]:
+        """The filtrations of the permanent lines, and the open lines with their first page."""
+        rows = [
+            (s, base, 10000 - level)
+            for s, base, level, to in stem("S0", n)
+            if to == "[NULL]" and level > 5000
+        ]
+        return (
+            [
+                s
+                for s, b, r in rows
+                if r == 1000 or SETTLED_LINES.get((n, s, b)) is False
+            ],
+            [
+                (s, r)
+                for s, b, r in rows
+                if r != 1000 and (n, s, b) not in SETTLED_LINES
+            ],
+        )
+
+    for n, _, _, cap in order_lists("cappedCounts"):
+        permanent, below = left(n - 1)
+        _, open_lines = left(n)
+        # one class less where the image of J, tmf or an argument on the weights keeps one
+        kept = {
+            *ranges.image_of_j(n - 1),
+            *(s for k, s in ranges.NOT_HIT if k == n - 1),
+            *(s for k, s in SEEN_BY_TMF if k == n - 1),
+        }
+        for s in kept:
+            permanent.remove(s)
+        for (k, s), length in ranges.SETTLED.items():
+            if k == n and s + length in permanent:
+                permanent.remove(s + length)
+        places = sorted(permanent + [s for s, _ in below])
+        found = 0
+        for least in sorted((s + r for s, r in open_lines), reverse=True):
+            target = next((t for t in places if t >= least), None)
+            if target is not None:
+                places.remove(target)
+                found += 1
+        assert found == cap, n

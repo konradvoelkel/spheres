@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 243 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 244 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 217 confirmed, 1 not read again, 25 partly.
+State: 218 confirmed, 1 not read again, 25 partly.
 
 ## `rows-110`
 
@@ -6443,7 +6443,7 @@ def OrderInputs (E : StemSpectralSequence) (T : List (ℤ × ℕ × ℕ × ℕ))
 
 ## `settled-counts`
 
-The counts of the card order-counts with 16 open lines settled. Seven of them support a differential: (102,30), a d_4, because the table says that (101,34) is hit by a d_4 without naming the source, and no other open line can be it; (92,4), g_3, a d_5 (print); (109,5), D_11, a d_5 (published tables for the cofibre of tau); (99,7), M_1 h_2, a d_8; (108,7), h_0 x_{108,6}, a d_4; (113,10), x_{113,10}, a d_6; (121,16), d_0 x_{107,12}, a d_4 (the last four ours). Nine lines are permanent cycles, all ours: h_2 g_3 (95,5), h_1 x_{94,8} (95,9), p h_6 (96,5), Delta_1 g_2 (96,8), x_{101,7} (101,7), x_{103,7} (103,7), h_3 Delta_1 g_2 (103,9), C_1 (106,6) and h_4 x_{105,15} + h_3^2 x_{106,14} (120,16). The length of a differential does not matter for the counts, only that it is not zero.
+The counts of the card order-counts with 16 open lines settled. Seven of them support a differential: (102,30), a d_4, because the table says that (101,34) is hit by a d_4 without naming the source, and no other open line can be it; (92,4), g_3, a d_5 (print); (109,5), D_11, a d_5 (published tables for the cofibre of tau); (99,7), M_1 h_2, a d_7 or a d_8; (108,7), h_0 x_{108,6}, a d_4; (113,10), x_{113,10}, a d_6; (121,16), d_0 x_{107,12}, a d_4 (the last four ours). Nine lines are permanent cycles, all ours: h_2 g_3 (95,5), h_1 x_{94,8} (95,9), p h_6 (96,5), Delta_1 g_2 (96,8), x_{101,7} (101,7), x_{103,7} (103,7), h_3 Delta_1 g_2 (103,9), C_1 (106,6) and h_4 x_{105,15} + h_3^2 x_{106,14} (120,16). The length of a differential does not matter for the counts, only that it is not zero.
 
 - Kind: table; print; ours
 - Used in: `twoPrimary_stem_order_bounds_settled`
@@ -6451,7 +6451,7 @@ The counts of the card order-counts with 16 open lines settled. Seven of them su
 - Source: Isaksen, Wang, Xu, Zenodo 6987227, the tables for the cofibre of tau: D_11 in stem 109
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, the 16 open lines, and (101,34)
 - Source: this atlas, research/stem-bounds.md §6; research/stems-push.md §§11 to 14 and 18; scripts/tables/ext_published_ranges.py, SETTLED, PERMANENT and BY_WEIGHT
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The hypothesis stands as a conditional statement; I could not refute a line. One phrase is stronger than its source: "M_1 h_2, a d_8". Only "a d_7 onto e_0 g A or a d_8" is supported, as the card M1h2 says. The counts do not change. Counts: orderCounts agrees with my count in all 35 stems. All 16 lines are open in the table. The change to settledCounts is exactly +1 source and -1 open line in the stems 92, 99, 102, 108, 109, 113, 121 (seven), and only fewer open lines in 95 (2), 96 (2), 101, 103 (2), 106, 120 (nine). No other stem changes. (102,30): it is the only open line of stem 102. Filtration 30 has three lines: base "1,2" is hit by a d_2, base 2 has the known d_4 onto (101,34) base 1, base 0 is open. The lines in (102,31) and (102,32) are hit by a d_2, so no shorter differential can reach (101,34). Two independent classes are hit there and one has a named source, so the rank of the d_4 is 2. The source is base 0 or base 0 plus base 2; the count is the same. (92,4): the lemma line reads d_5(g_3) = h_6 d_0^2, and (91,9) base 0 is d_0^2 h_6, level 9000. (109,5): the line for DD11 has d_5 = D h1 h6 g in weight 57; its classical target h_1 Delta h_6 g, (108,10) base 0, has level 9000, so it is not hit earlier, and the differential passes to the classical sequence. (108,7): (108,8) of C2 has one class, with a d_5 onto (107,13) in the table; the lemma of §12 reads correctly to me. (113,10): the names fit. In CW_2_A_eta base 3 of (113,10) has a d_6 onto base 3 of (112,16), which is hit at level 6 and not before. The basis file of this complex is empty on the disk. That base 3 is the image of x_{113,10} I infer from the order of the bases (bottom-cell classes come last, as in C2 and Csigma) and from x_{113,10} being an indecomposable generator, so not a multiple of h_1; I did not rebuild the basis. Which class of (112,16) is hit does not matter here. (121,16): base 1 is d_0 x_{107,12}. In C2 its image is base 2, with d_4 onto base 3, the image of x_{120,20}, not hit before; in Csigma base 2 has a d_4 onto base 2. Both tables agree with the note. (120,16): "0,1" is h_4 x_{105,15} + h_3^2 x_{106,14}. The table leaves a d_7 onto h_0 x_{119,22} (119,23) and targets in the filtrations 57 to 60, the image of J. The d_7 is excluded only by the weight argument, which uses an entry of our own table of the cofibre of tau at (119,23) in weight 62 that nobody has published. I did not compute this again. Other permanent lines: the targets that the table leaves are the ones that the notes treat, apart from the high filtrations of the image of J and of the mu family, which the notes mostly pass over in silence. From (103,7) and (103,9) there is also (102,30) base 0, by a d_23 or d_21; it has its own d_4, so it is gone. I saw no gap in the arguments for h_2 g_3, h_1 x_{94,8}, p h_6, x_{101,7}, x_{103,7} and C_1, but I read them and did not compute them again. h_3 Delta_1 g_2 is only as good as Delta_1 g_2. Dependences: the 16 lines are not independent. C_1 uses h_2 g_3 and h_1 x_{94,8}; h_3 Delta_1 g_2 uses Delta_1 g_2; x_{101,7} uses d_5(D_11). Contradictions: none found. The seven targets lie in seven different stems. They have level 9000, except x_{112,16}, which is open, and (101,34), which is recorded as hit. If x_{112,16} is hit it is a cycle, so the 3 open lines kept in stem 112 are one too many; this is only a wider range, not an error. Weakest point: that M_1 h_2 supports any differential at all. The table does not exclude that it is permanent; it rests on steps 1 to 5 of §11, with machine rows and a table modulo tau. Next: the row 2528046 for Delta_1 g_2 (d_4 = 0 in C eta, by naturality from CW_2_A_eta), and the weight 62 entry for (120,16). Not checked: the diagrams behind the machine rows, the tables over C and of the cofibre of tau (apart from the line DD11), the proof of Lemma 5.65, the steps of §11 in detail, the model in Lean. *Since then:* The claim now says a d_7 or a d_8 for M_1 h_2. The counts are the same.
 
 In Lean (`TwoPrimaryOrders.lean`, `settledCounts`, fingerprint `0c54e5ff8679`):
 
@@ -6476,5 +6476,43 @@ def OrderInputs (E : StemSpectralSequence) (T : List (ℤ × ℕ × ℕ × ℕ))
 <details><summary>The comment in Lean</summary>
 
 *The counts with $`16` open lines settled*: one by the table itself, two by other published sources, thirteen by arguments of ours.
+
+</details>
+
+## `capped-counts`
+
+The counts of the card settled-counts with a cap: the last number of a stem m is at least the greatest number of the open lines of m that can support a non-zero differential. An open line of filtration s whose first undecided page is r hits a class of filtration at least s + r in the stem m - 1. As targets count the lines of level 9000, the settled permanent cycles and the open lines of the stem m - 1, and different differentials need different targets. Left out as targets: the image of J (arXiv 2105.02601v3, Remarks 1.3 and 1.4), what tmf sees, the target of a settled differential, and the classes that the list NOT_HIT excludes: in 116 the lines (116,20) and (116,21), in 120 the lines (120,21) and (120,24). The caps: 3 of 4 in stem 100, 2 of 3 in 107, 2 of 3 in 112, 3 of 3 in 114, 2 of 2 in 115, 1 of 2 in 117, 4 of 4 in 118 and in 119, 2 of 2 in 120, 1 of 5 in 121, 1 of 1 in 104, 122 and 123, 2 of 2 in 125.
+
+- Kind: table; print; ours
+- Used in: `twoPrimary_stem_order_bounds_capped`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, the open lines of the stems 100 to 125 and the lines of the stem below; map_S0_to_tmf.csv
+- Source: Bruner, Rognes, arXiv 2105.02601v3, Remarks 1.3 and 1.4: the filtrations of the image of J
+- Source: Behrens, Hill, Hopkins, Mahowald, arXiv 1708.06854v4, Proposition 12.1: the sixth power of kappa-bar is not zero, for (120,24)
+- Source: this atlas, research/stems-push.md §18, the weights for (116,20), (116,21), (120,21); scripts/tables/ext_published_ranges.py, NOT_HIT and Seen
+- **Not read again yet**
+
+In Lean (`TwoPrimaryOrders.lean`, `cappedCounts`, fingerprint `6ef09b8d5bd8`):
+
+```lean
+def cappedCounts : List (ℤ × ℕ × ℕ × ℕ) :=
+  [(91, 35, 18, 0), (92, 44, 12, 0), (93, 47, 27, 0), (94, 58, 12, 0), (95, 71, 39, 0),
+    (96, 44, 16, 0), (97, 45, 18, 0), (98, 39, 20, 0), (99, 48, 13, 0), (100, 53, 23, 3),
+    (101, 61, 21, 0), (102, 59, 33, 0), (103, 46, 17, 0), (104, 51, 20, 1), (105, 49, 24, 0),
+    (106, 49, 19, 0), (107, 54, 24, 2), (108, 53, 21, 0), (109, 67, 29, 0), (110, 73, 32, 0),
+    (111, 71, 29, 0), (112, 62, 26, 2), (113, 65, 27, 0), (114, 56, 28, 3), (115, 58, 17, 2),
+    (116, 68, 27, 0), (117, 80, 32, 1), (118, 80, 38, 4), (119, 75, 29, 4), (120, 73, 32, 2),
+    (121, 69, 34, 1), (122, 70, 26, 1), (123, 80, 37, 1), (124, 105, 37, 0), (125, 105, 61, 2)]
+
+def CountedRows (E : StemSpectralSequence) (n : ℤ) (N a o : ℕ) : Prop :=
+  ∃ L : List Row, HasRows E n L ∧ (∀ x ∈ L, x.2.Alive 2 ∧ 0 ≤ x.1) ∧ L.length = N ∧
+    a ≤ L.countP (·.2.IsSource) ∧ L.countP (·.2.IsSource) ≤ a + o
+
+def OrderInputs (E : StemSpectralSequence) (T : List (ℤ × ℕ × ℕ × ℕ)) : Prop :=
+  ∀ c ∈ T, CountedRows E c.1 c.2.1 c.2.2.1 c.2.2.2
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The counts with caps*: as `settledCounts`, but the last number is the greatest number of the open lines that can support a differential, by the places where such a differential could end.
 
 </details>

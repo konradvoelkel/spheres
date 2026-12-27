@@ -630,31 +630,35 @@ The readers are language models of the same kind as the author. This is no indep
 
 *A second theorem* has 16 of the open lines settled, and narrower ranges. One follows from the table: a class in (101,34) is hit by a $d_4$ whose source the table does not name, and only (102,30) can be it. Two rest on other published sources: $d_5(g_3)$ in the stem 92 and $d_5(D_{11})$ in 109. Thirteen are conclusions of ours: nine permanent cycles in the stems 95, 96, 101, 103, 106 and 120, and differentials in 99, 108, 113 and 121.
 
+*A third theorem* also bounds how many of the open lines can support a differential, because each needs a target of its own in the stem below. In the stem 100, for example, the open classes of filtration 8 and 9 both need a target of filtration at least 18, and beside the image of $J$ only (99,18) is there; so three of the four differentials at most are not zero.
+
+*Linked orders.* If only the stem $n+1$ has open lines, the same number of differentials enters the orders of $n$ and of $n+1$, and each gives the other. `twoPrimary_stem_orders_linked`: with $2^{k_n}$ for the order, $k_{99}=k_{100}+3$, $k_{103}=k_{104}+2$, $k_{106}=k_{107}-3$ and $k_{111}=k_{112}+7$, under the hypothesis of the second theorem.
+
 The stems without a theorem on the group, with the range of $k$:
 
-| Stem | Table only | 16 lines settled |
-|---|---|---|
-| 99 | 8 to 13 | 8 to 12 |
-| 100 | 4 to 9 | 5 to 9 |
-| 103 | 6 to 9 | 8 to 9 |
-| 104 | 6 to 7 | 6 to 7 |
-| 107 | 6 to 10 | 6 to 9 |
-| 111 | 13 to 16 | 13 to 16 |
-| 112 | 6 to 10 | 6 to 9 |
-| 113 | 7 to 11 | 7 to 10 |
-| 114 | 6 to 11 | 6 to 11 |
-| 115 | 12 to 14 | 12 to 14 |
-| 116 | 7 to 9 | 7 to 9 |
-| 117 | 4 to 10 | 4 to 10 |
-| 118 | 5 to 13 | 5 to 13 |
-| 119 | 7 to 14 | 8 to 14 |
-| 120 | 0 to 8 | 0 to 7 |
-| 121 | 3 to 10 | 3 to 9 |
-| 122 | 5 to 7 | 5 to 7 |
-| 123 | 5 to 6 | 5 to 6 |
-| 124 | 5 to 7 | 5 to 7 |
+| Stem | Table only | 16 lines settled | with caps |
+|---|---|---|---|
+| 99 | 8 to 13 | 8 to 12 | 9 to 12 |
+| 100 | 4 to 9 | 5 to 9 | 6 to 9 |
+| 103 | 6 to 9 | 8 to 9 | 8 to 9 |
+| 104 | 6 to 7 | 6 to 7 | 6 to 7 |
+| 107 | 6 to 10 | 6 to 9 | 7 to 9 |
+| 111 | 13 to 16 | 13 to 16 | 14 to 16 |
+| 112 | 6 to 10 | 6 to 9 | 7 to 9 |
+| 113 | 7 to 11 | 7 to 10 | 7 to 10 |
+| 114 | 6 to 11 | 6 to 11 | 6 to 11 |
+| 115 | 12 to 14 | 12 to 14 | 12 to 14 |
+| 116 | 7 to 9 | 7 to 9 | 8 to 9 |
+| 117 | 4 to 10 | 4 to 10 | 5 to 10 |
+| 118 | 5 to 13 | 5 to 13 | 5 to 13 |
+| 119 | 7 to 14 | 8 to 14 | 8 to 14 |
+| 120 | 0 to 8 | 0 to 7 | 4 to 7 |
+| 121 | 3 to 10 | 3 to 9 | 7 to 9 |
+| 122 | 5 to 7 | 5 to 7 | 5 to 7 |
+| 123 | 5 to 6 | 5 to 6 | 5 to 6 |
+| 124 | 5 to 7 | 5 to 7 | 5 to 7 |
 
-- The ranges of the atlas (`data/ext/stem-ranges-lwx-2.json`) lie inside both. Some are narrower, because they also use where a differential can end, tmf and the image of $J$: in 99 it is 9 to 12, in 120 it is 4 to 7.
+- The third column is the range of the atlas (`data/ext/stem-ranges-lwx-2.json`), or better: in 100, 107, 117 and 121 the lower end is higher (6, 7, 5 and 7 in place of 5, 6, 4 and 3). The script of the atlas does not use yet that an open class without a target is itself left. Whether the table of the atlas takes this up is open.
 - In the stems 91 to 98, 101, 102, 105 and 108 to 110 the second theorem gives the order exactly.
 - From 125 on most lower ends of the first list are empty, so the lists stop there.
 - The models have all open lines permanent, so their orders are the upper ends.

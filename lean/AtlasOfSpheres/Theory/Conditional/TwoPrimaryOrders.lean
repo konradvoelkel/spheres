@@ -11,18 +11,23 @@ import AtlasOfSpheres.Theory.Conditional.RowsModel
   order $`2^k` with $`k` in the range of `orderBounds`.*
 * `twoPrimary_stem_order_bounds_settled`: the narrower ranges of `settledBounds`, if $`16` open
   lines are settled as we conclude.
+* `twoPrimary_stem_order_bounds_capped`: the ranges of `cappedBounds`, if moreover the places for
+  the targets are counted.
+* `twoPrimary_stem_orders_linked`: the orders of $`99` and $`100` determine each other, and so for
+  $`103`, $`106` and $`111` and the stem after it.
 * `CountedRows E n N a o`: the stem $`n` has $`N` classes on the page $`2`, and between $`a` and
   $`a + o` of them support a differential that is not zero.
 * `card_bounds`: the count for one stem.
-* `exists_model_orderBounds`, `exists_model_settledBounds`: the hypotheses do not contradict each
-  other.
+* `exists_model_orderBounds`, `exists_model_settledBounds`, `exists_model_cappedBounds`: the
+  hypotheses do not contradict each other.
 
 *What is assumed.* Four numbers for each stem from $`91` to $`125`: the stem, the number of its
 lines in the machine table of Lin, Wang and Xu, the number of lines with a known differential, and
 the number of open lines. For the first theorem all are counted in the table; no argument of ours
 and no other source is used. For the second one $`16` open lines are settled: one by the table
 itself, two by other published sources and thirteen by arguments of ours that nobody outside has
-checked. The atlas uses still more, so a few of its ranges are narrower.
+checked. For the third one the number of open lines that can support a differential is bounded,
+since each needs a target of its own.
 
 *The deduction.* A differential out of the stem $`n + 1` is one into the stem $`n`. So of the $`N`
 classes of the stem $`n` those are left that do not support a differential and are not hit by one
@@ -182,6 +187,23 @@ theorem card_bounds {E : StemSpectralSequence} {n : ℤ} {N a o N' a' o' : ℕ}
   rw [countP_isTarget hL hL' (fun x hx ↦ (h1 x hx).1) (fun x hx ↦ (h1' x hx).1)] at h5
   lia
 
+/-- *Two neighbouring orders determine each other*, if only the stem between the two known ones has
+open lines: the number of differentials from the stem $`n + 1` to the stem $`n` enters both. -/
+theorem card_link {E : StemSpectralSequence} {n : ℤ} {N a N' a' o' N'' a'' : ℕ}
+    (h : CountedRows E n N a 0) (h' : CountedRows E (n + 1) N' a' o')
+    (h'' : CountedRows E (n + 1 + 1) N'' a'' 0) {G G' : Type*} [AddCommGroup G] [AddCommGroup G']
+    (C : ConvergesTo E n G) (C' : ConvergesTo E (n + 1) G') :
+    ∃ k k', Nat.card G = 2 ^ k ∧ Nat.card G' = 2 ^ k' ∧ k + a + N' = N + a'' + k' := by
+  obtain ⟨L, hL, h1, h2, h3, h4⟩ := h
+  obtain ⟨L', hL', h1', h2', -, -⟩ := h'
+  obtain ⟨L'', hL'', h1'', -, h3'', h4''⟩ := h''
+  refine ⟨_, _, hL.card_eq h1 C, hL'.card_eq h1' C', ?_⟩
+  have h5 := length_eq_add L
+  have h6 := length_eq_add L'
+  rw [countP_isTarget hL hL' (fun x hx ↦ (h1 x hx).1) (fun x hx ↦ (h1' x hx).1)] at h5
+  rw [countP_isTarget hL' hL'' (fun x hx ↦ (h1' x hx).1) (fun x hx ↦ (h1'' x hx).1)] at h6
+  lia
+
 /-! ## The stems 91 to 124 -/
 
 /-- *The counts* (table): the stem, the number of lines, the number of lines with a known
@@ -270,6 +292,71 @@ theorem twoPrimary_stem_order_bounds_settled {E : StemSpectralSequence}
     (C : ConvergesTo E b.1 (TwoPrimaryStem b.1)) :
     ∃ k, Nat.card (TwoPrimaryStem b.1) = 2 ^ k ∧ b.2.1 ≤ k ∧ k ≤ b.2.2 :=
   h.card_bounds boundsFit_settledBounds hb C
+
+/-- *The counts with caps*: as `settledCounts`, but the last number is the greatest number of the
+open lines that can support a differential, by the places where such a differential could end. -/
+def cappedCounts : List (ℤ × ℕ × ℕ × ℕ) :=
+  [(91, 35, 18, 0), (92, 44, 12, 0), (93, 47, 27, 0), (94, 58, 12, 0), (95, 71, 39, 0),
+    (96, 44, 16, 0), (97, 45, 18, 0), (98, 39, 20, 0), (99, 48, 13, 0), (100, 53, 23, 3),
+    (101, 61, 21, 0), (102, 59, 33, 0), (103, 46, 17, 0), (104, 51, 20, 1), (105, 49, 24, 0),
+    (106, 49, 19, 0), (107, 54, 24, 2), (108, 53, 21, 0), (109, 67, 29, 0), (110, 73, 32, 0),
+    (111, 71, 29, 0), (112, 62, 26, 2), (113, 65, 27, 0), (114, 56, 28, 3), (115, 58, 17, 2),
+    (116, 68, 27, 0), (117, 80, 32, 1), (118, 80, 38, 4), (119, 75, 29, 4), (120, 73, 32, 2),
+    (121, 69, 34, 1), (122, 70, 26, 1), (123, 80, 37, 1), (124, 105, 37, 0), (125, 105, 61, 2)]
+
+/-- *The bounds with caps.* -/
+def cappedBounds : List (ℤ × ℕ × ℕ) :=
+  [(91, 5, 5), (92, 5, 5), (93, 8, 8), (94, 7, 7), (95, 16, 16), (96, 10, 10), (97, 7, 7),
+    (98, 6, 6), (99, 9, 12), (100, 6, 9), (101, 7, 7), (102, 9, 9), (103, 8, 9), (104, 6, 7),
+    (105, 6, 6), (106, 4, 6), (107, 7, 9), (108, 3, 3), (109, 6, 6), (110, 12, 12),
+    (111, 14, 16), (112, 7, 9), (113, 7, 10), (114, 6, 11), (115, 12, 14), (116, 8, 9),
+    (117, 5, 10), (118, 5, 13), (119, 8, 14), (120, 4, 7), (121, 7, 9), (122, 5, 7), (123, 5, 6),
+    (124, 5, 7)]
+
+lemma boundsFit_cappedBounds : BoundsFit cappedCounts cappedBounds := by decide +kernel
+
+/-- *The caps only add to the hypothesis.* -/
+lemma OrderInputs.of_capped {E : StemSpectralSequence} (h : OrderInputs E cappedCounts) :
+    OrderInputs E settledCounts := by
+  intro c hc
+  have h1 : ∀ c ∈ settledCounts, ∃ d ∈ cappedCounts,
+      c.1 = d.1 ∧ c.2.1 = d.2.1 ∧ c.2.2.1 = d.2.2.1 ∧ d.2.2.2 ≤ c.2.2.2 := by decide +kernel
+  obtain ⟨d, hd, h2, h3, h4, h5⟩ := h1 c hc
+  obtain ⟨L, hL, h6, h7, h8, h9⟩ := h d hd
+  rw [h2, h3, h4]
+  exact ⟨L, hL, h6, h7, h8, by lia⟩
+
+/-- *Conditional*: the ranges of `cappedBounds`, if moreover not more of the open lines support a
+differential than there are places left for the targets. -/
+theorem twoPrimary_stem_order_bounds_capped {E : StemSpectralSequence}
+    (h : OrderInputs E cappedCounts) {b : ℤ × ℕ × ℕ} (hb : b ∈ cappedBounds)
+    (C : ConvergesTo E b.1 (TwoPrimaryStem b.1)) :
+    ∃ k, Nat.card (TwoPrimaryStem b.1) = 2 ^ k ∧ b.2.1 ≤ k ∧ k ≤ b.2.2 :=
+  h.card_bounds boundsFit_cappedBounds hb C
+
+/-- *The links*: the stem $`n`, and the difference of the exponents of the stems $`n` and
+$`n + 1`. -/
+def orderLinks : List (ℤ × ℤ) := [(99, 3), (103, 2), (106, -3), (111, 7)]
+
+lemma orderLinks_check : ∀ l ∈ orderLinks, ∃ c ∈ settledCounts, ∃ c' ∈ settledCounts,
+    ∃ c'' ∈ settledCounts, c.1 = l.1 ∧ c'.1 = l.1 + 1 ∧ c''.1 = l.1 + 1 + 1 ∧ c.2.2.2 = 0 ∧
+      c''.2.2.2 = 0 ∧ (c.2.1 : ℤ) + c''.2.2.1 = l.2 + c.2.2.1 + c'.2.1 := by decide +kernel
+
+/-- *Conditional*: the orders of the stems $`99` and $`100` determine each other, and so do those of
+$`103` and $`104`, of $`106` and $`107`, and of $`111` and $`112`. The hypothesis is that of
+`twoPrimary_stem_order_bounds_settled`. -/
+theorem twoPrimary_stem_orders_linked {E : StemSpectralSequence} (h : OrderInputs E settledCounts)
+    {l : ℤ × ℤ} (hl : l ∈ orderLinks) (C : ConvergesTo E l.1 (TwoPrimaryStem l.1))
+    (C' : ConvergesTo E (l.1 + 1) (TwoPrimaryStem (l.1 + 1))) :
+    ∃ k k' : ℕ, Nat.card (TwoPrimaryStem l.1) = 2 ^ k ∧
+      Nat.card (TwoPrimaryStem (l.1 + 1)) = 2 ^ k' ∧ (k : ℤ) = k' + l.2 := by
+  obtain ⟨c, hc, c', hc', c'', hc'', h1, h2, h3, h4, h5, h6⟩ := orderLinks_check l hl
+  have i := h c hc
+  have i'' := h c'' hc''
+  rw [h1, h4] at i
+  rw [h3, h5] at i''
+  obtain ⟨k, k', h7, h8, h9⟩ := card_link i (h2 ▸ h c' hc') i'' C C'
+  exact ⟨k, k', h7, h8, by lia⟩
 
 /-! ## A model -/
 
@@ -415,6 +502,11 @@ theorem exists_model_orderBounds : ∃ E, OrderInputs E orderCounts ∧ ∀ c �
 
 /-- *The same for the counts with $`16` open lines settled.* -/
 theorem exists_model_settledBounds : ∃ E, OrderInputs E settledCounts ∧ ∀ c ∈ settledCounts,
+    ∃ (G : Type) (_ : AddCommGroup G), Nonempty (ConvergesTo E c.1 G) :=
+  ModelFits.exists_model (by decide +kernel)
+
+/-- *The same for the counts with caps.* -/
+theorem exists_model_cappedBounds : ∃ E, OrderInputs E cappedCounts ∧ ∀ c ∈ cappedCounts,
     ∃ (G : Type) (_ : AddCommGroup G), Nonempty (ConvergesTo E c.1 G) :=
   ModelFits.exists_model (by decide +kernel)
 
