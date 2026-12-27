@@ -769,6 +769,25 @@ test("an address of a cell the table does not have says so; a click clears it", 
   expect(w.errors).toEqual([]);
 });
 
+test("a browser that refuses to change the address (Safari after 100 changes) still draws and opens cells", async ({
+  page,
+  baseURL,
+}) => {
+  const w = watch(page, baseURL);
+  await page.addInitScript(() => {
+    history.replaceState = () => {
+      throw new DOMException("Attempt to use history.replaceState() more than 100 times", "SecurityError");
+    };
+  });
+  await page.goto("/classical-stable/");
+  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  await page.locator('#grid button.cell[aria-label^="k = 3:"]').click();
+  await expect(page.locator("#drawer")).toContainText("Z/24");
+  await page.locator("#drawer").getByRole("button", { name: "Close" }).click();
+  await expect(page.locator("#drawer")).toBeHidden();
+  expect(w.errors).toEqual([]);
+});
+
 // The panel is written by the browser, so the build cannot check its links. A sample of 145,757 cells, over every page
 // and base, was read this way once (2026-12-27); here some of each atlas's first page.
 test("the panel of a cell: no word of the program, and every link leads somewhere", async ({ page, baseURL }) => {

@@ -10,6 +10,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 - **Dead links on the Ext pages**: the stems from 128 on in [the large table](https://spheres.konradvoelkel.com/ext/large/) and three references to misprints led nowhere.
 - **Formulas instead of their source** on the pages of families: "contains ℤ/p" where `\mathbb{Z}/@{p}` stood.
 - **A deleted e-mail address is overwritten** in the database file of the submissions, not only marked as deleted. No address was due for deletion yet.
+- **Safari** allows 100 changes of the address in ten seconds; beyond that the grid goes on working and only the address lags behind.
 - **A copied formula pastes as it was written**: long lists carried `\allowbreak` commands of ours.
 - **A contribution with a slip in its form gets an explanation**: a date that does not exist, `base: C` for `base: {id: C}` or an index without a value gave the moderator an empty page, and a value like `(Z/2)^999999999` kept the check busy without end. An entry for a stable group (`n: inf`) can be added beside those with a number.
 - **The Adams spectral sequence of the $C_2$-equivariant sphere at 2** is on [Over C₂](https://spheres.konradvoelkel.com/ext/c2/) for coweights $-1$ to $7$ and stems to 25: a differential or a reason against one for every class, the last page, and the groups it leaves possible. Fifteen groups in the stems 14 to 22 are new in the atlas. The step to the groups is our own argument, not refereed (`research/ext-c2-groups.md`).

@@ -5,7 +5,7 @@
 import { linkUrl } from "./cell-links.js";
 import { cellButton, emptyButton, filledButton } from "./cells.js";
 import { coefMark, coefWords, NEEDS_PRIME } from "./coef.js";
-import { el, sayBeside } from "./dom.js";
+import { el, sayBeside, setAddress } from "./dom.js";
 import { drawerBody } from "./drawer.js";
 import { cellShows, correspond, counts, layout, parseState, rowName, serializeState, variantFor } from "./grid-core.js";
 import { mountMap } from "./gridmap.js";
@@ -146,13 +146,13 @@ class Explorer {
   }
 
   setHash(hash) {
-    history.replaceState(null, "", location.pathname + location.search + hash);
+    setAddress(location.pathname + location.search + hash);
   }
 
   update() {
     const { st, console: lc } = this;
     const query = serializeState(st, this.D);
-    history.replaceState(null, "", location.pathname + query + location.hash);
+    setAddress(location.pathname + query + location.hash);
     for (const a of document.querySelectorAll("a[data-keep-state]")) a.href = a.dataset.path + query;
     for (const k of ["base", "level", "coef"])
       for (const b of lc?.querySelectorAll(`button[data-${k}]`) ?? []) pressed(b, b.dataset[k] === st[k]);
