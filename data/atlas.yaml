@@ -5252,7 +5252,7 @@ references:
     notation: >-
       All spaces are localized at 2.
     read: >-
-      Read in a JSTOR scan of the journal version, pp. 65–68 and 108–110.
+      Read in a JSTOR scan of the journal version, pp. 65–70, 98–100 and 106–110.
   - id: Ravenel1984
     type: article
     authors: [Douglas C. Ravenel]
@@ -19512,21 +19512,31 @@ families:
       Localized at 2, Mahowald compares the EHP spectral sequence with a stable EHP sequence built from stunted
       projective spaces and the image-of-J spectrum, after inverting $v_1$. Theorem 1.5 lifts the classes of
       $J_j(P^{2n})$ to $\pi_j(\Omega^{2n+1}S^{2n+1})$; for $n\equiv3,5\pmod 8$ the calculations of §7 show that these
-      groups are nonzero in every degree $j\ge n$.
+      groups are nonzero in every degree $j\ge n$. The range of Theorem 1.5 is too large, and the printed end of its proof
+      does not treat $n\le j\le2n-2$ for $n\ge11$ (erratum `mahowald_1982_theorem_1_5_range`). So the family does not rest on it alone: a
+      proof of ours for all $k\ge33$, which nobody has refereed, extends $[\iota_n,\iota_n]$ to a Moore space, composes with
+      powers of the Adams map and detects the result in the KO-homology of $\mathbb{RP}^{n-1}$
+      (`research/nonzero-groups-odd-spheres.md`); for $k\le32$ the groups are in the tables of the atlas.
     techniques:
       - {id: ehp_spectral_sequence, role: primary}
       - {id: bo_resolution, role: contributory}
     citations:
       - {ref: Mahowald1982, locator: 'Theorem 1.6 (p. 68)', note: 'π_{j+n}(S^n) ≠ 0 for all j ≥ n when n ≡ 3, 5 mod 8, n > 3 (2-local throughout the paper)'}
-      - {ref: Mahowald1982, locator: 'Theorem 1.5 (p. 68) and the paragraph after Theorem 1.6 (p. 69)', note: 'Theorem 1.6 follows from 1.5 and the calculations of §7 (the table after 7.9), not read in detail'}
+      - {ref: Mahowald1982, locator: 'Theorem 1.5 (p. 68) and the paragraph after Theorem 1.6 (p. 69)', note: 'the derivation of 1.6 from 1.5 and the table after 7.9; the range of 1.5 is too large, see the erratum'}
+      - {ref: Mahowald1982, locator: 'Theorem 7.10 (p. 99); correction (1984), Theorem 8.4 (p. 400)', role: confirmation, note: 'used in our proof'}
+      - {ref: Adams1966, locator: 'Lemma 12.5 to Proposition 12.17 (pp. 66–69)', role: confirmation, note: 'the Adams map and the elements μ, used in our proof'}
+      - {ref: BenderskyDavis1992, locator: 'Proposition 2.2 (pp. 468–469)', role: confirmation, note: 'the orders of the periodic groups, used in our proof'}
+      - {ref: Toda1962, locator: 'Lemma 5.13 (p. 48), Lemma 6.5 (p. 56), Corollary 3.7 (p. 31)', role: confirmation, note: 'σ‴ and μ₃, both of order 2, used in our proof'}
+      - {ref: IvanovMikhailovWu2016, locator: 'Introduction (v1, p. 1)', role: confirmation, note: 'for S⁵; they also name Mori, Corollary 5.12 (iv), a proof not read here'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Theorem 1.6 read on the page image (p. 68). The correction (Annals 120, 1984, 399) was not read. The theorem agrees
-        with every cell the atlas has on these spheres (integral $k\le19$, 2-primary $20\le k\le33$: all nonzero); the open
-        status of the groups is the atlas's.
+        Read as rendered: Mahowald, pp. 66–70, 98–100 and 106–108, and the correction of 1984, which does not name Theorems 1.5
+        and 1.6. The theorem agrees with every group the atlas has on these spheres (all $k\le32$, and the near-stable
+        groups up to $S^{69}$: all nonzero at 2). The second proof is ours, unrefereed, and was gone through by one session
+        only. The open status of the groups is the atlas's.
     added: '2026-12-04'
   - id: bh_eta_periodic_stem_0
     atlas: eta_periodic
@@ -61918,15 +61928,17 @@ errata:
     title: 'Mahowald 1982, Theorem 1.5: the range of $j$ is too large'
     statement: >-
       The theorem says that $\pi_{j+2n+1}(S^{2n+1})\to J_j(P^{2n})$ is onto for $j\geq2n+1$, $j\not\equiv-2\pmod8$ (2-primary parts). For $n=1$, $j=4$ and for $n=5$, $j=12$ the target is $(\mathbb{Z}/2)^2$ by the paper's own tables, but $\pi_7(S^3)=\mathbb{Z}/2$ and
-      $\pi_{23}(S^{11})=\mathbb{Z}/2$. Proposition 7.19 of the same paper names the first case: there the cokernel is $\mathbb{Z}/2$. The theorem from which 1.5 is derived, 7.18, assumes $j\geq2n+8$.
+      $\pi_{23}(S^{11})=\mathbb{Z}/2$. Proposition 7.19 of the same paper names the first case: there the cokernel is $\mathbb{Z}/2$. More generally, Theorem 7.10 excludes $j=2n+2$ whenever $j\equiv4\pmod8$, and whenever $j\equiv0\pmod8$ is not a power of 2:
+      then $\pi_j(S^0)\to J_j(P)$ is not onto, while $J_j(P^{2n})\to J_j(P)$ is, because $\pi_{2n+2}(P_{2n+1})=0$. The theorem from which 1.5 is derived, 7.18, assumes $j\geq2n+8$.
     correction:
       ref: Mahowald1982
       place: 'Theorem 1.5 (p. 68)'
       printed: 'onto if $j\geq2n+1$ and $j\not\equiv-2$ mod $8$'
-      correct: 'false for $j=2n+2$ with $n=1$ and $n=5$'
+      correct: 'false for $j=2n+2$ if $j\equiv4$ mod $8$, or if $j\equiv0$ mod $8$ is not a power of 2'
     sources:
       - {ref: Mahowald1982, locator: 'Theorem 1.5 (p. 68)', says: 'the composite is onto if $j\geq2n+1$ and $j\not\equiv-2$ mod $8$'}
       - {ref: Mahowald1982, locator: 'the table of $J_j(P^{8n+2})$ (p. 98)', says: '$\mathbb{Z}/2+\mathbb{Z}/2$ for $j\equiv1,4$ mod $8$'}
+      - {ref: Mahowald1982, locator: 'Theorem 7.10 (p. 99)', says: 'the cokernel of $\pi_j(S^0)\to J_j(P)$ is $\mathbb{Z}/2$ for $j\equiv4$ mod $8$ and for $j\equiv0$ mod $8$, $j\neq2^i$'}
       - {ref: Mahowald1982, locator: 'Theorem 7.18 (p. 106) and Proposition 7.19 (p. 108)', says: '7.18 has $j\geq2n+8$; by 7.19 the cokernel for $n\leq3$ is $\mathbb{Z}/2$ in one degree and zero in the others'}
       - {ref: Toda1962, locator: 'Ch. XIV, Tables I and II (pp. 186–187)', says: '$\pi_7(S^3)=\mathbb{Z}/2$ and $\pi_{23}(S^{11})=\mathbb{Z}/2$'}
     about:
@@ -61935,13 +61947,13 @@ errata:
     resolution:
       state: resolved
       text: >-
-        The two groups settle that the printed range is too large. Where it should begin is not settled: in all groups of odd spheres that the atlas has at 2, the map can be onto from $j=2n+3$ on (`tests/test_su_v1_periodic.py`). The comparison is ours, and nobody has refereed it. The author's correction of 1984 does not name the theorem.
+        The two groups settle that the printed range is too large. Where it should begin is not settled: in all groups of odd spheres that the atlas has at 2, the group is large enough from $j=2n+3$ on; at $j=2n+2$ only $S^3$, $S^{11}$ and $S^{55}$ ($j=56$) have too small a group (`tests/test_su_v1_periodic.py`). The comparison is ours, and nobody has refereed it. The author's correction of 1984 does not name the theorem.
       by:
         - {ref: Toda1962, locator: 'Ch. XIV, Tables I and II (pp. 186–187)'}
       basis: atlas
     atlas_choice: >-
-      Theorem 1.6, which the atlas cites for the nonzero groups of $S^n$, $n\equiv3,5\pmod8$, is derived from 1.5 with the same range. No group that the atlas knows contradicts it.
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 68, 98, 99 and 106–108 and the correction of 1984 read; the proofs were not checked'}
+      Theorem 1.6, on the nonzero groups of $S^n$, $n\equiv3,5\pmod8$, is derived from 1.5 with the same range. The atlas has a proof of its own that does not use 1.5, and that nobody has refereed (`research/nonzero-groups-odd-spheres.md`).
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 66–70, 98–100 and 106–108 and the correction of 1984 read; the proofs were not checked'}
     added: '2026-12-27'
 efforts:
   - id: mathlib_homotopy_group

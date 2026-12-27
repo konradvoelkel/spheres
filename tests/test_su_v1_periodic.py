@@ -173,4 +173,9 @@ def test_odd_spheres() -> None:
         if len(g) < len(h) or any(x < y for x, y in zip(g, h, strict=False)):
             small.add((m, j))
     assert small == {(3, 4), (11, 12), (55, 56)}
+    # all three are cases that Theorem 7.10 (p. 99) excludes: j = 2n+2, and j is 4 modulo 8, or 0 modulo 8 and not a power of 2
+    assert all(
+        j == m + 1 and (j % 8 == 4 or (j % 8 == 0 and j & (j - 1)))
+        for m, j in small
+    )
     assert seen >= 300 and summand >= seen - 10
