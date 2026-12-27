@@ -17,6 +17,7 @@ element is mapped to `ρ g⁻¹`.
 
 * `spinLift`: this lift, with `spinLift_spec : φ (spinLift g) = ρ g`; it is the only one
   (`splitSpin_ext`).
+* `apply_reverse_of_anti`: the reversal, read on `A` as an anti-automorphism.
 * `eq_zero_of_even`, `eq_zero_of_odd`: `φ` is injective on both parts if it maps each of them onto
   `A` and the rank of `A` is half the rank of the Clifford algebra (`n` odd).
 * `injective_of_surjective_clifford`: `φ` is injective if it is onto and the ranks agree (`n` even).
@@ -125,6 +126,72 @@ lemma clifford_ι_mul_odd {x : SplitClifford R n} (hx : x ∈ evenOdd (splitForm
     (v : SplitModule R n) : ι _ v * x ∈ evenOdd (splitForm R n) 1 := by
   simpa using SetLike.GradedMul.mul_mem (A := evenOdd (splitForm R n)) (ι_mem_evenOdd_one _ v) hx
 
+/-! ### Tools for representations -/
+
+section Tools
+
+variable {φ}
+
+/-- If a vector acts as an involution, every value on the odd part comes from one on the even
+part. -/
+lemma exists_odd_of_even {e : SplitModule R n} (he : splitForm R n e = 1) {a : A}
+    (h : ∃ x ∈ evenOdd (splitForm R n) 0, φ x = a * φ (ι _ e)) :
+    ∃ x ∈ evenOdd (splitForm R n) 1, φ x = a := by
+  obtain ⟨x, hx, hxa⟩ := h
+  refine ⟨x * ι _ e, clifford_mul_ι_odd hx e, ?_⟩
+  rw [map_mul, hxa, mul_assoc, ← map_mul, ι_sq_scalar, he, map_one, map_one, mul_one]
+
+variable (φ) in
+/-- The values of the representation on the even part. -/
+def evenValues : Submodule R A := (evenOdd (splitForm R n) 0).map φ.toLinearMap
+
+lemma mem_evenValues {a : A} :
+    a ∈ evenValues φ ↔ ∃ x ∈ evenOdd (splitForm R n) 0, φ x = a := Iff.rfl
+
+lemma one_mem_evenValues : (1 : A) ∈ evenValues φ :=
+  ⟨1, SetLike.GradedOne.one_mem, map_one φ⟩
+
+lemma mul_mem_evenValues {a b : A} (ha : a ∈ evenValues φ) (hb : b ∈ evenValues φ) :
+    a * b ∈ evenValues φ := by
+  obtain ⟨x, hx, rfl⟩ := ha
+  obtain ⟨y, hy, rfl⟩ := hb
+  exact ⟨x * y, clifford_mul_even hx hy, map_mul φ x y⟩
+
+/-- The product of the values of two vectors is a value on the even part. -/
+lemma vec_mul_vec_mem (v w : SplitModule R n) :
+    φ (ι _ v) * φ (ι _ w) ∈ evenValues φ :=
+  ⟨_, ι_mul_ι_mem_evenOdd_zero _ v w, map_mul φ _ _⟩
+
+/-- An anti-automorphism that multiplies the values of the vectors by a sign is the reversal, on
+the values of the even part. -/
+lemma apply_reverse_of_anti (τ : A →ₗ[R] A) (h₁ : τ 1 = 1) (hm : ∀ a b, τ (a * b) = τ b * τ a)
+    {ε : R} (hε : ε * ε = 1) (hv : ∀ v, τ (φ (ι _ v)) = ε • φ (ι _ v)) {x : SplitClifford R n}
+    (hx : x ∈ evenOdd (splitForm R n) 0) : φ (reverse x) = τ (φ x) := by
+  induction x, hx using CliffordAlgebra.even_induction with
+  | algebraMap r =>
+    rw [reverse.commutes, AlgHom.commutes, Algebra.algebraMap_eq_smul_one, map_smul, h₁]
+  | add x y _ _ hx hy => rw [map_add, map_add, map_add, map_add, hx, hy]
+  | ι_mul_ι_mul v w x _ hx =>
+    rw [reverse.map_mul, reverse.map_mul, reverse_ι, reverse_ι, map_mul φ, map_mul φ, map_mul φ,
+      map_mul φ, hm, hm, hx, hv, hv, smul_mul_smul_comm, hε, one_smul]
+
+/-- A space of matrices that is closed under products and contains one diagonal matrix unit, the
+units of its column and those of its row, contains the others. -/
+lemma single_mem_of_corner {I : Type*} [Fintype I] [DecidableEq I] {S : Submodule R (Matrix I I R)}
+    (hm : ∀ a b, a ∈ S → b ∈ S → a * b ∈ S) {i₀ : I} {i j : I}
+    (hi : Matrix.single i i₀ 1 ∈ S) (hj : Matrix.single i₀ j 1 ∈ S) (r : R) :
+    Matrix.single i j r ∈ S := by
+  have h := S.smul_mem r (hm _ _ hi hj)
+  rwa [Matrix.single_mul_single_same, mul_one, Matrix.smul_single, smul_eq_mul, mul_one] at h
+
+end Tools
+
+/-- The values of an element of `Spinₙ` and of its reversal are inverse to each other. -/
+lemma apply_mul_apply_reverse (u : splitSpin R n) :
+    φ ((u : (SplitClifford R n)ˣ) : SplitClifford R n) *
+      φ (reverse ((u : (SplitClifford R n)ˣ) : SplitClifford R n)) = 1 := by
+  rw [← map_mul, u.2.2.2.2, map_one]
+
 /-- What a homomorphism `ρ : G → A` needs to lift to `Spinₙ` along the representation `φ`. -/
 structure SpinLiftData {G : Type*} [Group G] (ρ : G →* A) : Prop where
   even_inj : ∀ x ∈ evenOdd (splitForm R n) 0, φ x = 0 → x = 0
@@ -170,7 +237,8 @@ lemma apply_toClifford (g : G) : φ (D.toClifford g) = ρ g :=
 lemma exists_mul_ι (g : G) (v : SplitModule R n) :
     ∃ w, D.toClifford g * ι _ v = ι _ w * D.toClifford g := by
   obtain ⟨w, hw⟩ := D.normalizes g v
-  exact ⟨w, D.odd_ext (clifford_mul_ι_odd (D.toClifford_even g) v) (clifford_ι_mul_odd (D.toClifford_even g) w)
+  exact ⟨w, D.odd_ext (clifford_mul_ι_odd (D.toClifford_even g) v)
+    (clifford_ι_mul_odd (D.toClifford_even g) w)
     (by rw [map_mul, map_mul, D.apply_toClifford, hw])⟩
 
 /-- *The lift* `G → Spinₙ(R)` of `ρ : G → A` along the representation `φ`. -/
@@ -192,7 +260,8 @@ def spinLift : G →* splitSpin R n :=
         D.apply_toClifford, ← map_mul, mul_inv_cancel, map_one, map_one]
 
 /-- The lift is over `ρ`. -/
-lemma apply_spinLift (g : G) : φ ((D.spinLift g : (SplitClifford R n)ˣ) : SplitClifford R n) = ρ g :=
+lemma apply_spinLift (g : G) :
+    φ ((D.spinLift g : (SplitClifford R n)ˣ) : SplitClifford R n) = ρ g :=
   D.apply_toClifford g
 
 /-- Two elements of `Spinₙ` with the same value under `φ` are equal. -/
@@ -200,6 +269,16 @@ lemma splitSpin_ext {u v : splitSpin R n}
     (h : φ ((u : (SplitClifford R n)ˣ) : SplitClifford R n) = φ ((v : (SplitClifford R n)ˣ) :)) :
     u = v :=
   Subtype.ext (Units.ext (D.even_ext u.2.1 v.2.1 h))
+
+/-- If every value of `φ` on `Spinₙ` is a value of `ρ`, and `ρ` is injective, the lift is an
+isomorphism. -/
+lemma spinLift_bijective (hρ : Function.Injective ρ)
+    (hs : ∀ u : splitSpin R n, ∃ g, ρ g = φ ((u : (SplitClifford R n)ˣ) : SplitClifford R n)) :
+    Function.Bijective D.spinLift := by
+  refine ⟨fun g h hgh ↦ hρ ?_, fun u ↦ ?_⟩
+  · rw [← D.apply_spinLift, hgh, D.apply_spinLift]
+  · obtain ⟨g, hg⟩ := hs u
+    exact ⟨g, D.splitSpin_ext (by rw [D.apply_spinLift, hg])⟩
 
 end SpinLiftData
 
