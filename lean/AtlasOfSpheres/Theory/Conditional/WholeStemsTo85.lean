@@ -1,14 +1,16 @@
 import AtlasOfSpheres.Theory.Conditional.JStems
 import AtlasOfSpheres.Theory.Conditional.TopCellStemsLow
+import AtlasOfSpheres.Theory.Conditional.TwoPrimaryTwoTowers
 
 /-!
-# Conditional: the whole stems 47, 63, 66, 67, 69, 72, 73, 77 and 80
+# Conditional: the whole stems 47, 63, 66, 67, 69, 72, 73, 77, 80 and 85
 
-*Conditional.* The 2-primary groups of `JStems.lean` and `TopCellStemsLow.lean`, now with the odd
-parts. The hypotheses are not proved in Lean, so nothing here proves a stem.
+*Conditional.* The 2-primary groups of `JStems.lean`, `TopCellStemsLow.lean` and
+`TwoPrimaryTwoTowers.lean`, now with the odd parts. The hypotheses are not proved in Lean, so
+nothing here proves a stem.
 
 * `stableStem_‹n›`: the whole group. The conclusion is, word for word, the statement of an atlas
-  table cell, which the docstring names.
+  table cell, for $`85` of an entry, which the docstring names.
 
 ## References
 
@@ -157,5 +159,18 @@ theorem stableStem_80 (h : HasOddPart (StableStem 80) Unit)
       right_inv _ := rfl
       map_add' _ _ := rfl }
   exact nonempty_of_twoPrimary (h.nonempty_addEquiv (twoPrimary_stableStem_80 H)) g
+
+/-- *Conditional: the whole stem $`85`*, the statement of `classical_stable_pi_85`. -/
+theorem stableStem_85 (h : HasOddPart (StableStem 85) (ZMod 3 × ZMod 3))
+    (H : Stem85Two (TwoPrimaryStem 85)) :
+    Nonempty (StableStem 85 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) ×
+      (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
+  let g : ((ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (Fin 2 → ZMod (2 ^ 2))) ×
+      (ZMod 3 × ZMod 3) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) ×
+      (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3) :=
+    AddEquiv.prodAssoc.trans ((AddEquiv.refl _).prodCongr
+      ((show (Fin 2 → ZMod (2 ^ 2)) ≃+ ZMod 4 × ZMod 4 from
+        { piFinTwoEquiv fun _ ↦ ZMod 4 with map_add' _ _ := rfl }).prodCongr (AddEquiv.refl _)))
+  exact nonempty_of_twoPrimary_tower (h.nonempty_addEquiv (twoPrimary_stableStem_85 H)) g
 
 end AtlasOfSpheres.Conditional
