@@ -1118,6 +1118,180 @@ def test_the_facts_for_the_stem_98_are_in_the_data_set() -> None:
 
 
 @pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_104_are_in_the_data_set() -> None:
+    """The two lists and the other fields (TwoPrimary104.lean)."""
+    stem, two = data_set()
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary104.lean"
+    ).read_text(encoding="utf-8")
+    for name, fate in [("Six", "supports 6"), ("Permanent", "permanent")]:
+        block = text[text.index(f"def table104{name} ") :].split("\n\n")[0]
+        ours = [
+            (int(a), f)
+            for a, f in re.findall(
+                r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+            )
+        ]
+        assert ours == [
+            (
+                s,
+                fate
+                if (s, b) == (9, "1")
+                else "permanent"
+                if level == 9000
+                else f"hit {level}"
+                if level < 5000
+                else f"supports {10000 - level}",
+            )
+            for s, b, level, _ in stem("S0", 104)
+        ]
+        assert "lifts := [6, 13, 16, 17, 51]" in block
+    # the open lines of 104 and 105, and what is left in 103 from filtration 15 on
+    assert [
+        (n, s, b, 10000 - level)
+        for n in (104, 105)
+        for s, b, level, to in stem("S0", n)
+        if to == "[NULL]" and 5000 < level != 9000
+    ] == [(104, 9, "1", 6)]
+    assert [
+        s
+        for s, _, level, to in stem("S0", 103)
+        if to == "[NULL]" and level > 5000 and s >= 15
+    ] == [15, 49, 50, 51, 52]
+    # what comes from the top cell; for (104,17) the source is not named
+    above = {(s, b): level for s, b, level, _ in stem("C2", 105)}
+    for s, b, jump in [(6, "0", 0), (13, "0", 0), (15, "1", 1), (51, "0", 0)]:
+        assert two["1", 105, s, b] == ("0", 10000 - jump)
+        assert above[s, b] == 9000
+    assert two["2", 104, 17, "0"] == ("[NULL]", 10)
+    # the image of (104,10) in S/2 is not hit
+    assert two["0", 104, 10, "0"] == ("0", 9999)
+    assert (11, "0", 9000, "[NULL]") in stem("C2", 104)
+    assert [
+        (s, 10000 - level)
+        for s, _, level, to in stem("C2", 105)
+        if to == "[NULL]" and 5000 < level != 9000
+    ] == [(7, 7), (9, 5)]
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_123_are_in_the_data_set() -> None:
+    """The two lists and the other fields (TwoPrimary123.lean)."""
+    stem, two = data_set()
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary123.lean"
+    ).read_text(encoding="utf-8")
+    for name, fate in [("Twelve", "supports 12"), ("Permanent", "permanent")]:
+        block = text[text.index(f"def jTable123{name} ") :].split("\n\n")[0]
+        assert [
+            (int(a), f)
+            for a, f in re.findall(
+                r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+            )
+        ] == [
+            (
+                s,
+                fate
+                if (s, b) == (9, "0,1")
+                else "permanent"
+                if level == 9000
+                else f"hit {level}"
+                if level < 5000
+                else f"supports {10000 - level}",
+            )
+            for s, b, level, _ in stem("S0", 123)
+        ]
+        assert "lifts := [17, 18, 63]" in block
+        assert "start := 61\n  length := 3" in block
+    # the open lines of 123 and 124, and what is left in 122 from filtration 21 on
+    assert [
+        (n, s, b, 10000 - level)
+        for n in (123, 124)
+        for s, b, level, to in stem("S0", n)
+        if to == "[NULL]" and 5000 < level != 9000
+    ] == [(123, 9, "0,1", 12)]
+    assert [
+        s
+        for s, _, level, to in stem("S0", 122)
+        if to == "[NULL]" and level > 5000 and s >= 21
+    ] == [21, 62]
+    # what comes from the top cell; for (123,18) the source is not named
+    above = {(s, b): level for s, b, level, _ in stem("C2", 124)}
+    for s in (17, 63):
+        assert two["1", 124, s, "0"] == ("0", 10000)
+        assert above[s, "0"] == 9000
+    assert two["2", 123, 18, "0,1"] == ("[NULL]", 11)
+    # the multiplications by 2 in the image of J
+    assert two["2", 123, 61, "0"] == two["2", 123, 62, "0"] == ("0", 9999)
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_124_are_in_the_data_set() -> None:
+    """The list, the 13 cases and the other fields (TwoPrimary124.lean)."""
+    stem, two = data_set()
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary124.lean"
+    ).read_text(encoding="utf-8")
+    block = text[text.index("def rows124 ") :].split("\n\n")[0]
+    lines = stem("S0", 124)
+    assert all(
+        level in (0, 9000) or to != "[NULL]" for _, _, level, to in lines
+    )
+    assert [
+        (int(a), f)
+        for a, f in re.findall(
+            r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+        )
+    ] == [
+        (
+            s,
+            "permanent"
+            if level == 9000
+            else f"hit {level}"
+            if level < 5000
+            else f"supports {10000 - level}",
+        )
+        for s, _, level, _ in lines
+    ]
+    left = [s for s, _, level, _ in lines if level == 9000]
+    assert left == [10, 13, 14, 15, 16, 19, 23]
+    # the open differentials into the stem, and what they can hit
+    into = [
+        (s, 10000 - level)
+        for s, _, level, to in stem("S0", 125)
+        if to == "[NULL]" and 5000 < level != 9000
+    ]
+    assert into == [(9, 7), (11, 5)]
+    first, second = (
+        [None, *((t, t - s) for t in left if t - s >= page)] for s, page in into
+    )
+    cases = {
+        tuple(x for x in (a, b) if x)
+        for a in first
+        for b in second
+        if not (a and b and a[0] == b[0])
+    }
+    block = text[text.index("def hits124 ") :].split("\n\n")[0]
+    block = block[block.index(":=") + 2 :].strip()
+    listed = [
+        tuple((int(a), int(b)) for a, b in re.findall(r"\((\d+), (\d+)\)", x))
+        for x in re.findall(r"\[([^\[\]]*)\]", block)
+    ]
+    assert len(listed) == len(cases) == 13
+    assert set(listed) == cases
+    # what comes from the top cell, and the multiplications by 2
+    assert "lifts := [10, 13, 16, 19, 23]" in text
+    assert two["1", 125, 15, "1"] == ("4", 9999)
+    assert two["2", 124, 16, "4"][1] == 1
+    for s, b in [(10, "4"), (13, "1"), (19, "0"), (23, "0")]:
+        assert two["2", 124, s, b][1] == 0
+    assert two["2", 124, 14, "2"] == ("[NULL]", 9995)
+    assert two["2", 124, 15, "1,3"] == ("4", 9999)
+    # the class in filtration 19 is hit by a multiplication by 2, source not named
+    assert two["0", 124, 19, "0"] == ("[NULL]", 5)
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
 def test_the_facts_for_the_stem_101_are_in_the_data_set() -> None:
     """The rows and the fields of Stem101Two marked as table (TwoPrimary101.lean)."""
     stem, two = data_set()
@@ -1687,6 +1861,14 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "Lifts.two_q",
         "Stem98Two",
         "table98Seven",
+        "Stem104Two.cases",
+        "Stem104Two.ten",
+        "Stem123Two",
+        "Stem124Two.mem",
+        "Stem124Two.lifts",
+        "Stem124Two.fourteen",
+        "Stem124Two.fifteen",
+        "Stem124Two.nineteen",
         *(f"table{n}" for n in TOP_CELL),
         *(f"jTable{n}" for n in J_STEMS),
         "Splitting.e_top",
@@ -1792,7 +1974,7 @@ def test_the_overview_of_all_stems_is_that_of_the_lean_files() -> None:
     assert only_two == two - whole.keys()
     assert set(range(1, 99)) <= whole.keys() | two
     assert f"{len(whole)} stems have a theorem on the whole group" in note
-    assert len(only_two) == 7
+    assert len(only_two) == 10
 
 
 def test_the_four_groups_of_the_stem_95_are_those_of_the_entry() -> None:

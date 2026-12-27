@@ -1,7 +1,7 @@
 # Conditional Lean proofs for stable stems
 
 > 2026-12-26. An exploration with a working example. **Built:** the 3-primary parts of the stems 109 and 110, the 2-primary part of 110 and with them the whole stem 110 follow, checked by Lean's kernel, from
-> lists of named hypotheses (`lean/AtlasOfSpheres/Theory/Conditional/`), with proofs that the hypotheses at 2 and at 3 do not contradict each other; since then also the whole stems 109 (§13) and 108 (§16), and theorems on every stem up to 98 and on 101, 102, 105 and 106 (§17 to §22). No `sorry`, no axiom of ours. **Not built, a proposal:** §6 (how to show it), §7 (what next; in detail in `conditional-stems-plan.md`). Nothing of the Lean part is in
+> lists of named hypotheses (`lean/AtlasOfSpheres/Theory/Conditional/`), with proofs that the hypotheses at 2 and at 3 do not contradict each other; since then also the whole stems 109 (§13) and 108 (§16), and theorems on every stem up to 98 and on 101, 102, 104, 105, 106, 123 and 124 (§17 to §22). No `sorry`, no axiom of ours. **Not built, a proposal:** §6 (how to show it), §7 (what next; in detail in `conditional-stems-plan.md`). Nothing of the Lean part is in
 > the atlas, and no stem is proved here. The stems 85, 93, 108, 109 and 110 are in the atlas as conclusions of ours, by their arguments. The arguments for the stems are ours and unrefereed; they are in [`stems-push.md`](stems-push.md).
 
 ## 1. The answer in short
@@ -565,6 +565,27 @@ Here the theorem says "one of these two groups", and there is a reason to doubt 
 - *Models.* For 98 and 101 there is a model with each of the two groups, so the hypotheses really do not decide. For 74, 78 and 81 there is a model with the first group only.
 - *What we tried for 74, 78 and 81.* The method of the stem 85 below needs a map that sees the critical double. For 74 this double is hit in tmf. For 78 the tables of LWX for the cone on $2$ and $\eta$ leave the deciding row open. For 81 neither $\eta$ nor $\nu$ sees the element in filtration 12. In 78 and 81 the double is a multiple of $\tau$ in the weight concerned, so the cofibre of $\tau$ does not see it.
 
+**The stem 104** (`TwoPrimary104.lean`). At 2 it is $(\mathbb Z/2)^n\oplus(\mathbb Z/4)^j$ with $n+2j=6$ and $j\le1$, or $n+2j=7$ and $j\le2$: five groups. All hypotheses are rows of the table; no argument of ours is used.
+
+- One differential is open, on (104,9). It can only be a $d_6$ onto $e_0g\,x_{66,7}$ in (103,15), and it decides between the two orders. By §25 it also decides the order of the stem 103.
+- Five of the classes that are left, in the filtrations 6, 13, 16, 17 and 51, come from the top cell of $S/2$ and so detect elements of order 2.
+- The class in (104,10) detects no double, because its image in $S/2$ is not hit. So all doubles lie above filtration 10, where 2 kills everything, and $4\pi=0$.
+- There is a model with each of the five groups. A summand $\mathbb Z/4$ needs one of the two open lines of $S/2$ in the stem 105, on (105,7) and (105,9), to support a differential that is not zero, and two summands need both (a count of the reader of the cards, not in Lean).
+
+**The stem 123** (`TwoPrimary123.lean`). At 2 it is $K\oplus\mathbb Z/8$ with $K=(\mathbb Z/2)^2$, $(\mathbb Z/2)^3$ or $\mathbb Z/2\oplus\mathbb Z/4$. The $\mathbb Z/8$ is the image of $J$. The hypotheses are rows of the table and the $e$-invariant.
+
+- One differential is open, on (123,9). It can only be a $d_{12}$ onto (122,21); if it is not zero, $K=(\mathbb Z/2)^2$.
+- Otherwise the question is whether twice an element on (123,9) is zero. The classes in the filtrations 17 and 18 come from the top cell of $S/2$ and detect elements of order 2.
+- There is a model with each of the three groups.
+
+**The stem 124** (`TwoPrimary124.lean`). At 2 it is $(\mathbb Z/2)^n\oplus(\mathbb Z/4)^j$ with $(n+2j,j)$ one of $(5,0)$, $(5,1)$, $(6,1)$, $(6,2)$, $(7,2)$. All hypotheses are rows of the table.
+
+- No differential out of the stem is open, but two into it are, on (125,9) and (125,11). Each can hit the class in filtration 16, 19 or 23: 13 cases, and the theorem holds in all of them.
+- All classes but those in the filtrations 14 and 15 come from the top cell of $S/2$. Twice an element of filtration 14 or more has filtration 16 or more, where 2 kills everything. So $4\pi=0$.
+- If the class in (124,16) is not hit, it detects a double, and so does the class in (124,19). So there are two summands $\mathbb Z/4$ if neither differential hits anything, and at least one if only one of them does.
+- The row for (124,19) does not name its source. The first reader of the cards found it; before, the list had seven groups. The second reader found that it also follows from $S/2$, where the image of the class is hit.
+- There is a model with each of the five groups.
+
 **The stem 85** (`stableStem_85` in `WholeStemsTo85.lean`): $(\mathbb Z/2)^5\oplus(\mathbb Z/4)^2$ at 2, and the statement of the atlas entry. Writing it down found a gap: the entry gives the two doubles, $x$ in filtration $5\to7$ and $y$ in $13\to14$, and does not say why $4x=0$. If $4x=2y$, the group is $(\mathbb Z/2)^6\oplus\mathbb Z/8$. A reader of the cards found an argument that closes it:
 
 1. $\pi_{85,44}$ over $\mathbb C$ is the whole 2-primary stem, and it maps to $\pi_{85,44}(C\tau)=\mathrm{Ext}^{3,88}$, the edge map of the Adams–Novikov spectral sequence. For the multiplication by $\tau$ out of the weight 44 has its kernel in a quotient of $\mathrm{Ext}^{0,86}=0$ and its cokernel in $\mathrm{Ext}^{1,86}=\mathbb Z/2$, whose class $\alpha_{43}$ supports a $d_3$.
@@ -593,7 +614,7 @@ For the stems with hypotheses of their own we left out one hypothesis at a time 
 
 ## 23. The reading of the new cards
 
-Since 2026-12-27 fresh agents have read all cards, 241, of which 216 are confirmed, 25 confirmed in part and none refuted. Each had the sources and the raw tables. The readers of the stems on which the argument is ours had our notes of the push as well, since those are the source. What is left of the cards that are confirmed in part is in their notes. What the readings changed or left open:
+Since 2026-12-27 fresh agents have read all cards, 257, of which 231 are confirmed, 26 confirmed in part and none refuted. Each had the sources and the raw tables. The readers of the stems on which the argument is ours had our notes of the push as well, since those are the source. What is left of the cards that are confirmed in part is in their notes. What the readings changed or left open:
 
 - **85:** the missing step $4x=0$, with its argument, from one reader; a second one, who had not seen that report, confirmed it and gave the shorter reason in step 1 of §21.
 - **78:** one line of the table for this stem is from print (IWX Lemma 5.16), not from LWX; with the table alone the order would be $2^8$.
@@ -605,7 +626,7 @@ The readers are language models of the same kind as the author. This is no indep
 
 ## 24. All stems at a glance
 
-98 stems have a theorem on the whole group, `stableStem_‹n›`, whose conclusion is the statement of the atlas. The other seven have one at 2 only, `twoPrimary_stableStem_‹n›`. A test compares this table with the Lean files.
+98 stems have a theorem on the whole group, `stableStem_‹n›`, whose conclusion is the statement of the atlas. The other ten have one at 2 only, `twoPrimary_stableStem_‹n›`. A test compares this table with the Lean files.
 
 | Stems | What the theorem gives | File |
 |---|---|---|
@@ -619,8 +640,11 @@ The readers are language models of the same kind as the author. This is no indep
 | 105, 108, 109, 110 | the whole group | `TwoPrimary105.lean`, `TwoPrimary108.lean`, `TwoPrimary109.lean`, `Stem110.lean` |
 | 74, 78, 81, 98, 101 | at 2, one of two groups | `TwoPrimaryTwoTowers.lean`, `TwoPrimary98.lean`, `TwoPrimary101.lean` |
 | 95 | at 2, $\mathbb Z/64$ and one of four groups of order $2^{10}$ | `TwoPrimary95.lean`; the order alone, with fewer hypotheses, in `JStems.lean` |
+| 104 | at 2, one of five groups | `TwoPrimary104.lean` |
 | 106 | at 2, one of three groups | `TwoPrimary106.lean` |
-| 99, 100, 103, 104, 107, from 111 on | nothing on the group at 2; to 124 bounds for the order (§25); at 3 the stems to 158 (§15) | – |
+| 123 | at 2, one of three groups | `TwoPrimary123.lean` |
+| 124 | at 2, one of five groups | `TwoPrimary124.lean` |
+| 99, 100, 103, 107, 111 to 122, from 125 on | nothing on the group at 2; to 124 bounds for the order (§25); at 3 the stems to 158 (§15) | – |
 
 ## 25. Bounds for the orders to stem 124
 
@@ -634,7 +658,7 @@ The readers are language models of the same kind as the author. This is no indep
 
 *Linked orders.* If only the stem $n+1$ has open lines, the same number of differentials enters the orders of $n$ and of $n+1$, and each gives the other. `twoPrimary_stem_orders_linked`: with $2^{k_n}$ for the order, $k_{99}=k_{100}+3$, $k_{103}=k_{104}+2$, $k_{106}=k_{107}-3$ and $k_{111}=k_{112}+7$, under the hypothesis of the second theorem.
 
-The stems without a theorem on the group, with the range of $k$:
+The stems without a theorem on the group, and 104, 123 and 124, with the range of $k$:
 
 | Stem | Table only | 16 lines settled | with caps |
 |---|---|---|---|
