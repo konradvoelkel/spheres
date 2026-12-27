@@ -747,3 +747,16 @@ The checksums are the first 16 digits of SHA-256.
 - **Vector fields over $\mathbb{C}$ and $\mathbb{H}$**. Read in the book on page images: pp. 38, 65, 70, 76. Atiyah–Todd, Adams–Walker and Sigrist–Suter are cited from it and were not read. The numbers $b_k$ and $c_k$ are computed again (`tests/test_james_works.py`); that $b_k$ is the smallest $n$ with whole coefficients is tested for $k\leq4$.
 - **Commutators and James numbers** (`bott-periodicity`). Read in the book on page images: pp. 123, 153, 38. **Ours:** the proof that $\pi_{2n+4}(\operatorname{SU}(n))$ has the order $(n+2)!/U$; it is compared with our two formulas for $3\leq n\leq50$.
 - **Three errata.** `james_1971_lemma_5_5`: *Products between homotopy groups* (`f43ade1c6377b5bf`), p. 340, and the book, p. 106; `james_1976_preface_dimension`: the book, pp. viii and 141; `james_1976_barratt_mahowald_range`: the book, p. 93. The counterexamples are ours. Whether James or others corrected them later was not looked up.
+
+## Log, 2026-12-27 (Claude: after works of Andrei Suslin)
+
+The checksums are the first 16 digits of SHA-256. The Russian papers were read in the originals; the translations in the texts are ours.
+
+- **K-theory of fields** (`image-of-j`). Read on page images: *Algebraic K-theory of fields* (`6cf738d9ede25a87`, the volume), pp. 230, 232, 235, 237; Merkurjev–Suslin, *The group $K_3$ for a field* (`bc7df4efcf73449b`), pp. 523, 540, 542–544. **Ours:** the images of $\nu$ in $K_3(\mathbb{R})$ and $K_3(\mathbb{C})$, from the table and $K_3(\mathbb{Z})=\mathbb{Z}/48$; the numbers $w$ of quadratic fields, computed for $n<500$ (`tests/test_suslin_works.py`).
+- **Unimodular rows** (`vector-bundles`, and four entries `msl_…`). Read on page images: *On stably free modules* (`fb0309abff5d3286`), pp. 537, 539, 547–549; the lecture of 1978 (`cb90bec860dab4d6`, the volume), pp. 326, 327; *Homology of $\operatorname{GL}_n$* (`4080b087bff4d884`), pp. 188, 200. **Ours:** the necessity of $r!$ by $\pi_{2r}(\operatorname{SU}(r))$. The preprint of 2026 on the conjecture was read for another entry, not again.
+- **The sheaf $\mathbf{S}_n$**: the description now says that the case $n=3$ is Milnor's conjecture in degree 3 (Suslin 1984, Proposition 4.5) and was proved in 1990 (Proposition 11.10 of Merkurjev–Suslin, "for any field").
+- **Bloch group** (`permutations`). Read on page images: *$K_3$ of a field and the Bloch group* (`9a49173498aaaa40`), pp. 181, 183, 192–194, 197, 198. The picture with tetrahedra is common knowledge and not from the paper.
+- **Homology of $\mathbb{G}_m$, $\tau$** (`what-tau-is`). Read on page images: Suslin–Voevodsky 1996 in the preprint (`2c7671dbd48077f2`), pp. 6, 29; *Voevodsky's proof of the Milnor conjecture* (`d747feb1a0391106`), pp. 184, 186. **Ours:** the case of $\mathbb{G}_m$ from Theorem 3.1, and the reduction modulo $n$.
+- **Two curves** (`why-quadratic-forms`). Read on page images: Suslin–Voevodsky 2000 in the preprint (`9f8d18123fe35352`), pp. 25, 26. The two polynomials are computed again.
+- **$\{-1\}^4$** (`eta-is-not-nilpotent`). Read: the lecture of 1986, p. 232, footnote 2. **Ours:** that $\eta^4=0$ is the reason.
+- **Three errata**: `suslin_1977_forms_i_r`, `suslin_1987_transfer_bloch`, `suslin_1999_two_formulas`. The first and third are computed again.

@@ -2457,7 +2457,7 @@ vocabularies:
       latex: '\mathbf{S}_{#0}'
       role: sheaf
       description: >-
-        Asok–Fasel's sheaf $\mathbf{S}_n$, the cokernel of a map $\mathbf{K}^{\mathrm{Q}}_n\to\KM_n$; a quotient of $\KM_n/(n-1)!$, equal to it after $n-2$ contractions. Suslin's conjecture says that it is equal to it before contraction: proved for $n=3$ and $n=5$ (Asok–Fasel–Williams 2020), $n=4$ (Röndigs 2022, characteristic $\neq2,3$), and in a preprint for all $n$ over infinite perfect fields (Feng–Yang–Yin 2026).
+        Asok–Fasel's sheaf $\mathbf{S}_n$, the cokernel of a map $\mathbf{K}^{\mathrm{Q}}_n\to\KM_n$; a quotient of $\KM_n/(n-1)!$, equal to it after $n-2$ contractions. Suslin's conjecture says that it is equal to it before contraction: for $n=3$ it is equivalent to Milnor's conjecture on quadratic forms in degree 3 (Suslin 1984, Proposition 4.5), which Merkurjev and Suslin proved (1990, Proposition 11.10); proved for $n=5$ (Asok–Fasel–Williams 2020), $n=4$ (Röndigs 2022, characteristic $\neq2,3$), and in a preprint for all $n$ over infinite perfect fields (Feng–Yang–Yin 2026).
     - id: SAFc
       plain: "S_#0^(-#1)"
       latex: '(\mathbf{S}_{#0})_{-#1}'
@@ -5279,6 +5279,105 @@ references:
       the stable stems.
     read: >-
       Read in a scan of the journal version: pp. 67–68, p. 69 (to Theorem 1.6), and the reference list.
+  - id: Suslin1977StablyFree
+    type: article
+    authors: [Andrei Suslin]
+    title: On stably free modules
+    year: 1977
+    venue: Mathematics of the USSR, Sbornik
+    volume: '31'
+    pages: 479–491
+    doi: 10.1070/SM1977v031n04ABEH003717
+    contains: >-
+      For a unimodular row $(a_0,\dots,a_r)$ over a commutative ring, $(a_0^{n_0},\dots,a_r^{n_r})$ is the first row of a matrix of determinant 1 if $r!$ divides $n_0\cdots n_r$ (Theorem 2). The matrices now called Suslin matrices (§5).
+    read: >-
+      Read in the Russian original, Mat. Sbornik 102 (144), 1977, pp. 537–550: pp. 537, 539 and 547–549. Our page numbers are those of the original; the translation was not compared.
+  - id: Suslin1980Cancellation
+    type: incollection
+    authors: [Andrei Suslin]
+    title: The cancellation problem for projective modules and related questions
+    year: 1980
+    venue: 'Proceedings of the International Congress of Mathematicians, Helsinki 1978, volume 1'
+    pages: 323–330
+    read: >-
+      Read, in Russian: pp. 326 and 327.
+  - id: Suslin1984HomologyGL
+    type: article
+    authors: [Andrei Suslin]
+    title: Homology of $\operatorname{GL}_n$, characteristic classes and Milnor K-theory
+    year: 1984
+    venue: Trudy Matematicheskogo Instituta imeni V. A. Steklova
+    volume: '165'
+    pages: 188–204
+    url: https://www.mathnet.ru/eng/tm2280
+    contains: >-
+      $H_n(\operatorname{GL}_n)/H_n(\operatorname{GL}_{n-1})\cong\KM_n$ for infinite fields, and the conjecture on the image of $K_n\to\KM_n$ (pp. 188, 200).
+    read: >-
+      Read, in Russian: pp. 188 and 200.
+  - id: Suslin1987Fields
+    type: incollection
+    authors: [Andrei Suslin]
+    title: Algebraic K-theory of fields
+    year: 1987
+    venue: 'Proceedings of the International Congress of Mathematicians, Berkeley 1986, volume 1'
+    pages: 222–244
+    read: >-
+      Read: pp. 230, 232, 235 and 237.
+  - id: Suslin1990Bloch
+    type: article
+    authors: [Andrei Suslin]
+    title: $K_3$ of a field and the Bloch group
+    year: 1990
+    venue: Trudy Matematicheskogo Instituta imeni V. A. Steklova
+    volume: '183'
+    pages: 180–199
+    url: https://www.mathnet.ru/eng/tm1914
+    contains: >-
+      $K_3$ of an infinite field modulo Milnor K-theory is an extension of the Bloch group by a group made of roots of unity (Theorem 5.2, p. 197).
+    read: >-
+      Read, in Russian: pp. 181, 183, 192–194, 197 and 198. The English translation (Proceedings of the Steklov Institute 1991, no. 4, pp. 217–239) was not compared.
+  - id: MerkurjevSuslin1990K3
+    type: article
+    authors: [Alexander Merkurjev, Andrei Suslin]
+    title: The group $K_3$ for a field
+    year: 1990
+    venue: Izvestiya Akademii Nauk SSSR, Seriya Matematicheskaya
+    volume: '54'
+    pages: 522–545
+    url: https://www.mathnet.ru/eng/im1085
+    contains: >-
+      The torsion of the indecomposable part of $K_3$; $K_3$ of all number fields (pp. 523, 544); Milnor's conjecture on quadratic forms in degree 3 (Proposition 11.10, p. 542).
+    read: >-
+      Read, in Russian: pp. 523, 540 and 542–544. The English translation was not compared.
+  - id: SuslinVoevodsky1996
+    type: article
+    authors: [Andrei Suslin, Vladimir Voevodsky]
+    title: Singular homology of abstract algebraic varieties
+    year: 1996
+    venue: Inventiones Mathematicae
+    volume: '123'
+    pages: 61–94
+    doi: 10.1007/BF01232367
+    read: >-
+      Read in the preprint: pp. 6 and 29, whose page numbers we use. The printed version was not compared.
+  - id: Suslin1999Milnor
+    type: incollection
+    authors: [Andrei Suslin]
+    title: Voevodsky's proof of the Milnor conjecture
+    year: 1999
+    venue: 'Current Developments in Mathematics 1997, International Press'
+    pages: 173–188
+    read: >-
+      Read: pp. 184 and 186.
+  - id: SuslinVoevodsky2000
+    type: incollection
+    authors: [Andrei Suslin, Vladimir Voevodsky]
+    title: Bloch–Kato conjecture and motivic cohomology with finite coefficients
+    year: 2000
+    venue: 'The arithmetic and geometry of algebraic cycles, Kluwer'
+    pages: 117–189
+    read: >-
+      Read in the preprint: pp. 25 and 26, whose page numbers we use. The printed version was not compared.
   - id: James1957Multiplication1
     type: article
     authors: [I. M. James]
@@ -13226,11 +13325,15 @@ families:
       - ref: AsokFaselHopkins2022Localization
         locator: §5.1 (arXiv v3)
         note: 'quotes Suslin: a matrix in SL_m over every ring with first row (a_1, a_2, a_3^2, …, a_m^(m−1))'
+      - ref: Suslin1977StablyFree
+        locator: Proposition 1.6 (p. 539 of the Russian original)
+        role: original
+        note: 'the matrix, over every commutative ring'
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3; the text of Suslin 1977 was not opened). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
+      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3); Suslin 1977, Proposition 1.6 (p. 539 of the Russian original, read on 2026-12-27). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
     added: '2026-12-26'
   - id: msl_second_unstable_w2_2
     atlas: motivic_sl
@@ -13281,6 +13384,10 @@ families:
       - ref: AsokFaselHopkins2022Localization
         locator: §5.1 (arXiv v3)
         note: 'quotes Suslin: a matrix in SL_m over every ring with first row (a_1, a_2, a_3^2, …, a_m^(m−1))'
+      - ref: Suslin1977StablyFree
+        locator: Proposition 1.6 (p. 539 of the Russian original)
+        role: original
+        note: 'the matrix, over every commutative ring'
       - ref: Kervaire1960
         locator: the table of π_(2m+r)(U(m)) on p. 161, r = 2
         note: π_(2n+2)(SU(n)) = ℤ/2 ⊕ ℤ/(n+1)! for n even ≥ 4
@@ -13288,7 +13395,7 @@ families:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3; the text of Suslin 1977 was not opened); Kervaire 1960 (scan of the journal). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
+      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3); Suslin 1977, Proposition 1.6 (p. 539 of the Russian original, read on 2026-12-27); Kervaire 1960 (scan of the journal). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
     added: '2026-12-26'
   - id: msl_second_unstable_w1_1
     atlas: motivic_sl
@@ -13343,11 +13450,15 @@ families:
       - ref: AsokFaselHopkins2022Localization
         locator: §5.1 (arXiv v3)
         note: 'quotes Suslin: a matrix in SL_m over every ring with first row (a_1, a_2, a_3^2, …, a_m^(m−1))'
+      - ref: Suslin1977StablyFree
+        locator: Proposition 1.6 (p. 539 of the Russian original)
+        role: original
+        note: 'the matrix, over every commutative ring'
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3; the text of Suslin 1977 was not opened). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
+      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3); Suslin 1977, Proposition 1.6 (p. 539 of the Russian original, read on 2026-12-27). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
     added: '2026-12-26'
   - id: msl_second_unstable_w1_2
     atlas: motivic_sl
@@ -13402,6 +13513,10 @@ families:
       - ref: AsokFaselHopkins2022Localization
         locator: §5.1 (arXiv v3)
         note: 'quotes Suslin: a matrix in SL_m over every ring with first row (a_1, a_2, a_3^2, …, a_m^(m−1))'
+      - ref: Suslin1977StablyFree
+        locator: Proposition 1.6 (p. 539 of the Russian original)
+        role: original
+        note: 'the matrix, over every commutative ring'
       - ref: Kervaire1960
         locator: the table of π_(2m+r)(U(m)) on p. 161, r = 2
         note: π_(2n+2)(SU(n)) = ℤ/2 ⊕ ℤ/(n+1)! for n even ≥ 4
@@ -13409,7 +13524,7 @@ families:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3; the text of Suslin 1977 was not opened); Kervaire 1960 (scan of the journal). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
+      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Riou (arXiv 0907.2710v2); Asok–Fasel–Hopkins (arXiv 1909.05185v3); Suslin 1977, Proposition 1.6 (p. 539 of the Russian original, read on 2026-12-27); Kervaire 1960 (scan of the journal). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins. The argument was written in one session and gone through step by step in another. That $e=1$ was proved twice, by the argument of the sketch and by one with effective covers over $\mathbb{Z}[1/q]$, which does not use the matrices of Suslin; another session went through both step by step. The proof: `research/motivic-groups-proofs.md`.'
     added: '2026-12-26'
   - id: msp_second_unstable_zero
     atlas: motivic_sp
@@ -61395,6 +61510,7 @@ errata:
       correct: '$n\geq13$'
     sources:
       - {ref: James1976Stiefel, locator: 'p. 93', says: 'exact and split if $n\leq13$ and $r\leq2n-3$'}
+      - {ref: Mahowald1968On, locator: 'Theorem 2 (p. 639)', says: 'the splitting for $n\geq13$'}
     resolution:
       state: resolved
       text: >-
@@ -61404,6 +61520,74 @@ errata:
       basis: other
     atlas_choice: 'The atlas uses the theorem for $n\geq13$.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
+  - id: suslin_1977_forms_i_r
+    kind: misprint
+    title: 'Suslin 1977, §5: a sign in the forms $I_r$ for even $r$'
+    statement: >-
+      The matrices $\alpha_r(v,w)$ of the paper, now called Suslin matrices, are self-adjoint or orthogonal or symplectic for a form $I_r$, by the remainder of $r$ modulo 4 (Lemma 5.3). For even $r$ the page defines $I_r$ as the block matrix with $I_{r-1}$ twice on the diagonal. With this definition the parts a) and c) of the lemma are false, for example for $r=2$.
+    correction:
+      ref: Suslin1977StablyFree
+      place: '§5, definition of $I_r$ for $r=2k$ (p. 548 of the Russian original)'
+      printed: '$I_r=\begin{pmatrix}I_{r-1}&0\\0&I_{r-1}\end{pmatrix}$'
+      correct: '$I_r=\begin{pmatrix}I_{r-1}&0\\0&-I_{r-1}\end{pmatrix}$'
+    sources:
+      - {ref: Suslin1977StablyFree, locator: '§5 (p. 548 of the Russian original)', says: 'the definition of $I_r$ and Lemma 5.3'}
+    resolution:
+      state: resolved
+      text: >-
+        With the minus sign all four parts of the lemma hold for $r\leq6$, by our computation with random rows, and Lemma 5.2 holds as well. The English translation was not seen.
+      by:
+        - {ref: Suslin1977StablyFree, locator: 'Lemma 5.3 (p. 548 of the Russian original)'}
+      basis: atlas
+    atlas_choice: 'The atlas uses only Proposition 1.6 of the paper.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image; computed in `tests/test_suslin_works.py`'}
+    added: '2026-12-27'
+  - id: suslin_1987_transfer_bloch
+    kind: error
+    title: 'Suslin 1987: a transfer on the Bloch group for every extension'
+    statement: >-
+      The lecture says that for every finite extension $E/F$ the transfer of $K_3$ gives a transfer $B(E)\to B(F)$ on Bloch groups. For $\mathbb{C}/\mathbb{R}$ there is none.
+    correction:
+      ref: Suslin1987Fields
+      place: '§6, before Proposition 6.2 (p. 237)'
+      printed: 'for every finite $E/F$'
+      correct: 'for example if $E$ and $F$ have the same roots of unity'
+    sources:
+      - {ref: Suslin1987Fields, locator: '§6 (p. 237)', says: 'the transfer of $K_3$ defines $B(E)\to B(F)$ if $E/F$ is finite'}
+      - {ref: Suslin1990Bloch, locator: 'Remark 5.2 (p. 198)', says: 'a transfer exists if the roots of unity of $E$ become monomial matrices over $F$; the example $\mathbb{C}/\mathbb{R}$ shows that this is needed'}
+    resolution:
+      state: resolved
+      text: >-
+        The later paper of the same author restricts the statement. In the example, the element $c=[x]+[1-x]$ has order 6 in $B(\mathbb{R})$ (Proposition 1.1, p. 183) and is zero in $B(\mathbb{C})$ (Lemma 1.5, p. 181). A transfer would give $2c=0$.
+      by:
+        - {ref: Suslin1990Bloch, locator: 'Remark 5.2 (p. 198)'}
+      basis: authors
+    atlas_choice: 'The atlas has no table of Bloch groups.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both places read on page images; the remark was read up to the foot of p. 198'}
+    added: '2026-12-27'
+  - id: suslin_1999_two_formulas
+    kind: misprint
+    title: 'Suslin 1999, Voevodsky''s proof: an index and a sign'
+    statement: >-
+      In the coproduct of the motivic Steenrod operation $P^i$ the second sum is printed over $a+b=i-2$. In the formula for the characteristic number $s_d$ of the quadric of dimension $d=2^{n-1}-1$ the sign is reversed: for $n=2$ the quadric is a conic with $s_1=2$, and the formula gives $-2$.
+    correction:
+      ref: Suslin1999Milnor
+      place: 'Theorem 6.2 (3) (p. 186); after Theorem 4.11 (p. 184)'
+      printed: '$a+b=i-2$; $2(2^{2^{n-1}-1}-2^{n-1}-1)$'
+      correct: '$a+b=i-1$; $2(2^{n-1}+1-2^{2^{n-1}-1})$'
+    sources:
+      - {ref: Suslin1999Milnor, locator: 'Theorem 6.2 (3) (p. 186)', says: 'the coproduct, with $a+b=i-2$ in the second sum'}
+      - {ref: Suslin1999Milnor, locator: 'after Theorem 4.11 (p. 184)', says: '$s_d=2(2^{2^{n-1}-1}-2^{n-1}-1)$'}
+    resolution:
+      state: resolved
+      text: >-
+        For $\ell=2$ the operation $P^i$ has degree $2i$. A term $\tau\,\beta P^a\otimes\beta P^b$ has degree $2a+2b+2$, so $a+b=i-1$. The tangent bundle of a quadric in $\mathbb{P}^{d+1}$ gives $s_d=2(d+2-2^d)$. Neither point matters for the proof, which needs $s_d$ only modulo 4.
+      by:
+        - {ref: Suslin1999Milnor, locator: 'Theorem 6.2 (p. 186)'}
+      basis: atlas
+    atlas_choice: 'The atlas uses neither formula.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on page images'}
     added: '2026-12-27'
 efforts:
   - id: mathlib_homotopy_group

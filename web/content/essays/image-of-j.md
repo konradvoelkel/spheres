@@ -131,6 +131,33 @@ Two of these lines Quillen could not decide. The letter leaves open if the image
 
 In the stems 7 and 15 one field is enough: $7^4-1=2400$ is divisible by 240, and $7^8-1$ by 480. In the stems $8k+3$ no finite field sees the element of order 2, for example $12\nu=\eta^3$ in stem 3. The integers do see it, through their embedding into the real numbers.
 
+## Real, complex and other numbers
+
+What do larger fields see? For $\mathbb{R}$ and $\mathbb{C}$ Suslin showed that K-theory agrees with that of the topological groups if one counts modulo a whole number [@Suslin1987Fields, Theorem 2.9, p. 230]. So $K_n(\mathbb{R})$ and $K_n(\mathbb{C})$ are the following groups, up to a huge rational vector space that comes in addition [@Suslin1987Fields, Corollary 2.9.2, p. 230]:
+
+| $n$ modulo 8, $n\geq1$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| $K_n(\mathbb{R})$ | $0$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Q}/\mathbb{Z}$ | $0$ | $0$ | $0$ | $\mathbb{Q}/\mathbb{Z}$ |
+| from $\mathbb{R}$ to $\mathbb{C}$ | | injective | $0$ | times 2 | | | | bijective |
+| $K_n(\mathbb{C})$ | $0$ | $\mathbb{Q}/\mathbb{Z}$ | $0$ | $\mathbb{Q}/\mathbb{Z}$ | $0$ | $\mathbb{Q}/\mathbb{Z}$ | $0$ | $\mathbb{Q}/\mathbb{Z}$ |
+
+This is Bott periodicity, moved up by one degree. The image of J goes to the fractions $\mathbb{Q}/\mathbb{Z}$, and "times 2" is the factor that the complex e-invariant loses in the stems $8k+3$ and the real one keeps. In stem 3, $\nu$ goes to an element of order 24 in $K_3(\mathbb{R})$ and of order 12 in $K_3(\mathbb{C})$ (our reading of the table).
+
+**Number fields.** Merkurjev and Suslin found $K_3$ of all of them [@MerkurjevSuslin1990K3, pp. 523 and 544]. Let $F$ have $r_1$ real and $r_2$ pairs of complex embeddings. Let $w$ be the largest $n$ for which every symmetry of $F(\zeta_n)$ over $F$ is its own inverse. Then
+
+$$
+K_3(F)\cong\begin{cases}\mathbb{Z}^{r_2}\oplus\mathbb{Z}/w&\text{if }r_1=0,\\ \mathbb{Z}^{r_2}\oplus(\mathbb{Z}/2)^{r_1-1}\oplus\mathbb{Z}/2w&\text{if }r_1>0.\end{cases}
+$$
+
+For $F=\mathbb{Q}$ the symmetries are the units modulo $n$, and the largest $n$ whose units all square to 1 is [24, as one can check by hand](/notes/why-24/#the-largest-number-whose-units-square-to-1). So $K_3(\mathbb{Q})=\mathbb{Z}/48$. A larger field has fewer symmetries, and $w$ can grow. For quadratic fields we computed:
+
+| $F$ | $\mathbb{Q}$ | $\mathbb{Q}(\sqrt2)$ | $\mathbb{Q}(\sqrt3)$ | $\mathbb{Q}(\sqrt5)$ | $\mathbb{Q}(\sqrt{-1})$ | $\mathbb{Q}(\sqrt{-3})$ |
+|---|---|---|---|---|---|---|
+| $w$ | 24 | 48 | 24 | 120 | 24 | 24 |
+| $K_3(F)$ | $\mathbb{Z}/48$ | $\mathbb{Z}/2\oplus\mathbb{Z}/96$ | $\mathbb{Z}/2\oplus\mathbb{Z}/48$ | $\mathbb{Z}/2\oplus\mathbb{Z}/240$ | $\mathbb{Z}\oplus\mathbb{Z}/24$ | $\mathbb{Z}\oplus\mathbb{Z}/24$ |
+
+Only $\sqrt2$ and $\sqrt5$ enlarge $w$, because the field must lie in $\mathbb{Q}(\zeta_{16})$ or $\mathbb{Q}(\zeta_5)$. The groups double when there is a real embedding, because $\{-1,-1,-1\}$ is then not zero and can be halved. In the stems this is the relation $\eta^3=12\nu$.
+
 ## Where the classes are born
 
 At an odd prime $p$, an element of order $p^t$ in the image of J exists already on $S^{2t+1}$ and not on $S^{2t}$ ([Gray 1969](/refs/#ref-Gray1969), Main Theorem 6.2; the second half is Hoffman's). Large order needs a large
