@@ -128,7 +128,7 @@ function otherVariant(cand, o, h, lean = {}) {
     ...(cand.origin === "transport" && cand.chain ? { vw: chainWords(cand) } : {}),
     ...(o.derived ? { d: o.derived } : {}),
     ...(o.fg ? { fg: o.fg } : {}),
-    ...(cand.localization ? { lz: locMark(cand.localization), lzn: locNote(cand.localization, cand.origin_id) } : {}),
+    ...(cand.localization ? { lz: locMark(cand.localization) } : {}),
     ...shownExtras(o, h),
     // an open value's bounds, so that the drawer lists "contains ℤ/65520" rather than "?" (the image of J, stem 23)
     ...(cand.bounds && (cand.bounds.contains?.length || cand.bounds.surjects_onto?.length || cand.bounds.order)
@@ -193,16 +193,17 @@ function ordersElsewhere(a, c) {
 class GridData {
   html = [];
   why = [];
+  texts = [];
   used = new Set();
   notes = new Set();
   errata = new Set();
-  #index = { html: new Map(), why: new Map() };
+  #index = { html: new Map(), why: new Map(), texts: new Map() };
 
   constructor(atlas) {
     this.a = atlas;
   }
 
-  /** The index of x in one of the two lists, added when it is new. */
+  /** The index of x in one of the three lists, added when it is new. */
   #add(list, x, make = () => x) {
     const index = this.#index[list];
     if (!index.has(x)) {
@@ -213,6 +214,9 @@ class GridData {
   }
 
   formula = (latex, where) => this.#add("html", latex, () => tex(latex, false, where));
+
+  /** A longer text as HTML: the same one stands on many cells (the note on a completion on 15,000), so each is kept once. */
+  text = (html) => this.#add("texts", html);
 
   cell(c) {
     const { a } = this;
@@ -271,6 +275,7 @@ class GridData {
     // the cyclic bounds of the open values here, one prime each, as one group (audit B2): ℤ/1365 = ℤ/3 ⊕ … ⊕ ℤ/13
     const cb = combinedBound(c, base, level);
     for (const by of cb?.by || []) if (allItems[by]) used.add(by);
+    const generators = gens(a.id, c, base);
     const techniques = (primary) => cand.techniques.filter((t) => (t.role === "primary") === primary).map((t) => t.id);
     return {
       h: h(s.latex, `cell of ${a.id}`),
@@ -282,11 +287,11 @@ class GridData {
       via: cand.via,
       d: s.derived,
       ...(copied ? { hw: copied } : cand.note ? { note: inline(cand.note, id) } : {}),
-      ...(gens(a.id, c, base) ? { gn: gens(a.id, c, base) } : {}),
+      ...(generators ? { gn: this.text(generators) } : {}),
       ...leanOf(a, c, cand),
       ...(ownValue(cand) ? { ow: 1 } : {}),
       ...(cand.citations ? { ct: citeInline(cand.citations, id) } : {}),
-      ...(cand.localization ? { lz: locMark(cand.localization), lzn: locNote(cand.localization, id) } : {}),
+      ...(cand.localization ? { lz: locMark(cand.localization), lzn: this.text(locNote(cand.localization, id)) } : {}),
       ...shownExtras(s, h),
       // the value as an explicit finitely generated group, for the coefficients view (SPEC §13.15)
       ...(s.fg ? { fg: s.fg } : {}),
@@ -414,6 +419,7 @@ export function gridData(a, pg) {
     ...(a.row_names ? { rowNames: a.row_names } : {}),
     techniques: Object.keys(techniques),
     why: data.why,
+    texts: data.texts,
     req: REQ,
     baseLabels: Object.fromEntries(a.bases.map((b) => [b, plainLabel(bases[b].label)])),
     // the coefficients view (SPEC §13.15): the primes offered, and the characteristic each base fixes ([exact, at least])

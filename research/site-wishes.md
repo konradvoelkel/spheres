@@ -7,7 +7,7 @@ what is to be done goes back to `TODO.md`. They come from the search audit of 20
 
 - Speed on the phone, the rest: `/` and `/classical-unstable/` block for about 0.6 s (a four times slowed processor; 1.3–1.5 s before the grid
   started with a corner, 2026-12-26), `/open/classical-unstable/` 0.2–0.3 s. What is left is the first layout of the table in the page and of the
-  corner that replaces it, and the 6.5 MB data module (bands). Worked: TBT under 200 ms. The home page repeats 97 % of `/classical-unstable/`: a
+  corner that replaces it, and the 23 MB data module (the generators are 6 MB of it; bands). Worked: TBT under 200 ms. The home page repeats 97 % of `/classical-unstable/`: a
   window of the grid there would do (Konrad decides).
 - Extracted text: a superscript over a subscript (`.katex.ktx .ss`, 7,769 on 404 pages, e.g. $\pi^s_{21}$ in tables) still reads in pieces,
   since its `sup` and `sub` are blocks; `writing-mode: vertical-lr` on `.ss` joins the text but moved glyphs by up to 23 px (tried 2026-12-21).

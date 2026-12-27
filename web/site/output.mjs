@@ -22,7 +22,7 @@ function put(file, ...parts) {
 // path is off) forbids fetch, and import() needs only script-src 'self'. app.js finds it relative to itself.
 export const DATA = new Set(); // their names
 export function dataModule(stem, obj) {
-  const text = ["export default ", JSON.stringify(obj), ";\n"]; // not joined: the largest has 77 MB
+  const text = ["export default ", JSON.stringify(obj), ";\n"]; // not joined: the largest has 23 MB
   const hash = createHash("sha256");
   for (const part of text) hash.update(part);
   const name = `${stem.replace(/[^\w-]/g, "_")}.${hash.digest("hex").slice(0, 12)}.js`;

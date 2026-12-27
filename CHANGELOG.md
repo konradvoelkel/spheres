@@ -5,6 +5,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Lighter pages**: the data behind the grid of the motivic stems has 15 MB instead of 77, since a note that stands on many cells is kept once; the home page is 13 % smaller, since more of its notes show their first sentence and a link. The build of the site needs 1.4 GB of memory instead of 2.5.
+- **The pages of open cells say what they leave out**: how many cells are known only in part, for example at one prime (1,414 of the classical unstable atlas).
 - **New essay: [Braids and the homotopy groups of $S^2$](https://spheres.konradvoelkel.com/notes/braids/)**: how braids that need all their strands give every homotopy group of $S^2$, why the Hopf map is the Borromean rings (computed again), and how braids build the spectrum of $\mathbb{F}_2$.
 - **After works of Haynes Miller**: [vector fields and Whitehead squares](https://spheres.konradvoelkel.com/notes/from-unstable-to-stable/#vector-fields-and-whitehead-squares), how far a Whitehead square can be pushed back; [what comes from the circle](https://spheres.konradvoelkel.com/notes/image-of-j/#what-comes-from-the-circle); the Sullivan conjecture and phantom maps beside [Segal's conjecture](https://spheres.konradvoelkel.com/notes/segals-conjecture/);
   Ext over $\mathbb{C}$ after inverting $h_1$, compared with our table to stem 134, in [the essay on $\eta$](https://spheres.konradvoelkel.com/notes/eta-is-not-nilpotent/); [the upper edge](https://spheres.konradvoelkel.com/notes/odd-primes/#the-upper-edge) at the odd primes, tested for 3 to 23; that [the root invariant](https://spheres.konradvoelkel.com/notes/the-root-invariant/) at least doubles the stem is a theorem, not only a pattern;
