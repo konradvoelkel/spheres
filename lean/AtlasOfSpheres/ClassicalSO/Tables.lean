@@ -4400,12 +4400,12 @@ theorem so_degrees_28_29_odd_part.n9_i29 :
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_28_29_odd_part.n9_i29
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n18_i31  sha256:87daaed2a960dd1e
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n18_i31  sha256:48dff3c53be58529
 /-- Atlas table cell `mahowald_1967_so_metastable.n18_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n18_i31 :
-    Nonempty (Additive (SOPi 18 31) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
+    Nonempty (Additive (SOPi 18 31) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n18_i31
@@ -5389,5 +5389,185 @@ theorem mahowald_1967_so_metastable.n37_i36 :
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n37_i36
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n17_i30  sha256:34f78818889fdee0
+/-- Atlas table cell `so_metastable_stunted_projective.n17_i30`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/64 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n17_i30 :
+    Nonempty (Additive (SOPi 17 30) ≃+ ZMod 64 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n17_i30
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n17_i31  sha256:06a57f8500776f5a
+/-- Atlas table cell `so_metastable_stunted_projective.n17_i31`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n17_i31 :
+    Nonempty (Additive (SOPi 17 31) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n17_i31
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n18_i30  sha256:caa60f9f3ea9927f
+/-- Atlas table cell `so_metastable_stunted_projective.n18_i30`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/192. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n18_i30 :
+    Nonempty (Additive (SOPi 18 30) ≃+ ZMod 192) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n18_i30
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n18_i32  sha256:cb879d31d9f6e4e8
+/-- Atlas table cell `so_metastable_stunted_projective.n18_i32`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/480 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n18_i32 :
+    Nonempty (Additive (SOPi 18 32) ≃+ ZMod 480 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n18_i32
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n18_i33  sha256:8afe5748643006ba
+/-- Atlas table cell `so_metastable_stunted_projective.n18_i33`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n18_i33 :
+    Nonempty (Additive (SOPi 18 33) ≃+ ZMod 8 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n18_i33
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n19_i30  sha256:18de6464e85417a6
+/-- Atlas table cell `so_metastable_stunted_projective.n19_i30`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/64. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n19_i30 :
+    Nonempty (Additive (SOPi 19 30) ≃+ ZMod 64) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n19_i30
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n19_i33  sha256:ee4ec72d91cca75a
+/-- Atlas table cell `so_metastable_stunted_projective.n19_i33`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n19_i33 :
+    Nonempty (Additive (SOPi 19 33) ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n19_i33
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n19_i34  sha256:77c61445bffed0c5
+/-- Atlas table cell `so_metastable_stunted_projective.n19_i34`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n19_i34 :
+    Nonempty (Additive (SOPi 19 34) ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n19_i34
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n19_i35  sha256:56763719d7d9cbf4
+/-- Atlas table cell `so_metastable_stunted_projective.n19_i35`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n19_i35 :
+    Nonempty (Additive (SOPi 19 35) ≃+ ℤ × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n19_i35
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n20_i30  sha256:f4c74fb20f7ab486
+/-- Atlas table cell `so_metastable_stunted_projective.n20_i30`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/8064 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n20_i30 :
+    Nonempty (Additive (SOPi 20 30) ≃+ ZMod 8064 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n20_i30
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n20_i34  sha256:ac48717544bfc270
+/-- Atlas table cell `so_metastable_stunted_projective.n20_i34`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/960 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n20_i34 :
+    Nonempty (Additive (SOPi 20 34) ≃+ ZMod 960 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n20_i34
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n20_i35  sha256:4264679fe8178386
+/-- Atlas table cell `so_metastable_stunted_projective.n20_i35`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z + Z/4 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n20_i35 :
+    Nonempty (Additive (SOPi 20 35) ≃+ ℤ × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n20_i35
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n20_i36  sha256:63ac97b2f598bb49
+/-- Atlas table cell `so_metastable_stunted_projective.n20_i36`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n20_i36 :
+    Nonempty (Additive (SOPi 20 36) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n20_i36
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n21_i30  sha256:c62d7425027856c0
+/-- Atlas table cell `so_metastable_stunted_projective.n21_i30`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/64. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n21_i30 :
+    Nonempty (Additive (SOPi 21 30) ≃+ ZMod 64) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n21_i30
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n21_i35  sha256:e2ce6e7afc829b11
+/-- Atlas table cell `so_metastable_stunted_projective.n21_i35`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n21_i35 :
+    Nonempty (Additive (SOPi 21 35) ≃+ ℤ × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n21_i35
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n21_i36  sha256:58c1923e549ef132
+/-- Atlas table cell `so_metastable_stunted_projective.n21_i36`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n21_i36 :
+    Nonempty (Additive (SOPi 21 36) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n21_i36
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n22_i30  sha256:f9ea1669bd6a1b0d
+/-- Atlas table cell `so_metastable_stunted_projective.n22_i30`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/64 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n22_i30 :
+    Nonempty (Additive (SOPi 22 30) ≃+ ZMod 64 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n22_i30
+
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n22_i36  sha256:4eeafec5e4bfb1d9
+/-- Atlas table cell `so_metastable_stunted_projective.n22_i36`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/480 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+theorem so_metastable_stunted_projective.n22_i36 :
+    Nonempty (Additive (SOPi 22 36) ≃+ ZMod 480 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_metastable_stunted_projective.n22_i36
 
 end AtlasOfSpheres.ClassicalSO
