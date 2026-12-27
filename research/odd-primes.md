@@ -102,7 +102,7 @@ Settled by this, as far as the inputs hold:
   in stem 101 both classes have $s=7$. Stem 102 has classes in $s=6$ and 14 only, so nothing hits them. In stem 100 the class in $s=12$ supports a $d_5$ and is no target, and the one in $s=20$, $\beta_1^{10}$, is gone after $d_9$, while a differential
   from $s=7$ to it would be a $d_{13}$. In stem 108 the class has $s=4$, and a source in stem 109 would have $s<0$. In stem 107 the class in $s=13$ supports a $d_5$, and the one in $s=17$ is hit by a $d_5$.
 
-## 4. Proposal (1 and 2 are built, for all primes to 23; 3 to 6 wait for Konrad)
+## 4. Proposal (1 and 2 are built, for all primes to 23; 3 is built to stem 127, where the grid ends: `three_primary_stems_107_124_settled`, `three_primary_stems_111_127_bounds`; 4 to 6 wait for Konrad)
 
 1. **Tables** in `data/ext/`: `adams-novikov-P.json`, each with groups, products by $\alpha_1$ and $\beta_1$, the published differentials with their sources, and what is left.
    The $E_2$ term at 3 credits Belmont and Wang.
@@ -118,7 +118,7 @@ Settled by this, as far as the inputs hold:
 - Hidden extensions by 3: the bounds are orders, not groups.
 - A second reading of the argument for stem 107. The papers of Davies and Wan were read in part only.
 - Older computations: Tangora's at 3 and Oka's were not read. Nakamura (1975) agrees in stem 101, order $3^2$, and in every stem to 103 but 75, where an extension is missing. Aubry (1984) agrees at 5 with §2 to stem 404, and from there to 759 with Ravenel's table but for the stems 724 and 728 and those that have a question mark in Aubry's table (684, 685, 722, 723: whether $\gamma_3$ exists; Ravenel, Theorem 7.6.1, says no). In 583 Ravenel's table has a misprint for 584.
-- Which of the points 3 to 6 of §4 to build is Konrad's decision.
+- Which of the points 4 to 6 of §4 to build is Konrad's decision.
 
 ## 6. The primes 7 to 23
 
