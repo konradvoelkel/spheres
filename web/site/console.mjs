@@ -66,6 +66,7 @@ const BASE_BUTTON = {
   two_primary: "2-primary",
   three_primary: "3-primary",
   p_geq_5: "p ≥ 5",
+  p_geq_7: "p ≥ 7",
   p_geq_11: "p ≥ 11",
 };
 const levelOrder = (a) =>

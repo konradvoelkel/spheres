@@ -1883,4 +1883,14 @@ theorem stable_stems_20_32_two_primary.k32 :
   sorry
 -- ATLAS-STUB-END: stable_stems_20_32_two_primary.k32
 
+-- ATLAS-STUB-BEGIN: nakamura_1975_three_primary_stem_101.k101  sha256:014e7f6df5601e5f
+/-- Atlas table cell `nakamura_1975_three_primary_stem_101.k101`: 3-primary stable stem 101 (Nakamura 1975).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/nakamura_1975_three_primary_stem_101/). -/
+theorem nakamura_1975_three_primary_stem_101.k101 :
+    Nonempty (TensorProduct ℤ (StableStem 101) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: nakamura_1975_three_primary_stem_101.k101
+
 end AtlasOfSpheres.ClassicalStable

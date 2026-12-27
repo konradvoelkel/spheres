@@ -777,3 +777,11 @@ Each argument of our own named here was read by a second instance of Claude with
 ## Log, 2026-12-27 (Claude: unstable groups over $C_2$, $b>q$)
 
 - `c2_unstable_above_groups`. Read as rendered: Toda 1962, pp. 41–45; Paechter 1956, pp. 249–250, tables (a) to (f). **The groups are our own argument**, unrefereed; Paechter's tables are a comparison. A second instance of Claude computed 133 cells before seeing the table and confirmed all 176 of the first version; it added seven, which a third reading confirmed.
+
+## Log, 2026-12-27 (Claude: unstable groups by comparison; $E_7$ and $E_8$ at 5 and 7; the 3-primary stem 101)
+
+- `unstable_compared_groups_stems_34_49`. Baer's data set v1.0.0 (Zenodo 22820890), last page and maps, read by `scripts/tables/unstable_comparison.py`; James 1957, Corollary 1.22 (p. 80), as rendered. **The step to the groups and the exclusion of differentials after $d_8$ are ours**, unrefereed. A second instance of Claude found the same 32 groups with a program of its own, before it saw them; its blind test on 403 known cells had no wrong answer. Baer's proofs and program were not checked.
+- `mimura_nishida_toda_1977_e7_p_geq_5`, `mimura_nishida_toda_1977_e8_p_geq_7`. Mimura–Nishida–Toda 1977: Theorem 8.1 (p. 668), Propositions 6.3 (p. 650) and 6.6 (p. 654), Lemma 10.2 (p. 678), Theorem 3.5 (p. 640), as rendered. All 117 cells were computed again. **Ours:** $\mathbb{Z}/49$ in $\pi_{38}(E_7)$, $\mathbb{Z}/343$ in $\pi_{50}$ and $\pi_{62}$ of $E_8$, and that $\pi_i(E_8)$ has no 5-torsion for $23\leq i\leq28$; each has a second proof by another instance of Claude.
+- `nakamura_1975_three_primary_stem_101`. Nakamura 1975, Tables A (pp. 7–9) and B (pp. 17–18); Aubry 1984, pp. 45–51; Ravenel 2003, Table A3.5, pp. 371–373, and Theorem 7.5.3; as rendered.
+- Hauschild 1977, pp. 279–289, as rendered: the splitting for $b\leq q$, Satz 3.4 with Bemerkung 3.5 b), which has no proof there.
+- Davis–Theriault 2008, Table 1 (p. 198); Mukai 2008, Tables 1 and 2 (pp. 356–357), as rendered. As text only: Miyauchi–Mukai, arXiv 2606.12046v1, pp. 1–2; Nishimura, arXiv 2611.29239v1, pp. 1–3.
