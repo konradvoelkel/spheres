@@ -1,6 +1,6 @@
 # Ideas for the atlas from recent motivic and chromatic papers
 
-> 2026-12-27. **Ideas 1 to 6 are built** (2026-12-27); 7 to 16 are for later. The list of works, with what was obtained and read, is [`motivic-chromatic-bibliography.md`](motivic-chromatic-bibliography.md).
+> 2026-12-27. **Ideas 1 to 6 are built** (2026-12-27); 7 to 16 are for later. The papers are named in the table; there is no separate list of works.
 
 How sure each statement is: **theorem** (proved in print, with the place), **ours** (an argument or computation of this note, refereed by nobody). "Read" means that the main session saw the place, not that it checked the proof. "Helper" means that only a cheaper model read it.
 

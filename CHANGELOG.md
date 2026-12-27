@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **New essay** [Stems in physics](https://spheres.konradvoelkel.com/notes/stems-in-physics/): phases of matter, and a string on the three-sphere.
 - **New essay** [Knots and the Steenrod square](https://spheres.konradvoelkel.com/notes/knots/), with a new open problem.
 - **New essay** [Four-manifolds and the stems](https://spheres.konradvoelkel.com/notes/four-manifolds/): the K3 surface as η, the 11/8 conjecture as a new open problem, and a Dehn twist that is 12ν. One new correction (Bauer 2004). No value of a table changes.
 - **New values:** the η-periodic motivic stems over fields of characteristic 2, after a preprint of Röndigs: Witt groups in every stem except 1. New passages: [this pattern, and the classes behind the $v_n$](https://spheres.konradvoelkel.com/notes/eta-is-not-nilpotent/), [dividing the motivic sphere by a quadratic form](https://spheres.konradvoelkel.com/notes/toda-brackets/#dividing-the-sphere-by-q), [the K-theory of the sphere from its chromatic heights](https://spheres.konradvoelkel.com/notes/from-the-sphere-to-the-integers/#from-the-heights-back). A new open problem on telescopes, and two new corrections (Isaksen and others 2025, Beaudry 2019).

@@ -223,6 +223,15 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "stems-in-physics",
+    title: "Stems in physics",
+    line: "Phases of matter see η and η², a string on the three-sphere sees ν: what is theorem, what is conjecture, what is physical argument.",
+    description:
+      "Why physicists find the groups Z/2, Z/16 and Z/24: phases of matter and the Anderson dual of the sphere, " +
+      "and a string on S³ with flux k.",
+    notes: [],
+  },
+  {
     slug: "knots",
     title: "Knots and the Steenrod square",
     line: "A knot has a stable homotopy type. Most small knots need only multiplication by 2, the first one that needs η has eight crossings.",
@@ -476,7 +485,7 @@ export const ESSAY_GROUPS = [
   ],
   [
     "Groups, bundles and manifolds",
-    ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "spheres-from-discs", "four-manifolds", "knots", "kervaire-invariant-one"],
+    ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "spheres-from-discs", "four-manifolds", "knots", "stems-in-physics", "kervaire-invariant-one"],
   ],
 ].map(([label, slugs]) => [
   label,
@@ -515,7 +524,7 @@ export const HISTORY_CHAPTERS = [
   ["The groups that act", ["image-of-j", "permutations", "matrices-over-the-sphere", "from-the-sphere-to-the-integers", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres", "spheres-from-discs"]],
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
-  ["Colours", ["the-chromatic-picture", "prime-ideals", "a-logarithm-for-units", "the-root-invariant", "the-part-that-repeats"]],
+  ["Colours", ["the-chromatic-picture", "prime-ideals", "a-logarithm-for-units", "the-root-invariant", "the-part-that-repeats", "stems-in-physics"]],
   ["The machine", ["reading-an-ext-chart", "how-big-are-the-stems", "knots"]],
   ["An involution enters", ["c2-and-real-motivic", "degrees-with-symmetry", "kinds-of-commutativity", "segals-conjecture"]],
   [

@@ -914,3 +914,7 @@ The checksums are the first 16 digits of SHA-256. The cited pages were read on p
 The checksums are the first 16 digits of SHA-256. The cited pages were read on page images, except p. 2 of the first paper and p. 1 of Seed's, which were read as text.
 
 - **Knots and the Steenrod square** (new essay) and the problem `complex_projective_plane_in_a_knot`: Lipshitz–Sarkar, arXiv 1112.3932v6 (`6c996f6409ed6b55`), pp. 2 and 63, and arXiv 1204.5776v3 (`bad6f9461c277d32`), pp. 2 and 35–37; Seed, arXiv 1210.1882v1 (`1a82aeab0e990982`), pp. 1–3; Lawson–Lipshitz–Sarkar, arXiv 1505.00213v2 (`27dfee9b48d1cb68`), pp. 3 and 4; Lobb–Orson–Schütz, arXiv 1710.01798v2 (`c18f2185a219a471`), pp. 1, 47 and 48. **Ours:** the table of cells, the remark on $\nu$. `tests/test_knots.py` recomputes the two Jones polynomials and the squares on the pieces, not the squares on the knots.
+
+## Log, 2026-12-27 (Claude: stems in physics)
+
+- **Stems in physics** (new essay): Freed–Hopkins, arXiv 1604.06527 (SHA-256 `65899044c221d805`), pp. 4, 36, 69, 88, 91 and 92; Gaiotto–Johnson-Freyd–Witten, arXiv 1902.10249 (`9f5a9021103ff858`), printed pp. 6, 14, 17 and 18; all on page images. `tests/test_stems_in_physics.py` derives the table of phases from the table of bordism groups. **Ours:** that $k$ units of flux are $k\nu$, and the last section. From general knowledge, without a source read here: that $\eta$ and $\eta^2$ generate the Spin bordism groups in dimensions 1 and 2.
