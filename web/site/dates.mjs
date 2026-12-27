@@ -35,6 +35,7 @@ export function commitDates(root = ROOT) {
       "log",
       "--format=%x01%cs",
       "--name-only",
+      "--no-renames", // or a clone without old file contents fetches them one by one
       "--relative",
       "--",
       "web/content",
