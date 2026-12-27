@@ -628,13 +628,33 @@ The readers are language models of the same kind as the author. This is no indep
 
 *The deduction.* A differential out of the stem $n+1$ is one into the stem $n$. So $N-(a+o)-(a'+o')\le k\le N-a-a'$ for the order $2^k$, with $a'$, $o'$ for the stem $n+1$. In 93, 97 and 110 nothing is open, and the order is exact.
 
-The stems without a theorem on the group:
+*A second theorem* has 16 of the open lines settled, and narrower ranges. One follows from the table: a class in (101,34) is hit by a $d_4$ whose source the table does not name, and only (102,30) can be it. Two rest on other published sources: $d_5(g_3)$ in the stem 92 and $d_5(D_{11})$ in 109. Thirteen are conclusions of ours: nine permanent cycles in the stems 95, 96, 101, 103, 106 and 120, and differentials in 99, 108, 113 and 121.
 
-| Stem | 99 | 100 | 103 | 104 | 107 | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 | 120 | 121 | 122 | 123 | 124 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| $k$ from | 8 | 4 | 6 | 6 | 6 | 13 | 6 | 7 | 6 | 12 | 7 | 4 | 5 | 7 | 0 | 3 | 5 | 5 | 5 |
-| to | 13 | 9 | 9 | 7 | 10 | 16 | 10 | 11 | 11 | 14 | 9 | 10 | 13 | 14 | 8 | 10 | 7 | 6 | 7 |
+The stems without a theorem on the group, with the range of $k$:
 
-- The ranges of the atlas (`data/ext/stem-ranges-lwx-2.json`) lie inside these. They are often narrower, because they use where a differential can end, tmf, the image of $J$, and permanent cycles that are ours.
-- From 125 on most lower ends are empty, so the list stops there.
-- The model has all open lines permanent, so its orders are the upper ends.
+| Stem | Table only | 16 lines settled |
+|---|---|---|
+| 99 | 8 to 13 | 8 to 12 |
+| 100 | 4 to 9 | 5 to 9 |
+| 103 | 6 to 9 | 8 to 9 |
+| 104 | 6 to 7 | 6 to 7 |
+| 107 | 6 to 10 | 6 to 9 |
+| 111 | 13 to 16 | 13 to 16 |
+| 112 | 6 to 10 | 6 to 9 |
+| 113 | 7 to 11 | 7 to 10 |
+| 114 | 6 to 11 | 6 to 11 |
+| 115 | 12 to 14 | 12 to 14 |
+| 116 | 7 to 9 | 7 to 9 |
+| 117 | 4 to 10 | 4 to 10 |
+| 118 | 5 to 13 | 5 to 13 |
+| 119 | 7 to 14 | 8 to 14 |
+| 120 | 0 to 8 | 0 to 7 |
+| 121 | 3 to 10 | 3 to 9 |
+| 122 | 5 to 7 | 5 to 7 |
+| 123 | 5 to 6 | 5 to 6 |
+| 124 | 5 to 7 | 5 to 7 |
+
+- The ranges of the atlas (`data/ext/stem-ranges-lwx-2.json`) lie inside both. Some are narrower, because they also use where a differential can end, tmf and the image of $J$: in 99 it is 9 to 12, in 120 it is 4 to 7.
+- In the stems 91 to 98, 101, 102, 105 and 108 to 110 the second theorem gives the order exactly.
+- From 125 on most lower ends of the first list are empty, so the lists stop there.
+- The models have all open lines permanent, so their orders are the upper ends.

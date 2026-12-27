@@ -22,8 +22,8 @@ $`2D` and $`2\beta`. The orders of $`2K` and $`4K` give the group. A fifth group
 $`4c = 2\beta`. But multiplication by $`\sigma` sends $`2\beta` to an element that is not zero, and
 $`4c` to $`4\sigma c = 0`.
 
-*In print* there is nothing on this group. The list is a conclusion of the atlas, by an argument that
-nobody outside has checked.
+*In print* there is nothing on this group. The list is a conclusion of the atlas, by an argument
+that nobody outside has checked.
 
 ## References
 
@@ -76,7 +76,8 @@ theorem nonempty_or_of_generators {K : Type*} [AddCommGroup K] (hK : Nat.card K 
     congr 2
     conv_lhs => rw [← Nat.mod_add_div j 2, add_nsmul, mul_nsmul]
   let M := multiples K 2
-  obtain ⟨t, -, ht⟩ := (Nat.dvd_prime_pow Nat.prime_two).1 (hK ▸ AddSubgroup.card_addSubgroup_dvd_card M)
+  obtain ⟨t, -, ht⟩ :=
+    (Nat.dvd_prime_pow Nat.prime_two).1 (hK ▸ AddSubgroup.card_addSubgroup_dvd_card M)
   have hlt : ∀ {x y : ℕ}, 2 ^ x ≤ 2 ^ y → x ≤ y := fun h ↦ (Nat.pow_le_pow_iff_right one_lt_two).1 h
   let W := M ⊓ V
   have hWM : W < M := lt_of_le_of_ne inf_le_left fun h1 ↦ hc (h1.ge ⟨c, rfl⟩).2
@@ -211,8 +212,8 @@ structure Stem95Two (G : Type*) [AddCommGroup G] extends jTable95.Splitting G wh
   /-- *The double of `β` survives the multiplication by $`\sigma`* (ours): the product is on
   $`h_0h_3x_{95,10}`. -/
   σ_two_β : σ (2 • β) ≠ 0
-  /-- *The image of $`J` goes to zero* (table): in the stem $`102` nothing is left in the filtrations
-  from $`44` on. -/
+  /-- *The image of $`J` goes to zero* (table): in the stem $`102` nothing is left in the
+  filtrations from $`44` on. -/
   σ_J : ∀ y ∈ (filtration finite_S).stage 43, σ y = 0
 
 attribute [instance] Stem95Two.groupT

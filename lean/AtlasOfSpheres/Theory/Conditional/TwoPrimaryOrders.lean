@@ -9,19 +9,24 @@ import AtlasOfSpheres.Theory.Conditional.RowsModel
 
 * `twoPrimary_stem_order_bounds`: *for each stem $`n` from $`91` to $`124` the 2-primary group has
   order $`2^k` with $`k` in the range of `orderBounds`.*
+* `twoPrimary_stem_order_bounds_settled`: the narrower ranges of `settledBounds`, if $`16` open
+  lines are settled as we conclude.
 * `CountedRows E n N a o`: the stem $`n` has $`N` classes on the page $`2`, and between $`a` and
   $`a + o` of them support a differential that is not zero.
 * `card_bounds`: the count for one stem.
-* `exists_model_orderBounds`: the hypotheses do not contradict each other.
+* `exists_model_orderBounds`, `exists_model_settledBounds`: the hypotheses do not contradict each
+  other.
 
-*What is assumed.* Four numbers for each stem from $`91` to $`125`, all counted in the machine table
-of Lin, Wang and Xu: the stem, the number of its lines, the number of lines with a differential that
-is known, and the number of lines that the table leaves open. No argument of ours and no other source
-is used. So the ranges are wider than those of the atlas, which uses more.
+*What is assumed.* Four numbers for each stem from $`91` to $`125`: the stem, the number of its
+lines in the machine table of Lin, Wang and Xu, the number of lines with a known differential, and
+the number of open lines. For the first theorem all are counted in the table; no argument of ours
+and no other source is used. For the second one $`16` open lines are settled: one by the table
+itself, two by other published sources and thirteen by arguments of ours that nobody outside has
+checked. The atlas uses still more, so a few of its ranges are narrower.
 
 *The deduction.* A differential out of the stem $`n + 1` is one into the stem $`n`. So of the $`N`
-classes of the stem $`n` those are left that do not support a differential and are not hit by one from
-the stem $`n + 1`. If $`k` classes are left, then
+classes of the stem $`n` those are left that do not support a differential and are not hit by one
+from the stem $`n + 1`. If $`k` classes are left, then
 $`N - (a + o) - (a' + o') \leq k \leq N - a - a'`, with $`a'` and $`o'` for the stem $`n + 1`.
 
 ## Generality
@@ -51,8 +56,8 @@ def Fate.IsTarget : Fate → Bool
   | .hit _ => true
   | _ => false
 
-/-- *What is assumed about one stem*: there is a list of lines that is right for it, with $`N` lines,
-of which at least $`a` and at most $`a + o` support a differential. -/
+/-- *What is assumed about one stem*: there is a list of lines that is right for it, with $`N`
+lines, of which at least $`a` and at most $`a + o` support a differential. -/
 def CountedRows (E : StemSpectralSequence) (n : ℤ) (N a o : ℕ) : Prop :=
   ∃ L : List Row, HasRows E n L ∧ (∀ x ∈ L, x.2.Alive 2 ∧ 0 ≤ x.1) ∧ L.length = N ∧
     a ≤ L.countP (·.2.IsSource) ∧ L.countP (·.2.IsSource) ≤ a + o
@@ -190,10 +195,10 @@ def orderCounts : List (ℤ × ℕ × ℕ × ℕ) :=
     (116, 68, 27, 0), (117, 80, 32, 2), (118, 80, 38, 4), (119, 75, 29, 4), (120, 73, 32, 3),
     (121, 69, 33, 6), (122, 70, 26, 1), (123, 80, 37, 1), (124, 105, 37, 0), (125, 105, 61, 2)]
 
-/-- *The hypothesis*: the counts are right for the spectral sequence $`E`. It is not proved in
-Lean. -/
-def OrderInputs (E : StemSpectralSequence) : Prop :=
-  ∀ c ∈ orderCounts, CountedRows E c.1 c.2.1 c.2.2.1 c.2.2.2
+/-- *The hypothesis*: the counts of the list are right for the spectral sequence $`E`. It is not
+proved in Lean. -/
+def OrderInputs (E : StemSpectralSequence) (T : List (ℤ × ℕ × ℕ × ℕ)) : Prop :=
+  ∀ c ∈ T, CountedRows E c.1 c.2.1 c.2.2.1 c.2.2.2
 
 /-- *The bounds*: the stem, and the range for the exponent of $`2`. -/
 def orderBounds : List (ℤ × ℕ × ℕ) :=
@@ -204,31 +209,67 @@ def orderBounds : List (ℤ × ℕ × ℕ) :=
     (117, 4, 10), (118, 5, 13), (119, 7, 14), (120, 0, 8), (121, 3, 10), (122, 5, 7),
     (123, 5, 6), (124, 5, 7)]
 
-/-- The bounds follow from the counts of two stems. -/
-lemma orderBounds_check : ∀ b ∈ orderBounds, ∃ c ∈ orderCounts, ∃ c' ∈ orderCounts, c.1 = b.1 ∧
-    c'.1 = b.1 + 1 ∧
-    (b.2.1 = 0 ∨ b.2.1 + (c.2.2.1 + c.2.2.2) + (c'.2.2.1 + c'.2.2.2) ≤ c.2.1) ∧
-    c.2.1 ≤ b.2.2 + c.2.2.1 + c'.2.2.1 := by decide +kernel
+/-- *The counts with $`16` open lines settled*: one by the table itself, two by other published
+sources, thirteen by arguments of ours. -/
+def settledCounts : List (ℤ × ℕ × ℕ × ℕ) :=
+  [(91, 35, 18, 0), (92, 44, 12, 0), (93, 47, 27, 0), (94, 58, 12, 0), (95, 71, 39, 0),
+    (96, 44, 16, 0), (97, 45, 18, 0), (98, 39, 20, 0), (99, 48, 13, 0), (100, 53, 23, 4),
+    (101, 61, 21, 0), (102, 59, 33, 0), (103, 46, 17, 0), (104, 51, 20, 1), (105, 49, 24, 0),
+    (106, 49, 19, 0), (107, 54, 24, 3), (108, 53, 21, 0), (109, 67, 29, 0), (110, 73, 32, 0),
+    (111, 71, 29, 0), (112, 62, 26, 3), (113, 65, 27, 0), (114, 56, 28, 3), (115, 58, 17, 2),
+    (116, 68, 27, 0), (117, 80, 32, 2), (118, 80, 38, 4), (119, 75, 29, 4), (120, 73, 32, 2),
+    (121, 69, 34, 5), (122, 70, 26, 1), (123, 80, 37, 1), (124, 105, 37, 0), (125, 105, 61, 2)]
 
-/-- The stems of the list. -/
-lemma stems_orderBounds : orderBounds.map (·.1) = (List.range 34).map fun i ↦ (91 + i : ℤ) := by
-  decide +kernel
+/-- *The bounds with $`16` open lines settled.* -/
+def settledBounds : List (ℤ × ℕ × ℕ) :=
+  [(91, 5, 5), (92, 5, 5), (93, 8, 8), (94, 7, 7), (95, 16, 16), (96, 10, 10), (97, 7, 7),
+    (98, 6, 6), (99, 8, 12), (100, 5, 9), (101, 7, 7), (102, 9, 9), (103, 8, 9), (104, 6, 7),
+    (105, 6, 6), (106, 3, 6), (107, 6, 9), (108, 3, 3), (109, 6, 6), (110, 12, 12),
+    (111, 13, 16), (112, 6, 9), (113, 7, 10), (114, 6, 11), (115, 12, 14), (116, 7, 9),
+    (117, 4, 10), (118, 5, 13), (119, 8, 14), (120, 0, 7), (121, 3, 9), (122, 5, 7), (123, 5, 6),
+    (124, 5, 7)]
+
+/-- *The bounds follow from the counts of two stems*; `decide` checks it. -/
+def BoundsFit (T : List (ℤ × ℕ × ℕ × ℕ)) (B : List (ℤ × ℕ × ℕ)) : Prop :=
+  ∀ b ∈ B, ∃ c ∈ T, ∃ c' ∈ T, c.1 = b.1 ∧ c'.1 = b.1 + 1 ∧
+    (b.2.1 = 0 ∨ b.2.1 + (c.2.2.1 + c.2.2.2) + (c'.2.2.1 + c'.2.2.2) ≤ c.2.1) ∧
+    c.2.1 ≤ b.2.2 + c.2.2.1 + c'.2.2.1
+
+instance (T : List (ℤ × ℕ × ℕ × ℕ)) (B : List (ℤ × ℕ × ℕ)) : Decidable (BoundsFit T B) :=
+  inferInstanceAs (Decidable (∀ _ ∈ _, _))
+
+lemma boundsFit_orderBounds : BoundsFit orderCounts orderBounds := by decide +kernel
+
+lemma boundsFit_settledBounds : BoundsFit settledCounts settledBounds := by decide +kernel
+
+/-- The stems of the two lists. -/
+lemma stems_orderBounds : orderBounds.map (·.1) = (List.range 34).map (fun i ↦ (91 + i : ℤ)) ∧
+    settledBounds.map (·.1) = (List.range 34).map fun i ↦ (91 + i : ℤ) := by decide +kernel
 
 /-- *Bounds for the orders, for any group to which the spectral sequence converges.* -/
-theorem OrderInputs.card_bounds {E : StemSpectralSequence} (h : OrderInputs E) {b : ℤ × ℕ × ℕ}
-    (hb : b ∈ orderBounds) {G : Type*} [AddCommGroup G] (C : ConvergesTo E b.1 G) :
+theorem OrderInputs.card_bounds {E : StemSpectralSequence} {T : List (ℤ × ℕ × ℕ × ℕ)}
+    (h : OrderInputs E T) {B : List (ℤ × ℕ × ℕ)} (hB : BoundsFit T B) {b : ℤ × ℕ × ℕ} (hb : b ∈ B)
+    {G : Type*} [AddCommGroup G] (C : ConvergesTo E b.1 G) :
     ∃ k, Nat.card G = 2 ^ k ∧ b.2.1 ≤ k ∧ k ≤ b.2.2 := by
-  obtain ⟨c, hc, c', hc', h1, h2, h3, h4⟩ := orderBounds_check b hb
+  obtain ⟨c, hc, c', hc', h1, h2, h3, h4⟩ := hB b hb
   obtain ⟨k, h5, h6, h7⟩ := Conditional.card_bounds (h1 ▸ h c hc) (h2 ▸ h c' hc') C
   exact ⟨k, h5, by lia, by lia⟩
 
 /-- *Conditional*: the orders of the 2-primary stems $`91` to $`124` lie in the ranges of
 `orderBounds`, if the counts of the machine table are right for a spectral sequence that converges
 to them. -/
-theorem twoPrimary_stem_order_bounds {E : StemSpectralSequence} (h : OrderInputs E)
+theorem twoPrimary_stem_order_bounds {E : StemSpectralSequence} (h : OrderInputs E orderCounts)
     {b : ℤ × ℕ × ℕ} (hb : b ∈ orderBounds) (C : ConvergesTo E b.1 (TwoPrimaryStem b.1)) :
     ∃ k, Nat.card (TwoPrimaryStem b.1) = 2 ^ k ∧ b.2.1 ≤ k ∧ k ≤ b.2.2 :=
-  h.card_bounds hb C
+  h.card_bounds boundsFit_orderBounds hb C
+
+/-- *Conditional*: the narrower ranges of `settledBounds`, if $`16` open lines of the machine table
+are settled as we conclude. -/
+theorem twoPrimary_stem_order_bounds_settled {E : StemSpectralSequence}
+    (h : OrderInputs E settledCounts) {b : ℤ × ℕ × ℕ} (hb : b ∈ settledBounds)
+    (C : ConvergesTo E b.1 (TwoPrimaryStem b.1)) :
+    ∃ k, Nat.card (TwoPrimaryStem b.1) = 2 ^ k ∧ b.2.1 ≤ k ∧ k ≤ b.2.2 :=
+  h.card_bounds boundsFit_settledBounds hb C
 
 /-! ## A model -/
 
@@ -308,25 +349,27 @@ lemma killedBy_manyRows (D : List (ℤ × Row)) : (manyRows D).KilledBy 2 := by
 
 /-- The lines of the model: in each stem $`a` lines support a $`d_2` from the filtration $`0`, and
 the others that are not hit are permanent in the filtration $`0`. -/
-def orderModelLines : List (ℤ × Row) :=
-  (orderCounts.zip (orderCounts.tail.map (·.2.2.1) ++ [0])).flatMap fun (c, a') ↦
+def orderModelLines (T : List (ℤ × ℕ × ℕ × ℕ)) : List (ℤ × Row) :=
+  (T.zip (T.tail.map (·.2.2.1) ++ [0])).flatMap fun (c, a') ↦
     List.replicate c.2.2.1 (c.1, 0, .supports 2) ++
       List.replicate (c.2.1 - c.2.2.1 - a') (c.1, 0, .permanent)
 
-lemma orderModelLines_ok :
-    ∀ d ∈ orderModelLines, d.2.2.Alive 2 ∧ d.2.2.IsTarget = false := by decide +kernel
+/-- *The model has the counts of the list*; `decide` checks it. -/
+def ModelFits (T : List (ℤ × ℕ × ℕ × ℕ)) : Prop :=
+  (∀ d ∈ orderModelLines T, d.2.2.Alive 2 ∧ d.2.2.IsTarget = false) ∧
+    ∀ c ∈ T, (∀ x ∈ linesIn (orderModelLines T) c.1, x.2.Alive 2 ∧ 0 ≤ x.1 ∧
+        (x.2.Alive 3 → x.2 = .permanent) ∧ (x.2 = .permanent → x.1 = 0)) ∧
+      (linesIn (orderModelLines T) c.1).length = c.2.1 ∧
+      (linesIn (orderModelLines T) c.1).countP (·.2.IsSource) = c.2.2.1
 
-lemma orderModel_check : ∀ c ∈ orderCounts,
-    (∀ x ∈ linesIn orderModelLines c.1, x.2.Alive 2 ∧ 0 ≤ x.1 ∧ x.2.Alive 3 → x.2 = .permanent) ∧
-    (∀ x ∈ linesIn orderModelLines c.1, x.2.Alive 2 ∧ 0 ≤ x.1) ∧
-    (linesIn orderModelLines c.1).length = c.2.1 ∧
-    (linesIn orderModelLines c.1).countP (·.2.IsSource) = c.2.2.1 ∧
-    ∀ x ∈ linesIn orderModelLines c.1, x.2 = .permanent → x.1 = 0 := by decide +kernel
+instance (T : List (ℤ × ℕ × ℕ × ℕ)) : Decidable (ModelFits T) :=
+  inferInstanceAs (Decidable (_ ∧ ∀ _ ∈ _, _))
 
 /-- A spectral sequence whose permanent lines lie in the filtration $`0` converges to a group killed
 by $`2`. -/
-lemma HasRows.exists_convergesTo {E : StemSpectralSequence} {n : ℤ} {L : List Row} (hR : HasRows E n L)
-    (hk : E.KilledBy 2) (h1 : ∀ x ∈ L, x.2.Alive 2) (h0 : ∀ x ∈ L, x.2.Alive 3 → x.2 = .permanent)
+lemma HasRows.exists_convergesTo {E : StemSpectralSequence} {n : ℤ} {L : List Row}
+    (hR : HasRows E n L) (hk : E.KilledBy 2) (h1 : ∀ x ∈ L, x.2.Alive 2)
+    (h0 : ∀ x ∈ L, x.2.Alive 3 → x.2 = .permanent)
     (h4 : ∀ x ∈ L, x.2 = .permanent → x.1 = 0) :
     ∃ (G : Type) (_ : AddCommGroup G), Nonempty (ConvergesTo E n G) := by
   let F : FiniteFiltration (Fin (L.count (0, .permanent)) → ZMod 2) :=
@@ -352,16 +395,27 @@ lemma HasRows.exists_convergesTo {E : StemSpectralSequence} {n : ℤ} {L : List 
   obtain ⟨e'⟩ := nonempty_addEquiv_of_card (hR.card_late h1 h0 hr h3 s) (hk r hr (n, s))
   exact ⟨e.trans e'.symm⟩
 
-/-- *The hypotheses do not contradict each other*: there is a spectral sequence with these counts,
-and in each stem from $`91` to $`125` it converges to a group. In the model all open lines are
-permanent, so the orders are those at the upper end. It is not the Adams spectral sequence. -/
-theorem exists_model_orderBounds : ∃ E, OrderInputs E ∧ ∀ c ∈ orderCounts,
-    ∃ (G : Type) (_ : AddCommGroup G), Nonempty (ConvergesTo E c.1 G) := by
-  refine ⟨manyRows orderModelLines, fun c hc ↦ ?_, fun c hc ↦ ?_⟩
-  · obtain ⟨-, h1, h2, h3, -⟩ := orderModel_check c hc
-    exact ⟨_, hasRows_manyRows c.1 _ orderModelLines_ok, h1, h2, h3.ge, by rw [h3]; lia⟩
-  · obtain ⟨h0, h1, -, -, h4⟩ := orderModel_check c hc
-    exact HasRows.exists_convergesTo (hasRows_manyRows c.1 _ orderModelLines_ok) (killedBy_manyRows _)
-      (fun x hx ↦ (h1 x hx).1) (fun x hx h ↦ h0 x hx ⟨(h1 x hx).1, (h1 x hx).2, h⟩) h4
+/-- A model of a list of counts. All open lines are permanent there. -/
+theorem ModelFits.exists_model {T : List (ℤ × ℕ × ℕ × ℕ)} (h : ModelFits T) :
+    ∃ E, OrderInputs E T ∧ ∀ c ∈ T,
+      ∃ (G : Type) (_ : AddCommGroup G), Nonempty (ConvergesTo E c.1 G) := by
+  refine ⟨manyRows (orderModelLines T), fun c hc ↦ ?_, fun c hc ↦ ?_⟩ <;>
+    obtain ⟨h1, h2, h3⟩ := h.2 c hc
+  · exact ⟨_, hasRows_manyRows c.1 _ h.1, fun x hx ↦ ⟨(h1 x hx).1, (h1 x hx).2.1⟩, h2, h3.ge,
+      by rw [h3]; lia⟩
+  · exact (hasRows_manyRows c.1 _ h.1).exists_convergesTo (killedBy_manyRows _)
+      (fun x hx ↦ (h1 x hx).1) (fun x hx ↦ (h1 x hx).2.2.1) fun x hx ↦ (h1 x hx).2.2.2
+
+/-- *The hypotheses do not contradict each other*: there is a spectral sequence with the counts of
+the table, and in each stem from $`91` to $`125` it converges to a group. The orders are those at
+the upper end. It is not the Adams spectral sequence. -/
+theorem exists_model_orderBounds : ∃ E, OrderInputs E orderCounts ∧ ∀ c ∈ orderCounts,
+    ∃ (G : Type) (_ : AddCommGroup G), Nonempty (ConvergesTo E c.1 G) :=
+  ModelFits.exists_model (by decide +kernel)
+
+/-- *The same for the counts with $`16` open lines settled.* -/
+theorem exists_model_settledBounds : ∃ E, OrderInputs E settledCounts ∧ ∀ c ∈ settledCounts,
+    ∃ (G : Type) (_ : AddCommGroup G), Nonempty (ConvergesTo E c.1 G) :=
+  ModelFits.exists_model (by decide +kernel)
 
 end AtlasOfSpheres.Conditional

@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 242 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 243 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 216 confirmed, 1 not read again, 25 partly.
+State: 217 confirmed, 1 not read again, 25 partly.
 
 ## `rows-110`
 
@@ -6407,15 +6407,15 @@ In Lean (`TwoPrimary95.lean`, `Stem95Two.σ_J`, fingerprint `ac759c53eae3`):
 
 ## `order-counts`
 
-The Adams spectral sequence of the sphere at 2, stems 91 to 125: for each stem the number N of classes in a basis of the page 2, the number a of lines with a known non-zero differential out of the class (level above 5000 with a target), and the number o of open lines (level above 5000, not 9000, with target [NULL]). The hypothesis: the total rank of all differentials out of the stem is at least a and at most a + o. The lines of level 9000 and the lines that are hit are permanent cycles, so they do not add to this rank; the sources of the known differentials are independent. No argument of ours is used. Convergence to the 2-primary stem is a separate hypothesis of the theorem.
+The Adams spectral sequence of the sphere at 2, stems 91 to 125: for each stem the number N of classes in a basis of the page 2, the number a of lines with a known non-zero differential out of the class (level above 5000 with a target), and the number o of open lines (level above 5000, not 9000, with target [NULL]). The hypothesis: the total rank of all differentials out of the stem is at least a and at most a + o. The lines of level 9000 and the lines that are hit are permanent cycles, so they do not add to this rank; the known differentials are independent, sources and targets, the targets also modulo shorter ones. No argument of ours is used. Convergence to the 2-primary stem is a separate hypothesis of the theorem.
 
 - Kind: table
 - Used in: `twoPrimary_stem_order_bounds`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, all lines of the stems 91 to 125
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. A separate program finds the same N, a and o in all 35 stems, and the same 34 ranges. N also agrees with the atlas's own Ext table in all stems 1 to 125. Upper bound: the lines of a bidegree are linearly independent (checked, sums included), and the permanent and hit lines are permanent cycles, so at most a + o dimensions can support differentials; an open line that hits a class called permanent changes nothing here, since it is counted in o of its own stem. Lower bound: independent sources alone, as the card says, are not enough; the targets must be independent too. They are: in each bidegree the known targets of a d_r are independent modulo the lines hit by shorter differentials (checked, stems 1 to 125). Also, the total rank out of stem n+1 is the dimension of all boundaries in stem n, which is at least the number of hit lines there, and that number is never below a of stem n+1. So an earlier differential from an open line cannot lower the rank below a. A list as in HasRows always exists for a page 2 that is finite in the stem: take the ranks of the d_r out and in, and call the rest permanent. The known differentials out of stem n+1 match the hit lines of stem n in number, for each bidegree and length, with three exceptions, stems 69, 85 and 101: there one line is hit by a d_4 with source [NULL], and an open line of level 9996 lies in the right place of the next stem. In 101 this is (101,34) and the open line (102,30). It contradicts nothing; read literally it makes that open line a source, so the range of 101 would be 6 to 7 and that of 102 would be 7 to 9. Notation 3.5 says for [NULL] only that the value of diff is undetermined; it does not say that the differential may be zero. The range a to a + o holds in either reading. Test of the formula: for the stems 1 to 89 for which the stable-stem tables of the atlas give a group, the 2-primary order always lies in the range, and the range is a single number in most stems; 13 stems (51, 60-62, 70, 71, 82-87, 90) have no value there and were not compared. The atlas's sharper ranges for 91 to 124 lie inside the ranges here. The Lean text does not say more than the claim: it only says that some list with these counts exists, and does not tie it to the lines of the table. The conditions on filtration (at least 0) and length (at least 2) are harmless. *Since then:* The claim now says that the targets are independent as well. OrderInputs has the list as a parameter since then, for the second theorem; its statement for this list is the same.
 
-In Lean (`TwoPrimaryOrders.lean`, `orderCounts`, fingerprint `c964afea735d`):
+In Lean (`TwoPrimaryOrders.lean`, `orderCounts`, fingerprint `5c303f6d0f6f`):
 
 ```lean
 def orderCounts : List (ℤ × ℕ × ℕ × ℕ) :=
@@ -6431,12 +6431,50 @@ def CountedRows (E : StemSpectralSequence) (n : ℤ) (N a o : ℕ) : Prop :=
   ∃ L : List Row, HasRows E n L ∧ (∀ x ∈ L, x.2.Alive 2 ∧ 0 ≤ x.1) ∧ L.length = N ∧
     a ≤ L.countP (·.2.IsSource) ∧ L.countP (·.2.IsSource) ≤ a + o
 
-def OrderInputs (E : StemSpectralSequence) : Prop :=
-  ∀ c ∈ orderCounts, CountedRows E c.1 c.2.1 c.2.2.1 c.2.2.2
+def OrderInputs (E : StemSpectralSequence) (T : List (ℤ × ℕ × ℕ × ℕ)) : Prop :=
+  ∀ c ∈ T, CountedRows E c.1 c.2.1 c.2.2.1 c.2.2.2
 ```
 
 <details><summary>The comment in Lean</summary>
 
 *The counts* (table): the stem, the number of lines, the number of lines with a known differential out of the class, and the number of open lines.
+
+</details>
+
+## `settled-counts`
+
+The counts of the card order-counts with 16 open lines settled. Seven of them support a differential: (102,30), a d_4, because the table says that (101,34) is hit by a d_4 without naming the source, and no other open line can be it; (92,4), g_3, a d_5 (print); (109,5), D_11, a d_5 (published tables for the cofibre of tau); (99,7), M_1 h_2, a d_8; (108,7), h_0 x_{108,6}, a d_4; (113,10), x_{113,10}, a d_6; (121,16), d_0 x_{107,12}, a d_4 (the last four ours). Nine lines are permanent cycles, all ours: h_2 g_3 (95,5), h_1 x_{94,8} (95,9), p h_6 (96,5), Delta_1 g_2 (96,8), x_{101,7} (101,7), x_{103,7} (103,7), h_3 Delta_1 g_2 (103,9), C_1 (106,6) and h_4 x_{105,15} + h_3^2 x_{106,14} (120,16). The length of a differential does not matter for the counts, only that it is not zero.
+
+- Kind: table; print; ours
+- Used in: `twoPrimary_stem_order_bounds_settled`
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 5.65: d_5(g_3) = h_6 d_0^2
+- Source: Isaksen, Wang, Xu, Zenodo 6987227, the tables for the cofibre of tau: D_11 in stem 109
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, the 16 open lines, and (101,34)
+- Source: this atlas, research/stem-bounds.md §6; research/stems-push.md §§11 to 14 and 18; scripts/tables/ext_published_ranges.py, SETTLED, PERMANENT and BY_WEIGHT
+- **Not read again yet**
+
+In Lean (`TwoPrimaryOrders.lean`, `settledCounts`, fingerprint `0c54e5ff8679`):
+
+```lean
+def settledCounts : List (ℤ × ℕ × ℕ × ℕ) :=
+  [(91, 35, 18, 0), (92, 44, 12, 0), (93, 47, 27, 0), (94, 58, 12, 0), (95, 71, 39, 0),
+    (96, 44, 16, 0), (97, 45, 18, 0), (98, 39, 20, 0), (99, 48, 13, 0), (100, 53, 23, 4),
+    (101, 61, 21, 0), (102, 59, 33, 0), (103, 46, 17, 0), (104, 51, 20, 1), (105, 49, 24, 0),
+    (106, 49, 19, 0), (107, 54, 24, 3), (108, 53, 21, 0), (109, 67, 29, 0), (110, 73, 32, 0),
+    (111, 71, 29, 0), (112, 62, 26, 3), (113, 65, 27, 0), (114, 56, 28, 3), (115, 58, 17, 2),
+    (116, 68, 27, 0), (117, 80, 32, 2), (118, 80, 38, 4), (119, 75, 29, 4), (120, 73, 32, 2),
+    (121, 69, 34, 5), (122, 70, 26, 1), (123, 80, 37, 1), (124, 105, 37, 0), (125, 105, 61, 2)]
+
+def CountedRows (E : StemSpectralSequence) (n : ℤ) (N a o : ℕ) : Prop :=
+  ∃ L : List Row, HasRows E n L ∧ (∀ x ∈ L, x.2.Alive 2 ∧ 0 ≤ x.1) ∧ L.length = N ∧
+    a ≤ L.countP (·.2.IsSource) ∧ L.countP (·.2.IsSource) ≤ a + o
+
+def OrderInputs (E : StemSpectralSequence) (T : List (ℤ × ℕ × ℕ × ℕ)) : Prop :=
+  ∀ c ∈ T, CountedRows E c.1 c.2.1 c.2.2.1 c.2.2.2
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The counts with $`16` open lines settled*: one by the table itself, two by other published sources, thirteen by arguments of ours.
 
 </details>
