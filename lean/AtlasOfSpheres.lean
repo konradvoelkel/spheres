@@ -85,6 +85,8 @@ import AtlasOfSpheres.Theory.Conditional.CoordinateModel
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary105Model
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary106
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary106Model
+import AtlasOfSpheres.Theory.Conditional.TwoPrimary94
+import AtlasOfSpheres.Theory.Conditional.TwoPrimary94Model
 import AtlasOfSpheres.Theory.Conditional.RankTable
 import AtlasOfSpheres.Theory.Conditional.RankTableCheck
 import AtlasOfSpheres.Theory.Conditional.ThreePrimaryTable
