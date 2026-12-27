@@ -319,15 +319,15 @@ def _split_fixed_points(
     t: Mapping[str, Ix], s: Mapping[str, Ix], ctx: Ctx
 ) -> str:
     """The unstable fixed-point map has a section that is a homomorphism. The rule must imply a - b ≥ 1, where the
-    map is one (`c2FixedPointsHom`, Equivariant.lean)."""
+    map is one (`c2FixedPointsHom`, Equivariant.lean): `omega` proves it in Lean from the statement's hypotheses."""
     degree = degree_floor(s["a"], s["b"], [*ctx.facts, *ctx.hyps])
     if degree is None or degree < 1:
         raise Unexpressible(
             "property split_surjective of a map out of a pointed set", "map"
         )
     p, q, a, b = (nexpr(i, ctx) for i in (t["p"], t["q"], s["a"], s["b"]))
-    ctx.inst(f"[NeZero ({a} - {b})]")
     return (
+        f"haveI : NeZero ({a} - {b}) := ⟨by omega⟩; "
         f"∃ g : SpherePi ({p} - {q}) ({a} - {b}) →* C2Pi {p} {q} {a} {b}, "
         f"(c2FixedPointsHom {p} {q} {a} {b}).comp g = MonoidHom.id _"
     )

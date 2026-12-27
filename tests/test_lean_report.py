@@ -104,8 +104,7 @@ def test_needs_closes_over_signatures_and_instances() -> None:
     )  # a definition, not AbSheaf.IsExtension
 
 
-# the cells and entries that state only the order of a group (`bounds.order`, SPEC §2.3.2): open in Lean. A cell with a quotient
-# beside the order has a statement and is not open
+# the cells and entries that state the order of a group (`bounds.order`, SPEC §2.3.2), some with another bound
 ORDER_CELLS = [
     (t["id"], c["value"]["bounds"])
     for t in PLAIN["tables"]
@@ -116,23 +115,23 @@ ORDER_CELLS = [
     for e in PLAIN["entries"]
     if "order" in ((e.get("value") or {}).get("bounds") or {})
 ]
-ONLY_ORDER = [i for i, b in ORDER_CELLS if set(b) <= {"order", "note"}]
-ORDERS = {s["key"] for s in REP["open"] if s["item"] in ONLY_ORDER}
+ONLY_ORDER = {i for i, b in ORDER_CELLS if set(b) <= {"order", "note"}}
 
 
-def test_every_order_is_an_open_value() -> None:
-    assert set(ONLY_ORDER) == {
+def test_every_order_is_stated() -> None:
+    """A cell that says only the order of its group has a statement, the number of elements of G ⊗ ℤ_p (SPEC §5.7)."""
+    assert {
         "baer_orders_narrowed_stems_36_50",
         "exact_orders_stems_34_50",
         "baer_orders_stems_33_50",
         "classical_stable_pi_95_two_primary_order",
         "classical_stable_pi_101_two_primary_order",
         "classical_stable_pi_105_two_primary_order",
-    }
-    assert len(ORDERS) == len(ONLY_ORDER)
-    # no cell has a quotient beside the order since 2026-12-26; one that has is stated
-    stated = {s["item"] for s in REP["statements"]}
-    assert {i for i, _ in ORDER_CELLS} - set(ONLY_ORDER) <= stated
+    } == ONLY_ORDER
+    items = {i for i, _ in ORDER_CELLS}
+    stated = [s for s in REP["statements"] if s["item"] in items]
+    assert len(stated) == len(ORDER_CELLS)
+    assert all("Nat.card" in s["statement"] for s in stated)
 
 
 def test_report_counts_agree_with_the_generator() -> None:
@@ -141,7 +140,7 @@ def test_report_counts_agree_with_the_generator() -> None:
     assert sm["statements"] == len(blocks) == len(REP["statements"])
     # an open value without a bound is counted as open, not as a missing statement (Konrad, 2026-12-18)
     assert sm["skipped"] == len(REP["skipped"])
-    assert sm["open"] == len(REP["open"]) == 6 + len(ORDERS)
+    assert sm["open"] == len(REP["open"]) == 4
     assert sm["skipped"] + sm["open"] == len(skipped)
     assert {s["category"] for s in REP["open"]} == {"open"}
     assert "open" not in sm["skipped_by_category"]
@@ -192,24 +191,16 @@ def test_statements_name_their_item() -> None:
 
 def test_skips_carry_a_category() -> None:
     sk = {s["key"]: s for s in REP["skipped"]}
-    # the six open values without a statement: five items and one table cell (the two contraction families of π_1
-    # have bounds, which the generator does not state for a sheaf of groups)
-    assert {s["key"] for s in REP["open"]} - ORDERS == {
+    # the four open values without a statement: three items and one table cell
+    assert {s["key"] for s in REP["open"]} == {
         "abh_s3_first_stem_desuspends",
-        "pi1_s1_gm_contractions_open",
-        "pi1_s1_gm_odd_contractions",
         "pi1_s1_gm_open",
         "spec_z_pi_3_2_of_s_3_2",
         "yang_2026_so_28_n11.n11_i28",
     }
     assert "pi1_s1_gm_open" not in sk
-    # an open value with a bound has a statement to get: its bound. One value is an extension of a known sheaf by an
-    # unknown one (?.A.B, Asok–Bachmann–Hopkins 7.2.2 in characteristic 0, 2026-12-21)
-    assert sorted(
-        s["key"] for s in REP["skipped"] if s["category"] == "bound"
-    ) == [
-        "abh_s2_first_stem_char0",
-    ]
+    # an open value with a bound has a statement: its bound
+    assert not [s for s in REP["skipped"] if s["category"] == "bound"]
     # a map rule after 2-completion is localized (SPEC §13.19); one after (2, η)-completion is
     # still a qualifier in words
     assert sk["dugger_isaksen_iso"]["category"] == "localized"

@@ -878,6 +878,10 @@ def test_bounds_of_sheaves_of_groups_and_extensions_in_a_bound() -> None:
         "(c2FixedPointsHom p.toNat q.toNat a.toNat b.toNat).comp g"
         in by["c2_fixed_points_split_below_target"]
     )
+    # Lean proves a - b ≥ 1 from the hypotheses; it is no further assumption
+    assert by["c2_fixed_points_split_below_target"].startswith(
+        "haveI : NeZero (a.toNat - b.toNat) := ⟨by omega⟩; "
+    )
 
 
 def test_the_residue_field_of_a_p_adic_field_in_a_bound() -> None:

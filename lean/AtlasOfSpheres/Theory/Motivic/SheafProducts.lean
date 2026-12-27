@@ -30,8 +30,8 @@ for the other two.
 ## Generality
 
 Any commutative ring `k`. What is not proved: that an epimorphism of sheaves of groups is onto
-locally (`GrpSheaf.SurjectsOnto.exists_epi` is the other direction). So the definition asks for the
-stronger property, the one that the literature means.
+locally (`GrpSheaf.SurjectsOnto.exists_epi` is the other direction). It is a known fact, so the
+definition asks for no more than an epimorphism; it names the property that is used.
 
 ## References
 

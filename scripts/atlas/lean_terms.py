@@ -1242,7 +1242,7 @@ def _order_statement(
     lhs: str, order: tuple[int, int, int | None], level: str, ctx: Ctx
 ) -> str:
     """The order of the p-primary part of a finite cell (SPEC §2.3.2), for an item completed at p: `G ⊗ ℤ_p` has
-    2^e elements, e in the range. `Nat.card` of an infinite type is 0, so this says that the group is finite."""
+    2^e elements, e in the range. `Nat.card` of an infinite type is 0, so this says that `G ⊗ ℤ_p` is finite."""
     p, low, high = order
     tensor = re.fullmatch(r"TensorProduct ℤ \((.+)\) ℤ_\[(\d+)\]", lhs)
     if level == "sheaf" or ctx.sphere or not tensor or int(tensor[2]) != p:
@@ -1319,8 +1319,8 @@ def _rational_bound(
 def bounds_statement(lhs: str, value: Value, level: str, ctx: Ctx) -> str:
     """An open value's bounds: `contains A` as an injection A → G, `surjects_onto A` as a surjection
     G → A, `nonzero` as `Nontrivial G` (SPEC §2.3.1), `order` as the number of elements (§2.3.2). An extension
-    with one unknown end states the other (`known_end`); an extension inside a bound is a group or sheaf that the
-    statement binds. Without a bound the value is open and has no statement."""
+    with one unknown end states the other (`known_end`); an extension inside that end is a group or sheaf that the
+    statement binds, one inside another bound is refused. Without a bound the value is open and has no statement."""
     read = sheaf if level == "sheaf" else group
     parts = []
     end = known_end(value.term)

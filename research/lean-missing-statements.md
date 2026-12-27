@@ -33,9 +33,9 @@ Another 17 items about split exceptional groups also need a symbol or a map of t
 
 ### 2. Known orders, and other renderings (182): done
 
-Built on 2026-12-27. SPEC §5.7 has the rules. The generator now counts 7961 statements and 460 items without one, 6 of these with an open value.
+Built on 2026-12-27. SPEC §5.7 has the rules. The generator now counts 7961 statements and 460 items without one, 4 of these with an open value.
 
-- **Orders (171):** $G\otimes\mathbb{Z}_2$ has $2^e$ elements, $e$ known or in a range. The group stays open. `Theory/Foundations/PadicTensor.lean` proves that for a finite group this number is the order of the 2-primary part.
+- **Orders (171):** $G\otimes\mathbb{Z}_2$ has $2^e$ elements, $e$ known or in a range. The group stays open. The stems 96, 98 and 108 had a statement for another bound before, and it now has the order too. `Theory/Foundations/PadicTensor.lean` proves that for a finite group this number is the order of the 2-primary part.
 - **Direct sums of homotopy sheaves (4), bounds on sheaves of groups (2):** `Theory/Motivic/SheafProducts.lean`.
 - **$K^{MW}_n/12h$ (3):** `KMWMod12h`, beside `KMWMod6h`.
 - **An extension inside a bound (1), a section of the fixed-point map (1):** only the generator.
