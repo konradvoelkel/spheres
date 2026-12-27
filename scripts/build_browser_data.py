@@ -1023,18 +1023,23 @@ def write_data_files(
     """The cells as data (/data/, SPEC §13.26): every atlas in one file and one file per atlas; and
     each page's raw data, /data/<page path>.json (scripts/export_pages.py). Old files go first."""
     out.mkdir(parents=True, exist_ok=True)
-    for old in out.rglob("*.json"):
-        old.unlink()
+    for old in [*out.rglob("*.json"), out / export_cells.CSV_NAME]:
+        old.unlink(missing_ok=True)
     header = dataset_header(bundle["version"])
     items = export_cells.item_index(plain)
     origin = export_cells.origin_of(bundle)
     pages = {
-        a["id"]: export_cells.cells_by_page(a, origin, items)
+        a["id"]: export_cells.cells_by_page(
+            a, origin, items, export_cells.unchecked_preprints(plain)
+        )
         for a in bundle["atlases"]
     }
     cells = export_cells.documents(bundle, plain, header, pages)
     files = {
         **{name: export_cells.render(*doc) for name, doc in cells.items()},
+        export_cells.CSV_NAME: export_cells.table(
+            cells[export_cells.ALL_NAME][1]
+        ),
         **export_pages.documents(bundle, plain, header, pages, goals),
     }
     for name, text in files.items():

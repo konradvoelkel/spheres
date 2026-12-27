@@ -1541,10 +1541,11 @@ A cell's value comes only after expansion, rules and transport. The build publis
   default first, levels, index names, their file) and counts. Then the cells, one per line.
 - **Cell**: `atlas`, `id` (as in `#cell=`), the group in TeX, indices and coordinates, `url` (default base and level; `?base=…&level=…` before the `#` for others).
   - `values`: every candidate as its source states it: `bases`, TeX and plain value, `localization`, `status`, `verification`, `conclusion`, `origin`, `via`, for a transport `root` and `chain`, `hypotheses`, `techniques`, `sources` with
-    locators (a table cell's own, else its item's, then root's and via's).
-  - `shown`: per level and base what the grid shows: display form, `localization`, `whole_group`, `requires`, `read`, `printed`, and the `others` best first.
+    locators (a table cell's own, else its item's, then root's and via's), and `proofs_unchecked` where one of them is a preprint marked so (§13.42).
+  - `shown`: per level and base what the grid shows: display form, `localization`, `whole_group`, `requires`, `read`, `printed`, and the `others` best first. `finitely_generated` (`rank`, `invariant_factors`, `order`) for a value on sections that is the whole group and a sum of copies of Z and Z/n.
 
   A cell without a value is left out.
+- **Table**: `/data/cells.csv`, what `shown` has without the `others`, one line per cell, level and base; the columns are `CSV_COLUMNS` in `scripts/export_cells.py`.
 - **Page** `/data/` (`web/content/data.md`). The grid modules under `/assets/data/` are internal.
 - **Each page's raw data** (`scripts/export_pages.py`, schema `schema/page.schema.json`): `/data/<page path>.json`, with the build's head, `page`, `kind` and `references` (every work it cites, in full).
   - A sphere's page: a cells file of that sphere. An item's page: the item as in `atlas.json` and the cells with values resting on it (from it, first carried from it, or carried by a rule from it), each with those values only

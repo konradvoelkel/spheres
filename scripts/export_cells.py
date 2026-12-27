@@ -11,11 +11,20 @@ over) and what the site shows on each level and base (`shown`, in display form, 
 
 from __future__ import annotations
 
+import csv
+import io
+import math
+import re
 from typing import Any
+
+from atlas.terms import prime_powers
 
 FORMAT_VERSION = 1
 SCHEMA_NAME = "cells.schema.json"
 ALL_NAME = "cells.json"
+CSV_NAME = "cells.csv"
+
+_SUMMAND = re.compile(r"\(?(Z(?:/(\d+))?)\)?(?:\^(\d+))?")
 
 
 def file_name(path: str) -> str:
@@ -74,8 +83,11 @@ def sources(
 
 
 def value(
-    cand: dict[str, Any], items: dict[str, dict[str, Any]]
+    cand: dict[str, Any],
+    items: dict[str, dict[str, Any]],
+    unchecked: frozenset[str] = frozenset(),
 ) -> dict[str, Any]:
+    """`unchecked`: the recent preprints whose proofs nobody here has checked (SPEC §13.42)."""
     v: dict[str, Any] = {
         "level": cand["level"],
         "bases": cand["bases"],
@@ -99,12 +111,44 @@ def value(
         if i
     ):
         v["conclusion"] = "atlas"
+    if any(x["ref"] in unchecked for x in v["sources"]):
+        v["proofs_unchecked"] = True
     if cand.get("root"):
         v["root"] = cand["root"]
         v["chain"] = cand.get("chain", [])
     if cand.get("bounds"):
         v["bounds"] = cand["bounds"]
     return v
+
+
+def finitely_generated(plain: str) -> dict[str, Any] | None:
+    """The group of a displayed value that is a sum of copies of Z and Z/n: its `rank`, its `invariant_factors`, the
+    largest first and each dividing the one before, and its `order`, None where it is infinite. None for every other
+    value (a sheaf, a symbol, an unknown part)."""
+    rank = 0
+    by_prime: dict[int, list[int]] = {}
+    for part in [] if plain == "0" else re.split(r"\s*\+\s*", plain):
+        m = _SUMMAND.fullmatch(part)
+        if m is None or (part.startswith("(") != (")" in part)):
+            return None
+        copies = int(m[3] or 1)
+        if m[2] is None:
+            rank += copies
+        else:
+            for q in prime_powers(int(m[2])):
+                p = min(d for d in range(2, q + 1) if q % d == 0)
+                by_prime.setdefault(p, []).extend([q] * copies)
+    for qs in by_prime.values():
+        qs.sort(reverse=True)
+    factors = [
+        math.prod(qs[i] for qs in by_prime.values() if i < len(qs))
+        for i in range(max((len(qs) for qs in by_prime.values()), default=0))
+    ]
+    return {
+        "rank": rank,
+        "invariant_factors": factors,
+        "order": None if rank else math.prod(factors),
+    }
 
 
 def whole_group(s: dict[str, Any], cand: dict[str, Any]) -> bool:
@@ -119,7 +163,7 @@ def whole_group(s: dict[str, Any], cand: dict[str, Any]) -> bool:
 
 
 def shown_value(
-    s: dict[str, Any], cands: list[dict[str, Any]]
+    s: dict[str, Any], cands: list[dict[str, Any]], level: str
 ) -> dict[str, Any]:
     """A value as the site shows it on one base and level (build_browser_data.with_others), without the drawing aids.
     It repeats its value's localization: a rationalized 0 shown where no integral value is known is not the group 0."""
@@ -132,6 +176,15 @@ def shown_value(
         "status": s["status"],
         "verification": s["verification"],
     }
+    # of the group itself only: a part of it, a sheaf and a set of components have no order that one could compute with
+    if (
+        out["whole_group"]
+        and level == "sections"
+        and cands[s["c"]]["group_kind"] != "pointed_set"
+    ):
+        fg = finitely_generated(s["plain"])
+        if fg is not None:
+            out["finitely_generated"] = fg
     if s.get("derived"):
         out["derived"] = s["derived"]
     if s.get("printed"):
@@ -159,9 +212,11 @@ def shown(
         for base, s in (view.get(level) or {}).items():
             if not s:
                 continue
-            d = shown_value(s, cands)
+            d = shown_value(s, cands, level)
             if s.get("others"):
-                d["others"] = [shown_value(o, cands) for o in s["others"]]
+                d["others"] = [
+                    shown_value(o, cands, level) for o in s["others"]
+                ]
             per[base] = d
         if per:
             out[level] = per
@@ -202,7 +257,10 @@ def atlas_header(a: dict[str, Any], origin: str) -> dict[str, Any]:
 
 
 def cells_by_page(
-    a: dict[str, Any], origin: str, items: dict[str, dict[str, Any]]
+    a: dict[str, Any],
+    origin: str,
+    items: dict[str, dict[str, Any]],
+    unchecked: frozenset[str] = frozenset(),
 ) -> dict[str, list[dict[str, Any]]]:
     """The atlas's cells with a value, per page of the site ("" for an atlas on one page; "3-2" for S^{3,2})."""
     out: dict[str, list[dict[str, Any]]] = {}
@@ -221,11 +279,17 @@ def cells_by_page(
                     "source": c["source"],
                     "coords": c["coords"],
                     "url": f"{origin}{page_path(a, pg['key'])}#cell={cid}",
-                    "values": [value(x, items) for x in c["cands"]],
+                    "values": [value(x, items, unchecked) for x in c["cands"]],
                     "shown": shown(c["view"], c["cands"]),
                 }
             )
     return out
+
+
+def unchecked_preprints(plain: dict[str, Any]) -> frozenset[str]:
+    return frozenset(
+        r["id"] for r in plain["references"] if r.get("proofs_unchecked")
+    )
 
 
 def origin_of(bundle: dict[str, Any]) -> str:
@@ -270,7 +334,8 @@ def documents(
     if pages is None:
         items = item_index(plain)
         pages = {
-            a["id"]: cells_by_page(a, origin, items) for a in bundle["atlases"]
+            a["id"]: cells_by_page(a, origin, items, unchecked_preprints(plain))
+            for a in bundle["atlases"]
         }
     per = {
         aid: [c for cs in pp.values() for c in cs] for aid, pp in pages.items()
@@ -299,3 +364,73 @@ def render(header: dict[str, Any], cells: list[dict[str, Any]]) -> str:
     return head[: -len("[]\n}")] + (
         "[\n" + body + "\n ]\n}\n" if cells else "[]\n}\n"
     )
+
+
+CSV_COLUMNS = (
+    "atlas",
+    "cell",
+    "target",
+    "source",
+    "level",
+    "base",
+    "value",
+    "whole_group",
+    "localization",
+    "rank",
+    "invariant_factors",
+    "order",
+    "status",
+    "concluded_here",
+    "proofs_unchecked",
+    "verification",
+    "references",
+    "url",
+)
+
+
+def _localization(loc: Any) -> str:
+    """completion 2, rational, inverted 2 3: the kind and its primes."""
+    if loc is None:
+        return ""
+    at = loc.get("at", [])
+    return " ".join(
+        map(str, [loc["kind"], *(at if isinstance(at, list) else [at])])
+    )
+
+
+def table(cells: list[dict[str, Any]]) -> str:
+    """cells.csv: what the site shows, one line for each cell, level and base."""
+    out = io.StringIO()
+    w = csv.writer(out, lineterminator="\n")
+    w.writerow(CSV_COLUMNS)
+    names = {True: "yes", False: "no"}
+    for c in cells:
+        for level, per in c["shown"].items():
+            for base, s in per.items():
+                v = c["values"][s["value"]]
+                fg = s.get("finitely_generated")
+                w.writerow(
+                    [
+                        c["atlas"],
+                        c["id"],
+                        " ".join(f"{k}={x}" for k, x in c["target"].items()),
+                        " ".join(f"{k}={x}" for k, x in c["source"].items()),
+                        level,
+                        base,
+                        s["plain"],
+                        names[s["whole_group"]],
+                        _localization(s["localization"]),
+                        fg["rank"] if fg else "",
+                        " ".join(map(str, fg["invariant_factors"]))
+                        if fg
+                        else "",
+                        "" if fg is None or fg["rank"] else fg["order"],
+                        s["status"],
+                        names["conclusion" in v],
+                        names["proofs_unchecked" in v],
+                        s["verification"],
+                        " ".join(dict.fromkeys(x["ref"] for x in v["sources"])),
+                        c["url"],
+                    ]
+                )
+    return out.getvalue()

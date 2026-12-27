@@ -203,3 +203,85 @@ def test_real_cells_hold_what_the_site_shows(real: dict[str, Any]) -> None:
         if v["origin"]["kind"] == "transport"
     ]
     assert moved and all(v["root"] and v["chain"] for v in moved)
+
+
+def test_a_group_as_numbers() -> None:
+    from export_cells import finitely_generated as fg
+
+    def is_(rank: int, factors: list[int], order: int | None) -> dict[str, Any]:
+        return {"rank": rank, "invariant_factors": factors, "order": order}
+
+    assert fg("0") == is_(0, [], 1)
+    assert fg("Z") == is_(1, [], None)
+    assert fg("Z/12 + Z/2") == is_(0, [12, 2], 24)
+    assert fg("Z/8 + Z/3") == is_(0, [24], 24)
+    assert fg("Z^2 + (Z/2)^3 + Z/9") == is_(2, [18, 2, 2], None)
+    assert fg("Z+Z/2") == is_(1, [2], None)
+    for other in (
+        "?",
+        "Z/2 + ?",
+        "K^M_2/2",
+        "pi^s_3",
+        "Z/8 + pi^s_3",
+        "GW(C)",
+        "(Z/2",
+        "Z/2)",
+        "Z_2",
+        "",
+    ):
+        assert fg(other) is None, other
+
+
+def test_groups_as_numbers_and_the_table(real: dict[str, Any]) -> None:
+    import csv
+    import io
+    import itertools
+    import math
+
+    import export_cells
+
+    at = {(c["atlas"], c["id"]): c for c in real["cells"]}
+
+    def group(atlas: str, cell: str) -> Any:
+        view = at[atlas, cell]["shown"]["sections"]["integral"]
+        return view.get("finitely_generated")
+
+    # Toda 1962; Isaksen-Wang-Xu 2023 for stem 23
+    assert group("classical_unstable", "2_6")["invariant_factors"] == [12]
+    assert group("classical_unstable", "4_7") == {
+        "rank": 1,
+        "invariant_factors": [12],
+        "order": None,
+    }
+    assert group("classical_stable", "_.15")["order"] == 960
+    assert group("classical_stable", "_.23")["invariant_factors"] == [
+        65520,
+        24,
+        2,
+    ]
+    # known only rationally: no numbers for the group
+    assert group("classical_unstable", "4_49") is None
+    shown = [
+        (c, s)
+        for c in real["cells"]
+        for per in c["shown"].values()
+        for s in per.values()
+    ]
+    for _, s in shown:
+        g = s.get("finitely_generated")
+        if g:
+            f = g["invariant_factors"]
+            assert s["whole_group"]
+            assert all(a % b == 0 for a, b in itertools.pairwise(f))
+            assert g["order"] == (None if g["rank"] else math.prod(f))
+            assert math.prod(f) < 2**53  # exact in JavaScript too
+    rows = list(csv.DictReader(io.StringIO(export_cells.table(real["cells"]))))
+    assert len(rows) == len(shown)
+    row = next(
+        r
+        for r in rows
+        if (r["atlas"], r["cell"]) == ("classical_stable", "_.15")
+        and r["base"] == "integral"
+    )
+    assert (row["invariant_factors"], row["order"]) == ("480 2", "960")
+    assert not any(r["order"] for r in rows if r["whole_group"] == "no")

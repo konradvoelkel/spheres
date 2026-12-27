@@ -478,6 +478,10 @@
           },
           "description": "The works the value rests on, with locators: a table cell's own, else its item's, then those of root and via."
         },
+        "proofs_unchecked": {
+          "const": true,
+          "description": "A source of the value is a recent preprint whose proofs were not checked here."
+        },
         "bounds": {
           "type": "object",
           "description": "What is known of an open value.",
@@ -554,6 +558,39 @@
         "whole_group": {
           "type": "boolean",
           "description": "True when the value is the group itself: localization is null, no part of it is unknown (?) or only bounded, and the base gives every hypothesis. False when it is only a part of the group or holds only under more hypotheses. It does not say how sure the value is: that is status."
+        },
+        "finitely_generated": {
+          "type": "object",
+          "required": [
+            "rank",
+            "invariant_factors",
+            "order"
+          ],
+          "additionalProperties": false,
+          "description": "The group as numbers, where the value is the whole group (whole_group) and a sum of copies of Z and Z/n, on the level of sections. How sure the value is, is status.",
+          "properties": {
+            "rank": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The number of copies of Z."
+            },
+            "invariant_factors": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "description": "The orders of the finite cyclic summands, the largest first, each dividing the one before."
+            },
+            "order": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "description": "The number of elements; null where the group is infinite."
+            }
+          }
         },
         "status": {
           "$ref": "#/$defs/status"
