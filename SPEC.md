@@ -2128,15 +2128,15 @@ only.
 
 ### 14.6 Mail to the moderator
 
-`service/notify.py` tells the moderator by e-mail that submissions wait. A timer starts it every five minutes, under a user of its own.
+`service/notify.py` tells the moderator by e-mail that submissions wait. A timer starts it every six hours, under a user of its own.
 
 - **It reads the public list** (`/api/submissions` on 127.0.0.1), not the database. So the process with the mail password cannot reach a name, an e-mail address or a description.
 - **The mail** is plain text: how many submissions are new and how many wait, the link to `/mod/`, and for at most ten of them the number, date, kind, atlas, cell, base, item and reference.
   The subject holds numbers only. Text of a submission is put on one line without control characters and cut to 120 characters; a link or an e-mail address in it is replaced by a word.
-- **When**: at the next pass after a submission arrives; at most one mail an hour and six in 24 hours, and the next one names what came meanwhile. A submission is announced once. If something waits and no mail went out for seven
-  days, a reminder does. What is decided before its mail is due is not announced.
-- **A mail that fails** stays owed: it is tried again after 5 minutes, then 10, 20, 40, then every hour. What was announced is noted only after the mail server took the mail, in a file of the program's own; if that file is lost, one mail comes twice.
-- **A failure shows**: while the list is unreadable, the settings are broken or a mail is owed after a failed try, each pass ends with status 1. The server's watchdog reports that through another service than the mail account.
+- **When**: at the next pass after a submission arrives, so at most four mails a day; what came between two passes comes in one mail. A submission is announced once. If something waits and no mail went out for seven
+  days, a reminder does. What is decided before the next pass is not announced.
+- **A mail that fails** stays owed: the server tries twice more, ten minutes apart, then at each pass. What was announced is noted only after the mail server took the mail, in a file of the program's own; if that file is lost, one mail comes twice.
+- **A failure shows**: while the list is unreadable, the settings are broken or a mail does not go out, a pass ends with status 1, and after the third in a row the unit is `failed`. The server's watchdog reports that through another service than the mail account.
 - **Settings** (recipient, sender, login, password) are in a file on the server, never in this repository. The password goes out only over an encrypted connection. The journal gets the class and code of an error, no address.
 - `--dry-run` prints the mail that is due and sends nothing; `--test` sends a test mail.
 

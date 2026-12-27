@@ -1,4 +1,4 @@
-"""Tells the moderator by e-mail that a submission waits (SPEC §14.6). Run by a timer, one pass each:
+"""Tells the moderator by e-mail that a submission waits (SPEC §14.6). Run by a timer every six hours, one pass each:
 
     python -m service.notify --state DIR --config FILE [--api URL] [--dry-run | --test]
 
@@ -37,12 +37,7 @@ SITE = "https://spheres.konradvoelkel.com"
 HOST = "spheres.konradvoelkel.com"
 SENDER = "mail@spheres.konradvoelkel.com"
 
-GAP = dt.timedelta(hours=1)  # between two mails
-DAY = dt.timedelta(days=1)
-PER_DAY = 6  # mails in any 24 hours
 REMIND = dt.timedelta(days=7)  # of silence while something still waits
-RETRY = dt.timedelta(minutes=5)  # after a failed sending, doubled each time
-RETRY_MAX = dt.timedelta(hours=1)
 
 LISTED = 10  # submissions named in one mail
 MAX_LIST = 32 << 20  # bytes of the public list
@@ -67,13 +62,10 @@ class Config:
 @dataclass
 class State:
     """`known`: the waiting submissions that a mail has announced, number -> date of arrival (a number
-    alone could be used again). `sent`: the mails of the last 24 hours. `last`: the last mail."""
+    alone could be used again). `last`: the last mail."""
 
     known: dict[str, str] = field(default_factory=dict)
-    sent: list[dt.datetime] = field(default_factory=list)
     last: dt.datetime | None = None
-    failures: int = 0
-    failed_at: dt.datetime | None = None
 
 
 # ---- settings and state --------------------------------------------------------------
@@ -116,10 +108,7 @@ def load_state(path: Path) -> State:
         d = json.loads(path.read_text(encoding="utf-8"))
         return State(
             known={str(k): str(v) for k, v in d["known"].items()},
-            sent=[_time(t) for t in d["sent"]],
             last=_time(d["last"]) if d["last"] else None,
-            failures=int(d["failures"]),
-            failed_at=_time(d["failed_at"]) if d["failed_at"] else None,
         )
     except FileNotFoundError:
         return State()
@@ -134,10 +123,7 @@ def load_state(path: Path) -> State:
 def save_state(path: Path, s: State) -> None:
     d = {
         "known": s.known,
-        "sent": [t.isoformat() for t in s.sent],
         "last": s.last.isoformat() if s.last else None,
-        "failures": s.failures,
-        "failed_at": s.failed_at.isoformat() if s.failed_at else None,
     }
     tmp = path.with_suffix(".tmp")
     try:
@@ -290,13 +276,8 @@ def due(
 ) -> tuple[bool, list[dict[str, Any]]]:
     """Whether a mail goes out now, and which submissions no mail has named yet."""
     new = [w for w in waiting if s.known.get(str(w["id"])) != w["created"]]
-    if not waiting:
-        return False, new
-    since = at - s.last if s.last else None
-    if not new:
-        return since is not None and since >= REMIND, new
-    today = [t for t in s.sent if at - t < DAY]
-    return (since is None or since >= GAP) and len(today) < PER_DAY, new
+    remind = bool(waiting and s.last and at - s.last >= REMIND)
+    return bool(new) or remind, new
 
 
 def run(
@@ -325,31 +306,12 @@ def run(
 
     here = {str(w["id"]): w["created"] for w in waiting}
     s.known = {k: v for k, v in s.known.items() if here.get(k) == v}
-    s.sent = [t for t in s.sent if at - t < DAY]
+    # also before sending: without a place to note it, a mail would go out at every pass
+    save_state(path, s)
     if not send_now:
-        if not waiting:  # decided meanwhile: nothing is owed any more
-            s.failures, s.failed_at = 0, None
-        save_state(path, s)
-        return (
-            f"{len(waiting)} waiting, {len(new)} not announced yet, no mail due"
-        )
-    if s.failed_at:
-        wait = min(RETRY * 2 ** min(s.failures - 1, 10), RETRY_MAX)
-        if at - s.failed_at < wait:
-            raise NotifyError(
-                f"mail still owed after {s.failures} failed tries, the next one later"
-            )
-    save_state(
-        path, s
-    )  # before sending: without a place to note it, a mail would go out at every pass
-    try:
-        send(c, message(c, *compose(waiting, new), at))
-    except NotifyError:
-        s.failures, s.failed_at = s.failures + 1, at
-        save_state(path, s)
-        raise
-    s.known, s.last, s.failures, s.failed_at = here, at, 0, None
-    s.sent.append(at)
+        return f"{len(waiting)} waiting, all announced, no mail due"
+    send(c, message(c, *compose(waiting, new), at))
+    s.known, s.last = here, at
     save_state(path, s)
     return f"mail sent: {len(new)} new, {len(waiting)} waiting"
 

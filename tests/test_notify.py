@@ -21,11 +21,7 @@ from service import notify, web
 from service.store import Store, today
 
 T0 = dt.datetime(2026, 12, 27, 12, 0, tzinfo=dt.UTC)
-MINUTE, HOUR, DAY = (
-    dt.timedelta(minutes=1),
-    dt.timedelta(hours=1),
-    dt.timedelta(days=1),
-)
+PASS, DAY = dt.timedelta(hours=6), dt.timedelta(days=1)
 
 
 class FakeSMTP(socketserver.ThreadingTCPServer):
@@ -142,33 +138,22 @@ def test_one_mail_for_a_submission_and_not_a_second(world: World) -> None:
     world.run(T0)
     assert not world.subjects, "nothing waits"
     world.submit()
-    for i in range(1, 40):
-        world.run(T0 + i * 5 * MINUTE)
+    for i in range(1, 9):
+        world.run(T0 + i * PASS)
     assert world.subjects == ["Atlas of Spheres: 1 new, 1 waiting"]
 
 
-def test_more_within_the_hour_come_together(world: World) -> None:
+def test_what_came_between_two_passes_comes_together(world: World) -> None:
     world.submit()
     world.run(T0)
-    world.submit()
-    world.submit()
-    world.run(T0 + 5 * MINUTE)
-    assert len(world.subjects) == 1
-    world.run(T0 + HOUR)
-    assert world.subjects[1:] == ["Atlas of Spheres: 2 new, 3 waiting"]
-    assert "#1 " not in world.text(), "the first mail named it"
-
-
-def test_a_flood_gives_few_mails_and_loses_nothing(world: World) -> None:
-    for i in range(48):
+    for _ in range(12):
         world.submit()
-        world.run(T0 + i * 30 * MINUTE)
-    assert len(world.subjects) == notify.PER_DAY
-    world.run(T0 + DAY)
-    assert world.subjects[-1].endswith("48 waiting")
-    known = notify.load_state(world.tmp / "notify.json").known
-    assert len(known) == 48
-    assert "and " in world.text() and " more" in world.text()
+    world.run(T0 + PASS)
+    assert world.subjects[1:] == ["Atlas of Spheres: 12 new, 13 waiting"]
+    assert "#1 " not in world.text(), "the first mail named it"
+    assert "and 2 more" in world.text()
+    world.run(T0 + 2 * PASS)
+    assert len(world.subjects) == 2, "the two not named count as announced"
 
 
 def test_a_decided_submission_is_not_announced(world: World) -> None:
@@ -180,10 +165,10 @@ def test_a_decided_submission_is_not_announced(world: World) -> None:
 def test_a_reminder_after_a_week(world: World) -> None:
     sid = world.submit()
     world.run(T0)
-    world.run(T0 + 7 * DAY - MINUTE)
+    world.run(T0 + 7 * DAY - PASS)
     assert len(world.subjects) == 1
     world.run(T0 + 7 * DAY)
-    world.run(T0 + 7 * DAY + HOUR)
+    world.run(T0 + 7 * DAY + PASS)
     assert world.subjects[1:] == ["Atlas of Spheres: reminder, 1 waiting"]
     world.store.decide(sid, "rejected", "no")
     world.run(T0 + 30 * DAY)
@@ -236,18 +221,14 @@ def test_text_of_a_submission_stays_on_its_line(world: World) -> None:
 def test_a_failed_mail_is_owed_and_tried_again(world: World) -> None:
     world.submit()
     world.smtp.refuse_mail = True
-    tried = 0
-    for i in range(12):  # one hour of passes
+    for i in range(3):
         with pytest.raises(notify.NotifyError):
-            world.run(T0 + i * 5 * MINUTE)
-        tried = world.smtp.commands.count("MAIL")
-    assert tried == 4, "after 0, 5, 15 and 35 minutes"
+            world.run(T0 + i * PASS)
     world.smtp.refuse_mail = False
     world.submit()
-    world.run(T0 + 75 * MINUTE)
+    world.run(T0 + 3 * PASS)
+    world.run(T0 + 4 * PASS)
     assert world.subjects == ["Atlas of Spheres: 2 new, 2 waiting"]
-    world.run(T0 + 3 * HOUR)
-    assert len(world.subjects) == 1
 
 
 def test_the_error_names_no_address(world: World) -> None:
@@ -287,8 +268,8 @@ def test_a_lost_state_costs_one_mail(world: World) -> None:
     world.submit()
     world.run(T0)
     (world.tmp / "notify.json").write_text("{", encoding="utf-8")
-    world.run(T0 + 5 * MINUTE)
-    world.run(T0 + 10 * MINUTE)
+    world.run(T0 + PASS)
+    world.run(T0 + 2 * PASS)
     assert len(world.subjects) == 2
 
 
