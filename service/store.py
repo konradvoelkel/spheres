@@ -118,7 +118,6 @@ class Store:
                 }:
                     c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
             # The votes ended (Konrad, 2026-12-23), and what was stored for them goes, as the privacy page says.
-            c.execute("PRAGMA secure_delete = ON")
             c.execute("DROP TABLE IF EXISTS votes")
 
     def connect(self) -> sqlite3.Connection:
@@ -213,11 +212,15 @@ class Store:
             .isoformat()
         )
         with self.connect() as c:
-            return c.execute(
+            n = c.execute(
                 "UPDATE submissions SET email = NULL WHERE email IS NOT NULL AND decided_at IS NOT NULL "
                 "AND decided_at < ?",
                 (cutoff,),
             ).rowcount
+            if n:
+                # the log beside the database still holds the rows as they were: into the database with it, and empty it
+                c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+            return n
 
     def next_accepted(self) -> dict[str, Any] | None:
         with self.connect() as c:
@@ -232,6 +235,8 @@ def _connect(path: Path) -> sqlite3.Connection:
     c.row_factory = sqlite3.Row
     c.execute("PRAGMA journal_mode=WAL")
     c.execute("PRAGMA busy_timeout=10000")
+    # what is deleted is overwritten in the file, as the privacy page says of an e-mail address
+    c.execute("PRAGMA secure_delete = ON")
     return c
 
 

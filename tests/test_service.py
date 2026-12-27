@@ -1159,3 +1159,21 @@ def test_the_leads_programs_start_from_what_is_shipped(
     shipped: Path, program: str
 ) -> None:
     isolated(shipped, f"scripts/{program}.py", "--help")
+
+
+def test_a_deleted_address_is_gone_from_the_file_too(tmp_path: Path) -> None:
+    """The privacy page: the e-mail address is deleted six months after the decision. SQLite only marks the place of what is
+    deleted as free, unless it is told to overwrite it."""
+    store = Store(tmp_path / "s.db")
+    address = "somebody.with.a.long.address@example.org"
+    sid = store.add_submission(
+        {"reference": "R", "description": "D", "email": address}
+    )
+    store.decide(sid, "rejected", "no")
+
+    def files() -> bytes:
+        return b"".join(p.read_bytes() for p in tmp_path.iterdir())
+
+    assert address.encode() in files()
+    assert store.purge_contacts(days=-1) == 1
+    assert address.encode() not in files()
