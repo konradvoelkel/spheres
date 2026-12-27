@@ -259,7 +259,9 @@ test("the new results: a summary by area, the lists folded, and links to it", as
   await page.goto("/new-results/");
   await expect(page.locator("h1")).toHaveText("New results");
   await expect(page.locator("#in-short + ul > li")).toHaveCount(8);
-  await expect(page.locator("main")).toContainText("no mathematician has refereed any");
+  const caveat = page.locator("h1 + .caveat"); // before anything else (Konrad, 2026-12-27)
+  await expect(caveat).toContainText("This is not refereed work.");
+  await expect(caveat).toContainText("We make no claim of originality.");
   await expect(page.locator('main table a[href="/classical-stable/stem/85/"]')).toHaveCount(1);
   // app.js turns the folded lines into buttons
   const entry = page.locator('#list-stems a[href="/classical-stable/e/classical_stable_pi_85/"]');

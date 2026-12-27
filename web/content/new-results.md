@@ -1,4 +1,6 @@
-This page collects what the atlas concludes itself, for readers who know homotopy theory and ask what is new here and whether to believe it. "New" means: we found no source that states the value. It does not mean that there is none. **The arguments were found and written by Claude, a language model; a second instance of Claude has read most of them; no mathematician has refereed any.** On the pages of the atlas such values are marked "concluded here", ∴ in the grids.
+{{caveat}}
+
+This page collects what the atlas concludes itself, area by area: what was known before, what we add, how, and how far to trust it. A value stands here when we found no source that states it. A second instance of Claude has read most of the arguments. On the pages of the atlas such values are marked "concluded here", ∴ in the grids.
 
 ## In short
 

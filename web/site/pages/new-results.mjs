@@ -115,7 +115,17 @@ const combined = Object.values(SORTED.find((g) => g.key === "lie").combined).red
 
 const ids = (re) => [...OURS].filter((x) => re.test(x.id) && !replaced.has(x.id));
 const rest = SORTED.filter((g) => g.kind === "assembled" || g.kind === "small");
+// Konrad, 2026-12-27: first on the page, and not to be overlooked
+const caveat =
+  '<div class="caveat" role="note" aria-label="Caveat">' +
+  '<p class="caveat-big">This is not refereed work.</p>' +
+  "<p>The arguments were found and written by Claude, a language model. No mathematician has checked them, and some may well be wrong.</p>" +
+  "<p><strong>We make no claim of originality.</strong> “New” only means that we found no source; the result may well be known.</p>" +
+  "<p><strong>Take this page as a pointer for researchers to what may deserve a closer look.</strong> " +
+  "Do not cite these values as established, and do not build on one without proving it yourself.</p></div>";
+
 const vars = {
+  caveat: { html: caveat },
   stems_n: wholeStems.length,
   stems: runs(wholeStems),
   two_only: atTwo[0].coords.k,
@@ -179,7 +189,7 @@ const vars = {
 
 const TITLE = "New results";
 const DESCRIPTION =
-  "Homotopy groups that the Atlas of Spheres concludes itself: what was known before, what is added, how, and how far to " + "trust it.";
+  "Not refereed, no claim of originality: homotopy groups for which the Atlas of Spheres found no source, as pointers for " + "researchers.";
 const text = readFileSync(join(ROOT, "web/content/new-results.md"), "utf8");
 
 page(PATH, {

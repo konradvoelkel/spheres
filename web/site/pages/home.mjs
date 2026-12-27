@@ -144,7 +144,7 @@ page("/", {
     "still unknown. Nearly every group is also stated in Lean" +
     // a build without the Lean audit knows no proofs: leave the count out rather than print 0
     (LEAN_PROOFS ? `, and ${fmtN(LEAN_PROOFS)} of these statements are proved` : "") +
-    '. Some groups are in no source we found and are our own conclusions: <a href="/new-results/">new results</a>.</p>\n' +
+    '. Some groups are in no source we found and are our own conclusions, not refereed: <a href="/new-results/">new results</a>.</p>\n' +
     "<h2>The atlases</h2>\n" +
     '<p class="lede">Three of them hold the homotopy of the groups acting on spheres, SU(n), SO(n) and Sp(n), and one that of the exceptional groups G₂, F₄, E₆, E₇ and E₈. Four more hold the motivic homotopy of the split groups over a field: SLₙ, Spinₙ, Spₙ and the exceptional ones. Four have the same groups over the complex numbers, with complex conjugation as an action of C₂. The last one has the homotopy of other spectra than the sphere: ko, ku, tmf and the K(1)-local sphere.</p>\n' +
     `${CONCEPT_MAP}\n` +

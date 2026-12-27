@@ -8,7 +8,7 @@ I am Konrad Völkel. I started the atlas and decide what goes in. Claude, a lang
 
 Claude went through {{lit_considered}} research papers, sorted them by title and abstract, and read {{lit_read}} of them, most only in part, writing down each value with the paper and the theorem it comes from (counts as of {{lit_date}}). This first reading looked only for statements, not for proofs. The [references page](/refs/) lists {{refs}} works. Every entry says whether its citation has been checked against the paper.
 
-Some values are in no source we found and are our own conclusions. [New results](/new-results/) says which, what was known before, and how far to trust them.
+Some values are in no source we found and are our own conclusions. They are not refereed, and we do not claim that they are original. [New results](/new-results/) lists them as pointers to what may deserve a closer look.
 
 ## Why all of them together
 

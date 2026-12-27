@@ -5,7 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
-- **New results**: `/new-results/` collects what the atlas concludes itself, area by area: what was known before, what is added, how, and how far to trust it. Counts and lists come from the data (2026-12-27).
+- **New results**: `/new-results/` collects what the atlas concludes itself, not refereed and without a claim of originality, area by area: what was known before, what is added, how, and how far to trust it. Counts and lists come from the data (2026-12-27).
 - **Zooming the large grids is at least twice as fast**: a step of the zoom no longer makes the browser compute the style of all cells anew.
 - **A correction to two tables of Mahowald (1982, p. 98)**: the $J$-homology of $P^{8n+2}$ and $P^{8n+4}$ in the degrees $8k-1$ and $8k-2$ is printed too large. Concluded here, not refereed.
 - **Smaller pages with a grid**: the home page has 1.2 MB in place of 2.0, the page of the motivic stems 0.9 in place of 1.9. What the panel of a cell copies (statements, notes, corrections) loads when the first cell is opened.
