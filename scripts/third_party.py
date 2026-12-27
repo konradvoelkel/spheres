@@ -34,8 +34,8 @@ The only third-party files the site serves:
 
 | Component | Version | Licence | What is shipped |
 |---|---|---|---|
-| [KaTeX](https://katex.org) | {katex} | MIT | `katex.min.css` and its fonts under `/assets/katex/`, with its licence text (`LICENSE.txt`); the formulas are rendered at build time |
-| [Noto Sans, Noto Sans Math, Noto Sans Symbols 2](https://notofonts.github.io) | 2.004, 2.001, 2.003 | OFL-1.1 | subsets under `/assets/fonts/`, with the licence text (`LICENSE.txt`); cut by `web/assets/fonts/subset.sh` |
+| [KaTeX](https://katex.org) | {katex} | MIT | `katex.min.css` and its fonts under `/assets/data/fonts.<hash>/katex/`, with its licence text (`LICENSE.txt`); the formulas are rendered at build time |
+| [Noto Sans, Noto Sans Math, Noto Sans Symbols 2](https://notofonts.github.io) | 2.004, 2.001, 2.003 | OFL-1.1 | subsets under `/assets/data/fonts.<hash>/`, with the licence text (`LICENSE.txt`); cut by `web/assets/fonts/subset.sh` |
 
 ## Data kept for tests (not served)
 

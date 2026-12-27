@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSy
 import { dirname, join } from "node:path";
 import { BUNDLE, DATA_DIR, ORIGIN, OUT, REPO, ROOT, SITE, STAGING } from "./config.mjs";
 import { B, GS, GU, READING_LIST, READING_LIST_FILE, RELEASE, VDATE, VERSION } from "./bundle.mjs";
-import { styleSheet } from "../lib/stylesheet.mjs";
+import { writeAssets } from "./assets.mjs";
 import { plainLabel } from "./text.mjs";
 import { pageMeta, pages, PART, writeLater } from "./output.mjs";
 import { atlasPath } from "./links.mjs";
@@ -30,56 +30,9 @@ for (const [path, text] of writeLater) {
   mkdirSync(dirname(join(OUT, path)), { recursive: true });
   writeFileSync(join(OUT, path), text);
 }
-mkdirSync(join(OUT, "assets/katex"), { recursive: true });
-for (const f of [
-  "nojs.css",
-  "app.js",
-  "find.js",
-  "find-core.js",
-  "explorer.js",
-  "cells.js",
-  "cell-links.js",
-  "drawer.js",
-  "lists.js",
-  "dom.js",
-  "words.js",
-  "grid-core.js",
-  "gridmap.js",
-  "gridmap-input.js",
-  "coef.js",
-  "cite.js",
-  "download.js",
-  "reach.js",
-  "progress.js",
-  "progress-core.js",
-  "theme.js",
-  "favicon.svg",
-  "favicon.ico",
-  "logo.svg",
-  "logo-mark.svg",
-  "apple-touch-icon.png",
-  "icon-512.png",
-  "logo-1024.png",
-])
-  cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
-writeFileSync(join(OUT, "assets/style.css"), styleSheet());
-// the text fonts with their licence; subset.sh, which cuts them, stays here
-cpSync(join(ROOT, "web/assets/fonts"), join(OUT, "assets/fonts"), {
-  recursive: true,
-  filter: (f) => !f.endsWith(".sh"),
-});
+mkdirSync(join(OUT, "assets"), { recursive: true });
+writeAssets(OUT);
 for (const name of OG) cpSync(join(OG_DIR, `${name}.png`), join(OUT, "assets/og", `${name}.png`));
-// KaTeX's stylesheet with font-display: swap instead of block (SEO audit 2026-12-07: with block, formulas stay
-// invisible until their font is loaded); the build fails below if a `block` is left.
-writeFileSync(
-  join(OUT, "assets/katex/katex.min.css"),
-  readFileSync(join(ROOT, "node_modules/katex/dist/katex.min.css"), "utf8").replace(
-    /font-display:\s*block/g,
-    "font-display:swap",
-  ),
-);
-cpSync(join(ROOT, "node_modules/katex/dist/fonts"), join(OUT, "assets/katex/fonts"), { recursive: true });
-cpSync(join(ROOT, "node_modules/katex/LICENSE"), join(OUT, "assets/katex/LICENSE.txt"));
 cpSync(join(dirname(BUNDLE), "atlas.json"), join(OUT, "atlas.json"));
 // The server's rebuild after an accepted contribution has no Lean toolchain; it reads the audit back
 // from the live site (site/build-server.sh).

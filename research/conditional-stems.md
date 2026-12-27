@@ -561,7 +561,7 @@ Here the theorem says "one of these two groups", and there is a reason to doubt 
 
 - **74, 78, 81.** The table of Isaksen, Wang and Xu states the first group. We know no argument in print that excludes the second. That they list no further hidden extension is not enough: after their Definition 2.10 they say that hidden extensions do not determine the multiplication by 2, with an element of the stem 45 as the example.
 - **98.** The open differential, on $M_1h_2$, has two possible targets, and the theorem holds for both. That it is not zero is ours, from print and tables over $\mathbb C$. The element on $h_2x_{95,7}$ is not a product of $\nu$ with an element on $x_{95,7}$, because that class supports a $d_2$; so the doubles in the stem 95 say nothing here.
-- **101.** One permanent cycle, $x_{101,7}$, is ours. *With more hypotheses* (`TwoPrimary101Whole.lean`) the group at 2 is $(\mathbb Z/2)^7$, and `stableStem_101` adds $(\mathbb Z/3)^2$ after Nakamura; the atlas has an entry for each prime and none for the whole stem.
+- **101.** One permanent cycle, $x_{101,7}$, is ours. *With more hypotheses* (`TwoPrimary101Whole.lean`) the group at 2 is $(\mathbb Z/2)^7$, and `stableStem_101` adds $(\mathbb Z/3)^2$ after Nakamura; since 2026-12-27 this is the statement of the atlas entry `classical_stable_pi_101`.
   In $S/2$ two open differentials, a $d_7$ and a $d_8$, could hit the image of $h_2x_{98,14}$. Lean proves both zero by a comparison with a complex $W$ of five cells. One fact about $W$ is ours and unrefereed (`stems-push.md` §23): a $d_3$ on (102,12), open in the table, is zero. That the $d_7$ on $h_3x_{95,7}$ is zero was ours too. The reader of the cards found a short reason: in $W$ the class is the product of $f_1$ in the stem 40 with the class in (62,4), and both are permanent cycles in the table.
   There is a model, in which $S/2$ and $W$ have no differentials; so it tests that the hypotheses agree with each other and not the comparison itself. The group with $\mathbb Z/4$ does not satisfy them.
 - *Models.* For 98 and 101 there is a model with each of the two groups, so the hypotheses really do not decide. For 74, 78 and 81 there is a model with the first group only.
@@ -629,7 +629,7 @@ The readers are language models of the same kind as the author. This is no indep
 
 ## 24. All stems at a glance
 
-99 stems have a theorem on the whole group, `stableStem_‹n›`, whose conclusion is the statement of the atlas (for 101 the atlas has the parts at 2 and at 3 as two entries). The other nine have one at 2 only, `twoPrimary_stableStem_‹n›`. A test compares this table with the Lean files.
+99 stems have a theorem on the whole group, `stableStem_‹n›`, whose conclusion is the statement of the atlas. The other nine have one at 2 only, `twoPrimary_stableStem_‹n›`. A test compares this table with the Lean files.
 
 | Stems | What the theorem gives | File |
 |---|---|---|

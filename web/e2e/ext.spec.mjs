@@ -180,7 +180,11 @@ test("Ext over C₂: charts and lists of the negative cone, the counts link the 
   expect(hrefs.length).toBeGreaterThan(700);
   expect(hrefs.filter((x) => !ids.has(x))).toEqual([]);
   await expect(page.locator('main nav.subnav [aria-current="page"]')).toHaveText("Over C₂");
+  // the printed tables on their own page; an old anchor leads to the line that links it
+  await expect(page.locator('[id="table-9.1"] a')).toHaveAttribute("href", "/ext/c2/tables/#table-9.1");
+  await page.goto("/ext/c2/tables/");
   await expect(page.locator('[id="table-9.1"] ~ .tablewrap').first().locator("tbody tr")).toHaveCount(28);
+  await page.goto("/ext/c2/");
   // stem 15 in coweight 1: twelve classes of the negative cone, none over ℝ, and a link to the cell of the atlas
   const cell = page.locator("#counts-negative + .tablewrap tbody tr").nth(15).locator("td").last();
   await expect(cell).toHaveText("0 + 12");

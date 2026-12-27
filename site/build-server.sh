@@ -24,7 +24,9 @@ fi
 # the imprint data (gitignored in the repository): the role spheres writes it outside the clone
 export SITE_LOCAL_ENV=${SITE_LOCAL_ENV:-/etc/spheres/site.local.env}
 site/build.sh
-for f in index.html atlas.json assets/app.js index.html.br; do
+for f in index.html atlas.json assets/style.css index.html.br; do
   [ -f "dist/$f" ] || { echo "build-server.sh: dist/$f missing" >&2; exit 1; }
 done
-rsync -a --chmod=D755,F644 --delete dist/ "$docroot/"
+# first the new scripts, styles and data, whose names carry a hash, then the pages that name them, last what is no longer used
+rsync -a --chmod=D755,F644 dist/assets/ "$docroot/assets/"
+rsync -a --chmod=D755,F644 --delete-after dist/ "$docroot/"

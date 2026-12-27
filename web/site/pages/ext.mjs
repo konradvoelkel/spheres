@@ -142,6 +142,7 @@ export const SUB = (path) =>
         ["/ext/motivic-r/", "Over ℝ", "", null, path === "/ext/motivic-r/"],
         ["/ext/motivic-r/classes/", "Over ℝ: classes", "", null, path === "/ext/motivic-r/classes/"],
         ["/ext/c2/", "Over C₂", "", null, path === "/ext/c2/"],
+        ["/ext/c2/tables/", "Over C₂: tables", "", null, path === "/ext/c2/tables/"],
         ["/ext/mod-tau/", "Modulo τ", "", null, path.startsWith(MOD_TAU.path)],
         ["/ext/large/", "Table and bounds", "", null, path === "/ext/large/"],
         ["/ext/odd/", "Odd primes", "", null, path.startsWith("/ext/odd/")],

@@ -76,13 +76,14 @@ const completeText = (n) =>
     .filter(Boolean)
     .join(", ");
 export const minus = (x) => String(x).replace("-", "−");
-/** "About these values", under the grid: Source, Reliability, Completeness. `here`: the items used on the page. */
+/** "About these values", under the grid: how reliable they are, and folded the sources and the completeness. `here`: the items used on the page. */
 export function dataBox(a, pg, cells, here, st) {
   return (
     `<section class="databox" aria-labelledby="databox-${a.id}"><h2 id="databox-${a.id}">About these values</h2>` +
+    `<p>${reliabilityText(a)}</p>` +
+    "<details><summary>The source tables and their ranges, the works, how complete the grid is</summary>" +
     `<dl class="facts"><dt>Source</dt><dd>${sourceText(a, pg, cells, here)}</dd>` +
-    `<dt>Reliability</dt><dd>${reliabilityText(a)}</dd>` +
-    `<dt>Completeness</dt><dd data-complete>${completenessSpans(a, pg, cells, st)}</dd></dl></section>`
+    `<dt>Completeness</dt><dd data-complete>${completenessSpans(a, pg, cells, st)}</dd></dl></details></section>`
   );
 }
 

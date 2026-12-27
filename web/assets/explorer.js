@@ -1,5 +1,5 @@
 // The explorer: the grid of an atlas page, its controls and the console above it, the selected cell and its drawer.
-// The grid's data is a module beside this file, assets/data/<name>.<hash>.js, named by the table's data-src, written at
+// The grid's data is a module, assets/data/<name>.<hash>.js, beside this file's folder, named by the table's data-src, written at
 // build time; every HTML string in it is a formula typeset by our own build (KaTeX, or plain HTML in KaTeX's fonts),
 // never user input.
 import { linkUrl } from "./cell-links.js";
@@ -21,7 +21,7 @@ const pressed = (btn, on) => btn.setAttribute("aria-pressed", String(on));
 export async function loadGrid(table) {
   let data;
   try {
-    data = (await import(new URL(`data/${table.dataset.src}`, import.meta.url).href)).default;
+    data = (await import(new URL(`../${table.dataset.src}`, import.meta.url).href)).default;
   } catch {
     const note = document.querySelector(".nojs");
     if (note) {
@@ -271,7 +271,7 @@ class Explorer {
   /** The templates the drawer copies, put into the page once. If they do not load, the drawer still has the value, its
    *  source and the link to the page of the entry. */
   loadCards() {
-    this.cards ??= import(new URL(`data/${this.table.dataset.cards}`, import.meta.url).href).then(
+    this.cards ??= import(new URL(`../${this.table.dataset.cards}`, import.meta.url).href).then(
       (cards) => {
         const box = typeset("div", null, cards.default);
         box.id = "cards";

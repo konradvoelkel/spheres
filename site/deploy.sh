@@ -57,7 +57,7 @@ fi
 [ "$DEPLOY_MODE" = files ] || { echo "deploy.sh: DEPLOY_MODE must be files or rebuild" >&2; exit 2; }
 
 # --delete against an empty or half-built tree would empty the docroot.
-for f in index.html robots.txt atlas.json assets/app.js assets/style.css assets/katex/katex.min.css index.html.br; do
+for f in index.html robots.txt atlas.json assets/style.css index.html.br; do
   if [ ! -f "$out/$f" ]; then
     echo "deploy.sh: $out/$f is missing; run site/build.sh first" >&2
     exit 1
@@ -92,4 +92,6 @@ if grep -q 'name="robots" content="noindex' "$out/index.html"; then mode="stagin
 
 echo "deploy.sh: $out -> $VPS_HOST:$VPS_WWW, $mode${DRY_RUN:+ (dry run)}"
 # The canonical line, PLAYBOOK §3.10: --chmod without --no-perms, nothing piped behind rsync.
-rsync -a --chmod=D755,F644 --delete --itemize-changes ${DRY_RUN:+--dry-run} "$out/" "$VPS_HOST:$VPS_WWW/"
+# First the new scripts, styles and data, whose names carry a hash, then the pages that name them, last what is no longer used.
+rsync -a --chmod=D755,F644 --itemize-changes ${DRY_RUN:+--dry-run} "$out/assets/" "$VPS_HOST:$VPS_WWW/assets/"
+rsync -a --chmod=D755,F644 --delete-after --itemize-changes ${DRY_RUN:+--dry-run} "$out/" "$VPS_HOST:$VPS_WWW/"
