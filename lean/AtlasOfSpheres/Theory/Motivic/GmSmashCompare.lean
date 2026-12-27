@@ -46,6 +46,7 @@ lemma gmPointsEquiv_gmOneAt (V : SmFtSite 𝒮) :
     gmPointsEquiv V (gmOneAt 𝒮 ((SmFtSite.toSm 𝒮).obj V)) = 1 :=
   (gmVertexIso 𝒮).point (op V)
 
+/-- The unit `1` corresponds to the constant map to the point `1` of `𝔾ₘ`. -/
 lemma gmPointsEquiv_eq_one_iff {V : SmFtSite 𝒮} (x : (SmFtSite.toSm 𝒮).obj V ⟶ gmSm 𝒮) :
     gmPointsEquiv V x = 1 ↔ x = gmOneAt 𝒮 ((SmFtSite.toSm 𝒮).obj V) := by
   rw [← gmPointsEquiv_gmOneAt V]

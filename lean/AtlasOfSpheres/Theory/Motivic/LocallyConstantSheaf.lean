@@ -107,10 +107,11 @@ theorem extremallyDisconnected_of_isDomain_stalk (X : Scheme.{u}) [IsLocallyNoet
     let c := irreducibleComponentOf x
     have hxc : x ∈ (c : Set X) := irreducibleComponentOf_eq_iff.1 rfl
     have hco : IsOpen (c : Set X) :=
-      isOpen_of_mem_irreducibleComponents_of_unique_minimalPrime_stalk (fun _ ↦ inferInstance) c.2
+      isOpen_of_mem_irreducibleComponents_of_unique_minimalPrime_stalk (fun _ ↦ inferInstance)
+        c.property
     refine ⟨c, fun y hy ↦ mem_closure_iff.2 fun O hO hyO ↦ ?_, hco, hxc⟩
     obtain ⟨z, hzc, hzU⟩ := mem_closure_iff.1 hx c hco hxc
-    obtain ⟨w, -, hwO, hwU⟩ := c.2.1.2 O U hO hU ⟨y, hy, hyO⟩ ⟨z, hzc, hzU⟩
+    obtain ⟨w, -, hwO, hwU⟩ := c.property.1.2 O U hO hU ⟨y, hy, hyO⟩ ⟨z, hzc, hzU⟩
     exact ⟨w, hwO, hwU⟩
 
 /-- *A smooth scheme over a field is extremally disconnected.* -/

@@ -105,6 +105,7 @@ instance isDiscreteSSet_gmSmashPow (q : ℕ) (U : (SmSite S)ᵒᵖ) :
 /-- `𝔾ₘ^{∧q}` on the smooth `S`-schemes of finite type. -/
 def gmSmashFt (q : ℕ) : MotSpaceFtOn S := (MotSpaceOn.restrictFt S).obj (gmSmashPow S q)
 
+/-- The smash powers of `𝔾ₘ` are discrete simplicial sets on every scheme. -/
 instance (q : ℕ) (V : (SmFtSite S)ᵒᵖ) : IsDiscreteSSet ((gmSmashFt S q).obj V).right :=
   isDiscreteSSet_gmSmashPow S q _
 
@@ -126,9 +127,11 @@ abbrev gmOneAt (U : SmSite S) : U ⟶ gmSm S := toSmBase U ≫ gmOne S
 /-- *A point of `𝔾ₘ` over `U` as a vertex of `𝔾ₘ`* (the two types are the same by definition). -/
 def gmVertex {U : (SmSite S)ᵒᵖ} (x : U.unop ⟶ gmSm S) : vertices S (gmSpace S) U := x
 
+/-- Every vertex of `𝔾ₘ` is given by a map to `𝔾ₘ`. -/
 lemma gmVertex_surjective {U : (SmSite S)ᵒᵖ} (y : vertices S (gmSpace S) U) :
     ∃ x, gmVertex S x = y := ⟨y, rfl⟩
 
+/-- Different maps to `𝔾ₘ` give different vertices. -/
 lemma gmVertex_injective {U : (SmSite S)ᵒᵖ} : Function.Injective (gmVertex S (U := U)) :=
   fun _ _ h ↦ h
 
@@ -150,6 +153,7 @@ def gmSmashVertex : ∀ (q : ℕ) {U : (SmSite S)ᵒᵖ}, (Fin q → (U.unop ⟶
 
 variable {S}
 
+/-- The vertex of a smash power given by `q + 1` maps, from the first `q` of them and the last. -/
 @[simp]
 lemma gmSmashVertex_succ {q : ℕ} {U : (SmSite S)ᵒᵖ} (t : Fin (q + 1) → (U.unop ⟶ gmSm S)) :
     gmSmashVertex S (q + 1) t =

@@ -52,6 +52,66 @@ instance SmFtSite.connectedSpace_gmProd (V : SmFtSite 𝒮) [ConnectedSpace V.sc
       exact (congrArg compl h).trans Set.compl_univ
   exact ⟨‹_›⟩
 
+/-- The pullback of units along a commutative square of maps `𝔾ₘ × X ⟶ 𝔾ₘ × Z`. -/
+lemma unitsMap_gmMap_comm {S X Y Y' Z : Scheme.{u}} {fX : X ⟶ S} {fY : Y ⟶ S} {fY' : Y' ⟶ S}
+    {fZ : Z ⟶ S} {g : X ⟶ Y} {h : Y ⟶ Z} {g' : X ⟶ Y'} {h' : Y' ⟶ Z} (wg : g ≫ fY = fX)
+    (wh : h ≫ fZ = fY) (wg' : g' ≫ fY' = fX) (wh' : h' ≫ fZ = fY') (e : g ≫ h = g' ≫ h')
+    (v : Γ(pullback (gmScheme S).hom fZ, ⊤)ˣ) :
+    unitsMap (gmMap fX fY g wg) (unitsMap (gmMap fY fZ h wh) v) =
+      unitsMap (gmMap fX fY' g' wg') (unitsMap (gmMap fY' fZ h' wh') v) := by
+  have e' : gmMap fX fY g wg ≫ gmMap fY fZ h wh = gmMap fX fY' g' wg' ≫ gmMap fY' fZ h' wh' := by
+    apply pullback.hom_ext
+    · simp
+    · simp [e]
+  rw [← unitsMap_comp, e', unitsMap_comp]
+
+/-- An invertible function on `𝔾ₘ × Y` that is `1` over a nonempty open subscheme of `Y` is `1`,
+for a connected smooth `Y`. -/
+lemma eq_one_of_unitsMap_gmMap {Y : SmFtSite 𝒮} [ConnectedSpace Y.scheme] {U : Scheme.{u}}
+    [Nonempty U] (m : U ⟶ Y.scheme) [hm : IsOpenImmersion m]
+    (v : Γ(pullback (gmScheme 𝒮).hom Y.str, ⊤)ˣ)
+    (h : unitsMap (gmMap (m ≫ Y.str) Y.str m rfl) v = 1) : v = 1 := by
+  have hopen : IsOpenImmersion (gmMap (m ≫ Y.str) Y.str m rfl) :=
+    MorphismProperty.of_isPullback (P := @IsOpenImmersion) (isPullback_gmMap _ _ m rfl).flip hm
+  obtain ⟨b⟩ := (inferInstance : Nonempty U)
+  let x : ↥(pullback (gmScheme 𝒮).hom (m ≫ Y.str)) := gmSec (m ≫ Y.str) b
+  refine eq_one_of_unitLocus_nonempty (V := (SmFtSite.gmProd 𝒮).obj Y)
+    ⟨gmMap (m ≫ Y.str) Y.str m rfl x, ?_⟩
+  have hst := Scheme.Hom.germ_stalkMap_apply (gmMap (m ≫ Y.str) Y.str m rfl) ⊤ x trivial v.val
+  have hone' : (gmMap (m ≫ Y.str) Y.str m rfl).appTop v.val = 1 := congrArg Units.val h
+  have hinj : Function.Injective ((gmMap (m ≫ Y.str) Y.str m rfl).stalkMap x) :=
+    (ConcreteCategory.bijective_of_isIso _).1
+  refine hinj (hst.trans ?_)
+  exact (congrArg _ hone').trans ((map_one _).trans (map_one _).symm)
+
+/-- An invertible function on `𝔾ₘ × Y` is `1` if it is `1` over the part of an affine open subscheme
+`Spec A` where some `a` is invertible, for an `a` that is invertible at some point. -/
+lemma eq_one_of_unitsMap_away {Y : SmFtSite 𝒮} [ConnectedSpace Y.scheme] {A K : CommRingCat.{u}}
+    [Nontrivial K] (j : Spec A ⟶ Y.scheme) [hj : IsOpenImmersion j]
+    (v : Γ(pullback (gmScheme 𝒮).hom Y.str, ⊤)ˣ) (a : A) (φ : A ⟶ K) (hu : IsUnit (φ.hom a))
+    (h : ∀ (B : CommRingCat.{u}) (β : A ⟶ B), IsUnit (β.hom a) →
+      unitsMap (gmMap (Spec.map β ≫ j ≫ Y.str) (j ≫ Y.str) (Spec.map β) rfl)
+        (unitsMap (gmMap (j ≫ Y.str) Y.str j rfl) v) = 1) : v = 1 := by
+  let B : CommRingCat.{u} := CommRingCat.of (Localization.Away a)
+  let β : A ⟶ B := CommRingCat.ofHom (algebraMap A (Localization.Away a))
+  have hβ : IsOpenImmersion (Spec.map β) :=
+    inferInstanceAs (IsOpenImmersion (Spec.map (CommRingCat.ofHom
+      (algebraMap A (Localization.Away a)))))
+  let m : Spec B ⟶ Y.scheme := Spec.map β ≫ j
+  have hB := h B β (IsLocalization.Away.algebraMap_isUnit a)
+  have hm : IsOpenImmersion m := inferInstance
+  have hB' : unitsMap (gmMap (m ≫ Y.str) Y.str m rfl) v = 1 := by
+    have e : gmMap (m ≫ Y.str) Y.str m rfl =
+        gmMap (m ≫ Y.str) (j ≫ Y.str) (Spec.map β) (Category.assoc _ _ _).symm ≫
+          gmMap (j ≫ Y.str) Y.str j rfl := gmMap_comp _ _ _ _ _ _ _
+    rw [e, unitsMap_comp]
+    exact hB
+  have hne : Nonempty (Spec B) := by
+    have : Nontrivial B := by
+      refine (IsLocalization.Away.lift (S := Localization.Away a) a hu).domain_nontrivial
+    infer_instance
+  exact eq_one_of_unitsMap_gmMap m v hB'
+
 /-- *An invertible function on `𝔾ₘ × Y` that is `1` on the unit section and on `𝔾ₘ × Y'`, for some
 nonempty `Y' ⟶ Y`, is `1`*, for a connected smooth `Y`: it is locally a power of the coordinate. -/
 theorem eq_one_of_unitsMap_gmProd {Y Y' : SmFtSite 𝒮} [ConnectedSpace Y.scheme]
@@ -95,55 +155,14 @@ theorem eq_one_of_unitsMap_gmProd {Y Y' : SmFtSite 𝒮} [ConnectedSpace Y.schem
     rw [hφ, Category.assoc, Category.assoc, pullback.condition]
   have hw : c' ≫ Y'.str = Spec.map φ ≫ j ≫ Y.str := by
     rw [← hwY, ← Category.assoc, hcc, Category.assoc]
-  have hone : unitsMap (gmMap (Spec.map φ ≫ j ≫ Y.str) (j ≫ Y.str) (Spec.map φ) rfl) v' = 1 := by
-    have e : gmMap (Spec.map φ ≫ j ≫ Y.str) (j ≫ Y.str) (Spec.map φ) rfl ≫
-        gmMap (j ≫ Y.str) Y.str j rfl =
-        gmMap (Spec.map φ ≫ j ≫ Y.str) Y'.str c' hw ≫ gmMap Y'.str Y.str g.hom.left hwY := by
-      apply pullback.hom_ext
-      · simp
-      · simp [hcc]
-    rw [← unitsMap_comp, e, unitsMap_comp]
-    exact (congrArg _ h₂).trans (map_one _)
+  have hone : unitsMap (gmMap (Spec.map φ ≫ j ≫ Y.str) (j ≫ Y.str) (Spec.map φ) rfl) v' = 1 :=
+    (unitsMap_gmMap_comm rfl rfl hw hwY hcc.symm v).trans ((congrArg _ h₂).trans (map_one _))
   have hn0 : n = 0 := by
     refine gmTautUnit_zpow_injective K (Spec.map φ ≫ j ≫ Y.str) ?_
     rw [zpow_zero, ← hK, hone]
   subst hn0
-  -- over the open part where `a₀` is invertible the function is `1`
-  let B : CommRingCat.{u} := CommRingCat.of (Localization.Away (a 0))
-  let β : A ⟶ B := CommRingCat.ofHom (algebraMap A (Localization.Away (a 0)))
-  have hβ : IsOpenImmersion (Spec.map β) :=
-    inferInstanceAs (IsOpenImmersion (Spec.map (CommRingCat.ofHom
-      (algebraMap A (Localization.Away (a 0))))))
-  let m : Spec B ⟶ Y.scheme := Spec.map β ≫ j
-  have hB := hpow 0 B β (m ≫ Y.str) (Category.assoc _ _ _).symm
-    (IsLocalization.Away.algebraMap_isUnit (a 0))
-  rw [zpow_zero] at hB
-  have hm : IsOpenImmersion m := inferInstance
-  have hopen : IsOpenImmersion (gmMap (m ≫ Y.str) Y.str m rfl) :=
-    MorphismProperty.of_isPullback (P := @IsOpenImmersion) (isPullback_gmMap _ _ m rfl).flip hm
-  have hB' : unitsMap (gmMap (m ≫ Y.str) Y.str m rfl) v = 1 := by
-    have e : gmMap (m ≫ Y.str) Y.str m rfl =
-        gmMap (m ≫ Y.str) (j ≫ Y.str) (Spec.map β) (Category.assoc _ _ _).symm ≫
-          gmMap (j ≫ Y.str) Y.str j rfl := by
-      apply pullback.hom_ext
-      · simp
-      · simp [m]
-    rw [e, unitsMap_comp]
-    exact hB
-  have hne : Nonempty (Spec B) := by
-    have : Nontrivial B := by
-      refine (IsLocalization.Away.lift (S := Localization.Away (a 0)) (a 0) hu).domain_nontrivial
-    infer_instance
-  obtain ⟨b⟩ := hne
-  let x : ↥(pullback (gmScheme 𝒮).hom (m ≫ Y.str)) := gmSec (m ≫ Y.str) b
-  refine eq_one_of_unitLocus_nonempty (V := (SmFtSite.gmProd 𝒮).obj Y)
-    ⟨gmMap (m ≫ Y.str) Y.str m rfl x, ?_⟩
-  have hst := Scheme.Hom.germ_stalkMap_apply (gmMap (m ≫ Y.str) Y.str m rfl) ⊤ x trivial v.val
-  have hone' : (gmMap (m ≫ Y.str) Y.str m rfl).appTop v.val = 1 := congrArg Units.val hB'
-  have hinj : Function.Injective ((gmMap (m ≫ Y.str) Y.str m rfl).stalkMap x) :=
-    (ConcreteCategory.bijective_of_isIso _).1
-  refine hinj (hst.trans ?_)
-  exact (congrArg _ hone').trans ((map_one _).trans (map_one _).symm)
+  exact eq_one_of_unitsMap_away j v (a 0) φ hu fun B β hB ↦
+    (hpow 0 B β _ rfl hB).trans (zpow_zero _)
 
 /-! ## Iterated products with `𝔾ₘ` and their unit sections -/
 
@@ -161,6 +180,7 @@ inductive GmFace (V : SmFtSite 𝒮) : ∀ b : ℕ, (gmIter k V b ⟶ gmIter k V
   | inner {b : ℕ} {f : gmIter k V b ⟶ gmIter k V (b + 1)} (hf : GmFace V b f) :
       GmFace V (b + 1) ((SmFtSite.gmProd 𝒮).map f)
 
+/-- The products of a connected scheme with powers of `𝔾ₘ` are connected. -/
 instance connectedSpace_gmIter (V : SmFtSite 𝒮) [ConnectedSpace V.scheme] :
     ∀ b, ConnectedSpace (gmIter k V b).scheme
   | 0 => ‹_›

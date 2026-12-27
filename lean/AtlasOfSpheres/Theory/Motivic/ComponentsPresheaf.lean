@@ -36,6 +36,7 @@ variable {k : Type u} [Field k]
 
 local notation "𝒮" => Spec (CommRingCat.of k)
 
+/-- The schemes of the site over a noetherian ring are locally noetherian. -/
 instance (V : SmFtSite 𝒮) : IsLocallyNoetherian V.obj.left :=
   have : IsLocallyNoetherian 𝒮 := isLocallyNoetherian_Spec.2 (inferInstanceAs (IsNoetherianRing k))
   LocallyOfFiniteType.isLocallyNoetherian (Y := 𝒮) V.obj.hom
@@ -52,10 +53,12 @@ variable (V : SmFtSite (Spec (CommRingCat.of k))) (c : ConnectedComponents ↥V.
 /-- A connected component, as an open subscheme. -/
 abbrev componentOpen : V.obj.left.Opens := c.opens
 
+/-- A connected component is quasi-compact. -/
 instance : CompactSpace (componentOpen V c).toScheme :=
   have h : IsCompact (c.opens : Set V.obj.left) := c.isClopen_opens.isClosed.isCompact
   isCompact_iff_compactSpace.1 h
 
+/-- A connected component is separated. -/
 instance : (componentOpen V c).toScheme.IsSeparated := .of_hom (componentOpen V c).ι
 
 /-- A connected component, as an object of the site. -/
@@ -64,9 +67,11 @@ def component : SmFtSite 𝒮 := SmFtSite.mk' ((componentOpen V c).ι ≫ V.obj.
 /-- The inclusion of a connected component. -/
 def componentι : V.component c ⟶ V := SmFtSite.homMk (componentOpen V c).ι rfl
 
+/-- The inclusion of a connected component is an open immersion. -/
 instance : IsOpenImmersion (V.componentι c).hom.left :=
   inferInstanceAs (IsOpenImmersion (componentOpen V c).ι)
 
+/-- The inclusion of a connected component is a monomorphism of the site. -/
 instance : Mono (V.componentι c) where
   right_cancellation _ _ h := SmFtSite.hom_ext ((cancel_mono (V.componentι c).hom.left).1
     (congrArg (fun t ↦ t.hom.left) h))

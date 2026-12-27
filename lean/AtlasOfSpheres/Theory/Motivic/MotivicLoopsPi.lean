@@ -57,6 +57,7 @@ lemma comp_comp_eq_id_of_sections {C : Type*} [Category C] {A B D : C} (e : D �
 namespace MotSpaceFtOn
 open SPsh PtSSet
 
+/-- The fibre of the restriction to the unit section of `𝔾ₘ` is fibrant. -/
 instance (Z : MotSpaceFtOn S) [Z.IsFibrant] : (gmHomotopyFiber Z).IsFibrant :=
   ⟨isMotivicFibrant_gmHomotopyFiber Z IsFibrant.out⟩
 

@@ -125,6 +125,7 @@ lemma constant_eval_eq {V : (SmFtSite 𝒮)ᵒᵖ} {v v' : V.unop.obj.left}
 def componentPoint (V : SmFtSite 𝒮) (c : ConnectedComponents V.obj.left) : V.obj.left :=
   (ConnectedComponents.surjective_coe c).choose
 
+/-- The chosen point of a component lies in it. -/
 lemma mk_componentPoint (V : SmFtSite 𝒮) (c : ConnectedComponents V.obj.left) :
     ConnectedComponents.mk (componentPoint V c) = c :=
   (ConnectedComponents.surjective_coe c).choose_spec
@@ -151,6 +152,63 @@ def constantToComponents (R : SPsh 𝒮) (ψ : K ⟶ R.obj (op (base k))) :
     rw [mk_componentPoint]
     exact (congrArg (mapComponents f.unop) (mk_componentPoint V'.unop c)).symm
 
+/-- The map `ofBase R ψ` extends the given map from the constant presheaf. -/
+lemma comp_ofBase {L : SSet.{u}} (κ : L ⟶ K) {R : SPsh 𝒮} (ψ : K ⟶ R.obj (op (base k)))
+    (j : (SPsh.const 𝒮).obj L ⟶ R) (hψ : κ ≫ ψ = j.app (op (base k))) (V : SmFtSite 𝒮) :
+    κ ≫ (ofBase R ψ).app (op V) = j.app (op V) := by
+  refine (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) hψ).trans ?_)
+  exact (j.naturality (toBase V).op).symm.trans (Category.id_comp _)
+
+/-- On constant functions, `constantToComponents` is the map to the product over the components. -/
+lemma map_comp_constantToComponents {L : SSet.{u}} (κ : L ⟶ K) {R : SPsh 𝒮}
+    (ψ : K ⟶ R.obj (op (base k))) (j : (SPsh.const 𝒮).obj L ⟶ R)
+    (hψ : κ ≫ ψ = j.app (op (base k))) :
+    (SPsh.const 𝒮).map κ ≫ constToConstant ≫ constantToComponents R ψ = j ≫ R.toComponents := by
+  refine NatTrans.ext (funext fun V ↦ Pi.hom_ext _ _ fun c ↦ ?_)
+  have e₃ : (constToConstant.app V ≫ (constantToComponents R ψ).app V) ≫
+      Pi.π (fun c ↦ R.obj (op (V.unop.component c))) c =
+        (ofBase R ψ).app (op (V.unop.component c)) := by
+    refine (comp_piLift_π _ _ c).trans ((Category.assoc _ _ _).symm.trans ?_)
+    exact (congrArg (· ≫ (ofBase R ψ).app (op (V.unop.component c)))
+      (constToConstant_eval (componentPoint V.unop c))).trans (Category.id_comp _)
+  have e₄ : (j.app V ≫ R.toComponents.app V) ≫
+      Pi.π (fun c ↦ R.obj (op (V.unop.component c))) c = j.app (op (V.unop.component c)) := by
+    refine (comp_piLift_π _ _ c).trans ?_
+    exact (j.naturality (V.unop.componentι c).op).symm.trans (Category.id_comp _)
+  refine Eq.trans ?_ e₄.symm
+  refine (Category.assoc _ _ _).trans ?_
+  exact (congrArg (κ ≫ ·) e₃).trans (comp_ofBase κ ψ j hψ _)
+
+/-- *Over a connected scheme, a map `l : R ⟶ C(-, K)` that extends the constants is a weak homotopy
+equivalence*, if it is one after a further map `g`. -/
+lemma isWeakHomotopyEquivalence_app_constant_map {L : SSet.{u}} (κ : L ⟶ K)
+    [hκw : IsWeakHomotopyEquivalence κ] {R : SPsh 𝒮} (ψ : K ⟶ R.obj (op (base k)))
+    (j : (SPsh.const 𝒮).obj L ⟶ R) (hψ : κ ≫ ψ = j.app (op (base k)))
+    (l : R ⟶ constantSPsh k K) (e : j ≫ l = (SPsh.const 𝒮).map κ ≫ constToConstant)
+    {V : SmFtSite 𝒮} [ConnectedSpace V.scheme] {T : SSet.{u}}
+    (g : (constantSPsh k K).obj (op V) ⟶ T)
+    (h₄ : IsWeakHomotopyEquivalence (l.app (op V) ≫ g)) :
+    IsWeakHomotopyEquivalence (l.app (op V)) := by
+  obtain ⟨v⟩ := (inferInstance : Nonempty V.scheme)
+  have hev : IsIso (constantSPsh.eval (K := K) (V := op V) v) := constantSPsh.isIso_eval V v
+  have h₁ : κ ≫ ((ofBase R ψ).app (op V) ≫ l.app (op V)) ≫ constantSPsh.eval v = κ := by
+    refine (Category.assoc _ _ _).symm.trans ?_
+    refine (congrArg (· ≫ constantSPsh.eval v) ((Category.assoc _ _ _).symm.trans
+      ((congrArg (· ≫ l.app (op V)) (comp_ofBase κ ψ j hψ V)).trans
+        (NatTrans.congr_app e (op V))))).trans ?_
+    refine (Category.assoc _ _ _).trans ?_
+    exact (congrArg (κ ≫ ·) (constToConstant_eval (V := op V) v)).trans (Category.comp_id _)
+  have h₂ : IsWeakHomotopyEquivalence
+      (((ofBase R ψ).app (op V) ≫ l.app (op V)) ≫ constantSPsh.eval v) := by
+    have : IsWeakHomotopyEquivalence
+        (κ ≫ ((ofBase R ψ).app (op V) ≫ l.app (op V)) ≫ constantSPsh.eval v) := by
+      rw [h₁]
+      exact hκw
+    exact .of_precomp κ _
+  have h₃ : IsWeakHomotopyEquivalence ((ofBase R ψ).app (op V) ≫ l.app (op V)) :=
+    .of_postcomp _ (constantSPsh.eval v)
+  exact .of_comp_of_comp ((ofBase R ψ).app (op V)) (l.app (op V)) g
+
 /-- *A fibrant replacement `R` of a constant space `L` maps to `C(-, K)` injectively on homotopy
 groups*, for an anodyne map `L ⟶ K` to a Kan complex. Over a connected scheme it is a
 weak homotopy equivalence. -/
@@ -171,9 +229,6 @@ theorem exists_constant_map [KanComplex K] [Nonempty (K _⦋0⦌)] {L : SSet.{u}
     (terminal.from _) := ⟨Subsingleton.elim _ _⟩
   let ψ : K ⟶ R.obj (op (base k)) := σ.lift
   have hψ : κ ≫ ψ = j.app (op (base k)) := σ.fac_left
-  have hj (V : SmFtSite 𝒮) : κ ≫ (ofBase R ψ).app (op V) = j.app (op V) := by
-    refine (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) hψ).trans ?_)
-    exact (j.naturality (toBase V).op).symm.trans (Category.id_comp _)
   -- the extension to `R`
   let q : A ⟶ constantSPsh k K := α.hom ≫ (SPsh.const 𝒮).map κ ≫ constToConstant
   have := hi _ (isMotivicFibrant_constantSPsh (k := k) (K := K))
@@ -190,47 +245,16 @@ theorem exists_constant_map [KanComplex K] [Nonempty (K _⦋0⦌)] {L : SSet.{u}
       simp [q]
     have e₂ : α.inv ≫ i ≫ R.toComponents = j ≫ R.toComponents := (Category.assoc _ _ _).symm
     rw [e₁, e₂]
-    have e₃ : (constToConstant.app V ≫ g.app V) ≫
-        Pi.π (fun c ↦ R.obj (op (V.unop.component c))) c =
-          (ofBase R ψ).app (op (V.unop.component c)) := by
-      refine (comp_piLift_π _ _ c).trans ((Category.assoc _ _ _).symm.trans ?_)
-      exact (congrArg (· ≫ (ofBase R ψ).app (op (V.unop.component c)))
-        (constToConstant_eval (componentPoint V.unop c))).trans (Category.id_comp _)
-    have e₄ : (j.app V ≫ R.toComponents.app V) ≫
-        Pi.π (fun c ↦ R.obj (op (V.unop.component c))) c = j.app (op (V.unop.component c)) := by
-      refine (comp_piLift_π _ _ c).trans ?_
-      exact (j.naturality (V.unop.componentι c).op).symm.trans (Category.id_comp _)
-    refine Eq.trans ?_ e₄.symm
-    refine (Category.assoc _ _ _).trans ?_
-    exact (congrArg (κ ≫ ·) e₃).trans (hj _)
+    exact NatTrans.congr_app (map_comp_constantToComponents κ ψ j hψ) V =≫ Pi.π _ c
   have hw := isWeakHomotopyEquivalence_app_of_comp_eq hR i hi hT R.toComponents (l ≫ g)
     hR.isWeakHomotopyEquivalence_toComponents hg
   have hκw : IsWeakHomotopyEquivalence κ := hκ.isWeakHomotopyEquivalence
   refine ⟨l, fun V n x y hx a b hab ↦ ?_, fun V _ ↦ ?_⟩
   rotate_left
-  · obtain ⟨v⟩ := (inferInstance : Nonempty V.scheme)
-    have hev : IsIso (constantSPsh.eval (K := K) (V := op V) v) := constantSPsh.isIso_eval V v
-    have h₁ : κ ≫ ((ofBase R ψ).app (op V) ≫ l.app (op V)) ≫ constantSPsh.eval v = κ := by
-      have e : j ≫ l = (SPsh.const 𝒮).map κ ≫ constToConstant := by
-        refine (Category.assoc _ _ _).trans ((congrArg (α.inv ≫ ·) hl).trans ?_)
-        simp [q]
-      refine (Category.assoc _ _ _).symm.trans ?_
-      refine (congrArg (· ≫ constantSPsh.eval v) ((Category.assoc _ _ _).symm.trans
-        ((congrArg (· ≫ l.app (op V)) (hj V)).trans
-          (NatTrans.congr_app e (op V))))).trans ?_
-      refine (Category.assoc _ _ _).trans ?_
-      exact (congrArg (κ ≫ ·) (constToConstant_eval (V := op V) v)).trans (Category.comp_id _)
-    have h₂ : IsWeakHomotopyEquivalence
-        (((ofBase R ψ).app (op V) ≫ l.app (op V)) ≫ constantSPsh.eval v) := by
-      have : IsWeakHomotopyEquivalence
-          (κ ≫ ((ofBase R ψ).app (op V) ≫ l.app (op V)) ≫ constantSPsh.eval v) := by
-        rw [h₁]
-        exact hκw
-      exact .of_precomp κ _
-    have h₃ : IsWeakHomotopyEquivalence ((ofBase R ψ).app (op V) ≫ l.app (op V)) :=
-      .of_postcomp _ (constantSPsh.eval v)
-    have h₄ : IsWeakHomotopyEquivalence (l.app (op V) ≫ g.app (op V)) := hw (op V)
-    exact .of_comp_of_comp ((ofBase R ψ).app (op V)) (l.app (op V)) (g.app (op V))
+  · have e : j ≫ l = (SPsh.const 𝒮).map κ ≫ constToConstant := by
+      refine (Category.assoc _ _ _).trans ((congrArg (α.inv ≫ ·) hl).trans ?_)
+      simp [q]
+    exact isWeakHomotopyEquivalence_app_constant_map κ ψ j hψ l e (g.app (op V)) (hw (op V))
   have := hw V
   refine π_map_injective_of_isWeakHomotopyEquivalence ((l ≫ g).app V) n
     (rfl : ((l ≫ g).app V).app _ x = _) ?_
@@ -274,7 +298,7 @@ theorem gmLoops_piGrp_sphere_eq_one (n m : ℕ) (V : (SmFtSite 𝒮)ᵒᵖ)
   let f : op (V.unop.gmProdObj) ⟶ V := ((SmFtSite.gmUnit 𝒮).app V.unop).op
   let b := (motSphereFt 𝒮 n 0).fibrantReplacement.basePoint
   refine Subtype.ext ?_
-  have ha : KanComplex.π.map (R.map f) (b.map_pt f) a.1 = 1 := MonoidHom.mem_ker.1 a.2
+  have ha : KanComplex.π.map (R.map f) (b.map_pt f) a.val = 1 := MonoidHom.mem_ker.1 a.property
   refine hl (op V.unop.gmProdObj) m (b.pt _) _ rfl (Eq.trans ?_ (KanComplex.π.map_one _ _).symm)
   have hy : ((constantSPsh k d.Z).map f).app _ ((l.app _).app _ (b.pt (op V.unop.gmProdObj))) =
       (l.app V).app _ (b.pt V) := by
@@ -284,7 +308,7 @@ theorem gmLoops_piGrp_sphere_eq_one (n m : ℕ) (V : (SmFtSite 𝒮)ᵒᵖ)
   refine π_map_injective_of_isWeakHomotopyEquivalence ((constantSPsh k d.Z).map f) m hy
     (Eq.trans ?_ (KanComplex.π.map_one _ _).symm)
   refine (KanComplex.π_map_map_eq _ _ (R.map f) (l.app V) (l.naturality f).symm rfl hy
-    (b.map_pt f) rfl a.1).trans ?_
+    (b.map_pt f) rfl a.val).trans ?_
   exact (congrArg _ ha).trans (KanComplex.π.map_one _ _)
 
 variable (k)

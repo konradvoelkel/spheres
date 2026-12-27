@@ -79,7 +79,7 @@ lemma mem_oneLocus_of_isOpenMap [IsReduced X] (f : Y ⟶ X) (hf : IsOpenMap f) (
 lemma mem_unitLocus_mul_inv_of_germ_eq {a b : Γ(X, ⊤)ˣ} {x : X}
     (h : X.presheaf.germ ⊤ x trivial (a : Γ(X, ⊤)) = X.presheaf.germ ⊤ x trivial (b : Γ(X, ⊤))) :
     x ∈ unitLocus (a * b⁻¹) := by
-  show X.presheaf.germ ⊤ x trivial ((a * b⁻¹ : Γ(X, ⊤)ˣ) : Γ(X, ⊤)) = 1
+  change X.presheaf.germ ⊤ x trivial ((a * b⁻¹ : Γ(X, ⊤)ˣ) : Γ(X, ⊤)) = 1
   rw [Units.val_mul, map_mul, h, ← map_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one,
     map_one]
 
@@ -116,10 +116,12 @@ lemma exists_piecewise (L : Set X) (hL : IsClopen L) (a b : Γ(X, ⊤)) :
   by_cases hx : x ∈ L
   · simp only [hx, ↓reduceIte]
     have := X.presheaf.germ_res_apply (homOfLE le_top : U true ⟶ ⊤) x hx c
-    exact this.symm.trans ((congrArg (X.presheaf.germ (U true) x hx) (hc true)).trans (hsf true x hx))
+    exact this.symm.trans ((congrArg (X.presheaf.germ (U true) x hx) (hc true)).trans
+      (hsf true x hx))
   · simp only [hx, ↓reduceIte]
     have := X.presheaf.germ_res_apply (homOfLE le_top : U false ⟶ ⊤) x hx c
-    exact this.symm.trans ((congrArg (X.presheaf.germ (U false) x hx) (hc false)).trans (hsf false x hx))
+    exact this.symm.trans ((congrArg (X.presheaf.germ (U false) x hx) (hc false)).trans
+      (hsf false x hx))
 
 /-- The unit `c` is `t` on `L` and `1` off `L`, germ by germ. -/
 def IsPiecewise (L : Set X) (t c : Γ(X, ⊤)ˣ) : Prop :=
@@ -144,11 +146,13 @@ namespace IsPiecewise
 
 variable {L : Set X} {t c : Γ(X, ⊤)ˣ}
 
+/-- On `L`, the glued unit has the germs of `t`. -/
 lemma germ_of_mem (h : IsPiecewise L t c) {x : X} (hx : x ∈ L) :
     X.presheaf.germ ⊤ x trivial (c : Γ(X, ⊤)) = X.presheaf.germ ⊤ x trivial (t : Γ(X, ⊤)) := by
   rw [h x]
   simp only [hx, ↓reduceIte]
 
+/-- On `L`, the glued unit is `1` where `t` is `1`. -/
 lemma mem_unitLocus_iff (h : IsPiecewise L t c) {x : X} (hx : x ∈ L) :
     x ∈ unitLocus c ↔ x ∈ unitLocus t := by
   simp only [mem_oneLocus, h.germ_of_mem hx]
@@ -321,6 +325,33 @@ theorem isTerminal_of_isEmpty (V : SmFtSite 𝒮) (hV : IsEmpty V.obj.left) :
           fun _ x _ ↦ isEmptyElim x⟩ }
   exact ⟨(Types.isTerminalEquivUnique _).symm this⟩
 
+/-- *A section of `Q_q` over `X` is determined by its pullbacks to the two members of an elementary
+distinguished square.* -/
+lemma eq_of_map_eq (D : SmFtSite.DistSquare 𝒮) (x y : (gmSmashModel k q).obj (op D.X))
+    (h₁ : (gmSmashModel k q).map D.j.op x = (gmSmashModel k q).map D.j.op y)
+    (h₂ : (gmSmashModel k q).map D.p.op x = (gmSmashModel k q).map D.p.op y) : x = y := by
+  have hj : IsOpenMap D.j.hom.left := D.Q.j.isOpenMap
+  have hp : IsOpenMap D.p.hom.left := D.Q.p.isOpenMap
+  induction x using Quotient.inductionOn with | h a => ?_
+  induction y using Quotient.inductionOn with | h b => ?_
+  obtain ⟨l₁, e₁⟩ := Quotient.exact h₁
+  obtain ⟨l₂, e₂⟩ := Quotient.exact h₂
+  have hl : a.live = b.live := D.set_ext
+    ((GmSmashRep.pull_live D.j hj a).symm.trans (l₁.trans (GmSmashRep.pull_live D.j hj b)))
+    ((GmSmashRep.pull_live D.p hp a).symm.trans (l₂.trans (GmSmashRep.pull_live D.p hp b)))
+  refine Quotient.sound ⟨hl, fun i x hx ↦ ?_⟩
+  rcases D.jointly_surjective x with ⟨u, rfl⟩ | ⟨v, rfl⟩
+  · have : u ∈ unitLocus (unitsMap D.j.hom.left (a.entry i) *
+        (unitsMap D.j.hom.left (b.entry i))⁻¹) :=
+      e₁ i ((GmSmashRep.pull_live D.j hj a).symm ▸ hx)
+    rw [← map_inv, ← map_mul] at this
+    exact mem_oneLocus_of_isOpenMap _ hj _ this
+  · have : v ∈ unitLocus (unitsMap D.p.hom.left (a.entry i) *
+        (unitsMap D.p.hom.left (b.entry i))⁻¹) :=
+      e₂ i ((GmSmashRep.pull_live D.p hp a).symm ▸ hx)
+    rw [← map_inv, ← map_mul] at this
+    exact mem_oneLocus_of_isOpenMap _ hp _ this
+
 /-- *`Q_q` sends elementary distinguished squares to pullback squares.* -/
 theorem isPullback (D : SmFtSite.DistSquare 𝒮) :
     IsPullback ((gmSmashModel k q).map D.j.op) ((gmSmashModel k q).map D.p.op)
@@ -331,27 +362,7 @@ theorem isPullback (D : SmFtSite.DistSquare 𝒮) :
   have hwv : IsOpenMap D.wv.hom.left := (pullback.snd D.Q.j D.Q.p).isOpenMap
   refine (Types.isPullback_iff _ _ _ _).2 ⟨?_, ?_, ?_⟩
   · rw [← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← op_comp, D.comm]
-  · -- joint injectivity
-    rintro x y ⟨h₁, h₂⟩
-    induction x using Quotient.inductionOn with | h a => ?_
-    induction y using Quotient.inductionOn with | h b => ?_
-    obtain ⟨l₁, e₁⟩ := Quotient.exact h₁
-    obtain ⟨l₂, e₂⟩ := Quotient.exact h₂
-    have hl : a.live = b.live := D.set_ext
-      ((GmSmashRep.pull_live D.j hj a).symm.trans (l₁.trans (GmSmashRep.pull_live D.j hj b)))
-      ((GmSmashRep.pull_live D.p hp a).symm.trans (l₂.trans (GmSmashRep.pull_live D.p hp b)))
-    refine Quotient.sound ⟨hl, fun i x hx ↦ ?_⟩
-    rcases D.jointly_surjective x with ⟨u, rfl⟩ | ⟨v, rfl⟩
-    · have : u ∈ unitLocus (unitsMap D.j.hom.left (a.entry i) *
-          (unitsMap D.j.hom.left (b.entry i))⁻¹) :=
-        e₁ i ((GmSmashRep.pull_live D.j hj a).symm ▸ hx)
-      rw [← map_inv, ← map_mul] at this
-      exact mem_oneLocus_of_isOpenMap _ hj _ this
-    · have : v ∈ unitLocus (unitsMap D.p.hom.left (a.entry i) *
-          (unitsMap D.p.hom.left (b.entry i))⁻¹) :=
-        e₂ i ((GmSmashRep.pull_live D.p hp a).symm ▸ hx)
-      rw [← map_inv, ← map_mul] at this
-      exact mem_oneLocus_of_isOpenMap _ hp _ this
+  · exact fun x y h ↦ eq_of_map_eq D x y h.1 h.2
   · -- gluing
     intro x y h
     induction x using Quotient.inductionOn with | h a => ?_

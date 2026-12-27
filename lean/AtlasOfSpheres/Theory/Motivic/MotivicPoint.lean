@@ -91,8 +91,9 @@ end MotSpaceFtOn
 /-- The `𝔾ₘ`-loops of a presheaf of trivial groups are trivial. -/
 lemma gmLoops_eq_one {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (h : ∀ V (a : P.obj V), a = 1)
     (V : (SmFtSite S)ᵒᵖ) (a : (gmLoops P).obj V) : a = 1 :=
-  Subtype.ext (h _ a.1)
+  Subtype.ext (h _ a.val)
 
+/-- The iterated `𝔾ₘ`-loops of a presheaf of trivial groups are trivial. -/
 lemma gmLoops_iterate_eq_one : ∀ (w : ℕ) {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}}
     (_ : ∀ V (a : P.obj V), a = 1) (V : (SmFtSite S)ᵒᵖ) (a : (gmLoopsIter w P).obj V), a = 1
   | 0, _, h, V, a => h V a
