@@ -2,9 +2,7 @@
 
 Continues [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md) (quoted as "N"), same notation.
 
-**Ours, and not refereed.** Written in one session of Claude on 2026-12-27. §1 to §5 were gone through by two others, one for SL and one for Sp: they found no error in the tables, corrected three sentences of the text and supplied the steps marked (*); the first has read these. No mathematician has read any of it.
-
-**§6 has had no second reading yet.**
+**Ours, and not refereed.** Written in one session of Claude on 2026-12-27. §1 to §5 were gone through by two others, one for SL and one for Sp: they found no error in the tables, corrected three sentences of the text and supplied the steps marked (*); the first has read these. No mathematician has read any of it. §6 was gone through by a third, who found no error in the tables, supplied the steps marked (†) and showed that the extension by K^ind splits; the first session has read these too.
 
 k has characteristic 0 and contains Q̄. K_i = K^M_i, K^Q Quillen's sheaves. A . B has the subsheaf A and the quotient B. For a group G and the lowest cell A^d∖0 of its stable quotient (d = n+1 for SL_n, 2m+2 for Sp_{2m}) put w = b − d, b the weight.
 
@@ -120,7 +118,7 @@ g = (24,m+2), N' = 24/g, t = (2m+3)!/N' for m odd and 2(2m+3)!/N' for m even, r 
 
 ## 6. Down to weight 0
 
-**SL_n, n ≥ 3, all weights b ≤ n−2 (w ≤ −3).** Put K^ind_j = K^Q_j/K_j; under (Q̄) it is a successive extension of the divisible sheaves H^{2q−j,q}, 2 ≤ q < j. Then 0 → prod_w → π_n(SL_n)_{−b} → K^ind_{−w} → 0, where prod_w has the form of the table for w = −2 with the indices raised:
+**SL_n, n ≥ 3, all weights b ≤ n−2 (w ≤ −3).** Put K^ind_j = K^Q_j/K_j; under (Q̄) K_j → K^Q_j is injective, as the differentials into H^{j,j} have finite order and divisible sources (†), and K^ind_j is a successive extension of the divisible sheaves H^{2q−j,q}, 2 ≤ q < j. Then **π_n(SL_n)_{−b} = prod_w ⊕ K^ind_{−w}**, where prod_w has the form of the table for w = −2 with the indices raised:
 
 | n | prod_w |
 |---|---|
@@ -129,16 +127,17 @@ g = (24,m+2), N' = 24/g, t = (2m+3)!/N' for m odd and 2(2m+3)!/N' for m even, r 
 | 1, 3, 7 mod 8 | K_{2−w}/g' ⊕ K_{1−w}/(R/2) ⊕ K_{−1−w}/n! |
 | 5 mod 8 | [K_{2−w}/g' ǀ K_{1−w}/(R/2)] ⊕ K_{−1−w}/n! |
 
-*Proof.* As in §2. (i) Λ → K^ind_{−w} is onto: K^Q_{−w} → K_{−w} is n! on K_{−w}, so modulo n!K_{−w} it factors through K^ind_{−w}, which is divisible, and is 0. The kernel is the n!-torsion c·K_{−1−w} of K_{−w}. (ii) Relations: K^Q_{1−w} covers the part H^{−1−w,−w} of cell 0. Its pieces with q < −w map to a group of bounded exponent, so to the image of the rest. The kernel on H^{−1−w,−w} is the n!-torsion, products of K_{−2−w} with torsion constants of weight n−1, which go to 0. ∎
+*Proof.* As in §2. (i) Λ → K^ind_{−w} is onto: K^Q_{−w} → K_{−w} is n! on K_{−w}, so modulo n!K_{−w} it factors through K^ind_{−w}, which is divisible, and is 0. The kernel is the n!-torsion c·K_{−1−w} of K_{−w}. (ii) Relations: K^Q_{1−w} covers the part H^{−1−w,−w} of cell 0. Its pieces with q < −w map to a group of bounded exponent, so to the image of the rest. The kernel on H^{−1−w,−w} is the n!-torsion, products of K_{−2−w} with torsion constants of weight n−1, which go to 0. (iii) The first stem in weights below −3 is not all of GW: one uses π_1 of kq, whose layers are the same in every weight (Röndigs–Spitzweck–Østvær, Lemmas 2.30, 2.31) (†). (iv) *The splitting* (†). Let e be the exponent of prod_w; e : U → U factors as φ : K^ind_{−w} → U. The e-torsion of K^ind_j has layers K_i/e with i ≤ j − 3. Everything is defined over Q̄, and over Q̄ a map K_i/e → prod_w is a constant of prod_{w+i}(Q̄) with w + i ≤ −3, so 0. So φ = e·σ, and σ is a section. ∎
 
-For b = 0 this is the sheaf π_n(SL_n) itself. Example: **π_3(SL_3) = (K_6/3 ⊕ K_5/12 ⊕ K_3/6) . K^ind_4**, and K^ind_4 has the layers H^{2,3} and H^{0,2}. For w = −3 the extension splits (§2); for w ≤ −4 we do not decide it.
+For b = 0 this is the sheaf π_n(SL_n) itself. Example: **π_3(SL_3) = K_6/3 ⊕ K_5/12 ⊕ K_3/6 ⊕ K^ind_4**, and K^ind_4 has the layers H^{2,3} and H^{0,2}.
 
-The same for π_{n+1}(SL_n), n ≥ 4, w ≤ −4: products as in §3 with raised indices, and the quotient K^Q_{1−w} modulo its pieces q ≥ −w.
+*Not checked in detail, and not in the atlas:* for π_{n+1}(SL_n), n ≥ 4, w ≤ −4, one expects products as in §3 with raised indices, and the quotient K^Q_{1−w} modulo its pieces q ≥ −w.
 
 **Sp_{2m}, m ≥ 1.** §4 holds for m = 1 too: d = 4, the 1-stem is stable there (Asok–Bachmann–Hopkins, Theorem 7.2.1, d ≥ 4), a ≡ ±3, g = 3, r = 12, and ηv = 6c is η³ = 6ν'. One weight further, w = −4, weight 2m−2:
 
 - The bottom is as before, its divisible part H^{3,4} covered by GW_5.
-- m odd: GW^2_4 has the layers K_4, K_2/2, K_1/2 and H^{0,2} (their Theorem 2.38; H^{0,2} is uniquely divisible, see §3). Let v' be the constant of order 2 in weight 2m−1 (§4, w = −3). ηv' = v, as they realize to xη and xη². Λ = c·K_3 + v·K_2 + v'·K_1 + H^{0,2}.
+- The bottom gets no more relations (†): GW_5 covers H^{3,4}, as the forgetful map after the hyperbolic one is 2 there and the cell gives (2m+1)!; symbols times constants of contraction 4 to 6 give nothing, as those constants are 0 or go to 0.
+- m odd: GW^2_4 has the layers K_4, K_2/2, K_1/2 and H^{0,2} (Theorem 2.38 of Röndigs–Spitzweck–Østvær together with Du, arXiv 2612.28733v1, Proposition 7.12, which does not assume H^{0,2} = 0). The Z/2 of GW^1_3 is no further layer, as it injects into K_3^ind(Q̄) (†). Let v' be the constant of order 2 in weight 2m−1 (§4, w = −3). ηv' = v: the kernel of η on GW^n_j is H(K_j), and v' is not in it (†); over C they realize to xη and xη². Λ = c·K_3 + v·K_2 + v'·K_1 + H^{0,2}.
 - m even: GW^0_4 = K^MW_4 . H^{0,2}, and Λ = I⁵ ⊕ c·K_3 ⊕ H^{0,2}.
 - H^{0,2} is uniquely divisible and the rest has bounded exponent or (I⁵, K_j/N) exponent 2 and N, so it is a direct summand.
 
@@ -165,3 +164,7 @@ So for m = 1 **the whole sheaf π_3(S^{3,2}) = π_3(SL_2)**, under (Q̄), from w
 - *Contraction.* Each table contracts to the one before it.
 - *Over C*, π_a with a = i + b: §2: Z/2 or 0, then Z/n! for a = 2n+1, 2n; §3: Z/n! for a = 2n. For a < 2n the comparison theorem does not apply (for w = −3 in §2 the torsion Q/Z of K_3^ind(C) belongs to π_{2n−1}(SU(n)) = Z). §4 and §5: Z/2, Z/r, then Z/2 (m odd) or 0, then for §4 the same: π_{4m+3}, π_{4m+2}, π_{4m+1}, π_{4m} of Sp(m). The values Z/n!, Z/r are no input.
 - *Odd primes.* For SL_5 the layers prime to 6 are K_4/5, K_4/7, K_2/5, Z/5 in §3, w = −2, and K_4/5, K_2/5, K_3^ind in §2, w = −3: those of the rule in `motivic-groups-odd-primes.md`, whose proof is different (H^{2,3}(Z/5) = K_2/5, H^{0,2}(Z/5) = Z/5).
+- *§6, π_3(SL_2) → π_3(SL_3) → π_3(A³∖0)* (†). Every layer of the two groups has a source or a target. K_6/3 maps isomorphically; K_3/12 onto K_3/6; K_1/2 is the 2-torsion of H^{2,3} in K^ind_4; H^{0,2} maps to H^{0,2}. K_5/12 and the rest of H^{2,3} inject into π_3(A³∖0) = F_5 . GW^3_4 and are what is left of it over π_2(SL_2) → π_2(SL_3). K_4/2 and K_2/2 come from stable classes of π_4(A³∖0); K_5/2 needs an unstable class there, and the EHP sequence has it (over C: π_9(S⁵) = π_8(S³)). The sources in π_4(A³∖0) were identified on constants only.
+- *§6, SL_3 → SL_4 → A⁴∖0* (†) gives the layers of π_3(SL_3) again, without the cells of SL/SL_3: π_4(A⁴∖0) hits K_6/3, and π_3(SL_4) = T_5 . K^Q_4 leaves K_5/12, K_3/6 and K^ind_4.
+- *§6, rationally*: π_3(S^{3,2}) ⊗ Q = H^{0,2} ⊗ Q, as Asok–Fasel–Hopkins prove (arXiv 1909.05185v3, Corollary 5.3.7).
+- *§6, weight 0*: the image of GW^2_4 in the bottom of π_2(SL_2) is 6h·K^MW_4, as in Du's Theorem C.

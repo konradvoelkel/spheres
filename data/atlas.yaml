@@ -2452,7 +2452,7 @@ vocabularies:
       latex: '\mathbf{K}^{\mathrm{ind}}_{#0}'
       role: sheaf
       description: >-
-        The cokernel of $\KM_3\to\mathbf{K}^{\mathrm{Q}}_3$ ($n=3$); its contraction is $0$ (Asok–Hoyois–Wendt, Lemma 3.2.1).
+        The cokernel of $\KM_n\to\mathbf{K}^{\mathrm{Q}}_n$. For $n=3$ its contraction is $0$ (Asok–Hoyois–Wendt, Lemma 3.2.1).
     - id: SAF
       plain: "S_#0"
       latex: '\mathbf{S}_{#0}'
@@ -7087,7 +7087,7 @@ references:
     contains: >-
       A single-author preprint, not refereed; its section on methods says ChatGPT was used for arguments and
       drafting.
-    read: 'Read as arXiv v1 (17 Dec 2026), pp. 1–3: the standing assumption (a perfect field of characteristic $\neq2$), Theorems A, B and C. Corollaries 4.2 and 4.3 (p. 10), Theorems 5.13 and 5.14 (p. 23), Theorem 7.1 (p. 29) and Theorem 7.14 read. The proofs were not checked.'
+    read: 'Read as arXiv v1 (17 Dec 2026), pp. 1–3: the standing assumption (a perfect field of characteristic $\neq2$), Theorems A, B and C. Corollaries 4.2 and 4.3 (p. 10), Theorems 5.13 and 5.14 (p. 23), Theorem 7.1 (p. 29), Proposition 7.12 (p. 35) and Theorem 7.14 read. The proofs were not checked.'
     proofs_unchecked: true
   - id: Lin2026Kervaire
     type: preprint
@@ -13462,7 +13462,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{3}/@{gcd24(n)}\mathbin{.}\KM_{2}/@{factorial(n+1)})\oplus(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus\mu_{@{factorial(n)}}'
-      plain: '(K^M_3/@{gcd24(n)} . K^M_2/@{factorial(n+1)}) + (K^M_2/2 . K^M_1/2) + mu_@{factorial(n)}'
+      plain: 'K^M_3/@{gcd24(n)} . K^M_2/@{factorial(n+1)} + K^M_2/2 . K^M_1/2 + mu_@{factorial(n)}'
     statement: 'For $n$ even, $8\nmid n$: the direct sum of an extension of $\KM_{2}/(n+1)!$ by $\KM_{3}/(24,n)$, of an extension of $\KM_1/2$ by $\KM_2/2$ and of $\mu_{n!}$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $8\mid n$, outside the table, the layers are the same, and $\KM_{2}/(n+1)!$ is a direct summand, while $\KM_{3}/(24,n)$ is the bottom of the other extension.'
     sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. The first stem of the bottom cell and the generator of the second, times symbols, give the lower layers; the kernel of $\mathbf{K}^{\mathrm{Q}}\to\pi_n(\operatorname{SL}/\operatorname{SL}_n)$ gives the others. The parts of motivic cohomology below the diagonal are divisible and cancel. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -13527,7 +13527,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{4}/@{gcd24(n)}\mathbin{.}\KM_{3}/@{factorial(n+1)})\oplus(\KM_{3}/2\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/@{factorial(n)}))'
-      plain: '(K^M_4/@{gcd24(n)} . K^M_3/@{factorial(n+1)}) + (K^M_3/2 . (K^M_2/2 . K^M_1/@{factorial(n)}))'
+      plain: 'K^M_4/@{gcd24(n)} . K^M_3/@{factorial(n+1)} + K^M_3/2 . K^M_2/2 . K^M_1/@{factorial(n)}'
     statement: 'For $n$ even, $8\nmid n$: the direct sum of an extension of $\KM_{3}/(n+1)!$ by $\KM_{4}/(24,n)$ and of a sheaf with the layers $\KM_3/2$, $\KM_2/2$, $\KM_1/n!$ from the bottom. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $8\mid n$, outside the table, the layers are the same, and $\KM_{3}/(n+1)!$ is a direct summand, while $\KM_{4}/(24,n)$ is the bottom of the other extension.'
     sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. The first stem of the bottom cell and the generator of the second, times symbols, give the lower layers; the kernel of $\mathbf{K}^{\mathrm{Q}}\to\pi_n(\operatorname{SL}/\operatorname{SL}_n)$ gives the others. The parts of motivic cohomology below the diagonal are divisible and cancel. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -13592,7 +13592,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{5}/@{gcd24(n)}\mathbin{.}\KM_{4}/@{factorial(n+1)})\oplus(\KM_{4}/2\mathbin{.}(\KM_{3}/2\mathbin{.}\KM_{2}/@{factorial(n)}))\oplus\mathbf{K}^{\mathrm{ind}}_{3}'
-      plain: '(K^M_5/@{gcd24(n)} . K^M_4/@{factorial(n+1)}) + (K^M_4/2 . (K^M_3/2 . K^M_2/@{factorial(n)})) + K^ind_3'
+      plain: 'K^M_5/@{gcd24(n)} . K^M_4/@{factorial(n+1)} + K^M_4/2 . K^M_3/2 . K^M_2/@{factorial(n)} + K^ind_3'
     statement: 'For $n$ even, $8\nmid n$: the direct sum of an extension of $\KM_{4}/(n+1)!$ by $\KM_{5}/(24,n)$, of a sheaf with the layers $\KM_4/2$, $\KM_3/2$, $\KM_2/n!$ from the bottom, and of $\mathbf{K}^{\mathrm{ind}}_3$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $8\mid n$, outside the table, the layers are the same, and $\KM_{4}/(n+1)!$ is a direct summand, while $\KM_{5}/(24,n)$ is the bottom of the other extension.'
     sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. The first stem of the bottom cell and the generator of the second, times symbols, give the lower layers; the kernel of $\mathbf{K}^{\mathrm{Q}}\to\pi_n(\operatorname{SL}/\operatorname{SL}_n)$ gives the others. The parts of motivic cohomology below the diagonal are divisible and cancel. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -13657,7 +13657,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{3}/@{gcd24(n+3)//2}\mathbin{.}\KM_{2}/@{factorial(n+1)//2})\oplus\mu_{@{factorial(n)}}'
-      plain: '(K^M_3/@{gcd24(n+3)//2} . K^M_2/@{factorial(n+1)//2}) + mu_@{factorial(n)}'
+      plain: 'K^M_3/@{gcd24(n+3)//2} . K^M_2/@{factorial(n+1)//2} + mu_@{factorial(n)}'
     statement: 'For $n\equiv5\pmod8$: the direct sum of an extension of $\KM_{2}/\tfrac{(n+1)!}2$ by $\KM_{3}/\tfrac{(24,n+3)}2$ and of $\mu_{n!}$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv1\pmod8$, outside the table, the layers are the same and the extension splits.'
     sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. The first stem of the bottom cell and the generator of the second, times symbols, give the lower layers; the kernel of $\mathbf{K}^{\mathrm{Q}}\to\pi_n(\operatorname{SL}/\operatorname{SL}_n)$ gives the others. The parts of motivic cohomology below the diagonal are divisible and cancel. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -13722,7 +13722,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{4}/@{gcd24(n+3)//2}\mathbin{.}\KM_{3}/@{factorial(n+1)//2})\oplus\KM_{1}/@{factorial(n)}'
-      plain: '(K^M_4/@{gcd24(n+3)//2} . K^M_3/@{factorial(n+1)//2}) + K^M_1/@{factorial(n)}'
+      plain: 'K^M_4/@{gcd24(n+3)//2} . K^M_3/@{factorial(n+1)//2} + K^M_1/@{factorial(n)}'
     statement: 'For $n\equiv5\pmod8$: the direct sum of an extension of $\KM_{3}/\tfrac{(n+1)!}2$ by $\KM_{4}/\tfrac{(24,n+3)}2$ and of $\KM_1/n!$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv1\pmod8$, outside the table, the layers are the same and the extension splits.'
     sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. The first stem of the bottom cell and the generator of the second, times symbols, give the lower layers; the kernel of $\mathbf{K}^{\mathrm{Q}}\to\pi_n(\operatorname{SL}/\operatorname{SL}_n)$ gives the others. The parts of motivic cohomology below the diagonal are divisible and cancel. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -13787,7 +13787,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{5}/@{gcd24(n+3)//2}\mathbin{.}\KM_{4}/@{factorial(n+1)//2})\oplus\KM_{2}/@{factorial(n)}\oplus\mathbf{K}^{\mathrm{ind}}_{3}'
-      plain: '(K^M_5/@{gcd24(n+3)//2} . K^M_4/@{factorial(n+1)//2}) + K^M_2/@{factorial(n)} + K^ind_3'
+      plain: 'K^M_5/@{gcd24(n+3)//2} . K^M_4/@{factorial(n+1)//2} + K^M_2/@{factorial(n)} + K^ind_3'
     statement: 'For $n\equiv5\pmod8$: the direct sum of an extension of $\KM_{4}/\tfrac{(n+1)!}2$ by $\KM_{5}/\tfrac{(24,n+3)}2$, of $\KM_2/n!$ and of $\mathbf{K}^{\mathrm{ind}}_3$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv1\pmod8$, outside the table, the layers are the same and the extension splits.'
     sketch: '$\operatorname{SL}/\operatorname{SL}_n$ has the cells $\mathbb{A}^{n+1+j}\smallsetminus0$. The first stem of the bottom cell and the generator of the second, times symbols, give the lower layers; the kernel of $\mathbf{K}^{\mathrm{Q}}\to\pi_n(\operatorname{SL}/\operatorname{SL}_n)$ gives the others. The parts of motivic cohomology below the diagonal are divisible and cancel. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -14153,6 +14153,270 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    added: '2026-12-27'
+
+  - id: msl_second_unstable_low_even_not_8
+    atlas: motivic_sl
+    title: '$\pi_{n+b,b}(\operatorname{SL}_n)$, $b\leq n-3$, $n$ even, $8\nmid n$'
+    params:
+      - n
+      - b
+    where: n >= 4 and n < 999 and n % 2 == 0 and n % 8 != 0 and b >= 0 and b <= n - 3
+    target:
+      n: n
+    source:
+      a: n + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{@{n+3-b}}/@{gcd24(n)}\mathbin{.}\KM_{@{n+2-b}}/@{factorial(n+1)})\oplus(\KM_{@{n+2-b}}/2\mathbin{.}(\KM_{@{n+1-b}}/2\mathbin{.}\KM_{@{n-b}}/@{factorial(n)}))\oplus\mathbf{K}^{\mathrm{ind}}_{@{n+1-b}}'
+      plain: 'K^M_@{n+3-b}/@{gcd24(n)} . K^M_@{n+2-b}/@{factorial(n+1)} + K^M_@{n+2-b}/2 . K^M_@{n+1-b}/2 . K^M_@{n-b}/@{factorial(n)} + K^ind_@{n+1-b}'
+    statement: 'For $n$ even, $8\nmid n$ and $0\leq b\leq n-3$: the direct sum of an extension of $\KM_{n+2-b}/(n+1)!$ by $\KM_{n+3-b}/(24,n)$, of a sheaf with the layers $\KM_{n+2-b}/2$, $\KM_{n+1-b}/2$, $\KM_{n-b}/n!$ from the bottom, and of $\mathbf{K}^{\mathrm{ind}}_{n+1-b}$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $8\mid n$, outside the table, the layers are the same, and $\KM_{n+2-b}/(n+1)!$ is a direct summand, while $\KM_{n+3-b}/(24,n)$ is the bottom of the other extension.'
+    sketch: 'As in weight $n-2$, with more symbols. The kernel of $\mathbf{K}^{\mathrm{Q}}_{n+1-b}\to\pi_n(\operatorname{SL}/\operatorname{SL}_n)_{-b}$ contains the products of symbols with the constant of order $n!$ and maps onto $\mathbf{K}^{\mathrm{ind}}_{n+1-b}$, which is divisible over these fields. The rest has bounded exponent and no constants in these weights, so $\mathbf{K}^{\mathrm{ind}}_{n+1-b}$ splits off. The proof: `research/motivic-groups-lower-weights.md`, §6.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokFasel2014Spheres
+        locator: 'Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)'
+        note: 'the image of the next sphere and Suslin’s map'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'p. 161, the table of π_(2m+r)(U(m)), r = 1'
+        note: 'π_{2n+1}(SU(n))'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    added: '2026-12-27'
+
+  - id: msl_second_unstable_low_5_mod_8
+    atlas: motivic_sl
+    title: '$\pi_{n+b,b}(\operatorname{SL}_n)$, $b\leq n-3$, $n\equiv5\pmod8$'
+    params:
+      - n
+      - b
+    where: n >= 5 and n < 999 and n % 8 == 5 and b >= 0 and b <= n - 3
+    target:
+      n: n
+    source:
+      a: n + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{@{n+3-b}}/@{gcd24(n+3)//2}\mathbin{.}\KM_{@{n+2-b}}/@{factorial(n+1)//2})\oplus\KM_{@{n-b}}/@{factorial(n)}\oplus\mathbf{K}^{\mathrm{ind}}_{@{n+1-b}}'
+      plain: 'K^M_@{n+3-b}/@{gcd24(n+3)//2} . K^M_@{n+2-b}/@{factorial(n+1)//2} + K^M_@{n-b}/@{factorial(n)} + K^ind_@{n+1-b}'
+    statement: 'For $n\equiv5\pmod8$ and $0\leq b\leq n-3$: the direct sum of an extension of $\KM_{n+2-b}/\tfrac{(n+1)!}2$ by $\KM_{n+3-b}/\tfrac{(24,n+3)}2$, of $\KM_{n-b}/n!$ and of $\mathbf{K}^{\mathrm{ind}}_{n+1-b}$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv1\pmod8$, outside the table, the layers are the same and the extension splits.'
+    sketch: 'As in weight $n-2$, with more symbols. The kernel of $\mathbf{K}^{\mathrm{Q}}_{n+1-b}\to\pi_n(\operatorname{SL}/\operatorname{SL}_n)_{-b}$ contains the products of symbols with the constant of order $n!$ and maps onto $\mathbf{K}^{\mathrm{ind}}_{n+1-b}$, which is divisible over these fields. The rest has bounded exponent and no constants in these weights, so $\mathbf{K}^{\mathrm{ind}}_{n+1-b}$ splits off. The proof: `research/motivic-groups-lower-weights.md`, §6.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokFasel2014Spheres
+        locator: 'Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)'
+        note: 'the image of the next sphere and Suslin’s map'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'p. 161, the table of π_(2m+r)(U(m)), r = 1'
+        note: 'π_{2n+1}(SU(n))'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    added: '2026-12-27'
+
+  - id: msl_second_unstable_low_3_mod_12
+    atlas: motivic_sl
+    title: '$\pi_{n+b,b}(\operatorname{SL}_n)$, $b\leq n-3$, $n\equiv3\pmod{12}$'
+    params:
+      - n
+      - b
+    where: n >= 3 and n < 999 and n % 4 == 3 and n % 3 == 0 and b >= 0 and b <= n - 3
+    target:
+      n: n
+    source:
+      a: n + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{@{n+3-b}}/@{gcd24(n+3)//2}\oplus\KM_{@{n+2-b}}/@{factorial(n+1)//2}\oplus\KM_{@{n-b}}/@{factorial(n)}\oplus\mathbf{K}^{\mathrm{ind}}_{@{n+1-b}}'
+      plain: 'K^M_@{n+3-b}/@{gcd24(n+3)//2} + K^M_@{n+2-b}/@{factorial(n+1)//2} + K^M_@{n-b}/@{factorial(n)} + K^ind_@{n+1-b}'
+    statement: 'For $n\equiv3\pmod{12}$ and $0\leq b\leq n-3$: the direct sum of $\KM_{n+3-b}/\tfrac{(24,n+3)}2$ and $\KM_{n+2-b}/\tfrac{(n+1)!}2$, of $\KM_{n-b}/n!$ and of $\mathbf{K}^{\mathrm{ind}}_{n+1-b}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n=3$, $b=0$: $\pi_3(\operatorname{SL}_3)\cong\KM_6/3\oplus\KM_5/12\oplus\KM_3/6\oplus\mathbf{K}^{\mathrm{ind}}_4$.'
+    sketch: 'As in weight $n-2$, with more symbols. The kernel of $\mathbf{K}^{\mathrm{Q}}_{n+1-b}\to\pi_n(\operatorname{SL}/\operatorname{SL}_n)_{-b}$ contains the products of symbols with the constant of order $n!$ and maps onto $\mathbf{K}^{\mathrm{ind}}_{n+1-b}$, which is divisible over these fields. The rest has bounded exponent and no constants in these weights, so $\mathbf{K}^{\mathrm{ind}}_{n+1-b}$ splits off. The proof: `research/motivic-groups-lower-weights.md`, §6.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokFasel2014Spheres
+        locator: 'Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)'
+        note: 'the image of the next sphere and Suslin’s map'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'p. 161, the table of π_(2m+r)(U(m)), r = 1'
+        note: 'π_{2n+1}(SU(n))'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    added: '2026-12-27'
+
+  - id: msl_second_unstable_low_3_mod_4_not_3
+    atlas: motivic_sl
+    title: '$\pi_{n+b,b}(\operatorname{SL}_n)$, $b\leq n-3$, $n\equiv3\pmod4$, $3\nmid n$'
+    params:
+      - n
+      - b
+    where: n >= 7 and n < 999 and n % 4 == 3 and n % 3 != 0 and b >= 0 and b <= n - 3
+    target:
+      n: n
+    source:
+      a: n + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{@{n+2-b}}/@{factorial(n+1)//2}\oplus\KM_{@{n-b}}/@{factorial(n)}\oplus\mathbf{K}^{\mathrm{ind}}_{@{n+1-b}}'
+      plain: 'K^M_@{n+2-b}/@{factorial(n+1)//2} + K^M_@{n-b}/@{factorial(n)} + K^ind_@{n+1-b}'
+    statement: 'For $n\equiv3\pmod4$, $3\nmid n$ and $0\leq b\leq n-3$: the direct sum of $\KM_{n+2-b}/\tfrac{(n+1)!}2$, of $\KM_{n-b}/n!$ and of $\mathbf{K}^{\mathrm{ind}}_{n+1-b}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. The summand $\KM_{n+3-b}/\tfrac{(24,n+3)}2$ of the other $n\equiv3\pmod4$ is $0$ here.'
+    sketch: 'As in weight $n-2$, with more symbols. The kernel of $\mathbf{K}^{\mathrm{Q}}_{n+1-b}\to\pi_n(\operatorname{SL}/\operatorname{SL}_n)_{-b}$ contains the products of symbols with the constant of order $n!$ and maps onto $\mathbf{K}^{\mathrm{ind}}_{n+1-b}$, which is divisible over these fields. The rest has bounded exponent and no constants in these weights, so $\mathbf{K}^{\mathrm{ind}}_{n+1-b}$ splits off. The proof: `research/motivic-groups-lower-weights.md`, §6.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokFasel2014Spheres
+        locator: 'Corollary 3.11 and Theorem 3.14 (v3, pp. 17, 20)'
+        note: 'the image of the next sphere and Suslin’s map'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'p. 161, the table of π_(2m+r)(U(m)), r = 1'
+        note: 'π_{2n+1}(SU(n))'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     added: '2026-12-27'
 
   - id: msp_second_unstable_zero
@@ -14596,7 +14860,7 @@ families:
     conclusion: atlas
     value:
       latex: '\KM_{3}/@{gcd24(m+2)}\oplus(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus\mu_{@{factorial(2*m+1)}}\oplus\mathbf{I}^{2}'
-      plain: 'K^M_3/@{gcd24(m+2)} + (K^M_2/2 . K^M_1/2) + mu_@{factorial(2*m+1)} + I^2'
+      plain: 'K^M_3/@{gcd24(m+2)} + K^M_2/2 . K^M_1/2 + mu_@{factorial(2*m+1)} + I^2'
     statement: 'For $m\geq2$ even, $m\not\equiv6\pmod8$: the direct sum of $\KM_3/(24,m+2)$, of a non-split extension of $\KM_1/2$ by $\KM_2/2$, of $\mu_{(2m+1)!}$ and of $\mathbf{I}^2$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $m\equiv6\pmod8$, outside the table, $\KM_3/(24,m+2)$ is the bottom of that extension.'
     sketch: '$\operatorname{Sp}/\operatorname{Sp}_{2m}$ has the cells $\mathbb{A}^{2m+2}\smallsetminus0$ and $\mathbb{A}^{2m+4}\smallsetminus0$. The first stem of the bottom cell modulo $(m+2)\nu$ gives the lower layers, the kernel of $\GWsh^{j}_{i}\to\KMW_i$ the others. The extensions are read off on constants of finite order, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -14661,7 +14925,7 @@ families:
     conclusion: atlas
     value:
       latex: '\KM_{4}/@{gcd24(m+2)}\oplus(\KM_{3}/2\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/@{factorial(2*m+1)}))\oplus\mathbf{I}^{3}'
-      plain: 'K^M_4/@{gcd24(m+2)} + (K^M_3/2 . (K^M_2/2 . K^M_1/@{factorial(2*m+1)})) + I^3'
+      plain: 'K^M_4/@{gcd24(m+2)} + K^M_3/2 . K^M_2/2 . K^M_1/@{factorial(2*m+1)} + I^3'
     statement: 'For $m\geq2$ even, $m\not\equiv6\pmod8$: the direct sum of $\KM_4/(24,m+2)$, of a sheaf with the layers $\KM_3/2$, $\KM_2/2$, $\KM_1/(2m+1)!$ from the bottom, and of $\mathbf{I}^3$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $m\equiv6\pmod8$, outside the table, $\KM_4/(24,m+2)$ is the bottom layer of that sheaf.'
     sketch: '$\operatorname{Sp}/\operatorname{Sp}_{2m}$ has the cells $\mathbb{A}^{2m+2}\smallsetminus0$ and $\mathbb{A}^{2m+4}\smallsetminus0$. The first stem of the bottom cell modulo $(m+2)\nu$ gives the lower layers, the kernel of $\GWsh^{j}_{i}\to\KMW_i$ the others. The extensions are read off on constants of finite order, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -14726,7 +14990,7 @@ families:
     conclusion: atlas
     value:
       latex: '\KM_{5}/@{gcd24(m+2)}\oplus(\KM_{4}/2\mathbin{.}(\KM_{3}/2\mathbin{.}\KM_{2}/@{factorial(2*m+1)}))\oplus\mathbf{I}^{4}'
-      plain: 'K^M_5/@{gcd24(m+2)} + (K^M_4/2 . (K^M_3/2 . K^M_2/@{factorial(2*m+1)})) + I^4'
+      plain: 'K^M_5/@{gcd24(m+2)} + K^M_4/2 . K^M_3/2 . K^M_2/@{factorial(2*m+1)} + I^4'
     statement: 'For $m\geq2$ even, $m\not\equiv6\pmod8$: the direct sum of $\KM_5/(24,m+2)$, of a sheaf with the layers $\KM_4/2$, $\KM_3/2$, $\KM_2/(2m+1)!$ from the bottom, and of $\mathbf{I}^4$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $m\equiv6\pmod8$, outside the table, $\KM_5/(24,m+2)$ is the bottom layer of that sheaf.'
     sketch: '$\operatorname{Sp}/\operatorname{Sp}_{2m}$ has the cells $\mathbb{A}^{2m+2}\smallsetminus0$ and $\mathbb{A}^{2m+4}\smallsetminus0$. The first stem of the bottom cell modulo $(m+2)\nu$ gives the lower layers, the kernel of $\GWsh^{j}_{i}\to\KMW_i$ the others. The extensions are read off on constants of finite order, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -14791,7 +15055,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus\mu_{@{2*factorial(2*m+1)}}'
-      plain: '(K^M_2/2 . K^M_1/2) + mu_@{2*factorial(2*m+1)}'
+      plain: 'K^M_2/2 . K^M_1/2 + mu_@{2*factorial(2*m+1)}'
     statement: 'For $m\geq3$ odd: the direct sum of $\KM_3/(3,m+2)$, of a non-split extension of $\KM_1/2$ by $\KM_2/2$, and of $\mu_{2(2m+1)!}$. The family states it for $3\nmid m+2$, where $\KM_{3}/(3,m+2)=0$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: '$\operatorname{Sp}/\operatorname{Sp}_{2m}$ has the cells $\mathbb{A}^{2m+2}\smallsetminus0$ and $\mathbb{A}^{2m+4}\smallsetminus0$. The first stem of the bottom cell modulo $(m+2)\nu$ gives the lower layers, the kernel of $\GWsh^{j}_{i}\to\KMW_i$ the others. The extensions are read off on constants of finite order, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -14856,7 +15120,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{3}/2\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/@{2*factorial(2*m+1)}))\oplus\mathbb{Z}/2'
-      plain: '(K^M_3/2 . (K^M_2/2 . K^M_1/@{2*factorial(2*m+1)})) + Z/2'
+      plain: 'K^M_3/2 . K^M_2/2 . K^M_1/@{2*factorial(2*m+1)} + Z/2'
     statement: 'For $m\geq3$ odd: the direct sum of $\KM_4/(3,m+2)$, of a sheaf with the layers $\KM_3/2$, $\KM_2/2$, $\KM_1/2(2m+1)!$ from the bottom, and of $\mathbb{Z}/2$. The family states it for $3\nmid m+2$, where $\KM_{4}/(3,m+2)=0$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: '$\operatorname{Sp}/\operatorname{Sp}_{2m}$ has the cells $\mathbb{A}^{2m+2}\smallsetminus0$ and $\mathbb{A}^{2m+4}\smallsetminus0$. The first stem of the bottom cell modulo $(m+2)\nu$ gives the lower layers, the kernel of $\GWsh^{j}_{i}\to\KMW_i$ the others. The extensions are read off on constants of finite order, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -14921,7 +15185,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{4}/2\mathbin{.}(\KM_{3}/2\mathbin{.}(\KM_{2}/@{2*factorial(2*m+1)}\mathbin{.}\KM_{1}/2)))\oplus\mathbb{Z}/2'
-      plain: '(K^M_4/2 . (K^M_3/2 . (K^M_2/@{2*factorial(2*m+1)} . K^M_1/2))) + Z/2'
+      plain: 'K^M_4/2 . K^M_3/2 . K^M_2/@{2*factorial(2*m+1)} . K^M_1/2 + Z/2'
     statement: 'For $m\geq3$ odd: the direct sum of $\KM_5/(3,m+2)$, of a sheaf with the layers $\KM_4/2$, $\KM_3/2$, $\KM_2/2(2m+1)!$, $\KM_1/2$ from the bottom, and of $\mathbb{Z}/2$. The family states it for $3\nmid m+2$, where $\KM_{5}/(3,m+2)=0$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: '$\operatorname{Sp}/\operatorname{Sp}_{2m}$ has the cells $\mathbb{A}^{2m+2}\smallsetminus0$ and $\mathbb{A}^{2m+4}\smallsetminus0$. The first stem of the bottom cell modulo $(m+2)\nu$ gives the lower layers, the kernel of $\GWsh^{j}_{i}\to\KMW_i$ the others. The extensions are read off on constants of finite order, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -14962,6 +15226,148 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    added: '2026-12-27'
+
+  - id: msp_second_unstable_even_wm4
+    atlas: motivic_sp
+    title: '$\pi_{4m-1,2m-2}(\operatorname{Sp}_{2m})$, $m$ even'
+    params:
+      - m
+    where: m >= 2 and m < 498 and m % 2 == 0 and m % 8 != 6
+    target:
+      n: 2*m
+    source:
+      a: 4*m - 1
+      b: 2*m - 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{6}/@{gcd24(m+2)}\oplus(\KM_{5}/2\mathbin{.}(\KM_{4}/2\mathbin{.}\KM_{3}/@{factorial(2*m+1)}))\oplus\mathbf{I}^{5}\oplus\mathbf{H}^{0,2}'
+      plain: 'K^M_6/@{gcd24(m+2)} + K^M_5/2 . K^M_4/2 . K^M_3/@{factorial(2*m+1)} + I^5 + Hsh^{0,2}'
+    statement: 'For $m\geq2$ even, $m\not\equiv6\pmod8$: the direct sum of $\KM_6/(24,m+2)$, of a sheaf with the layers $\KM_5/2$, $\KM_4/2$, $\KM_3/(2m+1)!$ from the bottom, of $\mathbf{I}^5$, and of $\mathbf{H}^{0,2}$, which is uniquely divisible. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $m\equiv6\pmod8$, outside the table, $\KM_6/(24,m+2)$ is the bottom layer of that sheaf.'
+    sketch: 'As in the weight above, with one more symbol: the kernel of $\GWsh^{j}_{4}\to\KMW_4$, with $j=2$ for odd $m$ and $j=0$ for even $m$, is extended by the first stem of $\mathbb{A}^{2m+2}\smallsetminus0$ modulo $(m+2)\nu$. The constant of order $2$ in $\GWsh^{1}_{3}$ times $\eta$ is the generator of the layer below. The proof: `research/motivic-groups-lower-weights.md`, §4 and §6.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem of KQ'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Proposition 7.12 (v1, p. 35)'
+        note: 'GW^2_4 maps onto H^{0,2} ⊕ ker(k_1 → k_3), without the assumption H^{0,2} = 0; a preprint'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: MimuraHandbook1995
+        locator: '§3.2 (p. 971)'
+        note: 'the first unstable groups of Sp(m); stated without proof'
+      - ref: BrunerRognes2021
+        locator: 'Example 3.15 (p. 131)'
+        note: 'the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    added: '2026-12-27'
+
+  - id: msp_second_unstable_odd_wm4
+    atlas: motivic_sp
+    title: '$\pi_{4m-1,2m-2}(\operatorname{Sp}_{2m})$, $m$ odd'
+    params:
+      - m
+    where: m >= 3 and m < 498 and m % 2 == 1 and m % 3 != 1
+    target:
+      n: 2*m
+    source:
+      a: 4*m - 1
+      b: 2*m - 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{5}/2\mathbin{.}(\KM_{4}/2\mathbin{.}(\KM_{3}/@{2*factorial(2*m+1)}\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2))))\oplus\mathbf{H}^{0,2}'
+      plain: 'K^M_5/2 . K^M_4/2 . K^M_3/@{2*factorial(2*m+1)} . K^M_2/2 . K^M_1/2 + Hsh^{0,2}'
+    statement: 'For $m\geq3$ odd: the direct sum of $\KM_6/(3,m+2)$, of a sheaf with the layers $\KM_5/2$, $\KM_4/2$, $\KM_3/2(2m+1)!$, $\KM_2/2$, $\KM_1/2$ from the bottom, and of $\mathbf{H}^{0,2}$, which is uniquely divisible. The family states it for $3\nmid m+2$, where $\KM_6/(3,m+2)=0$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'As in the weight above, with one more symbol: the kernel of $\GWsh^{j}_{4}\to\KMW_4$, with $j=2$ for odd $m$ and $j=0$ for even $m$, is extended by the first stem of $\mathbb{A}^{2m+2}\smallsetminus0$ modulo $(m+2)\nu$. The constant of order $2$ in $\GWsh^{1}_{3}$ times $\eta$ is the generator of the layer below. The proof: `research/motivic-groups-lower-weights.md`, §4 and §6.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem of KQ'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Proposition 7.12 (v1, p. 35)'
+        note: 'GW^2_4 maps onto H^{0,2} ⊕ ker(k_1 → k_3), without the assumption H^{0,2} = 0; a preprint'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: MimuraHandbook1995
+        locator: '§3.2 (p. 971)'
+        note: 'the first unstable groups of Sp(m); stated without proof'
+      - ref: BrunerRognes2021
+        locator: 'Example 3.15 (p. 131)'
+        note: 'the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     added: '2026-12-27'
 
   - id: mspin_first_unstable_even_z4
@@ -15607,6 +16013,265 @@ families:
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Hoyois–Wendt III (arXiv v1); Asok–Fasel, KO-degree (arXiv 1403.4588v2). Used in the arXiv version, and not compared with a published one: Asok–Hoyois–Wendt III. The argument was written in one session and gone through step by step in another. The proof: `research/motivic-groups-proofs.md`.'
     added: '2026-12-26'
+
+  - id: mexc_f4_pi4_low
+    atlas: motivic_exceptional
+    title: '$\pi_4(F_4)$ in weights $1$ to $3$'
+    params:
+      - b
+    where: b >= 1 and b <= 3
+    target:
+      n: 4
+    source:
+      a: 4 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{@{7-b}}/2\oplus(\KM_{@{5-b}}/2\mathbin{.}\KM_{@{4-b}}/2)'
+      plain: 'K^M_@{7-b}/2 + K^M_@{5-b}/2 . K^M_@{4-b}/2'
+    statement: 'For $1\leq b\leq3$: $\pi_{4+b,b}(F_4)$ is the direct sum of $\KM_{7-b}/2$ and of a non-split extension of $\KM_{4-b}/2$ by $\KM_{5-b}/2$; the second summand is $\mathbf{I}^{4-b}/\mathbf{I}^{6-b}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: '$S^{9,5}\to E_6/F_4$ is an isomorphism on $\pi_i$ for $i\leq6$. The generator of $\pi_{9,5}(E_6)$ has degree $2$ in $S^{9,5}$, so the image of $\pi_5(E_6)$ contains $2\pi_5(S^{9,5})$ and with it the divisible part. The cokernel has the layers $\KM_{7-b}/2$ and $\KM_{5-b}/2$. The kernel of $\pi_4(E_6)_{-b}=\KM_{5-b}\to\KMW_{5-b}$, multiplication by $h$, is the $2$-torsion $\{-1\}\KM_{4-b}\cong\KM_{4-b}/2$. A generator $x$ of this part in weight $4$ has $x\eta\neq0$ and $x\eta^2=0$, as its realization over $\mathbb{C}$ shows. The proof: `research/motivic-groups-exceptional-lower.md`, §2.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: p1_freudenthal
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+      - ref: Isaksen2004Etale
+        locator: 'Theorem 2.6 and Corollary 2.7 (arXiv math/0106158v2)'
+        note: 'étale realization on the A¹-homotopy category; we use the form relative to the field'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    added: '2026-12-27'
+
+  - id: mexc_g2_pi4_low
+    atlas: motivic_exceptional
+    title: '$\pi_4(G_2)[1/3]$ in weights $1$ to $3$'
+    params:
+      - b
+    where: b >= 1 and b <= 3
+    target:
+      n: 2
+    source:
+      a: 4 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{@{7-b}}/2\oplus(\KM_{@{5-b}}/2\mathbin{.}\KM_{@{4-b}}/2)'
+      plain: 'K^M_@{7-b}/2 + K^M_@{5-b}/2 . K^M_@{4-b}/2'
+    statement: 'For $1\leq b\leq3$: $\pi_{4+b,b}(G_2)[1/3]\cong\pi_{4+b,b}(F_4)$, the direct sum of $\KM_{7-b}/2$ and of a non-split extension of $\KM_{4-b}/2$ by $\KM_{5-b}/2$ (`mexc_f4_pi4_low`). Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: '$G_2\to F_4$ is an isomorphism on $\pi_i$ for $i\leq5$ away from $3$ (`mexc_g2_pi4_weight_4`), and $\pi_{4+b,b}(F_4)$ is killed by a power of $2$. The value for $F_4$ is that of `mexc_f4_pi4_low`.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: p1_freudenthal
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+      - ref: Isaksen2004Etale
+        locator: 'Theorem 2.6 and Corollary 2.7 (arXiv math/0106158v2)'
+        note: 'étale realization on the A¹-homotopy category; we use the form relative to the field'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    added: '2026-12-27'
+    localization:
+      kind: inversion
+      at:
+        - 3
+
+  - id: mexc_g2_pi3_low
+    atlas: motivic_exceptional
+    title: '$\pi_3(G_2)$ in weights $1$ and $2$'
+    params:
+      - b
+    where: b >= 1 and b <= 2
+    target:
+      n: 2
+    source:
+      a: 3 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbf{I}^{@{5-b}}\oplus\KM_{@{6-b}}/3\oplus\KM_{@{3-b}}/3'
+      plain: 'I^@{5-b} + K^M_@{6-b}/3 + K^M_@{3-b}/3'
+    statement: 'For $b=1,2$: $\pi_{3+b,b}(G_2)\cong\mathbf{I}^{5-b}\oplus\KM_{6-b}/3\oplus\KM_{3-b}/3$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Away from $2$: in $\operatorname{SL}_3\to G_2\to S^{6,3}$ the boundary $S^{5,3}\to\operatorname{SL}_3\to\operatorname{SL}_3/\operatorname{SL}_2=S^{5,3}$ has degree $\pm2$, so it splits $\operatorname{SL}_3$, and $\pi_3(G_2)=\pi_3(\operatorname{SL}_2)$. Away from $3$: $\pi_3(G_2)=\pi_3(F_4)$, which is a power of $\mathbf{I}$ or $\W$ and killed by $2$ over these fields. So $\pi_3(G_2)_{-b}$ is the sum of its parts at $2$ and at $3$. The proof: `research/motivic-groups-exceptional-lower.md`, §3.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: p1_freudenthal
+        role: contributory
+    citations:
+      - ref: AsokHoyoisWendt2019Octonions
+        locator: 'Theorem 2.3.5 (arXiv 1704.03657v1)'
+        note: 'G_2/SL_3 is a smooth affine quadric, and the torsor is Nisnevich-locally trivial'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
+      - ref: AsokBachmannHopkins2023
+        locator: '§4.3, the text after Theorem 4.3.2 (v3)'
+        note: 'Morel’s suspension theorem, quoted from his Theorem 6.61'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    added: '2026-12-27'
+
+  - id: mexc_g2_pi3_high
+    atlas: motivic_exceptional
+    title: '$\pi_3(G_2)$ in weights $\geq7$'
+    params:
+      - b
+    where: b >= 7
+    target:
+      n: 2
+    source:
+      a: 3 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      sheaf: W
+    statement: 'For $b\geq7$: $\pi_{3+b,b}(G_2)\cong\W$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Away from $2$: in $\operatorname{SL}_3\to G_2\to S^{6,3}$ the boundary $S^{5,3}\to\operatorname{SL}_3\to\operatorname{SL}_3/\operatorname{SL}_2=S^{5,3}$ has degree $\pm2$, so it splits $\operatorname{SL}_3$, and $\pi_3(G_2)=\pi_3(\operatorname{SL}_2)$. Away from $3$: $\pi_3(G_2)=\pi_3(F_4)$, which is a power of $\mathbf{I}$ or $\W$ and killed by $2$ over these fields. So $\pi_3(G_2)_{-b}$ is the sum of its parts at $2$ and at $3$. The proof: `research/motivic-groups-exceptional-lower.md`, §3.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: p1_freudenthal
+        role: contributory
+    citations:
+      - ref: AsokHoyoisWendt2019Octonions
+        locator: 'Theorem 2.3.5 (arXiv 1704.03657v1)'
+        note: 'G_2/SL_3 is a smooth affine quadric, and the torsor is Nisnevich-locally trivial'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
+      - ref: AsokBachmannHopkins2023
+        locator: '§4.3, the text after Theorem 4.3.2 (v3)'
+        note: 'Morel’s suspension theorem, quoted from his Theorem 6.61'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    added: '2026-12-27'
+
   - id: mexc_f4_pi3_witt
     atlas: motivic_exceptional
     title: $\pi_3(F_4)=\W$ in weights $\geq5$
@@ -17347,7 +18012,7 @@ families:
     conclusion: atlas
     value:
       latex: '\KM_{6}/2\oplus\KM_{5}/@{gcd24(n+4)//2}\oplus\KM_{4}/@{factorial(n+2)*gcd24(n)//48}\oplus(\KM_{3}/@{gcd24(n)}\mathbin{.}\KM_{2}/@{factorial(n+1)})\oplus(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/@{factorial(n)}'
-      plain: 'K^M_6/2 + K^M_5/@{gcd24(n+4)//2} + K^M_4/@{factorial(n+2)*gcd24(n)//48} + (K^M_3/@{gcd24(n)} . K^M_2/@{factorial(n+1)}) + (K^M_2/2 . K^M_1/2) + Z/@{factorial(n)}'
+      plain: 'K^M_6/2 + K^M_5/@{gcd24(n+4)//2} + K^M_4/@{factorial(n+2)*gcd24(n)//48} + K^M_3/@{gcd24(n)} . K^M_2/@{factorial(n+1)} + K^M_2/2 . K^M_1/2 + Z/@{factorial(n)}'
     statement: 'For $n\equiv4\pmod8$: the direct sum of $\KM_{6}/2$, $\KM_{5}/\tfrac{(24,n+4)}2$, $\KM_{4}/T$, $T=(n+2)!\,(24,n)/48$, of an extension of $\KM_{2}/(n+1)!$ by $\KM_{3}/(24,n)$, of an extension of $\KM_1/2$ by $\KM_2/2$, and of $\mathbb{Z}/n!$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv0\pmod8$, outside the table, the layers are the same, but $\KM_{2}/(n+1)!$ is a direct summand and $\KM_{3}/(24,n)$ is the bottom of the other extension.'
     sketch: 'As in the next weight up, with one more symbol: the products of symbols with $\nu^2$, $\nu$, $\gamma$ and the constants of finite order. The parts of motivic cohomology below the diagonal are divisible and cancel against $\mathbf{K}^{\mathrm{Q}}$; what is left over is the $n!$-torsion of $\mathbf{K}^{\mathrm{ind}}_3$. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -17415,7 +18080,7 @@ families:
     conclusion: atlas
     value:
       latex: '\KM_{4}/@{factorial(n+2)*gcd24(n)//48}\oplus(\KM_{3}/@{gcd24(n)}\mathbin{.}\KM_{2}/@{factorial(n+1)})\oplus(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/@{factorial(n)}'
-      plain: 'K^M_4/@{factorial(n+2)*gcd24(n)//48} + (K^M_3/@{gcd24(n)} . K^M_2/@{factorial(n+1)}) + (K^M_2/2 . K^M_1/2) + Z/@{factorial(n)}'
+      plain: 'K^M_4/@{factorial(n+2)*gcd24(n)//48} + K^M_3/@{gcd24(n)} . K^M_2/@{factorial(n+1)} + K^M_2/2 . K^M_1/2 + Z/@{factorial(n)}'
     statement: 'For $n\equiv2\pmod4$: the direct sum of $\KM_{5}/\tfrac{(24,n+4)}2$, $\KM_{4}/T$, $T=(n+2)!\,(24,n)/48$, of an extension of $\KM_{2}/(n+1)!$ by $\KM_{3}/(24,n)$, of an extension of $\KM_1/2$ by $\KM_2/2$, and of $\mathbb{Z}/n!$. The first summand is $0$ if $3\nmid n+4$; the family states this case. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: 'As in the next weight up, with one more symbol: the products of symbols with $\nu^2$, $\nu$, $\gamma$ and the constants of finite order. The parts of motivic cohomology below the diagonal are divisible and cancel against $\mathbf{K}^{\mathrm{Q}}$; what is left over is the $n!$-torsion of $\mathbf{K}^{\mathrm{ind}}_3$. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -17483,7 +18148,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{6}/2\mathbin{.}(\KM_{5}/@{gcd24(n+1)}\mathbin{.}\KM_{4}/@{factorial(n+2)*gcd24(n+3)//24}))\oplus(\KM_{3}/@{gcd24(n+3)//2}\mathbin{.}\KM_{2}/@{factorial(n+1)//2})\oplus\mathbb{Z}/@{factorial(n)}'
-      plain: '(K^M_6/2 . (K^M_5/@{gcd24(n+1)} . K^M_4/@{factorial(n+2)*gcd24(n+3)//24})) + (K^M_3/@{gcd24(n+3)//2} . K^M_2/@{factorial(n+1)//2}) + Z/@{factorial(n)}'
+      plain: 'K^M_6/2 . K^M_5/@{gcd24(n+1)} . K^M_4/@{factorial(n+2)*gcd24(n+3)//24} + K^M_3/@{gcd24(n+3)//2} . K^M_2/@{factorial(n+1)//2} + Z/@{factorial(n)}'
     statement: 'For $n\equiv5\pmod8$: the direct sum of a sheaf with the layers $\KM_{6}/2$, $\KM_{5}/(24,n+1)$, $\KM_{4}/T$ from the bottom, $T=(n+2)!\,(24,n+3)/24$, of an extension of $\KM_{2}/\tfrac{(n+1)!}2$ by $\KM_{3}/\tfrac{(24,n+3)}2$, and of $\mathbb{Z}/n!$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv1\pmod8$, $n\geq9$, outside the table, the layers are the same, and only the extension of $\KM_{5}/(24,n+1)$ by $\KM_{6}/2$ does not split.'
     sketch: 'As in the next weight up, with one more symbol: the products of symbols with $\nu^2$, $\nu$, $\gamma$ and the constants of finite order. The parts of motivic cohomology below the diagonal are divisible and cancel against $\mathbf{K}^{\mathrm{Q}}$; what is left over is the $n!$-torsion of $\mathbf{K}^{\mathrm{ind}}_3$. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -17551,7 +18216,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{5}/@{gcd24(n+1)}\mathbin{.}\KM_{4}/@{factorial(n+2)*gcd24(n+3)//24})\oplus\KM_{2}/@{factorial(n+1)//2}\oplus\mathbb{Z}/@{factorial(n)}'
-      plain: '(K^M_5/@{gcd24(n+1)} . K^M_4/@{factorial(n+2)*gcd24(n+3)//24}) + K^M_2/@{factorial(n+1)//2} + Z/@{factorial(n)}'
+      plain: 'K^M_5/@{gcd24(n+1)} . K^M_4/@{factorial(n+2)*gcd24(n+3)//24} + K^M_2/@{factorial(n+1)//2} + Z/@{factorial(n)}'
     statement: 'For $n\equiv7\pmod8$: the direct sum of an extension of $\KM_{4}/T$, $T=(n+2)!\,(24,n+3)/24$, by $\KM_{5}/(24,n+1)$, of $\KM_{2}/\tfrac{(n+1)!}2$, $\KM_{3}/(3,n)$, and $\mathbb{Z}/n!$. The family states it for $3\nmid n$, where $\KM_{3}/(3,n)=0$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv3\pmod8$, $n\geq11$, outside the table, the layers are the same and the extension splits.'
     sketch: 'As in the next weight up, with one more symbol: the products of symbols with $\nu^2$, $\nu$, $\gamma$ and the constants of finite order. The parts of motivic cohomology below the diagonal are divisible and cancel against $\mathbf{K}^{\mathrm{Q}}$; what is left over is the $n!$-torsion of $\mathbf{K}^{\mathrm{ind}}_3$. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -17619,7 +18284,7 @@ families:
     conclusion: atlas
     value:
       latex: '\KM_{7}/2\oplus\KM_{6}/@{gcd24(n+4)//2}\oplus\KM_{5}/@{factorial(n+2)*gcd24(n)//48}\oplus(\KM_{4}/@{gcd24(n)}\mathbin{.}\KM_{3}/@{factorial(n+1)})\oplus(\KM_{3}/2\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/@{factorial(n)}))\oplus\mathbf{H}^{0,2}'
-      plain: 'K^M_7/2 + K^M_6/@{gcd24(n+4)//2} + K^M_5/@{factorial(n+2)*gcd24(n)//48} + (K^M_4/@{gcd24(n)} . K^M_3/@{factorial(n+1)}) + (K^M_3/2 . (K^M_2/2 . K^M_1/@{factorial(n)})) + Hsh^{0,2}'
+      plain: 'K^M_7/2 + K^M_6/@{gcd24(n+4)//2} + K^M_5/@{factorial(n+2)*gcd24(n)//48} + K^M_4/@{gcd24(n)} . K^M_3/@{factorial(n+1)} + K^M_3/2 . K^M_2/2 . K^M_1/@{factorial(n)} + Hsh^{0,2}'
     statement: 'For $n\equiv4\pmod8$: the direct sum of $\KM_{7}/2$, $\KM_{6}/\tfrac{(24,n+4)}2$, $\KM_{5}/T$, $T=(n+2)!\,(24,n)/48$, of an extension of $\KM_{3}/(n+1)!$ by $\KM_{4}/(24,n)$, of a sheaf with the layers $\KM_3/2$, $\KM_2/2$, $\KM_1/n!$ from the bottom, and of $\mathbf{H}^{0,2}$, which is uniquely divisible. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv0\pmod8$, outside the table, the layers are the same, but $\KM_{3}/(n+1)!$ is a direct summand and $\KM_{4}/(24,n)$ is the bottom of the other extension.'
     sketch: 'As in the next weight up, with one more symbol: the products of symbols with $\nu^2$, $\nu$, $\gamma$ and the constants of finite order. The parts of motivic cohomology below the diagonal are divisible and cancel against $\mathbf{K}^{\mathrm{Q}}$; what is left over is the $n!$-torsion of $\mathbf{K}^{\mathrm{ind}}_3$. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -17687,7 +18352,7 @@ families:
     conclusion: atlas
     value:
       latex: '\KM_{5}/@{factorial(n+2)*gcd24(n)//48}\oplus(\KM_{4}/@{gcd24(n)}\mathbin{.}\KM_{3}/@{factorial(n+1)})\oplus(\KM_{3}/2\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/@{factorial(n)}))\oplus\mathbf{H}^{0,2}'
-      plain: 'K^M_5/@{factorial(n+2)*gcd24(n)//48} + (K^M_4/@{gcd24(n)} . K^M_3/@{factorial(n+1)}) + (K^M_3/2 . (K^M_2/2 . K^M_1/@{factorial(n)})) + Hsh^{0,2}'
+      plain: 'K^M_5/@{factorial(n+2)*gcd24(n)//48} + K^M_4/@{gcd24(n)} . K^M_3/@{factorial(n+1)} + K^M_3/2 . K^M_2/2 . K^M_1/@{factorial(n)} + Hsh^{0,2}'
     statement: 'For $n\equiv2\pmod4$: the direct sum of $\KM_{6}/\tfrac{(24,n+4)}2$, $\KM_{5}/T$, $T=(n+2)!\,(24,n)/48$, of an extension of $\KM_{3}/(n+1)!$ by $\KM_{4}/(24,n)$, of a sheaf with the layers $\KM_3/2$, $\KM_2/2$, $\KM_1/n!$ from the bottom, and of $\mathbf{H}^{0,2}$, which is uniquely divisible. The first summand is $0$ if $3\nmid n+4$; the family states this case. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: 'As in the next weight up, with one more symbol: the products of symbols with $\nu^2$, $\nu$, $\gamma$ and the constants of finite order. The parts of motivic cohomology below the diagonal are divisible and cancel against $\mathbf{K}^{\mathrm{Q}}$; what is left over is the $n!$-torsion of $\mathbf{K}^{\mathrm{ind}}_3$. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -17755,7 +18420,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{7}/2\mathbin{.}(\KM_{6}/@{gcd24(n+1)}\mathbin{.}\KM_{5}/@{factorial(n+2)*gcd24(n+3)//24}))\oplus(\KM_{4}/@{gcd24(n+3)//2}\mathbin{.}\KM_{3}/@{factorial(n+1)//2})\oplus\KM_{1}/@{factorial(n)}\oplus\mathbf{H}^{0,2}'
-      plain: '(K^M_7/2 . (K^M_6/@{gcd24(n+1)} . K^M_5/@{factorial(n+2)*gcd24(n+3)//24})) + (K^M_4/@{gcd24(n+3)//2} . K^M_3/@{factorial(n+1)//2}) + K^M_1/@{factorial(n)} + Hsh^{0,2}'
+      plain: 'K^M_7/2 . K^M_6/@{gcd24(n+1)} . K^M_5/@{factorial(n+2)*gcd24(n+3)//24} + K^M_4/@{gcd24(n+3)//2} . K^M_3/@{factorial(n+1)//2} + K^M_1/@{factorial(n)} + Hsh^{0,2}'
     statement: 'For $n\equiv5\pmod8$: the direct sum of a sheaf with the layers $\KM_{7}/2$, $\KM_{6}/(24,n+1)$, $\KM_{5}/T$ from the bottom, $T=(n+2)!\,(24,n+3)/24$, of an extension of $\KM_{3}/\tfrac{(n+1)!}2$ by $\KM_{4}/\tfrac{(24,n+3)}2$, and of $\KM_1/n!$ and $\mathbf{H}^{0,2}$, which is uniquely divisible. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv1\pmod8$, $n\geq9$, outside the table, the layers are the same, and only the extension of $\KM_{6}/(24,n+1)$ by $\KM_{7}/2$ does not split.'
     sketch: 'As in the next weight up, with one more symbol: the products of symbols with $\nu^2$, $\nu$, $\gamma$ and the constants of finite order. The parts of motivic cohomology below the diagonal are divisible and cancel against $\mathbf{K}^{\mathrm{Q}}$; what is left over is the $n!$-torsion of $\mathbf{K}^{\mathrm{ind}}_3$. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -17823,7 +18488,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{6}/@{gcd24(n+1)}\mathbin{.}\KM_{5}/@{factorial(n+2)*gcd24(n+3)//24})\oplus\KM_{3}/@{factorial(n+1)//2}\oplus\KM_{1}/@{factorial(n)}\oplus\mathbf{H}^{0,2}'
-      plain: '(K^M_6/@{gcd24(n+1)} . K^M_5/@{factorial(n+2)*gcd24(n+3)//24}) + K^M_3/@{factorial(n+1)//2} + K^M_1/@{factorial(n)} + Hsh^{0,2}'
+      plain: 'K^M_6/@{gcd24(n+1)} . K^M_5/@{factorial(n+2)*gcd24(n+3)//24} + K^M_3/@{factorial(n+1)//2} + K^M_1/@{factorial(n)} + Hsh^{0,2}'
     statement: 'For $n\equiv7\pmod8$: the direct sum of an extension of $\KM_{5}/T$, $T=(n+2)!\,(24,n+3)/24$, by $\KM_{6}/(24,n+1)$, of $\KM_{3}/\tfrac{(n+1)!}2$, $\KM_{4}/(3,n)$, and $\KM_1/n!$ and $\mathbf{H}^{0,2}$, which is uniquely divisible. The family states it for $3\nmid n$, where $\KM_{4}/(3,n)=0$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $n\equiv3\pmod8$, $n\geq11$, outside the table, the layers are the same and the extension splits.'
     sketch: 'As in the next weight up, with one more symbol: the products of symbols with $\nu^2$, $\nu$, $\gamma$ and the constants of finite order. The parts of motivic cohomology below the diagonal are divisible and cancel against $\mathbf{K}^{\mathrm{Q}}$; what is left over is the $n!$-torsion of $\mathbf{K}^{\mathrm{ind}}_3$. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -18385,7 +19050,7 @@ families:
     conclusion: atlas
     value:
       latex: '\KM_{5}/2\oplus\mathbf{I}^{4}\oplus(\KM_{3}/@{factorial(2*m+3)*gcd24(m+2)//12}\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2))\oplus\KM_{2}/@{gcd24(m+2)}\oplus\KM_{1}/2\oplus\mathbb{Z}/2'
-      plain: 'K^M_5/2 + I^4 + (K^M_3/@{factorial(2*m+3)*gcd24(m+2)//12} . (K^M_2/2 . K^M_1/2)) + K^M_2/@{gcd24(m+2)} + K^M_1/2 + Z/2'
+      plain: 'K^M_5/2 + I^4 + K^M_3/@{factorial(2*m+3)*gcd24(m+2)//12} . K^M_2/2 . K^M_1/2 + K^M_2/@{gcd24(m+2)} + K^M_1/2 + Z/2'
     statement: 'For $m\geq2$ even, $m\not\equiv6\pmod8$: the direct sum of $\KM_{5}/2$, $\mathbf{I}^{4}$, of a sheaf with the layers $\KM_{3}/T$, $\KM_{2}/2$, $\KM_{1}/2$ from the bottom, $T=(2m+3)!\,(24,m+2)/12$, of $\KM_{2}/(24,m+2)$, $\KM_1/2$ and $\mathbb{Z}/2$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $m\equiv6\pmod8$, outside the table, $\mathbf{I}^{4}$ is the bottom layer of the sheaf with $\KM_{3}/T$, and $\KM_{2}/(24,m+2)$ is glued below the summand or layer $\KM_{1}/2$ that is not in that sheaf.'
     sketch: 'As in weight $2m+2$, with more symbols: the second stem of the first cell of $\operatorname{Sp}/\operatorname{Sp}_{2m}$, the products of symbols with $\gamma$, and the kernel of the map from the sheaves $\GWsh^i_j$ of $\operatorname{Sp}$. The parts of motivic cohomology below the diagonal are divisible and cancel. The extensions are read off on constants of finite order, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -18453,7 +19118,7 @@ families:
     conclusion: atlas
     value:
       latex: '\mathbf{I}^{5}\oplus\KM_{4}/@{factorial(2*m+3)*gcd24(m+2)//24}\oplus(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/@{2*factorial(2*m+1)}'
-      plain: 'I^5 + K^M_4/@{factorial(2*m+3)*gcd24(m+2)//24} + (K^M_2/2 . K^M_1/2) + Z/@{2*factorial(2*m+1)}'
+      plain: 'I^5 + K^M_4/@{factorial(2*m+3)*gcd24(m+2)//24} + K^M_2/2 . K^M_1/2 + Z/@{2*factorial(2*m+1)}'
     statement: 'For $m\geq3$ odd: the direct sum of $\mathbf{I}^{5}$, $\KM_{4}/T$, $T=(2m+3)!\,(24,m+2)/24$, $\KM_{3}/(3,m+2)$, of a non-split extension of $\KM_1/2$ by $\KM_2/2$, and $\mathbb{Z}/2(2m+1)!$. The family states it for $3\nmid m+2$, where $\KM_{3}/(3,m+2)=0$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: 'As in weight $2m+2$, with more symbols: the second stem of the first cell of $\operatorname{Sp}/\operatorname{Sp}_{2m}$, the products of symbols with $\gamma$, and the kernel of the map from the sheaves $\GWsh^i_j$ of $\operatorname{Sp}$. The parts of motivic cohomology below the diagonal are divisible and cancel. The extensions are read off on constants of finite order, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -18521,7 +19186,7 @@ families:
     conclusion: atlas
     value:
       latex: '\KM_{6}/2\oplus\mathbf{I}^{5}\oplus(\KM_{4}/@{factorial(2*m+3)*gcd24(m+2)//12}\mathbin{.}(\KM_{3}/2\mathbin{.}\KM_{2}/2))\oplus\KM_{3}/@{gcd24(m+2)}\oplus(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/@{factorial(2*m+1)}'
-      plain: 'K^M_6/2 + I^5 + (K^M_4/@{factorial(2*m+3)*gcd24(m+2)//12} . (K^M_3/2 . K^M_2/2)) + K^M_3/@{gcd24(m+2)} + (K^M_2/2 . K^M_1/2) + Z/@{factorial(2*m+1)}'
+      plain: 'K^M_6/2 + I^5 + K^M_4/@{factorial(2*m+3)*gcd24(m+2)//12} . K^M_3/2 . K^M_2/2 + K^M_3/@{gcd24(m+2)} + K^M_2/2 . K^M_1/2 + Z/@{factorial(2*m+1)}'
     statement: 'For $m\geq2$ even, $m\not\equiv6\pmod8$: the direct sum of $\KM_{6}/2$, $\mathbf{I}^{5}$, of a sheaf with the layers $\KM_{4}/T$, $\KM_{3}/2$, $\KM_{2}/2$ from the bottom, $T=(2m+3)!\,(24,m+2)/12$, of $\KM_{3}/(24,m+2)$, of an extension of $\KM_1/2$ by $\KM_2/2$, and of $\mathbb{Z}/(2m+1)!$. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $m\equiv6\pmod8$, outside the table, $\mathbf{I}^{5}$ is the bottom layer of the sheaf with $\KM_{4}/T$, and $\KM_{3}/(24,m+2)$ is glued below the summand or layer $\KM_{2}/2$ that is not in that sheaf.'
     sketch: 'As in weight $2m+2$, with more symbols: the second stem of the first cell of $\operatorname{Sp}/\operatorname{Sp}_{2m}$, the products of symbols with $\gamma$, and the kernel of the map from the sheaves $\GWsh^i_j$ of $\operatorname{Sp}$. The parts of motivic cohomology below the diagonal are divisible and cancel. The extensions are read off on constants of finite order, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -18589,7 +19254,7 @@ families:
     conclusion: atlas
     value:
       latex: '\mathbf{I}^{6}\oplus\KM_{5}/@{factorial(2*m+3)*gcd24(m+2)//24}\oplus(\KM_{3}/2\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/@{2*factorial(2*m+1)}))\oplus\mathbb{Z}/2'
-      plain: 'I^6 + K^M_5/@{factorial(2*m+3)*gcd24(m+2)//24} + (K^M_3/2 . (K^M_2/2 . K^M_1/@{2*factorial(2*m+1)})) + Z/2'
+      plain: 'I^6 + K^M_5/@{factorial(2*m+3)*gcd24(m+2)//24} + K^M_3/2 . K^M_2/2 . K^M_1/@{2*factorial(2*m+1)} + Z/2'
     statement: 'For $m\geq3$ odd: the direct sum of $\mathbf{I}^{6}$, $\KM_{5}/T$, $T=(2m+3)!\,(24,m+2)/24$, $\KM_{4}/(3,m+2)$, of a sheaf with the layers $\KM_3/2$, $\KM_2/2$, $\KM_1/2(2m+1)!$ from the bottom, none of whose extensions splits, and $\mathbb{Z}/2$. The family states it for $3\nmid m+2$, where $\KM_{4}/(3,m+2)=0$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: 'As in weight $2m+2$, with more symbols: the second stem of the first cell of $\operatorname{Sp}/\operatorname{Sp}_{2m}$, the products of symbols with $\gamma$, and the kernel of the map from the sheaves $\GWsh^i_j$ of $\operatorname{Sp}$. The parts of motivic cohomology below the diagonal are divisible and cancel. The extensions are read off on constants of finite order, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -18657,7 +19322,7 @@ families:
     conclusion: atlas
     value:
       latex: '\KM_{7}/2\oplus\mathbf{I}^{6}\oplus(\KM_{5}/@{factorial(2*m+3)*gcd24(m+2)//12}\mathbin{.}(\KM_{4}/2\mathbin{.}\KM_{3}/2))\oplus\KM_{4}/@{gcd24(m+2)}\oplus(\KM_{3}/2\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/@{factorial(2*m+1)}))'
-      plain: 'K^M_7/2 + I^6 + (K^M_5/@{factorial(2*m+3)*gcd24(m+2)//12} . (K^M_4/2 . K^M_3/2)) + K^M_4/@{gcd24(m+2)} + (K^M_3/2 . (K^M_2/2 . K^M_1/@{factorial(2*m+1)}))'
+      plain: 'K^M_7/2 + I^6 + K^M_5/@{factorial(2*m+3)*gcd24(m+2)//12} . K^M_4/2 . K^M_3/2 + K^M_4/@{gcd24(m+2)} + K^M_3/2 . K^M_2/2 . K^M_1/@{factorial(2*m+1)}'
     statement: 'For $m\geq2$ even, $m\not\equiv6\pmod8$: the direct sum of $\KM_{7}/2$, $\mathbf{I}^{6}$, of a sheaf with the layers $\KM_{5}/T$, $\KM_{4}/2$, $\KM_{3}/2$ from the bottom, $T=(2m+3)!\,(24,m+2)/12$, of $\KM_{4}/(24,m+2)$, and of a sheaf with the layers $\KM_3/2$, $\KM_2/2$, $\KM_1/(2m+1)!$ from the bottom. Every extension written with a dot is non-split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield. For $m\equiv6\pmod8$, outside the table, $\mathbf{I}^{6}$ is the bottom layer of the sheaf with $\KM_{5}/T$, and $\KM_{4}/(24,m+2)$ is glued below the summand or layer $\KM_{3}/2$ that is not in that sheaf.'
     sketch: 'As in weight $2m+2$, with more symbols: the second stem of the first cell of $\operatorname{Sp}/\operatorname{Sp}_{2m}$, the products of symbols with $\gamma$, and the kernel of the map from the sheaves $\GWsh^i_j$ of $\operatorname{Sp}$. The parts of motivic cohomology below the diagonal are divisible and cancel. The extensions are read off on constants of finite order, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`.'
     techniques:
@@ -50250,6 +50915,76 @@ entries:
         contractions, are the atlas's steps. Pointed out by Konrad, 2026-12-06.
     lean: {status: none}
     added: 2026-12-04
+  - id: pi_3_s_3_2_weight_0
+    atlas: motivic_unstable
+    title: '$\pi_{3,0}(S^{3,2})$'
+    target:
+      p: 3
+      q: 2
+    source:
+      a: 3
+      b: 0
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{6}/3\oplus(\KM_{5}/2\mathbin{.}(\KM_{4}/2\mathbin{.}(\KM_{3}/12\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2))))\oplus\mathbf{H}^{0,2}'
+      plain: 'K^M_6/3 + K^M_5/2 . K^M_4/2 . K^M_3/12 . K^M_2/2 . K^M_1/2 + Hsh^{0,2}'
+    statement: 'The sheaf $\pi_3(S^{3,2})=\pi_3(\operatorname{SL}_2)$ is the direct sum of $\KM_6/3$, of a sheaf with the layers $\KM_5/2$, $\KM_4/2$, $\KM_3/12$, $\KM_2/2$, $\KM_1/2$ from the bottom, and of $\mathbf{H}^{0,2}$, which is uniquely divisible. Every extension written with a dot is non-split. That $\mathbf{H}^{0,2}$ is $0$ is a case of the Beilinson–Soulé conjecture. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: '$\operatorname{SL}_2\to\operatorname{Sp}\to\operatorname{Sp}/\operatorname{Sp}_2$, where the quotient has the cells $S^{7,4}$ and $S^{11,6}$, the second attached by $\pm3\nu$. The first stem of $S^{7,4}$ modulo $3\nu$ gives the lower layers, the kernel of the map from $\pi_3(\operatorname{Sp})$ to its bottom cell the others. The generator $c$ of order $12$ has $\eta c=\eta_{\mathrm{top}}$ on $S^{7,4}$, and $\eta$ times the constant of order $2$ is $6c$ or the class below. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`, §4 and §6.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: symplectic_fiber_sequences
+        role: contributory
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem of KQ'
+      - ref: Du2026SheavesSimplicialDimensionOne
+        locator: 'Proposition 7.12 (v1, p. 35)'
+        note: 'GW^2_4 maps onto H^{0,2} ⊕ ker(k_1 → k_3), without the assumption H^{0,2} = 0; a preprint'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: BrunerRognes2021
+        locator: 'Example 3.15 (p. 131)'
+        note: 'the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: spec_z_pi_3_2_of_s_3_2
     atlas: motivic_unstable
     title: $\mathbb{A}^1$-Brouwer degree over $\operatorname{Spec}\mathbb{Z}$
@@ -50349,6 +51084,140 @@ entries:
         - a1_homotopy_category
         - brouwer_degree
     added: '2026-12-04'
+  - id: pi_3_s_3_2_weight_1
+    atlas: motivic_unstable
+    title: '$\pi_{4,1}(S^{3,2})$'
+    target:
+      p: 3
+      q: 2
+    source:
+      a: 4
+      b: 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{5}/3\oplus(\KM_{4}/2\mathbin{.}(\KM_{3}/2\mathbin{.}(\KM_{2}/12\mathbin{.}\KM_{1}/2)))\oplus\mathbb{Z}/2'
+      plain: 'K^M_5/3 + K^M_4/2 . K^M_3/2 . K^M_2/12 . K^M_1/2 + Z/2'
+    statement: '$\pi_{4,1}(S^{3,2})$, the first contraction of $\pi_3(\operatorname{SL}_2)$, is the direct sum of $\KM_5/3$, of a sheaf with the layers $\KM_4/2$, $\KM_3/2$, $\KM_2/12$, $\KM_1/2$ from the bottom, and of $\mathbb{Z}/2$. Every extension written with a dot is non-split. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_4(S^3)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: '$\operatorname{SL}_2\to\operatorname{Sp}\to\operatorname{Sp}/\operatorname{Sp}_2$, where the quotient has the cells $S^{7,4}$ and $S^{11,6}$, the second attached by $\pm3\nu$. The first stem of $S^{7,4}$ modulo $3\nu$ gives the lower layers, the kernel of the map from $\pi_3(\operatorname{Sp})$ to its bottom cell the others. The generator $c$ of order $12$ has $\eta c=\eta_{\mathrm{top}}$ on $S^{7,4}$, and $\eta$ times the constant of order $2$ is $6c$ or the class below. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`, §4 and §6.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: symplectic_fiber_sequences
+        role: contributory
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem of KQ'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: BrunerRognes2021
+        locator: 'Example 3.15 (p. 131)'
+        note: 'the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
+  - id: pi_3_s_3_2_weight_2
+    atlas: motivic_unstable
+    title: '$\pi_{5,2}(S^{3,2})$'
+    target:
+      p: 3
+      q: 2
+    source:
+      a: 5
+      b: 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{4}/3\oplus(\KM_{3}/2\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/12))\oplus\mathbb{Z}/2'
+      plain: 'K^M_4/3 + K^M_3/2 . K^M_2/2 . K^M_1/12 + Z/2'
+    statement: '$\pi_{5,2}(S^{3,2})$, the contraction of weight $2$ of $\pi_3(\operatorname{SL}_2)$, is the direct sum of $\KM_4/3$, of a sheaf with the layers $\KM_3/2$, $\KM_2/2$, $\KM_1/12$ from the bottom, and of $\mathbb{Z}/2$. Every extension written with a dot is non-split. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_5(S^3)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: '$\operatorname{SL}_2\to\operatorname{Sp}\to\operatorname{Sp}/\operatorname{Sp}_2$, where the quotient has the cells $S^{7,4}$ and $S^{11,6}$, the second attached by $\pm3\nu$. The first stem of $S^{7,4}$ modulo $3\nu$ gives the lower layers, the kernel of the map from $\pi_3(\operatorname{Sp})$ to its bottom cell the others. The generator $c$ of order $12$ has $\eta c=\eta_{\mathrm{top}}$ on $S^{7,4}$, and $\eta$ times the constant of order $2$ is $6c$ or the class below. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`, §4 and §6.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: symplectic_fiber_sequences
+        role: contributory
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem of KQ'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: BrunerRognes2021
+        locator: 'Example 3.15 (p. 131)'
+        note: 'the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: pi_5_3_of_s_3_2_c
     atlas: motivic_unstable
     title: $\pi_{5,3}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$
@@ -50415,6 +51284,73 @@ entries:
         - a1_homotopy_sheaf
         - complex_realization
     added: '2026-12-04'
+  - id: pi_3_s_3_2_weight_3
+    atlas: motivic_unstable
+    title: '$\pi_{6,3}(S^{3,2})$'
+    target:
+      p: 3
+      q: 2
+    source:
+      a: 6
+      b: 3
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{3}/3\oplus(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus\mu_{12}'
+      plain: 'K^M_3/3 + K^M_2/2 . K^M_1/2 + mu_12'
+    statement: '$\pi_{6,3}(S^{3,2})$, the contraction of weight $3$ of $\pi_3(\operatorname{SL}_2)$, is the direct sum of $\KM_3/3$, of a non-split extension of $\KM_1/2$ by $\KM_2/2$, and of $\mu_{12}$. Over $\mathbb{C}$ it is $\mathbb{Z}/12=\pi_6(S^3)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: '$\operatorname{SL}_2\to\operatorname{Sp}\to\operatorname{Sp}/\operatorname{Sp}_2$, where the quotient has the cells $S^{7,4}$ and $S^{11,6}$, the second attached by $\pm3\nu$. The first stem of $S^{7,4}$ modulo $3\nu$ gives the lower layers, the kernel of the map from $\pi_3(\operatorname{Sp})$ to its bottom cell the others. The generator $c$ of order $12$ has $\eta c=\eta_{\mathrm{top}}$ on $S^{7,4}$, and $\eta$ times the constant of order $2$ is $6c$ or the class below. The extensions are read off on constants, over $\mathbb{C}$. The proof: `research/motivic-groups-lower-weights.md`, §4 and §6.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: symplectic_fiber_sequences
+        role: contributory
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem of KQ'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: BrunerRognes2021
+        locator: 'Example 3.15 (p. 131)'
+        note: 'the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: pi_6_4_of_s_3_2_c
     atlas: motivic_unstable
     title: $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$
@@ -50555,6 +51491,7 @@ entries:
     lean:
       status: none
     added: '2026-12-26'
+
   - id: pi_3_s_3_2_weight_5
     atlas: motivic_unstable
     title: $\pi_{8,5}(S^{3,2})$
@@ -54684,6 +55621,70 @@ entries:
     lean:
       status: none
     added: '2026-12-26'
+  - id: mexc_g2_pi3_weight_3
+    atlas: motivic_exceptional
+    title: '$\pi_{6,3}(G_2)$'
+    target:
+      n: 2
+    source:
+      a: 6
+      b: 3
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbf{I}^{2}\oplus\KM_{3}/3\oplus\mu_{3}'
+      plain: 'I^2 + K^M_3/3 + mu_3'
+    statement: '$\pi_{6,3}(G_2)\cong\mathbf{I}^2\oplus\KM_3/3\oplus\mu_3$. Over $\mathbb{C}$ it is $\mathbb{Z}/3=\pi_6(G_2)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Away from $2$: in $\operatorname{SL}_3\to G_2\to S^{6,3}$ the boundary $S^{5,3}\to\operatorname{SL}_3\to\operatorname{SL}_3/\operatorname{SL}_2=S^{5,3}$ has degree $\pm2$, so it splits $\operatorname{SL}_3$, and $\pi_3(G_2)=\pi_3(\operatorname{SL}_2)$. Away from $3$: $\pi_3(G_2)=\pi_3(F_4)$, which is a power of $\mathbf{I}$ or $\W$ and killed by $2$ over these fields. So $\pi_3(G_2)_{-b}$ is the sum of its parts at $2$ and at $3$. The proof: `research/motivic-groups-exceptional-lower.md`, §3.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: p1_freudenthal
+        role: contributory
+    citations:
+      - ref: AsokHoyoisWendt2019Octonions
+        locator: 'Theorem 2.3.5 (arXiv 1704.03657v1)'
+        note: 'G_2/SL_3 is a smooth affine quadric, and the torsor is Nisnevich-locally trivial'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
+      - ref: AsokBachmannHopkins2023
+        locator: '§4.3, the text after Theorem 4.3.2 (v3)'
+        note: 'Morel’s suspension theorem, quoted from his Theorem 6.61'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: mexc_g2_pi2_weight_4
     atlas: motivic_exceptional
     title: '$\pi_{6,4}(G_2)=\mathbb{Z}/3$'
@@ -54713,6 +55714,70 @@ entries:
         Read in the arXiv version named, in the text layer. Theorem 3.4.9 states the group over a separably closed field; over the other fields it follows from Theorem 3.4.6 by contraction, our step.
     lean: {status: none}
     added: '2026-12-24'
+  - id: mexc_g2_pi3_weight_4
+    atlas: motivic_exceptional
+    title: '$\pi_{7,4}(G_2)$'
+    target:
+      n: 2
+    source:
+      a: 7
+      b: 4
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbf{I}^{1}\oplus\KM_{2}/3'
+      plain: 'I^1 + K^M_2/3'
+    statement: '$\pi_{7,4}(G_2)\cong\mathbf{I}\oplus\KM_2/3$. Over $\mathbb{C}$ it is $0=\pi_7(G_2)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Away from $2$: in $\operatorname{SL}_3\to G_2\to S^{6,3}$ the boundary $S^{5,3}\to\operatorname{SL}_3\to\operatorname{SL}_3/\operatorname{SL}_2=S^{5,3}$ has degree $\pm2$, so it splits $\operatorname{SL}_3$, and $\pi_3(G_2)=\pi_3(\operatorname{SL}_2)$. Away from $3$: $\pi_3(G_2)=\pi_3(F_4)$, which is a power of $\mathbf{I}$ or $\W$ and killed by $2$ over these fields. So $\pi_3(G_2)_{-b}$ is the sum of its parts at $2$ and at $3$. The proof: `research/motivic-groups-exceptional-lower.md`, §3.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: p1_freudenthal
+        role: contributory
+    citations:
+      - ref: AsokHoyoisWendt2019Octonions
+        locator: 'Theorem 2.3.5 (arXiv 1704.03657v1)'
+        note: 'G_2/SL_3 is a smooth affine quadric, and the torsor is Nisnevich-locally trivial'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
+      - ref: AsokBachmannHopkins2023
+        locator: '§4.3, the text after Theorem 4.3.2 (v3)'
+        note: 'Morel’s suspension theorem, quoted from his Theorem 6.61'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: mexc_g2_pi4_weight_4
     atlas: motivic_exceptional
     title: $\pi_{8,4}(G_2)[1/3]$
@@ -54772,6 +55837,70 @@ entries:
       kind: inversion
       at:
         - 3
+  - id: mexc_g2_pi3_weight_5
+    atlas: motivic_exceptional
+    title: '$\pi_{8,5}(G_2)$'
+    target:
+      n: 2
+    source:
+      a: 8
+      b: 5
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\W\oplus\KM_{1}/3'
+      plain: 'W + K^M_1/3'
+    statement: '$\pi_{8,5}(G_2)\cong\W\oplus\KM_1/3$. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_8(G_2)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Away from $2$: in $\operatorname{SL}_3\to G_2\to S^{6,3}$ the boundary $S^{5,3}\to\operatorname{SL}_3\to\operatorname{SL}_3/\operatorname{SL}_2=S^{5,3}$ has degree $\pm2$, so it splits $\operatorname{SL}_3$, and $\pi_3(G_2)=\pi_3(\operatorname{SL}_2)$. Away from $3$: $\pi_3(G_2)=\pi_3(F_4)$, which is a power of $\mathbf{I}$ or $\W$ and killed by $2$ over these fields. So $\pi_3(G_2)_{-b}$ is the sum of its parts at $2$ and at $3$. The proof: `research/motivic-groups-exceptional-lower.md`, §3.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: p1_freudenthal
+        role: contributory
+    citations:
+      - ref: AsokHoyoisWendt2019Octonions
+        locator: 'Theorem 2.3.5 (arXiv 1704.03657v1)'
+        note: 'G_2/SL_3 is a smooth affine quadric, and the torsor is Nisnevich-locally trivial'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
+      - ref: AsokBachmannHopkins2023
+        locator: '§4.3, the text after Theorem 4.3.2 (v3)'
+        note: 'Morel’s suspension theorem, quoted from his Theorem 6.61'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: mexc_g2_pi4_weight_5
     atlas: motivic_exceptional
     title: $\pi_{9,5}(G_2)[1/3]$
@@ -54827,6 +55956,70 @@ entries:
       kind: inversion
       at:
         - 3
+  - id: mexc_g2_pi3_weight_6
+    atlas: motivic_exceptional
+    title: '$\pi_{9,6}(G_2)$'
+    target:
+      n: 2
+    source:
+      a: 9
+      b: 6
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\W\oplus\mathbb{Z}/3'
+      plain: 'W + Z/3'
+    statement: '$\pi_{9,6}(G_2)\cong\W\oplus\mathbb{Z}/3$. Over $\mathbb{C}$ it is $\mathbb{Z}/6=\pi_9(G_2)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Away from $2$: in $\operatorname{SL}_3\to G_2\to S^{6,3}$ the boundary $S^{5,3}\to\operatorname{SL}_3\to\operatorname{SL}_3/\operatorname{SL}_2=S^{5,3}$ has degree $\pm2$, so it splits $\operatorname{SL}_3$, and $\pi_3(G_2)=\pi_3(\operatorname{SL}_2)$. Away from $3$: $\pi_3(G_2)=\pi_3(F_4)$, which is a power of $\mathbf{I}$ or $\W$ and killed by $2$ over these fields. So $\pi_3(G_2)_{-b}$ is the sum of its parts at $2$ and at $3$. The proof: `research/motivic-groups-exceptional-lower.md`, §3.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: p1_freudenthal
+        role: contributory
+    citations:
+      - ref: AsokHoyoisWendt2019Octonions
+        locator: 'Theorem 2.3.5 (arXiv 1704.03657v1)'
+        note: 'G_2/SL_3 is a smooth affine quadric, and the torsor is Nisnevich-locally trivial'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.13 (arXiv 1807.03365v1)'
+        note: 'Spin_9/Spin_7 = Q_15, Spin_7/G_2, Zariski-locally trivial'
+      - ref: AsokBachmannHopkins2023
+        locator: '§4.3, the text after Theorem 4.3.2 (v3)'
+        note: 'Morel’s suspension theorem, quoted from his Theorem 6.61'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
   - id: mexc_g2_pi4_weight_6
     atlas: motivic_exceptional
     title: $\pi_{10,6}(G_2)[1/3]$
@@ -54954,7 +56147,7 @@ entries:
         sub: \KM_3/2
         quotient: \KM_1/2\mathbin{.}\mathbb{Z}/2
         split: unknown
-    statement: 'For $\operatorname{char}k=0$: $\pi_{8,4}(F_4)$ has the layers $\KM_3/2$, $\KM_1/2$, $\mathbb{Z}/2$, from the bottom. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_{8}(F_4)$.'
+    statement: 'For $\operatorname{char}k=0$: $\pi_{8,4}(F_4)$ has the layers $\KM_3/2$, $\KM_1/2$, $\mathbb{Z}/2$, from the bottom. Over $\mathbb{C}$ it is $\mathbb{Z}/2=\pi_{8}(F_4)$. If $k$ contains an algebraically closed subfield, it is $\KM_3/2\oplus\KM_1/2\oplus\mathbb{Z}/2$ (`research/motivic-groups-exceptional-lower.md`, §2).'
     sketch: '$E_6/F_4$ is the variety of elements of norm $1$ in the split Albert algebra, and $S^{9,5}=Q_9\to E_6/F_4$ is an isomorphism on $\pi_i$ for $i\leq6$. Exactness gives the layers $\KM_{7-b}/2$ (from $\nu$ on $S^{9,5}$), $\KM_{5-b}/2$ (from $\eta_{\mathrm{top}}$) and, in weight $4$, $\mu_2$, up to quotients of the first two. They inject: the classes are detected in the étale realization over the field $F$, with the spectral sequence $H^s(F;\pi_t(F_4)(-b))\Rightarrow\pi_{t-s,b}$. The classical group $\pi_{10}(F_4)$ is $0$, and the only possible differential into $H^{7-b}(F;\pi_{11})$, from $H^0(F;\pi_9)$ in weight $4$, is $0$, since a generator of $\pi_9(F_4)=\mathbb{Z}/2$ is the realization of a map $S^{9,4}\to F_4$ over $\mathbb{Q}$.'
     techniques:
       - id: unstable_connectivity
@@ -54984,6 +56177,7 @@ entries:
     lean:
       status: none
     added: '2026-12-26'
+
   - id: mexc_f4_pi4_weight_5
     atlas: motivic_exceptional
     title: $\pi_{9,5}(F_4)$
@@ -55125,6 +56319,52 @@ entries:
     lean:
       status: none
     added: '2026-12-26'
+  - id: mexc_e6_pi4_weight_1
+    atlas: motivic_exceptional
+    title: '$\pi_{5,1}(E_6)$'
+    target:
+      n: 6
+    source:
+      a: 5
+      b: 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{4}'
+      plain: 'K^M_4'
+    statement: '$\pi_{5,1}(E_6)\cong\KM_4$: the family `mexc_e6_pi4` goes on in weight $1$ over these fields. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'As for `mexc_e6_pi4`: $\pi_4(E_6)_{-1}$ is a quotient of $\KM_4$, and the composite $\KM_4\to\pi_4(E_6)_{-1}\to\mathbf{K}^{\mathrm{Q}}_4$ is the natural map up to sign. It is injective, since the differentials of the motivic spectral sequence into $\KM_4$ have finite order and start at groups that are divisible over these fields. The proof: `research/motivic-groups-exceptional-lower.md`, §1.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    lean:
+      status: none
+    added: '2026-12-27'
+
 notes:
   - id: degree_winding_number_orientation
     kind: interpretation

@@ -36,8 +36,9 @@ SL_∞/SL_n and Sp_∞/Sp_{2n} have one sphere as a cell in every, or every seco
 
 - **Done**: π_{2m+2}(Sp_{2m}) for m ≥ 2 in weights ≥ 2m+3, and π_{n+1}(SL_n) for n ≥ 4 in weights ≥ n+3, the lowest weights over fields with a quadratically closed subfield: [`motivic-groups-metastable.md`](motivic-groups-metastable.md), in the atlas (SPEC §13.60).
 - **Done, one weight further**: SL_n in weights n+2 to n and Sp_{2m} in weight 2m+2, over fields with an algebraically closed subfield: [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md).
-- **Done, lower weights**: π_n(SL_n) in weights n to n−2 and π_{n+1}(SL_n) in weights n−1 and n−2; π_{2m+1}(Sp_{2m}) in weights 2m+3 to 2m−1 and π_{2m+2}(Sp_{2m}) in weights 2m+1 to 2m−1: [`motivic-groups-lower-weights.md`](motivic-groups-lower-weights.md).
-- **Next**: the weights below these (§6 of that note), then Spin_n, whose cells are the quadrics.
+- **Done, lower weights**: π_n(SL_n) in all weights ≤ n, π_3(SL_2) = π_3(S^{3,2}) in weights ≤ 3, and π_{n+1}(SL_n) in weights n−1 and n−2; π_{2m+1}(Sp_{2m}) in weights 2m+3 to 2m−2 and π_{2m+2}(Sp_{2m}) in weights 2m+1 to 2m−1: [`motivic-groups-lower-weights.md`](motivic-groups-lower-weights.md).
+- **Done, small rank**: π_4(SL_3) and π_4(S^{3,2}) in all weights ≥ 1, as the 2-stem of S^{7,4} is stable: [`motivic-groups-small-rank.md`](motivic-groups-small-rank.md).
+- **Next**: Spin_n, whose cells are the quadrics.
 - **Ends** where the 3-stem is needed, and for small n where the spheres are not stable.
 
 ## 4. Programme 2: the rank-one spaces and the exceptional ladder
@@ -50,7 +51,7 @@ SL_∞/SL_n and Sp_∞/Sp_{2n} have one sphere as a cell in every, or every seco
 | E_6/F_4 = {N = 1} ⊂ A^27 | S^{9,5}, S^{17,9}, S^{26,14} | π_i(F_4) = π_i(E_6) for i ≤ 2, and a boundary K^MW_5 → π_3(F_4) |
 | SL_{2n}/Sp_{2n}, SL_n/SO_n | S^{4j−3,2j−1}; mixed | unstable Bott periodicity |
 
-The cells of F_4/G_2 and E_6/F_4 are carried over from the compact groups and need a proof. First steps: the unsuspended cells of OP² (a conjecture in 1805.04338), then whether ΩOP² ≃ S^{7,4} × ΩS^{23,12}. An atlas "homogeneous spaces" with Pⁿ, HPⁿ, OP², Stiefel varieties and E_6/F_4 would hold the results; that is Konrad's decision.
+The cells of F_4/G_2 and E_6/F_4 are carried over from the compact groups and need a proof. First steps: the unsuspended cells of OP² (a conjecture in 1805.04338), then whether ΩOP² ≃ S^{7,4} × ΩS^{23,12}. An atlas "homogeneous spaces" with Pⁿ, HPⁿ, OP², Stiefel varieties and E_6/F_4 would hold the results; that is Konrad's decision. **Done meanwhile**, from E_6/F_4 and G_2/SL_3: π_4(F_4), π_4(G_2) away from 3 and π_3(G_2) in the weights ≥ 1 that were open: [`motivic-groups-exceptional-lower.md`](motivic-groups-exceptional-lower.md).
 
 ## 5. Programme 3: the affine Grassmannian
 

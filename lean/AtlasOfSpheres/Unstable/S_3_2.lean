@@ -110,4 +110,26 @@ theorem pi_3_s_3_2_weight_6 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: pi_3_s_3_2_weight_6
 
+-- ATLAS-STUB-BEGIN: pi_3_s_3_2_weight_1  sha256:f67d9e9438fbcdf1
+/-- Atlas `pi_3_s_3_2_weight_1`: $`\pi_{4,1}(S^{3,2})`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_5/3 + K^M_4/2 . K^M_3/2 . K^M_2/12 . K^M_1/2 + Z/2`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_3_s_3_2_weight_1/). -/
+theorem pi_3_s_3_2_weight_1 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 12) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) 2) X3 (X2) ∧ AbSheaf.Iso (UnstablePi k (MotSphere k 3 2) 4 1) (AbSheaf.sum (AbSheaf.modN (KMSm k 5) 3) (AbSheaf.sum (X3) (AbSheaf.const k (ZMod 2)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_3_s_3_2_weight_1
+
+-- ATLAS-STUB-BEGIN: pi_3_s_3_2_weight_2  sha256:583c6aadf1a485da
+/-- Atlas `pi_3_s_3_2_weight_2`: $`\pi_{5,2}(S^{3,2})`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_4/3 + K^M_3/2 . K^M_2/2 . K^M_1/12 + Z/2`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_3_s_3_2_weight_2/). -/
+theorem pi_3_s_3_2_weight_2 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) 12) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X2 (X1) ∧ AbSheaf.Iso (UnstablePi k (MotSphere k 3 2) 5 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 4) 3) (AbSheaf.sum (X2) (AbSheaf.const k (ZMod 2)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_3_s_3_2_weight_2
+
 end AtlasOfSpheres.Unstable

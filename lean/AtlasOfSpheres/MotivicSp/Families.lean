@@ -201,20 +201,20 @@ theorem msp_second_unstable_even_w1 (k : Type*) [Field k] [CharZero k] (hac : Co
   sorry
 -- ATLAS-STUB-END: msp_second_unstable_even_w1
 
--- ATLAS-STUB-BEGIN: msp_second_unstable_odd_wm2  sha256:ddd097ebc5361292
+-- ATLAS-STUB-BEGIN: msp_second_unstable_odd_wm2  sha256:746ec4484f1a08fb
 /-- Atlas family `msp_second_unstable_odd_wm2`: $`\pi_{4m+1,2m}(\operatorname{Sp}_{2m})`, $`m` odd.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_3/2 . (K^M_2/2 . K^M_1/@{2*factorial(2*m+1)})) + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/f/msp_second_unstable_odd_wm2/). -/
+Value: `K^M_3/2 . K^M_2/2 . K^M_1/@{2*factorial(2*m+1)} + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/f/msp_second_unstable_odd_wm2/). -/
 theorem msp_second_unstable_odd_wm2 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 3 ∧ m < 498 ∧ m % 2 = 1 ∧ m % 3 ≠ 1) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (4 * m) + 1) (h3 : 0 ≤ 2 * (factorialZ ((2 * m) + 1) : ℤ)) :
     ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) (Int.toNat (2 * (factorialZ ((2 * m) + 1) : ℤ)))) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X2 (X1) ∧ AbSheaf.Iso (UnstablePi k (MotSp k (Int.toNat (2 * m))) (Int.toNat ((4 * m) + 1)) (Int.toNat (2 * m))) (AbSheaf.sum (X2) (AbSheaf.const k (ZMod 2))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: msp_second_unstable_odd_wm2
 
--- ATLAS-STUB-BEGIN: msp_second_unstable_odd_wm3  sha256:0c4d676fec8bbc36
+-- ATLAS-STUB-BEGIN: msp_second_unstable_odd_wm3  sha256:2a8a1dc6c21f3d83
 /-- Atlas family `msp_second_unstable_odd_wm3`: $`\pi_{4m,2m-1}(\operatorname{Sp}_{2m})`, $`m` odd.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_4/2 . (K^M_3/2 . (K^M_2/@{2*factorial(2*m+1)} . K^M_1/2))) + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/f/msp_second_unstable_odd_wm3/). -/
+Value: `K^M_4/2 . K^M_3/2 . K^M_2/@{2*factorial(2*m+1)} . K^M_1/2 + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/f/msp_second_unstable_odd_wm3/). -/
 theorem msp_second_unstable_odd_wm3 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 3 ∧ m < 498 ∧ m % 2 = 1 ∧ m % 3 ≠ 1) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ 4 * m) (h3 : 0 ≤ (2 * m) - 1) (h4 : 0 ≤ 2 * (factorialZ ((2 * m) + 1) : ℤ)) :
     ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) (Int.toNat (2 * (factorialZ ((2 * m) + 1) : ℤ)))) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) 2) X3 (X2) ∧ AbSheaf.Iso (UnstablePi k (MotSp k (Int.toNat (2 * m))) (Int.toNat (4 * m)) (Int.toNat ((2 * m) - 1))) (AbSheaf.sum (X3) (AbSheaf.const k (ZMod 2))) := by
 -- ATLAS-PROOF (human-owned below this line)
