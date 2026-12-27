@@ -8,6 +8,24 @@ module
 public import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.Fibration
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 
+/-!
+# The Mayer–Vietoris sequence of a pullback along a Kan fibration
+
+Let `F` be the pullback of a Kan fibration `p : P ⟶ B` along `ρ : X ⟶ B`, all Kan complexes with
+compatible base points.
+
+* `pullbackδ`: the boundary $`\pi_{n+1}(B) \to \pi_n(F)`, the connecting map of `p` followed by the
+  inclusion of the fibre; it is trivial on the image of `P` (`pullbackδ_map`) and natural in the
+  square (`pullbackδ_natural`).
+* `exists_mul_of_pullbackδ_eq_one`: a class with trivial boundary is a product of a class from `P`
+  and a class from `X`.
+* `exists_of_map_eq`: classes of `P` and `X` that agree in `B` come from a class of `F`.
+
+The input is `exists_mul_of_δ_eq`: two classes with the same image under the connecting map differ
+by a class from the total space, also in degree 1, where the target of the connecting map is only a
+set.
+-/
+
 @[expose] public section
 
 universe u
@@ -31,7 +49,9 @@ section Coset
 variable {E B : SSet.{u}} {p : E ⟶ B} [Fibration p] [KanComplex B]
   {b : B _⦋0⦌} {e : E _⦋0⦌} (he : p.app _ e = b)
 
-/-- *Exactness as cosets* -/
+/-- *Two classes of the base with the same image under the connecting map differ by a class from the
+total space.* In degree 1 the difference is a face of a filled horn; in higher degrees the
+connecting map is a homomorphism. -/
 theorem exists_mul_of_δ_eq (n : ℕ) (x y : π (n + 1) B b) (h : δ p he n x = δ p he n y) :
     ∃ a : π (n + 1) E e, x = π.map p he a * y := by
   have : KanComplex E := isFibrant_of_fibration p
@@ -90,22 +110,26 @@ variable {F P X B : SSet.{u}} {t : F ⟶ P} {q : F ⟶ X} {p : P ⟶ B} {ρ : X 
 
 omit [Fibration p] [KanComplex X] [KanComplex B] in
 include hρ in
+/-- On the fibre over the image of the base point of `X`, `p` is constant. -/
 lemma fiber_w : (fiber p b₀).ι ≫ p = const x₀ ≫ ρ := by rw [fiber.ι_comp, const_comp, hρ]
 
-/-- The fibre of `p` in the pullback -/
+/-- The fibre of `p`, as the fibre of the pullback over the base point of `X`. -/
 def fiberIncl : (fiber p b₀ : SSet) ⟶ F :=
   sq.lift (fiber p b₀).ι (const x₀) (fiber_w hρ)
 
 omit [Fibration p] [KanComplex X] [KanComplex B] in
+/-- The inclusion of the fibre in the pullback, followed by the projection to `P`. -/
 @[reassoc (attr := simp)]
 lemma fiberIncl_fst : fiberIncl sq hρ ≫ t = (fiber p b₀).ι := sq.lift_fst _ _ _
 
 omit [Fibration p] [KanComplex X] [KanComplex B] in
+/-- The inclusion of the fibre in the pullback is constant in `X`. -/
 @[reassoc (attr := simp)]
 lemma fiberIncl_snd : fiberIncl sq hρ ≫ q = const x₀ := sq.lift_snd _ _ _
 
 omit [Fibration p] [KanComplex X] [KanComplex B] in
 include ht hq in
+/-- The inclusion of the fibre in the pullback preserves the base points. -/
 lemma fiberIncl_app_basePoint :
     (fiberIncl sq hρ).app _ (fiber.basePoint p hp) = f₀ := by
   have h := (Types.isPullback_iff _ _ _ _).1 (sq.map ((evaluation _ _).obj (.op ⦋0⦌)))
@@ -118,18 +142,20 @@ lemma fiberIncl_app_basePoint :
     exact (show (const x₀ : (fiber p b₀ : SSet) ⟶ X).app _ (fiber.basePoint p hp) = x₀ by
       simp).trans hq.symm
 
-/-- The boundary map -/
+/-- The boundary map $`\pi_{n+1}(B) \to \pi_n(F)` of a pullback along a Kan fibration. -/
 def pullbackδ (n : ℕ) (w : π (n + 1) B b₀) : π n F f₀ :=
   π.map (fiberIncl sq hρ) (fiberIncl_app_basePoint sq ht hq hp hρ) (δ p hp n w)
 
 omit [KanComplex X] in
+/-- The boundary of a class from `P` is trivial. -/
 lemma pullbackδ_map (n : ℕ) (a : π (n + 1) P p₀) :
     pullbackδ sq ht hq hp hρ n (π.map p hp a) = 1 := by
   rw [pullbackδ, δ_map, π.map_one]
 
 variable [Fibration q]
 
-/-- exactness at `B` -/
+/-- *Exactness at the base*: a class with trivial boundary is the product of a class from `P` and a
+class from `X`. -/
 theorem exists_mul_of_pullbackδ_eq_one (n : ℕ) (w : π (n + 1) B b₀)
     (hw : pullbackδ sq ht hq hp hρ n w = 1) :
     ∃ (a : π (n + 1) P p₀) (v : π (n + 1) X x₀), w = π.map p hp a * π.map ρ hρ v := by
@@ -153,7 +179,8 @@ theorem exists_mul_of_pullbackδ_eq_one (n : ℕ) (w : π (n + 1) B b₀)
   exact (π_map_retract k _ hkm hk₀ (fiberMap_app_basePoint t ρ sq.w hq hp ht hρ) _).symm
 
 include sq in
-/-- gluing -/
+
+/-- *Gluing*: classes of `P` and `X` that agree in `B` come from a class of the pullback. -/
 theorem exists_of_map_eq (n : ℕ) (a : π (n + 1) P p₀) (v : π (n + 1) X x₀)
     (h : π.map p hp a = π.map ρ hρ v) :
     ∃ x : π (n + 1) F f₀, π.map t ht x = a ∧ π.map q hq x = v := by
@@ -200,6 +227,7 @@ variable {F P X B F' P' X' B' : SSet.{u}} {t : F ⟶ P} {q : F ⟶ X} {p : P ⟶
   (hB : κB.app _ b₀ = b₀')
 
 include w₁ w₂ w₃ hP hX in
+
 /-- The boundary map is natural in the pullback square. -/
 theorem pullbackδ_natural (n : ℕ) (w : π (n + 1) B b₀) :
     π.map κF hF (pullbackδ sq ht hq hp hρ n w) =

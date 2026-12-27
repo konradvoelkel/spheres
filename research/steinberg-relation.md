@@ -1,12 +1,12 @@
-# The Steinberg relation in motivic homotopy: a Lean proof from named hypotheses
+# The Steinberg relation in motivic homotopy: a Lean proof
 
-> 2026-12-27, asked for by Konrad. State: the statement and its hypotheses are in `lean/AtlasOfSpheres/Theory/Conditional/SteinbergRelation.lean`, with the algebraic core of the proof; the rest of the proof is on paper (§2). A fresh reader (another instance of Claude) found no error in it. Not for 0.11.0.
+> 2026-12-27, asked for by Konrad. State: *proved in Lean, without hypotheses*, for every pointed motivically fibrant space over a quasi-compact separated base (`MotSpaceFtOn.steinbergRelation` in `lean/AtlasOfSpheres/Theory/Motivic/MotivicSteinberg.lean`). On paper, not in Lean: that this says that the suspended map $\Sigma\,\mathrm{st}$ is null (§1). A fresh reader (another instance of Claude) found no error in the argument of §2 before it was formalized. Not for 0.11.0.
 
 ## 1. What is to be proved
 
 *Theorem (Hoyois 2018).* For every scheme $S$ the suspension of $\mathrm{st}\colon(\mathbb A^1\smallsetminus\{0,1\})_+\to\mathbb G_m\wedge\mathbb G_m$, $a\mapsto(a,1-a)$, is null in the pointed motivic homotopy category.
 
-**The form for Lean** (`SteinbergRelation`). $S$ is quasi-compact and separated, so that it lies in our site. $Z$ is a pointed motivically fibrant space over $S$ and $n\ge0$. Let $\alpha\in\pi_{n+1}(Z(\mathbb G_m\times\mathbb G_m))$ be trivial wherever one of the coordinates is 1. Then $\alpha$ is trivial at each point $(a,b)$ with $a+b=1$.
+**The form in Lean** (`SteinbergRelation`). $S$ is quasi-compact and separated, so that it lies in our site. $Z$ is a pointed motivically fibrant space over $S$ and $n\ge0$. Let $\alpha\in\pi_{n+1}(Z(\mathbb G_m\times\mathbb G_m))$ be trivial wherever one of the coordinates is 1. Then $\alpha$ is trivial at each point $(a,b)$ with $a+b=1$.
 
 *Why this is the theorem.* For fibrant $Z$ we have $[\Sigma(X_+),Z]=\pi_1(Z(X))$, and $[\Sigma(\mathbb G_m\wedge\mathbb G_m),Z]$ is the subgroup of the $\alpha\in\pi_1(Z(\mathbb G_m^2))$ that are trivial on both axes. It is the whole subgroup, and injects, because the axes split off after one suspension. So the statement for $n=0$ and all $Z$ says that $\Sigma\,\mathrm{st}$ induces the trivial map on $[-,Z]$ for all $Z$, that is, that it is null. This translation is not in Lean yet. It also uses that the library's fibrant spaces are those of the literature, which is not formalized. Hoyois proves a little more: already the Zariski localization makes $\Sigma\,\mathrm{st}$ null.
 
@@ -31,24 +31,22 @@ It follows Hoyois, but without the blow-up and without a suspension: only gluing
 
 *The equations, checked by hand.* $V$: $y-1=xz$. For $(a,1-a,-1)$: $-a=-a$, and $y=1-a\neq0$. For $(0,1,z)$: $0=0$, $y=1$. For $(x,1,0)$: $0=0$, $y=1$. $W$: $x-1=yz$. For $(a,1-a,-1)$: $a-1=-(1-a)$, and $x=a\ne0$.
 
-## 3. The hypotheses
+*In Lean* step 1 is `MayerVietoris.exists_mul` (parts 1 and 2, for any two functions) and `exists_extension`, step 3 is `steinbergRelation`. Both $T'$ are described by the maps into them, so no isomorphism of schemes is written down, and maps are compared on coordinates (`AffinePoints.lean`), over every base at once.
 
-| Name | What it says | Where it is true | Can it be proved here? |
-|---|---|---|---|
-| `MayerVietoris Z n` | for distinguished squares: classes that agree on $W$ glue; a boundary map $\pi_{n+1}(Z(W))\to\pi_n(Z(X))$, natural, whose fibre over the base point is the set of products $u|\cdot v|$ | every motivically fibrant $Z$: its values on such a square are a homotopy pullback | probably: `hoPushoutπ` is a localizing map, and `MotivicFibrantCoproduct.lean` has the proof for disjoint squares. Missing: the exact sequence of a homotopy pullback |
-| `LineInvariant Z n` | $U\times\mathbb A^1\to U$ induces bijections on $\pi_{n+1}$ and $\pi_n$ | every motivically fibrant $Z$ | probably, by the same lemma (`isWeakHomotopyEquivalence_map_of_lift`) |
+## 3. The two inputs
 
-Neither mentions the Steinberg relation, $\mathbb G_m$ or Lemma 2 of Hu and Kriz. That lemma is not assumed; step 1 takes its place. If both are proved, the theorem has no hypotheses left. The aim is that, not a conditional theorem.
+| Name | What it says | Proof in Lean |
+|---|---|---|
+| `MayerVietoris G P` | for two opens that cover: a natural boundary $G(V\cap W)\to P(V\cup W)$, trivial on classes from the first open; a class with trivial boundary is a product; classes that agree on the intersection glue | `SPsh.mayerVietoris`. The comparison map of the homotopy pushout is one of the localizing maps, and maps out of the homotopy pushout are a pullback along a Kan fibration (`MotivicMayerVietoris.lean`, `KanComplex/MayerVietoris.lean`) |
+| `LineInvariant G P` | every class over $U\times\mathbb A^1$ comes from $U$ | `SPsh.lineInvariant`, by the same lemma (`isWeakHomotopyEquivalence_map_of_lift`) |
 
-## 4. The plan
+They hold for $G=\pi_{n+1}(Z(-))$ and $P=\pi_n(Z(-))$ for every fibrant $Z$. Neither mentions the Steinberg relation, $\mathbb G_m$ or Lemma 2 of Hu and Kriz; step 1 takes the place of that lemma.
 
-1. *Core* (in Lean): the group theory of steps 1 and 3, `exists_extension` and `st_eq_one`.
-2. *The schemes*: $\mathbb A^2$, $V$, $T$, $W$ as objects of the site, three squares as `DistSquare` (the two of step 1 and $\mathbb A^1=(\mathbb A^1\smallsetminus1)\cup(\mathbb A^1\smallsetminus0)$), the lines as maps. The $W$ of a `DistSquare` is a chosen pullback, so the two $T'$ need an isomorphism between them. First over affine $S$, with rings; then over all quasi-compact separated $S$ by pullback from $\operatorname{Spec}\mathbb Z$. This is the long part.
-3. *The conditional theorem* from 1 and 2.
-4. *`LineInvariant`*, then *`MayerVietoris`*, as theorems on fibrant spaces.
-5. *The translation* to $\Sigma\,\mathrm{st}$ and the symbols $[a][1-a]$ in $\pi_1$ of a fibrant replacement of $S^1\wedge\mathbb G_m\wedge\mathbb G_m$.
+## 4. What is left
 
-**Stop and ask** if step 4 needs a new theory of homotopy pullbacks.
+1. *The translation* of §1 to $\Sigma\,\mathrm{st}$, for our library's model structure.
+2. *The symbols* $[a][1-a]=0$ in $\pi_1$ of a fibrant replacement of $S^1\wedge\mathbb G_m\wedge\mathbb G_m$, from the theorem for that one $Z$.
+3. That the library's fibrant spaces are those of the literature. This is open for the whole motivic part, not only here.
 
 ## 5. Sources
 
