@@ -827,3 +827,8 @@ Each argument of our own named here was read by a second instance of Claude with
 
 - `c2_stable_pi_15_12`, `_16_12`, `_17_12`, `mahowald_1967_so_metastable`, `so_metastable_stunted_projective`. The basis is now our own computation of $\pi_{n+k}(P_n)$ (`research/stunted-projective-groups.md`, §§2, 3 and 6), unrefereed; Mahowald 1967, Table 4.1, is a confirmation. A second instance of Claude followed steps 20 to 25 (step 26 there), computed Ext again with the Λ-algebra in part of the range, and compared the differentials with 40 $C_2$-stems of the atlas. Not derived by hand: the differentials for $n=23$ to $37$. Guillou–Isaksen, Figure 14.5 (v1, pp. 95–97), as rendered.
 - `mahowald_image_of_j_nonvanishing`: only the roles of the citations changed; nothing read anew.
+
+## Log, 2026-12-27 (Claude: the last open groups at 3 of four classical groups)
+
+- `su_5_6_degrees_31_35_odd_part`, `sp_3_4_degrees_33_34_odd_part`, `so_7_to_10_degrees_33_34_odd_part`. Imanishi 1967, p. 223, (1.1) to (1.3); Oka 1969, pp. 163, 188–190, (6.5), (6.7), (6.8)(i) to (viii): as rendered. Harris, Toda and Mimura–Toda were read earlier, not again.
+- **The 16 groups are ours**, unrefereed. A second instance of Claude derived the 3-parts of the eight groups of $\operatorname{SU}$ and $\operatorname{Sp}$ before opening them, by K-theory in another basis and an unstable Adams $E_2$-term: no difference. Of the 125 agreements with groups that the atlas had, only 18 test the rule for $\beta$ classes; the same recipe agrees with Imanishi's theorems in 402 groups outside the atlas.
