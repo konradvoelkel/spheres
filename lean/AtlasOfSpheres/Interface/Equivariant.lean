@@ -18,6 +18,7 @@ import AtlasOfSpheres.Theory.Equivariant.EquivariantHopf
 import AtlasOfSpheres.Theory.Equivariant.EquivariantFixedSection
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSquare
 import AtlasOfSpheres.Theory.Equivariant.EquivariantEvenHopf
+import AtlasOfSpheres.Theory.Equivariant.EquivariantHopfShift
 
 /-!
 # The notions of the `C₂`-equivariant atlases

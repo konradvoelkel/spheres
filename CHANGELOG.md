@@ -107,7 +107,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
   sphere holds integrally over all fields, by Röndigs–Spitzweck–Østvær and a recent preprint of Bachmann and Hopkins; the last step is ours. New: eleven integral groups of $E_7$ and $E_8$ (Mimura–Toda 1991), a splitting of the
   realization in $\pi_{9,6}(\mathbb{A}^2\smallsetminus0)$, and proofs of two cases of what Bredon announced, from groups of Araki and Iriye. No value of the atlas changes.
 - **Corrected: false equations between names on the Ext pages**, for example "h₁²d₀ = h₀⁴h₁h₄" in stem 16, where the right-hand side is 0. Two names are now equated only where both are exactly that class (`web/lib/ext.mjs`).
-- **More of the $C_2$-equivariant stable stems proved in Lean**: $\pi_{1,1}\cong\mathbb{Z}$, $\pi_{1,2}=0$, $\pi_{2,2}\cong\mathbb{Z}$, $\pi_{2,3}=0$, $\pi_{2,4}\cong(\mathbb{Z}/2)^2$, $\pi_{2,5}\cong\mathbb{Z}/2$ (stem, weight),
+- **More of the $C_2$-equivariant stable stems proved in Lean**: $\pi_{1,1}\cong\mathbb{Z}$, $\pi_{1,2}=0$, $\pi_{2,2}\cong\mathbb{Z}$, $\pi_{2,3}=0$, $\pi_{2,4}\cong(\mathbb{Z}/2)^2$, $\pi_{2,5}\cong\mathbb{Z}/2$, $\pi_{1,0}\cong(\mathbb{Z}/2)^2\oplus\pi_1$, $\pi_{2,1}\cong\mathbb{Z}/2\oplus\pi_1$ (stem, weight),
   stem 0 in the weights $-1$ to $-9$, and the rational stems. Two maps are proved too: the geometric fixed points are onto for $s\geq2w$ and split for $s>2w$. On the way, Serre's theorem on the rational homotopy groups of
   spheres. No statement changed.
 - **Lean: our docstrings are in Verso**, Lean's own markup, as mathlib's since 2026-12-18. Comments only: no statement and no proof changed. The generator of the statements writes Verso too, and escapes the free text of the data, since
