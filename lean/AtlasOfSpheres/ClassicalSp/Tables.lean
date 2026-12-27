@@ -855,4 +855,34 @@ theorem sp3_degrees_30_to_35_odd_part.n3_i35 :
   sorry
 -- ATLAS-STUB-END: sp3_degrees_30_to_35_odd_part.n3_i35
 
+-- ATLAS-STUB-BEGIN: sp_3_4_degrees_35_36_odd_part.n3_i36  sha256:bb1214e8ad74483e
+/-- Atlas table cell `sp_3_4_degrees_35_36_odd_part.n3_i36`: No odd torsion in $`\pi_{35}(\operatorname{Sp}(4))`, $`\pi_{36}(\operatorname{Sp}(3))`, $`\pi_{36}(\operatorname{Sp}(4))`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_3_4_degrees_35_36_odd_part/). -/
+theorem sp_3_4_degrees_35_36_odd_part.n3_i36 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 36)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_3_4_degrees_35_36_odd_part.n3_i36
+
+-- ATLAS-STUB-BEGIN: sp_3_4_degrees_35_36_odd_part.n4_i35  sha256:c50d11ea0053b930
+/-- Atlas table cell `sp_3_4_degrees_35_36_odd_part.n4_i35`: No odd torsion in $`\pi_{35}(\operatorname{Sp}(4))`, $`\pi_{36}(\operatorname{Sp}(3))`, $`\pi_{36}(\operatorname{Sp}(4))`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_3_4_degrees_35_36_odd_part/). -/
+theorem sp_3_4_degrees_35_36_odd_part.n4_i35 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 4 35)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_3_4_degrees_35_36_odd_part.n4_i35
+
+-- ATLAS-STUB-BEGIN: sp_3_4_degrees_35_36_odd_part.n4_i36  sha256:5ca2df2c3e77c2a8
+/-- Atlas table cell `sp_3_4_degrees_35_36_odd_part.n4_i36`: No odd torsion in $`\pi_{35}(\operatorname{Sp}(4))`, $`\pi_{36}(\operatorname{Sp}(3))`, $`\pi_{36}(\operatorname{Sp}(4))`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_3_4_degrees_35_36_odd_part/). -/
+theorem sp_3_4_degrees_35_36_odd_part.n4_i36 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 4 36)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_3_4_degrees_35_36_odd_part.n4_i36
+
 end AtlasOfSpheres.ClassicalSp

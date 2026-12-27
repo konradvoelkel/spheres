@@ -26,7 +26,6 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`c2-lower-bounds-ko.md`](c2-lower-bounds-ko.md) | a proof of the lower bounds for $C_2$-equivariant stems that $ko_{C_2}$ sees, without the preprints that state them |
 | [`stunted-projective-groups.md`](stunted-projective-groups.md) | the 2-primary stable homotopy of stunted projective spaces in 18 places, and with it groups of $\operatorname{SO}(n)$ in degrees 30 to 36: orders by program, four extensions by hand |
 | [`nonzero-groups-odd-spheres.md`](nonzero-groups-odd-spheres.md) | a proof that $\pi_{n+k}(S^n)\neq0$ for $n\equiv3,5$ mod 8, $n>3$, $k\geq n$, without Theorem 1.5 of Mahowald 1982 |
-| [`c2-unstable-splitting.md`](c2-unstable-splitting.md) | proofs of unstable $C_2$-groups from classical ones: few sign coordinates in the source, none in the target, or up to four more in the source in low stems; from §16 on the targets up to $S^4$ through the group $S^3$ |
 | [`c2-unstable-splitting.md`](c2-unstable-splitting.md) | proofs of unstable $C_2$-groups from classical ones: few sign coordinates in the source, none in the target, or up to four more in the source in low stems; from §16 on the targets up to $S^4$ through the group $S^3$, and single cells up to $S^6$ |
 | [`tau-multiples.md`](tau-multiples.md) | differentials on τ-multiples; §9 has the proofs of the step to the sphere |
 | [`tau-extensions.md`](tau-extensions.md) | hidden extensions across τ; the ledger of arguments with proof trees |
