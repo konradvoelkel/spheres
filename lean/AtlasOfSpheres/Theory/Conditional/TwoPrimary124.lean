@@ -20,6 +20,10 @@ all of them.* The steps:
   $`(124, 15)`. If the class in $`(124, 19)` is not hit, it detects a double too. So $`2\pi` has at
   least two elements if one of them is left, and four if both are.
 
+*A second theorem* has one more hypothesis, an argument of ours: the class in $`(125, 9)` hits
+nothing in the stem. Then one of three groups is left, with $`(n + 2j, j)` one of $`(6, 1)`,
+$`(6, 2)` and $`(7, 2)` (`twoPrimary_stableStem_124_three`).
+
 ## Generality
 
 `TopCellTable.card_stage` holds for any stem; the rest is this stem only.
@@ -148,8 +152,8 @@ theorem four_nsmul (x : H.lifts.S.Group) : 2 ^ 2 • x = 0 := by
   rwa [← mul_nsmul'] at h3
 
 include H in
-/-- *The group*, if the hypotheses hold. -/
-theorem exists_nonempty_addEquiv : ∃ n j : ℕ,
+/-- *The group*, if the hypotheses hold, with the number of classes that are left. -/
+theorem exists_nonempty_addEquiv : ∃ n j : ℕ, n + 2 * j = (table124 H.c).permanents ∧
     (n + 2 * j, j) ∈ [(5, 0), (5, 1), (6, 1), (6, 2), (7, 2)] ∧
       Nonempty (G ≃+ (Fin n → ZMod 2) × (Fin j → ZMod 4)) := by
   obtain ⟨h, -, -, h3, h4, h5, h6, h7, h8⟩ := checks _ H.mem
@@ -195,7 +199,7 @@ theorem exists_nonempty_addEquiv : ∃ n j : ℕ,
       (k = 7 → 2 ≤ j) → (k, j) ∈ [(5, 0), (5, 1), (6, 1), (6, 2), (7, 2)] := by
     intro k j h1 h2 h3
     interval_cases k <;> interval_cases j <;> simp
-  refine ⟨(table124 H.c).permanents - 2 * j, j, ?_, ?_⟩
+  refine ⟨(table124 H.c).permanents - 2 * j, j, Nat.sub_add_cancel (by lia), ?_, ?_⟩
   · rw [Nat.sub_add_cancel (by lia)]
     exact hmem _ j h4 h5 hj2 hj4 hj6 hj7
   exact (nonempty_addEquiv_of_two_layers (p := 2) (k := j)
@@ -209,7 +213,30 @@ $`(\mathbb{Z}/2)^n \oplus (\mathbb{Z}/4)^j` with $`(n + 2j, j)` in the list, if 
 theorem twoPrimary_stableStem_124 (H : Stem124Two (TwoPrimaryStem 124)) :
     ∃ n j : ℕ, (n + 2 * j, j) ∈ [(5, 0), (5, 1), (6, 1), (6, 2), (7, 2)] ∧
       Nonempty (TwoPrimaryStem 124 ≃+ (Fin n → ZMod 2) × (Fin j → ZMod 4)) :=
-  H.exists_nonempty_addEquiv
+  let ⟨n, j, _, h⟩ := H.exists_nonempty_addEquiv
+  ⟨n, j, h⟩
+
+/-- *The hypotheses with one more.* -/
+structure Stem124TwoNine (G : Type*) [AddCommGroup G] extends Stem124Two G where
+  /-- *The class in $`(125, 9)` hits nothing* (ours): no hit has one of its lengths $`7`, $`10` and
+  $`14`. -/
+  nine : ∀ x ∈ c, x.2 ∉ [(7 : ℤ), 10, 14]
+
+/-- *Conditional: the 2-primary part of the stem $`124` is one of three groups*,
+$`(\mathbb{Z}/2)^4 \oplus \mathbb{Z}/4`, $`(\mathbb{Z}/2)^2 \oplus (\mathbb{Z}/4)^2` or
+$`(\mathbb{Z}/2)^3 \oplus (\mathbb{Z}/4)^2`, if the hypotheses `Stem124TwoNine` hold.
+
+Proof: only one class can be hit, so six or seven classes are left. -/
+theorem twoPrimary_stableStem_124_three (H : Stem124TwoNine (TwoPrimaryStem 124)) :
+    ∃ n j : ℕ, (n, j) ∈ [(4, 1), (2, 2), (3, 2)] ∧
+      Nonempty (TwoPrimaryStem 124 ≃+ (Fin n → ZMod 2) × (Fin j → ZMod 4)) := by
+  have key : ∀ c ∈ hits124, (∀ x ∈ c, x.2 ∉ [(7 : ℤ), 10, 14]) → 6 ≤ (table124 c).permanents := by
+    decide +kernel
+  have h6 := key _ H.mem H.nine
+  obtain ⟨n, j, h, hmem, e⟩ := H.toStem124Two.exists_nonempty_addEquiv
+  refine ⟨n, j, ?_, e⟩
+  simp only [List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at hmem ⊢
+  lia
 
 /-! ## The models -/
 
@@ -221,20 +248,22 @@ def modelChains124 : List (List (ℤ × ℤ) × List (List ℤ × ℤ)) :=
     ([(19, 10)], [([15, 16], 0), ([14, 23], 0), ([10], 0), ([13], 0)]),
     ([], [([15, 16], 0), ([14, 19], 0), ([10], 0), ([13], 0), ([23], 0)])]
 
-/-- *The hypotheses for the stem $`124` do not contradict each other*: and do not decide
-between the five groups: there is a model with each. The models are not the Adams spectral
-sequence. -/
-theorem exists_model_stem124Two :
-    ∀ m ∈ modelChains124, Nonempty (Stem124Two (Model m.2)) := by
-  have key : ∀ m ∈ modelChains124, m.1 ∈ hits124 ∧ (table124 m.1).ChainsFit m.2 ∧
-      (∀ (c : Fin m.2.length) (a : ZMod (2 ^ m.2[c].1.length)),
-        2 ^ below m.2[c].1 14 ∣ a.val → 2 ^ below m.2[c].1 16 ∣ (2 • a).val) ∧
-      (∀ s ∈ [(16 : ℤ), 19], m.1.lookup s = .none →
-        ∃ (c : Fin m.2.length) (a : ZMod (2 ^ m.2[c].1.length)),
-          2 ^ below m.2[c].1 s ∣ (2 • a).val ∧ ¬ 2 ^ below m.2[c].1 (s + 1) ∣ (2 • a).val) := by
-    decide +kernel
-  intro m hm
-  obtain ⟨h1, h2, h3, h4⟩ := key m hm
+/-- *The chains fit a case*: all conditions are computations. -/
+def ModelFits124 (c : List (ℤ × ℤ)) (cs : List (List ℤ × ℤ)) : Prop :=
+  (∀ (d : Fin cs.length) (a : ZMod (2 ^ cs[d].1.length)),
+    2 ^ below cs[d].1 14 ∣ a.val → 2 ^ below cs[d].1 16 ∣ (2 • a).val) ∧
+  ∀ s ∈ [(16 : ℤ), 19], c.lookup s = .none →
+    ∃ (d : Fin cs.length) (a : ZMod (2 ^ cs[d].1.length)),
+      2 ^ below cs[d].1 s ∣ (2 • a).val ∧ ¬ 2 ^ below cs[d].1 (s + 1) ∣ (2 • a).val
+
+instance (c : List (ℤ × ℤ)) (cs : List (List ℤ × ℤ)) : Decidable (ModelFits124 c cs) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- *Chains that fit a case give a model of it.* -/
+theorem exists_model_of_fits {m : List (ℤ × ℤ) × List (List ℤ × ℤ)} (h1 : m.1 ∈ hits124)
+    (h2 : (table124 m.1).ChainsFit m.2) (h : ModelFits124 m.1 m.2) :
+    ∃ H : Stem124Two (Model m.2), H.c = m.1 := by
+  obtain ⟨h3, h4⟩ := h
   have h5 : ∀ s ∈ [(16 : ℤ), 19], m.1.lookup s = .none →
       ∃ y : (TopCellTable.modelHypotheses h2).S.Group,
         2 • y ∈ (filtration (TopCellTable.modelHypotheses h2).finite_S).stage s ∧
@@ -259,6 +288,35 @@ theorem exists_model_stem124Two :
     fourteen := fun (y : Model m.2) hy ↦ (h2.stage_iff _).2 (h2.mem_filt.2 fun c ↦
       h3 c (y c) (h2.mem_filt.1 ((h2.stage_iff _).1 hy) c))
     fifteen := h5 16 (by simp)
-    nineteen := h5 19 (by simp) }⟩
+    nineteen := h5 19 (by simp) }, rfl⟩
+
+/-- *The hypotheses for the stem $`124` do not contradict each other, and do not decide
+between the five groups*: there is a model with each. The models are not the Adams spectral
+sequence. -/
+theorem exists_model_stem124Two :
+    ∀ m ∈ modelChains124, Nonempty (Stem124Two (Model m.2)) := by
+  have key : ∀ m ∈ modelChains124, m.1 ∈ hits124 ∧ (table124 m.1).ChainsFit m.2 ∧
+      ModelFits124 m.1 m.2 := by decide +kernel
+  intro m hm
+  obtain ⟨h1, h2, h3⟩ := key m hm
+  obtain ⟨H, -⟩ := exists_model_of_fits h1 h2 h3
+  exact ⟨H⟩
+
+/-- The chains of the models with the hypothesis on $`(125, 9)`. -/
+def modelChains124Three : List (List (ℤ × ℤ) × List (List ℤ × ℤ)) :=
+  [([(19, 8)], [([15, 16], 0), ([10], 0), ([13], 0), ([14], 0), ([23], 0)]),
+    ([(19, 8)], [([15, 16], 0), ([14, 23], 0), ([10], 0), ([13], 0)]),
+    ([], [([15, 16], 0), ([14, 19], 0), ([10], 0), ([13], 0), ([23], 0)])]
+
+/-- *The same with the hypothesis on $`(125, 9)`*: there is a model with each of the three
+groups. -/
+theorem exists_model_stem124TwoNine :
+    ∀ m ∈ modelChains124Three, Nonempty (Stem124TwoNine (Model m.2)) := by
+  have key : ∀ m ∈ modelChains124Three, m.1 ∈ hits124 ∧ (table124 m.1).ChainsFit m.2 ∧
+      ModelFits124 m.1 m.2 ∧ ∀ x ∈ m.1, x.2 ∉ [(7 : ℤ), 10, 14] := by decide +kernel
+  intro m hm
+  obtain ⟨h1, h2, h3, h4⟩ := key m hm
+  obtain ⟨H, hc⟩ := exists_model_of_fits h1 h2 h3
+  exact ⟨{ toStem124Two := H, nine := hc ▸ h4 }⟩
 
 end AtlasOfSpheres.Conditional
