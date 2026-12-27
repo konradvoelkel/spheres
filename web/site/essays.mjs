@@ -391,6 +391,7 @@ export const ESSAY_GROUPS = [
       "slices-and-lines",
       "from-unstable-to-stable",
       "braids",
+      "commutators",
       "two-halves-of-zeta",
     ],
   ],
