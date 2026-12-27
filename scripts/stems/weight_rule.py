@@ -641,83 +641,41 @@ def show_open(rule: Rule, first: int, last: int) -> None:
         )
 
 
-def flow(edges: list[list[Place]], capacity: dict[Place, int]) -> int:
-    """The largest number of sources that can hit something, each once."""
-    used: dict[Place, list[int]] = defaultdict(list)
-
-    def place(i: int, seen: set[Place]) -> bool:
-        for t in edges[i]:
-            if t in seen:
-                continue
-            seen.add(t)
-            if len(used[t]) < capacity[t]:
-                used[t].append(i)
-                return True
-            for j in list(used[t]):
-                if place(j, seen):
-                    used[t].remove(j)
-                    used[t].append(i)
-                    return True
-        return False
-
-    return sum(place(i, set()) for i in range(len(edges)))
-
-
 def ranges(
-    rule: Rule,
-    seen: published.Seen,
-    use: bool = True,
-    dead: dict[Place, int] | None = None,
+    rule: Rule, seen: published.Seen, use: bool = True
 ) -> dict[int, tuple[int, int]]:
-    """Both ends for the stems 91 to 128, as in ext_published_ranges.py, whose settled classes are used; `use`: with the rule; `dead`:
-    more undetermined classes that die, with the length."""
-    settled = published.SETTLED | (dead or {})
-    permanent: dict[int, list[Place]] = defaultdict(list)
-    undecided: dict[int, list[tuple[Place, int]]] = defaultdict(list)
-    lost: dict[int, list[Place]] = defaultdict(list)
+    """Both ends for the stems 91 to 128, counted as in ext_published_ranges.py, with the classes settled there; `use`: with the rule."""
+    left = published.Table()
     for k, rows in rule.sphere.rows.items():
         for b, d, level in rows:
             base = ",".join(str(i) for i in range(b.bit_length()) if b >> i & 1)
             if d is not None:
                 continue
-            if level == 9000 or (*k, base) in published.PERMANENT:
-                permanent[k[0]].append(k)
+            if (
+                level == 9000
+                or (*k, base) in published.PERMANENT | published.HIT
+            ):
+                left.permanent[k] += 1
             elif level > 9000:
-                undecided[k[0]].append((k, 10000 - level))
+                left.undecided.setdefault(k, []).append(10000 - level)
             else:
-                lost[k[0]].append(k)
-
-    def capacity(n: int) -> dict[Place, int]:
-        c = Counter(permanent[n])
-        return {k: seen.free(*k, m) for k, m in c.items()}
+                left.lost[k] += 1
+    for k, page in published.SETTLED.items():
+        left.settle(k, page)
 
     def reach(k: Place, first: int, t: Place) -> bool:
-        r = t[1] - k[1]
-        return r >= first and not (use and rule.excluded(k, r))
+        return published.in_reach(k, first, t) and not (
+            use and rule.excluded(k, t[1] - k[1])
+        )
 
-    for n in range(91, STEMS - 1):
-        goals = {k for k, m in capacity(n - 1).items() if m} | set(lost[n - 1])
-        goals |= {k for k, _ in undecided[n - 1]}
-        for e in list(undecided[n]):
-            if e[0] not in settled and not any(reach(*e, t) for t in goals):
-                undecided[n].remove(e)
-                permanent[n].append(e[0])
     out = {}
     for n in range(91, STEMS - 2):
-        room, gone = capacity(n), 0
-        for k, _ in undecided[n + 1]:
-            t = n, k[1] + settled.get(k, 0)
-            if k in settled and room.get(t, 0):
-                room[t] -= 1
-                gone += 1
-        sources = [e for e in undecided[n + 1] if e[0] not in settled]
-        edges = [[t for t in room if room[t] and reach(*e, t)] for e in sources]
-        hit = min(flow(edges, room), len(sources) - len(lost[n]))
-        own = sum(k not in settled for k, _ in undecided[n])
-        low = len(permanent[n]) - gone
+        low, high = left.ends(
+            n, lambda k, classes: seen.free(*k, classes), reach
+        )
         out[n] = (
-            max(low - hit, published.direct(n), published.STATED.get(n, 0)),
-            low + own - len(lost[n - 1]),
+            max(low, published.direct(n), published.STATED.get(n, 0)),
+            high,
         )
     return out
 
@@ -729,20 +687,11 @@ def show_ranges(rule: Rule, folder: Path) -> None:
     printed = {
         n: (a, b) for n, a, b in json.loads(published.OUT.read_text())["rows"]
     }
-    print(
-        "without the rule, different from the file (without the stems whose ranges rest on the rule):",
-        {
-            n: x
-            for n, x in plain.items()
-            if x != printed[n] and n not in (116, 119, 120, 127, 128)
-        },
-    )
-    print("with the rule:", {n: x for n, x in ruled.items() if x != plain[n]})
-    two = ranges(rule, seen, dead={(113, 10): 6, (121, 16): 4})
-    print(
-        "and with d_6(x_{113,10}), d_4(d_0x_{107,12}) not zero:",
-        {n: x for n, x in two.items() if x != ruled[n]},
-    )
+    for title, counted in (("without", plain), ("with", ruled)):
+        print(
+            f"{title} the rule, different from the file:",
+            {n: x for n, x in counted.items() if x != printed[n]},
+        )
 
 
 def main() -> None:

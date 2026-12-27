@@ -354,7 +354,7 @@ And $g^6$ (120,24) is not hit: $\bar\kappa^6\ne0$ (Behrens, Hill, Hopkins and Ma
 (b) The $d_4$ in the cofibres of 2 and σ are machine rows of LWX.
 *What would refute it:* a differential onto one of the classes of the table.
 
-**Added on 2026-12-27** (Konrad's word of that day; ours, unrefereed, read by a second instance of Claude with a program of its own): 7 to 9 in stem 112, 7 to 10 in 113, 3 to 9 in 121, 16 to 24 in 127 and 9 to 20 in 128.
+**Added on 2026-12-27** (Konrad's word of that day; ours, unrefereed, read by a second instance of Claude with a program of its own): 7 to 9 in stem 112, 7 to 10 in 113, 3 to 9 in 121, 16 to 24 in 127 and 9 to 20 in 128. The sharper count of the same day (`stem-bounds.md` §6) gives 5 to 10 in 117, 7 to 9 in 121 and 10 to 20 in 128 from the same inputs.
 - *112, 113.* In the complex CW_2_A_eta of LWX $d_6(x_{113,10})$ contains $x_{112,16}$. So $x_{113,10}$ supports a differential, and each of the two stems loses a class at the upper end.
 - *121.* $d_4(d_0x_{107,12})$ contains $x_{120,20}$ (above), so $d_0x_{107,12}$ (121,16) does not survive: the upper end falls to 9.
 - *128, lower end.* Both classes of (128,11) are permanent: the rule excludes $d_7$ onto $h_1x_{126,17}$ and $d_8$ onto $h_1x_{126,18}$ (weights), and $d_{10}$ onto (127,21). In $C\tau$ no differential arrives at $x_{128,18}$ (weight 65), $x_{128,20}$ and $h_1x_{127,16}$ (weight 66), so stem 129 does not hit them. The count then gives $2^9$.
@@ -397,3 +397,41 @@ At 2, given the orders of §§11, 13 and 14:
   This leaves five groups. The fifth, $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^7$, needs $v$ on the class of $b$; then $\sigma v\neq0$, but $\sigma v=4\sigma c=0$, because $\pi_{102}$ has exponent 4 at 2 (§16, which does not use this list).
 
 A second instance of Claude read all three with a program of its own. **Weakest points:** the orders; for 98 the $d_3$ in $C\nu$ of §19; for 101 that the shorter differentials on the two open sources vanish, which LWX say.
+
+## 22. Five differentials, and narrower ranges in 113 to 115 and 124 to 127 (2026-12-27; ours, unrefereed)
+
+| Stem | Exponent | Before |
+|---|---|---|
+| 113 | 7 to 8 | 7 to 10 |
+| 114 | 6 to 8 | 6 to 11 |
+| 115 | 12 to 13 | 12 to 14 |
+| 124 | 6 to 7 | 5 to 7 |
+| 125 | 2 to 4 | 1 to 6 |
+| 126 | 5 to 8 | 3 to 10 |
+| 127 | 18 to 24 | 16 to 24 |
+
+LWX leave the five differentials open and have the four targets in the stems 113, 114 and 125 (filtration 25) as permanent. $(n,s)[k]$ is class $k$ of their table.
+
+1. **$d_5(x_{114,12})=h_0^2h_3x_{106,14}$**, (114,12) → (113,17). Over ℂ the class has weight 59, up to a multiple of $\tau^2$. The shorter differentials vanish: classically LWX have them as 0, and in this weight their targets have no τ-torsion. So it lives to $E_5$. In $C\tau$ its image has a $d_5$ whose value is not 0 there: the image of $h_0^2h_3x_{106,14}$, up to a class that a $d_2$ hits.
+   Classically the value is not hit before either: the sources of a $d_3$ into its place, in (114,14), have weight at least 60, so what they hit in weight 59 is a multiple of τ and goes to 0 in $C\tau$; and what the $d_2$ hit goes to classes that are hit in $C\tau$. $h_0^2h_3x_{106,14}$ is the only class left in the place.
+2. **$d_5(x_{114,6})=h_1^2x_{111,9}$**, perhaps plus $h_1x_{112,10}$, (114,6) → (113,11). The boundary of the complex CW_nu_eta_2 onto the cofibre of ν, on cells, takes $D_{11}$ to $x_{114,6}$ and $h_1\Delta h_6g$ to $h_1^2x_{111,9}$ (LWX's map file). $d_5(D_{11})$ contains $h_1\Delta h_6g$ (§3). One class of the place dies in either case.
+3. **$d_4(D_1h_6)=h_2x_{111,9}$**, perhaps plus $h_1x_{113,9}$, (115,6) → (114,10). In the cofibre of η, LWX have $d_4$ of its image as (114,10)[0], the image of $h_2x_{111,9}$.
+4. **$d_3(x_{126,6})$ contains $h_5x_{94,8}$**, (126,6) → (125,9). $h_2x_{126,6}=(129,7)[0]$ has $d_3=(128,10)[3]=h_2h_5x_{94,8}\neq0$. So $h_5x_{94,8}$, open with LWX, is permanent, dies, and hits nothing in stem 124.
+5. **$d_4(x_{126,21})\neq0$**, (126,21) → (125,25). $d_0x_{126,21}=(140,25)[1]$ has $d_4=(139,29)[0]=d_0x_{125,25,2}\neq0$.
+
+**126 and 127.** The weights (§18) exclude $d_{11}$ and $d_{12}$ on $x_{127,6}$, $d_{10}$ and $d_{11}$ on the classes of (127,7), and $d_9$ and $d_{10}$ on $h_2x_{124,7}$ (127,8). These are all that could hit $x_{126,17}$ and $x_{126,18}$. The last target of $h_2x_{124,7}$ was $x_{126,21}$, which is no cycle by step 5; so $h_2x_{124,7}$ is permanent.
+Without this paragraph the ranges are 3 to 8 in 126 and 16 to 24 in 127.
+
+**What rests on what.** Each line leaves out one input.
+
+| Without | Ranges |
+|---|---|
+| 1 or 2 | 113: 7 to 9, 114: 6 to 9 |
+| 3 | 114: 6 to 9, 115: 12 to 14 |
+| 4 | 124: 5 to 7, 125: 1 to 5, 126: 5 to 9 |
+| 5 (then $h_2x_{124,7}$ is open again) | 125: 2 to 5, 126: 4 to 9, 127: 17 to 24 |
+
+**Checked.** A second instance of Claude read steps 3 to 5 and found step 1. Two more derived step 1 again, one from a translation of the bases computed anew, the other by hand from the tables. The last one read the rows of steps 2 to 5 again and counted the ranges with a second program. The exclusions for $x_{127,6}$ and (127,7) are from our weight program alone; for $h_2x_{124,7}$ there is also an argument with products by $h_1$.
+
+*Weak points.* (a) Steps 1 and 2 use differentials in $C\tau$: for $D_{11}$ there is the published table of Isaksen, Wang and Xu, for $x_{114,12}$ only ours. (b) The paragraph on 126 and 127 uses our table of $C\tau$ alone. (c) Steps 3 to 5 rest on one machine row of LWX each.
+*Open:* whether $h_1x_{113,9}$ (114,10) is permanent. Only a $d_8$ is left: LWX have no shorter one, and the weights exclude $d_9$ and $d_{10}$. If it is permanent, the exponent is 8 in stem 113 and 7 or 8 in 114.
