@@ -5,8 +5,8 @@
 // between atoms as empty spans, and sub- and superscripts as <sub>/<sup> (style.css, ".katex.ktx").
 //
 // It reads a small part of LaTeX: letters, digits, the operators and relations of group values and indices, Greek
-// letters, \mathbb \mathbf \mathrm \operatorname, groups, sub- and superscripts, \, \; \quad. Anything else
-// (\frac, \text, \colon, accents, primes, ...) returns null, and the caller renders it with KaTeX.
+// letters, \mathbb \mathbf \mathrm \operatorname, groups, sub- and superscripts, primes, \bar \tilde \hat over one letter,
+// \pmod \bmod, \, \; \quad. Anything else (\frac, \text, \colon, a bar over two letters, ...) returns null, and the caller renders it with KaTeX.
 // plainTex(src) returns { html, shape } or null; shape is the formula's structure as compareShape() writes it for
 // KaTeX's MathML, so that md.mjs can check every plain formula against KaTeX and fall back on any difference.
 
@@ -30,6 +30,29 @@ const italicSpan = (ch, src) => {
     ic: ic ? Number(ic) : 0,
   };
 };
+/** An accent over one letter: its place in KaTeX's own layout, as the distance from the end of the letter and the rise, in em. */
+const ACCENTS = { bar: "ˉ", tilde: "~", hat: "^" };
+const accentCache = new Map();
+function accentAt(name, src) {
+  const key = `${name} ${src}`;
+  if (!accentCache.has(key)) {
+    const [letter] = symbolsOf(src);
+    const markup = katex.renderToString(`\\${name}{${src}}`);
+    const at = /<span style="top:(-?[\d.]+)em;?"><span class="pstrut" style="height:([\d.]+)em;?"><\/span><span class="accent-body" style="left:(-?[\d.]+)em;?">/.exec(markup);
+    accentCache.set(
+      key,
+      at && letter ? { left: +(Number(at[3]) - (letter.width + letter.italic) / 2).toFixed(4), top: +(Number(at[1]) + Number(at[2])).toFixed(4) } : null,
+    );
+  }
+  return accentCache.get(key);
+}
+/** The characters of a formula with their measures, from KaTeX's tree. */
+function symbolsOf(src) {
+  const out = [];
+  const visit = (n) => (n.text && n.width !== undefined ? out.push(n) : (n.children ?? []).forEach(visit));
+  visit(katex.__renderToDomTree(src, { output: "html" }));
+  return out;
+}
 // A script's plain-text form for text extracted from the page (search engines, readers' copy and paste; SEO audit
 // 2026-12-07: π_{61}^s = 0 came out as "πs61=0"): TeX's "_" or "^" before it, braces around more than one character,
 // in visually hidden <u> elements (style.css ".ktx u"; short, since /open/ has thousands of scripts). Screen readers read
@@ -78,6 +101,7 @@ const SYM = {
   ne: ["≠", "rel", "n"],
   twoheadrightarrow: ["↠", "rel", "a"],
   mid: ["∣", "rel", "n"],
+  nmid: ["∤", "rel", "a"],
   langle: ["⟨", "open", "n"],
   rangle: ["⟩", "close", "n"],
   "{": ["{", "open", "n"],
@@ -195,6 +219,7 @@ function tokens(src) {
  */
 function parse(toks, macros) {
   let i = 0;
+  let inScripts = 0; // how many scripts deep
   const peek = () => toks[i];
   const take = () => toks[i++];
   // the argument of \mathbb and its kin: letters and digits only
@@ -264,6 +289,29 @@ function parse(toks, macros) {
       delete x.ic;
       return { ...x, cls: { mathbin: "bin", mathrel: "rel", mathord: "ord" }[name] };
     }
+    if (ACCENTS[name]) {
+      const braced = peek() === "{";
+      if (braced) take();
+      const src = take();
+      if (braced && take() !== "}") no();
+      const [ch, f] = /^[A-Za-z]$/.test(src ?? "") ? [src, "i"] : (SYM[src?.slice(1)] ?? no()).toSpliced(1, 1);
+      if (src[0] === "\\" && SYM[src.slice(1)][1] !== "ord") no();
+      const at = f === "a" ? null : accentAt(name, src);
+      if (!at) no();
+      const x = f === "i" ? italicSpan(ch, src) : { html: ch, ic: 0 };
+      const mark_ = `<b style="left:${at.left}em${at.top ? `;top:${at.top}em` : ""}">${ACCENTS[name]}</b>`;
+      return { cls: "ord", html: `${x.html}${mark_}`, shape: `${f}:${ch}^^${ACCENTS[name]}`, ic: x.ic };
+    }
+    // "(mod 4)" after its space of 8 mu, and "mod" as an operator, with 1 mu more on each side than TeX's others; not in scripts
+    if (name === "pmod") {
+      if (inScripts) no();
+      const inner = atom(); // a group or one character
+      return { cls: "close", html: `<span class="s8"></span>(mod<span class="s6"></span>${inner.html})`, shape: `n:(${fontShape("mod", "n")}${inner.shape}n:)`, wrap: true };
+    }
+    if (name === "bmod") {
+      if (inScripts) no();
+      return { cls: "bin", html: '<span class="s0"></span>mod<span class="s0"></span>', shape: fontShape("mod", "n") };
+    }
     if (name === "operatorname") {
       const w = word();
       return { cls: "op", html: w, shape: fontShape(w, "n") };
@@ -276,13 +324,22 @@ function parse(toks, macros) {
     if (a.cls === "space") return a;
     for (;;) {
       const t = peek();
+      if (t === "'") {
+        if (a.sup) no();
+        let primes = "";
+        while (peek() === "'") primes += take() && "′";
+        a.sup = { html: primes, shape: [...primes].map((c) => `n:${c}`).join(""), prime: true };
+        continue;
+      }
       if (t !== "^" && t !== "_") break;
       take();
       const k = t === "^" ? "sup" : "sub";
       if (a[k]) no();
       if (peek() === "{") {
         take();
+        inScripts++;
         a[k] = list("}", true);
+        inScripts--;
         take();
       } else {
         const x = atom();
@@ -332,7 +389,7 @@ function parse(toks, macros) {
       if (last) {
         const sp = TABLE[ORDER.indexOf(last.cls)][ORDER.indexOf(a.cls)];
         if (sp > 0 || (sp < 0 && !script)) html += `<span class="${SPACER[Math.abs(sp)]}"></span>`;
-        if (top && ["rel", "bin", "punct"].includes(last.cls) && !["rel", "bin", "close", "punct"].includes(a.cls)) {
+        if (top && (a.wrap || (["rel", "bin", "punct"].includes(last.cls) && !["rel", "bin", "close", "punct"].includes(a.cls)))) {
           segs.push(html);
           html = "";
         }
@@ -342,10 +399,10 @@ function parse(toks, macros) {
       // a subscript right after an italic letter starts under the letter's italic correction
       const subOpen = a.ic ? `<sub style="margin-left:-${inScript(a.ic)}em">` : "<sub>";
       if (a.sub && a.sup) {
-        html += `<span class="ss"><sup>${mark("^", a.sup.html)}</sup>${subOpen}${mark("_", a.sub.html)}</sub></span>`;
+        html += `<span class="ss"><sup>${raised(a.sup)}</sup>${subOpen}${mark("_", a.sub.html)}</sub></span>`;
         shape += `_{${a.sub.shape}}^{${a.sup.shape}}`;
       } else if (a.sup) {
-        html += `<sup>${mark("^", a.sup.html)}</sup>`;
+        html += `<sup>${raised(a.sup)}</sup>`;
         shape += `^{${a.sup.shape}}`;
       } else if (a.sub) {
         html += `${subOpen}${mark("_", a.sub.html)}</sub>`;
@@ -355,6 +412,11 @@ function parse(toks, macros) {
     }
     if (segs.length) html = [...segs, html].map((h) => `<span class="kb">${h}</span>`).join("<wbr>");
     return { html, shape };
+  }
+
+  /** A superscript with its "^" for extracted text; primes are read as they are. */
+  function raised(sup) {
+    return sup.prime ? sup.html : mark("^", sup.html);
   }
 
   const out = list(undefined);
@@ -428,6 +490,7 @@ export function compareShape(katexHtml) {
     if (n.tag === "msub") return `${k[0]}_{${k[1]}}`;
     if (n.tag === "msup") return `${k[0]}^{${k[1]}}`;
     if (n.tag === "msubsup") return `${k[0]}_{${k[1]}}^{${k[2]}}`;
+    if (n.tag === "mover") return `${k[0]}^^${n.kids[1].kids?.join("") ?? ""}`;
     if (n.tag === "mspace") return "";
     return k.join("");
   };

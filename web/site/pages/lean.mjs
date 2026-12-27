@@ -166,12 +166,39 @@ const PROVED_SECTION =
       plural(LN.statements.filter((x) => x.proof === "edited").length, "statement") +
       " with an edited proof).</p>");
 
+// The conditional theorems (lean/AtlasOfSpheres/Theory/Conditional/; Konrad, 2026-12-27: the site mentions them). They prove no
+// value and count nowhere. The two numbers and the range are compared with the Lean files by tests/test_conditional_stems.py.
+const CONDITIONAL = { whole: 99, onlyAtTwo: 9, all: 98 };
+const inRepo = (path, words) =>
+  REPO ? `<a href="${esc(REPO)}/blob/${esc(B.version.commit)}/${path}">${words}</a>` : words;
+const conditionalSection = (stems) =>
+  '<h2 id="conditional">Proved from named hypotheses</h2>\n' +
+  `<p>For ${CONDITIONAL.whole + CONDITIONAL.onlyAtTwo} stable stems, every one up to ${CONDITIONAL.all} and some beyond, we have ` +
+  "<em>conditional</em> proofs: Lean checks that the group follows from a list of named hypotheses, which are not " +
+  `proved in Lean. For ${CONDITIONAL.whole} of them the conclusion is the whole group that the atlas states; for the other ` +
+  `${CONDITIONAL.onlyAtTwo} it is about the prime 2 only, and leaves a short list of groups. None of these stems counts as ` +
+  "proved in Lean here, on the strength of such a theorem.</p>\n<ul>" +
+  "<li><strong>The hypotheses</strong> are rows of the published machine tables of " +
+  '<a href="/refs/#ref-LinWangXu2024Dataset">Lin, Wang and Xu</a>, printed theorems, standard facts, and for some stems ' +
+  `arguments of our own that nobody has refereed. ${inRepo("research/conditional-inputs.md", "Each has a card")} with its ` +
+  "source and its Lean statement.</li>" +
+  "<li><strong>What they add to a value.</strong> It is written down what the value rests on, and the steps from there to the group have " +
+  "no gap. In stem 85 this work found a step that our argument had left out; it has been added.</li>" +
+  "<li><strong>What they do not add.</strong> Lean does not notice a wrong hypothesis. The hypotheses were compared with their sources by " +
+  "further instances of Claude, not by an expert, and the long lists of rows of the lower stems by a program.</li>" +
+  "<li><strong>What closing the gap would give.</strong> " +
+  (stems >= 0 ? `Without hypotheses, Lean has the stable stems through ${stems} so far. ` : "") +
+  `With all the hypotheses proved, it would have these ${CONDITIONAL.whole} stems as whole groups. Missing are above all the ` +
+  "Adams spectral sequence and its convergence to the stable stems, the differentials of the tables, and the theorems we quote.</li></ul>" +
+  `<p class="legend">${inRepo("research/conditional-stems.md", "How these proofs are made")}, stem by stem.</p>`;
+
 const LEAN_SUB = subnav("Sections of this page", [
   [
     "Page",
     [
       ["#covers", "Covers", "what a proof says"],
       ["#proved", "Proved", LN.audited ? `${PROVED[0].statements.length} in Lean` : "no audit"],
+      ["#conditional", "Conditional", "from hypotheses"],
       ["#targets", "Targets", "to prove"],
       ["#more", "More", "statements, names, others"],
     ],
@@ -340,7 +367,7 @@ page("/lean/", {
       .join("; ") +
     "</a></p></div>\n" +
     "</div>\n" +
-    `${COVERS}\n${PROVED_SECTION}\n` +
+    `${COVERS}\n${PROVED_SECTION}\n${conditionalSection(LEAN_STEMS)}\n` +
     `${TARGETS_SECTION}\n` +
     (provedTargets.length
       ? '<p id="targets-proved"><strong>Proved since they were chosen</strong> (' +

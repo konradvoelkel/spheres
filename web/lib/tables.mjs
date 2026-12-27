@@ -247,6 +247,7 @@ export function columnWidths(table, budget, matrix = false) {
   return w;
 }
 
+const LONG = 40; // rows
 /** Give every table in a `.tablewrap` its column widths. `budget`: the width of the page's text in rem. */
 export function fitTables(html, budget = 69) {
   return html.replace(/(<div class="tablewrap(?: [^"]*)?">\s*)(<table\b[^>]*>)([\s\S]*?<\/table>)/g, (m, wrap, tag, rest) => {
@@ -269,7 +270,10 @@ export function fitTables(html, budget = 69) {
       : /class="/.test(tag)
         ? tag.replace(/class="([^"]*)"/, `class="$1 ${cls}"`)
         : tag.replace(/^<table/, `<table class="${cls}"`);
-    return wrap + open + rest.slice(0, row.index) + fitted + rest.slice(row.index + row[0].length);
+    // a long one is laid out only when it comes near the screen (04-tables.css); --rows: its height until then
+    const long = rows.length > LONG;
+    const box = !long ? wrap : wrap.replace(/class="tablewrap( [^"]*)?"/, (_, more = "") => `class="tablewrap long${more}" style="--rows:${rows.length}"`);
+    return box + open + rest.slice(0, row.index) + fitted + rest.slice(row.index + row[0].length);
   });
 }
 

@@ -30,7 +30,7 @@ import {
   titleHtml,
 } from "../links.mjs";
 import { REPO } from "../config.mjs";
-import { groupBadges, itemBadge, statusPhrase, verifBadge } from "../badges.mjs";
+import { byModel, groupBadges, itemBadge, statusPhrase, verifBadge } from "../badges.mjs";
 import { citeInline, citeRole, locatorHtml, SRC_SKIP } from "../sources.mjs";
 import { locMark } from "../console.mjs";
 import { noteBody, sameIdx, whyHtml } from "../notes.mjs";
@@ -165,15 +165,28 @@ function otherTheoriesHtml(k) {
     "</tbody></table></div>\n"
   );
 }
-/** Status, verification (as the item has it, so that its date and checker show), proved in Lean for this very value. */
-function groupStatusHtml(a, c, v) {
+/** The normal case, which the text above a sphere's table says once: proved in the literature, the citation checked by Claude. */
+const isNormal = (v, it) =>
+  v.x.status === "proved" &&
+  !ownValue(v.cand) &&
+  v.x.verification === "citation_checked" &&
+  it?.verification?.level === "citation_checked" &&
+  byModel(it.verification);
+const NORMAL_NOTE =
+  '<p>✓ means: the value is proved in the literature, and Claude, an AI model, has read the cited statement. Every other status is ' +
+  "written out. No expert has checked the values.</p>\n";
+/** Status, verification (as the item has it, so that its date and checker show), proved in Lean for this very value.
+ *  `short`: the normal case as ✓. */
+function groupStatusHtml(a, c, v, short) {
   const [, it] = kindOf(valueItem(v.cand));
   // without the note, which the Sources list below carries once per result (a row each made a sphere's page 200 kB)
   const vf =
     it?.verification?.level === v.x.verification ? { ...it.verification, note: "" } : { level: v.x.verification };
   const lq = leanOf(a, c, v.cand).lq;
   return (
-    `${groupBadges({ status: v.x.status, value: v.cand }, ownValue(v.cand))} ${verifBadge(vf)}` +
+    (short && isNormal(v, it)
+      ? '<span title="proved in the literature, citation checked by Claude">✓</span>'
+      : `${groupBadges({ status: v.x.status, value: v.cand }, ownValue(v.cand))} ${verifBadge(vf)}`) +
     (lq
       ? ` <a class="badge lean_proved" href="${leanHref(v.cand.origin_id, lq)}" title="This value's own Lean ` +
         'statement is proved, with no sorry and no axiom of its own.">proved in Lean</a>'
@@ -181,14 +194,14 @@ function groupStatusHtml(a, c, v) {
   );
 }
 /** Rows of one group: the group cell (rowspan) on the first, then value, status, source on each. */
-function groupRows(a, c, vals, lead, used, rowId) {
+function groupRows(a, c, vals, lead, used, rowId, short = false) {
   const where = `group page ${a.id}`;
   if (!vals.length) return `<tr id="${rowId}">${lead(1)}<td>nothing catalogued yet</td><td></td><td></td></tr>`;
   return vals
     .map(
       (v, j) =>
         `<tr${j ? "" : ` id="${rowId}"`}>${j ? "" : lead(vals.length)}<td>${groupValueHtml(v, where, c, used)}</td>` +
-        `<td>${groupStatusHtml(a, c, v)}</td><td>${valueSource(v.cand, used)}</td></tr>`,
+        `<td>${groupStatusHtml(a, c, v, short)}</td><td>${valueSource(v.cand, used)}</td></tr>`,
     )
     .join("");
 }
@@ -327,7 +340,7 @@ for (const n of SPHERE_NS) {
       ? `<br><span class="legend">stable: <a href="${stemUrl(r.k)}">π<sub>${r.k}</sub><sup>s</sup></a></span>`
       : "") +
     "</td>";
-  const body_rows = rows.map((r) => groupRows(a, r.c, r.vals, lead(r), used, `pi-${r.i}`)).join("\n");
+  const body_rows = rows.map((r) => groupRows(a, r.c, r.vals, lead(r), used, `pi-${r.i}`, true)).join("\n");
   const known = rows.filter((r) => knownKind(r.vals) === "integral").map((r) => [r, r.vals[0]]);
   const said = known.slice(0, 5).map(([r, v]) => `π${subNum(r.i)}(${S}) = ${valuePlain(v)}${unverifiedMark(v)}`);
   const zero =
@@ -377,7 +390,8 @@ for (const n of SPHERE_NS) {
       `<p>Of these ${rows.length} groups: ${esc(knownLine(rows.map((r) => r.vals)))}.` +
       (thin ? " Nothing is catalogued for this sphere beyond the vanishing range yet." : "") +
       "</p>\n" +
-      `<div class="tablewrap"><table class="groups"><caption class="legend">k: the stem, i = ${n} + k. A value ` +
+      NORMAL_NOTE +
+      `<div class="tablewrap"><table class="groups values"><caption class="legend">k: the stem, i = ${n} + k. A value ` +
       "marked p-complete is the group after completion at p (for a finite group its p-primary part), not the group " +
       "itself. Each group links its cell in the grid.</caption>\n" +
       '<thead><tr><th scope="col">k</th><th scope="col">Group</th><th scope="col">Value</th>' +
@@ -600,7 +614,7 @@ for (const [k, c] of STEM_CELLS) {
       `<p class="lede">${lede}</p>\n` +
       alsoWritten(`pi_${k}^s`, `pi^s_{${k}}`, `${k}-stem`) +
       "\n" +
-      '<div class="tablewrap"><table class="groups"><caption class="legend">A value marked p-complete is the group ' +
+      '<div class="tablewrap"><table class="groups values"><caption class="legend">A value marked p-complete is the group ' +
       "after completion at p (for a finite group its p-primary part), not the group itself. The group links its " +
       "cell in the grid.</caption>\n" +
       '<thead><tr><th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th>' +

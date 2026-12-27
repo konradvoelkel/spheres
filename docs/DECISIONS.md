@@ -22,6 +22,7 @@ What was decided, when, by whom, and why, as far as it still holds. A decision t
 
 | Date | Decision | By |
 |---|---|---|
+| 2026-12-27 | The goal for the final form of the atlas: it does not depend on external data sources. What is taken from published data sets is in the end reproduced by programs of our own; for Baer's data on the unstable groups this is a task in `TODO.md` | Konrad |
 | 2026-12-04 | A cited statement is read at its locator before an item becomes `citation_checked` | Konrad |
 | 2026-12-07 | There is no expert review. The step after `citation_checked` is a Lean proof without `sorry` on mathlib and TauCeti ("proved in Lean") | Konrad |
 | 2026-12-04 | The first cells are the degree, the Hopf map, $\pi_1(\mathbb{P}^1)$, $[\mathbb{P}^1,\mathbb{P}^1]$ and Morel's line; none on $S^{2,2}=\mathbb{G}_m^{\wedge2}$, which is not connected in the $\mathbb A^1$ sense | Konrad |
@@ -108,6 +109,7 @@ The decisions about single definitions, proofs and TauCeti are in [`research/lea
 | 2026-12-14 | A placeholder becomes a definition, never an axiom | Konrad |
 | 2026-12-15 | The motivic spaces are on separated schemes, so that complex points are Hausdorff | Konrad |
 | 2026-12-07 | Companions prove motivic values on TauCeti's definitions; they never change the status of an item (SPEC §5.6) | Konrad |
+| 2026-12-27 | The site mentions the conditional Lean proofs (`/lean/#conditional`): they show what would be gained by closing the gap. They count nowhere as proved | Konrad; the place and the wording: implementation |
 | 2026-12-07 | On the motivic side, small definitions that say honestly what a notion is are better than placeholders. Since 2026-12-16 no placeholder is left | Konrad |
 
 ## Postponed

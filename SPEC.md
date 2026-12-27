@@ -896,7 +896,7 @@ be read without JavaScript, few pinned dependencies.
 | `/techniques/`, `/techniques/<id>/` | per technique a summary, where there is one a worked example, both with locators, and its coverage; "Highlight in the atlas" opens a view in which the technique highlights at least one cell; an open cell is never highlighted |
 | `/notes/`, `/notes/<id>/`, `/notes/<slug>/`, `/notes/history/works/` | notes (§13.7) and essays; a note is also shown in the drawer of the cells it is about and on the page of its stem |
 | `/refs/`, `/refs/<id>/` | bibliography; a work: what it contains, what was read, what cites it, how many cells show a value that cites it and how many of them cite nothing else (§13.49, §13.50; `export_cells.resting`) |
-| `/lean/`, `/lean/statements/…`, `/lean/definitions/`, `/lean/elsewhere/` | what is proved; every statement by atlas and of the maps, with the items skipped and why; the notions and companions; formalizations in other projects (§5.5, §13.50) |
+| `/lean/`, `/lean/statements/…`, `/lean/definitions/`, `/lean/elsewhere/` | what is proved, and which stems follow from named hypotheses (`#conditional`; these count nowhere as proved); every statement by atlas and of the maps, with the items skipped and why; the notions and companions; formalizations in other projects (§5.5, §13.50) |
 | `/progress/`, `/news/` | §13.35; what is new |
 | `/new-results/` | what the atlas concludes itself (§13.61) |
 | `/conventions/`, `/about/`, `/impressum/`, `/privacy/` | texts in `web/content/*.md`; `/conventions/` is §1 for readers |
@@ -1482,22 +1482,28 @@ Many comparison theorems hold only after completion; Dugger–Isaksen's $\mathbb
   rounded buttons, a second line saying what or how much is there. Plain links to the page's own sections, so it works without JavaScript and with the keyboard;
   each row a list; nothing in it is pressed or current, except beside the text (§13.31).
 - **Wild guesses.** Each open cell without a value (`open_unknown`) shows, in its own column, the guess that the explorer's drawer shows (§6.3): the same
-  `guessFor`, the same reason, per base, bases with the same guess on one line. Muted, in a dashed outline, with the die ⚂ and the words
-  "wild guess, not mathematics", never in the colours of a value; a conjectured cell has a value and gets none. A guess that contradicts what the atlas knows of
+  `guessFor`, the same reason, per base, bases with the same guess on one line. Muted, in a dashed outline, with the die ⚂, never in the colours of a value; the words "wild guess, not mathematics" stand in the drawer, and on a
+  page of open cells once, above the table. A status that every cell of such a page has is said above the table too, not in each row; a conjectured cell has a value and gets none. A guess that contradicts what the atlas knows of
   the group is corrected, and the build stops at a contradiction (`web/lib/guess.mjs`). Display only: no statement, no data.
 
 ### 13.23 Pages of sane size
 
 - **Simple formulas as plain HTML** (`web/lib/plainmath.mjs`). An inline formula made of letters, digits, Greek letters, `\mathbb` `\mathbf` `\mathrm`
-  `\operatorname` `\mathbin`, the usual operators and relations, groups and sub- and superscripts is written as text in KaTeX's fonts and classes
+  `\operatorname` `\mathbin`, the usual operators and relations, groups, sub- and superscripts, primes, `\bar` `\tilde` `\hat` over one letter, `\pmod` and `\bmod` is written as text in KaTeX's fonts and classes
   (`<span class="katex ktx">`). KaTeX still checks every formula; one that would not look like KaTeX's own output keeps KaTeX's markup. Screen readers get a value as plain text (`Z/84 + (Z/2)^2`).
-- **The grid's data in a module per atlas**, `assets/data/<atlas>[-<sphere>].<hash>.js`, named by the table (`data-src`) and imported relative to `app.js`. `/` and
+- **The grid's data in a module per atlas**, `assets/data/<atlas>[-<sphere>].<hash>.js`, named by the table (`data-src`) and imported by `app.js`. `/` and
   `/classical-unstable/` load the same one. A module and not JSON: while the write path is off, the server's CSP says `connect-src 'none'`, and `import()` needs only `script-src 'self'`.
 - **What the drawer copies in a second module**, `…-cards.<hash>.js` (`data-cards`): the statements, notes and corrections of the page's cells as templates. It loads when the first cell is opened. If it does not load, the drawer has the value, its source and the link to the entry's page.
+- **Files kept for good** (`web/site/assets.mjs`). The scripts and the style sheet are in `assets/data/site.<hash>/`, the fonts and KaTeX's style sheet in `assets/data/fonts.<hash>/`. The server lets a browser keep everything below
+  `/assets/data/` without asking again, so a second page loads none of them. `/assets/style.css` stays for the pages of the submission service. A deploy sends the new files before the pages and removes the old ones last.
+- **Long tables** (more than 40 rows, `tablewrap long`) are laid out when they come near the screen (`content-visibility`), not in print.
+- **Long lists of cells.** The page of a family with more than 200 cells gives them as ranges of the last index for each sphere or group, with the first and the last linked; the raw data list every cell.
 - **Without JavaScript** the page shows the static table of the default view, each cell linked to its source. If loading the module fails, the page says so and keeps the table.
-- **The unstable classical atlas**: its static table ends at $S^{35}$ and stem 73 (`FIRST_PART`), as does the explorer's first drawing; the rest is added when the reader moves past
+- **The unstable classical atlas**: its static table ends at $S^{35}$ and stem 73 (`FIRST_PART`), as does the explorer's first drawing; on the home page it ends at $S^{10}$ and stem 15 (`HOME_CORNER`), and the script draws the first part over it. The rest is added when the reader moves past
   the edge, asks for the whole grid or follows a link there. Its open cells are on two pages, to $S^{24}$ and from $S^{25}$ on (`OPEN_SPLIT`).
 - **The check**: `web/build.mjs` fails on an HTML page above 2 MB and on a `data-src` or `data-cards` without its module.
+- **On a phone** the tables of values on the pages of spheres and stems, the open problems and the open cells stand with the cells of a row under one another (`04-tables.css`), so that no column is off the screen.
+- **The normal case once.** The table of a sphere has ✓ for a value that is proved in the literature with its citation checked by Claude, and says above the table what ✓ means; every other status is written out.
 - **Column widths** (`fitTables` in `web/lib/tables.mjs`, for every page) are set by the build as `--cw` on the cells of the first row with one cell in every column, so that no URL or Lean name widens the page. On a phone a wide table scrolls.
 - **Without a mouse** (`web/assets/reach.js`, on every page). A box that scrolls sideways is a stop for the Tab key while it does. A
   badge for the verification is a button that shows what was checked, and when; the build writes it as text with a title, so the pages stay small. On
@@ -1540,7 +1546,7 @@ Display only: no value, status rule or verification level changes.
 - **Ids.** Item pages print the item's id in the breadcrumb line (`code.item-id`); `/tables/` prints each table's id; a table page gives each value row `id="cell-<cell id>"` and prints the cell id.
 - **`atlas.json`** starts with `release` (null before the first tag), `commit` (`+dirty` as in the footer) and `built` (the commit date), then the data. The schema allows the three; the build writes them, never
   `data/atlas.yaml`.
-- **"About these values"**, under the grid's legend (`dataBox()` in `web/site/about-values.mjs`), all from the data. *Source*: the tables with cells on the page and the range each covers, the number of results used, the
+- **"About these values"**, under the grid's legend (`dataBox()` in `web/site/about-values.mjs`), all from the data. *Reliability* is always visible; the other two are folded. *Source*: the tables with cells on the page and the range each covers, the number of results used, the
   works they cite (the first eight by year), and "↔" values. *Reliability*: the items by verification level, and who made the checks. *Completeness*: the cells in the range the grid shows first, by what is
   known (§13.43), per base and level; `app.js` shows the line of the base and level the grid shows.
 
@@ -1760,7 +1766,7 @@ The stable groups (the unions over $n$) are a row of the atlases of §13.34, not
   a table has completely (`complete_to_stem` in the file). E103 takes its numbers from the large table: classically the classes left after d₂, from stem 91 on the bounds below; over ℂ all classes in the weight.
 - **The tables**, how they are made, what they hold and how they are checked: `data/ext/README.md`, "What the tables hold".
 - **Programs.** `/tools/#our-program` (`cmot`) and `/tools/#algebraic-novikov` (`algnov`), with the measured cost from `data/ext/cmot-timing.json` and `algnov-timing.json`; the general method is at `/ext/#method`.
-- **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/mod-tau/`, `/ext/large/`, `/ext/motivic-r/`, `/ext/c2/`, `/ext/odd/`, and a section on the page of every stem that has a bound. The two charts are drawn from the large table up to stem 95, in three
+- **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/mod-tau/`, `/ext/large/`, `/ext/motivic-r/`, `/ext/c2/`, `/ext/c2/tables/`, `/ext/odd/`, and a section on the page of every stem that has a bound. The two charts are drawn from the large table up to stem 95, in three
   parts, and link each class to its line below; the text says everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The classical chart shows Adams's edge as grey steps (`edgeStem`). The tables to $t\le60$ of `scripts/tables/ext_motivic.py` are an independent check, for E103 and as downloads.
 - **What follows from the cofibre of τ.** The rules and their proofs, ours and unrefereed: `research/tau-multiples.md` (differentials on τ-multiples), `research/hidden-extensions.md`, `research/stems-procedure.md`, `research/tau-extensions.md`.
 - **Over ℂ to stem 30** `/ext/motivic-c/` has the whole Adams spectral sequence: the differentials and hidden extensions of two published tables, the fate of every class, and the groups. The page says what is printed and what follows by our computation. The build fails if a
@@ -1937,6 +1943,7 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 ### 13.53 The unstable groups: generators
 
 - **Sources**: `data/README.md`.
+- **On the page of a sphere** the generators at 2 are open, those at each odd prime folded; a link to an anchor in a folded part opens it.
 - **`left_out`.** Where the group, and with it the choice of generators, is not known to us, the element table names the cell (a stem `k` with its spheres `n`; at 3, in the stems 80 to 92, the spheres below the stable range). Such a cell has no elements (**E106**), and the page of the sphere names these stems.
 - **Fields.** `suspends_to` is the suspension: an element, an integer times one, a sum of these, or `0` (**E100** for an unknown name, **E101** if it does not lie one sphere up). An element that is itself a sum has its name in parentheses. `hopf_invariant` is what the source states, up to
   sign; one that it does not state is left empty, not computed.
@@ -2011,7 +2018,7 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **Back to $C_2$**: `c2_stems_adams_8_11`, the 2-complete groups of `r_stems_adams_8_11` at the 24 places with $2w-s<5$ and $s<3w-5$; `conclusion: atlas`. At $s\geq3w-5$ the build carries them itself (`dugger_isaksen_iso`); `bgi_iso` has a `qualifier` and carries nothing. `tests/test_c2_stems_from_r.py` recomputes the
   table and compares the kernels of the fixed point map with Mahowald's table of 1967; the three entries that differ are named there.
 - **`/ext/c2/`** has Ext over the $C_2$-equivariant Steenrod algebra as the direct sum of Ext over ℝ and the part of the negative cone, a sum of modules over Ext over ℝ without a connecting map (Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, Prop. 2.2). The part of the negative cone is our computation; the printed
-  tables of Guillou–Isaksen stand beside it, marked as theirs. No chart is read off. The build counts the classes of both parts in each stem and coweight and fails if a finite 2-completed or integral group of `c2_stable` is larger than they allow.
+  tables of Guillou–Isaksen are on `/ext/c2/tables/`, marked as theirs. No chart is read off. The build counts the classes of both parts in each stem and coweight and fails if a finite 2-completed or integral group of `c2_stable` is larger than they allow.
 - **The Adams spectral sequence over $C_2$**, on the same page for stems to 25 and coweights −1 to 7: every differential, the number of classes that stay, and the groups that are left (`c2-adams-2`). The page says which two values and which theorems of Guillou–Isaksen go in, and that the step to the groups is our own argument, which nobody has refereed (`research/ext-c2-groups.md`).
   The build fails if a group of `c2_stable` in this range is not among those that are left. A group is entered only if it is the only one left and the atlas has no value (`c2_stems_adams`, and `c2_stems_on_cells` where elements on the cells of the stunted projective spectra are needed; 2-completed, `conclusion: atlas`).
 

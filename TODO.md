@@ -39,6 +39,13 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
   that the "Data" issue template sets, more topics. On already: secret scanning, Dependabot's security updates, private vulnerability reporting.
 - [ ] Konrad: the announcement (where, when).
 - [ ] Strike what will never be done in `research/site-wishes.md`.
+- [ ] Five questions of the maintenance of December 2026, left open by Konrad on 2026-12-27, each with our recommendation:
+  1. A command that deletes one submission, for a contributor who withdraws consent: yes, after v0.11.0.
+  2. Handover: who is the second person that can run the atlas, and where a copy of the files that are only on Konrad's computer goes: one person
+     tries the instructions once, and an encrypted copy is kept elsewhere.
+  3. Rehearse "Go back" (`docs/MAINTENANCE.md`) once on the live site: yes, right after v0.11.0.
+  4. Who may mark a citation as checked once others contribute: whoever has read the statement at its place, with their name in `docs/VERIFICATION.md`.
+  5. The grid's data as JSON (`research/site-wishes.md`): no, since the grid would stay a fixed table whenever submissions are off.
 - [ ] A question from the data below: whether the kernel-checked comparator statements of the 2026 resolution release change the rule of
   2026-12-07.
 
@@ -58,7 +65,8 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 ### Faults
 
-- [ ] Server repo (role `spheres`), not here: `immutable` with a year's max-age for the font files, a redirect for `//about/` (answers 200), HSTS
+- [ ] The full SEO audit of the live site before v0.11.0, once the lighter pages are deployed (Konrad, 2026-12-27).
+- [ ] Server repo (role `spheres`), not here: a redirect for `//about/` (answers 200), HSTS
   `includeSubDomains`, `security.txt`.
 
 ### Accessibility (Google's Modern Web Guidance at `64a6d70`, read 2026-12-21; the quick fixes are in)
@@ -157,13 +165,14 @@ over finite fields until after v1.0.
 - [ ] Bounds for the stems 91 to 177 (`research/stem-bounds.md`): products of known families as further lower bounds. The arguments of §6 there, for the stems 94 to 96, 102, 103, 105 and 106, are read by other instances of Claude only, not refereed.
 - [ ] The stems 99 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): in
   104 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of up to 11 minutes (`data/ext/README.md`); the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/corrections/`, publishing `oddnov`.
-- [ ] The push for new stems, `research/stems-push.md`: 85, 86, 93, 94, 96, 102, 105, 108, 109 and 110 are in the atlas as concluded here, the 2-primary part of 101 too, and orders with short lists at 2 in 95 and 98 (ours, unrefereed; the weak points are in §§10 to 23). Open: the group in 95; the 3-primary part of 101; in 98 three differentials of the complex CW_sigma_nu_eta (§21); in 106 the order; 104 (§6); whether $h_1x_{113,9}$ is permanent, for 113 and 114 (§22); stem 273 at 3 (§7);
+- [ ] The push for new stems, `research/stems-push.md`: 85, 86, 93, 94, 96, 102, 105, 108, 109 and 110 are in the atlas as concluded here, the 2-primary part of 101 too, and orders with short lists at 2 in 95 and 98 (ours, unrefereed; the weak points are in §§10 to 23). Open: the group in 95; in 98 three differentials of the complex CW_sigma_nu_eta (§21); in 106 the order; 104 (§6); whether $h_1x_{113,9}$ is permanent, for 113 and 114 (§22); stem 273 at 3 (§7);
   for stem 96 a proof of $d_8(x_{97,7}[0])=x_{96,15}[0]$ in the cofibre of 2 that does not use the cofibre of τ (§17); for stem 101 a second proof of $d_4(z)$ (§14, weak point a); for §18 a second program for the four entries of $C\tau$ and for the ones the lower ends in 127 and 128 use.
 - [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): the full Leibniz rule with all classical $d_2$ (needs a longer product table, a run to ask for), differentials from hidden extensions in $C\tau$,
   extensions as facts that rule E reads (`research/tau-extensions.md` §7), what the extensions beyond stem 90 say about the stems. The arguments have been read by a second instance of Claude, not by a person who knows the subject.
 - [ ] Unstable groups in the stems 51 to 89, 13 to 18 below the stable range (`research/unstable-groups-plan.md` §16): 28 groups with a list of candidates, 84 open; a second source for the groups with $s-n\ge17$.
 - [ ] Unstable groups in the stems 33 to 50 (`research/unstable-groups-plan.md`): from the published orders to the groups, 122 of them outside the metastable range. In the atlas are the groups of §7, §8, §10, §13 to §15 and §17. Open: 121 groups, among them $(18,40)$ with two candidates. After new 2-primary groups in the stems 43 to 50: `scripts/tables/integral_unstable.py --write`.
 - [ ] Unstable groups in the stems 51 to 89 (`research/unstable-groups-plan.md` §9): whether the stable classes $p_1$ (70), $x_1$ (79), $h_2h_4h_6$ (81), $gh_6+h_2e_2$ (83), $h_1f_2$ (85) and $h_1^2c_3$ (87) lift to the spheres with $s-n\leq12$; a second source for $\theta_5$ on $S^{55}$ and $S^{56}$.
+- [ ] A fast program of our own that reproduces Baer's data for the unstable Adams spectral sequence (Konrad, 2026-12-27; the goal behind it is in `docs/DECISIONS.md`, "Data and sources"): $E_2$ for all spheres to $s+f=76$, the maps $E$, $H$, $P$, the compositions, and the differentials $d_2$ to $d_8$. So far we have a Python script for $E_2$ to $s+f=27$ (`scripts/tables/unstable_ext.py`); the scripts `scripts/stems/unstable_*.py` start from his pages. His differentials use stable ones, for which we use published data too.
 - [ ] More spectral sequence computations, for later (Konrad, 2026-12-26), by what they would give; every long run is to be asked for:
   1. *mmf over ℂ*: Ext over $A(2)$ and the map to it from the sphere, for the differentials and extensions that Isaksen, Wang and Xu get by comparison with mmf (`research/stems-procedure.md` §2, row 5; `research/several-spectra-plan.md` §4, stage 5). Small runs.
   2. *A longer product table over ℂ*, for the full Leibniz rule (the item above on rules). The program exists, one long run.
@@ -173,6 +182,8 @@ over finite fields until after v1.0.
 
 ### Lean
 
+- [ ] Conditional theorems (`research/conditional-stems.md` §26): remove the hypotheses of `UnstableStems.lean` that follow from others (`two_nu'`, `P₃₂`) or should follow from `HopfSplitting.lean` (`ν_span`, `ν_free`), and find a source for $[\iota_5,\iota_5]\neq0$ that does not use $\pi_{10}(S^6)=0$.
+- [ ] Conditional theorems, later and only if wanted: the unstable groups in the stems 33 to 50, with inputs written by a program (§26), and one general rule for extensions at 3 (`research/conditional-stems-plan.md`, package G).
 - [ ] The items without a statement, the open proofs and the open points of single files: `research/lean-plan.md` §3.
 
 ### Code and CI
@@ -207,6 +218,12 @@ over finite fields until after v1.0.
 ### The proof paper (paused)
 
 - [ ] Resume the draft in `paper/` when Konrad says so; first question: what would make it useful for human readers. What is open is in `paper/README.md`.
+
+## Release 0.11.0 (soon; the tag waits for Konrad)
+
+- [ ] The entry on `/news/` thanks Alon Amit, with Claude (Konrad, 2026-12-27; he agreed). Draft: "Our thanks to Alon Amit, who pointed us to the papers of Thomeier and Toda on the unstable groups. With
+  Claude, he compared our groups with his own data: all 910 of our 3-primary groups up to stem 79, and 265 groups and 57 orders near the stable range in the stems 34 to 89. No difference was found."
+  If his Lean proof of `bernoulli_denominators` is in by then, name it too.
 
 ## M14 — `v1.0.0`, with a DOI (after M13)
 

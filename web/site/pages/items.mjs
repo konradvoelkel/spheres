@@ -3,6 +3,7 @@ import { generatorsLine, lieGroupLine } from "../elements.mjs";
 import { leanAnchor, leanDefAnchor, proofLabel, proofShort } from "../../lib/lean.mjs";
 import { esc, inline, tex } from "../../lib/md.mjs";
 import { templateTex } from "../../lib/raw-formula.mjs";
+import { runs } from "../../lib/runs.mjs";
 import { asciiTex } from "../../lib/groups.mjs";
 import { isSphereAtlas, isSpectra } from "../../lib/signs.mjs";
 import { ORIGIN } from "../config.mjs";
@@ -228,10 +229,42 @@ for (const e of B.entries) {
   page(`${atlasPath(e.atlas)}e/${e.id}/`, { ...itemMeta(e, "entry"), body, script: true });
 }
 
+// A list of more cells than this is given as ranges: one page listed 8,054 of them one by one (2026-12-27).
+const LISTED_CELLS = 200;
+/** The cells a family gives: each one, or where they are many the ranges of the last index for each sphere or group. */
+function cellsShown(f, a) {
+  const head = `<h2>Cells shown (${fmtN(f.cells.length)})</h2>`;
+  if (f.cells.length > LISTED_CELLS && a.source_keys.length === 1 && !a.paged) return head + cellRanges(f, a);
+  const rows = [...Map.groupBy(f.cells, (c) => c.page)].map(
+    ([pk, cs]) =>
+      `<tr><td><a href="${pageUrl(f.atlas, pk)}">` +
+      (a.paged ? tex(a.pages.find((p) => p.key === pk)?.sphere_tex || "", false, f.id) : inline(a.label, f.id)) +
+      "</a></td><td>" +
+      cs.map((c) => `<a href="${cellUrl(f.atlas, pk, c.target, c.source)}">${tex(c.latex, false, f.id)}</a>`).join(", ") +
+      "</td></tr>",
+  );
+  return `${head}<div class="tablewrap"><table><tbody>${rows.join("")}</tbody></table></div>`;
+}
+function cellRanges(f, a) {
+  const [key] = a.source_keys;
+  const one = new Set(f.cells.map((c) => c.latex)).size === 1;
+  const link = (c) => `<a href="${cellUrl(f.atlas, c.page, c.target, c.source)}">${c.source[key]}</a>`;
+  const run = ([x, y, step, n]) =>
+    (n === 1 ? link(x) : step === 1 ? `${link(x)} to ${link(y)}` : `${link(x)}, ${x.source[key] + step}, …, ${link(y)}`) +
+    (one ? "" : `: ${tex(x.latex, false, f.id)}`);
+  const rows = [...Map.groupBy(f.cells, (c) => a.target_keys.map((k) => `${k} = ${c.target[k]}`).join(", "))].map(([name, cs]) => {
+    const sorted = cs.toSorted((x, y) => x.source[key] - y.source[key]);
+    return `<tr><th scope="row">${name}</th><td>${runs(sorted, (c) => c.source[key], (c) => c.latex).map(run).join(one ? ", " : "; ")}</td></tr>`;
+  });
+  return (
+    `<p>The cells as ranges of ${key}${one ? `; ${f.cells[0].latex.trim() === "?" ? "the group is open" : `the value is ${tex(f.cells[0].latex, false, f.id)}`} in each` : ""}. ` +
+    "A number leads to its cell in the grid; the raw data at the end of the page list every cell.</p>" +
+    `<div class="tablewrap"><table><thead><tr><th scope="col">${a.target_keys.join(", ")}</th><th scope="col">${key}</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`
+  );
+}
+
 for (const f of B.families) {
   const a = atlases[f.atlas];
-  const byPage = {};
-  for (const c of f.cells) (byPage[c.page] ??= []).push(c);
   const exprs = (o) =>
     Object.entries(o || {})
       .map(([k, x]) => `${k} = ${x}`)
@@ -258,20 +291,7 @@ for (const f of B.families) {
     (f.sketch ? `<h2>Sketch</h2><p>${inline(f.sketch, f.id)}</p>` : "") +
     "\n" +
     `<h2 id="citations">Citations</h2>${citeList(f.citations, f.id)}<h2>Techniques</h2>${techList(f.techniques)}\n` +
-    `<h2>Cells shown (${f.cells.length})</h2><div class="tablewrap"><table><tbody>` +
-    Object.entries(byPage)
-      .map(
-        ([pk, cs]) =>
-          `<tr><td><a href="${pageUrl(f.atlas, pk)}">` +
-          (a.paged ? tex(a.pages.find((p) => p.key === pk)?.sphere_tex || "", false, f.id) : inline(a.label, f.id)) +
-          "</a></td><td>" +
-          cs
-            .map((c) => `<a href="${cellUrl(f.atlas, pk, c.target, c.source)}">${tex(c.latex, false, f.id)}</a>`)
-            .join(", ") +
-          "</td></tr>",
-      )
-      .join("") +
-    "</tbody></table></div>\n" +
+    `${cellsShown(f, a)}\n` +
     `${actions(f, false)}\n` +
     `<h2 id="lean">Lean</h2>${leanSection(f.id)}\n` +
     `${citeBox(f)}`;
