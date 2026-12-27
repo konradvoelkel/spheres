@@ -908,3 +908,9 @@ The checksums are the first 16 digits of SHA-256. The cited pages were read on p
 
 - **Four-manifolds and the stems** (new essay) and the problem `eleven_eighths_conjecture`: Hopkins–Lin–Shi–Xu, arXiv 1812.04052v3 (`29e155791ad04ad5`), pp. 4–7 and 9; Bauer, arXiv math/0204267v1 (`ec6c4b2e329eb948`), pp. 1–3, 15 and 16; Bauer–Furuta, arXiv math/0204340 (`c47e295d56158811`), pp. 2 and 15; Kronheimer–Mrowka, arXiv 2001.08771v2 (`52924608416332dd`), pp. 1, 8, 12 and 13; Lin, arXiv 2003.03925v6 (`a8a5bc680e9b381b`), pp. 1–3. **Ours:** the formula $\bar x\,i\,x$, the comparison of the three bounds. `tests/test_four_manifolds.py`. From memory, not from a source: Rokhlin's theorem, and that the integer invariant of K3 is 1.
 - **Erratum** `bauer_2004_four_summands`: the argument is ours.
+
+## Log, 2026-12-27 (Claude: knots and the Steenrod square)
+
+The checksums are the first 16 digits of SHA-256. The cited pages were read on page images, except p. 2 of the first paper and p. 1 of Seed's, which were read as text.
+
+- **Knots and the Steenrod square** (new essay) and the problem `complex_projective_plane_in_a_knot`: Lipshitz–Sarkar, arXiv 1112.3932v6 (`6c996f6409ed6b55`), pp. 2 and 63, and arXiv 1204.5776v3 (`bad6f9461c277d32`), pp. 2 and 35–37; Seed, arXiv 1210.1882v1 (`1a82aeab0e990982`), pp. 1–3; Lawson–Lipshitz–Sarkar, arXiv 1505.00213v2 (`27dfee9b48d1cb68`), pp. 3 and 4; Lobb–Orson–Schütz, arXiv 1710.01798v2 (`c18f2185a219a471`), pp. 1, 47 and 48. **Ours:** the table of cells, the remark on $\nu$. `tests/test_knots.py` recomputes the two Jones polynomials and the squares on the pieces, not the squares on the knots.

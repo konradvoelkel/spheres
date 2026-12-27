@@ -19,10 +19,14 @@ def least_q(p: int) -> int:
 
 
 def test_tables() -> None:
-    assert [int(x) for x in row("$q-2p$ is at least", TEXT)] == [EXCESS[p % 8] for p in range(1, 9)]
+    assert [int(x) for x in row("$q-2p$ is at least", TEXT)] == [
+        EXCESS[p % 8] for p in range(1, 9)
+    ]
     ps = range(1, 9)
     assert [int(x) for x in row("Furuta", TEXT)] == [2 * p + 1 for p in ps]
-    assert [int(x) for x in row("an equivariant map exists", TEXT)] == [least_q(p) for p in ps]
+    assert [int(x) for x in row("an equivariant map exists", TEXT)] == [
+        least_q(p) for p in ps
+    ]
     assert [int(x) for x in row("conjecture", TEXT)] == [3 * p for p in ps]
     assert [p for p in range(1, 200) if least_q(p) == 3 * p] == [1, 2, 3]
     assert all(least_q(p) <= 3 * p for p in range(1, 200))

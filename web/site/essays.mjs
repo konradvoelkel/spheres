@@ -223,6 +223,15 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "knots",
+    title: "Knots and the Steenrod square",
+    line: "A knot has a stable homotopy type. Most small knots need only multiplication by 2, the first one that needs η has eight crossings.",
+    description:
+      "How a knot gives a spectrum, why the torus knot T(3,4) needs the Hopf map η, " +
+      "and two knots that only the Steenrod square can tell apart.",
+    notes: [],
+  },
+  {
     slug: "four-manifolds",
     title: "Four-manifolds and the stems",
     line: "The K3 surface is η, a twist of two of them is 12ν, and which intersection forms are possible is a question about maps between spheres.",
@@ -467,7 +476,7 @@ export const ESSAY_GROUPS = [
   ],
   [
     "Groups, bundles and manifolds",
-    ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "spheres-from-discs", "four-manifolds", "kervaire-invariant-one"],
+    ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "spheres-from-discs", "four-manifolds", "knots", "kervaire-invariant-one"],
   ],
 ].map(([label, slugs]) => [
   label,
@@ -507,7 +516,7 @@ export const HISTORY_CHAPTERS = [
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
   ["Colours", ["the-chromatic-picture", "prime-ideals", "a-logarithm-for-units", "the-root-invariant", "the-part-that-repeats"]],
-  ["The machine", ["reading-an-ext-chart", "how-big-are-the-stems"]],
+  ["The machine", ["reading-an-ext-chart", "how-big-are-the-stems", "knots"]],
   ["An involution enters", ["c2-and-real-motivic", "degrees-with-symmetry", "kinds-of-commutativity", "segals-conjecture"]],
   [
     "Spheres over a field",

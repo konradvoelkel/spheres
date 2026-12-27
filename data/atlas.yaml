@@ -8170,6 +8170,33 @@ references:
       The invariant of a four-manifold in a stable cohomotopy group, and the kernel of the Hurewicz map for complex projective spaces (Lemma 3.5, p. 15).
     read: >-
       Read as the arXiv version: pp. 2 and 15.
+  - id: LipshitzSarkar2014Square
+    type: preprint
+    authors: [Robert Lipshitz, Sucharit Sarkar]
+    title: 'A Steenrod square on Khovanov homology'
+    year: 2014
+    arxiv: '1204.5776'
+    contains: >-
+      A recipe for $\operatorname{Sq}^2$ on Khovanov homology and the stable homotopy types for all prime links with up to 11 crossings.
+    read: >-
+      Read as arXiv v3: pp. 2 and 35 to 37.
+  - id: Seed2012
+    type: preprint
+    authors: [Cotton Seed]
+    title: 'Computations of the Lipshitz–Sarkar Steenrod square on Khovanov homology'
+    year: 2012
+    arxiv: '1210.1882'
+    contains: >-
+      Pairs of knots with the same Khovanov homology and different spectra (Theorem 1, Table 1).
+    read: >-
+      Read as arXiv v1: pp. 1 to 3.
+  - id: Ravenel1992Orange
+    type: book
+    authors: ['Douglas C. Ravenel']
+    title: 'Nilpotence and Periodicity in Stable Homotopy Theory'
+    year: 1992
+    venue: 'Annals of Mathematics Studies 128, Princeton University Press'
+    read: 'Read: §§1.4, 1.5, 2.4, 2.5 (in part), 7.5 and 8.6 (in part), in the author''s file of the book; page numbers are that file''s.'
   - id: HuangWuYang2026
     type: preprint
     authors: [Ruizhi Huang, Jie Wu, Juxin Yang]
@@ -55733,6 +55760,22 @@ notes:
       note: "Statements read in the text layer, pp. 188–193 of the article and pp. 3, 29, 38 of the second preprint also on the page images (pp. 156, 189). The bidegrees in the atlas's indexing are the atlas's translation. Checked against the atlas: $\\pi_{10,6}(S^{6,3})=0$ over perfect fields (`afw_pi_10_6_of_s_6_3`), and over $\\mathbb{C}$ the groups $\\pi_{5,3}$ and $\\pi_{6,4}$ of $S^{3,2}$ are $\\mathbb{Z}/2$ and $\\mathbb{Z}/12$. The long homotopies and diagrams of the proofs were not checked; the reason given for minimality ($\\eta_4\\nu_5$, $\\nu_5\\eta_8$) is the atlas's, from Toda's tables."
     discovered: 2024
 problems:
+  - id: complex_projective_plane_in_a_knot
+    title: Does the spectrum of a knot or link contain the projective plane?
+    status: open
+    statement: >-
+      The Khovanov spectrum of a link splits into pieces. Is there a link for which one of the pieces is a suspension of $\mathbb{CP}^2$, two cells glued by $\eta$ and nothing else?
+    history:
+      - {date: 2014, event: 'asked by Lipshitz and Sarkar, who found none with up to 11 crossings', ref: LipshitzSarkar2014Square, locator: 'arXiv v3, Question 5.2 (p. 37)'}
+      - {date: 2012, event: 'none in the computations of Seed either, for knots and hyperbolic links with up to 14 crossings and many knots with 15', ref: Seed2012, locator: 'arXiv v1, Remark 3 (p. 3)'}
+    about: [atlas: classical_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Both places read on the page images. The question is from 2012, two years before the paper was printed. We did not search for later work.
+    added: '2026-12-27'
   - id: eleven_eighths_conjecture
     title: The 11/8 conjecture
     status: open
