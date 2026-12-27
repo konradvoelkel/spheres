@@ -1,7 +1,7 @@
 // Addresses of items, cells and pages, and links to them.
 import { leanAnchor } from "../lib/lean.mjs";
 import { esc, inline } from "../lib/md.mjs";
-import { isGroupAtlas, isSphereAtlas, sign } from "../lib/signs.mjs";
+import { isGroupAtlas, isSpectra, isSphereAtlas, sign } from "../lib/signs.mjs";
 import {
   atlases,
   B,
@@ -45,8 +45,9 @@ export const atlasWords = (aid) =>
     .replace(/, /g, " ")
     .replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());
 
-/** What a paged atlas has a page for: a sphere, or a group. */
-export const pageWord = (aid) => (isGroupAtlas(aid) ? "group" : "sphere");
+/** What a paged atlas has a page for: a sphere, a group, or a spectrum; with `n`, the word for so many. */
+export const pageWord = (aid, n = 1) =>
+  isSpectra(aid) ? (n === 1 ? "spectrum" : "spectra") : `${isGroupAtlas(aid) ? "group" : "sphere"}${n === 1 ? "" : "s"}`;
 
 /** "classical stable homotopy groups of spheres"; "homotopy groups of the special unitary groups". */
 export const homotopyGroups = (aid, n = 2) => {

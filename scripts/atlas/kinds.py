@@ -201,6 +201,15 @@ def complete_at(kind: str, t: Idx) -> int | None:
     return e - K1_LOCAL if e in SPECTRA and e > K1_LOCAL else None
 
 
+# the spectra of the atlas `motivic_spectra` (SPEC §13.62), one page for each: number -> its name in LaTeX. The numbers
+# are part of the addresses; complex realization keeps them: kq goes to ko (1), kgl to ku (2)
+MOTIVIC_SPECTRA: dict[int, str] = {1: r"\mathbf{kq}", 2: r"\mathbf{kgl}"}
+
+
+def _motivic_spectrum_tex(t: Idx) -> str:
+    return MOTIVIC_SPECTRA.get(t["e"], r"\mathrm{?}")
+
+
 def _mot_group_coords(t: Idx, s: Idx) -> Idx:
     return {
         "n": t["n"],
@@ -340,6 +349,20 @@ KINDS: dict[str, Kind] = {
         sphere_tex=lambda t: r"\mathbb{1}",
         group_tex=lambda t, s: f"\\pi_{{{s['s']},{s['w']}}}(\\mathbb{{1}})",
         vanishing_names=frozenset({"s", "w", "m"}),
+    ),
+    "motivic_spectra": Kind(
+        target=("e",),
+        source=("s", "w"),
+        coords=lambda t, s: {"e": t["e"], **_stab_coords({}, s)},
+        valid=lambda t, s: t["e"] in MOTIVIC_SPECTRA,
+        modes=STABLE_MODES,
+        mode_labels=STABLE_LABELS,
+        paged=True,
+        sphere_tex=_motivic_spectrum_tex,
+        group_tex=lambda t, s: (
+            f"\\pi_{{{s['s']},{s['w']}}}({_motivic_spectrum_tex(t)})"
+        ),
+        vanishing_names=frozenset({"e", "s", "w", "m"}),
     ),
     "classical_unstable": Kind(
         target=("n",),
@@ -611,6 +634,13 @@ MAPS: dict[
         (kind, "classical_spectra"): ("classical_spectra", _ring_map(e, f))
         for kind, (e, f) in RING_MAPS.items()
     },
+    # the very effective K-theories (SPEC §13.62)
+    ("unit_kq", "motivic_stable"): ("motivic_spectra", _unit(1)),
+    ("forgetful", "motivic_spectra"): ("motivic_spectra", _ring_map(1, 2)),
+    ("complex_betti", "motivic_spectra"): (
+        "classical_spectra",
+        lambda t, s: (dict(t), {"k": s["s"]}),
+    ),
     ("stable_j_homomorphism", "classical_so"): (
         "classical_stable",
         lambda t, s: ({}, {"k": s["i"]}) if t["n"] == INFTY else None,
@@ -707,6 +737,7 @@ SINGLE_GROUPS = frozenset(RANKS) | {
     ("evaluation", "motivic_exceptional"),
     ("evaluation", "motivic_spin"),  # from Spin₄ on
     *((kind, "classical_spectra") for kind in RING_MAPS),
+    ("forgetful", "motivic_spectra"),
 }
 
 
@@ -721,7 +752,7 @@ def _stem(kind: str, t: Idx, s: Idx) -> tuple[int, ...]:
     """The stem of a cell: (a - p, b - q) unstable, (s, w) stable, i - n or k classically."""
     if kind in ("motivic_unstable", "c2_unstable"):
         return (s["a"] - t["p"], s["b"] - t["q"])
-    if kind in ("motivic_stable", "c2_stable"):
+    if kind in ("motivic_stable", "c2_stable", "motivic_spectra"):
         return (s["s"], s["w"])
     if kind in ("classical_unstable", "etale"):
         return (s["i"] - t["n"],)

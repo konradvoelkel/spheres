@@ -668,6 +668,7 @@
             "motivic_exceptional",
             "motivic_sl",
             "motivic_sp",
+            "motivic_spectra",
             "motivic_spin",
             "motivic_stable",
             "motivic_unstable"
@@ -925,6 +926,7 @@
             "etale",
             "evaluation",
             "fixed_points",
+            "forgetful",
             "inclusion",
             "j_homomorphism",
             "real_betti",
@@ -937,6 +939,7 @@
             "unit_k1_5",
             "unit_k1_7",
             "unit_ko",
+            "unit_kq",
             "unit_ku",
             "unit_tmf"
           ]

@@ -214,9 +214,9 @@ export function atlasIntro(a) {
   const n = B.counts.per_atlas[a.id] || 0;
   return v.whole
     ? `The atlas holds ${fmtN(v.whole)} ${isSphereAtlas(a.id) ? `${atlasWords(a.id)} homotopy groups` : homotopyGroups(a.id)} with a value` +
-        `${v.part ? ` and ${fmtN(v.part)} known in part` : ""} on ${a.pages.length} ${pageWord(a.id)}s, ` +
+        `${v.part ? ` and ${fmtN(v.part)} known in part` : ""} on ${a.pages.length} ${pageWord(a.id, a.pages.length)}, ` +
         `from ${plural(n, "result")}, each with its status and its source down to the theorem; the grid below shows ` +
         `one ${pageWord(a.id)} at a time.`
-    : `Nothing is catalogued in this atlas yet; the grid shows, for each of its ${a.pages.length} ${pageWord(a.id)}s, what ` +
+    : `Nothing is catalogued in this atlas yet; the grid shows, for each of its ${a.pages.length} ${pageWord(a.id, a.pages.length)}, what ` +
         "the maps from the other atlases say.";
 }

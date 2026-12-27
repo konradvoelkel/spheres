@@ -1,4 +1,4 @@
-"""The Adams spectral sequence of the sphere over C at the prime 2 to stem 30: printed differentials and hidden extensions, matched with the
+"""The Adams spectral sequence of the sphere over C at the prime 2 to stem 40: printed differentials and hidden extensions, matched with the
 classes of our Ext table, and the pages E_3, E_4 and E_5 = E_infinity that follow.
 
     uv run python scripts/tables/ext_motivic_c_adams.py --write    # data/ext/motivic-c-adams-2.json, a few seconds
@@ -40,7 +40,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 EXT = ROOT / "data" / "ext"
 FILE = EXT / "motivic-c-adams-2.json"
-LAST = 30  # the differentials into it come from stem 31
+LAST = 40  # the differentials into it come from stem 41
 
 type Class = tuple[int, int, int]  # stem, filtration, index in the table
 type Degree = tuple[int, int, int]  # stem, filtration, weight
@@ -80,6 +80,32 @@ GENERATORS: list[tuple[Degree, str, str]] = [
     ((30, 12, 16), "P^2 d0", ""),
     ((31, 1, 16), "h5", "h0 h4^2"),
     ((31, 5, 17), "n", ""),
+    ((32, 4, 18), "d1", ""),
+    ((32, 6, 17), "D h1 h3", ""),
+    ((32, 7, 18), "l", "h0 d0 e0"),
+    ((32, 15, 17), "P^3 c0", ""),
+    ((33, 4, 18), "p", ""),
+    ((33, 12, 18), "P^2 e0", "P^2 h1^2 d0"),
+    ((33, 17, 17), "P^4 h1", ""),
+    ((34, 11, 18), "P j", "P^2 h0 e0"),
+    ((35, 7, 20), "m", "h0 e0^2"),
+    ((35, 17, 18), "P^4 h2", ""),
+    ((36, 6, 20), "T", ""),
+    ((37, 5, 20), "x", ""),
+    ((37, 8, 22), "e0 g", "h1^2 e0^2"),
+    ((38, 4, 21), "e1", ""),
+    ((38, 6, 20), "D h3^2", "h0^3 x"),
+    ((38, 16, 20), "P^3 d0", ""),
+    ((39, 7, 23), "c1 g", ""),
+    ((39, 9, 21), "D h1 d0", ""),
+    ((39, 15, 20), "P^2 i", "P^3 h0 d0"),
+    ((40, 4, 22), "f1", ""),
+    ((40, 8, 23), "t g^2", ""),
+    ((40, 19, 21), "P^4 c0", ""),
+    ((41, 3, 22), "c2", "h0 f1"),
+    ((41, 10, 22), "D h0^2 e0", ""),
+    ((41, 16, 22), "P^3 e0", "P^3 h1^2 d0"),
+    ((41, 21, 21), "P^5 h1", ""),
 ]
 # Table 6, p. 110; Stable stems, Table 20, p. 115, where D h_2^2 is called r
 D3: list[tuple[Degree, str, str]] = [
@@ -87,28 +113,45 @@ D3: list[tuple[Degree, str, str]] = [
     ((30, 6, 16), "D h2^2", "t h1 d0^2"),
     ((31, 4, 16), "h0^3 h5", "h0 D h2^2"),
     ((31, 8, 17), "t d0 e0", "P c0 d0"),
+    ((34, 2, 18), "h2 h5", "t h1 d1"),
+    ((37, 8, 21), "t e0 g", "c0 d0^2"),
+    ((38, 4, 21), "e1", "h1 T"),
+    ((39, 12, 21), "t P d0 e0", "P^2 c0 d0"),
 ]
 # Table 7, p. 113; Stable stems, Table 21, p. 116. The first d_5 of either comes from stem 56 (Table 8, p. 115; Table 22, p. 116).
 D4: list[tuple[Degree, str, str]] = [
-    ((31, 8, 16), "t^2 d0 e0 + h0^7 h5", "P^2 d0")
+    ((31, 8, 16), "t^2 d0 e0 + h0^7 h5", "P^2 d0"),
+    ((37, 8, 20), "t^2 e0 g", "P d0^2"),
+    ((38, 2, 20), "h3 h5", "h0 x"),
+    ((39, 12, 20), "t^2 P d0 e0", "P^3 d0"),
 ]
-# by, (s, f, w), from, to, from stems to LAST: Tables 14, 15, 18, 21, pp. 123, 125, 127, 131; Stable stems, Tables 25, 27, 29, 31, pp. 120-122
+# by, (s, f, w), from, to, from stems to LAST: Tables 14, 15, 18, 21, pp. 123, 125, 127, 131; the same in Stable stems, Tables 25, 27, 29, 31, pp. 120-122
 HIDDEN: list[tuple[str, Degree, str, str]] = [
     ("tau", (22, 7, 13), "c0 d0", "P d0"),
     ("tau", (23, 8, 14), "h1 c0 d0", "P h1 d0"),
     ("tau", (28, 6, 17), "h1 h3 g", "d0^2"),
     ("tau", (29, 7, 18), "h1^2 h3 g", "h1 d0^2"),
+    ("tau", (40, 9, 23), "t h0 g^2", "D h1^2 d0"),
     ("2", (23, 6, 13), "t h0 h2 g", "P h1 d0"),
     ("2", (23, 6, 14), "h0 h2 g", "h1 c0 d0"),
+    ("2", (40, 8, 22), "t^2 g^2", "D h1^2 d0"),
     ("eta", (15, 4, 8), "h0^3 h4", "P c0"),
     ("eta", (21, 5, 11), "t^2 h1 g", "P d0"),
     ("eta", (21, 5, 12), "t h1 g", "c0 d0"),
     ("eta", (23, 9, 12), "h0^2 i", "P^2 c0"),
+    ("eta", (31, 11, 16), "h0^10 h5", "P^3 c0"),
+    ("eta", (38, 4, 20), "h0^2 h3 h5", "t^2 c1 g"),
+    ("eta", (39, 17, 20), "P^2 h0^2 i", "P^4 c0"),
+    ("eta", (40, 8, 21), "t^3 g^2", "D h0^2 e0"),
     ("nu", (20, 6, 11), "t h0^2 g", "P h1 d0"),
     ("nu", (20, 6, 12), "h0^2 g", "h1 c0 d0"),
     ("nu", (22, 4, 13), "h2 c1", "h1^2 h4 c0"),
     ("nu", (26, 6, 15), "t h2^2 g", "h1 d0^2"),
     ("nu", (30, 2, 16), "h4^2", "p"),
+    ("nu", (32, 6, 17), "D h1 h3", "t^2 h1 e0^2"),
+    ("nu", (39, 9, 21), "D h1 d0", "t d0^3"),
+    ("nu", (40, 10, 23), "t h0^2 g^2", "h1 d0^3"),
+    ("nu", (40, 10, 24), "h0^2 g^2", "h1 c0 e0^2"),
 ]
 LOCATORS = {
     "d2": {IWX: "§8, Table 4 (v3, p. 101)", STABLE: "Table 8 (v2, p. 99)"},
@@ -132,13 +175,33 @@ PRODUCTS: dict[Class, tuple[str, str]] = {
     (30, 2, 0): ("h4^2", ""),
     (30, 11, 0): ("P c0 d0", ""),
     (31, 8, 0): ("d0 e0", "h1^2 d0^2"),
+    (33, 11, 0): ("P c0 e0", "P h1^2 c0 d0"),
+    (34, 8, 0): ("e0^2", ""),
+    (36, 11, 0): ("c0 d0^2", ""),
+    (36, 12, 0): ("P d0^2", ""),
+    (37, 11, 1): ("d0 i", "P h0 d0^2"),
+    (38, 2, 0): ("h3 h5", ""),  # d_2: h0 h3 h4^2 = 0
+    (38, 15, 1): ("P^2 c0 d0", ""),
+    (39, 4, 0): ("h5 c0", ""),  # d_2: h0 h4^2 c0 = 0
+    (39, 11, 0): ("c0 d0 e0", "h1^2 c0 d0^2"),
+    (39, 12, 0): ("P d0 e0", "P h1^2 d0^2"),
+    (40, 6, 1): ("P h1 h5", ""),  # d_2: P h1 h0 h4^2 = 0
+    (40, 11, 1): ("d0 j", "P h0 d0 e0"),
+    (41, 15, 1): ("P^2 c0 e0", "P^2 h1^2 c0 d0"),
 }
 # The other classes of E_3 whose d_3 could be nonzero for reasons of degree. It is 0: they are not in Table 6 (Isaksen-Wang-Xu, Theorem 5.7,
-# p. 36), and they detect eta_4, nu_4 (Table 1 of Stable stems, p. 95) and sigma eta_4 (Lemma 4.2.83 there). For d_4 there are none.
+# p. 36; f_1 is listed there with the value 0), and the first three detect eta_4, nu_4 (Table 1 of Stable stems, p. 95) and sigma eta_4 (Lemma 4.2.83 there). For d_4 there is one, h_0 h_2 h_5 (Theorem 5.37, p. 43).
 ZERO: list[tuple[int, Degree, str]] = [
     (3, (16, 2, 9), "h1 h4"),
     (3, (18, 2, 10), "h2 h4"),
     (3, (23, 4, 13), "h4 c0"),
+    (3, (32, 2, 17), "h1 h5"),
+    (3, (36, 6, 20), "T"),
+    (3, (38, 2, 20), "h3 h5"),
+    (3, (40, 4, 22), "f1"),
+    (3, (40, 6, 21), "P h1 h5"),
+    (3, (41, 10, 22), "D h0^2 e0"),
+    (4, (34, 3, 18), "h0 h2 h5"),
 ]
 # Printed names with more than one class of their degree: the class meant
 AMBIGUOUS: dict[str, Class] = {
@@ -147,6 +210,15 @@ AMBIGUOUS: dict[str, Class] = {
     "h0^2 i": (23, 9, 1),
     "t^2 d0 e0": (31, 8, 0),
     "h0^7 h5": (31, 8, 1),
+    "D h3^2": (38, 6, 1),
+    "h0^3 x": (37, 8, 1),
+    "t^2 e0 g": (37, 8, 0),
+    "f1": (40, 4, 0),
+    "h0 f1": (40, 5, 0),
+    "h0^2 h3 h5": (38, 4, 1),
+    "P^2 h0^2 i": (39, 17, 2),
+    "h1 d0^3": (43, 13, 0),
+    "P h1 h5": (40, 6, 1),
 }
 DEGREE: dict[str, Degree] = {
     "t": (0, 0, -1),
@@ -169,6 +241,18 @@ DEGREE: dict[str, Degree] = {
     "h5": (31, 1, 16),
     "n": (31, 5, 17),
     "p": (33, 4, 18),
+    "d1": (32, 4, 18),
+    "l": (32, 7, 18),
+    "m": (35, 7, 20),
+    "T": (
+        36,
+        6,
+        20,
+    ),  # printed as t, which means tau here; the class T of our tables
+    "x": (37, 5, 20),
+    "e1": (38, 4, 21),
+    "f1": (40, 4, 22),
+    "c2": (41, 3, 22),
 }
 # what a hidden extension, or a differential d_r, adds to the stem and the weight
 SHIFT = {"tau": (0, -1), "2": (0, 0), "eta": (1, 1), "nu": (3, 2)}

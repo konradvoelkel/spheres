@@ -182,6 +182,8 @@ def sphere_links(A: Atlas) -> list[dict[str, Any]]:
                 if set(KINDS[fk].source) == {"i"}
                 else {"a": t["p"], "b": t["q"]}
                 if "p" in t
+                else {"s": 0, "w": 0}  # a spectrum: its π₀,₀
+                if set(KINDS[fk].source) == {"s", "w"}
                 else {"a": 1, "b": 0}  # a split group: its π₁
             )
             img = transform(m["kind"], fk, tk, t, s)

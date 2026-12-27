@@ -98,7 +98,7 @@ test("schema.org: the dataset with its parts and publisher, the author's ORCID, 
   expect(ds.datePublished).toBe("2026-12-06");
   expect(ds.publisher["@id"]).toMatch(/#author$/);
   expect(ds.measurementTechnique.join(" ")).toMatch(/literature.*cited statement.*Lean/s);
-  expect(ds.hasPart.length).toBe(21);
+  expect(ds.hasPart.length).toBe(22);
   for (const part of ds.hasPart) {
     expect(part["@type"]).toBe("Dataset");
     const file = await request.get(new URL(part.distribution[0].contentUrl).pathname);

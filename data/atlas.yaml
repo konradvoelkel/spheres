@@ -194,6 +194,16 @@ atlases:
       Homotopy groups of the connective spectra $\mathrm{ko}$ and $\mathrm{ku}$ (real and complex $K$-theory) and $\mathrm{tmf}$ (topological modular forms), and of the $K(1)$-local sphere $L_{K(1)}\mathbb{S}$ at the primes $2$, $3$, $5$ and $7$. One row per spectrum. Each receives the unit map from the sphere spectrum, $\pi^s_k\to\pi_k(E)$.
     bases: [integral, two_primary, three_primary]
     display: {k_min: -18, k_max: 191}
+  - id: motivic_spectra
+    label: Motivic $K$-theory spectra
+    kind: motivic_spectra
+    path: motivic-spectra
+    description: >-
+      Homotopy groups and sheaves $\pi_{s,w}(E)$ of two motivic spectra over a field: very effective hermitian $K$-theory $\mathbf{kq}$, the motivic form of $\mathrm{ko}$, and very effective algebraic $K$-theory $\mathbf{kgl}$, the motivic form of $\mathrm{ku}$. Empty cells are not known to be zero.
+    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, p_adic_field, F_q, char2_field]
+    display: {m_min: -1, m_max: 24, w_min: -6, w_max: 18}
+    default_target: {e: 1}
+    default_base: C
 vocabularies:
   bases:
     - id: perfect_field
@@ -1506,6 +1516,39 @@ vocabularies:
       description: $\Sigma^\infty_{\mathbb{P}^1}$; $\pi_{a,b}(S^{p,q})\to\pi_{a-p,\,b-q}(\mathbb{1})$.
       citations: [{ref: AsokBachmannHopkins2023, locator: '2.2.3 (v3, p. 13)', note: 'SH(k) := Spc(k)_*[(P¹)^{-1}] with the adjunction Σ^∞ ⊣ Ω^∞, Σ^∞ symmetric monoidal'}]
       verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-07', note: 'definition read on the rendered page; the indexing π_{a,b}(S^{p,q}) → π_{a−p,b−q}(1) from Σ^∞S^{p,q} = Σ^{p,q}1 (Σ^∞ symmetric monoidal) is the atlas''s'}
+    - id: unit_kq
+      label: Unit map to $\mathbf{kq}$
+      kind: unit_kq
+      from: motivic_stable
+      to: motivic_spectra
+      requires_property: null
+      bases: [perfect_field, char0_field, alg_closed, C, R, number_field, p_adic_field, F_q]
+      to_base: same
+      description: >-
+        $\pi_{s,w}(\mathbb{1})\to\pi_{s,w}(\mathbf{kq})$, induced by the unit of very effective hermitian $K$-theory, in characteristic $\neq2$.
+      citations: [{ref: AnanyevskiyRondigsOstvaer2017, locator: 'Theorem 4.2 (v1, p. 12)', note: 'the unit map and the 0-line'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27'}
+    - id: forgetful_kq
+      label: Forgetful map from $\mathbf{kq}$ to $\mathbf{kgl}$
+      kind: forgetful
+      from: motivic_spectra
+      to: motivic_spectra
+      requires_property: null
+      to_base: same
+      description: >-
+        $\pi_{s,w}(\mathbf{kq})\to\pi_{s,w}(\mathbf{kgl})$, which forgets the form. Its fibre is $\Sigma^{1,1}\mathbf{kq}$, included by $\eta$.
+      citations: [{ref: AnanyevskiyRondigsOstvaer2017, locator: 'Proposition 2.11 (v1, pp. 6–7)'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27'}
+    - id: complex_spectra
+      label: Complex realization
+      kind: complex_betti
+      from: motivic_spectra
+      to: classical_spectra
+      requires_property: complex_embedding
+      to_base: integral
+      description: $\pi_{s,w}(\mathbf{kq}_{\mathbb{C}})\to\pi_s(\mathrm{ko})$ and $\pi_{s,w}(\mathbf{kgl}_{\mathbb{C}})\to\pi_s(\mathrm{ku})$.
+      citations: [{ref: AnanyevskiyRondigsOstvaer2017, locator: 'Lemmas 2.3 and 2.13 (v1, pp. 4, 7)', note: 'the realizations are ku and ko'}]
+      verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27'}
     - id: complex_stable
       label: Complex realization
       kind: complex_betti
@@ -2389,6 +2432,11 @@ vocabularies:
       description: >-
         Du's sheaf $\mathbf{P}_n=\pi^{\mathbb{A}^1}_1(S^{n+1,n})$, the free strongly $\mathbb{A}^1$-invariant sheaf of groups on
         $\mathbb{G}_m^{\wedge n}$ (not abelian for $n\geq3$; Du 2026, arXiv 2612.28733).
+    - id: CyclicFq
+      plain: Z/(q^#0-1)
+      latex: \mathbb{Z}/(q^{#0}-1)
+      role: group
+      description: The cyclic group of order $q^n-1$, $q$ the number of elements of the base field; it is $K_{2n-1}(\mathbb{F}_q)$ (Quillen).
     - id: GWtilde
       plain: GW~(k)
       latex: \widetilde{\mathrm{GW}}(k)
@@ -3156,6 +3204,21 @@ references:
     read: >-
       Read in the journal PDF, pp. 87–88: the introduction and the statements of Theorems A, B and C. The
       constructions and proofs (§§1–7) were not read.
+  - id: Oka1975III
+    type: article
+    authors: [Shichirō Oka]
+    title: The stable homotopy groups of spheres III
+    year: 1975
+    venue: Hiroshima Mathematical Journal
+    volume: '5'
+    pages: 407–438
+    doi: '10.32917/hmj/1206136536'
+    contains: >-
+      For $p\geq5$ and $q=2(p-1)$: the $p$-primary stems up to degree $(2p^2+p)q-4$ (Theorem C) and their ring structure in degrees below $(2p^2+p)q-3$ (Theorem 23.3).
+    notation: >-
+      $\alpha'_{rp}$ and $\alpha''_{rp^2}$ generate the image of $J$ where its order is $p^2$ and $p^3$. In Miller–Ravenel–Wilson's names $\varepsilon_i$ is, by its degree, $\beta_{p/(p-i)}$.
+    read: >-
+      Read on the printed pages: Theorem C (p. 408) and §23 (pp. 434–436); pp. 407 and 432–433 in an electronic copy. The proofs were not checked.
   - id: OkaToda1975
     type: article
     authors: [Shichirō Oka, Hirosi Toda]
@@ -4460,6 +4523,39 @@ references:
       Its $\pi_{s,w}$ and Milnor–Witt degree $s-w$ are the atlas's.
     read: >-
       Read as arXiv v2: §11 (pp. 32–38). The published version was not compared.
+  - id: AnanyevskiyRondigsOstvaer2017
+    type: preprint
+    authors: [Alexey Ananyevskiy, Oliver Röndigs, Paul Arne Østvær]
+    title: On very effective hermitian $K$-theory
+    year: 2017
+    arxiv: '1712.01349'
+    contains: >-
+      The very effective covers $\mathbf{kq}$ and $\mathbf{kgl}$ of hermitian and algebraic $K$-theory, the cofibre sequence of $\eta$ between them, their realizations, the slices of $\mathbf{kq}$, and its 0-line and 1-line.
+    read: >-
+      Read as arXiv v1: pp. 1–13. The published version (Mathematische Zeitschrift) numbers its results differently and was not compared.
+  - id: Morris2025Cooperations
+    type: preprint
+    authors: [Jackson Morris]
+    title: Rings of cooperations for hermitian $K$-theory over finite fields
+    year: 2025
+    arxiv: '2509.02786'
+    contains: >-
+      The Adams spectral sequence of $\mathbf{kq}$ and $\mathbf{kq}\otimes\mathbf{kq}$ over $\mathbb{F}_q$, $q$ odd, after completion at 2; the hermitian $K$-groups of $\mathbb{F}_q$ in a table after Friedlander.
+    read: >-
+      Read as arXiv v2: pp. 5–7, 14–15 and 27.
+  - id: IsaksenShkembi2011
+    type: article
+    authors: [Daniel C. Isaksen, Armira Shkembi]
+    title: Motivic connective $K$-theories and the cohomology of $A(1)$
+    year: 2011
+    venue: Journal of K-Theory
+    volume: '7'
+    pages: 619–661
+    arxiv: '1002.2368'
+    contains: >-
+      Two motivic spectra over $\mathbb{C}$, completed at 2, built from the homotopy fixed points of algebraic $K$-theory, with their homotopy rings. They are other covers than $\mathbf{kgl}$ and $\mathbf{kq}$.
+    read: >-
+      Read as arXiv v1: pp. 12–15.
   - id: BelmontIsaksenKong2024
     type: article
     authors: [Eva Belmont, Daniel C. Isaksen, Hana Jia Kong]
@@ -4473,7 +4569,7 @@ references:
     contains: >-
       The homotopy of the fibre $L$ of $\psi^3-1$ on $\mathbb{R}$-motivic $ko$, by the effective spectral sequence, mostly in charts; open problems (§1.4).
     read: >-
-      Read as arXiv v1: pp. 1–6, and the statements of the later sections. The published version was not compared.
+      Read as arXiv v1: pp. 1–6 and 12–13, and the statements of the later sections. The published version was not compared.
   - id: GuillouIsaksen2024
     type: preprint
     authors: [Bertrand J. Guillou, Daniel C. Isaksen]
@@ -5566,6 +5662,18 @@ references:
       names a missing finiteness condition for strong convergence itself (p. 2).
     read: >-
       Read in the thesis PDF (80 pages), Theorem 4.1.2 (p. 49) and Theorem 4.1.5 (p. 51).
+  - id: Krause2018
+    type: thesis
+    authors: [Achim Krause]
+    title: Periodicity in motivic homotopy theory and over $BP_*BP$
+    year: 2018
+    venue: Dissertation, Universität Bonn
+    contains: >-
+      Compact $p$-complete cellular motivic spectra over $\mathbb{C}$ have a minimal vanishing line in the plane of stem and weight, with a slope from the list $p^{j+1}(p^i-1)/(2p^{j+1}(p^i-1)-2)$, $i>j\geq0$ (Theorem 6.11), and a non-nilpotent self-map of that slope (Theorem 6.12, Corollary 6.13).
+    notation: >-
+      $S^{n,w}$ has stem $n$ and weight $w$, as in the atlas; page numbers are the printed ones, which are those of the PDF. In Theorem 6.11 the condition is printed $w>dn+w$; it is $w>dn+c$, as on p. 9.
+    read: >-
+      Read: pp. 8–10 and §6.3 (pp. 123–128); pp. 9, 124, 125 and 127 on the rendered pages. The proofs of Sections 3 and 4, on which §6.3 rests, were not read.
   - id: BurklundHahnLevySchlank2023
     type: preprint
     authors: [Robert Burklund, Jeremy Hahn, Ishan Levy, Tomer M. Schlank]
@@ -11155,6 +11263,135 @@ rules:
       note: >-
         Read on the rendered pages.
     added: '2026-12-26'
+  - id: kq_connectivity
+    atlas: motivic_spectra
+    title: 'Connectivity of $\mathbf{kq}$'
+    kind: vanishing
+    where: e == 1 and m < 0
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_{s,w}(\mathbf{kq})=0$ for $s<w$, over a perfect field of characteristic $\neq2$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Proposition 2.11 (v1, p. 7)', note: 'π_{s,t}kq = π_{s,t}kgl = 0 for s < t'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
+  - id: kgl_connectivity
+    atlas: motivic_spectra
+    title: 'Connectivity of $\mathbf{kgl}$'
+    kind: vanishing
+    where: e == 2 and m < 0
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_{s,w}(\mathbf{kgl})=0$ for $s<w$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Lemma 2.4 (v1, p. 4)', note: 'the effective cover of KGL is connective and is the very effective cover'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
+  - id: kgl_below_slope_two
+    atlas: motivic_spectra
+    title: 'Zeros of $\mathbf{kgl}$ in positive weights'
+    kind: vanishing
+    where: e == 2 and m >= 0 and w > 0 and s < 2*w
+    base: {id: perfect_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_{s,w}(\mathbf{kgl})=0$ for $w>0$ and $s<2w$: the negative $K$-groups of a smooth scheme over a field vanish.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Lemma 2.4 (v1, p. 4)', note: 'for t ≥ 0 the presheaf [Σ^{s,t}X₊, f₀KGL] = K_{s−2t}(X) is zero for s < 2t'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
+  - id: kq_first_line_zero
+    atlas: motivic_spectra
+    title: 'Zeros of $\mathbf{kq}$ above the line of slope 1'
+    kind: vanishing
+    where: e == 1 and m % 4 == 1 and m > 0 and w > m
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_{n+1,n}(\mathbf{kq})=0$ for $n\geq2$, and the same after a shift by a multiple of $(8,4)$: $\pi_{s,w}(\mathbf{kq})=0$ if $m=s-w>0$ is $1$ modulo $4$ and $w>m$. This combines the sources; none of them states it.
+    sketch: >-
+      For $s\geq w\geq0$ the groups of $\mathbf{kq}$ are those of $\mathbf{KQ}$, by the definition of the two covers, and those have the period $(8,4)$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Proposition 4.4 (v1, p. 13)', note: 'π_{n+1,n}kq = 0 for n > 1'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images; the shift is our step'}
+    added: '2026-12-27'
+  - id: kgl_fq_even
+    atlas: motivic_spectra
+    title: 'Even $K$-groups of a finite field'
+    kind: vanishing
+    where: e == 2 and w >= 0 and s > 2*w and s % 2 == 0
+    base: {id: F_q}
+    level: sections
+    status: proved
+    statement: >-
+      $\pi_{s,w}(\mathbf{kgl})(\mathbb{F}_q)=K_{s-2w}(\mathbb{F}_q)=0$ for $w\geq0$ and even $s>2w$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Lemma 2.4 (v1, p. 4)', note: 'the groups are K_{s−2w} for w ≥ 0'}
+      - {ref: Quillen1971Cohomology, locator: 'Theorem 1 (p. 51)', note: 'K_{2i}(𝔽_q) = 0 for i ≥ 1'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both read'}
+    added: '2026-12-27'
+  - id: kq_fq_zero
+    atlas: motivic_spectra
+    title: 'Zeros of $\mathbf{kq}$ over a finite field'
+    kind: vanishing
+    where: e == 1 and w >= 0 and w % 4 == 0 and s > 2*w and (s % 8 == 4 or s % 8 == 5 or s % 8 == 6)
+    base: {id: F_q}
+    level: sections
+    status: proved
+    statement: >-
+      For $w\geq0$ divisible by $4$ and $n=s-2w>0$ the group $\pi_{s,w}(\mathbf{kq})(\mathbb{F}_q)$ is the orthogonal $K$-group $KO_n(\mathbb{F}_q)$. It is zero for $n\equiv4,5,6$ modulo $8$.
+    techniques: []
+    citations:
+      - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KO_n(𝔽_q) after Friedlander, for odd q and n > 0; π_{s,w}(KQ) = KO_{s−2w} for w ≡ 0 mod 4'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period, and kq as a cover of KQ'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images; Friedlander 1976 itself was read before (research/spectra-reading.md)'}
+    added: '2026-12-27'
+  - id: kq_c_zero
+    atlas: motivic_spectra
+    title: 'Zeros of $\mathbf{kq}$ over $\mathbb{C}$, completed at 2'
+    kind: vanishing
+    where: e == 1 and m >= 0 and (s < 0 or not (s % 4 == 0 and 2*w <= s or (s % 8 == 1 or s % 8 == 2) and w <= 4*(s // 8) + s % 8 or m % 4 == 0 and s - 2*m >= 3))
+    base: {id: C}
+    level: sections
+    status: proved
+    statement: >-
+      After completion at $2$ the groups $\pi_{s,w}(\mathbf{kq}_{\mathbb{C}})$ with $s\geq w$ vanish except where the ring $\mathbb{Z}_2[\tau,h_1,2v_1^2,v_1^4]/(2h_1,\tau h_1^3,h_1\cdot2v_1^2,(2v_1^2)^2=4v_1^4)$ has a class.
+    techniques: []
+    citations:
+      - {ref: BelmontIsaksenKong2024, locator: 'Theorem 3.3 and Remark 3.4 (v1, pp. 12–13)', note: 'the ring; the relation h₁·2v₁² = 0 is left out there'}
+      - {ref: IsaksenShkembi2011, locator: 'Theorem 4.10 (v1, p. 14)', note: 'the same ring with that relation, for another cover'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images'}
+    added: '2026-12-27'
+    localization: {kind: completion, at: 2}
+  - id: kgl_c_odd
+    atlas: motivic_spectra
+    title: 'Odd stems of $\mathbf{kgl}$ over $\mathbb{C}$, completed at 2'
+    kind: vanishing
+    where: e == 2 and w >= 0 and s % 2 == 1
+    base: {id: C}
+    level: sections
+    status: proved
+    statement: >-
+      After completion at $2$, $\pi_{s,w}(\mathbf{kgl}_{\mathbb{C}})=0$ for $w\geq0$ and odd $s$. This combines the sources; none of them states it.
+    techniques: []
+    citations:
+      - {ref: IsaksenShkembi2011, locator: 'Proposition 4.1 (v1, p. 12)', note: 'π(KGL) = Z₂[τ, β^{±1}] after 2-completion'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Lemma 2.4 (v1, p. 4)', note: 'in weights ≥ 0 the groups of kgl are those of KGL'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both read; that the two together give this is our step'}
+    added: '2026-12-27'
+    localization: {kind: completion, at: 2}
 map_rules:
   - id: sl_unstable_betti_divisible
     title: Complex realization of $\operatorname{SL}_n$ is an isomorphism up to a uniquely divisible group in a range
@@ -14128,6 +14365,32 @@ map_rules:
       date: '2026-12-27'
       note: >-
         $\mathrm{Ext}(P_n)$ was computed by three programs for all $n$ mod 16 (`scripts/stems/metastable_groups.py`; a test repeats two of the cases). A second reading by another instance of Claude (2026-12-27) confirmed the argument and found the ranges. The groups that the atlas has from other sources agree in all 31 places.
+    added: '2026-12-27'
+  - id: unit_kq_zero_line
+    title: 'The unit map to $\mathbf{kq}$ on the 0-line'
+    map: unit_kq
+    where: m == 0
+    property: iso
+    base: {id: perfect_field, requires: [char_ne_2]}
+    status: proved
+    statement: >-
+      $\pi_{w,w}(\mathbb{1})\to\pi_{w,w}(\mathbf{kq})$ is an isomorphism for every $w$.
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Theorem 4.2 (v1, p. 12)', note: 'the unit induces K^MW_* ≅ ⊕ π_{n,n}kq over a field of characteristic ≠ 2'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
+  - id: forgetful_kq_rank
+    title: 'The rank map from $\mathbf{kq}$ to $\mathbf{kgl}$ in degree $(0,0)$'
+    map: forgetful_kq
+    where: e == 1 and s == 0 and w == 0
+    property: surjective
+    base: {id: perfect_field, requires: [char_ne_2]}
+    status: proved
+    statement: >-
+      $\GW(k)=\pi_{0,0}(\mathbf{kq})\to\pi_{0,0}(\mathbf{kgl})=\mathbb{Z}$ is the rank, which is onto.
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Proposition 2.11 (v1, p. 7)', note: 'surjectivity of the rank map'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
     added: '2026-12-27'
 sequences:
   - id: james_ehp_odd
@@ -31904,6 +32167,415 @@ families:
       note: >-
         Read on the rendered pages. In the statement that Remark 8.12 refers to, Theorem 8.10(b), the exponent is misprinted (`ravenel_1984_8_10_exponent_j`).
     added: '2026-12-26'
+  - id: kq_zero_line
+    atlas: motivic_spectra
+    title: 'The 0-line of $\mathbf{kq}$'
+    params: [w]
+    where: w == w
+    target: {e: '1'}
+    source: {s: w, w: w}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {sheaf: KMW, index: -w}
+    statement: >-
+      The unit map $\mathbb{1}\to\mathbf{kq}$ is an isomorphism on the 0-line: $\pi_{w,w}(\mathbf{kq})\cong\KMW_{-w}$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Theorem 4.2 (v1, p. 12)', note: 'the unit induces K^MW_* ≅ ⊕ π_{n,n}kq over a field of characteristic ≠ 2'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image; stated for the groups over a field'}
+    added: '2026-12-27'
+  - id: kq_gw_shift
+    atlas: motivic_spectra
+    title: '$\mathbf{kq}$ in the degrees $(8j,4j)$'
+    params: [j]
+    where: j >= 1
+    target: {e: '1'}
+    source: {s: 8*j, w: 4*j}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value: {sheaf: GW}
+    statement: >-
+      $\pi_{8j,4j}(\mathbf{kq})\cong\GW$ for $j\geq1$, by the periodicity of $\mathbf{KQ}$.
+    sketch: >-
+      For $s\geq w\geq0$ the sheaves of $\mathbf{kq}$ are those of $\mathbf{KQ}$, by the definition of the two covers, and those have the period $(8,4)$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Theorem 4.2 (v1, p. 12)', note: 'the unit induces K^MW_* ≅ ⊕ π_{n,n}kq over a field of characteristic ≠ 2'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images; the shift is our step'}
+    added: '2026-12-27'
+  - id: kq_witt_shift
+    atlas: motivic_spectra
+    title: 'Witt groups in $\mathbf{kq}$'
+    params: [j, n]
+    where: j >= 1 and n >= 1
+    target: {e: '1'}
+    source: {s: 8*j + n, w: 4*j + n}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value: {sheaf: W}
+    statement: >-
+      $\pi_{8j+n,4j+n}(\mathbf{kq})\cong\W$ for $j,n\geq1$: multiples of a power of $\eta$, shifted by the periodicity of $\mathbf{KQ}$.
+    sketch: >-
+      For $s\geq w\geq0$ the sheaves of $\mathbf{kq}$ are those of $\mathbf{KQ}$, by the definition of the two covers, and those have the period $(8,4)$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Theorem 4.2 (v1, p. 12)', note: 'the unit induces K^MW_* ≅ ⊕ π_{n,n}kq over a field of characteristic ≠ 2'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images; the shift is our step'}
+    added: '2026-12-27'
+  - id: kq_first_line_mu2
+    atlas: motivic_spectra
+    title: '$\mathbf{kq}$ in the degrees $(8j+2,4j+1)$'
+    params: [j]
+    where: j >= 0
+    target: {e: '1'}
+    source: {s: 8*j + 2, w: 4*j + 1}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+    statement: >-
+      $\pi_{2,1}(\mathbf{kq})\cong\mu_2(k)\cong\mathbb{Z}/2$, and the same after a shift by $(8j,4j)$.
+    sketch: >-
+      For $s\geq w\geq0$ the sheaves of $\mathbf{kq}$ are those of $\mathbf{KQ}$, by the definition of the two covers, and those have the period $(8,4)$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Proposition 4.4 (v1, p. 13)', note: 'π_{2,1}kq ≅ μ₂(F) ≅ Z/2'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images; the shift for j ≥ 1 is our step'}
+    added: '2026-12-27'
+  - id: kq_first_line_weight_zero
+    atlas: motivic_spectra
+    title: '$\mathbf{kq}$ in the degrees $(8j+1,4j)$'
+    params: [j]
+    where: j >= 0
+    target: {e: '1'}
+    source: {s: 8*j + 1, w: 4*j}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\KM_1/2\oplus\mathbb{Z}/2', plain: 'K^M_1/2 + Z/2'}
+    statement: >-
+      $\pi_{1,0}(\mathbf{kq})\cong k^\times/2\oplus\mu_2(k)$, and the same after a shift by $(8j,4j)$.
+    sketch: >-
+      For $s\geq w\geq0$ the sheaves of $\mathbf{kq}$ are those of $\mathbf{KQ}$, by the definition of the two covers, and those have the period $(8,4)$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Proposition 4.4 (v1, p. 13)', note: 'π_{1,0}kq ≅ π_{1,0}KQ ≅ F^×/2 ⊕ μ₂(F)'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images; the shift for j ≥ 1 is our step'}
+    added: '2026-12-27'
+  - id: kq_first_line_negative
+    atlas: motivic_spectra
+    title: 'The 1-line of $\mathbf{kq}$ in negative weights'
+    params: [w]
+    where: w <= -1
+    target: {e: '1'}
+    source: {s: w + 1, w: w}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value: {latex: '?', plain: '?'}
+    statement: >-
+      Known up to extensions. For $w=-1$ there is an exact sequence $0\to h^{2,3}/\operatorname{Sq}^2(h^{0,2})\to\pi_{0,-1}(\mathbf{kq})\to h^{1,2}\to0$ in mod-2 motivic cohomology. For $w\leq-2$ the group $\pi_{w+1,w}(\mathbf{kq})$ maps onto the integral motivic cohomology group $H^{-w-1,-w}$, with a kernel that has two known subquotients.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Proposition 4.4 (v1, p. 13)', note: 'the E^∞ terms, (4.6), and the surjection for n ≤ −2'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
+  - id: kgl_nonnegative_weights
+    atlas: motivic_spectra
+    title: '$\mathbf{kgl}$ in weights $w\geq0$'
+    params: [n, w]
+    where: n >= 0 and w >= 0
+    target: {e: '2'}
+    source: {s: n + 2*w, w: w}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbf{K}^{\mathrm{Q}}_{@{n}}', plain: 'K^Q_@{n}'}
+    statement: >-
+      $\pi_{n+2w,w}(\mathbf{kgl})\cong\mathbf{K}^{\mathrm{Q}}_n$ for $n,w\geq0$: over a field $k$ the group is $K_n(k)$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Lemma 2.4 (v1, p. 4)', note: 'for t ≥ 0 the presheaf [Σ^{s,t}X₊, f₀KGL] is K_{s−2t}(X)'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
+  - id: kgl_negative_weights_open
+    atlas: motivic_spectra
+    title: '$\mathbf{kgl}$ in negative weights'
+    params: [m, w]
+    where: m >= 0 and w <= -1
+    target: {e: '2'}
+    source: {s: m + w, w: w}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value: {latex: '?', plain: '?'}
+    statement: >-
+      We found no source for the groups $\pi_{s,w}(\mathbf{kgl})$ with $w<0$ and $s\geq w$. There $\mathbf{kgl}$ and $\mathbf{KGL}$ may differ: the slice spectral sequence suggests $K_{s-2w}(k)$, but the integral statement then needs the vanishing conjectured by Beilinson and Soulé.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Lemma 2.4 (v1, p. 4)', note: 'the groups are given for t ≥ 0 only'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the lemma covers weights ≥ 0 only; the rest is our remark'}
+    added: '2026-12-27'
+  - id: kgl_fq_odd
+    atlas: motivic_spectra
+    title: 'Odd $K$-groups of a finite field'
+    params: [i, w]
+    where: i >= 1 and w >= 0
+    target: {e: '2'}
+    source: {s: 2*i - 1 + 2*w, w: w}
+    base: {id: F_q}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/(q^{@{i}}-1)', plain: 'Z/(q^@{i}-1)'}
+    statement: >-
+      $\pi_{2i-1+2w,w}(\mathbf{kgl})(\mathbb{F}_q)=K_{2i-1}(\mathbb{F}_q)\cong\mathbb{Z}/(q^i-1)$ for $i\geq1$ and $w\geq0$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Lemma 2.4 (v1, p. 4)', note: 'the groups are K_{s−2w} for w ≥ 0'}
+      - {ref: Quillen1971Cohomology, locator: 'Theorem 1 (p. 51)', note: 'K_{2i−1}(𝔽_q) = Z/(q^i − 1)'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both read'}
+    added: '2026-12-27'
+  - id: kgl_c_even
+    atlas: motivic_spectra
+    title: '$\mathbf{kgl}$ over $\mathbb{C}$ in weights $w\geq0$, completed at 2'
+    params: [n, w]
+    where: n >= 0 and w >= 0
+    target: {e: '2'}
+    source: {s: 2*n + 2*w, w: w}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbb{Z}_2', plain: 'Z_2'}
+    statement: >-
+      After completion at $2$, $\pi_{s,w}(\mathbf{kgl}_{\mathbb{C}})\cong\mathbb{Z}_2$ for $w\geq0$ and even $s\geq2w$, generated by $\tau^{s/2-w}\beta^{s/2}$.
+    techniques: []
+    citations:
+      - {ref: IsaksenShkembi2011, locator: 'Proposition 4.1 (v1, p. 12)', note: 'π(KGL) = Z₂[τ, β^{±1}] after 2-completion, |τ| = (0,−1), |β| = (2,1)'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Lemma 2.4 (v1, p. 4)', note: 'in weights ≥ 0 the groups of kgl are those of KGL'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both read; that the two together give this is our step'}
+    added: '2026-12-27'
+    localization: {kind: completion, at: 2}
+  - id: kq_c_free
+    atlas: motivic_spectra
+    title: '$\mathbf{kq}$ over $\mathbb{C}$: the free groups, completed at 2'
+    params: [j, a]
+    where: j >= 0 and a >= 0
+    target: {e: '1'}
+    source: {s: 4*j, w: 2*j - a}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}_2', plain: 'Z_2'}
+    statement: >-
+      After completion at $2$, $\pi_{4j,2j-a}(\mathbf{kq}_{\mathbb{C}})\cong\mathbb{Z}_2$ for $j,a\geq0$, generated by $\tau^av_1^{2j}$ for even $j$ and by $\tau^av_1^{2j-2}\cdot2v_1^2$ for odd $j$.
+    techniques: []
+    citations:
+      - {ref: BelmontIsaksenKong2024, locator: 'Theorem 3.3 and Remark 3.4 (v1, pp. 12–13)', note: 'the ring, completed at 2; no hidden extensions'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
+    localization: {kind: completion, at: 2}
+  - id: kq_c_eta_tau
+    atlas: motivic_spectra
+    title: '$\mathbf{kq}$ over $\mathbb{C}$: $\tau^ah_1$ and $\tau^ah_1^2$, completed at 2'
+    params: [j, r, a]
+    where: j >= 0 and r >= 1 and r <= 2 and a >= 0
+    target: {e: '1'}
+    source: {s: 8*j + r, w: 4*j + r - a}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+    statement: >-
+      After completion at $2$, $\pi_{8j+r,4j+r-a}(\mathbf{kq}_{\mathbb{C}})\cong\mathbb{Z}/2$ for $r=1,2$ and $j,a\geq0$, generated by $\tau^ah_1^rv_1^{4j}$.
+    techniques: []
+    citations:
+      - {ref: BelmontIsaksenKong2024, locator: 'Theorem 3.3 and Remark 3.4 (v1, pp. 12–13)', note: 'the ring, completed at 2; no hidden extensions'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
+    localization: {kind: completion, at: 2}
+  - id: kq_c_eta_towers
+    atlas: motivic_spectra
+    title: '$\mathbf{kq}$ over $\mathbb{C}$: powers of $h_1$, completed at 2'
+    params: [j, r]
+    where: j >= 0 and r >= 3
+    target: {e: '1'}
+    source: {s: 8*j + r, w: 4*j + r}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+    statement: >-
+      After completion at $2$, $\pi_{8j+r,4j+r}(\mathbf{kq}_{\mathbb{C}})\cong\mathbb{Z}/2$ for $r\geq3$ and $j\geq0$, generated by $h_1^rv_1^{4j}$; these classes are killed by $\tau$.
+    techniques: []
+    citations:
+      - {ref: BelmontIsaksenKong2024, locator: 'Theorem 3.3 and Remark 3.4 (v1, pp. 12–13)', note: 'the ring, completed at 2; no hidden extensions'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
+    localization: {kind: completion, at: 2}
+  - id: kq_fq_cyclic
+    atlas: motivic_spectra
+    title: '$\mathbf{kq}$ over a finite field: the cyclic groups'
+    params: [n, w]
+    where: n >= 3 and n % 4 == 3 and w >= 0 and w % 4 == 0
+    target: {e: '1'}
+    source: {s: n + 2*w, w: w}
+    base: {id: F_q}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/(q^{@{(n+1)//2}}-1)', plain: 'Z/(q^@{(n+1)//2}-1)'}
+    statement: >-
+      $\pi_{n+2w,w}(\mathbf{kq})(\mathbb{F}_q)=KO_n(\mathbb{F}_q)\cong\mathbb{Z}/(q^{(n+1)/2}-1)$ for $n\equiv3$ modulo $4$ and $w\geq0$ divisible by $4$.
+    techniques: []
+    citations:
+      - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KO_n(𝔽_q) after Friedlander, n > 0; π_{s,w}(KQ) = KO_{s−2w} for w ≡ 0 mod 4'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images'}
+    added: '2026-12-27'
+  - id: kq_fq_order_two
+    atlas: motivic_spectra
+    title: '$\mathbf{kq}$ over a finite field: groups of order 2'
+    params: [n, w]
+    where: n >= 1 and (n % 8 == 0 or n % 8 == 2) and w >= 0 and w % 4 == 0
+    target: {e: '1'}
+    source: {s: n + 2*w, w: w}
+    base: {id: F_q}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+    statement: >-
+      $\pi_{n+2w,w}(\mathbf{kq})(\mathbb{F}_q)=KO_n(\mathbb{F}_q)\cong\mathbb{Z}/2$ for $n>0$, $n\equiv0,2$ modulo $8$, and $w\geq0$ divisible by $4$.
+    techniques: []
+    citations:
+      - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KO_n(𝔽_q) after Friedlander, n > 0'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images'}
+    added: '2026-12-27'
+  - id: kq_fq_order_four
+    atlas: motivic_spectra
+    title: '$\mathbf{kq}$ over a finite field: groups of order 4'
+    params: [n, w]
+    where: n >= 9 and n % 8 == 1 and w >= 0 and w % 4 == 0
+    target: {e: '1'}
+    source: {s: n + 2*w, w: w}
+    base: {id: F_q}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '(\mathbb{Z}/2)^2', plain: '(Z/2)^2'}
+    statement: >-
+      $\pi_{n+2w,w}(\mathbf{kq})(\mathbb{F}_q)=KO_n(\mathbb{F}_q)\cong(\mathbb{Z}/2)^2$ for $n\equiv1$ modulo $8$ and $w\geq0$ divisible by $4$. For $n=1$ this is $k^\times/2\oplus\mu_2(k)$.
+    techniques: []
+    citations:
+      - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KO_n(𝔽_q) after Friedlander, n > 0'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images'}
+    added: '2026-12-27'
+  - id: kq_fq_symplectic_cyclic
+    atlas: motivic_spectra
+    title: '$\mathbf{kq}$ over a finite field: symplectic groups, cyclic'
+    params: [n, w]
+    where: n >= 3 and n % 4 == 3 and w >= 2 and w % 4 == 2
+    target: {e: '1'}
+    source: {s: n + 2*w, w: w}
+    base: {id: F_q}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/(q^{@{(n+1)//2}}-1)', plain: 'Z/(q^@{(n+1)//2}-1)'}
+    statement: >-
+      $\pi_{n+2w,w}(\mathbf{kq})(\mathbb{F}_q)=KSp_n(\mathbb{F}_q)\cong\mathbb{Z}/(q^{(n+1)/2}-1)$ for $n\equiv3$ modulo $4$ and $w>0$, $w\equiv2$ modulo $4$.
+    techniques: []
+    citations:
+      - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KSp_n(𝔽_q) after Friedlander, n > 0; π_{s,w}(KQ) = KSp_{s−2w} for w ≡ 2 mod 4'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
+    verification: {level: unverified, by: claude-opus-5-6, date: '2026-12-27', note: 'The identification with the symplectic $K$-groups is read in a paper where everything is completed at 2. Integrally it is due to Hornbostel, whose paper was not read.'}
+    added: '2026-12-27'
+  - id: kq_fq_symplectic_order_two
+    atlas: motivic_spectra
+    title: '$\mathbf{kq}$ over a finite field: symplectic groups of order 2'
+    params: [n, w]
+    where: (n % 8 == 4 or n % 8 == 6) and n > 0 and w >= 2 and w % 4 == 2
+    target: {e: '1'}
+    source: {s: n + 2*w, w: w}
+    base: {id: F_q}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+    statement: >-
+      $\pi_{n+2w,w}(\mathbf{kq})(\mathbb{F}_q)=KSp_n(\mathbb{F}_q)\cong\mathbb{Z}/2$ for $n>0$, $n\equiv4,6$ modulo $8$, and $w>0$, $w\equiv2$ modulo $4$.
+    techniques: []
+    citations:
+      - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KSp_n(𝔽_q) after Friedlander, n > 0'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
+    verification: {level: unverified, by: claude-opus-5-6, date: '2026-12-27', note: 'The identification with the symplectic $K$-groups is read in a paper where everything is completed at 2. Integrally it is due to Hornbostel, whose paper was not read.'}
+    added: '2026-12-27'
+  - id: kq_fq_symplectic_order_four
+    atlas: motivic_spectra
+    title: '$\mathbf{kq}$ over a finite field: symplectic groups of order 4'
+    params: [n, w]
+    where: n % 8 == 5 and n > 0 and w >= 2 and w % 4 == 2
+    target: {e: '1'}
+    source: {s: n + 2*w, w: w}
+    base: {id: F_q}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '(\mathbb{Z}/2)^2', plain: '(Z/2)^2'}
+    statement: >-
+      $\pi_{n+2w,w}(\mathbf{kq})(\mathbb{F}_q)=KSp_n(\mathbb{F}_q)\cong(\mathbb{Z}/2)^2$ for $n\equiv5$ modulo $8$, $n>0$, and $w>0$, $w\equiv2$ modulo $4$.
+    techniques: []
+    citations:
+      - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KSp_n(𝔽_q) after Friedlander, n > 0'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
+    verification: {level: unverified, by: claude-opus-5-6, date: '2026-12-27', note: 'The identification with the symplectic $K$-groups is read in a paper where everything is completed at 2. Integrally it is due to Hornbostel, whose paper was not read.'}
+    added: '2026-12-27'
 tables:
   - id: s32_away_from_2_char0
     atlas: motivic_unstable
@@ -35578,6 +36250,32 @@ tables:
       - {source: {s: 29, w: 16}, value: {latex: '0', plain: '0'}}
       - {source: {s: 30, w: 18}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\eta^5\mu_{25}']}}
       - {source: {s: 30, w: 17}, value: {latex: '0', plain: '0'}}
+    localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
+  - id: c_motivic_stems_31_to_33_high_weights
+    atlas: motivic_stable
+    title: Stems 31 to 33 over $\mathbb{C}$, in the weights 17 and 18
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{s,w}$ of the 2-completed motivic sphere over $\mathbb{C}$ in the four degrees with $31\leq s\leq40$, $w\leq18$ and $w>\frac12s+1$, where realization need not be an isomorphism. The Adams differentials and the hidden extensions are in the tables of Isaksen, Wang and Xu; they do not list the groups. That the tables determine these is our conclusion, and nobody has refereed it.
+    sketch: >-
+      The printed differentials leave the classes $h_1h_4^2$ and $n$ in the degree $(31,17)$, none in $(31,18)$, only $d_1$ in $(32,18)$, and $h_1^2h_5$, $p$, $\Delta h_1^2h_3$, $P^3h_1c_0$ in $(33,18)$. No extension by $2$ is hidden there: the first one after stem 23 is in stem 40. So each group is a sum of $\mathbb{Z}/2$, one for each class.
+    techniques: [{id: motivic_adams_spectral_sequence, role: primary}]
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 4, 6 and 7 (v3, pp. 101, 102, 110, 113)', note: 'the Adams differentials d₂, d₃ and d₄ from the stems up to 41'}
+      - {ref: IsaksenWangXu2023, locator: 'Theorems 5.1, 5.7, 5.37, 5.58 and 5.68 (v3, pp. 35, 36, 43, 47, 50)', note: 'on the generators not listed the differentials are zero'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 15 (v3, p. 125); Theorem 7.14 with Table 17 (v3, pp. 68, 126)', note: 'the hidden extensions by 2, and that none before stem 59 is undecided'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the tables read on the rendered pages. The groups are ours. Their orders fit the exact sequence with the homotopy of the cofibre of $\tau$, which another program computed (tests/test_ext_motivic_c_adams.py). No second reading'}
+    added: '2026-12-27'
+    cells:
+      - {source: {s: 31, w: 18}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 31, w: 17}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2', generators: [latex: '\eta\theta_4', latex: '\{n\}']}}
+      - {source: {s: 32, w: 18}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\kappa_1']}}
+      - {source: {s: 33, w: 18}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4', generators: [latex: '\eta\eta_5', latex: '\{p\}', latex: '\eta\{q\}', latex: '\eta^2\rho_{31}']}}
     localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
   - id: dugger_isaksen_r_motivic_mw_stems_0_3
     atlas: motivic_stable
@@ -44413,6 +45111,56 @@ tables:
       - {target: {n: 6}, source: {i: 31}, value: {latex: '\mathbb{Z}/27\oplus\mathbb{Z}/3', plain: 'Z/27 + Z/3'}}
       - {target: {n: 6}, source: {i: 35}, value: {latex: '\mathbb{Z}/45\oplus\mathbb{Z}/3', plain: 'Z/45 + Z/3'}}
     localization: {kind: inversion, at: [2], note: 'the components at all odd primes together; the 2-primary component is not stated'}
+  - id: su_6_to_10_degrees_31_36_odd_part
+    atlas: classical_su
+    title: 'Odd parts of $\operatorname{SU}(6)$ to $\operatorname{SU}(10)$, degrees 31 to 36'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **The odd components, not the integral groups:** $\pi_i(\operatorname{SU}(n))\otimes\mathbb{Z}[1/2]$ for $6\leq n\leq10$ in the degrees up to $36$ that were still open, that is above $2n+14$, and $33$, $34$ for $n=6$. No source at hand states these groups.
+    sketch: >-
+      At $p\geq5$ the groups are Imanishi's. The rest is at $3$. (1) Harris: $\operatorname{SU}(2m)$ and $\operatorname{SU}(2m+1)$ split into $\operatorname{Sp}(m)$ and one more factor, the same for $\operatorname{SU}(2m-1)$ and $\operatorname{SU}(2m)$: $X$ for $\operatorname{SU}(5)$, $\operatorname{SU}(6)$, $Y$ for $\operatorname{SU}(7)$, $\operatorname{SU}(8)$, $Z$ for $\operatorname{SU}(9)$, $\operatorname{SU}(10)$, $W$ for $\operatorname{SU}(11)$, $\operatorname{SU}(12)$. There are fibrations $X\to Y\to S^{13}$, $Y\to Z\to S^{17}$ and $Z\to W\to S^{21}$. The groups of $\operatorname{Sp}(m)$, $X$, $W$, of $Z$ up to degree $34$, and of the spheres are in the atlas.
+      (2) *Degrees $33$ and $34$.* $\pi_i(X)=\pi_i(Z)=0$ for $i=33,34$, and $\pi_{34}(S^{17})=\pi_{35}(S^{17})=0$, so $\pi_i(Y)=0$ too. Only $\operatorname{Sp}(m)$ is left.
+      (3) *Degrees $32$ and $36$ of $\operatorname{SU}/\operatorname{SU}(n)$.* With $T_n^+$ and $j$ as in `su_5_6_degrees_31_35_odd_part`, steps (3) to (6): $\pi_{2m-1}$ of $Y$ or $Z$ is $\pi_{2m}^s(T_n^+)$ for $m=16,18$ and $n=7$ or $9$. The only class outside the image of $J$ near these degrees is $\beta_1$ one degree lower, on the cell $21$ or $25$, and it goes to $\alpha_1\beta_1\neq0$ on the cell below. No cell contributes to the degree above. So $\pi_{2m}^s(T_n^+)\cong j_{2m}(T_n^+)$, and elementary divisors give $\pi_{31}(Y)=\mathbb{Z}/9$, $\pi_{35}(Y)=\mathbb{Z}/3$, $\pi_{35}(Z)=\mathbb{Z}/3$.
+      (4) *Even degrees.* In $0\to\pi_{36}(Z)\to\pi_{36}(W)=\mathbb{Z}/243\to\pi_{36}(S^{21})=\mathbb{Z}/3\to\pi_{35}(Z)\to\pi_{35}(W)=\mathbb{Z}/3\to0$ the two groups in degree $35$ have the same order, so $\pi_{36}(Z)=\mathbb{Z}/81$. In $0\to\pi_{36}(X)\to\pi_{36}(Y)\to\pi_{36}(S^{13})\to\pi_{35}(X)\to\pi_{35}(Y)\to0$ the orders are $9$, $?$, $27$, $27$, $3$, so $\pi_{36}(Y)$ has order $27$. Counting in the sequence of $Y\to Z\to S^{17}$ shows that it is a subgroup of $\pi_{36}(Z)$, so cyclic. In degree $32$: $\pi_{33}(S^{17})=0$, so $\pi_{32}(Y)$ is a subgroup of $\pi_{32}(Z)=\mathbb{Z}/81$, and $\pi_{32}(S^{17})=\mathbb{Z}/3\to\pi_{31}(Y)=\mathbb{Z}/9\to\pi_{31}(Z)=\mathbb{Z}/9\to0$ shows that its index is $3$.
+      (5) *A second way to the orders.* The largest cyclic summand of $\pi_{2k}(\operatorname{SU}(n))$ at $p$ has exponent $\min_{n\leq j\leq k}\nu_p(j!\,S(k,j))$ in every group the atlas has. With this number for $\pi_{32}$ and $\pi_{36}$ the exact sequences alone give (3).
+    techniques: []
+    citations:
+      - {ref: Harris1961, locator: '(1) (p. 407); §6, the proof of (4), case k = n (p. 413)', note: 'the splittings of SU(2m) and SU(2m+1) away from 2'}
+      - {ref: Imanishi1967, locator: '(1.1), (1.2) (p. 223); Theorem 1 (p. 222)', note: 'the reduction to a stable group, after James; the components at p ≥ 5; SU(9) to SU(12) up to degree 2n + 14 at 3'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The argument is ours and unrefereed. No source was read anew for it. `tests/test_su_7_to_10.py` derives all groups at $3$ from the exact sequences and the number of step (5), without the K-theory of step (3), and finds the same; and it compares that number with every even degree of $\operatorname{SU}(n)$, $n\geq3$, in the atlas at the primes 3 to 13. In the odd degrees the recipe of step (3) was tested on 125 groups of the atlas and 402 of Imanishi's (`tests/test_stunted_projective_odd_parts.py`).
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 6}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 6}, source: {i: 34}, value: {latex: '\mathbb{Z}/208845\oplus\mathbb{Z}/3', plain: 'Z/208845 + Z/3'}}
+      - {target: {n: 7}, source: {i: 31}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}}
+      - {target: {n: 7}, source: {i: 32}, value: {latex: '\mathbb{Z}/135135', plain: 'Z/135135'}}
+      - {target: {n: 7}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 7}, source: {i: 34}, value: {latex: '\mathbb{Z}/208845\oplus\mathbb{Z}/3', plain: 'Z/208845 + Z/3'}}
+      - {target: {n: 7}, source: {i: 35}, value: {latex: '\mathbb{Z}/15', plain: 'Z/15'}}
+      - {target: {n: 7}, source: {i: 36}, value: {latex: '\mathbb{Z}/1044225', plain: 'Z/1044225'}}
+      - {target: {n: 8}, source: {i: 31}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}}
+      - {target: {n: 8}, source: {i: 32}, value: {latex: '\mathbb{Z}/135135', plain: 'Z/135135'}}
+      - {target: {n: 8}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 8}, source: {i: 34}, value: {latex: '\mathbb{Z}/6891885', plain: 'Z/6891885'}}
+      - {target: {n: 8}, source: {i: 35}, value: {latex: '\mathbb{Z}/15', plain: 'Z/15'}}
+      - {target: {n: 8}, source: {i: 36}, value: {latex: '\mathbb{Z}/1044225', plain: 'Z/1044225'}}
+      - {target: {n: 9}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 9}, source: {i: 34}, value: {latex: '\mathbb{Z}/6891885', plain: 'Z/6891885'}}
+      - {target: {n: 9}, source: {i: 35}, value: {latex: '\mathbb{Z}/15', plain: 'Z/15'}}
+      - {target: {n: 9}, source: {i: 36}, value: {latex: '\mathbb{Z}/34459425', plain: 'Z/34459425'}}
+      - {target: {n: 10}, source: {i: 35}, value: {latex: '\mathbb{Z}/15', plain: 'Z/15'}}
+      - {target: {n: 10}, source: {i: 36}, value: {latex: '\mathbb{Z}/34459425', plain: 'Z/34459425'}}
+    localization: {kind: inversion, at: [2], note: 'the components at all odd primes together; the 2-primary component is not stated'}
   - id: lundell_1992_sp
     atlas: classical_sp
     title: '$\operatorname{Sp}(3)$ to $\operatorname{Sp}(6)$, degrees 24 to 36 (Lundell 1992)'
@@ -46330,6 +47078,34 @@ tables:
     cells:
       - {target: {n: 3}, source: {i: 29}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}}
     localization: {kind: inversion, at: [2], note: 'the components at all odd primes together; the 2-primary component is not stated'}
+  - id: sp3_degree_29_two_part_order
+    atlas: classical_sp
+    title: 'The order of $\pi_{29}(\operatorname{Sp}(3))$ at the prime 2'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    conclusion: atlas
+    statement: >-
+      The 2-primary component of $\pi_{29}(\operatorname{Sp}(3))$ has order $2^5$. The group is not determined. No text read here states the order.
+    sketch: >-
+      All groups are 2-primary; $\Delta$ is the boundary map of $\operatorname{Sp}(3)\to\operatorname{Sp}(4)\to S^{15}$. (1) $\pi_{28}(\operatorname{Sp}(3))$ and $\pi_{28}(\operatorname{Sp}(4))$ have order $4$ and $\pi_{28}(S^{15})=0$, so they are isomorphic and $\pi_{29}(\operatorname{Sp}(4))$, of order $64$, maps onto $\pi_{29}(S^{15})$, of order $8$.
+      So the order sought is $8$ times that of the image of $\Delta$ on $\pi_{30}(S^{15})=\mathbb{Z}/32\,\rho_{15}\oplus\mathbb{Z}/2\,\eta_{15}\kappa_{16}$. (2) $\Delta(\eta_{15}\kappa_{16})=0$: $\bar\nu_{15}$ lifts to an element of order $2$, so $\langle\bar\nu_{15},2\nu,\nu\rangle$ lifts. It is $\eta\kappa$, because $\langle\varepsilon,2\nu,\nu\rangle=\eta\kappa$ and $\langle\eta\sigma,2\nu,\nu\rangle=0$; the latter as $\langle\sigma,2\nu,\nu\rangle$ has image $0$ in $\pi_{14}(\mathrm{tmf})$.
+      (3) Let $X=\operatorname{Sp}/\operatorname{Sp}(3)$, up to dimension $33$ a complex with cells in dimension $15,19,23,27,31$. As $\pi_{30}(\operatorname{Sp})=0$, $\pi_{30}(X)$ embeds in $\pi_{29}(\operatorname{Sp}(3))$, and $\Delta\rho_{15}$ is $\rho$ on the bottom cell. $\pi_{30}(X)$ embeds in the stable group, as for $S^{15}$. (4) In the homology theory $J$, from $KO$ and $\psi^3$, that element has order $4$. (5) The stable group of the cells up to $27$ maps to its $J$-homology with kernel at most $\{\eta\kappa\}$ on the bottom cell. So $4\rho$ is a multiple of the attaching map of the $31$-cell, up to $\eta\kappa$, and with (2) $4\Delta\rho_{15}=0$.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 12, 13, 15 (pp. 256–257)', note: 'π_28(Sp(4)), π_29(Sp(4)), π_28(Sp(3))'}
+    verification:
+      level: unverified
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Ours, and read by nobody else. The $KO$-theory of $\operatorname{Sp}/\operatorname{Sp}(3)$ with $\psi^3$ in step (4), $\varepsilon\in$ brackets and $\pi_*(\mathrm{tmf})$ in step (2) are used from memory. `tests/test_sp3_degree_29.py` computes step (4); the same program gives the orders of $\Delta$ on the image of $J$ in five other places, where the groups of the atlas fix them.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 3}, source: {i: 29}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}, note: 'by the exact sequence of $S^{15}$ and $KO$-theory; the group is open'}}}
   - id: sp3_degrees_30_to_35_odd_part
     atlas: classical_sp
     title: 'The odd parts of $\pi_i(\operatorname{Sp}(3))$, $i=30,31,32,35$'
@@ -56218,6 +56994,156 @@ element_tables:
       - {name: '\eta^7\rho_{23}', source: {s: 30, w: 19}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
       - {name: '\eta^5\mu_{25}', source: {s: 30, w: 18}, order: 2, basis: true, filtration: 18, realizes_to: '0'}
       - {name: '\theta_4', source: {s: 30, w: 16}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h4^2'}, realizes_to: '\theta_4'}
+  - id: c_motivic_elements_31_to_40
+    atlas: motivic_stable
+    title: Generators of the $\mathbb{C}$-motivic stable stems 31 to 40
+    base: {id: C}
+    localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
+    status: proved
+    statement: >-
+      **Generators of the 2-completed groups, not of the integral ones.** The table `c_motivic_elements_21_to_30` continued to the stems $31\leq s\leq40$, with the same rule: each generator stands once, in the highest weight in which it exists, and in the lower weights stand its multiples by $\tau$, if it realizes to one of our generators of the classical stem. The classical names $\kappa_1$, $\{n\}$, $\{p\}$ and the like fix an element only up to higher filtration; here they mean the realizations of the elements named.
+
+      Besides the multiples of $\varepsilon$, $\mu$ and $\rho$ by powers of $\eta$, these generators realize to $0$: $\eta^k\eta_5$ for $3\leq k\leq6$, $\eta\kappa_1$, $\eta^2\kappa_1$, $\eta\{h_1e_1\}$ and $\nu\{e_0^2\}$. All but the last are killed by $\tau$; $\tau\nu\{e_0^2\}=\nu\kappa\bar\kappa$ is not zero, and $\tau^2$ kills it. In stem 40 the element $\{\tau g^2\}$ of order $8$ has the multiple $\tau\{\tau g^2\}=\bar\kappa^2$ of order $4$.
+
+      The orders, the realizations and the multiples by $\tau$ are our conclusions, not read in a source, and nobody has refereed them. The argument is numbered in `research/c-motivic-stems-23-to-30.md`, steps 20 to 28.
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 1, 4, 6 and 7 (v3, pp. 97, 101, 102, 110, 113)', role: original, note: 'names, degrees and classes, and the differentials'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 14, 15, 18 and 21 (v3, pp. 123, 125, 127, 131); Theorem 7.4', note: 'the hidden extensions by τ, 2, η and ν'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 2 (v3, p. 98)', note: 'the image of τΔh₁²d₀ in the homotopy of mmf, used for τη{h₁e₁} = 0'}
+      - {ref: GheorgheIsaksen2016, locator: 'Theorem 4.5 (v1, p. 6)', note: 'multiplication by τ and realization are isomorphisms for w ≤ s/2 + 1, s > 0'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the rows of the tables named read on the rendered pages. The rest is ours; tests/test_c_motivic_elements.py compares it, in every weight, with the last page of the Adams spectral sequence and with the classical generators. No second reading'}
+    added: '2026-12-27'
+    ext: iwx-motivic-c-e2-2
+    elements:
+      - {name: '\eta^{31}', source: {s: 31, w: 31}, order: 2, basis: true, filtration: 31, realizes_to: '0'}
+      - {name: '\eta^{23}\varepsilon', source: {s: 31, w: 28}, order: 2, basis: true, filtration: 26, realizes_to: '0'}
+      - {name: '\eta^{22}\mu_9', source: {s: 31, w: 27}, order: 2, basis: true, filtration: 27, realizes_to: '0'}
+      - {name: '\eta^{16}\rho_{15}', source: {s: 31, w: 24}, order: 2, basis: true, filtration: 22, realizes_to: '0'}
+      - {name: '\eta^{14}\mu_{17}', source: {s: 31, w: 23}, order: 2, basis: true, filtration: 23, realizes_to: '0'}
+      - {name: '\eta^8\rho_{23}', source: {s: 31, w: 20}, order: 2, basis: true, filtration: 18, realizes_to: '0'}
+      - {name: '\eta^6\mu_{25}', source: {s: 31, w: 19}, order: 2, basis: true, filtration: 19, realizes_to: '0'}
+      - {name: '\eta\theta_4', source: {s: 31, w: 17}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1 h4^2'}, realizes_to: '\eta\theta_4'}
+      - {name: '\{n\}', source: {s: 31, w: 17}, order: 2, basis: true, filtration: 5, detected_by: {class: 'n'}, realizes_to: '\{n\}'}
+      - {name: '\rho_{31}', source: {s: 31, w: 16}, order: 64, basis: true, filtration: 11, detected_by: {class: 'h0^10 h5'}, realizes_to: '\rho_{31}'}
+      - {name: '\eta^{32}', source: {s: 32, w: 32}, order: 2, basis: true, filtration: 32, realizes_to: '0'}
+      - {name: '\eta^{24}\varepsilon', source: {s: 32, w: 29}, order: 2, basis: true, filtration: 27, realizes_to: '0'}
+      - {name: '\eta^{23}\mu_9', source: {s: 32, w: 28}, order: 2, basis: true, filtration: 28, realizes_to: '0'}
+      - {name: '\eta^{17}\rho_{15}', source: {s: 32, w: 25}, order: 2, basis: true, filtration: 23, realizes_to: '0'}
+      - {name: '\eta^{15}\mu_{17}', source: {s: 32, w: 24}, order: 2, basis: true, filtration: 24, realizes_to: '0'}
+      - {name: '\eta^9\rho_{23}', source: {s: 32, w: 21}, order: 2, basis: true, filtration: 19, realizes_to: '0'}
+      - {name: '\eta^7\mu_{25}', source: {s: 32, w: 20}, order: 2, basis: true, filtration: 20, realizes_to: '0'}
+      - {name: '\kappa_1', source: {s: 32, w: 18}, order: 2, basis: true, filtration: 4, detected_by: {class: 'd1'}, realizes_to: '\kappa_1', note: 'the only non-zero element of its degree'}
+      - {name: '\eta_5', source: {s: 32, w: 17}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h1 h5'}, realizes_to: '\eta_5'}
+      - {name: '\{q\}', source: {s: 32, w: 17}, order: 2, basis: true, filtration: 6, detected_by: {class: 'D h1 h3'}, realizes_to: '\{q\}', note: 'detected by the class $q$, which is called $\Delta h_1h_3$ over $\mathbb{C}$'}
+      - {name: '\eta\rho_{31}', source: {s: 32, w: 17}, order: 2, basis: true, filtration: 15, detected_by: {class: 'P^3 c0'}, realizes_to: '\eta\rho_{31}'}
+      - {name: '\eta^{33}', source: {s: 33, w: 33}, order: 2, basis: true, filtration: 33, realizes_to: '0'}
+      - {name: '\eta^{25}\varepsilon', source: {s: 33, w: 30}, order: 2, basis: true, filtration: 28, realizes_to: '0'}
+      - {name: '\eta^{24}\mu_9', source: {s: 33, w: 29}, order: 2, basis: true, filtration: 29, realizes_to: '0'}
+      - {name: '\eta^{18}\rho_{15}', source: {s: 33, w: 26}, order: 2, basis: true, filtration: 24, realizes_to: '0'}
+      - {name: '\eta^{16}\mu_{17}', source: {s: 33, w: 25}, order: 2, basis: true, filtration: 25, realizes_to: '0'}
+      - {name: '\eta^{10}\rho_{23}', source: {s: 33, w: 22}, order: 2, basis: true, filtration: 20, realizes_to: '0'}
+      - {name: '\eta^8\mu_{25}', source: {s: 33, w: 21}, order: 2, basis: true, filtration: 21, realizes_to: '0'}
+      - {name: '\eta\kappa_1', source: {s: 33, w: 19}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 d1'}, realizes_to: '0'}
+      - {name: '\eta\eta_5', source: {s: 33, w: 18}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1^2 h5'}, realizes_to: '\eta\eta_5'}
+      - {name: '\{p\}', source: {s: 33, w: 18}, order: 2, basis: true, filtration: 4, detected_by: {class: 'p'}, realizes_to: '\{p\}', note: '$\nu\theta_4$ is detected by the same class'}
+      - {name: '\eta\{q\}', source: {s: 33, w: 18}, order: 2, basis: true, filtration: 7, detected_by: {class: 'D h1^2 h3'}, realizes_to: '\eta\{q\}'}
+      - {name: '\eta^2\rho_{31}', source: {s: 33, w: 18}, order: 2, basis: true, filtration: 16, detected_by: {class: 'P^3 h1 c0'}, realizes_to: '\eta^2\rho_{31}'}
+      - {name: '\mu_{33}', source: {s: 33, w: 17}, order: 2, basis: true, filtration: 17, detected_by: {class: 'P^4 h1'}, realizes_to: '\mu_{33}'}
+      - {name: '\eta^{34}', source: {s: 34, w: 34}, order: 2, basis: true, filtration: 34, realizes_to: '0'}
+      - {name: '\eta^{26}\varepsilon', source: {s: 34, w: 31}, order: 2, basis: true, filtration: 29, realizes_to: '0'}
+      - {name: '\eta^{25}\mu_9', source: {s: 34, w: 30}, order: 2, basis: true, filtration: 30, realizes_to: '0'}
+      - {name: '\eta^{19}\rho_{15}', source: {s: 34, w: 27}, order: 2, basis: true, filtration: 25, realizes_to: '0'}
+      - {name: '\eta^{17}\mu_{17}', source: {s: 34, w: 26}, order: 2, basis: true, filtration: 26, realizes_to: '0'}
+      - {name: '\eta^{11}\rho_{23}', source: {s: 34, w: 23}, order: 2, basis: true, filtration: 21, realizes_to: '0'}
+      - {name: '\eta^9\mu_{25}', source: {s: 34, w: 22}, order: 2, basis: true, filtration: 22, realizes_to: '0'}
+      - {name: '\eta^2\kappa_1', source: {s: 34, w: 20}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h1^2 d1'}, realizes_to: '0'}
+      - {name: '\{e_0^2\}', source: {s: 34, w: 20}, order: 2, basis: true, filtration: 8, detected_by: {class: 'e0^2'}, realizes_to: '\kappa\bar\kappa', note: 'the element with $\tau\{e_0^2\}=\kappa\bar\kappa$'}
+      - {name: '\{h_1^3h_5\}', source: {s: 34, w: 19}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h1^3 h5'}, realizes_to: '2\{h_0h_2h_5\}', note: 'the element with $\tau\{h_1^3h_5\}=2\{h_0h_2h_5\}$; it is $\eta^2\eta_5$ up to elements of higher filtration'}
+      - {name: '\nu\{n\}', source: {s: 34, w: 19}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h2 n'}, realizes_to: '\nu\{n\}'}
+      - {name: '\eta^3\rho_{31}', source: {s: 34, w: 19}, order: 2, basis: true, filtration: 17, realizes_to: '0'}
+      - {name: '\{h_0h_2h_5\}', source: {s: 34, w: 18}, order: 4, basis: true, filtration: 3, detected_by: {class: 'h0 h2 h5'}, realizes_to: '\{h_0h_2h_5\}'}
+      - {name: '\eta\mu_{33}', source: {s: 34, w: 18}, order: 2, basis: true, filtration: 18, detected_by: {class: 'P^4 h1^2'}, realizes_to: '\eta\mu_{33}'}
+      - {name: '\eta^{35}', source: {s: 35, w: 35}, order: 2, basis: true, filtration: 35, realizes_to: '0'}
+      - {name: '\eta^{27}\varepsilon', source: {s: 35, w: 32}, order: 2, basis: true, filtration: 30, realizes_to: '0'}
+      - {name: '\eta^{26}\mu_9', source: {s: 35, w: 31}, order: 2, basis: true, filtration: 31, realizes_to: '0'}
+      - {name: '\eta^{20}\rho_{15}', source: {s: 35, w: 28}, order: 2, basis: true, filtration: 26, realizes_to: '0'}
+      - {name: '\eta^{18}\mu_{17}', source: {s: 35, w: 27}, order: 2, basis: true, filtration: 27, realizes_to: '0'}
+      - {name: '\eta^{12}\rho_{23}', source: {s: 35, w: 24}, order: 2, basis: true, filtration: 22, realizes_to: '0'}
+      - {name: '\eta^{10}\mu_{25}', source: {s: 35, w: 23}, order: 2, basis: true, filtration: 23, realizes_to: '0'}
+      - {name: '\eta\{e_0^2\}', source: {s: 35, w: 21}, order: 2, basis: true, filtration: 9, detected_by: {class: 'h1 e0^2'}, realizes_to: '\eta\kappa\bar\kappa'}
+      - {name: '\nu\kappa_1', source: {s: 35, w: 20}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h2 d1'}, realizes_to: '\nu\kappa_1'}
+      - {name: '\eta^3\eta_5', source: {s: 35, w: 20}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1^4 h5'}, realizes_to: '0'}
+      - {name: '\eta^4\rho_{31}', source: {s: 35, w: 20}, order: 2, basis: true, filtration: 18, realizes_to: '0'}
+      - {name: '\eta^2\mu_{33}', source: {s: 35, w: 19}, order: 2, basis: true, filtration: 19, detected_by: {class: 'P^4 h1^3'}, realizes_to: '4\zeta_{35}'}
+      - {name: '\zeta_{35}', source: {s: 35, w: 18}, order: 8, basis: true, filtration: 17, detected_by: {class: 'P^4 h2'}, realizes_to: '\zeta_{35}'}
+      - {name: '\eta^{36}', source: {s: 36, w: 36}, order: 2, basis: true, filtration: 36, realizes_to: '0'}
+      - {name: '\eta^{28}\varepsilon', source: {s: 36, w: 33}, order: 2, basis: true, filtration: 31, realizes_to: '0'}
+      - {name: '\eta^{27}\mu_9', source: {s: 36, w: 32}, order: 2, basis: true, filtration: 32, realizes_to: '0'}
+      - {name: '\eta^{21}\rho_{15}', source: {s: 36, w: 29}, order: 2, basis: true, filtration: 27, realizes_to: '0'}
+      - {name: '\eta^{19}\mu_{17}', source: {s: 36, w: 28}, order: 2, basis: true, filtration: 28, realizes_to: '0'}
+      - {name: '\eta^{13}\rho_{23}', source: {s: 36, w: 25}, order: 2, basis: true, filtration: 23, realizes_to: '0'}
+      - {name: '\eta^{11}\mu_{25}', source: {s: 36, w: 24}, order: 2, basis: true, filtration: 24, realizes_to: '0'}
+      - {name: '\eta^4\eta_5', source: {s: 36, w: 21}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h1^5 h5'}, realizes_to: '0'}
+      - {name: '\eta^5\rho_{31}', source: {s: 36, w: 21}, order: 2, basis: true, filtration: 19, realizes_to: '0'}
+      - {name: '\{T\}', source: {s: 36, w: 20}, order: 2, basis: true, filtration: 6, detected_by: {class: 'T'}, realizes_to: '\{T\}', note: 'the class is called $t$ over $\mathbb{C}$'}
+      - {name: '\eta^3\mu_{33}', source: {s: 36, w: 20}, order: 2, basis: true, filtration: 20, realizes_to: '0'}
+      - {name: '\eta^{37}', source: {s: 37, w: 37}, order: 2, basis: true, filtration: 37, realizes_to: '0'}
+      - {name: '\eta^{29}\varepsilon', source: {s: 37, w: 34}, order: 2, basis: true, filtration: 32, realizes_to: '0'}
+      - {name: '\eta^{28}\mu_9', source: {s: 37, w: 33}, order: 2, basis: true, filtration: 33, realizes_to: '0'}
+      - {name: '\eta^{22}\rho_{15}', source: {s: 37, w: 30}, order: 2, basis: true, filtration: 28, realizes_to: '0'}
+      - {name: '\eta^{20}\mu_{17}', source: {s: 37, w: 29}, order: 2, basis: true, filtration: 29, realizes_to: '0'}
+      - {name: '\eta^{14}\rho_{23}', source: {s: 37, w: 26}, order: 2, basis: true, filtration: 24, realizes_to: '0'}
+      - {name: '\eta^{12}\mu_{25}', source: {s: 37, w: 25}, order: 2, basis: true, filtration: 25, realizes_to: '0'}
+      - {name: '\eta^5\eta_5', source: {s: 37, w: 22}, order: 2, basis: true, filtration: 7, detected_by: {class: 'h1^6 h5'}, realizes_to: '0'}
+      - {name: '\nu\{e_0^2\}', source: {s: 37, w: 22}, order: 2, basis: true, filtration: 9, detected_by: {class: 'h0 e0 g'}, realizes_to: '0', tau_torsion: 2, note: '$\tau\nu\{e_0^2\}=\nu\kappa\bar\kappa\neq0$, but $\tau^2$ kills it'}
+      - {name: '\eta^6\rho_{31}', source: {s: 37, w: 22}, order: 2, basis: true, filtration: 20, realizes_to: '0'}
+      - {name: '\eta^4\mu_{33}', source: {s: 37, w: 21}, order: 2, basis: true, filtration: 21, realizes_to: '0'}
+      - {name: '\{h_2^2h_5\}', source: {s: 37, w: 20}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h2^2 h5'}, realizes_to: '\{h_2^2h_5\}'}
+      - {name: '\{x\}', source: {s: 37, w: 20}, order: 2, basis: true, filtration: 5, detected_by: {class: 'x'}, realizes_to: '\{x\}'}
+      - {name: '\eta^{38}', source: {s: 38, w: 38}, order: 2, basis: true, filtration: 38, realizes_to: '0'}
+      - {name: '\eta^{30}\varepsilon', source: {s: 38, w: 35}, order: 2, basis: true, filtration: 33, realizes_to: '0'}
+      - {name: '\eta^{29}\mu_9', source: {s: 38, w: 34}, order: 2, basis: true, filtration: 34, realizes_to: '0'}
+      - {name: '\eta^{23}\rho_{15}', source: {s: 38, w: 31}, order: 2, basis: true, filtration: 29, realizes_to: '0'}
+      - {name: '\eta^{21}\mu_{17}', source: {s: 38, w: 30}, order: 2, basis: true, filtration: 30, realizes_to: '0'}
+      - {name: '\eta^{15}\rho_{23}', source: {s: 38, w: 27}, order: 2, basis: true, filtration: 25, realizes_to: '0'}
+      - {name: '\eta^{13}\mu_{25}', source: {s: 38, w: 26}, order: 2, basis: true, filtration: 26, realizes_to: '0'}
+      - {name: '\eta^6\eta_5', source: {s: 38, w: 23}, order: 2, basis: true, filtration: 8, detected_by: {class: 'h1^7 h5'}, realizes_to: '0'}
+      - {name: '\eta^7\rho_{31}', source: {s: 38, w: 23}, order: 2, basis: true, filtration: 21, realizes_to: '0'}
+      - {name: '\nu^2\kappa_1', source: {s: 38, w: 22}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h2^2 d1'}, realizes_to: '\eta\{x\}'}
+      - {name: '\eta^5\mu_{33}', source: {s: 38, w: 22}, order: 2, basis: true, filtration: 22, realizes_to: '0'}
+      - {name: '\{h_0^2h_3h_5\}', source: {s: 38, w: 20}, order: 4, basis: true, filtration: 4, detected_by: {class: 'h0^2 h3 h5'}, realizes_to: '\{h_0^2h_3h_5\}'}
+      - {name: '\eta^{39}', source: {s: 39, w: 39}, order: 2, basis: true, filtration: 39, realizes_to: '0'}
+      - {name: '\eta^{31}\varepsilon', source: {s: 39, w: 36}, order: 2, basis: true, filtration: 34, realizes_to: '0'}
+      - {name: '\eta^{30}\mu_9', source: {s: 39, w: 35}, order: 2, basis: true, filtration: 35, realizes_to: '0'}
+      - {name: '\eta^{24}\rho_{15}', source: {s: 39, w: 32}, order: 2, basis: true, filtration: 30, realizes_to: '0'}
+      - {name: '\eta^{22}\mu_{17}', source: {s: 39, w: 31}, order: 2, basis: true, filtration: 31, realizes_to: '0'}
+      - {name: '\eta^{16}\rho_{23}', source: {s: 39, w: 28}, order: 2, basis: true, filtration: 26, realizes_to: '0'}
+      - {name: '\eta^{14}\mu_{25}', source: {s: 39, w: 27}, order: 2, basis: true, filtration: 27, realizes_to: '0'}
+      - {name: '\eta^8\rho_{31}', source: {s: 39, w: 24}, order: 2, basis: true, filtration: 22, realizes_to: '0'}
+      - {name: '\{c_1g\}', source: {s: 39, w: 23}, order: 2, basis: true, filtration: 7, detected_by: {class: 'c1 g'}, realizes_to: '\nu\{T\}', note: 'the element with $\tau\{c_1g\}=\nu\{T\}$'}
+      - {name: '\eta^6\mu_{33}', source: {s: 39, w: 23}, order: 2, basis: true, filtration: 23, realizes_to: '0'}
+      - {name: '\{h_1e_1\}', source: {s: 39, w: 22}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 e1'}, realizes_to: '\{h_1e_1\}'}
+      - {name: '\{h_1h_3h_5\}', source: {s: 39, w: 21}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1 h3 h5'}, realizes_to: '\{h_1h_3h_5\}'}
+      - {name: '\{h_5c_0\}', source: {s: 39, w: 21}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h5 c0'}, realizes_to: '\{h_5c_0\}'}
+      - {name: '\{u\}', source: {s: 39, w: 21}, order: 2, basis: true, filtration: 9, detected_by: {class: 'D h1 d0'}, realizes_to: '\{u\}', note: 'the class is called $\Delta h_1d_0$ over $\mathbb{C}$'}
+      - {name: '\rho_{39}', source: {s: 39, w: 20}, order: 16, basis: true, filtration: 17, detected_by: {class: 'P^2 h0^2 i'}, realizes_to: '\rho_{39}'}
+      - {name: '\eta^{40}', source: {s: 40, w: 40}, order: 2, basis: true, filtration: 40, realizes_to: '0'}
+      - {name: '\eta^{32}\varepsilon', source: {s: 40, w: 37}, order: 2, basis: true, filtration: 35, realizes_to: '0'}
+      - {name: '\eta^{31}\mu_9', source: {s: 40, w: 36}, order: 2, basis: true, filtration: 36, realizes_to: '0'}
+      - {name: '\eta^{25}\rho_{15}', source: {s: 40, w: 33}, order: 2, basis: true, filtration: 31, realizes_to: '0'}
+      - {name: '\eta^{23}\mu_{17}', source: {s: 40, w: 32}, order: 2, basis: true, filtration: 32, realizes_to: '0'}
+      - {name: '\eta^{17}\rho_{23}', source: {s: 40, w: 29}, order: 2, basis: true, filtration: 27, realizes_to: '0'}
+      - {name: '\eta^{15}\mu_{25}', source: {s: 40, w: 28}, order: 2, basis: true, filtration: 28, realizes_to: '0'}
+      - {name: '\eta^9\rho_{31}', source: {s: 40, w: 25}, order: 2, basis: true, filtration: 23, realizes_to: '0'}
+      - {name: '\{h_2e_0g\}', source: {s: 40, w: 24}, order: 4, basis: true, filtration: 9, detected_by: {class: 'h2 e0 g'}, realizes_to: '2\bar\kappa^2', note: 'the element with $\tau\{h_2e_0g\}=2\{\tau g^2\}$'}
+      - {name: '\eta^7\mu_{33}', source: {s: 40, w: 24}, order: 2, basis: true, filtration: 24, realizes_to: '0'}
+      - {name: '\eta\{h_1e_1\}', source: {s: 40, w: 23}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h1^2 e1'}, realizes_to: '0'}
+      - {name: '\{\tau g^2\}', source: {s: 40, w: 23}, order: 8, basis: true, filtration: 8, detected_by: {class: 't g^2'}, realizes_to: '\bar\kappa^2', note: 'the element with $\tau\{\tau g^2\}=\bar\kappa^2$; its order is $8$, that of $\bar\kappa^2$ is $4$'}
+      - {name: '\{f_1\}', source: {s: 40, w: 22}, order: 2, basis: true, filtration: 4, detected_by: {class: 'f1'}, realizes_to: '\{f_1\}'}
+      - {name: '\eta\{h_1h_3h_5\}', source: {s: 40, w: 22}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h1^2 h3 h5'}, realizes_to: '\eta\{h_1h_3h_5\}'}
+      - {name: '\eta\{h_5c_0\}', source: {s: 40, w: 22}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 h5 c0'}, realizes_to: '\eta\{h_5c_0\}'}
+      - {name: '\{Ph_1h_5\}', source: {s: 40, w: 21}, order: 2, basis: true, filtration: 6, detected_by: {class: 'P h1 h5'}, realizes_to: '\{Ph_1h_5\}'}
+      - {name: '\eta\rho_{39}', source: {s: 40, w: 21}, order: 2, basis: true, filtration: 19, detected_by: {class: 'P^4 c0'}, realizes_to: '\eta\rho_{39}'}
 real_forms:
   - id: exceptional_real_forms
     title: The non-compact real forms of $G_2$, $F_4$, $E_6$, $E_7$ and $E_8$
@@ -70843,14 +71769,12 @@ problems:
     status: partly
     statement: >-
       Hornbostel asks over which fields $k$ and in which bidegrees every torsion element of $\pi_{*,*}(\mathbb{1}_k)$ is
-      nilpotent, as in Nishida's theorem (`nilpotence_barratt`). Over $\mathbb{C}$, $\eta\in\pi_{1,1}$ and $\mu_9\in\pi_{9,5}$ are
-      $2$-torsion and not nilpotent; over $\mathbb{R}$ a torsion class $d_1\in\pi_{32,18}$ is not (unpublished computations of Isaksen). On the line
+      nilpotent (`nilpotence_barratt`). Over $\mathbb{C}$, $\eta\in\pi_{1,1}$ and $\mu_9\in\pi_{9,5}$ are
+      $2$-torsion and not nilpotent; over $\mathbb{R}$ a torsion class $d_1\in\pi_{32,18}$ is not (Isaksen, unpublished). On the line
       $s=w$ Zibrowius settles it for perfect $k$ of characteristic $\neq2$: yes for $s\le0$, and for all $s$ exactly when $k$ is formally real. An unstable motivic
-      Kahn–Priddy theorem at $p$ would give it for $p$-power torsion in stems $s\geq1$; at $p=2$ it fails over fields that are not
-      formally real. Three partial answers are ours, unrefereed
-      (`research/motivic-nilpotence.md`): yes on $s=2w>0$ over every field for torsion prime to the characteristic, by
+      Kahn–Priddy theorem at $p$ would give it for $p$-power torsion in stems $s\geq1$; at $p=2$ it fails over nonreal fields. Three partial answers are ours, unrefereed (`research/motivic-nilpotence.md`): yes on $s=2w>0$ over every field for torsion prime to the characteristic, by
       Balderrama's stable theorem and Bachmann–Hoyois norms; yes over $\mathbb{C}$ for $2w\leq s$; no at every odd
-      prime over $\mathbb{C}$ and $\mathbb{R}$, by a class in $\pi_{2p^2-2p-2,p^2-p}$ ($\beta_1$ over $\mathbb{C}$).
+      prime over $\mathbb{C}$ and $\mathbb{R}$, by a class in $\pi_{2p^2-2p-2,p^2-p}$ ($\beta_1$ over $\mathbb{C}$). That there is such a class over $\mathbb{C}$, after completion and in some bidegree of the same slope, is a theorem of Krause.
     asked: Hornbostel, 2015
     remaining: >-
       Over $\mathbb{C}$, which bidegrees with $2w>s$; over other fields, which bidegrees off the lines $s=w$ and
@@ -70862,6 +71786,7 @@ problems:
       - {date: '2017-01', event: 'the unstable motivic Kahn–Priddy theorem at p would give nilpotence of p-power torsion; it fails at p = 2 over fields that are not formally real', ref: Hornbostel2017, locator: 'Definition 2.2 (v4, p. 6); Theorems 2.7 and 2.8 (v4, p. 9)', note: 'v1 states the failure only over C, in other bidegrees (Corollary 2.8 there)'}
       - {date: '2017-01', event: 'over R: a non-nilpotent d1 in π_{32,18}', ref: Hornbostel2017, locator: 'Corollary 2.11 (v4, p. 12); §2 (v4, p. 5)', note: 'rests on unpublished computations of Isaksen in bidegrees (32,18) and (31,18); 4d1 = 0 is also reported from Isaksen'}
       - {date: '2017-01', event: 'answered on the zero line (Zibrowius): yes for d ≤ 0 over perfect fields of characteristic ≠ 2; for all d iff the field is formally real', ref: Hornbostel2017, locator: 'Appendix, Proposition A.1 and the statement before it (v4, p. 18)'}
+      - {date: '2018-03', event: 'over C, after completion at any prime p, a non-nilpotent element of the sphere of slope weight/stem = (p² − p)/(2p² − 2p − 2)', ref: Krause2018, locator: 'Theorems 6.11 and 6.12 (p. 125), with the slopes on p. 124', note: 'the bidegree is not named, nor is the question; at p = 2 the slope is 1, that of η'}
       - {date: '2025-11', event: 'in étale motivic homotopy theory yes: over an étale bounded scheme every torsion map S^{p,q} → S is nilpotent', ref: MattisTubach2025, locator: 'Corollary 5.4 (v2, p. 12)', note: 'dated by arXiv v1, which was not compared'}
       - {date: '2026-04', event: 'a stable motivic Kahn–Priddy theorem with the étale classifying space B_ét C_p, over any qcqs base with p invertible; nothing on nilpotence', ref: Balderrama2026KahnPriddy, locator: 'Theorem 1.8 (= 3.1), Corollary 1.9 (= 3.2) and Remark 1.10 (v1, pp. 3–4, 11–12)'}
     about:
@@ -70877,8 +71802,8 @@ problems:
         and Isaksen's unpublished computations are reported by Hornbostel and were not read. Balderrama arXiv 2604.12679v1 read
         2026-12-22 in the text layer, pp. 1–4 and 10–12.
         Read as rendered on 2026-12-27: Hornbostel pp. 5 and 9, Balderrama pp. 11–12, Mattis–Tubach p. 12, Stahn pp. 16–18.
-        The three conclusions marked as ours are argued in the research note from cited results, and were read a second time, by another instance of Claude, on 2026-12-27; none of the sources read here states them. A. Krause's thesis (Bonn 2018), on
-        periodicity over $\mathbb{C}$, was not read.
+        The three conclusions marked as ours are argued in the research note from cited results, and were read a second time, by another instance of Claude, on 2026-12-27.
+        Krause's thesis, read on 2026-12-27 (p. 125 on the page image), has the case of $\mathbb{C}$ of the third up to a power of the element; the bidegree, the integral lift and the case of $\mathbb{R}$ are not in it.
     added: '2026-12-05'
   - id: af_lifting_first_p_torsion
     title: Does the first $p$-torsion of $\pi_*(S^3)$ lift to $\mathrm{SL}_2$ over $\mathbb{C}$?
@@ -78455,7 +79380,7 @@ errata:
     resolution:
       state: resolved
       text: >-
-        The two groups settle that the printed range is too large. Where it should begin is not settled: in all groups of odd spheres that the atlas has at 2, the group is large enough from $j=2n+3$ on; at $j=2n+2$ only $S^3$, $S^{11}$ and $S^{55}$ ($j=56$) have too small a group (`tests/test_su_v1_periodic.py`). The comparison is ours, and nobody has refereed it. The author's correction of 1984 does not name the theorem.
+        The two groups settle that the printed range is too large. Where it should begin is not settled: in all groups of odd spheres that the atlas has at 2, the group is large enough from $j=2n+3$ on; at $j=2n+2$ only $S^3$, $S^{11}$ and $S^{55}$ ($j=56$) have too small a group (`tests/test_su_v1_periodic.py`). The comparison is ours, and nobody has refereed it. As we read the printed end of the proof (p. 107), it reaches the $j$ for which some $k$ has $8k+2n+8\leq j\leq16k$, for $n\geq3$: on $S^7$ all $j\geq38$, on $S^9$ all $j\geq40$, with the condition of 7.18 if $j\equiv6$ mod 8. The author's correction of 1984 does not name the theorem.
       by:
         - {ref: Toda1962, locator: 'Ch. XIV, Tables I and II (pp. 186–187)'}
       basis: atlas
@@ -78737,6 +79662,75 @@ errata:
       basis: atlas
     atlas_choice: 'The atlas does not use the formula.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on page images'}
+    added: '2026-12-27'
+  - id: belmont_isaksen_kong_2024_theorem_3_3
+    kind: misprint
+    title: 'Belmont, Isaksen and Kong 2024: a relation is missing in the homotopy ring of $\mathbf{kq}$ over $\mathbb{C}$'
+    statement: >-
+      Theorem 3.3 gives the ring with the relations $2h_1$, $\tau h_1^3$ and $(2v_1^2)^2=4v_1^4$. The product of $h_1$ and $2v_1^2$ is zero too, and this does not follow from them.
+    correction:
+      ref: BelmontIsaksenKong2024
+      place: 'arXiv v1, Theorem 3.3 (p. 12)'
+      printed: '$\mathbb{Z}[\tau,h_1,2v_1^2,v_1^4]/(2h_1,\tau h_1^3,(2v_1^2)^2=4v_1^4)$'
+      correct: '$\mathbb{Z}[\tau,h_1,2v_1^2,v_1^4]/(2h_1,\tau h_1^3,h_1\cdot2v_1^2,(2v_1^2)^2=4v_1^4)$'
+    sources:
+      - {ref: BelmontIsaksenKong2024, locator: 'v1, Proposition 3.1 and Theorem 3.3 (p. 12)', says: 'the ring $\mathbb{Z}[\tau,h_1,v_1^2]/2h_1$ on the first page, and the last page without the relation'}
+      - {ref: IsaksenShkembi2011, locator: 'v1, Theorem 4.10 (p. 14)', says: 'the same ring for another cover, with the relation $h_1a=0$, $a$ the class $2v_1^2$'}
+    resolution:
+      state: resolved
+      text: >-
+        On the first page of the spectral sequence $h_1\cdot2v_1^2=(2h_1)v_1^2=0$, by Proposition 3.1. There are no hidden extensions (Remark 3.4), so the product is zero in the homotopy ring.
+      by:
+        - {ref: BelmontIsaksenKong2024, locator: 'v1, Proposition 3.1 (p. 12)'}
+        - {ref: IsaksenShkembi2011, locator: 'v1, Theorem 4.10 (p. 14)'}
+      basis: atlas
+    atlas_choice: 'The atlas uses the ring with the relation.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both papers read on the page images of arXiv v1; the published versions were not seen'}
+    added: '2026-12-27'
+  - id: krause_2018_theorem_6_11
+    kind: misprint
+    title: 'Krause 2018: the vanishing line is $w>dn+c$, not $w>dn+w$'
+    statement: >-
+      Theorem 6.11 introduces two numbers $d$ and $c$ and then prints the condition $w>dn+w$, in which $c$ does not occur.
+    correction:
+      ref: Krause2018
+      place: 'Theorem 6.11 (p. 125)'
+      printed: '$w>dn+w$'
+      correct: '$w>dn+c$'
+    sources:
+      - {ref: Krause2018, locator: 'Theorem 6.11 (p. 125)', says: '$\pi_{n,w}(X)=0$ for $w>dn+w$'}
+      - {ref: Krause2018, locator: '§1 (p. 9)', says: 'the same theorem, with $w>dn+c$'}
+    resolution:
+      state: resolved
+      text: The introduction states the theorem with $w>dn+c$, and the proof speaks of the intercept $c$.
+      by:
+        - {ref: Krause2018, locator: '§1 (p. 9)'}
+      basis: source
+    atlas_choice: 'The atlas uses the statement of p. 9.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both pages read on the page image'}
+    added: '2026-12-27'
+  - id: morris_2025_remark_3_6
+    kind: misprint
+    title: 'Morris 2025: over a finite field $\mathbf{kq}$ and $H\mathbb{Z}$ agree in the stems $s<0$, not $s\leq0$'
+    statement: >-
+      Remarks 3.6 and 4.6 say that $\pi_{s,w}(\mathbf{kq})\cong\pi_{s,w}(H\mathbb{Z})$ over $\mathbb{F}_q$ for $s\leq0$. In stem $0$ this fails.
+    correction:
+      ref: Morris2025Cooperations
+      place: 'arXiv v2, Remark 3.6 (p. 15) and Remark 4.6 (p. 27)'
+      printed: '$s\leq0$'
+      correct: '$s<0$'
+    sources:
+      - {ref: Morris2025Cooperations, locator: 'v2, §2.1 (p. 6)', says: '$\pi_{0,0}(\mathbf{kq})=\mathrm{GW}(\mathbb{F}_q)$'}
+      - {ref: Morris2025Cooperations, locator: 'v2, Remarks 3.6 and 4.6 (pp. 15, 27)', says: 'an isomorphism with the groups of $H\mathbb{Z}$ for $s\leq0$'}
+    resolution:
+      state: resolved
+      text: >-
+        In degree $(0,0)$ the group is $\mathrm{GW}(\mathbb{F}_q)\cong\mathbb{Z}\oplus\mathbb{Z}/2$, as the paper says itself, and $\pi_{0,0}(H\mathbb{Z})=\mathbb{Z}$. The class that $H\mathbb{Z}$ does not see is the product of $\eta$ with a unit that is not a square. In stems $s<0$ no multiple of $\eta$ is left, and the argument of the remark holds.
+      by:
+        - {ref: Morris2025Cooperations, locator: 'v2, §2.1 (p. 6) and Remark 3.6 (p. 15)'}
+      basis: atlas
+    atlas_choice: 'The atlas does not use the remark.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image (p. 15) and in the text of v2 (pp. 6, 27)'}
     added: '2026-12-27'
 efforts:
   - id: mathlib_homotopy_group

@@ -211,6 +211,7 @@ FOLDER = {
     "classical_sp": "ClassicalSp",
     "exceptional": "Exceptional",
     "classical_spectra": "ClassicalSpectra",
+    "motivic_spectra": "MotivicSpectra",
     "motivic_sl": "MotivicSL",
     "motivic_sp": "MotivicSp",
     "motivic_spin": "MotivicSpin",
@@ -289,6 +290,7 @@ COORDS: dict[str, Callable[[Names], dict[str, str]]] = {
     "motivic_unstable": _bigraded_coords,
     "c2_unstable": _bigraded_coords,
     "motivic_stable": _stable_coords,
+    "motivic_spectra": _stable_coords,
     "c2_stable": _stable_coords,
     "classical_unstable": _sphere_coords,
     "etale": _sphere_coords,
@@ -332,7 +334,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "exceptional": "an exceptional group has no Lean definition",
     "c2_group": "the compact groups with an involution have no Lean definition",
     "spin": "the split spin groups have no Lean definition",
-    "spectrum": "the spectra ko, ku, tmf and the K(1)-local sphere have no Lean definition",
+    "spectrum": "the spectra ko, ku, tmf, kq, kgl and the K(1)-local sphere have no Lean definition",
     "other": "other",
 }
 
@@ -872,6 +874,7 @@ SHEAF_CELLS: dict[str, Cell] = {
     "motivic_sp": _split_group("MotSp"),
     "motivic_spin": _split_group("MotSpin"),
     "motivic_exceptional": _split_exceptional,
+    "motivic_spectra": _no_spectrum,
 }
 GROUP_CELLS: dict[str, Cell] = {
     "classical_unstable": _classical_unstable,

@@ -5,6 +5,17 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Motivic $K$-theory**, a new atlas: the homotopy groups of [$\mathbf{kq}$ and $\mathbf{kgl}$](https://spheres.konradvoelkel.com/motivic-spectra/) over a field, over ℂ after completion at 2, and over finite fields, with maps from the motivic stems and to ko and ku. Open cells mark what has no source (2026-12-27).
+- **The page of a stable stem names its $v_1$-periodic part** at 2, 3, 5 and 7, with the reason (2026-12-27).
+- **The 3-primary parts of the stems 107 to 126** are cells: four are settled, the others have upper bounds. Concluded here, not refereed (2026-12-27).
+- **$\pi_{74}(E_8)$ at the primes from 7 on**, by two computations of ours, not refereed (2026-12-27).
+- **The odd parts of $\operatorname{SU}(6)$ to $\operatorname{SU}(10)$ up to degree 36**: 20 groups that were open at 3, found in two ways. With them no odd part of a classical group is open up to degree 36. Ours, not refereed (2026-12-27).
+- **The motivic stable stems over ℂ to stem 40**: the differentials and hidden extensions, the groups in every weight, four new cells and 129 generators. The step from the tables to the groups is ours, without a second reader.
+- **Better lower bounds for the 2-primary stable stems 134 to 173**: in 19 stems, from products of $\eta_7$ and $\theta_6$ with known elements. The stems 165, 166, 172 and 173 are now known to have elements of order 2.
+- **The order $2^5$ of $\pi_{29}(\operatorname{Sp}(3))$ at 2**, by $KO$-theory; the group stays open. Ours, not refereed (2026-12-27).
+- **All products at the primes from 5 on, for a while**: a section of the essay on odd primes, after Oka 1975 (2026-12-27).
+- **A page says when its Lean statement is weaker than its text**: 98 items (2026-12-27).
+- **Credit to A. Krause**: his thesis (Bonn 2018) already has a non-nilpotent element of the completed motivic sphere over ℂ at every prime. Our counterexample to motivic nilpotence at odd primes adds the bidegree, the integral lift and the case of ℝ (2026-12-27).
 - **Lean statements for 182 more items**: 171 orders of groups that stay open, and sums, first stems, bounds and a map; none is proved (2026-12-27).
 - **Lean statements for the split $F_4$, $E_6$, $E_7$ and $E_8$**: 64 items that had none are now stated, on TauCeti's Chevalley groups; none is proved. The plan for the other items without a statement: `research/lean-missing-statements.md` (2026-12-27).
 - **A new open problem**: [which Kervaire classes survive at an odd prime](https://spheres.konradvoelkel.com/open/#problem-odd_primary_kervaire_classes)? Settled for $p\geq5$; at $p=3$ there is a claimed answer by a language model of OpenAI (2026-12-27).
