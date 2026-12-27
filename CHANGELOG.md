@@ -5,7 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
-- **The Steinberg relation** in [Why quadratic forms](https://spheres.konradvoelkel.com/notes/why-quadratic-forms/): our reason for it was not enough, as Marc Hoyois pointed out in 2024 for two older proofs; the relation is true and the text corrected (2026-12-27).
+- **The Steinberg relation** in [Why quadratic forms](https://spheres.konradvoelkel.com/notes/why-quadratic-forms/): our reason for it was not enough, by a remark of Marc Hoyois (2024); the relation is true and the text corrected (2026-12-27).
 - **Lean statements for 182 more items**: 171 orders of groups that stay open, and sums, first stems, bounds and a map; none is proved (2026-12-27).
 - **Lean statements for the split $F_4$, $E_6$, $E_7$ and $E_8$**: 64 items that had none are now stated, on TauCeti's Chevalley groups; none is proved. The plan for the other items without a statement: `research/lean-missing-statements.md` (2026-12-27).
 - **A new open problem**: [which Kervaire classes survive at an odd prime](https://spheres.konradvoelkel.com/open/#problem-odd_primary_kervaire_classes)? Settled for $p\geq5$; at $p=3$ there is a claimed answer by a language model of OpenAI (2026-12-27).
