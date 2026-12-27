@@ -30,6 +30,7 @@ What was decided, when, by whom, and why, as far as it still holds. A decision t
 | 2026-12-06 | Rationalized values are shown in the ℚ view only; a 2-primary base is filled from the integral values | Konrad |
 | 2026-12-07 | What needs an expert is recorded in the atlas as `unclear`, not kept as a question for Konrad | Konrad |
 | 2026-12-22 | A recent preprint whose author answers for the proofs keeps `status: proved`, with `proofs_unchecked`; the unsigned Lean release of December 2026 does not (SPEC §13.27, §13.42) | Konrad |
+| 2026-12-27 | Results of the collection `openai/math`: with a Lean proof they count as true, as far as the Lean statement goes; without one they are treated like a very recent preprint (SPEC §13.42) | Konrad |
 | 2026-12-23 | Our own conclusions have a mark of their own, "concluded here"; a table from our programs is a "computation by the atlas" (SPEC §13.43, §13.46) | Konrad |
 | 2026-12-06 | An open value ranks after every candidate with a value, so that a bound does not hide a group derived elsewhere (SPEC §2.4) | Konrad |
 | 2026-12-07 | `nonzero: true` as a bound, for groups known to be nonzero without a named subgroup or quotient | Konrad |

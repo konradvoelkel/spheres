@@ -1146,3 +1146,28 @@ Three independent readers went through the 42 new errata, tried to defend each a
 
 - Lundell 1992 (`1bf7c65a8b2f1c57`), pp. 258 and 260, on the page images: $\pi_{14}(\operatorname{SO}(n))$ for $n=10,11,12$ and $\pi_{15}(\operatorname{SO}(10))$ stand there. `so_degree_14`, `so_degree_15` and `su_7_9_11_odd_part` (Imanishi 1967, Theorem 1) are no longer marked as concluded by the atlas.
 - `classical_stable_pi_90_lwx` is marked so now, as its note always said. `classical_stable_pi_101` puts the 2-primary part (ours) and Nakamura's 3-primary part together; no new reading.
+
+## Log, 2026-12-27 (Claude, Opus 5.6): chromatic splitting at heights 3 and more
+
+- **Beaudry–Schlank** (hexagon:2610.00138v1, 5 pp.): read in full, text layer. Theorem 1.1 (p. 2), 2.6 and 2.10. We followed the argument: the lemma on the filtration needs $p-1\nmid n$, which holds in the range because $p-1<n<2(p-1)$; $2(p-1)^2>n^2$ is the bound on $n$; $\beta_1^{16}$ lies in stem 608 and $\beta_1^5$ in stem 50. The inputs from Nave (2010) and
+  Henn–Karamanov–Mahowald (2013) were not read. No conflict with Corollary B of Barthel et al.: at $n=p$ and $n=p=3$ its hypothesis $p-1\nmid n-1$ fails, and at larger $n$ the class is seen at height $p-1$, not $n-1$. Barthel et al. report the disproof as AI-generated, and a second AI-generated document that claims the strong form in coheight one for $p>h+1$, without judging them (Remark 5.1.6(5)). The paper of OpenAI on filtrations asserts less: no direct sum.
+- **OpenAI**, github.com/openai/math at `0364b3e0`: *A rational obstruction …* (Theorem 1.1, Corollary 1.2, p. 2), *Filtered chromatic splitting …* (Theorem 1.1, p. 3), *Failure of finite assembly …* (Theorem 1.1, p. 2), *Counterexamples to weak chromatic splitting …* (introduction and the section on the kernels). Statements read, long proofs not checked, no Lean proof there, no review by a person found.
+
+## Log, 2026-12-27 (Claude, Opus 5.6): smooth structures on the 4-sphere
+
+- **The statement in Lean** (openai/math at `0364b3e0`, `lean/ComparatorChallenges/SmoothPoincare.lean`): read. It negates "every Hausdorff smooth 4-manifold, in Mathlib's sense, homotopy equivalent to the unit sphere of $\mathbb{R}^5$ is diffeomorphic to it"; permitted axioms `propext`, `Quot.sound`, `Classical.choice` (`SmoothPoincare.json`). `lean/docs/381.md`: the Lean proof differs from the papers. **Not built here.**
+- **Sutherland** (math.mit.edu/~drew/exotic4sphere, version of 2026-12-08): summary and the section on the statements read. **manolesc/ExoticFourSphere** at `5845c7a2`: the README read; it says that those who post it do not claim to understand the write-up yet. Q. Ren (Stanford), a post of 5 December 2026: finds the statement right, and calls the second argument of OpenAI, by Khovanov homology, unverified.
+- **Added by OpenAI on 12 December** (commit `2c4c41bc`, not mentioned in `lean/docs/381.md`, and after Sutherland's check, which is of `231fff3d`): `OAI.Geometry.SmoothPoincareClearing.smooth_dimension_four_false`, by Khovanov homology, and `OAI.Yamabe.family`, infinitely many pairwise non-diffeomorphic smooth structures with $\lVert R^-\rVert_2\geq c>0$ for every metric. Both are targets in `lean/formalization.yaml`. The files with the statements read, no `sorry` or `axiom` in them; the imports not checked, **nothing built here**, no outside check found.
+- **Kervaire–Milnor** p. 504, page image: $\Theta_n$ is defined up to h-cobordism, and the table gives order 1 for $n=4$. The entry said "$\Theta_n=0$, that is, a unique smooth structure"; this is now claimed for $n\geq5$ only.
+- **OpenAI**, *Polynomial monopole degrees …*: Theorem 1.1 (p. 2) read, proof not checked. **formal-conjectures** at `ca52fdd1`: `Poincare.lean` read again.
+
+## Log, 2026-12-27 (Claude, Opus 5.6): a claimed proof of Curtis's conjecture
+
+- **OpenAI**, *The Stable Hurewicz Image of the Sphere at Two* (openai/math at `0364b3e0`): Theorem 1.1 and Corollaries 1.2, 1.3 (p. 2) read; the list of dimensions agrees with ours. The last section, which derives the theorem from the lemmas, was followed line by line without finding a gap. **Not checked:** the lemmas on weights, on cones and on fourth powers, and Kuhn's lifting theorem, which bounds the Adams filtration by 2.
+- **A test of the lemma that carries the weight** ("Algebra obstruction", on $\mathrm{Sq}^m\otimes v$ in $I\otimes_AM_k(n)$, $M_k(n)=\Sigma^nd_0^nD_k$), by our own program: linear algebra over $\mathbb{F}_2$ with the Milnor basis, for $k=1$ ($n\le10$, $m\le46$), $k=2$ ($n\le6$, $m\le44$) and $k=3$ ($n\le6$, $m\le46$). In the 64 cases that satisfy the hypothesis the tensor is nonzero only for $n=k=1$ and $m=2,4,8,16,32$, as the lemma says; in 496 cases with $m$ odd it is zero, as it says too. This is evidence in a small range, not a proof.
+- No review by a person was found; the index oai-math-revised has no note by a person on this paper.
+
+## Log, 2026-12-27 (Claude, Opus 5.6): the Kervaire classes at odd primes
+
+- **Ravenel 2003**, text layer of the author's file (book pages): 3.4.4(c) (p. 87), 6.4.1 and 6.4.2 (p. 213), 6.4.11 and the paragraph after its proof (p. 217: $\beta_{9/9}\pm\beta_7$ maps to $b_2$; the fate of $b_i$ at $p=3$ for $i>2$ not known). The stems 10, 34, 106, 322 are $4\cdot3^{j+1}-2$. Our table for stem 106 has the same class as generator of $\mathbb{Z}/3$.
+- **OpenAI**, *The Kervaire Invariant Problem at the Prime Three* (openai/math at `0364b3e0`): Theorem 1.1 (p. 1) read, the proof not checked. A review by Codex (OpenAI, 29 October 2026, 21 pp., on Ravenel's page) judges the proof right after an insertion in Lemma 4.4, which is not in the version read here. Ravenel's talk of 29 October 2026 presents it as a claim.

@@ -148,5 +148,10 @@ How an exotic sphere is glued from discs, and what it does to other manifolds, i
 ## Spheres with one smooth structure
 
 Isaksen, Wang and Xu restate the conjecture that in dimensions above 4 only $S^5$, $S^6$, $S^{12}$, $S^{56}$ and $S^{61}$ have a unique smooth structure
-([2023](/refs/#ref-IsaksenWangXu2023), Conjecture 1.7). It is known in all odd dimensions and in more than half of the even ones, as they report. Dimension 4 is not reached by any of this, and the methods here say nothing about
-smooth structures on $S^4$.
+([2023](/refs/#ref-IsaksenWangXu2023), Conjecture 1.7). It is known in all odd dimensions and in more than half of the even ones, as they report. Dimension 4 is not reached by any of this. There $\Theta_4=0$ [@KervaireMilnor1963, p. 504], but the group knows homotopy spheres only up to h-cobordism, and in dimension 4 this is weaker than diffeomorphism.
+
+In December 2026 the smooth Poincaré conjecture in dimension 4 was refuted: there is a smooth manifold homeomorphic to $S^4$ and not diffeomorphic to it. The proofs were found and written by machines. A language model of OpenAI wrote one in Lean [@OpenAI2026SmoothPoincareLean]. A second one, which shares no code with the first, was made by Levent Alpöge at Anthropic with Claude; it is stated for homotopy equivalence, which by Freedman's theorem is the same. Both count solutions of equations of the Seiberg–Witten kind, with nonabelian groups. Andrew Sutherland built both, and they pass several independent checkers [@Sutherland2026FourSphere].
+
+On 12 December OpenAI added two more Lean proofs: one of the same statement by Khovanov homology [@OpenAI2026KhovanovFourSphereLean], and one that $S^4$ has infinitely many smooth structures, none with a metric of positive scalar curvature [@OpenAI2026InfinitelyManyLean]. We found no check of these two by others.
+
+We built none of these proofs. As of 27 December 2026 we know of no person who claims to have understood one of them in full.
