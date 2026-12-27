@@ -1690,6 +1690,8 @@ homotopy to that of the spheres. They stand under the heading "Groups acting on 
   These are no map rules; `tests/test_harris_splittings.py` compares every cell where all terms are known.
 - **$\operatorname{Sp}(2)$ at odd primes.** At $p\geq5$, $\pi_i(\operatorname{Sp}(2))\cong\pi_i(S^3)\oplus\pi_i(S^7)$ for all $i$ (Mimura–Toda 1964, p. 239). At 3 two exact sequences, with some products with $\beta_1(7)$, determine the orders in degrees 8 to 36: the one of the bundle over $S^7$,
   and one of our own with the groups of Toda's $Q_2^5$, the fibre of $S^5\to\Omega^2S^7$ (entry `sp2_degrees_30_to_36_integral`, `tests/test_sp2_odd_parts.py`).
+- **$v_1$-periodic groups at 2** have no atlas and give no value: each is a summand of some later group, not of the one in its own degree. They are a check. The large cyclic group of the periodic group is a summand of $\pi_{4k-2}(\operatorname{Sp}(n))$ (`tests/test_symplectic_v1_periodic.py`) and
+  of $\pi_{2k}(\operatorname{SU}(n))$, $k\geq n>2$ (`tests/test_su_v1_periodic.py`), wherever the atlas has the group. That is an observation, not a theorem.
 - **Sources**: `data/README.md`.
 - **Lean**: `lean/README.md`, "The groups in Lean".
 

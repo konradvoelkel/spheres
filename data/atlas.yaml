@@ -4881,6 +4881,34 @@ references:
     pages: 535–559
     read: >-
       Read: Theorem 1.3 and the diagram (2.1) (p. 537), pp. 538–539, and (3.4) to (3.8) (p. 552). The proofs were not checked.
+  - id: BenderskyDavis1992
+    type: article
+    authors: [Martin Bendersky, Donald M. Davis]
+    title: 2-primary $v_1$-periodic homotopy groups of $\operatorname{SU}(n)$
+    year: 1992
+    venue: American Journal of Mathematics
+    volume: '114'
+    pages: 465–494
+    contains: >-
+      Theorem 1.1: for $n>2$ the group $v_1^{-1}\pi_{2k}(\operatorname{SU}(n))$ at 2, a cyclic group of order $2^{e(k,n)-d(k,n)}$ and, for even $n$, up to two summands $\mathbb{Z}/2$; of $v_1^{-1}\pi_{2k-1}(\operatorname{SU}(n))$ only the order. Here $e(k,n)$ is the least exponent of 2 in
+      $\sum_i(-1)^{i+j}\binom jii^k$, $n\leq j\leq k$, and $d(k,n)$ is 0 or 1. Proposition 2.2: the same groups of odd spheres. Proposition 5.2: for each $n$ and all $L$ from some unnamed bound on, the cyclic group of this order is a summand of the actual group $\pi_{2L}(\operatorname{SU}(n))$. Section 5: the 2-exponent of $\operatorname{SU}(n)$ is at least that of the periodic groups, with a table for $3\leq n\leq17$.
+    notation: >-
+      $v_1^{-1}\pi_i(X)$ is the direct limit of the groups $\pi_{i+2^{t+1}k}(X)$ over $k$, for a large $t$, along Adams maps of Moore spaces; it is a summand of some later group, not of $\pi_i(X)$. The first page gives the year of the volume as 1991.
+    read: >-
+      Read: all statements (pp. 465–470, 473, 482, 489–493). The proofs were read once and not checked.
+  - id: DavisSun2007
+    type: article
+    authors: [Donald M. Davis, Zhi-Wei Sun]
+    title: A number-theoretic approach to homotopy exponents of $\operatorname{SU}(n)$
+    year: 2007
+    venue: Journal of Pure and Applied Algebra
+    volume: '209'
+    pages: 57–69
+    arxiv: math/0508083
+    contains: >-
+      Theorem 1.1: for every prime $p$ and $n\geq2$ some $\pi_i(\operatorname{SU}(n))$ has an element of order $p^m$ with $m=n-1+\nu_p(\lfloor n/p\rfloor!)$. Section 4 treats $p=2$ and even $n$.
+    read: >-
+      Read in arXiv v5: pp. 1–8, 14 and 15.
   - id: Selick1978
     type: article
     authors: [Paul Selick]
@@ -61857,6 +61885,64 @@ errata:
     atlas_choice: 'The essay on the EHP sequence uses the theorem.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'p. 31 read on the page of the online edition; the printed book was not compared'}
     added: '2026-12-26'
+  - id: bendersky_davis_1992_exponents
+    kind: error
+    title: 'Bendersky–Davis 1992: two 2-exponents of $\operatorname{SU}(n)$ are 1 too large'
+    statement: >-
+      The table gives the exponent of 2 in $v_1^{-1}\pi_*(\operatorname{SU}(n))$, the largest value of $e(k,n)-d(k,n)$, for $3\leq n\leq17$. For $n=6$ it prints $8$. The value $e(k,6)=8$ occurs only for $k\equiv13\pmod{32}$. There $e(k,5)=3$, so the third case of Theorem 1.1 gives $d(k,6)=1$, and
+      the largest order is $2^7$. Proposition 5.5 leaves this case out of its list of the $k$ with $d(k,6)=1$. The exact sequence of $\operatorname{SU}(5)\to\operatorname{SU}(6)\to S^{11}$ agrees with the theorem: for these $k$ the outer groups have the orders $2^3$ and $2^4$, by Theorem 1.1 and Proposition 2.2. For $n=14$ the table prints $22$, but $e(k,14)\leq21$ for every $k$,
+      with equality for $k=2061$, where $d=0$. The other thirteen numbers are right.
+    correction:
+      ref: BenderskyDavis1992
+      place: '§5, table and Proposition 5.5 (p. 493)'
+      printed: '$8$ for $n=6$, $22$ for $n=14$; for $n=6$, $d(k,n)=1$ if $k\equiv0,4,8$ mod $16$'
+      correct: '$7$ for $n=6$, $21$ for $n=14$; for $n=6$ also if $k\equiv13$ mod $32$'
+    sources:
+      - {ref: BenderskyDavis1992, locator: 'Theorem 1.1 (p. 466)', says: 'third case: $d(k,n)=1$ if $k\equiv1$, $n\equiv2$ mod $4$, $\nu(k-n+1)\geq n-3$ and $e(k,n)=e(k,n-1)+n-1$'}
+      - {ref: BenderskyDavis1992, locator: 'Proposition 5.5 and the table (p. 493)', says: '$d(k,6)=1$ only for $k\equiv0,4,8$ mod $16$; the exponents $8$ for $n=6$ and $22$ for $n=14$'}
+      - {ref: DavisSun2007, locator: '§4 (arXiv v5, p. 15)', says: 'repeats the third case for $k=2^L+n-1$: the differential is nonzero exactly if $e$ jumps by $n-1$'}
+    about:
+      - {atlas: classical_su, target: {n: 6}, source: {i: 26}}
+    resolution:
+      state: resolved
+      text: >-
+        For $n=6$ the theorem of the paper settles it; for $n=14$ our computation, which goes through all residues of $k$ and which nobody has refereed (`tests/test_su_v1_periodic.py`). The revised account of the groups by Davis and Potocka (2007) was not seen.
+      by:
+        - {ref: BenderskyDavis1992, locator: 'Theorem 1.1 (p. 466) and Proposition 2.2 (pp. 468–469)'}
+      basis: atlas
+    atlas_choice: 'No group of the atlas depends on it.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the pages were read as rendered; the numbers were computed again'}
+    added: '2026-12-27'
+  - id: mahowald_1982_theorem_1_5_range
+    kind: error
+    title: 'Mahowald 1982, Theorem 1.5: the range of $j$ is too large'
+    statement: >-
+      The theorem says that $\pi_{j+2n+1}(S^{2n+1})\to J_j(P^{2n})$ is onto for $j\geq2n+1$, $j\not\equiv-2\pmod8$ (2-primary parts). For $n=1$, $j=4$ and for $n=5$, $j=12$ the target is $(\mathbb{Z}/2)^2$ by the paper's own tables, but $\pi_7(S^3)=\mathbb{Z}/2$ and
+      $\pi_{23}(S^{11})=\mathbb{Z}/2$. Proposition 7.19 of the same paper names the first case: there the cokernel is $\mathbb{Z}/2$. The theorem from which 1.5 is derived, 7.18, assumes $j\geq2n+8$.
+    correction:
+      ref: Mahowald1982
+      place: 'Theorem 1.5 (p. 68)'
+      printed: 'onto if $j\geq2n+1$ and $j\not\equiv-2$ mod $8$'
+      correct: 'false for $j=2n+2$ with $n=1$ and $n=5$'
+    sources:
+      - {ref: Mahowald1982, locator: 'Theorem 1.5 (p. 68)', says: 'the composite is onto if $j\geq2n+1$ and $j\not\equiv-2$ mod $8$'}
+      - {ref: Mahowald1982, locator: 'the table of $J_j(P^{8n+2})$ (p. 98)', says: '$\mathbb{Z}/2+\mathbb{Z}/2$ for $j\equiv1,4$ mod $8$'}
+      - {ref: Mahowald1982, locator: 'Theorem 7.18 (p. 106) and Proposition 7.19 (p. 108)', says: '7.18 has $j\geq2n+8$; by 7.19 the cokernel for $n\leq3$ is $\mathbb{Z}/2$ in one degree and zero in the others'}
+      - {ref: Toda1962, locator: 'Ch. XIV, Tables I and II (pp. 186–187)', says: '$\pi_7(S^3)=\mathbb{Z}/2$ and $\pi_{23}(S^{11})=\mathbb{Z}/2$'}
+    about:
+      - {atlas: classical_unstable, target: {n: 3}, source: {i: 7}}
+      - {atlas: classical_unstable, target: {n: 11}, source: {i: 23}}
+    resolution:
+      state: resolved
+      text: >-
+        The two groups settle that the printed range is too large. Where it should begin is not settled: in all groups of odd spheres that the atlas has at 2, the map can be onto from $j=2n+3$ on (`tests/test_su_v1_periodic.py`). The comparison is ours, and nobody has refereed it. The author's correction of 1984 does not name the theorem.
+      by:
+        - {ref: Toda1962, locator: 'Ch. XIV, Tables I and II (pp. 186–187)'}
+      basis: atlas
+    atlas_choice: >-
+      Theorem 1.6, which the atlas cites for the nonzero groups of $S^n$, $n\equiv3,5\pmod8$, is derived from 1.5 with the same range. No group that the atlas knows contradicts it.
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 68, 98, 99 and 106–108 and the correction of 1984 read; the proofs were not checked'}
+    added: '2026-12-27'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization
