@@ -7181,7 +7181,7 @@ references:
       Read: the plain-text tables `S0_AdamsE2_ss.csv` (differentials of the sphere, to $t=261$) and `S0_AdamsE2_basis.csv` (its classes), the table of tmf and that of the map to it, `cofseq_S0__C2__S0.csv`
       (multiplication by 2, from the cofibre sequence of the Moore spectrum) and the first parts of the Table of
       Proofs, in the files dated February 2025. The atlas reads the tables by a script of its own and did not
-      rerun the programs. Read as well: `cofseq_S0__X__Z.csv` for the ten complexes $X$ and the spheres named in the notes on the stems 61 to 92, and the
+      rerun the programs. Read as well: the tables `cofseq_S0__…__Z.csv` for ten complexes and the spheres named in the notes on the stems 61 to 92, and the
       map `map_CW_nu_eta_2_to_S0_by_sigma.csv`, with the files of the complexes they need; pp. 1–19 of `instructions.pdf`.
   - id: Baer2026
     type: preprint
