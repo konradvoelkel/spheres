@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **A mail to the moderator when a submission waits** (2026-12-27; `service/notify.py`, `SPEC.md` §14.6): at most one an hour, with nothing in it that is not public. Not switched on yet; the privacy page says it.
 - **Zooming the large grids is at least twice as fast**: a step of the zoom no longer makes the browser compute the style of all cells anew.
 - **A correction to two tables of Mahowald (1982, p. 98)**: the $J$-homology of $P^{8n+2}$ and $P^{8n+4}$ in the degrees $8k-1$ and $8k-2$ is printed too large. Concluded here, not refereed.
 - **Smaller pages with a grid**: the home page has 1.2 MB in place of 2.0, the page of the motivic stems 0.9 in place of 1.9. What the panel of a cell copies (statements, notes, corrections) loads when the first cell is opened.

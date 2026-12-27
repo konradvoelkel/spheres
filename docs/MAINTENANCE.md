@@ -8,7 +8,7 @@ A push to `main`, a deploy and a release need the word of the person responsible
 
 - **This repository** holds the data, the programs, the site's source and the Lean files. GitHub runs the checks (`.github/workflows/ci.yml`).
 - **The server** holds a clone of the repository and builds the site from `origin/main` itself. Three services belong to the atlas: `spheres-web` (the form, `/api/`), `spheres-mod` (the moderation, `/mod/`) and `spheres-publish` (commits accepted
-  suggestions, builds, and is the only one that writes the site's folder). A fourth, `spheres-leads`, looks for new papers once a day.
+  suggestions, builds, and is the only one that writes the site's folder). A fourth, `spheres-leads`, looks for new papers once a day; a fifth, `spheres-notify`, looks every five minutes and mails the moderator when a submission waits (`SPEC.md` §14.6), once it is switched on in the server repository (`spheres_notify`).
 - **The server's own configuration** (web server, certificate, users, units, secrets, backup) is in a separate private repository, the *server repository*. Its role `spheres` has a README with every unit and every step. Nothing here changes the server's configuration.
 
 ## A normal change
@@ -39,7 +39,7 @@ env -u DRY_RUN site/deploy.sh
 
 This only asks the server to build `origin/main`; your checkout has to be at the same commit. A few minutes later the site is new. **Check it:** the footer of every page names the commit it was built from.
 
-The services, when `service/`, `scripts/atlas/`, `scripts/leads/` or the Python lockfile changed (the dry run lists what differs). It restarts the three services:
+The services, when `service/`, `scripts/atlas/`, `scripts/leads/` or the Python lockfile changed (the dry run lists what differs). It restarts the three services that run all the time:
 
 ```bash
 DRY_RUN=1 site/deploy-app.sh
@@ -89,6 +89,8 @@ Commands with `journalctl` or `systemctl` run on the server.
 | The build fails there but not here | Usually Python 3.13 against 3.14, a missing file that git ignores, or memory. `site/build-server.sh` is what the server runs. |
 | The form answers with an error | `systemctl status spheres-web`, `journalctl -u spheres-web -n 50`; `/api/health` should answer `{"ok": true}`. Reading the site does not depend on it. |
 | An accepted suggestion does not appear | `/mod/` shows it as failed, with the reason, and can try again. |
+| A submission waits and no mail came | `journalctl -u spheres-notify -n 20` says what each pass did. `mail not sent (SMTPAuthenticationError 535)`: the app password is wrong or revoked. `SMTPDataError` or `SMTPSenderRefused`: usually the mail provider does not let this login send from the sender's address. `mail sent`: look in the spam folder. |
+| Try the mail without a submission | On the server: `sudo systemctl start spheres-notify-test`, then `journalctl -u spheres-notify-test -n 5`. It sends one test mail. |
 | `deploy-app.sh` stops with "Connection refused" | The firewall limits new connections. Wait a minute; do not retry at once. |
 | The write path has to be switched off | In the server repository: `spheres_write: false`, then its command for the roles `spheres,web,restic`. The site stays, without the form. Then set `DEPLOY_MODE=files` in `site/deploy.local.env`, build with `SPHERES_WRITE=0 site/build.sh`, and deliver with `site/deploy.sh`. |
 | The disk of the server is full | The clone's `node_modules`, `.venv` and `build` can be deleted: the next build makes them again. |
@@ -112,6 +114,7 @@ By kind, without the values. Whoever takes over needs access to each, or a repla
 | The GitHub account that owns this repository | merging, settings | GitHub |
 | The deploy key on the server (write access to this repository) | publishing accepted suggestions | make a new one, remove the old one on GitHub |
 | The password of `/mod/` | moderation | set a new one in the vault |
+| The app password for sending mail, on the server | only the mails to the moderator | revoke it at the mail provider, make a new one, set it in the vault |
 | The Anthropic API key of the server | only "Draft with Claude" in the moderation, at most $5 a day | without it moderation works by hand; the site and the checks need no AI |
 | The key and password of the backup | restoring the database | without them the backup is worthless; keep them in two places |
 | `site/site.local.env` | the Impressum; the build stops without it | write it anew from the example |

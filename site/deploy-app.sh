@@ -9,7 +9,7 @@
 # the fake Claude), scripts/atlas/ and the three scripts it imports (fmt_atlas, validate_atlas,
 # sync_lean_stubs), and the leads pipeline (scripts/leads/, find_leads, leads_pr, status_numbers,
 # schema/leads.schema.json and the two modules of scripts/literature/ it uses; its units are oneshot
-# timers and need no restart). The publisher builds the site from its own clone of origin/main; it does
+# timers and need no restart, like that of service/notify.py). The publisher builds the site from its own clone of origin/main; it does
 # not need anything from here.
 #
 # All steps share one SSH connection: `ufw limit` counts new connections on port 22 and refuses the
@@ -75,7 +75,7 @@ finish() {
 trap finish EXIT
 
 mkdir -p "$out/service" "$out/scripts/atlas"
-for f in __init__ draft_context drafting httputil limits mod publish store web; do
+for f in __init__ draft_context drafting httputil limits mod notify publish store web; do
   cp "service/$f.py" "$out/service/"
 done
 cp service/requirements.txt "$out/service/"
@@ -116,7 +116,7 @@ on_server "the code is transferred, $VPS_VENV may be incomplete, the services ru
   export UV_PYTHON_DOWNLOADS=never
   '$VPS_UV' venv --quiet --allow-existing --python /usr/bin/python3 '$VPS_VENV'
   '$VPS_UV' pip sync --quiet --require-hashes --no-build --python '$VPS_VENV/bin/python' '$VPS_APP/service/requirements.txt'
-  cd '$VPS_APP' && PYTHONDONTWRITEBYTECODE=1 '$VPS_VENV/bin/python' -s -c 'import service.web, service.mod, service.publish, service.drafting, anthropic, fmt_atlas, validate_atlas, sync_lean_stubs'"
+  cd '$VPS_APP' && PYTHONDONTWRITEBYTECODE=1 '$VPS_VENV/bin/python' -s -c 'import service.web, service.mod, service.publish, service.notify, service.drafting, anthropic, fmt_atlas, validate_atlas, sync_lean_stubs'"
 
 # The units are of type simple with Restart=always: a process that dies at start looks active in
 # between. The number of automatic restarts gives it away.

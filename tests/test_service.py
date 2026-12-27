@@ -1236,7 +1236,7 @@ def test_deploy_app_ships_every_script_the_service_imports(
         shipped,
         "-c",
         f"import sys; sys.path.insert(0, {str(shipped)!r})\n"
-        "import service.web, service.mod, service.publish, service.drafting\n"
+        "import service.web, service.mod, service.publish, service.drafting, service.notify\n"
         "import fmt_atlas, validate_atlas, sync_lean_stubs\n",
     )
 

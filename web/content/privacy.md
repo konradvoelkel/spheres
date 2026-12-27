@@ -17,6 +17,7 @@ What you enter in the form (“Add information” or “Report a mistake”) is 
 
 - **Public at once** on the [submissions page](/submissions/): the reference, its identifier, the atlas, cell and result, whether you report a mistake, the date and the state.
 - **Public once a moderator has decided:** the description, the proposed value and status, the locator, the decision and its reason; and your name, if you gave one, as credit for an accepted submission.
+- **Sent to the moderator by e-mail**, as a notice that a submission waits: only its number and what is public at once.
 - **Never public:** your e-mail address. It is used only to ask you about the submission and is deleted six months after the decision.
 
 Suggestions are open to people aged 18 or over. What you write in the form (description, value, locator) you dedicate to the public domain under CC0 1.0, as the form says next to its checkbox; this cannot be withdrawn for what has already entered the dataset, but your consent to the storage of your submission and of your e-mail can. An accepted suggestion becomes part of the atlas's dataset, which is published under CC BY 4.0 with a public history; your name and e-mail never enter that dataset or its history.

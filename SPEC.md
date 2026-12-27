@@ -2097,7 +2097,7 @@ submission from π-Base, dated problem statuses from erdosproblems.com, a review
 
 ### 14.5 Architecture
 
-`service/` holds HTTP servers on Python's standard library behind the web server, as three processes with a user each. None keeps an access log; an error is logged with its class
+`service/` holds HTTP servers on Python's standard library behind the web server, as three processes with a user each, and one program that a timer starts. None keeps an access log; an error is logged with its class
 only.
 
 | process | may | may not |
@@ -2105,6 +2105,7 @@ only.
 | `service.web` (127.0.0.1): `POST /api/submit`, `GET /api/submissions`, `GET /api/health` | take submissions, show the public fields | no key, no way out to the network |
 | `service.mod` (a socket file that only the web server opens, so that no other local service reaches it past the password): `/mod/*` | hold the Anthropic key, reach `api.anthropic.com` | publish |
 | `service.publish` (no HTTP) | hold the GitHub deploy key; the only writer of the published files | take requests from the network |
+| `service.notify` (a timer, one pass each; §14.6) | hold the password for sending mail, reach the mail server | read the database: it sees the public list only |
 
 - **Data**: submissions in one SQLite database, the ledger of the Claude calls in another (`service/store.py`), because the leads pipeline shares it.
 - **Limits of `web`**: a body of at most 40,000 bytes; reference 2000 characters, description 6000, proposed value 2000, e-mail and name 200, the others shorter
@@ -2124,6 +2125,20 @@ only.
 - **Locally**, `uv run python -m service.dev` serves `dist/`, `/api` and `/mod` on one port with a fake Claude; the browser tests run against it. `--real-claude KEY_FILE` costs money.
 - **E-mail addresses are deleted six months (180 days) after the decision**; names are kept as credit.
 - A change of what is stored, sent or shown changes the privacy notice (`web/content/privacy.md`) in the same commit.
+
+### 14.6 Mail to the moderator
+
+`service/notify.py` tells the moderator by e-mail that submissions wait. A timer starts it every five minutes, under a user of its own.
+
+- **It reads the public list** (`/api/submissions` on 127.0.0.1), not the database. So the process with the mail password cannot reach a name, an e-mail address or a description.
+- **The mail** is plain text: how many submissions are new and how many wait, the link to `/mod/`, and for at most ten of them the number, date, kind, atlas, cell, base, item and reference.
+  The subject holds numbers only. Text of a submission is put on one line without control characters and cut to 120 characters; a link or an e-mail address in it is replaced by a word.
+- **When**: at the next pass after a submission arrives; at most one mail an hour and six in 24 hours, and the next one names what came meanwhile. A submission is announced once. If something waits and no mail went out for seven
+  days, a reminder does. What is decided before its mail is due is not announced.
+- **A mail that fails** stays owed: it is tried again after 5 minutes, then 10, 20, 40, then every hour. What was announced is noted only after the mail server took the mail, in a file of the program's own; if that file is lost, one mail comes twice.
+- **A failure shows**: while the list is unreadable, the settings are broken or a mail is owed after a failed try, each pass ends with status 1. The server's watchdog reports that through another service than the mail account.
+- **Settings** (recipient, sender, login, password) are in a file on the server, never in this repository. The password goes out only over an encrypted connection. The journal gets the class and code of an error, no address.
+- `--dry-run` prints the mail that is due and sends nothing; `--test` sends a test mail.
 
 ## 15. Contracts and Lean extraction
 
