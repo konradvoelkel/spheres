@@ -184,7 +184,7 @@ So $t$ is an alternating sum of orders. The rank of $E^2$ on the last page bound
 
 ## 11. A second way through all spheres, stems 33 to 50 (2026-12-27)
 
-Two more programs, written without sight of each other's results or of §10. They confirm 172 of the 217 groups of §10, contradict none, and settle 20 cells that the atlas does not have; these are listed below and are not entered. The first is `scripts/stems/unstable_neighbours.py`, with `unstable_pages.py` and `unstable_structures.py`. The second is not kept in the repository.
+Two more programs, written without sight of each other's results or of §10. They confirm 172 of the 217 groups of §10, contradict none, and settle 20 cells that the atlas did not have then; these are listed below. All counts compare with the first version of the table of §10, with its 217 groups. The first is `scripts/stems/unstable_neighbours.py`, with `unstable_pages.py` and `unstable_structures.py`. The second is not kept in the repository.
 
 **The method.** For a cell take all abelian 2-groups with a filtration whose quotients are the last page, with $2x=h_0x$ up to filtration $\ge f+2$, up to isomorphisms that are the identity on the page. A map between two cells is a homomorphism that shifts the filtration and has the published map as leading term. A group is struck out if a neighbour has no group left that admits such a homomorphism; repeat until nothing changes. No exact sequence is used. The maps, with their shift:
 
@@ -207,7 +207,7 @@ Whether a homomorphism exists is a linear problem in a finite group; `tests/test
 
 **The 217 groups of §10.** Both programs: 155. Only the second: 17: $(4,42)$, $(4,47)$, $(9,39)$, $(10,39)$, $(11,39)$, $(12,39)$, $(29,39)$, $(30,39)$, $(31,39)$, $(32,39)$, $(35,48)$, $(36,48)$, $(37,48)$, $(38,48)$, $(39,48)$, $(40,48)$, $(45,50)$. Neither: 45: $(2,44)$, $(2,49)$, $(3,43)$, $(3,48)$, $(3,50)$, $(4,39)$, $(4,46)$, $(4,48)$, $(5,38)$, $(5,39)$, $(5,43)$, $(5,46)$, $(5,47)$, $(5,48)$, $(6,40)$, $(6,41)$, $(6,44)$, $(7,36)$, $(7,43)$, $(7,46)$, $(8,36)$, $(8,37)$, $(8,38)$, $(8,46)$, $(9,34)$, $(9,43)$, $(10,33)$, $(10,34)$, $(11,35)$, $(13,35)$, $(13,42)$, $(14,42)$, $(15,45)$, $(16,45)$, $(17,45)$, $(18,45)$, $(19,45)$, $(21,49)$, $(30,49)$, $(35,42)$, $(36,49)$, $(37,46)$, $(41,50)$, $(42,50)$, $(43,50)$. These rest on §10 alone as far as our two programs go. Where the first program has a list for such a cell, the group of §10 is on it.
 
-**Not in the atlas.** By both programs:
+**Not in that version of the atlas.** By both programs:
 
 | $(n,s)$ | 2-primary group | $(n,s)$ | 2-primary group |
 |---|---|---|---|
