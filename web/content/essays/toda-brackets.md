@@ -154,6 +154,10 @@ In K-theory $\eta$ is zero, and products exist for all $q$. But something of $\e
 
 All of them are associative [@ArakiToda1966, Corollary 10.8, p. 107]. (For odd $q$ the 1 comes from [@ArakiToda1965, Corollary 3.11, p. 94].) Modulo 2 there are two products, and each is the other one read backwards: they differ by $\beta(\delta x\cdot\delta y)$, with the Bott map $\beta$ [@ArakiToda1966, Corollary 7.8, p. 88].
 
+**How associative can a product be?** For a prime $p\geq5$ the product on $S/p$ is commutative and associative, but only up to homotopy. For no prime can it be made strictly associative, that is with all higher homotopies [@Schwede2013Topological, Remark 8.5, p. 45]. The failure only comes later as $p$ grows: at $p=2$ there is no product, at $p=3$ [no associative one](/notes/odd-primes/#modulo-3-multiplication-is-not-associative), and at every $p$ something fails in the end.
+
+The formula with $\eta$ is more than a remark about the sphere. In any homotopy theory that is made from spaces or spectra, every object $A$ has a map $\eta\colon\Sigma A\to A$ with $2\eta=0$, and twice the identity of $A/2$ is $i\eta\pi$ [@MuroSchwedeStrickland2007, Proposition 15, p. 8]. For complexes of abelian groups one can take $\eta=0$. Muro, Schwede and Strickland found a system that satisfies all the usual axioms for exact triangles and has no such $\eta$: the free modules over $\mathbb{Z}/4$, with the triangle in which all three maps are multiplication by 2. So it comes from no homotopy theory at all.
+
 ## Over the complex numbers
 
 Motivic brackets have a weight as well, and it adds up. Over $\mathbb{C}$, after 2-completion, $\langle2,\eta,2\rangle$ lies in weight 1 and $\eta^2$ in weight 2. The value is $\tau\eta^2$ [@Isaksen2019StableStems, Table 23]: the element [$\tau$](/notes/what-tau-is/) makes up the difference.

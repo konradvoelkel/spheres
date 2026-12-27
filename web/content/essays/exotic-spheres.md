@@ -101,6 +101,24 @@ In dimension 7 the prime 7 appears, in dimension 11 the prime 31, in dimension 1
 Together these are 7, 23, 31, 37, 47, 59, 67, 71, 73, 79, 89, 101, 103, … Sullivan found the same primes in another place: for these odd primes, and no others, the smooth theory of vector bundles is not a direct summand of the topological one ([Sullivan 2005](/refs/#ref-Sullivan2005Geometric), p. 232). That the two lists describe the same primes is our observation, from the two
 conditions; we also compared them by computer up to 107.
 
+## Exotic spheres with a symmetry
+
+The round sphere has many symmetries. Does an exotic sphere have any? For an odd prime $p$ ask for a smooth action of the cyclic group $C_p$ that fixes some points and moves others. The fixed points then form a manifold of even codimension, and near a fixed point the group acts by a representation $V$ of dimension $n$.
+
+An equivariant stem answers the question. A stable map from the sphere of $V$ to $S^0$ that respects the group is, if one forgets the group, an element of $\pi^s_n$. Kuhn, Quigley and Wang proved in December 2026 [@KuhnQuigleyWang2026, Theorems A and B, p. 3]: if $\Sigma$ has such an action and the fixed points do not have dimension 2, then the $p$-part of its class in $\pi_n^s/\operatorname{im}J$ comes from an element that respects the group. If the fixed points have dimension less than about half of $n$, but more than 2, the converse holds. (This is a preprint, and we did not check the proofs.)
+
+Up to dimension 20 one can then read off the case $p=3$ from a table of $C_3$-equivariant stems [@KuhnQuigleyWang2026, Theorem 8.1, pp. 30–31]:
+
+| dimension of $\Sigma$ | 3-part of the class | possible dimensions of the fixed points |
+|---|---|---|
+| 10 | $\beta_1$ | 4 |
+| 13 | $\alpha_1\beta_1$ | 1, 5, 7, 11 |
+| 20 | $\beta_1^2$ | 2, 8, 14 |
+
+In dimension 10 there are six smooth spheres. For the two of them whose class has no 3-part, 0 and the element of order 2, every representation is possible: such a sphere is a sum $\Sigma'+\Sigma'+\Sigma'$, and one lets the group permute the three summands around a round sphere [@KuhnQuigleyWang2026, Proposition 1.1, p. 2]. For the other four, the fixed points of a symmetry of order 3 have dimension exactly 4 (if there are any).
+
+For primes $p\ge5$ every exotic sphere of dimension less than $2p^3-2p^2+2p-5$ has a non-trivial action of $C_p$ [@KuhnQuigleyWang2026, Theorem F, p. 6]. For $p=5$ this is 205, for $p=7$ it is 597. Below this bound the only classes outside the image of J are products with members of the $\beta$-family. Whether every exotic sphere has a symmetry of order $p$ is an open problem.
+
 ## Spheres with one smooth structure
 
 Isaksen, Wang and Xu restate the conjecture that in dimensions above 4 only $S^5$, $S^6$, $S^{12}$, $S^{56}$ and $S^{61}$ have a unique smooth structure

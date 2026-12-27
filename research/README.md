@@ -80,6 +80,12 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`segal-bibliography.md`](segal-bibliography.md) | the works of Graeme Segal, with what was obtained and read |
 | [`waldhausen-ideas.md`](waldhausen-ideas.md) | ideas for the atlas from the works of Friedhelm Waldhausen; 1 to 6 are built, the rest undecided |
 | [`waldhausen-bibliography.md`](waldhausen-bibliography.md) | the works of Friedhelm Waldhausen, with what was obtained and read |
+| [`schwede-ideas.md`](schwede-ideas.md) | ideas for the atlas from the works of Stefan Schwede; 1 to 3 are built, 4 to 9 undecided |
+| [`schwede-bibliography.md`](schwede-bibliography.md) | the works of Stefan Schwede, with what was obtained and read |
+| [`kuhn-ideas.md`](kuhn-ideas.md) | ideas for the atlas from the works of Nicholas J. Kuhn; 1 to 6 are built, 7 to 11 undecided |
+| [`kuhn-bibliography.md`](kuhn-bibliography.md) | the works of Nicholas J. Kuhn, with what was obtained and read |
+| [`hopf-ideas.md`](hopf-ideas.md) | ideas for the atlas from the early works of Heinz Hopf; 1 to 5 are built, 6 to 8 undecided |
+| [`hopf-bibliography.md`](hopf-bibliography.md) | the works of Heinz Hopf, with what was obtained and read |
 | [`suslin-ideas.md`](suslin-ideas.md) | ideas for the atlas from the works of Andrei Suslin; 1 to 9 are built, 10 and 11 undecided |
 | [`suslin-bibliography.md`](suslin-bibliography.md) | the works of Andrei Suslin, with what was obtained and read |
 | [`james-ideas.md`](james-ideas.md) | ideas for the atlas from the works of Ioan James; all nine are built |
