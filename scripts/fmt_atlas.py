@@ -16,6 +16,7 @@ import difflib
 import io
 import sys
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -205,30 +206,45 @@ def canonical(doc: CommentedMap) -> CommentedMap:
                 if key == "errata":
                     for sk, so in SUB_LISTS.items():
                         xs = item.get(sk)
-                        for j, x in enumerate(xs or []):
+                        for j, x in enumerate(
+                            xs if isinstance(xs, list) else ()
+                        ):
                             if isinstance(x, CommentedMap):
                                 xs[j] = reorder(x, so)
                 seq[i] = item
     return doc
 
 
+def _indices(cell: Any) -> tuple[tuple[str, int, int | str], ...]:
+    """The indices of a cell in their order; a size n may be `inf`, the stable group, which stands after the numbers."""
+    return tuple(
+        (str(k), 0, v) if isinstance(v, int) else (str(k), 1, str(v))
+        for k, v in sorted((cell or {}).items())
+    )
+
+
+def entry_key(atlases: list[Any], e: Any) -> tuple[Any, ...] | None:
+    """Where an entry stands: by atlas (in the order of `atlases`), then by target, source, base, id. None for an entry
+    that lacks one of them or has it in the wrong form, which the schema reports."""
+    try:
+        return (
+            atlases.index(e["atlas"]) if e.get("atlas") in atlases else 99,
+            _indices(e.get("target")),
+            _indices(e["source"]),
+            str(e["base"]["id"]),
+            str(e["id"]),
+        )
+    except (KeyError, TypeError, AttributeError):
+        return None
+
+
 def order_problems(doc: CommentedMap) -> list[str]:
-    """Entries grouped by atlas (in the order of `atlases`), then by target, source, base, id."""
-    atlas_order = [a.get("id") for a in doc.get("atlases") or []]
+    """Entries that do not stand where `entry_key` puts them."""
+    atlases = [a.get("id") for a in doc.get("atlases") or []]
     out, prev = [], None
     for e in doc.get("entries") or []:
-        try:
-            t, s = e.get("target") or {}, e["source"]
-            key = (
-                atlas_order.index(e["atlas"])
-                if e.get("atlas") in atlas_order
-                else 99,
-                tuple(sorted(t.items())),
-                tuple(sorted(s.items())),
-                str(e["base"]["id"]),
-                e["id"],
-            )
-        except (KeyError, TypeError, AttributeError):
+        key = entry_key(atlases, e)
+        if key is None:
             continue
         if prev is not None and key < prev[0]:
             out.append(

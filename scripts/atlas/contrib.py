@@ -68,23 +68,12 @@ class Result:
         return not self.errors
 
 
-def _entry_key(doc: CommentedMap, e: Any) -> tuple[Any, ...]:
-    atlases = [a.get("id") for a in doc.get("atlases") or []]
-    t, s = dict(e.get("target") or {}), dict(e.get("source") or {})
-    return (
-        atlases.index(e["atlas"]) if e.get("atlas") in atlases else 99,
-        tuple(sorted(t.items())),
-        tuple(sorted(s.items())),
-        str((e.get("base") or {}).get("id")),
-        str(e.get("id")),
-    )
-
-
 def parse(contribution_text: str) -> list[dict[str, Any]]:
     y = yaml_rt()
     try:
         doc = y.load(contribution_text)
-    except YAMLError as ex:
+    except (YAMLError, ValueError, RecursionError) as ex:
+        # ValueError: a date that does not exist
         raise ContributionError(
             f"the contribution is not valid YAML: {ex}"
         ) from None
@@ -168,6 +157,7 @@ def apply(atlas_text: str, contribution_text: str, schema_path: Path) -> Result:
     for a malformed contribution or an add/replace that cannot apply."""
     from fmt_atlas import (  # scripts/ is on sys.path for every caller
         canonical,
+        entry_key,
         order_problems,
     )
     from validate_atlas import validate
@@ -175,6 +165,7 @@ def apply(atlas_text: str, contribution_text: str, schema_path: Path) -> Result:
     changes = parse(contribution_text)
     y = yaml_rt()
     doc = y.load(atlas_text)
+    atlases = [a.get("id") for a in doc.get("atlases") or []]
     applied = []
     for i, ch in enumerate(changes):
         coll = ch["collection"]
@@ -198,10 +189,14 @@ def apply(atlas_text: str, contribution_text: str, schema_path: Path) -> Result:
                     f"changes[{i}]: {coll} already has id {item['id']!r}; use action: replace"
                 )
             pos = len(seq)
-            if coll == "entries":
-                key = _entry_key(doc, item)
+            key = entry_key(atlases, item) if coll == "entries" else None
+            if key is not None:
                 pos = next(
-                    (j for j, x in enumerate(seq) if _entry_key(doc, x) > key),
+                    (
+                        j
+                        for j, x in enumerate(seq)
+                        if (k := entry_key(atlases, x)) and k > key
+                    ),
                     len(seq),
                 )
             seq.insert(pos, item)

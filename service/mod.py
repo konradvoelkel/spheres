@@ -38,6 +38,7 @@ from service.httputil import (
     parse_form,
     read_body,
     same_origin,
+    same_token,
     send,
 )
 from service.store import Ledger, Store, today
@@ -278,7 +279,7 @@ class Mod:
             f = parse_form(read_body(h, 400_000))
         except BodyTooLarge:
             return None
-        if not hmac.compare_digest(f.get("csrf", ""), self.csrf(action)):
+        if not same_token(f.get("csrf", ""), self.csrf(action)):
             return None
         return f
 
@@ -477,7 +478,7 @@ class Mod:
     # -- actions ----------------------------------------------------------------------------
     def post(self, h: BaseHTTPRequestHandler, path: str) -> None:
         m = re.fullmatch(
-            r"/mod/s/(\d+)/(draft|validate|accept|reject|retry)", path
+            r"/mod/s/(\d{1,15})/(draft|validate|accept|reject|retry)", path
         )
         if m:
             return self.post_submission(h, path, int(m.group(1)), m.group(2))
@@ -514,7 +515,7 @@ class Mod:
             f = parse_form(read_body(h, 400_000))
         except BodyTooLarge:
             return None
-        if not hmac.compare_digest(
+        if not same_token(
             f.get("csrf2", ""), self.csrf(f"/mod/s/{sid}/accept")
         ):
             return None
@@ -615,7 +616,7 @@ class Mod:
     def get(self, h: BaseHTTPRequestHandler, path: str) -> None:
         if path in ("/mod", "/mod/"):
             return self.index(h)
-        m = re.fullmatch(r"/mod/s/(\d+)", path)
+        m = re.fullmatch(r"/mod/s/(\d{1,15})", path)
         if m:
             return self.detail(h, int(m.group(1)))
         if path == "/mod/ledger":
