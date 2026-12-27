@@ -68244,12 +68244,12 @@ errata:
     kind: misprint
     title: 'Hopf 1930: the maps of $\mathbb{CP}^n$ of negative type have the wrong sign'
     statement: >-
-      For every integer $u$ there is a map of $\mathbb{CP}^n$ to itself that multiplies a line by $u$. For $u\geq0$ it is $\zeta_i=z_i^u$. For $u\leq0$ the paper prints $\zeta_i=\bar z_i^{\,u}$. For $u<0$ and $n\geq2$ this is not defined at points where two coordinates vanish, and it has no continuous extension to them. The exponent must be $-u$.
+      For every integer $u$ there is a map of $\mathbb{CP}^n$ to itself that multiplies a line by $u$. For $u\geq0$ it is $\zeta_i=z_i^u$. For $u\leq0$ the paper prints $\zeta_i=\bar z_i^{u}$. For $u<0$ and $n\geq2$ this is not defined at points where two coordinates vanish, and it has no continuous extension to them. The exponent must be $-u$.
     correction:
       ref: Hopf1930Algebra
       place: 'equation (21b) (p. 85)'
-      printed: '$\zeta_i=\bar z_i^{\,u}$ for $u\leq0$'
-      correct: '$\zeta_i=\bar z_i^{\,-u}$ for $u\leq0$'
+      printed: '$\zeta_i=\bar z_i^{u}$ for $u\leq0$'
+      correct: '$\zeta_i=\bar z_i^{-u}$ for $u\leq0$'
     sources:
       - {ref: Hopf1930Algebra, locator: '(21b) (p. 85)', says: 'the formula, and that it maps a line with degree $u$'}
     resolution:
@@ -74148,7 +74148,7 @@ errata:
     kind: misprint
     title: 'Mimura–Nishida–Toda 1977, Theorem 3.5: the length of the factors'
     statement: >-
-      The theorem writes $\operatorname{SU}(n)$ at $p$ as the product of the $B_m^{k(n,m)}(p)$, $1\leq m<p$, with $k(n,m)=\left[\frac{n-m-1}{p-1}\right]$. As $B_m^k(p)$ is built from $k$ spheres $S^{2m+1+2j(p-1)}$, $0\leq j<k$, the length has to be one more: for $\operatorname{SU}(2)=S^3$ and $m=1$ the formula as printed gives $0$.
+      The theorem writes $\operatorname{SU}(n)$ at $p$ as the product of the $B_m^{k(n,m)}(p)$, $1\leq m\leq p-1$, with $k(n,m)=\left[\frac{n-m-1}{p-1}\right]$. As $B_m^k(p)$ is built from $k$ spheres $S^{2m+1+2j(p-1)}$, $0\leq j<k$, the length has to be one more: for $\operatorname{SU}(2)=S^3$ and $m=1$ the formula as printed gives $0$.
     correction:
       ref: MimuraNishidaToda1977
       place: 'Theorem 3.5 (p. 640)'

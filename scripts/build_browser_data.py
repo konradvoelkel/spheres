@@ -1052,6 +1052,7 @@ def write_data_files(
     bundle: dict[str, Any],
     plain: dict[str, Any],
     goals: list[dict[str, Any]],
+    lean: dict[str, Any],
 ) -> None:
     """The cells as data (/data/, SPEC §13.26): every atlas in one file and one file per atlas; and
     each page's raw data, /data/<page path>.json (scripts/export_pages.py). Old files go first."""
@@ -1061,10 +1062,12 @@ def write_data_files(
     header = dataset_header(bundle["version"])
     items = export_cells.item_index(plain)
     origin = export_cells.origin_of(bundle)
+    marks = export_cells.Marks(
+        export_cells.unchecked_preprints(plain),
+        export_cells.lean_statements(bundle, lean),
+    )
     pages = {
-        a["id"]: export_cells.cells_by_page(
-            a, origin, items, export_cells.unchecked_preprints(plain)
-        )
+        a["id"]: export_cells.cells_by_page(a, origin, items, marks)
         for a in bundle["atlases"]
     }
     cells = export_cells.documents(bundle, plain, header, pages)
@@ -1211,6 +1214,7 @@ def main(argv: list[str] | None = None) -> int:
         bundle,
         plain,
         goals,
+        rep,
     )
     for c in rep["companions"]:
         if c["unknown"]:

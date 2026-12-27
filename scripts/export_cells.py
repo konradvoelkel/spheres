@@ -15,6 +15,7 @@ import csv
 import io
 import math
 import re
+from dataclasses import dataclass, field
 from typing import Any
 
 from atlas.terms import prime_powers
@@ -24,7 +25,55 @@ SCHEMA_NAME = "cells.schema.json"
 ALL_NAME = "cells.json"
 CSV_NAME = "cells.csv"
 
+# where a value was carried from elsewhere: the Lean statement of its item is about another group
+CARRIED = frozenset({"transport", "rule_iso", "rule_sum"})
+
 _SUMMAND = re.compile(r"\(?(Z(?:/(\d+))?)\)?(?:\^(\d+))?")
+
+
+@dataclass(frozen=True)
+class Marks:
+    """What a value is marked with beside its own fields: `unchecked`, the recent preprints whose proofs nobody here has
+    checked (SPEC §13.42); `lean`, by item, the declaration of each of its Lean statements, None for one without a
+    proof, under the id of the statement's cell ("" for a statement of the whole item)."""
+
+    unchecked: frozenset[str] = frozenset()
+    lean: dict[str, dict[str, str | None]] = field(default_factory=dict)
+
+    def proved(
+        self, cand: dict[str, Any], cell: str, target: dict[str, Any]
+    ) -> str | None:
+        """The Lean theorem that is this value, as the grid marks it (web/site/grid-data.mjs leanOf): the cell's own
+        statement, else the item's where all of them are proved and the value is the item's own."""
+        if "inf" in target.values():
+            return None  # the statements are about a finite size n
+        of_item = self.lean.get(cand["origin_id"], {})
+        if cell in of_item:
+            return of_item[cell]
+        if cand.get("via") or cand["origin"] in CARRIED or not of_item:
+            return None
+        return (
+            None if None in of_item.values() else next(iter(of_item.values()))
+        )
+
+
+def lean_statements(
+    bundle: dict[str, Any], report: dict[str, Any]
+) -> dict[str, dict[str, str | None]]:
+    """`Marks.lean` from the report on the Lean track (atlas/lean_report.py)."""
+    atlases = {a["id"]: a for a in bundle["atlases"]}
+    out: dict[str, dict[str, str | None]] = {}
+    for s in report["statements"]:
+        at = s.get("cell")
+        cell = (
+            cell_id(atlases[s["atlas"]], at.get("target") or {}, at["source"])
+            if at and s["atlas"] in atlases
+            else ""
+        )
+        out.setdefault(s["item"], {})[cell] = (
+            s["decl"] if s["audit"] == "proved" else None
+        )
+    return out
 
 
 def file_name(path: str) -> str:
@@ -85,9 +134,10 @@ def sources(
 def value(
     cand: dict[str, Any],
     items: dict[str, dict[str, Any]],
-    unchecked: frozenset[str] = frozenset(),
+    marks: Marks,
+    cell: str,
+    target: dict[str, Any],
 ) -> dict[str, Any]:
-    """`unchecked`: the recent preprints whose proofs nobody here has checked (SPEC §13.42)."""
     v: dict[str, Any] = {
         "level": cand["level"],
         "bases": cand["bases"],
@@ -111,8 +161,10 @@ def value(
         if i
     ):
         v["conclusion"] = "atlas"
-    if any(x["ref"] in unchecked for x in v["sources"]):
+    if any(x["ref"] in marks.unchecked for x in v["sources"]):
         v["proofs_unchecked"] = True
+    if theorem := marks.proved(cand, cell, target):
+        v["lean"] = theorem
     if cand.get("root"):
         v["root"] = cand["root"]
         v["chain"] = cand.get("chain", [])
@@ -260,7 +312,7 @@ def cells_by_page(
     a: dict[str, Any],
     origin: str,
     items: dict[str, dict[str, Any]],
-    unchecked: frozenset[str] = frozenset(),
+    marks: Marks = Marks(),
 ) -> dict[str, list[dict[str, Any]]]:
     """The atlas's cells with a value, per page of the site ("" for an atlas on one page; "3-2" for S^{3,2})."""
     out: dict[str, list[dict[str, Any]]] = {}
@@ -279,7 +331,10 @@ def cells_by_page(
                     "source": c["source"],
                     "coords": c["coords"],
                     "url": f"{origin}{page_path(a, pg['key'])}#cell={cid}",
-                    "values": [value(x, items, unchecked) for x in c["cands"]],
+                    "values": [
+                        value(x, items, marks, cid, c["target"])
+                        for x in c["cands"]
+                    ],
                     "shown": shown(c["view"], c["cands"]),
                 }
             )
@@ -368,7 +423,9 @@ def documents(
     if pages is None:
         items = item_index(plain)
         pages = {
-            a["id"]: cells_by_page(a, origin, items, unchecked_preprints(plain))
+            a["id"]: cells_by_page(
+                a, origin, items, Marks(unchecked_preprints(plain))
+            )
             for a in bundle["atlases"]
         }
     per = {
@@ -416,6 +473,7 @@ CSV_COLUMNS = (
     "status",
     "concluded_here",
     "proofs_unchecked",
+    "proved_in_lean",
     "verification",
     "references",
     "url",
@@ -462,6 +520,7 @@ def table(cells: list[dict[str, Any]]) -> str:
                         s["status"],
                         names["conclusion" in v],
                         names["proofs_unchecked" in v],
+                        names["lean" in v],
                         s["verification"],
                         " ".join(dict.fromkeys(x["ref"] for x in v["sources"])),
                         c["url"],

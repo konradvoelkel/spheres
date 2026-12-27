@@ -323,3 +323,54 @@ def test_what_rests_on_a_work_counts_a_cell_once_and_sees_other_sources() -> (
         "X": {"a": [3, 1]},
         "Y": {"a": [1, 0]},
     }
+
+
+def test_the_mark_proved_in_lean_is_the_grids() -> None:
+    """The rule of web/site/grid-data.mjs leanOf."""
+    from export_cells import Marks, lean_statements
+
+    atlas = {
+        "id": "a",
+        "target_keys": ["n"],
+        "source_keys": ["i"],
+        "path": "a",
+        "paged": False,
+    }
+
+    def statement(
+        item: str, i: int | None, audit: str, atlas: str = "a"
+    ) -> dict[str, Any]:
+        at = {"target": {"n": 2}, "source": {"i": i}} if i else None
+        decl = f"L.{item}" + (f".{i}" if i else "")
+        return {
+            "item": item,
+            "atlas": atlas,
+            "cell": at,
+            "audit": audit,
+            "decl": decl,
+        }
+
+    report = {
+        "statements": [
+            statement("table", 3, "proved"),
+            statement("table", 4, "open"),
+            statement("rule", None, "proved"),
+            statement("half", None, "proved"),
+            statement("half", 5, "open"),
+        ]
+    }
+    marks = Marks(lean=lean_statements({"atlases": [atlas]}, report))
+
+    def of(item: str, i: int, n: Any = 2, **cand: Any) -> str | None:
+        c = {"origin_id": item, "origin": "entry", **cand}
+        return marks.proved(c, f"{n}_{i}", {"n": n})
+
+    assert of("table", 3) == "L.table.3"
+    assert of("table", 4) is None
+    assert of("table", 6) is None  # no statement, and not all are proved
+    assert of("rule", 9) == "L.rule"
+    assert of("rule", 9, via="x") is None
+    assert of("rule", 9, origin="transport") is None
+    assert of("rule", 9, n="inf") is None
+    assert of("half", 9) is None
+    assert of("no_statement", 9) is None

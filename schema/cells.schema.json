@@ -482,6 +482,10 @@
           "const": true,
           "description": "A source of the value is a recent preprint whose proofs were not checked here."
         },
+        "lean": {
+          "type": "string",
+          "description": "The Lean theorem that proves the value, by its full name; /lean/ has the statements. Absent where there is no proof."
+        },
         "bounds": {
           "type": "object",
           "description": "What is known of an open value.",

@@ -1543,7 +1543,7 @@ A cell's value comes only after expansion, rules and transport. The build publis
   default first, levels, index names, their file) and counts. Then the cells, one per line.
 - **Cell**: `atlas`, `id` (as in `#cell=`), the group in TeX, indices and coordinates, `url` (default base and level; `?base=…&level=…` before the `#` for others).
   - `values`: every candidate as its source states it: `bases`, TeX and plain value, `localization`, `status`, `verification`, `conclusion`, `origin`, `via`, for a transport `root` and `chain`, `hypotheses`, `techniques`, `sources` with
-    locators (a table cell's own, else its item's, then root's and via's), and `proofs_unchecked` where one of them is a preprint marked so (§13.42).
+    locators (a table cell's own, else its item's, then root's and via's), and `proofs_unchecked` where one of them is a preprint marked so (§13.42). `lean`: the theorem that proves the value, where the grid marks it as proved in Lean.
   - `shown`: per level and base what the grid shows: display form, `localization`, `whole_group`, `requires`, `read`, `printed`, and the `others` best first. `finitely_generated` (`rank`, `invariant_factors`, `order`) for a value on sections that is the whole group and a sum of copies of Z and Z/n.
 
   A cell without a value is left out.

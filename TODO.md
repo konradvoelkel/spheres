@@ -193,7 +193,6 @@ over finite fields until after v1.0.
 ### Ideas, undecided (study of 2026-12-23)
 
 - [ ] A measured error rate: draw 100 shown values at random; a second reader sees only the cell and the locator; publish the sample and the rate on `/about/`.
-- [ ] `/data/cells.json`: a field for "proved in Lean" (the site build decides which cells count, `web/site/grid-data.mjs`).
 - [ ] `v1.0.0` as a promise: addresses and cell names stay, a changed value leaves a dated trace, the data files of each release can be downloaded. This would not need the DOI; Konrad decides what the number means.
 - [ ] A field `covers` on a citation (the ranges are in prose now), so that a cell shows the one locator that applies.
 - [ ] The filter by technique: one label per table, or drop the filter. On 2026-12-23, 996 of 7,653 values of the classical unstable atlas had a label and none of the 1,918 of the group atlases.
