@@ -785,3 +785,9 @@ Each argument of our own named here was read by a second instance of Claude with
 - `nakamura_1975_three_primary_stem_101`. Nakamura 1975, Tables A (pp. 7–9) and B (pp. 17–18); Aubry 1984, pp. 45–51; Ravenel 2003, Table A3.5, pp. 371–373, and Theorem 7.5.3; as rendered.
 - Hauschild 1977, pp. 279–289, as rendered: the splitting for $b\leq q$, Satz 3.4 with Bemerkung 3.5 b), which has no proof there.
 - Davis–Theriault 2008, Table 1 (p. 198); Mukai 2008, Tables 1 and 2 (pp. 356–357), as rendered. As text only: Miyauchi–Mukai, arXiv 2606.12046v1, pp. 1–2; Nishimura, arXiv 2611.29239v1, pp. 1–3.
+
+## Log, 2026-12-27 (Claude: $\operatorname{SU}(n)$ at 2 and Bendersky–Davis; nonzero groups of odd spheres)
+
+- Bendersky–Davis 1992, pp. 465, 466, 468–470, 482, 489–493, as rendered: Theorem 1.1, Propositions 2.2, 5.2, 5.4, 5.5, Corollary 5.3, the table on p. 493; computed again in `tests/test_su_v1_periodic.py`. Davis–Sun, arXiv math/0508083v5, p. 15 as rendered.
+- `mahowald_1982_theorem_1_5_range`. Mahowald 1982, pp. 65–70, 98–100, 106–108, as rendered, and the correction of 1984, which does not name the theorem. Toda 1962, pp. 186–187, as rendered.
+- `mahowald_image_of_j_nonvanishing`. **The proof for the whole range is ours**, unrefereed. Another instance of Claude read it step by step and computed $KO_*(\mathbb{RP}^{2m})$ a second way (Adams 1965, p. 165). Adams 1966, pp. 65–69, and Toda 1962, pp. 31, 42, 48, 49, 56, as rendered. The papers of Snaith and Kuhn, and Mori, Corollary 5.12, were not read.

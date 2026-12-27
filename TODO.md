@@ -110,7 +110,7 @@ the atlas, not an item here.
 - [ ] $C_2$-unstable atlas: 244 cells of the window with $b\geq q\geq1$ are open, all with $a\geq2p-1$ (`research/c2-unstable-splitting.md` §15).
 - [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems), what is left at 2 outside the image of J and the $\mu$ family: 19 generators of the stems 61 to 80 and 12 of the stems 81 to 92, for which we know no reason or only one for the order (the notes list them), and a bracket for $\theta_{4.5}$ (45); 85 and 86 wait for their generators.
 - [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 in the stems 80 to 92 below the stable range ($S^n$ with $2n\leq k$, where the groups are not known) and from stem 93 on, and at 2 in stem 33 from $S^{10}$ on, where the groups are not known; the stable stems 85, 86 and from 93 on, and 30 to 92 by our own computation; the motivic stems over ℂ from stem 31 on, and over ℝ.
-- [ ] Bendersky–Davis 1992 (2-primary $v_1$-periodic homotopy of $\operatorname{SU}(n)$): only Theorem 1.1 was looked at, nothing entered. The atlas has no place for $v_1$-periodic groups; they could stand as an essay, or as a check of the 2-primary groups of $\operatorname{SU}(n)$.
+- [ ] Mahowald 1982, Theorem 1.5: from which stem on is it proved? Then lower bounds for the open 2-primary groups of odd spheres ($S^7$ and $S^9$ above all).
 - [ ] $\pi_i(\operatorname{Sp}(3))$ at 3 for $i=33,34,36$, where the order is still ambiguous.
 - [ ] Over ℝ (SPEC §13.58): Milnor–Witt degree 11 from stem 25 on needs a longer resolution.
 - [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
