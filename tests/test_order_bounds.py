@@ -165,3 +165,16 @@ def test_an_open_group_with_a_settled_bound() -> None:
     for it in own:
         for v in [it] if "value" in it else it["cells"]:
             assert settles & set(v["value"].get("bounds") or {}), it["id"]
+
+
+def test_an_order_at_a_prime_that_the_localization_has_lost(
+    validate_codes: ValidateCodes,
+) -> None:
+    """After completion at 2 nothing is left at 3, whether the base or the item itself is completed."""
+    for own in (None, {"kind": "completion", "at": 2}):
+        base = "integral" if own else "two_primary"
+        for p in (2, 3):
+            d = atlas_with((order(1, 2, p), base))
+            if own:
+                d["entries"][-1]["localization"] = own
+            assert ("E104" in validate_codes(d)) == (p == 3), (own, p)

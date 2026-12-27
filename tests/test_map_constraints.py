@@ -201,3 +201,67 @@ def test_one_to_one_and_onto(
     )
     stable_values(d, k4=target)
     assert ("E085" in validate_codes(d)) is bad
+
+
+@pytest.mark.parametrize(
+    ("where", "target", "bad"),
+    [
+        # pi_3(S^3) = Z
+        ("n == 3 and i == 3", "Z_l", False),
+        ("n == 3 and i == 3", "Z", True),
+        ("n == 3 and i == 3", "0", True),
+        # pi_5(S^4) = Z/2
+        ("k == 1", "(Z/2)^_l", False),
+        ("k == 1", "Z/2", True),
+        ("k == 1", "Z_l", True),
+    ],
+)
+def test_a_completion_holds_the_completed_value(
+    where: str, target: str, bad: bool, validate_codes: ValidateCodes
+) -> None:
+    """W065 for a map rule `completion`: the target is the completion of the source, not the source itself."""
+    d = minimal()
+    cl = next(a for a in d["atlases"] if a["id"] == "cl")
+    d["atlases"].append({**cl, "id": "et", "kind": "etale", "path": "et"})
+    st = next(m for m in d["vocabularies"]["maps"] if m["id"] == "st")
+    d["vocabularies"]["maps"].append(
+        {**st, "id": "compl", "kind": "completion", "to": "et"}
+    )
+    d["map_rules"].append(map_rule("completion", where, map="compl"))
+    cell = {"n": 3}, {"i": 3}
+    if where == "k == 1":
+        cell = {"n": 4}, {"i": 5}
+    d["entries"].append(
+        {
+            **d["entries"][0],
+            "id": "completed",
+            "atlas": "et",
+            "target": cell[0],
+            "source": cell[1],
+            "base": {"id": "integral"},
+            "value": {
+                "latex": target.replace("Z", "\\mathbb{Z}"),
+                "plain": target,
+            },
+            "implications": [],
+            "lean": {"status": "none"},
+        }
+    )
+    assert validate_codes(d) == (["W065"] if bad else [])
+
+
+@pytest.mark.parametrize("to_base", ["integral", "same"])
+def test_an_isomorphism_compares_over_the_base_of_the_map(
+    to_base: str, validate_codes: ValidateCodes
+) -> None:
+    d = minimal()
+    st = next(m for m in d["vocabularies"]["maps"] if m["id"] == "st")
+    st["to_base"] = to_base
+    d["map_rules"] = [map_rule("iso", "k == 1")]
+    stable_values(d, k1="Z/2")
+    assert validate_codes(d) == []
+    d["tables"][-1]["cells"][0]["value"] = {
+        "latex": "\\mathbb{Z}/3",
+        "plain": "Z/3",
+    }
+    assert validate_codes(d) == ["W065"]

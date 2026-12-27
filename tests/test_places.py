@@ -123,7 +123,9 @@ def full() -> dict[str, Any]:
             **SOURCED,
         }
     ]
-    return copy.deepcopy(d)
+    # no two places share an object, so that a change at one is a change at one
+    out: dict[str, Any] = json.loads(json.dumps(d))
+    return out
 
 
 def put(d: Any, where: str, value: Any) -> None:
