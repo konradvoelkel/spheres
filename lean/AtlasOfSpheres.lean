@@ -76,6 +76,9 @@ import AtlasOfSpheres.Theory.Conditional.MapOfStems
 import AtlasOfSpheres.Theory.Conditional.MapModel
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary110Map
 import AtlasOfSpheres.Theory.Conditional.CompleteStems
+import AtlasOfSpheres.Theory.Conditional.TopCell
+import AtlasOfSpheres.Theory.Conditional.TopCellModel
+import AtlasOfSpheres.Theory.Conditional.TopCellStems
 import AtlasOfSpheres.Theory.Conditional.Transfer
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary109
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary109Model

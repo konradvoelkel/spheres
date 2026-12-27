@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 162 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 172 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 137 confirmed, 10 not read again, 15 partly.
+State: 137 confirmed, 20 not read again, 15 partly.
 
 ## `rows-110`
 
@@ -4208,5 +4208,296 @@ In Lean (`TwoPrimary101.lean`, `Stem101Two.i_ne_zero`, fingerprint `dcfa74d5fd39
 <details><summary>The comment in Lean</summary>
 
 *An element of filtration exactly $`9`, $`11` or $`14` has a nonzero image in $`S/2`* (table: rows with jump $`0` and $`1`).
+
+</details>
+
+## `table-70`
+
+The lines of the stem 70. The class in (70,4) that the table leaves open supports a d_5; this is from print. The table has the class of (70,10) as hit by a d_5 already. Two classes of (70,14) support a d_4, and the table does not name the target of one of them.
+
+- Kind: table and print
+- Used in: `twoPrimary_stableStem_70`, `stableStem_70`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 70: (70,4), base 0,1, level 9995, target [NULL]; (70,14), bases 1 and 2, level 9996; (69,18), bases 0 and 1, level 4
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 5.61
+- **Not read again yet**
+
+In Lean (`TopCellStems.lean`, `table70`, fingerprint `4bc4ae9d35d4`):
+
+```lean
+def table70 : TopCellTable where
+  stem := 70
+  rows := [(2, .supports 3), (3, .supports 3), (4, .supports 3), (4, .supports 5), (5, .permanent),
+    (5, .permanent), (6, .permanent), (7, .permanent), (7, .permanent), (8, .hit 2),
+    (9, .permanent), (10, .hit 5), (12, .permanent), (14, .permanent), (14, .supports 4),
+    (14, .supports 4), (15, .hit 2), (16, .hit 2), (17, .supports 2), (17, .supports 4),
+    (18, .supports 2), (19, .hit 4), (19, .supports 2), (20, .hit 4), (20, .supports 2),
+    (21, .supports 2), (22, .supports 2), (23, .hit 4), (23, .supports 2), (24, .supports 2),
+    (25, .supports 4), (32, .hit 4), (33, .hit 2), (34, .hit 2)]
+  lifts := [5, 7, 9, 12, 14]
+  doubles := [(6, 1)]
+```
+
+<details><summary>The comment in Lean</summary>
+
+The lists for the stem $`70`. The line (4, supports 5) is from print, all others are lines of the table.
+
+</details>
+
+## `table-82`
+
+The lines of the stem 82. The table leaves open whether the class in (82,14) is hit by a d_9 from (83,5); that this d_9 is zero is from print.
+
+- Kind: table and print
+- Used in: `twoPrimary_stableStem_82`, `stableStem_82`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 82 and 83: (83,5), base 0,1, level 9991, target [NULL]
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- Source: Burklund, Isaksen, Xu, Classical stable homotopy groups of spheres via F_2-synthetic methods, arXiv v1, Theorem 2.17 (p. 14) and Table 1 (p. 2)
+- **Not read again yet**
+
+In Lean (`TopCellStems.lean`, `table82`, fingerprint `f67ba388dd69`):
+
+```lean
+def table82 : TopCellTable where
+  stem := 82
+  rows := [(4, .permanent), (6, .permanent), (6, .supports 3), (7, .hit 2), (7, .supports 3),
+    (8, .permanent), (8, .permanent), (9, .supports 2), (10, .permanent), (11, .permanent),
+    (12, .permanent), (12, .supports 3), (14, .permanent), (14, .supports 4), (16, .supports 2),
+    (17, .hit 2), (17, .supports 2), (17, .supports 4), (18, .hit 2), (18, .supports 2),
+    (19, .hit 3), (20, .hit 3), (23, .hit 4), (26, .supports 4), (29, .supports 2), (32, .hit 4),
+    (33, .hit 2), (34, .hit 2), (35, .supports 2), (36, .supports 2), (37, .supports 2),
+    (42, .permanent)]
+  lifts := [4, 6, 8, 12, 14, 42]
+  doubles := [(10, 1), (11, 1)]
+```
+
+<details><summary>The comment in Lean</summary>
+
+The lists for the stem $`82`. All are lines of the table, but that the class in the filtration $`14` is not hit is from print.
+
+</details>
+
+## `table-90`
+
+The lines of the stem 90; the table leaves none open, in the stem or into it.
+
+- Kind: table and print
+- Used in: `twoPrimary_stableStem_90`, `stableStem_90`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 90 and 91
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TopCellStems.lean`, `table90`, fingerprint `91da15b4d086`):
+
+```lean
+def table90 : TopCellTable where
+  stem := 90
+  rows := [(10, .hit 2), (11, .hit 2), (12, .permanent), (13, .hit 2), (14, .hit 2),
+    (14, .permanent), (15, .hit 2), (15, .hit 9), (15, .permanent), (16, .hit 2), (16, .permanent),
+    (17, .hit 2), (17, .supports 2), (18, .hit 2), (18, .permanent), (18, .supports 4),
+    (19, .hit 2), (20, .supports 2), (21, .hit 3), (21, .supports 2), (21, .supports 4),
+    (22, .hit 2), (22, .supports 2), (23, .hit 4), (24, .hit 3), (27, .hit 4), (30, .supports 4),
+    (33, .supports 2), (36, .hit 4), (37, .hit 2), (38, .hit 2), (39, .supports 2),
+    (40, .supports 2), (41, .supports 2), (46, .permanent)]
+  lifts := [12, 16, 18, 46]
+  doubles := [(14, 1), (15, 1)]
+```
+
+<details><summary>The comment in Lean</summary>
+
+The lists for the stem $`90`. All are lines of the table. That the class in the filtration $`12` comes from the top cell is from print.
+
+</details>
+
+## `table-91`
+
+The lines of the stem 91. The class in (91,9) that the table calls permanent is hit by the d_5 from (92,4), the only differential that the table leaves open; this is from print.
+
+- Kind: table and print
+- Used in: `twoPrimary_stableStem_91`, `stableStem_91`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 91 and 92: (91,9), base 0, level 9000; (92,4), level 9995, target [NULL]
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 5.65: d_5(g_3) = h_6 d_0^2
+- **Not read again yet**
+
+In Lean (`TopCellStems.lean`, `table91`, fingerprint `78ccf6bb09b0`):
+
+```lean
+def table91 : TopCellTable where
+  stem := 91
+  rows := [(6, .supports 9), (8, .supports 2), (9, .hit 5), (9, .supports 2), (10, .hit 2),
+    (11, .hit 2), (11, .supports 2), (12, .permanent), (12, .supports 2), (13, .permanent),
+    (13, .supports 2), (14, .supports 2), (15, .supports 2), (16, .supports 2), (17, .hit 3),
+    (17, .hit 8), (17, .supports 2), (18, .supports 3), (19, .supports 4), (20, .hit 2),
+    (20, .supports 2), (21, .supports 3), (23, .supports 4), (26, .hit 2), (26, .hit 4),
+    (27, .hit 2), (28, .hit 2), (29, .hit 4), (32, .supports 4), (35, .supports 2),
+    (36, .supports 2), (37, .hit 3), (45, .permanent), (46, .permanent), (47, .permanent)]
+  lifts := [12, 13, 47]
+  doubles := [(45, 1), (46, 1)]
+```
+
+<details><summary>The comment in Lean</summary>
+
+The lists for the stem $`91`. The line (9, hit 5) is from print, all others are lines of the table.
+
+</details>
+
+## `table-92`
+
+The lines of the stem 92. The class g_3 in (92,4) supports a d_5; this is from print. The table leaves nothing open from the stem 93.
+
+- Kind: table and print
+- Used in: `twoPrimary_stableStem_92`, `stableStem_92`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 92 and 93: (92,4), level 9995, target [NULL]
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 5.65: d_5(g_3) = h_6 d_0^2
+- **Not read again yet**
+
+In Lean (`TopCellStems.lean`, `table92`, fingerprint `f5602ce11f74`):
+
+```lean
+def table92 : TopCellTable where
+  stem := 92
+  rows := [(4, .supports 5), (5, .permanent), (6, .permanent), (7, .hit 4), (7, .permanent),
+    (8, .hit 4), (8, .supports 2), (9, .hit 4), (9, .supports 2), (9, .supports 8), (10, .hit 3),
+    (10, .permanent), (11, .hit 3), (11, .hit 5), (12, .hit 2), (12, .permanent), (13, .hit 5),
+    (14, .hit 2), (14, .hit 5), (14, .supports 3), (16, .hit 6), (18, .supports 2), (19, .hit 2),
+    (19, .hit 6), (22, .hit 2), (22, .supports 4), (23, .hit 2), (24, .supports 2), (25, .hit 3),
+    (25, .supports 2), (25, .supports 4), (26, .hit 2), (26, .supports 2), (27, .hit 2),
+    (27, .hit 4), (28, .hit 2), (28, .hit 3), (29, .hit 2), (30, .hit 2), (31, .hit 4),
+    (34, .supports 3), (40, .hit 4), (41, .hit 2), (42, .hit 2)]
+  lifts := [6, 7, 10, 12]
+  doubles := [(5, 1)]
+```
+
+<details><summary>The comment in Lean</summary>
+
+The lists for the stem $`92`. The line (4, supports 5) is from print, all others are lines of the table.
+
+</details>
+
+## `table-97`
+
+The lines of the stem 97; the table leaves none open, in the stem or into it.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_97`, `stableStem_97`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 97 and 98
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TopCellStems.lean`, `table97`, fingerprint `8159edfc8085`):
+
+```lean
+def table97 : TopCellTable where
+  stem := 97
+  rows := [(7, .permanent), (7, .supports 2), (8, .supports 2), (9, .permanent), (9, .permanent),
+    (10, .hit 2), (10, .supports 3), (11, .hit 2), (11, .supports 3), (12, .hit 3),
+    (12, .permanent), (12, .supports 2), (13, .hit 3), (13, .permanent), (13, .supports 2),
+    (14, .hit 2), (14, .supports 3), (15, .hit 2), (15, .supports 3), (16, .hit 2), (17, .hit 6),
+    (19, .supports 2), (20, .hit 2), (20, .supports 3), (22, .supports 2), (23, .hit 2),
+    (23, .supports 4), (26, .hit 2), (26, .hit 4), (27, .hit 2), (28, .hit 2), (29, .hit 4),
+    (29, .supports 2), (30, .supports 2), (31, .supports 2), (32, .supports 4), (35, .supports 3),
+    (38, .hit 4), (39, .hit 2), (44, .supports 2), (45, .hit 2), (46, .hit 2), (47, .hit 2),
+    (48, .permanent), (49, .permanent)]
+  lifts := [7, 9, 12, 13, 48, 49]
+  doubles := []
+```
+
+<details><summary>The comment in Lean</summary>
+
+The lists for the stem $`97`. All are lines of the table.
+
+</details>
+
+## `top-cell-exact`
+
+An element that comes from the top cell of S/2 is killed by 2.
+
+- Kind: standard
+- Used in: `twoPrimary_stableStem_70`, `stableStem_70`, `twoPrimary_stableStem_82`, `stableStem_82`, `twoPrimary_stableStem_90`, `stableStem_90`, `twoPrimary_stableStem_91`, `stableStem_91`, `twoPrimary_stableStem_92`, `stableStem_92`, `twoPrimary_stableStem_97`, `stableStem_97`
+- Source: this atlas, the long exact sequence of a cofibre sequence
+- **Not read again yet**
+
+In Lean (`TopCell.lean`, `Hypotheses.two_q`, fingerprint `7101852538da`):
+
+```lean
+  two_q : ∀ x, 2 • q x = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+Exactness (standard).
+
+</details>
+
+## `top-cell-lifts`
+
+In the listed filtrations every element of the stem comes from the top cell of S/2, up to elements of higher filtration: stem 70: 5, 7, 9, 12, 14; stem 82: 4, 6, 8, 12, 14, 42; stem 90: 12, 16, 18, 46; stem 91: 12, 13, 47; stem 92: 6, 7, 10, 12; stem 97: 7, 9, 12, 13, 48, 49. In the table a class with a level below 5000 is reached from S/2, by a jump of at most that level. For the class M^2 in (90,12) the table leaves it open, and it is from print that no element of order more than 2 is needed there: M^2 detects theta_{4.5}^2, and 2 theta_{4.5}^2 = 0.
+
+- Kind: table, and print for one class
+- Used in: `twoPrimary_stableStem_70`, `stableStem_70`, `twoPrimary_stableStem_82`, `stableStem_82`, `twoPrimary_stableStem_90`, `stableStem_90`, `twoPrimary_stableStem_91`, `stableStem_91`, `twoPrimary_stableStem_92`, `stableStem_92`, `twoPrimary_stableStem_97`, `stableStem_97`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2, the six stems and their listed filtrations: levels 0 to 3; only (90,12) has level 9998 with target [NULL]; S0_AdamsE2_ss.csv: all these classes are of level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 7.51
+- **Not read again yet**
+
+In Lean (`TopCell.lean`, `Hypotheses.lifts`, fingerprint `47cf73e43078`):
+
+```lean
+  lifts : ∀ s ∈ T.lifts, ∀ y ∈ (filtration finite_S).stage s,
+    ∃ x, y - q x ∈ (filtration finite_S).stage (s + 1)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*In the listed filtrations every element comes from the top cell*, up to elements of higher filtration (table).
+
+</details>
+
+## `top-cell-tower`
+
+The multiplications by 2: stem 70: 6 to 7; stem 82: 10 to 11 to 12; stem 90: 14 to 15 to 16; stem 91: 45 to 46 to 47; stem 92: 5 to 6. Each raises the filtration by exactly 1, and where one row ends and the next begins they speak of the same class.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_70`, `stableStem_70`, `twoPrimary_stableStem_82`, `stableStem_82`, `twoPrimary_stableStem_90`, `stableStem_90`, `twoPrimary_stableStem_91`, `stableStem_91`, `twoPrimary_stableStem_92`, `stableStem_92`, `twoPrimary_stableStem_97`, `stableStem_97`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2: (70,6), (82,10), (82,11), (90,14), (90,15), (91,45), (91,46), (92,5), all of level 9999 with a named target; S0_AdamsE2_ss.csv: the targets are of level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TopCell.lean`, `Hypotheses.tower`, fingerprint `5d3077343122`):
+
+```lean
+  tower : (filtration finite_S).Tower T.doubles
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The multiplications by $`2`* (table).
+
+</details>
+
+## `odd-parts-b`
+
+The odd parts of six stable stems: nothing in the stem 70, Z/3 + Z/7 in the stem 82, Z/3 in the stem 90, (Z/3)^3 + Z/47 in the stem 91 (one Z/3 and the Z/47 are in the image of J), (Z/3)^2 in the stem 92, nothing in the stem 97.
+
+- Kind: print
+- Used in: `stableStem_70`, `stableStem_82`, `stableStem_90`, `stableStem_91`, `stableStem_92`, `stableStem_97`
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel, in dimensions up to 3pq - 6), p. 5
+- Source: Ravenel, Complex cobordism, 2nd ed., Table A3.4 (p. 369) and Table A3.5 (p. 370), the stems 70, 82, 90, 91, 92 and 97
+- Source: Isaksen, Wang, Xu, Stable homotopy groups of spheres (PNAS 2020), arXiv v1, Theorem 2.1 and Table 1, rows 70, 82 and 90 (pp. 4-5)
+- **Not read again yet**
+
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+
+```lean
+  odd : Nonempty (oddPart G ≃+ O)
+
+  finite : Finite G
+```
+
+<details><summary>The comment in Lean</summary>
+
+The odd part is $`O`.
 
 </details>

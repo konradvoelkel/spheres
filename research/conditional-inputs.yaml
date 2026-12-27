@@ -2426,3 +2426,89 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 0, stem 101: (9,1) to base 3, (11,1) to base 3 and (14,0) to base 1, all of level 10000; (9,2) to base 0 of (101,10), level 9999, that is a jump of 1; C2_AdamsE2_ss.csv, stem 101: these four targets are of level 9000; S0_AdamsE2_ss.csv, stem 101: these are all classes of level 9000 in the filtrations 9, 11 and 14, and there is none in 10, 12 and 13'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: table-70
+    lean: TopCellStems.lean#table70
+    used_in: [twoPrimary_stableStem_70, stableStem_70]
+    kind: table and print
+    claim: 'The lines of the stem 70. The class in (70,4) that the table leaves open supports a d_5; this is from print. The table has the class of (70,10) as hit by a d_5 already. Two classes of (70,14) support a d_4, and the table does not name the target of one of them.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stem 70: (70,4), base 0,1, level 9995, target [NULL]; (70,14), bases 1 and 2, level 9996; (69,18), bases 0 and 1, level 4'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 5.61'}
+  - id: table-82
+    lean: TopCellStems.lean#table82
+    used_in: [twoPrimary_stableStem_82, stableStem_82]
+    kind: table and print
+    claim: 'The lines of the stem 82. The table leaves open whether the class in (82,14) is hit by a d_9 from (83,5); that this d_9 is zero is from print.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 82 and 83: (83,5), base 0,1, level 9991, target [NULL]'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+      - {ref: 'Burklund, Isaksen, Xu, Classical stable homotopy groups of spheres via F_2-synthetic methods, arXiv v1', locator: 'Theorem 2.17 (p. 14) and Table 1 (p. 2)'}
+  - id: table-90
+    lean: TopCellStems.lean#table90
+    used_in: [twoPrimary_stableStem_90, stableStem_90]
+    kind: table and print
+    claim: 'The lines of the stem 90; the table leaves none open, in the stem or into it.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 90 and 91'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+  - id: table-91
+    lean: TopCellStems.lean#table91
+    used_in: [twoPrimary_stableStem_91, stableStem_91]
+    kind: table and print
+    claim: 'The lines of the stem 91. The class in (91,9) that the table calls permanent is hit by the d_5 from (92,4), the only differential that the table leaves open; this is from print.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 91 and 92: (91,9), base 0, level 9000; (92,4), level 9995, target [NULL]'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 5.65: d_5(g_3) = h_6 d_0^2'}
+  - id: table-92
+    lean: TopCellStems.lean#table92
+    used_in: [twoPrimary_stableStem_92, stableStem_92]
+    kind: table and print
+    claim: 'The lines of the stem 92. The class g_3 in (92,4) supports a d_5; this is from print. The table leaves nothing open from the stem 93.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 92 and 93: (92,4), level 9995, target [NULL]'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 5.65: d_5(g_3) = h_6 d_0^2'}
+  - id: table-97
+    lean: TopCellStems.lean#table97
+    used_in: [twoPrimary_stableStem_97, stableStem_97]
+    kind: table
+    claim: 'The lines of the stem 97; the table leaves none open, in the stem or into it.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 97 and 98'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+  - id: top-cell-exact
+    lean: TopCell.lean#Hypotheses.two_q
+    used_in: [twoPrimary_stableStem_70, stableStem_70, twoPrimary_stableStem_82, stableStem_82, twoPrimary_stableStem_90, stableStem_90, twoPrimary_stableStem_91, stableStem_91, twoPrimary_stableStem_92, stableStem_92, twoPrimary_stableStem_97, stableStem_97]
+    kind: standard
+    claim: 'An element that comes from the top cell of S/2 is killed by 2.'
+    sources:
+      - {ref: 'this atlas', locator: 'the long exact sequence of a cofibre sequence'}
+  - id: top-cell-lifts
+    lean: TopCell.lean#Hypotheses.lifts
+    used_in: [twoPrimary_stableStem_70, stableStem_70, twoPrimary_stableStem_82, stableStem_82, twoPrimary_stableStem_90, stableStem_90, twoPrimary_stableStem_91, stableStem_91, twoPrimary_stableStem_92, stableStem_92, twoPrimary_stableStem_97, stableStem_97]
+    kind: table, and print for one class
+    claim: 'In the listed filtrations every element of the stem comes from the top cell of S/2, up to elements of higher filtration: stem 70: 5, 7, 9, 12, 14; stem 82: 4, 6, 8, 12, 14, 42; stem 90: 12, 16, 18, 46; stem 91: 12, 13, 47; stem 92: 6, 7, 10, 12; stem 97: 7, 9, 12, 13, 48, 49. In the table a class with a level below 5000 is reached from S/2, by a jump of at most that level. For the class M^2 in (90,12) the table leaves it open, and it is from print that no element of order more than 2 is needed there: M^2 detects theta_{4.5}^2, and 2 theta_{4.5}^2 = 0.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2, the six stems and their listed filtrations: levels 0 to 3; only (90,12) has level 9998 with target [NULL]; S0_AdamsE2_ss.csv: all these classes are of level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+      - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 7.51'}
+  - id: top-cell-tower
+    lean: TopCell.lean#Hypotheses.tower
+    used_in: [twoPrimary_stableStem_70, stableStem_70, twoPrimary_stableStem_82, stableStem_82, twoPrimary_stableStem_90, stableStem_90, twoPrimary_stableStem_91, stableStem_91, twoPrimary_stableStem_92, stableStem_92, twoPrimary_stableStem_97, stableStem_97]
+    kind: table
+    claim: 'The multiplications by 2: stem 70: 6 to 7; stem 82: 10 to 11 to 12; stem 90: 14 to 15 to 16; stem 91: 45 to 46 to 47; stem 92: 5 to 6. Each raises the filtration by exactly 1, and where one row ends and the next begins they speak of the same class.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (70,6), (82,10), (82,11), (90,14), (90,15), (91,45), (91,46), (92,5), all of level 9999 with a named target; S0_AdamsE2_ss.csv: the targets are of level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: odd-parts-b
+    lean: WholeStems.lean#HasOddPart.odd
+    with: [WholeStems.lean#HasOddPart.finite]
+    used_in: [stableStem_70, stableStem_82, stableStem_90, stableStem_91, stableStem_92, stableStem_97]
+    kind: print
+    claim: 'The odd parts of six stable stems: nothing in the stem 70, Z/3 + Z/7 in the stem 82, Z/3 in the stem 90, (Z/3)^3 + Z/47 in the stem 91 (one Z/3 and the Z/47 are in the image of J), (Z/3)^2 in the stem 92, nothing in the stem 97.'
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel, in dimensions up to 3pq - 6), p. 5'}
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Table A3.4 (p. 369) and Table A3.5 (p. 370), the stems 70, 82, 90, 91, 92 and 97'}
+      - {ref: 'Isaksen, Wang, Xu, Stable homotopy groups of spheres (PNAS 2020), arXiv v1', locator: 'Theorem 2.1 and Table 1, rows 70, 82 and 90 (pp. 4-5)'}

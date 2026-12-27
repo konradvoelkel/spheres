@@ -1136,6 +1136,83 @@ def test_the_facts_for_the_stem_101_are_in_the_data_set() -> None:
         assert moore[s + jump, target] == 9000
 
 
+# stem: (the lines that are ours: (filtration, level in the table, fate), the open lines of the
+# stem above, the filtrations with a class that the table does not have as coming from S/2)
+TOP_CELL = {
+    70: ([(4, 9995, "supports 5"), (14, 9996, "supports 4")], [], []),
+    82: ([], [(5, 9)], []),
+    90: ([], [], [12]),
+    91: ([(9, 9000, "hit 5")], [(4, 5)], []),
+    92: ([(4, 9995, "supports 5")], [], []),
+    97: ([], [], []),
+}
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+@pytest.mark.parametrize("n", TOP_CELL)
+def test_the_lists_for_the_top_cell_are_in_the_data_set(n: int) -> None:
+    """The tables of TopCellStems.lean."""
+    stem, two = data_set()
+    own, above, printed = TOP_CELL[n]
+    sphere = stem("S0", n)
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TopCellStems.lean"
+    ).read_text(encoding="utf-8")
+    block = text[text.index(f"def table{n} ") :].split("\n\n")[0]
+    rows = Counter(
+        (int(s), f)
+        for s, f in re.findall(
+            r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+        )
+    )
+    lifts = [
+        int(x)
+        for x in re.findall(r"\d+", re.findall("lifts := (.*)", block)[0])
+    ]
+    doubles = [
+        (int(a), int(b))
+        for a, b in re.findall(
+            r"\((\d+), (\d+)\)", re.findall("doubles := (.*)", block)[0]
+        )
+    ]
+
+    def fate(s: int, level: int, to: str) -> str:
+        for x in own:
+            if to == "[NULL]" and x[:2] == (s, level):
+                return x[2]
+        if level == 9000:
+            return "permanent"
+        assert to != "[NULL]"
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    assert rows == Counter(
+        (s, fate(s, level, to)) for s, _, level, to in sphere
+    )
+    assert [
+        (s, 10000 - level)
+        for s, _, level, to in stem("S0", n + 1)
+        if to == "[NULL]" and 5000 < level != 9000
+    ] == above
+    left = Counter({s: k for (s, f), k in rows.items() if f == "permanent"})
+    reached = Counter(
+        s
+        for (cell, m, s, _), (_, level) in two.items()
+        if (cell, m) == ("2", n) and level < 5000
+    )
+    for s in lifts:
+        if s in printed:
+            assert two["2", n, s, "0"] == ("[NULL]", 9998)
+        else:
+            assert reached[s] == left[s]
+    steps = {
+        (s, 10000 - level)
+        for (cell, m, s, _), (to, level) in two.items()
+        if (cell, m) == ("2", n) and level > 5000 and to != "[NULL]"
+    }
+    assert set(doubles) == steps
+    assert set(lifts) | {s for s, _ in doubles} == set(left)
+
+
 def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
     """The conclusions in WholeStems.lean are those of ClassicalStable/Entries.lean."""
     folder = ROOT / "lean/AtlasOfSpheres"
@@ -1157,6 +1234,15 @@ def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
     for n in (86, 93, 94, 96, 102):
         assert conclusion(whole, f"stableStem_{n}") == conclusion(
             entries, f"classical_stable_pi_{n} :"
+        )
+    top = (folder / "Theory/Conditional/TopCellStems.lean").read_text(
+        encoding="utf-8"
+    )
+    for n in (70, 82, 90, 91, 92, 97):
+        name = f"classical_stable_pi_{n}_{'bix' if n == 82 else 'lwx'}"
+        assert name in top
+        assert conclusion(top, f"stableStem_{n} ") == conclusion(
+            entries, f"{name} :"
         )
 
 
@@ -1235,6 +1321,10 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "Stem109Two.diff_108",
         "Stem109Two.tower",
         "HasOddPart.odd",
+        "Hypotheses.lifts",
+        "Hypotheses.tower",
+        "Hypotheses.two_q",
+        *(f"table{n}" for n in TOP_CELL),
     } <= cards
     # the stems 86 to 106: a field with a type of its own is data, the others are statements
     for file, structures in [
