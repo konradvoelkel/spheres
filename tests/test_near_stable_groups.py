@@ -167,6 +167,7 @@ THOMEIER = groups("thomeier_near_stable_stems_34_89")
 NEAR = groups("near_stable_groups_stems_35_87")
 LAST_PAGE = groups("unstable_last_page_groups_stems_36_45")
 COMPARED = groups("unstable_compared_groups_stems_34_49")
+ALL_SPHERES = groups("unstable_groups_stems_33_50")
 
 
 def test_orders_as_in_thomeiers_theorems() -> None:
@@ -250,6 +251,7 @@ def test_baers_orders_from_s36_on() -> None:
                 or THOMEIER.get((n, s))
                 or LAST_PAGE.get((n, s))
                 or COMPARED.get((n, s))
+                or ALL_SPHERES.get((n, s))
             )
             if group:
                 assert lo <= exponent(2, group) <= hi, (n, s)
@@ -257,7 +259,7 @@ def test_baers_orders_from_s36_on() -> None:
             else:
                 b = orders.pop((n, s))
                 assert (b["log_min"], b["log_max"]) == (lo, hi)
-    assert compared == 81 and not orders
+    assert compared == 106 and not orders
 
 
 def test_todas_alpha_family_is_a_summand() -> None:

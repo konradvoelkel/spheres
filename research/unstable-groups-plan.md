@@ -156,3 +156,28 @@ In the other cells the targets are nonzero in the stable stem, except these. Und
 **Two readings.** The second reader wrote own programs, found all groups again, and repaired two steps (the bracket with $\kappa$; the class of order 2 in the stem 71). In three places of a list of two candidates, which is not in the atlas, it found the order wrong by a factor 2.
 
 **Open next to this.** The classes $p_1$ (70), $x_1$ (79), $h_2h_4h_6$ (81), $gh_6+h_2e_2$ (83), $h_1f_2$ (85) and $h_1^2c_3$ (87): does each lift to the spheres with $s-n\le12$? A second source for $\theta_5$ on $S^{55}$ and $S^{56}$.
+
+## 10. All spheres at once, stems 33 to 50 (2026-12-27)
+
+217 more groups, table `unstable_groups_stems_33_50`. The argument is ours and unrefereed; everything rests on Baer's data (pages, products, maps $E$, $H$, $P$). Groups are 2-primary parts, cells are $(n,s)$, and $x_f$ has a class of filtration $f$.
+
+**Carrying representatives.** For a cell and each $j$ two subspaces of the last page are kept in each filtration: classes that have a representative $x$ with $2^jx=0$ (or $2^jx\in F^{f+r}$), and classes that detect some $2^jx$; each with a lower and an upper bound.
+
+1. $E$, $H$, $P$, $y\circ-$, and $-\circ z$ for a suspension $z$ are homomorphisms on homotopy groups, so they commute with doubling. For $H$ this is so because it is induced by a map of loop spaces. $-\circ z$ for other $z$ is not used.
+2. They move filtration by $0$, $-1$, $+1$ and the filtration of the factor. A lower bound goes forward along the image on the last page. An upper bound goes back to the preimage. If the image on the page is $0$, the element may go to something of higher filtration, and nothing is concluded.
+3. Representatives of order $2^j$ can be added, so the classes that have one form a subspace.
+4. A factor of a product must be a class of an element: one that may support a differential of any length is not used. The first version overlooked a circle here ($4\_38\_6=\nu_4\circ7\_35\_5$ and $H(4\_38\_6)=7\_35\_5$); the cells that depended on it are left out.
+
+In each cell all filtered groups within the bounds are listed; their common part gives new bounds; repeat until nothing changes. Then the exact sequences $\pi_{i+1}(S^{2n+1})\to\pi_{i-1}(S^n)\to\pi_i(S^{n+1})\to\pi_i(S^{2n+1})$ are used for the orders and the groups, and the splittings for $n=2,4,8$.
+
+**Counting ranks.** Write $o$ for $\log_2$ of the order and $r$ for the number of cyclic summands. From $\Omega^2S^5\{2\}\simeq\Omega^2S^3\langle3\rangle\times W_2$ and the fibration $W_2\to S^3\to\Omega^2S^5$: with $t(i)=r(\pi_iS^5)+\log_2|E^2\pi_{i-2}(S^3)|$,
+$$t(i)+t(i+1)=o(\pi_iS^3)+o(\pi_{i-2}S^3)+o(\pi_{i+1}S^5).$$
+So $t$ is an alternating sum of orders. The rank of $E^2$ on the last page bounds its image from below, and with the exact sequences from above. Together with exponent 4 on $S^3$ this gives the groups of $S^3$ and $S^5$. In the same way for $S^9$. This is a second way to the groups, with other input than the first.
+
+**Longer differentials.** Baer's §4.6 says that no $d_r$ with $r>8$ occurs up to the stem 50, and gives no proof. Each one that the degrees allow is excluded here by a map or a product, or the cell is left out. One by hand: $d_{12}$ from filtration 10 of $(5,47)$ to 22 of $(5,46)$. Let $y\in\pi_{51}(S^3)$ have the class of filtration 23, whose stable image is $\eta\rho_{47}$. If $H(y)=0$, then $y$ is a suspension and $y=\eta_3\circ Ez$ with $z\in\pi_{50}(S^3)$. The stable image of $z$ has order at most 4. But $\eta a=\eta\rho_{47}$ needs an $a$ of order 32. So $H(y)\ne0$, and the only class of $(5,46)$ from filtration 22 on is the one of filtration 22, which therefore survives. The suspension carries this to $(6,46)$, $(7,46)$ and $(8,46)$.
+
+**Left out** although a program gave one group: $(6,34)$, $(7,34)$, $(8,34)$, $(4,37)$, $(9,35)$, which hang on one question (is $d_{12}$ from filtration 5 of $(7,35)$ to 17 of $(7,34)$ zero?); $(10,40)$, $(9,47)$, $(21,47)$, $(27,50)$, which need Baer's §4.6; and everything that needs a kernel which the published differentials leave open: the matrices of the proof data have a non-empty `linear_part` at $(18,32)$, $(26,40)$, $(34,48)$, $(20,49)$ and some others, while the chart shows one choice. At $(20,49)$ the other choice is the right one if the rest of the data are right.
+
+**Five by hand.** On $(15,38)$ the programs leave two groups: $4\nu\bar\kappa\ne0$ in $\pi^s_{23}$ and $P(4\nu\bar\kappa)\ne0$, so the class of filtration 8 that suspends to $P(2\nu\bar\kappa)$ has a double of filtration 10; with $h_0$ from 7 to 8 this is $\mathbb{Z}/8$ beside $\mathbb{Z}/16$. On $(17,38)$ $P$ takes the class of filtration 7 to one whose double is $P$ of the class of filtration 10: again $\mathbb{Z}/8$. $(8,45)$ is $(7,45)\oplus(15,38)$. On $(3,50)$ a third double of filtration 12 would make the rank at least 5 and the number of doubles at most 2. On $(5,48)$ the open $d_4$ is zero by the orders of the neighbours, and the count gives one double.
+
+**Checks.** With the stable stems as the only groups given, the reader's program finds 408 known groups in the stems 1 to 32 and 86 in the stems 33 to 50, none wrong. That a group agrees with several programs tests the arguments, not Baer's data, which all share.
