@@ -1,6 +1,6 @@
 # Unstable groups from the unstable Adams spectral sequence
 
-> **State:** a plan (2026-12-26). Konrad asked for a prototype of the unstable Adams spectral sequence at 2 for every sphere. Reading showed that the first half of it exists in print, so the plan starts from there. Stages 1 and 2 are done (§7) and the groups they force are in the atlas; whether to go on is open.
+> **State:** a plan (2026-12-26). Konrad asked for a prototype of the unstable Adams spectral sequence at 2 for every sphere. Reading showed that the first half of it exists in print, so the plan starts from there. Stages 1 and 2 are done (§7), and so are the cells with two candidates that a comparison with a known group settles (§8); these groups are in the atlas. Whether to begin the general stage 3 is open.
 
 ## 1. What exists
 
@@ -88,15 +88,52 @@ The first two are the same group, as $\pi_i(S^2)\cong\pi_i(S^3)$. The 18: $(16,4
 
 **No differential after $d_8$** in the 25 places: for degree reasons one is possible in 18 of them, always into the filtrations 17 to 19 of the stem 35 or 21 to 23 of the stem 43. There the page has one class in each filtration, and it suspends to a class of the stable summand $\mathbb{Z}/8$, the image of $J$, which is no boundary.
 
-**Two more within reach,** remarked by the second reader, not worked out: $(15,43)$ is $\mathbb{Z}/8\oplus\mathbb{Z}/2$ or $\mathbb{Z}/16$, and its class of filtration 21 maps to a generator of the stable $\mathbb{Z}/8$; $(3,45)$, the same group as $(2,46)$, is $\mathbb{Z}/4\oplus\mathbb{Z}/2$ or $\mathbb{Z}/8$, and 4 kills the 2-primary part of $\pi_i(S^3)$, $i>3$. In both a longer differential is still to be excluded.
+**So,** by the rule of §4: few groups are forced, and the cheapest part of stage 3 adds little. The splittings of $\pi_i(S^2)$, $\pi_i(S^4)$ and $\pi_i(S^8)$, tried on all lists, contradict none and settle one more cell, $(2,34)$. Two other tools, the exponent of $S^3$ and the suspension, do more (§8).
 
-**A taste of stage 3.** The splittings of $\pi_i(S^2)$, $\pi_i(S^4)$ and $\pi_i(S^8)$, tried on all lists, contradict none and settle one more cell, $(2,34)$: it is $\pi_{36}(S^3)$, whose 2-primary part $(\mathbb{Z}/2)^3$ the atlas has. The atlas does not carry it to $S^2$ by itself.
+## 8. Two candidates, one comparison (2026-12-27)
+
+32 more groups, table `unstable_compared_groups_stems_34_49`. The argument is ours; nobody outside has refereed it. `scripts/tables/unstable_comparison.py` repeats it by trying all choices, and prints for each longer differential the map that excludes it; `tests/test_unstable_comparison.py` runs it on saved pages. Groups are 2-primary parts, $x_f$ is an element whose class has filtration $f$, and cells are $(n,s)$.
+
+**What is used.**
+
+- (a) Doubling takes $F^f$ to $F^{f+1}$, and is $h_0$ on the last page (§7). So the order of $2G$ is at least $2^r$, $r$ the rank of $h_0$ on the page. It is larger only if some $2x$ has a class that is no $h_0$-multiple; then $h_0$ is 0 on the class of a suitable $x$, and $2x$ lies at least two filtrations higher.
+- (b) The suspension, James's map $H$ and, for odd $n$, Mahowald's map to the Adams spectral sequence of $\mathbb{S}/2$ are maps of spectral sequences (Baer, Propositions 2.1, 2.2 and Theorem 2.5, v1, pp. 3–4). Their values on the last page are in the data. For Theorem 2.5 Baer gives a sketch of a proof and refers to Mahowald and to Mahowald–Thompson.
+- (c) The last page of the data has the order of the known group in the stable stems 25 to 28, 35 to 38, 40 to 45, 48 and 49, and for $\mathbb{S}/2$ in the stems 25 to 28, 43 and 44 (from $0\to\pi_s/2\to\pi_s(\mathbb{S}/2)\to\pi_{s-1}[2]\to0$). So every class there survives and is no boundary, whatever the length of the differential.
+- (d) $\pi_*(S^3)$ has no element of order 8 (James 1957, Corollary 1.22, p. 80, with $n=2$; stated for all homotopy groups of $S^{n+1}$, $n$ even).
+
+**Longer differentials.** In each cell all $d_r$, $r>8$, that the degrees allow, in and out, have a target that is nonzero under a map to a page of (c). A target that is hit goes to one that is hit, so it is not hit. For the three cells asked about first:
+
+1. $(15,43)$, page $10,21,22,23$. Into it: only the classes 21, 22, 23 can be hit, from the filtrations 4 to 6 of the stem 44; they suspend to the three classes of $\pi^s_{43}\cong\mathbb{Z}/8$. Out of it: only $d_{12}(x_{10})$, into filtration 22 of the stem 42; that class suspends to a nonzero one of $\pi^s_{42}$.
+2. $(3,45)$, page $9,10,24$. Into it: $d_{14}$ from filtration 10 of the stem 46 into 24; under the map to $\mathbb{S}/2$ the class 24 goes to that of filtration 23 in the stem 44. Out of it: from 9 and 10 into the classes 22 and 23 of the stem 44; they go to those of filtration 21 and 22 in the stem 43 of $\mathbb{S}/2$.
+3. $(3,41)$, page $10,11,20,21$. Into it: 20 and 21, nonzero in $\pi^s_{41}$. Out of it: $d_9$ into 19 of the stem 40, nonzero in $\pi^s_{40}$.
+
+In the other cells the targets are nonzero in the stable stem, except these. Under $H$, in the stem 27 of $S^{19}$ and then of the stable stem: filtration 15 and 16 of $(10,36)$. Under the map to $\mathbb{S}/2$: 15 of $(11,36)$, 16 of $(11,37)$, 14 and 15 of $(19,44)$, 13 of $(19,43)$, 13 and 14 of $(21,44)$. No such differential is possible in or out of $(9,37)$, $(9,45)$, $(21,37)$ and the cells $n\ge30$ in the stems 37 and 38.
+
+**The groups.**
+
+1. *$S^3$ and $S^2$.* On $(3,45)$ $h_0x_9=x_{10}$, so there is an element of order 4; the order is 8 and by (d) the group is not $\mathbb{Z}/8$: $\mathbb{Z}/4\oplus\mathbb{Z}/2$. On $(3,41)$ the candidates are $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$ and $\mathbb{Z}/8\oplus\mathbb{Z}/2$; by (d) the first. The Hopf bundle gives $(2,46)$ and $(2,42)$, and $(2,34)$ from $\pi_{36}(S^3)$, $(\mathbb{Z}/2)^3$ (`stem_33_low_spheres`). The atlas does not carry these by the rule `classical_hopf_iso`, because that rule is stated on the integral base and a 2-primary value is on a base of its own; the tables therefore list the cells of $S^2$, as this one does.
+2. *Stem 43*, $n=15,16,17,35,37$. The page is the tower $21,22,23$ and one or two classes in filtrations below 11 with $h_0=0$. By (a) $2G$ is larger than $h_0$ shows only if some $2x$ has class 21. Such an element suspends to a generator of $\pi^s_{43}\cong\mathbb{Z}/8$, which is not divisible by 2. So $|2G|=4$, and the group is $\mathbb{Z}/8\oplus\mathbb{Z}/2$ for $n=15,17$ and $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$ for $n=16,35,37$.
+3. *Stem 49*, $n=37,38,42,43$. The classes 24 and 25 go to the two of $\pi^s_{49}\cong(\mathbb{Z}/2)^2$, where all doubles are 0. So no $2x\ne0$ lies in $F^{24}$, and $h_0$ on the classes 3, 4, 5 gives $\mathbb{Z}/8$, $\mathbb{Z}/8$, $\mathbb{Z}/4$, $\mathbb{Z}/2$ beside $(\mathbb{Z}/2)^2$.
+4. *Stem 37*, $n=30,31,32$. A double not seen by $h_0$ lies in $F^5$ and involves the class that goes to filtration 5 of $\pi^s_{37}\cong(\mathbb{Z}/2)^2$; doubles are 0 there. So $|2G|$ is 2, 1, 1.
+5. *Stem 38*, $n=30$ to $33$. Such a double comes from filtration 4 and lies in $F^6$ with a class that goes to filtration 6 of $\pi^s_{38}\cong\mathbb{Z}/2\oplus\mathbb{Z}/4$; but the only double $\ne0$ there has filtration 5. So $|2G|=2^4,2^4,2^7,2^4$, the smaller of the two candidates' values.
+6. *$(9,45)$*, page $7,7,7,8,9$ with $h_0$ from the third 7 to 8. A double not seen by $h_0$ is $2x$, of class 9, with $x$ in the class of one of the first two or their sum. These suspend to 0 on the page, so $x$ goes to $F^8\pi^s_{45}=F^9\pi^s_{45}$, of order 2, and $2x$ to 0; but the class 9 stays nonzero. So $|2G|=2$: $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$.
+7. *Stem 44*, $n=19,21,30,34$. $\pi_{61}(S^{17})\cong\mathbb{Z}/8$ (`unstable_last_page_groups_stems_36_45`), and its class 4 goes to the class 4 on $S^n$ and on to a generator of $\pi^s_{44}\cong\mathbb{Z}/8$. So the generator has an image of order 8 in $G$ and $G=\mathbb{Z}/8\oplus K$, $K$ the kernel of stabilization. For $n=19,21$ $K$ is the part $14,15$ or $13,14$ with $h_0=0$: $(\mathbb{Z}/2)^2$. For $n=30,34$ an $x_6$ in $K$ has the tower $6,\dots,10$ or $6,7,8$ under $h_0$, as many classes as $K$ has: $\mathbb{Z}/32$, $\mathbb{Z}/8$.
+8. *$(10,37)$*, page $6,7,7,7,8$, $h_0=0$. Only $2x_6$, in filtration 8, is open. The class 6 comes from $\pi_{44}(S^7)\cong(\mathbb{Z}/2)^3$, so some $x_6$ has order 2, and $2F^7\subset F^9=0$: $(\mathbb{Z}/2)^5$.
+9. *$(9,37)$*, page $5,6,7$, $h_0=0$. If $2x_5\ne0$, it has the class 7, which stays nonzero on $S^{10}$; but there all doubles are 0 by 8: $(\mathbb{Z}/2)^3$.
+10. *$(11,37)$*, page $6,7,7,16$, $h_0=0$. The first three classes come from $S^{10}$, so from elements of order 2, and $2F^{16}=0$: $(\mathbb{Z}/2)^4$.
+11. *$(21,37)$*, page $5,6,7,11$ with $h_0$ from 5 to 7. Only $2x_7$, in filtration 11, is open. The class 7 comes from $S^{10}$, so from an element of order 2, and $2x_{11}=0$: $\mathbb{Z}/8\oplus\mathbb{Z}/2$.
+12. *$(11,36)$*, page $5,6,14,15$, $h_0=0$; three candidates. The classes 5 and 6 come from $\pi_{45}(S^9)\cong(\mathbb{Z}/2)^2$, and $2F^{14}\subset F^{16}=0$: $(\mathbb{Z}/2)^4$.
+13. *$(10,36)$*, page $5,5,6,6,14,15,16$ with $h_0$ from 14 to 16. Only a $2x$ of class 14 is open. That class stays nonzero on $S^{11}$, where all doubles are 0 by 12: $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^4$.
+
+**Check.** In 19 other places with two candidates the atlas has the group from another source ($(3,33)$ and near the stable range). The comparison with the stable group leaves exactly that group in all 19. The orders agree with Baer's tables in all 32.
+
+**What rests on what.** All on Baer's $E_8$ page with its maps. On Theorem 2.5 (map to $\mathbb{S}/2$): $(3,45)$, $(2,46)$, $(11,36)$, $(10,36)$, $(11,37)$, $(19,44)$, $(21,44)$. On other groups that we concluded: step 7 on $(17,44)$, step 8 on $(7,37)$, step 12 on $(9,36)$, steps 9 to 11 on step 8, step 13 on step 12.
+
+**Not settled by this,** of the cells with two candidates: $(3,36)$ and $(3,37)$ with their copies $(2,37)$ and $(2,38)$, $(7,44)$, $(13,37)$, $(17,36)$, $(19,38)$, $(21,38)$, $(25,37)$, $(25,38)$, $(25,44)$, $(26,37)$, $(29,36)$, $(37,44)$. In each the second candidate passes the comparison with the stable group and with the neighbours that were tried. Cells with three or more candidates were not worked out; in a trial the comparison left one group in ten of them: $(13,36)$, $(15,37)$, $(19,37)$, $(26,43)$, $(38,43)$, $(18,44)$, $(34,49)$, $(39,49)$, $(40,49)$, $(41,49)$. Longer differentials were not looked at there, so they are not in the atlas.
 
 **So,** by the rule of §4: few groups are forced, and the cheapest part of stage 3 adds little. The other tools of stage 3 (James's sequence, the stable group, exponents) were not tried.
 
 ## 9. Beyond stem 50: the metastable range (2026-12-27)
-
-Section 8 is the comparison of spheres (on its own branch until it is merged).
 
 **What is new.** 233 integral groups $\pi_{n+s}(S^n)$ with $51\le s\le89$, most of them with $5\le s-n\le12$: `metastable_groups_stems_51_89` (192) and `metastable_groups_stems_61_67` (41). Four infinite families in which the suspension to the stable group is an isomorphism: `metastable_stabilization_iso`.
 
@@ -119,4 +156,3 @@ Section 8 is the comparison of spheres (on its own branch until it is merged).
 **Two readings.** The second reader wrote own programs, found all groups again, and repaired two steps (the bracket with $\kappa$; the class of order 2 in the stem 71). In three places of a list of two candidates, which is not in the atlas, it found the order wrong by a factor 2.
 
 **Open next to this.** The classes $p_1$ (70), $x_1$ (79), $h_2h_4h_6$ (81), $gh_6+h_2e_2$ (83), $h_1f_2$ (85) and $h_1^2c_3$ (87): does each lift to the spheres with $s-n\le12$? A second source for $\theta_5$ on $S^{55}$ and $S^{56}$.
-

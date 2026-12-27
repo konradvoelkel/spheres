@@ -40,7 +40,10 @@ def test_the_twelve_narrowed_orders() -> None:
 
     e |= orders("baer_orders_stems_33_50")
     # the groups read off Baer's last page: their orders are his
-    for c in tables["unstable_last_page_groups_stems_36_45"]["cells"]:
+    for c in (
+        *tables["unstable_last_page_groups_stems_36_45"]["cells"],
+        *tables["unstable_compared_groups_stems_34_49"]["cells"],
+    ):
         log = sum(
             int(m[2] or 1) * int(m[1]).bit_length() - int(m[2] or 1)
             for m in re.finditer(r"Z/(\d+)\)?(?:\^(\d+))?", c["value"]["plain"])
