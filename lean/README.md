@@ -702,7 +702,7 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `TwoPrimary102Model.lean` | The hypotheses at 2 for the stem 102 do not contradict each other |
 | `WholeStems.lean` | *Conditional:* a finite abelian group from its 2-primary part and its odd part (`HasOddPart`, a hypothesis), and the whole stems 86, 93, 94, 96 and 102 |
 | `TwoPrimaryOrders.lean` | *Conditional:* bounds for the orders of the 2-primary stems 91 to 124, from four counts for each stem, in three versions, and four pairs of neighbouring orders that determine each other, with models |
-| `TwoPrimary124.lean` | *Conditional:* the 2-primary part of the stem 124 is one of seven groups, with a model of each |
+| `TwoPrimary124.lean` | *Conditional:* the 2-primary part of the stem 124 is one of five groups, with a model of each |
 | `TwoPrimary123.lean` | *Conditional:* the 2-primary part of the stem 123 is one of three groups, with a model of each |
 | `TwoPrimary104.lean` | *Conditional:* the 2-primary part of the stem 104 is one of five groups, from the machine table alone, with a model of each |
 | `TwoPrimary95.lean` | *Conditional:* the 2-primary part of the stem 95 is `K × ℤ/64` for one of four groups `K` of order `2¹⁰`, with a model |

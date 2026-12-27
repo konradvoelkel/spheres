@@ -578,12 +578,13 @@ Here the theorem says "one of these two groups", and there is a reason to doubt 
 - Otherwise the question is whether twice an element on (123,9) is zero. The classes in the filtrations 17 and 18 come from the top cell of $S/2$ and detect elements of order 2.
 - There is a model with each of the three groups.
 
-**The stem 124** (`TwoPrimary124.lean`). At 2 it is $(\mathbb Z/2)^n\oplus(\mathbb Z/4)^j$ with $(n+2j,j)$ one of $(5,0)$, $(5,1)$, $(6,0)$, $(6,1)$, $(6,2)$, $(7,1)$, $(7,2)$. All hypotheses are rows of the table.
+**The stem 124** (`TwoPrimary124.lean`). At 2 it is $(\mathbb Z/2)^n\oplus(\mathbb Z/4)^j$ with $(n+2j,j)$ one of $(5,0)$, $(5,1)$, $(6,1)$, $(6,2)$, $(7,2)$. All hypotheses are rows of the table.
 
 - No differential out of the stem is open, but two into it are, on (125,9) and (125,11). Each can hit the class in filtration 16, 19 or 23: 13 cases, and the theorem holds in all of them.
 - All classes but those in the filtrations 14 and 15 come from the top cell of $S/2$. Twice an element of filtration 14 or more has filtration 16 or more, where 2 kills everything. So $4\pi=0$.
-- If the class in (124,16) is not hit, it detects a double. So there is a summand $\mathbb Z/4$ if neither differential hits anything.
-- There is a model with each of the seven groups.
+- If the class in (124,16) is not hit, it detects a double, and so does the class in (124,19). So there are two summands $\mathbb Z/4$ if neither differential hits anything, and at least one if only one of them does.
+- The row for (124,19) does not name its source. The first reader of the cards found it; before, the list had seven groups.
+- There is a model with each of the five groups.
 
 **The stem 85** (`stableStem_85` in `WholeStemsTo85.lean`): $(\mathbb Z/2)^5\oplus(\mathbb Z/4)^2$ at 2, and the statement of the atlas entry. Writing it down found a gap: the entry gives the two doubles, $x$ in filtration $5\to7$ and $y$ in $13\to14$, and does not say why $4x=0$. If $4x=2y$, the group is $(\mathbb Z/2)^6\oplus\mathbb Z/8$. A reader of the cards found an argument that closes it:
 
@@ -642,7 +643,7 @@ The readers are language models of the same kind as the author. This is no indep
 | 104 | at 2, one of five groups | `TwoPrimary104.lean` |
 | 106 | at 2, one of three groups | `TwoPrimary106.lean` |
 | 123 | at 2, one of three groups | `TwoPrimary123.lean` |
-| 124 | at 2, one of seven groups | `TwoPrimary124.lean` |
+| 124 | at 2, one of five groups | `TwoPrimary124.lean` |
 | 99, 100, 103, 107, 111 to 122, from 125 on | nothing on the group at 2; to 124 bounds for the order (§25); at 3 the stems to 158 (§15) | – |
 
 ## 25. Bounds for the orders to stem 124

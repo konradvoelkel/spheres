@@ -1,12 +1,11 @@
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary104
 
 /-!
-# Conditional: the stem 124 at 2 is one of seven groups
+# Conditional: the stem 124 at 2 is one of five groups
 
 *Conditional.* The 2-primary part of the stem $`124` is $`(\mathbb{Z}/2)^n \oplus (\mathbb{Z}/4)^j`
-with $`(n + 2j, j)` one of $`(5, 0)`, $`(5, 1)`, $`(6, 0)`, $`(6, 1)`, $`(6, 2)`, $`(7, 1)` and
-$`(7, 2)`, if the hypotheses below hold. They are not proved in Lean, so nothing here proves the
-stem.
+with $`(n + 2j, j)` one of $`(5, 0)`, $`(5, 1)`, $`(6, 1)`, $`(6, 2)` and $`(7, 2)`, if the
+hypotheses below hold. They are not proved in Lean, so nothing here proves the stem.
 
 The table leaves seven classes in the stem. Two differentials into it are open, on the classes in
 $`(125, 9)` from $`d_7` on and in $`(125, 11)` from $`d_5` on. Each can hit one of the classes in
@@ -18,7 +17,8 @@ all of them.* The steps:
 * Twice an element of $`F^{14}` lies in $`F^{16}`, where all is killed by $`2`. So $`4\pi = 0`, and
   $`2\pi` has at most as many elements as $`F^{16}`.
 * If the class in $`(124, 16)` is not hit, it detects the double of an element on the class in
-  $`(124, 15)`, so $`2\pi \neq 0`.
+  $`(124, 15)`. If the class in $`(124, 19)` is not hit, it detects a double too. So $`2\pi` has at
+  least two elements if one of them is left, and four if both are.
 
 ## Generality
 
@@ -111,9 +111,14 @@ structure Stem124Two (G : Type*) [AddCommGroup G] where
   /-- *Twice an element of $`F^{14}` lies in $`F^{16}`* (table). -/
   fourteen : ∀ y ∈ (filtration lifts.finite_S).stage 14,
     2 • y ∈ (filtration lifts.finite_S).stage 16
-  /-- *If the class in the filtration $`16` is not hit, some double is not zero* (table: the row
+  /-- *If the class in the filtration $`16` is not hit, it detects a double* (table: the row
   from the filtration $`15` to $`16`). -/
-  fifteen : c.lookup 16 = .none → ∃ y : lifts.S.Group, 2 • y ≠ 0
+  fifteen : c.lookup 16 = .none → ∃ y : lifts.S.Group,
+    2 • y ∈ (filtration lifts.finite_S).stage 16 ∧ 2 • y ∉ (filtration lifts.finite_S).stage 17
+  /-- *If the class in the filtration $`19` is not hit, it detects a double* (table: the class
+  is hit by a multiplication by $`2`, whose source is not named). -/
+  nineteen : c.lookup 19 = .none → ∃ y : lifts.S.Group,
+    2 • y ∈ (filtration lifts.finite_S).stage 19 ∧ 2 • y ∉ (filtration lifts.finite_S).stage 20
 
 namespace Stem124Two
 
@@ -124,7 +129,8 @@ lemma checks : ∀ c ∈ hits124, (table124 c).Sound ∧
     (table124 c).permanents = (table124 c).lifted + 2 ∧ 5 ≤ (table124 c).permanents ∧
     (table124 c).permanents ≤ 7 ∧ (table124 c).permanents = 4 +
       (table124 c).rows.countP (fun x ↦ x.2 = .permanent ∧ ¬ x.1 < ((16 : ℕ) : ℤ)) ∧
-    ((table124 c).permanents = 7 → c.lookup 16 = .none) := by decide +kernel
+    ((table124 c).permanents = 7 → c.lookup 16 = .none ∧ c.lookup 19 = .none) ∧
+    ((table124 c).permanents = 6 → c.lookup 16 = .none ∨ c.lookup 19 = .none) := by decide +kernel
 
 variable {G : Type*} [AddCommGroup G] (H : Stem124Two G)
 
@@ -144,9 +150,9 @@ theorem four_nsmul (x : H.lifts.S.Group) : 2 ^ 2 • x = 0 := by
 include H in
 /-- *The group*, if the hypotheses hold. -/
 theorem exists_nonempty_addEquiv : ∃ n j : ℕ,
-    (n + 2 * j, j) ∈ [(5, 0), (5, 1), (6, 0), (6, 1), (6, 2), (7, 1), (7, 2)] ∧
+    (n + 2 * j, j) ∈ [(5, 0), (5, 1), (6, 1), (6, 2), (7, 2)] ∧
       Nonempty (G ≃+ (Fin n → ZMod 2) × (Fin j → ZMod 4)) := by
-  obtain ⟨h, -, -, h3, h4, h5, h6, h7⟩ := checks _ H.mem
+  obtain ⟨h, -, -, h3, h4, h5, h6, h7, h8⟩ := checks _ H.mem
   have hc := TopCellTable.card_eq h H.lifts
   have : Finite H.lifts.S.Group := Nat.finite_of_card_ne_zero (by rw [hc]; positivity)
   obtain ⟨j, -, hj⟩ := (Nat.dvd_prime_pow Nat.prime_two).1
@@ -160,30 +166,48 @@ theorem exists_nonempty_addEquiv : ∃ n j : ℕ,
     refine Nat.le_of_dvd Nat.card_pos (AddSubgroup.card_dvd_of_le ?_)
     rintro _ ⟨y, rfl⟩
     exact H.two_nsmul_mem y
-  have hj7 : (table124 H.c).permanents = 7 → 1 ≤ j := fun h8 ↦ by
-    obtain ⟨y, hy⟩ := H.fifteen (h7 h8)
-    by_contra h9
+  have hone : H.c.lookup 16 = .none ∨ H.c.lookup 19 = .none → 1 ≤ j := fun h9 ↦ by
+    obtain ⟨y, hy⟩ : ∃ y : H.lifts.S.Group, 2 • y ≠ 0 := by
+      obtain h9 | h9 := h9
+      · exact (H.fifteen h9).imp fun y hy h0 ↦ hy.2 (h0 ▸ zero_mem _)
+      · exact (H.nineteen h9).imp fun y hy h0 ↦ hy.2 (h0 ▸ zero_mem _)
+    by_contra h10
     obtain rfl : j = 0 := by lia
     have := Finite.card_le_one_iff_subsingleton.1 (hj.trans (pow_zero 2)).le
     exact hy (congrArg Subtype.val
       (Subsingleton.elim (⟨2 • y, y, rfl⟩ : multiples H.lifts.S.Group 2) 0))
-  have hmem : ∀ k j : ℕ, 5 ≤ k → k ≤ 7 → j ≤ 2 → 4 + j ≤ k → (k = 7 → 1 ≤ j) →
-      (k, j) ∈ [(5, 0), (5, 1), (6, 0), (6, 1), (6, 2), (7, 1), (7, 2)] := by
+  have htwo : H.c.lookup 16 = .none ∧ H.c.lookup 19 = .none → 2 ≤ j := fun h9 ↦ by
+    obtain ⟨y, -, hy⟩ := H.fifteen h9.1
+    obtain ⟨z, hz, hz'⟩ := H.nineteen h9.2
+    by_contra h10
+    obtain rfl : j = 1 := by have := hone (.inl h9.1); lia
+    obtain ⟨w, -, hw⟩ := (Nat.card_eq_two_iff' (0 : multiples H.lifts.S.Group 2)).1
+      (hj.trans (pow_one 2))
+    have hy0 : 2 • y ≠ 0 := fun h0 ↦ hy (h0 ▸ zero_mem _)
+    have hz0 : 2 • z ≠ 0 := fun h0 ↦ hz' (h0 ▸ zero_mem _)
+    have h11 := hw ⟨2 • y, y, rfl⟩ fun h0 ↦ hy0 (congrArg Subtype.val h0)
+    have h12 := hw ⟨2 • z, z, rfl⟩ fun h0 ↦ hz0 (congrArg Subtype.val h0)
+    have h13 : 2 • y = 2 • z := congrArg Subtype.val (h11.trans h12.symm)
+    exact hy (h13 ▸ (filtration H.lifts.finite_S).antitone (by norm_num) hz)
+  have hj6 := fun h9 ↦ hone (h8 h9)
+  have hj7 := fun h9 ↦ htwo (h7 h9)
+  have hmem : ∀ k j : ℕ, 5 ≤ k → k ≤ 7 → j ≤ 2 → 4 + j ≤ k → (k = 6 → 1 ≤ j) →
+      (k = 7 → 2 ≤ j) → (k, j) ∈ [(5, 0), (5, 1), (6, 1), (6, 2), (7, 2)] := by
     intro k j h1 h2 h3
     interval_cases k <;> interval_cases j <;> simp
   refine ⟨(table124 H.c).permanents - 2 * j, j, ?_, ?_⟩
   · rw [Nat.sub_add_cancel (by lia)]
-    exact hmem _ j h4 h5 hj2 hj4 hj7
+    exact hmem _ j h4 h5 hj2 hj4 hj6 hj7
   exact (nonempty_addEquiv_of_two_layers (p := 2) (k := j)
     (by rw [hc]; congr 1; lia) H.four_nsmul hj).map H.lifts.equiv.symm.trans
 
 end Stem124Two
 
-/-- *Conditional: the 2-primary part of the stem $`124` is one of seven groups*,
+/-- *Conditional: the 2-primary part of the stem $`124` is one of five groups*,
 $`(\mathbb{Z}/2)^n \oplus (\mathbb{Z}/4)^j` with $`(n + 2j, j)` in the list, if the hypotheses
 `Stem124Two` hold. -/
 theorem twoPrimary_stableStem_124 (H : Stem124Two (TwoPrimaryStem 124)) :
-    ∃ n j : ℕ, (n + 2 * j, j) ∈ [(5, 0), (5, 1), (6, 0), (6, 1), (6, 2), (7, 1), (7, 2)] ∧
+    ∃ n j : ℕ, (n + 2 * j, j) ∈ [(5, 0), (5, 1), (6, 1), (6, 2), (7, 2)] ∧
       Nonempty (TwoPrimaryStem 124 ≃+ (Fin n → ZMod 2) × (Fin j → ZMod 4)) :=
   H.exists_nonempty_addEquiv
 
@@ -193,34 +217,48 @@ theorem twoPrimary_stableStem_124 (H : Stem124Two (TwoPrimaryStem 124)) :
 def modelChains124 : List (List (ℤ × ℤ) × List (List ℤ × ℤ)) :=
   [([(16, 7), (19, 8)], [([10], 0), ([13], 0), ([14], 0), ([15], 0), ([23], 0)]),
     ([(16, 7), (19, 8)], [([14, 23], 0), ([10], 0), ([13], 0), ([15], 0)]),
-    ([(16, 7)], [([10], 0), ([13], 0), ([14], 0), ([15], 0), ([19], 0), ([23], 0)]),
     ([(19, 10)], [([15, 16], 0), ([10], 0), ([13], 0), ([14], 0), ([23], 0)]),
     ([(19, 10)], [([15, 16], 0), ([14, 23], 0), ([10], 0), ([13], 0)]),
-    ([], [([15, 16], 0), ([10], 0), ([13], 0), ([14], 0), ([19], 0), ([23], 0)]),
     ([], [([15, 16], 0), ([14, 19], 0), ([10], 0), ([13], 0), ([23], 0)])]
 
 /-- *The hypotheses for the stem $`124` do not contradict each other*: and do not decide
-between the seven groups: there is a model with each. The models are not the Adams spectral
+between the five groups: there is a model with each. The models are not the Adams spectral
 sequence. -/
 theorem exists_model_stem124Two :
     ∀ m ∈ modelChains124, Nonempty (Stem124Two (Model m.2)) := by
   have key : ∀ m ∈ modelChains124, m.1 ∈ hits124 ∧ (table124 m.1).ChainsFit m.2 ∧
       (∀ (c : Fin m.2.length) (a : ZMod (2 ^ m.2[c].1.length)),
         2 ^ below m.2[c].1 14 ∣ a.val → 2 ^ below m.2[c].1 16 ∣ (2 • a).val) ∧
-      (m.1.lookup 16 = .none → ∃ (c : Fin m.2.length) (a : ZMod (2 ^ m.2[c].1.length)),
-        2 • a ≠ 0) := by decide +kernel
+      (∀ s ∈ [(16 : ℤ), 19], m.1.lookup s = .none →
+        ∃ (c : Fin m.2.length) (a : ZMod (2 ^ m.2[c].1.length)),
+          2 ^ below m.2[c].1 s ∣ (2 • a).val ∧ ¬ 2 ^ below m.2[c].1 (s + 1) ∣ (2 • a).val) := by
+    decide +kernel
   intro m hm
   obtain ⟨h1, h2, h3, h4⟩ := key m hm
+  have h5 : ∀ s ∈ [(16 : ℤ), 19], m.1.lookup s = .none →
+      ∃ y : (TopCellTable.modelHypotheses h2).S.Group,
+        2 • y ∈ (filtration (TopCellTable.modelHypotheses h2).finite_S).stage s ∧
+          2 • y ∉ (filtration (TopCellTable.modelHypotheses h2).finite_S).stage (s + 1) := by
+    intro s hs h
+    obtain ⟨c, a, ha, ha'⟩ := h4 s hs h
+    refine ⟨(Pi.single c a : Model m.2), (h2.stage_iff _).2 (h2.mem_filt.2 fun d ↦ ?_),
+      fun h6 ↦ ha' ?_⟩
+    · change _ ∣ (2 • (Pi.single c a : Model m.2) d).val
+      by_cases hd : d = c
+      · subst hd
+        rwa [Pi.single_eq_same]
+      · rw [Pi.single_eq_of_ne hd, smul_zero, ZMod.val_zero]
+        exact dvd_zero _
+    · have h7 : _ ∣ (2 • (Pi.single c a : Model m.2) c).val :=
+        h2.mem_filt.1 ((h2.stage_iff _).1 h6) c
+      rwa [Pi.single_eq_same] at h7
   exact ⟨{
     c := m.1
     mem := h1
     lifts := (TopCellTable.modelHypotheses h2).toLifts
     fourteen := fun (y : Model m.2) hy ↦ (h2.stage_iff _).2 (h2.mem_filt.2 fun c ↦
       h3 c (y c) (h2.mem_filt.1 ((h2.stage_iff _).1 hy) c))
-    fifteen := fun h ↦ by
-      obtain ⟨c, a, ha⟩ := h4 h
-      refine ⟨(Pi.single c a : Model m.2), fun h5 ↦ ha ?_⟩
-      have h6 := congrFun (show 2 • (Pi.single c a : Model m.2) = 0 from h5) c
-      rwa [Pi.smul_apply, Pi.single_eq_same] at h6 }⟩
+    fifteen := h5 16 (by simp)
+    nineteen := h5 19 (by simp) }⟩
 
 end AtlasOfSpheres.Conditional

@@ -3978,6 +3978,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stem 125: the lines with target [NULL] and level 9993 and 9995; stem 124: the lines of level 9000'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '1916d96215fe'
+      verdict: confirmed
+      read: 'S0_AdamsE2_ss.csv, all lines of stems 124 and 125, by a program of my own; S0/C2 basis tables; C2_AdamsE2_ss.csv, stems 124 and 125; proofs_csv, some rows of these stems; arXiv 2412.10876v2, Notation 3.5'
+      note: 'The only open lines of stem 125 are (125,9) base 3, level 9993, and (125,11) base 3, level 9995. From d_7 and d_5 on, the only targets still alive are (124,16) base 4, (124,19) base 0 and (124,23) base 0, with the lengths 7, 10, 14 and 5, 8, 12; so 1+3+3+6 = 13 cases. I tried to exclude cases with S/2: (125,9) base 3 goes to base 4 of S/2, which is open from d_14, and (125,11) base 3 is a multiple of h0^2 and goes to 0. The first two targets are 0 or hit in S/2, so nothing there contradicts d_7, d_10 or d_5, d_8. A d_12 onto (124,23) would need (124,23) base 1 of S/2 to be hit by a differential shorter than 12; the open lines (125,13) "2,5" and (125,14) base 0 of S/2 leave room for this. No case is excluded by what I looked at; the other cofibre sequences were not searched.'
   - id: tables-124
     lean: TwoPrimary124.lean#Stem124Two.lifts
     with: [TwoPrimary124.lean#rows124, TwoPrimary124.lean#table124]
@@ -3987,6 +3994,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 123, 124 and 125'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '420ce241f715'
+      verdict: confirmed
+      read: 'S0_AdamsE2_ss.csv, stem 124 (105 lines), compared by program with `rows124`; arXiv 2412.10876v2, Notation 3.5'
+      note: '`rows124` has 105 lines, the table has 105, and filtration, fate and length agree as multisets. There is no open line in stem 124. The seven lines of level 9000 are (10,4), (13,1), (14,2), (15,"1,3"), (16,4), (19,0), (23,0). I did not read `HasRows` in Reader.lean.'
   - id: lifts-124
     lean: TopCell.lean#Lifts.lifts
     used_in: [twoPrimary_stableStem_124]
@@ -3995,6 +4009,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 1, stem 125: (10,2), (13,3), (19,0) and (23,0) level 10000, (15,1) to base 4 level 9999; iC = 2, stem 124: (10,4), (13,1), (19,0) and (23,0) level 0, (16,4) level 1'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '47cf73e43078'
+      verdict: confirmed
+      read: 'cofseq_S0__C2__S0.csv, iC = 1 stem 125 and iC = 2 stem 124; C2_AdamsE2_ss.csv stem 125; arXiv 2412.10876v2, (3.3), (3.4), Notation 3.6; TopCell.lean, `Lifts`'
+      note: 'All rows are as cited, and the five sources (125; 10,2), (13,3), (15,1), (19,0), (23,0) are permanent in S/2. In each of the five filtrations one class at most is left, so the row gives the x for every y. If the class is hit, stage s equals stage s+1 and x = 0 works. The field follows in all 13 cases.'
   - id: fourteen-124
     lean: TwoPrimary124.lean#Stem124Two.fourteen
     used_in: [twoPrimary_stableStem_124]
@@ -4003,11 +4024,27 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2, stem 124: (14,2) target [NULL], level 9995; (15,"1,3") to base 4, level 9999'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '12b8e7db88f0'
+      verdict: confirmed
+      read: 'cofseq_S0__C2__S0.csv, iC = 2 stem 124 and iC = 0 stem 124; arXiv 2412.10876v2, (3.3) and Notation 3.6'
+      note: 'It follows for every element of filtration at least 14: such an element is a multiple of one chosen element on (14,2), whose double has filtration at least 19, plus an element of filtration at least 15, whose double has filtration at least 16 because 2 raises the filtration. The row of (15,"1,3") is not even needed. The card says less than the table does: the row iC = 0, (124,19) base 0, target [NULL], level 5 says that the class in 19 is hit by a multiplication by 2 of jump at most 5. See the last lines of the next block.'
+      after: 'The row for (124,19) is now a hypothesis of its own, `nineteen-124`.'
   - id: fifteen-124
     lean: TwoPrimary124.lean#Stem124Two.fifteen
     used_in: [twoPrimary_stableStem_124]
     kind: table
-    claim: 'If the class (124,16), base 4, is not hit, then an element on (124,15), base "1,3", has a double that this class detects, so the double is not zero.'
+    claim: 'If the class (124,16), base 4, is not hit, it detects the double of an element on (124,15), base "1,3": the double has filtration 16 and not more.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2, stem 124: (15,"1,3") to base 4, level 9999'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: nineteen-124
+    lean: TwoPrimary124.lean#Stem124Two.nineteen
+    used_in: [twoPrimary_stableStem_124]
+    kind: table
+    claim: 'If the class (124,19), base 0, is not hit by a differential, it detects a double: some element has a double of filtration 19 and not more. The table says that the class is hit by a multiplication by 2 with jump at most 5 and does not name the source. By filtration it is (124,14), base 2, whose multiplication by 2 is open from jump 5 on.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 0, stem 124: (19,0) target [NULL], level 5; iC = 2, stem 124: (14,2) target [NULL], level 9995; C2_AdamsE2_ss.csv: (124,19), base 4, level 6'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}

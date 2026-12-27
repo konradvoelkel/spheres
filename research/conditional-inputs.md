@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 256 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 257 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 225 confirmed, 5 not read again, 26 partly.
+State: 229 confirmed, 2 not read again, 26 partly.
 
 ## `rows-110`
 
@@ -6765,7 +6765,7 @@ The table leaves seven classes in stem 124, in the filtrations 10, 13, 14, 15, 1
 - Used in: `twoPrimary_stableStem_124`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 125: the lines with target [NULL] and level 9993 and 9995; stem 124: the lines of level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The only open lines of stem 125 are (125,9) base 3, level 9993, and (125,11) base 3, level 9995. From d_7 and d_5 on, the only targets still alive are (124,16) base 4, (124,19) base 0 and (124,23) base 0, with the lengths 7, 10, 14 and 5, 8, 12; so 1+3+3+6 = 13 cases. I tried to exclude cases with S/2: (125,9) base 3 goes to base 4 of S/2, which is open from d_14, and (125,11) base 3 is a multiple of h0^2 and goes to 0. The first two targets are 0 or hit in S/2, so nothing there contradicts d_7, d_10 or d_5, d_8. A d_12 onto (124,23) would need (124,23) base 1 of S/2 to be hit by a differential shorter than 12; the open lines (125,13) "2,5" and (125,14) base 0 of S/2 leave room for this. No case is excluded by what I looked at; the other cofibre sequences were not searched.
 
 In Lean (`TwoPrimary124.lean`, `Stem124Two.mem`, fingerprint `1916d96215fe`):
 
@@ -6792,7 +6792,7 @@ The Adams spectral sequence of the sphere at 2 has in stem 124 the classes of th
 - Used in: `twoPrimary_stableStem_124`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 123, 124 and 125
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. `rows124` has 105 lines, the table has 105, and filtration, fate and length agree as multisets. There is no open line in stem 124. The seven lines of level 9000 are (10,4), (13,1), (14,2), (15,"1,3"), (16,4), (19,0), (23,0). I did not read `HasRows` in Reader.lean.
 
 In Lean (`TwoPrimary124.lean`, `Stem124Two.lifts`, fingerprint `420ce241f715`):
 
@@ -6842,7 +6842,7 @@ In stem 124 every element of filtration 10, 13, 16, 19 or 23 comes from the top 
 - Used in: `twoPrimary_stableStem_124`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, stem 125: (10,2), (13,3), (19,0) and (23,0) level 10000, (15,1) to base 4 level 9999; iC = 2, stem 124: (10,4), (13,1), (19,0) and (23,0) level 0, (16,4) level 1
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. All rows are as cited, and the five sources (125; 10,2), (13,3), (15,1), (19,0), (23,0) are permanent in S/2. In each of the five filtrations one class at most is left, so the row gives the x for every y. If the class is hit, stage s equals stage s+1 and x = 0 works. The field follows in all 13 cases.
 
 In Lean (`TopCell.lean`, `Lifts.lifts`, fingerprint `47cf73e43078`):
 
@@ -6865,7 +6865,7 @@ In stem 124 twice an element of filtration at least 14 has filtration at least 1
 - Used in: `twoPrimary_stableStem_124`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2, stem 124: (14,2) target [NULL], level 9995; (15,"1,3") to base 4, level 9999
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. It follows for every element of filtration at least 14: such an element is a multiple of one chosen element on (14,2), whose double has filtration at least 19, plus an element of filtration at least 15, whose double has filtration at least 16 because 2 raises the filtration. The row of (15,"1,3") is not even needed. The card says less than the table does: the row iC = 0, (124,19) base 0, target [NULL], level 5 says that the class in 19 is hit by a multiplication by 2 of jump at most 5. See the last lines of the next block. *Since then:* The row for (124,19) is now a hypothesis of its own, `nineteen-124`.
 
 In Lean (`TwoPrimary124.lean`, `Stem124Two.fourteen`, fingerprint `12b8e7db88f0`):
 
@@ -6882,7 +6882,7 @@ In Lean (`TwoPrimary124.lean`, `Stem124Two.fourteen`, fingerprint `12b8e7db88f0`
 
 ## `fifteen-124`
 
-If the class (124,16), base 4, is not hit, then an element on (124,15), base "1,3", has a double that this class detects, so the double is not zero.
+If the class (124,16), base 4, is not hit, it detects the double of an element on (124,15), base "1,3": the double has filtration 16 and not more.
 
 - Kind: table
 - Used in: `twoPrimary_stableStem_124`
@@ -6890,14 +6890,38 @@ If the class (124,16), base 4, is not hit, then an element on (124,15), base "1,
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - **Not read again yet**
 
-In Lean (`TwoPrimary124.lean`, `Stem124Two.fifteen`, fingerprint `55d741c7f84e`):
+In Lean (`TwoPrimary124.lean`, `Stem124Two.fifteen`, fingerprint `289be1d39cb3`):
 
 ```lean
-  fifteen : c.lookup 16 = .none → ∃ y : lifts.S.Group, 2 • y ≠ 0
+  fifteen : c.lookup 16 = .none → ∃ y : lifts.S.Group,
+    2 • y ∈ (filtration lifts.finite_S).stage 16 ∧ 2 • y ∉ (filtration lifts.finite_S).stage 17
 ```
 
 <details><summary>The comment in Lean</summary>
 
-*If the class in the filtration $`16` is not hit, some double is not zero* (table: the row from the filtration $`15` to $`16`).
+*If the class in the filtration $`16` is not hit, it detects a double* (table: the row from the filtration $`15` to $`16`).
+
+</details>
+
+## `nineteen-124`
+
+If the class (124,19), base 0, is not hit by a differential, it detects a double: some element has a double of filtration 19 and not more. The table says that the class is hit by a multiplication by 2 with jump at most 5 and does not name the source. By filtration it is (124,14), base 2, whose multiplication by 2 is open from jump 5 on.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_124`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 0, stem 124: (19,0) target [NULL], level 5; iC = 2, stem 124: (14,2) target [NULL], level 9995; C2_AdamsE2_ss.csv: (124,19), base 4, level 6
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary124.lean`, `Stem124Two.nineteen`, fingerprint `d0b5f23d8b6d`):
+
+```lean
+  nineteen : c.lookup 19 = .none → ∃ y : lifts.S.Group,
+    2 • y ∈ (filtration lifts.finite_S).stage 19 ∧ 2 • y ∉ (filtration lifts.finite_S).stage 20
+```
+
+<details><summary>The comment in Lean</summary>
+
+*If the class in the filtration $`19` is not hit, it detects a double* (table: the class is hit by a multiplication by $`2`, whose source is not named).
 
 </details>

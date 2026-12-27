@@ -1287,6 +1287,8 @@ def test_the_facts_for_the_stem_124_are_in_the_data_set() -> None:
         assert two["2", 124, s, b][1] == 0
     assert two["2", 124, 14, "2"] == ("[NULL]", 9995)
     assert two["2", 124, 15, "1,3"] == ("4", 9999)
+    # the class in filtration 19 is hit by a multiplication by 2, source not named
+    assert two["0", 124, 19, "0"] == ("[NULL]", 5)
 
 
 @pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
@@ -1866,6 +1868,7 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "Stem124Two.lifts",
         "Stem124Two.fourteen",
         "Stem124Two.fifteen",
+        "Stem124Two.nineteen",
         *(f"table{n}" for n in TOP_CELL),
         *(f"jTable{n}" for n in J_STEMS),
         "Splitting.e_top",
