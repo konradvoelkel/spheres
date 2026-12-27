@@ -1,6 +1,6 @@
 # Unstable groups from the unstable Adams spectral sequence
 
-> **State:** a plan (2026-12-26). Konrad asked for a prototype of the unstable Adams spectral sequence at 2 for every sphere. Reading showed that the first half of it exists in print, so the plan starts from there. Stages 1 and 2 are done (§7) and the groups they force are in the atlas; whether to go on is open.
+> **State:** a plan (2026-12-26). Konrad asked for a prototype of the unstable Adams spectral sequence at 2 for every sphere. Reading showed that the first half of it exists in print, so the plan starts from there. Stages 1 and 2 are done (§7) and the groups they force are in the atlas. Stage 3 is built (§8); its groups are not entered yet.
 
 ## 1. What exists
 
@@ -92,4 +92,32 @@ The first two are the same group, as $\pi_i(S^2)\cong\pi_i(S^3)$. The 18: $(16,4
 
 **A taste of stage 3.** The splittings of $\pi_i(S^2)$, $\pi_i(S^4)$ and $\pi_i(S^8)$, tried on all lists, contradict none and settle one more cell, $(2,34)$: it is $\pi_{36}(S^3)$, whose 2-primary part $(\mathbb{Z}/2)^3$ the atlas has. The atlas does not carry it to $S^2$ by itself.
 
-**So,** by the rule of §4: few groups are forced, and the cheapest part of stage 3 adds little. The other tools of stage 3 (James's sequence, the stable group, exponents) were not tried.
+**So,** by the rule of §4: few groups are forced, and the cheapest part of stage 3 adds little. Stage 3 with all maps does much more: §8.
+
+## 8. Results of stage 3 (2026-12-27)
+
+`scripts/stems/unstable_neighbours.py`, with `unstable_pages.py` and `unstable_structures.py`. Nothing of this section is in the atlas by itself; which cells enter is decided apart.
+
+**The method.** For a cell take all abelian 2-groups with a filtration whose quotients are the last page, with $2x=h_0x$ up to filtration $\ge f+2$, up to isomorphisms that are the identity on the page. A map between two cells is a homomorphism that shifts the filtration and has the published map as leading term. A group is struck out if a neighbour has no group left that admits such a homomorphism; repeat until nothing changes. The maps, with their shift:
+
+| Map | Shift | Condition |
+|---|---|---|
+| $E$ | 0 | |
+| $H$, to $S^{2n-1}$ | $-1$ | |
+| $P$, from $S^{2n+1}$ | $+2$ | |
+| $\alpha\mapsto\alpha\circ\beta$ | filtration of $\beta$ | $\beta$ a suspension, $1\le t\le17$, $t\le n+s-2$; if $2^k\beta=0$, then $2^k$ kills the map |
+| $\beta\mapsto\alpha\circ\beta$ | filtration of $\alpha$ | $\beta$ of any stem $t\le50-s$; that $2^k\alpha=0$ kills the map is used only for $t\le n+s-2$ |
+
+Whether a homomorphism exists is a linear problem in a finite group; `tests/test_unstable_structures.py` compares the solver with brute force.
+
+**What is left out.** Cells with an open differential; places where the rank of a differential is published but not its kernel (`linear_part` in the proof chains), and what later differentials make of them; 220 cells up to stem 51 where a $d_r$, $r\ge9$, is not excluded. It counts as excluded if the known order equals that of the page, if the target is detected in a place that is not hit, or if the source is spanned by images and products of permanent cycles.
+
+**What came out.** Input: 608 known groups, all of the stems $\le32$ that could be used, the stable ones, and some metastable ones.
+
+- One group is left in 225 cells of the stems 33 to 50 that were not input; the atlas did not have 199 of them when the run was made, 55 of these outside the metastable range.
+- Blind, with only the stable groups put in: no known group is struck out. Of the unstable cells it lists, the true group is the only one left in 372 of 436 in the stems $\le32$ and in 86 of 115 above. The *orders* of the known groups were still used against late differentials. This run and the next line were made with an earlier, stricter rule for uncertain kernels.
+- 192 of the 220 groups that rule gives come out in the blind run as well.
+- A second program, by another instance of Claude that did not see the results, with $E$, $H$, $P$, $\eta$, $\nu$, $\sigma$ only, settles 224 cells. 197 are among the 225, with the same group each time; no conflict elsewhere.
+- The splittings of $\pi_i(S^2)$, $\pi_i(S^4)$, $\pi_i(S^8)$ contradict nothing in 114 places.
+
+**What this does not test.** All of it rests on one data set, that of an unrefereed preprint: the last page, the maps and the compositions. Agreement of programs tests the programs and the argument, not the data. The rules were read once by a further instance of Claude, on paper.
