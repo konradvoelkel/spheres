@@ -24,6 +24,9 @@ test("strict KaTeX fails the build on unknown commands", () => {
 
 test("links only for safe schemes", () => {
   assert.match(inline("[a](https://x.org)"), /<a href="https:\/\/x.org">a<\/a>/);
+  // two slashes lead to another site, though the address looks like one of ours; a script is no address
+  for (const u of ["//x.org", "javascript:alert`1`", "data:text/html,x"])
+    assert.doesNotMatch(inline(`[a](${u})`), /<a /, u);
   assert.doesNotMatch(inline("[a](javascript:alert(1))"), /<a /);
 });
 
