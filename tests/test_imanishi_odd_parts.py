@@ -6,12 +6,14 @@ from __future__ import annotations
 import re
 from collections import Counter
 from collections.abc import Callable
+from fractions import Fraction
 from functools import cache
-from math import factorial
+from math import factorial, gcd
 
 import pytest
 from conftest import real_table
 from test_harris_splittings import Group, groups
+from test_lundell_tables import sp as lundell
 
 PRIMES = [p for p in range(3, 40) if all(p % q for q in range(2, p))]
 
@@ -138,3 +140,41 @@ def test_morisugi_needs_the_corrections(
 
     assert total({}) == 0
     assert total(printed) != 0
+
+
+def morisugi(n: int) -> tuple[int, int]:
+    """The exponents of 2 in the orders of lines 3) and 4) of Morisugi's Main theorem as printed (p. 368)."""
+    k = 4 - nu(2, gcd(16, (n + 4) // 8))
+    return 3 - n % 2, 4 if n % 2 else {0: 5, 2: 6, 4: 4 + k, 6: 10}[n % 8]
+
+
+def test_morisugi_against_the_other_lines_for_all_n() -> None:
+    """The same check for every n >= 3, n != 6 mod 8, with Lundell's formulas; the factorials cancel, the rest has period 128."""
+
+    def order(n: int, k: int) -> int:
+        return sum(
+            nu(2, m.numerator) for m in map(Fraction, lundell(n, k)) if m > 1
+        )
+
+    stems = {5: 0, 6: 1, 7: 4, 8: 2, 9: 3, 10: 1, 11: 3}  # at 2
+    fits = set()
+    for n in range(3, 140):
+        if n % 8 == 6:
+            continue
+
+        def total(k11: int, k12: int, n: int = n) -> int:
+            own = {11: k11, 12: k12}
+            return sum(
+                (-1) ** k
+                * (
+                    (own[k] if k in own else order(n, k))
+                    - order(n + 1, k - 4)
+                    + stems[k - 2]
+                )
+                for k in range(7, 14)
+            )
+
+        assert total(order(n, 11), order(n, 12)) == 0, n
+        if total(*morisugi(n)) == 0:
+            fits.add(n)
+    assert fits == set(range(7, 140, 8))

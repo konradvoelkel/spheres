@@ -4681,6 +4681,648 @@ theorem c2_unstable_above_groups.p8_q4_a14_b7 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_above_groups.p8_q4_a14_b7
 
+
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q1_a7_b3  sha256:6fb91b4949ed358f
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q1_a7_b3`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q1_a7_b3 :
+    Nonempty (Additive (C2Pi 4 1 7 3) ≃+ ZMod 12) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q1_a7_b3
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q1_a7_b4  sha256:9bbc20afac2d4232
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q1_a7_b4`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q1_a7_b4 :
+    Nonempty (Additive (C2Pi 4 1 7 4) ≃+ ℤ × ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q1_a7_b4
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q1_a7_b5  sha256:a96f4449d3c245f7
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q1_a7_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q1_a7_b5 :
+    Nonempty (Additive (C2Pi 4 1 7 5) ≃+ ZMod 12) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q1_a7_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q1_a8_b3  sha256:77106b4f7f73ec16
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q1_a8_b3`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q1_a8_b3 :
+    Nonempty (Additive (C2Pi 4 1 8 3) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q1_a8_b3
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q1_a8_b4  sha256:9cb87be61d4ed035
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q1_a8_b4`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q1_a8_b4 :
+    Nonempty (Additive (C2Pi 4 1 8 4) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q1_a8_b4
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q1_a8_b5  sha256:2fdf84e138daec81
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q1_a8_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q1_a8_b5 :
+    Nonempty (Additive (C2Pi 4 1 8 5) ≃+ ℤ × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q1_a8_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q1_a9_b3  sha256:5c5de27e45e3ba87
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q1_a9_b3`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q1_a9_b3 :
+    Nonempty (Additive (C2Pi 4 1 9 3) ≃+ ℤ × ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q1_a9_b3
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q3_a7_b3  sha256:6f2d1f70793b7c8c
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q3_a7_b3`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/24 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q3_a7_b3 :
+    Nonempty (Additive (C2Pi 4 3 7 3) ≃+ ZMod 24 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q3_a7_b3
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q3_a7_b4  sha256:1ac54d0e41976578
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q3_a7_b4`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q3_a7_b4 :
+    Nonempty (Additive (C2Pi 4 3 7 4) ≃+ ℤ × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q3_a7_b4
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q3_a7_b5  sha256:2a42ee1b6c62562f
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q3_a7_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q3_a7_b5 :
+    Nonempty (Additive (C2Pi 4 3 7 5) ≃+ ZMod 12) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q3_a7_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q3_a7_b6  sha256:2aabefbc277b8a33
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q3_a7_b6`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q3_a7_b6 :
+    Nonempty (Additive (C2Pi 4 3 7 6) ≃+ ℤ × ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q3_a7_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q3_a8_b3  sha256:446ef07766c35e83
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q3_a8_b3`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q3_a8_b3 :
+    Nonempty (Additive (C2Pi 4 3 8 3) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q3_a8_b3
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q3_a8_b4  sha256:0693abd867f2b763
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q3_a8_b4`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q3_a8_b4 :
+    Nonempty (Additive (C2Pi 4 3 8 4) ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q3_a8_b4
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q3_a8_b5  sha256:747e935246edc44a
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q3_a8_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q3_a8_b5 :
+    Nonempty (Additive (C2Pi 4 3 8 5) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q3_a8_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q3_a8_b6  sha256:4ad643231f78b1cd
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q3_a8_b6`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q3_a8_b6 :
+    Nonempty (Additive (C2Pi 4 3 8 6) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q3_a8_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q3_a8_b7  sha256:cf890f2b26996450
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q3_a8_b7`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q3_a8_b7 :
+    Nonempty (Additive (C2Pi 4 3 8 7) ≃+ ℤ × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q3_a8_b7
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q3_a9_b5  sha256:a92135035bd85d19
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q3_a9_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q3_a9_b5 :
+    Nonempty (Additive (C2Pi 4 3 9 5) ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q3_a9_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q3_a9_b6  sha256:7a31d5d16d126e15
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q3_a9_b6`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q3_a9_b6 :
+    Nonempty (Additive (C2Pi 4 3 9 6) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q3_a9_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p4_q3_a9_b7  sha256:49d81ce28b012e70
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p4_q3_a9_b7`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p4_q3_a9_b7 :
+    Nonempty (Additive (C2Pi 4 3 9 7) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p4_q3_a9_b7
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q1_a10_b3  sha256:34c0c6eed1826983
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q1_a10_b3`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z/24. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q1_a10_b3 :
+    Nonempty (Additive (C2Pi 5 1 10 3) ≃+ ℤ × ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q1_a10_b3
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q1_a10_b4  sha256:ff42472d84563b67
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q1_a10_b4`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q1_a10_b4 :
+    Subsingleton (C2Pi 5 1 10 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q1_a10_b4
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q1_a10_b5  sha256:fd9b89a895cbcc3b
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q1_a10_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q1_a10_b5 :
+    Nonempty (Additive (C2Pi 5 1 10 5) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q1_a10_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q1_a11_b3  sha256:226a33fc6cdc82ab
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q1_a11_b3`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q1_a11_b3 :
+    Nonempty (Additive (C2Pi 5 1 11 3) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q1_a11_b3
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q1_a11_b5  sha256:cf090e1a9c958a55
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q1_a11_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q1_a11_b5 :
+    Subsingleton (C2Pi 5 1 11 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q1_a11_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q1_a9_b3  sha256:162018c47e2b6135
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q1_a9_b3`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q1_a9_b3 :
+    Subsingleton (C2Pi 5 1 9 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q1_a9_b3
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q1_a9_b4  sha256:de9ee103139da9f1
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q1_a9_b4`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q1_a9_b4 :
+    Nonempty (Additive (C2Pi 5 1 9 4) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q1_a9_b4
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q2_a10_b5  sha256:3d07565337742ad6
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q2_a10_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q2_a10_b5 :
+    Nonempty (Additive (C2Pi 5 2 10 5) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q2_a10_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q2_a10_b6  sha256:18630e9857e8c099
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q2_a10_b6`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q2_a10_b6 :
+    Nonempty (Additive (C2Pi 5 2 10 6) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q2_a10_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q2_a11_b6  sha256:353e74092698c826
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q2_a11_b6`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q2_a11_b6 :
+    Nonempty (Additive (C2Pi 5 2 11 6) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q2_a11_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q2_a9_b4  sha256:5a9baf5afbcc16ca
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q2_a9_b4`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q2_a9_b4 :
+    Nonempty (Additive (C2Pi 5 2 9 4) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q2_a9_b4
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q2_a9_b5  sha256:6a9635396c3c165d
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q2_a9_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q2_a9_b5 :
+    Nonempty (Additive (C2Pi 5 2 9 5) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q2_a9_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q2_a9_b6  sha256:a901bae2018bef1f
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q2_a9_b6`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q2_a9_b6 :
+    Nonempty (Additive (C2Pi 5 2 9 6) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q2_a9_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q3_a10_b7  sha256:bcca5d195f885821
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q3_a10_b7`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q3_a10_b7 :
+    Nonempty (Additive (C2Pi 5 3 10 7) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q3_a10_b7
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q3_a9_b6  sha256:950bb2b23e9cf1e9
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q3_a9_b6`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q3_a9_b6 :
+    Nonempty (Additive (C2Pi 5 3 9 6) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q3_a9_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q3_a9_b7  sha256:93281126db813cc1
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q3_a9_b7`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q3_a9_b7 :
+    Nonempty (Additive (C2Pi 5 3 9 7) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q3_a9_b7
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q4_a10_b5  sha256:94a747cb032b6f30
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q4_a10_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q4_a10_b5 :
+    Nonempty (Additive (C2Pi 5 4 10 5) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q4_a10_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q4_a10_b6  sha256:5cf3269e91f3868d
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q4_a10_b6`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z/8. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q4_a10_b6 :
+    Nonempty (Additive (C2Pi 5 4 10 6) ≃+ ℤ × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q4_a10_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q4_a10_b7  sha256:67dba12bd41911a5
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q4_a10_b7`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q4_a10_b7 :
+    Subsingleton (C2Pi 5 4 10 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q4_a10_b7
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q4_a10_b8  sha256:ca794a47ce28fef4
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q4_a10_b8`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q4_a10_b8 :
+    Nonempty (Additive (C2Pi 5 4 10 8) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q4_a10_b8
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q4_a9_b5  sha256:f7ed4106973d4267
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q4_a9_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z/8. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q4_a9_b5 :
+    Nonempty (Additive (C2Pi 5 4 9 5) ≃+ ℤ × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q4_a9_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q4_a9_b6  sha256:007c6be8881ff705
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q4_a9_b6`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q4_a9_b6 :
+    Subsingleton (C2Pi 5 4 9 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q4_a9_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q4_a9_b7  sha256:55b50c7ed2fa256b
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q4_a9_b7`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q4_a9_b7 :
+    Nonempty (Additive (C2Pi 5 4 9 7) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q4_a9_b7
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p5_q4_a9_b8  sha256:b569d554fde0e4fe
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p5_q4_a9_b8`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p5_q4_a9_b8 :
+    Nonempty (Additive (C2Pi 5 4 9 8) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p5_q4_a9_b8
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q1_a11_b3  sha256:9363be361c2baaf2
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q1_a11_b3`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q1_a11_b3 :
+    Nonempty (Additive (C2Pi 6 1 11 3) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q1_a11_b3
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q1_a11_b4  sha256:ae7de01b9b4ad131
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q1_a11_b4`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q1_a11_b4 :
+    Nonempty (Additive (C2Pi 6 1 11 4) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q1_a11_b4
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q1_a11_b5  sha256:c956ffd9a0e487a0
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q1_a11_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q1_a11_b5 :
+    Nonempty (Additive (C2Pi 6 1 11 5) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q1_a11_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q1_a12_b3  sha256:9011d95d584c5c9a
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q1_a12_b3`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q1_a12_b3 :
+    Nonempty (Additive (C2Pi 6 1 12 3) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q1_a12_b3
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q1_a12_b4  sha256:8326fc72803dc6ec
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q1_a12_b4`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q1_a12_b4 :
+    Nonempty (Additive (C2Pi 6 1 12 4) ≃+ ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q1_a12_b4
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q1_a12_b5  sha256:863348ddcd6e867b
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q1_a12_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q1_a12_b5 :
+    Subsingleton (C2Pi 6 1 12 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q1_a12_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q2_a11_b4  sha256:fe6d01ef389cc818
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q2_a11_b4`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z + Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q2_a11_b4 :
+    Nonempty (Additive (C2Pi 6 2 11 4) ≃+ ℤ × ℤ × ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q2_a11_b4
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q2_a11_b5  sha256:bc5b166b1235b7b1
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q2_a11_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q2_a11_b5 :
+    Nonempty (Additive (C2Pi 6 2 11 5) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q2_a11_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q2_a11_b6  sha256:6ef0b5b31c11aef1
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q2_a11_b6`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q2_a11_b6 :
+    Nonempty (Additive (C2Pi 6 2 11 6) ≃+ ℤ × ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q2_a11_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q2_a12_b5  sha256:5f76da6220a08216
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q2_a12_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q2_a12_b5 :
+    Nonempty (Additive (C2Pi 6 2 12 5) ≃+ ℤ × ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q2_a12_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q2_a12_b6  sha256:897b3658e994b07a
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q2_a12_b6`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q2_a12_b6 :
+    Nonempty (Additive (C2Pi 6 2 12 6) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q2_a12_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q3_a11_b4  sha256:7f2d81cb3bd052e6
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q3_a11_b4`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q3_a11_b4 :
+    Nonempty (Additive (C2Pi 6 3 11 4) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q3_a11_b4
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q3_a11_b6  sha256:1a82211af5b33a7a
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q3_a11_b6`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q3_a11_b6 :
+    Nonempty (Additive (C2Pi 6 3 11 6) ≃+ ℤ × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q3_a11_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q3_a11_b7  sha256:d03fc6109f2576a6
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q3_a11_b7`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q3_a11_b7 :
+    Subsingleton (C2Pi 6 3 11 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q3_a11_b7
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q3_a12_b5  sha256:2796cf6bda89fbac
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q3_a12_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q3_a12_b5 :
+    Nonempty (Additive (C2Pi 6 3 12 5) ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q3_a12_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q3_a12_b7  sha256:5d2cfde440478c18
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q3_a12_b7`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q3_a12_b7 :
+    Nonempty (Additive (C2Pi 6 3 12 7) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q3_a12_b7
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q4_a11_b5  sha256:c7dd179d9491104d
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q4_a11_b5`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/12 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q4_a11_b5 :
+    Nonempty (Additive (C2Pi 6 4 11 5) ≃+ ZMod 12 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q4_a11_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q4_a11_b6  sha256:2a5dc9ca7b3530d1
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q4_a11_b6`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q4_a11_b6 :
+    Nonempty (Additive (C2Pi 6 4 11 6) ≃+ ℤ × ℤ × ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q4_a11_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q4_a11_b7  sha256:61aece6db4b8b426
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q4_a11_b7`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q4_a11_b7 :
+    Nonempty (Additive (C2Pi 6 4 11 7) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q4_a11_b7
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q4_a11_b8  sha256:018cc07e9d766198
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q4_a11_b8`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q4_a11_b8 :
+    Nonempty (Additive (C2Pi 6 4 11 8) ≃+ ℤ × ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q4_a11_b8
+
+-- ATLAS-STUB-BEGIN: c2_unstable_beyond_range_groups.p6_q4_a12_b7  sha256:77275edb11eb678d
+/-- Atlas table cell `c2_unstable_beyond_range_groups.p6_q4_a12_b7`: Unstable $`C_2`-groups just beyond the metastable range.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_beyond_range_groups/). -/
+theorem c2_unstable_beyond_range_groups.p6_q4_a12_b7 :
+    Nonempty (Additive (C2Pi 6 4 12 7) ≃+ ℤ × ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q4_a12_b7
+
 -- ATLAS-STUB-BEGIN: c2_unstable_three_sphere_groups.p2_q1_a10_b5  sha256:f91d2b71d37aa209
 /-- Atlas table cell `c2_unstable_three_sphere_groups.p2_q1_a10_b5`: Unstable $`C_2`-groups from the group structure of $`S^3`.
 Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).

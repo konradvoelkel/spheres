@@ -107,9 +107,11 @@ the atlas, not an item here.
 - [ ] New literature: until the weekly stage of the leads pipeline runs, go through the daily leads by hand (read up to
   2026-12-26) and hand what is relevant to the literature campaign.
 - [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the groups behind the orders, where a source gives them (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
-- [ ] $C_2$-unstable atlas: 244 cells of the window with $b\geq q\geq1$ are open, all with $a\geq2p-1$ (`research/c2-unstable-splitting.md` §15).
+- [ ] $C_2$-unstable atlas: 85 cells of the window with $b\geq q\geq1$ are open, all with $p\geq4$ (`research/c2-unstable-splitting.md` §23).
 - [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems), what is left at 2 outside the image of J and the $\mu$ family: 19 generators of the stems 61 to 80 and 12 of the stems 81 to 92, for which we know no reason or only one for the order (the notes list them), and a bracket for $\theta_{4.5}$ (45); 85 and 86 wait for their generators.
 - [ ] Generators (SPEC §13.52, §13.53), what is left: the unstable groups at 3 in the stems 80 to 92 below the stable range ($S^n$ with $2n\leq k$, where the groups are not known) and from stem 93 on, and at 2 in stem 33 from $S^{10}$ on, where the groups are not known; the stable stems 85, 86 and from 93 on, and 30 to 92 by our own computation; the motivic stems over ℂ from stem 31 on, and over ℝ.
+- [ ] Odd parts of the classical groups up to degree 36, open only at 3: $\operatorname{SU}(5)$ and $\operatorname{SU}(6)$ in degrees 31 and 35 ($\operatorname{SU}(5)$ in 31 is probably $\mathbb{Z}/27$; needed is a source for the map from $S^5$ and $S^9$ to their $v_1$-periodic groups), $\operatorname{Sp}(3)$ and $\operatorname{Sp}(4)$ in 33 and 34 with $\operatorname{SO}(7)$ to $\operatorname{SO}(10)$, and $\operatorname{SU}(7)$ to $\operatorname{SU}(10)$ above degree $2n+14$.
+- [ ] Oka 1975 III: the ring structure of the 5-primary stems, with the generators named as in the atlas.
 - [ ] Mahowald 1982, Theorem 1.5: from which stem on is it proved? Then lower bounds for the open 2-primary groups of odd spheres ($S^7$ and $S^9$ above all).
 - [ ] $\pi_i(\operatorname{Sp}(3))$ at 3 for $i=33,34,36$, where the order is still ambiguous.
 - [ ] Over ℝ (SPEC §13.58): Milnor–Witt degree 11 from stem 25 on needs a longer resolution.
