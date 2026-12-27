@@ -194,6 +194,7 @@ import AtlasOfSpheres.Theory.Motivic.MotivicWeakComparison
 import AtlasOfSpheres.Theory.Motivic.MotivicFibrantCoproduct
 import AtlasOfSpheres.Theory.Motivic.ComponentsPresheaf
 import AtlasOfSpheres.Theory.Motivic.SphereContraction
+import AtlasOfSpheres.Theory.Motivic.GmSmashContraction
 import AtlasOfSpheres.Theory.Motivic.CircleContraction
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorSymbols
 import AtlasOfSpheres.Theory.MilnorWitt.CodimOnePoints

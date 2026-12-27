@@ -193,7 +193,10 @@ Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/g
 theorem gm_smash_discrete_vanishing (k : Type*) [Field k] [PerfectField k] (q s b : ℤ) (h : q ≥ 2 ∧ s ≥ 1 ∧ b ≥ 0) (h1 : 0 ≤ q) (h2 : 0 ≤ s + b) (h3 : 0 ≤ b) :
     GrpSheaf.Iso (UnstablePiGrp k (MotSphere k q.toNat q.toNat) (Int.toNat (s + b)) b.toNat) (AbSheaf.toGrp (ZeroSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  have e : MotSphere k q.toNat q.toNat = motSphereFt _ 0 q.toNat :=
+    congrArg (fun p ↦ motSphereFt _ p q.toNat) (Nat.sub_self _)
+  rw [e]
+  exact nonempty_motivicPiGrp_gmSmash k _ _ _
 -- ATLAS-STUB-END: gm_smash_discrete_vanishing
 
 -- ATLAS-STUB-BEGIN: gm_smash_higher_contractions  sha256:3fad62082d80f623

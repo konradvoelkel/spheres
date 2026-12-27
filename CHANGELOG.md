@@ -6,7 +6,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 ## Unreleased
 
 - **The simplicial spheres in motivic homotopy, proved in Lean**: over a perfect field the contractions of the homotopy sheaves of $S^s$ vanish, for $s\geq1$, and the circle has no homotopy sheaves above $\pi_1$ (`simplicial_sphere_contracted`, `simplicial_circle_contracted`, `simplicial_circle_higher_vanishing`).
-  The proof is ours: it compares $S^s$ with the locally constant functions with values in a Kan complex. On the way: the sections of $\mathbf{I}^n$ over a field are the $n$-th power of its fundamental ideal.
+  The spheres $S^{q,q}=\mathbb{G}_m^{\wedge q}$ have no homotopy sheaves in positive simplicial degree (`gm_smash_discrete_vanishing`).
+  The proofs are ours: they compare $S^s$ with the locally constant functions with values in a Kan complex, and $S^{q,q}$ with tuples of units taken component by component. On the way: the sections of $\mathbf{I}^n$ over a field are the $n$-th power of its fundamental ideal.
 - **About 185 more Lean statements**, all still to be proved: the groups of the split $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$, $\operatorname{Spin}_n$ and $G_2$ after inverting 2 and 3, and the groups with the powers $\mathbf{I}^n$ of the fundamental ideal, $\mathbf{K}^{MW}_n/6h$ or the roots of unity in them.
   The sheaves $\mathbf{I}^n$ and $\mathbf{K}^{MW}_n/6h$ have definitions in Lean, built from Morel's sheaf $\mathbf{K}^{MW}_n$ over any perfect field. A sheaf with $N$ inverted is stated as its tensor product with $\mathbb{Z}[1/N]$.
 - **New essay: [Braids and the homotopy groups of $S^2$](https://spheres.konradvoelkel.com/notes/braids/)**: how braids that need all their strands give every homotopy group of $S^2$, why the Hopf map is the Borromean rings (computed again), and how braids build the spectrum of $\mathbb{F}_2$.
