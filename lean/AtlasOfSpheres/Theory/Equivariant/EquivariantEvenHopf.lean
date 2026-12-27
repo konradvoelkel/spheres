@@ -11,8 +11,8 @@ $`\pi^{C_2}_{2,5} \cong \mathbb{Z}/2`.
 *Proof.*
 
 1. The map is $`(x, t) \mapsto h(x/|x|) \wedge s(t)`, for a map $`s` of $`[-1, 1]` to the circle
-   that takes both ends to the base point (`hopfSusp`). It is $`(h \wedge 1) \circ c` with the collapse
-   $`c(x, t) = x/|x| \wedge s(t)`.
+   that takes both ends to the base point (`hopfSusp`). It is $`(h \wedge 1) \circ c` with the
+   collapse $`c(x, t) = x/|x| \wedge s(t)`.
 2. The collapse is nowhere antipodal to a linear isometry (`collapse_ne_neg`), so it is a homotopy
    equivalence. The map $`h \wedge 1` is onto on $`\pi_4` by Freudenthal's theorem.
 3. So the underlying map $`\pi^{C_2}_{s,4} \to \pi_s` is onto for $`s = 1` and, with one more Hopf

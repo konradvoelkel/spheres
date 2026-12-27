@@ -149,7 +149,8 @@ theorem eilenbergMacLaneSphere_one : EilenbergMacLaneSphere F 1 := by
   let e : AddCircle (1 : ℝ) ≃ₜ TopCat.sphere.{0} 1 :=
     (AddCircle.homeomorphCircle one_ne_zero).trans (sphereHomeomorphTopCatSphere.{0} hE)
   have hS : IsEilenbergMacLaneSpaceOne (Multiplicative ℤ) (TopCat.sphere.{0} 1) (e 0) :=
-    (AddCircle.isEilenbergMacLaneSpaceOne (1 : ℝ) one_ne_zero 0).of_homotopyEquiv e.toHomotopyEquiv _
+    (AddCircle.isEilenbergMacLaneSpaceOne (1 : ℝ) one_ne_zero 0).of_homotopyEquiv
+      e.toHomotopyEquiv _
   refine (hasSphereHomology_sphere 1 one_ne_zero).of_iso fun q ↦ ?_
   obtain ⟨a⟩ := (isEilenbergMacLaneSpace_one_iff.1 hX).nonempty_singularHomologyIsoGroupHomology F q
   obtain ⟨b⟩ := hS.nonempty_singularHomologyIsoGroupHomology F q
@@ -161,7 +162,8 @@ theorem eilenbergMacLaneSphere_of_exists {n : ℕ} {X : Type} [TopologicalSpace 
     (h : HasSphereHomology F (n + 2) (TopCat.of X)) : EilenbergMacLaneSphere F (n + 2) := by
   intro Y _ y hY
   obtain ⟨ψ, hψ⟩ := EilenbergMacLane.exists_surjective_singularHomology_wedge ℤ n
-  obtain ⟨g, -, -, hg⟩ := IsEilenbergMacLaneSpace.exists_isWeakHomotopyEquivalence_killHomotopyGroups
+  obtain ⟨g, -, -, hg⟩ :=
+    IsEilenbergMacLaneSpace.exists_isWeakHomotopyEquivalence_killHomotopyGroups
     (Z := TopCat.of X) hX (isEilenbergMacLaneSpace_iff.1 hX).2.2.some hψ
   obtain ⟨g', -, -, hg'⟩ :=
     IsEilenbergMacLaneSpace.exists_isWeakHomotopyEquivalence_killHomotopyGroups

@@ -107,7 +107,8 @@ lemma abutmentGradedMap_serreSpectralObjectProj_eq_zero (n : ℕ)
     (mapsTo_preimageSkeleton (C := univ) p fun _ ↦ rfl) n
   have h3 : HomologicalComplex.homologyMap
       (((singularChainComplexFunctor (ModuleCat.{u} R)).obj (ModuleCat.of R R)).map p ≫
-        NatTrans.app (𝟙 ((singularChainComplexFunctor (ModuleCat.{u} R)).obj (ModuleCat.of R R))) B) n =
+        NatTrans.app
+          (𝟙 ((singularChainComplexFunctor (ModuleCat.{u} R)).obj (ModuleCat.of R R))) B) n =
       0 := by
     rw [NatTrans.id_app, Category.comp_id]
     exact h0

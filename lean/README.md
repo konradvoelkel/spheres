@@ -428,6 +428,9 @@ Bousfield–Kan completion. Every other folder may import this one; it imports n
 | `PointedLoopsZero.lean` | The same in degree zero, as pointed sets: `π_0(Map_*(S¹, K)) ≃ π_1(K)`, naturally in `K` |
 | `PointedLoopsExchange.lean` | The exchange `[K, [L, X]] ⟶ [L, [K, X]]` of internal homs in a braided monoidal closed category, and with the boundary of the interval for pointed simplicial sets |
 | `MappingPath.lean` | The mapping path fibration of a weak homotopy equivalence |
+| `WeakEquivalencePi.lean` | Weak homotopy equivalences of Kan complexes are injective on homotopy groups |
+| `CodiscreteLine.lean` | The simplicial set of all maps `[n] → ℤ`, and the subcomplex of the line, both contractible |
+| `CircleClassifying.lean` | The simplicial abelian group `Bℤ`, its cover, and the anodyne map `S¹ ⟶ Bℤ` |
 | `MappingObject.lean` | Simplicial mapping objects in a closed category over simplicial sets |
 | `DiscreteSSet.lean` | Discrete simplicial sets, and when a retraction onto one is a trivial fibration |
 | `SingularPath.lean` | The singular simplicial set of a path space |
@@ -509,6 +512,17 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `GmSmashLocalIso.lean` | `𝔾ₘ^{∧q}` and `Q_q` have the same Nisnevich sheaf (V4, step 1): the comparison map is locally injective and locally surjective on the affine smooth schemes, covers by finitely many clopen parts refined by affine opens |
 | `GmSmashAffineLine.lean` | `Q_q` is `𝔸¹`-invariant (V4, step 2): idempotent polynomials over a reduced ring are constant, so clopen parts of `𝔸¹ × X` are pulled back from `X`, as units are |
 | `GmSmashSpace.lean` | `Q_q` as a pointed space that is local and discrete (V4, step 3): motivically fibrant, its homotopy groups in positive simplicial degree vanish |
+| `LocallyConstantSheaf.lean` | Locally constant functions on smooth schemes over a field: they glue, are `𝔸¹`-invariant and extend from `U ×_X V` to `V` (`H¹_Nis = 0`, V5, step 1); the constant sheaf as a discrete motivic space |
+| `GmClopen.lean` | A locally constant function on `𝔾ₘ × V` is determined by its restriction to the unit section |
+| `MotivicFlasque.lean` | A second criterion for motivic fibrancy: strict pullbacks along Kan fibrations for distinguished squares, and `𝔸¹`-invariance |
+| `ConstantKan.lean` | The locally constant functions with values in a Kan complex are motivically fibrant, over a field; restriction along the unit section of `𝔾ₘ × V` is an isomorphism on them |
+| `CircleModel.lean` | The sheaf `C(-, Bℤ)` has no homotopy groups above `π₁` |
+| `MotivicTrivialFibration.lean` | The generating maps of the motivic model lift against objectwise trivial fibrations |
+| `MotivicWeakComparison.lean` | Two maps out of a fibrant replacement `R` of `A` that agree on `A`: if one is an objectwise weak equivalence, so is the other |
+| `MotivicFibrantCoproduct.lean` | A motivically fibrant presheaf takes finite disjoint unions to products, up to weak equivalence |
+| `ComponentsPresheaf.lean` | The product `V ↦ ∏_c R(V_c)` over the connected components, over a field |
+| `SphereContraction.lean` | The contractions of the homotopy sheaves of the simplicial spheres vanish: a constant space is compared with the locally constant functions into a Kan complex |
+| `CircleContraction.lean` | The simplicial circle has no motivic homotopy sheaves above `π₁` |
 | `MotivicHomotopy.lean` | The motivic homotopy sheaves `π_{a,b}`, for `a ≥ b + 1` |
 | `MotivicHomotopySet.lean` | The motivic homotopy sheaves `π_{a,b}` as sheaves of sets, for `a ≥ b` |
 | `MotivicLiftUnique.lean` | The suspension map does not depend on the chosen extension |
@@ -593,6 +607,7 @@ use Morel's axioms (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltratio
 | `MilnorWittFiltration.lean` | The filtration of `K^{MW}_*(F(T))` by the degrees of the entries |
 | `SmKTheory.lean` | Milnor–Witt and Milnor K-theory on all morphisms of smooth schemes |
 | `SmKTheoryMaps.lean` | Maps of these sheaves; the powers `𝐈ⁿ` of the fundamental ideal and `K^{MW}_n/6h` |
+| `FundamentalIdealSections.lean` | The sections of `𝐈ⁿ` over the base field are the `n`-th power of the fundamental ideal of the Witt ring |
 
 ### `Theory/KTheory/`: Vector bundles, Quillen's K-theory, Grothendieck–Witt theory and $\mathbf{KQ}$
 

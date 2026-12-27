@@ -140,6 +140,9 @@ serre_rational_unstable_q
 serre_rational_unstable_zero
 serre_stem_1
 serre_stem_2
+simplicial_circle_contracted
+simplicial_circle_higher_vanishing
+simplicial_sphere_contracted
 so2_circle
 so2_circle_zero
 so4_splitting

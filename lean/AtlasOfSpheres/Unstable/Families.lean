@@ -78,7 +78,12 @@ Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/s
 theorem simplicial_sphere_contracted (k : Type*) [Field k] [PerfectField k] (s b : ℤ) (h : s ≥ 2 ∧ b ≥ 1) (h1 : 0 ≤ s) (h2 : 0 ≤ s + b) (h3 : 0 ≤ b) :
     AbSheaf.Iso (UnstablePi k (MotSphere k s.toNat 0) (Int.toNat (s + b)) b.toNat) (ZeroSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨hs, hb⟩ := h
+  obtain ⟨m, rfl⟩ : ∃ m : ℕ, s = ((m + 2 : ℕ) : ℤ) := ⟨(s - 2).toNat, by omega⟩
+  obtain ⟨w, rfl⟩ : ∃ w : ℕ, b = ((w + 1 : ℕ) : ℤ) := ⟨(b - 1).toNat, by omega⟩
+  have e : Int.toNat (((m + 2 : ℕ) : ℤ) + ((w + 1 : ℕ) : ℤ)) - (w + 1) - 1 = m + 1 := by omega
+  simp only [Int.toNat_natCast, UnstablePi, e]
+  exact nonempty_motivicPiAb_sphere k (m + 2) m w
 -- ATLAS-STUB-END: simplicial_sphere_contracted
 
 -- ATLAS-STUB-BEGIN: simplicial_sphere_degree  sha256:8448abc3ac37abde
@@ -120,7 +125,10 @@ Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/s
 theorem simplicial_circle_contracted (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 1) (h1 : 0 ≤ 1 + b) :
     GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 1 0) (Int.toNat (1 + b)) b.toNat) (AbSheaf.toGrp (ZeroSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨w, rfl⟩ : ∃ w : ℕ, b = ((w + 1 : ℕ) : ℤ) := ⟨(b - 1).toNat, by omega⟩
+  have e : Int.toNat (1 + ((w + 1 : ℕ) : ℤ)) - (w + 1) - 1 = 0 := by omega
+  simp only [Int.toNat_natCast, UnstablePiGrp, e]
+  exact nonempty_motivicPiGrp_sphere k 1 w
 -- ATLAS-STUB-END: simplicial_circle_contracted
 
 -- ATLAS-STUB-BEGIN: simplicial_circle_higher_vanishing  sha256:c6730ed0431041cb
@@ -130,7 +138,12 @@ Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/s
 theorem simplicial_circle_higher_vanishing (k : Type*) [Field k] [PerfectField k] (s b : ℤ) (h : s ≥ 2 ∧ b ≥ 0) (h1 : 0 ≤ s + b) (h2 : 0 ≤ b) :
     AbSheaf.Iso (UnstablePi k (MotSphere k 1 0) (Int.toNat (s + b)) b.toNat) (ZeroSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  obtain ⟨hs, hb⟩ := h
+  obtain ⟨n, rfl⟩ : ∃ n : ℕ, s = ((n + 2 : ℕ) : ℤ) := ⟨(s - 2).toNat, by omega⟩
+  obtain ⟨w, rfl⟩ : ∃ w : ℕ, b = (w : ℤ) := ⟨b.toNat, by omega⟩
+  have e : Int.toNat (((n + 2 : ℕ) : ℤ) + (w : ℤ)) - w - 1 = n + 1 := by omega
+  simp only [Int.toNat_natCast, UnstablePi, e]
+  exact nonempty_motivicPiAb_circle k n w
 -- ATLAS-STUB-END: simplicial_circle_higher_vanishing
 
 -- ATLAS-STUB-BEGIN: aww_a3_witt_line  sha256:84e223b285519751

@@ -17,18 +17,19 @@ homology of `Sⁿ`. Write `n = m + 3` with `m` even.
    positive degrees.
 2. Let `E → ΩSⁿ` be the `(m + 2)`-connected cover. Its fibres are spaces `K(ℤ, m + 1)`, which by
    induction have the rational homology of `Sᵐ⁺¹`. So
-   `AtlasOfSpheres.Gysin.isZero_homology_of_simplyConnected` applies: `E` has no rational homology in
-   positive degrees.
+   `AtlasOfSpheres.Gysin.isZero_homology_of_simplyConnected` applies: `E` has no rational homology
+   in positive degrees.
 3. By the Hurewicz theorem modulo torsion the homotopy groups of `E` are torsion. They are those of
    `ΩSⁿ` above degree `m + 2`.
-4. The homotopy fibre of `Sⁿ → K(ℤ, n)` then has torsion homotopy groups, hence no rational homology,
-   and `Sⁿ → K(ℤ, n)` is an isomorphism on rational homology.
+4. The homotopy fibre of `Sⁿ → K(ℤ, n)` then has torsion homotopy groups, hence no rational
+   homology, and `Sⁿ → K(ℤ, n)` is an isomorphism on rational homology.
 
 ## Main results
 
 * `AtlasOfSpheres.LoopPowers.mulSphereEquiv`: `H_q(ΩSⁿ⁺¹) ≅ H_{q+n}(ΩSⁿ⁺¹)`, `n` even.
 * `AtlasOfSpheres.LoopPowers.homologyMap_eq_zero`: the vanishing in step 1.
-* `AtlasOfSpheres.LoopPowers.eilenbergMacLaneSphere_odd`: the rational homology of `K(ℤ, n)`, `n` odd.
+* `AtlasOfSpheres.LoopPowers.eilenbergMacLaneSphere_odd`: the rational homology of `K(ℤ, n)`, `n`
+  odd.
 * `AtlasOfSpheres.LoopPowers.isMulTorsion_spherePi_odd`: the theorem.
 
 *Generality.* The results on the homology of `ΩSⁿ⁺¹` hold over every field of characteristic zero.
@@ -71,8 +72,8 @@ theorem injective_mulSphere (hm : Even (m + 2))
   have h2 : (j : F) + 2 ≠ 0 := by exact_mod_cast Nat.succ_ne_zero (j + 1)
   exact smul_ne_zero h2 hj h'
 
-/-- *The rational homology of `ΩSⁿ⁺¹` is periodic*: `H_q(ΩSⁿ⁺¹) ≅ H_{q+n}(ΩSⁿ⁺¹)` for `n` even, over a
-field of characteristic zero. -/
+/-- *The rational homology of `ΩSⁿ⁺¹` is periodic*: `H_q(ΩSⁿ⁺¹) ≅ H_{q+n}(ΩSⁿ⁺¹)` for `n` even, over
+a field of characteristic zero. -/
 def mulSphereEquiv (hm : Even (m + 2))
     (hlow : ∀ i, 0 < i → i < m + 2 → Subsingleton (Hom' F i (ML m))) (q : ℕ) :
     Hom' F q (ML m) ≃ₗ[F] Hom' F (q + (m + 1 + 1)) (ML m) :=
