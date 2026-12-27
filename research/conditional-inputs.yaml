@@ -3861,18 +3861,34 @@ inputs:
     with: [TwoPrimary104.lean#table104Six, TwoPrimary104.lean#table104Permanent]
     used_in: [twoPrimary_stableStem_104]
     kind: table
-    claim: 'The Adams spectral sequence of the sphere at 2 has in stem 104 these 51 classes on its page 2, with these fates. The table leaves one differential open in the stem, on (104,9), base 1, from d_6 on; a target in filtration 15 or more of the stem 103 is only (103,15), beside the image of J in the filtrations 49 to 52, so the open class supports a d_6 or is permanent. The two lists are these two cases. No line of the stem 105 is open, so nothing else is hit.'
+    claim: 'The Adams spectral sequence of the sphere at 2 has in stem 104 these 51 classes on its page 2, with these fates. The table leaves one differential open in the stem, on (104,9), base 1, from d_6 on; a target in filtration 15 or more of the stem 103 is only (103,15), beside the image of J in the filtrations 49 to 52, which survives (standard, not a row of the table), so the open class supports a d_6 or is permanent. The two lists are these two cases. No line of the stem 105 is open, so nothing else is hit.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 103, 104 and 105; the open line is (104,9), base 1, level 9994, target [NULL]'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: 'a21c113894fc'
+      verdict: confirmed
+      read: 'S0_AdamsE2_ss.csv, stems 103, 104, 105, all rows, compared by a program of my own; arXiv 2412.10876v2, Notation 3.5 (p. 13), (3.3), (3.4); proofs_csv, the depth-0 rows of S0 (104,9); TwoPrimary104.lean'
+      note: 'Both lists have 51 lines and agree with the table as multisets of (filtration, fate); the only difference is (104,9), base 1 (level 9994, [NULL], open from d_6 on), which is "supports 6" in one list and "permanent" in the other. It is the only open line of the stem. The proof table has d_3 = 0 and d_4 = 0 on it, and an unresolved row for d_6. For the target: in stem 103, filtration 15 or more, only (103,15), base 0, and the four classes in the filtrations 49 to 52 have level 9000; every other line there is hit or supports a shorter d_2 to d_4, so it is gone on page 6. (103,15) is d_6 exactly. The table alone does not exclude a d_40 to d_43 onto 49 to 52; that needs that the image of J in the stem 103 survives (order 16, four classes). The card uses this but does not say it as a separate, standard input. Stem 105 has no open line, and the differentials from 105 to 104 and from 104 to 103 match the hit lines one to one in number, filtration and length, so nothing else in the stem 104 can be hit. The lists rest on the permanence claims (level 9000) of the table, which I did not check.'
+      after: 'The claim now says that the image of J survives by a standard theorem, not by a row.'
   - id: lifts-104
     lean: TopCell.lean#Lifts.lifts
     used_in: [twoPrimary_stableStem_104]
     kind: table
-    claim: 'In stem 104 every element of filtration 6, 13, 16, 17 or 51 comes from the top cell of S/2, up to elements of higher filtration. In each of these filtrations one class is left. Four have a row of the map to the top cell, from (105,6), (105,13), (105,15) with jump 1, and (105,51). For (104,17) the table says that it comes from the top cell with jump 10, without a name for the source.'
+    claim: 'In stem 104 every element of filtration 6, 13, 16, 17 or 51 comes from the top cell of S/2, up to elements of higher filtration. In each of these filtrations one class is left. Four have a row of the map to the top cell, from (105,6), (105,13), (105,15) with jump 1, and (105,51). For (104,17) the table says that it comes from the top cell with jump at most 10, without a name for the source.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 1, stem 105: (6,0), (13,0), (15,1), (51,0); iC = 2, stem 104: (6,0), (13,0), (51,0) level 0, (16,0) level 1, (17,0) level 10, target [NULL]; S0_AdamsE2_ss.csv, the classes of level 9000'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '47cf73e43078'
+      verdict: partly
+      read: 'cofseq_S0__C2__S0.csv, iC = 1 stem 105 and iC = 2 stem 104, all rows; C2_AdamsE2_ss.csv, stems 105 and 106; S0_AdamsE2_ss.csv, stem 104; Notation 3.6 (p. 15), (3.3), (3.4) (p. 13); proofs_csv, the depth-0 rows of S0__C2__S0 in the stems 103 to 105; `Lifts` in TopCell.lean'
+      note: 'The field is right, but the card reads level 10 of (104,17) as the jump; it is only an upper bound. The rows for 6, 13, 16 and 51 are as the card says: (105,6), (105,13), (105,51) with jump 0 and (105,15), base 1, with jump 1 onto (104,16). In each of the filtrations 6, 13, 16, 17, 51 exactly one line has level 9000 and the others are hit or support, so one class is left. For (104,17), level 10 with [NULL] does mean that the class is hit, so it comes from the top cell. But it does not mean "with jump 10": the class lies in the image of the extensions of jump at most 10. The proof table has this as the row "d_11: nothing -> 0". In all 11 unnamed rows of iC = 2 up to stem 125 that I listed, the level is a jump of an unresolved possible source in 10 cases, and the largest such jump in 9. Possible sources here are (105,16) with jump 1 (level 9999, [NULL]), (105,9) with jump 8 and (105,7) with jump 10. (105,16) is the likely one: it is the source unless (106,9) hits it by its open d_7. The card should say "with jump at most 10". This does not matter for the field, which asks only for some x with y - q(x) one filtration higher: for y on the class this is the statement of the row, for y above the class take x = 0. A second argument for (104,17): twice such an element lies in filtration 18 or more, where only (104,51) is left, and (104,51) has a non-zero image in S/2 (jump 0), so it is not a double as long as its image is not hit. The field does not depend on (104,9): it speaks only of the five listed filtrations, whose lines are the same in both cases, and 9 is rightly not listed. The Lean field lets M and q be any group and homomorphism with 2q = 0, which is weaker than the topology and does no harm.'
+      after: 'The claim now says "with jump at most 10".'
   - id: ten-104
     lean: TwoPrimary104.lean#Stem104Two.ten
     used_in: [twoPrimary_stableStem_104]
@@ -3880,4 +3896,47 @@ inputs:
     claim: 'Stem 104: no element of filtration exactly 10 is divisible by 2. One class is left there, (104,10), base 0. Its row for S -> S/2 has jump 1 and goes to (104,11), base 0, of S/2, which has level 9000 and is not hit: the open differentials out of the stem 105 of S/2 are on (105,7) from d_7 on and on (105,9) from d_5 on, so they end in filtration 14 or more. So the image in S/2 of an element of filtration 10 is not zero.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 0, (104,10), base 0: target base 0, level 9999; C2_AdamsE2_ss.csv, (104,11), and stem 105: (7,0) level 9993, (9,"0,1") level 9995'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+    checked:
+      by: a fresh agent (claude-opus-5-6)
+      date: '2026-12-27'
+      statement: '88de9add8a84'
+      verdict: confirmed
+      read: 'cofseq_S0__C2__S0.csv, iC = 0 stem 104 and iC = 2 stem 104; C2_AdamsE2_ss.csv, stems 104 and 105, all rows; proofs_csv, row S0__C2__S0:0 (104,10), r = 1; `Stem104Two.ten`'
+      note: 'The row (104,10) -> (104,11), base 0, has jump 1 (level 9999; reason in the proof table: SynCs). (104,11), base 0, of S/2 has level 9000. The only open lines of the stem 105 of S/2 are (105,7), base 0, from d_7 on, and (105,9), base "0,1", from d_5 on; both end in filtration 14 or more, and no resolved line hits (104,11), base 0 (the d_2 there hits base 1). So the image is not hit. It holds for every element on the class: two such elements differ by one of filtration 11 or more, where S has nothing left in 11 and 12, so by one of filtration 13 or more, and its image lies in filtration 13 or more. So the image of every such element is not zero in filtration 11, and the element is not a double. The row iC = 2, (104,10), level 9997, [NULL], is another matter: it leaves 2 times the class open from jump 3 on, that is, from filtration 13 on. This is the open extension behind j >= 1.'
+  - id: j-tables-123
+    lean: TwoPrimary123.lean#Stem123Two
+    with: [TwoPrimary123.lean#jTable123Twelve, TwoPrimary123.lean#jTable123Permanent]
+    used_in: [twoPrimary_stableStem_123]
+    kind: table
+    claim: 'The Adams spectral sequence of the sphere at 2 has in stem 123 these 80 classes on its page 2, with these fates. The table leaves one differential open in the stem, on (123,9), base "0,1", from d_12 on. Its only targets in stem 122 are (122,21) by a d_12, and (122,62), which is in the image of J (eta times mu) and not hit. So the open class supports a d_12 or is permanent, and the two lists are these two cases. No line of the stem 124 is open, so nothing else is hit.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 122, 123 and 124; the open line is (123,9), base "0,1", level 9988, target [NULL]'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
+  - id: lifts-123
+    lean: TopCell.lean#Lifts.lifts
+    used_in: [twoPrimary_stableStem_123]
+    kind: table
+    claim: 'In stem 123 every element of filtration 17, 18 or 63 comes from the top cell of S/2, up to elements of higher filtration. In each of these filtrations one class is left. For 17 and 63 the row has jump 0; for (123,18), base "0,1", the table says that it comes from the top cell with jump at most 11, without a name for the source.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 1, stem 124: (17,0) and (63,0) to base 0, level 10000; iC = 2, stem 123: (17,0) and (63,0) level 0, (18,"0,1") level 11, target [NULL]; S0_AdamsE2_ss.csv, the classes of level 9000'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: e-123
+    lean: JSummand.lean#Splitting.e_top
+    with: [JSummand.lean#Splitting.e]
+    used_in: [twoPrimary_stableStem_123]
+    kind: print
+    claim: 'In stem 123 = 8*15 + 3 the 2-primary image of J is a cyclic group of order 8, a direct summand, and the e-invariant (with values in Z/8 on the 2-primary part) is not zero on the element of the highest Adams filtration, 63.'
+    sources:
+      - {ref: 'Adams, On the groups J(X), IV', locator: 'Theorems 1.5 and 1.6'}
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 3.4.16'}
+      - {ref: 'Bruner, Rognes, arXiv 2105.02601v3', locator: 'Remarks 1.3 and 1.4: the filtrations 61, 62 and 63'}
+  - id: j-steps-123
+    lean: JSummand.lean#Splitting.jTower
+    with: [JSummand.lean#steps]
+    used_in: [twoPrimary_stableStem_123]
+    kind: table
+    claim: 'The multiplications by 2 in the image of J of the stem 123: from filtration 61 to 62 and from 62 to 63. They are products with h_0.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2, stem 123: (61,0) and (62,0) to base 0 with level 9999'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}

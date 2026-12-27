@@ -9,7 +9,7 @@ with $`n + 2j = 6` and $`j \leq 1`, or $`n + 2j = 7` and $`j \leq 2`, if the hyp
 They are not proved in Lean, so nothing here proves the stem.
 
 The table leaves one differential open, on a class in $`(104, 9)`. It can only be a $`d_6` onto the
-class in $`(103, 15)`. *The theorem holds in both cases.* The steps:
+class in $`(103, 15)`, since the image of $`J` survives. *The theorem holds in both cases.* The steps:
 
 * All classes that are left but those in the filtrations $`9` and $`10` come from the top cell of
   $`S/2`, so they detect elements of order $`2` (`TopCellTable.card_multiples_le`). So $`2\pi` has
