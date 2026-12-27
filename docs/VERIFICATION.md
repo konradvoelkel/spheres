@@ -933,3 +933,7 @@ The checksums are the first 16 digits of SHA-256. The cited pages were read on p
 
 - **How far must a sphere stretch?** (new essay) and the problem `small_dilation_of_homotopy_classes`: Guth, arXiv 1211.1057v3 (SHA-256 `ed44a4710c44391a`), pp. 1–3, 67 and 68; Berdnikov–Manin, arXiv 1912.00590v3 (`c85c1c2bb90126fa`), pp. 1–3; Chambers–Manin–Weinberger, arXiv 1611.03513v3 (`26fc2131771a8477`), pp. 2 and 3; all on page images. **Ours:** the example with $\eta$ and a map of degree $d$, and the count of 10 open elements in $\pi_6(S^3)$. Gromov's papers were not read; his results are cited from the three papers. `tests/test_stretching_spheres.py` compares the table with the theorems.
 - **Erratum** `guth_2013_torsion_elements`.
+
+## Log, 2026-12-27 (Claude: second reading of the motivic passages)
+
+Another session read the passages on counting lines, characteristic 2 and the motivic sign against the cited papers and recomputed the formulas. Changed after it: that all 27 lines of the Fermat cubic have $D=1$ is now proved in the text (our argument); the theorem on four lines has its hypotheses; the injectivity in degree 3 is cited as the atlas cites it elsewhere; the remark that the conjecture on weights fails over $\mathbb{C}$ rests on pp. 4 and 5 of Dugger–Dundas–Isaksen–Østvær, where $\tau\nu$ is the example.

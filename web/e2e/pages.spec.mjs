@@ -849,7 +849,7 @@ test("notes and maps: a page each, linked from a line; old addresses arrive", as
   const w = watch(page, baseURL);
   await page.setViewportSize({ width: 1280, height: 800 });
   for (const [path, line, most] of [
-    ["/notes/", (id) => id, 10],
+    ["/notes/", (id) => id, 12.5], // one line for each note; 11.1 screens with 36 essays
     ["/maps/", (id) => `map-${id}`, 11],
   ]) {
     await page.goto(path);

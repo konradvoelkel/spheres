@@ -75,17 +75,17 @@ $$
 
 The rank is $15+12=27$, the number over $\mathbb{C}$. The signature is $15-12=3$, and this is a law for the real lines: those with $D=1$ minus those with $D=-1$ are always 3, while pairs of complex lines contribute $\langle1\rangle+\langle-1\rangle$. Over a finite field one can read off the discriminant and gets a rule modulo 2.
 
-Take the surface $x^3+y^3+z^3+w^3=0$ over $\mathbb{Q}$. Three lines are rational, such as $x+y=z+w=0$. The other 24 come in 12 pairs over $\mathbb{Q}(\sqrt{-3})$. If $D=1$ for all of them, the sum is
+Take the surface $x^3+y^3+z^3+w^3=0$ over $\mathbb{Q}$. Three lines are rational, such as $x+y=z+w=0$. The other 24 come in 12 pairs over $\mathbb{Q}(\sqrt{-3})$. All of them have $D=1$. To see this, take the line $x=-uy$, $z=-vw$ with $u^3=v^3=1$, and $(y:w)$ as coordinates on it. The plane $b(x+uy)=a(z+vw)$ cuts out a conic which meets the line where $au^2y^2+bv^2w^2=0$. So the two points are exchanged by $(y:w)\mapsto(-y:w)$, and the fixed points $(1:0)$ and $(0:1)$ are defined wherever the line is. The sum is therefore
 
 $$
 3\,\langle1\rangle+12\,\bigl(\langle2\rangle+\langle-6\rangle\bigr).
 $$
 
-This is the form of the theorem in disguise. The numbers 2 and 6 are sums of four squares, so $4\langle2\rangle=4\langle1\rangle$ and $4\langle-6\rangle=4\langle-1\rangle$. (The example is worked out by us; that $D=1$ here is shown in the paper over finite fields, p. 2.)
+This is the form of the theorem in disguise. The numbers 2 and 6 are sums of four squares, so $4\langle2\rangle=4\langle1\rangle$ and $4\langle-6\rangle=4\langle-1\rangle$. (The example is worked out by us; the paper has it over finite fields, p. 2.)
 
 The form can forbid what the numbers allow. No cubic surface over $\mathbb{Q}$ has 27 rational lines of which 13 have $D=1$, 12 have $D=-1$ and two have $D=3$. Rank, signature and discriminant would be right, but at the prime 3 the forms $\langle3\rangle+\langle3\rangle$ and $\langle1\rangle+\langle1\rangle$ differ [@KassWickelgren2021, p. 3].
 
-A smaller count of the same kind: four lines in space in general position are met by exactly two lines. As a form the answer is $\langle1\rangle+\langle-1\rangle$ [@SrinivasanWickelgren2021, Theorem 1, p. 2]. So if both lines are real, they have opposite signs.
+A smaller count of the same kind: four lines in space in general position are met by exactly two lines, if the field is algebraically closed. Over another field the two may be a conjugate pair. If each of the four lines is defined over $k$, and the characteristic is not 2, the answer as a form is $\langle1\rangle+\langle-1\rangle$ [@SrinivasanWickelgren2021, Theorem 1, p. 2]. The form of a line is $\langle\lambda-\mu\rangle$, the difference of two cross-ratios: of its four points on the given lines, and of the four planes that it spans with them. So if both lines are real, they have opposite signs.
 
 ## Why Milnor–Witt K-theory
 

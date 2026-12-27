@@ -91,8 +91,8 @@ theorem bh_eta_periodic_stems_odd_only (k : Type*) [Field k] [PerfectField k] (h
   sorry
 -- ATLAS-STUB-END: bh_eta_periodic_stems_odd_only
 
--- ATLAS-STUB-BEGIN: rondigs_eta_periodic_char2  sha256:424b61f63ce426f2
-/-- Atlas family `rondigs_eta_periodic_char2`: Characteristic $`2`: Witt sheaves in all stems but 1.
+-- ATLAS-STUB-BEGIN: rondigs_eta_periodic_char2  sha256:70724a97c4b80f2e
+/-- Atlas family `rondigs_eta_periodic_char2`: η-periodic stems in characteristic $`2`.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`2` (requires: none).
 Value: W. See [the atlas](https://spheres.konradvoelkel.com/eta-periodic/f/rondigs_eta_periodic_char2/). -/
 theorem rondigs_eta_periodic_char2 (k : Type*) [Field k] [CharP k 2] (m : ℤ) (h : m = 0 ∨ m ≥ 2) :
