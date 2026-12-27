@@ -453,9 +453,7 @@ def _split_evaluation(
     kind = "motivic_sl" if map_id == "eval_msl" else "motivic_sp"
     target = _integers(affine("evaluation", kind, "motivic_unstable")[0])
     p, q = (nexpr(target[i], ctx) for i in "pq")
-    composite = (
-        f"e.onSections {a} {b}{OMEGA} ∘ {f} {k} {n} {a} {b}{OMEGA * 2}"
-    )
+    composite = f"e.onSections {a} {b}{OMEGA} ∘ {f} {k} {n} {a} {b}{OMEGA * 2}"
     return (
         f"∃ e : PiZigzag (MotPunctured {k} {base.format(n=n)}) (MotSphere {k} {p} {q}), "
         + PROPERTY[mr.property].format(f=composite)
