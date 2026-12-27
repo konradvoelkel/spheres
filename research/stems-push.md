@@ -1,9 +1,9 @@
 # A push for new stable stems (2026-12-26)
 
-**State:** done. Nine whole groups are argued, each by our own unrefereed argument on printed sources, the tables of Lin–Wang–Xu (LWX)
+**State:** done. Ten whole groups are argued, each by our own unrefereed argument on printed sources, the tables of Lin–Wang–Xu (LWX)
 and Isaksen–Wang–Xu (IWX), and our own tables. Konrad decided on 2026-12-26 that they enter as "concluded here"; 85, 93, 94, 109 and 110 are
 in the atlas since then. A later round the same day settled the group in 86 (§10) and the 2-primary orders in 95, 96, 98 and 108 (§§11 to 13), the order in 101 and the groups in 96, 102 and 108 (§§14 to 17), and narrower ranges in 116, 119, 120, 127 and 128 (§18), again ours and unrefereed;
-Konrad decided on 2026-12-26 that these enter too. The detailed reports,
+Konrad decided on 2026-12-26 that these enter too. On 2026-12-27 came the group in 105 (§19), a $\mathbb{Z}/4$ in 106 (§20), short lists for 95, 98 and 101 (§21) and five more ranges (end of §18), also with his word. The detailed reports,
 code and runs are local (shared notes of the push, and `caches/stems-push/` on the larger disk), not in the repository.
 
 Konrad asked (2026-12-26) for ten routes worked in parallel, then five, then two, then one merge, with the goal of at least one stable
@@ -22,12 +22,13 @@ stem nobody has settled. Workers were background agents of one session (the app 
 | 96 | $\mathbb{Z}/8\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^3$ | §17, order §13 | a second worker, own readers; it repaired two steps. The weakest of the table |
 | 102 | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^7\oplus(\mathbb{Z}/3)^2$ | §16, order §13 | a second worker, own readers; it replaced one step |
 | 108 | $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/3$ | §15, order §12 | a second worker, own readers |
+| 105 | $(\mathbb{Z}/2)^6$ | §19, order `stem-bounds.md` §6 | a second worker, own program; it shortened the last step |
 
 Nothing at $p\ge5$ beyond what the table shows. In 85 and 86 the published sources (IWX v3, Table 1) leave two groups each; 93 had its order
 ($2^8\cdot3^2\cdot5\cdot7$) and an open extension; 109 and 110 had their 2-primary parts in the atlas (our conclusions from LWX) and no
 3-primary group in print.
 
-Only the order at 2: 95 ($2^{16}$), 98 ($2^6$), 101 ($2^7$), §§11, 13 and 14. Still reduced to one question (§6): 104; the order in stem 105 is settled ($2^6$, `stem-bounds.md` §6, ours). A 3-primary table for 111 to 158 and a gap in a 2025 paper at stem 129 (§7).
+The order at 2 and a short list of groups: 95 ($2^{16}$), 98 ($2^6$), 101 ($2^7$), §§11, 13, 14 and 21. Still reduced to one question (§6): 104. A 3-primary table for 111 to 158 and a gap in a 2025 paper at stem 129 (§7).
 
 ## 2. Stem 93
 - 2-primary: LWX leave no differential open; eight classes survive (filtrations 5, 10, 11, 13 three times, 14, 15).
@@ -109,10 +110,10 @@ The group is argued in §10; what stands here is the way to it, and how to read 
 | Stem | 2-primary | The question |
 |---|---|---|
 | 94 | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ (published range of the order $2^6$–$2^7$) | settled below; whether $y_{94,10}$ (= $e_5\in\mathrm{Ext}^{6,100}_{BP_*BP}$) is a permanent cycle stays open and is not needed |
-| 98 | $2^6$ | settled: $d_8(M_1h_2)=h_0^3h_3x_{91,11}$ (§11, ours, unrefereed); the group is open |
-| 101 | $2^7$ | settled: $d_9(x_{101,7})=0$ (§14, ours, unrefereed); the group is open |
+| 98 | $2^6$ | settled: $d_8(M_1h_2)=h_0^3h_3x_{91,11}$ (§11, ours, unrefereed); two groups are left (§21) |
+| 101 | $2^7$ | settled: $d_9(x_{101,7})=0$ (§14, ours, unrefereed); two groups are left (§21) |
 | 104 | $2^6$ or $2^7$ | $d_6(h_0h_3x_{97,7})=e_0g\,x_{66,7}$? |
-| 105 | $2^6$ | settled: $d_{12}(C_1)=0$ (`stem-bounds.md` §6, ours, unrefereed); the group is open |
+| 105 | $2^6$ | settled: $d_{12}(C_1)=0$ (`stem-bounds.md` §6, ours, unrefereed); the group in §19 |
 | 108 | $2^3$ | settled: $d_4(h_0x_{108,6})=h_0^2\Delta h_6g$ (§12, ours, unrefereed); the group in §15 |
 
 **Stem 94 (worker c5, 2026-12-26; ours, unrefereed; in the atlas as `classical_stable_pi_94`):** $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ at 2, without
@@ -353,4 +354,46 @@ And $g^6$ (120,24) is not hit: $\bar\kappa^6\ne0$ (Behrens, Hill, Hopkins and Ma
 (b) The $d_4$ in the cofibres of 2 and σ are machine rows of LWX.
 *What would refute it:* a differential onto one of the classes of the table.
 
-*Not used.* A lower end 8 in stem 128 has been found and has had one reader. That $d_0x_{107,12}$ supports a $d_4$ also bears on stem 121, whose range is left as it was.
+**Added on 2026-12-27** (Konrad's word of that day; ours, unrefereed, read by a second instance of Claude with a program of its own): 7 to 9 in stem 112, 7 to 10 in 113, 3 to 9 in 121, 16 to 24 in 127 and 9 to 20 in 128.
+- *112, 113.* In the complex CW_2_A_eta of LWX $d_6(x_{113,10})$ contains $x_{112,16}$. So $x_{113,10}$ supports a differential, and each of the two stems loses a class at the upper end.
+- *121.* $d_4(d_0x_{107,12})$ contains $x_{120,20}$ (above), so $d_0x_{107,12}$ (121,16) does not survive: the upper end falls to 9.
+- *128, lower end.* Both classes of (128,11) are permanent: the rule excludes $d_7$ onto $h_1x_{126,17}$ and $d_8$ onto $h_1x_{126,18}$ (weights), and $d_{10}$ onto (127,21). In $C\tau$ no differential arrives at $x_{128,18}$ (weight 65), $x_{128,20}$ and $h_1x_{127,16}$ (weight 66), so stem 129 does not hit them. The count then gives $2^9$.
+- *127, lower end.* $x_{127,16}$ (127,16) has weight 65 and is not hit for the same reason: $2^{16}$.
+- **Weak point:** without the table of $C\tau$, which in these stems is ours alone, only $2^8$ and $2^{15}$ are left. The rule was tried on 499 known differentials; none violates it, and 325 of them would show an error of one in the weight. The details are in [`stems-second-reading-116-128.md`](stems-second-reading-116-128.md) §§6 and 7.
+
+## 19. Stem 105: the group $(\mathbb{Z}/2)^6$ (2026-12-27; ours, unrefereed)
+
+**Claim.** $\pi_{105}^s\cong(\mathbb{Z}/2)^6$. The order at 2 is that of `stem-bounds.md` §6. $K$ is the kernel of $\pi_*S\to\pi_*L_{K(1)}S$, an ideal and here a complement of the image of $J$. $E_\infty$ in stem 105: filtrations 10, 18, 18, 21, and 52, 53 for $J$. $\{x\}$ is an element detected by $x$.
+
+1. **$\sigma u$ has filtration 10.** Let $u\in K_{98}$ be detected by $h_2x_{95,7}$ (98,8). In $C\sigma$ the class over it, (106,8)[1], has $d_2=i(g_2(A+A'))$. So $\sigma u$ is detected by the surviving class of (105,10); the ambiguity $h_3^2x_{91,8}$ does not matter.
+2. **$2\sigma u=0$.** $2\nu u=0$, since all of $F^9\pi_{101}$ over $h_2^2x_{95,7}$ is generated by elements of order 2 (lifts to $C2$). But $\nu\{h_2x_{95,10}\}$ is detected by $g^2A$ (101,14), by a $d_3$ in $C\nu$, and $\nu\{x_{98,14}\}$ by $h_2x_{98,14}\neq0$.
+   So $2u$ is 0 or $e=\bar\kappa\{e_0A\}$, up to an element of filtration 15 that $\sigma$ kills. And $\sigma\bar\kappa\in K_{27}=0$.
+3. **Nothing is divisible by 2.** $2\pi_{105}=2F^{18}$ is 0 or generated by an element $w$ on $g^3\Delta h_1g$ (105,21). Now $z=\sigma u$ has order 2, so it lifts to $\pi_{106}(C2)$; the lift can only be detected by $g_2[H_1][0]$ (106,9), after subtracting a multiple of $i\{C_1\}$. So this class is permanent. It and $i(C_1)$ were the only classes of stem 106 in $C2$ with an open differential.
+   So $i(g^3\Delta h_1g)$ is not hit, $i(w)\neq0$, and $w$ is not divisible by 2. Hence $2\pi_{105}=0$.
+4. **Odd primes.** Nothing: Ravenel's Tables A3.4 (p. 369) at 3 and A3.5 (p. 370) at 5 have no entry in stem 105; at 7 to 23 the $E_2$ page of our tables is 0 there; for $p\geq11$ the cokernel of $J$ begins in stem $2p(p-1)-2\geq218$; 106 is not divisible by 4, so there is no image of $J$ at an odd prime.
+
+The group of stem 98 and §11 are not used. **Checked:** a second instance of Claude built the proof again with a program of its own and could not refute it; the last step is its shorter version.
+Lin, Wang and Xu have the image of $g_2[H_1][0]$ permanent in CW_2_eta, which agrees. The two kinds of step were tried on 35 cases up to stem 90: never against the known group, 3 open; the cases are not independent of the data. **Weakest points:** $C_1$ is a permanent cycle by an argument of ours, and the rows in $C2$, $C\nu$ and $C\sigma$ are machine results that we did not prove again. A differential on $g_2[H_1][0]$ in $C2$ would refute it.
+
+## 20. Stem 106 contains $\mathbb{Z}/4$ (2026-12-27; ours, unrefereed)
+
+The only class of $C2$ over $C_1$ (106,6) is (107,6)[0], with $d_2=i(h_3x_{99,7})$, and $\mathrm{Ext}$ is 0 in (106,7). So $2\{C_1\}$ is detected by $h_3x_{99,7}$ (106,8). Nothing hits this class: $d_4$ on (107,5) goes to $h_0h_3x_{99,7}$, and (107,6) is open only from $d_6$ on.
+So $\{C_1\}$ has order at least 4, and the group contains a $\mathbb{Z}/4$. A second instance of Claude read it. **Weakest point:** $C_1$, as in §19. The order stays $2^4$ to $2^6$.
+
+## 21. Short lists for 95, 98 and 101 (2026-12-27; ours, unrefereed)
+
+At 2, given the orders of §§11, 13 and 14:
+
+| Stem | One of |
+|---|---|
+| 95 | $\mathbb{Z}/64\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^6$, $\mathbb{Z}/64\oplus(\mathbb{Z}/4)^3\oplus(\mathbb{Z}/2)^4$, $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$, $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^3$ |
+| 98 | $(\mathbb{Z}/2)^6$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$ |
+| 101 | $(\mathbb{Z}/2)^7$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ |
+
+- **98.** Every other class carries an element of order 2, and $2u\in\{0,e\}$ (§19, step 2). If $d_0gMg$ (99,18) survives, then $\eta e\neq0=2\eta u$, and the group is $(\mathbb{Z}/2)^6$. If $2u=e$, then $d_9(h_3x_{93,8})=d_0gMg$, and one of three differentials onto the bottom cell of the complex CW_sigma_nu_eta is not zero:
+  $d_6$ of (100,12)[0], $d_5$ of (100,13)[2,3], $d_4$ of (100,14)[0]. We could not exclude them. The other direction has a gap.
+- **101.** The images in $C2$ of the classes of filtration 9, 9, 11 and 14 cannot be hit; the open sources are (102,7)[0] from $d_8$ and (102,8)[0] from $d_7$. So $2\pi_{101}\subseteq F^{15}=\mathbb{Z}/2$.
+- **95.** $\mathbb{Z}/64$ is the image of $J$, and $K$ has order $2^{10}$. $F^{11}K$ is elementary abelian of order $2^5$. An element on $d_1h_6$ has order 2; twice the one on $h_1x_{94,8}$ is $b$, on a class of $F^{11}$. With $c$ on $h_2g_3$ and $D$ on $\Delta h_1h_3h_6$ the group depends on $v=4c$ and $w=2D$ in $F^{11}K$ only: whether $v=0$, and on the span of $v,w,b$.
+  This leaves five groups. The fifth, $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^7$, needs $v$ on the class of $b$; then $\sigma v\neq0$, but $\sigma v=4\sigma c=0$, because $\pi_{102}$ has exponent 4 at 2 (§16, which does not use this list).
+
+A second instance of Claude read all three with a program of its own. **Weakest points:** the orders; for 98 the $d_3$ in $C\nu$ of §19; for 101 that the shorter differentials on the two open sources vanish, which LWX say.

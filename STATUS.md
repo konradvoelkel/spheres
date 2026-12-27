@@ -12,9 +12,9 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | What | Count |
 |---|---|
 | Atlases | 21: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional, c2_su, c2_spin, c2_sp, c2_exceptional, motivic_sl, motivic_sp, motivic_spin, motivic_exceptional, classical_spectra |
-| Entries | 136 (proved 106, open_unknown 30) |
+| Entries | 138 (proved 107, open_unknown 31) |
 | Families | 331 |
-| Tables | 139, with 6318 values |
+| Tables | 139, with 6316 values |
 | Rules | 73 |
 | Maps | 70 |
 | Map rules | 120 |
@@ -31,7 +31,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 
 | Section | `citation_checked` | `unverified` |
 |---|---:|---:|
-| Entries | 135 | 1 |
+| Entries | 137 | 1 |
 | Families | 329 | 2 |
 | Tables | 126 | 13 |
 | Rules | 73 | 0 |
