@@ -25,3 +25,10 @@ export function rawFormulas(html, max = 3) {
   }
   return found;
 }
+
+/** A formula with templates, the parameters as letters: "\\KM_{@{2*q-j}}" -> "\\KM_{2q-j}"; null where one
+ *  calls a function, or is a sum or a product that would have to be written another way. */
+export function templateTex(s) {
+  if (/@\{[^{}]*[^a-z0-9+*{} -][^{}]*\}|@\{[^{}]*[a-z]{2}|@\{[^{}]*[a-z]\*|\/@\{[^{}]*[+-]/.test(s)) return null;
+  return templateText(s);
+}
