@@ -45,7 +45,7 @@ def test_the_table_is_what_the_program_gives() -> None:
         if ("c2_unstable", (p, q, a, b)) not in known()
         and (p, q, b) != (2, 1, 2)  # in `c2_unstable_split_groups`
     }
-    assert len(entered) == 176
+    assert len(entered) == 183
     assert {k: (v["latex"], v["plain"]) for k, v in entered.items()} == computed
 
 
