@@ -9,6 +9,7 @@ from typing import Any
 
 import pytest
 import sync_lean_stubs as S
+from atlas import lean
 from conftest import ROOT, real_plain
 
 
@@ -91,7 +92,7 @@ def test_a_block_that_stands_twice_is_an_error(repo: Path) -> None:
     """Git put one block into a file twice when it merged two branches (2026-12-27); Lean says so after minutes."""
     f = repo / "lean/AtlasOfSpheres/Unstable/S_2_1.lean"
     text = f.read_text()
-    block = next(S.L.MARKER_BLOCK.finditer(text))
+    block = next(lean.MARKER_BLOCK.finditer(text))
     f.write_text(text.replace(block[0], f"{block[0]}\n{block[0]}"))
     _, _, errors = S.plan(atlas(), force=False)
     assert [e for e in errors if "stands there 2 times" in e] == errors != []

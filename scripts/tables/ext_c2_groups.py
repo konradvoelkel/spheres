@@ -670,10 +670,11 @@ class Bounds:
                 m = self.t.transfer.get(d)
                 if not self.there(d) or f not in self.size[x] or not m:
                     continue
-                assert len(m) == 1, (name, len(m))
-                if not S.inside(self.page, m[0], d):
+                (image,) = m
+                assert image is not None, name
+                if not S.inside(self.page, image, d):
                     continue
-                z = self.page.coordinates(m[0], d)
+                z = self.page.coordinates(image, d)
                 if not z:
                     continue
 
@@ -713,7 +714,9 @@ class Bounds:
         """On the cell -13, 4 i kappabar = eta^2 kappabar on the cell -15: the transfer in the weight 15, and rho takes the one in the weight 16 to it. The
         element has the filtration of z, and 2 kills it, which leaves one class."""
         c, s, f = 7, *ELEMENTS["eta^2 kappabar"][:2]
-        z = self.page.coordinates(self.t.transfer[c, s, f][0], (c, s, f))
+        image = self.t.transfer[c, s, f][0]
+        assert image is not None
+        z = self.page.coordinates(image, (c, s, f))
         for k in (0, 1):
             x = (c, s + k)
             (v,) = (
