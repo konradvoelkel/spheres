@@ -31,6 +31,8 @@ In stem 101 only the 2-primary part is ours; the 3-primary part, $(\mathbb{Z}/3)
 
 **How sure.** Everything rests on the dataset, which we read and did not compute again. The arguments for 85, 86, 93, 94, 96, 101, 102, 105 and 108 were checked by a second instance of Claude, which repaired steps in several. The groups in 109 and 110 were derived again by two others. The readings of 84, 90, 91, 92 and 97 had no second reader; the same way of reading contradicts no known group in the stems below. **The weakest is stem 96:** its $\mathbb{Z}/8$ rests on one computed value, which two programs give; without it three groups are possible.
 
+The steps from the dataset and the arguments to these groups are checked in Lean, for stems 95 and 98 to the short lists: they are [proved from named hypotheses](/lean/#conditional). Lean does not check the hypotheses.
+
 {{list_stems}}
 
 ## Unstable groups of spheres

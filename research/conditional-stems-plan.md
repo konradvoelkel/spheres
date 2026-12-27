@@ -1,6 +1,6 @@
 # Plans for further conditional Lean work on the stable stems
 
-> 2026-12-26. A to E are built (Konrad, 2026-12-26), E without its step 2; F and much beyond it since 2026-12-27; G to I are proposed, and nothing of them is decided. What exists is in `conditional-stems.md`: every stem up to 98, and 101, 102, 105, 106, 108, 109 and 110, a few of them only up to two or three groups. Konrad asked for extensive plans.
+> 2026-12-26. A to E are built (Konrad, 2026-12-26), E without its step 2; F and much beyond it since 2026-12-27; G and H are proposed, and nothing of them is decided; I is done. What exists is in `conditional-stems.md`: every stem up to 98, and 101, 102, 105, 106, 108, 109 and 110, a few of them only up to two or three groups. Konrad asked for extensive plans.
 > *Conditional* means: a theorem with named hypotheses that are not proved in Lean. No such theorem proves a stem.
 
 ## 1. The answer in short
@@ -121,7 +121,9 @@ Step 4 is not done in Lean; the blind test of the ledger to the stem 108 was don
 The last row is the one large idea here: a **checker for LWX's proofs**, whose rules (Leibniz, naturality, exactness) are hypotheses and whose steps the kernel or a proved program replays. It would turn "machine-proved by others" into "checked by
 us from named rules". First question, an hour of reading at most: how many proof rows does the stem 110 depend on? The number decides.
 
-### I. Showing it (needs Konrad)
+### I. Showing it (done 2026-12-27)
+
+Konrad, 2026-12-27: the site should mention these proofs. They have a section on `/lean/` (`#conditional`) and a sentence on `/new-results/`; no entry carries a mark. The proposal was:
 
 As proposed in `conditional-stems.md` §6: one line below the argument, a link to the cards of B, never the label or the count of "proved in Lean". With A it would apply to 71 stems, so the wording should be decided before A is shown anywhere.
 
@@ -155,6 +157,5 @@ The five rules of `conditional-stems.md` §8, and three from the work on 110 at 
 
 ## 6. For Konrad to decide
 
-1. Whether to stop here, or to go on with G or H, or with the products of E.
-2. The wording for the site (I), before anything is shown.
-3. Whether the inputs should also be read by a person outside; for the seven inputs of 110 at 2 this is perhaps the most useful single question to an expert.
+1. Whether to go on later with G or H, with the products of E, or with the unstable groups (`conditional-stems.md` §26).
+2. Whether the inputs should also be read by a person outside; for the seven inputs of 110 at 2 this is perhaps the most useful single question to an expert.

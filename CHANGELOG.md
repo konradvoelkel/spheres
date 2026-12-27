@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **The site says that there are conditional Lean proofs**: a section on [the Lean page](https://spheres.konradvoelkel.com/lean/#conditional), and a sentence on `/new-results/`. They count nowhere as proved (2026-12-27).
 - **Lean statements for 182 more items**: 171 orders of groups that stay open, and sums, first stems, bounds and a map; none is proved (2026-12-27).
 - **Lean statements for the split $F_4$, $E_6$, $E_7$ and $E_8$**: 64 items that had none are now stated, on TauCeti's Chevalley groups; none is proved. The plan for the other items without a statement: `research/lean-missing-statements.md` (2026-12-27).
 - **A new open problem**: [which Kervaire classes survive at an odd prime](https://spheres.konradvoelkel.com/open/#problem-odd_primary_kervaire_classes)? Settled for $p\geq5$; at $p=3$ there is a claimed answer by a language model of OpenAI (2026-12-27).
