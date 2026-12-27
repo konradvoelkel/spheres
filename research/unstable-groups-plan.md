@@ -1,6 +1,6 @@
 # Unstable groups from the unstable Adams spectral sequence
 
-> **State:** a plan (2026-12-26). Konrad asked for a prototype of the unstable Adams spectral sequence at 2 for every sphere. Reading showed that the first half of it exists in print, so the plan starts from there. Stages 1 and 2 are done (§7), and so are the cells with two candidates that a comparison with a known group settles (§8); these groups are in the atlas. Whether to begin the general stage 3 is open.
+> **State:** a plan (2026-12-26). Konrad asked for a prototype of the unstable Adams spectral sequence at 2 for every sphere. Reading showed that the first half of it exists in print, so the plan starts from there. Stages 1 and 2 are done (§7), and so are the cells with two candidates that a comparison with a known group settles (§8); these groups are in the atlas. All spheres at once, in two independent ways: §10 (in the atlas) and §11.
 
 ## 1. What exists
 
@@ -185,6 +185,56 @@ So $t$ is an alternating sum of orders. The rank of $E^2$ on the last page bound
 **Five by hand.** On $(15,38)$ the programs leave two groups: $4\nu\bar\kappa\ne0$ in $\pi^s_{23}$ and $P(4\nu\bar\kappa)\ne0$, so the class of filtration 8 that suspends to $P(2\nu\bar\kappa)$ has a double of filtration 10; with $h_0$ from 7 to 8 this is $\mathbb{Z}/8$ beside $\mathbb{Z}/16$. On $(17,38)$ $P$ takes the class of filtration 7 to one whose double is $P$ of the class of filtration 10: again $\mathbb{Z}/8$. $(8,45)$ is $(7,45)\oplus(15,38)$, and in the same way $(8,39)$ is $(7,39)\oplus(15,32)$. On $(3,50)$ a third double of filtration 12 would make the rank at least 5 and the number of doubles at most 2. On $(5,48)$ the open $d_4$ is zero by the orders of the neighbours, and the count gives one double.
 
 **Checks.** With the stable stems as the only groups given, the reader's program finds 408 known groups in the stems 1 to 32 and 86 in the stems 33 to 50, none wrong. That a group agrees with several programs tests the arguments, not Baer's data, which all share.
+
+## 11. A second way through all spheres, stems 33 to 50 (2026-12-27)
+
+Two more programs, written without sight of each other's results or of §10. They confirm 172 of the 217 groups of §10, contradict none, and settle 20 cells that the atlas did not have then; these are listed below. All counts compare with the first version of the table of §10, with its 217 groups. The first is `scripts/stems/unstable_neighbours.py`, with `unstable_pages.py` and `unstable_structures.py`. The second is not kept in the repository.
+
+**The method.** For a cell take all abelian 2-groups with a filtration whose quotients are the last page, with $2x=h_0x$ up to filtration $\ge f+2$, up to isomorphisms that are the identity on the page. A map between two cells is a homomorphism that shifts the filtration and has the published map as leading term. A group is struck out if a neighbour has no group left that admits such a homomorphism; repeat until nothing changes. No exact sequence is used. The maps, with their shift:
+
+| Map | Shift | Condition |
+|---|---|---|
+| $E$ | 0 | |
+| $H$, to $S^{2n-1}$ | $-1$ | |
+| $P$, from $S^{2n+1}$ | $+2$ | |
+| $\alpha\mapsto\alpha\circ\beta$ | filtration of $\beta$ | $\beta$ a suspension, $1\le t\le17$, $t\le n+s-2$; if $2^k\beta=0$, then $2^k$ kills the map |
+| $\beta\mapsto\alpha\circ\beta$ | filtration of $\alpha$ | $\beta$ of any stem $t\le50-s$; that $2^k\alpha=0$ kills the map is used only for $t\le n+s-2$ |
+
+Whether a homomorphism exists is a linear problem in a finite group; `tests/test_unstable_structures.py` compares the solver with brute force.
+
+**What is left out.** Cells with an open differential; places where the rank of a differential is published but not its kernel (`linear_part` in the proof chains), and what later differentials make of them; cells that a $d_r$, $r\ge9$, could touch. Such a differential counts as excluded if the known order equals that of the page, if the target is detected in a place that is not hit, or if the source is spanned by images and products of permanent cycles. The first program leaves out 220 cells for this up to stem 51, the second only 26 up to stem 50.
+
+**What came out.** Input: 608 known groups, those of the stems $\le32$ that could be used, the stable ones, and some metastable ones.
+
+- The first program leaves one group in 224 unstable cells of the stems 33 to 50 that were not input, the second in 250. The 224 are among the 250, with the same groups. In 230 of the 250 the atlas has a group by now, always the same one.
+- Blind, with only the stable groups put in: the first program strikes out no known group. Of the unstable cells it lists, the true group is the only one left in 372 of 436 in the stems $\le32$ and in 86 of 115 above. This run was made with a stricter rule for uncertain kernels, which left out a few more cells. The second also loses none. The *orders* of the known groups were used against late differentials even there.
+
+**The 217 groups of §10.** Both programs: 155. Only the second: 17: $(4,42)$, $(4,47)$, $(9,39)$, $(10,39)$, $(11,39)$, $(12,39)$, $(29,39)$, $(30,39)$, $(31,39)$, $(32,39)$, $(35,48)$, $(36,48)$, $(37,48)$, $(38,48)$, $(39,48)$, $(40,48)$, $(45,50)$. Neither: 45: $(2,44)$, $(2,49)$, $(3,43)$, $(3,48)$, $(3,50)$, $(4,39)$, $(4,46)$, $(4,48)$, $(5,38)$, $(5,39)$, $(5,43)$, $(5,46)$, $(5,47)$, $(5,48)$, $(6,40)$, $(6,41)$, $(6,44)$, $(7,36)$, $(7,43)$, $(7,46)$, $(8,36)$, $(8,37)$, $(8,38)$, $(8,46)$, $(9,34)$, $(9,43)$, $(10,33)$, $(10,34)$, $(11,35)$, $(13,35)$, $(13,42)$, $(14,42)$, $(15,45)$, $(16,45)$, $(17,45)$, $(18,45)$, $(19,45)$, $(21,49)$, $(30,49)$, $(35,42)$, $(36,49)$, $(37,46)$, $(41,50)$, $(42,50)$, $(43,50)$. These rest on §10 alone as far as our two programs go. Where the first program has a list for such a cell, the group of §10 is on it.
+
+**Not in that version of the atlas,** and in the table of §10 now. By both programs:
+
+| $(n,s)$ | 2-primary group | $(n,s)$ | 2-primary group |
+|---|---|---|---|
+| $(14,35)$ | $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}$ | $(35,40)$ | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}$ |
+| $(18,42)$ | $(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{2}$ | $(41,46)$ | $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{5}$ |
+| $(19,34)$ | $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}$ | $(41,47)$ | $\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}$ |
+| $(28,34)$ | $\mathbb{Z}/16\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{3}$ | $(42,47)$ | $\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}$ |
+| $(28,45)$ | $(\mathbb{Z}/16)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}$ | $(42,48)$ | $\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}$ |
+| $(32,41)$ | $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{7}$ |  |  |
+
+By the second program only:
+
+| $(n,s)$ | 2-primary group | $(n,s)$ | 2-primary group |
+|---|---|---|---|
+| $(25,41)$ | $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}$ | $(31,40)$ | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{9}$ |
+| $(27,40)$ | $(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{6}$ | $(32,40)$ | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{12}$ |
+| $(28,40)$ | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}$ | $(33,40)$ | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{9}$ |
+| $(29,40)$ | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}$ | $(34,40)$ | $\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}$ |
+| $(30,40)$ | $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}$ |  |  |
+
+The orders are in Baer's ranges. Five of the first eleven are settled by a program behind §10 as well.
+
+**What this does not test.** All programs, those of §10 included, rest on one data set, that of an unrefereed preprint: the last page, the maps and the compositions. Agreement tests the programs and the argument, not the data. The rules were read once by a further instance of Claude, on paper; it found none false and named conditions, which are kept.
 
 **Baer's data, computed again.** One reader computed the Ext groups again in his whole range, the maps and products to $s+f\le58$, and replayed the 123,622 steps of the proofs of the differentials; none fails up to the stem 51. Two defects were found that touch no order: $(20,49)$ above, and `rank.csv` lacks a class of $\mathrm{Ext}(\mathbb{S}/2)$ in the stem 49. Of 26 differentials entered by hand all but $d_3$ on $(10,46)$, filtration 14, were proved. At most 23 orders rest on that one; of the groups in the atlas these are $(9,45)$, $(8,45)$, $(8,46)$, $(9,47)$, $(14,35)$, $(22,47)$, $(23,47)$, $(25,47)$ to $(28,47)$ and $(28,46)$.
 
