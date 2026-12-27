@@ -259,7 +259,7 @@ def test_baers_orders_from_s36_on() -> None:
             else:
                 b = orders.pop((n, s))
                 assert (b["log_min"], b["log_max"]) == (lo, hi)
-    assert compared == 122 and not orders
+    assert compared == 126 and not orders
 
 
 def test_todas_alpha_family_is_a_summand() -> None:
