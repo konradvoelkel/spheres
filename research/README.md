@@ -96,6 +96,12 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`kuhn-bibliography.md`](kuhn-bibliography.md) | the works of Nicholas J. Kuhn, with what was obtained and read |
 | [`hopf-ideas.md`](hopf-ideas.md) | ideas for the atlas from the early works of Heinz Hopf; 1 to 5 are built, 6 to 8 undecided |
 | [`hopf-bibliography.md`](hopf-bibliography.md) | the works of Heinz Hopf, with what was obtained and read |
+| [`golasinski-ideas.md`](golasinski-ideas.md) | ideas for the atlas from the works of Marek Golasiński and Juno Mukai; 1 to 3 are built, 4 to 6 undecided |
+| [`golasinski-bibliography.md`](golasinski-bibliography.md) | the works of Marek Golasiński and Juno Mukai, with what was obtained and read |
+| [`theriault-ideas.md`](theriault-ideas.md) | ideas for the atlas from the works of Stephen Theriault and Brayton Gray; 1 to 4 are built, 5 to 9 undecided |
+| [`theriault-bibliography.md`](theriault-bibliography.md) | the works of Stephen Theriault and Brayton Gray, with what was obtained and read |
+| [`rezk-ideas.md`](rezk-ideas.md) | ideas for the atlas from the works of Charles Rezk; 1 and 2 are built, 3 to 5 undecided |
+| [`rezk-bibliography.md`](rezk-bibliography.md) | the works of Charles Rezk, with what was obtained and read |
 | [`wu-ideas.md`](wu-ideas.md) | ideas for the atlas from the works of Jie Wu and Roman Mikhailov; 1 to 5 are built, 6 to 9 undecided |
 | [`wu-bibliography.md`](wu-bibliography.md) | the works of Jie Wu and Roman Mikhailov, with what was obtained and read |
 | [`crabb-ideas.md`](crabb-ideas.md) | ideas for the atlas from the works of Michael Crabb; 1 and 2 are built, 3 to 6 undecided |

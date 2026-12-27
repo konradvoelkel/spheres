@@ -18,14 +18,14 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Rules | 75 |
 | Maps | 70 |
 | Map rules | 123 |
-| References | 455 (4 not yet seen) |
+| References | 459 (4 not yet seen) |
 | Techniques | 33 |
 | Notes | 105 (numerology 48, interpretation 31, beyond 26) |
 | Problems | 32 (open 12, proved 9, partly 8, refuted 3) |
-| Errata | 187 (resolved 182, open 5) |
+| Errata | 194 (resolved 189, open 5) |
 | Efforts | 123 (formalization 99, tool 24; 1 partly unconfirmed) |
 | Formalization targets | 19 |
-| Lean statements | 6660 generated; 493 items without a statement (spectrum 229, symbol 116, exceptional 43, localized 43, map 27, c2_group 21, index 6, direct_sum 4, bound 2, qualifier 2); 373 open values, counted as open |
+| Lean statements | 6885 generated; 528 items without a statement (spectrum 229, symbol 145, exceptional 81, c2_group 21, localized 21, map 19, index 5, direct_sum 4, qualifier 2, bound 1); 373 open values, counted as open |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
@@ -40,7 +40,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Maps | 70 | 0 |
 | Notes | 101 | 4 |
 | Problems | 32 | 0 |
-| Errata | 187 | 0 |
+| Errata | 194 | 0 |
 <!-- status-numbers:end -->
 
 ## What exists
@@ -77,7 +77,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
   above gives the counts per section. There is no expert-review level (Konrad, 2026-12-07); an item whose Lean
   statements are all proved is shown as "proved in Lean".
 - Every finding code of the validator has a failing fixture. The Python code passes ruff and mypy `strict`.
-- The Lean statements type-check against mathlib and TauCeti; no axiom of our own is left (2026-12-16). **<!--n:lean.proved-->200<!--/n--> are proved**, with only the
+- The Lean statements type-check against mathlib and TauCeti; no axiom of our own is left (2026-12-16). **<!--n:lean.proved-->206<!--/n--> are proved**, with only the
   three standard axioms under them; every other proof is `sorry`:
   - <!--n:lean.proved.classical_unstable-->60<!--/n--> classical unstable: $\pi_i(S^n)=0$ for $i<n$, $\pi_n(S^n)\cong\mathbb{Z}$ for every $n\geq1$, the circle,
     $\pi_3(S^2)\cong\mathbb{Z}$, the Hopf isomorphism $\pi_i(S^2)\cong\pi_i(S^3)$, and Freudenthal's suspension theorem (`Freudenthal.lean`:
@@ -91,7 +91,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
     $\pi_5(\operatorname{SU}(2))\to\pi_5(\operatorname{SU}(3))$ zero, and the exact sequence of $\operatorname{SU}(2)\to\operatorname{SU}(3)\to S^5$ does the rest); $\pi_4(\operatorname{SO}(n))=0$ for $n\geq6$, because
     $\operatorname{Sp}(1)\to\operatorname{Sp}(2)\to\operatorname{SO}(5)\to\operatorname{SO}(6)$, onto on $\pi_4$, is the realification of $\operatorname{SU}(2)\to\operatorname{SU}(3)$, and $\pi_5(\operatorname{SO}(6))\cong\mathbb{Z}$ by the same square in degree 5;
     $\pi_1$ to $\pi_5$ of $G_2$ (0, 0, $\mathbb{Z}$, 0, 0, also 3-primary), because the stabilizer of a point of $S^6$ is $\operatorname{SU}(3)$ and $\operatorname{SU}(3)\to G_2$ is 5-connected, and in degree 5 by comparing with $\operatorname{SO}(6)\to\operatorname{SO}(7)\to S^6$;
-  - <!--n:lean.proved.c2-->66<!--/n--> $C_2$-equivariant (`EquivariantRange.lean`, `EquivariantTrivialTarget.lean`, `EquivariantSignRow.lean`, `EquivariantDegreeRow.lean`, `EquivariantFreudenthal.lean`,
+  - <!--n:lean.proved.c2-->67<!--/n--> $C_2$-equivariant (`EquivariantRange.lean`, `EquivariantTrivialTarget.lean`, `EquivariantSignRow.lean`, `EquivariantDegreeRow.lean`, `EquivariantFreudenthal.lean`,
     `EquivariantStableZero.lean`, `EquivariantStableThree.lean`, `EquivariantSignDegree.lean`, `EquivariantStemOne.lean`):
     the degree $\pi^{C_2}_{p,q}(S^{p,q})\cong\mathbb{Z}\oplus\mathbb{Z}$, the rows with a trivial target, the fixed-point map below the underlying dimension, for a source
     without sign coordinates, at the edge, and in negative stable stems; three vanishing rules follow, and the 22 cells of the stable tables in the stems $-1$ and $-2$
@@ -102,7 +102,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
     in the whole space, and the boundary map of that fibration is the doubling on $\pi_*(S^p)$ (the free 3-cell of $S^{3\sigma}$ is attached by degree 2);
   - <!--n:lean.proved.motivic-->4<!--/n--> motivic (`MotivicGmValues.lean`), the homotopy sheaves of $S^{1,1}=\mathbb{G}_m$: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in
     $\pi_{b,b}$ for $b\ge2$, and $0$ off that line.
-- <!--n:lean.completed.statements-->288<!--/n--> of the statements (<!--n:lean.completed.items-->35<!--/n--> items of the stable motivic atlas) are about the sphere completed at a prime. They are stated for every
+- <!--n:lean.completed.statements-->289<!--/n--> of the statements (<!--n:lean.completed.items-->36<!--/n--> items of the stable motivic atlas) are about the sphere completed at a prime. They are stated for every
   completion of the sphere, an object of $\operatorname{SH}(k)$ with the universal property of the localization at $\mathbb{1}/\ell$
   (`MotivicCompletion.lean`); that a completion exists is not proved in Lean, and none of these statements is proved.
 - Also in Lean, but not a statement of the atlas: the dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra for

@@ -964,3 +964,13 @@ The checksums are the first 16 digits of SHA-256.
 
 - `c2_stems_on_cells`. Isaksen–Wang–Xu, arXiv 2001.04511v3: Table 10, rows $(3,2)$ and $(16,9)$ (p. 116), Table 15, row $(23,6,13)$ (p. 125), Table 18, row $(21,5,11)$ (p. 127); Guillou–Isaksen, arXiv 2404.14627v1, Table 12.1 (p. 55); Beaudry et al., arXiv 2212.07858v3, Lemma 11.6 (pp. 54–55); Mahowald 1967, Table 4.1, rows 18, 19, 21, 22, 23 (p. 7) and p. 12, which agrees in all five places. All as rendered; statements only, except Lemma 11.6. Table 1 of Isaksen–Wang–Xu (p. 5): the second reader had only its text.
 - **The groups are our conclusion**, unrefereed (`research/ext-c2-groups.md`, §8). A second instance of Claude derived all five before opening the argument and found no fault in its steps. The last page itself, which both use, is ours too.
+
+## Log, 2026-12-27 (Claude: after works of Golasiński, Mukai, Theriault, Gray and Rezk)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **Families of maps, and one point** (new essay). Golasiński–Mukai, arXiv v1 (`aafdcea834aec410`), pp. 1, 3–5, 7–10, 21, 28–35 on page images; Cutler–Theriault, arXiv v3 (`67a3f30eba776295`), pp. 1 and 3 on page images, p. 2 as text. The papers behind the numbers 12, 24, 40 and 120 were not read. **Ours:** the count along the EHP sequence and the comparison with the printed table (`tests/test_families_of_maps.py`), and $\pi_2$ of the gauge groups of $\mathrm{SU}(2)$.
+- **Exponents**: Theriault, arXiv v1 (`32d1e9e955fca3e1`), pp. 1 and 3; Davis–Theriault (`f8703c302162f0aa`), pp. 196 and 198, all on page images. The remark on the stem $2p-3$ is ours; it agrees with the column of factors in the table.
+- **A logarithm for units** (new essay). Rezk, arXiv v2 (`ff61acd0253e52cb`), pp. 1–3, 5 and 6; Rezk, arXiv v1 (`6cce80b85dad3463`), pp. 1–6 and 8, on page images. **Ours:** all numbers from the example by hand on (`tests/test_logarithm.py`), and the names of the modular forms, which rest on $E_4^3-E_6^2=1728\,\Delta$ and on the eigenvalues.
+- **Errata** `golasinski_mukai_2004_g18_s10` (Toda, *Composition methods*, p. 155, on the page image; the argument is ours), `golasinski_mukai_2004_g34_s25`, `mahowald_1967_whitehead_product_eta_eta_sigma` (the memoir itself not looked at), `kaji_ohsita_theriault_2015_exponents` (`02d4145d825e6dbd`, pp. 17, 27 and 28), `rezk_2008_power_operations_signs`.
+- **Spheres that are not spheres** (`the-chromatic-picture`): arXiv 2212.07858v3 (`b0a666c342de2c74`), pp. 2 and 3 on page images, p. 1 as text; arXiv 1210.7033 (`48d425364b669311`), p. 2. Erratum `goerss_2008_survey_adams_facts`: arXiv 0802.1006 (`d3d4c720d2bf4d1e`), pp. 8 and 44.
