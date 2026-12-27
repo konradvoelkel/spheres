@@ -17581,7 +17581,7 @@ families:
     added: '2026-12-27'
   - id: mexc_e7_pi5_contracted
     atlas: motivic_exceptional
-    title: '$\pi_{5+b,b}(E_7)$, $b\geq1$'
+    title: '$\pi_{5+b,b}(E_7)$, $1\leq b\leq5$'
     params:
       - b
     where: b >= 1 and b <= 5
@@ -17792,7 +17792,7 @@ families:
     value:
       latex: '\KMW_{@{8-b}}'
       plain: 'K^MW_@{8-b}'
-    statement: 'Over an infinite perfect field $\pi_{7+b,b}(E_8)\cong\KMW_{8-b}$ for all $b\geq1$, that is $\GWsh$ for $b=8$ and $\W$ for $b\geq9$. In weight $8$ over $\mathbb{C}$ this is $\pi_{15}(E_8)=\mathbb{Z}$.'
+    statement: 'Over an infinite perfect field $\pi_{7+b,b}(E_8)\cong\KMW_{8-b}$ for all $b\geq1$, that is $\GWsh$ for $b=8$ and $\W$ for $b\geq9$, outside the table. In weight $8$ over $\mathbb{C}$ this is $\pi_{15}(E_8)=\mathbb{Z}$.'
     sketch: 'The fibre $E$ of $E_8\to K(\mathbb{Z}(2),3)$ is $6$-connected. The next cells of the affine Grassmannian of $E_8$ give $\pi_7(E)_{-1}=\KMW_7$: outside an open set equivalent to $\mathbb{P}^8$ there is one more cell of dimension $7$, whose first relation is a unit times the cell of $\mathbb{P}^1$. The proof: `research/motivic-groups-grassmannian.md`, §6.'
     techniques:
       - id: affine_grassmannians
@@ -18352,7 +18352,7 @@ families:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Hoyois–Wendt III (arXiv v1); Asok–Fasel, spheres (arXiv 1204.4538v3). The proposition of Weibel’s book was read by two earlier sessions of the same day and not opened again. Used in the arXiv version, and not compared with a published one: Asok–Hoyois–Wendt III. The argument was written in one session and gone through step by step in another. The proof: `research/motivic-groups-proofs.md`.'
+      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Hoyois–Wendt III (arXiv v1); Asok–Fasel, spheres (arXiv 1204.4538v3). The proposition of Weibel’s book was read by two earlier sessions of the same day and not opened again. Used in the arXiv version, and not compared with a published one: Asok–Hoyois–Wendt III. The argument was written in one session and gone through step by step in another. The proof: `research/motivic-groups-proofs.md`; for weight $1$, `research/motivic-groups-grassmannian.md`, §5.'
     added: '2026-12-26'
   - id: mexc_e6_pi4_high
     atlas: motivic_exceptional
@@ -34049,7 +34049,7 @@ tables:
         - 2
   - id: mexc_away_from_6_char0
     atlas: motivic_exceptional
-    title: $G_2$, $F_4$, $E_6$, $E_7$ away from 6, characteristic 0
+    title: $G_2$, $F_4$, $E_6$ away from 6, characteristic 0
     base:
       id: char0_field
     level: sheaf

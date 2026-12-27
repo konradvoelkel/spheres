@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Lean statements for the split $F_4$, $E_6$, $E_7$ and $E_8$**: 64 items that had none are now stated, on TauCeti's Chevalley groups; none is proved. The plan for the other items without a statement: `research/lean-missing-statements.md` (2026-12-27).
 - **A new open problem**: [which Kervaire classes survive at an odd prime](https://spheres.konradvoelkel.com/open/#problem-odd_primary_kervaire_classes)? Settled for $p\geq5$; at $p=3$ there is a claimed answer by a language model of OpenAI (2026-12-27).
 - **Curtis's conjecture**: the [problem](https://spheres.konradvoelkel.com/open/#problem-curtis_conjecture) stays open and now names a claimed proof by a language model of OpenAI, which nobody we know of has checked (2026-12-27).
 - **The 4-sphere has more than one smooth structure**: Lean proofs of December 2026, by a language model of OpenAI and by Levent Alpöge (Anthropic) with Claude, are entered; one of them gives infinitely many. They stand in the [problem on smooth structures](https://spheres.konradvoelkel.com/open/#problem-smooth_structures_on_spheres), the essay on exotic spheres and the list of machine proofs. The entry had equated uniqueness with $\Theta_n=0$ in every dimension, which is wrong in dimension 4 (2026-12-27).

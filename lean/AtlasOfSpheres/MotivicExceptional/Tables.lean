@@ -11,8 +11,8 @@ namespace AtlasOfSpheres.MotivicExceptional
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: mexc_away_from_6_char0.n2_a5_b1  sha256:fa0158e9938ce843
-/-- Atlas table cell `mexc_away_from_6_char0.n2_a5_b1`: $`G_2`, $`F_4`, $`E_6`, $`E_7` away from 6, characteristic 0.
+-- ATLAS-STUB-BEGIN: mexc_away_from_6_char0.n2_a5_b1  sha256:60dc20c5919ad8c6
+/-- Atlas table cell `mexc_away_from_6_char0.n2_a5_b1`: $`G_2`, $`F_4`, $`E_6` away from 6, characteristic 0.
 Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
 Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/t/mexc_away_from_6_char0/). -/
 theorem mexc_away_from_6_char0.n2_a5_b1 (k : Type*) [Field k] [CharZero k] :
@@ -21,8 +21,8 @@ theorem mexc_away_from_6_char0.n2_a5_b1 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: mexc_away_from_6_char0.n2_a5_b1
 
--- ATLAS-STUB-BEGIN: mexc_away_from_6_char0.n2_a6_b2  sha256:332101c4df326f7c
-/-- Atlas table cell `mexc_away_from_6_char0.n2_a6_b2`: $`G_2`, $`F_4`, $`E_6`, $`E_7` away from 6, characteristic 0.
+-- ATLAS-STUB-BEGIN: mexc_away_from_6_char0.n2_a6_b2  sha256:ea506f133d3c2ff7
+/-- Atlas table cell `mexc_away_from_6_char0.n2_a6_b2`: $`G_2`, $`F_4`, $`E_6` away from 6, characteristic 0.
 Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
 Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/t/mexc_away_from_6_char0/). -/
 theorem mexc_away_from_6_char0.n2_a6_b2 (k : Type*) [Field k] [CharZero k] :
@@ -31,8 +31,8 @@ theorem mexc_away_from_6_char0.n2_a6_b2 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: mexc_away_from_6_char0.n2_a6_b2
 
--- ATLAS-STUB-BEGIN: mexc_away_from_6_char0.n2_a7_b3  sha256:9d7b31f2baee9128
-/-- Atlas table cell `mexc_away_from_6_char0.n2_a7_b3`: $`G_2`, $`F_4`, $`E_6`, $`E_7` away from 6, characteristic 0.
+-- ATLAS-STUB-BEGIN: mexc_away_from_6_char0.n2_a7_b3  sha256:7d40820016b6d7e6
+/-- Atlas table cell `mexc_away_from_6_char0.n2_a7_b3`: $`G_2`, $`F_4`, $`E_6` away from 6, characteristic 0.
 Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
 Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/t/mexc_away_from_6_char0/). -/
 theorem mexc_away_from_6_char0.n2_a7_b3 (k : Type*) [Field k] [CharZero k] :
@@ -131,8 +131,8 @@ theorem mexc_g2_away_from_2_char0.n2_a9_b6 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: mexc_g2_away_from_2_char0.n2_a9_b6
 
--- ATLAS-STUB-BEGIN: mexc_away_from_6_char0.n4_a5_b1  sha256:9dbf7428a611a081
-/-- Atlas table cell `mexc_away_from_6_char0.n4_a5_b1`: $`G_2`, $`F_4`, $`E_6`, $`E_7` away from 6, characteristic 0.
+-- ATLAS-STUB-BEGIN: mexc_away_from_6_char0.n4_a5_b1  sha256:8b15f296e7096e2c
+/-- Atlas table cell `mexc_away_from_6_char0.n4_a5_b1`: $`G_2`, $`F_4`, $`E_6` away from 6, characteristic 0.
 Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
 Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/t/mexc_away_from_6_char0/). -/
 theorem mexc_away_from_6_char0.n4_a5_b1 (k : Type*) [Field k] [CharZero k] :
@@ -141,8 +141,8 @@ theorem mexc_away_from_6_char0.n4_a5_b1 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: mexc_away_from_6_char0.n4_a5_b1
 
--- ATLAS-STUB-BEGIN: mexc_away_from_6_char0.n4_a6_b2  sha256:2cf26552ba166b02
-/-- Atlas table cell `mexc_away_from_6_char0.n4_a6_b2`: $`G_2`, $`F_4`, $`E_6`, $`E_7` away from 6, characteristic 0.
+-- ATLAS-STUB-BEGIN: mexc_away_from_6_char0.n4_a6_b2  sha256:b217d664af98f6ce
+/-- Atlas table cell `mexc_away_from_6_char0.n4_a6_b2`: $`G_2`, $`F_4`, $`E_6` away from 6, characteristic 0.
 Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
 Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/t/mexc_away_from_6_char0/). -/
 theorem mexc_away_from_6_char0.n4_a6_b2 (k : Type*) [Field k] [CharZero k] :
@@ -151,8 +151,8 @@ theorem mexc_away_from_6_char0.n4_a6_b2 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: mexc_away_from_6_char0.n4_a6_b2
 
--- ATLAS-STUB-BEGIN: mexc_away_from_6_char0.n4_a7_b3  sha256:bdafed28386bbbc3
-/-- Atlas table cell `mexc_away_from_6_char0.n4_a7_b3`: $`G_2`, $`F_4`, $`E_6`, $`E_7` away from 6, characteristic 0.
+-- ATLAS-STUB-BEGIN: mexc_away_from_6_char0.n4_a7_b3  sha256:fcb64ebce3492a38
+/-- Atlas table cell `mexc_away_from_6_char0.n4_a7_b3`: $`G_2`, $`F_4`, $`E_6` away from 6, characteristic 0.
 Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
 Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/t/mexc_away_from_6_char0/). -/
 theorem mexc_away_from_6_char0.n4_a7_b3 (k : Type*) [Field k] [CharZero k] :
@@ -161,8 +161,8 @@ theorem mexc_away_from_6_char0.n4_a7_b3 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: mexc_away_from_6_char0.n4_a7_b3
 
--- ATLAS-STUB-BEGIN: mexc_away_from_6_char0.n6_a5_b1  sha256:931073ff63a2e119
-/-- Atlas table cell `mexc_away_from_6_char0.n6_a5_b1`: $`G_2`, $`F_4`, $`E_6`, $`E_7` away from 6, characteristic 0.
+-- ATLAS-STUB-BEGIN: mexc_away_from_6_char0.n6_a5_b1  sha256:843765622b0497d4
+/-- Atlas table cell `mexc_away_from_6_char0.n6_a5_b1`: $`G_2`, $`F_4`, $`E_6` away from 6, characteristic 0.
 Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
 Value: `K^M_4`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/t/mexc_away_from_6_char0/). -/
 theorem mexc_away_from_6_char0.n6_a5_b1 (k : Type*) [Field k] [CharZero k] :
