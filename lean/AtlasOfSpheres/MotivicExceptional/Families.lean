@@ -21,4 +21,24 @@ theorem mexc_g2_pi2_contracted (k : Type*) [Field k] [PerfectField k] [Infinite 
   sorry
 -- ATLAS-STUB-END: mexc_g2_pi2_contracted
 
+-- ATLAS-STUB-BEGIN: mexc_g2_pi3_high  sha256:fe2c106c0d52b288
+/-- Atlas family `mexc_g2_pi3_high`: $`\pi_3(G_2)` in weights $`\geq7`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: W. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_g2_pi3_high/). -/
+theorem mexc_g2_pi3_high (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (b : ℤ) (h : b ≥ 7) (h1 : 0 ≤ 3 + b) :
+    AbSheaf.Iso (UnstablePi k (MotG2 k) (Int.toNat (3 + b)) b.toNat) (WittSheafSm k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi3_high
+
+-- ATLAS-STUB-BEGIN: mexc_g2_pi4_integral_high  sha256:4bd3a36181f567a9
+/-- Atlas family `mexc_g2_pi4_integral_high`: $`\pi_4(G_2)` in weights $`\geq8`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_g2_pi4_integral_high/). -/
+theorem mexc_g2_pi4_integral_high (k : Type*) [Field k] [CharZero k] (b : ℤ) (h : b ≥ 8) (h1 : 0 ≤ 4 + b) :
+    AbSheaf.Iso (UnstablePi k (MotG2 k) (Int.toNat (4 + b)) b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi4_integral_high
+
 end AtlasOfSpheres.MotivicExceptional

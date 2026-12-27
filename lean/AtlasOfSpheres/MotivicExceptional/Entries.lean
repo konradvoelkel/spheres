@@ -33,4 +33,92 @@ theorem mexc_g2_pi2_weight_1_rondigs (k : Type*) [Field k] [PerfectField k] [Inf
   sorry
 -- ATLAS-STUB-END: mexc_g2_pi2_weight_1_rondigs
 
+-- ATLAS-STUB-BEGIN: mexc_g2_pi3_weight_5  sha256:3606fb02e8c7d47d
+/-- Atlas `mexc_g2_pi3_weight_5`: $`\pi_{8,5}(G_2)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `W + K^M_1/3`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi3_weight_5/). -/
+theorem mexc_g2_pi3_weight_5 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    AbSheaf.Iso (UnstablePi k (MotG2 k) 8 5) (AbSheaf.sum (WittSheafSm k) (AbSheaf.modN (KMSm k 1) 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi3_weight_5
+
+-- ATLAS-STUB-BEGIN: mexc_g2_pi3_weight_6  sha256:1ce948e3b6ce2daf
+/-- Atlas `mexc_g2_pi3_weight_6`: $`\pi_{9,6}(G_2)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: W + Z/3.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi3_weight_6/). -/
+theorem mexc_g2_pi3_weight_6 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    AbSheaf.Iso (UnstablePi k (MotG2 k) 9 6) (AbSheaf.sum (WittSheafSm k) (AbSheaf.const k (ZMod 3))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi3_weight_6
+
+-- ATLAS-STUB-BEGIN: mexc_g2_pi4_integral_weight_1  sha256:330bfcf90e718fc7
+/-- Atlas `mexc_g2_pi4_integral_weight_1`: $`\pi_{5,1}(G_2)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_6/2 + K^M_4/2 . K^M_3/2 + K^M_4/3 + K^M_1/3`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi4_integral_weight_1/). -/
+theorem mexc_g2_pi4_integral_weight_1 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) 2) X1 (AbSheaf.modN (KMSm k 3) 2) ∧ AbSheaf.Iso (UnstablePi k (MotG2 k) 5 1) (AbSheaf.sum (AbSheaf.modN (KMSm k 6) 2) (AbSheaf.sum (X1) (AbSheaf.sum (AbSheaf.modN (KMSm k 4) 3) (AbSheaf.modN (KMSm k 1) 3)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi4_integral_weight_1
+
+-- ATLAS-STUB-BEGIN: mexc_g2_pi4_integral_weight_2  sha256:06589f94d7d48a38
+/-- Atlas `mexc_g2_pi4_integral_weight_2`: $`\pi_{6,2}(G_2)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_5/2 + K^M_3/2 . K^M_2/2 + K^M_3/3 + Z/3`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi4_integral_weight_2/). -/
+theorem mexc_g2_pi4_integral_weight_2 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X1 (AbSheaf.modN (KMSm k 2) 2) ∧ AbSheaf.Iso (UnstablePi k (MotG2 k) 6 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 5) 2) (AbSheaf.sum (X1) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 3) (AbSheaf.const k (ZMod 3))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi4_integral_weight_2
+
+-- ATLAS-STUB-BEGIN: mexc_g2_pi4_integral_weight_3  sha256:92d01f0b256d5eef
+/-- Atlas `mexc_g2_pi4_integral_weight_3`: $`\pi_{7,3}(G_2)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_4/2 + K^M_2/2 . K^M_1/2 + K^M_2/3`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi4_integral_weight_3/). -/
+theorem mexc_g2_pi4_integral_weight_3 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.Iso (UnstablePi k (MotG2 k) 7 3) (AbSheaf.sum (AbSheaf.modN (KMSm k 4) 2) (AbSheaf.sum (X1) (AbSheaf.modN (KMSm k 2) 3))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi4_integral_weight_3
+
+-- ATLAS-STUB-BEGIN: mexc_g2_pi4_integral_weight_4  sha256:3b6d49747795832a
+/-- Atlas `mexc_g2_pi4_integral_weight_4`: $`\pi_{8,4}(G_2)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_3/2 + K^M_1/2 + Z/2 + K^M_1/3`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi4_integral_weight_4/). -/
+theorem mexc_g2_pi4_integral_weight_4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    AbSheaf.Iso (UnstablePi k (MotG2 k) 8 4) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 2) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (AbSheaf.modN (KMSm k 1) 3)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi4_integral_weight_4
+
+-- ATLAS-STUB-BEGIN: mexc_g2_pi4_integral_weight_6  sha256:62c322050a9b2e1f
+/-- Atlas `mexc_g2_pi4_integral_weight_6`: $`\pi_{10,6}(G_2)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_1/2`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi4_integral_weight_6/). -/
+theorem mexc_g2_pi4_integral_weight_6 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (UnstablePi k (MotG2 k) 10 6) (AbSheaf.modN (KMSm k 1) 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi4_integral_weight_6
+
+-- ATLAS-STUB-BEGIN: mexc_g2_pi4_integral_weight_7  sha256:7ca07e97e002f5cc
+/-- Atlas `mexc_g2_pi4_integral_weight_7`: $`\pi_{11,7}(G_2)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: Z/2.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi4_integral_weight_7/). -/
+theorem mexc_g2_pi4_integral_weight_7 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (UnstablePi k (MotG2 k) 11 7) (AbSheaf.const k (ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_pi4_integral_weight_7
+
 end AtlasOfSpheres.MotivicExceptional
