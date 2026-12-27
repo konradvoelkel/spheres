@@ -21,12 +21,21 @@ addEventListener("afterprint", () => {
   for (const w of document.querySelectorAll(".gridwrap")) w.style.zoom = "";
 });
 
+/** The anchor of the address; one that cannot be decoded (`#100%`) names nothing here. */
+function anchor() {
+  try {
+    return decodeURIComponent(location.hash.slice(1));
+  } catch {
+    return "";
+  }
+}
+
 // A page whose sections moved to pages of their own names the old anchors by their beginning (<template id="moved">), so an old
 // link still arrives where its text is now (SPEC §13.50).
 function moved() {
   const { moved: list, page } = document.getElementById("moved")?.dataset ?? {};
   if (page) location.replace(page + location.hash); // the whole page has a new address
-  const id = decodeURIComponent(location.hash.slice(1));
+  const id = anchor();
   if (page) return true;
   if (!list || !id || document.getElementById(id)) return false;
   const to = JSON.parse(list).find(([start]) => id.startsWith(start));
@@ -74,7 +83,7 @@ for (const d of document.querySelectorAll("details.row")) {
 // /lean/#lean-<rule>, opens it and its enclosing ones, so that the target is visible (Konrad, 2026-12-07).
 function openTarget() {
   if (moved()) return;
-  const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const t = document.getElementById(anchor());
   if (!t) return;
   let opened = Boolean(t.closest(".row > .in")?.openLine?.());
   for (let d = t.closest("details"); d; d = d.parentElement?.closest("details") ?? null) {
