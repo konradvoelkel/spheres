@@ -4416,7 +4416,7 @@ references:
       $(\Omega\Sigma A,A)$ (Theorem (5.6), p. 183), and of homology and cohomology rings (Corollaries (5.7),
       (5.8)). Applications (the suspension triad) are left to a sequel.
     read: >-
-      Read: pp. 170–171 and 182–184, in the JSTOR scan.
+      Read: pp. 170–171, 176–178 and 182–184, in the JSTOR scan.
   - id: WangXu2017
     type: article
     authors: [Guozhen Wang, Zhouli Xu]
@@ -5279,6 +5279,65 @@ references:
       the stable stems.
     read: >-
       Read in a scan of the journal version: pp. 67–68, p. 69 (to Theorem 1.6), and the reference list.
+  - id: James1957Multiplication1
+    type: article
+    authors: [I. M. James]
+    title: Multiplication on spheres (I)
+    year: 1957
+    venue: Proceedings of the American Mathematical Society
+    volume: '8'
+    pages: 192–196
+    doi: 10.2307/2032838
+    contains: >-
+      A multiplication on $S^n$ is commutative up to homotopy only for $n=1$ (Theorem 1.1).
+    read: >-
+      Read: pp. 192–194.
+  - id: James1957Multiplication2
+    type: article
+    authors: [I. M. James]
+    title: Multiplication on spheres. II
+    year: 1957
+    venue: Transactions of the American Mathematical Society
+    volume: '84'
+    pages: 545–558
+    doi: 10.2307/1992830
+    contains: >-
+      The multiplications on $S^n$ correspond to $\pi_{2n}(S^n)$ (Theorem 1.1); of the twelve on $S^3$ eight are associative up to homotopy (Theorem 1.3); on $S^7$ none is (Theorem 1.4).
+    read: >-
+      Read: pp. 545, 546, 548 and 549.
+  - id: James1959Stiefel
+    type: article
+    authors: [I. M. James]
+    title: Spaces associated with Stiefel manifolds
+    year: 1959
+    venue: Proceedings of the London Mathematical Society (3)
+    volume: '9'
+    pages: 115–140
+    doi: 10.1112/plms/s3-9.1.115
+    read: >-
+      Read: p. 121.
+  - id: James1971Products
+    type: article
+    authors: [I. M. James]
+    title: Products between homotopy groups
+    year: 1971
+    venue: Compositio Mathematica
+    volume: '23'
+    pages: 329–345
+    url: https://www.numdam.org/item/CM_1971__23_3_329_0/
+    read: >-
+      Read: pp. 339 and 340.
+  - id: James1976Stiefel
+    type: book
+    authors: [I. M. James]
+    title: The topology of Stiefel manifolds
+    year: 1976
+    venue: London Mathematical Society Lecture Note Series, Cambridge University Press
+    volume: '24'
+    contains: >-
+      Real, complex and quaternionic Stiefel manifolds: cross-sections, James numbers, Samelson products, and the question when two vectors of a frame can change places.
+    read: >-
+      Read: the preface and pp. 10, 38, 65, 70, 76, 93, 106, 123, 139–142 and 153.
   - id: Quillen1976LetterMilnor
     type: incollection
     authors: [Daniel Quillen]
@@ -55496,7 +55555,7 @@ problems:
       order 2 (the strong Kervaire invariant problem in dimension 126), and is $\theta_5^2=0$ for some $\theta_5$ in stem 62? By a theorem of Barratt, Jones and
       Mahowald, a $\theta_j$ with $2\theta_j=0$ and $\theta_j^2=0$ gives a $\theta_{j+1}$ of order 2. So a yes to the second question
       gives a yes to the first.
-      The first question can be asked on one sphere: it is whether the Whitehead square $[\iota_{127},\iota_{127}]$ is divisible by 2.
+      The first question can be asked on one sphere: it is whether the Whitehead square $[\iota_{127},\iota_{127}]$ is divisible by 2. By a theorem of James it is also the question whether two points of $S^{126}$ [can change places](/notes/kervaire-invariant-one/#can-two-points-change-places).
     asked: Lin–Wang–Xu, 2024
     remaining: Both questions; a yes to the second gives a yes to the first.
     history:
@@ -61276,6 +61335,75 @@ errata:
       basis: source
     atlas_choice: 'The essay on the image of J uses the table.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 7 and 60 read on the page image of the author''s file; the printed book was not compared, and the author''s list of errata could not be fetched'}
+    added: '2026-12-27'
+  - id: james_1971_lemma_5_5
+    kind: error
+    title: 'James 1971, Lemma 5.5: $D^4=0$ fails on $S^2$'
+    statement: >-
+      Let $D\colon\pi_r(S^q)\to\pi_{r+1}(S^q)$ be the relative Samelson product with the generator of $\pi_1(\operatorname{SO}(q))$. The lemma says that $D^4=0$ for $q\geq2$, because $\eta_q\eta_{q+1}\eta_{q+2}\eta_{q+3}=0$. For $q=2$ this product is $\eta_2\circ\eta_3^3=6\,(\eta_2\circ\nu')$ in $\pi_6(S^2)=\mathbb{Z}/12$, which is not zero, and it is $D^4\iota_2$ by the formula (5.4) of the paper.
+    correction:
+      ref: James1971Products
+      place: 'Lemma (5.5), p. 340'
+      printed: 'If $q\geq2$ then $D^4$ is trivial'
+      correct: 'true for $q\geq3$, false for $q=2$'
+    sources:
+      - {ref: James1971Products, locator: 'Lemma (5.5) and (5.4) (p. 340)', says: '$D^4\colon\pi_r(S^q)\to\pi_{r+4}(S^q)$ is trivial for $q\geq2$'}
+      - {ref: James1976Stiefel, locator: 'Proposition (16.9) (p. 106)', says: 'the same, with no condition on $q$'}
+      - {ref: Toda1962, locator: '(5.3) (p. 42)', says: '$\eta_3^3=2\nu''$ at the prime 2, an element of order 2'}
+    resolution:
+      state: resolved
+      text: >-
+        Composition with $\eta_2$ is an isomorphism $\pi_6(S^3)\to\pi_6(S^2)$, so $\eta_3^3\neq0$ gives $\eta_2\eta_3\eta_4\eta_5\neq0$. For $q\geq3$ the product is $E^{q-3}(\eta_3^3\eta_6)=0$, as $\eta_3^3$ is an even multiple and $\pi_7(S^3)=\mathbb{Z}/2$.
+      by:
+        - {ref: Toda1962, locator: '(5.3) (p. 42)'}
+      basis: atlas
+    atlas_choice: 'No value of the atlas uses the lemma.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both places by James read on page images; the theorem that $D^6=0$ on the homotopy of rotation groups, which the paper derives, was not checked'}
+    added: '2026-12-27'
+  - id: james_1976_preface_dimension
+    kind: error
+    title: 'James 1976, preface: the swap of two points, one dimension off'
+    statement: >-
+      Let $X_n$ be the space of pairs $(x,y)$ on $S^n$ with $x\neq\pm y$. The preface says that $X_n$ can be deformed into itself so that $(x,y)$ becomes $(y,x)$ for $n=1,3,7,15$ and $31$, and that this is unknown for $n=63,127,\dots$ For odd $n$ it is never possible. The theorem in the book is about the sphere $S^{n-1}$.
+    correction:
+      ref: James1976Stiefel
+      place: 'Preface, p. viii'
+      printed: '$S^n\times S^n$, the $n$-sphere'
+      correct: '$S^{n-1}\times S^{n-1}$, the $(n-1)$-sphere, with $n>1$'
+    sources:
+      - {ref: James1976Stiefel, locator: 'Preface (p. viii)', says: 'the deformation is possible on $S^n$ for $n=1,3,7,15,31$'}
+      - {ref: James1976Stiefel, locator: 'Theorem (22.6) (p. 141)', says: 'for odd $n$ it is possible on $S^{n-1}$ if and only if $[\iota_n,\iota_n]$ can be halved'}
+    resolution:
+      state: resolved
+      text: >-
+        $X_n$ contracts to the pairs of orthogonal vectors. There the swap can be turned, in the plane of $x$ and $y$, into $(x,y)\mapsto(x,-y)$. For odd $n$ this map has degree $-1$ on the sphere $S^{n-1}$ of all $y$ orthogonal to $x$, whose class is of infinite order in the homology of $X_n$. For $n=1$ the space has two components, which are exchanged.
+      by:
+        - {ref: James1976Stiefel, locator: 'Theorem (22.6) (p. 141)'}
+      basis: atlas
+    atlas_choice: 'The essay on the Kervaire invariant uses the theorem.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. viii read on the page image, p. 141 in the text layer'}
+    added: '2026-12-27'
+  - id: james_1976_barratt_mahowald_range
+    kind: misprint
+    title: 'James 1976, p. 93: $n\leq13$ for $n\geq13$'
+    statement: >-
+      The book quotes the theorem of Barratt and Mahowald that $0\to\pi_{r+1}(\operatorname{O},\operatorname{O}_n)\to\pi_r(\operatorname{O}_n)\to\pi_r(\operatorname{O})\to0$ is exact and splits for $r\leq2n-3$, and prints the condition $n\leq13$. It is $n\geq13$.
+    correction:
+      ref: James1976Stiefel
+      place: 'p. 93'
+      printed: '$n\leq13$'
+      correct: '$n\geq13$'
+    sources:
+      - {ref: James1976Stiefel, locator: 'p. 93', says: 'exact and split if $n\leq13$ and $r\leq2n-3$'}
+    resolution:
+      state: resolved
+      text: >-
+        For $n=3$ and $r=3$ the statement is false: $\pi_3(\operatorname{O}_3)\to\pi_3(\operatorname{O})$ is not onto, because a vector bundle of rank 3 on $S^4$ has its Pontryagin class divisible by 4, and the stable generator has $\pm2$. Mahowald states the splitting with $n\geq13$.
+      by:
+        - {ref: Mahowald1968On, locator: 'Theorem 2 (p. 639)'}
+      basis: other
+    atlas_choice: 'The atlas uses the theorem for $n\geq13$.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
     added: '2026-12-27'
 efforts:
   - id: mathlib_homotopy_group

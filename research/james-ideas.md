@@ -1,6 +1,6 @@
 # Ideas for the atlas from the works of Ioan James
 
-> 2026-12-27. The ninth of the ten mathematicians Konrad asked for, after Snaith, Mahowald, Adams, Sullivan, Toda, F. Cohen, Haynes Miller and Quillen. **Nothing here is built yet.** The list of works, with what was obtained and read, is [`james-bibliography.md`](james-bibliography.md): 13 of about 130, among them the two papers behind the EHP sequence, both papers on multiplications, and the book on Stiefel manifolds.
+> 2026-12-27. The ninth of the ten mathematicians Konrad asked for, after Snaith, Mahowald, Adams, Sullivan, Toda, F. Cohen, Haynes Miller and Quillen. **All nine ideas are built** (2026-12-27): 1 in `hopf-fibrations`, 2 in `kervaire-invariant-one`, 3 on the corrections page, 4 and 7 in `bott-periodicity`, 5, 6 and 9 in `from-unstable-to-stable`, 8 in `why-24`. This note keeps the places. The list of works, with what was obtained and read, is [`james-bibliography.md`](james-bibliography.md): 13 of about 130, among them the two papers behind the EHP sequence, both papers on multiplications, and the book on Stiefel manifolds.
 
 The atlas already uses the reduced product, the EHP sequence at 2, the bound $2^{2n}$ for the exponent of $S^{2n+1}$, and the relation between vector fields and Whitehead squares. This note looks for what lies beside them.
 
@@ -22,7 +22,6 @@ No new value for a homotopy group of a sphere. The gain is one subject that the 
 | 8 | **The 24 in quaternionic Stiefel manifolds** | a bullet in `why-24` | theorem, read | none | very small |
 | 9 | **How often complex and quaternionic vector fields exist**: the numbers $b_k$ and $c_k$ | a table with a test beside the real vector fields | theorem, partly read; checked by a helper for $k\le13$ | read p. 70 of the book | small to medium |
 
-**Our recommendation: 1, 2, 3 and 4.**
 
 ## 2. The ideas in detail
 

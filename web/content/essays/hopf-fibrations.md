@@ -27,6 +27,27 @@ The modern definition uses cup products. Attach a $2n$-cell to $S^n$ along $f\co
 Adams proved that a map $S^{2n-1}\to S^n$ of Hopf invariant one exists only for $n=2,4,8$ ([Adams 1960](/refs/#ref-Adams1960)). It follows that $S^0,S^1,S^3,S^7$ are the only spheres that are H-spaces, and that the bundles in the table are the only fibre
 bundles in which fibre, total space and base are all spheres ([Hatcher 2002](/refs/#ref-Hatcher2002), §3.C and §4.B). For even $n$ a map of Hopf invariant two always exists, namely the Whitehead square of the identity.
 
+## How many multiplications?
+
+$S^1$, $S^3$ and $S^7$ have a multiplication with a unit, from the complex numbers, the quaternions and the octonions. Are there others? Count two as the same if one can be deformed into the other. James found in 1957 that the multiplications on $S^n$, if there are any, correspond to the elements of $\pi_{2n}(S^n)$ [@James1957Multiplication2, Theorem 1.1, p. 545].
+
+| Sphere | $\pi_{2n}(S^n)$ | Multiplications | associative up to homotopy | commutative up to homotopy |
+|---|---|---|---|---|
+| $S^1$ | $0$ | 1 | 1 | 1 |
+| $S^3$ | [$\mathbb{Z}/12$](/classical-unstable/#cell=3_6) | 12 | 8 | 0 |
+| $S^7$ | [$\mathbb{Z}/120$](/classical-unstable/#cell=7_14) | 120 | 0 | 0 |
+
+The last two columns are James's as well [@James1957Multiplication2, Theorems 1.2 to 1.4, pp. 545–546; @James1957Multiplication1, Theorem 1.1, p. 192]. So the octonions are no accident: whatever multiplication one takes on $S^7$, it is not associative, not even up to homotopy.
+
+On $S^3$ one can see the twelve. Two multiplications agree if one factor is the unit. What is left of $S^3\times S^3$ is an open 6-cell, and there they differ by an element of $\pi_6(S^3)$. Let $\omega$ generate this group, and let $\mu_m$ differ from the quaternions $\mu_0$ by $m\omega$. Then $\mu_m$ is associative up to homotopy exactly for $m\equiv0$ or $1$ modulo 3 [@James1957Multiplication2, Theorem 3.2, p. 548]. Reading $xy$ as $yx$ turns $\mu_m$ into $\mu_{1-m}$, and the difference between $xy$ and $yx$ is $\pm(2m-1)\omega$. This last formula is our own step, from the equations (3.1) and (3.4) of the same paper.
+
+| $m$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| associative up to homotopy | yes | yes | no | yes | yes | no | yes | yes | no | yes | yes | no |
+| order of the difference between $xy$ and $yx$ | 12 | 12 | 4 | 12 | 12 | 4 | 12 | 12 | 4 | 12 | 12 | 4 |
+
+The number $2m-1$ is odd, so the difference is never zero. And it has the full order 12 exactly for the eight that are associative up to homotopy. Only two of the eight contain a multiplication that is associative on the nose: the quaternions and their mirror image, $m=0$ and $m=1$ [@James1957Multiplication2, p. 546].
+
 ## A proof with a 2×2 matrix
 
 Adams's first proof is long. K-theory gives a short one, and the following version is Snaith's ([Snaith 2009](/refs/#ref-Snaith2009), Theorem 6.3.2, pp. 129–130). It answers the same question on the fibre sphere: a map $S^{2n+1}\to S^{n+1}$ of Hopf invariant one
