@@ -539,9 +539,10 @@ def test_exceptional_groups_with_a_definition_are_stated() -> None:
             b for b in blocks if b.atlas == "exceptional" and f".n{n}_" in b.key
         ]
         assert cells and all(name in b.statement for b in cells)
-    # of the split groups only G₂ has a motivic space in Lean (SPEC §13.54)
-    assert {s.atlas for s in skipped if s.category == "exceptional"} == {
-        "motivic_exceptional"
+    # the only ones left: the two maps from the split G₂ to the compact one
+    assert {s.key for s in skipped if s.category == "exceptional"} == {
+        "g2_unstable_betti_divisible",
+        "complex_mexc_g2_iso",
     }
     # π₁ at a prime is a tensor product: π₁ of a topological group is commutative
     by = {b.key: b for b in blocks}
@@ -549,6 +550,27 @@ def test_exceptional_groups_with_a_definition_are_stated() -> None:
         "TensorProduct ℤ (Additive (E6Pi 1)) ℤ_[2]"
         in by["kachi_1968_e678_two_primary.n6_i1"].statement
     )
+
+
+def test_the_split_exceptional_groups_are_stated_by_type() -> None:
+    """A cell names its group; a rank that is a variable goes into `MotExceptional`, and the statement says that it is
+    one of 2, 4, 6, 7, 8, the ranks at which that function means something."""
+    blocks = [
+        b
+        for b in L.blocks(DOM, PLAIN)[0]
+        if b.atlas == "motivic_exceptional"
+    ]
+    for n, name in LT.SPLIT_EXCEPTIONAL.items():
+        cells = [b for b in blocks if f".n{n}_" in b.key]
+        assert cells and all(f"({name} k)" in b.statement for b in cells)
+    ranks = [b for b in blocks if "MotExceptional" in b.statement]
+    by = {b.key: b for b in ranks}
+    all_five = " ∨ ".join(f"n = {n}" for n in LT.SPLIT_EXCEPTIONAL)
+    for key in ("mexc_pi1", "mexc_connected", "mexc_pi1_vanishing"):
+        assert all_five in by[key].binders
+    for b in ranks:
+        found = {int(n) for n in re.findall(r"\bn = (\d+)", b.binders)}
+        assert found and found <= set(LT.SPLIT_EXCEPTIONAL)
 
 
 def test_the_split_groups_are_stated_on_their_motivic_spaces() -> None:

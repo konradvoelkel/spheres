@@ -533,6 +533,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `GmSmashFaces.lean` | A section of the local model of `𝔾ₘ^{∧q}` over `𝔾ₘ^b × V` that is the base point on each unit section is the base point, for `b > q` |
 | `GmSmashWeights.lean` | `π_{b,b}(S^{q,q})` is a point for `b > q` |
 | `MotivicHomotopy.lean` | The motivic homotopy sheaves `π_{a,b}`, for `a ≥ b + 1` |
+| `MotivicExceptional.lean` | The split simply connected `F₄`, `E₆`, `E₇`, `E₈` as functors on rings, from TauCeti's Chevalley group schemes over `ℤ`; the centre, the torus and perfectness as checks; not proved: smoothness |
 | `MotivicHomotopySet.lean` | The motivic homotopy sheaves `π_{a,b}` as sheaves of sets, for `a ≥ b` |
 | `MotivicLiftUnique.lean` | The suspension map does not depend on the chosen extension |
 | `MotivicGroups.lean` | The split group `G₂` as a functor on rings, and `Sp₂ = SL₂` as motivic spaces; the spaces of `SLₙ`, `Spₙ` and `G₂` for the statements are in `Interface/MotivicGroups.lean` |
@@ -814,7 +815,7 @@ What the Lean definitions of the atlases of groups are. What about them is not p
 
 ### The split groups as motivic spaces (SPEC §13.54)
 
-- **Lean.** `Interface/MotivicGroups.lean` names the spaces `MotSL`, `MotSp`, `MotG2`, `MotSpin` and the sheaf `KQSheaf` of Quillen K-theory; a value whose sheaf has a Lean form is stated on them. $F_4$ to $E_8$, the stable groups and the maps have no statement.
+- **Lean.** `Interface/MotivicGroups.lean` names the spaces `MotSL`, `MotSp`, `MotSpin`, `MotG2`, `MotF4`, `MotE6`, `MotE7`, `MotE8` and the sheaf `KQSheaf` of Quillen K-theory; a value whose sheaf has a Lean form is stated on them. The stable $\operatorname{Spin}$, and most maps, have no statement (`research/lean-missing-statements.md`).
 
 ### The split spin groups (SPEC §13.56)
 

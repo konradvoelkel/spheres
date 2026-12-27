@@ -198,4 +198,48 @@ theorem mexc_g2_pi4_integral_weight_5 (k : Type*) [Field k] [CharZero k] (hac : 
   sorry
 -- ATLAS-STUB-END: mexc_g2_pi4_integral_weight_5
 
+-- ATLAS-STUB-BEGIN: mexc_f4_pi4_weight_4  sha256:5d8a688343bbe9ae
+/-- Atlas `mexc_f4_pi4_weight_4`: $`\pi_{8,4}(F_4)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_3/2 . K^M_1/2 . Z/2`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_f4_pi4_weight_4/). -/
+theorem mexc_f4_pi4_weight_4 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 1) 2) X1 (AbSheaf.const k (ZMod 2)) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) (UnstablePi k (MotF4 k) 8 4) (X1) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_f4_pi4_weight_4
+
+-- ATLAS-STUB-BEGIN: mexc_f4_pi4_weight_5  sha256:d52e77e3a222d830
+/-- Atlas `mexc_f4_pi4_weight_5`: $`\pi_{9,5}(F_4)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_2/2 + Z/2`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_f4_pi4_weight_5/). -/
+theorem mexc_f4_pi4_weight_5 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (UnstablePi k (MotF4 k) 9 5) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) 2) (AbSheaf.const k (ZMod 2))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_f4_pi4_weight_5
+
+-- ATLAS-STUB-BEGIN: mexc_f4_pi4_weight_6  sha256:73903213a2400617
+/-- Atlas `mexc_f4_pi4_weight_6`: $`\pi_{10,6}(F_4)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_1/2`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_f4_pi4_weight_6/). -/
+theorem mexc_f4_pi4_weight_6 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (UnstablePi k (MotF4 k) 10 6) (AbSheaf.modN (KMSm k 1) 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_f4_pi4_weight_6
+
+-- ATLAS-STUB-BEGIN: mexc_f4_pi4_weight_7  sha256:14a7a5aceb87c969
+/-- Atlas `mexc_f4_pi4_weight_7`: $`\pi_{11,7}(F_4)=\mathbb{Z}/2`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: Z/2.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_f4_pi4_weight_7/). -/
+theorem mexc_f4_pi4_weight_7 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (UnstablePi k (MotF4 k) 11 7) (AbSheaf.const k (ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_f4_pi4_weight_7
+
 end AtlasOfSpheres.MotivicExceptional
