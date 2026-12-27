@@ -166,15 +166,11 @@ def test_p_adic_fields_take_the_char_0_items_and_their_own(
     assert "p_adic_field" in A.applicable_bases(
         {"id": "char0_field"}, "motivic_stable"
     )
-    # nonreal and of cd <= 2 since 2026-12-08 (Ormsby–Østvær 2014); level <= 4 not sourced (SPEC §13.18)
-    for req in ("nonreal", "cd_le_2"):
+    # nonreal and of cd <= 2 since 2026-12-08 (Ormsby–Østvær 2014), level <= 4 (Scharlau 1985; SPEC §13.18)
+    for req in ("nonreal", "cd_le_2", "finite_cd_level_4"):
         assert "p_adic_field" in A.applicable_bases(
             {"id": "perfect_field", "requires": [req]}, "motivic_stable"
         )
-    assert "p_adic_field" not in A.applicable_bases(
-        {"id": "perfect_field", "requires": ["finite_cd_level_4"]},
-        "motivic_stable",
-    )
     # an item on p-adic fields of odd residue characteristic applies there and nowhere else
     own = {"id": "p_adic_field", "requires": ["residue_char_odd"]}
     assert A.applicable_bases(own, "motivic_stable") == {"p_adic_field": 0}
