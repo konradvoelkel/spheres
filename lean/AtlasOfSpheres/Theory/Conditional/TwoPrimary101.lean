@@ -7,7 +7,8 @@ import AtlasOfSpheres.Theory.Conditional.ShiftMap
 *Conditional.* The 2-primary part of the stem $`101` is $`(\mathbb{Z}/2)^7` or
 $`(\mathbb{Z}/2)^5 \oplus \mathbb{Z}/4`, if the hypotheses below hold. They are not proved in Lean,
 so nothing here proves the stem. They do not decide between the two groups:
-`TwoPrimary101Model.lean` has a model for each.
+`TwoPrimary101Model.lean` has a model for each. With more hypotheses it is the first group:
+`TwoPrimary101Whole.lean`.
 
 Seven classes are left, in the filtrations $`7, 7, 9, 9, 11, 14, 15`. An element of filtration
 $`9`, $`11` or $`14` has a nonzero image in $`S/2`, so it is not divisible by $`2`. So all doubles

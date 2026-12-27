@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 259 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 274 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 233 confirmed, 26 partly.
+State: 246 confirmed, 28 partly.
 
 ## `rows-110`
 
@@ -3967,7 +3967,7 @@ The odd part is $`O`.
 The Adams spectral sequence of the sphere at 2 has in stem 101 these 61 classes on its page 2, with these ranks of differentials. The table leaves one line of the stem open, (101,7), base 0, from d_9 on, and nothing is said here about its differentials; it is written as permanent, which is the card x101-7. The table has two classes in (101,34) that are hit by a d_4 and names the source of one; two classes of (102,30) support a d_4, and the target of one is not named. Both are written as d_4.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_101`
+- Used in: `twoPrimary_stableStem_101`, `twoPrimary_stableStem_101_whole`, `stableStem_101`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 100, 101 and 102; the open line is (101,7), base 0, level 9991; for the d_4: (101,34), bases 0 and 1, level 4, and (102,30), bases 0 and 2, level 9996
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. One line is not the table's: (101,7), base 0, as the card says. The table and the list both have 61 lines, and the number of classes agrees with the basis file in every filtration. They differ in one line only: (101,7), base 0, is level 9991 in the table and permanent in the list. All sources and targets between the stems 102 and 101 and between 101 and 100 match in length, except this open d_9. The two d_4 onto (101,34) are right. (102,30) has three classes; the sum of the bases 1 and 2 is hit by a d_2, so two are left on page 4. Base 2 goes to base 1 of (101,34). For base 0 the table refutes the values 0 and base 1 (rows 153439 and 153440), so its value is base 0 or the sum of both, and this is why the target is [NULL]. In both cases the rank of the d_4 is 2. No other line of stem 102 is open.
@@ -4011,7 +4011,7 @@ The lines of the stem $`101`.
 x_{101,7} in (101,7) is a permanent cycle: no d_r with r >= 9 leaves (101,7).
 
 - Kind: ours, from tables
-- Used in: `twoPrimary_stableStem_101`
+- Used in: `twoPrimary_stableStem_101`, `twoPrimary_stableStem_101_whole`, `stableStem_101`
 - Source: this atlas, research/stems-push.md §14
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (101,7): bases 0, 1, 2 with levels 9991, 9998, 9000; the table leaves a d_9 open
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. As our own argument; not proved in print, and it needs one input from tables of the cofibre of tau. The levels 9991, 9998 and 9000 are right, and the open targets are g Delta^2 d_1 in (100,16) and g^5 in (100,20). I could not break the argument. The table itself has D_11[0] in (109,5) of the cofibre of sigma at level 9000, so step 2 is a printed result of the table and not only ours; rows 2655791 to 2655798 give the d_11 and the d_15. Step 3 is right, because D_11 is the only class of the sphere in stem 109 of filtration at most 5. Step 4 is right too. The classes h_1xh_6, h_1^2x_{99,7}, g_2Q_2, g^2A and h_2x_{98,14} are images with jump 0 from the top cell of the cofibre of sigma. The class h_0x_{101,8} has a sigma extension with jump 1 to h_0h_3x_{101,8}, and this class is not hit if d_5(D_11) contains h_1 Delta h_6 g. The weakest input is this d_5: the sphere table leaves it open (level 9995), and it comes from the cofibre of tau, where the table of Isaksen-Wang-Xu has d_5 of DD11 onto D h_1h_6g. I did not check our own second table.
@@ -4034,7 +4034,7 @@ In Lean (`TwoPrimary101.lean`, `Stem101Two.seven`, fingerprint `de69973f6e4a`):
 The map from the sphere to S/2 kills the elements that are divisible by 2.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_101`
+- Used in: `twoPrimary_stableStem_101`, `twoPrimary_stableStem_101_whole`, `stableStem_101`
 - Source: this atlas, the long exact sequence of a cofibre sequence
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The composite S -> S -> S/2, the first map being 2, is zero. So the image of 2x in S/2 is zero.
 
@@ -4055,7 +4055,7 @@ Exactness (standard).
 An element of stem 101 of filtration exactly 9, 11 or 14 has a nonzero image in S/2.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_101`
+- Used in: `twoPrimary_stableStem_101`, `twoPrimary_stableStem_101_whole`, `stableStem_101`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 0, stem 101: (9,1) to base 3, (11,1) to base 3 and (14,0) to base 1, all of level 10000; (9,2) to base 0 of (101,10), level 9999, that is a jump of 1; C2_AdamsE2_ss.csv, stem 101: these four targets are of level 9000; S0_AdamsE2_ss.csv, stem 101: these are all classes of level 9000 in the filtrations 9, 11 and 14, and there is none in 10, 12 and 13
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The rows and levels are as in the card. Filtration 9 has two classes, h_1^2x_{99,7} (base 1) and h_0x_{101,8} (base 2), so there are three kinds of elements. If the class is base 1 or the sum, the image is detected by base 3 of (101,9) in S/2, because base 2 goes to 0 on page 2. If the class is base 2, two such elements differ by one of filtration at least 11, so the image of each of them is detected by base 0 of (101,10). In the filtrations 11 and 14 there is one class each, with jump 0. None of the four targets is hit. In stem 102 of S/2 only (102,7), base 0, from d_8 on, (102,8), base 0, from d_7 on, and (102,30) are open, and their targets have filtration at least 15. So the statement holds for every element of exact filtration 9, 11 or 14. The weakest row is the jump of 1 for h_0x_{101,8} (row 2673111, reason SynCs, a machine step without a printed proof text).
@@ -4070,6 +4070,183 @@ In Lean (`TwoPrimary101.lean`, `Stem101Two.i_ne_zero`, fingerprint `dcfa74d5fd39
 <details><summary>The comment in Lean</summary>
 
 *An element of filtration exactly $`9`, $`11` or $`14` has a nonzero image in $`S/2`* (table: rows with jump $`0` and $`1`).
+
+</details>
+
+## `mod-two-101`
+
+The map from the sphere to S/2 is a map of spectral sequences and kills the doubles. It does not send h_2 x_{98,14}, the only class in (101,15), to zero on page 2. This is about page 2 only; that the image is not hit later is not claimed here.
+
+- Kind: table; standard
+- Used in: `twoPrimary_stableStem_101_whole`, `stableStem_101`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 0, stem 101, (15,0); S0_AdamsE2_basis.csv and C2_AdamsE2_basis.csv, (101,15)
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Each side has one class, and it goes to the class on the bottom cell. The line of the cofibre sequence is a statement about the last page; the claim about page 2 rests on the basis files.
+
+In Lean (`TwoPrimary101Whole.lean`, `Stem101TwoWhole.φ_injective`, fingerprint `fc4b8f46114b`):
+
+```lean
+  φ_injective : Function.Injective (onPageTwo φ 15)
+
+  φ_two : ∀ x, onGroups φ (2 • x) = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+The class $`h_2x_{98,14}` does not go to zero (table).
+
+</details>
+
+## `open-in-mod-two-101`
+
+In the Adams spectral sequence of S/2 no d_r with r other than 7 and 8 arrives at (101,15). The two open lines of the table that could are (102,8), base 0, from d_7 on and (102,7), base 0, from d_8 on. Every other class in the filtrations up to 13 of stem 102 is permanent, is hit, or supports a differential that goes elsewhere.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_101_whole`, `stableStem_101`
+- Source: Lin, Wang, Xu, Zenodo 14875701, C2_AdamsE2_ss.csv, stem 102, all lines of filtration at most 13; (101,15)
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. (102,12) and all filtrations up to 4 are empty, and only the two lines named are open. This rests on the table alone; the proofs of its lines were not followed.
+
+In Lean (`TwoPrimary101Whole.lean`, `ToW.diff_P`, fingerprint `d9304329081d`):
+
+```lean
+  diff_P : ∀ r (hr : 2 ≤ r), r ≠ 7 → r ≠ 8 → P.diff r ((101, 15) - (-1, r)) (101, 15) = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+The differentials of $`S/2` into $`(101, 15)` are zero, but for the $`d_7` and the $`d_8`, which are open (table).
+
+</details>
+
+## `complex-101`
+
+W is the complex with cells in the dimensions 0, 1, 3, 7 and 15, attached by 2, eta, nu and sigma (CW_2_eta_nu_sigma in the table), and S/2 maps to it. The one class of S/2 in (101,15) goes to base 1 of (101,15) in W, which is not zero on page 2.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_101_whole`, `stableStem_101`
+- Source: Lin, Wang, Xu, Zenodo 14875701, map_C2_to_CW_2_eta.csv, map_CW_2_eta_to_CW_2_eta_nu.csv, map_CW_2_eta_nu_to_CW_2_eta_nu_sigma.csv, and the files _basis and _relations of the four complexes
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Computed with a program of the reader. The image is a basis element, so it is not zero. By Remark 2.6 the name of a complex stands for every homotopy type of that description; Lean needs only one.
+
+In Lean (`TwoPrimary101Whole.lean`, `ToW.q_injective`, fingerprint `427c4d54cc8c`):
+
+```lean
+  q_injective : Function.Injective (mapAt q 2 (101, 15))
+```
+
+<details><summary>The comment in Lean</summary>
+
+No class at $`(101, 15)` goes to zero in $`W` (computed from the maps).
+
+</details>
+
+## `rows-w-101`
+
+In W no d_2, d_4, d_5 or d_6 arrives at (101,15). The possible sources (102,13), (102,11), (102,10) and (102,9) have only classes that are hit before, are permanent, or support a shorter differential.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_101_whole`, `stableStem_101`
+- Source: Lin, Wang, Xu, Zenodo 14875701, CW_2_eta_nu_sigma_AdamsE2_ss.csv, stem 102, filtrations 9, 10, 11 and 13
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The weakest line is (102,11), base 2, as a source of a d_4. The reader computed that it is h_4 D_2 times the permanent (29,4), base 0, and d_2 to d_4 vanish on all of (73,7) in the sphere.
+
+In Lean (`TwoPrimary101Whole.lean`, `ToW.diff_W`, fingerprint `827c7279bb12`):
+
+```lean
+  diff_W : ∀ r (hr : 2 ≤ r), r ≤ 6 → r ≠ 3 → W.diff r ((101, 15) - (-1, r)) (101, 15) = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+No $`d_2`, $`d_4`, $`d_5` or $`d_6` arrives at $`(101, 15)` in $`W` (table).
+
+</details>
+
+## `d3-w-101`
+
+In W the d_3 from (102,12) to (101,15) is zero. The table leaves it open, on base 0 of (102,12), the class h_6 v with v base 0 of (39,11).
+
+- Kind: ours
+- Used in: `twoPrimary_stableStem_101_whole`, `stableStem_101`
+- Source: Lin, Wang, Xu, Zenodo 14875701, CW_2_eta_nu_sigma_AdamsE2_ss.csv, (102,12), base 0, level 9997, target [NULL]; base 1, level 2; (39,11) to (39,13)
+- Source: this atlas, research/stems-push.md §23, step 4
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Confirmed as an argument of ours; no table confirms the d_3. Computed again: (102,12), base 0, is h_6 v, h_0 v = 0, (39,12) to (39,14) are empty, and h_0^2 h_5^2 v = 0. That the boundary of h_6 is 2 theta_5 modulo tau has no citation there; it needs only d_2(h_6) = h_0 h_5^2 and that theta_5 exists. The text should say that v is taken modulo a power of tau.
+
+In Lean (`TwoPrimary101Whole.lean`, `ToW.diff_W_three`, fingerprint `53de960475ee`):
+
+```lean
+  diff_W_three : W.diff 3 (102, 12) (101, 15) = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+Nor does a $`d_3`, which is open in the table (ours).
+
+</details>
+
+## `d7-w-101`
+
+In W the d_7 from (102,8) to (101,15) is zero, as all classes of (102,8) are permanent or hit. Base 0, h_3 x_{95,7}, is the product of f_1 in the stem 40 with the class of (62,4) of W, both permanent cycles. A second argument, of ours, is in synthetic spectra, from sigma nu = 0.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_101_whole`, `stableStem_101`
+- Source: Lin, Wang, Xu, Zenodo 14875701, CW_2_eta_nu_sigma_AdamsE2_ss.csv, (102,8), bases 0 and 2, level 9000, base 1, level 2, and (62,4), base 0, level 9000; CW_2_eta_nu_sigma_AdamsE2_relations.csv, the relation 37,1,29;3,1,191,1,0 in (102,8); S0_AdamsE2_ss.csv, (40,4), base 0
+- Source: this atlas, research/stems-push.md §23, step 3, for the second argument
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Confirmed in two ways. The reader found the short one: h_3 x_{95,7} is f_1 times the class of (62,4), and both are permanent. That one is permanent rests on proof rows that exclude a d_4 and a d_7 by products with h_3 and d_0; the reader computed those products again. The synthetic argument was read line by line, without a gap found. Row 706695 gives only a degree reason, which cannot be the whole reason, as (101,15) has two classes that are not hit. *Since then:* The claim and the sources now give the product; before, the card had only our own argument and the bare row. The product was computed a second time.
+
+In Lean (`TwoPrimary101Whole.lean`, `ToW.diff_W_seven`, fingerprint `729695197f9d`):
+
+```lean
+  diff_W_seven : W.diff 7 (102, 8) (101, 15) = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+*Nor does a $`d_7`* (table), the main step: $`h_3x_{95,7}` is there the product of $`f_1` with a permanent cycle in $`(62, 4)`.
+
+</details>
+
+## `source-d8-101`
+
+In (102,7) of S/2 there are two classes. Base 1 is a permanent cycle, and base 0 goes in W to base 3 of (102,7), which is hit by the d_2 on (103,5), base 0.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_101_whole`, `stableStem_101`
+- Source: Lin, Wang, Xu, Zenodo 14875701, C2_AdamsE2_ss.csv, (102,7); CW_2_eta_nu_sigma_AdamsE2_ss.csv, (102,7), base 3, level 2, and (103,5), base 0, level 9998; the three map files as in the card complex-101
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The Lean statement follows. Base 1 goes to zero in W. The d_2 is in the table by naturality from a smaller complex (row 39252) and was not computed again.
+
+In Lean (`TwoPrimary101Whole.lean`, `ToW.seven`, fingerprint `3f96534af442`):
+
+```lean
+  seven : ∀ a : (P.page 2 le_rfl).X (102, 7), ∃ p ∈ permanentCycles P (102, 7),
+    mapAt q 2 (102, 7) le_rfl (a - p) ∈ (W.diff 2 (103, 5) (102, 7) le_rfl).range
+```
+
+<details><summary>The comment in Lean</summary>
+
+At $`(102, 7)` in $`S/2` each class is, up to a permanent cycle, one whose image is hit by a $`d_2` in $`W` (two tables, and the maps).
+
+</details>
+
+## `odd-part-101`
+
+The odd part of the stable stem 101 is (Z/3)^2, with nothing at 5 and at the larger primes. The image of J is zero in this stem.
+
+- Kind: print
+- Used in: `stableStem_101`
+- Source: Nakamura, Some differentials in the mod 3 Adams spectral sequence (1975), Table B, p. 18, stem 101
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 and Theorem 1.1.14, p. 5; Table A3.5; Table A3.4 with Theorem 7.5.3, which leaves one of two elements out
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Stem 101 has Z/3 + Z/3 in both tables. The element that Theorem 7.5.3 leaves out is beta_1^2 gamma_2; its list has alpha_1 beta_1^2 gamma_2 in the stem 104, so this looks like an oversight. The group is not Z/9, as both generators are multiples of beta_1, of order 3. The finiteness (Serre) has no source on the card.
+
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+
+```lean
+  odd : Nonempty (oddPart G ≃+ O)
+
+  finite : Finite G
+```
+
+<details><summary>The comment in Lean</summary>
+
+The odd part is $`O`.
 
 </details>
 
@@ -6986,5 +7163,190 @@ def OrderInputs (E : StemSpectralSequence) (T : List (ℤ × ℕ × ℕ × ℕ))
 <details><summary>The comment in Lean</summary>
 
 *The counts with caps and the five differentials of 2026-12-27*, to the stem $`128`. As `cappedCounts`, but the differentials out of $`(114, 6)`, $`(114, 12)`, $`(115, 6)`, $`(126, 6)` and $`(126, 21)` are known, and so is that the open class in $`(125, 9)` is permanent.
+
+</details>
+
+## `ehp-pieces`
+
+James's EHP sequence at the prime 2, pi_{i+2}(S^{2n+1}) -> pi_i(S^n) -> pi_{i+1}(S^{n+1}) -> pi_{i+1}(S^{2n+1}), is exact on 2-primary parts at three places: pi_5(S^2) -> pi_6(S^3), pi_6(S^2) -> pi_7(S^3) and pi_8(S^4) -> pi_9(S^5). X k j stands for pi_{k+j+2}(S^{j+2}). All groups there are finite but pi_9(S^9), the last one in the third place; there H = 0, as pi_9(S^5) is finite. P and H are in Lean any maps that make the piece exact.
+
+- Kind: print
+- Used in: `unstable_stems_three_four`
+- Source: James, On the suspension sequence (1957), Theorem 1.2, with the sequence before it (p. 74); all three n are even
+- Source: Toda, Composition methods (1962), the sequence (4.4) (p. 36), used at these places on pp. 42-43
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. All indices were checked by hand. For even n Theorem 1.2 gives a kernel of odd order and an image of odd index, so the sequence is exact on 2-primary torsion at these places. The groups of Toda in (4.4) are not literally the torsion parts: his group for pi_9(S^9) is Z. *Since then:* The reason for the third place is corrected (H = 0 is enough), and the locators.
+
+In Lean (`UnstableStems.lean`, `EHPAt`, fingerprint `59c8d0e1623f`):
+
+```lean
+structure EHPAt (k j a b : ℕ) where
+  /-- The map $`P`, a kind of Whitehead product with $`\iota_n`. -/
+  P : Two (X a (2 * j + 3)) →+ Two (X k j)
+  /-- The Hopf invariant $`H`. -/
+  H : Two (X k (j + 1)) →+ Two (X b (2 * j + 3))
+  /-- Exactness at $`S^n`. -/
+  exact_E : ∀ x, twoMap (E k j) x = 0 ↔ x ∈ P.range
+  /-- Exactness at $`S^{n+1}`. -/
+  exact_H : ∀ x, H x = 0 ↔ x ∈ (twoMap (E k j)).range
+
+  ehp₃₂ : EHPAt X E 3 0 2 1
+
+  ehp₄₂ : EHPAt X E 4 0 3 2
+
+  ehp₄₄ : EHPAt X E 4 2 1 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The EHP sequence at* $`S^n \to S^{n+1}` *in the stem* $`k`, on 2-primary parts, with $`n = j + 2`, where they are exact. The groups of $`S^{2n+1}` are in the stems $`a = k - n + 1` and $`b = k - n`.
+
+</details>
+
+## `ehp-edge`
+
+The kernel of E: pi_{2n-1}(S^n) -> pi_{2n}(S^{n+1}) is generated by the Whitehead square [iota_n, iota_n], integrally. Lean says only that the kernel is generated by the element named. It is used for n = 4, where up to sign the square is 2 nu_4 - E(x) with x in pi_6(S^3) of 2-primary part +-nu', and for n = 5.
+
+- Kind: print
+- Used in: `unstable_stems_three_four`
+- Source: Hatcher, Algebraic Topology, section 4.J, the text after Corollary 4J.3 (pp. 473-474)
+- Source: Toda, Composition methods (1962), (5.8) (p. 43), for n = 4 at the prime 2
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Hatcher says it for every n, integrally: the kernel is generated by the attaching map of the 2n-cell of J(S^n), the Whitehead product. The square of iota_4 has Hopf invariant +-2, so it is +-(2 nu - E x); for another choice of nu the element x changes by 2y. *Since then:* The locator in Hatcher is corrected, and the claim says that Lean assumes less.
+
+In Lean (`UnstableStems.lean`, `Edge`, fingerprint `7dbf1a0f9b9e`):
+
+```lean
+def Edge (j : ℕ) (w : X (j + 1) j) : Prop :=
+  ∀ y, E (j + 1) j y = 0 ↔ y ∈ AddSubgroup.zmultiples w
+
+  edge₄ : Edge X E 2 (2 • ν - E 3 1 ν')
+
+  edge₅ : Edge X E 3 w₅
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The kernel of the suspension at the edge of the stable range*: $`E \colon \pi_{2n-1}(S^n) \to \pi_{2n}(S^{n+1})` has the kernel generated by the Whitehead square $`w = [\iota_n, \iota_n]`; here $`n = j + 2`.
+
+</details>
+
+## `nu-prime`
+
+On pi_7(S^5) at 2, P to pi_5(S^2) is zero. H: pi_6(S^3) -> pi_6(S^5) is onto, by H(nu') = eta_5. An element x of the 2-primary part of pi_6(S^3) with H(x) not zero has 2x not zero, as 2 nu' = eta_3^3 is not zero.
+
+- Kind: print
+- Used in: `unstable_stems_three_four`
+- Source: Toda, Composition methods (1962), (5.3) (p. 40); Proposition 5.6 and its proof (p. 42)
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The elements with H not zero are +-nu', so the last statement is true for all of them. With the count it is exactly the choice of Z/4 over (Z/2)^2. Two of the hypotheses follow from others: P = 0 from H(nu' eta_6) = eta_5^2, and 2 nu' not zero from the count and the order of nu'.
+
+In Lean (`UnstableStems.lean`, `Inputs.P₃₂`, fingerprint `65797b265812`):
+
+```lean
+  P₃₂ : ehp₃₂.P = 0
+
+  H₃₂ : Function.Surjective ehp₃₂.H
+
+  two_nu' : ∀ x, ehp₃₂.H x ≠ 0 → 2 • x ≠ 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+$`P = 0` on $`\pi_7(S^5)`: $`[\iota_2, \iota_2] = 2\eta_2`, and $`2\eta_2 \circ \eta_3^2 = 0`.
+
+</details>
+
+## `pi-7-3`
+
+On 2-primary parts P: pi_8(S^5) -> pi_6(S^2) is onto, by P(nu_5) = +-(eta_2 nu'), and H: pi_7(S^3) -> pi_7(S^5) is onto, by H(nu' eta_6) = eta_5^2.
+
+- Kind: print
+- Used in: `unstable_stems_three_four`
+- Source: Toda, Composition methods (1962), Lemma 5.7 and (5.7) (p. 43)
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. P from Z/8 to Z/4 and H to Z/2 are onto, both on that page. With the order 4 of pi_6(S^2) at 2 this gives the order of pi_7(S^3) at once; the value of pi_8(S^5) is not assumed.
+
+In Lean (`UnstableStems.lean`, `Inputs.P₄₂`, fingerprint `56b320fe4447`):
+
+```lean
+  P₄₂ : Function.Surjective ehp₄₂.P
+
+  H₄₂ : Function.Surjective ehp₄₂.H
+```
+
+<details><summary>The comment in Lean</summary>
+
+$`P` maps $`\pi_8(S^5)` onto $`\pi_6(S^2)`: $`P(\nu_5) = \pm\eta_2 \circ \nu'`.
+
+</details>
+
+## `p-eta-9`
+
+P is injective on pi_10(S^9): P(eta_9) = E nu' eta_7, which is not zero in pi_8(S^4).
+
+- Kind: print
+- Used in: `unstable_stems_three_four`
+- Source: Toda, Composition methods (1962), (5.11) (p. 44); Proposition 5.8 and its proof (p. 43)
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. P(eta_9) = (2 nu_4 - E nu') eta_7 = E nu' eta_7. That this is not zero is in Proposition 5.8 itself. With the count the statement is equivalent to the order 2 of pi_9(S^5) at 2. *Since then:* The proposition is cited now.
+
+In Lean (`UnstableStems.lean`, `Inputs.P₄₄`, fingerprint `936c4c563661`):
+
+```lean
+  P₄₄ : Function.Injective ehp₄₄.P
+```
+
+<details><summary>The comment in Lean</summary>
+
+$`P(\eta_9) = [\iota_4, \iota_4] \circ \eta_7 = E\nu' \circ \eta_7 \neq 0`.
+
+</details>
+
+## `nu-4`
+
+pi_7(S^4) is the direct sum of the suspensions from pi_6(S^3) and an infinite cyclic group generated by the Hopf map nu_4. The element x of the card ehp-edge has an order divisible by 4. pi_6(S^3) is finite (Serre).
+
+- Kind: print
+- Used in: `unstable_stems_three_four`
+- Source: Toda, Composition methods (1962), p. 37, the text before Proposition 4.4, the splitting of the whole groups; Lemma 5.4 (p. 41); Proposition 5.6 (p. 42), the order of nu'; (4.2) (p. 34), finiteness, after Serre
+- Source: this atlas, HopfSplitting.lean, bijective_coprod: the splitting is proved in Lean, but not in this form
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. True, but the source named then, (5.6), is about the 2-primary groups, and the statement is about the whole pi_7(S^4). The integral statement is on p. 37, before Proposition 4.4. The splitting should follow from bijective_coprod in Lean, so this hypothesis looks removable; no proof was written. *Since then:* The card now cites p. 37, which we read on the page image, and (4.2) for the finiteness.
+
+In Lean (`UnstableStems.lean`, `Inputs.ν_span`, fingerprint `cf2d430ed96c`):
+
+```lean
+  ν_span : ∀ y, ∃ x, ∃ m : ℤ, y = E 3 1 x + m • ν
+
+  ν_free : ∀ m : ℤ, m • ν ∈ (E 3 1).range → m = 0
+
+  order_ν' : 4 ∣ addOrderOf ν'
+
+  finite₃ : Finite (X 3 1)
+```
+
+<details><summary>The comment in Lean</summary>
+
+It generates a complement of the suspensions in $`\pi_7(S^4)`.
+
+</details>
+
+## `whitehead-5`
+
+The Whitehead square of iota_5 in pi_9(S^5) is not zero and has order 2; it is nu_5 eta_8. pi_9(S^5) is finite (Serre). Toda gets this value from pi_10(S^6) = 0, which is shown there by nu_6 eta_9 = 0. Given the other hypotheses, that the square is not zero is equivalent to pi_10(S^6) = 0 at 2, so for this group the theorem is no test.
+
+- Kind: print
+- Used in: `unstable_stems_three_four`
+- Source: Toda, Composition methods (1962), (5.9) and (5.10) (p. 44); Proposition 5.8 (p. 43), the order; (4.2) (p. 34), finiteness, after Serre
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. True and in the source, but given the other hypotheses it is equivalent to pi_10(S^6) = 0 at 2, and Toda argues in the other direction. An independent source would be that there is no map from S^11 to S^6 of Hopf invariant one, as 6 is not a power of 2 (Adem; Hatcher, Theorem 4L.9); the step from the Whitehead square to such a map is standard and was not looked up. *Since then:* The claim now says "equivalent" in place of "close to the conclusion".
+
+In Lean (`UnstableStems.lean`, `Inputs.w₅_ne`, fingerprint `77ab66348ad4`):
+
+```lean
+  w₅_ne : w₅ ≠ 0
+
+  two_w₅ : 2 • w₅ = 0
+
+  finite₅ : Finite (X 4 3)
+```
+
+<details><summary>The comment in Lean</summary>
+
+It is not zero. With `edge₅` and the group $`\pi_9(S^5)` this is equivalent to $`\pi_{10}(S^6) = 0` at $`2`.
 
 </details>

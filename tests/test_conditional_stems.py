@@ -1334,6 +1334,53 @@ def test_the_facts_for_the_stem_101_are_in_the_data_set() -> None:
         assert moore[s + jump, target] == 9000
 
 
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_comparison_for_the_stem_101_is_in_the_data_set() -> None:
+    """The fields of ToW and Stem101TwoWhole marked as table (TwoPrimary101Whole.lean), but for the
+    values of the maps S/2 -> W, which need the multiplication of Ext."""
+    stem, two = data_set()
+    # φ_injective
+    assert two["0", 101, 15, "0"] == ("0", 10000)
+    assert [x[1] for x in stem("C2", 101) if x[0] == 15] == ["0"]
+
+    def arrives(name: str, r: int) -> list[tuple[str, int]]:
+        """The lines that may have a d_r onto (101,15)."""
+        return [
+            (base, level)
+            for s, base, level, to in stem(name, 102)
+            if s == 15 - r
+            and (level == 10000 - r or (10000 - r < level and to == "[NULL]"))
+        ]
+
+    # diff_P: the two open lines, each at the first page where it is open
+    first = {r: arrives("C2", r) for r in range(2, 14)}
+    assert {r: x for r, x in first.items() if x} == {
+        7: [("0", 9993)],
+        8: [("0", 9992)],
+    }
+    # diff_W, and the open d_3 (diff_W_three); (102,8) is permanent or hit
+    w = "CW_2_eta_nu_sigma"
+    first = {r: arrives(w, r) for r in range(2, 8)}
+    assert {r: x for r, x in first.items() if x} == {3: [("0", 9997)]}
+    assert sorted((b, lv) for s, b, lv, _ in stem(w, 102) if s == 8) == [
+        ("0", 9000),
+        ("1", 2),
+        ("2", 9000),
+    ]
+    # why (102,8), base 0, is permanent: f_1 times the class in (62,4)
+    assert (4, "0", 9000, "[NULL]") in stem("S0", 40)
+    assert [x for x in stem(w, 62) if x[0] == 4] == [(4, "0", 9000, "[NULL]")]
+    raw = Path(os.environ["LWX_DIR"], f"{w}_AdamsE2_relations.csv")
+    assert "37,1,29;3,1,191,1,0" in raw.read_text(encoding="utf-16")
+    # seven
+    assert sorted((b, lv) for s, b, lv, _ in stem("C2", 102) if s == 7) == [
+        ("0", 9992),
+        ("1", 9000),
+    ]
+    assert (5, "0", 9998, "3") in stem(w, 103)
+    assert (7, "3", 2, "0") in stem(w, 102)
+
+
 # stem: (the lines that are ours: (filtration, level in the table, fate), the open lines of the
 # stem above, the filtrations with a class that the table does not have as coming from S/2)
 TOP_CELL = {
@@ -1787,6 +1834,30 @@ def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
         )
 
 
+def test_the_unstable_groups_are_the_2_parts_of_the_table_of_toda() -> None:
+    """The conclusion of unstable_stems_three_four against toda_unstable_table (ClassicalUnstable/Tables.lean)."""
+    folder = ROOT / "lean/AtlasOfSpheres"
+    text = (folder / "Theory/Conditional/UnstableStems.lean").read_text(
+        encoding="utf-8"
+    )
+    text = text[text.index("theorem unstable_stems_three_four") :]
+    ours = {
+        (int(n), int(i)): sorted(int(x) for x in re.findall(r"ZMod (\d+)", g))
+        for n, i, g in re.findall(
+            r"SpherePi (\d+) (\d+)\)\)( ≃\+ [^)]*)?\)", text
+        )
+    }
+    table = (folder / "ClassicalUnstable/Tables.lean").read_text(
+        encoding="utf-8"
+    )
+    assert len(ours) == 6
+    for (n, i), group in ours.items():
+        entry = re.findall(rf"SpherePi {n} {i}\) ≃\+ (.*?)\) := by", table)
+        assert len(entry) == 1
+        orders = [int(x) for x in re.findall(r"ZMod (\d+)", entry[0])]
+        assert group == sorted(x & -x for x in orders if x % 2 == 0)
+
+
 def test_the_cards_of_the_hypotheses_are_up_to_date() -> None:
     subprocess.run(
         [sys.executable, ROOT / "scripts/conditional_cards.py"], check=True
@@ -1802,7 +1873,7 @@ DATA_FIELDS = set(
         """A B C D E K M M' N P R S S' T c e g h i i' j q u y σ ν nuTilde lift double equiv
         E_eq EM_eq raises finite_A finite_B finite_C finite_M finite_M' finite_S finite_S'
         finite_T finite_two finite_106 finite_107 finite_M_106 L U W f p r t x η η' raises_L
-        groupT finite_L finite_N finite_T_94 finite_92 finite_93 finite_95
+        groupT Y φ toW ν' w₅ H exact_E exact_H finite_L finite_N finite_T_94 finite_92 finite_93 finite_95
         P Q R θ θ' w x' z bracket β ν finite_105 δ d v a α ε theta b""",
     )
 )
@@ -1901,6 +1972,8 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         ("TwoPrimary96.lean", ["Stem96Two"]),
         ("TwoPrimary86.lean", ["Stem86Two"]),
         ("TwoPrimary101.lean", ["Stem101Two"]),
+        ("TwoPrimary101Whole.lean", ["ToW", "Stem101TwoWhole"]),
+        ("UnstableStems.lean", ["EHPAt", "Inputs"]),
         ("TwoPrimary23.lean", ["Stem23Two"]),
         ("TwoPrimary45.lean", ["Stem45Two"]),
         ("TwoPrimary71.lean", ["Stem71Two"]),
@@ -1981,7 +2054,7 @@ def test_the_overview_of_all_stems_is_that_of_the_lean_files() -> None:
     assert only_two == two - whole.keys()
     assert set(range(1, 99)) <= whole.keys() | two
     assert f"{len(whole)} stems have a theorem on the whole group" in note
-    assert len(only_two) == 10
+    assert len(only_two) == 9
 
 
 def test_the_four_groups_of_the_stem_95_are_those_of_the_entry() -> None:
