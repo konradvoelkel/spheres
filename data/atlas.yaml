@@ -71444,7 +71444,6 @@ errata:
     kind: misprint
     title: 'Čadek–Crabb 2006: the first quaternionic James number is 1'
     statement: >-
-      The formula for the 2-adic value of the quaternionic James number $c(r)$ is $\max\{2r-1, 2i+\nu_2(i)\mid1\leq i\leq r-1\}$. For $r=1$ it gives $c(1)=2$. Then case (E) of Theorem 2.1 would say that $\mathrm{SU}(6)\to S^{11}$ has no reduction to $\mathrm{Sp}(2)$. But $S^{11}=\mathrm{Sp}(3)/\mathrm{Sp}(2)$ is one. So $c(1)=1$, and the formula holds from $r=2$ on.
       The formula for the 2-adic value of the quaternionic James number $c(r)$ is the largest of $2r-1$ and the numbers $2i+\nu_2(i)$ with $1\leq i\leq r-1$. For $r=1$ it gives $c(1)=2$. Then case (E) of Theorem 2.1 would say that $\mathrm{SU}(6)\to S^{11}$ has no reduction to $\mathrm{Sp}(2)$. But $S^{11}=\mathrm{Sp}(3)/\mathrm{Sp}(2)$ is one. So $c(1)=1$, and the formula holds from $r=2$ on.
     correction:
       ref: CadekCrabb2006
