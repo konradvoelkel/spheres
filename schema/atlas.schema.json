@@ -1056,6 +1056,10 @@
               "when": {
                 "type": "string"
               },
+              "mod": {
+                "const": true,
+                "description": "The value of the sheaf modulo every m >= 1, not of the sheaf itself (SPEC §13.24)."
+              },
               "latex": {
                 "type": "string"
               },

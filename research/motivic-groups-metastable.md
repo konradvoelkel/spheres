@@ -108,4 +108,4 @@ Over C: the orders in 5.1 and 5.2 are those of π_{2n+5}(SU(n)) and π_{2n+4}(SU
 - The extension in weight 2m+4 for m even, and those in §5.
 - The constants u, v of §5 without (Q).
 - Lower weights: [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md).
-- m = 1, that is π_4(S^{3,2}), and SL_3: there d = 4 and the 2-stem is not stable.
+- m = 1, that is π_4(S^{3,2}), and SL_3 are done in [`motivic-groups-small-rank.md`](motivic-groups-small-rank.md).

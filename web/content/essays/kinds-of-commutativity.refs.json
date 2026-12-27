@@ -1,0 +1,42 @@
+[
+  {
+    "id": "BlumbergHill2015",
+    "authors": [
+      "Andrew J. Blumberg",
+      "Michael A. Hill"
+    ],
+    "title": "Operadic multiplications in equivariant spectra, norms, and transfers",
+    "year": 2015,
+    "arxiv": "1309.1750",
+    "venue": "Advances in Mathematics",
+    "read": "Read as arXiv v3, whose pages are cited: pp. 1–4 and 26."
+  },
+  {
+    "id": "HillMengLi2024",
+    "authors": [
+      "Michael A. Hill",
+      "Jiayun Meng",
+      "Nan Li"
+    ],
+    "title": "Counting compatible indexing systems for C_{pⁿ}",
+    "year": 2024,
+    "arxiv": "2212.11250",
+    "read": "Read as arXiv v1, whose pages are cited: pp. 1 and 2."
+  },
+  {
+    "id": "DeMark2026",
+    "authors": [
+      "David DeMark",
+      "Michael A. Hill",
+      "Yigal Kamel",
+      "Nelson Niu",
+      "Kurt Stoeckl",
+      "Danika Van Niel",
+      "Guoqi Yan"
+    ],
+    "title": "Maximal compatibility of disklike G-transfer systems",
+    "year": 2026,
+    "arxiv": "2604.00335",
+    "read": "Read as arXiv v1, whose pages are cited: pp. 1 and 7."
+  }
+]

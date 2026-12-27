@@ -6,8 +6,9 @@ extension `A . B` is `IsExtension A G B`, as an existential where it is not the 
 the base `l_adic` (and by a map into it), so a completion over any other base has no statement. An
 item of a classical atlas or of the stable C₂ atlas completed at p (rationalized) states its cell as
 `TensorProduct ℤ G ℤ_[p]` (`TensorProduct ℤ G ℚ`), its value read in the same localization (SPEC §5.7). An
-item of a motivic atlas with the characteristic inverted, or rationalized, tensors the cell and the value with
-`Localization.Away (ringExpChar k : ℤ)`, or with `ℚ`: `TensorProduct ℤ G A` on the level of sections,
+item of a motivic atlas with the characteristic inverted, with fixed primes inverted (N their product), or
+rationalized, tensors the cell and the value with `Localization.Away (ringExpChar k : ℤ)`, `Localization.Away (N : ℤ)`
+or `ℚ`: `TensorProduct ℤ G A` on the level of sections,
 `AbSheaf.tensor F A` (`LocalizedSheaves.lean`) on the level of sheaves, and `Unit` or the zero sheaf for the
 value 0 (`TENSOR_KINDS`). An item of the motivic unstable atlas completed at a prime p is read narrowly
 (`TORSION_PART_KINDS`, decision 32 (a) of `research/lean-plan.md`, Konrad, 2026-12-19): cell and value tensored with `ℤ_[p]`, and only for
@@ -75,7 +76,7 @@ BASE_FIELD: dict[str, tuple[str | None, str]] = {
 # base id -> the prime ℓ its binder introduces (for ℓ-adic completions)
 BASE_ELL: dict[str, str] = {"l_adic": "ℓ"}
 # the primes p with an instance `Fact p.Prime` (mathlib: 2, 3; AtlasOfSpheres/Core.lean: the others), needed by ℤ_[p]
-FACT_PRIMES = frozenset({2, 3, 5, 7, 11, 13, 17, 19})
+FACT_PRIMES = frozenset({2, 3, 5, 7, 11, 13, 17, 19, 23})
 REQUIRE = {
     "perfect": "[PerfectField k]",
     "infinite": "[Infinite k]",
@@ -106,6 +107,10 @@ SHEAF_LEAN = {
     "W": "WittSheafSm {k}",
     "Z": "ZSheaf {k}",
     "Gm": "GmSheaf {k}",
+}
+# symbols of a group whose name also stands for a sheaf in the values of sheaves: μ_n, the n-torsion of 𝔾ₘ
+GROUP_SYMBOL_SHEAF_LEAN = {
+    "mu": "AbSheaf.torsion (GmSheaf {k}) nat#0",
 }
 # sheaves whose sections over the field are a real definition on another site: `KM` and `KMW` are Morel's
 # unramified sheaves on the smooth schemes with flat morphisms (MilnorKM.lean, MilnorWittSheaf.lean), with
@@ -151,7 +156,17 @@ LOCALIZED_KINDS = REAL_KINDS | {"c2_stable", "exceptional"}
 # the motivic atlases: an item with the characteristic inverted, or rationalized, tensors cell and value with
 # ℤ[1/e] (e the exponential characteristic of the base field) or with ℚ. Their groups are not finitely
 # generated, so a completion at a prime is not a tensor product and stays unstated (SPEC §13.29)
-TENSOR_KINDS = frozenset({"motivic_stable", "motivic_unstable", "eta_periodic"})
+TENSOR_KINDS = frozenset(
+    {
+        "motivic_stable",
+        "motivic_unstable",
+        "eta_periodic",
+        "motivic_sl",
+        "motivic_sp",
+        "motivic_spin",
+        "motivic_exceptional",
+    }
+)
 # Of these, the atlases whose items completed at a prime p are stated as `F ⊗ ℤ_[p]` too, and only for a value
 # that is a finite p-group (`_iso_tensor`): the narrow reading of "completed at p" on an unstable sheaf, decided by
 # Konrad (decision 32 (a) of research/lean-plan.md, 2026-12-19); a completion of sheaves may later replace it,
@@ -329,6 +344,7 @@ class Ctx:
     voc: T.Vocabulary
     symbols: Mapping[str, Mapping[str, Any]]
     kinds: Mapping[str, str]  # atlas id -> kind
+    base: str = ""  # the id of the base
     env: Names = field(default_factory=dict)  # param -> Lean ℤ
     hyps: list[str] = field(default_factory=list)
     insts: list[str] = field(default_factory=list)
@@ -987,7 +1003,8 @@ def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
     primes = T.inverted_primes(loc)
     if primes is not None:
         # the cell tensored with ℤ[1/N], in the atlases of finitely generated groups (SPEC §13.41)
-        if kind not in LOCALIZED_KINDS:
+        # and in the motivic ones, where F ⊗ ℤ[1/N] is F[1/N] for every sheaf F of abelian groups
+        if kind not in LOCALIZED_KINDS | TENSOR_KINDS:
             raise Unexpressible(
                 f"localized ({', '.join(map(str, primes))} inverted), not an integral value",
                 "localized",
@@ -1110,9 +1127,30 @@ def bound_plain(latex: str, voc: T.Vocabulary) -> str:
     return latex
 
 
+# the 2-part of q^i - 1, q the order of the residue field of a p-adic field (`residueOrder`, PadicFields.lean)
+RESIDUE_BOUND = re.compile(
+    r"\\mathbb\{Z\}/2\^\{\\nu_2\(q\^\{@\{([^{}]+)\}\}-1\)\}"
+)
+P_ADIC_BASES = frozenset({"p_adic_field"})
+
+
+def _residue_bound(latex: str, ctx: Ctx) -> str | None:
+    """The group `ℤ/2^{ν₂(q^i - 1)}` of a bound over a p-adic field, a natural power of q."""
+    m = RESIDUE_BOUND.fullmatch(latex)
+    if not m:
+        return None
+    if ctx.base not in P_ADIC_BASES:
+        raise Unexpressible("q names no field over this base", "bound")
+    i = nexpr(Z(lean_expr(m[1], ctx.env)), ctx)
+    return f"ZMod (twoPart ((residueOrder p {ctx.fld} : ℤ) ^ {i} - 1))"
+
+
 def _bound(latex: str, ctx: Ctx, read: Callable[[T.Term, Ctx], str]) -> str:
     """The group or sheaf (`read`) a bound names (LaTeX as in the data:
     `\\mathbb{Z}/8\\oplus(\\mathbb{Z}/3)^{2}`)."""
+    residue = _residue_bound(latex, ctx)
+    if residue:
+        return residue
     plain = bound_plain(latex, ctx.voc)
     try:
         t = T.parse(plain, ctx.voc)
@@ -1226,8 +1264,10 @@ def _unexpressible(t: T.Term) -> Unexpressible:
 
 def _extension(t: T.Ext, ctx: Ctx, read: Callable[[T.Term, Ctx], str]) -> str:
     """The variable that stands for an extension inside a value; `iso` binds it."""
+    # The ends first: one that is an extension itself takes its name before this one does.
+    sub, quot = read(t.sub, ctx), read(t.quot, ctx)
     x = f"X{len(ctx.exts) + 1}"
-    ctx.exts.append((x, read(t.sub, ctx), read(t.quot, ctx)))
+    ctx.exts.append((x, sub, quot))
     return x
 
 
@@ -1352,6 +1392,8 @@ def sheaf(t: T.Term, ctx: Ctx) -> str:
 def _symbol_sheaf(t: T.Sym, ctx: Ctx) -> str:
     if t.id in SHEAF_LEAN:
         return _fill(_sheaf_on_all_morphisms(t.id, ctx.fld), t.idx, ctx)
+    if t.id in GROUP_SYMBOL_SHEAF_LEAN:
+        return _fill(GROUP_SYMBOL_SHEAF_LEAN[t.id], t.idx, ctx)
     _two_invertible(t, ctx)
     sym = ctx.symbols.get(t.id) or {}
     if sym.get("role") == "cell":
@@ -1470,19 +1512,47 @@ def _iso_tensor(lhs: str, t: T.Term, level: str, ctx: Ctx) -> str:
         finally:
             ctx.loc = loc
         if len(ctx.exts) != n:
-            raise Unexpressible(
-                "an extension inside a localized value", "localized"
-            )
+            del ctx.exts[n:]
+            return _localized_with_extension(x, side, level, ctx)
         if isinstance(x, T.Zero) or (isinstance(x, T.Pow) and x.k == 0):
             return g
         return tensored(g, level, ctx)
 
     if isinstance(t, T.Ext):
         ext = "AbSheaf.IsExtension" if level == "sheaf" else "IsExtension"
-        return f"{ext} ({side(t.sub)}) ({lhs}) ({side(t.quot)})"
-    if level == "sheaf":
-        return f"AbSheaf.Iso ({lhs}) ({side(t)})"
-    return f"Nonempty ({lhs} ≃+ {side(t)})"
+        main = f"{ext} ({side(t.sub)}) ({lhs}) ({side(t.quot)})"
+    elif level == "sheaf":
+        main = f"AbSheaf.Iso ({lhs}) ({side(t)})"
+    else:
+        main = f"Nonempty ({lhs} ≃+ {side(t)})"
+    if not ctx.exts:
+        return main
+    # only sheaves come here (`_localized_with_extension`)
+    k = need_field(ctx, "a sheaf")
+    xs = " ".join(f"({x} : AbSheaf {k})" for x, _, _ in ctx.exts)
+    conds = " ∧ ".join(
+        f"AbSheaf.IsExtension ({a}) {x} ({b})" for x, a, b in ctx.exts
+    )
+    return f"∃ {xs}, {conds} ∧ {main}"
+
+
+def _localized_with_extension(
+    x: T.Term, side: Callable[[T.Term], str], level: str, ctx: Ctx
+) -> str:
+    """A part of a localized value of sheaves that has an extension in it: the extension is a sheaf `X`, bound by
+    the statement, between the localized ends (not the localization of an integral extension, which would say
+    more); a sum is the sum of its localized parts."""
+    if level == "sheaf" and isinstance(x, T.Ext):
+        a, b = side(x.sub), side(x.quot)
+        name = f"X{len(ctx.exts) + 1}"
+        ctx.exts.append((name, a, b))
+        return name
+    if level == "sheaf" and isinstance(x, T.Sum):
+        *init, last = (side(p) for p in x.parts)
+        for p in reversed(init):
+            last = f"AbSheaf.sum ({p}) ({last})"
+        return last
+    raise Unexpressible("an extension inside a localized value", "localized")
 
 
 def _free_a1(sub: str, lhs: str, t: T.Sym, level: str, ctx: Ctx) -> str:

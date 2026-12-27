@@ -35,6 +35,35 @@ $$
 
 The first two groups are $\mathbb{Z}$. An element of $\pi_{2n+1}(\operatorname{SU}(n+1))$ is a vector bundle on $S^{2n+2}$; its image in $\mathbb{Z}$ is, up to sign, the Chern class $c_{n+1}$, and these classes are exactly the multiples of $n!$, as Bott showed [@Bott1958, p. 56; @MimuraToda1991, Ch. IV, proof of Theorem 6.13 (2), p. 217]. So $\pi_6(\operatorname{SU}(3))=\mathbb{Z}/6$, although $\pi_6(\operatorname{SU})=0$.
 
+## Commutators
+
+Bott used the factorial for a second question: how far are two unitary groups from commuting? Put $\operatorname{U}(m)$ and $\operatorname{U}(n)$ into $\operatorname{U}(m+n)$ as blocks that do not meet, and they commute. In $\operatorname{U}(m+n-1)$ the blocks must overlap in one place. Take generators of $\pi_{2m-1}(\operatorname{U}(m))\cong\mathbb{Z}$ and $\pi_{2n-1}(\operatorname{U}(n))\cong\mathbb{Z}$. The commutator of the two maps gives an element of $\pi_{2(m+n-1)}(\operatorname{U}(m+n-1))=\mathbb{Z}/(m+n-1)!$, the first group that is not stable. It is $(m-1)!\,(n-1)!$ times a generator [@James1976Stiefel, (19.1), p. 123]. So its order is
+
+$$
+\frac{(m+n-1)!}{(m-1)!\,(n-1)!},
+$$
+
+and even up to homotopy the two groups commute only for $m=n=1$. For $m=n=2$ the order is 6. On $S^3=\operatorname{SU}(2)$ itself the commutator [has order 12](/notes/hopf-fibrations/#how-many-multiplications); in $\pi_6(\operatorname{SU}(3))=\mathbb{Z}/6$ half of it is lost.
+
+## An index that gives a group
+
+The same exact sequence gives groups further out. Look at $\pi_{2n+4}(\operatorname{SU}(n))$. Instead of $S^{2n+1}$ take the quotient $W=\operatorname{SU}(n+3)/\operatorname{SU}(n)$, the space of three orthonormal vectors in $\mathbb{C}^{n+3}$. The first of them is a point of $S^{2n+5}$. Let $U$ be the index of the image of $\pi_{2n+5}(W)$ in $\pi_{2n+5}(S^{2n+5})=\mathbb{Z}$, a *James number*. For $n\geq3$
+
+$$
+\pi_{2n+4}(\operatorname{SU}(n))\cong\mathbb{Z}\Big/\frac{(n+2)!}{U}.
+$$
+
+This is our own short proof. The group is the cokernel of $\pi_{2n+5}(\operatorname{SU}(n+3))\to\pi_{2n+5}(W)$, since $\pi_{2n+4}(\operatorname{SU}(n+3))=0$. On $S^{2n+5}$ the first group becomes the multiples of $(n+2)!$, by Bott, and the second the multiples of $U$. It remains to see that $\pi_{2n+5}(W)\to\mathbb{Z}$ is injective. Its kernel could only come from the stem 4 on $S^{2n+1}$, which is zero for $n\geq3$, and from $\eta^2$ on $S^{2n+3}$. The three spheres are glued by $(n+2)\eta$ and $(n+3)\eta$ [@James1976Stiefel, (5.8), p. 38]. One of the two numbers is odd. If it is the first, $\eta^2$ does not lift, because $\eta^3\neq0$. If it is the second, $\eta^2$ is a boundary.
+
+James prints these numbers, after Sigrist; they depend only on $n$ modulo 24 [@James1976Stiefel, Problem 12, p. 153]:
+
+| $n$ | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|
+| $U$ | 4 | 12 | 3 | 8 | 12 | 6 |
+| $\pi_{2n+4}(\operatorname{SU}(n))$ | $\mathbb{Z}/30$ | $\mathbb{Z}/60$ | $\mathbb{Z}/1680$ | $\mathbb{Z}/5040$ | $\mathbb{Z}/30240$ | $\mathbb{Z}/604800$ |
+
+The groups are those of our [table](/su/), whose rules [for even](/su/f/su_2n_plus_4_even/) and [for odd $n$](/su/f/su_2n_plus_4_odd/) come from other sources. All 24 numbers agree with them. For $n=2$ the formula fails, because $\pi_9(S^5)=\mathbb{Z}/2$ is not yet stable: it would give $0$ for $\pi_8(S^3)=\mathbb{Z}/2$.
+
 ## Loops with even cells
 
 Bott's theorem says among other things that the loops in $\operatorname{SU}$ form the space $BU$. For a finite $n$ one can say how the loops in $\operatorname{SU}(n)$ are built. The loops that are given by Laurent polynomials are enough: up to homotopy they are all loops, and they form a complex with cells in even dimensions only, one for each element of a basis of the homology. This holds for every compact connected Lie group. Quillen stated it in 1975 in unpublished notes [@QuillenNotebooks, 1975-1, p. 28]. In today's words the polynomial loops are the affine Grassmannian [@Zhu2016Grassmannians, Theorem 1.6.1, p. 21], and the cells are its Schubert cells.

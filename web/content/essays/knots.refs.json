@@ -1,0 +1,39 @@
+[
+  {
+    "id": "LipshitzSarkar2014",
+    "authors": [
+      "Robert Lipshitz",
+      "Sucharit Sarkar"
+    ],
+    "title": "A Khovanov stable homotopy type",
+    "year": 2014,
+    "arxiv": "1112.3932",
+    "venue": "Journal of the American Mathematical Society",
+    "read": "Read as arXiv v6, whose pages are cited: pp. 2 and 63."
+  },
+  {
+    "id": "LawsonLipshitzSarkar2020",
+    "authors": [
+      "Tyler Lawson",
+      "Robert Lipshitz",
+      "Sucharit Sarkar"
+    ],
+    "title": "Khovanov homotopy type, Burnside category, and products",
+    "year": 2020,
+    "arxiv": "1505.00213",
+    "venue": "Geometry & Topology",
+    "read": "Read as arXiv v2, whose pages are cited: pp. 3 and 4."
+  },
+  {
+    "id": "LobbOrsonSchutz2022",
+    "authors": [
+      "Andrew Lobb",
+      "Patrick Orson",
+      "Dirk Schütz"
+    ],
+    "title": "A calculus for flow categories",
+    "year": 2022,
+    "arxiv": "1710.01798",
+    "read": "Read as arXiv v2, whose pages are cited: pp. 1, 47 and 48."
+  }
+]

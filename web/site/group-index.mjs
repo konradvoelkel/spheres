@@ -25,6 +25,8 @@ export const STEM_CELLS = new Map(
 );
 export const STEM_PAGE = new Map([...STEM_CELLS.keys()].map((k) => [k, `${atlasPath(GS.id)}stem/${k}/`]));
 export const stemUrl = (k) => STEM_PAGE.get(k) || null;
+/** The number of a stem, linked where the stem has a page. */
+export const stemLink = (k) => (stemUrl(k) ? `<a href="${stemUrl(k)}">${k}</a>` : String(k));
 /** The entries of the classical stable atlas about one stem: integral, at a prime, superseded (each its own page). */
 export const STEM_ENTRIES = new Map();
 if (GS)
@@ -52,7 +54,8 @@ export function groupIndex(a) {
       '<h2 id="by-stem">By stem</h2><p>One page per stem π<sub>k</sub>' +
       "<sup>s</sup>, with its value, status and source, and the entries of the atlas about it: " +
       `${[...STEM_CELLS.keys()].map((k) => `<a href="${stemUrl(k)}">${k}</a>`).join(" · ")}</p>` +
-      '<p><a href="/first-unknown-stable-stem/">What is the first unknown stable stem?</a></p>'
+      '<p><a href="/first-unknown-stable-stem/">What is the first unknown stable stem?</a> · ' +
+      '<a href="/orders-of-stable-stems/">The orders of the stable stems, as a list</a></p>'
     );
   }
   if (/^(?:classical_(?:su|so|sp)|exceptional|c2_(?:su|spin|sp|exceptional))$/.test(a.id))

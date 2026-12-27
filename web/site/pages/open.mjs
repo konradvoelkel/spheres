@@ -2,7 +2,7 @@
 // cells; /open/solved/: settled problems.
 import { esc, inline, tex } from "../../lib/md.mjs";
 import { ATLAS_ORDER, atlases, B, BOUND_ONLY, cellId, PROBLEMS, SUPERSEDED_BY } from "../bundle.mjs";
-import { plainLabel, plural } from "../text.mjs";
+import { fmtN, plainLabel, plural } from "../text.mjs";
 import {
   atlasPath,
   atlasTag,
@@ -21,7 +21,7 @@ import {
   titleHtml,
 } from "../links.mjs";
 import { groupBadges, settledWords, STATUS_LABEL, statusBadge, verifBadge } from "../badges.mjs";
-import { guessFor } from "../console.mjs";
+import { defaultBase, guessFor } from "../console.mjs";
 import { aboutLinks, historyList, problemBadge } from "../problems.mjs";
 import { linksHtml } from "../cell-links.mjs";
 import { atlasHead } from "../group-index.mjs";
@@ -94,6 +94,34 @@ function openGuess(c) {
         "</span></p>",
     )
     .join("");
+}
+// The cells of an atlas of which it has only a part over its default base, a completed or localized value, and no open one:
+// they are not determined either, and the lists of open cells do not have them. The pages say how many, and name a few.
+function partsOnly(aid) {
+  const a = atlases[aid];
+  const base = defaultBase(a);
+  const listed = new Set((openByAtlas[aid] || []).map((c) => cellId(c.target, c.source, a)));
+  return a.pages.flatMap((pg) =>
+    pg.cells
+      .filter((c) => {
+        const shown = c.view.sections?.[base] || c.view.sheaf?.[base];
+        return shown && c.cands[shown.c].localization && !listed.has(cellId(c.target, c.source, a));
+      })
+      .map((c) => ({ ...c, page: pg.key })),
+  );
+}
+function partsText(aid) {
+  const cs = partsOnly(aid);
+  if (!cs.length) return "";
+  const named =
+    cs.length <= 12
+      ? `: ${cs.map((c) => `<a href="${cellUrl(aid, c.page, c.target, c.source)}">${tex(c.group_tex, false, "open")}</a>`).join(", ")}`
+      : "";
+  const [it, verb] = cs.length === 1 ? ["it", "is"] : ["them", "are"];
+  return (
+    `<p>Not in the list ${verb} ${fmtN(cs.length)} more ${cs.length === 1 ? "cell" : "cells"} that the atlas has only in part, completed at a prime or ` +
+    `localized; the grid marks ${it}${named}.</p>\n`
+  );
 }
 const openAtlases = ATLAS_ORDER.filter((aid) => openByAtlas[aid]);
 const groupsOf = (aid) => undeterminedItems.filter((it) => it.atlas === aid);
@@ -189,8 +217,9 @@ page("/open/", {
       )
       .join("") +
     "</ul>\n" +
-    '<h2 id="open-cells">Open cells by atlas</h2><p>Every cell the atlases do not determine, one page per atlas, ' +
-    "each cell with its wild guess and what the other atlases say about it.</p>\n" +
+    '<h2 id="open-cells">Open cells by atlas</h2><p>The cells of which the atlases say that the group is open, one page per atlas, ' +
+    "each cell with its wild guess and what the other atlases say about it. Each page also says how many cells are known only in part, " +
+    "for example at one prime.</p>\n" +
     "<ul>" +
     openAtlases
       .map(
@@ -291,10 +320,10 @@ for (const [aid, path, cs, part, other] of openAtlases.flatMap((aid) => openPage
     ]),
     body:
       `<h1 id="open-${aid}">Open cells: ${esc(atlasHead(aid))}${part}</h1><p class="lede">The ${plural(cs.length, "cell")}` +
-      ` of this atlas${part ? " on these spheres" : ""} that the atlas does not determine, with the constraints coming from the other atlases ` +
+      ` of this atlas${part ? " on these spheres" : ""} whose group is open, with the constraints coming from the other atlases ` +
       `through the maps.${other} The <a href="/open/">open problems</a> page has the problems of the field and the ` +
       `conjectures; the <a href="${atlasPath(aid)}">atlas</a> shows them in the grid.</p>\n` +
-      `${GUESS_INTRO}<div class="tablewrap"><table class="open-cells"><thead><tr><th scope="col">Cell</th><th ` +
+      `${partsText(aid)}${GUESS_INTRO}<div class="tablewrap"><table class="open-cells"><thead><tr><th scope="col">Cell</th><th ` +
       'scope="col"><span aria-hidden="true">⚂ </span>Wild guess <span class="legend">(not mathematics)</span>' +
       '</th><th scope="col">Bases</th><th scope="col">Status</th>' +
       '<th scope="col">What the other atlases say</th></tr></thead><tbody>' +

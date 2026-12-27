@@ -270,6 +270,32 @@ def test_an_extension_at_k_21(
         assert max(stem(table, 20)) == 6  # the tower supports nothing
 
 
+def test_the_stems_3_to_5_of_p_1() -> None:
+    """What `research/ext-c2-groups.md`, section 8, takes from Ext of P_1: pi_5 = 0; h_1 is 0 on the class i of stem 3, filtration 0, and stem 4 has nothing
+    above filtration 1; h_0^2 i is h_1^2 times the bottom cell, and there is nothing above."""
+    gens = resolution(1, 8, 10)
+    at = {
+        (u - s + 1, s): [i for i, (v, _) in enumerate(column) if v == u]
+        for s, column in enumerate(gens)
+        for u, _ in column
+    }
+    assert [s for k, s in at if k == 5] == []
+    assert [s for k, s in at if k == 4] == [1]
+    assert sorted(s for k, s in at if k == 3) == [0, 1, 2]
+    assert all(
+        len(at[x]) == 1 for x in ((1, 0), (2, 1), *((3, s) for s in range(3)))
+    )
+
+    def times(operation: Basis, x: tuple[int, int], y: tuple[int, int]) -> bool:
+        """y contains h_j x, for the operation Sq^(2^j)."""
+        value = gens[y[1]][at[y][0]][1]
+        return operation in value.get(at[x][0], [])
+
+    assert not times((2,), (3, 0), (4, 1))
+    assert times((1,), (3, 0), (3, 1)) and times((1,), (3, 1), (3, 2))
+    assert times((2,), (1, 0), (2, 1)) and times((2,), (2, 1), (3, 2))
+
+
 def test_the_transfer_is_onto_pi_18() -> None:
     """pi_10(P_-8) -> pi_18, from the printed orders of the columns 7 and 8 (n mod 16), rows 13 to 18, and the orders of the stems."""
     stems = {13: 0, 14: 2, 15: 6, 16: 2, 17: 4, 18: 4}

@@ -8,7 +8,7 @@ import { exponentInJ, factorsOfJ, orderOfJ } from "../../lib/image-of-j.mjs";
 import { ROOT } from "../config.mjs";
 import { NOTES_BY_ID, refs } from "../bundle.mjs";
 import { ESSAYS, HISTORY, HISTORY_CHAPTERS, essayUrl, nextInGroup } from "../essays.mjs";
-import { stemUrl } from "../group-index.mjs";
+import { stemLink } from "../group-index.mjs";
 import { crumbsNav, noteUrl, refUrl } from "../links.mjs";
 import { refLinks } from "../sources.mjs";
 import { pageGraph } from "../jsonld.mjs";
@@ -16,7 +16,6 @@ import { page } from "../frame.mjs";
 import { PROVED } from "../lean-report.mjs";
 import { WORKS } from "../works.mjs";
 
-const stemLink = (k) => (stemUrl(k) ? `<a href="${stemUrl(k)}">${k}</a>` : String(k));
 /** The orders of the image of J in the stems 3 to 47, with their factors. */
 const ordersTable = () => {
   const ns = [...Array(12).keys()].map((i) => i + 1);

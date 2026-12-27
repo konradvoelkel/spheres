@@ -683,7 +683,7 @@ The stems without a theorem on the group, and 104, 123 and 124, with the range o
 | 123 | 5 to 6 | 5 to 6 | 5 to 6 |
 | 124 | 5 to 7 | 5 to 7 | 5 to 7 |
 
-- The third column is the range of the atlas (`data/ext/stem-ranges-lwx-2.json`), or better: in 100, 107, 117 and 121 the lower end is higher (6, 7, 5 and 7 in place of 5, 6, 4 and 3). The script of the atlas does not use yet that an open class without a target is itself left. Whether the table of the atlas takes this up is open.
+- The third column is the range of the atlas (`data/ext/stem-ranges-lwx-2.json`), except in 113, 114, 115 and 124, where the atlas is narrower by the five differentials of `stems-push.md` §22; these are not among the hypotheses here. In 100, 107, 117 and 121 the lower ends 6, 7, 5 and 7 were found here first; the sharper count of `stem-bounds.md` §6, made without knowledge of this one, gives the same.
 - In the stems 91 to 98, 101, 102, 105 and 108 to 110 the second theorem gives the order exactly.
 - From 125 on most lower ends of the first list are empty, so the lists stop there.
 - The models have all open lines permanent, so their orders are the upper ends.

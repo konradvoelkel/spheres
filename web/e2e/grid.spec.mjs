@@ -23,6 +23,8 @@ test("the split groups: a page for each group, its picker, a cell and the compac
   await expect(page.locator(".sphere-pick summary")).toContainText("choose a group (4)");
   const cell = page.locator('#grid button.cell[aria-label*="a = 10, b = 6"]');
   await expect(cell).toContainText("Z/120");
+  // the grid starts at weight 0, and weight 6 lies above its window
+  await page.getByRole("button", { name: "Whole grid" }).click();
   await cell.click();
   await expect(page.locator("#drawer")).toContainText("Theorem 7.5");
   await expect(page.locator('#drawer a[href^="/sp/#cell=2_10"]').first()).toBeVisible();
@@ -87,7 +89,7 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await expect(page.locator("nav.lcars")).not.toContainText("Wild");
   const drawer = page.locator("#drawer");
   const dt = drawer.locator("dt");
-  await grid.locator('button.cell[aria-label^="i = 35, n = 2:"]').click(); // π₃₅(S²): open / unknown
+  await grid.locator('button.cell[aria-label^="i = 58, n = 2:"]').click(); // π₅₈(S²): open / unknown
   await expect(drawer).toBeVisible();
   await expect(drawer.locator("dt", { hasText: /^Status$/ }).locator("xpath=following-sibling::dd[1]")).toHaveText(
     "open / unknown; the bound under “Known” is proved in the literature", // SPEC §2.3.3
@@ -100,7 +102,7 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await expect(guess).toContainText("not mathematics: as if suspension (stabilization) were an isomorphism here");
   // ... and links to its own row among its atlas's open cells, /open/<atlas>/ (Konrad, 2026-12-07)
   const openLink = drawer.locator("dt", { hasText: /^Open problems$/ }).locator("xpath=following-sibling::dd[1]//a");
-  await expect(openLink).toHaveAttribute("href", "/open/classical-unstable/#cell-classical_unstable-2_35");
+  await expect(openLink).toHaveAttribute("href", "/open/classical-unstable/#cell-classical_unstable-2_58");
   // a cell with a known value has none
   await drawer.locator("[data-close]").click();
   // far from the cell opened before: focus brings it into view on the map, as Tab would
@@ -110,8 +112,8 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await expect(drawer.locator("dt", { hasText: /^Wild guess$/ })).toHaveCount(0);
   await expect(drawer.locator("dt", { hasText: /^Open problems$/ })).toHaveCount(0);
   // the row exists, once, and is the target
-  await page.goto("/open/classical-unstable/#cell-classical_unstable-2_35");
-  const openRow = page.locator('tr[id="cell-classical_unstable-2_35"]');
+  await page.goto("/open/classical-unstable/#cell-classical_unstable-2_58");
+  const openRow = page.locator('tr[id="cell-classical_unstable-2_58"]');
   await expect(openRow).toHaveCount(1);
   await expect(openRow).toBeInViewport();
   await expect(openRow.locator(".open-guess")).toContainText("wild guess, not mathematics:");
@@ -766,4 +768,36 @@ test("an address of a cell the table does not have says so; a click clears it", 
   await expect(page.locator("#drawer")).toBeVisible();
   await expect(page.locator(".no-cell")).toHaveCount(0);
   expect(w.errors).toEqual([]);
+});
+
+test("the home page leads to a group as people type it, and says why where there is none", async ({ page, baseURL }) => {
+  const { foreign, errors } = watch(page, baseURL);
+  await page.goto("/");
+  const field = page.getByRole("searchbox", { name: "Go to a group" });
+  const say = page.locator("form.find-group [role=status]");
+  await field.fill("pi_3(S^5)");
+  await field.press("Enter");
+  await expect(say).toHaveText("π_3(S^5) = 0, since 3 is smaller than 5.");
+  await field.fill("π₇(S⁴)");
+  await expect(say).toHaveText("");
+  await field.press("Enter");
+  await expect(page).toHaveURL(/\/classical-unstable\/#cell=4_7$/);
+  await expect(page.locator("#drawer")).toContainText("12");
+  // one address of every kind opens its cell or page
+  for (const [typed, url] of [
+    ["20-stem", /\/classical-stable\/stem\/20\/$/],
+    ["pi_7(SU(3))", /\/su\/#cell=3_7$/],
+    ["pi_6(G_2)", /\/exceptional\/#cell=2_6$/],
+    ["pi_{3,2}(S^{2,1})", /\/motivic-unstable\/s\/2-1\/#cell=2\.1_3\.2$/],
+    ["pi^{C_2}_{1,0}", /\/c2-stable\/#cell=_\.1\.0$/],
+  ]) {
+    await page.goto("/");
+    await field.fill(typed);
+    await page.getByRole("button", { name: "Go", exact: true }).click();
+    await expect(page).toHaveURL(url);
+    if (!typed.endsWith("stem")) await expect(page.locator("#drawer")).toBeVisible();
+    await expect(page.locator(".no-cell")).toHaveCount(0);
+  }
+  expect(foreign).toEqual([]);
+  expect(errors).toEqual([]);
 });

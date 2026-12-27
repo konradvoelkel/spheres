@@ -20,7 +20,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterable, Iterator, Mapping
 from pathlib import Path
 from typing import Any
@@ -175,6 +175,12 @@ def plan(
         else:
             text = file_header(bs[0]) + footer(bs[0])
             drift.append(f"{rel}: file missing")
+        n = Counter(m["id"] for m in L.MARKER_BLOCK.finditer(text))
+        errors += [
+            f"{rel}: {key} stands there {k} times"
+            for key, k in sorted(n.items())
+            if k > 1
+        ]
         out[path], drifted, kept = _refresh(text, bs, force)
         drift += [f"{rel}: {d}" for d in drifted]
         errors += [f"{rel}: {k}" for k in kept]

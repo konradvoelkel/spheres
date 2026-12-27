@@ -30,6 +30,7 @@ import "./site/pages/real-ext.mjs";
 import "./site/pages/c2-ext.mjs";
 import "./site/pages/explainer.mjs";
 import "./site/pages/first-unknown.mjs";
+import "./site/pages/stem-orders.mjs";
 import "./site/pages/open.mjs";
 import "./site/pages/lean.mjs";
 import "./site/pages/tools.mjs";

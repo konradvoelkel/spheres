@@ -19,6 +19,27 @@ const LEAN_PROOFS = LS.audit?.proved ?? LN.statements.filter((s) => s.audit === 
 
 const mapsFrom = {};
 for (const m of V.maps) (mapsFrom[m.from] ??= []).push(m);
+// "Go to a group" (assets/find.js): what the atlas has, so that the form can say so where a group is not in it.
+const ranges = (id) => Object.values(defaultPage(atlases[id]).ranges || atlases[id].ranges)[0];
+const pagesOf = (id) => atlases[id].pages.map(({ target }) => `${target.p}-${target.q}`);
+const { x: unstableK, y: unstableN } = ranges("classical_unstable");
+const groupRange = (id) => ({ i: ranges(id).x, n: ranges(id).y });
+const FIND_GROUP =
+  '<form class="find-group" role="search" data-atlas="' +
+  esc(
+    JSON.stringify({
+      stems: [0, ranges("classical_stable").x[1]],
+      unstable: { k: unstableK, n: unstableN },
+      su: groupRange("classical_su"),
+      so: groupRange("classical_so"),
+      sp: groupRange("classical_sp"),
+      exceptional: { i: ranges("exceptional").x },
+      spheres: { motivic: pagesOf("motivic_unstable"), c2: pagesOf("c2_unstable") },
+    }),
+  ) +
+  '">\n<label for="find-group">Go to a group</label> <input id="find-group" name="group" type="search" autocomplete="off" ' +
+  'spellcheck="false" placeholder="pi_23(S^9), 20-stem, pi_7(SU(3))"> <button type="submit">Go</button> ' +
+  '<span role="status"></span>\n</form>\n';
 // The home page opens on the classical unstable atlas (Konrad, 2026-12-04); the console switches to the others.
 const homeAtlas = atlases[ATLAS_ORDER[0]];
 const HOME_TITLE = `Homotopy groups of spheres: tables in ${ATLAS_ORDER.filter(isSphereAtlas).length} atlases`;
@@ -113,7 +134,7 @@ page("/", {
     "groups, it covers their motivic, C₂-equivariant and étale versions, and shows how these are related, for example " +
     "by complex realization or by taking fixed points. For every group you can see the paper and the theorem its " +
     "value comes from.</p>\n" +
-    explorerBody(homeAtlas, defaultPage(homeAtlas), true, true, NEW_HERE) +
+    explorerBody(homeAtlas, defaultPage(homeAtlas), true, true, FIND_GROUP + NEW_HERE) +
     "\n" +
     // who built it and how: below the grid, which must stay in the first screen (smoke test "answer before controls")
     '<p class="lede">We, Konrad Völkel and Claude, an AI model, built it together. Claude went through ' +

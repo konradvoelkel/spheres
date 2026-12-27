@@ -83,6 +83,22 @@ def witt_rank(atlas: str, n: int, i: int) -> int:
     return kernel + cokernel
 
 
+def sphere_witt_rank(p: int, q: int, i: int) -> int:
+    """The number of copies of W in pi_i(S^{p,q})_{-b}, b >= 1, away from 2, for p - q >= 2 and q >= 1.
+
+    It is the rank of pi_i fib(S^{p-q} -> (S^p)^{hC_2}), where C_2 acts on S^p with degree (-1)^q; the map is null.
+    """
+    if p - q < 2 or q < 1:
+        raise ValueError(f"S^({p},{q}) is not covered")
+    real, complex_ = p - q, p
+    rank = int(i == real) + int(real % 2 == 0 and i == 2 * real - 1)
+    if q % 2 == 0:
+        rank += int(i + 1 == complex_)
+    if complex_ % 2 == 0:  # the square of the class of S^p is invariant
+        rank += int(i + 1 == 2 * complex_ - 1)
+    return rank
+
+
 def integral_layer(s: int, w: int) -> Layer | None:
     """The sheaf H^{s,w} of motivic cohomology, None if it is 0."""
     if w < 0 or s > w or (w == 0 and s != 0) or (w == 1 and s != 1):

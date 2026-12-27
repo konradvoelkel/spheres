@@ -28,7 +28,13 @@ const problems = [];
 const idsIn = new Map();
 const idsOf = (f) =>
   idsIn.get(f) ??
-  idsIn.set(f, new Set([...readFileSync(f, "utf8").matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))).get(f);
+  // through JSON, for strings of their own: V8 keeps the whole page for each piece cut out of it
+  idsIn
+    .set(
+      f,
+      new Set(JSON.parse(JSON.stringify([...readFileSync(f, "utf8").matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])))),
+    )
+    .get(f);
 for (const f of files.filter((x) => x.endsWith(".html"))) {
   const html = readFileSync(f, "utf8");
   if (/__[A-Z_]+__|\{\{\w+\}\}/.test(html)) problems.push(`${relative(OUT, f)}: unfilled placeholder`);
@@ -45,6 +51,8 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
     const ok = existsSync(join(OUT, t)) && (statSync(join(OUT, t)).isFile() || existsSync(join(OUT, t, "index.html")));
     if (!ok) problems.push(`${relative(OUT, f)}: broken link ${t}`);
   }
+  for (const m of html.matchAll(/\s(?:href|src)="(?![/#?]|https?:\/\/|mailto:)([^"]*)"/g))
+    problems.push(`${relative(OUT, f)}: a link that is no address: “${m[1]}”`);
   for (const m of html.matchAll(/href="(\/[^"#?]*)?(?:\?[^"#]*)?#([^"=]+)"/g)) {
     const to = m[1] ? join(OUT, m[1], m[1].endsWith("/") ? "index.html" : "") : f;
     if (to.endsWith(".html") && existsSync(to) && !idsOf(to).has(m[2].replace(/&amp;/g, "&")))
@@ -54,7 +62,7 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
     problems.push(
       `${relative(OUT, f)}: ${(Buffer.byteLength(html) / 1048576).toFixed(1)} MB, more than the 2 MB a page may have`,
     );
-  for (const m of html.matchAll(/data-src="([^"]*)"/g))
+  for (const m of html.matchAll(/data-(?:src|cards)="([^"]*)"/g))
     if (!DATA.has(m[1])) problems.push(`${relative(OUT, f)}: data module ${m[1]} missing`);
   if (
     /<script(?! src="\/assets\/theme\.js">|[^>]*(type="module" src="\/assets\/(app|download|progress)\.js"|type="application\/(ld\+)?json"))/.test(
@@ -119,9 +127,16 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
     problems.push(`${relative(OUT, f)}: inline event handler`);
 }
 // what the drawer says of a value is HTML, its formulas typeset
-for (const [name, text] of DATA) {
-  const note = /"note":"(?:[^"\\]|\\.)*?\$(?:[^"\\]|\\.)*/.exec(text.replace(/ data-tex=\\"(?:[^"\\]|\\\\)*\\"/g, ""));
-  if (note) problems.push(`assets/data/${name}: a note's formula stayed TeX: ${note[0].slice(0, 120)}`);
+for (const name of DATA) {
+  const text = readFileSync(join(OUT, "assets/data", name), "utf8");
+  if (name.includes("-cards."))
+    for (const formula of rawFormulas(JSON.parse(text.slice("export default ".length, -2))))
+      problems.push(`assets/data/${name}: a formula stayed TeX: ${formula}`);
+  for (const [note] of text.matchAll(/"note":"(?:[^"\\]|\\.)*/g))
+    if (note.replace(/ data-tex=\\"(?:[^"\\]|\\\\)*\\"/g, "").includes("$")) {
+      problems.push(`assets/data/${name}: a note's formula stayed TeX: ${note.slice(0, 120)}`);
+      break;
+    }
 }
 // Search: every indexable page has a title of its own and a description of a useful length; canonicals point to
 // pages that are their own canonical; the sitemap lists exactly the indexable pages; staging hides everything.
@@ -181,7 +196,10 @@ if (smPaths.length !== indexable.size || smPaths.some((p) => !indexable.has(p)))
 if (
   STAGING &&
   (!readFileSync(join(OUT, "robots.txt"), "utf8").includes("Disallow: /\n") ||
-    [...pages.values()].some((h) => !h.includes('<meta name="robots" content="noindex, nofollow">')))
+    files.some(
+      (f) =>
+        f.endsWith(".html") && !readFileSync(f, "utf8").includes('<meta name="robots" content="noindex, nofollow">'),
+    ))
 )
   problems.push("staging: robots.txt or a page does not hide the site");
 if (problems.length) {

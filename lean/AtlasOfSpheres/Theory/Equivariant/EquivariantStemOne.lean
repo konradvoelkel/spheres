@@ -13,7 +13,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 and `X` with the trivial action, under three hypotheses on the map
 `i : π_N(Ω^{2k+1} X) → π_N(M_{2k+1})` from the fibre. This file draws them for `X = Sᵖ` and the
 group `π^{C₂}_{p+1,2k+2}(S^{p,0})`. Two of them follow from what is in Lean; the third is
-reduced to one statement, `C2StemOneIsTorsion (2k+1)`, which is not proved here.
+reduced to one statement, `C2StemOneIsTorsion (2k+1)`, which is a case of the theorem on the
+rational stems in `EquivariantRational.lean`; `c2StablePi_one_four_mul` there has no hypothesis.
 
 ## Main results
 
@@ -48,11 +49,6 @@ in the image of `i`. The unstable group `π^{C₂}_{p+1,2k+1}(S^{p,0})` is the s
 
 ## What is missing
 
-`C2StemOneIsTorsion w` for odd `w ≥ 5`. In words that Lean does not have: rationally the
-`C₂`-equivariant stable stems are those of the underlying sphere and of the fixed points, of the
-stems `s` and `s - w`; for `s = 1` and `w ≥ 2` both are `0`, and the groups are finitely
-generated. Neither statement is in Lean.
-
 For `π^{C₂}_{2,4}`, two statements, neither in Lean: the second stable stem `π_{p+2}(Sᵖ) ≅ ℤ/2`,
 and that `π_{p+2}(Sᵖ) → π^{C₂}_{p+2,4}(S^{p,0})` is injective, for which it is enough that
 `π_{p+2}(Sᵖ) → π^{C₂}_{p+2,3}(S^{p,0})` is surjective (`injective_signFiberMapHom_three`).
@@ -79,7 +75,8 @@ open RepSphere
 /-! ## The hypothesis -/
 
 /-- *The stable stem `π^{C₂}_{1,w}` is a torsion group*: every element has finite order. The one
-hypothesis of `c2StablePi_one_of_odd`; proved here for `w = 3` only. -/
+hypothesis of `c2StablePi_one_of_odd`; proved here for `w = 3`, and for all `w ≠ 1` in
+`EquivariantRational.lean` (`isAddTorsion_c2StablePi`). -/
 def C2StemOneIsTorsion (w : ℤ) : Prop :=
   IsAddTorsion (C2StablePi 1 w)
 

@@ -1,7 +1,7 @@
 // Parts of an item page: value, bounds, base, related items.
 import { esc, inline, tex } from "../lib/md.mjs";
 import { boundsLine, orderText } from "../assets/grid-core.js";
-import { templateText } from "../lib/raw-formula.mjs";
+import { templateTex, templateText } from "../lib/raw-formula.mjs";
 import { B, bases, V } from "./bundle.mjs";
 import { metaText } from "./text.mjs";
 import { atlasWords, baseLabel, itemLink } from "./links.mjs";
@@ -31,7 +31,10 @@ export function valueBlock(it, rendered, inAnswer = false) {
 /** "contains ℤ/24; surjects onto ℤ/2 — note" for a value's bounds; a family's templates are shown as written, its note with
  *  the parameters as letters. */
 export function boundsHtml(b, where, template = false, extra = []) {
-  const f = (x) => (template ? `<code>${esc(x)}</code>` : tex(x, false, where));
+  const f = (x) => {
+    const formula = template ? templateTex(x) : x;
+    return formula === null ? `<code>${esc(x)}</code>` : tex(formula, false, where);
+  };
   return boundsLine(
     !!b.nonzero,
     [

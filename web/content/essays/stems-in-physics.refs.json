@@ -1,0 +1,26 @@
+[
+  {
+    "id": "FreedHopkins2021",
+    "authors": [
+      "Daniel S. Freed",
+      "Michael J. Hopkins"
+    ],
+    "title": "Reflection positivity and invertible topological phases",
+    "year": 2021,
+    "arxiv": "1604.06527",
+    "venue": "Geometry & Topology",
+    "read": "Read as the arXiv version, whose pages are cited: pp. 4, 36, 69, 88, 91 and 92."
+  },
+  {
+    "id": "GaiottoJohnsonFreydWitten2019",
+    "authors": [
+      "Davide Gaiotto",
+      "Theo Johnson-Freyd",
+      "Edward Witten"
+    ],
+    "title": "A note on some minimally supersymmetric models in two dimensions",
+    "year": 2019,
+    "arxiv": "1902.10249",
+    "read": "Read as the arXiv version; the cited page numbers are the printed ones, pp. 6, 14, 17 and 18."
+  }
+]

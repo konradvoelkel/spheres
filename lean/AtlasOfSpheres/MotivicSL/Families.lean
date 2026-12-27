@@ -371,4 +371,234 @@ theorem msl_third_unstable_wm1_7_mod_8 (k : Type*) [Field k] [CharZero k] (hac :
   sorry
 -- ATLAS-STUB-END: msl_third_unstable_wm1_7_mod_8
 
+-- ATLAS-STUB-BEGIN: msl_second_unstable_w1_3_mod_4_not_3  sha256:35ec05c3df557f47
+/-- Atlas family `msl_second_unstable_w1_3_mod_4_not_3`: $`\pi_{2n+1,n+1}(\operatorname{SL}_n)`, $`n\equiv3\pmod4`, $`3\nmid n`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_1/@{factorial(n+1)//2}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_second_unstable_w1_3_mod_4_not_3/). -/
+theorem msl_second_unstable_w1_3_mod_4_not_3 (k : Type*) [Field k] [CharZero k] (n : ℤ) (h : n ≥ 7 ∧ n < 999 ∧ n % 4 = 3 ∧ n % 3 ≠ 0) (h1 : 0 ≤ n) (h2 : 0 ≤ (2 * n) + 1) (h3 : 0 ≤ n + 1) (h4 : 0 ≤ (factorialZ (n + 1) : ℤ) / 2) :
+    AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat ((2 * n) + 1)) (Int.toNat (n + 1))) (AbSheaf.modN (KMSm k 1) (Int.toNat ((factorialZ (n + 1) : ℤ) / 2))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_second_unstable_w1_3_mod_4_not_3
+
+-- ATLAS-STUB-BEGIN: msl_second_unstable_w2_3_mod_4_not_3  sha256:5ef601f36feaa014
+/-- Atlas family `msl_second_unstable_w2_3_mod_4_not_3`: $`\pi_{2n+2,n+2}(\operatorname{SL}_n)`, $`n\equiv3\pmod4`, $`3\nmid n`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `Z/@{factorial(n+1)//2}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_second_unstable_w2_3_mod_4_not_3/). -/
+theorem msl_second_unstable_w2_3_mod_4_not_3 (k : Type*) [Field k] [CharZero k] (n : ℤ) (h : n ≥ 7 ∧ n < 999 ∧ n % 4 = 3 ∧ n % 3 ≠ 0) (h1 : 0 ≤ n) (h2 : 0 ≤ (2 * n) + 2) (h3 : 0 ≤ n + 2) (h4 : 0 ≤ (factorialZ (n + 1) : ℤ) / 2) :
+    AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat ((2 * n) + 2)) (Int.toNat (n + 2))) (AbSheaf.const k (ZMod (Int.toNat ((factorialZ (n + 1) : ℤ) / 2)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_second_unstable_w2_3_mod_4_not_3
+
+-- ATLAS-STUB-BEGIN: msl_second_unstable_wm1_3_mod_12  sha256:b75faae7cbe8d0ac
+/-- Atlas family `msl_second_unstable_wm1_3_mod_12`: $`\pi_{2n-1,n-1}(\operatorname{SL}_n)`, $`n\equiv3\pmod{12}`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_4/@{gcd24(n+3)//2} + K^M_3/@{factorial(n+1)//2} + K^M_1/@{factorial(n)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_second_unstable_wm1_3_mod_12/). -/
+theorem msl_second_unstable_wm1_3_mod_12 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 3 ∧ n < 999 ∧ n % 4 = 3 ∧ n % 3 = 0) (h1 : 0 ≤ n) (h2 : 0 ≤ (2 * n) - 1) (h3 : 0 ≤ n - 1) (h4 : 0 ≤ (factorialZ (n + 1) : ℤ) / 2) (h5 : 0 ≤ (gcd24 (n + 3) : ℤ) / 2) :
+    AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat ((2 * n) - 1)) (Int.toNat (n - 1))) (AbSheaf.sum (AbSheaf.modN (KMSm k 4) (Int.toNat ((gcd24 (n + 3) : ℤ) / 2))) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) (Int.toNat ((factorialZ (n + 1) : ℤ) / 2))) (AbSheaf.modN (KMSm k 1) (factorialZ n)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_second_unstable_wm1_3_mod_12
+
+-- ATLAS-STUB-BEGIN: msl_second_unstable_wm1_3_mod_4_not_3  sha256:343c5c09dd366554
+/-- Atlas family `msl_second_unstable_wm1_3_mod_4_not_3`: $`\pi_{2n-1,n-1}(\operatorname{SL}_n)`, $`n\equiv3\pmod4`, $`3\nmid n`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_3/@{factorial(n+1)//2} + K^M_1/@{factorial(n)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_second_unstable_wm1_3_mod_4_not_3/). -/
+theorem msl_second_unstable_wm1_3_mod_4_not_3 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 7 ∧ n < 999 ∧ n % 4 = 3 ∧ n % 3 ≠ 0) (h1 : 0 ≤ n) (h2 : 0 ≤ (2 * n) - 1) (h3 : 0 ≤ n - 1) (h4 : 0 ≤ (factorialZ (n + 1) : ℤ) / 2) :
+    AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat ((2 * n) - 1)) (Int.toNat (n - 1))) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) (Int.toNat ((factorialZ (n + 1) : ℤ) / 2))) (AbSheaf.modN (KMSm k 1) (factorialZ n))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_second_unstable_wm1_3_mod_4_not_3
+
+-- ATLAS-STUB-BEGIN: msl_second_unstable_wm1_5_mod_8  sha256:224c064f3ee836ec
+/-- Atlas family `msl_second_unstable_wm1_5_mod_8`: $`\pi_{2n-1,n-1}(\operatorname{SL}_n)`, $`n\equiv5\pmod8`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_4/@{gcd24(n+3)//2} . K^M_3/@{factorial(n+1)//2} + K^M_1/@{factorial(n)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_second_unstable_wm1_5_mod_8/). -/
+theorem msl_second_unstable_wm1_5_mod_8 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 5 ∧ n < 999 ∧ n % 8 = 5) (h1 : 0 ≤ n) (h2 : 0 ≤ (2 * n) - 1) (h3 : 0 ≤ n - 1) (h4 : 0 ≤ (gcd24 (n + 3) : ℤ) / 2) (h5 : 0 ≤ (factorialZ (n + 1) : ℤ) / 2) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) (Int.toNat ((gcd24 (n + 3) : ℤ) / 2))) X1 (AbSheaf.modN (KMSm k 3) (Int.toNat ((factorialZ (n + 1) : ℤ) / 2))) ∧ AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat ((2 * n) - 1)) (Int.toNat (n - 1))) (AbSheaf.sum (X1) (AbSheaf.modN (KMSm k 1) (factorialZ n))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_second_unstable_wm1_5_mod_8
+
+-- ATLAS-STUB-BEGIN: msl_second_unstable_wm1_even_not_8  sha256:d1a9fc1249a4f673
+/-- Atlas family `msl_second_unstable_wm1_even_not_8`: $`\pi_{2n-1,n-1}(\operatorname{SL}_n)`, $`n` even, $`8\nmid n`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_4/@{gcd24(n)} . K^M_3/@{factorial(n+1)} + K^M_3/2 . K^M_2/2 . K^M_1/@{factorial(n)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_second_unstable_wm1_even_not_8/). -/
+theorem msl_second_unstable_wm1_even_not_8 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 4 ∧ n < 999 ∧ n % 2 = 0 ∧ n % 8 ≠ 0) (h1 : 0 ≤ n) (h2 : 0 ≤ (2 * n) - 1) (h3 : 0 ≤ n - 1) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) (factorialZ n)) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) (gcd24 n)) X3 (AbSheaf.modN (KMSm k 3) (factorialZ (n + 1))) ∧ AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat ((2 * n) - 1)) (Int.toNat (n - 1))) (AbSheaf.sum (X3) (X2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_second_unstable_wm1_even_not_8
+
+-- ATLAS-STUB-BEGIN: msl_third_unstable_wm2_2_mod_4  sha256:927c88c16ac0f447
+/-- Atlas family `msl_third_unstable_wm2_2_mod_4`: $`\pi_{2n,n-1}(\operatorname{SL}_n)`, $`n\equiv2\pmod4`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_4/@{factorial(n+2)*gcd24(n)//48} + K^M_3/@{gcd24(n)} . K^M_2/@{factorial(n+1)} + K^M_2/2 . K^M_1/2 + Z/@{factorial(n)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_third_unstable_wm2_2_mod_4/). -/
+theorem msl_third_unstable_wm2_2_mod_4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 6 ∧ n < 998 ∧ n % 4 = 2 ∧ n % 3 ≠ 2) (h1 : 0 ≤ n) (h2 : 0 ≤ 2 * n) (h3 : 0 ≤ n - 1) (h4 : 0 ≤ ((factorialZ (n + 2) : ℤ) * (gcd24 n : ℤ)) / 48) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) (gcd24 n)) X2 (AbSheaf.modN (KMSm k 2) (factorialZ (n + 1))) ∧ AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat (2 * n)) (Int.toNat (n - 1))) (AbSheaf.sum (AbSheaf.modN (KMSm k 4) (Int.toNat (((factorialZ (n + 2) : ℤ) * (gcd24 n : ℤ)) / 48))) (AbSheaf.sum (X2) (AbSheaf.sum (X1) (AbSheaf.const k (ZMod (factorialZ n)))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_third_unstable_wm2_2_mod_4
+
+-- ATLAS-STUB-BEGIN: msl_third_unstable_wm2_4_mod_8  sha256:9256abb5b4a59643
+/-- Atlas family `msl_third_unstable_wm2_4_mod_8`: $`\pi_{2n,n-1}(\operatorname{SL}_n)`, $`n\equiv4\pmod8`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_6/2 + K^M_5/@{gcd24(n+4)//2} + K^M_4/@{factorial(n+2)*gcd24(n)//48} + K^M_3/@{gcd24(n)} . K^M_2/@{factorial(n+1)} + K^M_2/2 . K^M_1/2 + Z/@{factorial(n)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_third_unstable_wm2_4_mod_8/). -/
+theorem msl_third_unstable_wm2_4_mod_8 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 4 ∧ n < 998 ∧ n % 8 = 4) (h1 : 0 ≤ n) (h2 : 0 ≤ 2 * n) (h3 : 0 ≤ n - 1) (h4 : 0 ≤ ((factorialZ (n + 2) : ℤ) * (gcd24 n : ℤ)) / 48) (h5 : 0 ≤ (gcd24 (n + 4) : ℤ) / 2) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) (gcd24 n)) X2 (AbSheaf.modN (KMSm k 2) (factorialZ (n + 1))) ∧ AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat (2 * n)) (Int.toNat (n - 1))) (AbSheaf.sum (AbSheaf.modN (KMSm k 6) 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 5) (Int.toNat ((gcd24 (n + 4) : ℤ) / 2))) (AbSheaf.sum (AbSheaf.modN (KMSm k 4) (Int.toNat (((factorialZ (n + 2) : ℤ) * (gcd24 n : ℤ)) / 48))) (AbSheaf.sum (X2) (AbSheaf.sum (X1) (AbSheaf.const k (ZMod (factorialZ n)))))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_third_unstable_wm2_4_mod_8
+
+-- ATLAS-STUB-BEGIN: msl_third_unstable_wm2_5_mod_8  sha256:0109642d019ff826
+/-- Atlas family `msl_third_unstable_wm2_5_mod_8`: $`\pi_{2n,n-1}(\operatorname{SL}_n)`, $`n\equiv5\pmod8`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_6/2 . K^M_5/@{gcd24(n+1)} . K^M_4/@{factorial(n+2)*gcd24(n+3)//24} + K^M_3/@{gcd24(n+3)//2} . K^M_2/@{factorial(n+1)//2} + Z/@{factorial(n)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_third_unstable_wm2_5_mod_8/). -/
+theorem msl_third_unstable_wm2_5_mod_8 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 5 ∧ n < 998 ∧ n % 8 = 5) (h1 : 0 ≤ n) (h2 : 0 ≤ 2 * n) (h3 : 0 ≤ n - 1) (h4 : 0 ≤ (gcd24 (n + 3) : ℤ) / 2) (h5 : 0 ≤ (factorialZ (n + 1) : ℤ) / 2) (h6 : 0 ≤ ((factorialZ (n + 2) : ℤ) * (gcd24 (n + 3) : ℤ)) / 24) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) (Int.toNat ((gcd24 (n + 3) : ℤ) / 2))) X1 (AbSheaf.modN (KMSm k 2) (Int.toNat ((factorialZ (n + 1) : ℤ) / 2))) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 5) (gcd24 (n + 1))) X2 (AbSheaf.modN (KMSm k 4) (Int.toNat (((factorialZ (n + 2) : ℤ) * (gcd24 (n + 3) : ℤ)) / 24))) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 6) 2) X3 (X2) ∧ AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat (2 * n)) (Int.toNat (n - 1))) (AbSheaf.sum (X3) (AbSheaf.sum (X1) (AbSheaf.const k (ZMod (factorialZ n))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_third_unstable_wm2_5_mod_8
+
+-- ATLAS-STUB-BEGIN: msl_third_unstable_wm2_7_mod_8  sha256:da6101fa87688e34
+/-- Atlas family `msl_third_unstable_wm2_7_mod_8`: $`\pi_{2n,n-1}(\operatorname{SL}_n)`, $`n\equiv7\pmod8`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_5/@{gcd24(n+1)} . K^M_4/@{factorial(n+2)*gcd24(n+3)//24} + K^M_2/@{factorial(n+1)//2} + Z/@{factorial(n)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_third_unstable_wm2_7_mod_8/). -/
+theorem msl_third_unstable_wm2_7_mod_8 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 7 ∧ n < 998 ∧ n % 8 = 7 ∧ n % 3 ≠ 0) (h1 : 0 ≤ n) (h2 : 0 ≤ 2 * n) (h3 : 0 ≤ n - 1) (h4 : 0 ≤ (factorialZ (n + 1) : ℤ) / 2) (h5 : 0 ≤ ((factorialZ (n + 2) : ℤ) * (gcd24 (n + 3) : ℤ)) / 24) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 5) (gcd24 (n + 1))) X1 (AbSheaf.modN (KMSm k 4) (Int.toNat (((factorialZ (n + 2) : ℤ) * (gcd24 (n + 3) : ℤ)) / 24))) ∧ AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat (2 * n)) (Int.toNat (n - 1))) (AbSheaf.sum (X1) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) (Int.toNat ((factorialZ (n + 1) : ℤ) / 2))) (AbSheaf.const k (ZMod (factorialZ n))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_third_unstable_wm2_7_mod_8
+
+-- ATLAS-STUB-BEGIN: msl_3_pi4_high  sha256:70aa2b89d4d57b7c
+/-- Atlas family `msl_3_pi4_high`: $`\pi_4(\operatorname{SL}_3)` in weights $`\geq8`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_3_pi4_high/). -/
+theorem msl_3_pi4_high (k : Type*) [Field k] [CharZero k] (b : ℤ) (h : b ≥ 8) (h1 : 0 ≤ 4 + b) :
+    AbSheaf.Iso (UnstablePi k (MotSL k 3) (Int.toNat (4 + b)) b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_3_pi4_high
+
+-- ATLAS-STUB-BEGIN: msl_first_unstable_odd_away_from_2  sha256:35080020a2a2dc3e
+/-- Atlas family `msl_first_unstable_odd_away_from_2`: $`\pi_{n-1}(\operatorname{SL}_n)`, $`n` odd, splits away from 2.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Value: `K^M_@{n+1-b}/@{factorial(n)} + K^Q_@{n-b}`; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_first_unstable_odd_away_from_2/). -/
+theorem msl_first_unstable_odd_away_from_2 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n b : ℤ) (h : n ≥ 3 ∧ n < 1000 ∧ n % 2 = 1 ∧ b ≥ 0 ∧ b ≤ n) (h1 : 0 ≤ n) (h2 : 0 ≤ (n - 1) + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSL k n.toNat) (Int.toNat ((n - 1) + b)) b.toNat) (Localization.Away (2 : ℤ))) (AbSheaf.tensor (AbSheaf.sum (AbSheaf.modN (KMSm k ((n + 1) - b)) (factorialZ n)) (KQSheaf k (n - b))) (Localization.Away (2 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_first_unstable_odd_away_from_2
+
+-- ATLAS-STUB-BEGIN: msl_second_unstable_w0_3_mod_4  sha256:b86b8adc66666caa
+/-- Atlas family `msl_second_unstable_w0_3_mod_4`: $`\pi_{2n,n}(\operatorname{SL}_n)`, $`n\equiv3\pmod4`, $`3\mid n`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `(K^M_3/@{gcd24(n)} + K^M_2/@{factorial(n+1)//2}) . mu_@{factorial(n)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_second_unstable_w0_3_mod_4/). -/
+theorem msl_second_unstable_w0_3_mod_4 (k : Type*) [Field k] [CharZero k] (n : ℤ) (h : n ≥ 3 ∧ n < 999 ∧ n % 4 = 3 ∧ n % 3 = 0) (h1 : 0 ≤ n) (h2 : 0 ≤ 2 * n) (h3 : 0 ≤ (factorialZ (n + 1) : ℤ) / 2) :
+    AbSheaf.IsExtension (AbSheaf.sum (AbSheaf.modN (KMSm k 3) (gcd24 n)) (AbSheaf.modN (KMSm k 2) (Int.toNat ((factorialZ (n + 1) : ℤ) / 2)))) (UnstablePi k (MotSL k n.toNat) (Int.toNat (2 * n)) n.toNat) (AbSheaf.torsion (GmSheaf k) (factorialZ n)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_second_unstable_w0_3_mod_4
+
+-- ATLAS-STUB-BEGIN: msl_third_unstable_w0_0_mod_4  sha256:14e1bf460c798bd7
+/-- Atlas family `msl_third_unstable_w0_0_mod_4`: $`\pi_{2n+2,n+1}(\operatorname{SL}_n)`, $`n\equiv0\pmod4`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_4/2 + K^M_3/@{gcd24(n+4)//2} + K^M_2/@{factorial(n+2)*gcd24(n)//48} + K^M_1/@{gcd24(n)} + Z/2 + mu_@{factorial(n+1)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_third_unstable_w0_0_mod_4/). -/
+theorem msl_third_unstable_w0_0_mod_4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 4 ∧ n < 998 ∧ n % 4 = 0) (h1 : 0 ≤ n) (h2 : 0 ≤ (2 * n) + 2) (h3 : 0 ≤ n + 1) (h4 : 0 ≤ ((factorialZ (n + 2) : ℤ) * (gcd24 n : ℤ)) / 48) (h5 : 0 ≤ (gcd24 (n + 4) : ℤ) / 2) :
+    AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat ((2 * n) + 2)) (Int.toNat (n + 1))) (AbSheaf.sum (AbSheaf.modN (KMSm k 4) 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) (Int.toNat ((gcd24 (n + 4) : ℤ) / 2))) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) (Int.toNat (((factorialZ (n + 2) : ℤ) * (gcd24 n : ℤ)) / 48))) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) (gcd24 n)) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (AbSheaf.torsion (GmSheaf k) (factorialZ (n + 1)))))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_third_unstable_w0_0_mod_4
+
+-- ATLAS-STUB-BEGIN: msl_third_unstable_w0_2_mod_4  sha256:b69fca53a73623ab
+/-- Atlas family `msl_third_unstable_w0_2_mod_4`: $`\pi_{2n+2,n+1}(\operatorname{SL}_n)`, $`n\equiv2\pmod4`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_2/@{factorial(n+2)*gcd24(n)//48} + K^M_1/@{gcd24(n)} + Z/2 + mu_@{factorial(n+1)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_third_unstable_w0_2_mod_4/). -/
+theorem msl_third_unstable_w0_2_mod_4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 6 ∧ n < 998 ∧ n % 4 = 2 ∧ n % 3 ≠ 2) (h1 : 0 ≤ n) (h2 : 0 ≤ (2 * n) + 2) (h3 : 0 ≤ n + 1) (h4 : 0 ≤ ((factorialZ (n + 2) : ℤ) * (gcd24 n : ℤ)) / 48) :
+    AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat ((2 * n) + 2)) (Int.toNat (n + 1))) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) (Int.toNat (((factorialZ (n + 2) : ℤ) * (gcd24 n : ℤ)) / 48))) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) (gcd24 n)) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (AbSheaf.torsion (GmSheaf k) (factorialZ (n + 1)))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_third_unstable_w0_2_mod_4
+
+-- ATLAS-STUB-BEGIN: msl_third_unstable_w0_5_mod_8  sha256:8c6f9edbb367a06a
+/-- Atlas family `msl_third_unstable_w0_5_mod_8`: $`\pi_{2n+2,n+1}(\operatorname{SL}_n)`, $`n\equiv5\pmod8`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `(K^M_4/2 . K^M_3/@{gcd24(n+1)} + K^M_1/@{gcd24(n+3)//2} + mu_@{factorial(n+1)//2}) . K^M_2/@{factorial(n+2)*gcd24(n+3)//24}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_third_unstable_w0_5_mod_8/). -/
+theorem msl_third_unstable_w0_5_mod_8 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 5 ∧ n < 998 ∧ n % 8 = 5) (h1 : 0 ≤ n) (h2 : 0 ≤ (2 * n) + 2) (h3 : 0 ≤ n + 1) (h4 : 0 ≤ (factorialZ (n + 1) : ℤ) / 2) (h5 : 0 ≤ (gcd24 (n + 3) : ℤ) / 2) (h6 : 0 ≤ ((factorialZ (n + 2) : ℤ) * (gcd24 (n + 3) : ℤ)) / 24) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) 2) X1 (AbSheaf.modN (KMSm k 3) (gcd24 (n + 1))) ∧ AbSheaf.IsExtension (AbSheaf.sum (X1) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) (Int.toNat ((gcd24 (n + 3) : ℤ) / 2))) (AbSheaf.torsion (GmSheaf k) (Int.toNat ((factorialZ (n + 1) : ℤ) / 2))))) (UnstablePi k (MotSL k n.toNat) (Int.toNat ((2 * n) + 2)) (Int.toNat (n + 1))) (AbSheaf.modN (KMSm k 2) (Int.toNat (((factorialZ (n + 2) : ℤ) * (gcd24 (n + 3) : ℤ)) / 24))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_third_unstable_w0_5_mod_8
+
+-- ATLAS-STUB-BEGIN: msl_third_unstable_w0_7_mod_8  sha256:da8a6111bf4068d0
+/-- Atlas family `msl_third_unstable_w0_7_mod_8`: $`\pi_{2n+2,n+1}(\operatorname{SL}_n)`, $`n\equiv7\pmod8`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `(K^M_3/@{gcd24(n+1)} + mu_@{factorial(n+1)//2}) . K^M_2/@{factorial(n+2)*gcd24(n+3)//24}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_third_unstable_w0_7_mod_8/). -/
+theorem msl_third_unstable_w0_7_mod_8 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 7 ∧ n < 998 ∧ n % 8 = 7 ∧ n % 3 ≠ 0) (h1 : 0 ≤ n) (h2 : 0 ≤ (2 * n) + 2) (h3 : 0 ≤ n + 1) (h4 : 0 ≤ (factorialZ (n + 1) : ℤ) / 2) (h5 : 0 ≤ ((factorialZ (n + 2) : ℤ) * (gcd24 (n + 3) : ℤ)) / 24) :
+    AbSheaf.IsExtension (AbSheaf.sum (AbSheaf.modN (KMSm k 3) (gcd24 (n + 1))) (AbSheaf.torsion (GmSheaf k) (Int.toNat ((factorialZ (n + 1) : ℤ) / 2)))) (UnstablePi k (MotSL k n.toNat) (Int.toNat ((2 * n) + 2)) (Int.toNat (n + 1))) (AbSheaf.modN (KMSm k 2) (Int.toNat (((factorialZ (n + 2) : ℤ) * (gcd24 (n + 3) : ℤ)) / 24))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_third_unstable_w0_7_mod_8
+
+-- ATLAS-STUB-BEGIN: msl_third_unstable_w1_0_mod_4  sha256:958499e6fc4caefa
+/-- Atlas family `msl_third_unstable_w1_0_mod_4`: $`\pi_{2n+3,n+2}(\operatorname{SL}_n)`, $`n\equiv0\pmod4`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_3/2 + K^M_2/@{gcd24(n+4)//2} + K^M_1/@{factorial(n+2)*gcd24(n)//48} + mu_@{gcd24(n)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_third_unstable_w1_0_mod_4/). -/
+theorem msl_third_unstable_w1_0_mod_4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 4 ∧ n < 998 ∧ n % 4 = 0) (h1 : 0 ≤ n) (h2 : 0 ≤ (2 * n) + 3) (h3 : 0 ≤ n + 2) (h4 : 0 ≤ ((factorialZ (n + 2) : ℤ) * (gcd24 n : ℤ)) / 48) (h5 : 0 ≤ (gcd24 (n + 4) : ℤ) / 2) :
+    AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat ((2 * n) + 3)) (Int.toNat (n + 2))) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) (Int.toNat ((gcd24 (n + 4) : ℤ) / 2))) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) (Int.toNat (((factorialZ (n + 2) : ℤ) * (gcd24 n : ℤ)) / 48))) (AbSheaf.torsion (GmSheaf k) (gcd24 n))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_third_unstable_w1_0_mod_4
+
+-- ATLAS-STUB-BEGIN: msl_third_unstable_w1_2_mod_4  sha256:71030dadde74fea6
+/-- Atlas family `msl_third_unstable_w1_2_mod_4`: $`\pi_{2n+3,n+2}(\operatorname{SL}_n)`, $`n\equiv2\pmod4`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_1/@{factorial(n+2)*gcd24(n)//48} + mu_@{gcd24(n)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_third_unstable_w1_2_mod_4/). -/
+theorem msl_third_unstable_w1_2_mod_4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 6 ∧ n < 998 ∧ n % 4 = 2 ∧ n % 3 ≠ 2) (h1 : 0 ≤ n) (h2 : 0 ≤ (2 * n) + 3) (h3 : 0 ≤ n + 2) (h4 : 0 ≤ ((factorialZ (n + 2) : ℤ) * (gcd24 n : ℤ)) / 48) :
+    AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat ((2 * n) + 3)) (Int.toNat (n + 2))) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) (Int.toNat (((factorialZ (n + 2) : ℤ) * (gcd24 n : ℤ)) / 48))) (AbSheaf.torsion (GmSheaf k) (gcd24 n))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_third_unstable_w1_2_mod_4
+
+-- ATLAS-STUB-BEGIN: msl_third_unstable_w1_5_mod_8  sha256:bc29807cbf339743
+/-- Atlas family `msl_third_unstable_w1_5_mod_8`: $`\pi_{2n+3,n+2}(\operatorname{SL}_n)`, $`n\equiv5\pmod8`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `(K^M_3/2 . K^M_2/@{gcd24(n+1)} + mu_@{gcd24(n+3)//2}) . K^M_1/@{factorial(n+2)*gcd24(n+3)//24}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_third_unstable_w1_5_mod_8/). -/
+theorem msl_third_unstable_w1_5_mod_8 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 5 ∧ n < 998 ∧ n % 8 = 5) (h1 : 0 ≤ n) (h2 : 0 ≤ (2 * n) + 3) (h3 : 0 ≤ n + 2) (h4 : 0 ≤ (gcd24 (n + 3) : ℤ) / 2) (h5 : 0 ≤ ((factorialZ (n + 2) : ℤ) * (gcd24 (n + 3) : ℤ)) / 24) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X1 (AbSheaf.modN (KMSm k 2) (gcd24 (n + 1))) ∧ AbSheaf.IsExtension (AbSheaf.sum (X1) (AbSheaf.torsion (GmSheaf k) (Int.toNat ((gcd24 (n + 3) : ℤ) / 2)))) (UnstablePi k (MotSL k n.toNat) (Int.toNat ((2 * n) + 3)) (Int.toNat (n + 2))) (AbSheaf.modN (KMSm k 1) (Int.toNat (((factorialZ (n + 2) : ℤ) * (gcd24 (n + 3) : ℤ)) / 24))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_third_unstable_w1_5_mod_8
+
+-- ATLAS-STUB-BEGIN: msl_second_unstable_w0_3_mod_4_not_3  sha256:55cc2e993604b0df
+/-- Atlas family `msl_second_unstable_w0_3_mod_4_not_3`: $`\pi_{2n,n}(\operatorname{SL}_n)`, $`n\equiv3\pmod4`, $`3\nmid n`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_2/@{factorial(n+1)//2} + mu_@{factorial(n)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_second_unstable_w0_3_mod_4_not_3/). -/
+theorem msl_second_unstable_w0_3_mod_4_not_3 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 7 ∧ n < 999 ∧ n % 4 = 3 ∧ n % 3 ≠ 0) (h1 : 0 ≤ n) (h2 : 0 ≤ 2 * n) (h3 : 0 ≤ (factorialZ (n + 1) : ℤ) / 2) :
+    AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat (2 * n)) n.toNat) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) (Int.toNat ((factorialZ (n + 1) : ℤ) / 2))) (AbSheaf.torsion (GmSheaf k) (factorialZ n))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_second_unstable_w0_3_mod_4_not_3
+
+-- ATLAS-STUB-BEGIN: msl_second_unstable_w0_5_mod_8  sha256:9748beeabbeca959
+/-- Atlas family `msl_second_unstable_w0_5_mod_8`: $`\pi_{2n,n}(\operatorname{SL}_n)`, $`n\equiv5\pmod8`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_3/@{gcd24(n+3)//2} . K^M_2/@{factorial(n+1)//2} + mu_@{factorial(n)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_second_unstable_w0_5_mod_8/). -/
+theorem msl_second_unstable_w0_5_mod_8 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 5 ∧ n < 999 ∧ n % 8 = 5) (h1 : 0 ≤ n) (h2 : 0 ≤ 2 * n) (h3 : 0 ≤ (gcd24 (n + 3) : ℤ) / 2) (h4 : 0 ≤ (factorialZ (n + 1) : ℤ) / 2) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) (Int.toNat ((gcd24 (n + 3) : ℤ) / 2))) X1 (AbSheaf.modN (KMSm k 2) (Int.toNat ((factorialZ (n + 1) : ℤ) / 2))) ∧ AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat (2 * n)) n.toNat) (AbSheaf.sum (X1) (AbSheaf.torsion (GmSheaf k) (factorialZ n))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_second_unstable_w0_5_mod_8
+
+-- ATLAS-STUB-BEGIN: msl_second_unstable_w0_even_not_8  sha256:0d660e58bd5dc5fc
+/-- Atlas family `msl_second_unstable_w0_even_not_8`: $`\pi_{2n,n}(\operatorname{SL}_n)`, $`n` even, $`8\nmid n`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_3/@{gcd24(n)} . K^M_2/@{factorial(n+1)} + K^M_2/2 . K^M_1/2 + mu_@{factorial(n)}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_second_unstable_w0_even_not_8/). -/
+theorem msl_second_unstable_w0_even_not_8 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n ≥ 4 ∧ n < 999 ∧ n % 2 = 0 ∧ n % 8 ≠ 0) (h1 : 0 ≤ n) (h2 : 0 ≤ 2 * n) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) (gcd24 n)) X2 (AbSheaf.modN (KMSm k 2) (factorialZ (n + 1))) ∧ AbSheaf.Iso (UnstablePi k (MotSL k n.toNat) (Int.toNat (2 * n)) n.toNat) (AbSheaf.sum (X2) (AbSheaf.sum (X1) (AbSheaf.torsion (GmSheaf k) (factorialZ n)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_second_unstable_w0_even_not_8
+
 end AtlasOfSpheres.MotivicSL

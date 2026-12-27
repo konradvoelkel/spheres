@@ -100,7 +100,7 @@ def check_map_constraints(A: Atlas, d: dict[str, Any]) -> Findings:
     if not rules:
         return
     try:
-        table = A.resolve(A.base_candidates())
+        table = A.base_table()
         edges = A.edges()
     except (ExprError, KeyError, ValueError) as ex:
         yield Finding("E050", f"map rule evaluation failed: {ex}")
@@ -234,10 +234,15 @@ def check_maps_agree(A: Atlas) -> Findings:
     isomorphism after localization compares both values brought to that localization (SPEC
     §13.19); an integral one is preferred where both hold."""
     try:
-        table = A.resolve(A.base_candidates())
+        table = A.base_table()
     except (ExprError, KeyError):
         return
-    for edge in A.edges():
+    try:
+        edges = A.edges()
+    except (ExprError, KeyError, ValueError) as ex:
+        yield Finding("E050", f"map rule evaluation failed: {ex}")
+        return
+    for edge in edges:
         for prop in ("iso", "completion"):
             yield from _edge_agrees(A, table, edge, prop)
 
@@ -298,7 +303,7 @@ def check_direct_sums(A: Atlas) -> Findings:
     if not rules:
         return
     try:
-        table = A.resolve(A.base_candidates())
+        table = A.base_table()
     except (ExprError, KeyError):
         return
     for i, r in rules:
@@ -353,7 +358,7 @@ def check_base_rules(A: Atlas) -> Findings:
     if not rules:
         return
     try:
-        table = A.resolve(A.base_candidates())
+        table = A.base_table()
     except (ExprError, KeyError):
         return
     for i, r in rules:
@@ -416,7 +421,7 @@ def check_sequences(A: Atlas, d: dict[str, Any]) -> Findings:
     if not index:
         return
     try:
-        table = A.resolve(A.candidates())
+        table = A.table()
         reported: set[str] = set()
         for seq, message in A.exact_sequences().violations(table):
             if seq.id not in reported:

@@ -11,6 +11,7 @@ classical, $C_2$-equivariant and étale, stable and unstable, and the maps betwe
 recorded with a verbatim quote and a locator, compared with the atlas, and, where it adds something, drafted
 as an atlas entry. The work runs in short sessions that can stop at any point. A cheap model does the reading;
 a stronger session or Konrad verifies before anything reaches `data/atlas.yaml`.
+Nothing here needs an AI model: a person can triage, read and verify with the same commands and the same files (`lit.py start ID --by NAME`).
 
 ## How it works
 

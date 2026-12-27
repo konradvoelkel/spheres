@@ -1,8 +1,8 @@
-"""The integral unstable groups of stems 23 to 31 are put together from their primary parts: this is the
+"""The integral unstable groups of the stems 23 to 31, and those of the stems 33 to 50 whose 2-primary part is known, are put together from their primary parts: this is the
 sum, done again from the parts alone. The same sum gives the stems 20 to 22, which Mimura and Toda
 printed integrally.
 
-2-primary parts: the tables of Mimura-Mori-Oda and Oda. Odd parts: Toda's tables for odd spheres, and for
+2-primary parts: the tables of Mimura-Mori-Oda and Oda; from stem 33 on those found from Baer's last page. Odd parts: Toda's tables for odd spheres, and for
 even n Serre's isomorphism pi_i(S^n)_(p) = pi_{i-1}(S^{n-1})_(p) + pi_i(S^{2n-1})_(p).
 """
 
@@ -24,8 +24,17 @@ ODD = (
     13,
     17,
     19,
-)  # p-torsion starts in stem 2p - 3, 43 for p = 23
-ASSEMBLED = ("integral_unstable_stems_23_24", "integral_unstable_stems_25_31")
+    23,
+)  # p-torsion starts in stem 2p - 3, 55 for p = 29
+LATER = "integral_unstable_stems_33_42"
+LAST = "integral_unstable_stems_43_50"
+HOPF_RULE = "classical_hopf_iso"
+ASSEMBLED = (
+    "integral_unstable_stems_23_24",
+    "integral_unstable_stems_25_31",
+    LATER,
+    LAST,
+)
 
 Group = tuple[int, Counter[int]]  # rank, orders of the cyclic p-power summands
 
@@ -41,7 +50,7 @@ def group(plain: str) -> Group:
             q = re.fullmatch(r"Z/(\d+)", a)
             assert q, plain
             x = int(q[1])
-            for p in (2, *ODD, 23, 29, 31):
+            for p in (2, *ODD, 29, 31, 37, 41, 43, 47):
                 k = 1
                 while x % p == 0:
                     x, k = x // p, k * p
@@ -81,9 +90,11 @@ def odd_part(n: int, k: int, p: int) -> Counter[int]:
     # stable at odd p from S^(k+1) on (Serre, double suspension): stay in Toda's n <= k + 2
     if n > k + 2:
         n = k + 1 + k % 2
+    # and already for k < (p-1)(n+1) - 2: S^35, where the tables end, is enough up to stem 69
+    n = min(n, 35)
     if k < 20:
         return part(group(min(values()[n, k, None]))[1], p)
-    assert 3 <= n <= min(k + 2, 35) and k <= 31
+    assert 3 <= n <= k + 2 and k <= 50
     # Toda's tables list the nonzero components only
     got = values().get((n, k, p), {"0"})
     assert len(got) == 1
@@ -115,12 +126,95 @@ def test_the_sum_gives_the_printed_groups(k: int) -> None:
 def test_the_assembled_tables() -> None:
     seen = set()
     for t in real_plain()["tables"]:
-        if t["id"] in ASSEMBLED:
+        if t["id"] in ASSEMBLED[:2]:
             for c in t["cells"]:
                 n, k = c["target"]["n"], c["source"]["i"] - c["target"]["n"]
                 assert group(c["value"]["plain"]) == assembled(n, k), (n, k)
                 seen.add((n, k))
     assert seen == {(n, k) for k in range(23, 32) for n in range(3, k + 2)}
+
+
+def test_the_stems_33_to_42() -> None:
+    table = next(t for t in real_plain()["tables"] if t["id"] == LATER)
+    for c in table["cells"]:
+        n, k = c["target"]["n"], c["source"]["i"] - c["target"]["n"]
+        assert group(c["value"]["plain"]) == assembled(n, k), (n, k)
+        if n % 2:  # 3-primary: in Toda's table or in a row for all large n
+            assert (n, k, 3) in values() or n > 35, (n, k)
+    assert len(table["cells"]) == 283
+
+
+def test_the_stems_43_to_50() -> None:
+    """Every cell with a 2-primary group and no integral one is in the table
+    (if not: scripts/tables/integral_unstable.py), with the right sum."""
+    table = next(t for t in real_plain()["tables"] if t["id"] == LAST)
+    seen = set()
+    for c in table["cells"]:
+        n, k = c["target"]["n"], c["source"]["i"] - c["target"]["n"]
+        assert group(c["value"]["plain"]) == assembled(n, k), (n, k)
+        seen.add((n, k))
+    # pi_i(S^2) = pi_i(S^3): of the cells the rule carries, those not from here
+    hopf = {(5 - n, k + 2 * n - 5) for n, k in seen if n in (2, 3)}
+    known = {(n, k) for n, k, _ in integral_from_elsewhere()} | {
+        x for x in integral_by_the_hopf_map() if x not in hopf
+    }
+    assert seen == {
+        (n, k)
+        for (n, k, p), found in values().items()
+        if p == 2 and 43 <= k <= 50 and found and (n, k) not in known
+    }
+    assert f"for {len(seen)} pairs" in table["statement"]
+
+
+@functools.cache
+def integral_values() -> list[tuple[int, int, str, str]]:
+    """(n, stem, group, item) of the integral groups, the assembled tables
+    left out."""
+    return [
+        (c.target["n"], c.source["i"] - c.target["n"], c.plain, c.origin_id)
+        for slot in real_table().values()
+        for c in slot["cands"]
+        if c.atlas == "classical_unstable"
+        and not c.localization
+        and "?" not in c.plain
+        and not {c.origin_id, c.root} & set(ASSEMBLED)
+        and c.source["i"] > c.target["n"]
+    ]
+
+
+def integral_from_elsewhere() -> list[tuple[int, int, str]]:
+    return [(n, k, v) for n, k, v, by in integral_values() if by != HOPF_RULE]
+
+
+def integral_by_the_hopf_map() -> set[tuple[int, int]]:
+    return {(n, k) for n, k, _, by in integral_values() if by == HOPF_RULE}
+
+
+def test_control_cells() -> None:
+    """The odd parts of the integral groups that come from elsewhere (near the
+    stable range from the stable stems), and the whole group where the
+    2-primary part is known too."""
+    odd_parts, whole = set(), set()
+    for n, k, plain in integral_from_elsewhere():
+        if not (23 <= k <= 50 and n >= 3):
+            continue
+        rank, tors = group(plain)
+        assert rank == (n % 2 == 0 and k == n - 1), (n, k)
+        want = Counter[int]()
+        for p in ODD:
+            if n % 2:
+                want += odd_part(n, k, p)
+            else:
+                want += odd_part(n - 1, k, p) + odd_part(
+                    2 * n - 1, k - n + 1, p
+                )
+        assert Counter({q: e for q, e in tors.items() if q % 2}) == want, (n, k)
+        odd_parts.add((n, k))
+        if (n, k, 2) in values():
+            assert group(plain) == assembled(n, k), (n, k)
+            whole.add((n, k))
+    assert len({x for x in odd_parts if x[1] >= 43}) > 300
+    assert len(whole) >= 21
 
 
 def test_the_7_part_of_pi_28_s5() -> None:

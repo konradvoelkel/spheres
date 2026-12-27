@@ -18,6 +18,7 @@ import argparse
 import copy
 import functools
 import gc
+import itertools
 import json
 import re
 import subprocess
@@ -277,7 +278,12 @@ def display_form(
         else None
     )
     try:
-        shown = T.tidy(t, rs)
+        cut = t
+        if table is not None:  # a group, not a sheaf
+            cut = T.drop_quotients(
+                t, lambda sheaf, n: A.zero_mod(sheaf, n, base)
+            )
+        shown = T.tidy(cut, rs)
         cell = T.invariant_factors(shown)
     except (T.TermError, ExprError):
         return
@@ -289,6 +295,8 @@ def display_form(
     if shown == T.canon(t):
         return
     d["printed"] = d["latex"]
+    if cut != t and d.get("derived") is None:
+        d["derived"] = "evaluation"
     d["latex"] = shown_latex(A, shown)
     d["plain"] = T.render_plain(shown, A.voc)
     if seen:
@@ -991,6 +999,8 @@ def fit_windows(
             for aid, end in ends.items()
         }
 
+    # The collector is off in the build (below, at the end) and an atlas has cycles: an expansion that is done with goes
+    # by an explicit collection, 1 s for 300 MB. Two of them at once were a third of the build's memory.
     e = expand(plain)
     last = {
         a["id"]: a["display"].get(axis[a["id"]][0], 0)
@@ -1004,14 +1014,37 @@ def fit_windows(
     }
     if not far:
         return e, plain, {}
+    del e
+    gc.collect()
     ends = open_ends(expand(widened(far)), far)
     while True:
+        gc.collect()
         out = widened(ends)
         e = expand(out)
         back = open_ends(e, ends)
         if back == ends:
             return e, out, {aid: (last[aid], ends[aid]) for aid in ends}
         ends = back
+        del e
+
+
+def json_pieces(x: Any, depth: int) -> Iterator[str]:
+    """`x` as JSON on one line with sorted keys, in pieces: `depth` levels are opened, what is below is one piece, and
+    so is a dict with numbers as keys. The bundle as one string took 400 MB, four bytes for each character."""
+    if depth and isinstance(x, dict) and x and all(type(k) is str for k in x):
+        for i, k in enumerate(sorted(x)):
+            yield f"{',' if i else '{'}{json.dumps(k, ensure_ascii=False)}:"
+            yield from json_pieces(x[k], depth - 1)
+        yield "}"
+    elif depth and isinstance(x, list) and x:
+        for i, item in enumerate(x):
+            yield "," if i else "["
+            yield from json_pieces(item, depth - 1)
+        yield "]"
+    else:
+        yield json.dumps(
+            x, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        )
 
 
 def write_data_files(
@@ -1019,27 +1052,41 @@ def write_data_files(
     bundle: dict[str, Any],
     plain: dict[str, Any],
     goals: list[dict[str, Any]],
+    lean: dict[str, Any],
 ) -> None:
     """The cells as data (/data/, SPEC §13.26): every atlas in one file and one file per atlas; and
     each page's raw data, /data/<page path>.json (scripts/export_pages.py). Old files go first."""
     out.mkdir(parents=True, exist_ok=True)
-    for old in out.rglob("*.json"):
-        old.unlink()
+    for old in [*out.rglob("*.json"), out / export_cells.CSV_NAME]:
+        old.unlink(missing_ok=True)
     header = dataset_header(bundle["version"])
     items = export_cells.item_index(plain)
     origin = export_cells.origin_of(bundle)
+    marks = export_cells.Marks(
+        export_cells.unchecked_preprints(plain),
+        export_cells.lean_statements(bundle, lean),
+    )
     pages = {
-        a["id"]: export_cells.cells_by_page(a, origin, items)
+        a["id"]: export_cells.cells_by_page(a, origin, items, marks)
         for a in bundle["atlases"]
     }
     cells = export_cells.documents(bundle, plain, header, pages)
-    files = {
-        **{name: export_cells.render(*doc) for name, doc in cells.items()},
-        **export_pages.documents(bundle, plain, header, pages, goals),
-    }
-    for name, text in files.items():
+    # written one by one: together their texts are 150 MB
+    for name, text in itertools.chain(
+        ((name, export_cells.render(*doc)) for name, doc in cells.items()),
+        export_pages.documents(bundle, plain, header, pages, goals),
+    ):
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         (out / name).write_text(text, encoding="utf-8")
+    every = cells[export_cells.ALL_NAME][1]
+    (out / export_cells.CSV_NAME).write_text(
+        export_cells.table(every), encoding="utf-8"
+    )
+    # for the pages of the works (web/site/pages/refs.mjs), not served
+    out.with_name("resting.json").write_text(
+        json.dumps(export_cells.resting(every), sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
 
 
 def bad_findings(atlas: Path, schema: Path, strict: bool) -> int:
@@ -1073,8 +1120,8 @@ def compiled(
 ) -> tuple[Any, ...] | None:
     """(bundle, data with the windows as shown, windows that grew, Lean report, progress, the audit used); None for an
     atlas that does not validate. The validator and the count for /progress/ take as long as half of the rest and need
-    nothing from it: they run beside it."""
-    with ProcessPoolExecutor(2) as pool:
+    nothing from it: they run beside it, one after the other, each in a process that ends with it and gives its memory back."""
+    with ProcessPoolExecutor(1, max_tasks_per_child=1) as pool:
         bad = pool.submit(bad_findings, args.atlas, args.schema, args.strict)
         try:
             plain = load_plain(args.atlas)
@@ -1085,6 +1132,8 @@ def compiled(
             goals = pool.submit(progress.report, plain, rep)
             expanded, plain, grown = fit_windows(plain)
             bundle = build(plain, audit, expanded)
+            del expanded
+            gc.collect()
             rep = lean_report.report(
                 domain.build(plain), plain, args.lean_dir, audit
             )
@@ -1135,13 +1184,9 @@ def main(argv: list[str] | None = None) -> int:
         )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     # On one line: only programs read it, and indented it is almost twice as large.
-    args.out.write_text(
-        json.dumps(
-            bundle, ensure_ascii=False, sort_keys=True, separators=(",", ":")
-        )
-        + "\n",
-        encoding="utf-8",
-    )
+    with args.out.open("w", encoding="utf-8") as f:
+        f.writelines(json_pieces(bundle, 5))
+        f.write("\n")
     plain_out = args.plain_out or args.out.with_name("atlas.json")
     # release, commit and build date first, then the data (atlas.schema.json allows the three).
     plain_out.write_text(
@@ -1169,6 +1214,7 @@ def main(argv: list[str] | None = None) -> int:
         bundle,
         plain,
         goals,
+        rep,
     )
     for c in rep["companions"]:
         if c["unknown"]:

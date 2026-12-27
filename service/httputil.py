@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import hmac
 import html
 import ipaddress
 import json
@@ -55,15 +56,23 @@ def read_body(h: BaseHTTPRequestHandler, limit: int) -> bytes:
 
 
 def parse_form(body: bytes) -> dict[str, str]:
-    pairs = urllib.parse.parse_qsl(
-        body.decode("utf-8", errors="replace"),
-        keep_blank_values=True,
-        max_num_fields=60,
-    )
+    try:
+        pairs = urllib.parse.parse_qsl(
+            body.decode("utf-8", errors="replace"),
+            keep_blank_values=True,
+            max_num_fields=60,
+        )
+    except ValueError:  # more fields than any form of ours has
+        raise BodyTooLarge from None
     out: dict[str, str] = {}
     for k, v in pairs:
         out.setdefault(k, v)
     return out
+
+
+def same_token(given: str, expected: str) -> bool:
+    """Compared in constant time, as bytes: `compare_digest` raises on a string that is not ASCII."""
+    return hmac.compare_digest(given.encode(), expected.encode())
 
 
 def same_origin(h: BaseHTTPRequestHandler, origin: str | None) -> bool:

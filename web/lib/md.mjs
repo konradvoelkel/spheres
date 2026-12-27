@@ -77,7 +77,7 @@ export function tex(src, display = false, where = "") {
         strict: "error",
         macros: { ...MACROS },
         output: "htmlAndMathml",
-      });
+      }).replaceAll("\\allowbreak", ""); // a copied formula pastes as it was written
     html = unNot(html);
   }
   cache.set(key, html);
@@ -108,7 +108,7 @@ function inlineText(s) {
   let out = esc(s);
   out = out.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   out = out.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, "$1<em>$2</em>");
-  out = out.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|\.\.?\/|#)[^)\s]*)\)/g, (_m, t, u) => `<a href="${u}">${t}</a>`);
+  out = out.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/(?!\/)|\.\.?\/|#)[^)\s]*)\)/g, (_m, t, u) => `<a href="${u}">${t}</a>`);
   return out;
 }
 

@@ -228,3 +228,12 @@ def test_the_reader_of_lean_types_reads() -> None:
     assert atoms("Unit") == []
     with pytest.raises(AssertionError):
         atoms("ZMod 2 ×")
+
+
+def test_nested_extensions_have_different_names() -> None:
+    """An extension whose end is an extension, inside a sum: each has a variable of its own, the inner one first."""
+    z2 = T.Quot(T.Int(), 2)
+    c = ctx()
+    LT.group(T.Sum((T.Ext(z2, T.Ext(z2, T.Int())), T.Ext(z2, z2))), c)
+    assert [x for x, _, _ in c.exts] == ["X1", "X2", "X3"]
+    assert c.exts[1][2] == "X1"

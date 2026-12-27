@@ -38,8 +38,8 @@ from .candidates import (
     valueless,
     weaker,
 )
-from .coefficients import characteristic, localize_nf
-from .expr import ExprError, compile_expr, early_tests, possible
+from .coefficients import characteristic, loc_key, localize_nf
+from .expr import MAX_TRIES, ExprError, compile_expr, early_tests, possible
 from .kinds import (
     EXCEPTIONAL,
     INFTY,
@@ -234,6 +234,11 @@ class Atlas:
         self._anc: dict[str, list[str]] = {}
         self._win: dict[str, set[tuple[Any, ...]]] = {}
         self._seq: Sequences | None = None
+        self._table: Table | None = None
+        self._base_table: Table | None = None
+        # what plain_term() and _localized() have worked out: a few thousand values stand in all cells
+        self._terms: dict[str, T.Term | None] = {}
+        self._local: dict[tuple[Any, ...], tuple[str, str, bool] | None] = {}
 
     def kind(self, atlas_id: str) -> str:
         return str((self.atlases.get(atlas_id) or {}).get("kind", ""))
@@ -361,27 +366,46 @@ class Atlas:
         c = gv["cand"]
         if same_localization(c.localization, to):
             return {"zero": str(gv["latex"]).strip() == "0", **gv}
-        t = self.plain_term(str(gv["plain"]))
+        plain = str(gv["plain"])
+        key = (plain, loc_key(c.localization), loc_key(to), char)
+        if key not in self._local:
+            self._local[key] = self._localized(plain, c.localization, to, char)
+        done = self._local[key]
+        if done is None:
+            return None
+        return {**gv, "latex": done[0], "plain": done[1], "zero": done[2]}
+
+    def _localized(
+        self,
+        plain: str,
+        frm: dict[str, Any] | None,
+        to: dict[str, Any] | None,
+        char: Any,
+    ) -> tuple[str, str, bool] | None:
+        """(latex, plain, zero) of a value written at `frm`, brought to `to`; None as in `localized_value`."""
+        t = self.plain_term(plain)
         if t is None:
             return None
         try:
-            done = localize_nf(
-                T.normalize(t, self.voc), to, c.localization, char
-            )
+            done = localize_nf(T.normalize(t, self.voc), to, frm, char)
         except (T.TermError, ExprError):
             return None
         if done is None or done.unknown:
             return None
         term = T.parse(T.nf_plain(done), self.voc)
-        return {
-            **gv,
-            "latex": T.render_latex(term, self.voc),
-            "plain": T.render_plain(term, self.voc),
-            "zero": done.zero,
-        }
+        return (
+            T.render_latex(term, self.voc),
+            T.render_plain(term, self.voc),
+            done.zero,
+        )
 
     def plain_term(self, plain: str) -> T.Term | None:
         """A concrete value written in plain notation, as a term; None if it is not one."""
+        if plain not in self._terms:
+            self._terms[plain] = self._plain_term(plain)
+        return self._terms[plain]
+
+    def _plain_term(self, plain: str) -> T.Term | None:
         try:
             t = T.parse(plain, self.voc)
         except T.TermError:
@@ -404,6 +428,19 @@ class Atlas:
             return T.parse(str(value.get("plain", "")), self.voc)
         except T.TermError:
             return None
+
+    def zero_mod(self, sheaf: str, n: int, base_id: str) -> bool:
+        """Whether the sheaf's group over the base is 0 modulo every m >= 1, by an evaluation with
+        `mod` (K^M_n of an algebraically closed field, n >= 1, is divisible)."""
+        return any(
+            ev.get("mod")
+            and ev.get("base") == base_id
+            and str(ev["plain"]) == "0"
+            and (
+                not ev.get("when") or compile_expr(ev["when"], {"n"})({"n": n})
+            )
+            for ev in (self.sheaves.get(sheaf) or {}).get("evaluations") or []
+        )
 
     def sections_value(
         self, cand: Candidate, base_id: str
@@ -428,7 +465,7 @@ class Atlas:
                 "verification": cand.verification,
             }
         for ev in sh.get("evaluations", []) or []:
-            if ev.get("base") != base_id:
+            if ev.get("base") != base_id or ev.get("mod"):
                 continue
             if ev.get("when") and not compile_expr(ev["when"], {"n"})(
                 {"n": cand.n if cand.n is not None else 0}
@@ -645,6 +682,7 @@ class Atlas:
             box.append(INFTY)  # the row of the stable group
         out: list[Candidate] = []
         seen: set[Any] = set()
+        tries = 0
 
         def rec(i: int, env: dict[str, int]) -> None:
             if i == len(params):
@@ -671,6 +709,13 @@ class Atlas:
                     )
                 )
                 return
+            nonlocal tries
+            tries += len(box)
+            if tries > MAX_TRIES:
+                raise ExprError(
+                    f"family {f['id']!r}: more than {MAX_TRIES} combinations of the parameters; "
+                    "a condition on the first ones would narrow the search"
+                )
             for v in box:
                 env[params[i]] = v
                 if possible(early[i], env):
@@ -904,44 +949,36 @@ class Atlas:
     def edges(self) -> list[dict[str, Any]]:
         """Every map edge between two windowed cells, with the properties recorded for it."""
         out = []
+        entries: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
+        for e in self.active_entries():
+            at = (e["atlas"], cell_key(e.get("target") or {}, e["source"]))
+            entries.setdefault(at, []).append(e)
         for mid, m in self.maps.items():
             fk, tk = self.kind(m["from"]), self.kind(m["to"])
+            rules = [r for r in self.map_rules.values() if r["map"] == mid]
             for t, s in self.window(m["from"]):
                 img = transform(m["kind"], fk, tk, t, s)
                 if img is None or not self.in_window(m["to"], *img):
                     continue
-                props = []
                 c = KINDS[fk].coords(t, s)
-                for r in self.map_rules.values():
-                    if r["map"] != mid:
-                        continue
-                    if compile_expr(r["where"], KINDS[fk].vanishing_names)(c):
-                        props.append(
-                            {
-                                "property": r["property"],
-                                "qualifier": r.get("qualifier"),
-                                "localization": r.get("localization"),
-                                "by": r["id"],
-                                "kind": "map_rule",
-                                "status": r["status"],
-                                "base": r["base"]["id"],
-                                "verification": r["verification"]["level"],
-                                **self._multiple(r, fk, c),
-                                # sheaf: a map of homotopy sheaves, so it carries sheaf values
-                                **(
-                                    {"level": r["level"]}
-                                    if r.get("level")
-                                    else {}
-                                ),
-                            }
-                        )
-                for e in self.active_entries():
-                    if (
-                        e["atlas"] != m["from"]
-                        or (e.get("target") or {}) != t
-                        or e["source"] != s
-                    ):
-                        continue
+                props = [
+                    {
+                        "property": r["property"],
+                        "qualifier": r.get("qualifier"),
+                        "localization": r.get("localization"),
+                        "by": r["id"],
+                        "kind": "map_rule",
+                        "status": r["status"],
+                        "base": r["base"]["id"],
+                        "verification": r["verification"]["level"],
+                        **self._multiple(r, fk, c),
+                        # sheaf: a map of homotopy sheaves, so it carries sheaf values
+                        **({"level": r["level"]} if r.get("level") else {}),
+                    }
+                    for r in rules
+                    if compile_expr(r["where"], KINDS[fk].vanishing_names)(c)
+                ]
+                for e in entries.get((m["from"], cell_key(t, s)), []):
                     props += [
                         {
                             "property": im["property"],
@@ -1122,6 +1159,18 @@ class Atlas:
             seen.update(carried_as(c) for c in new)
             out += new
         return out
+
+    def table(self) -> Table:
+        """The resolved table of all candidates, made once: for readers that change neither it nor the atlas."""
+        if self._table is None:
+            self._table = self.resolve(self.candidates())
+        return self._table
+
+    def base_table(self) -> Table:
+        """The same of the base candidates, before anything is carried."""
+        if self._base_table is None:
+            self._base_table = self.resolve(self.base_candidates())
+        return self._base_table
 
     def exact_sequences(self) -> Sequences:
         """The exact sequences of the data (SPEC §13.33), laid out once."""

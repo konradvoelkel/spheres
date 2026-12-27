@@ -72,7 +72,7 @@ maps come from the geometry of $\mathbb{G}_m$ ([Morel 2012](/refs/#ref-Morel2012
   $[uv]=[u]+[v]+\eta[u][v]$, and $\langle u\rangle=1+\eta[u]$.
 - **Multiplication is commutative.** So $\eta$ does not change when the two factors are exchanged. The exchange is not $-1$, as for two circles, but $-\langle-1\rangle$. Hence $\eta(1+\langle-1\rangle)=0$. Over $\mathbb{C}$ this
   says $2\eta=0$.
-- **Steinberg relation.** The map $x\mapsto(x,1-x)$ from $\mathbb{P}^1\smallsetminus\{0,1,\infty\}$ to $\mathbb{G}_m\wedge\mathbb{G}_m$ becomes trivial after one suspension. Hence $[u][1-u]=0$.
+- **Steinberg relation.** The map $x\mapsto(x,1-x)$ from $\mathbb{P}^1\smallsetminus\{0,1,\infty\}$ to $\mathbb{G}_m\wedge\mathbb{G}_m$ becomes trivial after one suspension. Hence $[u][1-u]=0$. For symbols without $\eta$, [two curves](#two-curves) prove it by hand.
 
 These relations, and that $\eta$ commutes with the $[u]$, define [Milnor–Witt K-theory](/techniques/milnor_witt_k_theory/). Morel's theorem says again that there are no others: $K^{MW}_n(k)$ is the group of stable maps from $S^0$ to
 $\mathbb{G}_m^{\wedge n}$, for every integer $n$ ([Morel 2012](/refs/#ref-Morel2012), Introduction, Corollary 25). These groups are [the zero line of the motivic stable stems](/motivic-stable/f/morel_stable_zero_line/).
@@ -80,6 +80,26 @@ $\mathbb{G}_m^{\wedge n}$, for every integer $n$ ([Morel 2012](/refs/#ref-Morel2
 Outside characteristic 2 such a group consists of pairs. One part lies in Milnor K-theory $K^M_n(k)$, which has the relations above with $\eta=0$. The other lies in $I^n(k)$, a power of the ideal of forms of even rank in the Witt ring
 $W(k)=\mathrm{GW}(k)/(\langle1\rangle+\langle-1\rangle)$. Both must agree in $I^n/I^{n+1}$ ([Morel 2004](/refs/#ref-Morel2004Witt), Theorem 5.3; for $n<0$ one puts $K^M_n=0$ and $I^n=W(k)$). Inverting $\eta$ leaves
 [the Witt ring](/notes/eta_inverted_sphere/), the start of the [η-periodic atlas](/eta-periodic/).
+
+## Two curves
+
+If one forgets $\eta$, the symbols become those of Milnor K-theory, and they live in motivic cohomology. There a finite set of points may move along a line, as the roots of a polynomial whose coefficients depend on $t$. What one has at $t=0$ equals what one has at $t=1$. Suslin and Voevodsky prove both rules for symbols in this way [@SuslinVoevodsky2000, Proposition 3.4.3, pp. 25–26].
+
+**The rule $[ab]=[a]+[b]$.** Look at the roots of
+
+$$
+x^2-\bigl(t(a+b)+(1-t)(1+ab)\bigr)x+ab=0.
+$$
+
+At $t=1$ they are $a$ and $b$, at $t=0$ they are $ab$ and $1$. Their product is always $ab$, so no root ever becomes 0. Hence $[a]+[b]=[ab]+[1]$, and $[1]=0$.
+
+**The rule $[a][1-a]=0$.** Now take
+
+$$
+x^3-t(a^3+1)x^2+t(a^3+1)x-a^3=0,
+$$
+
+and for each root $x$ the pair $(x,1-x)$. For $x=0$ the left side is $-a^3$, for $x=1$ it is $1-a^3$, whatever $t$ is. So the roots avoid 0 and 1 (if $a^3\neq1$). At $t=0$ the roots are the three cube roots of $a^3$, namely $a,\xi a,\xi^2a$ with $\xi^3=1$. The product of the three numbers $1-x$ is $1-a^3$, so up to elements killed by 3 the sum of the three symbols is $[a][1-a^3]$. At $t=1$ the polynomial is $(x-a^3)(x^2-x+1)$. One root gives $[a^3][1-a^3]$, which is $3\,[a][1-a^3]$; the other two are sixth roots of unity and cancel each other. Compare both ends and multiply by 3: twice the symbol $[a^3][1-a^3]$ is zero. Take $a^3$ as the new $a$, and remove the factor by passing to field extensions and back.
 
 ## Is motivic = classical + quadratic forms + Galois?
 

@@ -93,6 +93,26 @@ The theorem speaks of classes $\bar\alpha_{i/j}$; the translation into $\mu$ and
 
 Two rules can be read off. The stem at least doubles in every row. This is a theorem of Jones for all elements, and at every prime there is a similar bound [@Miller1990Jones, (1.5), (1.6) and (1.8), pp. 211–212]. And doubling a class raises the stem: as long as $\alpha$ is zero in $P_{-N}$, so is $2\alpha$, and therefore $2\alpha$ is never seen before $\alpha$.
 
+## At the prime 3
+
+The same construction works at every prime, with the classifying space of the group with $p$ elements in place of $\mathbb{RP}^\infty$. At the prime 3 Behrens found the values on the first eight classes $\alpha_{i/j}$ of the image of J [@Behrens2006Root, Proposition 12.1, p. 45]:
+
+| $\alpha$ | $\alpha_1$ | $\alpha_2$ | $\alpha_{3/2}$ | $\alpha_3$ | $\alpha_4$ | $\alpha_5$ | $\alpha_{6/2}$ | $\alpha_6$ |
+|---|---|---|---|---|---|---|---|---|
+| stem | 3 | 7 | 11 | 11 | 15 | 19 | 23 | 23 |
+| $R(\alpha)$ | $\beta_1$ | $\pm\beta_1^2\alpha_1$ | $-\beta_{3/2}$ | $\beta_3$ | $\pm\beta_1^5$ | $\beta_5$ | $\beta_{6/2}$ | $-\beta_6$ |
+| stem | [10](/classical-stable/stem/10/) | [23](/classical-stable/stem/23/) | [38](/classical-stable/stem/38/) | [42](/classical-stable/stem/42/) | [50](/classical-stable/stem/50/) | [74](/classical-stable/stem/74/) | [86](/classical-stable/stem/86/) | [90](/classical-stable/stem/90/) |
+
+Here $3\alpha_{3/2}=\alpha_3$ and $3\alpha_{6/2}=\alpha_6$. One expects $R(\alpha_i)=\pm\beta_i$. For $\alpha_4$ this cannot be, as $\beta_4$ does not exist. But $\beta_2$ does exist, in the stem 26, and still $R(\alpha_2)$ is another class, three stems below. So the root invariant can pass by the class that the algebra proposes.
+
+One more value holds at every odd prime: $R(\beta_1)=\beta_1^p$ [@Behrens2006Root, Corollary 11.2]. For $p=3$ it goes from the stem 10 to the stem 30.
+
+## At most three times the stem
+
+The root invariant of an element in stem $n$ lies in stem $2n$ at least. Is there an upper bound? Mahowald and Ravenel conjectured that it never more than triples the stem. This is the same as an older conjecture of Bredon and Löffler: a $C_2$-equivariant map from the sphere of $n$ trivial and $k$ sign directions to $S^0$ restricts to zero on the fixed points, if $k>2n>0$ [@BrunerGreenlees1995, Conjecture 1.3, p. 290]. The bound would be sharp: the values $R(\eta^2)=\nu^2$ and $R(\eta^3)=\nu^3$ in the table above are three times as far out.
+
+Bruner and Greenlees tested the algebraic version in Ext on the elements of the stems below 30, by computer. It holds there [@BrunerGreenlees1995, §5, p. 295]. The conjecture is [open](/open/) as far as we know.
+
 ## What it is good for
 
 **It climbs the chromatic ladder.** The stable stems are sorted by [height](/notes/the-chromatic-picture/). Multiplication by $p$ belongs to height 0, the image of J to height 1. The root invariant tends to raise the height by one. At odd primes it does so from the start [@Behrens2007Root, p. 10]:

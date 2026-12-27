@@ -11,38 +11,52 @@ The argument, with the locators, is in research/stem-bounds.md, section 6. In sh
 
 Upper end: the classes of level 9000 and the undetermined ones of the stem, less the undetermined ones that must die: a
 class recorded as hit without a source is hit by an undetermined class of the next stem.
-Lower end, the larger of two. Counted: the classes of level 9000, less those that the undetermined differentials from the
-next stem can hit: each at most one, at filtration s + r or above. A class that the image of J or tmf sees is never hit
-(`Seen`), and an undetermined class for which no target is left is permanent (`without_target`). Direct: the image of J, Adams's elements mu, and the image of the kernel of the e-invariant in tmf (`direct`).
+Lower end, the larger of two. Counted (`Table.ends`): all these classes, less the largest number that can be lost, by a
+differential from the next stem or by one into the stem below, at filtration s + r or above, where each source and each target
+counts once. A class that the image of J or tmf sees is never hit (`Seen`). Direct: the image of J, Adams's elements mu, and the image of the kernel of the e-invariant in tmf (`direct`).
 Lemma 5.65 of Isaksen, Wang and Xu (arXiv 2001.04511v3) settles the one that is open from stem 92: d_5(g_3) = h_6 d_0^2.
 Their table for the cofibre of tau (Zenodo 6987227) settles d_5(D_11) from stem 109: it is not zero. `SETTLED` has these and
 four more differentials, `PERMANENT` and `BY_WEIGHT` the classes that are permanent cycles for other reasons, `NOT_HIT` what we know
 about targets.
 
 Test, in every run: the known 2-primary order lies in the range in each stem from 1 to 90 for which the atlas has the
-group, and neither lower end alone exceeds it."""
+group, and neither lower end alone exceeds it; and the same with the differentials from d_3 to d_8 on hidden and permanent classes
+called undetermined (`hidden`)."""
 
 import argparse
 import csv
 import io
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
+from itertools import product
 from pathlib import Path
+from random import Random
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/ext/stem-ranges-lwx-2.json"
 FIRST, LAST = 91, 173
+Place = tuple[int, int]  # stem, filtration
+Node = str | tuple[str, Place, int]
 # Classes of which the one differential d_r that is not zero is known, with its r: Lemma 5.65 for d_5(g_3); for d_5(D_11) the entry
 # `classical_stable_pi_109_two_primary_lwx`; for d_8(M_1 h_2) and d_4(h_0 x_{108,6}) research/stems-push.md, sections 11 and 12, ours; for
 # d_6(x_{113,10}), which contains x_{112,16}, and d_4(d_0 x_{107,12}), which contains x_{120,20}, section 18 there, ours.
 SETTLED = {
     (92, 4): 5,
     (109, 5): 5,
+    # M_1 h_2: a d_7 onto e_0 g A (98,14) or a d_8 onto h_0^3 h_3 x_{91,11} (98,15), which one is open; one class of stem 98 dies in
+    # either case, and with 7 in place of 8 every range is the same
     (99, 7): 8,
     (108, 7): 4,
     (113, 10): 6,
     (121, 16): 4,
+    # research/stems-push.md, section 22
+    (114, 6): 5,
+    (114, 12): 5,
+    (115, 6): 4,
+    (126, 6): 3,
+    (126, 21): 4,
 }
 # Undetermined in the data set, but permanent cycles; (stem, filtration, number in the basis of the data set).
 # research/stem-bounds.md, section 6.
@@ -69,23 +83,26 @@ PERMANENT = {
     (128, 2, "0"),
 }
 # Permanent cycles by the weights over C, research/stems-push.md, section 18, ours: h_4 x_{105,15} + h_3^2 x_{106,14}, [H_1] x_{66,7},
-# x_{128,12}, h_0 x_{128,10,2}, h_5 x_{97,10}. Apart from PERMANENT, because scripts/stems/weight_rule.py starts from that set and finds
-# these five itself.
+# x_{128,12}, h_0 x_{128,10,2}, h_5 x_{97,10}; section 22: h_2 x_{124,7}. Apart from PERMANENT, because
+# scripts/stems/weight_rule.py starts from that set and finds these six itself.
 BY_WEIGHT = {
     (120, 16, "0,1"),
+    (127, 8, "1"),
     (128, 11, "0"),
     (128, 11, "1"),
     (128, 12, "1"),
     (128, 12, "2"),
 }
-# Permanent cycles that no undetermined differential of the next stem hits: (stem, filtration), one dimension in each.
+# Classes that no undetermined differential of the next stem hits: (stem, filtration), one dimension in each.
 # research/stems-push.md, section 18, ours; (120, 24) is g^6, by kappabar^6 != 0 (Behrens, Hill, Hopkins and Mahowald, Proposition 12.1).
-# The ranges use them for the count in their own stem only, not to conclude that a source without a target is permanent.
+# The ranges use them for the count in their own stem and in the stem above, whose classes lose a target.
 NOT_HIT = {
     (116, 20),
     (116, 21),
     (120, 21),
     (120, 24),
+    (126, 17),
+    (126, 18),
     (127, 16),
     (127, 19),
     (127, 21),
@@ -93,6 +110,8 @@ NOT_HIT = {
     (128, 18),
     (128, 20),
 }
+# Undetermined in the data set, but permanent cycles because a differential of SETTLED hits them: x_{112,16}, h_5 x_{94,8}.
+HIT = {(112, 16, "0"), (125, 9, "3")}
 # Orders that a source gives, as exponents of 2: in stem 120 kappabar^6 is not zero in the cokernel of J (Behrens, Hill, Hopkins, Mahowald,
 # arXiv 1708.06854v4, Table 1 and Proposition 12.1) and the image of J is Z/2; in stem 126 there are theta_6 and a nonzero
 # element of Kervaire invariant 0 (`classical_stable_pi_126_two_primary_coker_j_kervaire_zero`).
@@ -211,83 +230,179 @@ def read(path: Path) -> list[dict[str, str]]:
     return list(csv.DictReader(io.StringIO(text)))
 
 
-def without_target(
-    survive: dict[int, list[int]],
-    undecided: dict[int, list[tuple[int, int]]],
-    lost: dict[int, list[int]],
-    seen: Seen,
-) -> None:
-    """Move the undetermined classes to `survive` for which no target is left. A target is a permanent cycle that no shorter
-    differential hits, so a class of `survive` that can still be hit, an undetermined class, or one recorded as hit without a source."""
-    for stem in range(2, LAST + 2):
-        below = survive[stem - 1]
-        places = {
-            t for t in set(below) if seen.free(stem - 1, t, below.count(t)) > 0
+def in_reach(source: Place, first: int, target: Place) -> bool:
+    """A class that lives to page `first` can hit something `first` filtrations higher or above."""
+    return target[1] >= source[1] + first
+
+
+class Flow:
+    """The largest flow from `S` to `T` in a small graph whose arcs may be added in steps: what leaves `S` and what enters `T`
+    never falls again when more is sent."""
+
+    def __init__(self) -> None:
+        self.room: dict[Node, dict[Node, int]] = defaultdict(dict)
+
+    def arc(self, a: Node, b: Node, capacity: int = 1) -> None:
+        self.room[a][b] = self.room[a].get(b, 0) + capacity
+        self.room[b].setdefault(a, 0)
+
+    def arcs(self, arcs: Iterable[tuple[Node, Node, int]]) -> None:
+        for a, b, capacity in arcs:
+            self.arc(a, b, capacity)
+
+    def send(self) -> int:
+        """Sends what still fits and says how much that was."""
+        sent = 0
+        while True:
+            before: dict[Node, Node] = {}
+            queue: list[Node] = ["S"]
+            for x in queue:
+                for z, room in self.room[x].items():
+                    if room and z != "S" and z not in before:
+                        before[z] = x
+                        queue.append(z)
+            if "T" not in before:
+                return sent
+            y: Node = "T"
+            while y != "S":
+                x = before[y]
+                self.room[x][y] -= 1
+                self.room[y][x] += 1
+                y = x
+            sent += 1
+
+
+@dataclass
+class Table:
+    """What a table of differentials leaves, by place: the number of permanent cycles that are not known to be hit; the pages from
+    which on the undetermined classes are open; the number of classes recorded as hit without a source."""
+
+    permanent: Counter[Place] = field(default_factory=Counter)
+    undecided: dict[Place, list[int]] = field(default_factory=dict)
+    lost: Counter[Place] = field(default_factory=Counter)
+
+    def settle(self, source: Place, page: int) -> None:
+        """Takes out the one undetermined class of `source`, whose d_page is known not to be zero, and one class of the target."""
+        (first,) = self.undecided.pop(source)
+        target = source[0] - 1, source[1] + page
+        if page < first or not self.permanent[target]:
+            raise ValueError(f"no d_{page} from {source}")
+        self.permanent[target] -= 1
+
+    def ends(
+        self,
+        stem: int,
+        room: Callable[[Place, int], int],
+        reach: Callable[[Place, int, Place], bool] = in_reach,
+    ) -> tuple[int, int]:
+        """The least and the largest number of classes of the stem that survive.
+
+        A class is lost if it supports a differential or is hit, never both. A source hits one dimension, and of the n classes
+        of a place at most room(place, n) are hit. So the largest loss is a flow, from the classes of the stem to the targets in the
+        stem below and to the sources in the stem above. It counts dimensions: of two classes with the same value the sum
+        goes on, and to die it needs a target of its own. A class recorded as hit without a source uses up a source: these
+        come first, and what they use stays used."""
+        flow = Flow()
+        size = {
+            k: n
+            for k in {*self.permanent, *self.undecided}
+            if (n := self.permanent[k] + len(self.undecided.get(k, ())))
         }
-        places |= {t for t, _ in undecided[stem - 1]} | set(lost[stem - 1])
-        reach = max(places, default=-1)
-        found = [(s, d) for s, d in undecided[stem] if s + d > reach]
-        survive[stem] += [s for s, _ in found]
-        undecided[stem] = [x for x in undecided[stem] if x not in found]
+        here = {k: n for k, n in size.items() if k[0] == stem}
+        below = {k: n for k, n in size.items() if k[0] == stem - 1}
+        lost = {k: n for k, n in self.lost.items() if k[0] == stem}
+        lost_below = {k: n for k, n in self.lost.items() if k[0] == stem - 1}
+
+        for k, i, first in self._open(stem + 1):
+            above: Node = ("source", k, i)
+            flow.arc(above, "T")
+            for t in (t for t in here if reach(k, first, t)):
+                flow.arc(("hit", t, 0), above)
+            for t in (t for t in lost if in_reach(k, first, t)):
+                flow.arc(("lost", t, 0), above)
+        for k, i, first in self._open(stem):
+            source: Node = ("source", k, i)
+            flow.arc(("class", k, 0), source)
+            for t in (t for t in below if reach(k, first, t)):
+                flow.arc(source, ("target", t, 0))
+            for t in (t for t in lost_below if in_reach(k, first, t)):
+                flow.arc(source, ("lost", t, 0))
+
+        flow.arcs(("S", ("lost", t, 0), n) for t, n in lost.items())
+        above_used = flow.send()
+        flow.arcs(("S", ("class", k, 0), n) for k, n in here.items())
+        flow.arcs((("lost", t, 0), "T", n) for t, n in lost_below.items())
+        gone = flow.send()
+        if above_used < sum(lost.values()) or gone < sum(lost_below.values()):
+            raise ValueError(f"stem {stem}: no open class for one that is hit")
+        flow.arcs(
+            (("class", k, 0), ("hit", k, 0), room(k, n))
+            for k, n in here.items()
+        )
+        flow.arcs((("target", t, 0), "T", room(t, n)) for t, n in below.items())
+        total = sum(here.values())
+        return total - gone - flow.send(), total - gone
+
+    def _open(self, stem: int) -> list[tuple[Place, int, int]]:
+        """The undetermined classes of a stem: place, number there, first open page."""
+        return [
+            (k, i, first)
+            for k, pages in self.undecided.items()
+            if k[0] == stem
+            for i, first in enumerate(pages)
+        ]
+
+
+def hidden(
+    rows: list[dict[str, str]], page: int, share: float, seed: int
+) -> list[dict[str, str]]:
+    """The table without its differentials from d_page on, and with a random share of the permanent classes called undetermined.
+    The second part tests the lower end: if only true sources are open, all of them must die, and no count of losses is too low."""
+    random = Random(seed)
+    out = []
+    for r in rows:
+        level = int(r["level"])
+        if page <= level < 5000:
+            r = r | {"level": "9000", "diff": "[NULL]"}
+            # it is hit, so it is no source
+        elif 9000 < level <= 10000 - page or (
+            level == 9000 and int(r["stem"]) and random.random() < share
+        ):
+            r = r | {"level": str(10000 - page), "diff": "[NULL]"}
+        out.append(r)
+    return out
 
 
 def ranges(
-    rows: list[dict[str, str]], lemma: bool = True, seen: Seen | None = None
+    rows: list[dict[str, str]],
+    lemma: bool = True,
+    seen: Seen | None = None,
+    last: int = LAST,
 ) -> dict[int, tuple[int, int]]:
     """The two ends by counting classes; `lemma` turns on SETTLED, PERMANENT, BY_WEIGHT and NOT_HIT, `seen` what the image of J and tmf see."""
-    survive: dict[int, list[int]] = defaultdict(list)
-    undecided: dict[int, list[tuple[int, int]]] = defaultdict(list)
-    # classes recorded as hit without a source; as many undetermined classes of the next stem die on them
-    lost: dict[int, list[int]] = defaultdict(list)
+    table = Table()
     for r in rows:
         stem, s, level = int(r["stem"]), int(r["s"]), int(r["level"])
+        k = stem, s
+        known = lemma and (stem, s, r["base"]) in PERMANENT | BY_WEIGHT | HIT
         if level == 9000 or (
-            lemma
-            and (stem, s, r["base"]) in PERMANENT | BY_WEIGHT
-            and r["diff"] == "[NULL]"
-            and 5000 < level < 9999
+            known and r["diff"] == "[NULL]" and 5000 < level < 9999
         ):
-            survive[stem].append(s)
+            table.permanent[k] += 1
         elif 5000 < level < 9999 and r["diff"] == "[NULL]":
-            undecided[stem].append((s, 10000 - level))
+            table.undecided.setdefault(k, []).append(10000 - level)
         elif level < 5000 and r["diff"] == "[NULL]":
-            lost[stem].append(s)
-    if seen:
-        without_target(survive, undecided, lost, seen)
-    out = {}
-    for stem in range(1, LAST + 1):
-        classes = survive[stem]
-        settled = 0
-        left = []
-        for s in sorted(set(classes), reverse=True):
-            count = classes.count(s)
-            free_classes = seen.free(stem, s, count) if seen else count
-            if lemma and (stem, s) in NOT_HIT:
-                free_classes = min(free_classes, count - 1)
-            left += [s] * free_classes
-        sources = sorted(undecided[stem + 1], key=lambda x: -sum(x))
-        for s, d in sources:
-            if lemma and (stem + 1, s) in SETTLED:
-                target = s + SETTLED[stem + 1, s]
-                assert target >= s + d and target in left
-                left.remove(target)
-                settled += 1
-        free = [
-            x for x in sources if not (lemma and (stem + 1, x[0]) in SETTLED)
-        ]
-        hit = 0
-        for s, d in free:
-            reach = [t for t in left if t >= s + d]
-            if reach:
-                left.remove(min(reach))
-                hit += 1
-        hit = min(hit, len(free) - len(lost[stem]))
-        own = sum(
-            not (lemma and (stem, s) in SETTLED) for s, _ in undecided[stem]
-        )
-        known = len(classes) - settled
-        out[stem] = (known - hit, known + own - len(lost[stem - 1]))
-    return out
+            table.lost[k] += 1
+    if lemma:
+        for source, page in SETTLED.items():
+            if source in table.undecided:
+                table.settle(source, page)
+
+    def room(k: Place, classes: int) -> int:
+        free = seen.free(*k, classes) if seen else classes
+        return min(free, classes - 1) if lemma and k in NOT_HIT else free
+
+    return {n: table.ends(n, room) for n in range(1, last + 1)}
 
 
 def main() -> None:
@@ -310,6 +425,16 @@ def main() -> None:
     print(
         f"the known order lies in the range in all {len(known)} stems to compare"
     )
+    low_rows = [r for r in table if int(r["stem"]) <= 91]
+    narrow = cases = 0
+    for page, share, seed in product((3, 4, 5, 6, 8), (0.3, 0.6, 1), (0, 1)):
+        blind = ranges(hidden(low_rows, page, share, seed), last=90)
+        for stem, order in known.items():
+            low, high = blind[int(stem)]
+            assert low <= order <= high, (page, share, seed, stem)
+            cases += 1
+            narrow += low == order
+    print(f"blind: {cases} cases, all right, the lower end sharp in {narrow}")
     rows = [
         [k, max(counted[k][0], direct(k), STATED.get(k, 0)), counted[k][1]]
         for k in range(FIRST, LAST + 1)
@@ -322,7 +447,7 @@ def main() -> None:
                 "zenodo:14272279",
                 "arxiv:2001.04511v3, Lemma 5.65",
                 "zenodo:6987227, d_5(DD11)",
-                "research/stem-bounds.md, section 6, and research/stems-push.md, sections 11 to 14 and 18 (thirteen permanent cycles, four differentials and ten classes that are not hit; unrefereed)",
+                "research/stem-bounds.md, section 6, and research/stems-push.md, sections 11 to 14, 18 and 22 (fourteen permanent cycles, nine differentials and twelve classes that are not hit; unrefereed)",
                 "Bruner-Rognes, Table 9.4 and Theorem 11.89",
                 "arxiv:2011.08956v4, Theorem 1.2",
                 "arxiv:2105.02601v3, Remarks 1.3 and 1.4",

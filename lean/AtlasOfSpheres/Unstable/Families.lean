@@ -353,4 +353,34 @@ theorem pi1_s1_gm_far_contractions_odd (k : Type*) [Field k] [PerfectField k] (h
   sorry
 -- ATLAS-STUB-END: pi1_s1_gm_far_contractions_odd
 
+-- ATLAS-STUB-BEGIN: pi2_sl2_contraction_3  sha256:1fbe36f9dd6add68
+/-- Atlas family `pi2_sl2_contraction_3`: $`\pi_{5,3}` of $`\mathbb{A}^2\smallsetminus0`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `K^MW_1/6h + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/pi2_sl2_contraction_3/). -/
+theorem pi2_sl2_contraction_3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m : ℤ) (h : m = 3) (h1 : 0 ≤ 2 + m) (h2 : 0 ≤ m) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 3 2) (Int.toNat (2 + m)) m.toNat) (AbSheaf.sum (KMWMod6h k 1) (AbSheaf.const k (ZMod 2))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi2_sl2_contraction_3
+
+-- ATLAS-STUB-BEGIN: pi2_sl2_contractions_high  sha256:7f2e4a346e0e6852
+/-- Atlas family `pi2_sl2_contractions_high`: $`\pi_{2+m,m}` of $`\mathbb{A}^2\smallsetminus0`, $`m\geq4`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `K^MW_@{4-m}/6h`. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/pi2_sl2_contractions_high/). -/
+theorem pi2_sl2_contractions_high (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m : ℤ) (h : m ≥ 4) (h1 : 0 ≤ 2 + m) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 3 2) (Int.toNat (2 + m)) m.toNat) (KMWMod6h k (4 - m)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi2_sl2_contractions_high
+
+-- ATLAS-STUB-BEGIN: pi2_sl2_contractions_nonsplit  sha256:e081ad6b5d281423
+/-- Atlas family `pi2_sl2_contractions_nonsplit`: $`\pi_{2+m,m}` of $`\mathbb{A}^2\smallsetminus0`, $`m=1,2`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `K^MW_@{4-m}/6h . GW^@{2-m}_@{3-m}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/pi2_sl2_contractions_nonsplit/). -/
+theorem pi2_sl2_contractions_nonsplit (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m : ℤ) (h : m ≥ 1 ∧ m ≤ 2) (h1 : 0 ≤ 2 + m) (h2 : 0 ≤ m) :
+    AbSheaf.IsExtension (KMWMod6h k (4 - m)) (UnstablePi k (MotSphere k 3 2) (Int.toNat (2 + m)) m.toNat) (GWSheaf k (2 - m) (3 - m)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi2_sl2_contractions_nonsplit
+
 end AtlasOfSpheres.Unstable

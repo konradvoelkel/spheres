@@ -246,6 +246,7 @@ export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     "source, and for what the other atlases say.";
   const name = ATLAS_BUTTON[a.id] || [plainLabel(a.label)];
   const src = dataModule(a.paged ? `${a.path}-${pg.key}` : a.path, D);
+  const cards = cardsModule(a, pg, home, items, notes, errata);
   return [
     frame(
       a.id,
@@ -255,7 +256,8 @@ export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     '<div class="explorer">',
     `${emptyNote(a)}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its ` +
       "source.</p>",
-    `<div class="gridwrap"><table id="grid" class="grid" data-src="${src}">` + `${staticGrid(a, D, st)}</table></div>`,
+    `<div class="gridwrap"><table id="grid" class="grid" data-src="${src}" data-cards="${cards}">` +
+      `${staticGrid(a, D, st)}</table></div>`,
     `${afterGrid}<p id="counter" aria-live="polite"></p>`,
     filters(a, st),
     LEGEND,
@@ -264,8 +266,21 @@ export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     "</div>",
     DRAWER,
     `<script type="application/json" id="cite-data">${citeData(a, pg)}</script>`,
-    items.map(itemTemplate).join("\n"),
-    notes.map((id) => (PROBLEMS_BY_ID[id] ? problemTemplate(id) : noteTemplate(id, home || a.kind === "classical_unstable"))).join("\n"),
-    errata.map(erratumTemplate).join("\n"),
   ].join("\n");
 }
+
+/** What the drawer copies: the statements, notes and corrections of the page's cells as templates. They are a module of
+ *  their own, loaded when the first cell is opened (explorer.js): in the page they were 40% of its size (2026-12-27). */
+const cardsModule = (a, pg, home, items, notes, errata) =>
+  dataModule(
+    `${a.paged ? `${a.path}-${pg.key}` : a.path}-cards`,
+    [
+      items.map(itemTemplate).join("\n"),
+      notes
+        .map((id) =>
+          PROBLEMS_BY_ID[id] ? problemTemplate(id) : noteTemplate(id, home || a.kind === "classical_unstable"),
+        )
+        .join("\n"),
+      errata.map(erratumTemplate).join("\n"),
+    ].join("\n"),
+  );

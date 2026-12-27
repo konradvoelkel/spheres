@@ -77,7 +77,7 @@ Every dependency is pinned. Nothing has to be raised for the site to go on worki
   The server builds with its own Python 3.13, a checkout with 3.14; the code has to run on both.
 - **Node.** Change the version in `package.json` and run `npm install --package-lock-only --ignore-scripts`, then `npm ci --ignore-scripts` and `scripts/third_party.py` as above. KaTeX changes how formulas look: look at a few pages. A new Playwright needs its browser once: `npx playwright install chromium`.
 - **GitHub Actions** are pinned by commit in `.github/`.
-- **Lean, mathlib and TauCeti** move together: [`lean/README.md`](../lean/README.md), "Raising the pin". Plan a day; it needs more than 10 GB of disk for each checkout, and proofs may break.
+- **Lean, mathlib and TauCeti** move together: [`lean/README.md`](../lean/README.md), "Raising the pin". Plan a day; it needs 17 to 18 GB of disk for each checkout, and proofs may break.
 
 ## When something is broken
 

@@ -11,7 +11,8 @@ const HIDDEN = /<(script|style|pre|code|textarea|annotation)\b(?:"[^"]*"|[^">])*
 // a tag to its real end: data-tex="a>b" holds a ">" of its own
 const TAG = /<\/?[a-z](?:"[^"]*"|[^">])*>/gi;
 const SPOKEN = /\s(?:title|aria-label|alt|placeholder)="([^"]*)"/g;
-const RAW = /\$[^$\n]+\$|\\[a-zA-Z]{2,}/;
+// a backslash before anything but a blank: also what is left of "\{" when its brace was taken away ("\q\", 2026-12-27)
+const RAW = /\$[^$\n]+\$|\\(?=[^\s"'<&])/;
 
 /** The first raw formulas of a page with the words before them, at most `max`; [] where there is none. */
 export function rawFormulas(html, max = 3) {
@@ -24,4 +25,11 @@ export function rawFormulas(html, max = 3) {
     if (found.length === max) break;
   }
   return found;
+}
+
+/** A formula with templates, the parameters as letters: "\\KM_{@{2*q-j}}" -> "\\KM_{2q-j}"; null where one
+ *  calls a function, or is a sum or a product that would have to be written another way. */
+export function templateTex(s) {
+  if (/@\{[^{}]*[^a-z0-9+*{} -][^{}]*\}|@\{[^{}]*[a-z]{2}|@\{[^{}]*[a-z]\*|\/@\{[^{}]*[+-]/.test(s)) return null;
+  return templateText(s);
 }

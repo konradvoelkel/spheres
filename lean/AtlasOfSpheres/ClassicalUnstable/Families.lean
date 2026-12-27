@@ -88,7 +88,10 @@ Value: Q; rationalized: the cell is `G ⊗ ℚ`. See [the atlas](https://spheres
 theorem serre_rational_unstable_q (n k : ℤ) (h : n ≥ 1 ∧ (k = 0 ∨ (n % 2 = 0 ∧ k = n - 1))) (h1 : 0 ≤ n) (h2 : 0 ≤ n + k) [NeZero (Int.toNat (n + k))] [Nontrivial (Fin (Int.toNat (n + k)))] :
     Nonempty (TensorProduct ℤ (Additive (SpherePi n.toNat (Int.toNat (n + k)))) ℚ ≃+ ℚ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  refine RationalSphere.nonempty_spherePi_tensor_rat ?_
+  rcases h.2 with h | h
+  · exact .inl (by omega)
+  · exact .inr ⟨Nat.even_iff.2 (by omega), by omega⟩
 -- ATLAS-STUB-END: serre_rational_unstable_q
 
 -- ATLAS-STUB-BEGIN: serre_rational_unstable_zero  sha256:b0c81d66223cd790
@@ -98,7 +101,10 @@ Value: 0; rationalized: the cell is `G ⊗ ℚ`. See [the atlas](https://spheres
 theorem serre_rational_unstable_zero (n k : ℤ) (h : n ≥ 1 ∧ k ≥ -1 ∧ n + k ≥ 1 ∧ k ≠ 0 ∧ (¬(n % 2 = 0 ∧ k = n - 1))) (h1 : 0 ≤ n) (h2 : 0 ≤ n + k) [NeZero (Int.toNat (n + k))] [Nontrivial (Fin (Int.toNat (n + k)))] :
     Nonempty (TensorProduct ℤ (Additive (SpherePi n.toNat (Int.toNat (n + k)))) ℚ ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  refine RationalSphere.nonempty_spherePi_tensor_zero (by omega) (by omega) ?_
+  rintro ⟨he, h'⟩
+  rw [Nat.even_iff] at he
+  omega
 -- ATLAS-STUB-END: serre_rational_unstable_zero
 
 -- ATLAS-STUB-BEGIN: toda_1968_3_primary_stable_rows_z3  sha256:2e1c5a9b3384ea69

@@ -9,6 +9,7 @@ from typing import Any
 
 import pytest
 import sync_lean_stubs as S
+from atlas import lean
 from conftest import ROOT, real_plain
 
 
@@ -85,6 +86,16 @@ def test_orphan_block_is_an_error(repo: Path) -> None:
 
     _, _, errors = S.plan(atlas(drop), force=False)
     assert any("pi_5_3_of_s_3_2_c" in e and "no item" in e for e in errors)
+
+
+def test_a_block_that_stands_twice_is_an_error(repo: Path) -> None:
+    """Git put one block into a file twice when it merged two branches (2026-12-27); Lean says so after minutes."""
+    f = repo / "lean/AtlasOfSpheres/Unstable/S_2_1.lean"
+    text = f.read_text()
+    block = next(lean.MARKER_BLOCK.finditer(text))
+    f.write_text(text.replace(block[0], f"{block[0]}\n{block[0]}"))
+    _, _, errors = S.plan(atlas(), force=False)
+    assert [e for e in errors if "stands there 2 times" in e] == errors != []
 
 
 def test_every_item_kind_has_statements(repo: Path) -> None:

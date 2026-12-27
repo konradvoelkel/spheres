@@ -24,7 +24,7 @@ them. The proof below that line belongs to people and survives the next run. Eve
 
 ## Build
 
-Needed: [elan](https://github.com/leanprover/elan) (it installs the pinned Lean) and 11 to 14 GB for `lean/.lake`, in each checkout. In `lean/`:
+Needed: [elan](https://github.com/leanprover/elan) (it installs the pinned Lean) and 17 to 18 GB for `lean/.lake`, in each checkout. In `lean/`:
 
 ```bash
 lake exe cache get && lake build
@@ -84,45 +84,49 @@ Three things are pinned together: TauCeti by a nightly tag `main-YYYY-MM-DD` in 
 TauCeti uses. `lake-manifest.json` holds the exact commits (`SPEC.md` §5.4). Nothing forces a raise. Do it for something TauCeti has now, by hand, in a commit
 of its own, and plan a day. What broke in earlier raises is in `research/lean-plan.md` §5.
 
-These steps are put together from the configuration and the three raises of December 2026; they were **not run** in this form.
+The steps are those of the raises of 2026-12-25 (a new Lean, a new mathlib) and 2026-12-26 (TauCeti alone). Both were done by Claude; no person has followed this text yet.
 
-1. Start on a new branch from a clean tree with a green build. Check the space: a second `.lake` needs 11 to 14 GB.
+1. Start on a new branch from a clean tree with a green build. Best in a checkout of its own, so that the old build stays usable. Check the space: a second `.lake` takes 17 to 18 GB.
 
    ```bash
    df -h . && git switch -c raise-tauceti
    ```
 
-2. Choose a tag from TauCeti's list and write it into `rev` in `lakefile.toml`.
-
-   ```bash
-   git ls-remote --tags https://github.com/TauCetiProject/TauCeti 'main-*' | tail
-   ```
-
-   What the newest one means for us (needs the packages in `lean/.lake`; writes a report to `build/tauceti-survey/`):
+2. Before anything is changed, ask what the newest tag means for us: whether Lean or mathlib move, which modules we import have changed, which names TauCeti has now that
+   we have too. It needs the packages of the old pin in `lean/.lake` and writes a report to `build/tauceti-survey/`; `--new main-YYYY-MM-DD` asks about another tag.
 
    ```bash
    uv run python scripts/tauceti_pin.py
    ```
 
-3. In `lean/`, update the manifest and compare the toolchains. If they differ, copy TauCeti's file over ours and repeat the update.
+   All tags:
+
+   ```bash
+   git ls-remote --tags https://github.com/TauCetiProject/TauCeti 'main-*' | tail
+   ```
+
+3. Write the tag into `rev` in `lean/lakefile.toml`. Then, in `lean/`, update the manifest. Lake sets `lean-toolchain` itself if TauCeti's Lean is newer, and mathlib fetches its compiled files at the end.
 
    ```bash
    lake update TauCeti
    ```
 
+   The two toolchains must now agree (no output). If they do not, copy TauCeti's file over ours and repeat the update.
+
    ```bash
    diff lean-toolchain .lake/packages/TauCeti/lean-toolchain
    ```
 
-4. Fetch mathlib and build. TauCeti is compiled from source, then our files. TauCeti's own program for fetching its build is **not** used: it runs remote code that is not pinned.
+   Only `lakefile.toml`, `lake-manifest.json` and perhaps `lean-toolchain` have changed: `git status --short`.
+
+4. Build. TauCeti is compiled from source, then our files: 31 minutes with 12 threads, more than an hour beside other work. `LEAN_NUM_THREADS=8 lake build` takes fewer cores and less memory.
+   A build that was stopped goes on where it was. TauCeti's own program for fetching its build is **not** used: it runs remote code that is not pinned.
 
    ```bash
-   lake exe cache get
+   lake build 2>&1 | grep -E "^(error|✖)|Build completed" | cut -c1-300
    ```
 
-   ```bash
-   lake build 2>&1 | grep -E "^error|Build completed" | cut -c1-300 | head -100
-   ```
+   It ends with "Build completed" or with the list of the files (✖) that failed. If mathlib is being compiled too, stop it, run `lake exe cache get` and build again.
 
 5. Repair file by file with `lake build <module>`. "Incompatible header" is an `.olean` of the old toolchain; the same command repairs it. No generated statement may change. Look for
    declarations that TauCeti has now and drop ours; note the search in `research/lean-upstream.md`.
@@ -136,10 +140,11 @@ These steps are put together from the configuration and the three raises of Dece
    LEAN=1 ./check.sh
    ```
 
-7. The number of statements and of proofs must be as before. Commit `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`, `THIRD_PARTY_NOTICES.md` and the repaired files; write the changelog
+7. The number of statements and of proofs must be as before (the check compares the proofs with `lean/proved.txt`). Commit `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`, `THIRD_PARTY_NOTICES.md` and the repaired files; write the changelog
    entry; add what broke to `research/lean-plan.md` §5.
-8. After the push, the Lean job of CI builds TauCeti once (57 minutes on 2026-12-21; its limit is 120) and keeps it. Its caches are keyed by the manifest and the toolchain, and
+8. After the push, the Lean job of CI builds TauCeti once (60 to 80 minutes; its limit is 120) and keeps it. Its caches are keyed by the manifest and the toolchain, and
    the inputs of `scripts/lean_key.py` change, so nothing there has to be edited.
+9. Every other checkout that builds Lean needs the new version too: after it has the commit, `lake exe cache get` and `lake build` in its `lean/`, about as long as in step 4.
 
 **Back.** Before the commit, in `lean/`:
 
@@ -201,7 +206,7 @@ Commit it all with the changelog entry and run `LEAN=1 ./check.sh`. Without `LAN
 In `AtlasOfSpheres/`. The titles are those of the files. `tests/test_lean_readme.py` fails when a file is missing here or stands under the wrong folder.
 
 **Modules.** Part of the library consists of Lean `module`s with TauCeti's header (`module`, `public import`, `@[expose] public section`): all of `ForMathlib/` and `ForTauCeti/`;
-`TauCeti.lean`; of `Theory/`: `Equivariant/` except `EquivariantGroups` and `EquivariantGroupsValues`; `Classical/{SphereReflection, ProjectivePlane, Freudenthal, LoopCup, FirstStem,
+`TauCeti.lean`; of `Theory/`: `Equivariant/` except `EquivariantGroups`, `EquivariantGroupsValues` and `EquivariantGroupsMaps`; `Classical/{SphereReflection, ProjectivePlane, Freudenthal, LoopCup, FirstStem,
 AdamsFiltration}`; `Foundations/{FlipFirst, CubeCompression, CubeExtension, CubeLifting, FibreHomology, SimplyConnectedCW, ConnectedMapHomology}`; `Simplicial/{MappingPath, SingularPath}`. That
 is 55 files besides the 55 in `ForMathlib/` and `ForTauCeti/` (2026-12-26; `grep -rlx module AtlasOfSpheres`). The other files, the generated ones among them, are to follow from
 the bottom up. A changed proof in a module does not rebuild the modules that import it. Two rules follow:
@@ -233,6 +238,7 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 
 | File | What it is |
 |---|---|
+| `PadicFields.lean` | The ring of integers of a finite extension of `ℚ_p` and the number of elements of its residue field |
 | `CubeExtension.lean` | Extending maps from the boundary of a cube |
 | `CubeLifting.lean` | Maps that lift cubes relative to their boundary |
 | `CubeCompression.lean` | Maps that compress cubes relative to their boundary, up to homotopy: such a map is bijective or onto on `π_n` at every base point, and an `m`-connected map compresses `n`-cubes for `n ≤ m` |
@@ -246,6 +252,11 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 | `CubeSubdivision.lean` | Subdividing a cube into small cubes, filled one after the other |
 | `SerreGysin.lean` | The Serre spectral sequence over a CW complex converges strongly in every degree; read in the coordinates of the Gysin sequence, it gives for a Serre fibration whose `E²` lives in the rows `0` and `d` the exact sequence `E²_{m+1,0} → E²_{m-d,d} → H_m(E) → E²_{m,0} → E²_{m-d-1,d}` (identified with homology in `SerreGysinHomology.lean`) |
 | `SerreGysinHomology.lean` | The same sequence in homology: for a Serre fibration over a CW complex with `H_n(K; H_q(F)) = 0` for `q ∉ {0, d}`, the exact sequence `H_{m+1}(K; H_0 F) → H_{m-d}(K; H_d F) → H_m(E) → H_m(K; H_0 F) → H_{m-d-1}(K; H_d F)` for `m ≥ d + 1` (local coefficients; trivialising them is C3.3) |
+| `SerreEdge.lean` | For a Serre fibration with path-connected fibres over a CW complex: if `H_n(E) → H_n(B)` is zero, the position `(n, 0)` of the Serre spectral sequence vanishes on the late pages |
+| `ConstantCoefficients.lean` | A local system on a simply connected space is constant; over a simply connected CW complex `H_n(B; H_q(F))` is ordinary homology with coefficients in the homology of one fibre |
+| `SerreAcyclic.lean` | For a Serre fibration over a simply connected space whose fibres have the homology of `Sᵈ` over a field: if `p_* = 0` in positive degrees and `H_{n+d+1}(B)`, `H_n(B)` have the same finite dimension, then `H_m(E) = 0` for `m ≥ d + 1` |
+| `RationalSphere.lean` | Spaces with the homology of `Sᵈ` over a field; all `K(ℤ, 1)` have it, and one `K(ℤ, d)` decides for all; a map with an acyclic homotopy fibre is a homology isomorphism |
+| `RationalLine.lean` | Commutative groups of rational rank one, stated by elements: from the target to the source of a homomorphism with torsion kernel, and `A ⊗ ℚ ≅ ℚ` |
 | `ConnectedMapHomology.lean` | The step from `m`-connected to `(m + 1)`-connected for a map to a simply connected space, by the homology of the fibres of its mapping-path fibration and Hurewicz's theorem (`Freudenthal.isNConnected_succ`); the general part of the proof of Freudenthal's theorem |
 | `FlipFirst.lean` | The reflection of `ℝⁿ⁺¹` in its first coordinate, its coordinates and its determinant `-1` (`flipFirst`, `det_flipFirst`) |
 | `DivisionAlgebraMatrices.lean` | Left multiplication by a quaternion and by an octonion as `4 × 4` and `8 × 8` matrices, orthogonal for a unit vector (`quaternionMat`, `octonionMat`) |
@@ -257,6 +268,7 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | File | What it is |
 |---|---|
 | `Freudenthal.lean` | Freudenthal's suspension theorem for the spheres and the stable stems |
+| `IteratedSuspension.lean` | The iterated suspension as a map `S^m → Ω^c S^{m+c}`, bijective on `π_k` for `1 ≤ k ≤ 2m - 2`; a map to a space with such a comparison map that is onto on `π_m` has a section on these homotopy groups |
 | `AdamsFiltration.lean` | The mod $p$ Adams filtration of an element of a homotopy group or a stable stem, by factorization through maps that are zero on homology (`StableStem.AdamsFiltrationAtLeast`), for the statement that $\theta_6$ exists; $0$ has every filtration, the identity of a sphere does not. Why the statement says that $h_6^2$ survives is in the file, in words |
 | `HopfBundle.lean` | The Hopf map of a normed multiplication on `V` (bilinear, `‖ab‖ = ‖a‖‖b‖`, not associative) is locally trivial, so a Serre fibration |
 | `HopfSplitting.lean` | The suspension on `S³` and `S⁷` is injective in all degrees and splits off: `πᵢ(S⁴) ≅ πᵢ₋₁(S³) × πᵢ(S⁷)`, `πᵢ(S⁸) ≅ πᵢ₋₁(S⁷) × πᵢ(S¹⁵)`; the stabilization at the edge for `S¹`, `S³`, `S⁷` |
@@ -273,6 +285,9 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `CoverHomology.lean` | The homology of the Moore paths from the point into the first cells of a CW complex (the exact sequence of the pair with the loops, the cells, the Wang maps), and `H₆` of the model of the cover of `S³` with `𝔽₂` from two facts about the loops on `K(ℤ, 3)`: `π₅(S³) ≠ 0` from these two facts |
 | `CoverProducts.lean` | The products in the loops `L` on `K(ℤ, 3)` modulo two: the map `S² → L` (suspension, then the loop map of `S³ → K`) extends to a `6`-connected map `CP³ → L`; so `H₃(L; 𝔽₂) = 0`, `H₆(L; 𝔽₂)` has one nonzero class, and a class `x ∈ H²` with `x ⌣ x ≠ 0` shows, by the product formula on `S² × L`, that a product with the boundary loop of the `3`-cell is not zero: `π₅(S³) ≠ 0` |
 | `FreudenthalEven.lean` | `π₂ₙ(Sⁿ) → π₂ₙ₊₁(Sⁿ⁺¹)` and `π₂ₙ(Sⁿ) → πˢₙ` are onto for `n` even, from the cup square on `ΩSⁿ⁺¹` over `ℤ` |
+| `LoopPowers.lean` | For `n` even: the powers of the class of degree `n` on `ΩSⁿ⁺¹` detect its homology over a field of characteristic zero, since `ρ^*(xʲ) = 1 × xʲ + j (s × xʲ⁻¹)` |
+| `RationalOddSpheres.lean` | Serre: for `n ≥ 3` odd and `k > n` the group `πₖ(Sⁿ)` is torsion, and every `K(ℤ, n)` has the rational homology of `Sⁿ` |
+| `RationalSpheres.lean` | Serre: `πᵢ(Sⁿ)`, `i ≥ 2`, is torsion unless `i = n`, or `n` is even and `i = 2n - 1`, where `πᵢ(Sⁿ) ⊗ ℚ ≅ ℚ`; the stable stems of positive degree are torsion |
 | `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion: the case `det = -1` of `ForTauCeti/AlgebraicTopology/Sphere/ReflectionMap.lean`; needed by E4b |
 
 ### `Theory/Equivariant/`: $C_2$-equivariant homotopy
@@ -295,10 +310,21 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `EquivariantStableFour.lean` | **The extension in weight 4 splits**: for a trivial action on `X`, `π_N(Map_*(S^{4σ}, X)^{C₂}) ≅ π_N(Map_*(S^{3σ}, X)^{C₂}) × π_N(Ω⁴X)` where the fibre inclusion one step lower is surjective with a kernel of squares (`nonempty_mulEquiv_signMaps_four`), and the same in the weights `4, 8, 12, …` (`nonempty_mulEquiv_signMaps_of_odd`); the sphere is in `EquivariantStemOne.lean` |
 | `EquivariantSignDegree.lean` | **The degree of `-1` on `S^{cσ}` and stem `0` in every weight**: for a trivial action on `X`, `Map_*(S^{cσ}, X)` is `Ω^c X` (`conjSphereHomeomorph`) and the generator of `C₂` acts on its homotopy groups by the `(-1)^c`-th power (`map_tauMap_conjSphere`); so in the fibre sequence `Ω^{2+c} X → M_{2+c} → M_{1+c}` (in the model `Map_*(S^σ, Ω^σ Ω^{cσ} X)^{C₂}`) the kernel of the first map on `π_M` are the `((-1)^c - 1)`-th powers where `π_M(M_{1+c})` and `π_{M+1}(M_c)` vanish (`signFiberMapHom_conjSphere`; the general statement for any `W` in place of `Ω^{cσ} X` is `signFiberMapHom_eq_one_iff_of_tau` in `EquivariantLoopFixed.lean`). Hence `π^{C₂}_{p,b}(S^{p,0})` is `ℤ` for even `b ≥ 2` and `ℤ/2` for odd `b ≥ 3`, `p > b` (`c2Pi_zero_self_of_even`, `c2Pi_zero_self_of_odd`), and the stable stems `π^{C₂}_{0,w}` are `ℤ` for even `w ≥ 2`, `ℤ/2` for odd `w ≥ 3` (`c2StablePi_zero_of_even`, `c2StablePi_zero_of_odd`); rationally `ℚ` and `0` (`c2StablePi_zero_rat_of_even`, `c2StablePi_zero_rat_of_odd`). The atlas cells `araki_iriye_low_stems.s0_w2` and `.s0_w3` are the cases `w = 2, 3` (`c2StablePi_zero_two`, `c2StablePi_zero_three`); the two rational families of stem `0` include the negative weights, which are not proved |
 | `EquivariantStemOne.lean` | **Stem `1` in the weights `4, 8, 12, …`**: for `p ≥ 5`, `π^{C₂}_{p+1,4}(S^{p,0}) ≅ ℤ/2 × ℤ/2`, hence the stable stem `π^{C₂}_{1,4} ≅ ℤ/2 × ℤ/2` (the atlas cell `araki_iriye_low_stems.s1_w4`), and `π^{C₂}_{2,4} ≅ ℤ/2 × K` with `K` the image of `π_{p+2}(Sᵖ)` (`c2StablePi_two_four`; not yet the atlas value). In the weights `4j`: for the sphere the hypotheses `hsurj` and `hker` of the splitting follow from the values of stem `0` (`surjective_signFiberMapHom_sphere_self`, `exists_mul_self_of_signFiberMapHom_sphere_self`), and `hsurj'` follows from the named hypothesis `C2StemOneIsTorsion (2k+1)`, that the stable stem `π^{C₂}_{1,2k+1}` is a torsion group (`surjective_signFiberMapHom_sphere_succ`); under it `π^{C₂}_{p+1,2k+2}(S^{p,0}) ≅ ℤ/2 × ℤ/2` for odd `k` and `p ≥ 2k + 3`, and the stable stem `π^{C₂}_{1,2k+2} ≅ ℤ/2 × ℤ/2` (`c2Pi_zero_succ_of_odd`, `c2StablePi_one_of_odd`). The hypothesis is proved for `w = 3` only (`c2StemOneIsTorsion_three`), so the weights `8, 12, …` close no atlas statement |
+| `EquivariantRationalSteps.lean` | The exact sequences of `Map_*(S^{bσ}, X)^{C₂}` around stem `0`, up to torsion: where the generator of `C₂` acts on `π_*(Ω^{cσ} X)` by the inverse, the boundary of a class of the fibre is twice that class |
+| `EquivariantRepSign.lean` | The generator of `C₂` acts on `π_p(S^{p,q})` by `(-1)^q`, and on `π_{p-c}(Ω^{cσ} S^{p,q})` by `(-1)^{c+q}` |
+| `EquivariantRational.lean` | **The rational `C₂`-equivariant stable stems**: `π^{C₂}_{s,w} ⊗ ℚ` is `ℚ` for `s = w ≠ 0` and for `s = 0`, `w ≠ 0` even, and `π^{C₂}_{s,w}` is torsion for all other `(s, w) ≠ (0, 0)`; hence `π^{C₂}_{1,4j} ≅ (ℤ/2)²` |
+| `EquivariantForget.lean` | The boundary map over the fixed points is their inclusion; the forgetful map `π^{C₂}_{s,0} → π_s` splits: `π^{C₂}_{s,0} ≅ π_s ⊕ π^{C₂}_{s+1,1}` for `s ≥ 0`, and **`π^{C₂}_{1,1} ≅ ℤ`** |
+| `EquivariantHopf.lean` | The Hopf map `S³ → S²` as a `C₂`-map `S^{1+2σ} → S^{1+σ}` (complex conjugation) and `S^{1+2σ} → S^{2σ}`; from the classes it gives: **`π^{C₂}_{1,2} = 0`, `π^{C₂}_{2,2} ≅ ℤ`, `π^{C₂}_{2,3} = 0`, `π^{C₂}_{2,4} ≅ ℤ/2 ⊕ ℤ/2`** |
+| `EquivariantFixedSection.lean` | For `b ≤ q` the fixed-point map `π^{C₂}_{a,b}(S^{p,q}) → π_{a-b}(S^{p-q})` has the section `f ↦ f ∧ (S^{bσ} ⊂ S^{qσ})`; in stem zero: **`π^{C₂}_{0,-k} ≅ ℤ ⊕ π_k` for even `k ≥ 1`, `ℤ/2 ⊕ π_k` for odd `k`** |
+| `EquivariantSquare.lean` | `f ∧ f` with the exchange of the factors, a `C₂`-map `S^{n+nσ} → S^{m+mσ}` with fixed points `f`; hence **the geometric fixed points `π^{C₂}_{s,w} → π_{s-w}` are onto for `s ≥ 2w` and split for `s > 2w`** |
+| `EquivariantEvenHopf.lean` | the Hopf map is even, so its suspension is a `C₂`-map `S^{4σ} → S³`; hence `η` and `η²` are underlying classes in weight 4, and **`π^{C₂}_{2,5} ≅ ℤ/2`** |
+| `EquivariantHopfShift.lean` | composition with the even Hopf map, `π^{C₂}_{s,w} → π^{C₂}_{s+1,w+4}`, and the naturality of the transfer; **`π^{C₂}_{1,0} ≅ (ℤ/2)² ⊕ π₁`**, **`π^{C₂}_{2,1} ≅ ℤ/2 ⊕ π₁`** |
+| `EquivariantNegOne.lean` | $\eta$ is not an underlying class in weight $-2$, because its product with the $\eta$ of weight 4 would be a torsion class in $\pi^{C_2}_{2,2} \cong \mathbb{Z}$; hence $\pi^{C_2}_{1,-1} \cong \mathbb{Z}/2 \oplus \pi_2$ |
 | `EquivariantCompression.lean` | The equivariant Whitehead theorem for the spheres `S^{bσ}`, in a range: a based `C₂`-map that is `m₁`-connected on the fixed points and `m₂`-connected on the underlying spaces induces a map of `Map_*(S^{bσ}, −)^{C₂}` that is bijective on `π_n` for `n < m₁`, `n + b < m₂`, cell by cell |
 | `EquivariantFixedPoints.lean` | The fixed-point map of the `C₂`-equivariant stable stems |
 | `EquivariantGroups.lean` | `SU(n)` with complex conjugation and `Sp(n)` with conjugation by `i` as `C₂`-spaces, which matrices are fixed, and their homotopy groups `C2SUPi`, `C2SpPi` |
 | `EquivariantGroupsValues.lean` | The fixed groups are `SO(n)` and `U(n)`; the groups $\pi^{C_2}_{b,b}$ ($b \le 2$) and $\pi^{C_2}_{1+b,b}$ ($b \le 1$) of `SU(n)` and `Sp(n)`; $\pi_1(\operatorname{SO}(n)) \cong \mathbb{Z}/2$ and $\pi_1(\operatorname{U}(n)) \cong \mathbb{Z}$ |
+| `EquivariantGroupsMaps.lean` | The maps out of $\pi^{C_2}_{a,b}$ of `SU(n)` and `Sp(n)`: the fixed points into $\pi_{a-b}(\operatorname{SO}(n))$ (`c2SUFixed`), bijective for $b = 0$ or $a \le 2$ and onto for $a \le 3$, and into $\pi_{a-b}(\operatorname{SU}(n))$ (`c2SpFixed`), bijective for $b = 0$ and $a \ge 2$; the first column into $\pi^{C_2}_{a,b}$ of a representation sphere (`c2EvalSU`, `c2EvalSp`), bijective for `SU(2)` and `Sp(1)` |
 | `EquivariantHomotopy.lean` | Homotopy classes, the group law and the underlying map of `π^{C₂}_{a,b}(S^{p,q})` |
 | `EquivariantMapping.lean` | Spaces of equivariant maps |
 | `EquivariantRange.lean` | The range in which fixed points determine equivariant maps |
@@ -502,6 +528,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `MotivicSuspensionSet.lean` | The motivic homotopy sheaves of sets on maps of pointed spaces, and their `𝔾ₘ`-suspension in every degree `n ≥ 0`; in positive degree it is the suspension of the groups |
 | `MotivicSuspensionSetZero.lean` | The simplicial suspension on the motivic homotopy sheaves of sets in degree zero, `π_{0+w,w}(E) ⟶ π_{1+w,w}(E')`, through the exchange `Ω_{𝔾ₘ}^w Ω ⟶ Ω Ω_{𝔾ₘ}^w` and `π_0(Ω K) ≃ π_1(K)` |
 | `MotivicStabilizationSet.lean` | The stabilization `π_{n+b,b}(S^{d+q,q}) ⟶ π_{s,w}(𝟙)` out of the sheaves of sets, for every `n ≥ 0` (degree 0 through the simplicial suspension on sets), into the underlying sheaf of sets |
+| `MotivicStableGroups.lean` | The stable split groups `SL` and `Sp` as functors from rings to groups, the colimits along `A ↦ 1 ⊕ A`, and the inclusions of `SLₙ` and `Sp₂ₙ` on the pointed motivic spaces |
 | `MotivicStable.lean` | The stable motivic homotopy sheaves of the sphere, `π_{s,w}(𝟙)` |
 | `MotivicSuspension.lean` | The map `R E ⟶ Ω^{2,1} R E'` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
 | `MotivicSuspensionMap.lean` | The suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
@@ -570,6 +597,7 @@ use Morel's axioms (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltratio
 | `MilnorWittExactSequence.lean` | The exact sequence of `K^{MW}_*(F(T))` (Morel, Theorem 2.24) |
 | `MilnorWittFiltration.lean` | The filtration of `K^{MW}_*(F(T))` by the degrees of the entries |
 | `SmKTheory.lean` | Milnor–Witt and Milnor K-theory on all morphisms of smooth schemes |
+| `SmKTheoryMaps.lean` | Maps of these sheaves; the powers `𝐈ⁿ` of the fundamental ideal and `K^{MW}_n/6h` |
 
 ### `Theory/KTheory/`: Vector bundles, Quillen's K-theory, Grothendieck–Witt theory and $\mathbf{KQ}$
 

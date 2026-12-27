@@ -39,7 +39,7 @@ This page is for agents. What people need is in the documents below; do not repe
 
 ## Working here
 
-- `./check.sh` is what CI and the pre-push hook run. `LEAN=0` skips the Lean build, which needs more than 10 GB for each checkout; its full log can reach several GB, so filter it.
+- `./check.sh` is what CI and the pre-push hook run. `LEAN=0` skips the Lean build, which needs 17 to 18 GB for each checkout; its full log can reach several GB, so filter it.
 - A fresh checkout or worktree needs `site/site.local.env` (from the example) before the site builds.
 - Several sessions may work at once: commit each finished step, touch only your own files. A branch that adds Lean proofs beside others checks with `LANE=1 ./check.sh` (`lean/README.md`).
 

@@ -215,7 +215,7 @@ def test_named_elements(
 
 
 def test_stem_and_filtration(notes: dict[str, dict[str, Any]]) -> None:
-    """The brackets and products of the stems 81 to 92 (and the one new in 45) lie in the stem where they stand; no product has more
+    """The brackets and products of the stems 81 to 92 (and those of 45 and 62 to 80 that were added with them) lie in the stem where they stand; no product has more
     filtration than its class."""
     # the elements in it, with their stem and filtration, and the class
     known = {
@@ -223,6 +223,8 @@ def test_stem_and_filtration(notes: dict[str, dict[str, Any]]) -> None:
         "eta": (1, 1),
         "nu": (3, 1),
         "sigma": (7, 1),
+        "sigma^2": (14, 2),
+        "16rho_15": (15, 8),
         "kappa": (14, 4),
         "nu_4": (18, 2),
         "sigmabar": (19, 3),
@@ -231,11 +233,34 @@ def test_stem_and_filtration(notes: dict[str, dict[str, Any]]) -> None:
         "mu_25": (25, 13),
         "theta_4": (30, 2),
         "T": (36, 6),
+        "h5c1": (50, 4),
+        "C": (50, 6),
         "kappabar_2": (44, 4),
         "theta_4.5": (45, 3),
         "w": (45, 9),
         "theta_5": (62, 2),
+        "h5n": (62, 6),
+        "R": (62, 10),
         "h1H1": (63, 6),
+        "h2A'": (64, 7),
+        "q1": (64, 10),
+        "h2D3": (64, 5),
+        "Ph5j": (65, 12),
+        "r1": (66, 6),
+        "C11": (67, 11),
+        "h3A'": (68, 7),
+        "h4A": (76, 7),
+        "h4Q2": (72, 8),
+        "h1h4D3": (77, 6),
+        "m1": (77, 7),
+        "x78_9": (78, 9),
+        "D2n": (79, 13),
+        "eta_Ph6c0": (80, 9),
+        "x79_11": (79, 11),
+        "Dj1": (83, 11),
+        "gB23": (85, 14),
+        "eta_P2h6c0": (88, 13),
+        "zeta_27": (27, 13),
         "X2": (63, 7),
         "eta_6": (64, 2),
         "Q3": (67, 5),
@@ -253,6 +278,8 @@ def test_stem_and_filtration(notes: dict[str, dict[str, Any]]) -> None:
     }
     # stem, filtration of the class, factors
     products = [
+        (71, 7, "sigma h2D3"),
+        (71, 12, "sigma q1"),
         (81, 5, "eta eta h1h4h6"),
         (81, 7, "sigma sigma Q3"),
         (81, 12, "nu h0^6h4h6"),
@@ -281,13 +308,36 @@ def test_stem_and_filtration(notes: dict[str, dict[str, Any]]) -> None:
     # stem, entries; each entry after the second adds one to the stem
     brackets = [
         (45, "theta_4 2 kappa"),
+        (63, "eta nu sigma C"),
+        (64, "eta 2 R"),
+        (64, "2 eta nu sigma h5c1"),
+        (67, "nu eta R"),
+        (74, "2 eta h4Q2"),
+        (76, "2 eta nu sigma h5n"),
+        (77, "eta nu sigma h2A'"),
+        (77, "sigma nu r1"),
+        (78, "16rho_15 2 theta_5"),
+        (79, "nu sigma h3A'"),
+        (79, "sigma nu eta 2 Ph5j"),
+        (80, "eta nu sigma C11"),
+        (81, "nu eta h4A"),
+        (82, "2 eta eta_Ph6c0"),
+        (82, "eta nu m1"),
         (82, "sigmabar 2 theta_5"),
         (83, "eta_6,kappa eta nu"),
         (84, "nu,nu_4 2 theta_5"),
         (84, "nu eta h2x76_6"),
+        (84, "nu eta D2n"),
         (87, "h0Q3 nu_4 eta"),
         (87, "theta_4 kappabar T"),
         (88, "mu_25 2 theta_5"),
+        (88, "eta nu Dj1"),
+        (90, "2 theta_5 zeta_27"),
+        (90, "2 eta eta_P2h6c0"),
+        (91, "2 eta nu gB23"),
+        (92, "2 sigma^2 h1h4D3"),
+        (92, "sigma nu eta 2 x78_9"),
+        (92, "sigma nu eta x79_11"),
         (92, "theta_4 2 theta_4 theta_4"),
     ]
     for stem, filtration, word in products:

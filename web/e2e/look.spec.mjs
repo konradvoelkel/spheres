@@ -216,6 +216,10 @@ test("folded pages: short, every line opens by its address, Open all, the sectio
   await expect(page.locator(".row.open")).toHaveCount(n);
   await page.getByRole("button", { name: "Close all" }).click();
   await expect(page.locator(".row.open")).toHaveCount(0);
+  // an anchor that cannot be decoded names nothing, and the page works all the same
+  await page.goto("/maps/c2_stable_realization/?again#100%");
+  await page.getByRole("button", { name: "Open all" }).click();
+  await expect(page.locator(".row.open")).toHaveCount(n);
   // the list of sections stays beside the page and marks where one is
   await page.goto("/maps/#maps-realization");
   const sub = page.locator("main.sided > nav.side");

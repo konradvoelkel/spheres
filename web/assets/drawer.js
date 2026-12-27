@@ -110,7 +110,7 @@ function valueRows(view, facts, v, notesJump, order) {
   const { D, st } = view;
   // ℤ view without an integral value: say so, and give the localized value as what it is (UX review 2026-12-06)
   const partial = st.coef === "Z" && !!v.lz;
-  const localization = v.lz ? esc(v.lz.w) + (v.lzn ? `. ${v.lzn}` : "") : "";
+  const localization = v.lz ? esc(v.lz.w) + (D.texts[v.lzn] ? `. ${D.texts[v.lzn]}` : "") : "";
   if (partial) {
     facts.row("Value", "not catalogued integrally");
     facts.html("Localized value", `${esc(valueMark(v.lz))}: ${D.html[v.h]} — ${localization}`);
@@ -136,7 +136,7 @@ function valueRows(view, facts, v, notesJump, order) {
   facts.row("Notes", notesJump);
   if (v.hw) facts.row("How", ...howWords(D, v));
   else if (v.note) facts.html("How", v.note);
-  if (v.gn) facts.html("Generators", v.gn);
+  if (v.gn !== undefined) facts.html("Generators", D.texts[v.gn]);
   facts.row("Lean", ...leanWords(D, v));
   if (v.ct) facts.html("Sources of this cell", v.ct);
   if (v.al) facts.row("All values here", allValues(D, v));

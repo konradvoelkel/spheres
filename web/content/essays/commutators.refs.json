@@ -1,0 +1,48 @@
+[
+  {
+    "id": "BartholdiMikhailov2023",
+    "authors": [
+      "Laurent Bartholdi",
+      "Roman Mikhailov"
+    ],
+    "title": "Group and Lie algebra filtrations and homotopy groups of spheres",
+    "year": 2023,
+    "venue": "Journal of Topology",
+    "volume": "16",
+    "pages": "822–853",
+    "arxiv": "1805.10894",
+    "doi": "10.1112/topo.12301",
+    "read": "Read as arXiv v3, whose pages are cited: pp. 1–2, 13, 16 and 17; the rest by a cheaper model."
+  },
+  {
+    "id": "MikhailovPassiWu2011",
+    "authors": [
+      "Roman Mikhailov",
+      "Inder Bir S. Passi",
+      "Jie Wu"
+    ],
+    "title": "Symmetric ideals in group rings and simplicial homotopy",
+    "year": 2011,
+    "venue": "Journal of Pure and Applied Algebra",
+    "volume": "215",
+    "pages": "1085–1092",
+    "arxiv": "1002.0128",
+    "doi": "10.1016/j.jpaa.2010.07.013",
+    "read": "Read as arXiv v3, whose pages are cited: p. 5."
+  },
+  {
+    "id": "MikhailovWu2013",
+    "authors": [
+      "Roman Mikhailov",
+      "Jie Wu"
+    ],
+    "title": "Homotopy groups as centers of finitely presented groups",
+    "year": 2013,
+    "venue": "Izvestiya: Mathematics",
+    "volume": "77",
+    "pages": "581–593",
+    "arxiv": "1108.6167",
+    "doi": "10.1070/IM2013v077n03ABEH002650",
+    "read": "Read as arXiv preprint, whose pages are cited: pp. 2 and 7."
+  }
+]

@@ -1,5 +1,5 @@
-"""Generators of pi_i of SU(3), SU(4) and Sp(2) at the prime 2 (Mimura and Toda 1964) against the exact sequence of the bundle over
-S^5, S^5 x S^7 or S^7, whose boundary maps are those of their Proposition 3.2, and against the groups of the atlas."""
+"""Generators of pi_i of SU(3), SU(4) and Sp(n), n = 2 to 5, at the prime 2 (Mimura and Toda 1964, two papers) against the exact
+sequence of the bundle over S^5, S^5 x S^7 or S^(4n-1), with the boundary maps of the papers, and against the groups of the atlas."""
 
 from __future__ import annotations
 
@@ -73,6 +73,61 @@ SAME = {
 }
 
 
+# The boundary maps of Sp(n) -> Sp(n+1) -> S^(4n+3), n = 2, 3, 4, on the generators of the sphere: "degree: element (order) = value".
+# Homotopy groups of symplectic groups, (4.1), (4.2), (4.4), (4.5), Lemmas 3.1 to 3.5 and 5.3 with their proofs. Marked *: from Oguchi 1964,
+# Table III, or from the composite with a relation of Toda 1962.
+# [\eta_7\bar\varepsilon_8] in degree 23 of Sp(2) is our name; the paper writes [\sigma'\bar\nu_{14}]\eta_{22}.
+DELTA_SP = {
+    2: r"""
+11: \iota_{11} (0) = [\nu_7]
+12: \eta_{11} (2) = i_*\varepsilon_3
+13: \eta_{11}^2 (2) = i_*\eta_3\varepsilon_4
+14: \nu_{11} (8) = [\nu_7]\nu_{10}
+17: \nu_{11}^2 (2) = [\nu_7]\nu_{10}^2
+18: \sigma_{11} (16) = [\nu_7]\sigma_{10}
+19: \bar\nu_{11} (2) = i_*\bar\varepsilon_3 *
+19: \varepsilon_{11} (2) = i_*\bar\varepsilon_3 *
+20: \nu_{11}^3 (2) = i_*\eta_3\bar\varepsilon_4 *
+20: \mu_{11} (2) = i_*\mu_3\sigma_{12} *
+20: \eta_{11}\varepsilon_{12} (2) = i_*\eta_3\bar\varepsilon_4 *
+21: \sigma_{11}\nu_{18} (2) = [\nu_7]\sigma_{10}\nu_{17}
+21: \eta_{11}\mu_{12} (2) = i_*\eta_3\mu_4\sigma_{13}
+22: \zeta_{11} (8) = 4[\sigma'\sigma_{14}]
+23: \theta' (2) = [\sigma'\bar\nu_{14}]
+24: \theta'\eta_{23} (2) = [\eta_7\bar\varepsilon_8]
+24: \sigma_{11}\nu_{18}^2 (2) = [\eta_7\bar\varepsilon_8]
+""",
+    3: r"""
+15: \iota_{15} (0) = [4\nu_{11}]
+16: \eta_{15} (2) = i_*[\sigma'\eta_{14}]
+17: \eta_{15}^2 (2) = i_*[\sigma'\eta_{14}]\eta_{15}
+18: \nu_{15} (8) =
+21: \nu_{15}^2 (2) =
+22: \sigma_{15} (16) = i_*[\sigma'\sigma_{14}]
+23: \bar\nu_{15} (2) =
+23: \varepsilon_{15} (2) = i_*[\sigma'\varepsilon_{14}]
+24: \nu_{15}^3 (2) =
+24: \mu_{15} (2) = i_*[\sigma'\mu_{14}]
+24: \eta_{15}\varepsilon_{16} (2) = i_*[\sigma'\eta_{14}]\varepsilon_{15}
+""",
+    4: r"""
+19: \iota_{19} (0) = [\nu_{15}]
+20: \eta_{19} (2) = i_*[\eta_{11}\sigma_{12}]
+21: \eta_{19}^2 (2) = i_*[\eta_{11}\sigma_{12}]\eta_{19}
+22: \nu_{19} (8) = [\nu_{15}]\nu_{18}
+25: \nu_{19}^2 (2) = [\nu_{15}]\nu_{18}^2
+""",
+}
+# Composites under these projections that have another name above.
+SAME_SP = {
+    r"\eta_{11}\sigma_{12}": r"\bar\nu_{11}+\varepsilon_{11}",
+    r"\eta_{11}\sigma_{12}\eta_{19}": r"\nu_{11}^3+\eta_{11}\varepsilon_{12}",
+    r"\nu_{15}\nu_{18}": r"\nu_{15}^2",
+    r"\nu_{15}\nu_{18}^2": r"\nu_{15}^3",
+    r"\bar\nu_{15}\eta_{23}": r"\nu_{15}^3",
+}
+
+
 def vector(text: str) -> Vector:
     out: Vector = {}
     for term in text.split("+"):
@@ -124,6 +179,20 @@ def rows(data: dict[str, Any]) -> dict[tuple[str, int, int], dict[str, Any]]:
             for e in t["elements"]:
                 key = (t["atlas"], e["target"]["n"], e["source"]["i"])
                 out.setdefault(key, {})[e["name"]] = e["order"]
+    return out
+
+
+def sp_boundary(n: int) -> dict[int, dict[str, tuple[int, Vector]]]:
+    """By degree of the sphere S^(4n+3): element, order (0 for infinite), value of the boundary."""
+    out: dict[int, dict[str, tuple[int, Vector]]] = {}
+    for line in DELTA_SP[n].strip().splitlines():
+        m = re.fullmatch(r"(\d+): (.*) \((\d+)\) =(.*)", line)
+        assert m, line
+        value = m[4].removesuffix("*").strip()
+        out.setdefault(int(m[1]), {})[m[2]] = (
+            int(m[3]),
+            vector(value) if value else {},
+        )
     return out
 
 
@@ -236,13 +305,81 @@ def test_the_exact_sequence(
                 )
 
 
+def test_the_boundary_uses_the_generators_of_the_spheres(
+    spheres: dict[tuple[int, int], dict[str, int]],
+) -> None:
+    """Where a table of a sphere has the group, it has these elements with these orders."""
+    seen = 0
+    for n in DELTA_SP:
+        for i, group in sp_boundary(n).items():
+            if have := spheres.get((4 * n + 3, i)):
+                assert have == {x: o for x, (o, _) in group.items()}, (n, i)
+                seen += 1
+    assert seen >= 4
+
+
+@pytest.mark.parametrize("n", DELTA_SP)
+def test_the_exact_sequence_of_sp(
+    n: int, rows: dict[tuple[str, int, int], dict[str, Any]]
+) -> None:
+    """Sp(n) -> Sp(n+1) -> S^(4n+3), from the first unstable degree to 23, and 24 for Sp(5): the projections of the listed elements
+    generate the kernel of the boundary, those that come from Sp(n) are not hit by it, and the order is the product."""
+    delta, seen = sp_boundary(n), 0
+    for i in range(4 * n + 4, 25 if n == 4 else 24):
+        gens = rows.get(("classical_sp", n + 1, i), {})
+        if "infinite" in gens.values():
+            continue
+        below, under = (
+            rows.get(("classical_sp", n, j), {}) for j in (i, i - 1)
+        )
+        assert "infinite" not in below.values()
+        above, here = delta.get(i + 1, {}), delta.get(i, {})
+        image = span(
+            [coordinates(v, below) for _, v in above.values()],
+            list(below.values()),
+        )
+        d = [coordinates(v, under) for _, v in here.values()]
+        kernel = {
+            x
+            for x in product(*(range(o) for o, _ in here.values()))
+            if all(
+                sum(c * v[j] for c, v in zip(x, d, strict=True)) % o == 0
+                for j, o in enumerate(under.values())
+            )
+        }
+        group = {x: o for x, (o, _) in here.items()}
+        projected = set()
+        for g in gens:
+            if g.startswith("i_*"):
+                inner = g if g in below else g.removeprefix("i_*")
+                if inner == r"[\sigma'\eta_{14}]\varepsilon_{15}":
+                    # another name in the table of Sp(2); (12.4) of Toda
+                    inner = r"[E\zeta']"
+                assert coordinates({inner: 1}, below) not in image, (n, i, g)
+                continue
+            m = re.fullmatch(r"\[(\d*)(.*)\](.*)", g)
+            assert m, g
+            word = SAME_SP.get(m[2] + m[3], m[2] + m[3])
+            v = {x: c * int(m[1] or 1) for x, c in vector(word).items()}
+            projected.add(coordinates(v, group))
+        assert span(list(projected), list(group.values())) == kernel, (n, i)
+        cokernel = prod(below.values()) // len(image)
+        assert prod(gens.values()) == cokernel * len(kernel), (n + 1, i)
+        seen += 1
+    assert seen >= 5
+
+
 def test_orders_are_the_values(
     data: dict[str, Any], rows: dict[tuple[str, int, int], dict[str, Any]]
 ) -> None:
-    """The orders against the 2-part of each group of the table on p. 217."""
+    """The orders against the 2-part of each group of the tables on p. 217 and p. 252."""
     seen = 0
     for t in data["tables"]:
-        if t["id"] not in ("mimura_toda_1964_su", "mimura_toda_1964_sp"):
+        if t["id"] not in (
+            "mimura_toda_1964_su",
+            "mimura_toda_1964_sp",
+            "mimura_toda_1964_sp_3_4",
+        ):
             continue
         for c in t["cells"]:
             key = (t["atlas"], c["target"]["n"], c["source"]["i"])
@@ -258,4 +395,4 @@ def test_orders_are_the_values(
             ]
             assert sorted(have) == sorted(x for x in want if x != 1), key
             seen += 1
-    assert seen >= 60
+    assert seen >= 71

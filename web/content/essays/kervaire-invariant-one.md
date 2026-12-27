@@ -97,6 +97,36 @@ $$
 is zero. According to Goerss and Mahowald, Crabb and Knapp proved it [@GoerssMahowald2010, Conjecture 1.5, p. 8]; we have not read that proof. Together with the theorem of the next section it gives nonzero Whitehead products in infinitely many places, the first with $j=7$ on $S^{239}$. What
 these elements are in other terms was unknown in 2010.
 
+## Can two points change places?
+
+Take all pairs $(x,y)$ of points on a sphere that are neither equal nor opposite. Can one move all pairs at once, continuously and without ever leaving this space, until each pair $(x,y)$ has become $(y,x)$?
+
+- **On $S^2$ one can.** First slide $x$ and $y$ apart or together until they are at a right angle. Then turn the sphere by half a turn about the axis through the point midway between them. This works because the axis and the sense of rotation depend continuously on the pair.
+- **On $S^6$ it works in the same way.** Two orthogonal vectors in $\mathbb{R}^7$ have a cross product, from the octonions. One turns the space of $x$, $y$ and $x\times y$ and leaves the rest alone. No other sphere has such a third vector [@James1976Stiefel, Theorem 1.15, p. 10].
+- **On a sphere of odd dimension one cannot.** Keep $x$ and look at all $y$ at a right angle to it. They form a sphere of even dimension. Turning in the plane of $x$ and $y$ changes the swap into $(x,y)\mapsto(x,-y)$, and $y\mapsto-y$ has degree $-1$ on that sphere.
+
+(The three arguments are ours.) What about $S^4$, $S^8$ and the other even dimensions? James proved for odd $n$: on $S^{n-1}$ the swap is possible if and only if the Whitehead square $[\iota_n,\iota_n]$ is twice some element of $\pi_{2n-1}(S^n)$ [@James1976Stiefel, Theorem 22.6, p. 141]. And this is a question about $\theta_j$: for $n=2^{j+1}-1$ it is possible exactly if there is a $\theta_j$ of order 2 [@Selick1983, Theorem 1.1, p. 432], and for all other odd $n>1$ it is impossible [@HillHopkinsRavenel2016, Theorem 1.5]. So
+
+| Sphere | $S^2$ | $S^6$ | $S^{14}$ | $S^{30}$ | $S^{62}$ | $S^{126}$ | all others |
+|---|---|---|---|---|---|---|---|
+| Can $x$ and $y$ change places? | yes | yes | yes | yes | yes | not known | no |
+
+On $S^{126}$ it is [an open problem](/open/#problem-strong_kervaire_theta_6), though $\theta_6$ is claimed to exist: the question is whether one of them has order 2. (James's preface asks the question for $S^n$ in place of $S^{n-1}$, [which is a slip](/corrections/james_1976_preface_dimension/).)
+
+## A twist of order eight
+
+The Kervaire invariant also decides the order of a motion. Take all tangent vectors of the sphere $S^n$, and let each vector $v$ run along its great circle, by an angle that falls from $\pi$ for very short vectors to 0 for long ones. At $v=0$ the motion can be continued by the antipodal map. This is the *Dehn twist* $\tau$. For $n=1$ it is the twist of a cylinder. It moves only a bounded part of the space $TS^n$.
+
+How often must one twist until the result can be undone by a smooth deformation that also moves only a bounded part? For odd $n$ this never happens. For even $n$ Keating and Randal-Williams have the full answer [@KeatingRandalWilliams2021, Theorem 1.1, p. 1]:
+
+| $n$, even | 2, 6 | 14, 30 | 62 | all others |
+|---|---|---|---|---|
+| order of $\tau$ | 2 | 4 | 4 if $\theta_6$ exists | 8 |
+
+The reason is that $\tau^4$ can be pushed into a small disc, and there it is the diffeomorphism that belongs to [the Kervaire sphere](/notes/exotic-spheres/#the-kervaire-invariant) of dimension $2n+1$ [@KeatingRandalWilliams2021, Corollary 4.2, p. 4]. This sphere is the usual one exactly if there is a framed manifold of Kervaire invariant one in dimension $2n+2$. The dimensions 6, 14, 30, 62 and 126 give $n=2,6,14,30,62$. (The entry for 62 combines the theorem with the preprint discussed [below](#dimension-126).) For $n=2$ and $n=6$ a cross product, on $\mathbb{R}^3$ and on $\mathbb{R}^7$, undoes even $\tau^2$ (Proposition 3.1, p. 3).
+
+If the deformation need only be continuous, the order is 4 for every even $n\neq2,6$. If it must respect the symplectic structure, no power of $\tau$ can be undone.
+
 ## Why it stops
 
 Hill, Hopkins and Ravenel proved that $h_j^2$ does not survive for $j\geq7$ [@HillHopkinsRavenel2016, Theorem 1.1]. They construct a multiplicative cohomology theory $\Omega$ with three properties [@HillHopkinsRavenel2016, Theorems 1.6–1.8]:

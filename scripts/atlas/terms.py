@@ -177,6 +177,10 @@ class Vocabulary:
     parsed: dict[str, Term] = field(
         default_factory=dict, compare=False, repr=False
     )
+    # term -> normal form, filled by normalize()
+    forms: dict[Term, NF] = field(
+        default_factory=dict, compare=False, repr=False
+    )
 
     def by_length(self) -> list[Symbol]:
         return sorted(
@@ -185,6 +189,13 @@ class Vocabulary:
 
 
 # ---- parsing -------------------------------------------------------------------------------
+
+
+# Far above what the atlas has (135 characters, 3 levels, 12 equal summands): no value may exhaust the interpreter's stack or
+# keep the check busy.
+MAX_LENGTH = 2000
+MAX_DEPTH = 40
+MAX_SUMMANDS = 1000
 
 
 def parse(text: str, voc: Vocabulary) -> Term:
@@ -199,17 +210,36 @@ def parse(text: str, voc: Vocabulary) -> Term:
 @deal.raises(TermError)
 @deal.ensure(lambda text, voc, result: well_formed(result, voc))
 def _parse(text: str, voc: Vocabulary) -> Term:
+    if len(text) > MAX_LENGTH:
+        raise TermError(f"a value of {len(text)} characters")
     p = _Parser(text, voc)
     t = p.sum()
     p.ws()
     if p.pos != len(text):
         raise TermError(f"cannot read {text[p.pos :]!r} in {text!r}")
+    if _copies(t) > MAX_SUMMANDS:
+        raise TermError(f"more than {MAX_SUMMANDS} summands in {text!r}")
     return t
+
+
+def _copies(t: Term) -> int:
+    """How many summands stand there once every power is written out."""
+    match t:
+        case Sum(parts):
+            return sum(_copies(p) for p in parts)
+        case Ext(sub, quo):
+            return _copies(sub) + _copies(quo)
+        case Pow(base, k):
+            return _copies(base) * k
+        case Quot(base) | Compl(base):
+            return _copies(base)
+    return 1
 
 
 class _Parser:
     def __init__(self, text: str, voc: Vocabulary) -> None:
         self.s, self.pos, self.voc = text, 0, voc
+        self.depth = 0
         self.syms = voc.by_length()
 
     def ws(self) -> None:
@@ -229,18 +259,32 @@ class _Parser:
             parts.append(self.ext())
         return parts[0] if len(parts) == 1 else Sum(tuple(parts))
 
+    def deeper(self) -> None:
+        self.depth += 1
+        if self.depth > MAX_DEPTH:
+            raise TermError(f"nested too deeply: {self.s!r}")
+
     def ext(self) -> Term:
         first = self.quot()
         if self.eat("."):
-            return Ext(first, self.ext())
+            self.deeper()
+            rest = self.ext()
+            self.depth -= 1
+            return Ext(first, rest)
         return first
 
     def quot(self) -> Term:
         t = self.power()
+        quotients = 0
         while self.eat("/"):
             n = self.index()
             if n == 0:
                 raise TermError("a quotient by 0: write the group itself")
+            if isinstance(n, int):
+                prime_powers(n)  # raises for a number we cannot factor
+            quotients += 1
+            if quotients > MAX_DEPTH:
+                raise TermError(f"nested too deeply: {self.s!r}")
             t = Quot(t, n)
         return t
 
@@ -256,7 +300,9 @@ class _Parser:
         self.ws()
         if self.s.startswith("(", self.pos):
             self.pos += 1
+            self.deeper()
             inner = self.sum()
+            self.depth -= 1
             if not self.eat(")"):
                 raise TermError(f"missing ) in {self.s!r}")
             if self.eat("^_l"):
@@ -534,17 +580,23 @@ class NF:
         )
 
 
+MAX_FACTOR = 1_000_000
+
+
 @deal.raises(TermError)
 @deal.ensure(lambda n, result: math.prod(result) == abs(n))
 @deal.ensure(lambda n, result: all(_is_prime_power(q) for q in result))
 @deal.ensure(lambda n, result: _coprime(result))
 def prime_powers(n: int) -> tuple[int, ...]:
-    """Z/n as a sum of Z/p^e."""
+    """Z/n as a sum of Z/p^e. Raises for a number with two prime factors above `MAX_FACTOR`, or one above its square:
+    the orders that occur have small ones (the largest here is 4446092851200)."""
     n = abs(n)
     if n == 0:
         raise TermError("Z/0 is Z; write Z")
     out, p = [], 2
     while p * p <= n:
+        if p > MAX_FACTOR:
+            raise TermError(f"cannot factor {n}")
         if n % p == 0:
             q = 1
             while n % p == 0:
@@ -600,6 +652,17 @@ def _idempotent(voc: Vocabulary, nf: NF) -> bool:
 Resolver = Callable[[Sym], "Term | None"]
 
 
+def normalize(t: Term, voc: Vocabulary, resolve: Resolver | None = None) -> NF:
+    """The normal form of a concrete term. Without a resolver each term is brought to it, and the result checked,
+    once per vocabulary: a few thousand terms stand in all cells. Raises TermError and ExprError."""
+    if resolve is not None:
+        return _normal_form(t, voc, resolve)
+    nf = voc.forms.get(t)
+    if nf is None:
+        nf = voc.forms[t] = _normal_form(t, voc)
+    return nf
+
+
 @deal.raises(TermError, ExprError)
 @deal.post(nf_ok)
 @deal.ensure(
@@ -607,7 +670,9 @@ Resolver = Callable[[Sym], "Term | None"]
         result is None or resolve is not None or _idempotent(voc, result)
     )
 )
-def normalize(t: Term, voc: Vocabulary, resolve: Resolver | None = None) -> NF:
+def _normal_form(
+    t: Term, voc: Vocabulary, resolve: Resolver | None = None
+) -> NF:
     if not is_concrete(t):
         raise TermError("instantiate a family's value before normalizing it")
     return _nf(t, voc, resolve, 0)
@@ -958,6 +1023,30 @@ def tidy(t: Term, resolve: Resolver | None = None) -> Term:
     if not out:
         return Zero()
     return out[0] if len(out) == 1 else Sum(out)
+
+
+def drop_quotients(t: Term, zero: Callable[[str, int], bool]) -> Term:
+    """`t` without the summands S_n/m for which `zero(S, n)` holds (K^M_n(C)/m for n >= 1), also
+    inside an extension: 0.B is B and A.0 is A. Anything else stays as it is."""
+    match t:
+        case Quot(Sym(name, (int(n),)), int()) if zero(name, n):
+            return Zero()
+        case Sum(parts):
+            kept = tuple(
+                p for q in parts if (p := drop_quotients(q, zero)) != Zero()
+            )
+            if len(kept) < 2:
+                return kept[0] if kept else Zero()
+            return Sum(kept)
+        case Ext(a, b):
+            a, b = drop_quotients(a, zero), drop_quotients(b, zero)
+            if a == Zero():
+                return b
+            return a if b == Zero() else Ext(a, b)
+        case Pow(b, k):
+            b = drop_quotients(b, zero)
+            return Zero() if b == Zero() else Pow(b, k)
+    return t
 
 
 def _shown_parts(t: Term) -> int:

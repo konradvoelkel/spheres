@@ -40,7 +40,7 @@ The roadmaps to watch, all pull requests of `TauCetiProject/TauCetiRoadmap`:
 | Grothendieck–Witt and Witt rings, $K^{MW}$ | our draft `research/roadmaps/MilnorWittKTheory/`, `QuadraticFormInvariantsPartII` |
 
 **Paused until then**, not abandoned: the rest of the Betti realization functor; the completed $C_2$-sphere; the values $\pi_{b,b}$ of the smash powers of
-$\mathbb{G}_m$; stability (§3.6); model structures and base change for motivic spaces; the rational homology of $K(\mathbb{Z},n)$ and Serre's rational theorem.
+$\mathbb{G}_m$; stability (§3.6); model structures and base change for motivic spaces.
 **The pause ends** when #5273 and #7211 are merged and two questions are answered: who owns `GW` of symmetric bilinear forms, and where Morel's unstable theory
 goes. Then the statements move onto TauCeti's definitions, with §3.2 as the checklist.
 
@@ -74,7 +74,7 @@ Choices made with the code on 2026-12-18:
 | C4 | Our own exporter for the page of an argument, not LeanArchitect; look at Verso Blueprint again when it has a licence. The page type "Proof" is not on the public site yet | LeanArchitect ignores docstrings and has to be imported |
 | C8 | A quotient $A/n$ inside a value completed at $p$ is read as it stands ($K^M_2/8$) | `_killed` in `scripts/atlas/lean_terms.py` |
 | C9 | Two completed items carry the bound on `cd` for all primes, where the source needs one prime | the statements are weaker than the theorem, not wrong |
-| C10 | $q$ for a $p$-adic field is the number of elements of the residue field of its valuation ring (Konrad, 2026-12-21) | not built (§3.1) |
+| C10 | $q$ for a $p$-adic field is the number of elements of the residue field of its valuation ring (Konrad, 2026-12-21) | `residueOrder` in `Theory/Foundations/PadicFields.lean` |
 | C11 | CI checks a pull request with `LANE=1` | `.github/workflows/ci.yml` |
 | C13 | `theorem` is a step on the page of an argument, `lemma` is folded | one constant in `scripts/argument_page.py` |
 | C14 | New docstrings use LaTeX, and "Proof: …" as a second paragraph | |
@@ -84,6 +84,8 @@ Choices made with the code on 2026-12-18:
 | C18 | The interface is `TauCeti.IsFiberSequence` | one rename, before it is offered |
 | C20 | The evaluation maps of the classical groups are the first column $A\mapsto Ae_0$ | its fibre is the block $\operatorname{diag}(1,B)$ along which the atlas stabilizes |
 | C21 | `StarNormSqClass K` ($\bar a a=\lVert a\rVert^2$) is a class of ours | decide before offering it |
+| C22 | A motivic group with fixed primes inverted is its tensor product with $\mathbb{Z}[1/N]$, as before for the characteristic (2026-12-27; Konrad can overturn it) | `TENSOR_KINDS` in `scripts/atlas/lean_terms.py` |
+| C23 | $\mathbf{I}^n$ is the image of $\eta^{n+1}\colon\mathbf{K}^{MW}_n\to\mathbf{W}$, and $\mu_n$ as a sheaf the $n$-torsion of $\mathbb{G}_m$ (2026-12-27) | that $\mathbf{I}^n\cong\mathbf{K}^{MW}_n/h$ for $n\geq1$ is not proved in Lean |
 
 Numbers used without a letter:
 
@@ -127,10 +129,8 @@ In this order, unless TauCeti changes it.
 `build/lean.json` (written by `scripts/build_browser_data.py`) lists them with the reason under `skipped`.
 
 - **Can start now.**
-  - `g2_spin7_injective_at_2`: the groups are finitely generated, so localize at 2, or use an isomorphism modulo odd torsion; read the locator (Mimura) first.
-  - `ormsby_padic_hz_quotient`: define $q$ as in C10, then allow powers and $q$ in a bound, $\mathbb{Z}/2^{\nu_2(q^{m+1}-1)}$; rewrite the entry.
   - The symbols `Hmot`, `KadamsQ` and `pi_kq`: with the hidden theorem as a named hypothesis (24).
-  - $\operatorname{Spin}(n)$ and $E_6$ to $E_8$ with an involution, the stable split groups and the symbols of the first unstable sheaves:
+  - $\operatorname{Spin}(n)$ and $E_6$ to $E_8$ with an involution, the stable split $\operatorname{Spin}$ and the symbols of the first unstable sheaves:
     `research/motivic-groups.md` §6.
 - **After completion** (`dugger_isaksen_*`, `heller_ormsby_p_complete_*`, `stahn_tau_local_betti_*`, `gheorghe_isaksen_tau_local_betti`, `bgi_*`): the completions
   exist as notions on both sides, a map between them does not. Check first whether it can be defined without stability. Otherwise 38 (a). The τ-local rules
@@ -175,12 +175,6 @@ $H_{m+1}(K;H_0F)\to H_{m-d}(K;H_dF)\to H_m(E)\to H_m(K;H_0F)\to H_{m-d-1}(K;H_dF
 3. any base, by `arbitraryBaseSerreSpectralSequence…TwistedHomology` and `serreSpectralObjectPullbackAbutmentIso` (80 to 150 lines). Bundles over CW complexes
    do not need it.
 
-**Serre's rational theorem** (`serre_rational_*`; ours, paused, needs the sequence above). For odd $n$ by induction: if $S^n\to K(\mathbb{Z},n)$ is a rational
-homology isomorphism, the fibration $K(\mathbb{Z},n)\to *\to K(\mathbb{Z},n+1)$ gives $K(\mathbb{Z},n+1)$ the Betti numbers of $\Omega S^{n+2}$. The map
-$\Omega S^{n+2}\to K(\mathbb{Z},n+1)$ is not zero in the degrees $j(n+1)$, because $(S^{n+1})^j\to K(\mathbb{Z},n+1)$ pulls the $j$-th power of the generator back to
-$j!$ times the top class. So it is an isomorphism, its fibre is rationally acyclic, and the rational Hurewicz theorem gives $\pi_i(S^{n+2})\otimes\mathbb{Q}=0$. For
-even $n$ the unit tangent bundle $S^{n-1}\to V\to S^n$ has the rational homology of $S^{2n-1}$.
-
 **Blakers–Massey, and Freudenthal for $n$-connected spaces.** No atlas statement depends on them, and TauCeti plans them. The route is Rezk's
 ([*Proof of the Blakers–Massey theorem*](https://rezk.web.illinois.edu/freudenthal-and-blakers-massey.pdf), 19 January 2015, 9 pages, read in full) with one change
 (ours, not checked in Lean): his fibrewise truncation and descent (1.11–1.16) are replaced by Hatcher, Proposition 4K.1 (pp. 476–478), which only subdivides a cube.
@@ -221,17 +215,15 @@ of the build before stating 1,864 and 5,100 classes.
 
 ### 3.5 Over $C_2$
 
-- **`s1_w2`, $\pi^{C_2}_{1,2}=0$** (by hand, not in Lean): at the edge of the equivariant suspension theorem $\pi_{p+1}(S^p)=\mathbb{Z}/2$ maps onto the group, and its generator is the
-  image of η under the fibre inclusion. The equivariant Hopf map $S^{1+2\sigma}\to S^{1+\sigma}$ has underlying class η, so by naturality this image is the Hopf map
-  composed with a class of $\pi^{C_2}_{0,1}=0$. Missing: that Hopf map, its underlying class, the naturality. $\pi^{C_2}_{2,3}=0$ is the same with $\eta^2$.
-- **$\pi^{C_2}_{2,4}\cong(\mathbb{Z}/2)^2$**: `c2StablePi_two_four` gives $\mathbb{Z}/2$ times a kernel; left is that $\pi_{p+2}(S^p)$ injects. The sufficient condition of
-  `EquivariantStemOne.lean` fails here ($[\Sigma^p\mathbb{RP}^2,S^p]\cong\mathbb{Z}/4$ with image $\mathbb{Z}/2$); it needs that the top cell of $\mathbb{RP}^3$ splits off stably (by hand).
+- **The forgetful map in other weights.** Done: stems 1 and 2 in the weights 0 to 5, except `s2_w0`, by composition with the even Hopf map of weight 4 (`EquivariantHopfShift.lean`), and `s1_wm1` (`EquivariantNegOne.lean`).
+  Open: `s2_w0` and `s3_w1`, which say the same up to $\pi_2$. They need that $\eta^2$ is not an underlying class in weight $-1$; composition with the even Hopf map reduces this to
+  $\eta^3\neq0$ in $\pi_3$, which is not in the library. Also open: $\eta$ in the weights $-3$ and below.
 - **The stable underlying map** $\pi^{C_2}_{s,w}\to\pi^s_s$, in this order: (1) the sign suspension for $b=0$: `repCube 0` is the south pole; show `smash 0 0 0 1 (southPole, c) = c`
   coordinatewise (`dep = 2`, `den = 4`), so `signCubeSmash 0 = repCube 1`; (2) the two permutations act by $\pm1$: `permSphere (signPerm p q)` has degree
   $(-1)^{p-q}$, but acts by a sign only stably, since $(-\iota)\circ\alpha=-\alpha+[\iota,\iota]\circ H(\alpha)$; `congrEquiv (trivRot a b)` is $(-1)^b$ for $n\ge2$;
   (3) `sphereSuspensionHom` commutes with a reindexing that fixes the last coordinate, hence the ρ-suspension; (4) signs $\varepsilon_n$ that make a cocone. Then: `C2StablePi` does not
   depend on its start, and `c2Stab` is a homomorphism.
-- `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w` do not follow from the exact sequence alone; no route is written.
+- `fixed_points_split_2w` (a section on the line $s=2w$, $0\le w\le30$) does not follow from the square $f\wedge f$, which is not additive there; no route is written.
 - **Spheres as one-point compactifications** (L, optional): `LSph V` as the one model, its smash product by $x\wedge y=(x,y)$; about 1,500 lines would become 300 to
   400. Open: fixed points, $S^0$, and `ComplexRealization.lean`.
 
@@ -285,8 +277,8 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
   both suspensions are compared with TauCeti's up to coordinate permutations (`EquivariantUnderlying.lean`), what is open is
   the sign suspension for `b = 0` (`S^{0σ} = S⁰`, smashing with the south pole), that the two permutations act by `±1`
   on the stable stems, and with that a cocone of the underlying maps on the `ρ`-suspensions, up to signs. For the fixed-point map `c2StableFixedPoints`: that it commutes with `c2Stab` and the unstable
-  `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proofs of
-  `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w`.
+  `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proof of
+  `fixed_points_split_2w`.
 - Refactoring towards mathlib (§3.3, §3.7). Konrad decides when a file of
   `research/lean-upstream.md` goes upstream. Small things left:
   - `essentiallySmall_homologicalComplex` (`GrothendieckWittSheaf.lean`), `isDistinguishedAt_of_dvd`, `prime_coe`: TauCeti has
@@ -352,9 +344,6 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
 - Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.
 - Ext in Lean beyond t ≤ 30 (over ℂ, classical, modulo τ): the fast check (`MotivicBitCheck.lean`) stops at 30 because it encodes ξ₁ to ξ₄ only. Next: a fifth variable, rows by weight and
   only modulo τ, one proof per degree; from t = 34 on `pairCheck` must allow units with a higher power of τ. The plan and the measurements are in `research/verified-programs.md` §7.
-- `fixed_points_split` ($s>2w$) by the section $F(t,u,v)=f(t,u)\wedge f(t,v)$, additive because $t$ is shared (sharing more coordinates gives
-  the smaller weights; needed at one stage past Freudenthal's range only), and `fixed_points_onto_2w` by $f\wedge f$ in the same file. To build:
-  $S^n\wedge S^n$ with the swap as $S^{2n,n}$, and the degree of the diagonal on fixed points.
 - PaperLib reused without depending on it (efforts `paperlib_*`):
   mirror its `adamsDenom` to kernel-check the values of `adamsM` (`Core.lean`) for $s=4,\dots,22$ (mathlib only,
   Apache-2.0 attribution).
@@ -383,7 +372,7 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
 
 ## 5. Traps
 
-**The machine.** Each checkout needs its own `lean/.lake` of 11 to 14 GB; check `df -h` first. Packages cannot be shared by hard links: Lake writes absolute
+**The machine.** Each checkout needs its own `lean/.lake` of 17 to 18 GB (2026-12-27); check `df -h` first. Packages cannot be shared by hard links: Lake writes absolute
 paths into them. `git clone --local` of the packages works only if the copies are marked as partial clones too (`extensions.partialClone`,
 `remote.origin.promisor`, `remote.origin.partialclonefilter`) and stand at the new revisions before `lake update`. A full build log can reach several GB: filter it,
 never keep it whole.
@@ -391,7 +380,7 @@ never keep it whole.
 **"incompatible header"** means an `.olean` of an older toolchain. `lake build <module>` for that module repairs it. A fresh checkout can also miss TauCeti modules;
 build them one by one the same way.
 
-**Raising the pin** (steps in `lean/README.md`). A pin raise costs a build of TauCeti from source: 20 to 31 minutes on Konrad's machine, about an hour in CI. What broke so far:
+**Raising the pin** (steps in `lean/README.md`). A pin raise costs a build of TauCeti from source: 20 to 31 minutes on Konrad's machine when it is free, 60 to 80 in CI. What broke so far:
 
 | Raise | What broke | The fix |
 |---|---|---|

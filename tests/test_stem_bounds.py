@@ -5,16 +5,21 @@ from __future__ import annotations
 
 import csv
 import gzip
+import itertools
 import json
 from pathlib import Path
+from random import Random
 
+import pytest
 import yaml
 from ext_published_ranges import (
     STATED,
     TMF_TORSION,
     Seen,
+    Table,
     adams_summand,
     direct,
+    hidden,
     image_of_j,
     ranges,
 )
@@ -92,10 +97,17 @@ def test_the_published_ranges() -> None:
     assert exact == {
         91: 5, 92: 5, 93: 8, 94: 7, 95: 16, 96: 10, 97: 7, 98: 6, 101: 7, 102: 9, 105: 6, 108: 3, 109: 6, 110: 12,
     }  # fmt: skip
-    # narrower by research/stems-push.md, section 18
     ends = {n: (low, high) for n, low, high in doc["rows"]}
+    # narrower by research/stems-push.md, section 18
     assert {n: ends[n] for n in (112, 113, 116, 119, 120, 121, 127, 128)} == {
-        112: (7, 9), 113: (7, 10), 116: (8, 9), 119: (8, 14), 120: (4, 7), 121: (3, 9), 127: (16, 24), 128: (9, 20),
+        112: (7, 9), 113: (7, 8), 116: (8, 9), 119: (8, 14), 120: (4, 7), 121: (7, 9), 127: (18, 24), 128: (10, 20),
+    }  # fmt: skip
+    # and by section 22
+    assert {n: ends[n] for n in (114, 115, 124, 125, 126)} == {114: (6, 8), 115: (12, 13), 124: (6, 7), 125: (2, 4), 126: (5, 8)}  # fmt: skip
+    # lower ends that need the targets below the stem counted once (research/stem-bounds.md, section 6)
+    assert {n: ends[n][0] for n in (100, 107, 117, 129, 130, 132, 134, 135, 140, 141, 146, 147, 149, 152, 154, 157)} == {
+        100: 6, 107: 7, 117: 5, 129: 14, 130: 9, 132: 4, 134: 8, 135: 13, 140: 3, 141: 5, 146: 8, 147: 7, 149: 2, 152: 8,
+        154: 3, 157: 2,
     }  # fmt: skip
     # the entries that state only an order agree with the count
     atlas = yaml.safe_load(
@@ -161,14 +173,119 @@ def test_the_count_of_a_range() -> None:
     assert ranges(table, seen=both)[21] == (1, 1)
     assert ranges(table, seen=Seen({(20, 9): 1}, j=False))[20] == (1, 2)
     # recorded as hit on page 4, without a source: the undetermined class of stem 21 dies on it
-    lost = [*table, row(20, 8, 4, null)]
+    lost = [*table, row(20, 9, 4, null, "1")]
     assert ranges(lost)[20] == (2, 2)
     assert ranges(lost)[21] == (0, 0)
+    with pytest.raises(ValueError, match="no open class"):
+        ranges([*table, row(20, 7, 4, null)])
+    # two classes of stem 21 share one target: one of them, or their sum, survives
+    shared = [
+        row(20, 12, 9000, null),
+        row(21, 5, 9997, null),
+        row(21, 5, 9996, null, "1"),
+        row(21, 7, 9997, null),
+    ]
+    assert ranges(shared)[21] == (2, 3)
+    # a class of the stem is lost as a source or as a target, not twice
+    both_ways = [
+        row(20, 12, 9000, null),
+        row(21, 5, 9997, null),
+        row(22, 2, 9997, null),
+    ]
+    assert ranges(both_ways)[21] == (0, 1)
     # the image of J in stem 15: filtrations 4 to 8
     assert image_of_j(15) == [4, 5, 6, 7, 8]
     j = [row(15, s, 9000, null) for s in range(4, 9)] + [row(16, 1, 9998, null)]
     assert ranges(j)[15][0] == 4
     assert ranges(j, seen=Seen())[15][0] == 5
+
+
+def made_up(random: Random) -> tuple[list[dict[str, str]], dict[int, int]]:
+    """A spectral sequence in the stems 20 to 23 with random differentials, and the number of classes that survive in each."""
+    null = "[NULL]"
+    classes = [
+        (n, s, i)
+        for n in range(20, 24)
+        for s in range(2, 12)
+        for i in range(random.choice((0, 0, 1, 1, 2)))
+    ]
+    random.shuffle(classes)
+    free = set(classes)
+    rows = []
+    for n, s, i in classes:
+        targets = [t for t in free if t[0] == n - 1 and t[1] >= s + 2]
+        if (n, s, i) in free and targets and random.random() < 0.6:
+            t = min(targets)
+            free -= {(n, s, i), t}
+            r = t[1] - s
+            rows.append(row(n, s, 10000 - r, str(t[2]), str(i)))
+            rows.append(row(t[0], t[1], r, str(i), str(t[2])))
+    rows += [row(n, s, 9000, null, str(i)) for n, s, i in free]
+    return rows, {n: sum(c[0] == n for c in free) for n in (20, 21, 22)}
+
+
+def test_the_count_on_tables_with_hidden_differentials() -> None:
+    """The count finds the truth back when differentials are hidden and permanent classes are called undetermined. The second half
+    matters: if only the true sources are open, all of them must die, and a lower end that is too high could not show."""
+    random = Random(1)
+    sharp = 0
+    for seed in range(300):
+        rows, truth = made_up(random)
+        assert all(ranges(rows, last=22)[n] == (truth[n],) * 2 for n in truth)
+        blind = ranges(hidden(rows, 2 + seed % 4, 0.5, seed), last=22)
+        for n, order in truth.items():
+            low, high = blind[n]
+            assert low <= order <= high
+            sharp += low == order < high
+    assert sharp > 100
+
+
+def most_lost(table: Table, stem: int) -> int:
+    """The largest loss by trying all maps from sources to targets."""
+    classes = [
+        (k, i)
+        for k in {*table.permanent, *table.undecided}
+        for i in range(table.permanent[k] + len(table.undecided.get(k, ())))
+    ]
+    sources = [
+        (k, i, first)
+        for k, pages in table.undecided.items()
+        if k[0] in (stem, stem + 1)
+        for i, first in enumerate(pages)
+    ]
+    best = 0
+    for choice in itertools.product(
+        *([None, *(c for c in classes if c[0][0] == k[0] - 1)] for k, _, _ in sources)
+    ):  # fmt: skip
+        used = [
+            (s, t)
+            for s, t in zip(sources, choice, strict=True)
+            if t is not None
+        ]
+        places = [(k, i) for (k, i, _), _ in used] + [t for _, t in used]
+        if len(set(places)) == len(places) and all(
+            t[0][1] >= k[1] + first for (k, _, first), t in used
+        ):
+            best = max(best, len(used))
+    return best
+
+
+def test_the_count_against_all_maps() -> None:
+    random = Random(2)
+    for _ in range(150):
+        table = Table()
+        for n, m in ((9, 2), (10, 3), (11, 2)):
+            for _ in range(m):
+                k = n, random.randint(2, 9)
+                table.undecided.setdefault(k, []).append(random.randint(2, 4))
+        for n in (9, 10):
+            table.permanent[n, random.randint(2, 9)] += 1
+        size = 4
+        # a place of `ends` lists its open classes first here as well: which class of a place is hit does not matter
+        assert table.ends(10, lambda _, n: n) == (
+            size - most_lost(table, 10),
+            size,
+        )
 
 
 def test_the_groups_behind_stem_94() -> None:

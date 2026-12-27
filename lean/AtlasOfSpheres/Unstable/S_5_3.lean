@@ -44,4 +44,70 @@ theorem pi_8_5_of_s_5_3_c :
   sorry
 -- ATLAS-STUB-END: pi_8_5_of_s_5_3_c
 
+-- ATLAS-STUB-BEGIN: pi_4_s_5_3_weight_2  sha256:5c610ffaaeea16ef
+/-- Atlas `pi_4_s_5_3_weight_2`: $`\pi_{6,2}(S^{5,3})`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_5/2 + K^M_2/3 + K^M_4/2 . K^M_3/2 . K^M_2/8 . K^M_1/2 + Z/2`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_4_s_5_3_weight_2/). -/
+theorem pi_4_s_5_3_weight_2 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 8) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) 2) X3 (X2) ∧ AbSheaf.Iso (UnstablePi k (MotSphere k 5 3) 6 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 5) 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) 3) (AbSheaf.sum (X3) (AbSheaf.const k (ZMod 2))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_4_s_5_3_weight_2
+
+-- ATLAS-STUB-BEGIN: pi_4_s_5_3_weight_3  sha256:b2e89140cf9242ef
+/-- Atlas `pi_4_s_5_3_weight_3`: $`\pi_{7,3}(S^{5,3})`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_4/2 + K^M_1/3 + K^M_3/2 . K^M_2/2 . K^M_1/8 + Z/2`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_4_s_5_3_weight_3/). -/
+theorem pi_4_s_5_3_weight_3 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) 8) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X2 (X1) ∧ AbSheaf.Iso (UnstablePi k (MotSphere k 5 3) 7 3) (AbSheaf.sum (AbSheaf.modN (KMSm k 4) 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 3) (AbSheaf.sum (X2) (AbSheaf.const k (ZMod 2))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_4_s_5_3_weight_3
+
+-- ATLAS-STUB-BEGIN: pi_4_s_5_3_weight_4  sha256:ca540222d46878c2
+/-- Atlas `pi_4_s_5_3_weight_4`: $`\pi_{8,4}(S^{5,3})`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_3/2 + K^M_2/2 . K^M_1/2 + Z/24`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_4_s_5_3_weight_4/). -/
+theorem pi_4_s_5_3_weight_4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.Iso (UnstablePi k (MotSphere k 5 3) 8 4) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 2) (AbSheaf.sum (X1) (AbSheaf.const k (ZMod 24)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_4_s_5_3_weight_4
+
+-- ATLAS-STUB-BEGIN: pi_4_s_5_3_weight_5  sha256:aebe7dcadca2ebe1
+/-- Atlas `pi_4_s_5_3_weight_5`: $`\pi_{9,5}(S^{5,3})`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_2/2 + K^M_1/2 + Z/2`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_4_s_5_3_weight_5/). -/
+theorem pi_4_s_5_3_weight_5 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 5 3) 9 5) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 2) (AbSheaf.const k (ZMod 2)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_4_s_5_3_weight_5
+
+-- ATLAS-STUB-BEGIN: pi_4_s_5_3_weight_6  sha256:a4d7ea1b0087ef7d
+/-- Atlas `pi_4_s_5_3_weight_6`: $`\pi_{10,6}(S^{5,3})`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_1/2 + Z/2`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_4_s_5_3_weight_6/). -/
+theorem pi_4_s_5_3_weight_6 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 5 3) 10 6) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 2) (AbSheaf.const k (ZMod 2))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_4_s_5_3_weight_6
+
+-- ATLAS-STUB-BEGIN: pi_4_s_5_3_weight_7  sha256:8b3b061c6822ecfa
+/-- Atlas `pi_4_s_5_3_weight_7`: $`\pi_{11,7}(S^{5,3})`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: Z/2.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_4_s_5_3_weight_7/). -/
+theorem pi_4_s_5_3_weight_7 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 5 3) 11 7) (AbSheaf.const k (ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_4_s_5_3_weight_7
+
 end AtlasOfSpheres.Unstable

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
+from atlas.checks import check_all
 from atlas.kinds import cell_key
 from atlas.model import Atlas
 from conftest import CHECKED, ValidateCodes, minimal
@@ -128,3 +129,80 @@ def test_a_contradiction_is_an_error(
     validate_codes: ValidateCodes,
 ) -> None:
     assert validate_codes(with_sequence(values)) == (["E096"] if bad else [])
+
+
+@pytest.mark.parametrize(
+    "groups, wrong",
+    [
+        # 0 → π_4(S^2) → π_5(S^3) → π_5(S^5) → 0: each three neighbours are possible, and the whole need not be
+        (("Z/2", "Z/4", "Z/2"), ""),
+        (("Z/2", "Z/4", "Z/4"), "order"),
+        (("Z", "Z^2", "Z"), ""),
+        (("Z", "Z", "Z"), "rank"),
+        # an open group in between: nothing to add up
+        (("Z/2", None, "Z/4"), ""),
+    ],
+)
+def test_a_run_between_two_zeros_cancels(
+    groups: tuple[str | None, ...], wrong: str
+) -> None:
+    cells = {(5, 6): "0", (2, 3): "0"}
+    cells |= {
+        at: g
+        for at, g in zip([(2, 4), (3, 5), (5, 5)], groups, strict=True)
+        if g
+    }
+    d = with_sequence(cells)
+    said = [f.message for f in check_all(d) if f.code == "E096"]
+    assert (len(said) == 1 and wrong in said[0]) if wrong else said == []
+
+
+def test_a_sequence_with_too_many_parameters_is_a_finding() -> None:
+    d = with_sequence({(2, 4): "Z/2"}, params=[*"niuvwxyz"])
+    assert any("combinations" in f.message for f in check_all(d))
+
+
+def test_a_conjecture_beside_a_proved_value_is_not_read() -> None:
+    """The entry with a conjectured value stands before the table's proved one in the cell; the sequence goes past it."""
+    around = {(5, 6): "0", (2, 4): "Z/2", (5, 5): "0"}
+    d = with_sequence(around)
+    guess = {
+        **minimal()["entries"][0],
+        "id": "a_guess",
+        "atlas": "cl",
+        "target": {"n": 2},
+        "source": {"i": 4},
+        "base": {"id": "integral"},
+        "status": "conjecture",
+        "value": {"latex": "\\mathbb{Z}/3", "plain": "Z/3"},
+    }
+    del guess["implications"], guess["lean"]
+    d["entries"].append(guess)
+    assert value(d, 2, 4).origin_id == "a_guess"
+    assert value(d, 3, 5).plain == "Z/2"
+    # alone, the conjecture forces nothing
+    d["tables"][0]["cells"].pop(1)
+    assert value(d, 3, 5) is None
+
+
+def test_the_groups_lie_over_the_same_bases(
+    validate_codes: ValidateCodes,
+) -> None:
+    """E097 where one atlas of a sequence has a base another lacks: the engine asks the first atlas only."""
+    d = with_sequence({(3, 3): "Z"})
+    d["atlases"].append(
+        {**d["atlases"][1], "id": "cl2", "path": "cl2", "label": "second"}
+    )
+    d["sequences"][0]["terms"][2]["atlas"] = "cl2"
+    assert "E097" not in validate_codes(d)
+    d["vocabularies"]["bases"].append(
+        {
+            "id": "special",
+            "label": "special",
+            "symbol": "",
+            "properties": ["integral"],
+            "specializes": ["integral"],
+        }
+    )
+    d["atlases"][-1]["bases"] = ["integral", "special"]
+    assert "E097" in validate_codes(d)
