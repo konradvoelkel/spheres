@@ -31,7 +31,7 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
   "the Lean statement is weaker than the text" (field `lean.weaker`, with a test), and then the faithful statements that need no new notion
   ($\theta_5$, the 2-primary parts, the image of $J$).
 - [ ] formal-conjectures (efforts `formal_conjectures_*`): contributing needs a Google CLA signed by Konrad and an issue first. Candidates: a referencing PR for `Millennium/Poincare.lean` (Behrens–Hill–Hopkins–Mahowald 2020, Isaksen–Wang–Xu 2023 as sources of `smooth_known_cases`); a new file for the Barratt–Mahowald exponents of odd spheres; the open stable stems as `@[question value]` items (ask on the #Formal-conjectures Zulip channel first whether they want value questions). Konrad talks to the maintainers of both first. Tau Ceti's roadmap job board could take "Toda's stable stems through 19, cell by cell" with atlas ids as the acceptance list.
-- [ ] Papers to obtain for the literature campaign: `research/literature/for-konrad-pdfs.md` (local), §1 (Oka's three Hiroshima papers, open access on Project Euclid; lower priority Morel's rationalized preprint, Friedlander AM 104) and §2 (cited pre-1960 classics); §3 lists what could not be obtained.
+- [ ] Papers to fetch by hand, which the sites refuse to a program: the local lists in `research/literature/` (from 2027-01-03 on, Konrad).
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 - [ ] The history (`web/content/essays/history.md`, `research/history-lens.md`): Konrad reads the reworked draft; sources still to get for it are listed in the lens.
 - [ ] Konrad: the GitHub settings still missing on 2026-12-16: a ruleset on `main` (no force push, no
@@ -65,7 +65,7 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 ### Faults
 
-- [ ] The full SEO audit of the live site before v0.11.0, once the lighter pages are deployed (Konrad, 2026-12-27).
+- [ ] The full SEO audit of the live site before v0.11.0 (Konrad, 2026-12-27); in work.
 - [ ] Server repo (role `spheres`), not here: a redirect for `//about/` (answers 200), HSTS
   `includeSubDomains`, `security.txt`.
 
@@ -85,10 +85,8 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 Done when readers can suggest a value and report a mistake, a moderator accepts it, and it reaches the site without a terminal.
 
-- [ ] Write path on the staging site, switched on 2026-12-06: the live checks (submit,
-  `/mod` login, a test submission and a report of a mistake rejected), then the Playwright smoke
-  against the live origin (no real test draft: Konrad, 2026-12-21, no longer needed). Konrad, later (2026-12-21): review the new privacy text and Impressum line (Claude API paragraph:
-  Anthropic's DPA/SCC wording).
+- [ ] Write path, what is left: a report of a mistake and the Playwright smoke tried against the live origin; Konrad reviews the privacy text and the Impressum line (Claude API paragraph: Anthropic's DPA/SCC wording).
+- [ ] "Validate" on `/mod` takes about a minute and 1 GB on the server (measured 2026-12-27 beside the service): find out where the time goes in `contrib.apply`. Not urgent.
 - [ ] Later (Konrad, 2026-12-06: "we can later split keys, not now"): split the site build out of the unit that
   holds the deploy key (a malicious package in the locked set could push to the repo during a build); needs a
   change in `service/publish.py` and the role. Once the repository takes pull requests, before the first outside
@@ -116,6 +114,11 @@ the atlas, not an item here.
   2026-12-07.
 - [ ] New literature: until the weekly stage of the leads pipeline runs, go through the daily leads by hand (read up to
   2026-12-26) and hand what is relevant to the literature campaign.
+- [ ] Claims from `openai/math` (chromatic splitting, Curtis, Kervaire classes at 3, the Lean proofs on the 4-sphere): look now and then for a check by people outside OpenAI, then change the status. None found by 2026-12-27.
+- [ ] A second check of our $d_2$, products and Massey products over the classical Steenrod algebra against Chua's data set (Zenodo 6329875), and of the $C_2$ tables against Ma's charts (Zenodo 15833252). Only if wanted.
+- [ ] `stab_mspin_edge` holds here over every perfect field of characteristic not 2, but the cited Proposition 3.1.3 of Asok, Hoyois and Wendt is said to assume an infinite field (not read again): a source for finite fields, or the condition `infinite` in the rule.
+- [ ] Five places with errors in arXiv 1811.03940, 1808.08385 and 2001.01758: compare the published versions, then enter them (`research/motivic-tasters-ideas.md` §2, not merged yet).
+- [ ] `WeibelKBook` has no publisher in `data/atlas.yaml`.
 - [ ] Baer 2026 (arXiv 2609.23984; SPEC §2.3.2), what is left: the groups behind the orders, where a source gives them (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
 - [ ] Mahowald 1967, Table 4.2: 69 cells of the stems 33 to 40 cite it as a second source. Left: the 2-primary parts of 6 cells of `near_stable_groups_stems_35_87` and the orders at $(20,35)$ and $(16,36)$ of `exact_orders_stems_34_50`, which it has too (`research/mahowald-ideas.md` §2.9);
   and whether cells that an older table prints should keep the mark "concluded here", which now belongs to the whole table.
@@ -157,7 +160,7 @@ over finite fields until after v1.0.
   Lean: all five groups are defined (`ExceptionalGroups.lean`), proved are only the groups of $G_2$ and $F_4$ in degrees 1 to 5, with the fibre sequence $\operatorname{SU}(3)\to G_2\to S^6$ and the action of $F_4$ on $\mathbb{OP}^2$ (that the stabilizer is $\operatorname{Spin}(9)$ is not proved); for $E_7$ and $E_8$ the identities behind the definitions (Yokota's Lemma 4.1.1, the Jacobi identity of $\mathfrak{e}_8^{\mathbb{C}}$) are proved, some further facts only checked numerically (`research/lean-plan.md` §2, D9). Not all of these maps are stated or proved yet
   ($G_2\to S^6$, $\operatorname{SU}(3)\to G_2$, $G_2\to\operatorname{SO}(7)$, $\operatorname{Spin}(9)\to F_4$).
 - [ ] Homogeneous spaces (`research/homogeneous-spaces-plan.md`): programme 1 goes on with the second unstable sheaf of $\operatorname{Spin}_n$ and with $\operatorname{Sp}_{2m}$, $m\geq4$, below the weights of `research/motivic-groups-lower-weights.md`. Programmes 2 to 4 are not begun.
-- [ ] The motivic groups (G7), what stays open after the atlases of SPEC §13.54 and §13.56: over fields without an algebraically closed subfield, the maps behind the first unstable sheaves of $\operatorname{Spin}_n$: $\GWsh^0_m\to\mathbf{I}^m$ or $\KM_m/2$ for odd $n$ (Wendt suspects $0$; it is $0$ for even $m\geq6$ in weights $b\geq m$ and for odd $m$ in weights $b\geq1$; for $m=8$ in weight $0$ it is not), and into $\KMW_m\oplus\KMW_{m+1}$ for even $n$; in Lean, $F_4$ to $E_8$, the stable groups and the maps (`research/motivic-groups.md` §4);
+- [ ] The motivic groups (G7), what stays open after the atlases of SPEC §13.54 and §13.56: over fields without an algebraically closed subfield, the maps behind the first unstable sheaves of $\operatorname{Spin}_n$: $\GWsh^0_m\to\mathbf{I}^m$ or $\KM_m/2$ for odd $n$ (Wendt suspects $0$; it is $0$ for even $m\geq6$ in weights $b\geq m$ and for odd $m$ in weights $b\geq1$; for $m=8$ in weight $0$ it is not), and into $\KMW_m\oplus\KMW_{m+1}$ for even $n$; $\pi_6(E_6)$, how $\mathbf{H}^{4-b,5-b}$ is attached in $\pi_5(E_6)$, then $\pi_5(F_4)$; a second test at the prime 2, which `tests/test_real_points.py` cannot see; in Lean the statements stand, nearly all without a proof (`research/motivic-groups.md` §4);
   the misprint in Proposition 3.15 of Asok–Fasel (1204.4538v3), once the journal version is compared. On the $C_2$ floor (§13.57): the stable $\operatorname{Sp}$ and $\operatorname{Spin}$ in positive weight, $\pi_{1+2\sigma}$ of the exceptional groups, both without a source; in Lean, $\operatorname{Spin}(n)$, the exceptional groups and the maps.
   J from $\operatorname{SO}(n)$ is from memory, not to be entered. After our own values (§13.60): a form in the schema for a value known by its layers and for a splitting with localized summands; a source for the
   Adem relations of the motivic Steenrod algebra at odd primes, so that the tables away from small primes can be `citation_checked`.
@@ -169,19 +172,21 @@ over finite fields until after v1.0.
 - [ ] Bounds for the stems 91 to 177 (`research/stem-bounds.md`): products of known families as further lower bounds. The arguments of §6 there, for the stems 94 to 96, 102, 103, 105 and 106, are read by other instances of Claude only, not refereed.
 - [ ] The stems 99 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): in
   104 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `research/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of up to 11 minutes (`data/ext/README.md`); the runs of an hour and 32 GB per prime are to be done when the machine is free. Open there for Konrad (§4): the bounds as cells, Table A3.5 to stem 1000 as entries, two entries for `/corrections/`, publishing `oddnov`.
-- [ ] The push for new stems, `research/stems-push.md`: 85, 86, 93, 94, 96, 102, 105, 108, 109 and 110 are in the atlas as concluded here, the 2-primary part of 101 too, and orders with short lists at 2 in 95 and 98 (ours, unrefereed; the weak points are in §§10 to 23). Open: the group in 95; in 98 three differentials of the complex CW_sigma_nu_eta (§21); in 106 the order; 104 (§6); whether $h_1x_{113,9}$ is permanent, for 113 and 114 (§22); stem 273 at 3 (§7);
+- [ ] The push for new stems, `research/stems-push.md`: 85, 86, 93, 94, 96, 102, 105, 108, 109 and 110 are in the atlas as concluded here, 101 too, and orders with short lists at 2 in 95 and 98 (ours, unrefereed; the weak points are in §§10 to 23). Open: the group in 95; in 98 three differentials of the complex CW_sigma_nu_eta (§21); in 106 the order; 104 (§6); whether $h_1x_{113,9}$ is permanent, for 113 and 114 (§22); stem 273 at 3 (§7);
   for stem 96 a proof of $d_8(x_{97,7}[0])=x_{96,15}[0]$ in the cofibre of 2 that does not use the cofibre of τ (§17); for stem 101 a second proof of $d_4(z)$ (§14, weak point a); for §18 a second program for the four entries of $C\tau$ and for the ones the lower ends in 127 and 128 use.
-- [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): the full Leibniz rule with all classical $d_2$ (needs a longer product table, a run to ask for), differentials from hidden extensions in $C\tau$,
-  extensions as facts that rule E reads (`research/tau-extensions.md` §7), what the extensions beyond stem 90 say about the stems. The arguments have been read by a second instance of Claude, not by a person who knows the subject.
+- [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): the full Leibniz rule with all classical $d_2$ (the product table to stem + filtration 170 is there; in work), Moss's theorem with its crossing hypothesis checked from the ledger, the length of the differential on $Q_2$ in stem 57 by an argument of our own, differentials from hidden extensions in $C\tau$,
+  extensions as facts that rule E reads (`research/tau-extensions.md` §7), what the extensions beyond stem 90 say about the stems. In the cofibres of 2 and $\nu$ modulo $\tau$, 159 and 161 classes are checked for differentials only to page 14 (`research/hidden-extensions.md` §5). The arguments have been read by a second instance of Claude, not by a person who knows the subject.
 - [ ] Unstable groups in the stems 51 to 89, 13 to 18 below the stable range (`research/unstable-groups-plan.md` §16): 28 groups with a list of candidates, 84 open; a second source for the groups with $s-n\ge17$.
-- [ ] Unstable groups in the stems 33 to 50 (`research/unstable-groups-plan.md`): from the published orders to the groups, 122 of them outside the metastable range. In the atlas are the groups of §7, §8, §10, §13 to §15 and §17. Open: 121 groups, among them $(18,40)$ with two candidates. After new 2-primary groups in the stems 43 to 50: `scripts/tables/integral_unstable.py --write`.
+- [ ] Unstable groups in the stems 33 to 50 (`research/unstable-groups-plan.md`): from the published orders to the groups, 122 of them outside the metastable range. In the atlas are the groups of §7, §8, §10, §13 to §15 and §17. Open: 121 groups, among them $(18,40)$ with two candidates. A second reader for $(10,43)$; of the 104 differentials decided by hand, 99 agree with a second program, which cannot prove them, and 53 groups rest on them. After new 2-primary groups in the stems 43 to 50: `scripts/tables/integral_unstable.py --write`.
 - [ ] Unstable groups in the stems 51 to 89 (`research/unstable-groups-plan.md` §9): whether the stable classes $p_1$ (70), $x_1$ (79), $h_2h_4h_6$ (81), $gh_6+h_2e_2$ (83), $h_1f_2$ (85) and $h_1^2c_3$ (87) lift to the spheres with $s-n\leq12$; a second source for $\theta_5$ on $S^{55}$ and $S^{56}$.
 - [ ] A fast program of our own that reproduces Baer's data for the unstable Adams spectral sequence (Konrad, 2026-12-27; the goal behind it is in `docs/DECISIONS.md`, "Data and sources"): $E_2$ for all spheres to $s+f=76$, the maps $E$, $H$, $P$, the compositions, and the differentials $d_2$ to $d_8$. So far we have a Python script for $E_2$ to $s+f=27$ (`scripts/tables/unstable_ext.py`); the scripts `scripts/stems/unstable_*.py` start from his pages. His differentials use stable ones, for which we use published data too.
 - [ ] More spectral sequence computations, for later (Konrad, 2026-12-26), by what they would give; every long run is to be asked for:
-  1. *mmf over ℂ*: Ext over $A(2)$ and the map to it from the sphere, for the differentials and extensions that Isaksen, Wang and Xu get by comparison with mmf (`research/stems-procedure.md` §2, row 5; `research/several-spectra-plan.md` §4, stage 5). Small runs.
-  2. *A longer product table over ℂ*, for the full Leibniz rule (the item above on rules). The program exists, one long run.
+  1. *mmf over ℂ*: Ext over $A(2)$ and the map to it from the sphere, for the differentials and extensions that Isaksen, Wang and Xu get by comparison with mmf (`research/stems-procedure.md` §2, row 5; `research/several-spectra-plan.md` §4, stage 5). Small runs; first the error at which `ext_motivic.py` stops over $A(2)$ at $t=140$ (`research/tau-multiples.md` §8).
+  2. *`cmot` beyond stem + filtration 280*: needs a new format of the save file, and an option to open it read-only for the tables.
   3. *Ext over ℝ* beyond stem + filtration 45, for Milnor–Witt degree 11 from stem 25 on (the item on ℝ above). Probably needs `cmot` over ℝ instead of the Python script.
   4. *The prime 3* from stem 261 to about 400: `oddnov`, about an hour and up to 32 GB (`research/odd-primes.md`). $E_2$ only; the differentials are the bottleneck.
+- [ ] What stays undecided from the works of single authors: the first table of each `research/*-ideas.md`. Fourteen ideas of 2026-12-27 are built on a branch, to be merged after v0.11.0.
+- [ ] Weak chromatic splitting: read the two inputs of Beaudry and Schlank that we took as given, Nave (powers of $\beta_1$ at height $p-1$) and Henn, Karamanov and Mahowald 2013. Low priority.
 - [ ] The general engine for several spectra (`research/several-spectra-plan.md`): stages 0 to 3 built, the engine is the reference; of stage 4 the cofibre of σ is computed and left out of the standard run for now (§12). The rest waits for Konrad.
 
 ### Lean
@@ -189,6 +194,8 @@ over finite fields until after v1.0.
 - [ ] Conditional theorems (`research/conditional-stems.md` §26): remove the hypotheses of `UnstableStems.lean` that follow from others (`two_nu'`, `P₃₂`) or should follow from `HopfSplitting.lean` (`ν_span`, `ν_free`), and find a source for $[\iota_5,\iota_5]\neq0$ that does not use $\pi_{10}(S^6)=0$.
 - [ ] Conditional theorems, later and only if wanted: the unstable groups in the stems 33 to 50, with inputs written by a program (§26), and one general rule for extensions at 3 (`research/conditional-stems-plan.md`, package G).
 - [ ] The items without a statement, the open proofs and the open points of single files: `research/lean-plan.md` §3.
+- [ ] Statements, packages 4 to 11 of `research/lean-missing-statements.md` (Konrad says when to go on). With them: the punctured plane as $S^{3,2}$ (`PiZigzag`), a first step to `eval_msl_2_iso` and `eval_msp_2_iso`; and that a map of motivic spaces induces the same map on the sheaves of groups and of sets (`motivicPiGrpMap`, `motivicPiSetMap`).
+- [ ] The Steinberg relation (`research/steinberg-relation.md` §4), from `MotSpaceFtOn.steinbergRelation`: that the suspended Steinberg map is null, and $[a][1-a]=0$ in $\pi_1$ of a fibrant replacement of $S^1\wedge\mathbb{G}_m\wedge\mathbb{G}_m$.
 - [ ] Ideas from the Lean library of `openai/math` (Konrad, 2026-12-27): read it for statements and routes, as with the Stacks project; copy nothing, no dependency (Lean 4.34.1, dense code far from mathlib's style). Looked through on
   2026-12-27 at `0364b3e0`, by file names and statements only; nothing built. Worth reading, in this order, each time after a look at what TauCeti has by then:
   1. $\pi_n(K)\cong\pi_n(\mathrm{Sing}|K|)$ for a Kan complex $K$, which V6 and the first route to stability need (`research/lean-plan.md` §3.6). In `lean/OAI/CategoryTheory/Thomason/Simplicial/`: a map from the realization of the
@@ -219,6 +226,7 @@ over finite fields until after v1.0.
   produce certificates for them; then a page beside `/lean/`.
 - [ ] For later (Konrad, 2026-12-26): a daily run of `scripts/tauceti_pin.py` that only reports what is new in TauCeti. Until then it is run on request.
 - [ ] If Lean pushes stay above 5 minutes: toolchain, TauCeti and mathlib side by side in place of lean-action.
+- [ ] The JavaScript files are formatted by no tool: format them once, when few branches are open, then check it in `check.sh`.
 
 ### Ideas, undecided (study of 2026-12-23)
 
@@ -235,6 +243,7 @@ over finite fields until after v1.0.
 
 ## Release 0.11.0 (soon; the tag waits for Konrad)
 
+- [ ] Before the tag, which needs Konrad's explicit command: the SEO audit above, the work of the session of 27 December on small open tasks, the versions, the entry on `/news/` (a local draft exists), and the numbers in it checked again.
 - [ ] The entry on `/news/` thanks Alon Amit, with Claude (Konrad, 2026-12-27; he agreed). Draft: "Our thanks to Alon Amit, who pointed us to the papers of Thomeier and Toda on the unstable groups. With
   Claude, he compared our groups with his own data: all 910 of our 3-primary groups up to stem 79, and 265 groups and 57 orders near the stable range in the stems 34 to 89. No difference was found."
   If his Lean proof of `bernoulli_denominators` is in by then, name it too.
@@ -248,8 +257,8 @@ Done when the repository is linked to Zenodo, the tag is out and the release is 
   of vX.Y.Z, commit …"; canonicals to the original), one A4 PDF per page and each atlas grid as a PDF on a page size
   computed from the grid (Playwright, locally like the preview images; attached to the release, not committed); all of
   it in the Zenodo record beside `atlas.json` and the `/data/` files. A page "Keep a copy" (linked from About and the footer): unzip and
-  serve, or clone, `uv sync`, build and run `service.dev` as an editable edition. The built site is 172 MB, its largest
-  page 1.8 MB (2026-12-07; the build stops above 2 MB).
+  serve, or clone, `uv sync`, build and run `service.dev` as an editable edition. The built site is about 580 MB without the
+  compressed copies, its largest page 1.6 MB (2026-12-27; the build stops above 2 MB).
 
 ## Postponed indefinitely (Konrad, 2026-12-21)
 
