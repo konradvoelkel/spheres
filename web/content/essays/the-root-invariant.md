@@ -64,7 +64,7 @@ $\pi_{-1}(P_{-N})$ in 1967, for other purposes [@Mahowald1967Metastable, Table 4
 | order predicted | 2 | 4 | 8 | 16 | 16 | 16 | 16 | 32 | 32 |
 | orders of the summands | 2 | 4 | 8 | 16, 4 | 16 | 16 | 16, 2 | 32, 8, 2 | 32, 2 |
 
-The largest summand has the predicted order each time. The same table gives the atlas its [groups of $\operatorname{SO}(n)$](/so/) in degrees 30 to 36.
+The largest summand has the predicted order each time. The same table confirms our [groups of $\operatorname{SO}(n)$](/so/) in degrees 30 to 36.
 
 ## One step further
 
