@@ -196,6 +196,15 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "degrees-with-symmetry",
+    title: "Degrees with symmetry",
+    line: "A map that respects a group has one degree for each subgroup. Which lists of numbers occur?",
+    description:
+      "Degrees of equivariant maps between spheres: congruences for a reflection, a triangle and the icosahedron, " +
+      "and a map that no degree sees.",
+    notes: [],
+  },
+  {
     slug: "the-root-invariant",
     title: "The root invariant",
     line: "Projective spaces turn 2 into η, η into ν, ν into σ and σ into σ².",
@@ -339,6 +348,7 @@ export const ESSAY_GROUPS = [
       "eta-is-not-nilpotent",
       "what-tau-is",
       "c2-and-real-motivic",
+      "degrees-with-symmetry",
       "segals-conjecture",
       "slices-and-lines",
       "from-unstable-to-stable",
@@ -393,7 +403,7 @@ export const HISTORY_CHAPTERS = [
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
   ["Colours", ["the-chromatic-picture", "the-root-invariant"]],
   ["The machine", ["reading-an-ext-chart"]],
-  ["An involution enters", ["c2-and-real-motivic", "segals-conjecture"]],
+  ["An involution enters", ["c2-and-real-motivic", "degrees-with-symmetry", "segals-conjecture"]],
   [
     "Spheres over a field",
     [

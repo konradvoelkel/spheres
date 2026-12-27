@@ -4361,6 +4361,43 @@ references:
       Read in the manuscript (the "Alaska notes", 435 pages). Locators "ms p." are the manuscript's printed page
       numbers (ms p. 15 is PDF p. 24, ms p. 95 is PDF p. 104, ms p. 119 is PDF p. 128); whether they agree with
       the published volume (AMS, 1996) was not checked.
+  - id: tomDieck1972Kobordismentheorie
+    type: article
+    authors: [Tammo tom Dieck]
+    title: Kobordismentheorie klassifizierender Räume und Transformationsgruppen
+    year: 1972
+    venue: Mathematische Zeitschrift
+    volume: '126'
+    pages: 31–39
+    doi: 10.1007/BF01580352
+    contains: >-
+      The cobordism classes of manifolds with an action of an abelian $p$-group without a common fixed point form the ideal $(p,m_1,\dots,m_{n-1})$, where $n$ is the number of cyclic factors (Sätze 1 and 2, p. 32).
+    read: >-
+      Read: pp. 31–33.
+  - id: tomDieckPetrie1978
+    type: article
+    authors: [Tammo tom Dieck, Ted Petrie]
+    title: Geometric modules over the Burnside ring
+    year: 1978
+    venue: Inventiones Mathematicae
+    volume: '47'
+    pages: 273–287
+    doi: 10.1007/BF01579214
+    contains: >-
+      Congruences between the degrees of a stable equivariant map on the fixed points of all subgroups (Theorem 3, p. 278), with examples (pp. 285–287).
+    read: >-
+      Read: pp. 273, 275, 277–279 and 285–287.
+  - id: tomDieck1987ICM
+    type: incollection
+    authors: [Tammo tom Dieck]
+    title: Geometric representation theory of compact Lie groups
+    year: 1987
+    venue: 'Proceedings of the International Congress of Mathematicians, Berkeley 1986, volume 1'
+    pages: 615–622
+    contains: >-
+      The group of stable homotopy representations is the Picard group of the Burnside ring (Theorem 2, p. 616).
+    read: >-
+      Read: pp. 616 and 617.
   - id: tomDieck1987
     type: book
     authors: [Tammo tom Dieck]
@@ -61590,6 +61627,30 @@ errata:
       basis: other
     atlas_choice: 'The atlas uses the theorem for $n\geq13$.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    added: '2026-12-27'
+  - id: tom_dieck_petrie_1978_congruences
+    kind: misprint
+    title: 'tom Dieck–Petrie 1978: an index and a case in the congruences'
+    statement: >-
+      In the congruences (20) between the numbers of fixed points of a finite $G$-set the coefficient is printed with $H$ and $K$ exchanged, and in the example $G=A_5$ one of the three congruences modulo 2 is missing.
+    correction:
+      ref: tomDieckPetrie1978
+      place: '(20) (p. 277)'
+      printed: '$|NK/NK\cap NH|$'
+      correct: '$|NH/NH\cap NK|$'
+    sources:
+      - {ref: tomDieckPetrie1978, locator: '(20) (p. 277)', says: 'the coefficient $|NK/NK\cap NH|$'}
+      - {ref: tomDieckPetrie1978, locator: '(47) (p. 285)', says: 'the coefficient $|NH/NH\cap NK|$ in the general formula'}
+      - {ref: tomDieckPetrie1978, locator: 'Example 3 (ii) (p. 286)', says: 'the congruence $z(\mathbb{Z}/n)\equiv-z(D_n)$ modulo 2 for $n=3,5$; it is also needed for $n=2$'}
+    resolution:
+      state: resolved
+      text: >-
+        For $G=S_3$, $H=1$ and a set with one point the printed formula gives $4\equiv0$ modulo 6, the corrected one $6\equiv0$. For $A_5$ the printed conditions describe a group of index 720, but the index is $\prod|NH/H|=1440$.
+      by:
+        - {ref: tomDieckPetrie1978, locator: '(47) (p. 285); the index on p. 277'}
+      basis: atlas
+    atlas_choice: 'The essay on degrees with symmetry uses the corrected conditions.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 277, 285 and 286 read on page images; computed in tests/test_tomdieck_works.py'}
     added: '2026-12-27'
   - id: kapranov_voevodsky_1991_strict_groupoids
     kind: error

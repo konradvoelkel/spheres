@@ -2,7 +2,7 @@ The row of weight 0 in the table of [$C_2$-equivariant stems](/c2-stable/) can b
 
 ## The question
 
-Let $G$ be a finite group. The finite sets on which $G$ acts can be added (disjoint union) and multiplied (product). With formal differences they form a ring, the Burnside ring $A(G)$. For $G=C_2$ every such set is built from a fixed point and a pair of points that are exchanged, so $A(C_2)$ is $\mathbb{Z}\oplus\mathbb{Z}$ as a group.
+Let $G$ be a finite group. The finite sets on which $G$ acts can be added (disjoint union) and multiplied (product). With formal differences they form a ring, the Burnside ring $A(G)$. For $G=C_2$ every such set is built from a fixed point and a pair of points that are exchanged, so $A(C_2)$ is $\mathbb{Z}\oplus\mathbb{Z}$ as a group. (For other groups see [Degrees with symmetry](/notes/degrees-with-symmetry/).)
 
 A finite $G$-set with $n$ elements gives a covering with $n$ sheets of the classifying space $BG$, and a covering gives an element of the stable cohomotopy $\pi^0(BG)$. So there is a map $A(G)\to\pi^0(BG)$. Segal conjectured that it becomes an isomorphism when $A(G)$ is completed at the ideal of differences of sets with the same number of elements [@Adams1982Segal, §§2–3, p. 202].
 

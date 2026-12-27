@@ -771,3 +771,10 @@ The checksums are the first 16 digits of SHA-256.
 - **Two more errata**: `morel_voevodsky_1999_example_2_20` (`170d4a97b4ac3d0b`, p. 113), `voevodsky_2002_filtration_of_gw`.
 - **The sign in 1996** (`the-motivic-sign`). Read on the page image: *The Milnor conjecture* (`3e97acb126cc3b23`), p. 29.
 - **The zero slice**: Theorem 6.6 of the paper of 2004 (`ee84d52217938f15`) read in the text; the note in `voevodsky_zero_slice` says so now.
+
+## Log, 2026-12-27 (Claude: after works of Tammo tom Dieck)
+
+The checksums are the first 16 digits of SHA-256.
+
+- **Degrees with symmetry** (new essay, erratum `tom_dieck_petrie_1978_congruences`). Read on page images: tom Dieck–Petrie (`10c7890ec4b190bc`), pp. 273, 275, 277–279, 285–287; the lecture of 1986 (`0375d371245a73ed`), pp. 616, 617. **Ours:** the congruences computed again from tables of marks for $C_2$, $S_3$, $A_5$, and the orders of the Picard groups (`tests/test_tomdieck_works.py`); the stable maps $L\to L^k$; the count of the degree in the map of degree 1. Dress's paper on solvable groups was not read. That the group in Example 2 contains $\mathbb{Z}/2$ is stated there without proof.
+- **Heights from symmetries** (`the-chromatic-picture`). Read on page images: *Kobordismentheorie klassifizierender Räume* (`4ec4b8693f523360`), pp. 31–33, without the proofs. **Ours:** the action on $\mathbb{CP}^{p-1}$, and that it can serve as $m_1$.
