@@ -6,7 +6,7 @@ Let $C_2=\{1,g\}$ act on a ring $R$, for example by complex conjugation on $\mat
 
 If commutativity only holds up to homotopy, then $x\cdot gx$ is only fixed up to homotopy, and this is not good enough to be a point of the fixed points $R^{C_2}$. That there is such a map, the *norm* from $R$ to $R^{C_2}$, is an extra demand. So there are two kinds of commutative ring spectra with an action of $C_2$, without and with norm [@BlumbergHill2015, Theorem 1.2 and Example 6.12, pp. 3–4 and 26].
 
-The difference is not idle. The norm from $C_2$ to $C_8$ is the tool with which Hill, Hopkins and Ravenel built the cohomology theory that settles [the Kervaire invariant](/notes/kervaire-invariant-one/#why-it-stops). And a localization, harmless without symmetry, can destroy norms [@BlumbergHill2015, p. 3].
+The difference is not idle. The norm from $C_2$ to $C_8$ is the tool with which Hill, Hopkins and Ravenel built the cohomology theory that settles [the Kervaire invariant](/notes/kervaire-invariant-one/#why-it-stops) in all dimensions above 126. And a localization, harmless without symmetry, can destroy norms [@BlumbergHill2015, p. 3].
 
 ## The rules
 

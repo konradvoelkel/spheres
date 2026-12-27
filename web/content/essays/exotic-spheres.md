@@ -33,7 +33,7 @@ The denominators of the same zeta values are the orders of the [image of J](/not
 In stem 7 the J-homomorphism is onto, so the quotient is zero and $\Theta_7=bP_8$ is cyclic of order 28. Reversing the orientation is the inverse in this group. It fixes the elements 0 and 14 and pairs the other 26, so there are 15 smooth 7-spheres
 if one forgets the orientation.
 
-**The first examples.** Milnor found exotic spheres in 1956 in a familiar place [@Milnor1956, §3, pp. 402–403]. Glue two copies of $\mathbb{R}^4\times S^3$ along $\mathbb{R}^4\setminus0$ by
+**The first examples.** Milnor found exotic spheres in 1956 in a familiar place [@Milnor1956, §3, pp. 402–403]. Glue two copies of $\mathbb{R}^4\times S^3$ along $(\mathbb{R}^4\setminus0)\times S^3$ by
 
 $$
 (u,v)\mapsto\Bigl(\frac{u}{|u|^2},\ \frac{u^hvu^j}{|u|}\Bigr),\qquad h+j=1,
@@ -41,7 +41,7 @@ $$
 
 with the multiplication of quaternions. The result is a bundle of 3-spheres over $S^4$, a cousin of the [Hopf map](/notes/hopf-fibrations/) $S^7\to S^4$, which is the case $h=1$, $j=0$. Write $k=h-j$, an odd number. A function with only two critical points shows that the total space $M_k$ is homeomorphic to $S^7$. And $M_k$ bounds a bundle of 4-discs, whose signature is 1 and whose first Pontrjagin class is $\pm2k$ times a generator. If $M_k$ were the usual sphere, one could close it with an 8-disc to a smooth manifold with $p_1^2=4k^2$ and signature 1. Hirzebruch's formula $45\sigma=7p_2-p_1^2$ then says that $45+4k^2$ is divisible by 7, that is $k^2\equiv1$ modulo 7. So $M_3$ is exotic.
 
-Milnor could not say whether $M_k$ is the usual sphere for any $k$ except $\pm1$. The count above answers this. For a closed 8-manifold with a spin structure the number $(p_1^2-4\sigma)/896$ is an integer, as it is the $\hat A$-genus. So for a manifold with boundary a homotopy sphere it gives an invariant modulo 1 of the boundary. The generator of $bP_8$ bounds a manifold with $p_1=0$ and signature 8, and has $-\frac1{28}$. So the 28 classes have 28 different values. For $M_k$ one gets, with a suitable orientation,
+Milnor did not know whether $M_k$ is the usual sphere for any $k$ other than $\pm1$. The count above answers this. For a closed 8-manifold with a spin structure the number $(p_1^2-4\sigma)/896$ is an integer, as it is the $\hat A$-genus. So for a spin manifold whose boundary is a homotopy sphere it gives an invariant modulo 1 of the boundary. The generator of $bP_8$ bounds a manifold with $p_1=0$ and signature 8, and has $-\frac1{28}$. So the 28 classes have 28 different values. For $M_k$ one gets, with a suitable orientation,
 
 $$
 \frac{4k^2-4}{896}=\frac{k^2-1}{8}\cdot\frac1{28}.
@@ -137,9 +137,11 @@ Up to dimension 20 one can then read off the case $p=3$ from a table of $C_3$-eq
 | 13 | $\alpha_1\beta_1$ | 1, 5, 7, 11 |
 | 20 | $\beta_1^2$ | 2, 8, 14 |
 
-In dimension 10 there are six smooth spheres. For the two of them whose class has no 3-part, 0 and the element of order 2, every representation is possible: such a sphere is a sum $\Sigma'+\Sigma'+\Sigma'$, and one lets the group permute the three summands around a round sphere [@KuhnQuigleyWang2026, Proposition 1.1, p. 2]. For the other four, the fixed points of a symmetry of order 3 have dimension exactly 4 (if there are any).
+(Some of these dimensions lie outside the range of the converse above. We report the theorem as it is stated.)
 
-For primes $p\ge5$ every exotic sphere of dimension less than $2p^3-2p^2+2p-5$ has a non-trivial action of $C_p$ [@KuhnQuigleyWang2026, Theorem F, p. 6]. For $p=5$ this is 205, for $p=7$ it is 597. Below this bound the only classes outside the image of J are products with members of the $\beta$-family. Whether every exotic sphere has a symmetry of order $p$ is an open problem.
+In dimension 10 there are six smooth spheres. For the two of them whose class has no 3-part, 0 and the element of order 2, every representation is possible: such a sphere is a sum $\Sigma'+\Sigma'+\Sigma'$, and one lets the group permute the three summands around a round sphere [@KuhnQuigleyWang2026, Proposition 1.1, p. 2]. For the other four there is a symmetry of order 3 too, but its fixed points always have dimension 4.
+
+For primes $p\ge5$ every exotic sphere of dimension less than $2p^3-2p^2+2p-5$ has a non-trivial action of $C_p$ [@KuhnQuigleyWang2026, Theorem F, p. 6]. For $p=5$ this is 205, for $p=7$ it is 597. Below this bound the only classes of $p$-power order outside the image of J are products with members of the $\beta$-family [@KuhnQuigleyWang2026, Remark 7.4, p. 30]. Whether every exotic sphere has a symmetry of order $p$ is an open problem.
 
 How an exotic sphere is glued from discs, and what it does to other manifolds, is the subject of [another essay](/notes/spheres-from-discs/).
 

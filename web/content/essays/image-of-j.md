@@ -143,7 +143,7 @@ What do larger fields see? For $\mathbb{R}$ and $\mathbb{C}$ Suslin showed that 
 | from $\mathbb{R}$ to $\mathbb{C}$ | | injective | $0$ | times 2 | | | | bijective |
 | $K_n(\mathbb{C})$ | $0$ | $\mathbb{Q}/\mathbb{Z}$ | $0$ | $\mathbb{Q}/\mathbb{Z}$ | $0$ | $\mathbb{Q}/\mathbb{Z}$ | $0$ | $\mathbb{Q}/\mathbb{Z}$ |
 
-This is Bott periodicity, moved up by one degree. The image of J goes to the fractions $\mathbb{Q}/\mathbb{Z}$, and "times 2" is the factor that the complex e-invariant loses in the stems $8k+3$ and the real one keeps. In stem 3, $\nu$ goes to an element of order 24 in $K_3(\mathbb{R})$ and of order 12 in $K_3(\mathbb{C})$ (our reading of the table).
+These are the groups of Bott periodicity, shifted: each $\mathbb{Z}$ in the homotopy of $BO$ or $BU$ appears as $\mathbb{Q}/\mathbb{Z}$ one degree lower, and the two groups $\mathbb{Z}/2$ stay in the degrees 1 and 2. In the stems $4k-1$ the image of J goes to the fractions $\mathbb{Q}/\mathbb{Z}$, and "times 2" is the factor that the complex e-invariant loses in the stems $8k+3$ and the real one keeps. In stem 3, $\nu$ goes to an element of order 24 in $K_3(\mathbb{R})$ and of order 12 in $K_3(\mathbb{C})$ (from the table and the real e-invariant).
 
 **Number fields.** Merkurjev and Suslin found $K_3$ of all of them [@MerkurjevSuslin1990K3, pp. 523 and 544]. Let $F$ have $r_1$ real and $r_2$ pairs of complex embeddings. Let $w$ be the largest $n$ for which every symmetry of $F(\zeta_n)$ over $F$ is its own inverse. Then
 

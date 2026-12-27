@@ -49,7 +49,7 @@ $$
 \chi^*(M)=b_0+b_1+\dots+b_r ,\qquad b_i=\dim H_i(M;\mathbb{F}_2).
 $$
 
-A framing of the normal bundle of $M$ in $\mathbb{R}^{d+n}$ is a map from $M$ to the space of $n$-frames, and this map has a degree $c$ modulo 2, a cousin of the degree of the Gauss map. Then the Hopf invariant modulo 2 is $c-\chi^*(M)$; the dimensions $d=1,3,7$ are treated separately [@Kervaire1956Courbure, §§3 and 6, p. 242].
+A framing of the normal bundle of $M$ in $\mathbb{R}^{d+n}$ is a map from $M$ to the space of $n$-frames, and this map has a degree $c$ modulo 2, a cousin of the degree of the Gauss map. Then $c-\chi^*(M)$ depends only on the element of the stem. For $d=1,3,5,7$ Kervaire proves that it is the Hopf invariant modulo 2. For the other odd $d$ this is a conjecture in the thesis [@Kervaire1956Courbure, §§3 and 6, p. 242], and a footnote added in March 1956 says that a proof will appear later (p. 220). We have not looked it up.
 
 If the tangent bundle of $M$ is framed, there is a normal framing which together with it gives the constant frame of $\mathbb{R}^{d+n}$, up to homotopy. For this one the degree $c$ is 0 (our step). What remains is $\chi^*(M)$.
 
@@ -64,7 +64,7 @@ If the tangent bundle of $M$ is framed, there is a normal framing which together
 
 Here $S^1$, $S^3$, $SO(3)$ and the torus carry the framing of a Lie group. Every closed oriented manifold of dimension 3 has a framed tangent bundle, so the rule holds for all of them: the class in $\pi^s_3=\mathbb{Z}/24$ is odd exactly if $b_1$ is even. It does not matter which framing of the tangent bundle one takes.
 
-In the other odd dimensions there is no element of odd Hopf invariant, by the theorem of Adams. So a closed manifold whose tangent bundle is trivial has an even semi-characteristic, unless its dimension is 1, 3 or 7. The sphere $S^d$ has $\chi^*=1$, and that is one way to see why only $S^1$, $S^3$ and $S^7$ have a trivial tangent bundle.
+In the other odd dimensions there is no element of odd Hopf invariant, by the theorem of Adams. So, with the statement of the footnote, a closed manifold whose tangent bundle is trivial has an even semi-characteristic, unless its dimension is 1, 3 or 7. The sphere $S^d$ has $\chi^*=1$, and that is one way to see why only $S^1$, $S^3$ and $S^7$ have a trivial tangent bundle.
 
 ## How many multiplications?
 
@@ -109,7 +109,7 @@ Over the real numbers it gives a map $\mathbb{RP}^{r-1}\times\mathbb{RP}^{s-1}\t
 
 For $r=s=n$ the test says that $n$ is a power of 2. That only 1, 2, 4 and 8 remain takes more.
 
-**The same over other fields.** Over a field like $\mathbb{F}_3$ or $\mathbb{C}$ there is no such map of projective spaces, because a sum of squares can be zero. Whether the test holds in characteristic $p>2$ was an open problem. Dugger and Isaksen remove the points where the sum of squares is zero, and compute the motivic cohomology of what is left. It is almost that of $\mathbb{RP}^{n-1}$, and Hopf's argument goes through: the test holds over every field of characteristic other than 2 [@DuggerIsaksen2007Hopf, Theorem 1.2, p. 1]. They say of this proof that perhaps there is no point where topology ends and algebra begins (p. 2).
+**The same over other fields.** Over a field like $\mathbb{F}_3$ or $\mathbb{C}$ there is no such map of projective spaces, because a sum of squares can be zero. Whether the test holds in characteristic $p>2$ was an open problem. Dugger and Isaksen remove the points where the sum of squares is zero, and compute the motivic cohomology of what is left. It is almost that of $\mathbb{RP}^{n-1}$, and Hopf's argument goes through: the test holds over every field of characteristic other than 2 [@DuggerIsaksen2007Hopf, Theorem 1.2, p. 1]. They say of this proof that it is perhaps not so clear where topology ends and algebra begins (p. 2).
 
 **A finer test.** Stronger theories than cohomology exclude more. The test above allows 11 squares times 15 squares to be 17 squares. With a theory that sees $v_1$ and $v_2$, Dugger and Isaksen get a condition for the existence that can be checked by hand [@DuggerIsaksen2008Etale, Theorem 1.1, p. 3]. The vector $(-126,126,-84,36)$ would have to be a whole-number combination of
 
@@ -183,7 +183,7 @@ The fact that $[\iota_2,\iota_2]=2\eta$ is not zero once decided a question abou
 
 It already fails for $S^2$. A map $S^2\to S^2$ can be composed with another in two directions, side by side and one above the other. If the two compositions commute with each other exactly, then they are equal, and $x\cdot y=y\cdot x$ exactly: this is the usual proof that $\pi_2$ is commutative. In a space it only holds up to a homotopy, which carries $x$ around $y$. Going around twice is a loop of such maps, and it is the class $[x,y]$ in $\pi_3(S^2)$. If the rules are exact, there is nothing to go around, and all products $[x,y]$ are zero. For $x=y=\iota_2$ they must not be.
 
-Simpson turned this into a proof in 1998: no such algebraic object has the homotopy groups $\pi_2$ and $\pi_3$ of $S^2$ joined in the right way [@Simpson1998Strict, Proposition 5.1, p. 16]. The argument there is short in the end. With exact rules $\pi_3$ would split off, which would give a map from $S^2$ to a space with only $\pi_3=\mathbb{Z}$, not zero on $\pi_3(S^2)$. Such maps are the elements of $H^3(S^2;\mathbb{Z})$, and this group is zero (pp. 17–18). The picture with going around is well known; Simpson mentions the product only in the introduction. What replaced the exact rules is told [in the history](/notes/history/).
+Simpson turned this into a proof in 1998: however one makes a space from such an algebraic object, as long as the homotopy groups are kept, one never gets $\pi_2$ and $\pi_3$ of $S^2$ joined in the right way [@Simpson1998Strict, Proposition 5.1, p. 16]. The argument there is short in the end. With exact rules $\pi_3$ would split off, which would give a map from $S^2$ to a space with only $\pi_3=\mathbb{Z}$, not zero on $\pi_3(S^2)$. Such maps are the elements of $H^3(S^2;\mathbb{Z})$, and this group is zero (pp. 17–18). The picture with going around is well known; Simpson mentions the product only in the introduction. What replaced the exact rules is told [in the history](/notes/history/).
 
 ## What they do to the table
 
@@ -201,7 +201,7 @@ The first summand is embedded by suspension and the second by composition with t
 
 On other even spheres this fails at the prime 2 but holds after 2 is inverted, with the Whitehead square in place of the Hopf map ([Serre 1953](/refs/#ref-Serre1953), Ch. IV, Corollaries to Proposition 5).
 
-**Not every table is the table of a space.** Suppose a space has only two homotopy groups, $\pi_n=\mathbb{Z}$ and $\pi_{n+3}$, with $n\geq5$. Composing the generator of $\pi_n$ with $\nu$ gives an element of $\pi_{n+3}$. On the sphere it has order 24. Here its order divides 6, because all that such a space can remember of $\nu$ is a class in $H_{n+4}(K(\mathbb{Z},n))=\mathbb{Z}/6$. So there is no space with $\pi_n=\mathbb{Z}$ and $\pi_{n+3}=\mathbb{Z}/4$, generated by the product with $\nu$, and nothing else [@BauesFrankland2015, Proposition 6.1, p. 16]. The missing factor 4 needs the two groups in between, where $\eta$ and $\eta^2$ live. For products with $\eta$ and $\eta^2$ alone there is no such obstacle [@BauesFrankland2015, Proposition 2.13, p. 7].
+**Not every table is the table of a space.** Suppose a space has only two homotopy groups, $\pi_n=\mathbb{Z}$ and $\pi_{n+3}$, with $n\geq5$. Composing the generator of $\pi_n$ with $\nu$ gives an element of $\pi_{n+3}$. On the sphere it has order 24. Here its order divides 6, because all that such a space can remember of $\nu$ is a class in $H_{n+4}(K(\mathbb{Z},n))=\mathbb{Z}/6$. So there is no space with $\pi_n=\mathbb{Z}$ and $\pi_{n+3}=\mathbb{Z}/4$, generated by the product with $\nu$, and nothing else [@BauesFrankland2015, Proposition 6.1, p. 16]. The missing factor 4 can only come from the groups in between, where $\eta$ and $\eta^2$ live. For products with $\eta$ and $\eta^2$ alone there is no such obstacle [@BauesFrankland2015, Proposition 2.13, p. 7].
 
 ## Stably
 

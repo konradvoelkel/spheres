@@ -16,11 +16,11 @@ $$
 
 and its image $\Gamma_{(k)}$ consists of the spheres that come from the disc $D^k$. The smaller $k$ can be, the more special the sphere. This is the *Gromoll filtration*, here with the numbering of Crowley, Schick and Steimle [@CrowleySchickSteimle2018, p. 2].
 
-In dimension 7 it shows something at once. All 28 spheres come from $D^6$. At most 14 of them come from $D^5$, by a theorem of Weiss, and only the usual one comes from $D^4$ [@CrowleySchickSteimle2018, table on p. 24]. So Milnor's generator needs all six directions.
+In dimension 7 it shows something at once. All 28 spheres come from $D^5$. At most 14 of them come from $D^4$, by a theorem of Weiss, and only the usual one comes from $D^3$ [@CrowleySchickSteimle2018, table on p. 24]. So Milnor's generator needs five of the six directions.
 
 ## A bracket makes a sphere that does not bound
 
-The deepest spheres known are of another kind. A sphere $\Sigma$ of dimension $8j+1$ or $8j+2$ has an invariant $\alpha(\Sigma)\in\mathbb{Z}/2$: the index of the Dirac operator, or in the stems the part that belongs to Adams's elements $\mu$ and $\eta\mu$. If it is 1, the sphere bounds no spin manifold at all. The first such spheres have dimensions 9 and 10.
+Some very deep spheres are of another kind. A sphere $\Sigma$ of dimension $8j+1$ or $8j+2$ has an invariant $\alpha(\Sigma)\in\mathbb{Z}/2$: the index of the Dirac operator, or in the stems the part that belongs to Adams's elements $\mu$ and $\eta\mu$. If it is 1, the sphere bounds no spin manifold at all. The first such spheres have dimensions 9 and 10.
 
 **All these dimensions have such a sphere that comes from $D^6$**, and it can be chosen of order 2 [@CrowleySchickSteimle2018, Theorem 1.1 and its proof, pp. 2 and 8]. The proof writes it down as a [Toda bracket](/notes/toda-brackets/). Let $a$ be the element of order 2 in $\Theta_7\cong\mathbb{Z}/28$, the sum of 14 Milnor spheres. Then every element of
 
@@ -28,7 +28,7 @@ $$
 \langle\eta,2,a\rangle\subset\Theta_9,\qquad\langle\eta^2,2,a\rangle\subset\Theta_{10}
 $$
 
-has $\alpha=1$, and in the higher dimensions $\mu_{8j-7}$ and $\eta\mu_{8j-7}$ take the place of $\eta$ and $\eta^2$ [@CrowleySchickSteimle2018, Theorem 1.11, p. 8]. (The paper works with the space $PL_6/O_6$ for the disc $D^6$; we have written the image in $\Theta_*=\pi_*(PL/O)$.)
+has $\alpha=1$, and in the higher dimensions $\mu_{8j-7}$ and $\eta\mu_{8j-7}$ take the place of $\eta$ and $\eta^2$ [@CrowleySchickSteimle2018, Theorem 1.11, p. 8, and Theorem 3.1]. (The paper works with the space $PL_6/O_6$ for the disc $D^6$; we have written the image in $\Theta_*=\pi_*(PL/O)$.)
 
 This is odd at first sight. The sphere $a$ bounds a manifold with trivial tangent bundle, and no stable stem sees it. The bracket turns it into spheres that the stems see and that bound nothing with a spin structure. It has a consequence for the whole system of spheres. At an odd prime the spheres that bound a parallelizable manifold are a direct factor, and even the space $PL/O$ is a product of two spaces, one for each kind. At the prime 2 there is no such factor [@CrowleySchickSteimle2018, Theorem 1.12, p. 8]. The reason fits in two lines: in a factor made of the first kind only, the bracket $\langle\eta,2,a\rangle$ would again be of the first kind. But those spheres have $\alpha=0$.
 
@@ -43,7 +43,7 @@ Can one tell an exotic sphere from the round one by looking at a few points at a
 
 (The second row is the order of $\Theta_d/bP_{d+1}$, from the table in the essay on [exotic spheres](/notes/exotic-spheres/).) What is seen lies in the maps between the configuration spaces. No single one of these spaces, taken alone, distinguishes two spheres (p. 3).
 
-**Physics does not see Milnor's sphere.** A topological quantum field theory assigns to each closed manifold of dimension $d-1$ a vector space, and to each $d$-dimensional manifold between two of them a linear map, so that gluing becomes composition. Gripaios and Randal-Williams show that no such theory in dimension $4k-1$ notices if one glues in a homotopy sphere that bounds a parallelizable manifold [@GripaiosRandalWilliams2026, Theorem 1, p. 1] (a preprint). So all 28 smooth structures on $S^7$ look the same to it. The proof rests on a property of the mapping class groups of $\#^g(S^{2k-1}\times S^{2k-1})$ for large $g$: these spheres lie in every subgroup of finite index, and a group of matrices cannot see such elements. The spheres of the bracket construction, which bound no spin manifold, can be detected (p. 1 there, after Reutter and Schommer-Pries).
+**Physics does not see Milnor's sphere.** A topological quantum field theory assigns to each closed manifold of dimension $d-1$ a vector space, and to each $d$-dimensional manifold between two of them a linear map, so that gluing becomes composition. Gripaios and Randal-Williams show that no such theory in dimension $4k-1$ notices if one glues in a homotopy sphere that bounds a parallelizable manifold [@GripaiosRandalWilliams2026, Theorem 1, p. 1] (a preprint). So all 28 smooth structures on $S^7$ look the same to it. The proof rests on a property of the mapping class groups of $\#^g(S^{2k-1}\times S^{2k-1})$ for large $g$: these spheres lie in every subgroup of finite index, and a group of matrices cannot see such elements. The spheres of the bracket construction, which bound no spin manifold, can be detected by theories with super vector spaces (p. 1 there, after Reutter and Schommer-Pries).
 
 ## A sphere acts on other manifolds
 
@@ -57,7 +57,7 @@ Let $W_g$ be the connected sum of $g$ copies of $S^n\times S^n$, a manifold of d
 
 The last row is printed for $n\leq7$ by Galatius and Randal-Williams [@GalatiusRandalWilliams2016, Table 1, p. 2] and for $n=9$ by Krannich [@Krannich2020Mapping, Table 3, p. 4]. The first row is from our stems, and the sums agree. The $\mathbb{Z}/3$ for $n=6$ is $\alpha_1\beta_1$ in the 13-stem.
 
-Now add an exotic sphere $\Sigma$ of dimension $2n$ to $W_g$. The new manifold is homeomorphic to the old one. Its symmetries can be different, and the reason is a product in the stems. If $\eta\cdot[\Sigma]$ is not zero, in the same bordism group as before, then the abelian quotient of $W_g\#\Sigma$ is smaller than that of $W_g$ by a factor 2. For $g\geq2$ this is the only way for the two to differ [@Krannich2021Characteristic, Theorem B, p. 2]. It happens in the first possible dimension: the exotic 8-sphere is the class $\varepsilon$, and $\eta\varepsilon\neq0$ [@Krannich2021Characteristic, Proposition 2.11, p. 11]. At the prime 3 there is a similar effect in the third homology, for the 10-spheres of order divisible by 3 (Theorem D and Corollary E, p. 2). The product behind it is $\nu\beta_1$, that is $\alpha_1\beta_1$ again.
+Now add an exotic sphere $\Sigma$ of dimension $2n$ to $W_g$. The new manifold is homeomorphic to the old one. Its symmetries can be different, and the reason is a product in the stems. If $\eta\cdot[\Sigma]$ is not zero, in the same bordism group as before, then the abelian quotient of $W_g\#\Sigma$ is smaller than that of $W_g$ by a factor 2. For $g\geq2$ this is the only way for the two abelian quotients to differ [@Krannich2021Characteristic, Theorem B, p. 2]. It happens in the first possible dimension: the exotic 8-sphere is the class $\varepsilon$, and $\eta\varepsilon\neq0$ [@Krannich2021Characteristic, Proposition 2.11, p. 11]. At the prime 3 there is a similar effect in the third homology, for the 10-spheres of order divisible by 3 (Theorem D and Corollary E, p. 2). The product behind it is $\nu\beta_1$, that is $\alpha_1\beta_1$ again.
 
 ## One exception, in dimension 23
 
@@ -77,7 +77,7 @@ $$
 
 This agrees with the count of the triangular numbers modulo 28 in the other essay. The case $t=0$ is $\mathbb{HP}^2$. The next one is $t=7$, with $k=15$: a smooth manifold with the homology of $\mathbb{HP}^2$ and with $p_1^2=4\cdot15^2=900$ instead of 4. In dimension 16 the same works with $S^8$, with $16256$ in place of $56$, and the first new plane has $t=127$.
 
-For which manifolds does this happen? For those of dimension $2n$ with no homology below the middle, that is the $(n-1)$-connected ones with $n\geq3$, there is a complete answer. They never swallow an exotic sphere, except in the dimensions 8, 16 and 18 [@SengerZhang2025, Theorem 1.3, p. 2]:
+For which manifolds does this happen? For those of dimension $2n$ that are $(n-1)$-connected, with $n\geq3$, there is a complete answer. They never swallow an exotic sphere, except in the dimensions 8, 16 and 18 [@SengerZhang2025, Theorem 1.3, p. 2]:
 
 | dimension | what can be swallowed | when |
 |---|---|---|

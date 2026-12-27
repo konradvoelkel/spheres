@@ -38,7 +38,7 @@ Even spheres need no separate treatment, since at odd primes the groups of $S^{2
 At 2 the answer is not known in general. James proved that passing from $S^{2n-1}$ to $S^{2n+1}$ multiplies the exponent by at most 4 ([James 1957](/refs/#ref-James1957), Corollary 1.22). Selick improved the factor to 2 for even $n$
 ([Selick 1984](/refs/#ref-Selick1984), Theorem 1). Barratt and Mahowald conjectured the exact value: on $S^{2n+1}$ with $n\geq3$ it is $2^n$ for $n\equiv0,3\pmod4$ and $2^{n-1}$ for $n\equiv1,2\pmod4$ [@DavisMahowald1989, p. 49]. Elements of these orders exist: they come from the [image of J](/notes/image-of-j/).
 
-A sharper statement is behind James's factor. Four times any element of $\pi_i(S^{2n+1})$ is a double suspension from $S^{2n-1}$, just as $p$ times any element is for odd $p$. There is even a map $\Omega^2S^{2n+1}\to S^{2n-1}$ that does this for all $i$ at once [@Theriault2008, Theorem 1.4, p. 3].
+A sharper statement is behind James's factor. Four times any element of 2-power order in $\pi_i(S^{2n+1})$ is a double suspension from $S^{2n-1}$, just as $p$ times any element is for odd $p$. There is even a map $\Omega^2S^{2n+1}\to S^{2n-1}$ that does this for all $i$ at once [@Theriault2008, Theorem 1.4, p. 3].
 
 | | $S^3$ | $S^5$ | $S^7$ | $S^9$ | $S^{11}$ | $S^{13}$ | $S^{15}$ |
 |---|---|---|---|---|---|---|---|
@@ -69,7 +69,7 @@ So the Hopf map $\nu_4$ has order $2d$ in a space made from a sphere by killing 
 For $p>3$ the exponent of $P^m(p^r)$ is exactly $p^{r+1}$ [@AmelotteCohenLuo2023, p. 1]. Does every finite simply connected complex have an exponent, if only finitely many of its homotopy groups are infinite? [Moore's conjecture](/open/#problem-moore_conjecture) said yes. By two preprints of December 2026 the answer is no. For $r\ge11$ the space
 $P^4(3^r)\wedge\mathbb{HP}^2$, with only four cells beside the base point, has finite homotopy groups with elements of order $3^a$ for every $a$ [@HuangLiWuYang2026, Theorem 1.1 and Example 1.3; @IoninKuzminskiyMikhailovSemidetnov2026, Theorem 1.1, with six cells]. We have not checked the proofs. So the exponents of spheres and of Moore spaces are not a matter of course.
 
-**How far can suspensions be trusted?** Suppose that a space $X=\Sigma^2Z$ is "killed by $q=p^r$" in the strongest sense: $q$ times the identity map $X\to X$ is trivial. Then every element of $\pi_i(X)$ that is a suspension is killed by $q$. For the other elements Barratt conjectured a loss of one factor only: $p\,q$ kills all homotopy groups. Moore spaces $P^m(p^r)$ with $p>3$ behave like this, and the table above shows why one factor is needed at 2. In December 2026 three preprints refuted the conjecture. For $X=P^{21}(4)\wedge\mathbb{HP}^2$ four times the identity is trivial, but $\pi_{102}(X)$ has elements of order 16 [@IoninKuzminskiyMikhailovSemidetnov2026Barratt, Theorem, p. 1]. For every prime $p$ there is an $X$ with four cells and no bound at all [@HuangLiWuYang2026Barratt, Theorem 1.1, p. 2]. The authors of the first say that their proof has been verified in Lean. We have checked neither the proofs nor the Lean code.
+**How far can suspensions be trusted?** Suppose that a space $X=\Sigma^2Z$ is "killed by $q=p^r$" in the strongest sense: $q$ times the identity map $X\to X$ is trivial. Then every element of $\pi_i(X)$ that is a suspension is killed by $q$. For the other elements Barratt conjectured a loss of one factor only: $p\,q$ kills all homotopy groups. Moore spaces $P^m(p^r)$ with $p>3$ behave like this, and the table above shows why one factor is needed at 2. In December 2026 three preprints refuted the conjecture (the third is [@HuangWuYang2026, Theorem 1.3, p. 3]). For $X=P^{21}(4)\wedge\mathbb{HP}^2$ four times the identity is trivial, but $\pi_{102}(X)$ has elements of order 16 [@IoninKuzminskiyMikhailovSemidetnov2026Barratt, Theorem, p. 1]. For every prime $p$ there is an $X$ with four cells and no bound at all [@HuangLiWuYang2026Barratt, Theorem 1.1, p. 2]. The authors of the first say that their proof has been verified in Lean. We have checked neither the proofs nor the Lean code.
 
 ## Points in space, and bundles
 
@@ -95,7 +95,7 @@ Two theorems about spheres meet in this formula. For $k=2$ the space is $\mathbb
 
 ## Lie groups at odd primes
 
-A compact Lie group is, prime by prime, put together from odd spheres. For a prime $p$ that is large for the group it is simply their product, and the exponent is that of the largest sphere. For the exceptional groups Davis and Theriault collected what is known at odd primes [@DavisTheriault2008, Table 1, p. 198]. An entry $e$ means that $p^e$ is the largest order of a $p$-primary element in the homotopy groups. Several numbers mean that the paper leaves these possibilities.
+Away from a few small primes a compact Lie group is, prime by prime, put together from odd spheres. For a prime $p$ that is large for the group it is simply their product, and the exponent is that of the largest sphere. For the exceptional groups Davis and Theriault collected what is known at odd primes [@DavisTheriault2008, Table 1, p. 198]. An entry $e$ means that $p^e$ is the largest order of a $p$-primary element in the homotopy groups. Several numbers mean that the paper leaves these possibilities.
 
 | group | largest sphere | $p=3$ | $p=5$ | $p=7$ | $p=11$ | $p=13$ | $p=17$ | $p=19,23$ | $p=29$ | $p\geq31$ |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -104,7 +104,7 @@ A compact Lie group is, prime by prime, put together from odd spheres. For a pri
 | $E_7$ | $S^{35}$ | – | 18–20 | 17–19 | 17, 18 | 17, 18 | 18 | 17 | 17 | 17 |
 | $E_8$ | $S^{59}$ | – | 30, 31 | 29–32 | 29, 30 | 29, 30 | 29, 30 | 29, 30 | 30 | 29 |
 
-On the right stands the exponent $n$ of the largest sphere $S^{2n+1}$. It goes up by one at the last prime where the group is not a product of spheres. This is the prime for which the largest sphere is attached to $S^3$ by the first element of order $p$, in the stem $2p-3$: the sphere $S^{59}$ is tied to $S^3$ in the stem 55, and $55=2\cdot29-3$.
+On the right stands the exponent $n$ of the largest sphere $S^{2n+1}$. It goes up by one at the last prime where the group is not a product of spheres. This is the prime for which the largest sphere is attached to $S^3$ by the first element of order $p$, in the stem $2p-3$ (our remark): the sphere $S^{59}$ is tied to $S^3$ in the stem 55, and $55=2\cdot29-3$.
 
 ## The groups $\operatorname{Sp}(n)$
 

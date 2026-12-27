@@ -91,7 +91,7 @@ $$
 f(q^\ell)-f(q)
 $$
 
-should have the weight $i(p^2-1)$ like $f$. But modulo $p^k$ it agrees with a form of the lower weight $i(p^2-1)-j(p-1)$, for the group $\Gamma_0(\ell)$.
+should have the weight $i(p^2-1)$ like $f$. But modulo $p^k$, the order of the class, it agrees with a form of the lower weight $i(p^2-1)-j(p-1)$, for the group $\Gamma_0(\ell)$.
 
 Take $p=5$ and $\beta_1$, the first class of order 5 that is not in the image of J. It lies in the [stem 38](/classical-stable/stem/38/). Its form is the square of the discriminant $\Delta=q\prod(1-q^n)^{24}$ [@BehrensLaures2009, §5, p. 14]:
 
@@ -111,9 +111,9 @@ $$
 \Delta(q^2)^2-\Delta(q)^2\equiv-\bigl(\delta\varepsilon(\delta^2+\varepsilon)\bigr)^2\pmod5.
 $$
 
-The right side has weight 20, four less than the left, as promised. That it is a square up to the sign is a small bonus. (This form of the congruence is ours; both sides agree in their first 60 coefficients, and 7 are enough.) For lower weights there is no such form.
+The right side has weight 20, four less than the left, as promised. That it is a square ($-1=2^2$ modulo 5) is a small bonus. (This form of the congruence is ours; both sides agree in their first 60 coefficients, and 7 are enough.) No form of a weight below 20 agrees with the left side.
 
-The method also gives back the $\beta$-family itself: from every form with these properties one gets a class, if $i$ is not a power of $p$ [@Behrens2009Congruences, Theorem 1.4, p. 4]. So a question about spheres in dimension 38 becomes one about the coefficients of a power series.
+The method also gives back the $\beta$-family itself: a form with these properties, which also vanishes to a high enough order at $q=0$ and is not congruent modulo $p^k$ to a form of lower weight, comes from a class, if $i$ is not a power of $p$ [@Behrens2009Congruences, Theorem 1.4, p. 4]. (As stated, this leaves out $\beta_1$ itself.) So a question about spheres in dimension 38 becomes one about the coefficients of a power series.
 
 ## Where a class appears, and where a relation begins
 

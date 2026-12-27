@@ -1,4 +1,4 @@
-The sphere spectrum has complicated homotopy groups, the stable stems. The integers, seen as a spectrum, have only one, $\mathbb{Z}$ in degree 0. Between them lies a sequence of steps that anyone can describe: take several points of a sphere at once and forget their order. What happens to the stems on the way? At the first step everything dies, and something new is born. A theorem from the early 1980s says that this goes on for ever, and always in the same way.
+The sphere spectrum has complicated homotopy groups, the stable stems. The integers, seen as a spectrum, have only one, $\mathbb{Z}$ in degree 0. Between them lies a sequence of steps that anyone can describe: take several points of a sphere at once and forget their order. What happens to the stems on the way? At the first step the whole 2-primary part dies, and something new is born. A theorem from the early 1980s says that this goes on for ever, and always in the same way.
 
 ## Points without an order
 
@@ -75,9 +75,9 @@ is exact (2-primary parts; [@Kuhn2015Whitehead, Theorem 1.10, p. 6], for $p=2$ f
 
 ## From the heights back
 
-A spectrum can be cut into its [chromatic heights](/notes/the-chromatic-picture/). The sphere can be put together again from them: it is the limit of its approximations by the heights up to $n$ [@Ravenel1992Orange, Theorem 7.5.7]. Is this also so for $K(\mathbb{S})$, the algebraic K-theory of the sphere, which governs the [high-dimensional manifolds](/notes/matrices-over-the-sphere/)?
+A spectrum can be cut into its [chromatic heights](/notes/the-chromatic-picture/). At a prime the sphere can be put together again from them: it is the limit of its approximations by the heights up to $n$ [@Ravenel1992Orange, Theorem 7.5.7]. Is this also so for $K(\mathbb{S})$, the algebraic K-theory of the sphere, which governs the [high-dimensional manifolds](/notes/matrices-over-the-sphere/)?
 
-Almost. Blumberg, Mandell and Yuan showed that in degrees $\geq0$ nothing is lost. But the limit has something more: groups in negative degrees, where $K(\mathbb{S})$ has none. They are made from the K-theory of the integers [@BlumbergMandellYuan2023, Theorem 1.7, p. 2]. Completed at $p$, for $q>0$,
+Almost. Blumberg, Mandell and Yuan showed that in degrees $\geq0$ nothing is lost. But the limit has something more: groups in negative degrees, where $K(\mathbb{S})$ has none. They are made from the K-theory of the integers [@BlumbergMandellYuan2023, Theorem 1.7, p. 2]. Localized at $p$, for $q>0$,
 
 $$
 \pi_{-q}\bigl(\lim_nL_nK(\mathbb{S})\bigr)=\operatorname{Hom}(K_{q-2}(\mathbb{Z}),\mathbb{Z}/p^\infty).

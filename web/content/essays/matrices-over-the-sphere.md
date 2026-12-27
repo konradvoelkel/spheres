@@ -1,4 +1,4 @@
-The [stable stems are the K-theory of finite sets](/notes/permutations/). K-theory of the integers is made from matrices with whole numbers. Between the two lies a third thing: matrices whose entries are stable maps between spheres. Friedhelm Waldhausen introduced their K-theory in the 1970s. It contains every stable stem once more, and beside it a second part, which is about diffeomorphisms of discs. Up to degree 18 all of it is known.
+The [stable stems are the K-theory of finite sets](/notes/permutations/). K-theory of the integers is made from matrices with whole numbers. Between the two lies a third thing: matrices whose entries are stable maps between spheres. Friedhelm Waldhausen introduced their K-theory in the 1970s. It contains every stable stem once more, and beside it a second part, which is about diffeomorphisms of discs. Up to degree 18 almost all of it is known.
 
 ## Three kinds of matrices
 
@@ -28,7 +28,7 @@ $$
 
 [@BokstedtWaldhausen1987, p. 419]. The Hopf map enters because a trace moves something around a circle, and a circle that turns once is $\eta$.
 
-Now there are two elements of $\pi_nK(\mathbb{S})$ with the same trace: the $1\times1$ matrix $x$ and the class of $\eta x$ that comes from permutations. Their difference has trace 0, so it lies in the second part. Is it zero? Take $x=\eta^2$ and $n=3$, and pass to the integers. The $1\times1$ matrix becomes the number 1, so nothing is left of it. But $\eta x=\eta^3=12\nu$ goes to 24 in $K_3(\mathbb{Z})=\mathbb{Z}/48$, which is not zero. So the difference is not zero, and in fact there is nothing else [@BokstedtWaldhausen1987, Theorems 1.1 and 1.3, pp. 420–421]:
+Now there are two elements of $\pi_nK(\mathbb{S})$ with the same trace: the $1\times1$ matrix $x$ and the class of $\eta x$ that comes from permutations. Their difference has trace 0, so it lies in the second part. Is it zero? Take $x=\eta^2$ and $n=3$, and pass to the integers. The $1\times1$ matrix becomes the number 1, so nothing is left of it. But $\eta x=\eta^3=12\nu$ goes to 24 in $K_3(\mathbb{Z})=\mathbb{Z}/48$, which is not zero. So the difference is not zero, and in fact there is nothing else [@BokstedtWaldhausen1987, Theorem 1.1, Corollary 1.2 and Theorem 1.3, pp. 420–421] (the upper bound is quoted there from another paper):
 
 $$
 \pi_3K(\mathbb{S})=\mathbb{Z}/24\oplus\mathbb{Z}/2.
@@ -62,7 +62,7 @@ For the second part John Rognes computed the 2-primary groups up to degree 18 [@
 | 17 | $(\mathbb{Z}/2)^4$ | $\mathbb{Z}\oplus(\mathbb{Z}/2)^2$ |
 | 18 | $\mathbb{Z}/8\oplus\mathbb{Z}/2$ | $\mathbb{Z}/480\oplus(\mathbb{Z}/2)^3$ |
 
-At the prime $p\geq5$ the first torsion of the new part is in degree $4p-2$. For 5 this is 18, for 7 it is 26, and so in the table only the primes 2, 3 and 5 occur. The infinite groups are those of $K_*(\mathbb{Z})$: the two K-theories differ by finite groups only.
+(In the degrees 8, 12 and 16 the table leaves out the groups $K_8$, $K_{12}$ and $K_{16}$ of the integers, which would also belong to the new part [@BlumbergMandell2019, Theorem 1.2 and p. 4]. They are expected to be zero.) At a regular prime $p\geq5$ the first torsion of the new part is in degree $4p-2$. For 5 this is 18, for 7 it is 26, and so in the table only the primes 2, 3 and 5 occur. The infinite groups are those of $K_*(\mathbb{Z})$: the two K-theories differ by finite groups only.
 
 ## Every stem comes from a symmetric group
 
@@ -84,9 +84,9 @@ For $n=p$ the factor $(p-1)!$ is not divisible by $p$. So up to a number prime t
 
 For matrices over $\mathbb{Z}$ this fails already in degree 3: at the prime 2 not all of $K_3(\mathbb{Z})=\mathbb{Z}/48$ comes from $\Sigma_2$ [@Waldhausen1982Operations, pp. 408–409]. One cannot recognize the lists without repetition once vectors take the place of points. In this respect the sphere is simpler than the integers.
 
-## Every class that K-theory misses comes twice
+## At odd primes, what K-theory misses comes twice
 
-In 1982 Waldhausen asked how large the difference between $K(\mathbb{S})$ and $K(\mathbb{Z})$ must be. His argument needs no computation [@Waldhausen1984Chromatic, §4, pp. 192–194]. The K-theory of $\mathbb{Z}$ was expected to have [height 1](/notes/the-chromatic-picture/) in high degrees. A map from the sphere to something of height 1 factors through the image of J. But the stems stand unharmed in $K(\mathbb{S})$. So whatever in the stems is not in the image of J must be lost on the way from $K(\mathbb{S})$ to $K(\mathbb{Z})$, and the difference "must in some way or other account for" all of it.
+In 1982 Waldhausen asked how large the difference between $K(\mathbb{S})$ and $K(\mathbb{Z})$ must be. His argument needs no computation [@Waldhausen1984Chromatic, §4, pp. 192–194]. The K-theory of $\mathbb{Z}$ was expected to have [height 1](/notes/the-chromatic-picture/) at odd primes in high degrees. A map from the sphere to something of height 1 factors through the image of J. But the stems stand unharmed in $K(\mathbb{S})$. So there whatever in the stems is not in the image of J must be lost on the way from $K(\mathbb{S})$ to $K(\mathbb{Z})$, and the difference "must in some way or other account for" all of it.
 
 It accounts for it twice. At an odd prime the torsion of $\pi_n\mathrm{Wh}$ contains, beside other things, the part of $\pi^s_{n-1}$ outside the image of J, moved up by one degree [@BlumbergMandell2019, Theorem 1.2, p. 3]. At $p=3$ the first such class is $\beta_1$ in stem 10. It stands in the table in the line 10, in $\mathbb{Z}/6$, and again in the line 11, in the $\mathbb{Z}/6$ on the right. In the same way $\alpha_1\beta_1$ stands in the lines 13 and 14.
 
@@ -101,7 +101,7 @@ $$
 [@Rognes2003Whitehead, §6, pp. 178–179]. The theorem is Waldhausen's, and that one may stop at a finite $k$ is due to Igusa.
 
 - $\pi_2\mathrm{Wh}=0$: two concordances of a high-dimensional disc can always be deformed into each other.
-- $\pi_3\mathrm{Wh}=\mathbb{Z}/2$: there is a loop of concordances that cannot be contracted, but run through twice it can. For this $k\geq11$ is enough (our reading of the bound there). It is the class $\eta^2$ above, seen as a $1\times1$ matrix.
+- $\pi_3\mathrm{Wh}=\mathbb{Z}/2$: there is a loop of concordances that cannot be contracted, but run through twice it can. For this $k\geq11$ is enough (our reading of the bound there). It comes from $\eta^2$ above, seen as a $1\times1$ matrix, after its part $12\nu$ in the stems is taken away.
 - $\pi_5\mathrm{Wh}=\mathbb{Z}$: here there are infinitely many classes. Farrell and Hsiang concluded that for large odd $k$ the diffeomorphisms of $D^k$ that fix the boundary have $\pi_3\otimes\mathbb{Q}=\mathbb{Q}$, and for even $k$ zero [@Rognes2003Whitehead, p. 179]. The number behind it is the one that makes $K_5(\mathbb{Z})$ infinite.
 
 [Exotic spheres](/notes/exotic-spheres/) are the first case of the same question. They come from diffeomorphisms of a disc that cannot be deformed into the identity, that is from $\pi_0$, and there the answer is given by the stems. For $\pi_1,\pi_2,\dots$ the stems do not suffice, and matrices over the sphere are needed.

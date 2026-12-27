@@ -60,5 +60,17 @@
     "arxiv": "1706.07868",
     "venue": "Journal of Pure and Applied Algebra",
     "read": "Read as the arXiv version, whose pages are cited: p. 4."
+  },
+  {
+    "id": "HellerOrmsby2018Primes",
+    "authors": [
+      "Jeremiah Heller",
+      "Kyle Ormsby"
+    ],
+    "title": "Primes and fields in stable motivic homotopy theory",
+    "year": 2018,
+    "arxiv": "1608.02876",
+    "venue": "Transactions of the American Mathematical Society",
+    "read": "Read as the arXiv version, whose pages are cited: pp. 2–6, 15–17 and 20."
   }
 ]

@@ -1,4 +1,4 @@
-Take $n$ letters $x_1,\dots,x_n$ and all words in them and their inverses, with one rule: $x_1x_2\cdots x_n=1$. This is a free group on $n-1$ letters, as the rule only says what the last letter is. There is nothing topological in it. And yet all homotopy groups of the 2-sphere are here, one for each $n$, and one can write down their elements.
+Take $n$ letters $x_1,\dots,x_n$ and all words in them and their inverses, with one rule: $x_1x_2\cdots x_n=1$. This is a free group on $n-1$ letters, as the rule only says what the last letter is. There is nothing topological in it. And yet all homotopy groups of the 2-sphere from the third on are here, one for each $n$, and one can write down their elements.
 
 ## Words that vanish in $n$ ways
 
@@ -41,13 +41,13 @@ $$
 \end{aligned}
 $$
 
-The pattern is that of a determinant: all ways to divide four things into two pairs, with signs. We checked that this vanishes if any of the six letters is set to 0, that it is not a combination of the 720 brackets with six different letters, and that three times it is one.
+The pattern is that of a determinant: all six ways to choose two of the four numbers for the $Y$'s, with the other two left for the $X$'s, with signs. We checked that this vanishes if any of the six letters is set to 0, that it is not a combination of the 720 brackets with six different letters, and that three times it is one.
 
-The paper also gives a word in the group with this leading term, a product of 14 commutators, and in the same style an element of order $p$ in $\pi_{2p}(S^2)$ for every prime $p$ [@BartholdiMikhailov2023, Theorem 8.1, p. 13]. The two cases above are $p=2$ and $p=3$. A generator of the part of order 4 in $\pi_6(S^2)$ is a product of 15 commutators [@BartholdiMikhailov2023, Remark 8.6, p. 17].
+The paper also gives a word in the group with this leading term, a product of 14 commutators, and, for every prime $p$, the leading term of an element of order $p$ in $\pi_{2p}(S^2)$ [@BartholdiMikhailov2023, Theorem 8.1, p. 13]. The two cases above are $p=2$ and $p=3$. A generator of the part of order 4 in $\pi_6(S^2)$ is a product of 15 commutators [@BartholdiMikhailov2023, Remark 8.6, p. 17].
 
 ## The centre of a group
 
-Divide the free group by the cheap words. In the quotient the balanced words commute with everything, and for $n\geq4$ nothing else does: $\pi_n(S^2)$ is the centre of this group [@MikhailovWu2013, p. 7]. It needs infinitely many rules. There is a variant with a slightly larger group. Let $T$ be the free product of two copies of $\mathbb{Z}^n$, with $n\geq3$. There are $n+1$ normal subgroups $R_i$, each given by one or two obvious elements, with
+Divide the free group by the cheap words. In the quotient the balanced words commute with everything, and by a theorem of Wu nothing else does: $\pi_n(S^2)$ is the centre of this group [@MikhailovWu2013, reported on pp. 1 and 7]. It needs infinitely many rules. There is a variant with a slightly larger group. Let $T$ be the free product of two copies of $\mathbb{Z}^n$, with $n\geq3$. There are $n+1$ normal subgroups $R_i$, each given by two obvious elements, with
 
 $$
 \pi_{n+1}(S^2)\cong\text{the centre of }T/[R_1,\dots,R_{n+1}]_S
@@ -59,7 +59,7 @@ $$
 
 The translation has been of more use in the other direction. In a group $G$, take the elements $g$ for which $g-1$ is a sum of products of $n$ factors $h-1$ in the group ring. This is the *dimension subgroup* $\delta_n(G)$. It contains all $n$-fold commutators, $\gamma_n(G)$. Is it larger? For decades it was believed that the two agree, and several proofs were printed. Then Rips found in 1972 a group with $\delta_4/\gamma_4=\mathbb{Z}/2$. After that it was claimed in print that the quotient is never worse than this, that is, that squares of elements of $\delta_n$ lie in $\gamma_n$ [@BartholdiMikhailov2023, pp. 1–2].
 
-Bartholdi and Mikhailov show that every homotopy group of spheres enters. For each finite cyclic group $\pi$ in some $\pi_n(S^2)$ there is a group $G$ with $\pi\subset\delta_m(G)/\gamma_m(G)$ for some $m$. So every abelian group of bounded exponent occurs, and Serre's element of order 3 refutes the claim [@BartholdiMikhailov2023, Theorem A, p. 1]. In this light the example of Rips is $\pi_4(S^2)$.
+Bartholdi and Mikhailov show that every homotopy group of spheres enters. Every finite cyclic group lies in some homotopy group of some sphere, and for each such group $\pi$ there is a group $G$ with $\pi\subset\delta_m(G)/\gamma_m(G)$ for some $m$ (the spheres other than $S^2$ come in through $S^2\vee S^2$). So every abelian group of bounded exponent occurs, and Serre's element of order 3 refutes the claim [@BartholdiMikhailov2023, Theorem A, p. 1]. In this light the example of Rips is $\pi_4(S^2)$.
 
 The group ring itself is blind. If one forms the quotient of the same shape with ideals of the group ring in place of normal subgroups, the answer is $\mathbb{Z}$ for all $n\geq3$. It is the homology of the loop space, and the torsion is gone [@MikhailovPassiWu2011, Theorem 3.1, p. 5].
 

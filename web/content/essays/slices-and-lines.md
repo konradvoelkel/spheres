@@ -104,13 +104,13 @@ The slices were introduced in a lecture of 1998 that was printed in 2002 under t
 
 | No. | Statement (p.) | Today |
 |---|---|---|
-| 5 | $s_q(\mathrm{MGL})=\Sigma^q_TH_{MU_{2q}}$ (10) | proved over fields, with the characteristic inverted [@Hoyois2015, (8.6), p. 34]; over every scheme in a recent preprint [@BachmannHopkins2026Characteristic, Theorem 7.2] |
+| 5 | $s_q(\mathrm{MGL})=\Sigma^q_TH_{MU_{2q}}$ (10) | proved over fields, with the characteristic inverted [@Hoyois2015, (8.6), p. 34]; over every scheme in a recent preprint [@BachmannHopkins2026Characteristic, Theorem 7.3] |
 | 7 | $s_0(\mathrm{KGL})=H\mathbb{Z}$ (11) | Levine: the layers of K-theory over a perfect field are motivic cohomology [@Levine2008, Theorem 6.4.2] |
-| 9 | the slices of the sphere (12) | [proved over all fields](/open/#problem-voevodsky_slices_of_the_sphere) |
+| 9 | the slices of the sphere (12) | [proved over fields](/open/#problem-voevodsky_slices_of_the_sphere), with the characteristic inverted; without that by a recent preprint and a step of ours |
 | 10 | $s_0(\mathbb{1})=H\mathbb{Z}$ (12) | [proved](/open/#problem-voevodsky_zero_slice) |
 | 12, 17 | weight 0 of $H\mathbb{Z}$, and change of the base (16, 32) | proved, if $H\mathbb{Z}$ is defined as $s_0(\mathrm{KGL})$ [@BachmannElmantoMorrow2025, Remark 1.7] |
 | 13 | the slices converge for finite spectra (23) | [false as stated](/open/#problem-voevodsky_slice_convergence), true over many fields |
-| 15 | the slices of $\mathrm{MGL}$ converge (26) | proved in finite dimension, false in infinite dimension [@Chen2026RigidHomotopy, Theorem 1.5] |
+| 15 | the slices of $\mathrm{MGL}$ converge (26) | proved in finite dimension, false in infinite dimension, by a recent preprint [@Chen2026RigidHomotopy, Theorem 1.5] |
 | 16 | desuspension by $\mathbb{G}_m$ respects the filtration (31) | proved over infinite perfect fields [@Levine2008, Theorem 7.4.2] |
 
 (That Levine's statements are the Conjectures 7 and 16 is our reading.) For the others, 1 to 4, 6, 8, 11 and 14, we have not looked up the state of today. One remark of the lecture needs a [correction](/corrections/voevodsky_2002_filtration_of_gw/): the powers that filter $\mathrm{GW}(k)$ are those of the ideal of rank 0.

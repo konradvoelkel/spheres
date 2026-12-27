@@ -29,7 +29,7 @@ $$
 This is an element $\alpha_t$ of stem $8t-1$, and it is never zero. (In stem 39 it is 5 times a generator.) Now repeat the construction. The cofibre $V(1)$ of $\alpha$ has a top cell in dimension 10 and, by Smith and Toda, a self-map $\beta\colon\Sigma^{48}V(1)\to V(1)$. It gives $\beta_t$ in stem $48t-10$
 [@Ravenel1992Orange, Examples 2.4.1 and 2.4.2].
 
-**How far can one go?** One can try to repeat the construction again and again: from $V(n-1)$ with a self-map $v_n$ to its cofibre $V(n)$, in which $p,v_1,\dots,v_n$ are all zero. Toda showed in 1971 that $V(1)$ exists for $p\geq3$, $V(2)$ for $p\geq5$ and $V(3)$ for $p\geq7$. Nothing further was known for fifty years. In October 2026 Angeltveit posted a proof that $V(4)$ exists for all $p\geq11$ [@Angeltveit2026, Theorem 1.1 and pp. 1–2] (a preprint, we did not check the proof). It improves a paper from OpenAI that has the prime 1009 only, and a second paper from there claims that every $V(n)$ exists for some prime. The bound 11 is not an accident: the proof needs a multiplication on $V(3)$, and that is known from $p=11$ on.
+**How far can one go?** One can try to repeat the construction again and again: from $V(n-1)$ with a self-map $v_n$ to its cofibre $V(n)$, in which $p,v_1,\dots,v_n$ are all zero. Toda showed in 1971 that $V(1)$ exists for $p\geq3$, $V(2)$ for $p\geq5$ and $V(3)$ for $p\geq7$. No further one was built for fifty years. And there is a limit: Lee Nave proved in 2010 that $V(\frac{p+1}2)$ does not exist (we know this only from papers that cite it), so at $p=7$ there is no $V(4)$. In October 2026 Angeltveit posted a proof that $V(4)$ exists for all $p\geq11$ [@Angeltveit2026, Theorem 1.1 and pp. 1–2] (a preprint, we did not check the proof). It improves a paper from OpenAI that has the prime 1009 only, and a second paper from there claims that every $V(n)$ exists for some prime. So the bound 11 cannot be improved. In the proof it has another reason: the proof needs a multiplication on $V(3)$, and that is known from $p=11$ on.
 
 Two theorems make this a pattern. They use the Morava K-theories $K(n)$ at $p$, homology theories with coefficients $\mathbb{F}_p[v_n^{\pm1}]$ and $|v_n|=2(p^n-1)$. For $p=5$ the degrees are 8, 48, 248, … A finite $p$-local complex has *type* $n$
 if $K(n)$ is the first of $K(0)=H\mathbb{Q},K(1),K(2),\dots$ that does not vanish on it. The sphere has type 0, $S/5$ type 1, $V(1)$ type 2.
@@ -71,7 +71,7 @@ If one keeps only $v_1,\dots,v_n$, the spectrum is called $BP\langle n\rangle$. 
 
 ## Heights from symmetries
 
-The heights can also be seen with manifolds and nothing else. On the manifolds whose stable tangent bundle is complex let a group $G=(\mathbb{Z}/p)^n$ act. Suppose that no point is fixed by all of $G$. What does this say about the class of the manifold in cobordism?
+The heights can also be seen with manifolds and nothing else. On the manifolds whose stable tangent bundle is complex let a group $G=(\mathbb{Z}/p)^n$ act and respect this complex structure. Suppose that no point is fixed by all of $G$. What does this say about the class of the manifold in cobordism?
 
 - For $n=1$ the class is divisible by $p$. The simplest example is $p$ copies of one manifold that are permuted.
 - For $n=2$ there is a new example, the projective space $\mathbb{CP}^{p-1}$. Let one generator permute the $p$ coordinates in a circle, and let the other multiply them by $1,\zeta,\dots,\zeta^{p-1}$, with $\zeta^p=1$. The two commute, because a common factor of the coordinates does not matter, and no point is fixed by both. For $p=2$ this is the sphere with the half turns about three axes at right angles.
@@ -117,7 +117,7 @@ At height 2 the whole answer is also computed for $p\ge5$ [@Behrens2012SE2, §1]
 
 ## Spheres that are not spheres
 
-A spectrum $X$ is *invertible* if some $Y$ has $X\wedge Y\simeq S$. Among all spectra only the spheres $S^m$, $m\in\mathbb{Z}$, are invertible. After localization at one height there are more. They form the *Picard group*, by an idea of Mike Hopkins. Some of them can be told from $S^0$ by the module $E_*X$ over the symmetries at this height. Others cannot. These are called *exotic*: every algebraic invariant of this kind takes them for the ordinary sphere. The exotic ones form a group $\kappa_n$ [@BeaudryBobkovaGoerssHennPhamStojanoska2022, pp. 1–3].
+A spectrum $X$ is *invertible* if some $Y$ has $X\wedge Y\simeq S$. Among all spectra only the spheres $S^m$, $m\in\mathbb{Z}$, are invertible. After localization at one height there are more. That one should look there was an idea of Mike Hopkins. With the localized product they form the *Picard group*. Some of them can be told from $S^0$ by the module $E_*X$ over the symmetries at this height. Others cannot. These are called *exotic*: every algebraic invariant of this kind takes them for the ordinary sphere. The exotic ones form a group $\kappa_n$ [@BeaudryBobkovaGoerssHennPhamStojanoska2022, pp. 1–3].
 
 | height $n$ | prime | $\kappa_n$ | order |
 |---|---|---|---|
@@ -126,7 +126,7 @@ A spectrum $X$ is *invertible* if some $Y$ has $X\wedge Y\simeq S$. Among all sp
 | 2 | 3 | $(\mathbb{Z}/3)^2$ | 9 |
 | 2 | $p>3$ | 0 | 1 |
 
-The first line is a theorem of Hopkins, Mahowald and Sadofsky, the second of a preprint of 2022, the third of Goerss, Henn, Mahowald and Rezk [@GoerssHennMahowaldRezk2015, Theorem 1.1, p. 2]. At height 2 and $p=3$ the whole Picard group is $\mathbb{Z}_3\times\mathbb{Z}_3\times\mathbb{Z}/16\times\mathbb{Z}/3\times\mathbb{Z}/3$ (the same paper, Theorem 1.2). The first factors contain the ordinary spheres $S^m$, and the last two are the exotic ones. The groups are large where the primes 2 and 3 are small for the height, as is the case with everything at a low prime. In general it is not even known that $\kappa_n$ is finite.
+The first line is a theorem of Hopkins, Mahowald and Sadofsky, the second of a preprint of 2022, the third of Goerss, Henn, Mahowald and Rezk [@GoerssHennMahowaldRezk2015, Theorem 1.1, p. 2]. At height 2 and $p=3$ the whole Picard group is $\mathbb{Z}_3\times\mathbb{Z}_3\times\mathbb{Z}/16\times\mathbb{Z}/3\times\mathbb{Z}/3$ (the same paper, Theorem 1.2). The first factors contain the ordinary spheres $S^m$, and the last two are the exotic ones. In the table only the primes 2 and 3 have exotic spheres. In general it is not even known that $\kappa_n$ is finite.
 
 One can see a small part of this without any theory. At height 1 and $p=2$ the exotic sphere looks like $S^0$ to complex K-theory, but not to real K-theory (the same paper, p. 2).
 
