@@ -67,7 +67,7 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
   panning (accessibility §5).
 - [ ] Trusted Types (security): `require-trusted-types-for 'script'` with one policy for the few `innerHTML` sinks (`dom.js`, `cells.js`,
   `explorer.js`, `progress.js`), and a report endpoint; in the server repo and here.
-- [ ] Smaller: the global `*` reset (`02-base.css`); a px breakpoint (`17-logo-and-formulas.css`); the zoomed-out map shows status by
+- [ ] Smaller: the global `*` reset (`02-base.css`); the zoomed-out map shows status by
   colour alone (its key says which); five font preloads on grid pages (two or three advised); the labels of the concept map are 10 px high to
   the finger on a phone.
 - [ ] A test with a real screen reader and a real phone: the badges' texts (`reach.js`), the open drawer, the hidden TeX marks (`u.tx`,

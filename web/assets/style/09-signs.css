@@ -14,7 +14,7 @@
   white-space: nowrap;
 }
 /* the longest names of atlases are wider than a phone */
-@media (max-width: 480px) {
+@media (max-width: 30rem) {
   .tag {
     white-space: normal;
   }
