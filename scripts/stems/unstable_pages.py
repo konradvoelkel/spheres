@@ -104,12 +104,14 @@ class Pages:
 
     def _turn(self, r: int, path: Path) -> None:
         d: dict[Tri, list[int]] = {}
+        # only a differential that came earlier makes this one's page unsure
+        before = set(self.unsure)
         for key, o in json.loads(path.read_text()).items():
             if key[0] != "(" or not o["nrows"] * o["ncols"]:
                 continue
             n, s, f = map(int, key[1:-1].split(","))
             ends = {(n, s, f), (n, s - 1, f + r)}
-            if o["linear_part"] or (any(o["v"]) and ends & self.unsure):
+            if o["linear_part"] or (any(o["v"]) and ends & before):
                 self.unsure |= ends
             if not any(o["v"]):
                 continue
