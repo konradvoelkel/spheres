@@ -6,6 +6,7 @@ import AtlasOfSpheres.Theory.Classical.HopfSplitting
 import AtlasOfSpheres.Theory.Classical.FirstStem
 import AtlasOfSpheres.Theory.Classical.FreudenthalEven
 import AtlasOfSpheres.Theory.Classical.SecondStemValue
+import AtlasOfSpheres.Theory.Classical.RationalSpheres
 import AtlasOfSpheres.Theory.Simplicial.BousfieldKan
 
 /-!
@@ -17,7 +18,7 @@ stabilization between them (`stabClassical`). The Adams filtration of an element
 statement about $`\theta_6`, is in `AtlasOfSpheres/Theory/Classical/AdamsFiltration.lean`. This file
 adds the étale atlas (`EtalePi`, `etaleCompletion`) and imports the theorems that the proofs in the
 generated files of these atlases cite (Freudenthal's theorem, the splitting by the Hopf fibrations,
-the first stem).
+the first stem, Serre's theorem on the rational homotopy groups).
 -/
 
 namespace AtlasOfSpheres

@@ -279,6 +279,7 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `FreudenthalEven.lean` | `π₂ₙ(Sⁿ) → π₂ₙ₊₁(Sⁿ⁺¹)` and `π₂ₙ(Sⁿ) → πˢₙ` are onto for `n` even, from the cup square on `ΩSⁿ⁺¹` over `ℤ` |
 | `LoopPowers.lean` | For `n` even: the powers of the class of degree `n` on `ΩSⁿ⁺¹` detect its homology over a field of characteristic zero, since `ρ^*(xʲ) = 1 × xʲ + j (s × xʲ⁻¹)` |
 | `RationalOddSpheres.lean` | Serre: for `n ≥ 3` odd and `k > n` the group `πₖ(Sⁿ)` is torsion, and every `K(ℤ, n)` has the rational homology of `Sⁿ` |
+| `RationalSpheres.lean` | Serre: `πᵢ(Sⁿ)`, `i ≥ 2`, is torsion unless `i = n`, or `n` is even and `i = 2n - 1`, where `πᵢ(Sⁿ) ⊗ ℚ ≅ ℚ`; the stable stems of positive degree are torsion |
 | `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion: the case `det = -1` of `ForTauCeti/AlgebraicTopology/Sphere/ReflectionMap.lean`; needed by E4b |
 
 ### `Theory/Equivariant/`: $C_2$-equivariant homotopy

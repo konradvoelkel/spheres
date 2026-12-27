@@ -22,6 +22,8 @@ for `H_m(E)`.
   coefficients in the local systems of the homology of the fibres.
 * `AtlasOfSpheres.Gysin.isZero_homology_of_simplyConnected`: the theorem over a simply connected
   space, with constant coefficients.
+* `AtlasOfSpheres.Gysin.nonempty_homologyIso_of_simplyConnected`: `H_{m-d}(B) ≅ H_m(E)` for
+  `m ≥ d + 1` where `H_m(B) = H_{m+1}(B) = 0`, from the same exact sequence.
 
 **Generality.** The first result holds for every commutative ring. The theorem needs a field, where
 an injective map between spaces of the same finite dimension is bijective. All spaces are in `Type`,
@@ -231,6 +233,84 @@ theorem isZero_homology_of_simplyConnected [SimplyConnectedSpace B] (hp : serreF
     refine (Functor.map_comp _ _ _).symm.trans ?_
     rw [← (_root_.TopCat.isPullback_pullbackSnd_pullbackFst g p).w, Functor.map_comp, h0 n hn,
       comp_zero]
+
+/-- *Above the fibre, where the base has no homology*: `H_{m-d}(B) ≅ H_m(E)` for `m ≥ d + 1` with
+`H_m(B) = H_{m+1}(B) = 0`, over a CW complex. -/
+theorem nonempty_homologyIso_of_cwComplex [T2Space B] [CWComplex (univ : Set B)]
+    [SimplyConnectedSpace B] (hp : serreFibrations p) {d : ℕ} (hd : 1 ≤ d)
+    (hconn : ∀ b, PathConnectedSpace (p.fiber b))
+    (hF : ∀ b, ∀ q : ℕ, q ≠ 0 → q ≠ d → IsZero (((singularHomologyFunctor (ModuleCat.{0} F) q).obj
+      (ModuleCat.of F F)).obj (p.fiber b)))
+    (hF' : ∀ b, Module.finrank F (((singularHomologyFunctor (ModuleCat.{0} F) d).obj
+      (ModuleCat.of F F)).obj (p.fiber b)) = 1) (n m : ℕ) (hm : d + 1 ≤ m) (hn : n + d = m)
+    (h₀ : IsZero (((singularHomologyFunctor (ModuleCat.{0} F) m).obj (ModuleCat.of F F)).obj B))
+    (h₁ : IsZero (((singularHomologyFunctor (ModuleCat.{0} F) (m + 1)).obj
+      (ModuleCat.of F F)).obj B)) :
+    Nonempty (((singularHomologyFunctor (ModuleCat.{0} F) n).obj (ModuleCat.of F F)).obj B ≅
+      ((singularHomologyFunctor (ModuleCat.{0} F) m).obj (ModuleCat.of F F)).obj E) := by
+  obtain ⟨b⟩ : Nonempty B := inferInstance
+  have hpath (x : B) : Nonempty (MoorePathBetween B b x) :=
+    nonempty_moorePathBetween_iff.2 (PathConnectedSpace.joined b x)
+  let e (q n : ℕ) := twistedHomologyIsoSingularHomology (E := E) (B := B) F (p := p.hom) hp b q n
+  have h₂ : Module.finrank F (((singularHomologyFunctor (ModuleCat.{0} F) 0).obj
+      (ModuleCat.of F F)).obj (p.fiber b)) = 1 :=
+    have := hconn b
+    TauCeti.finrank_singularHomology₀_eq_one _
+  let e₀ (n : ℕ) := e 0 n ≪≫
+    ((singularHomologyFunctor (ModuleCat.{0} F) n).mapIso (lineIso F h₂)).app B
+  let e₁ := e d n ≪≫ ((singularHomologyFunctor (ModuleCat.{0} F) n).mapIso (lineIso F (hF' b))).app B
+  have hT (n q : ℕ) (hq : q ≠ 0) (hq' : q ≠ d) :=
+    (((singularHomologyFunctor (ModuleCat.{0} F) n).map_isZero (hF b q hq hq')).obj B).of_iso (e q n)
+  obtain rfl : n = m - d := by lia
+  have hS := serreGysin_exact_twistedHomology (E := E) (B := B) univ F
+    (fun n j ↦ (hpath (map n j 0)).some) (subset_univ _) (p := p.hom) hp hd hT (subset_univ _) m hm
+  have hmono := (hS.exact 0).mono_g ((h₁.of_iso (e₀ _)).eq_of_src _ _)
+  have hepi := (hS.exact 1).epi_f ((h₀.of_iso (e₀ _)).eq_of_tgt _ _)
+  let t := serreGysinToHomology (E := E) (B := B) univ F (fun n j ↦ (hpath (map n j 0)).some)
+    (subset_univ _) (p := p.hom) hp hd hT (subset_univ _) (m - d) m (by lia)
+  have hm' : Mono t := hmono
+  have he' : Epi t := hepi
+  let u := @asIso _ _ _ _ t (isIso_of_mono_of_epi t)
+  exact ⟨e₁.symm ≪≫ u⟩
+
+/-- *Above the fibre, where the base has no homology*, over a simply connected space: if the fibres
+of the Serre fibration `p : E → B` have the homology of `Sᵈ` over the field `F` and
+`H_m(B) = H_{m+1}(B) = 0`, `m ≥ d + 1`, then `H_{m-d}(B) ≅ H_m(E)`. -/
+theorem nonempty_homologyIso_of_simplyConnected [SimplyConnectedSpace B] (hp : serreFibrations p)
+    {d : ℕ} (hd : 1 ≤ d) (hconn : ∀ b, PathConnectedSpace (p.fiber b))
+    (hF : ∀ b, ∀ q : ℕ, q ≠ 0 → q ≠ d → IsZero (((singularHomologyFunctor (ModuleCat.{0} F) q).obj
+      (ModuleCat.of F F)).obj (p.fiber b)))
+    (hF' : ∀ b, Module.finrank F (((singularHomologyFunctor (ModuleCat.{0} F) d).obj
+      (ModuleCat.of F F)).obj (p.fiber b)) = 1) (n m : ℕ) (hm : d + 1 ≤ m) (hn : n + d = m)
+    (h₀ : IsZero (((singularHomologyFunctor (ModuleCat.{0} F) m).obj (ModuleCat.of F F)).obj B))
+    (h₁ : IsZero (((singularHomologyFunctor (ModuleCat.{0} F) (m + 1)).obj
+      (ModuleCat.of F F)).obj B)) :
+    Nonempty (((singularHomologyFunctor (ModuleCat.{0} F) n).obj (ModuleCat.of F F)).obj B ≅
+      ((singularHomologyFunctor (ModuleCat.{0} F) m).obj (ModuleCat.of F F)).obj E) := by
+  let W := sigmaCWApproximation B
+  let g : W ⟶ B := sigmaCWApproximationMap B
+  have hg : g.hom.IsWeakHomotopyEquivalence := isWeakHomotopyEquivalence_sigmaCWApproximationMap B
+  have : SimplyConnectedSpace W := ((hg.isNConnected 2).simplyConnectedSpace_iff le_rfl).2 ‹_›
+  have i₁ (n : ℕ) : IsIso (((singularHomologyFunctor (ModuleCat.{0} F) n).obj
+      (ModuleCat.of F F)).map g) := hg.isIso_singularHomologyMap (ModuleCat.of F F) n
+  have i₂ : IsIso (((singularHomologyFunctor (ModuleCat.{0} F) m).obj
+      (ModuleCat.of F F)).map (_root_.TopCat.pullbackSnd g p)) :=
+    (isWeakHomotopyEquivalence_pullbackSnd hp hg).isIso_singularHomologyMap (ModuleCat.of F F) m
+  let e (n : ℕ) := asIso (((singularHomologyFunctor (ModuleCat.{0} F) n).obj
+    (ModuleCat.of F F)).map g)
+  let i (n : ℕ) (w : W) := ((singularHomologyFunctor (ModuleCat.{0} F) n).obj
+    (ModuleCat.of F F)).mapIso (p.fiberPullbackFstIso g w)
+  obtain ⟨t⟩ := nonempty_homologyIso_of_cwComplex F (mem_serreFibrations_pullbackFst hp g) hd
+    (fun w ↦ by
+      have := hconn (g w)
+      exact (_root_.TopCat.homeoOfIso
+        (p.fiberPullbackFstIso g w)).symm.surjective.pathConnectedSpace
+          (_root_.TopCat.homeoOfIso (p.fiberPullbackFstIso g w)).symm.continuous)
+    (fun w q hq hq' ↦ (hF _ q hq hq').of_iso (i q w))
+    (fun w ↦ (i d w).toLinearEquiv.finrank_eq.trans (hF' _)) n m hm hn
+    (h₀.of_iso (e m)) (h₁.of_iso (e (m + 1)))
+  exact ⟨(e n).symm ≪≫ t ≪≫ asIso (((singularHomologyFunctor (ModuleCat.{0} F) m).obj
+    (ModuleCat.of F F)).map (_root_.TopCat.pullbackSnd g p))⟩
 
 end SimplyConnected
 

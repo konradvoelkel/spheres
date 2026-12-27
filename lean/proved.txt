@@ -105,6 +105,9 @@ mimura_toda_1970_p_geq_5.n4_i4
 mimura_toda_1970_p_geq_5.n4_i5
 pi_i_s1_vanishing
 serre_rational_stable_q
+serre_rational_stable_zero
+serre_rational_unstable_q
+serre_rational_unstable_zero
 serre_stem_1
 serre_stem_2
 so2_circle

@@ -23,6 +23,8 @@ rational homotopy groups of spheres needs about this notion.
 
 * `AtlasOfSpheres.RationalSphere.isIso_homologyMap_of_mappingPathFiber`: a map with a path-connected
   homotopy fibre without homology over `F` is an isomorphism on homology over `F`.
+* `AtlasOfSpheres.RationalSphere.isZero_homology_mappingPathFiber`: the converse, for `2`-connected
+  maps to a simply connected space.
 * `AtlasOfSpheres.RationalSphere.eilenbergMacLaneSphere_one`: the case `d = 1`, by the circle.
 * `AtlasOfSpheres.RationalSphere.eilenbergMacLaneSphere_of_exists`: one space `K(ℤ, d)` decides for
   all of them, because they have the same weak homotopy type.
@@ -98,6 +100,41 @@ theorem isIso_homologyMap_of_mappingPathFiber {X Y : TopCat.{0}} [PathConnectedS
       (congrArg (fun z ↦ z.2 1) (MappingPathSpace.incl_val f.hom x))
   rw [← h₃, Functor.map_comp]
   infer_instance
+
+/-- *The converse, over a simply connected space*: a `2`-connected map to a simply connected space
+which is an isomorphism on homology over `F` has homotopy fibres without homology in positive
+degrees. -/
+theorem isZero_homology_mappingPathFiber {X Y : TopCat.{0}} [SimplyConnectedSpace Y] (f : X ⟶ Y)
+    (hf : f.hom.IsNConnected 2) (h : ∀ n, IsIso ((H F n).map f)) (y : Y) (q : ℕ) (hq : q ≠ 0) :
+    IsZero ((H F q).obj (TopCat.of (MappingPathFiber f.hom y))) := by
+  let P : TopCat.{0} := TopCat.of (MappingPathSpace f.hom)
+  let e : P ⟶ Y := TopCat.ofHom (MappingPathSpace.endpoint f.hom)
+  let i : X ⟶ P := TopCat.ofHom (MappingPathSpace.incl f.hom)
+  have he : serreFibrations e :=
+    (MappingPathSpace.isHurewiczFibration_endpoint.{0} _).mem_serreFibrations
+  have h₃ : i ≫ e = f := by
+    ext x
+    exact (MappingPathSpace.endpoint_apply f.hom (MappingPathSpace.incl f.hom x)).trans
+      (congrArg (fun z ↦ z.2 1) (MappingPathSpace.incl_val f.hom x))
+  have h₁ (n : ℕ) : IsIso ((H F n).map e) := by
+    have h₂ : IsIso ((H F n).map i) :=
+      (MappingPathSpace.homotopyEquiv f.hom).isWeakHomotopyEquivalence.isIso_singularHomologyMap
+        (ModuleCat.of F F) n
+    have h₄ : IsIso ((H F n).map i ≫ (H F n).map e) := by
+      rw [← Functor.map_comp, h₃]; exact h n
+    exact IsIso.of_isIso_comp_left ((H F n).map i) _
+  have hc (b : Y) : PathConnectedSpace (e ⁻¹' {b}) := by
+    obtain ⟨⟨z⟩, hz⟩ := (ContinuousMap.isNConnected_iff_forall_mappingPathFiber _ 2).1 hf b
+    have : PathConnectedSpace (MappingPathFiber f.hom b) :=
+      (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero z).2 (hz z 0 (by omega))
+    exact (MappingPathFiber.endpointHomeomorph f.hom b).surjective.pathConnectedSpace
+      (MappingPathFiber.endpointHomeomorph f.hom b).continuous
+  have key : ∀ b, IsZero ((H F q).obj (TopCat.of (e ⁻¹' {b}))) := by
+    induction q using Nat.strong_induction_on with
+    | _ q ih =>
+      exact isZero_fibre he hc hq (fun b r hr hr' ↦ ih r hr' hr b) inferInstance inferInstance
+  exact (key y).of_iso ((H F q).mapIso (TopCat.isoOfHomeo
+    (MappingPathFiber.endpointHomeomorph f.hom y)))
 
 /-- All spaces `K(ℤ, d)` have the homology of `Sᵈ` over `F`. -/
 def EilenbergMacLaneSphere (F : Type) [Field F] (d : ℕ) [NeZero d] : Prop :=
