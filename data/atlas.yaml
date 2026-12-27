@@ -7990,7 +7990,7 @@ references:
     read: >-
       Read: Theorem 1.1 and p. 49. The proofs were not checked.
   - id: HuangWuYang2026
-    type: article
+    type: preprint
     authors: [Ruizhi Huang, Jie Wu, Juxin Yang]
     title: Counterexamples to the Barratt conjecture at the prime two
     year: 2026
@@ -8000,7 +8000,7 @@ references:
     read: >-
       Read as arXiv v1: pp. 1–4.
   - id: IoninKuzminskiyMikhailovSemidetnov2026Barratt
-    type: article
+    type: preprint
     authors: [Vasily Ionin, Artem Kuzminskiy, Roman Mikhailov, Artem Semidetnov]
     title: A counterexample to Barratt's conjecture
     year: 2026
@@ -8010,7 +8010,7 @@ references:
     read: >-
       Read as arXiv v1: pp. 1–3. The Lean code was not looked at.
   - id: HuangLiWuYang2026Barratt
-    type: article
+    type: preprint
     authors: [Ruizhi Huang, Pengcheng Li, Jie Wu, Juxin Yang]
     title: Counterexamples to the Barratt conjecture at every prime
     year: 2026
@@ -8020,7 +8020,7 @@ references:
     read: >-
       Read as arXiv v1: pp. 1–2.
   - id: Wu2009Brunnian
-    type: article
+    type: preprint
     authors: [Jie Wu]
     title: On Brunnian-type links and the link invariants given by homotopy groups of spheres
     year: 2009
@@ -8096,7 +8096,7 @@ references:
     read: >-
       Read: pp. 289, 290, 294 and 295.
   - id: BauesJibladze2004
-    type: article
+    type: preprint
     authors: [Hans-Joachim Baues, Mamuka Jibladze]
     title: Computation of the $E_3$-term of the Adams spectral sequence
     year: 2004
