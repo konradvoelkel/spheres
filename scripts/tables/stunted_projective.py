@@ -5,7 +5,7 @@
 with the Moore spectrum of Z/2, with the maps between them and the products, all from `stunted_ext.cpp` (its head says how to run it).
 The differentials follow by the rules of `spectra_engine.py` from those of the sphere, which stand below. No group of P_n goes in, and no table.
 
-    uv run python scripts/tables/stunted_projective.py     # the groups, a line each; about 20 seconds
+    uv run python scripts/tables/stunted_projective.py     # the groups, a line each; about 30 seconds
 
 Degrees are (k, filtration, 0): k is the stem above the bottom cell, so that the class belongs to pi_(n+k)."""
 
@@ -34,7 +34,10 @@ from spectra_engine import (  # noqa: E402
 )
 
 FILE = ROOT / "data" / "ext" / "stunted-projective-2.txt.gz"
-FIRST, LAST = 15, 26  # the n of the file
+FIRST, LAST = 15, 42  # the n of the file
+# Ext, its products and maps to stem 24 depend on n modulo 32 only. A negative n stands for P_(n+M), M = 2^20: by James periodicity its homotopy
+# is that of P_n, in the stems used here
+FAR = 2**20 - 32
 TOP = 23  # differentials to this stem; Ext to the one after it
 FILTRATIONS = 17
 Place = tuple[int, int]  # stem, filtration
@@ -159,8 +162,9 @@ def bottom_life(n: int, k: int) -> Range:
 class Computation:
     """The spectra S, P_n, their smash products with the Moore spectrum (M, Qn) and Ext over A(2) of all of them (names with t)."""
 
-    def __init__(self, ns: range, ext: Ext) -> None:
-        self.ns, self.ext, self.en = ns, ext, Engine()
+    def __init__(self, ns: range, ext: Ext, far: int = 0) -> None:
+        # the computation is for P_(n+far), far a multiple of 32
+        self.ns, self.ext, self.far, self.en = ns, ext, far, Engine()
         self.lines: dict[tuple[str, int, int], list[Deg]] = {}
         self.sphere = self.the_sphere()
         self.maps: dict[str, Map] = {}
@@ -211,7 +215,7 @@ class Computation:
         if deg[0] <= 1:  # nothing in the stems -1 and 0 can be hit
             return INF, INF
         if name.isdigit() and deg[1] == 0:
-            return bottom_life(int(name), deg[0])
+            return bottom_life(int(name) + self.far, deg[0])
         return 2, INF
 
     def spectrum(self, name: str) -> None:
@@ -487,13 +491,17 @@ def partitions(n: int, largest: int) -> Iterator[Group]:
             yield (a, *p)
 
 
-# Steps 10 to 13, by hand: what a group of the list may not be, with n and k
+# Steps 10 to 13, 20 and 21, by hand: what a group of the list may not be, with n and k
 BY_HAND: dict[Place, Callable[[Group], bool]] = {
     (18, 15): lambda g: 5 in g,  # Z/32 is a direct summand
     (20, 15): lambda g: g[0] <= 6,  # no element of order 128
     (20, 16): lambda g: g[0] <= 2,  # no element of order 8
     (21, 15): lambda g: g[0] <= 2,  # no element of order 8
+    (24, 11): lambda g: g[0] <= 3,  # no element of order 16
+    (32, 3): lambda g: 3 in g,  # Z/8 is a direct summand
 }
+# the same steps for n - 32
+BY_HAND |= {(n - 32, k): BY_HAND[n, k] for n, k in ((20, 15), (20, 16))}
 
 
 @cache
@@ -502,9 +510,17 @@ def computation() -> Computation:
 
 
 @cache
+def computation_far() -> Computation:
+    return Computation(range(FIRST, 27), Ext(), FAR)
+
+
+@cache
 def groups(n: int) -> dict[int, list[Group]]:
-    """The groups that are possible for pi_(n+k)(P_n), by k from 1 to 17."""
-    found = computation().possible(n, 17)
+    """The groups that are possible for pi_(n+k)(P_n), by k from 1 to 17; for n <= 37, and for -14 <= n <= -9."""
+    if n < 0:
+        found = computation_far().possible(n + 32, 17)
+    else:
+        found = computation().possible(n, 17)
     return {
         k: [g for g in gs if (n, k) not in BY_HAND or BY_HAND[n, k](g)]
         for k, gs in found.items()
@@ -512,7 +528,7 @@ def groups(n: int) -> dict[int, list[Group]]:
 
 
 if __name__ == "__main__":
-    for n in range(17, 23):
+    for n in (*range(17, 38), -12):
         for k, gs in groups(n).items():
             text = " or ".join(
                 " + ".join(f"Z/{2**a}" for a in g) or "0" for g in gs

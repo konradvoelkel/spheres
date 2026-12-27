@@ -20125,7 +20125,7 @@ families:
       projective spaces and the image-of-J spectrum, after inverting $v_1$. Theorem 1.5 lifts the classes of
       $J_j(P^{2n})$ to $\pi_j(\Omega^{2n+1}S^{2n+1})$; for $n\equiv3,5\pmod 8$ the calculations of §7 show that these
       groups are nonzero in every degree $j\ge n$. The range of Theorem 1.5 is too large, and the printed end of its proof
-      does not treat $n\le j\le2n-2$ for $n\ge11$ (erratum `mahowald_1982_theorem_1_5_range`). So the family does not rest on it alone: a
+      does not treat $n\le j\le2n-2$ for $n\ge11$ (erratum `mahowald_1982_theorem_1_5_range`). So the family does not rest on it: a
       proof of ours for all $k\ge33$, which nobody has refereed, extends $[\iota_n,\iota_n]$ to a Moore space, composes with
       powers of the Adams map and detects the result in the KO-homology of $\mathbb{RP}^{n-1}$
       (`research/nonzero-groups-odd-spheres.md`); for $k\le32$ the groups are in the tables of the atlas.
@@ -20133,8 +20133,8 @@ families:
       - {id: ehp_spectral_sequence, role: primary}
       - {id: bo_resolution, role: contributory}
     citations:
-      - {ref: Mahowald1982, locator: 'Theorem 1.6 (p. 68)', note: 'π_{j+n}(S^n) ≠ 0 for all j ≥ n when n ≡ 3, 5 mod 8, n > 3 (2-local throughout the paper)'}
-      - {ref: Mahowald1982, locator: 'Theorem 1.5 (p. 68) and the paragraph after Theorem 1.6 (p. 69)', note: 'the derivation of 1.6 from 1.5 and the table after 7.9; the range of 1.5 is too large, see the erratum'}
+      - {ref: Mahowald1982, locator: 'Theorem 1.6 (p. 68)', role: original, note: 'π_{j+n}(S^n) ≠ 0 for all j ≥ n when n ≡ 3, 5 mod 8, n > 3 (2-local throughout the paper)'}
+      - {ref: Mahowald1982, locator: 'Theorem 1.5 (p. 68) and the paragraph after Theorem 1.6 (p. 69)', role: confirmation, note: 'the derivation of 1.6 from 1.5 and the table after 7.9; the range of 1.5 is too large, see the erratum'}
       - {ref: Mahowald1982, locator: 'pp. 65–67 and Theorem 7.10 (p. 99)', role: confirmation, note: 'the Snaith maps to projective spaces, and the images of ν and σ; used in our proof'}
       - {ref: Adams1966, locator: 'Lemma 12.5 to Proposition 12.17 (pp. 65–69)', role: confirmation, note: 'the Adams map and the elements μ, used in our proof'}
       - {ref: BenderskyDavis1992, locator: 'Proposition 2.2 (pp. 468–469)', role: confirmation, note: 'the orders of the periodic groups, used in our proof'}
@@ -38685,20 +38685,21 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      For $n\geq13$ and $i<2(n-1)$ a theorem of Barratt and Mahowald splits $\pi_i(\operatorname{SO}(n))$ into the stable group and $\pi_{i+1}(V_{2n,n})$, a stable homotopy group of the stunted projective space $P_n=\mathbb{RP}^\infty/\mathbb{RP}^{n-1}$. Mahowald's table gives the 2-primary part of $\pi_{n+k}(P_n)$ by $n$ modulo 16. At $\pi_{31}(\operatorname{SO}(18))$ we correct it: a factor $\mathbb{Z}/2$ is missing there. The cells are $30\leq i\leq36$ and $0\leq i+1-n\leq14$, without the six places where the table has a letter instead of a group. The odd components are ours: no source at hand states these integral groups.
+      For $n\geq13$ and $i<2(n-1)$ a theorem of Barratt and Mahowald splits $\pi_i(\operatorname{SO}(n))$ into the stable group and $\pi_{i+1}(V_{2n,n})$, a stable homotopy group of the stunted projective space $P_n=\mathbb{RP}^\infty/\mathbb{RP}^{n-1}$. We computed the 2-primary part of these groups. Mahowald's table of 1967 has them too, by $n$ modulo 16, and agrees in 98 of the 99 cells; at $\pi_{31}(\operatorname{SO}(18))$ it lacks a factor $\mathbb{Z}/2$. The cells are $30\leq i\leq36$ and $0\leq i+1-n\leq14$, without the six places where the table has a letter instead of a group; those are in `so_metastable_stunted_projective`. The odd components are ours: no source at hand states these integral groups.
     sketch: >-
-      At 2: $\pi_i(\operatorname{SO}(n))\cong\pi_i(\operatorname{SO})\oplus\pi_{i+1}(P_n)$. At odd primes, for $n=2m+1$, $\pi_i(\operatorname{SO}(n))\cong\pi_i(\operatorname{Sp}(m))$, which is stable for $i<4m+2$ and so without odd torsion. For $n=2m+2$ there is one more summand, $\pi_i(S^{n-1})$. Its stem $i+1-n$ is at most $n-2$, where suspension is an isomorphism at odd primes; so the summand is the odd part of the stable stem $i+1-n$.
-    techniques: []
+      At 2: $\pi_i(\operatorname{SO}(n))\cong\pi_i(\operatorname{SO})\oplus\pi_{i+1}(P_n)$. The groups of $P_n$ come from the Adams spectral sequence, as in `so_metastable_stunted_projective`. In two places it leaves two groups: at $\pi_{35}(P_{32})$ the bottom cell splits off, and at $\pi_{35}(P_{24})$ real $K$-theory excludes an element of order 16. Numbered steps: `research/stunted-projective-groups.md`, §6. At odd primes, for $n=2m+1$, $\pi_i(\operatorname{SO}(n))\cong\pi_i(\operatorname{Sp}(m))$, which is stable for $i<4m+2$ and so without odd torsion. For $n=2m+2$ there is one more summand, $\pi_i(S^{n-1})$. Its stem $i+1-n$ is at most $n-2$, where suspension is an isomorphism at odd primes; so the summand is the odd part of the stable stem $i+1-n$.
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
       - {ref: Mahowald1968On, locator: 'Theorem 2 (p. 639)', note: 'the splitting. The page prints $\pi_{q-1}(V_{2n,n})$; the exact sequence of $O(n)\to O(2n)\to V_{2n,n}$ gives $\pi_{q+1}$'}
-      - {ref: Mahowald1967Metastable, locator: '§4 (p. 5) and Table 4.1, rows 0 to 14 (p. 6)', note: 'the groups of $P_n$, and the splitting for $BSO(n)$, there with the right degree'}
+      - {ref: Mahowald1967Metastable, locator: '§4 (p. 5) and Table 4.1, rows 0 to 14 (p. 6)', role: confirmation, note: 'the groups of $P_n$, all but one the same as ours, and the splitting for $BSO(n)$, there with the right degree'}
+      - {ref: Adams1966, locator: '§1 (pp. 21–22) and §7 (pp. 41–46)', note: 'the e-invariant on the image of J'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd-primary comparison with Sp(m) and spheres, after Harris 1961'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
-      date: '2026-12-26'
+      date: '2026-12-27'
       note: >-
-        Both pages read as images; the table was copied twice, independently, with the same result. In the degrees up to 29 the same rows and the same rule give every group of $\operatorname{SO}(n)$, $n\geq13$, that the atlas has from other sources (`tests/test_mahowald_so_table.py`). The proofs were not read. Mahowald warns (p. 12) that not all group extensions in the table are settled. The value at $n=18$, $i=31$ is not the printed one: it is our conclusion, proved twice and not refereed (`research/stunted-projective-groups.md`, steps 15 and 17). Of its rows 15 to 29 and the places with letters only those are entered that our own computation decides (`so_metastable_stunted_projective`).
+        The groups of $P_n$ are our conclusion, by a program that does not know the table (`scripts/tables/stunted_projective.py`) and by two arguments for $\pi_{35}(P_{24})$ and $\pi_{35}(P_{32})$ (`research/stunted-projective-groups.md`, steps 20 and 21); nobody has refereed it, and these two steps have had no second reader. Mahowald's table was read as an image and copied twice, independently. It has the same group in all cells but $n=18$, $i=31$, where our value is proved in two ways (steps 15 and 17). He warns (p. 12) that not all group extensions in it are settled. In the degrees up to 29 its rows and the same rule give every group of $\operatorname{SO}(n)$, $n\geq13$, that the atlas has from other sources (`tests/test_mahowald_so_table.py`). The proofs of the cited theorems were not read.
     added: '2026-12-26'
     cells:
       - {target: {n: 18}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z + (Z/2)^3'}, note: 'our own value; the table has one factor $\mathbb{Z}/2$ less (erratum `mahowald_1967_table_4_1_extensions`)'}
@@ -38812,11 +38813,11 @@ tables:
     statement: >-
       $\pi_i(\operatorname{SO}(n))$ for $17\leq n\leq22$: all of them in degree $30$, and those with $n+14\leq i\leq36$, $i<2(n-1)$. At 2 they are the stable group and $\pi_{i+1}$ of the stunted projective space $P_n=\mathbb{RP}^\infty/\mathbb{RP}^{n-1}$, which we computed. Eleven of the twelve groups with $i\geq n+14$ are also in Mahowald's table of 1967; for $\pi_{36}(P_{21})$ it has $(\mathbb{Z}/2)^4$ in place of $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$ (erratum `mahowald_1967_table_4_1_extensions`). In degree $30$ it has the letter $\overline B$ with a rule for its order.
     sketch: >-
-      The splitting and the odd parts are as in `mahowald_1967_so_metastable`. For $\pi_{n+k}(P_n)$: Ext over the Steenrod algebra for all $P_n$, $15\leq n\leq26$, with the maps $S^n\to P_n\to P_{n+1}\to S^{n+1}$ and the products. The differentials follow by naturality from those of the sphere, from the comparison with $\operatorname{Ext}_{A(2)}$, from Adams's theorem on vector fields and from the $e$-invariant. They give every order. The same computation for $P_n$ smashed with the Moore spectrum of $\mathbb{Z}/2$ gives the number of cyclic summands, and with it all but four of the groups; in these four a short argument excludes the other possibility. Numbered steps: `research/stunted-projective-groups.md`.
+      The splitting and the odd parts are as in `mahowald_1967_so_metastable`. For $\pi_{n+k}(P_n)$: Ext over the Steenrod algebra for all $P_n$, $15\leq n\leq42$, with the maps $S^n\to P_n\to P_{n+1}\to S^{n+1}$ and the products. The differentials follow by naturality from those of the sphere, from the comparison with $\operatorname{Ext}_{A(2)}$, from Adams's theorem on vector fields and from the $e$-invariant. They give every order. The same computation for $P_n$ smashed with the Moore spectrum of $\mathbb{Z}/2$ gives the number of cyclic summands, and with it all but four of the groups; in these four a short argument excludes the other possibility. Numbered steps: `research/stunted-projective-groups.md`.
     techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
       - {ref: Mahowald1968On, locator: 'Theorem 2 (p. 639)', note: 'the splitting, with the degree corrected as in `mahowald_1967_so_metastable`'}
-      - {ref: Mahowald1967Metastable, locator: '§4 (p. 5) and Table 4.1, rows 15 to 17 (p. 7)', note: 'the 2-primary groups for $i\geq n+14$, but one'}
+      - {ref: Mahowald1967Metastable, locator: '§4 (p. 5) and Table 4.1, rows 15 to 17 (p. 7)', role: confirmation, note: 'the 2-primary groups for $i\geq n+14$, but one'}
       - {ref: Ravenel2003, locator: 'Theorems 1.5.15 and 1.5.16 (pp. 30–31)', note: 'the theorem on vector fields, and the splitting of the top cell of a stunted projective space; used in degree 30 only'}
       - {ref: Adams1966, locator: '§1 (pp. 21–22) and §7 (pp. 41–46)', note: 'the e-invariant on the image of J'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd-primary comparison with Sp(m) and spheres, after Harris 1961'}
@@ -53805,21 +53806,27 @@ entries:
     value:
       latex: \mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}
       plain: Z/64 + Z/4 + (Z/2)^3
-    statement: $\pi^{C_2}_{15,12}\cong\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem. The order is confirmed by the number of classes in those charts. The group structure rests on that table, and Mahowald warns (p. 12) that not all its extensions are settled; one more extension by 2 is not excluded.
-    sketch: Isotropy separation gives an exact sequence $\pi^s_4\to\pi_3(P_{-12})\to\pi^{C_2}_{15,12}\to\pi^s_3\to\pi_2(P_{-12})$. Here $\pi^s_4=0$, and the last map is injective because the root invariants of $\nu$ and of its multiples live on cells above dimension $-12$. So the group is $\pi_3(P_{-12})$. By James periodicity $\pi_3(P_{-12})$ is read in Mahowald's column $n\equiv4$ mod $16$, row $k=15$.
-    techniques: []
+    statement: $\pi^{C_2}_{15,12}\cong\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from its own computation of the 2-primary stable homotopy of the stunted projective spectrum $P_{-12}$, which nobody has refereed; no source read states it as a $C_2$-equivariant stem. The order agrees with the number of classes in those charts, and the group with Mahowald's table of 1967.
+    sketch: >-
+      Isotropy separation gives an exact sequence $\pi^s_4\to\pi_3(P_{-12})\to\pi^{C_2}_{15,12}\to\pi^s_3\to\pi_2(P_{-12})$. Here $\pi^s_4=0$, so $\pi_3(P_{-12})$ is a subgroup; it has order $2^{11}$, as many elements as the chart allows, so it is the whole group. The Adams spectral sequence gives the order of $\pi_3(P_{-12})$ and leaves two groups, $\mathbb{Z}/128\oplus(\mathbb{Z}/2)^4$ and the one here; the $e$-invariant excludes an element of order $128$. Numbered steps: `research/stunted-projective-groups.md`, §§2, 3 and 6.
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
-      - ref: Mahowald1967Metastable
-        locator: Table 4.1, column n ≡ 4 mod 16, row k = 15 (p. 7)
-        note: 2³, 4, 64
       - ref: GuillouIsaksen2024
         locator: Figure 14.5, coweight 3, stem 15 (v1, pp. 95–97)
         note: 11 classes, which gives the same order
+      - ref: Adams1966
+        locator: '§1 (pp. 21–22) and §7 (pp. 41–46)'
+        note: the e-invariant on the image of J
+      - ref: Mahowald1967Metastable
+        role: confirmation
+        locator: Table 4.1, column n ≡ 4 mod 16, row k = 15 (p. 7)
+        note: 'the same group $\pi_3$(P₋₁₂), printed 2³, 4, 64; not all extensions in the table are settled (p. 12)'
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-15'
-      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled, "particularly" in Table 4.1 (p. 12, also p. 51). At $(15,8)$ his row $k=15$ also disagrees with the atlas (erratum `gi_bi_two_extension_stem_15_coweight_7`). On 2026-12-25 the $E_2$-page of $P_{-12}$ was computed again by a separate resolution. Its multiplications by $h_0$ agree with the group, but a hidden extension is not excluded by it, so the earlier computation of the atlas is no independent proof of the structure.
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The computation and the arguments by hand are ours, drafted by Claude; nobody has refereed them, and the steps for $P_{-12}$ (`research/stunted-projective-groups.md`, steps 23 to 25) have had no second reader. The computation does not use Mahowald's table, in which several entries are wrong (errata `mahowald_1967_table_4_1_extensions` and `mahowald_1967_table_4_1_three_entries`). The table, read on the page image of p. 7, has the same group. Test: `tests/test_stunted_projective.py`.
     lean:
       status: none
     added: '2026-12-15'
@@ -53842,21 +53849,24 @@ entries:
     value:
       latex: \mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}
       plain: Z/4 + (Z/2)^4
-    statement: $\pi^{C_2}_{16,12}\cong\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem. The order is confirmed by the number of classes in those charts. The group structure rests on that table, and Mahowald warns (p. 12) that not all its extensions are settled; one more extension by 2 is not excluded.
-    sketch: Isotropy separation gives an exact sequence $\pi^s_5\to\pi_4(P_{-12})\to\pi^{C_2}_{16,12}\to\pi^s_4$ with $\pi^s_4=\pi^s_5=0$. So the group is $\pi_4(P_{-12})$. By James periodicity $\pi_4(P_{-12})$ is read in Mahowald's column $n\equiv4$ mod $16$, row $k=16$.
-    techniques: []
+    statement: $\pi^{C_2}_{16,12}\cong\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from its own computation of the 2-primary stable homotopy of the stunted projective spectrum $P_{-12}$, which nobody has refereed; no source read states it as a $C_2$-equivariant stem. The order agrees with the number of classes in those charts, and the group with Mahowald's table of 1967.
+    sketch: >-
+      Isotropy separation gives an exact sequence $\pi^s_5\to\pi_4(P_{-12})\to\pi^{C_2}_{16,12}\to\pi^s_4$ with $\pi^s_4=\pi^s_5=0$. So the group is $\pi_4(P_{-12})$. The Adams spectral sequence gives its order $2^6$ and leaves two groups, $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^3$ and the one here; elements on the Moore spectrum of the cells $-11$ and $-10$ exclude an element of order $8$. Numbered steps: `research/stunted-projective-groups.md`, §§2, 3 and 6.
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
-      - ref: Mahowald1967Metastable
-        locator: Table 4.1, column n ≡ 4 mod 16, row k = 16 (p. 7)
-        note: 2⁴, 4
       - ref: GuillouIsaksen2024
         locator: Figure 14.5, coweight 4, stem 16 (v1, pp. 95–97)
         note: 6 classes, which gives the same order
+      - ref: Mahowald1967Metastable
+        role: confirmation
+        locator: Table 4.1, column n ≡ 4 mod 16, row k = 16 (p. 7)
+        note: 'the same group $\pi_4$(P₋₁₂), printed 2⁴, 4; not all extensions in the table are settled (p. 12)'
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-15'
-      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled, "particularly" in Table 4.1 (p. 12, also p. 51). At $(15,8)$ his row $k=15$ also disagrees with the atlas (erratum `gi_bi_two_extension_stem_15_coweight_7`). On 2026-12-25 the $E_2$-page of $P_{-12}$ was computed again by a separate resolution. Its multiplications by $h_0$ agree with the group, but a hidden extension is not excluded by it, so the earlier computation of the atlas is no independent proof of the structure.
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The computation and the arguments by hand are ours, drafted by Claude; nobody has refereed them, and the steps for $P_{-12}$ (`research/stunted-projective-groups.md`, steps 23 to 25) have had no second reader. The computation does not use Mahowald's table, in which several entries are wrong (errata `mahowald_1967_table_4_1_extensions` and `mahowald_1967_table_4_1_three_entries`). The table, read on the page image of p. 7, has the same group. Test: `tests/test_stunted_projective.py`.
     lean:
       status: none
     added: '2026-12-15'
@@ -53879,21 +53889,24 @@ entries:
     value:
       latex: (\mathbb{Z}/2)^{7}
       plain: (Z/2)^7
-    statement: $\pi^{C_2}_{17,12}\cong(\mathbb{Z}/2)^{7}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem. The order is confirmed by the number of classes in those charts. The group structure rests on that table, and Mahowald warns (p. 12) that not all its extensions are settled; one more extension by 2 is not excluded.
-    sketch: Isotropy separation gives an exact sequence $\pi^s_6\to\pi_5(P_{-12})\to\pi^{C_2}_{17,12}\to\pi^s_5=0$. The group $\pi^s_6=\mathbb{Z}/2\cdot\nu^2$ injects, so the stem is $\pi_5(P_{-12})/(\mathbb{Z}/2)$. By James periodicity $\pi_5(P_{-12})$ is read in Mahowald's column $n\equiv4$ mod $16$, row $k=17$.
-    techniques: []
+    statement: $\pi^{C_2}_{17,12}\cong(\mathbb{Z}/2)^{7}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from its own computation of the 2-primary stable homotopy of the stunted projective spectrum $P_{-12}$, which nobody has refereed; no source read states it as a $C_2$-equivariant stem. The order agrees with the number of classes in those charts, and the group with Mahowald's table of 1967.
+    sketch: >-
+      Isotropy separation gives an exact sequence $\pi^s_6\to\pi_5(P_{-12})\to\pi^{C_2}_{17,12}\to\pi^s_5=0$. The Adams spectral sequences of $P_{-12}$ and of $P_{-12}$ smashed with the Moore spectrum of $\mathbb{Z}/2$ give $\pi_5(P_{-12})=(\mathbb{Z}/2)^8$. The chart has 7 classes, so $\pi^s_6=\mathbb{Z}/2\cdot\nu^2$ injects, and the stem is $(\mathbb{Z}/2)^8/(\mathbb{Z}/2)$. Numbered steps: `research/stunted-projective-groups.md`, §§2, 3 and 6.
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
-      - ref: Mahowald1967Metastable
-        locator: Table 4.1, column n ≡ 4 mod 16, row k = 17 (p. 7)
-        note: 2⁸
       - ref: GuillouIsaksen2024
         locator: Figure 14.5, coweight 5, stem 17 (v1, pp. 95–97)
         note: 7 classes, which gives the same order
+      - ref: Mahowald1967Metastable
+        role: confirmation
+        locator: Table 4.1, column n ≡ 4 mod 16, row k = 17 (p. 7)
+        note: 'the same group $\pi_5$(P₋₁₂), printed 2⁸; not all extensions in the table are settled (p. 12)'
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-15'
-      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled, "particularly" in Table 4.1 (p. 12, also p. 51). At $(15,8)$ his row $k=15$ also disagrees with the atlas (erratum `gi_bi_two_extension_stem_15_coweight_7`). On 2026-12-25 the $E_2$-page of $P_{-12}$ was computed again by a separate resolution. Its multiplications by $h_0$ agree with the group, but a hidden extension is not excluded by it, so the earlier computation of the atlas is no independent proof of the structure.
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The computation and the arguments by hand are ours, drafted by Claude; nobody has refereed them, and the steps for $P_{-12}$ (`research/stunted-projective-groups.md`, steps 23 to 25) have had no second reader. The computation does not use Mahowald's table, in which several entries are wrong (errata `mahowald_1967_table_4_1_extensions` and `mahowald_1967_table_4_1_three_entries`). The table, read on the page image of p. 7, has the same group. Test: `tests/test_stunted_projective.py`.
     lean:
       status: none
     added: '2026-12-15'
@@ -59786,7 +59799,7 @@ errata:
   - id: gi_2024_two_extensions_stems_15_17
     kind: unclear
     title: 'Guillou–Isaksen: multiplication by 2 at $\pi^{C_2}_{15,12}$, $\pi^{C_2}_{16,12}$, $\pi^{C_2}_{17,12}$'
-    statement: "Guillou–Isaksen give the 2-completed $C_2$-equivariant stems as an Adams $E_\\infty$-page with all hidden extensions by $\\rho$, $\\mathsf{h}$ and $\\eta$ in their range (Tables 12.1, 13.1, 13.2), and say the groups can be read from the charts. Multiplication by 2 is not among the tabulated extensions: $\\mathsf{h}=2+\\rho\\eta$ is detected by $h_0$, so $2x=\\mathsf{h}x-\\rho\\eta x$, and the tables fix $\\mathsf{h}x$ and $\\rho\\eta x$ only up to elements of higher Adams filtration. At the stems 15, 16, 17 in coweights 3, 4, 5 (the atlas's cells $(15,12)$, $(16,12)$, $(17,12)$) the atlas's reading of the charts on 2026-12-04 found both products detected by the same class with a class of higher filtration present, so $2x$ is either $0$ or that higher class. The paper states no 2-extensions in $C_2$-equivariant homotopy and leaves other hidden extensions unresolved (§12, p. 52). Mahowald's table of the 2-primary stable homotopy of stunted projective spaces decides them: away from the stem $0$ the group $\\pi^{C_2}_{s,12}$ is $\\pi_{s-12}$ of the stunted projective space $P_{-12}$, which depends on the bottom dimension mod 16, divided by the image of $\\pi^s_{s-11}$."
+    statement: "Guillou–Isaksen give the 2-completed $C_2$-equivariant stems as an Adams $E_\\infty$-page with all hidden extensions by $\\rho$, $\\mathsf{h}$ and $\\eta$ in their range (Tables 12.1, 13.1, 13.2), and say the groups can be read from the charts. Multiplication by 2 is not among the tabulated extensions: $\\mathsf{h}=2+\\rho\\eta$ is detected by $h_0$, so $2x=\\mathsf{h}x-\\rho\\eta x$, and the tables fix $\\mathsf{h}x$ and $\\rho\\eta x$ only up to elements of higher Adams filtration. At the stems 15, 16, 17 in coweights 3, 4, 5 (the atlas's cells $(15,12)$, $(16,12)$, $(17,12)$) the atlas's reading of the charts on 2026-12-04 found both products detected by the same class with a class of higher filtration present, so $2x$ is either $0$ or that higher class. The paper states no 2-extensions in $C_2$-equivariant homotopy and leaves other hidden extensions unresolved (§12, p. 52). The 2-primary stable homotopy of stunted projective spaces decides them: away from the stem $0$ the group $\\pi^{C_2}_{s,12}$ is $\\pi_{s-12}$ of the stunted projective space $P_{-12}$, which depends on the bottom dimension mod 16, divided by the image of $\\pi^s_{s-11}$."
     sources:
       - ref: GuillouIsaksen2024
         locator: §12, first paragraph (v1, p. 52)
@@ -59821,10 +59834,8 @@ errata:
           w: 12
     resolution:
       state: resolved
-      text: The 2-completed groups are $\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$ at $(15,12)$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$ at $(16,12)$ and $(\mathbb{Z}/2)^7$ at $(17,12)$, the last after dividing by the image of $\nu^2$. So the undecided products $2x$ can be taken to be $0$; the $\mathbb{Z}/4$ at $(16,12)$ comes from another pair of classes. A computation of the atlas with the Adams spectral sequence of $P_{-12}$, which uses Guillou–Isaksen's dot counts, gives the same three groups.
+      text: The 2-completed groups are $\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$ at $(15,12)$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$ at $(16,12)$ and $(\mathbb{Z}/2)^7$ at $(17,12)$, the last after dividing by the image of $\nu^2$. So the undecided products $2x$ can be taken to be $0$; the $\mathbb{Z}/4$ at $(16,12)$ comes from another pair of classes. This rests on our own computation of $\pi_3$, $\pi_4$ and $\pi_5$ of $P_{-12}$, which nobody has refereed (`research/stunted-projective-groups.md`, §6). Mahowald's table of 1967 has the same groups.
       by:
-        - ref: Mahowald1967Metastable
-          locator: Table 4.1, column $n\equiv4$ (16) (p. 7)
         - ref: GuillouIsaksen2024
           locator: Figure 14.5 (v1, pp. 95–97)
       basis: atlas
@@ -59967,7 +59978,7 @@ errata:
       **(b)** For $k=11$ and $n\equiv12$ it prints $\mathbb{Z}/16\oplus\mathbb{Z}/8$. In Ext of $P_{28}$ there is a tower of five classes $x,h_0x,\dots,h_0^4x$ that survive, so the group has an element of order $32$. With the printed order $2^7$ and two generators it is $\mathbb{Z}/32\oplus\mathbb{Z}/4$.
 
 
-      **(c)** For $k=14$ and $n\equiv2$ it prints $(\mathbb{Z}/2)^2$. For $n=18$ the sequence $\pi^s_{14}\to\pi_{32}(P_{18})\to\pi_{32}(P_{19})\to\pi^s_{13}$ has $\pi^s_{13}=0$ at $2$, $\pi_{32}(P_{19})=\mathbb{Z}/2$ as printed, and $\pi^s_{14}=(\mathbb{Z}/2)^2$, generated by $\sigma^2$ and $\kappa$. The first map is injective: in the Adams spectral sequence no differential reaches the images of $h_3^2$ and $d_0$. So the order is $2^3$, and the group is $(\mathbb{Z}/2)^3$.
+      **(c)** For $k=14$ and $n\equiv2$ it prints $(\mathbb{Z}/2)^2$. For $n=18$ the sequence $\pi^s_{14}\to\pi_{32}(P_{18})\to\pi_{32}(P_{19})\to\pi^s_{13}$ has $\pi^s_{13}=0$ at $2$, $\pi_{32}(P_{19})=\mathbb{Z}/2$, as printed and as we compute it, and $\pi^s_{14}=(\mathbb{Z}/2)^2$, generated by $\sigma^2$ and $\kappa$. The first map is injective: in the Adams spectral sequence no differential reaches the images of $h_3^2$ and $d_0$. So the order is $2^3$, and the group is $(\mathbb{Z}/2)^3$.
     sources:
       - ref: Mahowald1967Metastable
         locator: Table 4.1 (pp. 6–7), row $k=15$, columns $5$ and $13$; row $k=11$, column $12$; row $k=14$, column $2$
@@ -59988,7 +59999,7 @@ errata:
         - {ref: GuillouIsaksen2024, locator: 'Figure 14.5, coweights 0 and 4 (v1, pp. 91–99)'}
         - {ref: DuggerIsaksen2017, locator: 'Table 1 (v1, p. 10), after Araki–Iriye 1982 and Iriye 1982'}
       basis: atlas
-    atlas_choice: The atlas uses its own groups, in `so_metastable_stunted_projective` and, at $\pi_{31}(\operatorname{SO}(18))$, in `mahowald_1967_so_metastable`.
+    atlas_choice: The atlas uses its own groups, in `so_metastable_stunted_projective` and `mahowald_1967_so_metastable`; they differ from the printed ones at $\pi_{36}(P_{21})$ and $\pi_{32}(P_{18})$.
     verification:
       level: citation_checked
       by: claude-opus-5-6

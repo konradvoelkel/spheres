@@ -2,7 +2,7 @@
 // and all of them smashed with the Moore spectrum of Z/2 (M and Q<n>): minimal resolutions in Milnor's basis, with the maps
 //   S^n -> P_n -> P_(n+1) -> S^(n+1)  (i, g, p),   X -> X/2 -> X  (j, q),   Ext_A -> Ext_A(2)  (res),
 // and the products with the classes of S. Read by stunted_projective.py; the file in data/ext was made in three seconds by
-//   g++ -O2 -o stunted_ext scripts/tables/stunted_ext.cpp && ./stunted_ext 15 26 24 17 out.txt && gzip -9n out.txt
+//   g++ -O2 -o stunted_ext scripts/tables/stunted_ext.cpp && ./stunted_ext 15 42 24 17 out.txt && gzip -9n out.txt
 // Arguments: n0 n1, the last stem above the bottom cell, the last filtration, the output.
 // Output, filtration first: "R X" and lines "s number stem" (generators); "M name" and lines "s x s' y": the map takes x to a sum with y;
 // "Y X" and lines "a h s x s' y": h x contains y. A leading t in a name: over A(2).

@@ -165,3 +165,5 @@ Table 4.1 prints $(\mathbb Z/2)^3$ for $\pi_8(P_{-6})$ ($k=14$, $n\equiv10$) and
 4. Let $\gamma$ be an element of the class $g$. Then $2\gamma$ has order at least 4, and each non-zero multiple of it has filtration at least 10. So $2\alpha$ is not one of them, and twice the group has more than 4 elements. Twice $\mathbb Z/8\oplus(\mathbb Z/2)^3$ has 4.
 
 Step 2 uses the $C_2$-equivariant stems for the multiplication only, not their groups.
+
+**Without the printed orders.** The program of [`stunted-projective-groups.md`](stunted-projective-groups.md) (§6, step 23, with $n=-6$ and $n=-10$) finds $\pi_8(P_{-6})=\mathbb Z/4\oplus\mathbb Z/2$ outright, and the order $2^6$ for $\pi_{11}(P_{-10})$. For $\pi_{10}(P_{-9})$, used in step 1 above, it leaves $2^5$ or $2^6$; so for the second group the argument still needs printed orders. The group itself, in `c2_stems_adams_8_11`, does not.
