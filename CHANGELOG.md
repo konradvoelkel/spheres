@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **A correction to two tables of Mahowald (1982, p. 98)**: the $J$-homology of $P^{8n+2}$ and $P^{8n+4}$ in the degrees $8k-1$ and $8k-2$ is printed too large. Concluded here, not refereed.
 - **Smaller pages with a grid**: the home page has 1.2 MB in place of 2.0, the page of the motivic stems 0.9 in place of 1.9. What the panel of a cell copies (statements, notes, corrections) loads when the first cell is opened.
 - **Classes in braces are readable in the texts under an entry**: they said "\\q\\" for {q} on the notes about the stems 63 to 92. The site's check now stops at such a leftover.
 - **The data files say which values are proved in Lean**, with the name of the theorem (`lean` in the JSON files, `proved_in_lean` in `cells.csv`).

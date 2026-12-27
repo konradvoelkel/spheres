@@ -77829,8 +77829,6 @@ errata:
       correct: 'the same with $2^{4n}$ and $2^{4n+1}$ in place of the order of the line bundle'
     sources:
       - {ref: Mahowald1982, locator: 'the tables on p. 98', says: 'the printed groups'}
-    about:
-      - atlas: classical_unstable
     resolution:
       state: resolved
       text: >-
