@@ -73,6 +73,28 @@ $$
 
 is exact (2-primary parts; [@Kuhn2015Whitehead, Theorem 1.10, p. 6], for $p=2$ first proved by Behrens, as the text says there). The arrows run against those of the first sequence. Together the two sequences cut every group in the table into two pieces, one that comes from the left and one that goes to the right. That a circle without homotopy knows the same as the way from the sphere to the integers was for a long time only a suspicion.
 
+## From the heights back
+
+A spectrum can be cut into its [chromatic heights](/notes/the-chromatic-picture/). The sphere can be put together again from them: it is the limit of its approximations by the heights up to $n$ [@Ravenel1992Orange, Theorem 7.5.7]. Is this also so for $K(\mathbb{S})$, the algebraic K-theory of the sphere, which governs the [high-dimensional manifolds](/notes/matrices-over-the-sphere/)?
+
+Almost. Blumberg, Mandell and Yuan showed that in degrees $\geq0$ nothing is lost. But the limit has something more: groups in negative degrees, where $K(\mathbb{S})$ has none. They are made from the K-theory of the integers [@BlumbergMandellYuan2023, Theorem 1.7, p. 2]. Completed at $p$, for $q>0$,
+
+$$
+\pi_{-q}\bigl(\lim_nL_nK(\mathbb{S})\bigr)=\operatorname{Hom}(K_{q-2}(\mathbb{Z}),\mathbb{Z}/p^\infty).
+$$
+
+With $K_0,\dots,K_4$ of the integers, which are $\mathbb{Z}$, $\mathbb{Z}/2$, $\mathbb{Z}/2$, $\mathbb{Z}/48$ and $0$, this gives:
+
+| degree | $-1$ | $-2$ | $-3$ | $-4$ | $-5$ | $-6$ |
+|---|---|---|---|---|---|---|
+| $p=2$ | 0 | $\mathbb{Z}/2^\infty$ | $\mathbb{Z}/2$ | $\mathbb{Z}/2$ | $\mathbb{Z}/16$ | 0 |
+| $p=3$ | 0 | $\mathbb{Z}/3^\infty$ | 0 | 0 | $\mathbb{Z}/3$ | 0 |
+| $p\geq5$ | 0 | $\mathbb{Z}/p^\infty$ | 0 | 0 | 0 | 0 |
+
+So the heights of $K(\mathbb{S})$ see the integers once more, upside down and below zero. (The numbers are our substitution.)
+
+If the heights are defined by [telescopes](/notes/the-chromatic-picture/#the-telescope-conjecture) instead, one does not even know the answer for the sphere [@BlumbergMandellYuan2023, p. 4]. This is one of our [open problems](/open/).
+
 ## With a symmetry
 
 Without a group all steps have the same $\pi_0=\mathbb{Z}$: in degree 0 one only counts points. Now let a finite group $G$ act on the spheres. Then $\pi_0$ of the sphere is the [Burnside ring $A(G)$](/notes/degrees-with-symmetry/), in which one counts sets with an action of $G$, and the way from there to $\mathbb{Z}$ takes several steps. Stefan Schwede determined them [@Schwede2017SymmetricProducts, Theorem 3.12 and Proposition 4.1, pp. 25–26]: $\pi_0^G(\operatorname{Sp}^n)$ is $A(G)$ with the relations

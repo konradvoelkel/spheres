@@ -21,4 +21,14 @@ theorem bh_eta_periodic_negative (k : Type*) [Field k] [PerfectField k] (hchar :
   sorry
 -- ATLAS-STUB-END: bh_eta_periodic_negative
 
+-- ATLAS-STUB-BEGIN: rondigs_eta_periodic_char2_negative  sha256:520549e916f33484
+/-- Atlas vanishing rule `rondigs_eta_periodic_char2_negative`: The η-periodic sphere is connective in characteristic $`2`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`2` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/eta-periodic/r/rondigs_eta_periodic_char2_negative/). -/
+theorem rondigs_eta_periodic_char2_negative (k : Type*) [Field k] [CharP k 2] (m : ℤ) (h : m < 0) :
+    AbSheaf.Iso (EtaPeriodicPi k m) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rondigs_eta_periodic_char2_negative
+
 end AtlasOfSpheres.EtaPeriodic
