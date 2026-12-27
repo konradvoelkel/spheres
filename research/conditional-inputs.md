@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 258 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 259 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 232 confirmed, 26 partly.
+State: 233 confirmed, 26 partly.
 
 ## `rows-110`
 
@@ -6946,5 +6946,45 @@ In Lean (`TwoPrimary124.lean`, `Stem124TwoNine.nine`, fingerprint `7b80acf669be`
 <details><summary>The comment in Lean</summary>
 
 *The class in $`(125, 9)` hits nothing* (ours): no hit has one of its lengths $`7`, $`10` and $`14`.
+
+</details>
+
+## `narrow-counts`
+
+The counts of the card capped-counts, to the stem 128, with five more differentials that are not zero: out of (114,6), base 0, a d_5; out of (114,12), base 0, a d_5; out of (115,6), base 0, a d_4; out of (126,6), base 0, a d_3; out of (126,21), base 0, a d_4. All five are conclusions of ours. The open class (125,9), base 3, is a permanent cycle, because the d_3 out of (126,6) hits it up to a permanent class. New lines in the stems 126 to 128 that are permanent cycles: (126,2) and (127,3) (h_6^2 and h_1 h_6^2, as theta_6 exists) and (128,2) (h_1 h_7, eta_7 exists), from print; (127,8), base 1, h_2 x_{124,7}, and the four open lines in (128,11) and (128,12), ours, by the weights over C. The caps are counted as on the card capped-counts, with these excluded targets besides: (126,17) and (126,18), which are themselves open lines, and (127,16), (127,19), (127,21), ours, by the weights; and the image of J and what tmf sees, among it one of the two classes in (125,25). The class (126,21) is no target either, since it supports the d_4. The exclusion of (126,17), (126,18) and (127,19), and the permanence of (127,8), (128,11) and (128,12), need our own table for the cofibre of tau. The caps that change or are new: 1 of 1 in stem 114, 1 of 1 in 115, 1 of 1 in 125, 1 of 5 in 126, 2 of 3 in 127, 4 of 5 in 128.
+
+- Kind: table; print; ours
+- Used in: `twoPrimary_stem_order_bounds_narrow`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, all lines of the stems 91 to 128; map_S0_to_tmf.csv
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Theorem 1.1: theta_6 exists
+- Source: Behrens, Hill, Hopkins, Mahowald, arXiv 1708.06854v4, p. 46: eta_7 exists (after Mahowald); Proposition 12.1
+- Source: this atlas, research/stems-push.md §22 (the five differentials, and the stems 126 and 127), §18 (the weights), §§11 to 14; scripts/tables/ext_published_ranges.py, SETTLED, PERMANENT, BY_WEIGHT, HIT and NOT_HIT
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. My own program gives all four numbers in all 38 stems, and the bounds for 91 to 127 agree with narrowBounds and the JSON file. All five lines are open in the table, and each target is a line of level 9000 or, in (125,9), open. The caps need these exclusions. Stem 126: in (125,25) one dimension goes to the settled d_4, the other is seen by tmf (g^4 Delta h_1 g is not zero there); without either the cap is 2. Stem 127: (126,17), (126,18), and that (126,21) is no cycle; without any one the cap is 3. The card should name this last point. Stem 128: one dimension of (127,16), and (127,19), (127,21) and all eight image of J classes 57 to 64; without any one the cap is 5. In 114, 115 and 125 no exclusion is needed. The rows say what §22 says. For (126,21) the proof table itself rejects d_4 = 0 (row 154532), and tmf leaves only x_{125,25,2} + x_{125,25} + g^4 Delta h_1 g, perhaps plus a class already hit. (125,9) base 3 is permanent as in the card nine-124. (127,8) base 1 rests on the weights (d_9, d_10) and on the d_4 of x_{126,21} (d_13). Rank: I searched for an open line that could hit, by a shorter differential, a class recorded as hit by a longer one; there is none in 91 to 128, and the count bounds dimensions, so sums are covered. I ran the repository's weight program with the table of C-tau and without it. Without it (127,16) and (127,21) stay excluded, but (126,17), (126,18), (127,19) and the permanence of (127,8) and of the four lines in (128,11), (128,12) fail. That table is ours alone in these weights: this is the weakest point. Not checked: a second weight program, the C-tau table itself, which class of C-tau is the image of x_{114,12} (the place has a d_5 out and one into (113,17), as needed), Remark 1.4, theta_6 and eta_7 in print, the proof trees, Lean. *Since then:* The claim now names (125,25), (126,21) and what rests on our table for the cofibre of tau.
+
+In Lean (`TwoPrimaryOrders.lean`, `narrowCounts`, fingerprint `abf037fdd771`):
+
+```lean
+def narrowCounts : List (ℤ × ℕ × ℕ × ℕ) :=
+  [(91, 35, 18, 0), (92, 44, 12, 0), (93, 47, 27, 0), (94, 58, 12, 0), (95, 71, 39, 0),
+    (96, 44, 16, 0), (97, 45, 18, 0), (98, 39, 20, 0), (99, 48, 13, 0), (100, 53, 23, 3),
+    (101, 61, 21, 0), (102, 59, 33, 0), (103, 46, 17, 0), (104, 51, 20, 1), (105, 49, 24, 0),
+    (106, 49, 19, 0), (107, 54, 24, 2), (108, 53, 21, 0), (109, 67, 29, 0), (110, 73, 32, 0),
+    (111, 71, 29, 0), (112, 62, 26, 2), (113, 65, 27, 0), (114, 56, 30, 1), (115, 58, 18, 1),
+    (116, 68, 27, 0), (117, 80, 32, 1), (118, 80, 38, 4), (119, 75, 29, 4), (120, 73, 32, 2),
+    (121, 69, 34, 1), (122, 70, 26, 1), (123, 80, 37, 1), (124, 105, 37, 0), (125, 105, 61, 1),
+    (126, 141, 40, 1), (127, 168, 93, 2), (128, 103, 51, 4)]
+
+def CountedRows (E : StemSpectralSequence) (n : ℤ) (N a o : ℕ) : Prop :=
+  ∃ L : List Row, HasRows E n L ∧ (∀ x ∈ L, x.2.Alive 2 ∧ 0 ≤ x.1) ∧ L.length = N ∧
+    a ≤ L.countP (·.2.IsSource) ∧ L.countP (·.2.IsSource) ≤ a + o
+
+def OrderInputs (E : StemSpectralSequence) (T : List (ℤ × ℕ × ℕ × ℕ)) : Prop :=
+  ∀ c ∈ T, CountedRows E c.1 c.2.1 c.2.2.1 c.2.2.2
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The counts with caps and the five differentials of 2026-12-27*, to the stem $`128`. As `cappedCounts`, but the differentials out of $`(114, 6)`, $`(114, 12)`, $`(115, 6)`, $`(126, 6)` and $`(126, 21)` are known, and so is that the open class in $`(125, 9)` is permanent.
 
 </details>

@@ -2074,23 +2074,27 @@ def test_the_bounds_for_the_orders_contain_those_of_the_atlas() -> None:
             assert high <= capped[n][1] <= settled[n][1] <= table[n][1], n
             if capped[n] != (low, high):
                 better[n] = (capped[n], (low, high))
-    # the five differentials of research/stems-push.md §22 are not among the hypotheses
+    # the five differentials of research/stems-push.md §22 are hypotheses of the fourth theorem only
     assert better == {
         113: ((7, 10), (7, 8)),
         114: ((6, 11), (6, 8)),
         115: ((12, 14), (12, 13)),
         124: ((5, 7), (6, 7)),
     }
+    narrow = {n: (a, b) for n, a, b in order_lists("narrowBounds")}
+    assert narrow == {n: ranges[n] for n in range(91, 128)}
     # §25 has the stems without a theorem on the group
     note = (ROOT / "research/conditional-stems.md").read_text(encoding="utf-8")
-    rows = re.findall(
-        r"^\| (\d+) \| (\d+) to (\d+) \| (\d+) to (\d+) \| (\d+) to (\d+) \|$",
-        note[note.index("## 25.") :],
-        re.M,
-    )
+    span = r" (\d+) to (\d+) \|"
+    text = note[note.index("## 25.") :]
+    rows = re.findall(rf"^\| (\d+) \|{span * 4}$", text, re.M)
     assert [tuple(map(int, row)) for row in rows] == [
-        (n, *table[n], *settled[n], *capped[n])
+        (n, *table[n], *settled[n], *capped[n], *narrow[n])
         for n in [99, 100, 103, 104, 107, *range(111, 125)]
+    ]
+    rows = re.findall(rf"^\| (\d+) \| – \| – \| – \|{span}$", text, re.M)
+    assert [tuple(map(int, row)) for row in rows] == [
+        (n, *narrow[n]) for n in (125, 126, 127)
     ]
 
 
@@ -2112,6 +2116,23 @@ SETTLED_LINES = {
     (113, 10, "0"): True,
     (120, 16, "0,1"): False,
     (121, 16, "1"): True,
+}
+# those that `narrowCounts` settles beside them
+NARROW_LINES = SETTLED_LINES | {
+    (114, 6, "0"): True,
+    (114, 12, "0"): True,
+    (115, 6, "0"): True,
+    (125, 9, "3"): False,
+    (126, 2, "0"): False,
+    (126, 6, "0"): True,
+    (126, 21, "0"): True,
+    (127, 3, "0"): False,
+    (127, 8, "1"): False,
+    (128, 2, "0"): False,
+    (128, 11, "0"): False,
+    (128, 11, "1"): False,
+    (128, 12, "1"): False,
+    (128, 12, "2"): False,
 }
 
 
@@ -2138,20 +2159,40 @@ def test_the_counts_for_the_orders_are_those_of_the_data_set() -> None:
         assert known2 == known + sum(SETTLED_LINES[x] for x in here)
         assert open2 == open_ - len(here)
     assert met == SETTLED_LINES.keys()
+    assert [n for n, *_ in order_lists("narrowCounts")] == [*range(91, 129)]
+    for n, lines, known, _ in order_lists("narrowCounts"):
+        rows = stem("S0", n)
+        assert lines == len(rows)
+        open_lines = {
+            (n, s, base)
+            for s, base, x, to in rows
+            if to == "[NULL]" and x > 5000
+        }
+        settled = {x for x in NARROW_LINES if x[0] == n}
+        assert settled <= open_lines
+        assert known == sum(NARROW_LINES[x] for x in settled) + sum(
+            x > 5000 and to != "[NULL]" for _, _, x, to in rows
+        )
 
 
 # classes that tmf sees, so no differential hits them (one in each place)
 SEEN_BY_TMF = {
     *((100, 20), (105, 21), (105, 53), (106, 54), (110, 22), (113, 57)),
-    *((114, 58), (117, 21), (121, 61), (122, 62)),
+    *((114, 58), (117, 21), (121, 61), (122, 62), (125, 25)),
 }
 
 
+@pytest.mark.parametrize(
+    ("name", "lines"),
+    [("cappedCounts", SETTLED_LINES), ("narrowCounts", NARROW_LINES)],
+)
 @pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
 def test_the_caps_for_the_orders_count_the_targets(
     monkeypatch: pytest.MonkeyPatch,
+    name: str,
+    lines: dict[tuple[int, int, str], bool],
 ) -> None:
-    """The last number of `cappedCounts`: how many open lines of a stem can have targets of their own in the stem below."""
+    """The last number of the two lists with caps: how many open lines of a stem can have targets of their own in the stem below."""
     monkeypatch.syspath_prepend(str(ROOT / "scripts/tables"))
     ranges = importlib.import_module("ext_published_ranges")
     stem, _ = data_set()
@@ -2167,16 +2208,16 @@ def test_the_caps_for_the_orders_count_the_targets(
             [
                 s
                 for s, b, r in rows
-                if r == 1000 or SETTLED_LINES.get((n, s, b)) is False
+                if r == 1000 or lines.get((n, s, b)) is False
             ],
             [
                 (s, r)
                 for s, b, r in rows
-                if r != 1000 and (n, s, b) not in SETTLED_LINES
+                if r != 1000 and (n, s, b) not in lines
             ],
         )
 
-    for n, _, _, cap in order_lists("cappedCounts"):
+    for n, _, _, cap in order_lists(name):
         permanent, below = left(n - 1)
         _, open_lines = left(n)
         # one class less where the image of J, tmf or an argument on the weights keeps one
@@ -2186,9 +2227,13 @@ def test_the_caps_for_the_orders_count_the_targets(
             *(s for k, s in SEEN_BY_TMF if k == n - 1),
         }
         for s in kept:
-            permanent.remove(s)
+            if s in permanent:
+                permanent.remove(s)
+            else:  # (126,17) and (126,18), open lines that nothing hits
+                below = [x for x in below if x[0] != s]
         for (k, s), length in ranges.SETTLED.items():
-            if k == n and s + length in permanent:
+            settled = any(lines.get((k, s, b)) for b in ("0", "1"))
+            if k == n and settled and s + length in permanent:
                 permanent.remove(s + length)
         places = sorted(permanent + [s for s, _ in below])
         found = 0
