@@ -9,6 +9,7 @@ Here $\pi_{s,w}$ has stem $s$ and weight $w$, $S^{2,1}=\mathbb P^1$, and $\eta\i
 - **Theorem B.** Every torsion element of $\pi_{s,w}(\mathbb 1_{\mathbb C})$ with $2w\leq s$ is nilpotent.
 - **Theorem C.** For every odd prime $p$ there is an element of $\pi_{2p^2-2p-2,\,p^2-p}(\mathbb 1_{\mathbb C})$ that is killed by a power of $p$ and is not nilpotent. Over $\mathbb R$ there is
   one in the same bidegree.
+  Over $\mathbb C$ the existence of such an element is A. Krause's (thesis, Bonn 2018), in another bidegree on the same line through the origin; see the end of §3.
 
 So the restriction to odd torsion, which Hornbostel suggests as a possibility (p. 5), does not save the statement over $\mathbb C$ or $\mathbb R$. By his Theorem 2.7 the unstable Kahn–Priddy
 theorem of his Definition 2.2 then fails over both fields at every odd prime too. In C, $2w=s+2$: the half-plane of B cannot be replaced by $w\leq(\frac12+\varepsilon)s$ for any $\varepsilon>0$, since
@@ -86,6 +87,14 @@ topological stem $14$ (Bachmann, arXiv 1608.08855), so $\rho^ad_1^b=0$ for some 
    even, $\sigma\beta$ and $\beta$ have the same realization. On this bidegree, where $2w=s+2$, realization is injective after $p$-completion (Stahn, Proposition 5.9), and the $p$-power torsion of $\pi_{s,w}(\mathbb 1_{\mathbb C})$ embeds in the completed
    group: $\pi_{s+1,w}(\mathbb 1^\wedge_p)$ is finite, so the kernel is the uniquely $p$-divisible group $\pi_{s,w}$ of the fibre. Hence $\sigma\beta=\beta$. The transfer of $\beta$ to $\mathbb R$ is $p$-power torsion, and pulls back to
    $\beta+\sigma\beta=2\beta$, which is not nilpotent since $p$ is odd. $\square$
+
+**Krause's theorem** (*Periodicity in motivic homotopy theory and over $BP_*BP$*, thesis, Bonn 2018, read 2026-12-27). Theorem 6.12 (p. 125): a compact $p$-complete cellular motivic ring spectrum $R$ over $\mathbb C$ has a
+non-nilpotent element whose slope $w/n$ is that of the minimal vanishing line of $\pi_{n,w}(R)$. The possible slopes are $d_{ij}=p^{j+1}(p^i-1)/(2p^{j+1}(p^i-1)-2)$ for $i>j\geq0$ (p. 124), the slope being the largest $d_{ij}$ with
+$K(\beta_{ij})_{**}R\neq0$ (Theorem 6.11). For the completed sphere it is the largest of all, $d_{1,0}=(p^2-p)/(2p^2-2p-2)$, the slope of the element of Theorem C (Definition 6.15 and Remark 6.17, p. 126). So for every prime $p$ he has a
+non-nilpotent element of the completed sphere on this line, and up to powers it is the only one there. What the thesis does not say, and is ours: the bidegree $(2p^2-2p-2,p^2-p)$ itself and not a multiple of it,
+that $\beta_1$ detects the element, the integral lift, and the case of $\mathbb R$. He does not name Hornbostel's question; he notes that Nishida's theorem has no direct motivic analogue (p. 8), with $\eta$ and an element
+$\overline\kappa_2\in\pi_{44,24}$ at $2$ (Example 6.18, p. 127) as examples. Theorem 6.11 also says that no group above a line of slope $d_{1,0}$ is different from zero in the completed sphere, so the question over $\mathbb C$ is about the bidegrees between the
+slopes $\frac12$ and $d_{1,0}$, up to a constant.
 
 ## 4. What remains
 

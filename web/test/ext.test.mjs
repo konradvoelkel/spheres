@@ -268,7 +268,8 @@ test("over ℂ the file of the differentials and the classes of the page fit", (
   const byKey = new Map(motivic.map((c) => [c.key, c]));
   const at = (x) => byKey.get(x.join());
   // a name of the source for a class that has another one in our table, or a power of τ before it
-  const same = { "Δh₂²": "Δh₂²", "h₀Δh₂²": "h₀r", "h₀h₂²g": "h₁³h₄c₀", "τh₁d₀²": "h₁d₀²", "τd₀e₀": "d₀e₀", "τ²d₀e₀": "d₀e₀" };
+  const same = { "Δh₂²": "Δh₂²", "h₀Δh₂²": "h₀r", "h₀h₂²g": "h₁³h₄c₀", "τh₁d₀²": "h₁d₀²", "τd₀e₀": "d₀e₀", "τ²d₀e₀": "d₀e₀",
+    "τh₁d₁": "h₁d₁", "τe₀g": "e₀g", "τ²e₀g": "e₀g", "τPd₀e₀": "Pd₀e₀", "τ²Pd₀e₀": "Pd₀e₀" };
   const named = (name) => same[classText(name)] ?? classText(name);
   for (const [r, s, f, w, name, xs, value, y] of data.differentials) {
     const b = at(y);
@@ -286,5 +287,5 @@ test("over ℂ the file of the differentials and the classes of the page fit", (
       assert.deepEqual([a.stem - 1, a.f + r], [b.stem, b.f]);
       assert.ok(w <= a.w && w <= b.w);
     }
-  assert.equal(data.last_stem, 30);
+  assert.equal(data.last_stem, 40);
 });

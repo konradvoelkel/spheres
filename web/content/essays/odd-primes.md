@@ -184,6 +184,27 @@ because both $\alpha$ lie in odd stems. For $s=t$ this alone gives $\frac12\alph
 
 At $p=3$ there is one more, $\langle\alpha_1,\alpha_1,\alpha_1\rangle=\beta_1$ in [stem 10](/classical-stable/stem/10/). Toda defines $\beta_1$ on $S^5$ by this bracket [@Toda1962, Lemma 13.8, p. 180]. So the first element outside the image of J is made from the first one inside.
 
+## All products, for a while
+
+For $p\geq5$ the whole ring of $p$-primary stems is known in a range. Oka gives generators and all relations below stem $(2p^2+p)q-3$ [@Oka1975III, Theorem 23.3, p. 436]. For $p=5$ this is stem 437. Three kinds of relations do most of the work:
+
+- An element of the image of J is almost blind. Any product of two such elements is zero, and the product of one with any $\beta_s$ is zero, unless it is $\alpha_1$ [@Oka1975III, (23.1) and (23.2), p. 434].
+- Products of $\beta$'s all come from $\beta_1$ and $\beta_2$ [@Oka1975III, (23.6), p. 435, after Toda]:
+
+$$
+\beta_r\beta_s=\frac{rs}{r+s-1}\,\beta_1\beta_{r+s-1}\quad\text{if }p\nmid r+s-1,\qquad \beta_r\beta_{sp-r+1}=\frac{r(r-1)}2\,\beta_2\beta_{sp-1}.
+$$
+
+- Powers of $\beta_1$ run out: $\alpha_1\beta_1^p=0$, and $\beta_1^p\beta_s=0$ for $s\geq2$ [@Oka1975III, (23.10), p. 436].
+
+For $p=5$, up to stem 126, where our [grid](/classical-stable/) ends, this leaves outside the image of J only
+
+| Element | $\beta_1$ | $\alpha_1\beta_1$ | $\beta_1^2$ | $\alpha_1\beta_1^2$ | $\beta_2$ | $\alpha_1\beta_2$ | $\beta_1^3$ | $\alpha_1\beta_1^3$ | $\beta_1\beta_2$ |
+|---|---|---|---|---|---|---|---|---|---|
+| Stem | 38 | 45 | 76 | 83 | 86 | 93 | 114 | 121 | 124 |
+
+and every other product of generators is zero. Further out there are more generators. Oka calls them $\varepsilon'$, $\varepsilon_i$, $\varphi$, $\kappa_s$, $\lambda'$, $\lambda_1$ and $\mu$; by its stem, $\varepsilon_i$ is the $\beta_{p/(p-i)}$ of [our tables](/ext/odd/5/). We compared his additive basis with these tables for $p=5$ up to stem 404: it has the right order in every stem.
+
 ## Modulo 3, multiplication is not associative
 
 The homotopy groups modulo $p$ are those of the Moore spectrum $\mathbb{S}/p$, the cofibre of multiplication by $p$. For odd $p$ they have a product, like the stable stems, and a map $\delta$ that lowers the stem by 1: it sends a class modulo $p$ to the element of order $p$ on which it sits. For $p\ge5$ the product is associative. For $p=3$ it is not [@Toda1968PJA, Theorem 6, p. 202]:

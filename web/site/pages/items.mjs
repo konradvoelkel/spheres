@@ -48,7 +48,7 @@ import { coordsOf } from "../grid-data.mjs";
 import { alsoWritten, baseFacts, boundsHtml, itemTitle, relatedList, valueBlock } from "../item-parts.mjs";
 import { crumb, itemDate, itemH1, itemMeta, LOC_WORD, overBase, supersededBanner, verifNote } from "../item-search.mjs";
 import { ADAPTER, adapterLine, GLOSSARY_PAGE, stmtBlock } from "../lean-blocks.mjs";
-import { LEAN_LEGEND, leanFacts, leanSection, leanTitle, provedOf } from "../efforts.mjs";
+import { LEAN_LEGEND, leanFacts, leanSection, leanTitle, provedOf, weakerHtml } from "../efforts.mjs";
 
 /** What the table states, in its own words, and the definitions its Lean statements use: the text that tells a table's Lean
  *  page from the others (SEO report 2026-12-09: the pages looked alike), above the facts and the code. */
@@ -114,6 +114,7 @@ function tableLeanPage(t) {
       "page</a>.</p>\n" +
       `${leanTableIntro(t, ss)}\n` +
       `${leanFacts(ss)}\n` +
+      `${weakerHtml(t.id)}\n` +
       `${adapterLine(ss)}\n` +
       `${ss.map((s) => stmtBlock(s, false)).join("")}\n` +
       `<details class="lean"><summary>How these statements are made</summary>${LEAN_LEGEND}</details>`,

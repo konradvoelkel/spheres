@@ -158,7 +158,7 @@ page("/", {
           (B.counts.per_atlas[a.id]
             ? `${plural(B.counts.per_atlas[a.id], "result")} · ${valuesText(valuesIn(a))}`
             : "nothing catalogued yet; maps from other atlases only") +
-          (a.paged ? ` · ${a.pages.length} ${pageWord(a.id)}s` : "") +
+          (a.paged ? ` · ${a.pages.length} ${pageWord(a.id, a.pages.length)}` : "") +
           "</p>\n" +
           ((mapsFrom[a.id] || []).length
             ? '<p class="legend">Maps out: ' +

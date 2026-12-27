@@ -44,6 +44,7 @@ from .kinds import (
     EXCEPTIONAL,
     INFTY,
     KINDS,
+    MOTIVIC_SPECTRA,
     SPECTRA,
     WITH_STABLE_ROW,
     Idx,
@@ -62,6 +63,7 @@ MOTIVIC_KINDS = {
     "motivic_sp",
     "motivic_spin",
     "motivic_exceptional",
+    "motivic_spectra",
 }
 # The requirement on a base under which the completion at ℓ and η is the ℓ-completion (SPEC §13.29;
 # Hu–Kriz–Ormsby 2011, Theorem 1: characteristic 0 and cd₂(k[i]) < ∞ for ℓ = 2; characteristic 0,
@@ -513,6 +515,13 @@ class Atlas:
             case "motivic_stable" | "c2_stable":
                 return [
                     ({}, {"s": m + w, "w": w})
+                    for w in span("w")
+                    for m in span("m")
+                ]
+            case "motivic_spectra":
+                return [
+                    ({"e": e}, {"s": m + w, "w": w})
+                    for e in MOTIVIC_SPECTRA
                     for w in span("w")
                     for m in span("m")
                 ]

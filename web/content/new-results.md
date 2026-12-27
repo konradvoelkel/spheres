@@ -35,6 +35,10 @@ The steps from the dataset and the arguments to these groups are checked in Lean
 
 {{list_stems}}
 
+**At the prime 3, stems 107 to 126.** Our table of the Adams–Novikov spectral sequence, with eight published differentials, leaves the 3-primary part $\mathbb{Z}/81\oplus\mathbb{Z}/3$ in stem 107, $\mathbb{Z}/3$ in 108 and 114, and $0$ in 124. In the other stems from 111 to 126 it gives upper bounds for the order. In stem 107 Ravenel's Table A3.4 lists one element more, which we think depends on the other. No second program computed all of the products that this uses.
+
+{{list_stems_three}}
+
 ## Unstable groups of spheres
 
 ### Stems 33 to 50
@@ -155,7 +159,7 @@ The other entries were settled by a source, by the authors or in another way. Wh
 
 ## Open questions
 
-- **[Which torsion elements of the motivic stable stems are nilpotent?](/open/#problem-motivic_nishida_nilpotence)** (Hornbostel, 2015). We argue: on the line $s=2w>0$ all torsion prime to the characteristic is, over every field; over $\mathbb{C}$ all torsion with $2w\leq s$ is; and at every odd prime there is a torsion element over $\mathbb{C}$, and one over $\mathbb{R}$, that is not. The first uses Balderrama's stable motivic Kahn–Priddy theorem. It was known that the answer is no at the prime 2 over $\mathbb{C}$; over $\mathbb{R}$ Hornbostel reports the same from unpublished computations of Isaksen. Zibrowius settled the line $s=w$ over perfect fields of characteristic not 2. The counterexamples at odd primes may be in A. Krause's thesis (Bonn 2018), which we have not read. A second instance of Claude found no gap and repaired some steps.
+- **[Which torsion elements of the motivic stable stems are nilpotent?](/open/#problem-motivic_nishida_nilpotence)** (Hornbostel, 2015). We argue: on the line $s=2w>0$ all torsion prime to the characteristic is, over every field; over $\mathbb{C}$ all torsion with $2w\leq s$ is; and at every odd prime there is a torsion element over $\mathbb{C}$, and one over $\mathbb{R}$, that is not. The first uses Balderrama's stable motivic Kahn–Priddy theorem. It was known that the answer is no at the prime 2 over $\mathbb{C}$; over $\mathbb{R}$ Hornbostel reports the same from unpublished computations of Isaksen. Zibrowius settled the line $s=w$ over perfect fields of characteristic not 2. Over $\mathbb{C}$ A. Krause's thesis (Bonn 2018, Theorem 6.12) already has a non-nilpotent element at every prime; new are its bidegree, its integral lift and the case of $\mathbb{R}$. A second instance of Claude found no gap and repaired some steps.
 - **[Voevodsky's conjecture on the slices of the motivic sphere](/open/#problem-voevodsky_slices_of_the_sphere).** Levine wrote out a proof from the Hopkins–Morel theorem in 2013. Röndigs, Spitzweck and Østvær proved it over fields once the characteristic is inverted, so integrally in characteristic 0. A recent preprint of Bachmann and Hopkins supplies the main missing input at the characteristic. Putting the two together, which gives the integral statement over every field, is our step; it is short, and the preprint's proofs were not checked.
 - **[Nonzero groups on $S^n$ for $n\equiv3,5$ mod 8](/classical-unstable/f/mahowald_image_of_j_nonvanishing/).** That $\pi_{n+k}(S^n)\neq0$ for $n>3$ and $k\geq n$ is a theorem of Mahowald (1982). It is derived from a theorem whose range [is too large](/corrections/mahowald_1982_theorem_1_5_range/). We have a proof that uses neither theorem, though it uses other parts of the paper. A second instance of Claude read it; nobody has refereed it. So the result is not new, only the proof.
 

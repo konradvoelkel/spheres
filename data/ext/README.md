@@ -17,6 +17,7 @@ The site does not need any of the programs below: it reads these files. They mat
 | `c2-adams-2` | `ext_c2_groups.py --write`, with the matrices of `ext_c2_maps.py`, the differentials of `ext_c2_adams.py` and the printed tables in `c2-guillou-isaksen` | five minutes, 1 GB |
 | `motivic-r-adams-2` | `ext_motivic_r_adams.py --write`, with the products of `ext_motivic_r_products.py` and the rules of `ext_motivic_r_groups.py`; the printed values it uses are in the first script | two to four minutes |
 | `motivic-c-adams-2` | `ext_motivic_c_adams.py --write`; the printed values it uses are in the script | a second |
+| `stunted-projective-2-n43.txt.gz` (text, no JSON) | the same program with the arguments `43 47 24 17`; read by `tests/test_metastable_splitting.py` for $\pi_{102}(S^{43})$ |
 | `stunted-projective-2.txt.gz` (text, no JSON) | `stunted_ext.cpp`, in C++; its head has the command and says what the lines mean; $15\leq n\leq42$. Read by `stunted_projective.py` | three seconds |
 | `low-stems-2` | `low_stems.py` (without `--write`; it writes by default) | reads `motivic-c-large.csv.gz`, `mod-tau-2`, `names-c-2` |
 
@@ -95,8 +96,8 @@ The pages that show them, and the rules for what a page may say: `SPEC.md`, in t
   differential goes from one class to one class, each class a sum of images $x$ and lifts $\bar x$ of classes over ℂ, the $h_1$-towers after their first class left out. `/ext/mod-tau/2/`, `/eta/` and `/nu/` do the same for the cofibres of 2, η and ν modulo τ
   (`mod-tau-cofibre-*.json`), whose classes are named by the classes of the cofibre of τ on the two cells, $x[0]$ and $x[n]$. Each has two pages, stems 0 to 60 and 61 to 95 (`higher/`): the published names end at 95. Where only $d_r=0$ for $r\le14$ is proved, the file
   (`zero_through`) and the page say so: one class in stem 95 modulo 2, and one in stem 96 of the cofibre of τ.
-- **The Adams spectral sequence over ℂ to stem 30**, `/ext/motivic-c/#differentials`: `scripts/tables/ext_motivic_c_adams.py` holds the printed $d_2$, $d_3$, $d_4$ and hidden extensions by τ, 2, η and ν of Isaksen–Wang–Xu (arXiv 2001.04511v3, §8) and of Isaksen, *Stable stems*, each with its
-  locator, matches the names with our classes by stem, filtration and weight, continues the differentials by the products with τ, $h_0,h_1,h_2$, and writes the last page and the groups (`data/ext/motivic-c-adams-2.json`). Only $f_0$ has a second class in its place, with the same $d_2$.
+- **The Adams spectral sequence over ℂ to stem 40**, `/ext/motivic-c/#differentials`: `scripts/tables/ext_motivic_c_adams.py` holds the printed $d_2$, $d_3$, $d_4$ and hidden extensions by τ, 2, η and ν of Isaksen–Wang–Xu (arXiv 2001.04511v3, §8) and of Isaksen, *Stable stems*, each with its
+  locator, matches the names with our classes by stem, filtration and weight, continues the differentials by the products with τ, $h_0,h_1,h_2$, and writes the last page and the groups (`data/ext/motivic-c-adams-2.json`). Only $f_0$, $f_1$ and $\Delta h_3^2$ have a second class in their place, with the same differentials.
   `tests/test_ext_motivic_c_adams.py` checks the degrees and compares the groups with every group over ℂ that the atlas has in stems 1 to 30; the build does the same with the cells it shows. It also compares the orders, in the stems 2 to 30 and all weights, with
   the exact sequence of the cofibre of τ and `mod-tau-2.json`.
 - **Names.** `scripts/tables/ext_names.py` matches the classes with the published chart data of Isaksen–Wang–Xu: all identifications that respect degree, torsion and the products with $h_0,h_1,h_2$. A class gets a name (or a sum of names) if all of them agree on it, up to

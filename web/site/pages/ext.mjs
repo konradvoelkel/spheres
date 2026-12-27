@@ -348,7 +348,7 @@ const spectralSequence = (() => {
     "Hidden extensions are not drawn.</p>" +
     `<h3 id="printed-differentials">The differentials</h3><p>From ${sources("d2")}, ${sources("d3")}, and ${sources("d4")}. On all other generators in these stems d₂, d₃ and d₄ are zero ` +
     `(${cite("IsaksenWangXu2023", "Theorems 5.1, 5.7 and 5.37 (v3, pp. 35, 36 and 43)")}), and the later ones start beyond these stems: the first d₅ in stem 56 (Theorem 5.58 and Table 8, pp. 47 and 115), the first d<sub>r</sub> with r ≥ 6 in stem 68 (Theorem 5.68 and Table 9, pp. 50 and 115). The rest follows, since d<sub>r</sub> commutes with τ, h₀, h₁ and h₂: ` +
-    'd₃(h₀²h₄) = h₀²d₀, for example. The differentials from stem 31 are here because they end in stem 30. <a href="#stems">The list</a> has the fate of every class.</p>' +
+    `d₃(h₀²h₄) = h₀²d₀, for example. The differentials from stem ${last + 1} are here because they end in stem ${last}. <a href="#stems">The list</a> has the fate of every class.</p>` +
     head("Page", "Differential") +
     C_ADAMS.differentials.map(([r, s, f, w, name, x, value, y]) => row([s, f, w], dr(r), name.split(" + ").map((n, i) => matched(n, x[i])).join(" + "), matched(value, y))).join("") +
     "</tbody></table></div>" +
@@ -358,9 +358,9 @@ const spectralSequence = (() => {
     head("By", "Goes to") +
     C_ADAMS.hidden_extensions.map(([by, s, f, w, name, x, target, y]) => row([s, f, w], BY[by], matched(name, x), matched(target, y))).join("") +
     "</tbody></table></div>" +
-    "<p>Every name lies in the stem, filtration and weight of its class; a test checks this. In each of these places but one there is a single class, or the name is a product that our table has, so it can mean no other class. The exception is f₀, which could also be f₀ + τh₁³h₄; d₂ is the same on both. " +
-    "The class h₀²g is h₀h₂e₀ in our table, since h₀g = h₂e₀, and h₀h₂²g is h₁³h₄c₀. The class Δh₂² is called r in the older source.</p>" +
-    '<h3 id="e-infinity">The last page and the groups</h3><p>Multiplication by h₀ on the last page and the hidden extensions by 2, which are in stem 23 only, give the groups over ℂ, completed at 2. ' +
+    "<p>Every name lies in the stem, filtration and weight of its class; a test checks this. In each of these places but three there is a single class, or the name is a product that our table has, so it can mean no other class. The exceptions are f₀, f₁ and Δh₃², which could also be f₀ + τh₁³h₄, f₁ + h₁²h₃h₅ and Δh₃² + τ²h₂²d₁; the differentials are the same on both. " +
+    "The class h₀²g is h₀h₂e₀ in our table, since h₀g = h₂e₀, and h₀h₂²g is h₁³h₄c₀. The classes Δh₂², Δh₁h₃, Δh₃², Δh₁d₀ and Δh₀²e₀ are called r, q, y, u and z in the older source, and T is t in both.</p>" +
+    '<h3 id="e-infinity">The last page and the groups</h3><p>Multiplication by h₀ on the last page and the hidden extensions by 2, which are in the stems 23 and 40 only, give the groups over ℂ, completed at 2. ' +
     "This step is our own, and nobody has refereed it. " +
     `They agree with the atlas in all ${same} cells of these stems in which it shows a finite group over ℂ that is not its own conclusion; the build checks this. ` +
     `The orders also fit the exact sequence that ties them to the groups of <a href="${MOD_TAU.path}">the cofibre of τ</a>, which another program computed. In stem 0 the tower stands for ℤ₂.</p>` +
@@ -564,7 +564,7 @@ page(EXT.motivic.path, {
       `<a href="${itemUrl("classical_stable_pi_101_two_primary")}">stem 101</a>, ` +
       [96, 102, 105, 108].map((k) => `<a href="${itemUrl(`classical_stable_pi_${k}`)}">stem ${k}</a>, `).join("") +
       `<a href="${itemUrl("classical_stable_pi_109_two_primary_lwx")}">stem 109</a> and ` +
-      `<a href="${itemUrl("classical_stable_pi_110_two_primary_lwx")}">stem 110</a> have entries of their own. For stems 91 and 92 a lemma of Isaksen, Wang and Xu is used too, for 108 and 109 one differential of their table for the cofibre of τ. The orders in stems 94 to 96, 98, 101, 102, 105 and 108, and one end or both for 99, 100, 103, 106, 107, 112 to 117, 119 to 121 and 124 to 129, rest on arguments of ours that nobody has refereed.</p>` +
+      `<a href="${itemUrl("classical_stable_pi_110_two_primary_lwx")}">stem 110</a> have entries of their own. For stems 91 and 92 a lemma of Isaksen, Wang and Xu is used too, for 108 and 109 one differential of their table for the cofibre of τ. The orders in stems 94 to 96, 98, 101, 102, 105 and 108, and one end or both for 99, 100, 103, 106, 107, 112 to 117, 119 to 121, 124 to 129, 134 to 137, 141, 142, 144, 147 to 150, 160, 162, 165, 166, 168, 170, 172 and 173, rest on arguments of ours that nobody has refereed.</p>` +
       '<div class="tablewrap"><table><thead><tr><th scope="col">Stem</th><th scope="col">Order of the 2-primary part</th>' +
       '<th scope="col">Bound of the program above</th></tr></thead><tbody>' +
       [...RANGES.keys()]

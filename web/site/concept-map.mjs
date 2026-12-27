@@ -81,6 +81,7 @@ const NODES = {
   classical_stable: [CL, STABLE],
   eta_periodic: [MOT, ETA],
   classical_spectra: [CL, ETA],
+  motivic_spectra: [C2, 668],
 };
 // In every box a group and its other forms have the same place; Spin is a covering of SO.
 const GROUP_BOXES = [
@@ -167,6 +168,8 @@ const ARROWS = [
       ],
     ],
   ],
+  [`M${MOT + 88},${STABLE + 25} L${C2 - 92},${668 - 22}`, [[["unit_kq"], 300, 610, "end"]]],
+  [`M${C2 + 88},668 L${CL - 92},${ETA + 14}`, [[["complex_spectra"], mid(C2, CL), 679, "middle"]]],
   [arc(UNSTABLE, -1), [[["complex_unstable", "real_unstable"], C2, UNSTABLE - 87, "middle", both]]],
   [arc(STABLE, 1), [[["complex_stable", "real_stable"], C2, STABLE + 99, "middle", both]]],
 ];
@@ -185,7 +188,7 @@ const overview = (standalone) =>
     id: "overview",
     title: `The ${ATLAS_ORDER.length} atlases of ${esc(SITE)} and the maps between them`,
     width: 1270,
-    height: 680,
+    height: 720,
     standalone,
     draw: (look, p) => {
       const node = ([id, [x, y]]) => {
@@ -249,7 +252,7 @@ const [SL, EXC, SP, SO, SPHERES, STABLE_SPHERES, PERIODIC, SPECTRA] = [
 ];
 const PLACES = [SL, SO, EXC, SP, SPHERES, STABLE_SPHERES];
 const ON_FLOOR = [
-  { motivic_sl: SL, motivic_spin: SO, motivic_exceptional: EXC, motivic_sp: SP, motivic_unstable: SPHERES, motivic_stable: STABLE_SPHERES, eta_periodic: PERIODIC }, // prettier-ignore
+  { motivic_sl: SL, motivic_spin: SO, motivic_exceptional: EXC, motivic_sp: SP, motivic_unstable: SPHERES, motivic_stable: STABLE_SPHERES, eta_periodic: PERIODIC, motivic_spectra: SPECTRA }, // prettier-ignore
   { c2_su: SL, c2_spin: SO, c2_exceptional: EXC, c2_sp: SP, c2_unstable: SPHERES, c2_stable: STABLE_SPHERES }, // prettier-ignore
   { classical_su: SL, exceptional: EXC, classical_sp: SP, classical_so: SO, classical_unstable: SPHERES, classical_stable: STABLE_SPHERES, classical_spectra: SPECTRA }, // prettier-ignore
   { etale: SPHERES },
@@ -264,6 +267,7 @@ const FLOOR_WORDS = {
   classical_stable: ["Spheres", "stable"],
   etale: ["Spheres", "ℓ-adic"],
   classical_spectra: ["ko, ku, tmf", "K(1)-local 𝕊"],
+  motivic_spectra: ["kq, kgl", "K-theory"],
 };
 const PLATE = { w: 104, h: 38 };
 /** From the edge of one box on a floor to the edge of another. */
@@ -286,6 +290,7 @@ const LEVEL_LINES = [
     [SO, SPHERES],
     [SPHERES, STABLE_SPHERES],
     [STABLE_SPHERES, PERIODIC],
+    [STABLE_SPHERES, SPECTRA],
   ],
   [1, [SL, SPHERES], [SP, SPHERES], [SPHERES, STABLE_SPHERES]],
   [
@@ -304,6 +309,7 @@ const DROPS = [
     [x, 1, 2],
   ]),
   [SPHERES, 2, 3],
+  [SPECTRA, 0, 2],
 ];
 
 const floors = (standalone) =>

@@ -75,7 +75,14 @@ export function generatorsLine(k) {
 // The generators over ℂ (`realizes_to`): a row stands in the highest weight of its element, and its multiples by τ belong
 // to the lower weights if it realizes to a classical basis element, or for the powers of τ below `tau_torsion`.
 const OVER_C = (B.element_tables || []).filter((t) => t.atlas === "motivic_stable" && t.base.id === "C");
-const CLASSICAL_BASIS = new Set(TABLES.flatMap((t) => t.elements.filter((e) => e.basis).map((e) => e.name)));
+const OVER_R = (B.element_tables || []).filter((t) => t.atlas === "motivic_stable" && t.base.id === "R");
+const CLASSICAL_BASIS = new Map(TABLES.flatMap((t) => t.elements.filter((e) => e.basis).map((e) => [e.name, e.order])));
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+/** The order of the element in the weight w: that of a multiple by τ is the order of the classical element, where that is smaller. */
+const orderIn = (e, w) => {
+  const o = e.source.w > w ? CLASSICAL_BASIS.get(e.realizes_to) : undefined;
+  return typeof o === "number" && typeof e.order === "number" ? gcd(e.order, o) : e.order;
+};
 const tauTimes = (k, name) => (k ? (name === "\\iota" ? "" : `\\,${name}`).replace(/^/, k === 1 ? "\\tau" : `\\tau^{${k}}`) : name);
 
 /** One line for the drawer: the generators of a stem over ℂ in one weight. */
@@ -84,8 +91,15 @@ export function motivicLine(s, w) {
     (e) => e.basis && e.source.s === s && (e.source.w === w || (e.source.w > w && (CLASSICAL_BASIS.has(e.realizes_to) || w > e.source.w - (e.tau_torsion ?? 1)))),
   );
   if (!mine.length) return "";
-  const list = mine.map((e) => tex(tauTimes(e.source.w - w, e.name)) + (e.order === "infinite" ? "" : ` (order ${e.order})`));
+  const list = mine.map((e) => tex(tauTimes(e.source.w - w, e.name)) + (e.order === "infinite" ? "" : ` (order ${orderIn(e, w)})`));
   return `${list.join(", ")}, for the group completed at 2`;
+}
+
+/** The same over ℝ, where τ is no element and each group has its own rows. */
+export function realLine(s, w) {
+  const mine = OVER_R.flatMap((t) => t.elements).filter((e) => e.basis && e.source.s === s && e.source.w === w);
+  if (!mine.length) return "";
+  return `${mine.map((e) => tex(e.name) + (e.order === "infinite" ? "" : ` (order ${e.order})`)).join(", ")}, for the group completed at 2`;
 }
 
 // The unstable groups at 2 and at the odd primes to 19 (SPEC §13.53): Toda's generators with the element each suspends to.
@@ -161,7 +175,9 @@ export function lieGroupLine(atlas, n, i) {
   const mine = GROUPS.get(`${atlas} ${n} ${i}`);
   if (!mine) return "";
   const said = mine.filter((e) => e.note).map((e) => `${tex(e.name)}: ${inline(e.note, "elements")}`);
-  const list = mine.map((e) => tex(e.name) + (e.order === "infinite" ? " (infinite order)" : ` (order ${e.order})`)).join(", ");
+  const list = mine
+    .map((e) => tex(e.name) + (e.aliases || []).map((a) => `, also written ${tex(a)}`).join("") + (e.order === "infinite" ? " (infinite order)" : ` (order ${e.order})`))
+    .join("; ");
   return `${mine.every((e) => e.order === "infinite") ? "" : "at the prime 2: "}${list}${said.length ? `. ${said.join("; ")}` : ""}`;
 }
 

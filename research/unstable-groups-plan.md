@@ -155,7 +155,7 @@ In the other cells the targets are nonzero in the stable stem, except these. Und
 
 **Two readings.** The second reader wrote own programs, found all groups again, and repaired two steps (the bracket with $\kappa$; the class of order 2 in the stem 71). In three places of a list of two candidates, which is not in the atlas, it found the order wrong by a factor 2.
 
-**Open next to this.** The classes $p_1$ (70), $x_1$ (79), $h_2h_4h_6$ (81), $gh_6+h_2e_2$ (83), $h_1f_2$ (85) and $h_1^2c_3$ (87): does each lift to the spheres with $s-n\le12$? A second source for $\theta_5$ on $S^{55}$ and $S^{56}$.
+**Open next to this.** (The classes $p_1$ (70) and $x_1$ (79) lift to $S^{57}$ and $S^{62}$, so to all larger spheres: §16 and §19.) The classes $h_2h_4h_6$ (81), $gh_6+h_2e_2$ (83), $h_1f_2$ (85) and $h_1^2c_3$ (87): does each lift to the spheres with $s-n\le12$? A second source for $\theta_5$ on $S^{55}$ and $S^{56}$.
 
 ## 10. All spheres at once, stems 33 to 50 (2026-12-27)
 
@@ -370,3 +370,17 @@ Table `exact_orders_stems_34_50`: 44 orders in the stems 34 to 50, ours and unre
 Eight come from the orders of this section. Given the order, the program of the comparison below leaves one group, and the program of §14 finds the same one, without the lists of the first: $(20,34)$ and $(36,50)$ are $\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$, $(12,37)$ is $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^6$, $(24,41)$ is $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^7$, $(28,42)$ is $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$, $(31,48)$ is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{10}$, $(32,48)$ is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{14}$, $(32,49)$ is $(\mathbb{Z}/8)^3\oplus(\mathbb{Z}/2)^4$. Both use the same orders, so an error there would not show.
 
 **A comparison of the whole table.** Another program, written without sight of ours, starts from the known groups, Baer's data and 104 zeros of ours, and gives for each place a list of the groups that are possible. In 323 of 420 places the list has one group, the one of our table; in 96 it has several, ours among them; in one it has no list. It contradicts none. This tests the steps from the zeros to the groups, not the zeros.
+
+## 18. Mahowald's Theorem 1.5 as a sieve (2026-12-27)
+
+For odd $n$ the theorem gives a surjection of $\pi_{n+s}(S^n)$ onto $J_s(P^{n-1})$. The end of its proof reaches the $s$ with $8k+n+7\le s\le16k$ for some $k$ (erratum `mahowald_1982_theorem_1_5_range`): $s\ge38$ on $S^7$, $s\ge40$ on $S^9$. We put it on the lists of possible groups that the program of §15 had left in 114 open cells, 44 of them on odd spheres. It decides none. It shortens lists only in the stem 46, to groups with an element of order 32: on $S^{13}$ from 69 to 32, on $S^{15}$ from 89 to 51. On $S^{17}$ to $S^{23}$ it would do the same, but there the stem is below the range of the proof. So a further group needs another input.
+
+## 19. Splitting on a smaller sphere (2026-12-27)
+
+**The rule.** Let $s\le3m-4$ and let the 2-primary part of $\pi_{m+s}(S^m)$ be isomorphic to $\pi^s_s\oplus\pi^s_{s+1}(P_m)$. Then for every $n>m$ it is $\pi^s_s\oplus\pi^s_{s+1}(P_n)$. *Proof.* In $\pi^s_{s+1}\to\pi^s_{s+1}(P_m)\to\pi_{m+s}(S^m)\to\pi^s_s$ the order forces the first map to be 0 and the last to be onto. A short exact sequence of finite abelian groups whose middle is isomorphic to the sum of the ends splits (Miyata). The section suspends to $S^n$. The stem $s+1$ lifts to $S^m$, so to $S^n$, and the first map is 0 there. ∎
+
+If the program leaves more than one group for $\pi^s_{s+1}(P_m)$, all must have the same order, and only the one in the sum may be isomorphic to a subgroup of $\pi_{m+s}(S^m)$; so it is on $S^{34}$ for $s=51$ and on $S^{42}$ for $s=59$.
+
+The rule needs $\pi^s_{n+k}(P_n)$, not only its order. The program of `stunted-projective-groups.md` was run for $15\le n\le85$, $k\le19$. With $k=s+1-n$ the rule applies to 770 places where the atlas has the group, and gives it each time. It gives 17 new groups: `metastable_groups_by_splitting`. In particular $\pi^s_{n+17}(P_n)=\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$ for $n=19,27,35,43,51,59,67$, the question that §16 left open; the known $\pi_{70}(S^{27})$ needs the same.
+
+**Not decided:** $\pi_{138}(S^{64})$, where $\pi^s_{75}(P_{64})$ is $(\mathbb{Z}/8)^2$ or $\mathbb{Z}/16\oplus\mathbb{Z}/4$, and $\pi_{143}(S^{64})$. Everywhere else the smaller spheres have no group of this form yet. In $\pi_{118}(S^{51})$, $\pi_{134}(S^{59})$ and $\pi_{150}(S^{67})$ the lifts are open.

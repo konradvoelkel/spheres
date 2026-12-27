@@ -83,6 +83,8 @@ const GROUPS = [
       "unit_k1_7",
       "complexification",
       "tmf_to_ko",
+      "unit_kq",
+      "forgetful_kq",
     ],
   ],
   [

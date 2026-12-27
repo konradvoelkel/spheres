@@ -165,6 +165,40 @@ function otherTheoriesHtml(k) {
     "</tbody></table></div>\n"
   );
 }
+// The v₁-periodic part of a stem at p is the target of the unit map to the K(1)-local sphere, which is onto and splits for k ≥ 2
+// (SPEC §13.40; Konrad, 2026-12-27: on the pages of the stems). Prime -> degree -> cell; the row of the prime p is e = 100 + p.
+const PERIODIC = new Map(
+  [2, 3, 5, 7].map((p) => [
+    p,
+    new Map(
+      atlases.classical_spectra.pages
+        .flatMap((pg) => pg.cells)
+        .filter((c) => c.target.e === 100 + p)
+        .map((c) => [c.source.k, c]),
+    ),
+  ]),
+);
+/** Empty for k < 2, where the map is not onto at 2, and where the atlas does not have all four groups. */
+function periodicHtml(k) {
+  if (k < 2) return "";
+  const found = [...PERIODIC].map(([p, cells]) => {
+    const c = cells.get(k);
+    const v = c && cellValues(c, atlases.classical_spectra.bases, BASE_LOC)[0];
+    return v && { p, v, url: cellUrl("classical_spectra", null, c.target, c.source) };
+  });
+  if (found.some((x) => !x)) return "";
+  const P = `π<sub>${k}</sub><sup>s</sup>`;
+  const parts = found.filter(({ v }) => v.x.plain !== "0");
+  const target = `<a href="${atlasPath("classical_spectra")}">K(1)-local sphere</a>`;
+  const text = parts.length
+    ? `${parts
+        .map(({ p, v, url }) => `<a href="${url}">${groupValueHtml(v, "stem page v₁")}</a> at ${p} (<a href="${itemUrl(`unit_k1_${p}_onto`)}">why</a>)`)
+        .join(", ")}. This is a direct summand of ${P}, which the unit map sends isomorphically to the homotopy of the ${target}: ` +
+      `${k % 8 === 2 ? `the element ημ<sub>${k - 1}</sub>` : `the image of J${k % 8 === 1 ? ` and the element μ<sub>${k}</sub>` : ""}`}. ` +
+      `${parts.length < 4 ? "At the others of the primes 2, 3, 5 and 7 it is 0. " : ""}`
+    : `At the primes 2, 3, 5 and 7 it is 0: the unit map to the ${target} sends all of ${P} to 0. `;
+  return `<h2 id="v1-periodic">The v₁-periodic part</h2><p>${text}Larger primes are not in the atlas of spectra.</p>\n`;
+}
 /** The normal case, which the text above a sphere's table says once: proved in the literature, the citation checked by Claude. */
 const isNormal = (v, it) =>
   v.x.status === "proved" &&
@@ -622,6 +656,7 @@ for (const [k, c] of STEM_CELLS) {
       `${table}\n` +
       "</tbody></table></div>\n" +
       `${elementsHtml(k)}${whyHtml(a.id, c.source)}${stemEntriesHtml(k)}\n${adamsHtml(k, vals.some((v) => leanOf(a, c, v.cand).lq))}` +
+      periodicHtml(k) +
       otherTheoriesHtml(k) +
       (uRows
         ? `<h2 id="unstable">The unstable groups of stem ${k}</h2><p>π<sub>n+${k}</sub>(S<sup>n</sup>) on the ` +

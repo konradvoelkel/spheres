@@ -10,6 +10,7 @@ from collections import defaultdict
 from collections.abc import Generator
 from dataclasses import replace
 from functools import cache
+from math import gcd
 from pathlib import Path
 from typing import Any
 
@@ -369,6 +370,8 @@ def _tau_multiples(
     """The cells of the window below a basis element x in which tau^k x belongs to the basis too: all of them if x
     realizes to a basis element, none if it realizes to a multiple of one or to 0 (SPEC §13.39). An element that realizes
     to 0 may have a few such multiples, those by tau^k with k < `tau_torsion`."""
+    if (tb.get("base") or {}).get("id") == "R":  # no tau in pi_{0,-1}
+        return []
     to = _realized_in(A, tb["atlas"])
     at = el["source"]
     if to and "tau_torsion" in el:
@@ -389,6 +392,25 @@ def _tau_multiples(
         for _, s in A.window(tb["atlas"])
         if s["s"] == at["s"] and s["w"] < at["w"]
     ]
+
+
+def _below(
+    A: Atlas, d: dict[str, Any], tb: dict[str, Any], el: dict[str, Any]
+) -> dict[str, Any]:
+    """The row for the multiples of x by tau in the window: with the order of the element that x realizes to, where that is
+    a smaller one (4 for tau{tau g^2}, although {tau g^2} has order 8)."""
+    order = el.get("order")
+    for t in d["element_tables"]:
+        if t.get("atlas") != _realized_in(A, tb["atlas"]):
+            continue
+        for e in t.get("elements") or []:
+            if (
+                el.get("realizes_to") in _names(e)
+                and isinstance(order, int)
+                and isinstance(e.get("order"), int)
+            ):
+                return {**el, "order": gcd(order, e["order"])}
+    return el
 
 
 def _values(
@@ -428,9 +450,11 @@ def _bases_against_values(A: Atlas, d: dict[str, Any]) -> Findings:
         for j, el in enumerate(tb.get("elements") or []):
             if not el.get("basis"):
                 continue
-            for source in [
-                el.get("source") or {},
-                *_tau_multiples(A, d, tb, el),
+            multiples = _tau_multiples(A, d, tb, el)
+            below = _below(A, d, tb, el) if multiples else el
+            for source, row in [
+                (el.get("source") or {}, el),
+                *((s, below) for s in multiples),
             ]:
                 key = (
                     tb["atlas"],
@@ -439,7 +463,7 @@ def _bases_against_values(A: Atlas, d: dict[str, Any]) -> Findings:
                     json.dumps(tb.get("localization"), sort_keys=True),
                     i,
                 )
-                bases[key].append((el, ("element_tables", i, "elements", j)))
+                bases[key].append((row, ("element_tables", i, "elements", j)))
     if not bases:
         return
     table = A.table()

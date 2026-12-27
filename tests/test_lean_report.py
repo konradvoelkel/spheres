@@ -127,6 +127,8 @@ def test_every_order_is_stated() -> None:
         "classical_stable_pi_95_two_primary_order",
         "classical_stable_pi_101_two_primary_order",
         "classical_stable_pi_105_two_primary_order",
+        "three_primary_stems_111_126_bounds",
+        "sp3_degree_29_two_part_order",
     } == ONLY_ORDER
     items = {i for i, _ in ORDER_CELLS}
     stated = [b for b in L.blocks(DOM, PLAIN)[0] if b.item in items]

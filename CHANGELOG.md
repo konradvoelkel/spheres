@@ -5,6 +5,20 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Motivic $K$-theory**, a new atlas: the homotopy groups of [$\mathbf{kq}$ and $\mathbf{kgl}$](https://spheres.konradvoelkel.com/motivic-spectra/) over a field, over ℂ after completion at 2, and over finite fields, with maps from the motivic stems and to ko and ku. Open cells mark what has no source (2026-12-27).
+- **The page of a stable stem names its $v_1$-periodic part** at 2, 3, 5 and 7, with the reason (2026-12-27).
+- **The 3-primary parts of the stems 107 to 126** are cells: four are settled, the others have upper bounds. Concluded here, not refereed (2026-12-27).
+- **$\pi_{74}(E_8)$ at the primes from 7 on**, by two computations of ours, not refereed (2026-12-27).
+- **The odd parts of $\operatorname{SU}(6)$ to $\operatorname{SU}(10)$ up to degree 36**: 20 groups that were open at 3, found in two ways. With them no odd part of a classical group is open up to degree 36. Ours, not refereed (2026-12-27).
+- **The motivic stable stems over ℂ to stem 40**: the differentials and hidden extensions, the groups in every weight, four new cells and 129 generators. The step from the tables to the groups is ours, without a second reader.
+- **Six more $C_2$-unstable groups** on $S^{5,1}$, $S^{5,3}$ and $S^{6,3}$, among them the last extensions in the first degree beyond the metastable range.
+- **17 more homotopy groups of spheres**, in the stems 35 to 79, for example $\pi_{86}(S^{35})$ and $\pi_{144}(S^{65})$: the stable group splits off, because it does on a smaller sphere.
+- **Generators of the motivic stable groups over ℝ** in the Milnor–Witt stems 0 to 3, and a correction to their source: $\rho\eta\sigma$ has order 8, not 4.
+- **Better lower bounds for the 2-primary stable stems 134 to 173**: in 19 stems, from products of $\eta_7$ and $\theta_6$ with known elements. The stems 165, 166, 172 and 173 are now known to have elements of order 2.
+- **The order $2^5$ of $\pi_{29}(\operatorname{Sp}(3))$ at 2**, by $KO$-theory; the group stays open. Ours, not refereed (2026-12-27).
+- **All products at the primes from 5 on, for a while**: a section of the essay on odd primes, after Oka 1975 (2026-12-27).
+- **A page says when its Lean statement is weaker than its text**: 98 items (2026-12-27).
+- **Credit to A. Krause**: his thesis (Bonn 2018) already has a non-nilpotent element of the completed motivic sphere over ℂ at every prime. Our counterexample to motivic nilpotence at odd primes adds the bidegree, the integral lift and the case of ℝ (2026-12-27).
 - **The Steinberg relation** in [Why quadratic forms](https://spheres.konradvoelkel.com/notes/why-quadratic-forms/): our reason for it was not enough, by a remark of Marc Hoyois (2024); the relation is true and the text corrected (2026-12-27).
 - **The Steinberg relation in motivic homotopy is proved in Lean**, without hypotheses and without `sorry` (2026-12-27): over a quasi-compact separated base, for every pointed motivically fibrant space. The argument follows Hu and Kriz and Hoyois. On paper only: that this is the usual statement, that the suspended Steinberg map is null (`research/steinberg-relation.md`).
 - **Lighter and faster pages** (2026-12-27): scripts, styles and fonts are kept by the browser instead of asked for on every page; the home page starts with a small table; long tables are laid out when they come into view; primes, bars and "mod" are plain HTML.

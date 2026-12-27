@@ -3,7 +3,7 @@
 import { cellShows, concludedHere, layout, parseState, rowName, secondValue } from "../assets/grid-core.js";
 import { supNum } from "../lib/groups.mjs";
 import { esc, inline, tex } from "../lib/md.mjs";
-import { frame } from "../lib/signs.mjs";
+import { frame, isSpectra } from "../lib/signs.mjs";
 import { answerLine, atlasIntro, dataBox } from "./about-values.mjs";
 import { groupBadges, STATUS_FILTERS, STATUS_LABEL } from "./badges.mjs";
 import { atlases, B, bases, PROBLEMS_BY_ID, RELEASE, V, VDATE, VERSION } from "./bundle.mjs";
@@ -158,7 +158,7 @@ function spherePicker(a, pg) {
         ),
       ]
     : ["Small number: cells with a value.", "", [`<tr>${a.pages.map((p) => cell(p.target[kx])).join("")}</tr>`]];
-  const label = ky ? `S<sup>${a.target_keys.join(",")}</sup>` : "G";
+  const label = ky ? `S<sup>${a.target_keys.join(",")}</sup>` : isSpectra(a.id) ? "E" : "G";
   return (
     `<details class="sphere-pick"><summary><span class="sp-label">${label}</span> ` +
     `<span class="legend">choose a ${word} (${a.pages.length})</span></summary>\n` +
@@ -233,7 +233,7 @@ function pageHead(a, pg, { isIndex, home, answer }) {
   return (
     `${heading}\n<p class="lede">${description} ${esc(atlasIntro(a))}</p>\n` +
     `<div class="heading-row"><h2 class="sphere-heading">${tex(pg.sphere_tex, false, "h2")} ` +
-    `<span class="legend">one of its ${a.pages.length} ${pageWord(a.id)}s</span></h2>${picker}</div>\n` +
+    `<span class="legend">one of its ${a.pages.length} ${pageWord(a.id, a.pages.length)}</span></h2>${picker}</div>\n` +
     `<p class="lede">${answer}</p>`
   );
 }
