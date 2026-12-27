@@ -2517,7 +2517,7 @@ inputs:
       note: 'The 45 Lean lines agree with the literal table. No line of the stems 97 and 98 is open. The differentials from 98 to 97 and from 97 to 96 match line by line. This stem depends on the machine table alone; I found no second source for it in what I read.'
   - id: top-cell-exact
     lean: TopCell.lean#Lifts.two_q
-    used_in: [twoPrimary_stableStem_68, stableStem_68, twoPrimary_stableStem_85, stableStem_85, twoPrimary_stableStem_74, twoPrimary_stableStem_78, twoPrimary_stableStem_81, twoPrimary_stableStem_71, stableStem_71, twoPrimary_stableStem_79, stableStem_79, twoPrimary_stableStem_69, stableStem_69, twoPrimary_stableStem_73, stableStem_73, twoPrimary_stableStem_77, stableStem_77, twoPrimary_stableStem_80, stableStem_80, twoPrimary_stableStem_47, stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, stableStem_63, twoPrimary_stableStem_67, stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95, twoPrimary_stableStem_98, twoPrimary_stableStem_70, stableStem_70, twoPrimary_stableStem_82, stableStem_82, twoPrimary_stableStem_90, stableStem_90, twoPrimary_stableStem_91, stableStem_91, twoPrimary_stableStem_92, stableStem_92, twoPrimary_stableStem_97, stableStem_97]
+    used_in: [twoPrimary_stableStem_68, stableStem_68, twoPrimary_stableStem_85, stableStem_85, twoPrimary_stableStem_74, twoPrimary_stableStem_78, twoPrimary_stableStem_81, twoPrimary_stableStem_71, stableStem_71, twoPrimary_stableStem_79, stableStem_79, twoPrimary_stableStem_69, stableStem_69, twoPrimary_stableStem_73, stableStem_73, twoPrimary_stableStem_77, stableStem_77, twoPrimary_stableStem_80, stableStem_80, twoPrimary_stableStem_47, stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, stableStem_63, twoPrimary_stableStem_67, stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95, twoPrimary_stableStem_95_or, twoPrimary_stableStem_98, twoPrimary_stableStem_70, stableStem_70, twoPrimary_stableStem_82, stableStem_82, twoPrimary_stableStem_90, stableStem_90, twoPrimary_stableStem_91, stableStem_91, twoPrimary_stableStem_92, stableStem_92, twoPrimary_stableStem_97, stableStem_97]
     kind: standard
     claim: 'An element that comes from the top cell of S/2 is killed by 2.'
     sources:
@@ -2724,7 +2724,7 @@ inputs:
       after: 'The page d_4, Lemma 5.53 and the remark on d_9 and d_11 are added.'
   - id: j-table-95
     lean: JStems.lean#jTable95
-    used_in: [twoPrimary_stableStem_95]
+    used_in: [twoPrimary_stableStem_95, twoPrimary_stableStem_95_or]
     kind: ours, from print and tables over C
     claim: 'The lines of the stem 95. The table leaves open whether h_2 g_3 in (95,5) (from d_11 on) and h_1 x_{94,8} in (95,9) (from d_7 on) are permanent, and whether p h_6 in (96,5) and Delta_1 g_2 in (96,8) hit something here. All four are permanent cycles; this is our conclusion. So sixteen classes are left.'
     sources:
@@ -2740,7 +2740,7 @@ inputs:
       note: 'The table lines are right; the four additions are our own unrefereed arguments. The rows agree but for (95,5) base 1 and (95,9), and the levels are as cited. The notes do claim and argue all four: h_2 g_3 and h_1 x_{94,8} (only target (94,16), by d_11 and d_7; the file shows no other), p h_6 (d_11, d_14), Delta_1 g_2 (d_3, d_8, d_11). I found no gap by reading, but did not recompute the motivic tables; Delta_1 g_2 is the weakest (the notes name a machine row on d_4 of x_{99,7}[0] in C eta that they could not prove). `Splitting` has no field for `doubles`, and the theorem uses only `rows`, `lifts`, `start`, `length`. If a source of the stem 96 did hit something, the order would fall below 2^16.'
   - id: j-lifts
     lean: TopCell.lean#Lifts.lifts
-    used_in: [twoPrimary_stableStem_47, stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, stableStem_63, twoPrimary_stableStem_67, stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95]
+    used_in: [twoPrimary_stableStem_47, stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, stableStem_63, twoPrimary_stableStem_67, stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95, twoPrimary_stableStem_95_or]
     kind: table, and print for one class
     claim: 'In the listed filtrations every element of the stem comes from the top cell of S/2, up to elements of higher filtration: stem 47: 5, 8, 13, 24; stem 51: 8, 9, 27; stem 63: 3, 7, 9, 32; stem 67: 6, 8, 11, 35; stem 83: 7, 10, 11, 13, 43; stem 87: 5, 6, 9, 12, 13, 15, 44; stem 95: 11, 16, 19, 48. The class h_1^2 c_3 in (87,5) has no such line in the table, since it is open there; the proof in print gives an element on it whose double is zero.'
     sources:
@@ -2924,7 +2924,7 @@ inputs:
   - id: e-invariant
     lean: JSummand.lean#Splitting.e_top
     with: [JSummand.lean#Splitting.e]
-    used_in: [twoPrimary_stableStem_47, stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, stableStem_63, twoPrimary_stableStem_67, stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95]
+    used_in: [twoPrimary_stableStem_47, stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, stableStem_63, twoPrimary_stableStem_67, stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95, twoPrimary_stableStem_95_or]
     kind: standard
     claim: 'The e-invariant is a homomorphism of the 2-primary stem to a cyclic group of order 2^5, 2^3, 2^7, 2^3, 2^3, 2^4 and 2^6 in the stems 47, 51, 63, 67, 83, 87 and 95. It is not zero on the element of the highest filtration, 24, 27, 32, 35, 43, 44 and 48; that is the element of order 2 in the image of J. That it is injective on the whole image of J is proved in Lean.'
     sources:
@@ -2941,7 +2941,7 @@ inputs:
   - id: j-steps
     lean: JSummand.lean#Splitting.jTower
     with: [JSummand.lean#steps]
-    used_in: [twoPrimary_stableStem_47, stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, stableStem_63, twoPrimary_stableStem_67, stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95]
+    used_in: [twoPrimary_stableStem_47, stableStem_47, twoPrimary_stableStem_51, stableStem_51, twoPrimary_stableStem_63, stableStem_63, twoPrimary_stableStem_67, stableStem_67, twoPrimary_stableStem_83, stableStem_83, twoPrimary_stableStem_87, stableStem_87, twoPrimary_stableStem_95, twoPrimary_stableStem_95_or]
     kind: table
     claim: 'The multiplications by 2 in the image of J: in the stems 47, 51, 63, 67, 83, 87 and 95 from each filtration to the next, from 20 to 24, 25 to 27, 26 to 32, 33 to 35, 41 to 43, 41 to 44 and 43 to 48. In each of these filtrations one class is left.'
     sources:
@@ -3688,3 +3688,62 @@ inputs:
       read: 'TwoPrimaryTwoTowers.lean, table85 and Stem85Two (lines 407-509); Zenodo 6987157, Adams-motivic-E2 to E6 and Einfty.csv, stems 84-86, and its README; Zenodo 6987227, algNovikov-E2 to E5, Einfty and machine.csv, stems 84-86, weights 43-45, and its README; g95-cmot.csv, rows (85, s=1, w43), (85, s=3, w44); LWX S0_AdamsE2_ss.csv and S0_basis.csv, (85,5) to (85,17), (86,*); IWX text, Tables of E2 generators (line 4743), possible differentials (5191-5192), tau extensions (3438, 5575, 5711), 2-extensions (5626-5628), remark 2977; Ravenel Thm 5.3.7 and (5.3.8). Own short script cmp.py in this folder.'
       note: '(1) f exists, and the reason on the card is right: the tau-free classes of stem 85 have weights 44 to 48, every tau-torsion class (weight w, killed by tau^k) has w-k >= 44, so none is left in weight 44; hence E_infinity in weight 44 injects into the classical one and hits all of it, and hidden tau-extensions cannot matter. This holds in each case of the unknown d10(h1 f2) and d9(tau x85,6): the possible survivors h1 f2, tau h1 f2, tau x85,6 all have weight >= 44, and the targets are in stem 84. The file leaves out some h1-periodic classes; P^10 h1^5 has weight 45 and is killed by tau. A better argument needs none of these tables: ker(tau: pi_{85,44} -> pi_{85,43}) is a quotient of Ext^{0,86} = 0, its cokernel embeds in Ext^{1,86} = Z/2 on alpha_43, and alpha_43 supports d3 = alpha_1^4 alpha_41 (Ravenel 5.3.7(b), t = 3 mod 4), so it does not lift; below weight 43 all Ext groups involved vanish. So pi_{85,44} is the whole 2-primary stem, i.e. every element has Adams-Novikov filtration >= 3 and f is the edge map to Ext^{3,88}. (2) 4T = 0 holds in two computations: g95-cmot.csv gives (Z/2)^4 + Z/4; the machine file of IWX has in weight 44 five surviving generators, in filtrations 6, 10, 13, 13, 14, where three of them (6, 10, 13) have double v0 v1^2 v2^5 v3^3[3-1] = Delta^2 h0 x and the other two have double 0, giving (Z/2)^3 + Z/4. The missing Z/2 is alpha_1^2 alpha_42 (filtration 42), which the IWX files omit; it is alpha_1-periodic, so it is not a double, as 2 alpha_1 = 0. My script finds the same agreement up to one such Z/2 in 308 of 336 bidegrees up to stem 89; 18 were not built and 10 differ, and I did not explain each of these. (3) f(2y) != 0 for EVERY y detected by Delta^2 x: f(y) is detected by Delta^2 x (cell B) in filtration 13; the ambiguity of y lies in filtration >= 14, so that of 2y lies in >= 15; f(2y) is detected by Delta^2 h0 x in filtration 14, which survives in the algebraic Novikov spectral sequence: the differentials from stem 86, weight 44, near it hit only filtrations 15 (d5 from h0^2 h6 i) and 16 (d2 from Delta^3 h3^2), and the d2 from filtrations 7 to 9 hit 9 to 11. M g^2 has weight 48, so in weight 44 it is tau^4 M g^2 and goes to 0. The same y has 2y of exact filtration 14, because h0 Delta^2 x = Delta^2 h0 x is an ordinary h0-product, and LWX has both classes of (85,14) permanent and not hit. So the fields y_mem, two_y and f_two_y hold for one y at once. Recommended change: give the argument with Ext^0 and alpha_43 as the reason for f, and keep the weights as a check; mention that Delta^2 h0 x is also the double of elements in filtrations 6 and 10 of T (harmless, since only 4T = 0 is used). Open: neither computation of T was rerun, and I do not know whether they are independent of each other''s software or method; two_x and the order 2^9 are not part of this card and were not checked beyond the LWX lines.'
       after: 'The argument with Ext^(0,86) and Ext^(1,86) and the second computation are from this reading; they are on the card now. When it was read, the structure in Lean had also the field two_y, that 2y is not in filtration 15; it is not needed and was removed. The card showed then the same fields but y_mem, which the note treats.'
+  - id: d1h6-95
+    lean: TwoPrimary95.lean#Stem95Two.two_a
+    with: [TwoPrimary95.lean#Stem95Two.a_mem, TwoPrimary95.lean#Stem95Two.a_not_mem]
+    used_in: [twoPrimary_stableStem_95_or]
+    kind: ours
+    claim: 'Stem 95: there is an element a on d_1 h_6 in (95,5) with 2a = 0. Reason: let kappa_1 be an element on d_1 in stem 32 with eta kappa_1 = 0 and 2 kappa_1 = 0, k an extension of it to the 32-fold suspension of S/2, and t in pi_63(S/2) an element over theta_5, on the class over h_6 (d_2(h_6) = h_0 h_5^2). Then a = k t. Since 2 on S/2 is i eta p, 2t = i(eta theta_5) and 2a = kappa_1 eta theta_5 = 0. That a = k t is on d_1 h_6 is the step to check. The filtration of a is exactly 5: the class is permanent and not hit.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (95,5), base 0: level 9000, and stem 96 below filtration 5; S0_AdamsE2_ss.csv, stems 32 and 33; C2_AdamsE2_ss.csv, stems 33 and 63'}
+      - {ref: 'this atlas', locator: 'research/stems-push.md §21, the item on 95 (it states that an element on d_1 h_6 has order 2, without the reason)'}
+  - id: c-doubles-95
+    lean: TwoPrimary95.lean#Stem95Two.four_c_mem
+    with: [TwoPrimary95.lean#Stem95Two.c_mem, TwoPrimary95.lean#Stem95Two.two_c_not_mem]
+    used_in: [twoPrimary_stableStem_95_or]
+    kind: table; ours
+    claim: 'Stem 95: an element c on h_2 g_3 in (95,5), a permanent class (the card j-table-95). 2c is on h_0 h_2 g_3 in (95,6), a product with h_0 that is not hit, so 2c is not in filtration 7. The next double 4c has filtration at least 11: the row of (95,6) for the multiplication by 2 has no target and jump at least 5. If the row is about one element on the class only, two of them differ by an element of filtration at least 7, whose double has filtration at least 11 by the rows of (95,7) and by the card beta-95.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, stem 95, iC = 2: (95,6), base 0, target [NULL], level 9995; S0_AdamsE2_ss.csv, (95,6), base 0: level 9000; S0_AdamsE2_basis.csv, (95,5) and (95,6)'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: d-double-95
+    lean: TwoPrimary95.lean#Stem95Two.two_D_mem
+    with: [TwoPrimary95.lean#Stem95Two.D_mem, TwoPrimary95.lean#Stem95Two.D_not_mem]
+    used_in: [twoPrimary_stableStem_95_or]
+    kind: table
+    claim: 'Stem 95: an element D on Delta h_1 h_3 h_6 in (95,7), a permanent class that is not hit. It is the only class left in this filtration. Its double has filtration at least 11: the row has no target and jump at least 4.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, stem 95, iC = 2: (95,7), base 1, target [NULL], level 9996; S0_AdamsE2_ss.csv, (95,7), base 1: level 9000, and stem 96'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
+  - id: beta-95
+    lean: TwoPrimary95.lean#Stem95Two.β_mem
+    with: [TwoPrimary95.lean#Stem95Two.β_not_mem]
+    used_in: [twoPrimary_stableStem_95_or]
+    kind: ours
+    claim: 'Stem 95: an element beta on h_1 x_{94,8} in (95,9). The class is permanent by the card h1x94-8 and not hit by the card h1x94-8-95, so the filtration of beta is exactly 9. (The theorem derives from the lines that 2 beta has filtration at least 11, because nothing is left in the filtration 10.)'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (95,9) and (95,10)'}
+      - {ref: 'this atlas', locator: 'the cards h1x94-8, h1x94-8-95 and j-table-95'}
+  - id: exponent-102
+    lean: TwoPrimary95.lean#Stem95Two.four_T
+    used_in: [twoPrimary_stableStem_95_or]
+    kind: ours
+    claim: 'The 2-primary stem 102 is killed by 4: it is (Z/2)^7 + Z/4 by the conditional theorem twoPrimary_stableStem_102. That theorem does not use the list of the stem 95, but it uses the element beta.'
+    sources:
+      - {ref: 'this atlas', locator: 'TwoPrimary102.lean, twoPrimary_stableStem_102; research/stems-push.md §16; the atlas entry classical_stable_pi_102'}
+  - id: sigma-two-beta
+    lean: TwoPrimary95.lean#Stem95Two.σ_two_β
+    used_in: [twoPrimary_stableStem_95_or]
+    kind: ours
+    claim: 'The multiplication by sigma from the stem 95 to the stem 102 does not kill 2 beta: 2 beta is on h_0 x_{95,10} in (95,11) by the card two-beta-95, and the product of this class with h_3 is not zero and not hit by the card h0h3x95-10. The element beta is that of the card beta-95.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Csigma__S0.csv, iC = 2, (95,11), base 1: target base 0, level 9999; S0_AdamsE2_ss.csv, (102,12), base 0: level 9000'}
+      - {ref: 'this atlas', locator: 'the cards two-beta-95 and h0h3x95-10'}
+  - id: sigma-j-95
+    lean: TwoPrimary95.lean#Stem95Two.σ_J
+    used_in: [twoPrimary_stableStem_95_or]
+    kind: table
+    claim: 'The multiplication by sigma kills the image of J of the stem 95. Its elements are those of filtration at least 43, so the products have filtration at least 44 in the stem 102, and nothing is left there: the lines (102,48), (102,49) and (102,50) are hit by d_4, d_2 and d_2, and there are no others from 44 on.'
+    sources:
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stem 102 from the filtration 44 on, and stem 95 from 43 on'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}

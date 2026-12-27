@@ -1792,3 +1792,60 @@ def test_the_overview_of_all_stems_is_that_of_the_lean_files() -> None:
     assert set(range(1, 99)) <= whole.keys() | two
     assert f"{len(whole)} stems have a theorem on the whole group" in note
     assert len(only_two) == 7
+
+
+def test_the_four_groups_of_the_stem_95_are_those_of_the_entry() -> None:
+    """TwoPrimary95.lean against the note of classical_stable_pi_95_two_primary_order."""
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary95.lean"
+    ).read_text(encoding="utf-8")
+    text = text[text.index("theorem twoPrimary_stableStem_95_or") :]
+    text = text[: text.index("H.exists_addEquiv")]
+    ours = set()
+    for group in re.findall(r"Nonempty \(K ≃\+(.*?)\)\)\)", text, re.S):
+        found = Counter[int]()
+        for n, base, power in re.findall(
+            r"Fin (\d+) → ZMod (?:\((\d+) \^ (\d+)|2)", group
+        ):
+            found[int(power) if base else 1] += int(n)
+        ours.add(tuple(sorted(found.elements())))
+    assert "≃+ K × ZMod 64)" in text
+    entry = next(
+        e
+        for e in yaml.load(
+            (ROOT / "data/atlas.yaml").read_text(encoding="utf-8"),
+            Loader=yaml.CSafeLoader,
+        )["entries"]
+        if e["id"] == "classical_stable_pi_95_two_primary_order"
+    )
+    note = entry["value"]["bounds"]["note"]
+    powers = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+    listed = set()
+    for group in note[note.index("one of") + 6 :].split(","):
+        found = Counter[int]()
+        for order, n in re.findall(r"ℤ/(\d+)\)?([⁰¹²³⁴⁵⁶⁷⁸⁹]*)", group):
+            found[int(order).bit_length() - 1] += int(n.translate(powers) or 1)
+        listed.add(tuple(sorted(found.elements())))
+    assert "ℤ/64" in note
+    assert len(ours) == 4
+    assert all(sum(x) == 10 for x in ours)
+    assert ours == listed
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_doubles_in_the_stem_95_are_in_the_data_set() -> None:
+    """The rows for the elements a, c, D and β of TwoPrimary95.lean."""
+    stem, two = data_set()
+    # no target, and a jump at least into the filtration 11
+    for s, base, jump in [(5, "0", 6), (6, "0", 5), (7, "1", 4)]:
+        assert two["2", 95, s, base] == ("[NULL]", 10000 - jump)
+        assert s + jump == 11
+    # the lines of h_2 g_3 and h_1 x_{94,8} are open, so there is no row for them
+    assert ("2", 95, 5, "1") not in two
+    assert ("2", 95, 9, "0") not in two
+    # the image of J goes to filtrations of the stem 102 in which nothing is left
+    assert [(s, x) for s, _, x, _ in stem("S0", 102) if s >= 44] == [
+        (48, 4),
+        (49, 2),
+        (50, 2),
+    ]

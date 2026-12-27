@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 234 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 241 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 209 confirmed, 25 partly.
+State: 209 confirmed, 7 not read again, 25 partly.
 
 ## `rows-110`
 
@@ -4278,7 +4278,7 @@ The lists for the stem $`97`. All are lines of the table.
 An element that comes from the top cell of S/2 is killed by 2.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_68`, `stableStem_68`, `twoPrimary_stableStem_85`, `stableStem_85`, `twoPrimary_stableStem_74`, `twoPrimary_stableStem_78`, `twoPrimary_stableStem_81`, `twoPrimary_stableStem_71`, `stableStem_71`, `twoPrimary_stableStem_79`, `stableStem_79`, `twoPrimary_stableStem_69`, `stableStem_69`, `twoPrimary_stableStem_73`, `stableStem_73`, `twoPrimary_stableStem_77`, `stableStem_77`, `twoPrimary_stableStem_80`, `stableStem_80`, `twoPrimary_stableStem_47`, `stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `stableStem_63`, `twoPrimary_stableStem_67`, `stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`, `twoPrimary_stableStem_98`, `twoPrimary_stableStem_70`, `stableStem_70`, `twoPrimary_stableStem_82`, `stableStem_82`, `twoPrimary_stableStem_90`, `stableStem_90`, `twoPrimary_stableStem_91`, `stableStem_91`, `twoPrimary_stableStem_92`, `stableStem_92`, `twoPrimary_stableStem_97`, `stableStem_97`
+- Used in: `twoPrimary_stableStem_68`, `stableStem_68`, `twoPrimary_stableStem_85`, `stableStem_85`, `twoPrimary_stableStem_74`, `twoPrimary_stableStem_78`, `twoPrimary_stableStem_81`, `twoPrimary_stableStem_71`, `stableStem_71`, `twoPrimary_stableStem_79`, `stableStem_79`, `twoPrimary_stableStem_69`, `stableStem_69`, `twoPrimary_stableStem_73`, `stableStem_73`, `twoPrimary_stableStem_77`, `stableStem_77`, `twoPrimary_stableStem_80`, `stableStem_80`, `twoPrimary_stableStem_47`, `stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `stableStem_63`, `twoPrimary_stableStem_67`, `stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`, `twoPrimary_stableStem_95_or`, `twoPrimary_stableStem_98`, `twoPrimary_stableStem_70`, `stableStem_70`, `twoPrimary_stableStem_82`, `stableStem_82`, `twoPrimary_stableStem_90`, `stableStem_90`, `twoPrimary_stableStem_91`, `stableStem_91`, `twoPrimary_stableStem_92`, `stableStem_92`, `twoPrimary_stableStem_97`, `stableStem_97`
 - Source: this atlas, the long exact sequence of a cofibre sequence
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. This is the long exact sequence of S -> S -> S/2 -> S^1. The composite of the map to the top cell with multiplication by 2 is zero. It is true for every stem.
 
@@ -4668,7 +4668,7 @@ The lists for the stem $`87`. The lines (5, permanent), (7, permanent) and (10, 
 The lines of the stem 95. The table leaves open whether h_2 g_3 in (95,5) (from d_11 on) and h_1 x_{94,8} in (95,9) (from d_7 on) are permanent, and whether p h_6 in (96,5) and Delta_1 g_2 in (96,8) hit something here. All four are permanent cycles; this is our conclusion. So sixteen classes are left.
 
 - Kind: ours, from print and tables over C
-- Used in: `twoPrimary_stableStem_95`
+- Used in: `twoPrimary_stableStem_95`, `twoPrimary_stableStem_95_or`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 95 and 96: (95,5), base 1, level 9989; (95,9), level 9993; (96,5), level 9989; (96,8), level 9997, all with target [NULL]
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
 - Source: this atlas, research/stem-bounds.md §6 (h_2 g_3, h_1 x_{94,8}, p h_6) and research/stems-push.md §13 (Delta_1 g_2)
@@ -4711,7 +4711,7 @@ The lists for the stem $`95`. That the open classes in the filtrations $`5` and 
 In the listed filtrations every element of the stem comes from the top cell of S/2, up to elements of higher filtration: stem 47: 5, 8, 13, 24; stem 51: 8, 9, 27; stem 63: 3, 7, 9, 32; stem 67: 6, 8, 11, 35; stem 83: 7, 10, 11, 13, 43; stem 87: 5, 6, 9, 12, 13, 15, 44; stem 95: 11, 16, 19, 48. The class h_1^2 c_3 in (87,5) has no such line in the table, since it is open there; the proof in print gives an element on it whose double is zero.
 
 - Kind: table, and print for one class
-- Used in: `twoPrimary_stableStem_47`, `stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `stableStem_63`, `twoPrimary_stableStem_67`, `stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`
+- Used in: `twoPrimary_stableStem_47`, `stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `stableStem_63`, `twoPrimary_stableStem_67`, `stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`, `twoPrimary_stableStem_95_or`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2, the seven stems and their listed filtrations: levels 0 to 2; no line for (87,5); S0_AdamsE2_ss.csv: all these classes but (87,5) are of level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 6.31 (an element detected by h_1^2 c_3) and Lemma 7.49 with its proof (its double is zero)
@@ -5024,7 +5024,7 @@ In Lean (`TopCell.lean`, `Hypotheses.tower`, fingerprint `5d3077343122`):
 The e-invariant is a homomorphism of the 2-primary stem to a cyclic group of order 2^5, 2^3, 2^7, 2^3, 2^3, 2^4 and 2^6 in the stems 47, 51, 63, 67, 83, 87 and 95. It is not zero on the element of the highest filtration, 24, 27, 32, 35, 43, 44 and 48; that is the element of order 2 in the image of J. That it is injective on the whole image of J is proved in Lean.
 
 - Kind: standard
-- Used in: `twoPrimary_stableStem_47`, `stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `stableStem_63`, `twoPrimary_stableStem_67`, `stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`
+- Used in: `twoPrimary_stableStem_47`, `stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `stableStem_63`, `twoPrimary_stableStem_67`, `stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`, `twoPrimary_stableStem_95_or`
 - Source: Adams, On the groups J(X), IV, Topology 5 (1966), Theorems 1.5 and 1.6
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 3.4.16 (b) (p. 92): the image of J is the subgroup spanned in E_infinity by the iterates of the periodicity operator, that is by these classes; Lemma 3.4.15 for the stem 63. Adams: the e-invariant maps the image of J onto the cyclic group; Theorem 1.1.13: the image of J has the same order, so the map is injective there
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The source fits; stem 63 is covered through Lemma 3.4.15, and the card should say how Adams and Ravenel combine. The deduction holds. (1) 3.4.16 (b) says which classes of E_infinity im J corresponds to. In 8k+3 these are the Pi_2-iterates of h_2, h_0 h_2, h_0^2 h_2 (Pi_2 raises the stem by 8, the filtration by 4), which gives 25-27, 33-35, 41-43 for k = 6, 8, 10; in 8k-1 they are Pi_n^i h_n h_0^(2^(n-1)-j), 0 < j <= n+1, which gives 20-24 for 47 (n=4, i=1), 41-44 for 87 (n=3, i=5), 43-48 for 95 (n=5, i=1) and 26-32 for 63 (n=6, i=0). (2) So the only class of the highest filtration (24, 27, 32, 35, 43, 44, 48; by the table there is one and nothing above it) detects an element of im J. (3) Adams: e'_R composed with J is onto Z/m(2s); im J has this order, by Theorem 1.5 itself in 51, 67, 83, and by Ravenel 1.1.13 (or 1.5.22) in 47, 63, 87, 95, where Theorem 1.6 alone leaves m(2s) or 2m(2s). So e'_R is injective on im J and not zero on that element. The 2-parts are 2^5, 2^3, 2^7, 2^3, 2^3, 2^4, 2^6, equal to the number of classes. Caution: 3.4.16 (b) as printed lists only odd i and says that the even ones are determined by 3.4.15; the stem 63 has i = 0, and there 3.4.15 gives the top class directly, Pi_4(h_0^15 h_5) = h_0^31 h_6 in filtration 32. The word "odd" looks like a slip (39 = 2^3 - 1 + 2*16 has i = 2 and is not reached by 3.4.15), so cite 3.4.15 as well. 3.4.21 (a) shows only that the top classes are not hit, not that they are permanent; the table gives that. 3.4.16 is stated in the book with references, not with a full proof. *Since then:* Lemma 3.4.15 is added to the sources, and how Adams and Ravenel combine.
@@ -5048,7 +5048,7 @@ In Lean (`JSummand.lean`, `Splitting.e_top`, fingerprint `ee6b59572d97`):
 The multiplications by 2 in the image of J: in the stems 47, 51, 63, 67, 83, 87 and 95 from each filtration to the next, from 20 to 24, 25 to 27, 26 to 32, 33 to 35, 41 to 43, 41 to 44 and 43 to 48. In each of these filtrations one class is left.
 
 - Kind: table
-- Used in: `twoPrimary_stableStem_47`, `stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `stableStem_63`, `twoPrimary_stableStem_67`, `stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`
+- Used in: `twoPrimary_stableStem_47`, `stableStem_47`, `twoPrimary_stableStem_51`, `stableStem_51`, `twoPrimary_stableStem_63`, `stableStem_63`, `twoPrimary_stableStem_67`, `stableStem_67`, `twoPrimary_stableStem_83`, `stableStem_83`, `twoPrimary_stableStem_87`, `stableStem_87`, `twoPrimary_stableStem_95`, `twoPrimary_stableStem_95_or`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2, the seven stems: level 9999 from the first to the last but one of these filtrations; S0_AdamsE2_ss.csv: one line of level 9000 in each
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
 - Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. In each filtration from `start` to `start + length - 1` there is exactly one line of level 9000, and above it the stem has no line at all. Each filtration but the last has exactly one line iC = 2, of level 9999 (jump 1), whose base is the class left there and whose diff is the class left in the next filtration, also where the base index changes (47: 20 to 21 to 22; 63: 26 to 27, 28 to 29 to 30; 87: 41 to 42; 95: 44 to 45 to 46). So each target is the class from which the next step starts, and `next` holds. The numbers of steps are 4, 2, 6, 2, 2, 3, 5. The top class has a line of level 0 (it comes from S/2), which agrees with order 2.
@@ -6233,5 +6233,172 @@ In Lean (`TwoPrimaryTwoTowers.lean`, `Stem85Two.f_two_y`, fingerprint `356c67fdc
 <details><summary>The comment in Lean</summary>
 
 *The second double is not zero there* (table): $`2y` is on $`\Delta^2h_0x`, in filtration $`14`, and this class comes from the bottom cell.
+
+</details>
+
+## `d1h6-95`
+
+Stem 95: there is an element a on d_1 h_6 in (95,5) with 2a = 0. Reason: let kappa_1 be an element on d_1 in stem 32 with eta kappa_1 = 0 and 2 kappa_1 = 0, k an extension of it to the 32-fold suspension of S/2, and t in pi_63(S/2) an element over theta_5, on the class over h_6 (d_2(h_6) = h_0 h_5^2). Then a = k t. Since 2 on S/2 is i eta p, 2t = i(eta theta_5) and 2a = kappa_1 eta theta_5 = 0. That a = k t is on d_1 h_6 is the step to check. The filtration of a is exactly 5: the class is permanent and not hit.
+
+- Kind: ours
+- Used in: `twoPrimary_stableStem_95_or`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (95,5), base 0: level 9000, and stem 96 below filtration 5; S0_AdamsE2_ss.csv, stems 32 and 33; C2_AdamsE2_ss.csv, stems 33 and 63
+- Source: this atlas, research/stems-push.md §21, the item on 95 (it states that an element on d_1 h_6 has order 2, without the reason)
+- **Not read again yet**
+
+In Lean (`TwoPrimary95.lean`, `Stem95Two.two_a`, fingerprint `131157c777a5`):
+
+```lean
+  two_a : 2 • a = 0
+
+  a_mem : a ∈ (filtration finite_S).stage 5
+
+  a_not_mem : a ∉ (filtration finite_S).stage 6
+```
+
+<details><summary>The comment in Lean</summary>
+
+*It is killed by $`2`* (ours).
+
+</details>
+
+## `c-doubles-95`
+
+Stem 95: an element c on h_2 g_3 in (95,5), a permanent class (the card j-table-95). 2c is on h_0 h_2 g_3 in (95,6), a product with h_0 that is not hit, so 2c is not in filtration 7. The next double 4c has filtration at least 11: the row of (95,6) for the multiplication by 2 has no target and jump at least 5. If the row is about one element on the class only, two of them differ by an element of filtration at least 7, whose double has filtration at least 11 by the rows of (95,7) and by the card beta-95.
+
+- Kind: table; ours
+- Used in: `twoPrimary_stableStem_95_or`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 95, iC = 2: (95,6), base 0, target [NULL], level 9995; S0_AdamsE2_ss.csv, (95,6), base 0: level 9000; S0_AdamsE2_basis.csv, (95,5) and (95,6)
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary95.lean`, `Stem95Two.four_c_mem`, fingerprint `7f654cbda6f1`):
+
+```lean
+  four_c_mem : 2 • 2 • c ∈ (filtration finite_S).stage 11
+
+  c_mem : c ∈ (filtration finite_S).stage 5
+
+  two_c_not_mem : 2 • c ∉ (filtration finite_S).stage 7
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The second double* (table) has filtration at least $`11`.
+
+</details>
+
+## `d-double-95`
+
+Stem 95: an element D on Delta h_1 h_3 h_6 in (95,7), a permanent class that is not hit. It is the only class left in this filtration. Its double has filtration at least 11: the row has no target and jump at least 4.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_95_or`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 95, iC = 2: (95,7), base 1, target [NULL], level 9996; S0_AdamsE2_ss.csv, (95,7), base 1: level 9000, and stem 96
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary95.lean`, `Stem95Two.two_D_mem`, fingerprint `643c08709b0b`):
+
+```lean
+  two_D_mem : 2 • D ∈ (filtration finite_S).stage 11
+
+  D_mem : D ∈ (filtration finite_S).stage 7
+
+  D_not_mem : D ∉ (filtration finite_S).stage 8
+```
+
+<details><summary>The comment in Lean</summary>
+
+*Its double* (table) has filtration at least $`11`.
+
+</details>
+
+## `beta-95`
+
+Stem 95: an element beta on h_1 x_{94,8} in (95,9). The class is permanent by the card h1x94-8 and not hit by the card h1x94-8-95, so the filtration of beta is exactly 9. (The theorem derives from the lines that 2 beta has filtration at least 11, because nothing is left in the filtration 10.)
+
+- Kind: ours
+- Used in: `twoPrimary_stableStem_95_or`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (95,9) and (95,10)
+- Source: this atlas, the cards h1x94-8, h1x94-8-95 and j-table-95
+- **Not read again yet**
+
+In Lean (`TwoPrimary95.lean`, `Stem95Two.β_mem`, fingerprint `c90a64de9b90`):
+
+```lean
+  β_mem : β ∈ (filtration finite_S).stage 9
+
+  β_not_mem : β ∉ (filtration finite_S).stage 10
+```
+
+<details><summary>The comment in Lean</summary>
+
+Its filtration.
+
+</details>
+
+## `exponent-102`
+
+The 2-primary stem 102 is killed by 4: it is (Z/2)^7 + Z/4 by the conditional theorem twoPrimary_stableStem_102. That theorem does not use the list of the stem 95, but it uses the element beta.
+
+- Kind: ours
+- Used in: `twoPrimary_stableStem_95_or`
+- Source: this atlas, TwoPrimary102.lean, twoPrimary_stableStem_102; research/stems-push.md §16; the atlas entry classical_stable_pi_102
+- **Not read again yet**
+
+In Lean (`TwoPrimary95.lean`, `Stem95Two.four_T`, fingerprint `b24f84a4a658`):
+
+```lean
+  four_T : ∀ t : T, 4 • t = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The 2-primary stem $`102` is killed by $`4`*: `twoPrimary_stableStem_102`.
+
+</details>
+
+## `sigma-two-beta`
+
+The multiplication by sigma from the stem 95 to the stem 102 does not kill 2 beta: 2 beta is on h_0 x_{95,10} in (95,11) by the card two-beta-95, and the product of this class with h_3 is not zero and not hit by the card h0h3x95-10. The element beta is that of the card beta-95.
+
+- Kind: ours
+- Used in: `twoPrimary_stableStem_95_or`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__Csigma__S0.csv, iC = 2, (95,11), base 1: target base 0, level 9999; S0_AdamsE2_ss.csv, (102,12), base 0: level 9000
+- Source: this atlas, the cards two-beta-95 and h0h3x95-10
+- **Not read again yet**
+
+In Lean (`TwoPrimary95.lean`, `Stem95Two.σ_two_β`, fingerprint `309deb1b3bd6`):
+
+```lean
+  σ_two_β : σ (2 • β) ≠ 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The double of `β` survives the multiplication by $`\sigma`* (ours): the product is on $`h_0h_3x_{95,10}`.
+
+</details>
+
+## `sigma-j-95`
+
+The multiplication by sigma kills the image of J of the stem 95. Its elements are those of filtration at least 43, so the products have filtration at least 44 in the stem 102, and nothing is left there: the lines (102,48), (102,49) and (102,50) are hit by d_4, d_2 and d_2, and there are no others from 44 on.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_95_or`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 102 from the filtration 44 on, and stem 95 from 43 on
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TwoPrimary95.lean`, `Stem95Two.σ_J`, fingerprint `ac759c53eae3`):
+
+```lean
+  σ_J : ∀ y ∈ (filtration finite_S).stage 43, σ y = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The image of $`J` goes to zero* (table): in the stem $`102` nothing is left in the filtrations from $`44` on.
 
 </details>
