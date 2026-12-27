@@ -556,9 +556,7 @@ def test_the_split_exceptional_groups_are_stated_by_type() -> None:
     """A cell names its group; a rank that is a variable goes into `MotExceptional`, and the statement says that it is
     one of 2, 4, 6, 7, 8, the ranks at which that function means something."""
     blocks = [
-        b
-        for b in L.blocks(DOM, PLAIN)[0]
-        if b.atlas == "motivic_exceptional"
+        b for b in L.blocks(DOM, PLAIN)[0] if b.atlas == "motivic_exceptional"
     ]
     for n, name in LT.SPLIT_EXCEPTIONAL.items():
         cells = [b for b in blocks if f".n{n}_" in b.key]
