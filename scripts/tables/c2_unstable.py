@@ -130,6 +130,7 @@ def _main() -> None:
     own = {
         "c2_unstable_split_groups",
         "c2_unstable_projective_groups",
+        "c2_unstable_above_groups",
     }
     for (atlas, key, _), slot in real_table().items():
         base = {"c2_unstable": "C2", "classical_unstable": "integral"}.get(
