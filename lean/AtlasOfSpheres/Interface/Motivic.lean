@@ -1,9 +1,11 @@
 import AtlasOfSpheres.Interface.Classical
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic
+import AtlasOfSpheres.Theory.Foundations.PadicFields
 import AtlasOfSpheres.Theory.Motivic.GmSheaf
 import AtlasOfSpheres.Theory.Motivic.StronglyA1Invariant
 import AtlasOfSpheres.Theory.Motivic.LocalizedSheaves
 import AtlasOfSpheres.Theory.Motivic.LocallyTorsion
+import AtlasOfSpheres.Theory.Motivic.SheafProducts
 import AtlasOfSpheres.Theory.Stable.Motivic.MotivicCompletion
 import AtlasOfSpheres.Theory.Motivic.MotivicSpace
 import AtlasOfSpheres.Theory.Motivic.MotivicHomotopy
@@ -12,11 +14,16 @@ import AtlasOfSpheres.Theory.Motivic.MotivicStable
 import AtlasOfSpheres.Theory.Motivic.MotivicStabilization
 import AtlasOfSpheres.Theory.Motivic.MotivicStabilizationSet
 import AtlasOfSpheres.Theory.MilnorWitt.MotivicGmValues
+import AtlasOfSpheres.Theory.Motivic.CircleContraction
+import AtlasOfSpheres.Theory.Motivic.GmSmashContraction
+import AtlasOfSpheres.Theory.Motivic.GmSmashWeights
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorKM
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittSheaf
 import AtlasOfSpheres.Theory.MilnorWitt.GWtilde
 import AtlasOfSpheres.Theory.MilnorWitt.WittSheaves
+import AtlasOfSpheres.Theory.Morel.FundamentalIdealSections
 import AtlasOfSpheres.Theory.Morel.SmKTheory
+import AtlasOfSpheres.Theory.Morel.SmKTheoryMaps
 import AtlasOfSpheres.Theory.KTheory.GrothendieckWittHigher
 import AtlasOfSpheres.Theory.KTheory.AsokFaselSheaves
 import AtlasOfSpheres.Theory.Motivic.EtaMotivic
@@ -319,5 +326,9 @@ def AbSheaf.Contains {k : Type u} [CommRing k] (G A : AbSheaf k) : Prop :=
 (onto locally in the Nisnevich topology). -/
 def AbSheaf.SurjectsOnto {k : Type u} [CommRing k] (G B : AbSheaf k) : Prop :=
   ∃ f : G ⟶ B, CategoryTheory.Epi f
+
+/-! The same bound on a sheaf of groups is `GrpSheaf.SurjectsOnto`, and the products of sheaves of
+sets and of groups are `SetSheaf.prod` and `GrpSheaf.prod`
+(`AtlasOfSpheres/Theory/Motivic/SheafProducts.lean`). -/
 
 end AtlasOfSpheres

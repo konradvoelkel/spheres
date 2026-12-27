@@ -36,15 +36,17 @@ Even spheres need no separate treatment, since at odd primes the groups of $S^{2
 ## The prime 2
 
 At 2 the answer is not known in general. James proved that passing from $S^{2n-1}$ to $S^{2n+1}$ multiplies the exponent by at most 4 ([James 1957](/refs/#ref-James1957), Corollary 1.22). Selick improved the factor to 2 for even $n$
-([Selick 1984](/refs/#ref-Selick1984), Theorem 1). Barratt and Mahowald conjectured the factors 4, 2, 1, 2 for $n\equiv1,2,3,0\pmod4$, and Mahowald showed that elements of these orders exist.
+([Selick 1984](/refs/#ref-Selick1984), Theorem 1). Barratt and Mahowald conjectured the exact value: on $S^{2n+1}$ with $n\geq3$ it is $2^n$ for $n\equiv0,3\pmod4$ and $2^{n-1}$ for $n\equiv1,2\pmod4$ [@DavisMahowald1989, p. 49]. Elements of these orders exist: they come from the [image of J](/notes/image-of-j/).
 
-| | $S^3$ | $S^5$ | $S^7$ | $S^9$ |
-|---|---|---|---|---|
-| James's bound | 4 | 16 | 64 | 256 |
-| with Selick's factor | 4 | 8 | 32 | 64 |
-| conjectured, and attained | 4 | 8 | 8 | 16 |
+A sharper statement is behind James's factor. Four times any element of 2-power order in $\pi_i(S^{2n+1})$ is a double suspension from $S^{2n-1}$, just as $p$ times any element is for odd $p$. There is even a map $\Omega^2S^{2n+1}\to S^{2n-1}$ that does this for all $i$ at once [@Theriault2008, Theorem 1.4, p. 3].
 
-By these results the exponent is known on $S^3$ and $S^5$ and lies between the last two rows on $S^7$ and $S^9$. The table uses only the papers cited here, and the atlas has not searched for later improvements.
+| | $S^3$ | $S^5$ | $S^7$ | $S^9$ | $S^{11}$ | $S^{13}$ | $S^{15}$ |
+|---|---|---|---|---|---|---|---|
+| James's bound | 4 | 16 | 64 | 256 | 1024 | 4096 | 16384 |
+| with Selick's factor | 4 | 8 | 32 | 64 | 256 | 512 | 2048 |
+| conjectured, and attained | 4 | 8 | 8 | 16 | 16 | 32 | 128 |
+
+By these results the exponent is known on $S^3$ and $S^5$ and lies between the last two rows on the other spheres. (Selick states the conjecture with factors that give 64 and 128 on $S^{11}$ and $S^{13}$, and this page followed that until December 2026. See [the correction](/corrections/selick_1984_barratt_mahowald_scheme/).) The [periodic part](/notes/the-part-that-repeats/#the-prime-2) of the groups has the orders of the last row as well, from $S^7$ on. The table uses only the papers cited here, and the atlas has not searched for later improvements.
 
 ## Two cells instead of one
 
@@ -67,6 +69,8 @@ So the Hopf map $\nu_4$ has order $2d$ in a space made from a sphere by killing 
 For $p>3$ the exponent of $P^m(p^r)$ is exactly $p^{r+1}$ [@AmelotteCohenLuo2023, p. 1]. Does every finite simply connected complex have an exponent, if only finitely many of its homotopy groups are infinite? [Moore's conjecture](/open/#problem-moore_conjecture) said yes. By two preprints of December 2026 the answer is no. For $r\ge11$ the space
 $P^4(3^r)\wedge\mathbb{HP}^2$, with only four cells beside the base point, has finite homotopy groups with elements of order $3^a$ for every $a$ [@HuangLiWuYang2026, Theorem 1.1 and Example 1.3; @IoninKuzminskiyMikhailovSemidetnov2026, Theorem 1.1, with six cells]. We have not checked the proofs. So the exponents of spheres and of Moore spaces are not a matter of course.
 
+**How far can suspensions be trusted?** Suppose that a space $X=\Sigma^2Z$ is "killed by $q=p^r$" in the strongest sense: $q$ times the identity map $X\to X$ is trivial. Then every element of $\pi_i(X)$ that is a suspension is killed by $q$. For the other elements Barratt conjectured a loss of one factor only: $p\,q$ kills all homotopy groups. Moore spaces $P^m(p^r)$ with $p>3$ behave like this, and the table above shows why one factor is needed at 2. In December 2026 three preprints refuted the conjecture (the third is [@HuangWuYang2026, Theorem 1.3, p. 2]). For $X=P^{21}(4)\wedge\mathbb{HP}^2$ four times the identity is trivial, but $\pi_{102}(X)$ has elements of order 16 [@IoninKuzminskiyMikhailovSemidetnov2026Barratt, Theorem, p. 1]. For every prime $p$ there is an $X$ with four cells and no bound at all [@HuangLiWuYang2026Barratt, Theorem 1.1, p. 2]. The authors of the first say that their proof has been verified in Lean. We have checked neither the proofs nor the Lean code.
+
 ## Points in space, and bundles
 
 The exponent of a sphere also counts copies of a vector bundle. Take $k$ distinct points in $\mathbb{R}^n$, without an order. As they move and change places, the $k$ coordinate lines of $\mathbb{R}^k$ are permuted, and this is a bundle of dimension $k$ over the space of all such configurations. How many copies must one add up until the sum is stably trivial? For $n$ not divisible by 4 the smallest number is [@CohenCohenKuhnNeisendorfer1983, Theorem 1.1, p. 48]
@@ -86,6 +90,21 @@ where $p$ runs over the odd primes and $\rho(m)$ counts the numbers from 1 to $m
 | $n=7$ | 8 | 216 | 27000 |
 
 Two theorems about spheres meet in this formula. For $k=2$ the space is $\mathbb{RP}^{n-1}$ up to homotopy, and the number is the one from Adams's theorem on vector fields. For odd $n$ the odd factor $p^{(n-1)/2}$ is the exponent of $S^n$ from the section above: what bounds the order of an element bounds the number of copies.
+
+(For $\operatorname{SU}(n)$ at odd primes see [The part that repeats](/notes/the-part-that-repeats/#the-groups-operatorname-su-n).)
+
+## Lie groups at odd primes
+
+Away from a few small primes a compact Lie group is, prime by prime, put together from odd spheres. For a prime $p$ that is large for the group it is simply their product, and the exponent is that of the largest sphere. For the exceptional groups Davis and Theriault collected what is known at odd primes [@DavisTheriault2008, Table 1, p. 198]. An entry $e$ means that $p^e$ is the largest order of a $p$-primary element in the homotopy groups. Several numbers mean that the paper leaves these possibilities.
+
+| group | largest sphere | $p=3$ | $p=5$ | $p=7$ | $p=11$ | $p=13$ | $p=17$ | $p=19,23$ | $p=29$ | $p\geq31$ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| $G_2$ | $S^{11}$ | 6 | 6 | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| $F_4$, $E_6$ | $S^{23}$ | 12 | 11, 12 | 11, 12 | 12 | 11 | 11 | 11 | 11 | 11 |
+| $E_7$ | $S^{35}$ | – | 18–20 | 17–19 | 17, 18 | 17, 18 | 18 | 17 | 17 | 17 |
+| $E_8$ | $S^{59}$ | – | 30, 31 | 29–32 | 29, 30 | 29, 30 | 29, 30 | 29, 30 | 30 | 29 |
+
+On the right stands the exponent $n$ of the largest sphere $S^{2n+1}$. It goes up by one at the last prime where the group is not a product of spheres. This is the prime for which the largest sphere is attached to $S^3$ by the first element of order $p$, in the stem $2p-3$ (our remark): the sphere $S^{59}$ is tied to $S^3$ in the stem 55, and $55=2\cdot29-3$.
 
 ## The groups $\operatorname{Sp}(n)$
 
@@ -117,6 +136,8 @@ The first number of each row is known from Bott periodicity: it is the 2-part of
 
 So the 2-exponent of $\operatorname{Sp}(n)$ is at least the largest $e(k,n)$. For $n=1,\dots,7$ this gives elements of order $2^2,2^5,2^7,2^{12},2^{13},2^{16},2^{20}$, and for every $n$ an element of order at least $2^{2n-1}$ [@BenderskyDavisMahowald1995, Corollary 5.4 and Theorem 5.5, p. 369].
 
+For $\operatorname{SU}(n)$ there is a formula of the same kind [@BenderskyDavis1992, Theorem 1.1, p. 466]. In the [table of $\operatorname{SU}(n)$](/su/) its cyclic group is a summand in all 74 places that we could compare. So $\operatorname{SU}(n)$ has an element of order $2^m$ in some degree, with $m=2,4,6,7,8,11,12$ for $n=3,\dots,9$. The paper prints 8 for $n=6$; see the [correction](/corrections/bendersky_davis_1992_exponents/).
+
 ## The stable stems have no exponent
 
-All this is for a fixed sphere. In the stable stems the orders are unbounded, because the image of J contains cyclic groups of order $p^{t}$ for every $t$. An element of large order only needs a large sphere to live on.
+All this is for a fixed sphere. In the stable stems the orders are unbounded, because the image of J contains cyclic groups of order $p^{t}$ for every $t$. An element of large order only needs a large sphere to live on. How fast can the orders grow? Mathew shows that every element of 2-power order in the stems $1$ to $n$ is killed by $2^{\lceil n/2\rceil+3}$, and for odd $p$ by $p^{\lceil(n+3)/(2p-2)\rceil+1}$ [@Mathew2016, Theorem 2.8, p. 4]. In our tables the orders stay far below these bounds. But they are the right size for another question. If one asks for the power of $p$ that kills all these stems *at once*, as one spectrum, then at least $2^{\lfloor(n-1)/2\rfloor}$ is needed, and $p^{\lfloor(n-1)/(2p-2)\rfloor}$ for odd $p$.

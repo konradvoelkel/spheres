@@ -8,10 +8,15 @@ real fixed-point map `c2StableFixedPoints` (`EquivariantFixedPoints.lean`), `sta
 homotopy groups `EtalePi` of the Bousfield–Kan completion (`BousfieldKan.lean`), `complex_unstable` and
 `real_unstable` the real realizations `motivicComplex`, `motivicReal` and `motivicRealGrp` (`RealizationMaps.lean`) and,
 out of the sheaf of sets, the function `motivicComplexSet` (`ComplexRealizationSet.lean`);
-a map out of an unstable C₂ cell is a function, stated only as bijective, injective or surjective; `complex_stable`
+a map out of an unstable C₂ cell is a function, stated only as bijective, injective or surjective, and so are
+`fixed_points_c2su`, `fixed_points_c2sp`, `eval_c2su` and `eval_c2sp` (`c2SUFixed`, `c2SpFixed`, `c2EvalSU`, `c2EvalSp`,
+`EquivariantGroupsMaps.lean`) out of the groups with an involution, and `stab_msl`, `stab_msp` (`stabMotSL`, `stabMotSp`, `MotivicStableGroups.lean`)
+into the stable split groups; `complex_stable`
 and `c2_stable_realization` the real stable realizations `motivicComplexStable` and `motivicC2Stable`
 (`StableRealization.lean`, `StableC2Realization.lean`). No map is a placeholder: a rule of a map without a
 definition gets no statement.
+A rule that holds after completion at p, between finitely generated groups, is about the map tensored with `ℤ_[p]`
+(`localizedHom`, `completed_map`).
 """
 
 from __future__ import annotations
@@ -26,6 +31,7 @@ from .lean_terms import (
     BASE_ELL,
     BASE_FIELD,
     FACT_PRIMES,
+    LOCALIZED_KINDS,
     REAL_KINDS,
     SPHERE_KINDS,
     Ctx,
@@ -34,8 +40,10 @@ from .lean_terms import (
     Z,
     c2_set,
     cell,
+    degree_floor,
     lean_expr,
     mot_sub,
+    need_field,
     nexpr,
     quantify,
 )
@@ -179,6 +187,20 @@ def eta_on_completion(dom: Domain, mr: MapRule) -> bool:
     )
 
 
+def completed_map(dom: Domain, mr: MapRule) -> bool:
+    """Whether the map rule is stated as `f ⊗ ℤ_[p]` (`localizedHom`, Interface/Values.lean): completed at p,
+    between atlases of finitely generated groups."""
+    loc = mr.localization or {}
+    m = dom.maps[mr.map]
+    return (
+        loc.get("kind") == "completion"
+        and not loc.get("eta")
+        and int(loc["at"]) in FACT_PRIMES
+        and mr.property in C2_PROPERTIES
+        and {dom.atlases[a].kind for a in (m.from_, m.to)} <= LOCALIZED_KINDS
+    )
+
+
 def eta_completion_statement(
     dom: Domain, mr: MapRule, ctx: Ctx, binder: str
 ) -> tuple[str, str, list[str]]:
@@ -208,6 +230,24 @@ def eta_completion_statement(
     )
 
 
+def _own_statement(
+    mr: MapRule, map_id: str, t: dict[str, Ix], s: dict[str, Ix], ctx: Ctx
+) -> str | None:
+    """The statement for a map whose Lean function takes the indices themselves and not the two cells."""
+    if map_id in C2_GROUP_MAPS:
+        f = _c2_group_map(mr, map_id, t, s, ctx)
+    elif map_id in STABLE_SPLIT_GROUPS:
+        f = _stable_split_group(mr, map_id, t, s, ctx)
+    elif (
+        map_id == "fixed_points_c2_unstable"
+        and mr.property == "split_surjective"
+    ):
+        return _split_fixed_points(t, s, ctx)
+    else:
+        return None
+    return PROPERTY[mr.property].format(f=f)
+
+
 def map_statement(
     dom: Domain, mr: MapRule, ctx: Ctx, binder: str
 ) -> tuple[str, str, list[str]]:
@@ -218,11 +258,21 @@ def map_statement(
         raise Unexpressible(
             f"index {ctx.fld} clashes with the base field", "name"
         )
-    names, t, s = quantify(fk, mr.where, ctx)
-    a, comm = _source_cell(mr, m.id, fk, t, s, ctx)
+    one = fk == "exceptional" and re.fullmatch(r"n == (\d+) and (.+)", mr.where)
+    names, t, s = quantify(fk, one[2] if one else mr.where, ctx)
+    if one:  # a map out of one exceptional group: its number is no variable
+        names.remove("n")
+        t["n"] = int(one[1])
     if MAPS.get((m.kind, fk), ("", None))[0] != tk:
         raise Unexpressible("the map's kinds do not match kinds.py", "map")
+    own = _own_statement(mr, m.id, t, s, ctx)
+    if own:
+        return own, binder, names
+    a, comm = _source_cell(mr, m.id, fk, t, s, ctx)
     tt, ss = affine(m.kind, fk, tk, single=m.id in MAP_TERMS)
+    ranks = RANKS.get((m.kind, fk))
+    if one and ranks is not None and int(one[1]) in ranks:
+        tt["n"] = str(ranks[int(one[1])])
     to_base = m.to_base or ""
     # a map into an ℓ-adic atlas binds ℓ, after the source base's binders
     ell = BASE_ELL.get(to_base)
@@ -255,9 +305,32 @@ def map_statement(
         there = replace(ctx, fld=None, env={}, ell=ell) if no_field else ctx
         b, _ = cell(tk, "sections", _integers(tt), _integers(ss), there)
         f = map_term(m.id, a, b)
+    if completed_map(dom, mr):
+        if not comm:
+            # π_i is commutative for i ≥ 2
+            ctx.inst(f"[Nontrivial (Fin {nexpr(s['i'], ctx)})]")
+        f = f"localizedHom ℤ_[{(mr.localization or {})['at']}] ({f})"
     n = lean_expr(mr.multiple, ctx.env) if mr.multiple is not None else ""
     statement = PROPERTY[mr.property].format(f=f, a=a, b=b, ell=ell, n=n)
     return statement, binder, names
+
+
+def _split_fixed_points(
+    t: Mapping[str, Ix], s: Mapping[str, Ix], ctx: Ctx
+) -> str:
+    """The unstable fixed-point map has a section that is a homomorphism. The rule must imply a - b ≥ 1, where the
+    map is one (`c2FixedPointsHom`, Equivariant.lean): `omega` proves it in Lean from the statement's hypotheses."""
+    degree = degree_floor(s["a"], s["b"], [*ctx.facts, *ctx.hyps])
+    if degree is None or degree < 1:
+        raise Unexpressible(
+            "property split_surjective of a map out of a pointed set", "map"
+        )
+    p, q, a, b = (nexpr(i, ctx) for i in (t["p"], t["q"], s["a"], s["b"]))
+    return (
+        f"haveI : NeZero ({a} - {b}) := ⟨by omega⟩; "
+        f"∃ g : SpherePi ({p} - {q}) ({a} - {b}) →* C2Pi {p} {q} {a} {b}, "
+        f"(c2FixedPointsHom {p} {q} {a} {b}).comp g = MonoidHom.id _"
+    )
 
 
 # the maps with a function out of a motivic unstable sheaf of sets (`motivicStabSet`, Interface/Motivic.lean;
@@ -296,6 +369,59 @@ def _source_cell(
             "map",
         )
     return a, comm
+
+
+# the inclusions into the stable split groups, functions on the sheaves of sets (Interface/MotivicGroups.lean): for
+# every a ≥ b, on the group levels too, where they are the underlying functions
+STABLE_SPLIT_GROUPS = {"stab_msl": "stabMotSL", "stab_msp": "stabMotSp"}
+
+
+def _stable_split_group(
+    mr: MapRule, map_id: str, t: dict[str, Ix], s: dict[str, Ix], ctx: Ctx
+) -> str:
+    """`stabMotSL k n a b` or `stabMotSp k n a b`, π_{a,b}(G_n)(k) → π_{a,b}(G)(k)."""
+    if mr.property not in C2_PROPERTIES:
+        raise Unexpressible(
+            f"property {mr.property} of a map out of a sheaf of sets", "map"
+        )
+    k = need_field(ctx, "the motivic atlas")
+    n, a, b = (nexpr(i, ctx) for i in (t["n"], s["a"], s["b"]))
+    return f"{STABLE_SPLIT_GROUPS[map_id]} {k} {n} {a} {b}{OMEGA}"
+
+
+# the maps out of a C₂ group cell with a Lean function (EquivariantGroupsMaps.lean)
+C2_GROUP_MAPS = {
+    "fixed_points_c2su": "c2SUFixed",
+    "fixed_points_c2sp": "c2SpFixed",
+    "eval_c2su": "c2EvalSU",
+    "eval_c2sp": "c2EvalSp",
+}
+
+
+def _c2_group_map(
+    mr: MapRule,
+    map_id: str,
+    t: dict[str, Ix],
+    s: dict[str, Ix],
+    ctx: Ctx,
+) -> str:
+    """A map out of `π^{C₂}_{a,b}` of SU(n) or Sp(n), a function because the cell is only a pointed set for a = b:
+    `c2SUFixed n a b` into `SOPi n (a - b)`, `c2SpFixed n a b` into `SUPi n (a - b)`, `c2EvalSU n p a b` and
+    `c2EvalSp n p q a b` into `C2Pi p q a b`."""
+    if mr.property not in C2_PROPERTIES:
+        raise Unexpressible(
+            f"property {mr.property} of a map out of a pointed set", "map"
+        )
+    n, a, b = (nexpr(i, ctx) for i in (t["n"], s["a"], s["b"]))
+    f = C2_GROUP_MAPS[map_id]
+    kind = "c2_sp" if f == "c2EvalSp" else "c2_su"
+    target = _integers(affine("evaluation", kind, "c2_unstable")[0])
+    if f in ("c2SUFixed", "c2SpFixed"):
+        return f"{f} {n} {a} {b}"
+    p, q = (nexpr(target[i], ctx) for i in "pq")
+    if f == "c2EvalSU":
+        return f"{f} {n} {p} {a} {b}{OMEGA * 2}"
+    return f"{f} {n} {p} {q} {a} {b}{OMEGA * 3}"
 
 
 def _integers(d: dict[str, str]) -> dict[str, Ix]:

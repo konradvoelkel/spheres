@@ -53,6 +53,7 @@ variable {X Y : Scheme.{u}}
 /-- The locus where a unit is locally `1`. -/
 abbrev unitLocus (a : Γ(X, ⊤)ˣ) : Set X := oneLocus (a : Γ(X, ⊤))
 
+/-- Where `a * b⁻¹` is `1`, the germs of `a` and `b` agree. -/
 lemma germ_unit_eq_of_mem_unitLocus {a b : Γ(X, ⊤)ˣ} {x : X} (h : x ∈ unitLocus (a * b⁻¹)) :
     X.presheaf.germ ⊤ x trivial (a : Γ(X, ⊤)) = X.presheaf.germ ⊤ x trivial (b : Γ(X, ⊤)) := by
   let φ := X.presheaf.germ ⊤ x trivial
@@ -69,8 +70,10 @@ lemma mem_unitLocus_iff_of_mem {a b : Γ(X, ⊤)ˣ} {x : X} (h : x ∈ unitLocus
     x ∈ unitLocus a ↔ x ∈ unitLocus b := by
   simp only [mem_oneLocus, germ_unit_eq_of_mem_unitLocus h]
 
+/-- The unit `1` is `1` everywhere. -/
 lemma unitLocus_one : unitLocus (1 : Γ(X, ⊤)ˣ) = Set.univ := oneLocus_one
 
+/-- A unit and its inverse are `1` at the same points. -/
 lemma unitLocus_inv (a : Γ(X, ⊤)ˣ) : unitLocus a⁻¹ = unitLocus a := by
   ext x
   have h : X.presheaf.germ ⊤ x trivial ((a⁻¹ : Γ(X, ⊤)ˣ) : Γ(X, ⊤)) *
@@ -83,11 +86,13 @@ lemma unitLocus_inv (a : Γ(X, ⊤)ˣ) : unitLocus a⁻¹ = unitLocus a := by
   · intro h₁
     rwa [h₁, mul_one] at h
 
+/-- Where `a` and `b` are `1`, their product is `1`. -/
 lemma unitLocus_mul_subset (a b : Γ(X, ⊤)ˣ) : unitLocus a ∩ unitLocus b ⊆ unitLocus (a * b) := by
-  show oneLocus (a : Γ(X, ⊤)) ∩ oneLocus (b : Γ(X, ⊤)) ⊆ oneLocus ((a * b : Γ(X, ⊤)ˣ) : Γ(X, ⊤))
+  change oneLocus (a : Γ(X, ⊤)) ∩ oneLocus (b : Γ(X, ⊤)) ⊆ oneLocus ((a * b : Γ(X, ⊤)ˣ) : Γ(X, ⊤))
   rw [Units.val_mul]
   exact oneLocus_inter_subset_mul _ _
 
+/-- Where `a` is `1`, its pullback is `1`. -/
 lemma preimage_unitLocus_subset (f : Y ⟶ X) (a : Γ(X, ⊤)ˣ) :
     f ⁻¹' unitLocus a ⊆ unitLocus (unitsMap f a) :=
   preimage_oneLocus_subset f a
@@ -101,6 +106,7 @@ variable (k : Type u) [Field k]
 /-- The base `Spec k`. -/
 local notation "𝒮" => Spec (CommRingCat.of k)
 
+/-- On a smooth scheme over a field, the points where a unit is `1` form an open and closed set. -/
 lemma isClopen_unitLocus (V : SmFtSite 𝒮) (a : Γ(V.scheme, ⊤)ˣ) : IsClopen (unitLocus a) :=
   isClopen_oneLocus_of_smooth k V.str _
 
@@ -124,9 +130,11 @@ it. -/
 def Rel {V : SmFtSite 𝒮} (a b : GmSmashRep k q V) : Prop :=
   a.live = b.live ∧ ∀ i, a.live ⊆ unitLocus (a.entry i * (b.entry i)⁻¹)
 
+/-- The relation between representatives is reflexive. -/
 lemma rel_refl {V : SmFtSite 𝒮} (a : GmSmashRep k q V) : Rel a a :=
   ⟨rfl, fun i ↦ by rw [mul_inv_cancel, unitLocus_one]; exact Set.subset_univ _⟩
 
+/-- Representatives up to agreement on the live part. -/
 instance setoid (V : SmFtSite 𝒮) : Setoid (GmSmashRep k q V) where
   r := Rel
   iseqv :=
@@ -154,6 +162,7 @@ def pull {V W : SmFtSite 𝒮} (f : W ⟶ V) (a : GmSmashRep k q V) : GmSmashRep
   entry i := unitsMap f.hom.left (a.entry i)
   disjoint i := Set.disjoint_left.2 fun _ hx h ↦ hx.2 (Set.mem_iUnion.2 ⟨i, h⟩)
 
+/-- The pullback of representatives respects the relation. -/
 lemma pull_rel {V W : SmFtSite 𝒮} (f : W ⟶ V) {a b : GmSmashRep k q V} (h : Rel a b) :
     Rel (pull f a) (pull f b) := by
   obtain ⟨h₁, h₂⟩ := h
@@ -167,6 +176,7 @@ lemma pull_rel {V W : SmFtSite 𝒮} (f : W ⟶ V) {a b : GmSmashRep k q V} (h :
   refine and_congr_right fun hx ↦ forall_congr' fun i ↦ not_congr ?_
   exact mem_unitLocus_iff_of_mem (key i hx)
 
+/-- The pullback along the identity is the identity. -/
 lemma pull_id {V : SmFtSite 𝒮} (a : GmSmashRep k q V) : pull (𝟙 V) a = a := by
   have he (i : Fin q) : unitsMap (𝟙 V.scheme) (a.entry i) = a.entry i := unitsMap_id _
   refine GmSmashRep.ext ?_ (funext he)
@@ -177,6 +187,7 @@ lemma pull_id {V : SmFtSite 𝒮} (a : GmSmashRep k q V) : pull (𝟙 V) a = a :
   rw [he] at hi
   exact Set.disjoint_left.1 (a.disjoint i) h hi
 
+/-- The pullback along a composition is the composition of the pullbacks. -/
 lemma pull_comp {U V W : SmFtSite 𝒮} (g : U ⟶ W) (f : W ⟶ V) (a : GmSmashRep k q V) :
     pull (g ≫ f) a = pull g (pull f a) := by
   have he (i : Fin q) : unitsMap (g ≫ f).hom.left (a.entry i) =
@@ -194,7 +205,8 @@ variable (k q) in
 type: the representatives up to `GmSmashRep.Rel`. -/
 def gmSmashModel : (SmFtSite 𝒮)ᵒᵖ ⥤ Type u where
   obj V := Quotient (GmSmashRep.setoid (k := k) (q := q) V.unop)
-  map f := TypeCat.ofHom (Quotient.map (GmSmashRep.pull f.unop) fun _ _ ↦ GmSmashRep.pull_rel f.unop)
+  map f := TypeCat.ofHom (Quotient.map (GmSmashRep.pull f.unop)
+    fun _ _ ↦ GmSmashRep.pull_rel f.unop)
   map_id V := by
     ext x
     induction x using Quotient.inductionOn
@@ -212,7 +224,7 @@ def point (V : (SmFtSite 𝒮)ᵒᵖ) : (gmSmashModel k q).obj V := ⟦GmSmashRe
 /-- *Pulling back keeps the base point.* -/
 lemma map_point {V W : (SmFtSite 𝒮)ᵒᵖ} (f : V ⟶ W) :
     (gmSmashModel k q).map f (point V) = point W := by
-  show ⟦GmSmashRep.pull f.unop (GmSmashRep.point V.unop)⟧ = ⟦GmSmashRep.point W.unop⟧
+  change ⟦GmSmashRep.pull f.unop (GmSmashRep.point V.unop)⟧ = ⟦GmSmashRep.point W.unop⟧
   refine Quotient.sound ⟨?_, fun i x hx ↦ ?_⟩
   · ext x
     simp [GmSmashRep.pull, GmSmashRep.point]
@@ -237,7 +249,7 @@ lemma ofUnits_eq_point_of_eq_one {V : (SmFtSite 𝒮)ᵒᵖ} (t : Fin q → Γ(V
 /-- *Pulling back commutes with taking the section of a tuple.* -/
 lemma ofUnits_naturality {V W : (SmFtSite 𝒮)ᵒᵖ} (f : V ⟶ W) (t : Fin q → Γ(V.unop.scheme, ⊤)ˣ) :
     (gmSmashModel k q).map f (ofUnits t) = ofUnits (fun i ↦ unitsMap f.unop.hom.left (t i)) := by
-  show ⟦GmSmashRep.pull f.unop _⟧ = ⟦_⟧
+  change ⟦GmSmashRep.pull f.unop _⟧ = ⟦_⟧
   congr 1
   refine GmSmashRep.ext ?_ rfl
   ext x

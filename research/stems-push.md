@@ -28,7 +28,7 @@ Nothing at $p\ge5$ beyond what the table shows. In 85 and 86 the published sourc
 ($2^8\cdot3^2\cdot5\cdot7$) and an open extension; 109 and 110 had their 2-primary parts in the atlas (our conclusions from LWX) and no
 3-primary group in print.
 
-The order at 2 and a short list of groups: 95 ($2^{16}$), 98 ($2^6$), 101 ($2^7$), §§11, 13, 14 and 21. Still reduced to one question (§6): 104. A 3-primary table for 111 to 158 and a gap in a 2025 paper at stem 129 (§7).
+The order at 2 and a short list of groups: 95 ($2^{16}$), 98 ($2^6$), §§11, 13 and 21. The group at 2: 101, §§14 and 23. Still reduced to one question (§6): 104. A 3-primary table for 111 to 158 and a gap in a 2025 paper at stem 129 (§7).
 
 ## 2. Stem 93
 - 2-primary: LWX leave no differential open; eight classes survive (filtrations 5, 10, 11, 13 three times, 14, 15).
@@ -73,6 +73,23 @@ The order at 2 and a short list of groups: 95 ($2^{16}$), 98 ($2^6$), 101 ($2^7$
   the condition on $C2$ fails (a $d_3$ derived from our $C2/\tau$ tables), in 90 the target is a boundary; so the rule is silent there, as the
   known groups require. No case refutes it, but only 85 meets all hypotheses: there is still no positive test. Lemma 5.26 is used correctly.
   IWX print the weight 45 also in Table 6 (p. 112).
+- **A test in $C\nu$, and a second argument for the group (2026-12-27; ours, unrefereed; a second instance of Claude tried to refute each step).** The question came from a reader (submissions 3 and 4).
+  Classes over $\mathbb{C}$ are written (stem, filtration, weight). Let $T=f_2\cdot h_1[1]$ in $\mathrm{Ext}(C2)$ at (86,5,45), a lift of $h_1f_2$, and $z=\Delta h_2^2[B_4]=M\Delta h_1g$ at (90,15,49).
+  1. *The map.* $\eta$ on the 4-cell of $C\nu$ extends over $C2$, as $\pi_5(C\nu)=\mathbb{Z}/2$. This map $f$ has stem 5, weight 3 and filtration 1, and sends $T$ to $f_2\cdot h_0h_2[4]=h_4^2D_3[0]$ at (91,6,48) (computed; LWX's proofs use the same map).
+  2. *The target.* In the sphere $d_9(h_4^2D_3)=z$ (LWX), over $\mathbb{C}$ $\tau z$. In $\mathrm{Ext}(C\nu)$ $gMg\cdot h_1[4]=z[0]+h_0^3M^2[0]$, and $h_0^3M^2[0]$ is hit by a $d_2$. So $f$ sends $gMg[0]$ to $z[0]$ from $E_3$ on.
+  3. *Nothing kills $\tau z[0]$ earlier in $C\nu$ over $\mathbb{C}$.* A source has stem 91, weight 48 and filtration 7 to 13. $x_{87,7}[4]$ has weight 47 and is none. $\Delta h_1H_1[4]$ has a $d_2$, as $d_2(\Delta h_1H_1)=\Delta h_1B_7$ over $\mathbb{C}$. The lift of $\tau^2gQ_3$ (91,9)
+     is the image under $f$ of a class of $C2$ at (86,8), whose $d_6$ cannot be $\tau^3Mg^2[0]$. The others come from classes of the sphere, support a $d_2$, or are permanent.
+  4. *So $T$ is not permanent:* it supports a $d_r$ with $r\leq9$. In the degrees that are possible only $\tau Ph_1x_{76,6}[0]$ ($r=6$) and $\tau^3Mg^2[0]$ ($r=9$) are left. $\tau h_2h_4Q_3[0]$ ($r=2$) is excluded by $d_2(f_2)=0$, τ-torsion because $T$ is permanent
+     in $C2/\tau$, the top cell by IWX, Theorem 5.68 with Table 9, and Lemma 5.49. Both values are alive classically, so $T$ is not permanent classically either.
+  5. *No element on $h_1f_2$, or on $h_1f_2+h_2c_1h_6$, has order 2.* It would lift to $C2$, on $T$ up to permanent classes, or lower on $h_1c_3[0]$ (86,4). In the second case subtract the lift of an element of order 2 on $h_2h_4Q_3$ (IWX, Lemma 7.45), which is on the same class.
+  6. *The group.* The order is $2^9$, and $2\{\Delta^2x\}$ is on $h_0\Delta^2x$. IWX, Table 1, with this order leaves $(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/4)^2$ and $(\mathbb{Z}/2)^7\oplus\mathbb{Z}/4$; the second would have an element of order 2 on $h_1f_2$. So it is the first. ∎
+
+  *What this shows and what not.* The group is confirmed by a second argument, without the bracket of Lemma 5.26. It does not say on which class $2\{h_1f_2\}$ is: IWX, Table 17, allow $h_2h_4Q_3$, $Ph_1x_{76,6}$ and $Mg^2$; $h_2h_4Q_3$ rests on the first argument alone.
+  The sources are not disjoint: both use LWX, IWX and our tables modulo τ, and the order $2^9$ needs LWX's $d_9$ on $x_{85,6}+h_0^3c_3$.
+  *The test itself.* An earlier version of this item expected $d_{10}(T)$ on $D[1]$, $D=x_{84,15}+x_{84,15,2}$, and concluded that $z[0]$ must be hit early in $C\nu$ or the first argument is wrong. That does not follow: $d_9(T)=gMg[0]$ fits both, with $2\{h_1f_2\}$ on $h_2h_4Q_3$ up to
+  an element on $gMg$. Whether classically $d_8(x_{87,7}[4])$ or $d_5(\Delta h_1H_1[4])$ is $z[0]$ stays open; neither argument needs it.
+  *Weak points:* the $d_9$ on $h_4^2D_3$ is from LWX's program alone (IWX leave it open); step 3 is a list of classes by weight from our tables; IWX's theorem on the differentials was not proved again.
+- **The step $4\{h_1f_2\}=0$:** an element of order 8 is excluded by IWX, Table 1, and by an argument of ours in `conditional-inputs.md`, card `x-85`.
 
 ## 5. Stem 86: what was tried first
 The group is argued in §10; what stands here is the way to it, and how to read the data.
@@ -110,7 +127,7 @@ The group is argued in §10; what stands here is the way to it, and how to read 
 | Stem | 2-primary | The question |
 |---|---|---|
 | 94 | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ (published range of the order $2^6$–$2^7$) | settled below; whether $y_{94,10}$ (= $e_5\in\mathrm{Ext}^{6,100}_{BP_*BP}$) is a permanent cycle stays open and is not needed |
-| 98 | $2^6$ | settled: $d_8(M_1h_2)=h_0^3h_3x_{91,11}$ (§11, ours, unrefereed); two groups are left (§21) |
+| 98 | $2^6$ | settled: $M_1h_2$ hits $e_0gA$ ($d_7$) or $h_0^3h_3x_{91,11}$ ($d_8$), one class in either case (§11, ours, unrefereed); two groups are left (§21) |
 | 101 | $2^7$ | settled: $d_9(x_{101,7})=0$ (§14, ours, unrefereed); two groups are left (§21) |
 | 104 | $2^6$ or $2^7$ | $d_6(h_0h_3x_{97,7})=e_0g\,x_{66,7}$? |
 | 105 | $2^6$ | settled: $d_{12}(C_1)=0$ (`stem-bounds.md` §6, ours, unrefereed); the group in §19 |
@@ -210,7 +227,7 @@ no extension, so the method has not yet found one that exists. (c) LWX's tables 
 
 ## 11. Stem 98: the order $2^6$ (2026-12-26; ours, unrefereed)
 
-**Claim.** $d_8(M_1h_2)=h_0^3h_3x_{91,11}$ (99,7) → (98,15). LWX leave 7 permanent classes in stem 98 and only $M_1h_2$ open; so the order is $2^6$. Read by a second instance with the task to refute it, which repaired steps 4 and 5.
+**Claim.** $M_1h_2$ (99,7) supports a differential: $d_7$ onto $e_0gA$ (98,14) or $d_8$ onto $h_0^3h_3x_{91,11}$ (98,15). Which one is open. LWX leave 7 permanent classes in stem 98 and only $M_1h_2$ open; so the order is $2^6$. Read by a second instance with the task to refute it, which repaired steps 4 and 5.
 
 Let $X=h_0^2x_{100,10}$ (100,12) in weight 54, and $M\in\pi_{99,53}(C\tau)$ detected by $M_1h_2$.
 
@@ -221,10 +238,12 @@ Let $X=h_0^2x_{100,10}$ (100,12) in weight 54, and $M\in\pi_{99,53}(C\tau)$ dete
 4. So $\eta p(M)=p(\eta M)$ is detected by 99.14.0, and $p(M)\ne0$ lies in filtration 7 to 13 of $\pi_{98,54}$, where only 98.10.0 $=D_1h_3^2d_1$ and 98.13.0 $=h_1^4h_6d_0e_0$ live. With the classes $N$ and $K$ of filtration 9 and 10 in $\pi_{99,53}(C\tau)$ one finds elements in the image of $p$ on both.
 5. $M^2$ detects $\theta_{4.5}^2$ (IWX, Lemmas 5.31 and 7.144), so $h_0^3h_3x_{91,11}=M^2c_0$ is permanent, detecting $b=\epsilon\theta_{4.5}^2\in\pi_{98,53}$ if it is not hit. In $C\tau$ it is hit, by a $d_5$ on $h_2^2x_{93,8}$ (two tables). So $i(b)$ is 0 or the class of filtration 51. That one goes under $p$ to $\sigma\mu_9^{10}\in\pi_{97,54}$, which is not 0 by
    **Andrews–Miller, arXiv 1710.08018v1, Theorem 8.1** (p. 15): $\pi_{*,*}(\eta^{-1}S)=\mathbb F_2[\eta^{\pm1},\sigma,\mu_9]/(\sigma^2)$. As $pi=0$, $i(b)=0$ and $b=\tau c$. After subtraction of elements that τ kills (step 4), $c$ is detected by 98.14.1, and then τc by $e_0gA$ in filtration 14, or has filtration at least 16. Both contradict filtration 15.
-6. So $M^2c_0$ or $e_0gA$ is hit. LWX leave only $M_1h_2$ as a source: one class dies in either case. That $d_7(M_1h_2)=e_0gA$ does not occur is LWX's row 2052743, from the cofibre of 2; so it is the $d_8$.
+6. So $M^2c_0$ or $e_0gA$ is hit. LWX leave only $M_1h_2$ as a source: one class dies in either case, and the order is $2^6$.
+   *Which one is open.* LWX's row 2052743, from the cofibre of 2, excludes only a $d_7$ onto $x_{98,14}$, alone or with $e_0gA$: the image of $e_0gA$ in $C2$, (98,14)[2], is hit there by a $d_3$ on (99,11)[1], so $C2$ does not see a $d_7$ onto $e_0gA$. In $C\nu$ the image of $M_1h_2$ is permanent, so the class that is hit in the sphere is hit there by a shorter differential, and LWX leave only $x_{99,9}[0]$ as its source: $d_5$ onto $e_0gA[0]$, or $d_6$ onto $M^2c_0[0]$.
+   An earlier version of this step concluded the $d_8$ from the row; that was wrong.
 
 *Weak points.* (a) The two machine rows behind $d_5(X)$: $d_3(h_0x_{97,10})$ and $d_3$ on (100,14)[0] in $C\nu$ (proof rows 293060 and 1978910). (b) The blind tests of single steps gave few firm answers, all right.
-*What would refute it:* $x_{101,8}[0]$ permanent or with another differential than $d_4$ onto $X[0]$ in the complex CW_eta_nu; or $d_6(x_{99,9}[0])\ne M^2c_0[0]$ in $C\nu$. LWX leave both open.
+*What would refute it:* $x_{101,8}[0]$ permanent or with another differential than $d_4$ onto $X[0]$ in the complex CW_eta_nu; or $x_{99,9}[0]$ hitting neither $M^2c_0[0]$ ($d_6$) nor $e_0gA[0]$ ($d_5$) in $C\nu$. LWX leave all this open.
 
 ## 12. Stem 108: the order $2^3$ (2026-12-26; ours, unrefereed)
 
@@ -354,7 +373,7 @@ And $g^6$ (120,24) is not hit: $\bar\kappa^6\ne0$ (Behrens, Hill, Hopkins and Ma
 (b) The $d_4$ in the cofibres of 2 and σ are machine rows of LWX.
 *What would refute it:* a differential onto one of the classes of the table.
 
-**Added on 2026-12-27** (Konrad's word of that day; ours, unrefereed, read by a second instance of Claude with a program of its own): 7 to 9 in stem 112, 7 to 10 in 113, 3 to 9 in 121, 16 to 24 in 127 and 9 to 20 in 128.
+**Added on 2026-12-27** (Konrad's word of that day; ours, unrefereed, read by a second instance of Claude with a program of its own): 7 to 9 in stem 112, 7 to 10 in 113, 3 to 9 in 121, 16 to 24 in 127 and 9 to 20 in 128. The sharper count of the same day (`stem-bounds.md` §6) gives 5 to 10 in 117, 7 to 9 in 121 and 10 to 20 in 128 from the same inputs.
 - *112, 113.* In the complex CW_2_A_eta of LWX $d_6(x_{113,10})$ contains $x_{112,16}$. So $x_{113,10}$ supports a differential, and each of the two stems loses a class at the upper end.
 - *121.* $d_4(d_0x_{107,12})$ contains $x_{120,20}$ (above), so $d_0x_{107,12}$ (121,16) does not survive: the upper end falls to 9.
 - *128, lower end.* Both classes of (128,11) are permanent: the rule excludes $d_7$ onto $h_1x_{126,17}$ and $d_8$ onto $h_1x_{126,18}$ (weights), and $d_{10}$ onto (127,21). In $C\tau$ no differential arrives at $x_{128,18}$ (weight 65), $x_{128,20}$ and $h_1x_{127,16}$ (weight 66), so stem 129 does not hit them. The count then gives $2^9$.
@@ -388,7 +407,7 @@ At 2, given the orders of §§11, 13 and 14:
 |---|---|
 | 95 | $\mathbb{Z}/64\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^6$, $\mathbb{Z}/64\oplus(\mathbb{Z}/4)^3\oplus(\mathbb{Z}/2)^4$, $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$, $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^3$ |
 | 98 | $(\mathbb{Z}/2)^6$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$ |
-| 101 | $(\mathbb{Z}/2)^7$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ |
+| 101 | $(\mathbb{Z}/2)^7$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$; settled in §23: the first |
 
 - **98.** Every other class carries an element of order 2, and $2u\in\{0,e\}$ (§19, step 2). If $d_0gMg$ (99,18) survives, then $\eta e\neq0=2\eta u$, and the group is $(\mathbb{Z}/2)^6$. If $2u=e$, then $d_9(h_3x_{93,8})=d_0gMg$, and one of three differentials onto the bottom cell of the complex CW_sigma_nu_eta is not zero:
   $d_6$ of (100,12)[0], $d_5$ of (100,13)[2,3], $d_4$ of (100,14)[0]. We could not exclude them. The other direction has a gap.
@@ -397,3 +416,62 @@ At 2, given the orders of §§11, 13 and 14:
   This leaves five groups. The fifth, $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^7$, needs $v$ on the class of $b$; then $\sigma v\neq0$, but $\sigma v=4\sigma c=0$, because $\pi_{102}$ has exponent 4 at 2 (§16, which does not use this list).
 
 A second instance of Claude read all three with a program of its own. **Weakest points:** the orders; for 98 the $d_3$ in $C\nu$ of §19; for 101 that the shorter differentials on the two open sources vanish, which LWX say.
+
+## 22. Five differentials, and narrower ranges in 113 to 115 and 124 to 127 (2026-12-27; ours, unrefereed)
+
+| Stem | Exponent | Before |
+|---|---|---|
+| 113 | 7 to 8 | 7 to 10 |
+| 114 | 6 to 8 | 6 to 11 |
+| 115 | 12 to 13 | 12 to 14 |
+| 124 | 6 to 7 | 5 to 7 |
+| 125 | 2 to 4 | 1 to 6 |
+| 126 | 5 to 8 | 3 to 10 |
+| 127 | 18 to 24 | 16 to 24 |
+
+LWX leave the five differentials open and have the four targets in the stems 113, 114 and 125 (filtration 25) as permanent. $(n,s)[k]$ is class $k$ of their table.
+
+1. **$d_5(x_{114,12})=h_0^2h_3x_{106,14}$**, (114,12) → (113,17). Over ℂ the class has weight 59, up to a multiple of $\tau^2$. The shorter differentials vanish: classically LWX have them as 0, and in this weight their targets have no τ-torsion. So it lives to $E_5$. In $C\tau$ its image has a $d_5$ whose value is not 0 there: the image of $h_0^2h_3x_{106,14}$, up to a class that a $d_2$ hits.
+   Classically the value is not hit before either: the sources of a $d_3$ into its place, in (114,14), have weight at least 60, so what they hit in weight 59 is a multiple of τ and goes to 0 in $C\tau$; and what the $d_2$ hit goes to classes that are hit in $C\tau$. $h_0^2h_3x_{106,14}$ is the only class left in the place.
+2. **$d_5(x_{114,6})=h_1^2x_{111,9}$**, perhaps plus $h_1x_{112,10}$, (114,6) → (113,11). The boundary of the complex CW_nu_eta_2 onto the cofibre of ν, on cells, takes $D_{11}$ to $x_{114,6}$ and $h_1\Delta h_6g$ to $h_1^2x_{111,9}$ (LWX's map file). $d_5(D_{11})$ contains $h_1\Delta h_6g$ (§3). One class of the place dies in either case.
+3. **$d_4(D_1h_6)=h_2x_{111,9}$**, perhaps plus $h_1x_{113,9}$, (115,6) → (114,10). In the cofibre of η, LWX have $d_4$ of its image as (114,10)[0], the image of $h_2x_{111,9}$.
+4. **$d_3(x_{126,6})$ contains $h_5x_{94,8}$**, (126,6) → (125,9). $h_2x_{126,6}=(129,7)[0]$ has $d_3=(128,10)[3]=h_2h_5x_{94,8}\neq0$. So $h_5x_{94,8}$, open with LWX, is permanent, dies, and hits nothing in stem 124.
+5. **$d_4(x_{126,21})\neq0$**, (126,21) → (125,25). $d_0x_{126,21}=(140,25)[1]$ has $d_4=(139,29)[0]=d_0x_{125,25,2}\neq0$.
+
+**126 and 127.** The weights (§18) exclude $d_{11}$ and $d_{12}$ on $x_{127,6}$, $d_{10}$ and $d_{11}$ on the classes of (127,7), and $d_9$ and $d_{10}$ on $h_2x_{124,7}$ (127,8). These are all that could hit $x_{126,17}$ and $x_{126,18}$. The last target of $h_2x_{124,7}$ was $x_{126,21}$, which is no cycle by step 5; so $h_2x_{124,7}$ is permanent.
+Without this paragraph the ranges are 3 to 8 in 126 and 16 to 24 in 127.
+
+**What rests on what.** Each line leaves out one input.
+
+| Without | Ranges |
+|---|---|
+| 1 or 2 | 113: 7 to 9, 114: 6 to 9 |
+| 3 | 114: 6 to 9, 115: 12 to 14 |
+| 4 | 124: 5 to 7, 125: 1 to 5, 126: 5 to 9 |
+| 5 (then $h_2x_{124,7}$ is open again) | 125: 2 to 5, 126: 4 to 9, 127: 17 to 24 |
+
+**Checked.** A second instance of Claude read steps 3 to 5 and found step 1. Two more derived step 1 again, one from a translation of the bases computed anew, the other by hand from the tables. The last one read the rows of steps 2 to 5 again and counted the ranges with a second program. The exclusions for $x_{127,6}$ and (127,7) are from our weight program alone; for $h_2x_{124,7}$ there is also an argument with products by $h_1$.
+
+*Weak points.* (a) Steps 1 and 2 use differentials in $C\tau$: for $D_{11}$ there is the published table of Isaksen, Wang and Xu, for $x_{114,12}$ only ours. (b) The paragraph on 126 and 127 uses our table of $C\tau$ alone. (c) Steps 3 to 5 rest on one machine row of LWX each.
+*Open:* whether $h_1x_{113,9}$ (114,10) is permanent. Only a $d_8$ is left: LWX have no shorter one, and the weights exclude $d_9$ and $d_{10}$. If it is permanent, the exponent is 8 in stem 113 and 7 or 8 in 114.
+
+## 23. Stem 101 at 2: the group $(\mathbb{Z}/2)^7$ (2026-12-27; ours, unrefereed)
+
+**Claim.** $2\pi_{101}=0$ at the prime 2. With the order $2^7$ (§14) and no image of $J$ this is the group. At 3 our table leaves order $3^2$ (`odd-primes.md`); nothing is claimed there.
+
+Let $W$ be LWX's complex CW_2_eta_nu_sigma, with cells in dimensions 0, 1, 3, 7 and 15. $(n,s)[k]$ is class $k$ of their table, $x\langle0\rangle$ the class of $x$ on the bottom cell.
+
+1. **Reduction.** By §21, $2\pi_{101}$ lies in filtration 15, so only an element on $b=h_2x_{98,14}$ (101,15) can be divisible by 2. It is not, if $b\langle0\rangle$ is not hit in $C2$, for then its image there is not 0. LWX leave two sources: $y=h_3x_{95,7}\langle0\rangle$ (102,8)[0] from $d_7$ and $z$ (102,7)[0] from $d_8$. All other classes of stem 102 of filtration at most 13 are permanent or have their differential.
+2. **In $W$**: $y$ goes to $h_3x_{95,7}\langle0\rangle=(102,8)[0]$, $z$ to (102,7)[3], $b$ to $(101,15)[1]\neq0$ (computed from the map files).
+3. **$d_7(y)$ goes to 0 in $W$.** Work with $\mathbb{F}_2$-synthetic $W$-modules. LWX have $d_5(x_{95,7}\langle0\rangle)=h_2x_{91,11}\langle0\rangle=(94,12)[1]$, with $x_{91,11}\langle0\rangle$ permanent. Lift $x_{95,7}\langle0\rangle$ to $W/\tau^4$; its boundary $D$ has filtration 12 and, for a suitable lift, reduces to $h_2x_{91,11}\langle0\rangle$. Let $X$ lift $x_{91,11}\langle0\rangle$. Then $D-\nu X=\tau G$, with $G$ in filtration 13.
+   The only class of (94,13) supports a $d_2$, so $G=\tau G'$; in (94,14) only $[0]=Mg\langle29,4\rangle$ is permanent, so $G'$ reduces to 0 or to it. And $\sigma\nu=0$ synthetically: in stem 10 there is only $h_1Ph_1$, not hit, so nothing is τ-torsion. So the boundary of $\sigma$ times the lift is $\tau^2\sigma G'$, and $\sigma G'$ reduces to 0, since $h_3\cdot(94,14)[0]=0$ (computed).
+   Now $\tau^6\sigma G'=0$, so $\sigma G'$ is the boundary of a class $w$ of (102,8) that lives to $W/\tau^6$, and $w-h_3x_{95,7}\langle0\rangle$ is permanent. Hence $d_7(h_3x_{95,7}\langle0\rangle)$ is the reduction of $\sigma G'$, which is 0.
+   *A shorter reason* (found in the session of the conditional proofs; products and rows checked twice): $h_3x_{95,7}\langle0\rangle=f_1\cdot e$, where $e$ is the class (62,4)[0] of $W$ ([0] is its number, it is not on the bottom cell). LWX have $f_1$ (40,4) and $e$ as permanent cycles,
+   so $h_3x_{95,7}\langle0\rangle$ is one too, and $d_7(y)$ goes to 0. This replaces the argument above and removes its part of weak point (b).
+4. **Nothing shorter hits (101,15)[1] in $W$.** For $d_2$ to $d_6$ all sources are hit, permanent, or have a shorter differential, but one: $h_6v$, (102,12)[0], with $v=(39,11)[0]$. Its $d_3$ is 0: the boundary of $h_6$ is $2\theta_5$, up to $\tau$ times a multiple of $h_0^2h_5^2$; $v$ lives to $E_8$; $2v=0$ modulo $\tau^2$, as (39,12) and (39,13) are empty; and $h_0^2h_5^2v=0$ (computed). So $b\langle0\rangle$ is not 0 on $E_7$, and $d_7(y)=0$ in $C2$.
+5. **$d_8(z)=0$.** (102,7)[3] is hit by a $d_2$, so $z$ is 0 on $E_3$ of $W$; by steps 3 and 4 $b\langle0\rangle$ is not 0 on $E_8$ of $W$: the other classes of (102,8) are hit or permanent. ∎
+
+**Checked.** Two further instances of Claude read it with the task to refute it. One proved step 3 again without comparing two lifts; the other computed the images and products again and went through the sources of step 4 one by one. LWX's row for (102,11)[2], a source of a $d_4$, names no reason. It is not needed: the class is $h_4D_2$ times the permanent class (29,4)[0], and $d_2$ to $d_4$ vanish on $h_4D_2$.
+
+*Weak points.* (a) The order (§14). (b) The rows of LWX for $W$, above all $d_5(x_{95,7}\langle0\rangle)$ and the $d_2$ on (94,13)[0] and (94,14)[1]; $h_3$ times these two classes is not 0. (c) No known differential tests a step like 3.
+*What would refute it:* a differential onto $h_2x_{98,14}\langle0\rangle$ in $C2$.

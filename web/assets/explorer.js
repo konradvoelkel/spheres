@@ -5,7 +5,7 @@
 import { linkUrl } from "./cell-links.js";
 import { cellButton, emptyButton, filledButton } from "./cells.js";
 import { coefMark, coefWords, NEEDS_PRIME } from "./coef.js";
-import { el, sayBeside, setAddress } from "./dom.js";
+import { el, sayBeside, setAddress, typeset } from "./dom.js";
 import { drawerBody } from "./drawer.js";
 import { cellShows, correspond, counts, layout, parseState, rowName, serializeState, variantFor } from "./grid-core.js";
 import { mountMap } from "./gridmap.js";
@@ -62,7 +62,8 @@ class Explorer {
     Object.assign(this, { table, D });
     this.map = mountMap(table.closest(".gridwrap"), table, this.drawer); // zoom and pan: the grid's box becomes a map
     const phone = matchMedia("(max-width: 48rem)").matches;
-    if (D.first) this.parts = [...(phone ? [D.first.map((last, i) => Math.min(last, PHONE_PART[i]))] : []), D.first, null];
+    if (D.first)
+      this.parts = [...(phone ? [D.first.map((last, i) => Math.min(last, PHONE_PART[i]))] : []), D.first, null];
     this.map.grow = () => this.grow();
     this.st = parseState(location.search, D);
   }
@@ -255,10 +256,33 @@ class Explorer {
     this.select(c, true);
     drawer.querySelector(".drawer-title").innerHTML = this.D.html[c.title];
     const body = drawer.querySelector("[data-body]");
-    body.replaceChildren(...drawerBody(this, c, v, filled));
-    reach(drawer);
+    const write = () => {
+      body.replaceChildren(...drawerBody(this, c, v, filled));
+      reach(drawer);
+    };
+    write();
+    // the statement, the notes and the corrections come with the page's cards, a moment later for the first cell
+    if (!document.getElementById("cards")) this.loadCards().then(() => this.opened === write && write());
+    this.opened = write;
     drawer.querySelector("[data-close]").focus();
     this.showSelected(smooth); // clear of the drawer, which lies over the map's right part
+  }
+
+  /** The templates the drawer copies, put into the page once. If they do not load, the drawer still has the value, its
+   *  source and the link to the page of the entry. */
+  loadCards() {
+    this.cards ??= import(new URL(`data/${this.table.dataset.cards}`, import.meta.url).href).then(
+      (cards) => {
+        const box = typeset("div", null, cards.default);
+        box.id = "cards";
+        box.hidden = true;
+        document.body.append(box);
+      },
+      () => {
+        this.cards = null; // the next cell tries again
+      },
+    );
+    return this.cards;
   }
 
   /** On a narrow screen the open drawer covers the page: what lies under it cannot be reached then (Tab went to cells that

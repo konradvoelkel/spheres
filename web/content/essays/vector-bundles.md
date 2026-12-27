@@ -42,6 +42,52 @@ $c_d(E)=0$. This is a theorem of Murthy (1994), quoted in [@AsokFasel2015JAMS, p
 Over $\mathbb{R}$ the Chern class is not enough, by an example of Swan, quoted in [@AsokFaselLerbet2025, p. 2]; we add the short argument. Let $X$ be the quadric $x^2+y^2+z^2=1$ over $\mathbb{R}$ and $T$ its tangent bundle, so $r=d=2$. The normal bundle is trivial, so $T\oplus\mathcal{O}\cong\mathcal{O}^3$ and $c_2(T)=0$. But if $T$ split off a trivial line
 bundle, the real sphere would have a nowhere vanishing vector field. So $e(T)\neq0$ by the second row of the table with $r=d=2$. The Chern class forgets the [quadratic forms](/notes/why-quadratic-forms/) in $\KMW$.
 
+## How much room a projective space needs
+
+An *immersion* of a manifold in $\mathbb{R}^m$ is a smooth map that may cross itself but has no folds and no corners. The projective plane does not lie in $\mathbb{R}^3$ without crossings, but it can be immersed there: Boy's surface. How large must $m$ be for $\mathbb{RP}^n$?
+
+This is a question about vector bundles. Let $\xi$ be the tautological line bundle on $\mathbb{RP}^n$. The tangent bundle plus a trivial line is $(n+1)\xi$. In an immersion the normal bundle fills up what is missing, so stably it is $-(n+1)\xi$. By a theorem of Hirsch this condition is enough: for $n>8$ the space $\mathbb{RP}^n$ immerses in $\mathbb{R}^{n+k}$ if and only if a certain multiple of $\xi$, namely $(2^{\varphi(n)}-n-1)\xi$, is a bundle of rank $k$ plus a trivial one [@DavisDulaGonzalezMahowald2008, Lemma 2.1, p. 2]. Here $\varphi(n)$ counts the numbers $0<i\leq n$ that are 0, 1, 2 or 4 modulo 8, and $2^{\varphi(n)}$ is the order of $\xi-1$ in real K-theory. These are the numbers of [Bott periodicity](/notes/bott-periodicity/).
+
+So we ask again how many trivial lines [split off](#splitting-off-a-line). Donald Davis keeps a list of what is known [@DavisImmersions]. From it, the smallest $m$ for $\mathbb{RP}^n$:
+
+| $n$ | 2 | 3 | 4–6 | 7 | 8, 9 | 10, 11 | 12 | 13–15 | 16, 17 | 18, 19 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| $m$ | 3 | 4 | 7 | 8 | 15 | 16 | 18 | 22 | 31 | 32 |
+
+| $n$ | 20 | 21–23 | 24 | 25–27 | 28 | 29 | 30 | 31 | 32 |
+|---|---|---|---|---|---|---|---|---|---|
+| $m$ | 34 | 38 | 38 or 39 | 46 | 47 | 47 to 50 | 47 to 51 | 53 | 63 |
+
+The jump at each power of 2 has an easy reason. The total Stiefel–Whitney class of the normal bundle is $(1+x)^{-n-1}$. For $n=2^i$ its last term is $x^{n-1}$, so the normal bundle has rank at least $n-1$, and $m\geq2n-1$. In general the class shows that $m\geq2^{i+1}-1$ for $2^i\leq n<2^{i+1}$. For other $n$ one needs K-theory, bordism and topological modular forms, and for the immersions themselves obstruction theory.
+
+The smallest open case is $\mathbb{RP}^{24}$ in $\mathbb{R}^{38}$, by the state of the list (its latest entry is from 2011); a paper of 2016 still calls the case $n=24$ open [@CadavidGonzalezGuzman2016, p. 16].
+
+There is a use for these numbers. A robot arm whose joint can point along any line through the origin of $\mathbb{R}^{n+1}$ needs a plan that takes it from each position to each other one. No plan can depend continuously on the two positions. The least number of cases into which one must divide the task is, for $n\neq1,3,7$, one more than the smallest $m$ above, by a theorem of Farber, Tabachnikov and Yuzvinsky [@Davis2011App].
+
+## Rows that are no matrix
+
+The simplest bundles are given by a row. If $a_0b_0+\dots+a_rb_r=1$ over a ring $A$, the columns $x$ with $\sum a_ix_i=0$ form a bundle $P$ of rank $r$ with $P\oplus A\cong A^{r+1}$. It is trivial if and only if $(a_0,\dots,a_r)$ is the first row of a matrix with determinant 1. Such a row is a map to $\mathbb{A}^{r+1}\smallsetminus0$, and the question is whether it lifts to $\operatorname{SL}_{r+1}$.
+
+**With powers it works.** Suslin showed that $(a_0^{n_0},\dots,a_r^{n_r})$ is the first row of such a matrix, over every commutative ring, if $r!$ divides $n_0\cdots n_r$ [@Suslin1977StablyFree, Theorem 2, p. 537]. For $r=2$ one square is enough, and the matrix can be written down [@Suslin1977StablyFree, p. 547]:
+
+$$
+\begin{pmatrix}a_0&a_1&a_2^2\\ b_1^2&-b_2-b_0b_1&-a_0+2a_2b_1\\ b_2-b_0b_1&b_0^2&-a_1-2a_2b_0\end{pmatrix}
+$$
+
+Its determinant is $(a_0b_0+a_1b_1+a_2b_2)^2=1$.
+
+**Topology says why $r!$.** Over $\mathbb{C}$ the numbers $(a,b)$ with $\sum a_ib_i=1$ form a space like the sphere $S^{2r+1}$, and the row of powers is a map of degree $n_0\cdots n_r$ from it to $S^{2r+1}$. This lifts to $\operatorname{SU}(r+1)$ exactly if the degree is a multiple of $r!$, because [$\pi_{2r}(\operatorname{SU}(r))=\mathbb{Z}/r!$](/notes/bott-periodicity/). So the condition cannot be weakened (this argument is ours). Without powers, for $r=2$, one gets a bundle of rank 2 that is not trivial, over every field [@Suslin1980Cancellation, Corollary, p. 327].
+
+**A cube.** Take the ring $A$ of polynomial functions on the six planes of a cube, $X(X-1)Y(Y-1)Z(Z-1)=0$, over $\mathbb{R}$. The surface is a sphere up to homotopy. The row
+
+$$
+(2X-1,\ 2Y-1,\ 2Z-1)
+$$
+
+vanishes only in the centre of the cube, which is not on the surface. As a map to $\mathbb{R}^3\smallsetminus0$ it has degree 1, so it does not lift. Over a field $k$ in place of $\mathbb{R}$ and for nonzero $a,b,c$ in $k$, Suslin took the row $((1-a)X+a,(1-b)Y+b,(1-c)Z+c)$, which goes from $(a,b,c)$ in one corner to $(1,1,1)$ in the opposite one. Two such rows differ by a matrix exactly if the quadratic forms $\langle1,-a\rangle\langle1,-b\rangle\langle1,-c\rangle$ agree [@Suslin1980Cancellation, Theorem 8, p. 326]. For $a=b=c=-1$ this is the row above, and the form is $8\langle1\rangle$. In today's words this is what remains of the degree of a map to a [motivic sphere](/motivic-unstable/) if one divides by matrices (our reading): a quadratic form, and it was found in 1978.
+
+**The same factorial in K-theory.** For an infinite field $F$ there are maps $K^{\mathrm M}_n(F)\to K_n(F)\to K^{\mathrm M}_n(F)$ whose composite is multiplication by $\pm(n-1)!$. Suslin asked whether the second one has the image $(n-1)!\,K^{\mathrm M}_n(F)$ and nothing more [@Suslin1984HomologyGL, p. 200]. This conjecture decides [the first group of $\operatorname{SL}_n$ that is not stable](/motivic-sl/). For $n=3$ he showed that it is Milnor's conjecture on quadratic forms in degree 3 [@Suslin1984HomologyGL, Proposition 4.5, p. 200], which he and Merkurjev then proved [@MerkurjevSuslin1990K3, Proposition 11.10, p. 542]. A preprint of 2026 claims it for every $n$ over infinite fields [@FengYangYin2026].
+
 ## A worked case: rank 2 on a threefold
 
 Let $X$ be a smooth affine threefold over $\mathbb{C}$ and $r=2$. For $i\geq2$ we have $\pi_i(\mathrm{BGL}_2)=\pi_{i-1}(\mathrm{SL}_2)$, and $\mathrm{SL}_2\simeq\mathbb{A}^2\smallsetminus0=S^{3,2}$. So a map $X\to\mathrm{BGL}_2$ is built from a line bundle $L$, the determinant, and the sheaves

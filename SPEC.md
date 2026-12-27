@@ -105,7 +105,7 @@ where the base alone does not give a requirement: with the mark † and the hypo
 | `C2` | the group $C_2$ | the equivariant atlases |
 | `integral` | spaces, integrally | the classical atlases |
 | `two_primary`, `three_primary` | the group completed at 2, at 3 | §13.11; not a specialization of `integral` |
-| `p_geq_5`, `p_geq_11` | 2, 3 inverted; 2, 3, 5, 7 inverted | §13.41 |
+| `p_geq_5`, `p_geq_7`, `p_geq_11` | 2, 3 inverted; 2, 3, 5 inverted; 2, 3, 5, 7 inverted | §13.41 |
 | `l_adic` | $\ell$-completed | the étale atlas (§15.2) |
 
 Requirements: `perfect`, `infinite`, `char_ne_2`, `char_ne_3`, `char_0`, `char_pos`, `nonreal`, `finite_cd_level_4`, `cd_le_2`,
@@ -164,7 +164,7 @@ The vocabularies:
 | `technique_categories` | `id`, `label`: foundations, realization, comparison, spectral_sequence, operations, obstruction, localization, geometric |
 | `techniques` | `id`, `label`, `category`, *`description`*, *`references`*, *`summary`*, *`example`* (each `{text, citations, verification}`, §3.1) |
 | `maps` | `id`, `label`, `kind`, `from`, `to`, `requires_property`, `to_base` (a base or `same`), `citations`, `verification`, *`bases`*, *`description`* (§2.5) |
-| `sheaves` | `id`, `latex`, `plain`, `indexed`, *`constant`*, *`description`*, *`normalize`* (`when`, `to`, `ref`, `locator`), *`evaluations`* (the value over one base: `base`, `when`, `latex`, `plain`, `note`, `citations`, `verification`) |
+| `sheaves` | `id`, `latex`, `plain`, `indexed`, *`constant`*, *`description`*, *`normalize`* (`when`, `to`, `ref`, `locator`), *`evaluations`* (the value over one base: `base`, `when`, `latex`, `plain`, `note`, `citations`, `verification`; *`mod: true`*: of the sheaf modulo every $m\geq1$, §13.24) |
 | `symbols` | `id`, `plain`, `latex`, `role`, *`cell`*, *`lean`*, *`description`* (§15.2) |
 
 ### 2.2 Entry
@@ -316,7 +316,7 @@ $\pi_{n+s}(S^n)$, $s\leq50$). An open value may say so in `value.bounds.order`:
   the narrower range; the wider one stays under "All values here" and in "Known" on the default base. A range that we narrow by an argument of
   our own is an item of its own with `conclusion: atlas`, and the source's table keeps the source's range (`tests/test_baer_counting.py`).
 - **Transport** along an isomorphism keeps it, like the other bounds. **Wild guesses** keep to it (§6.3).
-- **Lean.** No statement: an item that says only an order is open there, like one with only a note.
+- **Lean.** On the $p$-primary base the statement is that $G\otimes\mathbb{Z}_p$ has $p^e$ elements, or $p^e$ with $e$ in the range (§5.7). The group stays open.
 
 An order of $2^1$ is the group $\mathbb{Z}/2$, and is entered as this value.
 
@@ -611,10 +611,12 @@ All files are in `Theory/Equivariant/`. $C_2$ is `ℤˣ`; the representation sph
   groups. **Proved**: they are topological groups, the Jacobi identity of $\mathfrak{e}_8$ (`e8Bracket_jacobi`, `ExceptionalJacobi.lean`), the stabilizer $\operatorname{SU}(3)$ in $G_2$ and
   low homotopy groups of $G_2$ and $F_4$ (`G2LowHomotopy.lean`, `G2PiFive.lean`, `F4LowHomotopy.lean`). **Not proved**: that they are the compact, simply connected Lie groups of these types. Some facts behind the definitions are only checked numerically (`lean/numerics/yokota_check.py`).
 - **With an involution** (`Theory/Equivariant/EquivariantGroups.lean`): `C2SUPi`, `C2SpPi`. **Not proved**: that these $C_2$-spaces are the complex points of the split groups
-  up to equivariant homotopy. $\operatorname{Spin}(n)$ and the exceptional groups with an involution, and the stable groups, have no definition, so their items have no statement.
-- **Split groups** (`Interface/MotivicGroups.lean`): `MotSL`, `MotSp` (indexed by the size $n$ of the matrices, $n$ even), `MotSpin`, `MotG2` are the pointed motivic spaces of a functor from rings
+  up to equivariant homotopy. $\operatorname{Spin}(n)$ and the exceptional groups with an involution, and the stable groups, have no definition, so their items have no statement. The maps out of these groups are in `EquivariantGroupsMaps.lean`.
+- **Split groups** (`Interface/MotivicGroups.lean`): `MotSL`, `MotSp` (indexed by the size $n$ of the matrices, $n$ even), `MotSpin`, `MotG2`, `MotF4`, `MotE6`, `MotE7`, `MotE8` are the pointed motivic spaces of a functor from rings
   to groups (`grpSpace`). **Not proved**: that the functors are represented by smooth affine group schemes, and that `splitSpin` (`Theory/Motivic/MotivicSpin.lean`) is the simply connected Chevalley
-  group. The split $F_4$, $E_6$, $E_7$, $E_8$ and the stable split groups have no definition.
+  group. The stable groups $\operatorname{SL}$ and $\operatorname{Sp}$ are the unions of the $\operatorname{SL}_n$ and $\operatorname{Sp}_{2n}$ (`MotivicStableGroups.lean`). $F_4$, $E_6$, $E_7$, $E_8$ are the points of TauCeti's simply connected Chevalley group schemes
+  over $\mathbb{Z}$ (`Theory/Motivic/MotivicExceptional.lean`); `MotExceptional k n` is the group of rank $n$, for statements in which the rank is a variable, and then the statement says that $n$ is one of $2,4,6,7,8$.
+  **Not proved**: that these schemes are smooth, and that their type $G_2$ is `MotG2`. The stable $\operatorname{Spin}$ has no definition.
 - **`KQSheaf k n`**, the stable values of $\operatorname{SL}_n$: for $n\geq1$ the sheaf of Quillen K-theory of based free modules (`quillenKSheaf`, `Theory/KTheory/KTheorySheaf.lean`), $\mathbb{Z}$ for
   $n=0$ and $0$ for $n<0$ by definition. That these are the sheaves of $K_0$ and of negative K-theory is not proved.
 
@@ -841,23 +843,28 @@ The rules below are those of `scripts/atlas/lean_terms.py`, `lean.py` and `lean_
 - **Where the groups are finitely generated** (`LOCALIZED_KINDS`: the classical atlases by Serre, the compact groups, and the stable $C_2$ atlas by Segal 1971, Proposition 5 and the sentence after it): the cell of an item completed at $p$ is `TensorProduct ℤ G ℤ_[p]`, a rationalized one
   `TensorProduct ℤ G ℚ`, one with a number $N$ inverted `TensorProduct ℤ G (Localization.Away (N : ℤ))`. For such $G$, $G\otimes\mathbb{Z}_p$ is the $p$-completion and, for finite $G$, the $p$-primary part. The value is read in the same localization: $\mathbb{Z}$ becomes `ℤ_[p]` or `ℚ`; $\mathbb{Z}/n$ must be a power of $p$ (completed),
   absent (rationalized) or prime to $N$ (inverted); anything else has no statement (category `localized`). A variable $i$ carries `[Nontrivial (Fin i)]`, so that the group is commutative; $i=1$ drops out. `ℤ_[p]` needs `Fact p.Prime`: mathlib has 2 and 3, `Interface/Values.lean` the primes 5 to 19, `FACT_PRIMES` lists them.
-- **Motivic atlases, the characteristic inverted or rationalized** (`TENSOR_KINDS`: stable, unstable, η-periodic, over a field): tensor products, whatever the group. Cell and value are tensored with `Localization.Away (ringExpChar k : ℤ)` (the exponential characteristic, 1 in characteristic 0, so that nothing is inverted there) or with `ℚ`; for sheaves by
-  `AbSheaf.tensor`, the sheaf associated to $U\mapsto F(U)\otimes A$ (`Theory/Motivic/LocalizedSheaves.lean`). The value $0$ stays $0$, and an extension stays one ($A$ is flat).
+- **Motivic atlases, primes inverted or rationalized** (`TENSOR_KINDS`: stable, unstable, η-periodic, the split groups, over a field): tensor products, whatever the group, since $F[1/N]=F\otimes\mathbb{Z}[1/N]$ for every sheaf of abelian groups. Cell and value are tensored with `Localization.Away (ringExpChar k : ℤ)` for the characteristic (the exponential characteristic, 1 in characteristic 0, so that nothing is inverted there), with `Localization.Away (N : ℤ)` for fixed primes, or with `ℚ`; for sheaves by
+  `AbSheaf.tensor`, the sheaf associated to $U\mapsto F(U)\otimes A$ (`Theory/Motivic/LocalizedSheaves.lean`). The value $0$ stays $0$, and an extension stays one ($A$ is flat); an extension inside a
+  value of sheaves is a sheaf bound by the statement, between the localized ends.
 - **Stable motivic, completed at $\ell$** (§13.29) is not a tensor product. The statement is about `(CompletedStablePi k S s w).sections` for every `S : SphereCompletion k ℓ`; that one exists is not proved. $\mathbb{Z}$ is read as `ℤ_[ℓ]`, $\mathbb{Z}/n$ needs $n$ a power of $\ell$, and a quotient $A/n$ of a symbol is read as it
   stands (it is the same before and after the completion). Vanishing rules and `nonzero` bounds are stated the same way; a base rule compares the cells of two completions, one over each field. **At $\ell$ and $\eta$**, with `SphereCompletionAtPrimeEta k ℓ`, only the value $0$ and the comparison of two cells: $\pi_{0,0}$ of that completion is not $\mathbb{Z}_\ell$.
 - **Unstable motivic, completed at $p$**, is read narrowly (decision 32 (a) of `research/lean-plan.md`, Konrad, 2026-12-19): `AbSheaf.tensor F ℤ_[p]` is isomorphic to `AbSheaf.tensor V ℤ_[p]`, and only for a value $V$ that is a finite $p$-group. Since $\mathbb{Z}_{(p)}\to\mathbb{Z}_p$ is faithfully flat this says that $F\otimes\mathbb{Z}_{(p)}$, the
   $p$-primary part of a torsion sheaf, is $V$; it says nothing about a completion of $F$ ($F\otimes\mathbb{Z}_p$ is one only for finitely generated $F$). A completion of sheaves may later replace it, with this reading as a lemma.
 - **"Rationally 0" on a sheaf of groups** is `GrpSheaf.IsLocallyTorsion`, every section locally of finite order (decision 36, Konrad, 2026-12-19: the reading until a rationalization of sheaves of groups exists; the docstring of the statement marks it). On abelian sheaves it is $F\otimes\mathbb{Q}=0$ (proved, `LocallyTorsion.lean`). A localized rule whose range has cells of several levels is cut in the
   data, one rule per range (decision 35 (b), Konrad, 2026-12-19); the generator does not split a range.
-- **Without a statement**: a completed value in which a symbol stands alone; a value other than $0$ completed at $\ell$ and $\eta$; the rationalization of a sheaf of sets, and of a sheaf of groups with a value other than $0$; any other localized item; localized rules other than vanishing rules, base rules at a completion and exponent rules with an unnamed bound; localized map rules, except the η-periodization completed at $p$ (§13.19), which is stated as the bijectivity of
+- **Without a statement**: a completed value in which a symbol stands alone; a value other than $0$ completed at $\ell$ and $\eta$; the rationalization of a sheaf of sets, and of a sheaf of groups with a value other than $0$; any other localized item; localized rules other than vanishing rules, base rules at a completion and exponent rules with an unnamed bound; localized map rules, except two kinds: a map completed at $p$ between two cells of `LOCALIZED_KINDS`, stated for `localizedHom ℤ_[p] f`, that is $f\otimes\mathbb{Z}_p$; and the η-periodization completed at $p$ (§13.19), which is stated as the bijectivity of
   `completedEta` on a region closed under $\eta$. Among those left out are the realizations to the completed $C_2$-stems: `C2CompletedStablePi` belongs to the second model (§5.1.2) and no realization of completed spheres leads to it.
 - $\pi^s_m[1/2]$ and $\pi^s_m[1/p]$ for the characteristic $p$ are symbols of values, `TensorProduct ℤ (StableStem m) (Localization.Away (2 : ℤ))`.
 
 **Bounds of open values** (§2.3.1).
 - `contains A` is `∃ f : A →+ G, Function.Injective f`, `surjects_onto A` is `∃ f : G →+ A, Function.Surjective f`, `nonzero` is `Nontrivial G`, joined by `∧`; for sheaves `AbSheaf.Contains` (a mono), `AbSheaf.SurjectsOnto` (an epi) and "not isomorphic to `ZeroSheaf`".
-- The LaTeX of a bound is read as a term with the symbols of the vocabulary, a family's `@{p}` as its parameter. A bound that is not a term, or has an extension in it, leaves its item among the missing ones (category `bound`); so does a bound on a localized value (category `localized`).
-- A bound $A\otimes\mathbb{Q}$ on an integral item bounds the rationalized cell. A value with one unknown end ($A.\,?$ or $?\,.B$) states the other end in the same way.
-- An open value whose bounds are only a `note` or an `order` (§2.3.2) has no statement (category `open`). It counts as open, not as missing (Konrad, 2026-12-18): the report, `/lean/` and `STATUS.md` list such values apart.
+- The LaTeX of a bound is read as a term with the symbols of the vocabulary, a family's `@{p}` as its parameter; over a $p$-adic field $\mathbb{Z}/2^{\nu_2(q^{j}-1)}$ is read with `residueOrder p k`, the number of elements of the residue field. A bound that is not a term, or has an extension in it, leaves its item among the missing ones (category `bound`); so does a bound on a localized value (category `localized`).
+- A bound $A\otimes\mathbb{Q}$ on an integral item bounds the rationalized cell. A value with one unknown end ($A.\,?$ or $?\,.B$) states the other end in the same way; an extension in that end is a group or sheaf bound by the statement.
+- `order` (§2.3.2) is `Nat.card (TensorProduct ℤ G ℤ_[p]) = p ^ e`, or `∃ e : ℕ, min ≤ e ∧ e ≤ max ∧ …` for a range. `Nat.card` of an infinite type is 0, so this says that $G\otimes\mathbb{Z}_p$ is finite; for a finite $G$ the number is the order of the $p$-primary part (`card_tensor_padicInt`, `PadicTensor.lean`, proved). Only for an item completed at the same $p$, on a classical cell that is finite by Serre's theorem; any other `order` leaves its item among the missing ones (category `bound`).
+- On a sheaf of groups ($a=b+1$) only `surjects_onto` is stated, as `GrpSheaf.SurjectsOnto`: a homomorphism onto the abelian sheaf, locally in the Nisnevich topology.
+- An open value whose bounds are only a `note` has no statement (category `open`). It counts as open, not as missing (Konrad, 2026-12-18): the report, `/lean/` and `STATUS.md` list such values apart.
+
+**Direct sums of sheaves** (§2.4.2). The cells of a motivic unstable rule are sheaves of sets, of groups or of abelian groups by their degrees $a-b$. The statement has one isomorphism for each level that all its cells can have: with `SetSheaf.prod` from degree 0, `GrpSheaf.prod` from degree 1, `AbSheaf.sum` from degree 2, each for the cells whose degrees allow it.
 
 ---
 
@@ -879,18 +886,19 @@ be read without JavaScript, few pinned dependencies.
 | `/<atlas-path>/e/<id>/` | **canonical entry page**: statement, value, sketch, citations with locators, techniques, implications, verification, Lean, "cite this" (BibTeX and stable address), dataset version |
 | `/<atlas-path>/f/<id>/`, `/t/<id>/`, `/r/<id>/` | a family with its conditions and cells; a table; a rule |
 | `/<atlas-path>/t/<id>/lean/` | a table's Lean statements, one per value (§5.5) |
-| `/classical-unstable/s/<n>/`, `/classical-stable/stem/<k>/` | what the atlas knows of one sphere, of one stem |
+| `/classical-unstable/s/<n>/`, `/classical-stable/stem/<k>/` | what the atlas knows of one sphere, of one stem; a stem's page also has the same stem over ℂ, over ℝ and with an action of $C_2$, by weight from 0 to the stem |
 | `/maps/`, `/maps/<id>/` | the maps between atlases and the exact sequences; per map its example, map rules and sources (§13.50) |
 | `/open/`, `/open/groups/`, `/open/<atlas-path>/`, `/open/solved/` | open problems (§13.4, §13.13, §13.22); the groups not determined, together and by atlas; the settled problems |
-| `/first-unknown-stable-stem/` | §13.45 |
+| `/first-unknown-stable-stem/`, `/orders-of-stable-stems/` | §13.45 |
 | `/ext/` and the pages below it, `/tables/`, `/real-forms/` | the Ext tables, charts and the explainer (§13.38, §13.44, §13.47); the tables of the atlas; the real forms (§13.59) |
 | `/tools/`, `/tools/speed/`, `/tools/others/` | the atlas's own programs (§13.38); what they cost (§13.50); computational tools of others (§13.17) |
 | `/corrections/`, `/corrections/<id>/` | mistakes in the literature and the atlas's own (§13.14); `/dissent/`, the former name, forwards |
 | `/techniques/`, `/techniques/<id>/` | per technique a summary, where there is one a worked example, both with locators, and its coverage; "Highlight in the atlas" opens a view in which the technique highlights at least one cell; an open cell is never highlighted |
 | `/notes/`, `/notes/<id>/`, `/notes/<slug>/`, `/notes/history/works/` | notes (§13.7) and essays; a note is also shown in the drawer of the cells it is about and on the page of its stem |
-| `/refs/`, `/refs/<id>/` | bibliography; a work: what it contains, what was read, what cites it (§13.49, §13.50) |
+| `/refs/`, `/refs/<id>/` | bibliography; a work: what it contains, what was read, what cites it, how many cells show a value that cites it and how many of them cite nothing else (§13.49, §13.50; `export_cells.resting`) |
 | `/lean/`, `/lean/statements/…`, `/lean/definitions/`, `/lean/elsewhere/` | what is proved; every statement by atlas and of the maps, with the items skipped and why; the notions and companions; formalizations in other projects (§5.5, §13.50) |
 | `/progress/`, `/news/` | §13.35; what is new |
+| `/new-results/` | what the atlas concludes itself (§13.61) |
 | `/conventions/`, `/about/`, `/impressum/`, `/privacy/` | texts in `web/content/*.md`; `/conventions/` is §1 for readers |
 | `/contribute/`, `/submissions/` | the write path (§14.4); built with `SPHERES_WRITE=0` they say that it opens soon |
 | `/data/` and the files below it, `/atlas.json`, `/atlas.schema.json` | the data, their schemas and a page that explains them (§13.25, §13.26) |
@@ -1158,6 +1166,9 @@ Done. The addresses of schema 1 have no redirects.
   of the other one, stabilization keeps the base), else the only base the map is defined over; a map out of this
   atlas defined over the base shown, into an atlas that has it, uses that base. "Copy link" in the drawer copies the address of the
   cell without `&from=`.
+
+"Go to a group", below the grid of the home page, opens a cell from its usual spelling: `pi_23(S^9)`, `π₂₃(S⁹)`, `20-stem`, `pi_7(SU(3))`, `pi_6(G_2)`, and with two degrees `pi_{3,2}(S^{2,1})`,
+motivic, or $C_2$-equivariant where `C_2` is written. Where the atlas has no such group, a sentence says why. The typed text stays in the browser. `web/assets/find-core.js` reads it (tests: `web/test/find.test.mjs`).
 
 ### 13.9 Reading the explorer
 
@@ -1482,10 +1493,11 @@ Many comparison theorems hold only after completion; Dugger–Isaksen's $\mathbb
   (`<span class="katex ktx">`). KaTeX still checks every formula; one that would not look like KaTeX's own output keeps KaTeX's markup. Screen readers get a value as plain text (`Z/84 + (Z/2)^2`).
 - **The grid's data in a module per atlas**, `assets/data/<atlas>[-<sphere>].<hash>.js`, named by the table (`data-src`) and imported relative to `app.js`. `/` and
   `/classical-unstable/` load the same one. A module and not JSON: while the write path is off, the server's CSP says `connect-src 'none'`, and `import()` needs only `script-src 'self'`.
+- **What the drawer copies in a second module**, `…-cards.<hash>.js` (`data-cards`): the statements, notes and corrections of the page's cells as templates. It loads when the first cell is opened. If it does not load, the drawer has the value, its source and the link to the entry's page.
 - **Without JavaScript** the page shows the static table of the default view, each cell linked to its source. If loading the module fails, the page says so and keeps the table.
 - **The unstable classical atlas**: its static table ends at $S^{35}$ and stem 73 (`FIRST_PART`), as does the explorer's first drawing; the rest is added when the reader moves past
   the edge, asks for the whole grid or follows a link there. Its open cells are on two pages, to $S^{24}$ and from $S^{25}$ on (`OPEN_SPLIT`).
-- **The check**: `web/build.mjs` fails on an HTML page above 2 MB and on a `data-src` without its module.
+- **The check**: `web/build.mjs` fails on an HTML page above 2 MB and on a `data-src` or `data-cards` without its module.
 - **Column widths** (`fitTables` in `web/lib/tables.mjs`, for every page) are set by the build as `--cw` on the cells of the first row with one cell in every column, so that no URL or Lean name widens the page. On a phone a wide table scrolls.
 - **Without a mouse** (`web/assets/reach.js`, on every page). A box that scrolls sideways is a stop for the Tab key while it does. A
   badge for the verification is a button that shows what was checked, and when; the build writes it as text with a title, so the pages stay small. On
@@ -1507,6 +1519,8 @@ Display only: no value, status rule or verification level changes.
 - **Cell symbols.** On a group (not a sheaf, not a localized value) a value that is a bare cell symbol is replaced by the value of its cell, through the
   symbol's `cell` in the vocabulary (`cell_resolver`): over ℂ, weight 0 of the motivic stable atlas shows $\mathbb{Z}/24$ at $k=3$, not $\pi^s_3$. Status and verification are the weaker of the two.
   Only the whole value: in a sum the $C_2$ atlases' $\pi^s_k$ marks the summand the fixed point map splits off. The drawer keeps the source's writing ("As printed") and names the cells read ("Read from").
+- **Divisible groups.** $K^M_n$ of an algebraically closed field is divisible for $n\geq1$. So over such a field, on a group and not a sheaf, a summand $K^M_n/m$ is dropped, also inside an extension (`terms.drop_quotients`), by the
+  evaluation of the sheaf with `mod: true`, which has the source: $\pi_{0,-1}$ over ℂ, printed $K^M_2/2\oplus K^M_1/2$, shows 0. The drawer keeps the printed form.
 - **Invariant factors in the cell** (`terms.invariant_factors`): where every summand is $\mathbb{Z}$ or $\mathbb{Z}/n$, some prime has two or more summands, and the
   invariant-factor form has fewer summands, the grid cell shows $\mathbb{Z}^r\oplus\mathbb{Z}/d_1\oplus\mathbb{Z}/d_2\oplus\cdots$ with $d_{i+1}\mid d_i$, as Toda's and
   Ravenel's tables write it (stem 23: $\mathbb{Z}/65520\oplus\mathbb{Z}/24\oplus\mathbb{Z}/2$). The drawer keeps the form by prime as "Value" and names the other in a row "In the grid". In the
@@ -1540,10 +1554,11 @@ A cell's value comes only after expansion, rules and transport. The build publis
   default first, levels, index names, their file) and counts. Then the cells, one per line.
 - **Cell**: `atlas`, `id` (as in `#cell=`), the group in TeX, indices and coordinates, `url` (default base and level; `?base=…&level=…` before the `#` for others).
   - `values`: every candidate as its source states it: `bases`, TeX and plain value, `localization`, `status`, `verification`, `conclusion`, `origin`, `via`, for a transport `root` and `chain`, `hypotheses`, `techniques`, `sources` with
-    locators (a table cell's own, else its item's, then root's and via's).
-  - `shown`: per level and base what the grid shows: display form, `localization`, `whole_group`, `requires`, `read`, `printed`, and the `others` best first.
+    locators (a table cell's own, else its item's, then root's and via's), and `proofs_unchecked` where one of them is a preprint marked so (§13.42). `lean`: the theorem that proves the value, where the grid marks it as proved in Lean.
+  - `shown`: per level and base what the grid shows: display form, `localization`, `whole_group`, `requires`, `read`, `printed`, and the `others` best first. `finitely_generated` (`rank`, `invariant_factors`, `order`) for a value on sections that is the whole group and a sum of copies of Z and Z/n.
 
   A cell without a value is left out.
+- **Table**: `/data/cells.csv`, what `shown` has without the `others`, one line per cell, level and base; the columns are `CSV_COLUMNS` in `scripts/export_cells.py`.
 - **Page** `/data/` (`web/content/data.md`). The grid modules under `/assets/data/` are internal.
 - **Each page's raw data** (`scripts/export_pages.py`, schema `schema/page.schema.json`): `/data/<page path>.json`, with the build's head, `page`, `kind` and `references` (every work it cites, in full).
   - A sphere's page: a cells file of that sphere. An item's page: the item as in `atlas.json` and the cells with values resting on it (from it, first carried from it, or carried by a rule from it), each with those values only
@@ -1631,7 +1646,7 @@ human-written preprints and an audit of the Lean definitions and axioms exist. H
 - **"Open all"** above each list. On paper every line is open.
 - **The sections beside the page** (`sided`): from 64rem the subnavigation (§13.22) stands left of the text, stays in view and marks the section one is in; narrower it is the row of buttons above the page. It has the page's own sections, by default from its
   `<h2>` (`sectionNav`); links to other pages stay in the row on top. So for the long text and list pages: `/ext/` and `/tools/` with all below them, `/open/`, `/lean/`, `/notes/` and the essays, `/maps/`, `/corrections/`,
-  `/tables/`, `/techniques/`, `/progress/`, `/about/`, `/conventions/`, `/data/`, `/news/`, `/real-forms/`. On the Ext pages also buttons for the parts of the chart and some stems (`stems` in `page()`), not below 64rem. `/refs/` keeps its full width and three orders.
+  `/tables/`, `/techniques/`, `/progress/`, `/about/`, `/conventions/`, `/data/`, `/news/`, `/new-results/`, `/real-forms/`. On the Ext pages also buttons for the parts of the chart and some stems (`stems` in `page()`), not below 64rem. `/refs/` keeps its full width and three orders.
   The atlases, their entries, tables and stem pages have no list beside them.
 - On `/maps/` only the exact sequences fold; notes and maps have pages (§13.50).
 
@@ -1641,7 +1656,7 @@ Strong enough to be the site's own look, quiet enough for a reader who never saw
 
 - **Top.** The site's name on an elbow that turns into a bar; the menu above it, under 79rem below it.
 - **Menu and groups** (`GROUPS` in `web/site/frame.mjs`). Eleven entries: Atlases, Maps, Ext, Open problems, Lean, Tools, Notes, Corrections, References, Contribute, About. Techniques stands under Notes; Source tables under
-  References; Other tools under Tools; Conventions, Data, Progress and What's new under About; Submissions under Contribute (with the write path on). Each page of a group begins with a row of buttons naming its sisters.
+  References; Other tools under Tools; Conventions, Data, Progress, New results and What's new under About; Submissions under Contribute (with the write path on). Each page of a group begins with a row of buttons naming its sisters.
 - **Foot.** Version (to What's new), commit, source code, licences, Impressum, Privacy.
 - **Panels.** On an item's page the key statement (`p.answer`) and the table of facts stand on a tinted ground with an edge in the colour of the atlas's theory (`data-theory` on `body`, `--edge`). Only these two.
 - On paper none of this is drawn.
@@ -1679,7 +1694,7 @@ sequences:
 $\operatorname{SU}(n)$, $\operatorname{SO}(n)$ and $\operatorname{Sp}(n)$ act transitively on spheres, and the fibration $G(n-1)\to G(n)\to S^{dn-1}$ ($d=1,2,4$ for $\operatorname{SO}$, $\operatorname{SU}$, $\operatorname{Sp}$) ties their
 homotopy to that of the spheres. They stand under the heading "Groups acting on spheres"; the site's counts of "atlases of spheres" do not include them.
 
-- **Kinds** `classical_su`, `classical_so`, `classical_sp`: target $n$ (the size of the matrices), source $i$, the group at the identity. One grid, $n$ against $i$. The windows go as far as the tables: degree 36 for $\operatorname{SU}(n)$, $n\le12$, and $\operatorname{Sp}(n)$, $n\le6$, partly only at 2; degree 36 for $\operatorname{SO}(n)$, $n\le37$, above degree 29 only in the rows $i\le n+13$ (at 2, $\pi_{28}(\operatorname{SO}(11))$ and $\pi_{29}(\operatorname{SO}(n))$, $7\le n\le14$, are open in the source).
+- **Kinds** `classical_su`, `classical_so`, `classical_sp`: target $n$ (the size of the matrices), source $i$, the group at the identity. One grid, $n$ against $i$. The windows go as far as the tables: degree 36 for $\operatorname{SU}(n)$, $n\le12$, and $\operatorname{Sp}(n)$, $n\le6$, partly only at 2; degree 36 for $\operatorname{SO}(n)$, $n\le37$, above degree 29 only in the rows $i\le n+13$ and, for $17\le n\le22$, $i<2(n-1)$ (at 2, $\pi_{28}(\operatorname{SO}(11))$ and $\pi_{29}(\operatorname{SO}(n))$, $7\le n\le14$, are open in the source).
 - **Stable range.** $\pi_i(G(n))$ is Bott's group for $i<d(n+1)-2$.
 - **Maps.** `evaluation` $A\mapsto Ae$ to $S^{dn-1}$, same $i$; `j_homomorphism` from $\pi_i(\operatorname{SO}(n))$ to $\pi_{i+n}(S^n)$; `covering` for $\operatorname{Sp}(1)\to\operatorname{SO}(3)$,
   $\operatorname{Sp}(2)\to\operatorname{SO}(5)$ and $\operatorname{SU}(4)\to\operatorname{SO}(6)$. A map kind may be defined for some cells only.
@@ -1692,6 +1707,8 @@ homotopy to that of the spheres. They stand under the heading "Groups acting on 
   These are no map rules; `tests/test_harris_splittings.py` compares every cell where all terms are known.
 - **$\operatorname{Sp}(2)$ at odd primes.** At $p\geq5$, $\pi_i(\operatorname{Sp}(2))\cong\pi_i(S^3)\oplus\pi_i(S^7)$ for all $i$ (Mimura–Toda 1964, p. 239). At 3 two exact sequences, with some products with $\beta_1(7)$, determine the orders in degrees 8 to 36: the one of the bundle over $S^7$,
   and one of our own with the groups of Toda's $Q_2^5$, the fibre of $S^5\to\Omega^2S^7$ (entry `sp2_degrees_30_to_36_integral`, `tests/test_sp2_odd_parts.py`).
+- **$v_1$-periodic groups at 2** have no atlas and give no value: each is a summand of some later group, not of the one in its own degree. They are a check. The large cyclic group of the periodic group is a summand of $\pi_{4k-2}(\operatorname{Sp}(n))$ (`tests/test_symplectic_v1_periodic.py`) and
+  of $\pi_{2k}(\operatorname{SU}(n))$, $k\geq n>2$ (`tests/test_su_v1_periodic.py`), wherever the atlas has the group. That is an observation, not a theorem.
 - **Sources**: `data/README.md`.
 - **Lean**: `lean/README.md`, "The groups in Lean".
 
@@ -1786,18 +1803,18 @@ The atlases of spectra other than the sphere stand under a heading of their own,
 - **The site.** The console has a row "Spectra" under the groups; the sign is that of the stable spheres. Names of rows are in small letters everywhere, since KO, KU and TMF are other spectra. `signs.isSphereAtlas` says which atlases the site counts as atlases of spheres.
 - **Not built.** `motivic_kgl` and `motivic_kq` over fields, their values symbols of the base ($K$-groups, Grothendieck–Witt and Witt groups), concrete over ℂ, ℝ and finite fields; the covers: those of KGL are shifts of kgl, so a rule; for KQ rows or pages is open (K3).
 
-### 13.41 Primes inverted: the bases `p_geq_5` and `p_geq_11`
+### 13.41 Primes inverted: the bases `p_geq_5`, `p_geq_7` and `p_geq_11`
 
-These bases hold all primes $p\geq5$ (or $\geq11$) at once, so that the tables of Mimura–Toda (1970) enter as printed.
+These bases hold all primes $p\geq5$ (or $\geq7$, $\geq11$) at once, so that the tables of Mimura–Toda (1970) enter as printed.
 
 - **Field.** `localization: {kind: inversion, at: [2, 3]}`: the groups tensored with $\mathbb{Z}[1/6]$, which keeps the $p$-primary components for $p\geq5$. `at` is a list of distinct primes in increasing order (schema `inverted_primes`; otherwise E034). On a base or an
   item; not on a map rule or implication (E081).
 - **Values.** Written as the localized group: a free summand $\mathbb{Z}[1/6]$ is `Z` (as $\mathbb{Z}[1/p]$ with the characteristic inverted), the torsion the sum of the printed rows, $\pi_{26}(E_6)\otimes\mathbb{Z}[1/6]=$ `Z/5 + Z/7 + Z/13`.
   **E047**: torsion of order divisible by an inverted prime; `Z_p` and `Q` are E035 and E036.
-- **Bases.** `p_geq_5` (label "primes ≥ 5 together (2 and 3 inverted)", button "p ≥ 5") and `p_geq_11` (`at: [2, 3, 5, 7]`, ⊗ ℤ[1/210], button "p ≥ 11") in the atlas `exceptional`; like `three_primary` not specializations of `integral`, so no map
+- **Bases.** `p_geq_5` (label "primes ≥ 5 together (2 and 3 inverted)", button "p ≥ 5"), `p_geq_7` (`at: [2, 3, 5]`, ⊗ ℤ[1/30]) and `p_geq_11` (`at: [2, 3, 5, 7]`, ⊗ ℤ[1/210], button "p ≥ 11") in the atlas `exceptional`; like `three_primary` not specializations of `integral`, so no map
   evaluates there and no rule carries a value to them. Another set of inverted primes is one more base and a button label in `web/site/console.mjs`.
 - **Comparison.** `localize_nf` brings an integral value to it (`terms.invert`: the rank stays, torsion at the inverted primes vanishes), for W068 on a shared base. Because a localized base shares no base with `integral`, **W049** compares each value on a localized
-  base (`two_primary`, `three_primary`, `p_geq_5`, `p_geq_11`) with the explicit integral values of the same cell, the integral one localized first: `Z/720 + Z/6` agrees with `Z/5`.
+  base (`two_primary`, `three_primary`, `p_geq_5`, `p_geq_7`, `p_geq_11`) with the explicit integral values of the same cell, the integral one localized first: `Z/720 + Z/6` agrees with `Z/5`.
 - **Grid.** The mark is `[1/6]` (the product of the inverted primes), with the words "value with 2 and 3 inverted (⊗ ℤ[1/6])"; the view [1/char] does not count it as its own (`markMatches`), and the wild guesses do not rest on it. In the
   export `at` may be such a list.
 - **Lean.** In the atlases of finitely generated groups (`LOCALIZED_KINDS`), the cell tensored with `Localization.Away (N : ℤ)`, $N$ the product of the inverted primes; `Z` is that ring, `Z/n` for $n$ prime to $N$ is `ZMod n` (`ctx.loc = ("inversion", N)`). Elsewhere no statement.
@@ -1805,9 +1822,11 @@ These bases hold all primes $p\geq5$ (or $\geq11$) at once, so that the tables o
 
 ### 13.42 Recent preprints whose proofs were not checked
 
-- **Field.** `proofs_unchecked: true` on a reference: a recent preprint, not refereed, whose author stands behind the proofs (unlike §13.27). Its results keep their `status` (Konrad, 2026-12-22). The field says nothing about the statements, which are read at their
+- **Field.** `proofs_unchecked: true` on a reference: a recent preprint, not refereed, whose author stands behind the proofs (unlike §13.27; for papers of a language model see the third point). Its results keep their `status` (Konrad, 2026-12-22). The field says nothing about the statements, which are read at their
   locators as always. So for Du 2026 (arXiv 2612.28733; written with the help of ChatGPT, the author takes responsibility) and Asok–Bachmann–Hopkins's survey (arXiv 2607.26190; theorems announced with sketches, its map rule `announced`).
 - **Pages.** An entry, family, table or rule that cites such a work says "… is a recent preprint; its proofs were not checked here"; so do a map rule on its page and an entry of `/corrections/`; `/refs/` has a badge. The drawer does not repeat it.
+- **Papers written by a language model that no person signs for** (the collection `openai/math`; Konrad, 2026-12-27). What has a Lean proof there counts as true, exactly as far as the Lean statement goes; the sources say that the proof is a machine proof. The rest is treated
+  like a recent preprint: the reference has the field, author `OpenAI`, and a link to a fixed commit. A problem that only such a paper claims to settle keeps its status; the claim is a step of the history that begins with "claimed", and the statement names it.
 - **Removal**, when the proofs are checked here or the paper is refereed.
 
 ### 13.43 The atlas's own conclusions, and what the pages say of a value
@@ -1837,9 +1856,11 @@ These bases hold all primes $p\geq5$ (or $\geq11$) at once, so that the tables o
 conclusions of the atlas (`classical_stable_pi_91_lwx` and the entries after it), and the first stem with only a bound and without one. The build fails when the data no longer agree with the stems the prose names. Linked from
 the list of stems on `/classical-stable/`, the pages of the stems from 84 to 95 and `/open/`.
 
+`/orders-of-stable-stems/` lists the order of every stem whose group the atlas has, factorized, and as one line to copy up to the first gap; its text says where OEIS A048648 differs (stems 70 and 71; `tests/test_stem_orders_oeis.py`).
+
 The ranges for the 2-primary orders of the stems 91 to 173 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set of Lin, Wang and Xu by `scripts/tables/ext_published_ranges.py`, with two differentials settled from
-Isaksen–Wang–Xu (stems 92 and 109), permanent cycles from $\theta_6$ and $\eta_7$, and thirteen permanent cycles, four differentials and ten classes that are not hit, from arguments of ours that nobody has refereed (stems 94 to 103, 105 to 108, 112, 113, 116, 119 to 121, 127, 128); the lower ends come from the image of J and the image in tmf
-(`research/stem-bounds.md` §6, `research/stems-push.md` §§11 to 14 and 18). A conclusion of the atlas like the bounds of §13.38, and no cells of a table.
+Isaksen–Wang–Xu (stems 92 and 109), permanent cycles from $\theta_6$ and $\eta_7$, and fourteen permanent cycles, nine differentials and twelve classes that are not hit, from arguments of ours that nobody has refereed (stems 94 to 103, 105 to 108, 112 to 117, 119 to 121, 124 to 129); the lower ends come from the image of J and the image in tmf
+(`research/stem-bounds.md` §6, `research/stems-push.md` §§11 to 14, 18 and 22). A conclusion of the atlas like the bounds of §13.38, and no cells of a table.
 
 ### 13.46 Values and tables computed only here
 
@@ -1909,7 +1930,7 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **Site.** The section "Generators" on the page of a stem (`web/site/elements.mjs`): element, order, Adams class, what it is; the products that land in the stem, those that are zero, and where its generators lead. The notes `two_primary_outside_j_to_stem_20` and
   `two_primary_outside_j_21_to_28` say what the image of J leaves at 2.
 - **Reasons from stem 30 on.** To stem 92, without 85 and 86, a note `two_primary_outside_j_…` goes through its stems one by one: the group outside the image of J and the family $\mu$, each generator of the table, and what kind of reason it has: a product, a Toda bracket, an image in
-  $\mathrm{tmf}$, a hidden extension. Where no source gives one, the note says that we know only the Adams spectral sequence. Two notes follow one reason through the stems from 61 to 90, the brackets $\langle x,2,\theta_5\rangle$ and what $\mathrm{tmf}$ sees. `tests/test_two_primary_notes.py`
+  $\mathrm{tmf}$, a hidden extension. Where no source gives one, the note says that we know only the Adams spectral sequence. Two notes follow one reason through the stems from 61 to 90, the brackets $\langle x,2,\theta_5\rangle$ and what $\mathrm{tmf}$ sees. A third, `two_primary_small_complexes_63_to_92`, says how the tables of Lin, Wang and Xu give brackets through complexes with few cells. `tests/test_two_primary_notes.py`
   compares every group and element in them with the atlas and with the groups of $\mathrm{tmf}$. From stem 81 on it also checks the stem of the brackets and products and the filtration of the products. An image of order $2^k$ in $\mathrm{tmf}$ is only used for a lower bound of the order.
 - **One copy.** The drawer of a cell and the page of Toda's table take their line of generators from the element tables.
 
@@ -1932,7 +1953,7 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **`boundary` and `composites`**, in `unstable_elements_stems_1_to_7` only: the map $\Delta\colon\pi_{i+2}(S^{2n+1})\to\pi_i(S^n)$ on each generator `of`, and the composite of two elements (`of`, the second one first), each with a `locator` in the first source of the table and up to sign. An element that the tables do
   not repeat, because its group is stable, is named with the index of its sphere. **E100** for an unknown name, **E101** if the spheres do not fit. `tests/test_unstable_boundary.py` computes that the sequence is exact at every group of the stems 1 to 7: the image of $\Delta$ is the kernel of $E$, and its kernel has the order of the cokernel of $E$ one stem up.
 - **Site.** The page of a sphere lists its generators, and to $S^8$ the values of $\Delta$ and the composites: order, suspension, stable image, Hopf invariant. The page of a stem says on which sphere an element with a stated Hopf invariant appears, also where the stable group is 0. The drawer has the line "Generators".
-- **Lie groups.** `su_elements_to_23` and `sp_2_elements_to_23` list the generators of $\operatorname{SU}(3)$, $\operatorname{SU}(4)$ and $\operatorname{Sp}(2)$ at 2, after Mimura and Toda 1964: $i_*\beta$ from $S^3$ and $[\alpha]$ over $\alpha$ on the base. `tests/test_lie_group_elements.py` computes the kernel and the
+- **Lie groups.** `su_elements_to_23`, `sp_2_elements_to_23` and `sp_3_to_5_elements_to_24` list the generators of $\operatorname{SU}(3)$, $\operatorname{SU}(4)$ and $\operatorname{Sp}(n)$, $2\leq n\leq5$, at 2, after two papers of Mimura and Toda (1964): $i_*\beta$ from the smaller group and $[\alpha]$ over $\alpha$ on the base. Ôguchi's names for $\operatorname{Sp}(n)$ are `aliases`, matched by us: the elements have the same projections, and both are fixed only up to the image of $i_*$. `tests/test_lie_group_elements.py` computes the kernel and the
   cokernel of the boundary map in every degree from 8 to 23 and compares names and orders. The drawer and the pages of the two tables of groups show them.
 - **Not there**: at 2 stem 33 from $S^{10}$ on and the stems after it; at 3 the stems after 92 and the cells of `left_out`; at 5 to 19 those after 42.
 
@@ -1992,7 +2013,7 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 - **`/ext/c2/`** has Ext over the $C_2$-equivariant Steenrod algebra as the direct sum of Ext over ℝ and the part of the negative cone, a sum of modules over Ext over ℝ without a connecting map (Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, Prop. 2.2). The part of the negative cone is our computation; the printed
   tables of Guillou–Isaksen stand beside it, marked as theirs. No chart is read off. The build counts the classes of both parts in each stem and coweight and fails if a finite 2-completed or integral group of `c2_stable` is larger than they allow.
 - **The Adams spectral sequence over $C_2$**, on the same page for stems to 25 and coweights −1 to 7: every differential, the number of classes that stay, and the groups that are left (`c2-adams-2`). The page says which two values and which theorems of Guillou–Isaksen go in, and that the step to the groups is our own argument, which nobody has refereed (`research/ext-c2-groups.md`).
-  The build fails if a group of `c2_stable` in this range is not among those that are left. A group is entered only if it is the only one left and the atlas has no value (`c2_stems_adams`, 2-completed, `conclusion: atlas`).
+  The build fails if a group of `c2_stable` in this range is not among those that are left. A group is entered only if it is the only one left and the atlas has no value (`c2_stems_adams`, and `c2_stems_on_cells` where elements on the cells of the stunted projective spectra are needed; 2-completed, `conclusion: atlas`).
 
 ### 13.59 The real forms of the groups
 
@@ -2007,16 +2028,25 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 
 ### 13.60 Our own values for the split groups
 
-- **What they are.** Many values of `motivic_sl`, `motivic_sp`, `motivic_spin` and `motivic_exceptional` beyond the first unstable sheaf, and $\pi_3(S^{3,2})$ in weights 4 to 6, are stated by no source. They have `conclusion: atlas` (§13.43) and a verification note that says what was read and who
-  went through the argument: another session of Claude, no mathematician. The proofs are public: `research/motivic-groups-proofs.md`, `research/motivic-groups-metastable.md` and `research/motivic-groups-next-weight.md` for the third unstable sheaf of $\operatorname{SL}_n$ and $\operatorname{Sp}_{2m}$, and `research/motivic-groups-odd-primes.md` for the values away from small primes.
+- **What they are.** Many values of `motivic_sl`, `motivic_sp`, `motivic_spin` and `motivic_exceptional` beyond the first unstable sheaf, and $\pi_3(S^{3,2})$ in all weights $\pi_4$ of $S^{3,2}$ and $S^{5,3}$ and the first two stems of the spheres of weight 2 and 3, are stated by no source. They have `conclusion: atlas` (§13.43) and a verification note that says what was read and who
+  went through the argument: another session of Claude, no mathematician. The proofs are public: `research/motivic-groups-proofs.md`, `research/motivic-groups-metastable.md` and `research/motivic-groups-next-weight.md` for the third unstable sheaf of $\operatorname{SL}_n$ and $\operatorname{Sp}_{2m}$, `research/motivic-groups-lower-weights.md` for the second and third in lower weights, `research/motivic-groups-small-rank.md` for $\pi_4$ of $\operatorname{SL}_3$ and $S^{3,2}$, `research/motivic-groups-spin.md` for the first unstable sheaf of $\operatorname{Spin}_n$, `research/motivic-groups-exceptional-lower.md` for the exceptional groups in low weights and $\pi_4$ of $\operatorname{Spin}_7$, $\operatorname{Spin}_9$ and $\operatorname{Spin}_{10}$, `research/motivic-groups-grassmannian.md` for $E_6$, $E_7$ and $E_8$ by the affine Grassmannian, and `research/motivic-groups-odd-primes.md` for the values away from small primes.
 - **Constants.** Where a constant class of $K_j(\mathbb{Q})/2$ in an extension or a relation is not determined, the value is stated only for fields that contain a quadratically closed subfield (`contains_quad_closed`), or an algebraically closed one (`contains_alg_closed`) where constants at the prime $3$ or roots of unity matter too.
 - **Level.** `citation_checked` if every cited statement was read at its locator. The tables `*_away_from_*` are `unverified`, because their proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.
 - **Preprints as inputs** are named in the citations: most values in characteristic $0$ rest on Asok–Bachmann–Hopkins, the tables over nonreal fields on Bachmann–Hopkins, the comparison with $\pi_a(\operatorname{SU}(n))$ on Bachmann–Engelmann–Mattis.
 - **Away from small primes.** The tables are the output of `scripts/odd_prime_rule.py`, which reads the layers off the degrees of the group; `tests/test_odd_prime_rule.py` compares them. A cell with an integral value over the same bases has no row in them. The symbols `Hsheaf`, `Hsheaf3`, `Hsheaf5`,
-  `Hsheaf7` are the sheaves of motivic cohomology, integral and with coefficients.
+  `Hsheaf7` are the sheaves of motivic cohomology, integral and with coefficients; `Klow` is the part of $\mathbf{K}^{\mathrm{Q}}_n$ made of $\mathbf{H}^{2q-n,q}$ with $q\leq n-2$.
 - **Not in the data**, since the schema has no form for them: a value known only by its layers, a splitting of a space after inverting primes. Both are in the notes.
 
 ---
+
+### 13.61 The new results on one page
+
+`/new-results/` says what the atlas concludes itself, for homotopy theorists: first a box that cannot be overlooked (not refereed, no claim of originality, only a pointer for researchers to what may deserve a closer look), then a summary by area, then for each area what was known before and from whom, what is added, how, and how far to trust it. The programs and Lean get one link each. It stands in the row of buttons under About (§13.32); the text links to it from `/about/`, `/news/`, the home page and `/first-unknown-stable-stem/`.
+
+- The text is `web/content/new-results.md`. Counts, groups and lists are filled in from the data by `web/site/pages/new-results.mjs`. A table counts its cells, a group of two tables counts once, an entry or a family is one.
+- `web/content/new-results.json` places every item with `conclusion: atlas` in one group of one kind: `own` (we found no source that states the value), `order` (only the order is ours), `assembled` (published parts put together), `small` (a short step from a stated result), `elsewhere` (a source states it after all). `combined` gives the cells of a table that only combine published theorems, `printed` those that an older table already prints; neither are counted. Only `own` and `order` are counted as new; `assembled` and `small` are listed under "What we do not count"; of `elsewhere` the page gives only the number.
+- An item without a place, a place without an item, or stems other than those the prose names stop the build; `tests/test_new_results.py` checks the same against `data/atlas.yaml`. A new conclusion of the atlas therefore needs a line there, or an atlas that has a default group.
+- "New" on this page means that no source we read states the value. The page never says that nobody has done something.
 
 ## 14. Contributions and moderation
 
@@ -2044,7 +2074,7 @@ submission from π-Base, dated problem statuses from erdosproblems.com, a review
 ### 14.2 Moderation and the Claude draft
 
 - `/mod/` stands behind the web server's password: the queue by state, each submission with all its fields (name and e-mail only here), and the actions **Draft with
-  Claude**, **Validate**, **Validate and accept**, **Reject** (a public reason is required, at most 2000 characters), **Retry publishing**. Without a draft the YAML box starts
+  Claude**, **Validate**, **Validate and accept**, **Noted, no change** (for a submission that is right or useful but changes no entry) and **Reject** (both need a public reason, at most 2000 characters), **Retry publishing**. Without a draft the YAML box starts
   from the item the submitter came from (`replace`), or from a skeleton entry filled from the form.
 - **Draft with Claude** (`service/drafting.py`) runs only when a moderator clicks. It sends the submission without name and e-mail, an excerpt of the dataset, the schema and
   the conventions to `claude-opus-5-5` (adaptive thinking, effort `high`, streaming, server-side fallbacks). The model may fetch the cited source (`web_fetch`, at most 4)
@@ -2085,7 +2115,7 @@ submission from π-Base, dated problem statuses from erdosproblems.com, a review
 
 ### 14.5 Architecture
 
-`service/` holds HTTP servers on Python's standard library behind the web server, as three processes with a user each. None keeps an access log; an error is logged with its class
+`service/` holds HTTP servers on Python's standard library behind the web server, as three processes with a user each, and one program that a timer starts. None keeps an access log; an error is logged with its class
 only.
 
 | process | may | may not |
@@ -2093,6 +2123,7 @@ only.
 | `service.web` (127.0.0.1): `POST /api/submit`, `GET /api/submissions`, `GET /api/health` | take submissions, show the public fields | no key, no way out to the network |
 | `service.mod` (a socket file that only the web server opens, so that no other local service reaches it past the password): `/mod/*` | hold the Anthropic key, reach `api.anthropic.com` | publish |
 | `service.publish` (no HTTP) | hold the GitHub deploy key; the only writer of the published files | take requests from the network |
+| `service.notify` (a timer, one pass each; §14.6) | hold the password for sending mail, reach the mail server | read the database: it sees the public list only |
 
 - **Data**: submissions in one SQLite database, the ledger of the Claude calls in another (`service/store.py`), because the leads pipeline shares it.
 - **Limits of `web`**: a body of at most 40,000 bytes; reference 2000 characters, description 6000, proposed value 2000, e-mail and name 200, the others shorter
@@ -2112,6 +2143,20 @@ only.
 - **Locally**, `uv run python -m service.dev` serves `dist/`, `/api` and `/mod` on one port with a fake Claude; the browser tests run against it. `--real-claude KEY_FILE` costs money.
 - **E-mail addresses are deleted six months (180 days) after the decision**; names are kept as credit.
 - A change of what is stored, sent or shown changes the privacy notice (`web/content/privacy.md`) in the same commit.
+
+### 14.6 Mail to the moderator
+
+`service/notify.py` tells the moderator by e-mail that submissions wait. A timer starts it every six hours, under a user of its own.
+
+- **It reads the public list** (`/api/submissions` on 127.0.0.1), not the database. So the process with the mail password cannot reach a name, an e-mail address or a description.
+- **The mail** is plain text: how many submissions are new and how many wait, the link to `/mod/`, and for at most ten of them the number, date, kind, atlas, cell, base, item and reference.
+  The subject holds numbers only. Text of a submission is put on one line without control characters and cut to 120 characters; a link or an e-mail address in it is replaced by a word.
+- **When**: at the next pass after a submission arrives, so at most four mails a day; what came between two passes comes in one mail. A submission is announced once. If something waits and no mail went out for seven
+  days, a reminder does. What is decided before the next pass is not announced.
+- **A mail that fails** stays owed: the server tries twice more, ten minutes apart, then at each pass. What was announced is noted only after the mail server took the mail, in a file of the program's own; if that file is lost, one mail comes twice.
+- **A failure shows**: while the list is unreadable, the settings are broken or a mail does not go out, a pass ends with status 1, and after the third in a row the unit is `failed`. The server's watchdog reports that through another service than the mail account.
+- **Settings** (recipient, sender, login, password) are in a file on the server, never in this repository. The password goes out only over an encrypted connection. The journal gets the class and code of an error, no address.
+- `--dry-run` prints the mail that is due and sends nothing; `--test` sends a test mail.
 
 ## 15. Contracts and Lean extraction
 

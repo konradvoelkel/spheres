@@ -34,6 +34,7 @@ from .domain import (
 )
 from .kinds import KINDS
 from .lean_maps import (
+    completed_map,
     eta_completion_statement,
     eta_on_completion,
     map_rule_atlas,
@@ -54,12 +55,14 @@ from .lean_terms import (
     Z,
     bound_plain,
     cell,
+    degree_floor,
     indices,
     iso,
     lean_expr,
     localization,
     localize,
     mot_sub,
+    nexpr,
     paren_arg,
     quantify,
 )
@@ -136,7 +139,15 @@ def _ctx(dom: Domain, base: str, symbols: Symbols) -> tuple[Ctx, str]:
     kinds = {a.id: a.kind for a in dom.atlases.values()}
     half = base not in TWO_NOT_INVERTIBLE
     return (
-        Ctx(fld, dom.voc, symbols, kinds, ell=BASE_ELL.get(base), half=half),
+        Ctx(
+            fld,
+            dom.voc,
+            symbols,
+            kinds,
+            base,
+            ell=BASE_ELL.get(base),
+            half=half,
+        ),
         binder,
     )
 
@@ -248,6 +259,12 @@ def _value_text(value: Value, ctx: Ctx) -> str:
             for k, x in value.bounds
         )
         out += f" ({'; '.join(bounds)})"
+    if value.order:
+        p, low, high = value.order
+        power = f"of order {p}^{low}"
+        if low != high:
+            power += " or more" if high is None else f" to {p}^{high}"
+        out += f" ({p}-primary torsion {power})"
     if ctx.loc:
         kind, p = ctx.loc
         if kind == "inversion" and p:
@@ -471,6 +488,54 @@ def exponent_statement(lhs: str, ex: Mapping[str, Any], ctx: Ctx) -> str:
     return f"∀ p : ℕ, p.Prime{odd} → {kills}"
 
 
+# the levels of a motivic unstable cell: the least degree a - b, the cell's name, the sheaves, the product
+SUM_LEVELS = (
+    (0, "UnstablePiSet", "SetSheaf", "prod"),
+    (1, "UnstablePiGrp", "GrpSheaf", "prod"),
+    (2, "UnstablePi", "AbSheaf", "sum"),
+)
+UNSTABLE_NAME = re.compile(r"^UnstablePi(?:Set|Grp)? ")
+
+
+def _sheaf_sum(
+    kinds: Mapping[str, str],
+    lhs: str,
+    summands: tuple[tuple[str, Template, Template], ...],
+    ctx: Ctx,
+) -> str:
+    """A direct sum of motivic unstable cells, as sheaves. The cells are sheaves of sets, of groups or of abelian
+    groups according to their degrees, so there is one isomorphism for each level that all of them can have: the
+    lowest for every instance of the statement, the higher ones where the degrees allow them."""
+    cells, degrees = [lhs], []
+    for a, t, s in summands:
+        source = indices(s, ctx)
+        cells.append(cell(kinds[a], "sheaf", indices(t, ctx), source, ctx)[0])
+        d = degree_floor(source["a"], source["b"], [*ctx.facts, *ctx.hyps])
+        if d is None or d < 0:
+            raise Unexpressible(
+                "the degrees of a summand cannot be read off", "direct_sum"
+            )
+        degrees.append((d, nexpr(source["a"], ctx), nexpr(source["b"], ctx)))
+    if not all(UNSTABLE_NAME.match(c) for c in cells):
+        raise Unexpressible(
+            "a direct sum of sheaves that are not unstable cells", "direct_sum"
+        )
+    least, a_, b_ = min(degrees)
+    parts = []
+    for degree, name, sheaves, product in SUM_LEVELS:
+        if degree < min(least, 2):
+            continue
+        first, *rest = (UNSTABLE_NAME.sub(f"{name} ", c) for c in cells)
+        total = rest[-1]
+        for x in reversed(rest[:-1]):
+            total = f"{sheaves}.{product} ({x}) ({total})"
+        iso_ = f"{sheaves}.Iso ({first}) ({total})"
+        if degree > least:
+            iso_ = f"∀ _ : {b_} + {degree} ≤ {a_}, {iso_}"
+        parts.append(iso_)
+    return " ∧ ".join(f"({x})" for x in parts) if len(parts) > 1 else parts[0]
+
+
 def direct_sum_statement(
     kinds: Mapping[str, str],
     level: str,
@@ -481,6 +546,8 @@ def direct_sum_statement(
     """SPEC §2.4.2: the cell is the product of the summed cells."""
     if not summands:
         raise Unexpressible("a direct sum without summands", "direct_sum")
+    if level == "sheaf":
+        return _sheaf_sum(kinds, lhs, summands, ctx)
     parts = [
         cell(kinds[a], level, indices(t, ctx), indices(s, ctx), ctx)[0]
         for a, t, s in summands
@@ -532,11 +599,7 @@ def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
         and (r.exponent or {}).get("bound") == "unnamed"
         and bool(binder)
     )
-    if (
-        level == "sheaf"
-        and r.kind in ("exponent", "direct_sum")
-        and not uniform
-    ):
+    if level == "sheaf" and r.kind == "exponent" and not uniform:
         raise Unexpressible(
             f"an {r.kind} rule at sheaf level has no rendering yet", r.kind
         )
@@ -621,6 +684,8 @@ def map_rule_block(
         )
     else:
         statement, binder, names = map_statement(dom, mr, ctx, binder)
+        if completed_map(dom, mr):
+            value += f"; completed at {(mr.localization or {})['at']}"
     if not mr.title:
         mr = replace(mr, title=f"{mr.property} along the map {mr.map}")
     return Block(
@@ -638,7 +703,8 @@ def map_rule_block(
 
 
 def _integral(mr: MapRule) -> None:
-    """Only a map rule that holds on the integral groups has a statement (SPEC §13.19)."""
+    """A map rule that holds only on localized groups, and is not one of `eta_on_completion` or
+    `completed_map`, has no statement (SPEC §13.19)."""
     loc = mr.localization
     if not loc:
         return
@@ -655,7 +721,7 @@ def _item_blocks(
 ) -> Sequence[Block | Skip]:
     """The statement of an item, or one per cell of a table. Its localization is the first reason to have none."""
     if isinstance(it, MapRule):
-        if not eta_on_completion(dom, it):
+        if not (eta_on_completion(dom, it) or completed_map(dom, it)):
             _integral(it)
         return [map_rule_block(dom, it, qualifier, symbols)]
     localization(dom, it)

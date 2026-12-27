@@ -491,12 +491,13 @@ def test_a_completed_isomorphism_compares_completed_values(
     assert "W065" in validate_codes(d)
 
 
-def test_a_completed_map_rule_has_no_lean_statement() -> None:
+def test_a_completed_map_rule_without_a_lean_map_has_no_statement() -> None:
     d = completed_suspension()
     blocks, skipped = L.blocks(domain.build(d), d)
     assert not any(b.key == "freud" for b in blocks)
     assert any(
-        s.startswith("freud: holds after completion at 2") for s in skipped
+        s.startswith("freud: the map st has no Lean definition")
+        for s in skipped
     )
 
 

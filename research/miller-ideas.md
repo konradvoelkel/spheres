@@ -106,7 +106,7 @@ and one class $\epsilon_0\epsilon_3$ at $s=4$, $t=53q$ where our table has nothi
 
 ## 3. Smaller finds (helper, except where noted)
 
-- **Kervaire invariant at odd primes** (Bourbaki talk, §3.2): for $p\geq5$ none of the $b_j$, $j\geq1$, survives; at $p=3$ the class $b_1$ dies and $b_2$ survives. State of 2010; look up what is known now.
+- **Kervaire invariant at odd primes** (Bourbaki talk, §3.2): for $p\geq5$ none of the $b_j$, $j\geq1$, survives; at $p=3$ the class $b_1$ dies and $b_2$ survives. State of 2010; now in the atlas as the problem `odd_primary_kervaire_classes`, with the claim of 2026 for $p=3$.
 - **A conjecture of Belmont and Miller** on $b_{10}^{-1}\operatorname{Ext}$ at $p=3$ (slides of 2017, 47–49). Its fate was not looked up.
 - **Miller–Ravenel–Wilson**, results no locator of ours names: Theorem 2.15 (which $\alpha_1\beta_{sp/j}$ are not zero) and Theorem 2.16 (which classes on the lines 1 and 2 of the classical Adams spectral sequence can survive at odd primes).
 - **Anti-automorphism of the Steenrod algebra** (Barratt–Miller 1982, Giambalvo–Miller 2011): closed formulas, all but one checked by a helper's program for $p=2,3,5$.

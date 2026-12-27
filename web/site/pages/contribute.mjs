@@ -203,7 +203,7 @@ writePage("/contribute/", {
     '<p><button type="submit">Submit for moderation</button></p>\n' +
     "</form>\n" +
     '<p class="legend">Every submission is listed on the <a href="/submissions/">submissions page</a>, pending, ' +
-    `accepted or rejected.</p>${lookup}`,
+    `accepted, noted or rejected.</p>${lookup}`,
   tail: PULL_REQUEST + LEAN_PROOF + FIND_SOURCE + READING,
 });
 writePage("/submissions/", {
@@ -211,12 +211,12 @@ writePage("/submissions/", {
   narrow: false,
   script: true,
   noindex: true,
-  description: "Every suggestion made to the Atlas of Spheres, with its state: pending, accepted, rejected.",
+  description: "Every suggestion made to the Atlas of Spheres, with its state: pending, accepted, noted, rejected.",
   body:
     "<h1>Submissions</h1>\n" +
     '<p class="lede">Everything readers have suggested or reported, newest first. Pending submissions show their reference and ' +
     "cell; the description and value appear once a moderator has decided. Accepted submissions link to what they " +
-    "became.</p>\n" +
+    "became. “Noted, no change” means that a suggestion was useful but no entry had to change; the answer says why.</p>\n" +
     '<p><a class="button" href="/contribute/">Add information</a></p>\n' +
     '<div id="submissions" data-filter="all"><p class="legend">The list is loaded from the server and needs ' +
     `JavaScript.</p></div>${lookupAll}`,

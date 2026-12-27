@@ -83,6 +83,38 @@ They agree with [the atlas's table](/classical-stable/). Up to stem 45 the class
 
 The product with $\beta_1^2$ follows from stem 54, new differentials from stem 57 on [@Ravenel2003, pp. 278–280]. [A note](/notes/three_primary_classes_stems_31_80/) lists what survives to stem 80.
 
+## A congruence behind each class
+
+For $p\geq5$ the classes on line 2 can be read off from modular forms. Behrens showed that $\beta_{i/j,k}$ belongs to a modular form $f$ of weight $i(p^2-1)$ that is not zero modulo $p$ and has, for each prime $\ell\neq p$, a remarkable property [@Behrens2009Congruences, Theorem 1.3, p. 3]: the difference
+
+$$
+f(q^\ell)-f(q)
+$$
+
+should have the weight $i(p^2-1)$ like $f$. But modulo $p^k$, the order of the class, it agrees with a form of the lower weight $i(p^2-1)-j(p-1)$, for the group $\Gamma_0(\ell)$.
+
+Take $p=5$ and $\beta_1$, the first class of order 5 that is not in the image of J. It lies in the [stem 38](/classical-stable/stem/38/). Its form is the square of the discriminant $\Delta=q\prod(1-q^n)^{24}$ [@BehrensLaures2009, §5, p. 14]:
+
+$$
+\Delta^2=q^2+2q^3+q^7+q^{12}+2q^{13}+\cdots\pmod5,
+$$
+
+of weight 24. We take $\ell=2$. The forms for $\Gamma_0(2)$ are the polynomials in two of them, at least if one may divide by 2:
+
+$$
+\delta=1+24q+24q^2+96q^3+\cdots,\qquad\varepsilon=q+8q^2+28q^3+64q^4+\cdots
+$$
+
+of weights 2 and 4. The computer finds
+
+$$
+\Delta(q^2)^2-\Delta(q)^2\equiv-\bigl(\delta\varepsilon(\delta^2+\varepsilon)\bigr)^2\pmod5.
+$$
+
+The right side has weight 20, four less than the left, as promised. That it is a square ($-1=2^2$ modulo 5) is a small bonus. (This form of the congruence is ours; both sides agree in their first 60 coefficients, and 7 are enough.) No form of a weight below 20 agrees with the left side.
+
+The method also gives back the $\beta$-family itself: a form with these properties, which also vanishes to a high enough order at $q=0$ and is not congruent modulo $p^k$ to a form of lower weight, comes from a class, if $i$ is not a power of $p$ [@Behrens2009Congruences, Theorem 1.4, p. 4]. (As stated, this leaves out $\beta_1$ itself.) So a question about spheres in dimension 38 becomes one about the coefficients of a power series.
+
 ## Where a class appears, and where a relation begins
 
 A stable class comes from some first sphere. Toda listed these spheres in 1967 for the classes that were new then, for every odd $p$, and deferred the proof [@Toda1967, Proposition 2 and the list on p. 842]. For $p=3$ our [tables of generators](/classical-unstable/) give the same spheres:

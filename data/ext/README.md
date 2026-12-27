@@ -1,6 +1,6 @@
 # The tables of Ext and of the stems: where each comes from
 
-42 files: computed by the atlas, cut from published data, or copied from papers. **None is edited by hand.** The programs' docstrings say what a table means; the fields at the top of each JSON file name its program, its range and its sources. Most files have a test in `tests/`.
+43 files: computed by the atlas, cut from published data, or copied from papers. **None is edited by hand.** The programs' docstrings say what a table means; the fields at the top of each JSON file name its program, its range and its sources. Most files have a test in `tests/`.
 How the tables are used: `SPEC.md` §13.38 and after.
 
 The site does not need any of the programs below: it reads these files. They matter only if a table is to be extended or checked.
@@ -17,6 +17,7 @@ The site does not need any of the programs below: it reads these files. They mat
 | `c2-adams-2` | `ext_c2_groups.py --write`, with the matrices of `ext_c2_maps.py`, the differentials of `ext_c2_adams.py` and the printed tables in `c2-guillou-isaksen` | five minutes, 1 GB |
 | `motivic-r-adams-2` | `ext_motivic_r_adams.py --write`, with the products of `ext_motivic_r_products.py` and the rules of `ext_motivic_r_groups.py`; the printed values it uses are in the first script | two to four minutes |
 | `motivic-c-adams-2` | `ext_motivic_c_adams.py --write`; the printed values it uses are in the script | a second |
+| `stunted-projective-2.txt.gz` (text, no JSON) | `stunted_ext.cpp`, in C++; its head has the command and says what the lines mean; $15\leq n\leq42$. Read by `stunted_projective.py` | three seconds |
 | `low-stems-2` | `low_stems.py` (without `--write`; it writes by default) | reads `motivic-c-large.csv.gz`, `mod-tau-2`, `names-c-2` |
 
 The tests compute only a small range anew. `EXT_FULL=1 uv run pytest tests/test_ext_motivic.py tests/test_ext_subalgebras.py` computes the whole range of the first line (about 70 seconds more).
@@ -144,5 +145,5 @@ The pages that show them, and the rules for what a page may say: `SPEC.md`, in t
   every class of Tables 11.3 and 11.4 in our table.
 - **Differentials, last page, groups**, `data/ext/c2-adams-2.json`, coweights −1 to 8 and stems to 25. `scripts/tables/ext_c2_adams.py` finds $d_r$ on both parts together, as the linear map that commutes with ρ, the underlying map, the transfer and the products with Ext over ℝ; its docstring has the equations. Two printed values go in,
   and 15 bits that stay open are 0 by theorems of Guillou and Isaksen (`decided` in the file). `ext_c2_groups.py` goes from the last page to the groups, an argument of ours that nobody has refereed: [`research/ext-c2-groups.md`](../../research/ext-c2-groups.md). `possible` lists the groups that are left; in coweight 8 only the order is given.
-  `tests/test_ext_c2_adams.py` compares with the groups of the atlas (189 forced, none of the known ones excluded) and, by the cofibre of ρ, with the classical stems; `EXT_FULL=1` runs the programs again and compares Tables 11.3 and 11.4 class by class.
+  `tests/test_ext_c2_adams.py` compares with the groups of the atlas (199 forced, none of the known ones excluded) and, by the cofibre of ρ, with the classical stems; `EXT_FULL=1` runs the programs again and compares Tables 11.3 and 11.4 class by class.
 - **Other checks** in the same test: the first page of the ρ-Bockstein spectral sequence against `motivic-c-2.json`; in coweights below −1 the ρ-torsion over ℝ; the orders of the finite groups in `c2_stable`. `EXT_FULL=1` makes the whole file again. A second program, written separately by another instance of Claude (squares over ℝ from the classical ones, on Borel cohomology), gave the same dimensions and the same ranks of ρ, $h_0$ and $h_1$ in the whole range; it is not in this repository.

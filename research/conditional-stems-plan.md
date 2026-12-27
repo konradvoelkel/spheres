@@ -1,6 +1,6 @@
 # Plans for further conditional Lean work on the stable stems
 
-> 2026-12-26. A to E are built (Konrad, 2026-12-26), E without its step 2; F to I are proposed, and nothing of them is decided. What exists is in `conditional-stems.md`: the stems 109 and 110 at 2, at 3 and as whole groups. Konrad asked for extensive plans.
+> 2026-12-26. A to E are built (Konrad, 2026-12-26), E without its step 2; F and much beyond it since 2026-12-27; G to I are proposed, and nothing of them is decided. What exists is in `conditional-stems.md`: every stem up to 98, and 101, 102, 105, 106, 108, 109 and 110, a few of them only up to two or three groups. Konrad asked for extensive plans.
 > *Conditional* means: a theorem with named hypotheses that are not proved in Lean. No such theorem proves a stem.
 
 ## 1. The answer in short
@@ -10,7 +10,7 @@
 - **It gives no new stem.** Beyond 90 the stem 110 is the only one with complete rows. Everything else there has an open differential, extension or target.
 - **For new stems the gap was naturality** (C, built). "This row means that in homotopy" was a hypothesis. With maps of spectral sequences and their convergence, which mathlib and TauCeti have, it becomes a theorem. That is the package with the
   greatest gain in trust (package C).
-- **Not worth it now:** proofs of single differentials, Toda brackets as real objects, the stems 85 and 86.
+- **Not worth it now:** proofs of single differentials, Toda brackets as real objects.
 - **Recommended order:** A (reader for complete stems), B (cards for the review), C (naturality), D (109 at 2 as its test), then stop and look. E to H only if a stem is to be published that needs them.
 
 ## 2. What was measured
@@ -48,8 +48,7 @@ review by a person is not included anywhere.
 
 ### A. The reader: from complete rows to the group (built 2026-12-26)
 
-`conditional-stems.md` §11: one theorem, 70 generated stems besides 110, the known group in 65 of them. **Open, small:** the five stems 45, 47, 51, 74 and 81. They need either one more input each, as tmf for 110, or a finer theorem that
-also uses the rows for elements killed by 2 and says "one of these two groups".
+`conditional-stems.md` §11: one theorem, 70 generated stems besides 110, the known group in 65 of them. The five stems 45, 47, 51, 74 and 81 have theorems of their own since (§20 and §21 there); 74 and 81 still leave two groups.
 
 ### B. Cards for the review of the hypotheses (built 2026-12-26)
 
@@ -92,7 +91,9 @@ Step 4 is not done in Lean; the blind test of the ledger to the stem 108 was don
   2-primary parts there are unknown.
 - **A known trap for the test.** The stems 75 ($\mathbb Z/9$ across two filtrations) and 81.
 
-### F. Products: the stems 94 and 93
+### F. Products: the stems 94 and 93 (built 2026-12-27)
+
+*Result:* `conditional-stems.md` §18, with maps of homotopy groups in place of a ring, and no brackets. The same tools gave 86, 96, 102, 105 and 106 (§17, §18). The plan was:
 
 - **Goal.** $\pi_*$ as a graded ring in the hypotheses, so that arguments such as $\eta^2u=2v$ are steps and not inputs.
 - **94** ($\mathbb Z/4\oplus(\mathbb Z/2)^5$, ours, no second reader yet): $D\ne0$, $D=\eta^2u$, $2u=0$, and $\eta^2u=\langle2,\eta,2\rangle u=2\langle\eta,2,u\rangle$. In Lean the last equality is one hypothesis; the rest is a page.
@@ -126,8 +127,8 @@ As proposed in `conditional-stems.md` §6: one line below the argument, a link t
 
 ### Not planned
 
-- **85**: its mechanism has no positive test; a referee is needed.
-- **86**: the $d_4$ at (87,11) of $S/2$ is open in LWX's own table. A theorem "if $d_4=0$ then this group, else that group" would be correct and easy, and says what `stems-push.md` §5 says already.
+- **85**: built since as a conditional theorem (§21 there). Its mechanism still has no positive test, so the input needs a referee.
+- **86**: built since (§18 there), without the open $d_4$ of $S/2$; one element of order 2 in filtration 7 decides.
 - **Toda brackets as objects**: need spectra or a triangulated category for the stable stems; TauCeti's work comes first.
 
 ## 4. Order and dependencies
@@ -138,11 +139,11 @@ As proposed in `conditional-stems.md` §6: one line below the argument, a link t
 | D 109 at 2 (built) | C | E |
 | D′ 108, whole (built) | D | F |
 | E 3-primary (built, without the products) | – | D |
-| F 94, 93 | a second reader for 94 | everything |
+| F 94, 93, and 86, 96, 102, 105, 106 (built) | – | everything |
 | G boundary theorem | C, the lists of E | F |
 | H, checker for LWX | C, G; the count of rows first | – |
 
-D is done, and here is a natural end: three whole stems, all complete stems, a review of the inputs, and reading rules that are theorems. What comes next has to be decided again.
+What is left at 2 is what the inputs do not decide: 74, 78, 81 and 98 (two groups), 106 (three), 95 (four), 104 (five), and the stems with open differentials, 99, 100, 103, 107 and from 111 on (123 has a list of three, 124 one of five). More Lean does not help there; a new argument in homotopy would. For the orders of those stems there are bounds (`conditional-stems.md` §25).
 
 ## 5. Rules for all packages
 
@@ -154,6 +155,6 @@ The five rules of `conditional-stems.md` §8, and three from the work on 110 at 
 
 ## 6. For Konrad to decide
 
-1. Whether to stop here, or to go on with one of F to H, or with the products of E.
+1. Whether to stop here, or to go on with G or H, or with the products of E.
 2. The wording for the site (I), before anything is shown.
 3. Whether the inputs should also be read by a person outside; for the seven inputs of 110 at 2 this is perhaps the most useful single question to an expert.

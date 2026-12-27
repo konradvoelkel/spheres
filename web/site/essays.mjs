@@ -90,6 +90,15 @@ export const ESSAYS = [
     ],
   },
   {
+    slug: "the-part-that-repeats",
+    title: "The part that repeats",
+    line: "On every sphere a part of the homotopy groups is periodic, and this part is completely known.",
+    description:
+      "The periodic part of the homotopy groups of each odd sphere and of SU(n), after Mahowald, Thompson and Davis, " +
+      "held against our tables.",
+    notes: [],
+  },
+  {
     slug: "why-quadratic-forms",
     title: "Why quadratic forms appear in motivic homotopy theory",
     line: "An orientation is a unit up to squares, and a degree is a sum of orientations.",
@@ -187,12 +196,138 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "families-of-maps",
+    title: "Families of maps, and one point",
+    line: "Which elements a point can trace while a sphere is mapped to itself, and why gauge groups come in 6, 8 or 16 kinds.",
+    description:
+      "Gottlieb groups of spheres, checked against the tables of the atlas, and the numbers 12, 24, 40, 60 and 120 behind " +
+      "gauge groups over the 4-sphere.",
+    notes: [],
+  },
+  {
+    slug: "a-logarithm-for-units",
+    title: "A logarithm for units",
+    line: "It kills Eisenstein series and multiplies the discriminant by 2073: Rezk's logarithm, with an example by hand.",
+    description:
+      "Rezk's logarithm from the units of a ring spectrum, on K-theory and on modular forms: Euler factors that nobody put " +
+      "in, computed by hand.",
+    notes: [],
+  },
+  {
+    slug: "spheres-from-discs",
+    title: "Exotic spheres from families of discs",
+    line: "How an exotic sphere is glued, what two of its points know, and what it does to the symmetries of other manifolds.",
+    description:
+      "The Gromoll filtration, a Toda bracket that makes exotic spheres, mapping class groups read off from the stable " +
+      "stems, and the exception in dimension 23.",
+    notes: [],
+  },
+  {
+    slug: "stretching-spheres",
+    title: "How far must a sphere stretch?",
+    line: "Hopf invariant d² costs only a stretching of about √d, and η can shrink all volumes from some dimension on. For the third stem this is open.",
+    description:
+      "The size of a homotopy class: Lipschitz constants and the Hopf invariant, " +
+      "maps that shrink volumes, and how long a contraction takes.",
+    notes: [],
+  },
+  {
+    slug: "stems-in-physics",
+    title: "Stems in physics",
+    line: "Phases of matter see η and η², a string on the three-sphere sees ν: what is theorem, what is conjecture, what is physical argument.",
+    description:
+      "Why physicists find the groups Z/2, Z/16 and Z/24: phases of matter and the Anderson dual of the sphere, " +
+      "and a string on S³ with flux k.",
+    notes: [],
+  },
+  {
+    slug: "knots",
+    title: "Knots and the Steenrod square",
+    line: "A knot has a stable homotopy type. Most small knots need only multiplication by 2, the first one that needs η has eight crossings.",
+    description:
+      "How a knot gives a spectrum, why the torus knot T(3,4) needs the Hopf map η, " +
+      "and two knots that only the Steenrod square can tell apart.",
+    notes: [],
+  },
+  {
+    slug: "four-manifolds",
+    title: "Four-manifolds and the stems",
+    line: "The K3 surface is η, a twist of two of them is 12ν, and which intersection forms are possible is a question about maps between spheres.",
+    description:
+      "The K3 surface is η: how equations on four-manifolds become maps between spheres, " +
+      "what this says about the 11/8 conjecture, and a Dehn twist that is 12ν.",
+    notes: [],
+  },
+  {
+    slug: "kinds-of-commutativity",
+    title: "Kinds of commutativity",
+    line: "With a symmetry there is more than one way to be commutative: two for a reflection, five for a quarter turn, and a Catalan number for each cyclic group of prime power order.",
+    description:
+      "Norms, transfers and four rules: how many kinds of commutative ring spectra there are for a finite group, " +
+      "and why Catalan numbers count them.",
+    notes: [],
+  },
+  {
+    slug: "prime-ideals",
+    title: "The primes of the stable homotopy category",
+    line: "Finite complexes have prime ideals as numbers have: a ladder over each prime, two pictures with a symmetry, and one prime that only algebra sees.",
+    description:
+      "Prime ideals of finite spectra: the ladder over each prime number, the picture for a group with p elements, " +
+      "and what is known over a field.",
+    notes: [],
+  },
+  {
+    slug: "how-big-are-the-stems",
+    title: "How big are the stable stems?",
+    line: "Height, width and size of the groups: what is proved, what the tables show, and two conjectures that cannot both be true.",
+    description:
+      "Bounds for the orders and the number of generators of the stable stems, from Adams to a theorem of 2026, next to " +
+      "what our tables show.",
+    notes: [],
+  },
+  {
+    slug: "commutators",
+    title: "Homotopy groups as commutators",
+    line: "Words that become trivial when any letter is removed, modulo the obvious ones: that is πₙ(S²).",
+    description:
+      "Wu's formula for the homotopy groups of the 2-sphere in a free group, with an element of order 2 in π₄ and one of " +
+      "order 3 in π₆.",
+    notes: [],
+  },
+  {
     slug: "permutations",
     title: "Permutations and the first stems",
     line: "A transposition is η, two commuting permutations are η², and a group with 24 elements gives ν.",
     description:
       "How the theorem of Barratt, Priddy and Quillen gives the stable stems 1, 2 and 3 as homology of the symmetric " +
       "group, the alternating group and its double cover.",
+    notes: [],
+  },
+  {
+    slug: "degrees-with-symmetry",
+    title: "Degrees with symmetry",
+    line: "A map that respects a group has one degree for each subgroup. Which lists of numbers occur?",
+    description:
+      "Degrees of equivariant maps between spheres: congruences for a reflection, a triangle and the icosahedron, " +
+      "and a map that no degree sees.",
+    notes: [],
+  },
+  {
+    slug: "matrices-over-the-sphere",
+    title: "Matrices over the sphere",
+    line: "K-theory with stable maps as entries contains the stems once more, and the diffeomorphisms of discs.",
+    description:
+      "Waldhausen's K-theory of the sphere spectrum: the stable stems as a summand, a new class from the Hopf map, " +
+      "and all groups up to degree 18.",
+    notes: [],
+  },
+  {
+    slug: "from-the-sphere-to-the-integers",
+    title: "From the sphere to the integers",
+    line: "Points without an order lead from the stable stems to the integers, and at each step everything dies.",
+    description:
+      "Symmetric products of spheres: Whitehead's conjecture, proved by Kuhn, the spectra that resolve the stable stems, " +
+      "and the way with a finite group acting.",
     notes: [],
   },
   {
@@ -335,24 +470,32 @@ export const ESSAY_GROUPS = [
     [
       "why-24",
       "permutations",
+      "matrices-over-the-sphere",
+      "from-the-sphere-to-the-integers",
       "why-quadratic-forms",
       "eta-is-not-nilpotent",
       "what-tau-is",
       "c2-and-real-motivic",
+      "degrees-with-symmetry",
+      "kinds-of-commutativity",
       "segals-conjecture",
       "slices-and-lines",
       "from-unstable-to-stable",
       "braids",
+      "commutators",
+      "families-of-maps",
+      "stretching-spheres",
+      "a-logarithm-for-units",
       "two-halves-of-zeta",
     ],
   ],
   [
     "Classical stems",
-    ["hopf-fibrations", "image-of-j", "toda-brackets", "odd-primes", "exponents", "the-chromatic-picture", "the-root-invariant"],
+    ["hopf-fibrations", "image-of-j", "toda-brackets", "odd-primes", "exponents", "how-big-are-the-stems", "the-part-that-repeats", "the-chromatic-picture", "prime-ideals", "the-root-invariant"],
   ],
   [
     "Groups, bundles and manifolds",
-    ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "kervaire-invariant-one"],
+    ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "spheres-from-discs", "four-manifolds", "knots", "stems-in-physics", "kervaire-invariant-one"],
   ],
 ].map(([label, slugs]) => [
   label,
@@ -386,14 +529,14 @@ export const ESSAY_PATHS = [
 ].map(([label, slugs]) => [label, slugs.map((slug) => bySlug(slug, `essay path ${label}`))]);
 /** Chapters of the history (their headings) and the essays on the same matter; the links go both ways. */
 export const HISTORY_CHAPTERS = [
-  ["A zero that lasted fourteen years", ["hopf-fibrations"]],
-  ["The path space", ["why-24", "from-unstable-to-stable", "braids"]],
-  ["The groups that act", ["image-of-j", "permutations", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres"]],
+  ["A zero that lasted fourteen years", ["hopf-fibrations", "stretching-spheres"]],
+  ["The path space", ["why-24", "from-unstable-to-stable", "braids", "commutators", "families-of-maps"]],
+  ["The groups that act", ["image-of-j", "permutations", "matrices-over-the-sphere", "from-the-sphere-to-the-integers", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres", "spheres-from-discs"]],
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
-  ["Colours", ["the-chromatic-picture", "the-root-invariant"]],
-  ["The machine", ["reading-an-ext-chart"]],
-  ["An involution enters", ["c2-and-real-motivic", "segals-conjecture"]],
+  ["Colours", ["the-chromatic-picture", "prime-ideals", "a-logarithm-for-units", "the-root-invariant", "the-part-that-repeats", "stems-in-physics"]],
+  ["The machine", ["reading-an-ext-chart", "how-big-are-the-stems", "knots"]],
+  ["An involution enters", ["c2-and-real-motivic", "degrees-with-symmetry", "kinds-of-commutativity", "segals-conjecture"]],
   [
     "Spheres over a field",
     [
@@ -407,7 +550,7 @@ export const HISTORY_CHAPTERS = [
       "maps-between-the-atlases",
     ],
   ],
-  ["The quadratic form comes back", ["kervaire-invariant-one"]],
+  ["The quadratic form comes back", ["kervaire-invariant-one", "four-manifolds"]],
   ["What a space is", ["homotopy-sheaves"]],
 ].map(([label, slugs]) => [label, slugs.map((slug) => bySlug(slug, `history, ${label}`))]);
 {

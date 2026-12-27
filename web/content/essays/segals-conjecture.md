@@ -2,7 +2,7 @@ The row of weight 0 in the table of [$C_2$-equivariant stems](/c2-stable/) can b
 
 ## The question
 
-Let $G$ be a finite group. The finite sets on which $G$ acts can be added (disjoint union) and multiplied (product). With formal differences they form a ring, the Burnside ring $A(G)$. For $G=C_2$ every such set is built from a fixed point and a pair of points that are exchanged, so $A(C_2)$ is $\mathbb{Z}\oplus\mathbb{Z}$ as a group.
+Let $G$ be a finite group. The finite sets on which $G$ acts can be added (disjoint union) and multiplied (product). With formal differences they form a ring, the Burnside ring $A(G)$. For $G=C_2$ every such set is built from a fixed point and a pair of points that are exchanged, so $A(C_2)$ is $\mathbb{Z}\oplus\mathbb{Z}$ as a group. (For other groups see [Degrees with symmetry](/notes/degrees-with-symmetry/).)
 
 A finite $G$-set with $n$ elements gives a covering with $n$ sheets of the classifying space $BG$, and a covering gives an element of the stable cohomotopy $\pi^0(BG)$. So there is a map $A(G)\to\pi^0(BG)$. Segal conjectured that it becomes an isomorphism when $A(G)$ is completed at the ideal of differences of sets with the same number of elements [@Adams1982Segal, §§2–3, p. 202].
 
@@ -49,6 +49,18 @@ The groups $\pi^{C_2}_{n,0}$ were computed by Araki and Iriye with other methods
 The last column has another source. Mahowald computed the stable groups of projective spaces in 1967 to describe the metastable homotopy of spheres [@Mahowald1967Metastable, Table 4.1, p. 6]. The first column of that table, for the projective space that starts in dimension 1, has the same eleven groups. The comparison is ours.
 
 So for example $\pi^{-3}(\mathbb{RP}^\infty)=\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus\mathbb{Z}/8$. And on the other side, $\pi^{C_2}_{n,0}=0$ for $n<0$ is Lin's $\pi^n(\mathbb{RP}^\infty)=0$ for $n>0$. In the equivariant world this zero is obvious, as there are no essential maps from a sphere to a larger one. In the cohomotopy of $\mathbb{RP}^\infty$ it is the hard part.
+
+## What the completion forgets
+
+For $C_2$ the map from $A(G)$ to its completion loses nothing. For other groups it can. The Burnside ring of the icosahedral group $A_5$ has [an element $e$ with $e^2=e$](/notes/degrees-with-symmetry/#the-symmetries-of-the-icosahedron) that has degree 0 on all proper subgroups. In particular it has 0 elements, so it lies in the ideal by whose powers one completes. But $e=e^2=e^3=\cdots$ lies in every power. So $e$ becomes 0 in the completion, and in the cohomotopy of $BA_5$ (our small step). It is a stable map between spheres with $A_5$-action that cannot be seen from the space $BA_5$.
+
+The same happens in K-theory, where the counterpart of Segal's conjecture is a theorem of Atiyah: the completed representation ring is the K-theory of $BG$. What is lost is known too, and Segal described it in 1968 for all compact Lie groups. For a finite group it is the characters that vanish on all elements whose order is a power of a prime [@Segal1968Representation, Proposition 3.10, p. 125]. The smallest example is the cyclic group with 6 elements. Let $L$ be its representation on $\mathbb{C}$ by sixth roots of unity. The character of
+
+$$
+(1-L^2)(1-L^3)
+$$
+
+is zero except on the two elements of order 6. So over $BC_6$ this difference of vector bundles is zero, although it is not zero as a representation.
 
 ## Before stabilizing there is nothing
 

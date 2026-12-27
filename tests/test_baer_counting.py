@@ -1,4 +1,4 @@
-"""The twelve orders that narrow Baer's (table `baer_orders_narrowed_stems_36_50`), each counted again from the orders in the atlas.
+"""The twelve orders that narrow Baer's, each counted again from the orders in the atlas: three are in table `baer_orders_narrowed_stems_36_50`, nine are orders of groups in `unstable_groups_stems_33_50`.
 
 Exponents e of the order 2^e of the 2-primary part. A sum adds them; A -> B -> C exact at B gives e(B) <= e(A) + e(C); and for
 A -> B -> C exact at B, e(A) >= e(B) - e(C).
@@ -23,6 +23,18 @@ SMALLER = {
     (41, 71): 1,  # stem 30, stable
     (43, 72): 0,  # stem 29, stable
 }
+# Baer's ranges where the atlas now has the group (his Tables 2 and 3)
+RANGES = {
+    (8, 44): (3, 5),
+    (8, 45): (9, 12),
+    (8, 46): (17, 19),
+    (21, 70): (5, 6),
+    (2, 52): (5, 6),
+    (4, 49): (12, 13),
+    (4, 53): (11, 12),
+    (4, 54): (14, 17),
+    (20, 69): (6, 7),
+}
 
 
 def test_the_twelve_narrowed_orders() -> None:
@@ -39,13 +51,20 @@ def test_the_twelve_narrowed_orders() -> None:
         }
 
     e |= orders("baer_orders_stems_33_50")
-    # the groups read off Baer's last page: their orders are his
-    for c in tables["unstable_last_page_groups_stems_36_45"]["cells"]:
+    # the groups found from Baer's data: outside RANGES the orders used here
+    # are his
+    for c in (
+        *tables["unstable_last_page_groups_stems_36_45"]["cells"],
+        *tables["unstable_compared_groups_stems_34_49"]["cells"],
+        *tables["unstable_groups_stems_33_50"]["cells"],
+    ):
         log = sum(
             int(m[2] or 1) * int(m[1]).bit_length() - int(m[2] or 1)
             for m in re.finditer(r"Z/(\d+)\)?(?:\^(\d+))?", c["value"]["plain"])
         )
         e[c["target"]["n"], c["source"]["i"]] = (log, log)
+    settled = {k: e[k] for k in RANGES}
+    e |= RANGES
 
     def total(*keys: tuple[int, int]) -> Range:
         return sum(e[k][0] for k in keys), sum(e[k][1] for k in keys)
@@ -65,7 +84,9 @@ def test_the_twelve_narrowed_orders() -> None:
     got[21, 70] = cut((21, 70), 0, total((43, 72), (22, 71))[1])
     got[20, 69] = cut((20, 69), 0, e[41, 71][1] + got[21, 70][1])
 
-    assert got == orders("baer_orders_narrowed_stems_36_50")
+    # (8, 44) was left between 2^3 and 2^4; its group has order 2^4
+    assert got.pop((8, 44)) == (3, 4) and settled.pop((8, 44)) == (4, 4)
+    assert got == settled | orders("baer_orders_narrowed_stems_36_50")
     for key, (lo, hi) in got.items():
         assert (lo, hi) != e[key]
     # each note names Baer's range
@@ -91,4 +112,4 @@ def test_the_narrower_order_is_the_one_shown() -> None:
             ]
             assert widths[:1] == sorted(widths)[:1]
             seen += len(widths) > 1
-    assert seen >= 12
+    assert seen >= 3

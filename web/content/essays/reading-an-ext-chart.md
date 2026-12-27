@@ -78,6 +78,40 @@ single entry in this range [@Ravenel2003, Corollary 4.4.50]. The first hidden mu
 There $h_2g$ and $h_0h_2g$ look like a $\mathbb{Z}/4$, but $\nu\bar\kappa$ has order 8, because
 $4\nu\bar\kappa=\eta^3\bar\kappa\neq0$.
 
+## One formula behind many differentials
+
+The argument for $d_2(h_4)$ used that $\sigma\sigma=-\sigma\sigma$. Every square has such a symmetry, and it can be used in general. Ext has operations $\mathrm{Sq}^i$, for $0\leq i\leq s$ on a class $x$ of filtration $s$. The top one is the square, $\mathrm{Sq}^s(x)=x^2$, and the bottom one doubles the internal degree: $\mathrm{Sq}^0(h_j)=h_{j+1}$. If $x$ lies in stem $n$, then $\mathrm{Sq}^i(x)$ lies in stem $2n+s-i$ and filtration $s+i$.
+
+Let $k=s-i$, and write $n+k+1=2^{4a+b}\cdot(\text{odd number})$ with $0\leq b\leq3$. Put $v=8a+2^b$, the number that also counts the vector fields on the sphere $S^{n+k}$, plus one. It says how the top cell of a projective space is attached, and it is attached by a generator of the [image of J](/notes/image-of-j/) in stem $v-1$. Let $a_v$ be the class of this generator: $h_0,h_1,h_2,h_3$ for $v=1,2,4,8$. For a class $x$ that survives, Bruner's formula, after Mäkinen, says [@Bruner1984Differential, Theorem 2.2, p. 272]
+
+$$
+d\,\mathrm{Sq}^i(x)=\begin{cases}a_v\,\mathrm{Sq}^{i+v}(x)&\text{if }v\leq k,\\0&\text{if }v>k.\end{cases}
+$$
+
+(We leave out a condition for large $v$. If $x$ itself has a differential $d_rx$, there are two more terms, $\mathrm{Sq}^{i+r-1}(d_rx)$ and, for $v=k+1$, $a_v\,x\,d_rx$.) One needs to know the operations. For $c_0$, $d_0$ and $e_0$ they are
+
+$$
+\mathrm{Sq}^3,\dots,\mathrm{Sq}^0(c_0)=c_0^2,\ h_0e_0,\ f_0,\ c_1,\qquad\mathrm{Sq}^4,\dots,\mathrm{Sq}^0(d_0)=d_0^2,\ 0,\ r,\ 0,\ d_1,
+$$
+
+$$
+\mathrm{Sq}^4,\dots,\mathrm{Sq}^0(e_0)=e_0^2,\ m,\ t,\ x,\ e_1
+$$
+
+[@BrunerNassauTilson2020, Proposition 4, p. 5; @Bruner1984Differential, Theorem 3.4, p. 273]. Now a few differentials cost one line each. The lines are our own evaluation of the formula:
+
+| Class | is | $n+k+1$ | $v$ | $k$ | Result |
+|---|---|---|---|---|---|
+| $h_{j+1}$, $j\geq1$ | $\mathrm{Sq}^0(h_j)$ | $2^j+1$ | 1 | 1 | $d_2(h_{j+1})=h_0h_j^2$ |
+| $f_0$ | $\mathrm{Sq}^1(c_0)$ | 11 | 1 | 2 | $d_2(f_0)=h_0\cdot h_0e_0=h_0^2e_0$ |
+| $c_1$ | $\mathrm{Sq}^0(c_0)$ | 12 | 4 | 3 | survives |
+| $d_1$ | $\mathrm{Sq}^0(d_0)$ | 19 | 1 | 4 | $h_0\,\mathrm{Sq}^1(d_0)=0$ |
+| $e_1$ | $\mathrm{Sq}^0(e_0)$ | 22 | 2 | 4 | $d_3(e_1)=h_1\,\mathrm{Sq}^2(e_0)=h_1t$ |
+
+The first row is the theorem of Adams on the Hopf invariant. For $j=1,2$ the product $h_0h_j^2$ is zero, and $h_2$, $h_3$ survive; from $j=3$ on it is not. (In the first row $h_j$ stands for a class that need not survive when $j\geq4$. The extra terms then have higher filtration.) In the last row $e_0$ has a differential of its own, but its term is $\mathrm{Sq}^1(h_1^2d_0)=0$.
+
+The last row is Bruner's discovery of 1983. Until then the published tables let $e_1$ survive, and with it $\eta t$. Two stems changed: $\pi^s_{37}$ lost a $\mathbb{Z}/2$ and became $(\mathbb{Z}/2)^2$ at the prime 2, and $\pi^s_{38}$ became $\mathbb{Z}/4\oplus\mathbb{Z}/2$ [@Bruner1984Differential, Corollary 4.2, p. 274]. [Our table](/classical-stable/stem/37/) has these values.
+
 ## What to take from a chart
 
 - The number of circles in a stem $n>0$ bounds the order.

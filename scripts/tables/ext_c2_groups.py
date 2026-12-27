@@ -25,6 +25,8 @@ subgroup T (`tower`).
  4. Products with the negative coweights (`products`). If g is a class in the stems below 8 and coweights -9 to -2 and r one over R that detects an element
     of order 2^n, then g r is in L_n. For r in the coweights 8 to 11 the order is that over R (`motivic-r-adams-2.json`).
  5. Counting (`count`). If all groups that are left have dim gr(2^n M) = dim U_n, then V_n = U_n. If they are killed by 2^n, all classes are in L_n.
+ 6. Cells (`cells`). The kernel of the fixed point map is the image of pi_c of the stunted projective spectrum P_(-w), and rho collapses its lowest cell. For
+    known elements x of the classical stems there are elements e on the k-th cell above it with rho^k e = the transfer of x and 2^n e = 0 (`lifts`).
 
     uv run python scripts/tables/ext_c2_groups.py --write    # data/ext/c2-adams-2.json, about five minutes, 1 GB
     uv run python scripts/tables/ext_c2_groups.py --check
@@ -78,6 +80,27 @@ SPELLED = {
     r"\tau h_1^2 d_0": ["th1", "h1", "d0"],
     r"\tau^2 P h_0 h_2": ["t2h0", "Ph2"],
 }
+# elements x of the classical stems, each the only class of its degree (stem, filtration): 2^n x = 0, and whether 2x = 0 and eta x = 0
+ELEMENTS: dict[str, tuple[int, int, int, bool]] = {
+    "nu^2": (6, 2, 1, True),
+    "sigma^2": (14, 2, 1, True),
+    "eta_4": (16, 2, 1, False),
+    "nu_4": (18, 2, 3, False),
+    "sigmabar": (19, 3, 1, True),
+    "kappabar": (20, 4, 3, False),
+    "nu nu_4": (21, 3, 1, True),
+    "eta kappabar": (21, 5, 1, False),
+    "nu sigmabar": (22, 4, 1, True),
+    "eta^2 kappabar": (22, 8, 1, False),
+    "sigma eta_4": (23, 4, 1, False),
+    "nu kappabar": (23, 5, 3, False),
+}
+# 2^n kills x on the cell -13 of P_-15: research/ext-c2-groups.md, section 8
+ON_THIRD_CELL = {"kappabar": 3, "nu_4": 1, "sigmabar": 1}
+FIRST = (
+    7,
+    23,
+)  # the group in (23,16): research/ext-c2-groups.md, section 8, step 14
 NONE = 99  # a filtration above all
 Rows = dict[Degree, list[tuple[Vector, int, Vector]]]
 
@@ -182,6 +205,25 @@ class Reader:
         return out
 
 
+def lifts(name: str, w: int) -> list[tuple[int, int]]:
+    """Pairs (k, n): in the weight w there is e with rho^k e = the transfer of the element x, a unit multiple allowed, and 2^n e = 0. The proofs are in
+    `research/ext-c2-groups.md`, section 8. With the lowest cell -w split off (4 | w, or 8 | w), what holds in the weight w - 1 holds one cell higher.
+    """
+    _, _, n, short = ELEMENTS[name]
+    out = [(0, 1 if w % 2 else n)]
+    if w % 4 == 0:
+        out.append((1, 1))
+    if short and (w % 2 or w % 4 == 0):
+        out.append((1 + (w % 2 == 0), 1))
+    if w % 8 in (7, 0):
+        up = int(w % 8 == 0)
+        if name in ON_THIRD_CELL:
+            out.append((2 + up, ON_THIRD_CELL[name]))
+        if name == "sigma^2":
+            out.append((4 + up, 1))
+    return sorted(out)
+
+
 def combination(some: list[Vector], k: int) -> Vector:
     return A.combine(k, some)
 
@@ -264,6 +306,8 @@ class Bounds:
                     self.count(x)
             if "products" not in self.off:
                 self.products()
+            if "cells" not in self.off:
+                self.cells()
 
     # coweight 0
 
@@ -599,6 +643,89 @@ class Bounds:
         if d == a.degree and r == self.page.coordinates(a.vector, d):
             return 1  # research/ext-r-groups.md, step (d)
         return over_r().get(d[:2])
+
+    # elements on the cells of the stunted projective spectra
+
+    def power_of_rho(self, k: int, v: Vector, x: Cell, f: int) -> Vector:
+        for i in range(k):
+            v = self.by("rho", v, (x[0], x[1] - i), f)
+        return v
+
+    def cells(self) -> None:
+        """The class of e: rho^k e has the class z in the filtration f. In a filtration g < f either rho^k is injective on the page, so e has no class
+        there, or each class has a lift y, found here before, with rho^k y = 0 and 2^n y = 0, which is subtracted. In f itself e is known up to the
+        kernel of rho^k, which must be in L_n."""
+        for x in self.size:
+            c, s = x
+            done: list[tuple[int, int, int, Vector]] = []  # k, n, f, v
+            some = [
+                (k, n, name)
+                for name, (stem, *_) in ELEMENTS.items()
+                for k, n in lifts(name, s - c)
+                if stem + k == s
+            ]
+            for k, n, name in sorted(some):
+                stem, f = ELEMENTS[name][:2]
+                d = (c, stem, f)
+                m = self.t.transfer.get(d)
+                if not self.there(d) or f not in self.size[x] or not m:
+                    continue
+                (image,) = m
+                assert image is not None, name
+                if not S.inside(self.page, image, d):
+                    continue
+                z = self.page.coordinates(image, d)
+                if not z:
+                    continue
+
+                def down(g: int, v: Vector, x: Cell = x, k: int = k) -> Vector:
+                    return self.power_of_rho(k, v, x, g)
+
+                free = all(
+                    down(g, v)
+                    or inside(
+                        v,
+                        span(
+                            u
+                            for i, j, h, u in done
+                            if i < k and j <= n and h == g
+                        ),
+                    )
+                    for g in self.size[x]
+                    if g < f
+                    for v in elements(self.full(x, g))[1:]
+                )
+                all_v = elements(self.full(x, f))
+                found = [v for v in all_v if down(f, v) == z]
+                same = all(
+                    inside(v, self.small[x][n][f])
+                    for v in all_v
+                    if not down(f, v)
+                )
+                if free and found and same:
+                    self.order(x, n, f, found[0])
+                    done.append((k, n, f, found[0]))
+        self.four_times_kappabar()
+        # the lift u of the class that a hidden extension by rho takes to the generator of Z/16 in (22,15): 16 u = 0
+        ((u, _, _),) = self.rows("rho", FIRST, 8)
+        self.order(FIRST, 4, 8, u)
+
+    def four_times_kappabar(self) -> None:
+        """On the cell -13, 4 i kappabar = eta^2 kappabar on the cell -15: the transfer in the weight 15, and rho takes the one in the weight 16 to it. The
+        element has the filtration of z, and 2 kills it, which leaves one class."""
+        c, s, f = 7, *ELEMENTS["eta^2 kappabar"][:2]
+        image = self.t.transfer[c, s, f][0]
+        assert image is not None
+        z = self.page.coordinates(image, (c, s, f))
+        for k in (0, 1):
+            x = (c, s + k)
+            (v,) = (
+                v
+                for v in elements(self.full(x, f))
+                if self.power_of_rho(k, v, x, f) == z
+                and not self.double(v, x, f)
+            )
+            self.multiple(x, 2, f, v)
 
     # the end
 

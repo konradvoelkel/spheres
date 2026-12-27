@@ -49,7 +49,7 @@ $O(n)\to O(2n)\to V_{2n,n}$ gives $q+1$, and so does the comparison below. The t
 $\pi^s_{q-n+1}$, from the splitting off of $S^{n-1}$. With it the values would be integral.
 
 **Limits.** The letters A, B, C in the table stand for groups that depend on more than $n$ modulo 16 and need Proposition 4.1 there. The memoir says that not all extensions are settled. Its row $k$ goes beyond our comparison from $k=15$ on: the 131 cells use
-the rows 1 to 14 only. A second source or a computation of our own for the rows 15 to 29 would be right before entering them.
+the rows 1 to 14 only. Several entries of the table are wrong (errata `mahowald_1967_table_4_1_*`), so what the atlas has from it rests on a computation of our own, and the table confirms it: [`stunted-projective-groups.md`](stunted-projective-groups.md).
 
 ### 2.2 The root invariant (theorem)
 
@@ -149,6 +149,8 @@ So ordinary homology is built from the double loop space of a sphere. There are 
 
 Table 4.2 of the memoir gives $\pi_{n+k}(S^n)$ at 2 for $23\leq k\leq40$ and $n\geq12$. In the stems 23 to 28 all 87 cells we can compare agree (helper's program, run again). Beyond stem 32 the atlas has few groups. But the same authors' stable stems of 1967 are wrong in the stems 33, 34, 37, 38, 40 and 41
 (our correction `mahowald_tangora_1967_table_1_1_2`), and this table uses the stable stems of its time. Only the summand $\pi_{k+1}(P_n)$ could be taken from it, with the stable part from today's tables.
+
+Compared on 2026-12-27 with our 2-primary groups in the stems 33 to 40, $n\geq12$ (table read on the page images, the summands $\pi_{k+1}(P_n)$ from Table 4.1). Of the 147 cells of `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49` and `unstable_last_page_groups_stems_36_45` 69 agree: 12, 14, 15, 11, 1, 2, 14 and 0 in the stems 33 to 40. In 7 the order agrees and the group does not, in 53 the order differs, and in 18 the table has no entry, or it or Table 4.1 has a blank or a letter. Of `near_stable_groups_stems_35_87` the 2-primary parts of 6 cells agree and 3 differ, all in stem 38. The orders in the cells $(20,35)$ and $(16,36)$ of `exact_orders_stems_34_50` agree too. `/new-results/` does not count the cells that agree.
 
 ## 3. Other candidates
 

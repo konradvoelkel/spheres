@@ -66,7 +66,7 @@ The stable cohomotopy of $\mathbb{RP}^\infty$ is zero in positive degrees, $\mat
 
 **In the atlas (ours).** Together with the splitting of tom Dieck (from general knowledge; to be read) it says for weight 0, at the prime 2 and for $n>0$:
 $$\pi^{C_2}_{n,0}\cong\pi^s_n\oplus\pi^s_n\oplus\pi^s_n(\mathbb{RP}^\infty).$$
-The last group stands in the first column of Mahowald's table of 1967, which we now use for $\operatorname{SO}(n)$:
+The last group stands in the first column of Mahowald's table of 1967, which we compare with our groups of $\operatorname{SO}(n)$:
 
 | $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|

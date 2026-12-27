@@ -1,6 +1,6 @@
 # What's new
 
-One entry per release, newest first. Each release is a tag of the repository; the footer of every page names the release it was built from, or "Unreleased" with the commit.
+One entry per release, newest first. Each release is a tag of the repository; the footer of every page names the release it was built from, or "Unreleased" with the commit. What the atlas concludes itself, not refereed and without a claim of originality, is on [New results](/new-results/).
 
 The statements of the atlas proved in Lean, day by day ([progress](/progress/) has the rest):
 

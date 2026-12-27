@@ -26,7 +26,7 @@ from atlas.kinds import (
     transform,
 )
 from conftest import real_atlas
-from hypothesis import HealthCheck, event, given, settings
+from hypothesis import HealthCheck, event, example, given, settings
 from hypothesis import strategies as st
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -330,6 +330,9 @@ conditions = st.recursive(
     st.permutations(NAMES),
     st.fixed_dictionaries(dict.fromkeys(NAMES, small)),
 )
+@example(
+    "(((a % a) // 1) and (not m))", NAMES, dict.fromkeys(NAMES, 0) | {"m": 1}
+)
 def test_early_tests_never_drop_a_solution(
     src: str, params: list[str], env: dict[str, int]
 ) -> None:
@@ -340,7 +343,7 @@ def test_early_tests_never_drop_a_solution(
         for i in range(len(params))
     )
     if stopped:
-        with contextlib.suppress(ZeroDivisionError):
+        with contextlib.suppress(ExprError):  # undefined, as 0 % 0: no solution
             assert not compile_expr(src, set(NAMES))(env)
 
 

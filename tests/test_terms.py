@@ -335,6 +335,30 @@ def test_tidy_resolves_a_bare_cell_symbol(atlas: Atlas) -> None:
     assert T.tidy(t, res) == t
 
 
+@pytest.mark.parametrize(
+    ("value", "shown"),
+    [
+        ("K^M_2/2 + K^M_1/2", "0"),
+        ("K^M_2/24 + Z/2", "Z/2"),
+        ("(H^{5,6}/24 + K^M_8/2) . ?", "H^{5,6}/24 . ?"),
+        ("Z/2 . K^M_1/12", "Z/2"),
+        ("K^M_2 + K^M_0/2", "K^M_2 + K^M_0/2"),  # not a quotient; n = 0
+    ],
+)
+def test_quotients_of_divisible_groups_are_dropped(
+    value: str, shown: str, atlas: Atlas
+) -> None:
+    A = atlas
+    t = A.plain_term(value)
+    assert t is not None
+    got = T.drop_quotients(t, lambda s, n: A.zero_mod(s, n, "C"))
+    assert T.render_plain(got, A.voc) == T.render_plain(
+        T.parse(shown, A.voc), A.voc
+    )
+    # over the reals nothing is dropped
+    assert T.drop_quotients(t, lambda s, n: A.zero_mod(s, n, "R")) == t
+
+
 def test_a_normal_form_is_remembered_only_without_a_resolver(
     atlas: Atlas,
 ) -> None:

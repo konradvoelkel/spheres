@@ -12,7 +12,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 The class of the identity of `S^{p,q}` is an element of `C2Pi p q p q`. Its underlying class is the
 class of a map `I^p → S^p` that collapses exactly the boundary and is injective off it, that is
 of a homeomorphism of the cube modulo its boundary with the sphere, so it is a generator
-of `π_p(S^p)` up to a self-homeomorphism: it has infinite order (`TauCeti.orderOf_sphereGenLoopClass`).
+of `π_p(S^p)` up to a self-homeomorphism: it has infinite order
+(`TauCeti.orderOf_sphereGenLoopClass`).
 -/
 
 @[expose] public section
@@ -93,7 +94,8 @@ lemma continuous_idSphereCube : Continuous (idSphereCube p q hq) :=
 coordinates (under the reindexing `c2UnderlyingIndex`) lie on the boundary of the smaller cube. -/
 lemma mem_boundary_iff_idx (t : Fin p → I) :
     t ∈ Cube.boundary (Fin p) ↔
-      (fun i : Fin (p - q) ↦ t (c2UnderlyingIndex p q hq (Sum.inl i))) ∈ Cube.boundary (Fin (p - q)) ∨
+      (fun i : Fin (p - q) ↦ t (c2UnderlyingIndex p q hq (Sum.inl i))) ∈
+        Cube.boundary (Fin (p - q)) ∨
       (fun j : Fin q ↦ t (c2UnderlyingIndex p q hq (Sum.inr j))) ∈ Cube.boundary (Fin q) := by
   constructor
   · rintro ⟨k, hk⟩
@@ -137,13 +139,13 @@ lemma idSphereCube_injOn (t t' : Fin p → I) (h : idSphereCube p q hq t = idSph
   · exact congrFun hN i
   · exact congrFun hM j
 
-/-- `idSphereCube : I^p → Sᵖ` is surjective when `p - q ≠ 0`. -/
-lemma idSphereCube_surjective [NeZero (p - q)] : Function.Surjective (idSphereCube p q hq) := by
+/-- `idSphereCube : I^p → Sᵖ` is surjective when `p ≠ 0`. -/
+lemma idSphereCube_surjective [NeZero p] : Function.Surjective (idSphereCube p q hq) := by
   intro z
   have hΨ := isSmashMap_cubeSmashMap (p - q) q
   obtain ⟨⟨tN, y⟩, hw⟩ := hΨ.surjective ((c2UnderlyingHomeomorph p q hq).symm z)
   by_cases hz : (c2UnderlyingHomeomorph p q hq).symm z = RepSphere.pt (p - q) q
-  · have hp : 0 < p := by have := NeZero.ne (p - q); omega
+  · have hp : 0 < p := NeZero.pos p
     refine ⟨fun _ ↦ 0, ?_⟩
     rw [(idSphereCube_eq_pt_iff p q hq _).2 ⟨⟨0, hp⟩, Or.inl rfl⟩]
     rw [← c2UnderlyingHomeomorph_pt p q hq, ← hz, Homeomorph.apply_symm_apply]
@@ -197,7 +199,8 @@ theorem c2UnderlyingHom_idLoop_orderOf :
     (idSphereCube_eq_pt_iff p q hq) (idSphereCube_injOn p q hq)
     (idSphereCube_surjective p q hq)
   have hloop : (⟨⟨idSphereCube p q hq, continuous_idSphereCube p q hq⟩,
-        fun t ht ↦ (idSphereCube_eq_pt_iff p q hq t).2 ht⟩ : GenLoop (Fin p) (Sphere p) (Sphere.pt p)) =
+        fun t ht ↦ (idSphereCube_eq_pt_iff p q hq t).2 ht⟩ :
+          GenLoop (Fin p) (Sphere p) (Sphere.pt p)) =
       GenLoop.map ⟨ψ, ψ.continuous⟩ hψ (TauCeti.sphereGenLoop p) :=
     Subtype.ext (ContinuousMap.ext fun t ↦ by
       erw [GenLoop.map_apply, TauCeti.sphereGenLoop_apply]; exact hΛ t)
@@ -385,7 +388,8 @@ end Reflection
 section Assembly
 
 /-- `π_k(S^k) ≅ ℤ` for `k ≥ 2`. -/
-theorem spherePi_self' (k : ℕ) [NeZero k] (hk : 2 ≤ k) : Nonempty (Additive (SpherePi k k) ≃+ ℤ) := by
+theorem spherePi_self' (k : ℕ) [NeZero k] (hk : 2 ≤ k) :
+    Nonempty (Additive (SpherePi k k) ≃+ ℤ) := by
   obtain ⟨m, rfl⟩ : ∃ m, k = m + 2 := ⟨k - 2, by omega⟩
   exact spherePi_self m
 

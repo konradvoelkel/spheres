@@ -1,6 +1,6 @@
 # Unstable groups from the unstable Adams spectral sequence
 
-> **State:** a plan (2026-12-26). Konrad asked for a prototype of the unstable Adams spectral sequence at 2 for every sphere. Reading showed that the first half of it exists in print, so the plan starts from there. Stages 1 and 2 are done (§7) and the groups they force are in the atlas; whether to go on is open.
+> **State:** a plan (2026-12-26). Konrad asked for a prototype of the unstable Adams spectral sequence at 2 for every sphere. Reading showed that the first half of it exists in print, so the plan starts from there. Stages 1 and 2 are done (§7), and so are the cells with two candidates that a comparison with a known group settles (§8); these groups are in the atlas. All spheres at once, in two independent ways: §10 (in the atlas) and §11.
 
 ## 1. What exists
 
@@ -88,8 +88,285 @@ The first two are the same group, as $\pi_i(S^2)\cong\pi_i(S^3)$. The 18: $(16,4
 
 **No differential after $d_8$** in the 25 places: for degree reasons one is possible in 18 of them, always into the filtrations 17 to 19 of the stem 35 or 21 to 23 of the stem 43. There the page has one class in each filtration, and it suspends to a class of the stable summand $\mathbb{Z}/8$, the image of $J$, which is no boundary.
 
-**Two more within reach,** remarked by the second reader, not worked out: $(15,43)$ is $\mathbb{Z}/8\oplus\mathbb{Z}/2$ or $\mathbb{Z}/16$, and its class of filtration 21 maps to a generator of the stable $\mathbb{Z}/8$; $(3,45)$, the same group as $(2,46)$, is $\mathbb{Z}/4\oplus\mathbb{Z}/2$ or $\mathbb{Z}/8$, and 4 kills the 2-primary part of $\pi_i(S^3)$, $i>3$. In both a longer differential is still to be excluded.
+**So,** by the rule of §4: few groups are forced, and the cheapest part of stage 3 adds little. The splittings of $\pi_i(S^2)$, $\pi_i(S^4)$ and $\pi_i(S^8)$, tried on all lists, contradict none and settle one more cell, $(2,34)$. Two other tools, the exponent of $S^3$ and the suspension, do more (§8).
 
-**A taste of stage 3.** The splittings of $\pi_i(S^2)$, $\pi_i(S^4)$ and $\pi_i(S^8)$, tried on all lists, contradict none and settle one more cell, $(2,34)$: it is $\pi_{36}(S^3)$, whose 2-primary part $(\mathbb{Z}/2)^3$ the atlas has. The atlas does not carry it to $S^2$ by itself.
+## 8. Two candidates, one comparison (2026-12-27)
 
-**So,** by the rule of §4: few groups are forced, and the cheapest part of stage 3 adds little. The other tools of stage 3 (James's sequence, the stable group, exponents) were not tried.
+32 more groups, table `unstable_compared_groups_stems_34_49`. The argument is ours; nobody outside has refereed it. `scripts/tables/unstable_comparison.py` repeats it by trying all choices, and prints for each longer differential the map that excludes it; `tests/test_unstable_comparison.py` runs it on saved pages. Groups are 2-primary parts, $x_f$ is an element whose class has filtration $f$, and cells are $(n,s)$.
+
+**What is used.**
+
+- (a) Doubling takes $F^f$ to $F^{f+1}$, and is $h_0$ on the last page (§7). So the order of $2G$ is at least $2^r$, $r$ the rank of $h_0$ on the page. It is larger only if some $2x$ has a class that is no $h_0$-multiple; then $h_0$ is 0 on the class of a suitable $x$, and $2x$ lies at least two filtrations higher.
+- (b) The suspension and James's map $H$ are maps of spectral sequences, and composition obeys a Leibniz rule (Baer, Propositions 2.1 and 2.2, v1, pp. 3–4). The values on the last page are in the data. A map of spectral sequences may raise the filtration: a class that goes to 0 on the page stands for elements that go somewhere higher, and both programs allow every such value.
+- (c) The last page of the data has the order of the known group in the stable stems 20, 25 to 28, 35 to 38, 40 to 45, 48 and 49, and in the cells $(3,25)$, $(19,27)$, $(21,26)$, $(21,27)$, known from Mimura, Mori and Oda. So every class there survives and is no boundary, whatever the length of the differential.
+- (d) $\pi_*(S^3)$ has no element of order 8 (James 1957, Corollary 1.22, p. 80, with $n=2$; stated for all homotopy groups of $S^{n+1}$, $n$ even).
+
+**Longer differentials.** The data end with $d_8$. Baer's arXiv v1 does not say what happens after that; the manuscript in the data set does (`paper/lambda.tex`, "Higher differentials"): longer ones are possible for degree reasons, and are ruled out by work not all of whose details the author has verified. So we exclude them ourselves. In each cell all $d_r$, $r>8$, that the degrees allow, in and out, have a target that is nonzero under a map to a page of (c), or sources that carry no such differential. A target that is hit goes to one that is hit, so it is not hit. For the three cells asked about first:
+
+1. $(15,43)$, page $10,21,22,23$. Into it: only the classes 21, 22, 23 can be hit, from the filtrations 4 to 6 of the stem 44; they suspend to the three classes of $\pi^s_{43}\cong\mathbb{Z}/8$. Out of it: only $d_{12}(x_{10})$, into filtration 22 of the stem 42; that class suspends to a nonzero one of $\pi^s_{42}$.
+2. $(3,45)$, page $9,10,24$. Into it: $d_{14}$ from filtration 10 of the stem 46 into 24; under $H$ the class 24 goes to $(5,43)$ and on to the class 23 of $\pi^s_{43}$. Out of it: from 9 and 10 into the classes 22 and 23 of the stem 44. The class 23 goes under $H$ to a nonzero one of $\pi^s_{42}$. For 22 the sources are cycles: $x_9$ is the product of the class of filtration 5 in $(3,25)$ and that of filtration 4 in the stable stem 20 (`data/compositions.csv`: `3_25_5,28_20_4,3_45_9`), both permanent by (c), so it stands for a composition of an element of $\pi_{28}(S^3)$ with $\bar\kappa$; and $x_{10}=h_0x_9$.
+3. $(3,41)$, page $10,11,20,21$. Into it: 20 and 21, nonzero in $\pi^s_{41}$. Out of it: $d_9$ into 19 of the stem 40, nonzero in $\pi^s_{40}$.
+
+In the other cells the targets are nonzero in the stable stem, except these. Under $H$: filtration 15 and 16 of the stem 36 of $S^{10}$, in $(19,27)$; 15 of the stem 36 and 16 of the stem 37 of $S^{11}$, in $(21,26)$ and $(21,27)$; 13 of $(19,43)$ and 15 of $(19,44)$, in the stable stems 25 and 26. For 14 of $(19,44)$ and for 13 and 14 of $(21,44)$ the sources are the classes of filtration 3, 4 and 5 in the stem 45. All of them come from $S^{17}$, where the stem 44 ends with filtration 6; so they carry no $d_r$, $r>8$, there, and none on $S^{19}$ and $S^{21}$. No such differential is possible in or out of $(9,37)$, $(9,45)$, $(21,37)$ and the cells $n\ge30$ in the stems 37 and 38.
+
+**The groups.**
+
+1. *$S^3$ and $S^2$.* On $(3,45)$ $h_0x_9=x_{10}$, so there is an element of order 4; the order is 8 and by (d) the group is not $\mathbb{Z}/8$: $\mathbb{Z}/4\oplus\mathbb{Z}/2$. On $(3,41)$ the candidates are $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$ and $\mathbb{Z}/8\oplus\mathbb{Z}/2$; by (d) the first. The Hopf bundle gives $(2,46)$ and $(2,42)$, and $(2,34)$ from $\pi_{36}(S^3)$, $(\mathbb{Z}/2)^3$ (`stem_33_low_spheres`). The atlas does not carry these by the rule `classical_hopf_iso`, because that rule is stated on the integral base and a 2-primary value is on a base of its own; the tables therefore list the cells of $S^2$, as this one does.
+2. *Stem 43*, $n=15,16,17,35,37$. The page is the tower $21,22,23$ and one or two classes in filtrations below 11 with $h_0=0$. By (a) $2G$ is larger than $h_0$ shows only if some $2x$ has class 21. Such an element suspends to a generator of $\pi^s_{43}\cong\mathbb{Z}/8$, which is not divisible by 2. So $|2G|=4$, and the group is $\mathbb{Z}/8\oplus\mathbb{Z}/2$ for $n=15,17$ and $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$ for $n=16,35,37$.
+3. *Stem 49*, $n=37,38,42,43$. The classes 24 and 25 go to the two of $\pi^s_{49}\cong(\mathbb{Z}/2)^2$, where all doubles are 0. So no $2x\ne0$ lies in $F^{24}$, and $h_0$ on the classes 3, 4, 5 gives $\mathbb{Z}/8$, $\mathbb{Z}/8$, $\mathbb{Z}/4$, $\mathbb{Z}/2$ beside $(\mathbb{Z}/2)^2$.
+4. *Stem 37*, $n=30,31,32$. A double not seen by $h_0$ lies in $F^5$ and involves the class that goes to filtration 5 of $\pi^s_{37}\cong(\mathbb{Z}/2)^2$; doubles are 0 there. So $|2G|$ is 2, 1, 1.
+5. *Stem 38*, $n=30$ to $33$. Such a double comes from filtration 4 and lies in $F^6$ with a class that goes to filtration 6 of $\pi^s_{38}\cong\mathbb{Z}/2\oplus\mathbb{Z}/4$; but the only double $\ne0$ there has filtration 5. So $|2G|=2^4,2^4,2^7,2^4$, the smaller of the two candidates' values.
+6. *$(9,45)$*, page $7,7,7,8,9$ with $h_0$ from the third 7 to 8. A double not seen by $h_0$ is $2x$, of class 9, with $x$ in the class of one of the first two or their sum. These suspend to 0 on the page, so $x$ goes to $F^8\pi^s_{45}=F^9\pi^s_{45}$, of order 2, and $2x$ to 0; but the class 9 stays nonzero. So $|2G|=2$: $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$.
+7. *Stem 44*, $n=19,21,30,34$. $\pi_{61}(S^{17})\cong\mathbb{Z}/8$ (`unstable_last_page_groups_stems_36_45`), and its class 4 goes to the class 4 on $S^n$ and on to a generator of $\pi^s_{44}\cong\mathbb{Z}/8$. So the generator has an image of order 8 in $G$ and $G=\mathbb{Z}/8\oplus K$, $K$ the kernel of stabilization. For $n=19,21$ $K$ is the part $14,15$ or $13,14$ with $h_0=0$: $(\mathbb{Z}/2)^2$. For $n=30,34$ an $x_6$ in $K$ has the tower $6,\dots,10$ or $6,7,8$ under $h_0$, as many classes as $K$ has: $\mathbb{Z}/32$, $\mathbb{Z}/8$.
+8. *$(10,37)$*, page $6,7,7,7,8$, $h_0=0$. Only $2x_6$, in filtration 8, is open. The class 6 comes from $\pi_{44}(S^7)\cong(\mathbb{Z}/2)^3$, so some $x_6$ has order 2, and $2F^7\subset F^9=0$: $(\mathbb{Z}/2)^5$.
+9. *$(9,37)$*, page $5,6,7$, $h_0=0$. If $2x_5\ne0$, it has the class 7, which stays nonzero on $S^{10}$; but there all doubles are 0 by 8: $(\mathbb{Z}/2)^3$.
+10. *$(11,37)$*, page $6,7,7,16$, $h_0=0$. The first three classes come from $S^{10}$, so from elements of order 2, and $2F^{16}=0$: $(\mathbb{Z}/2)^4$.
+11. *$(21,37)$*, page $5,6,7,11$ with $h_0$ from 5 to 7. Only $2x_7$, in filtration 11, is open. The class 7 comes from $S^{10}$, so from an element of order 2, and $2x_{11}=0$: $\mathbb{Z}/8\oplus\mathbb{Z}/2$.
+12. *$(11,36)$*, page $5,6,14,15$, $h_0=0$; three candidates. The classes 5 and 6 come from $\pi_{45}(S^9)\cong(\mathbb{Z}/2)^2$, and $2F^{14}\subset F^{16}=0$: $(\mathbb{Z}/2)^4$.
+13. *$(10,36)$*, page $5,5,6,6,14,15,16$ with $h_0$ from 14 to 16. Only a $2x$ of class 14 is open. That class stays nonzero on $S^{11}$, where all doubles are 0 by 12: $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^4$.
+
+**Second reading** (2026-12-27), another instance of Claude: with a program of its own, and without knowing the results, it found the same 32 groups. It compares all spheres of a stem at once and uses the suspension, the known groups, the exponent of $S^3$ and, for $(2,34)$, the Hopf bundle. In the stems 1 to 32, with all unstable groups of the stem withheld, it found the known group in 306 of 403 places, left it among several in 97 and contradicted it in none (42 more were too large). The exclusion of longer differentials without the map to $\mathbb{S}/2$ is from this reading; nobody has read it a second time.
+
+**Check.** In 19 other places with two candidates the atlas has the group from another source ($(3,33)$ and near the stable range). The comparison with the stable group leaves exactly that group in all 19. The orders agree with Baer's tables in all 32.
+
+**What rests on what.** All on Baer's $E_8$ page with its maps, and so on his $d_2$ to $d_8$. For some of these he needs the map to the Adams spectral sequence of $\mathbb{S}/2$ (Theorem 2.5 there, with a sketch of a proof), above all on $S^3$ and $S^5$; our own steps do not use it. On other groups that we concluded: step 7 on $(17,44)$, step 8 on $(7,37)$, step 12 on $(9,36)$, steps 9 to 11 on step 8, step 13 on step 12.
+
+**Not settled by this,** of the cells with two candidates: $(3,36)$ and $(3,37)$ with their copies $(2,37)$ and $(2,38)$, $(7,44)$, $(13,37)$, $(17,36)$, $(19,38)$, $(21,38)$, $(25,37)$, $(25,38)$, $(25,44)$, $(26,37)$, $(29,36)$, $(37,44)$. In each the second candidate passes the comparison with the stable group and with the neighbours that were tried. Cells with three or more candidates were not worked out; in a trial the comparison left one group in ten of them: $(13,36)$, $(15,37)$, $(19,37)$, $(26,43)$, $(38,43)$, $(18,44)$, $(34,49)$, $(39,49)$, $(40,49)$, $(41,49)$. Longer differentials were not looked at there, so they are not in the atlas.
+
+## 9. Beyond stem 50: the metastable range (2026-12-27)
+
+**What is new.** 233 integral groups $\pi_{n+s}(S^n)$ with $51\le s\le89$, most of them with $5\le s-n\le12$: `metastable_groups_stems_51_89` (192) and `metastable_groups_stems_61_67` (41). Four infinite families in which the suspension to the stable group is an isomorphism: `metastable_stabilization_iso`.
+
+**The families, with proof.** Let $s=n+k$. $E^\infty\colon\pi_{n+s}(S^n)\to\pi^s_s$ is an isomorphism at 2 for
+
+| $k$ | $n$ | whole groups |
+|---|---|---|
+| 4 | $5$ mod 8, $n\ge5$ | isomorphism |
+| 5 | $4$ mod 8, $n\ge12$ | isomorphism |
+| 11 | $1$ mod 8, $n\ge9$ | isomorphism |
+| 12 | $0$ mod 8, $n\ge8$ | $\pi^s_s\oplus\mathbb{Z}/3$ |
+| 13 | $15$ mod 16 | isomorphism |
+
+*Proof.* Here $s\le3n-4$, so $\pi^s_{s+1}(P_n)\to\pi_{n+s}(S^n)\to\pi^s_s\to\pi^s_s(P_n)$ is exact at 2. $\mathrm{Ext}(P_n)$ is $0$ in the stems $n+k$ and $n+k+1$ (computed for all $n$ mod 16; for these $k$ nothing else matters), so both outer groups are $0$. At an odd prime $p$ and $n$ odd the group is stable, as $s<p(n+1)-3$. For $n$ even it is $\pi_{n+s-1}(S^{n-1})\oplus\pi_{n+s}(S^{2n-1})$ (Serre), and the second summand is the $p$-part of $\pi^s_{k+1}$: $0$ for $k=5$, $\mathbb{Z}/3$ for $k=12$. ∎
+
+**The kernel.** `scripts/stems/metastable_groups.py` has $K=\pi^s_{n+j}(P_n)$ for $5\le j\le13$ and all $n$ mod 16, and computes $\mathrm{Ext}(P_n)$ beside it. In 124 of the 144 places $\mathrm{Ext}$ with its $h_0$ is the group. In the other 20, all with $n+j\equiv6,7$ mod 8, the cell in dimension $n+j$ or $n+j+1$ supports differentials; their number is known from the image of $J$, and with it all agree. In Mahowald's Table 4.1 (1967) one place differs: $\pi_{n+11}(P_n)$, $n\equiv12$ mod 16, is printed as $\mathbb{Z}/16\oplus\mathbb{Z}/8$. There is an $h_0$-tower of length 5, and the order is $2^7$; so it is $\mathbb{Z}/32\oplus\mathbb{Z}/4$, in agreement with the known $\pi_{34}(S^{12})$.
+
+**What each group rests on.** The 2-primary stable stems and the filtrations of their classes, for all. The brackets $\langle\alpha,2,\theta_5\rangle$ of Isaksen, Wang and Xu in the stems 68 to 72 and 76 to 79 and for $\pi_{161}(S^{77})$. Our own stable groups in the stems 82 and 84 to 87. Baer's preprint for 29 groups of the second table.
+
+**Two readings.** The second reader wrote own programs, found all groups again, and repaired two steps (the bracket with $\kappa$; the class of order 2 in the stem 71). In three places of a list of two candidates, which is not in the atlas, it found the order wrong by a factor 2.
+
+**Open next to this.** The classes $p_1$ (70), $x_1$ (79), $h_2h_4h_6$ (81), $gh_6+h_2e_2$ (83), $h_1f_2$ (85) and $h_1^2c_3$ (87): does each lift to the spheres with $s-n\le12$? A second source for $\theta_5$ on $S^{55}$ and $S^{56}$.
+
+## 10. All spheres at once, stems 33 to 50 (2026-12-27)
+
+439 more groups, table `unstable_groups_stems_33_50`. The argument is ours and unrefereed; everything rests on Baer's data (pages, products, maps $E$, $H$, $P$). Groups are 2-primary parts, cells are $(n,s)$, and $x_f$ has a class of filtration $f$.
+
+**Carrying representatives.** For a cell and each $j$ two subspaces of the last page are kept in each filtration: classes that have a representative $x$ with $2^jx=0$ (or $2^jx\in F^{f+r}$), and classes that detect some $2^jx$; each with a lower and an upper bound.
+
+1. $E$, $H$, $P$, $y\circ-$, and $-\circ z$ for a suspension $z$ are homomorphisms on homotopy groups, so they commute with doubling. For $H$ this is so because it is induced by a map of loop spaces. $-\circ z$ for other $z$ is not used.
+2. They move filtration by $0$, $-1$, $+1$ and the filtration of the factor. A lower bound goes forward along the image on the last page. An upper bound goes back to the preimage. If the image on the page is $0$, the element may go to something of higher filtration, and nothing is concluded.
+3. Representatives of order $2^j$ can be added, so the classes that have one form a subspace.
+4. A factor of a product must be a class of an element: one that may support a differential of any length is not used. The first version overlooked a circle here ($4\_38\_6=\nu_4\circ7\_35\_5$ and $H(4\_38\_6)=7\_35\_5$); the cells that depended on it are left out.
+
+In each cell all filtered groups within the bounds are listed; their common part gives new bounds; repeat until nothing changes. Then the exact sequences $\pi_{i+1}(S^{2n+1})\to\pi_{i-1}(S^n)\to\pi_i(S^{n+1})\to\pi_i(S^{2n+1})$ are used for the orders and the groups, and the splittings for $n=2,4,8$.
+
+**Counting ranks.** Write $o$ for $\log_2$ of the order and $r$ for the number of cyclic summands. From $\Omega^2S^5\{2\}\simeq\Omega^2S^3\langle3\rangle\times W_2$ and the fibration $W_2\to S^3\to\Omega^2S^5$: with $t(i)=r(\pi_iS^5)+\log_2|E^2\pi_{i-2}(S^3)|$,
+$$t(i)+t(i+1)=o(\pi_iS^3)+o(\pi_{i-2}S^3)+o(\pi_{i+1}S^5).$$
+So $t$ is an alternating sum of orders. The rank of $E^2$ on the last page bounds its image from below, and with the exact sequences from above. Together with exponent 4 on $S^3$ this gives the groups of $S^3$ and $S^5$. In the same way for $S^9$. This is a second way to the groups, with other input than the first.
+
+**Longer differentials.** Baer's §4.6 says that no $d_r$ with $r>8$ occurs up to the stem 50, and gives no proof. Each one that the degrees allow is excluded here by a map or a product, or the cell is left out. One by hand: $d_{12}$ from filtration 10 of $(5,47)$ to 22 of $(5,46)$. Let $y\in\pi_{51}(S^3)$ have the class of filtration 23, whose stable image is $\eta\rho_{47}$. If $H(y)=0$, then $y$ is a suspension and $y=\eta_3\circ Ez$ with $z\in\pi_{50}(S^3)$. The stable image of $z$ has order at most 4. But $\eta a=\eta\rho_{47}$ needs an $a$ of order 32. So $H(y)\ne0$, and the only class of $(5,46)$ from filtration 22 on is the one of filtration 22, which therefore survives. The suspension carries this to $(6,46)$, $(7,46)$ and $(8,46)$.
+
+**Decided by the theorem of §13:** $d_{12}=0$ from filtration 5 of $(7,35)$ to 17 of $(7,34)$, on which $(6,34)$, $(7,34)$, $(8,34)$, $(4,37)$ and $(9,35)$ hang; the long differentials at $(10,40)$, $(9,47)$, $(21,47)$, $(3,50)$, $(27,50)$; $d_6=0$ on the class of filtration 3 in the stem 47 for $33\le n\le36$.
+
+**Four kernels.** At $(18,32)$, $(26,40)$, $(34,48)$ (filtration 5) and $(20,49)$ (filtration 8) the proof data give the rank of a differential and leave its value on one of two classes $e_0,e_1$ open (a non-empty `linear_part`); the chart shows one choice. None of the groups except that of $(20,49)$ depends on them: with all four open at once the program finds the same groups. They can be decided. In the first three, $H(e_0)$ is the class of a generator $\rho$ of $\mathbb{Z}/32\subset\pi^s_{15}$, up to $\eta\kappa$, and $H(e_1)=0$. For $m=n-1\equiv1$ mod 4, $[\iota_m,\iota_m]=E(w)$ with $H(w)=\eta$, so $P(\rho+a\eta\kappa)=E(w\circ\beta)$ with $H(w\circ\beta)=\eta\rho+a\eta^2\kappa\ne0$; if $P$ were 0, this would lie in $HP(\pi_{16})=2\pi^s_{16}=0$. So $e_0+e_1$ does not survive, and $e_1$ does, as the chart shows. At $(20,49)$ the chart shows $e_0$, and $e_0+e_1$ survives: $E$ onto $(21,49)$ is surjective ($\pi^s_{29}=0$ at 2), $E(e_0)=0$, and $E(e_1)$ survives; a preimage of lower filtration differs from one of filtration 8 by $P(\theta_4)$. So the group is $\mathbb{Z}/2\oplus\pi_{70}(S^{21})=\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$.
+
+**$(3,49)$.** The programs leave $(\mathbb{Z}/2)^6$ and $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$. The class of filtration 13 is $\alpha\circ\bar\kappa^2$, $\alpha\in\pi_{12}(S^3)$ of filtration 5. If it led some $2y$, then $2y\circ\eta=0$. But $\bar\kappa^2\eta$ is detected by $z$ in filtration 10 (Isaksen, Table 24), and the product with $\alpha$ is the class of filtration 15 of $(3,50)$, not 0. So the exponent is 2, and $(2,50)$ and $(4,49)=(3,49)\oplus(7,46)$ follow.
+
+**Five by hand.** On $(15,38)$ the programs leave two groups: $4\nu\bar\kappa\ne0$ in $\pi^s_{23}$ and $P(4\nu\bar\kappa)\ne0$, so the class of filtration 8 that suspends to $P(2\nu\bar\kappa)$ has a double of filtration 10; with $h_0$ from 7 to 8 this is $\mathbb{Z}/8$ beside $\mathbb{Z}/16$. On $(17,38)$ $P$ takes the class of filtration 7 to one whose double is $P$ of the class of filtration 10: again $\mathbb{Z}/8$. $(8,45)$ is $(7,45)\oplus(15,38)$, and in the same way $(8,39)$ is $(7,39)\oplus(15,32)$. On $(3,50)$ a third double of filtration 12 would make the rank at least 5 and the number of doubles at most 2. On $(5,48)$ the open $d_4$ is zero by the orders of the neighbours, and the count gives one double.
+
+**Checks.** With the stable stems as the only groups given, the reader's program finds 408 known groups in the stems 1 to 32 and 86 in the stems 33 to 50, none wrong. That a group agrees with several programs tests the arguments, not Baer's data, which all share. `scripts/stems/unstable_propagation.py` derives 398 of the 439 groups again and writes each chain of steps down; `tests/test_unstable_propagation.py` checks the chains from saved data, without the program. The test names the other 41 and what they rest on: §14, a product, a count of ranks, or a search over all cells with an argument by hand (§15).
+
+## 11. A second way through all spheres, stems 33 to 50 (2026-12-27)
+
+Two more programs, written without sight of each other's results or of §10. They confirm 172 of the 217 groups of §10, contradict none, and settle 20 cells that the atlas did not have then; these are listed below. All counts compare with the first version of the table of §10, with its 217 groups. The first is `scripts/stems/unstable_neighbours.py`, with `unstable_pages.py` and `unstable_structures.py`. The second is not kept in the repository.
+
+**The method.** For a cell take all abelian 2-groups with a filtration whose quotients are the last page, with $2x=h_0x$ up to filtration $\ge f+2$, up to isomorphisms that are the identity on the page. A map between two cells is a homomorphism that shifts the filtration and has the published map as leading term. A group is struck out if a neighbour has no group left that admits such a homomorphism; repeat until nothing changes. No exact sequence is used. The maps, with their shift:
+
+| Map | Shift | Condition |
+|---|---|---|
+| $E$ | 0 | |
+| $H$, to $S^{2n-1}$ | $-1$ | |
+| $P$, from $S^{2n+1}$ | $+2$ | |
+| $\alpha\mapsto\alpha\circ\beta$ | filtration of $\beta$ | $\beta$ a suspension, $1\le t\le17$, $t\le n+s-2$; if $2^k\beta=0$, then $2^k$ kills the map |
+| $\beta\mapsto\alpha\circ\beta$ | filtration of $\alpha$ | $\beta$ of any stem $t\le50-s$; that $2^k\alpha=0$ kills the map is used only for $t\le n+s-2$ |
+
+Whether a homomorphism exists is a linear problem in a finite group; `tests/test_unstable_structures.py` compares the solver with brute force.
+
+**What is left out.** Cells with an open differential; places where the rank of a differential is published but not its kernel (`linear_part` in the proof chains), and what later differentials make of them; cells that a $d_r$, $r\ge9$, could touch. Such a differential counts as excluded if the known order equals that of the page, if the target is detected in a place that is not hit, or if the source is spanned by images and products of permanent cycles. The first program leaves out 220 cells for this up to stem 51, the second only 26 up to stem 50.
+
+**What came out.** Input: 608 known groups, those of the stems $\le32$ that could be used, the stable ones, and some metastable ones.
+
+- The first program leaves one group in 224 unstable cells of the stems 33 to 50 that were not input, the second in 250. The 224 are among the 250, with the same groups. In 230 of the 250 the atlas has a group by now, always the same one.
+- Blind, with only the stable groups put in: the first program strikes out no known group. Of the unstable cells it lists, the true group is the only one left in 372 of 436 in the stems $\le32$ and in 86 of 115 above. This run was made with a stricter rule for uncertain kernels, which left out a few more cells. The second also loses none. The *orders* of the known groups were used against late differentials even there.
+
+**The 217 groups of §10.** Both programs: 155. Only the second: 17: $(4,42)$, $(4,47)$, $(9,39)$, $(10,39)$, $(11,39)$, $(12,39)$, $(29,39)$, $(30,39)$, $(31,39)$, $(32,39)$, $(35,48)$, $(36,48)$, $(37,48)$, $(38,48)$, $(39,48)$, $(40,48)$, $(45,50)$. Neither: 45: $(2,44)$, $(2,49)$, $(3,43)$, $(3,48)$, $(3,50)$, $(4,39)$, $(4,46)$, $(4,48)$, $(5,38)$, $(5,39)$, $(5,43)$, $(5,46)$, $(5,47)$, $(5,48)$, $(6,40)$, $(6,41)$, $(6,44)$, $(7,36)$, $(7,43)$, $(7,46)$, $(8,36)$, $(8,37)$, $(8,38)$, $(8,46)$, $(9,34)$, $(9,43)$, $(10,33)$, $(10,34)$, $(11,35)$, $(13,35)$, $(13,42)$, $(14,42)$, $(15,45)$, $(16,45)$, $(17,45)$, $(18,45)$, $(19,45)$, $(21,49)$, $(30,49)$, $(35,42)$, $(36,49)$, $(37,46)$, $(41,50)$, $(42,50)$, $(43,50)$. These rest on §10 alone as far as our two programs go. Where the first program has a list for such a cell, the group of §10 is on it.
+
+**Not in that version of the atlas,** and in the table of §10 now. By both programs:
+
+| $(n,s)$ | 2-primary group | $(n,s)$ | 2-primary group |
+|---|---|---|---|
+| $(14,35)$ | $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}$ | $(35,40)$ | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}$ |
+| $(18,42)$ | $(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{2}$ | $(41,46)$ | $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{5}$ |
+| $(19,34)$ | $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}$ | $(41,47)$ | $\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}$ |
+| $(28,34)$ | $\mathbb{Z}/16\oplus(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{3}$ | $(42,47)$ | $\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}$ |
+| $(28,45)$ | $(\mathbb{Z}/16)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}$ | $(42,48)$ | $\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}$ |
+| $(32,41)$ | $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{7}$ |  |  |
+
+By the second program only:
+
+| $(n,s)$ | 2-primary group | $(n,s)$ | 2-primary group |
+|---|---|---|---|
+| $(25,41)$ | $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}$ | $(31,40)$ | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{9}$ |
+| $(27,40)$ | $(\mathbb{Z}/4)^{2}\oplus(\mathbb{Z}/2)^{6}$ | $(32,40)$ | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{12}$ |
+| $(28,40)$ | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}$ | $(33,40)$ | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{9}$ |
+| $(29,40)$ | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}$ | $(34,40)$ | $\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}$ |
+| $(30,40)$ | $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}$ |  |  |
+
+The orders are in Baer's ranges. Five of the first eleven are settled by a program behind §10 as well.
+
+**What this does not test.** All programs, those of §10 included, rest on one data set, that of an unrefereed preprint: the last page, the maps and the compositions. Agreement tests the programs and the argument, not the data. The rules were read once by a further instance of Claude, on paper; it found none false and named conditions, which are kept.
+
+**Baer's data, computed again.** One reader computed the Ext groups again in his whole range, the maps and products to $s+f\le58$, and replayed the 123,622 steps of the proofs of the differentials; none fails up to the stem 51. Two defects were found that touch no order: $(20,49)$ above, and `rank.csv` lacks a class of $\mathrm{Ext}(\mathbb{S}/2)$ in the stem 49. Of 26 differentials entered by hand all are proved, the last one, $d_3$ on $(10,46)$, filtration 14, as follows.
+
+**$d_3$ in the 46-stem of $S^{10}$.** Write $x$ for the class of $(10,46)$ in filtration 14 and $y$ for that of $(10,45)$ in filtration 17. $d_3(x)$ is 0 or $y$. On $S^9$ a class $a'$ of the stem 46, filtration 13, has $d_4(a')$ with $E(d_4(a'))=y$. Its suspension $a=E(a')$ is a product of two classes on the last page, $\alpha\circ\beta$ with $\alpha$ in $(10,18)$, filtration 5, and $\beta$ in $(28,28)$, filtration 8 (also with $\kappa$ and with $\bar\kappa$ as the second factor); so $d_4(a)=0$ by the Leibniz rule. If $d_3(x)$ were 0, $y$ would live to $E_4$ and $d_4(a)=y\ne0$. So $d_3(x)=y$, and the class of $(10,47)$ in filtration 10 has $d_3=a$: both as in Baer's data. Even without this no group would depend on it: a comparison of all 864 maps and products at $S^{10}$ shows the same page from $E_5$ on in both cases.
+
+## 12. An obstruction that vanishes after K(1)-localization (2026-12-27)
+
+56 more integral groups in the stems 69 to 87, table `metastable_groups_stems_69_87`. Ours and unrefereed. Notation of §9: $s=n+k$, $K$ is the part that dies stably, and everything is at 2.
+
+**Theorem.** Let $s\ge1$, let $x\in\pi^s_s$ go to $0$ in $\pi_sL_{K(1)}\mathbb{S}$, and let $\varphi\colon\pi^s_s\to\pi^s_s(P_n)$ be the obstruction to a lift to $S^n$. Then $\varphi(x)$ goes to $0$ in $\pi_sL_{K(1)}P_n$.
+
+*Proof.* $\varphi$ is induced by a map of spaces $QS^0\to QP_n$: the second stage of the Goodwillie tower of the identity at $S^n$ is a principal fibration over $QS^n$, and one takes $n$ loops of its classifying map. Let $C$ be the fibre of the unit map $QS^0\to\mathrm{Im}J\times\mathbb{Z}$. As $\pi_*\mathrm{Im}J\to\pi_*L_{K(1)}\mathbb{S}$ is injective in positive degrees, $x$ comes from $\pi_s(C)$. Miller and Priddy ("On $G$ and the stable Adams conjecture", §4, p. 342) state $KO^*(C)=0$, with reference to Snaith. So $\Sigma^\infty C$ is $K(1)$-acyclic, and $C\to QP_n\to\Omega^\infty L_{K(1)}P_n$ is null. ∎
+
+**Use.** Let $x$ lift to $S^{n+1}$ and not to $S^n$. Then $\varphi(x)=i_*\beta\neq0$, $i$ the bottom cell of $P_n$ and $\beta\in\pi^s_k$. In $\pi_*L_{K(1)}P_n$, computed from $KO_*P_n$ and $\psi^3$:
+
+- $n\equiv0$ mod 4: $i_*$ is injective on the image of $J$ and the classes $\mu$, $\eta\mu$.
+- $n\equiv1$ mod 4: not 0 on $\rho$, $\eta\rho$, $\mu$, $\eta\mu$ ($\rho$ in degrees 7 mod 8); 0 in degrees 3 mod 8 and on $\eta^2\rho$.
+- $n\equiv2$ mod 4: injective in degrees 7 mod 8; in degrees 3 mod 8 the kernel has order 2; $\mu$ goes to a class $\ne0$, and $\eta\rho$, $\eta^2\rho$, $\eta\mu$ go to 0.
+
+Where $\pi^s_k$ has nothing else, such an $x$ lifts. For $k\le12$ the rest is $\nu^2$, $\epsilon$ and $\eta\epsilon$, and with the other arguments of §9 only $p_1$ (stem 70; on $S^{57}$, $S^{59}$ to $S^{61}$) and $h_2h_4h_6$ (stem 81; on $S^{73}$, $S^{74}$) need a computed algebraic Hopf invariant.
+
+**Larger spheres.** A section of $\pi_{n+s}(S^n)\to\pi^s_s$ suspends to one on every larger sphere. So one split group settles all larger spheres in the stem where the classes of the next stem lift. Of the groups known before, 272 are of this kind and all agree; $\pi_{144}(S^{67})$, $\pi_{145}(S^{68})$, $\pi_{161}(S^{76})$ and $\pi_{162}(S^{76})$ are new by this alone.
+
+**Two readings.** The first version used Baer's preprint and a periodicity in $n$ that is not proved. The second reader proved the theorem, did without both for $k\le12$, and looked for a counterexample among the known groups. There is none, but few classes are born in the places that the theorem excludes. 49 groups with $13\le k\le16$ still rest on Baer's data, 26 of them also on the periodicity; they are not in the atlas.
+
+**Not read:** Snaith's proof of $KO^*(C)=0$ (LNM 496); that the second stage is principal is from memory (Goodwillie, Calculus III).
+
+## 13. Images of J under P (2026-12-27)
+
+Ours and unrefereed; at 2. $P^m$ is the real projective space, $P\colon\pi^s_s\to\pi_{2n+s-1}(S^n)$ in the stable range is $b\mapsto[\iota_n,\iota_n]\circ b$, and $v$ is the 2-adic valuation.
+
+**Theorem.** Let $n$ be even, $s=4m-1$, and $z$ the element of order 2 in the image of $J$ in $\pi^s_s$. Then $P(z)\ne0$
+
+- for $n\equiv2$ mod 4, $n\ge6$, $s\equiv7$ mod 8;
+- for $n\equiv0$ mod 4, if $q\ge3+v(j)$, where $j=(n+s+1)/4$ and $2^{q+1}$ is the order of $KO_{n+s}(P^n)$.
+
+*Proof.* Mahowald (Ann. of Math. 116 (1982), pp. 65–66) has maps $\Omega^nS^n\to QP^{n-1}$, compatible with the filtrations, that are the stabilization on the quotients. If $P(z)=0$, then $z=H(y)$, and $z$ on the top cell of $P^n$ is the image of an element of $\pi^s_{n+s}(P^n)$. In the $K(1)$-local homotopy of $P^n$ that element gives $c\in C=KO_{n+s}(P^n)$ with $(\psi^3-1)c=0$. $C$ is cyclic and $\psi^3=9^j$ on it. The value on the top cell is an odd multiple of $z$ only if $c$ generates $C$; so $2^{q+1}$ divides $9^j-1$, that is, $q+1\le3+v(j)$. In the first case take $KU$: $C$ is $\mathbb{Z}/2^{n/2}$, and $\psi^3-1=3^i-1\equiv2$ mod 4, $i=(n+s+1)/2$ odd. ∎
+
+**Use.** $P(z)$ has filtration at least 2 more than $z$, and $E(P(z))=0$. If every class of higher filtration in its cell is stably not 0, the class $P(z)$ on the page survives, so no differential hits it. This makes 51 differentials zero that Baer's data leave open, and fixes 19 orders that he gives as ranges; with the steps of §10 it leaves one group at 30 more places. An example: $x=\sigma'\circ\zeta'$ in the stem 34 of $S^7$ has order 8, as in the stems 10, 18 and 26, since $P(4\zeta')=\pm E(4x)$ on $S^8$.
+
+**Two readings.** The first version had $q>3+v(j)$ and a longer proof; the one here is the second reader's, who also reproduced the 51 zeros and the orders with programs of its own. 56 known groups and 124 classes on the last pages could contradict the theorem, and none does. The groups come from the programs of §10; the second reader checked the orders and only a part of the groups.
+
+**Not read:** Snaith and Kuhn, whom Mahowald cites for the maps. $KO_*(P^n)$ was computed again; $\psi^3$ on it is from memory (Adams, Vector fields on spheres).
+
+**Left over** with two groups: $(18,40)$. The others that were open here follow in §14 and §15.
+
+## 14. Elements of order 8 and 16 from J (2026-12-27)
+
+Ours and unrefereed; at 2. $J$ is the fibre of $\psi^3-1$ on $KO$, and $v\colon\pi_{n+s}(S^n)\to J_s(P^{n-1})$ comes from Mahowald's map $\Omega^nS^n\to QP^{n-1}$ (§13); it is compatible with $E$ and with $H$. Here $s>n$.
+
+**Rule.** Let $2^e$ kill $J_s(P^{n-1})$, and let $D\in\pi_{n+s}(S^n)$ have order exactly $2^e$ with $v(D)$ of order $2^e$. If the group has an element $y$ of order at least $2^{e+1}$, then it contains $\mathbb{Z}/2^{e+1}\oplus\mathbb{Z}/2^e$.
+
+*Proof.* $v$ is 0 on the element of order 2 in $\langle y\rangle$, since that is a multiple of $2^ey$, and not on the one in $\langle D\rangle$. So the two cyclic groups meet in 0. ∎
+
+**The exponent.** For $s\equiv6$ mod 8, $KO_s(P^m)=0$ and $J_s$ is a quotient of $KO_{s+1}$: exponent 16 in the stem 38 and, for $m\le10$, in the stem 46. For $s\equiv2$ mod 8, $J_s$ is an extension of $KO_s(P^m)=\mathbb{Z}/2$ by $\mathbb{Z}/8$, which splits: the generator comes from the bottom cell, where it lifts to an element of order 2. So the exponent is 8. For $m=15$ the top cell splits off and adds $J_{s-15}(S^0)$. The table on p. 98 of Mahowald's paper is not used.
+
+**The element $D$.** It lies at the foot of the tower of $h_0$ in high filtration.
+
+- *Value.* On $S^5$ to $S^7$ take $\nu_n\circ\rho_{39}$, on $S^9$ to $S^{12}$ $\sigma_n\circ\rho_{31}$ and $\sigma_n\circ\rho_{39}$, on $S^{8k+1}$ in the stems 34, 42, 50 the suspension of an element whose $H$ generates the image of $J$. From sphere to sphere the tower continues by $E$ and $h_0$, and $KO_{s+1}(P^{p-1})\to KO_{s+1}(P^p)$ is an isomorphism or has index 2 in the same places. So $v(D)$ generates the cyclic summand of order $2^e$.
+- *Order.* $8\nu_n=0$ for $n\ge5$ and $16\sigma_n=0$ for $n\ge9$. In the other cases with $s\equiv2$ mod 8, $8D$ could only be the stable class $\eta\circ\mu$, whose value in $KO_s$ is not 0, while $v(8D)=0$.
+- *Survival.* If a later differential hit the tower, $2^{e-1}D$ would lie in the filtration of $\eta\circ\mu$ or be 0, against its value.
+
+**Some groups need more.**
+
+- *$(16,34)$, $(16,42)$.* Let $y$ have order 16. $S^{17}$ has exponent 8 there, so $8y=P(w)$, and $H(8y)=0$ gives $2w=0$. $v(8y)=0$. If the $e$-invariant of $w$ is not 0, compare with $D'=E(4D)$, $D$ on $S^{15}$: it dies on $S^{17}$, so $D'=P(w')$ with $w'$ of the same $e$-invariant, and $v(P(w))=v(D')\ne0$, a contradiction. If it is 0 and $w\ne0$, the filtrations of $8y$ and $P(w)$ differ.
+- *$(22,38)$.* If $y$ had order 32, $16y$ would lie in filtration 8 or more, where $v$ is injective; but $v(16y)=0$.
+- *$(14,38)$.* The programs leave a second group, $\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$. On $S^{15}$ a multiple of 4 is detected in filtration 11, and it is $4E^2(z)$ with $z$ on $S^{13}$; so $4E(z)$ on $S^{14}$ is not in the tower, and the multiples of 4 are not cyclic.
+- *$(11,47)$.* $J_{47}(P^{10})=\mathbb{Z}/16$, so stably $16y$ is not the element of order 2 in the image of $J$, because $Q S^0\to QP^\infty\to QS^0$ is an equivalence (Kahn–Priddy; from memory, not read). An element $t$ of order 16 with $8t$ stably that element would be $16y=8t$ if $y$ had order 32.
+
+- *$(10,47)$.* If $y$ had order 32, $16y$ would lie in filtration 9 or more with $E(16y)=0$ and $H(16y)=0$, by $(11,47)$ and since $16$ kills $(19,38)$; there $H$ is injective on the kernel of $E$.
+
+**Where it is used.** $(16,34)$, $(18,34)$, $(9,38)$, $(10,38)$, $(11,38)$, $(13,38)$, $(14,38)$, $(22,38)$, $(7,42)$, $(15,42)$, $(16,42)$, $(17,42)$, $(9,46)$, $(11,47)$, $(29,50)$, $(30,50)$, $(31,50)$, $(34,50)$; $(10,47)$ and $(6,43)$ follow by exact sequences. The table `unstable_groups_stems_33_50` has all of them, and 23 more groups that the programs of §10 leave alone once the differentials of §13 are known.
+
+**Two readings.** Two further instances of Claude read the rule without sight of each other. Both found it right; one supplied the order and the value of $D$, which the first version stated without proof, and replaced the element $D$ on $S^7$.
+
+## 15. The tower at the top splits off, and more groups by hand (2026-12-27)
+
+Ours and unrefereed; at 2, on Baer's data; notation of §10 and §14, $x_f$ has a class of filtration $f$. $k\,l\dots$ in a table stands for $\mathbb{Z}/2^k\oplus\mathbb{Z}/2^l\oplus\cdots$.
+
+**Theorem.** Let $n$ be odd, $s\in\{34,38,42,46,50\}$, $2^e$ the order of the part of $J_s(P^{n-1})$ that comes from $KO_{s+1}$. In the cells below the tower of $h_0$ at the top of the page is a direct summand $\mathbb{Z}/2^e$, and $v$ sends it isomorphically onto that part: $s=34$, $n=3,\dots,13$; $s=38$, $n=7,\dots,29$; $s=42$, $n=3,\dots,17$; $s=46$, $n=7,9,11$; $s=50$, $n=3$ and $7,\dots,23$.
+
+*Proof.* If $T=\mathbb{Z}/2^e$ has a generator whose value generates a quotient of order $2^e$, then $T$ maps isomorphically and splits off. $KO_{s+1}(P^m)$ is cyclic for $m$ even, and $P^m\to P^{m+2}$ multiplies a generator by $2^d$, where $2^d$ is the quotient of the orders. *Start:* an element of $\pi_{n+s}(S^n)$ whose $H$ generates the image of $J$ (on $S^8$, $S^{16}$) or is $\eta\rho$ (on $S^{11}$, $S^{19}$) has a generating value after one suspension, respectively at once. *Step:* if $t$ on $S^n$ has a generating value, then $E^2(2^it)$ has $2^{i+d}$ times a generator, and the page names the class that detects it; so the value at the foot of the next tower is fixed up to a unit. The same goes backwards. Above the tower only the stable class $\eta\mu$ is left, of order 2 and with a value in $KO_s$; it changes nothing. ∎ Where the string of $h_0$ is broken, as in the stem 38 of $S^9$ to $S^{13}$, this proves the hidden extension.
+
+**Arguments cell by cell.** 38 groups that one program alone had settled were gone through again by a second reader, by hand from the page. 33 hold; for $(5,49)$ there was a gap, closed in §17. The ideas:
+
+- *A kernel that splits off.* If the kernel $K$ of a power of $E$ is elementary and no element of it but 0 is a double, then $K$ is a summand. That a class is no double follows from $2x\circ\eta=0$, from $h_0$, or from its value under $v$.
+- *Stem 45, $n=23$ to 26.* The image $C$ of $(25,45)$ in $(27,45)$ is $4\,4\,1^4$; the two classes that $E^2$ kills split off, and on $S^{26}$ $P(\pi^s_{20})=\mathbb{Z}/8$ does.
+- *Stem 46.* $(25,46)$ has an element of order 8 outside the summand $\mathbb{Z}/32$, because $4\nu\bar\kappa=\eta^3\bar\kappa\neq0$. $(40,46)$, $(39,46)$, $(38,46)$ follow one from the other from $(41,46)$: in $(40,46)$ $16x_2=8P(\sigma)$, and $P(\sigma)-2x_2$ has order 8.
+- *Stem 47.* In $(31,47)$ the summand $\mathbb{Z}/4$ of $(35,47)$ stays, and three classes of $\ker E^4$ split off, one of them by its value in $J_{47}(P^{30})=\mathbb{Z}/32\oplus\mathbb{Z}/2$. $(33,47)$ and $(34,47)$ follow. In $(21,47)$ the class of filtration 8 is no double, since $H$ on $(20,47)$ would not be 0 on the half.
+- *Stems 43, 44, 48 to 50.* Three differentials are 0: from $(26,49)$, filtration 6, since $HP=2$ and $4\nu\bar\kappa\neq0$; from $(28,43)$, filtration 3, since the top cells of $P^{30}/P^{27}$ are not attached to the bottom one; from $(20,45)$, filtration 7, by the value of its target under $v$.
+- *Products.* $\pi_i(S^4)$ and $\pi_i(S^8)$ from their two factors: $(4,38)$, $(4,45)$, $(4,50)$, $(8,35)$, $(8,42)$, $(8,43)$, $(8,47)$.
+
+**How many readers.** Each group of the table was found by two programs that do not use each other's lists, or by one program and a second reader's argument. A search over all cells at once, without the lists of the program that found most of them, gives 346 of 381 groups again and contradicts none; the 36 added last each have two sources.
+
+**Three more classes that are not hit.** $(22,38)$, filtration 11, and $(26,50)$, filtration 15. The classes just below them in filtration, 10 and 13, are permanent and come from $S^{16}$ and $S^{26}$ with the Hopf invariants $\rho_{23}$ and $\eta^2\rho_{23}$, a generator of the image of $J$ and $\eta^2$ times one. As in §14, their values in the $K(1)$-local group of $P^{n-1}$ are four times a generator of $\mathbb{Z}/16$ and of $\mathbb{Z}/8$, and what the class in question detects has a value that is not 0 either. $(6,35)$, filtration 16. If it were hit, there would be $z\in\pi_{42}(S^{11})$ with $P(z)$ detected by the class of $(5,35)$ in filtration 16, as those in higher filtration are suspensions. $\pi_{42}(S^{11})$ is $\mathbb{Z}/16\oplus\mathbb{Z}/2$ and $\pi^s_{31}(J)$ is $\mathbb{Z}/64$, so the value of $z$ there is divisible by 4. The attaching map of the 5-cell to $P^3$ is killed by 4, so $P(z)$ has the value 0 in the $J$-homology of $P^4$. But the class in question has a value that is not 0.
+
+**A differential that was only computed.** $(6,47)$, $(7,47)$, $(6,48)$ and with them $(8,47)$, $(4,50)$ need that nothing goes from $(6,48)$, filtration 7, to $(6,47)$, filtration 11. An integer program over all exact sequences says so; here is a proof, by another reader. $\eta^2\bar\kappa^2$ is stably not 0 and is detected in filtration 12 (two hidden extensions, Isaksen, *Stable stems*, Table 24), so on $S^{11}$ in filtration at most 12. As $[\iota_5,\eta^2]=0$, there is $w\in\pi_{53}(S^6)$ with $H(w)=\eta^2\bar\kappa^2$, for example $\sigma''\circ\bar\kappa^2$, as $H(\sigma'')=\eta^2$; $w$ has filtration at most 13. The classes of $(6,47)$ in filtration 8, 10 and 13 are suspensions and can be subtracted, the one in filtration 6 has another Hopf invariant. So the class in filtration 11 detects an element. The other targets are stable, or their Hopf invariants are not hit (§13). For $S^7$, $S^8$ suspend, for $S^4$ split.
+
+The filtration of $w$ is at least 11 by a product in Baer's data, so $H(w)$ has filtration at least 10, and up to 12 there is only the class in 12.
+
+**$(7,48)$, $(8,48)$, $(26,50)$.** $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^8$, by the program and by hand: the cokernel of $E$ from $S^6$ has representatives of order 2, so the image splits off. $S^8$ splits. $(26,50)$ comes from two programs without common lists.
+
+**A third reading** went through the arguments of this section and found no wrong group. In $(5,49)$ it left one differential open, from filtration 9 to 14; see §17.
+
+## 16. Beyond stem 50, further from the stable range (2026-12-27)
+
+**What is new.** 99 integral groups with $51\le s\le89$ and $13\le s-n\le18$: `metastable_groups_stems_51_89_wider`. The proof is in the entry; it uses neither Baer's data nor a periodicity.
+
+**What each group rests on.** The step of §12, which is ours and rests on $KO^*(C)=0$ (Miller and Priddy, who cite Snaith) and on the second stage of the Goodwillie tower; the machine-computed stable groups of Lin, Wang and Xu; our own computation of $\pi_*^s(P_n)$ for all $n$ mod 32. The step for $i_*\eta\kappa$ decides five groups: $(60,75)$, $(67,82)$, $(68,83)$, $(71,87)$, $(72,87)$.
+
+**Where $K$ is not what Mahowald's Table 4.1 prints.** In three classes the order is the same and the type is not. $\pi^s_{n+14}(P_n)$, $n\equiv10$ mod 16, is $\mathbb{Z}/4\oplus\mathbb{Z}/2$, as $h_0[11]h_2=[0]h_3^2$ in $\mathrm{Ext}$. $\pi^s_{n+15}(P_n)$, $n\equiv5$ mod 8, contains $\mathbb{Z}/4$, as the bottom of $P_n$ is a Moore spectrum and twice the coextension of $\kappa$ is $i\eta\kappa$; the known $\pi_{40}(S^{13})$ needs it. And $\pi^s_{n+15}(P_n)$, $n\equiv8$ mod 16, has cyclic summands of orders 64 and 8, the lengths of its $h_0$-towers, where the table has 32 and 16.
+
+**The test on known groups.** 17 right, none wrong, no answer in 75 places. Two rules were repaired after a known group contradicted them, so $(55,69)$ and $(54,69)$ are no blind successes. No answer has $s-n\ge17$.
+
+**Fifteen of them came later,** with their own second reading. Five classes that the dataset of Lin, Wang and Xu leaves undecided had been counted as stable: $h_0e_2$ (stem 80), $x_1$ (79), $p_1+h_0^2h_3h_6$ (70), $h_4D_2$ (73), $\Delta h_1H_1$ (87). Isaksen, Wang and Xu give a differential on each. Without them no group changes, here or in §12; the 68 groups in the stems concerned were gone through again. $(57,70)$ and $(62,79)$ become settled. $(58,71)$, $(74,87)$, $(58,72)$, $(68,82)$, $(72,86)$ split because a smaller sphere does. For $(57,71)$, $(56,71)$, $(55,71)$, $(71,86)$ and $(57,72)$ the filtration of $\alpha\eta\theta_5$ is higher than that of the one candidate in $K$. In $(64,78)$ an extension in $K$ is excluded, as $P_n^{n+1}$ is a wedge for even $n$. $(41,56)$, $(57,72)$ and $(73,88)$ have $n\equiv9$ mod 16, where $K=(\mathbb{Z}/2)^5$ by the known $\pi_{33}(S^9)$. Less sure than the others: $(62,79)$; $(71,86)$, which needs that no class of filtration 7 in the stem 86 is born late; and $(72,86)$, which follows from it.
+
+**Open next to this.** 22 groups with a list of two to five candidates, and 75 without. $\mathbb{Z}/8$ or $\mathbb{Z}/4\oplus\mathbb{Z}/2$ in $\pi^s_{n+17}(P_n)$, $n\equiv3$ mod 8, helps with five more.
+
+## 17. Exact orders where the preprint has ranges (2026-12-27)
+
+Table `exact_orders_stems_34_50`: 44 orders in the stems 34 to 50, ours and unrefereed, on Baer's last page. Besides the counting of §10 there are these inputs.
+
+- **Mukai's orders of $[\iota_n,\alpha]$** (GTM 13, Tables 1 and 2 and the relations after Lemma 3.6), $\alpha$ in the stems up to 24. If $[\iota_n,\alpha]=0$, an element of $\pi_*(S^{n+1})$ has the Hopf invariant $\alpha$; if only one class can carry it, that class is permanent. The table serves only for upper bounds on the image of $P$. Its order 2 for $[\iota_{10},\eta\sigma]$ and $[\iota_{10},\bar\nu]$ is a mistake, as Toda's groups give 0; at $n=26$ Baer's orders speak for the same. An entry that is too large does no harm here.
+- **Products that are 0 by our own argument:** $[\iota_{21},\nu^*]$, $[\iota_{29},\nu^*]$, $[\iota_{13},\eta\eta^*\sigma]$, $[\iota_{13},\eta^2\bar\rho]$, $[\iota_{27},\nu\bar\sigma]$, $[\iota_{30},\bar\sigma]$, $[\iota_{11},\zeta_{27}]$, where $\zeta_{27}$ generates the image of $J$ in the stem 27. The pattern: if $v=[\iota_n,\alpha]$ is detected by a class that is hit after one suspension, then $v\circ\theta=[\iota_n,\alpha\circ\theta]$ for $\theta=2,\eta,\nu$; the right side is 0, and the product on the page is not.
+- **Differentials longer than $d_8$.** For 34 to 50 Baer's program finds none; where an order needs this, its note says so.
+
+**An error on the way.** The first version had $2^7$ and $2^{11}$ for $\pi_{65}(S^{22})$ and $\pi_{66}(S^{22})$. Two readers refuted it: the kernel of $E$ on $\pi_{64}(S^{21})$, a group of order $2^6$, has order at least 4, and $H$ goes to a group of order 4, so the order is at most $2^6$. A leading class had been taken that is already a boundary. The other arguments were searched for the same mistake; there is none.
+
+**Two readings.** The second reader's program uses neither the ranges nor the orders claimed. Left out are $(12,33)$, $(12,34)$ and $(20,50)$, where a step has one source only.
+
+**Nineteen more groups.** Eight from two programs: $(6,45)$ is $(\mathbb{Z}/2)^3$, $(30,46)$ is $\mathbb{Z}/32\oplus(\mathbb{Z}/2)^6$, $(31,49)$ is $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^3$, $(9,41)$ is $(\mathbb{Z}/2)^9$, $(22,43)$ is $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2$, $(23,41)$ is $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$, $(23,43)$ is $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/2$, $(24,43)$ is $(\mathbb{Z}/8)^3\oplus\mathbb{Z}/2$. Each comes from two programs that do not know each other's lists; both take the orders and the zeros above as given. Three from one program and a second reader's proof by hand. $(11,46)$ is $E^2$ of $(9,46)$, that is, $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^5$ modulo an element of order 2 that is not divisible by 8: $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^4$. $(21,35)$: the kernel of $E$ to $S^{22}$ is $(\mathbb{Z}/2)^2$, one of its elements is a double and the other is not, and the quotient is $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^4$; so the group is $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$. $(5,49)$ is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$: if the differential left open in §15 were not 0, the order would be $2^6$, and Cohen's splitting would give six cyclic summands; but one element of order 4 is seen on the page.
+
+Eight come from the orders of this section. Given the order, the program of the comparison below leaves one group, and the program of §14 finds the same one, without the lists of the first: $(20,34)$ and $(36,50)$ are $\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$, $(12,37)$ is $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^6$, $(24,41)$ is $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^7$, $(28,42)$ is $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$, $(31,48)$ is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{10}$, $(32,48)$ is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{14}$, $(32,49)$ is $(\mathbb{Z}/8)^3\oplus(\mathbb{Z}/2)^4$. Both use the same orders, so an error there would not show.
+
+**A comparison of the whole table.** Another program, written without sight of ours, starts from the known groups, Baer's data and 104 zeros of ours, and gives for each place a list of the groups that are possible. In 323 of 420 places the list has one group, the one of our table; in 96 it has several, ours among them; in one it has no list. It contradicts none. This tests the steps from the zeros to the groups, not the zeros.

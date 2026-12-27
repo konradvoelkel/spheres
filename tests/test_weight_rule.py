@@ -113,9 +113,3 @@ def test_a_value_with_a_class_that_is_hit_later() -> None:
     rule.weights.weights[t] = [7, 6]
     rule.weights.up[t, 7] = wr.echelon([0b11])
     assert not rule.excluded(X, 3)
-
-
-def test_flow_counts_each_source_and_each_target_once() -> None:
-    a, b = (5, 9), (5, 10)
-    assert wr.flow([[a], [a], [a, b]], {a: 1, b: 1}) == 2
-    assert wr.flow([[a], [a]], {a: 2}) == 2

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "Kervaire1956Courbure",
+    "authors": [
+      "Michel A. Kervaire"
+    ],
+    "title": "Courbure intégrale généralisée et homotopie",
+    "year": 1956,
+    "venue": "Mathematische Annalen",
+    "volume": "131",
+    "pages": "219–252",
+    "doi": "10.1007/BF01342961",
+    "read": "Read: the introduction (pp. 219–222), §3 (pp. 230, 231) and §§6, 7 (pp. 241–244). The proofs in §5 were not checked."
+  },
+  {
+    "id": "BauesFrankland2015",
+    "authors": [
+      "Hans-Joachim Baues",
+      "Martin Frankland"
+    ],
+    "title": "The realizability of operations on homotopy groups concentrated in two degrees",
+    "year": 2015,
+    "venue": "Journal of Homotopy and Related Structures",
+    "arxiv": "1208.2184",
+    "read": "Read as arXiv v2, whose pages are cited: pp. 7, 16 and 17."
+  },
+  {
+    "id": "Lawson2015",
+    "authors": [
+      "Tyler Lawson"
+    ],
+    "title": "A note on H∞ structures",
+    "year": 2015,
+    "arxiv": "1311.0796",
+    "venue": "Proceedings of the American Mathematical Society",
+    "read": "Read as arXiv v1, whose pages are cited: pp. 1–6."
+  },
+  {
+    "id": "DuggerIsaksen2007Hopf",
+    "authors": [
+      "Daniel Dugger",
+      "Daniel C. Isaksen"
+    ],
+    "title": "The Hopf condition for bilinear forms over arbitrary fields",
+    "year": 2007,
+    "arxiv": "math/0309197",
+    "venue": "Annals of Mathematics",
+    "read": "Read as arXiv v1, whose pages are cited: pp. 1 and 2."
+  },
+  {
+    "id": "DuggerIsaksen2008Etale",
+    "authors": [
+      "Daniel Dugger",
+      "Daniel C. Isaksen"
+    ],
+    "title": "Étale homotopy and sums-of-squares formulas",
+    "year": 2008,
+    "arxiv": "math/0609301",
+    "venue": "Mathematical Proceedings of the Cambridge Philosophical Society",
+    "read": "Read as the arXiv version, whose pages are cited: pp. 3 and 6."
+  }
+]

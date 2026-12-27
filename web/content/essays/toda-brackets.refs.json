@@ -1,0 +1,38 @@
+[
+  {
+    "id": "Schwede2013Topological",
+    "authors": [
+      "Stefan Schwede"
+    ],
+    "title": "Topological triangulated categories",
+    "year": 2012,
+    "venue": "preprint",
+    "arxiv": "1201.0899",
+    "read": "Read: pp. 17, 18 and 45. The statement on associativity is called folklore there."
+  },
+  {
+    "id": "MuroSchwedeStrickland2007",
+    "authors": [
+      "Fernando Muro",
+      "Stefan Schwede",
+      "Neil Strickland"
+    ],
+    "title": "Triangulated categories without models",
+    "year": 2007,
+    "venue": "Inventiones Mathematicae 170",
+    "pages": "231–241",
+    "doi": "10.1007/s00222-007-0061-2",
+    "arxiv": "0704.1378",
+    "read": "Read in the preprint, whose pages are cited: pp. 1, 2 and 8."
+  },
+  {
+    "id": "Burklund2022Moore",
+    "authors": [
+      "Robert Burklund"
+    ],
+    "title": "Multiplicative structures on Moore spectra",
+    "year": 2022,
+    "arxiv": "2203.14787",
+    "read": "Read as arXiv v2, whose pages are cited: pp. 1–7."
+  }
+]

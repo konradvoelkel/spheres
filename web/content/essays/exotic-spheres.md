@@ -33,6 +33,28 @@ The denominators of the same zeta values are the orders of the [image of J](/not
 In stem 7 the J-homomorphism is onto, so the quotient is zero and $\Theta_7=bP_8$ is cyclic of order 28. Reversing the orientation is the inverse in this group. It fixes the elements 0 and 14 and pairs the other 26, so there are 15 smooth 7-spheres
 if one forgets the orientation.
 
+**The first examples.** Milnor found exotic spheres in 1956 in a familiar place [@Milnor1956, §3, pp. 402–403]. Glue two copies of $\mathbb{R}^4\times S^3$ along $(\mathbb{R}^4\setminus0)\times S^3$ by
+
+$$
+(u,v)\mapsto\Bigl(\frac{u}{|u|^2},\ \frac{u^hvu^j}{|u|}\Bigr),\qquad h+j=1,
+$$
+
+with the multiplication of quaternions. The result is a bundle of 3-spheres over $S^4$, a cousin of the [Hopf map](/notes/hopf-fibrations/) $S^7\to S^4$, which is the case $h=1$, $j=0$. Write $k=h-j$, an odd number. A function with only two critical points shows that the total space $M_k$ is homeomorphic to $S^7$. And $M_k$ bounds a bundle of 4-discs, whose signature is 1 and whose first Pontrjagin class is $\pm2k$ times a generator. If $M_k$ were the usual sphere, one could close it with an 8-disc to a smooth manifold with $p_1^2=4k^2$ and signature 1. Hirzebruch's formula $45\sigma=7p_2-p_1^2$ then says that $45+4k^2$ is divisible by 7, that is $k^2\equiv1$ modulo 7. So $M_3$ is exotic.
+
+Milnor did not know whether $M_k$ is the usual sphere for any $k$ other than $\pm1$. The count above answers this. For a closed 8-manifold with a spin structure the number $(p_1^2-4\sigma)/896$ is an integer, as it is the $\hat A$-genus. So for a spin manifold whose boundary is a homotopy sphere it gives an invariant modulo 1 of the boundary. The generator of $bP_8$ bounds a manifold with $p_1=0$ and signature 8, and has $-\frac1{28}$. So the 28 classes have 28 different values. For $M_k$ one gets, with a suitable orientation,
+
+$$
+\frac{4k^2-4}{896}=\frac{k^2-1}{8}\cdot\frac1{28}.
+$$
+
+With $k=2m+1$ the number $(k^2-1)/8$ is $m(m+1)/2$. **Milnor's spheres are the triangular numbers modulo 28**:
+
+| $k$ | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 | 19 | 21 | 23 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| class of $M_k$ in $\Theta_7\cong\mathbb{Z}/28$ | 0 | 1 | 3 | 6 | 10 | 15 | 21 | 0 | 8 | 17 | 27 | 10 |
+
+So $M_3$ generates the group, and $M_{15}$ is the usual sphere again. The triangular numbers take 16 of the 28 values. Without orientations this gives 11 of the 15 smooth structures. The other four, with the classes $\pm2,\pm5,\pm9,\pm12$, are not of this kind, though they are sums of such spheres. (This passage from 7 to 28 goes back to Eells and Kuiper. We have not read their paper and give our own computation. Crowley and Escher report their result as 15 of the 27 exotic spheres [@CrowleyEscher2000, p. 1], which agrees.)
+
 ## Dimension 8 and the cokernel of J
 
 In even dimensions nothing bounds, and every exotic sphere comes from a stable stem. For small $n$ the quotient is ([Kervaire–Milnor 1963](/refs/#ref-KervaireMilnor1963), p. 512)
@@ -101,8 +123,35 @@ In dimension 7 the prime 7 appears, in dimension 11 the prime 31, in dimension 1
 Together these are 7, 23, 31, 37, 47, 59, 67, 71, 73, 79, 89, 101, 103, … Sullivan found the same primes in another place: for these odd primes, and no others, the smooth theory of vector bundles is not a direct summand of the topological one ([Sullivan 2005](/refs/#ref-Sullivan2005Geometric), p. 232). That the two lists describe the same primes is our observation, from the two
 conditions; we also compared them by computer up to 107.
 
+## Exotic spheres with a symmetry
+
+The round sphere has many symmetries. Does an exotic sphere have any? For an odd prime $p$ ask for a smooth action of the cyclic group $C_p$ that fixes some points and moves others. The fixed points then form a manifold of even codimension, and near a fixed point the group acts by a representation $V$ of dimension $n$.
+
+An equivariant stem answers the question. A stable map from the sphere of $V$ to $S^0$ that respects the group is, if one forgets the group, an element of $\pi^s_n$. Kuhn, Quigley and Wang proved in December 2026 [@KuhnQuigleyWang2026, Theorems A and B, p. 3]: if $\Sigma$ has such an action and the fixed points do not have dimension 2, then the $p$-part of its class in $\pi_n^s/\operatorname{im}J$ comes from an element that respects the group. If the fixed points have dimension less than about half of $n$, but more than 2, the converse holds. (This is a preprint, and we did not check the proofs.)
+
+Up to dimension 20 one can then read off the case $p=3$ from a table of $C_3$-equivariant stems [@KuhnQuigleyWang2026, Theorem 8.1, pp. 30–31]:
+
+| dimension of $\Sigma$ | 3-part of the class | possible dimensions of the fixed points |
+|---|---|---|
+| 10 | $\beta_1$ | 4 |
+| 13 | $\alpha_1\beta_1$ | 1, 5, 7, 11 |
+| 20 | $\beta_1^2$ | 2, 8, 14 |
+
+(Some of these dimensions lie outside the range of the converse above. We report the theorem as it is stated.)
+
+In dimension 10 there are six smooth spheres. For the two of them whose class has no 3-part, 0 and the element of order 2, every representation is possible: such a sphere is a sum $\Sigma'+\Sigma'+\Sigma'$, and one lets the group permute the three summands around a round sphere [@KuhnQuigleyWang2026, Proposition 1.1, p. 2]. For the other four there is a symmetry of order 3 too, but its fixed points always have dimension 4.
+
+For primes $p\ge5$ every exotic sphere of dimension less than $2p^3-2p^2+2p-5$ has a non-trivial action of $C_p$ [@KuhnQuigleyWang2026, Theorem F, p. 6]. For $p=5$ this is 205, for $p=7$ it is 597. Below this bound the only classes of $p$-power order outside the image of J are products with members of the $\beta$-family [@KuhnQuigleyWang2026, Remark 7.4, p. 30]. Whether every exotic sphere has a symmetry of order $p$ is an open problem.
+
+How an exotic sphere is glued from discs, and what it does to other manifolds, is the subject of [another essay](/notes/spheres-from-discs/).
+
 ## Spheres with one smooth structure
 
 Isaksen, Wang and Xu restate the conjecture that in dimensions above 4 only $S^5$, $S^6$, $S^{12}$, $S^{56}$ and $S^{61}$ have a unique smooth structure
-([2023](/refs/#ref-IsaksenWangXu2023), Conjecture 1.7). It is known in all odd dimensions and in more than half of the even ones, as they report. Dimension 4 is not reached by any of this, and the methods here say nothing about
-smooth structures on $S^4$.
+([2023](/refs/#ref-IsaksenWangXu2023), Conjecture 1.7). It is known in all odd dimensions and in more than half of the even ones, as they report. Dimension 4 is not reached by any of this. There $\Theta_4=0$ [@KervaireMilnor1963, p. 504], but the group knows homotopy spheres only up to h-cobordism, and in dimension 4 this is weaker than diffeomorphism.
+
+In December 2026 the smooth Poincaré conjecture in dimension 4 was refuted: there is a smooth manifold homeomorphic to $S^4$ and not diffeomorphic to it. The proofs were found and written by machines. A language model of OpenAI wrote one in Lean [@OpenAI2026SmoothPoincareLean]. A second one, which shares no code with the first, was made by Levent Alpöge at Anthropic with Claude; it is stated for homotopy equivalence, which by Freedman's theorem is the same. Both count solutions of equations of the Seiberg–Witten kind, with nonabelian groups. Andrew Sutherland built both, and they pass several independent checkers [@Sutherland2026FourSphere].
+
+On 12 December OpenAI added two more Lean proofs: one of the same statement by Khovanov homology [@OpenAI2026KhovanovFourSphereLean], and one that $S^4$ has infinitely many smooth structures, none with a metric of positive scalar curvature [@OpenAI2026InfinitelyManyLean]. We found no check of these two by others.
+
+We built none of these proofs. As of 27 December 2026 we know of no person who claims to have understood one of them in full.

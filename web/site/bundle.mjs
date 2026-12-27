@@ -31,6 +31,8 @@ const LEANF = join(dirname(BUNDLE), "lean.json");
 if (!existsSync(LEANF))
   throw new Error(`build: ${LEANF} missing; scripts/build_browser_data.py writes it beside the bundle`);
 export const LN = JSON.parse(readFileSync(LEANF, "utf8"));
+// what rests on each work: work -> atlas -> [cells, those for which nothing else is cited] (export_cells.resting)
+export const RESTING = JSON.parse(readFileSync(join(dirname(BUNDLE), "resting.json"), "utf8"));
 // the status of the item a statement is about, for the label of a missing proof (proofLabel)
 for (const s of LN.statements)
   s.status = (entries[s.item] || families[s.item] || rules[s.item] || tables[s.item] || mapRules[s.item])?.status;

@@ -164,3 +164,22 @@ table.data-files td:nth-child(n + 3) {
     white-space: normal;
   }
 }
+/* "Go to a group" on the home page */
+form.find-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+  align-items: center;
+  margin: 0.3rem 0 0.6rem;
+}
+form.find-group input {
+  font: inherit;
+  flex: 1 1 12rem;
+  max-width: 19rem;
+  min-width: 0;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--btn-radius);
+  background: var(--panel);
+  color: var(--ink);
+}

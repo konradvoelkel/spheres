@@ -7,6 +7,7 @@ import json
 import os
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import threading
@@ -14,6 +15,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
@@ -28,7 +30,7 @@ from service import mod as modmod
 from service.fake_claude import FakeClient
 from service.limits import Limiter, Limits
 from service.publish import Publisher
-from service.store import Ledger, Store, today
+from service.store import MIGRATIONS, SCHEMA, Ledger, Store, today
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRIB = (ROOT / "tests/fixtures/contribution_ok.yaml").read_text(
@@ -495,6 +497,7 @@ def test_the_queue_lists_each_submission_under_its_state(
         ("Failed", "0"),
         ("Accepted", "0"),
         ("Published", "0"),
+        ("Noted", "0"),
         ("Rejected", "1"),
     ]
     rows = dict(re.findall(r'<tr><td><a href="/mod/s/(\d+)">(.*?)</tr>', page))
@@ -580,6 +583,56 @@ def test_mod_reject(
     )  # a rejection needs a public reason
     req(base + rej, {"reason": "no such theorem", "csrf": m.csrf(rej)})
     assert sub(store, sid)["status"] == "rejected"
+
+
+def test_mod_note(
+    moderation: tuple[str, Store, modmod.Mod],
+) -> None:
+    base, store, m = moderation
+    sid = store.add_submission(
+        {"reference": "R", "description": "D", "name": "N. N."}
+    )
+    note = f"/mod/s/{sid}/note"
+    assert "Noted, no change" in req(f"{base}/mod/s/{sid}")[1]
+    assert req(base + note, {"reason": "x", "csrf": "foreign"})[0] == 403
+    req(base + note, {"reason": " ", "csrf": m.csrf(note)})
+    assert sub(store, sid)["status"] == "pending"  # it needs a public answer
+    req(base + note, {"reason": "we have it", "csrf": m.csrf(note)})
+    pub = store.public_submissions()[0]
+    assert (pub["status"], pub["reason"]) == ("noted", "we have it")
+    assert pub["description"] == "D" and pub["decided_at"]
+    assert "credit" not in pub  # the name is credit for an accepted one only
+    assert store.next_accepted() is None  # nothing for the publisher
+    rej = f"/mod/s/{sid}/reject"
+    req(base + rej, {"reason": "no", "csrf": m.csrf(rej)})
+    assert sub(store, sid)["status"] == "noted"  # decided once
+
+
+def test_a_database_from_before_the_state_noted(tmp_path: Path) -> None:
+    db = tmp_path / "spheres.db"
+    old = SCHEMA.replace("'noted',", "")
+    assert old != SCHEMA
+    with sqlite3.connect(db) as c:
+        # as on the server; the switch itself does not wait for a lock, so three starts could collide on it
+        c.execute("PRAGMA journal_mode=WAL")
+        c.executescript(old)
+        for _, col, decl in MIGRATIONS:
+            c.execute(f"ALTER TABLE submissions ADD COLUMN {col} {decl}")
+        c.execute(
+            "INSERT INTO submissions (id, created, status, reference, description, email, about) "
+            "VALUES (7, 't', 'pending', 'R', 'D', 'n@x', 'mistake')"
+        )
+    c.close()
+    # the three services start at the same time
+    with ThreadPoolExecutor(3) as pool:
+        stores = list(pool.map(lambda _: Store(db), range(3)))
+    (row,) = stores[0].submissions()
+    assert (row["id"], row["email"], row["about"]) == (7, "n@x", "mistake")
+    stores[1].decide(7, "noted", "we have it")
+    assert sub(stores[2], 7)["status"] == "noted"
+    assert stores[0].add_submission({"reference": "R", "description": "D"}) == 8
+    with pytest.raises(sqlite3.IntegrityError):
+        stores[0].update_submission(8, status="else")
 
 
 # ---------- publisher -------------------------------------------------------------------------------
@@ -1236,8 +1289,18 @@ def test_deploy_app_ships_every_script_the_service_imports(
         shipped,
         "-c",
         f"import sys; sys.path.insert(0, {str(shipped)!r})\n"
-        "import service.web, service.mod, service.publish, service.drafting\n"
+        "import service.web, service.mod, service.publish, service.drafting, service.notify\n"
         "import fmt_atlas, validate_atlas, sync_lean_stubs\n",
+    )
+
+
+def test_what_deploy_app_ships_can_check_the_atlas(shipped: Path) -> None:
+    """The validator also reads files (the Ext tables): run it on the whole atlas from the copy, as /mod does."""
+    isolated(
+        shipped,
+        "scripts/validate_atlas.py",
+        str(ROOT / "data/atlas.yaml"),
+        str(ROOT / "schema/atlas.schema.json"),
     )
 
 

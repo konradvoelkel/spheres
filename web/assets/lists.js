@@ -92,12 +92,14 @@ const SUBMISSION_STATUS = {
   pending: "pending",
   accepted: "accepted, being published",
   published: "accepted",
+  noted: "noted, no change",
   rejected: "rejected",
 };
 const SUBMISSION_FILTERS = {
   all: () => true,
   pending: (s) => s.status === "pending",
   accepted: (s) => ["accepted", "published"].includes(s.status),
+  noted: (s) => s.status === "noted",
   rejected: (s) => s.status === "rejected",
 };
 
@@ -147,7 +149,7 @@ function submission(s, names) {
     Status: s.proposed_status,
     Credit: s.credit,
     Became: s.applied?.length ? changes(s.applied, names) : null,
-    Reason: s.reason,
+    [s.status === "noted" ? "Answer" : "Reason"]: s.reason,
   };
   return el(
     "li",

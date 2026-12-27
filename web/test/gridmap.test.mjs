@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clampPan, fitZoom, zoomAbout, rulerStep, MAX_Z } from "../assets/gridmap.js";
+import { clampPan, FAR, fitZoom, markZoom, zoomAbout, rulerStep, MAX_Z } from "../assets/gridmap.js";
 
 test("a world larger than the view cannot be pulled away from its edges; a smaller one sits at the top left", () => {
   assert.equal(clampPan(50, 800, 2000, 1), 0); // not past the left edge
@@ -34,4 +34,14 @@ test("ruler labels thin out when zoomed out", () => {
 test("zoomed out, the world starts below and right of rulers that reach over it", () => {
   assert.equal(clampPan(0, 800, 2000, 0.1, 20), 20); // 200 px wide: placed after the ruler
   assert.equal(clampPan(100, 800, 2000, 1, 0), 0);
+});
+
+test("the zoom the marks are drawn for has few values: each new one costs a style of the whole grid", () => {
+  const values = new Set();
+  for (let z = FAR; z > 0.05; z *= 0.97) {
+    values.add(markZoom(z));
+    // a stripe stays between 0.7 and 1.5 of its size
+    assert.ok(z / markZoom(z) > 0.7 && z / markZoom(z) < 1.5);
+  }
+  assert.ok(values.size <= 5, String(values.size));
 });

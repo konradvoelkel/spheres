@@ -91,4 +91,16 @@ theorem bh_eta_periodic_stems_odd_only (k : Type*) [Field k] [PerfectField k] (h
   sorry
 -- ATLAS-STUB-END: bh_eta_periodic_stems_odd_only
 
+
+
+-- ATLAS-STUB-BEGIN: rondigs_eta_periodic_char2_zero  sha256:23d0b7c4db72fd18
+/-- Atlas family `rondigs_eta_periodic_char2_zero`: Characteristic $`2`: nothing in stem 1.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`2` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/eta-periodic/f/rondigs_eta_periodic_char2_zero/). -/
+theorem rondigs_eta_periodic_char2_zero (k : Type*) [Field k] [CharP k 2] (m : ℤ) (h : m = 1) :
+    AbSheaf.Iso (EtaPeriodicPi k m) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rondigs_eta_periodic_char2_zero
+
 end AtlasOfSpheres.EtaPeriodic

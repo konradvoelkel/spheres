@@ -1,0 +1,34 @@
+[
+  {
+    "id": "Kuhn2015Whitehead",
+    "authors": ["Nicholas J. Kuhn"],
+    "title": "The Whitehead conjecture, the tower of S¹ conjecture, and Hecke algebras of type A",
+    "year": 2015,
+    "venue": "Journal of Topology 8",
+    "pages": "118–146",
+    "doi": "10.1112/jtopol/jtu019",
+    "arxiv": "1308.4441",
+    "read": "Read in version 3 of the preprint: pp. 1–6. The proofs were not checked."
+  },
+  {
+    "id": "Kuhn2007Towers",
+    "authors": ["Nicholas J. Kuhn"],
+    "title": "Goodwillie towers and chromatic homotopy: an overview",
+    "year": 2007,
+    "venue": "Geometry & Topology Monographs 10",
+    "pages": "245–279",
+    "arxiv": "math/0410342",
+    "read": "Read: Theorem 6.7 and Remark 6.8 (p. 268)."
+  },
+  {
+    "id": "Schwede2017SymmetricProducts",
+    "authors": ["Stefan Schwede"],
+    "title": "Equivariant properties of symmetric products",
+    "year": 2017,
+    "venue": "Journal of the American Mathematical Society 30",
+    "pages": "673–711",
+    "doi": "10.1090/jams/879",
+    "arxiv": "1403.1355",
+    "read": "Read in version 2 of the preprint, whose pages are cited: pp. 1–3 and 25–31."
+  }
+]

@@ -206,7 +206,7 @@ Commit it all with the changelog entry and run `LEAN=1 ./check.sh`. Without `LAN
 In `AtlasOfSpheres/`. The titles are those of the files. `tests/test_lean_readme.py` fails when a file is missing here or stands under the wrong folder.
 
 **Modules.** Part of the library consists of Lean `module`s with TauCeti's header (`module`, `public import`, `@[expose] public section`): all of `ForMathlib/` and `ForTauCeti/`;
-`TauCeti.lean`; of `Theory/`: `Equivariant/` except `EquivariantGroups` and `EquivariantGroupsValues`; `Classical/{SphereReflection, ProjectivePlane, Freudenthal, LoopCup, FirstStem,
+`TauCeti.lean`; of `Theory/`: `Equivariant/` except `EquivariantGroups`, `EquivariantGroupsValues` and `EquivariantGroupsMaps`; `Classical/{SphereReflection, ProjectivePlane, Freudenthal, LoopCup, FirstStem,
 AdamsFiltration}`; `Foundations/{FlipFirst, CubeCompression, CubeExtension, CubeLifting, FibreHomology, SimplyConnectedCW, ConnectedMapHomology}`; `Simplicial/{MappingPath, SingularPath}`. That
 is 55 files besides the 55 in `ForMathlib/` and `ForTauCeti/` (2026-12-26; `grep -rlx module AtlasOfSpheres`). The other files, the generated ones among them, are to follow from
 the bottom up. A changed proof in a module does not rebuild the modules that import it. Two rules follow:
@@ -238,6 +238,8 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 
 | File | What it is |
 |---|---|
+| `PadicFields.lean` | The ring of integers of a finite extension of `ℚ_p` and the number of elements of its residue field |
+| `PadicTensor.lean` | For a finite abelian group `G` the group `G ⊗ ℤ_p` has as many elements as the `p`-primary part of `G`: what the statements about orders mean |
 | `CubeExtension.lean` | Extending maps from the boundary of a cube |
 | `CubeLifting.lean` | Maps that lift cubes relative to their boundary |
 | `CubeCompression.lean` | Maps that compress cubes relative to their boundary, up to homotopy: such a map is bijective or onto on `π_n` at every base point, and an `m`-connected map compresses `n`-cubes for `n ≤ m` |
@@ -251,6 +253,11 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 | `CubeSubdivision.lean` | Subdividing a cube into small cubes, filled one after the other |
 | `SerreGysin.lean` | The Serre spectral sequence over a CW complex converges strongly in every degree; read in the coordinates of the Gysin sequence, it gives for a Serre fibration whose `E²` lives in the rows `0` and `d` the exact sequence `E²_{m+1,0} → E²_{m-d,d} → H_m(E) → E²_{m,0} → E²_{m-d-1,d}` (identified with homology in `SerreGysinHomology.lean`) |
 | `SerreGysinHomology.lean` | The same sequence in homology: for a Serre fibration over a CW complex with `H_n(K; H_q(F)) = 0` for `q ∉ {0, d}`, the exact sequence `H_{m+1}(K; H_0 F) → H_{m-d}(K; H_d F) → H_m(E) → H_m(K; H_0 F) → H_{m-d-1}(K; H_d F)` for `m ≥ d + 1` (local coefficients; trivialising them is C3.3) |
+| `SerreEdge.lean` | For a Serre fibration with path-connected fibres over a CW complex: if `H_n(E) → H_n(B)` is zero, the position `(n, 0)` of the Serre spectral sequence vanishes on the late pages |
+| `ConstantCoefficients.lean` | A local system on a simply connected space is constant; over a simply connected CW complex `H_n(B; H_q(F))` is ordinary homology with coefficients in the homology of one fibre |
+| `SerreAcyclic.lean` | For a Serre fibration over a simply connected space whose fibres have the homology of `Sᵈ` over a field: if `p_* = 0` in positive degrees and `H_{n+d+1}(B)`, `H_n(B)` have the same finite dimension, then `H_m(E) = 0` for `m ≥ d + 1` |
+| `RationalSphere.lean` | Spaces with the homology of `Sᵈ` over a field; all `K(ℤ, 1)` have it, and one `K(ℤ, d)` decides for all; a map with an acyclic homotopy fibre is a homology isomorphism |
+| `RationalLine.lean` | Commutative groups of rational rank one, stated by elements: from the target to the source of a homomorphism with torsion kernel, and `A ⊗ ℚ ≅ ℚ` |
 | `ConnectedMapHomology.lean` | The step from `m`-connected to `(m + 1)`-connected for a map to a simply connected space, by the homology of the fibres of its mapping-path fibration and Hurewicz's theorem (`Freudenthal.isNConnected_succ`); the general part of the proof of Freudenthal's theorem |
 | `FlipFirst.lean` | The reflection of `ℝⁿ⁺¹` in its first coordinate, its coordinates and its determinant `-1` (`flipFirst`, `det_flipFirst`) |
 | `DivisionAlgebraMatrices.lean` | Left multiplication by a quaternion and by an octonion as `4 × 4` and `8 × 8` matrices, orthogonal for a unit vector (`quaternionMat`, `octonionMat`) |
@@ -262,6 +269,7 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | File | What it is |
 |---|---|
 | `Freudenthal.lean` | Freudenthal's suspension theorem for the spheres and the stable stems |
+| `IteratedSuspension.lean` | The iterated suspension as a map `S^m → Ω^c S^{m+c}`, bijective on `π_k` for `1 ≤ k ≤ 2m - 2`; a map to a space with such a comparison map that is onto on `π_m` has a section on these homotopy groups |
 | `AdamsFiltration.lean` | The mod $p$ Adams filtration of an element of a homotopy group or a stable stem, by factorization through maps that are zero on homology (`StableStem.AdamsFiltrationAtLeast`), for the statement that $\theta_6$ exists; $0$ has every filtration, the identity of a sphere does not. Why the statement says that $h_6^2$ survives is in the file, in words |
 | `HopfBundle.lean` | The Hopf map of a normed multiplication on `V` (bilinear, `‖ab‖ = ‖a‖‖b‖`, not associative) is locally trivial, so a Serre fibration |
 | `HopfSplitting.lean` | The suspension on `S³` and `S⁷` is injective in all degrees and splits off: `πᵢ(S⁴) ≅ πᵢ₋₁(S³) × πᵢ(S⁷)`, `πᵢ(S⁸) ≅ πᵢ₋₁(S⁷) × πᵢ(S¹⁵)`; the stabilization at the edge for `S¹`, `S³`, `S⁷` |
@@ -278,6 +286,9 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `CoverHomology.lean` | The homology of the Moore paths from the point into the first cells of a CW complex (the exact sequence of the pair with the loops, the cells, the Wang maps), and `H₆` of the model of the cover of `S³` with `𝔽₂` from two facts about the loops on `K(ℤ, 3)`: `π₅(S³) ≠ 0` from these two facts |
 | `CoverProducts.lean` | The products in the loops `L` on `K(ℤ, 3)` modulo two: the map `S² → L` (suspension, then the loop map of `S³ → K`) extends to a `6`-connected map `CP³ → L`; so `H₃(L; 𝔽₂) = 0`, `H₆(L; 𝔽₂)` has one nonzero class, and a class `x ∈ H²` with `x ⌣ x ≠ 0` shows, by the product formula on `S² × L`, that a product with the boundary loop of the `3`-cell is not zero: `π₅(S³) ≠ 0` |
 | `FreudenthalEven.lean` | `π₂ₙ(Sⁿ) → π₂ₙ₊₁(Sⁿ⁺¹)` and `π₂ₙ(Sⁿ) → πˢₙ` are onto for `n` even, from the cup square on `ΩSⁿ⁺¹` over `ℤ` |
+| `LoopPowers.lean` | For `n` even: the powers of the class of degree `n` on `ΩSⁿ⁺¹` detect its homology over a field of characteristic zero, since `ρ^*(xʲ) = 1 × xʲ + j (s × xʲ⁻¹)` |
+| `RationalOddSpheres.lean` | Serre: for `n ≥ 3` odd and `k > n` the group `πₖ(Sⁿ)` is torsion, and every `K(ℤ, n)` has the rational homology of `Sⁿ` |
+| `RationalSpheres.lean` | Serre: `πᵢ(Sⁿ)`, `i ≥ 2`, is torsion unless `i = n`, or `n` is even and `i = 2n - 1`, where `πᵢ(Sⁿ) ⊗ ℚ ≅ ℚ`; the stable stems of positive degree are torsion |
 | `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion: the case `det = -1` of `ForTauCeti/AlgebraicTopology/Sphere/ReflectionMap.lean`; needed by E4b |
 
 ### `Theory/Equivariant/`: $C_2$-equivariant homotopy
@@ -300,10 +311,21 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `EquivariantStableFour.lean` | **The extension in weight 4 splits**: for a trivial action on `X`, `π_N(Map_*(S^{4σ}, X)^{C₂}) ≅ π_N(Map_*(S^{3σ}, X)^{C₂}) × π_N(Ω⁴X)` where the fibre inclusion one step lower is surjective with a kernel of squares (`nonempty_mulEquiv_signMaps_four`), and the same in the weights `4, 8, 12, …` (`nonempty_mulEquiv_signMaps_of_odd`); the sphere is in `EquivariantStemOne.lean` |
 | `EquivariantSignDegree.lean` | **The degree of `-1` on `S^{cσ}` and stem `0` in every weight**: for a trivial action on `X`, `Map_*(S^{cσ}, X)` is `Ω^c X` (`conjSphereHomeomorph`) and the generator of `C₂` acts on its homotopy groups by the `(-1)^c`-th power (`map_tauMap_conjSphere`); so in the fibre sequence `Ω^{2+c} X → M_{2+c} → M_{1+c}` (in the model `Map_*(S^σ, Ω^σ Ω^{cσ} X)^{C₂}`) the kernel of the first map on `π_M` are the `((-1)^c - 1)`-th powers where `π_M(M_{1+c})` and `π_{M+1}(M_c)` vanish (`signFiberMapHom_conjSphere`; the general statement for any `W` in place of `Ω^{cσ} X` is `signFiberMapHom_eq_one_iff_of_tau` in `EquivariantLoopFixed.lean`). Hence `π^{C₂}_{p,b}(S^{p,0})` is `ℤ` for even `b ≥ 2` and `ℤ/2` for odd `b ≥ 3`, `p > b` (`c2Pi_zero_self_of_even`, `c2Pi_zero_self_of_odd`), and the stable stems `π^{C₂}_{0,w}` are `ℤ` for even `w ≥ 2`, `ℤ/2` for odd `w ≥ 3` (`c2StablePi_zero_of_even`, `c2StablePi_zero_of_odd`); rationally `ℚ` and `0` (`c2StablePi_zero_rat_of_even`, `c2StablePi_zero_rat_of_odd`). The atlas cells `araki_iriye_low_stems.s0_w2` and `.s0_w3` are the cases `w = 2, 3` (`c2StablePi_zero_two`, `c2StablePi_zero_three`); the two rational families of stem `0` include the negative weights, which are not proved |
 | `EquivariantStemOne.lean` | **Stem `1` in the weights `4, 8, 12, …`**: for `p ≥ 5`, `π^{C₂}_{p+1,4}(S^{p,0}) ≅ ℤ/2 × ℤ/2`, hence the stable stem `π^{C₂}_{1,4} ≅ ℤ/2 × ℤ/2` (the atlas cell `araki_iriye_low_stems.s1_w4`), and `π^{C₂}_{2,4} ≅ ℤ/2 × K` with `K` the image of `π_{p+2}(Sᵖ)` (`c2StablePi_two_four`; not yet the atlas value). In the weights `4j`: for the sphere the hypotheses `hsurj` and `hker` of the splitting follow from the values of stem `0` (`surjective_signFiberMapHom_sphere_self`, `exists_mul_self_of_signFiberMapHom_sphere_self`), and `hsurj'` follows from the named hypothesis `C2StemOneIsTorsion (2k+1)`, that the stable stem `π^{C₂}_{1,2k+1}` is a torsion group (`surjective_signFiberMapHom_sphere_succ`); under it `π^{C₂}_{p+1,2k+2}(S^{p,0}) ≅ ℤ/2 × ℤ/2` for odd `k` and `p ≥ 2k + 3`, and the stable stem `π^{C₂}_{1,2k+2} ≅ ℤ/2 × ℤ/2` (`c2Pi_zero_succ_of_odd`, `c2StablePi_one_of_odd`). The hypothesis is proved for `w = 3` only (`c2StemOneIsTorsion_three`), so the weights `8, 12, …` close no atlas statement |
+| `EquivariantRationalSteps.lean` | The exact sequences of `Map_*(S^{bσ}, X)^{C₂}` around stem `0`, up to torsion: where the generator of `C₂` acts on `π_*(Ω^{cσ} X)` by the inverse, the boundary of a class of the fibre is twice that class |
+| `EquivariantRepSign.lean` | The generator of `C₂` acts on `π_p(S^{p,q})` by `(-1)^q`, and on `π_{p-c}(Ω^{cσ} S^{p,q})` by `(-1)^{c+q}` |
+| `EquivariantRational.lean` | **The rational `C₂`-equivariant stable stems**: `π^{C₂}_{s,w} ⊗ ℚ` is `ℚ` for `s = w ≠ 0` and for `s = 0`, `w ≠ 0` even, and `π^{C₂}_{s,w}` is torsion for all other `(s, w) ≠ (0, 0)`; hence `π^{C₂}_{1,4j} ≅ (ℤ/2)²` |
+| `EquivariantForget.lean` | The boundary map over the fixed points is their inclusion; the forgetful map `π^{C₂}_{s,0} → π_s` splits: `π^{C₂}_{s,0} ≅ π_s ⊕ π^{C₂}_{s+1,1}` for `s ≥ 0`, and **`π^{C₂}_{1,1} ≅ ℤ`** |
+| `EquivariantHopf.lean` | The Hopf map `S³ → S²` as a `C₂`-map `S^{1+2σ} → S^{1+σ}` (complex conjugation) and `S^{1+2σ} → S^{2σ}`; from the classes it gives: **`π^{C₂}_{1,2} = 0`, `π^{C₂}_{2,2} ≅ ℤ`, `π^{C₂}_{2,3} = 0`, `π^{C₂}_{2,4} ≅ ℤ/2 ⊕ ℤ/2`** |
+| `EquivariantFixedSection.lean` | For `b ≤ q` the fixed-point map `π^{C₂}_{a,b}(S^{p,q}) → π_{a-b}(S^{p-q})` has the section `f ↦ f ∧ (S^{bσ} ⊂ S^{qσ})`; in stem zero: **`π^{C₂}_{0,-k} ≅ ℤ ⊕ π_k` for even `k ≥ 1`, `ℤ/2 ⊕ π_k` for odd `k`** |
+| `EquivariantSquare.lean` | `f ∧ f` with the exchange of the factors, a `C₂`-map `S^{n+nσ} → S^{m+mσ}` with fixed points `f`; hence **the geometric fixed points `π^{C₂}_{s,w} → π_{s-w}` are onto for `s ≥ 2w` and split for `s > 2w`** |
+| `EquivariantEvenHopf.lean` | the Hopf map is even, so its suspension is a `C₂`-map `S^{4σ} → S³`; hence `η` and `η²` are underlying classes in weight 4, and **`π^{C₂}_{2,5} ≅ ℤ/2`** |
+| `EquivariantHopfShift.lean` | composition with the even Hopf map, `π^{C₂}_{s,w} → π^{C₂}_{s+1,w+4}`, and the naturality of the transfer; **`π^{C₂}_{1,0} ≅ (ℤ/2)² ⊕ π₁`**, **`π^{C₂}_{2,1} ≅ ℤ/2 ⊕ π₁`** |
+| `EquivariantNegOne.lean` | $\eta$ is not an underlying class in weight $-2$, because its product with the $\eta$ of weight 4 would be a torsion class in $\pi^{C_2}_{2,2} \cong \mathbb{Z}$; hence $\pi^{C_2}_{1,-1} \cong \mathbb{Z}/2 \oplus \pi_2$ |
 | `EquivariantCompression.lean` | The equivariant Whitehead theorem for the spheres `S^{bσ}`, in a range: a based `C₂`-map that is `m₁`-connected on the fixed points and `m₂`-connected on the underlying spaces induces a map of `Map_*(S^{bσ}, −)^{C₂}` that is bijective on `π_n` for `n < m₁`, `n + b < m₂`, cell by cell |
 | `EquivariantFixedPoints.lean` | The fixed-point map of the `C₂`-equivariant stable stems |
 | `EquivariantGroups.lean` | `SU(n)` with complex conjugation and `Sp(n)` with conjugation by `i` as `C₂`-spaces, which matrices are fixed, and their homotopy groups `C2SUPi`, `C2SpPi` |
 | `EquivariantGroupsValues.lean` | The fixed groups are `SO(n)` and `U(n)`; the groups $\pi^{C_2}_{b,b}$ ($b \le 2$) and $\pi^{C_2}_{1+b,b}$ ($b \le 1$) of `SU(n)` and `Sp(n)`; $\pi_1(\operatorname{SO}(n)) \cong \mathbb{Z}/2$ and $\pi_1(\operatorname{U}(n)) \cong \mathbb{Z}$ |
+| `EquivariantGroupsMaps.lean` | The maps out of $\pi^{C_2}_{a,b}$ of `SU(n)` and `Sp(n)`: the fixed points into $\pi_{a-b}(\operatorname{SO}(n))$ (`c2SUFixed`), bijective for $b = 0$ or $a \le 2$ and onto for $a \le 3$, and into $\pi_{a-b}(\operatorname{SU}(n))$ (`c2SpFixed`), bijective for $b = 0$ and $a \ge 2$; the first column into $\pi^{C_2}_{a,b}$ of a representation sphere (`c2EvalSU`, `c2EvalSp`), bijective for `SU(2)` and `Sp(1)` |
 | `EquivariantHomotopy.lean` | Homotopy classes, the group law and the underlying map of `π^{C₂}_{a,b}(S^{p,q})` |
 | `EquivariantMapping.lean` | Spaces of equivariant maps |
 | `EquivariantRange.lean` | The range in which fixed points determine equivariant maps |
@@ -412,6 +434,9 @@ Bousfield–Kan completion. Every other folder may import this one; it imports n
 | `PointedLoopsZero.lean` | The same in degree zero, as pointed sets: `π_0(Map_*(S¹, K)) ≃ π_1(K)`, naturally in `K` |
 | `PointedLoopsExchange.lean` | The exchange `[K, [L, X]] ⟶ [L, [K, X]]` of internal homs in a braided monoidal closed category, and with the boundary of the interval for pointed simplicial sets |
 | `MappingPath.lean` | The mapping path fibration of a weak homotopy equivalence |
+| `WeakEquivalencePi.lean` | Weak homotopy equivalences of Kan complexes are injective on homotopy groups |
+| `CodiscreteLine.lean` | The simplicial set of all maps `[n] → ℤ`, and the subcomplex of the line, both contractible |
+| `CircleClassifying.lean` | The simplicial abelian group `Bℤ`, its cover, and the anodyne map `S¹ ⟶ Bℤ` |
 | `MappingObject.lean` | Simplicial mapping objects in a closed category over simplicial sets |
 | `DiscreteSSet.lean` | Discrete simplicial sets, and when a retraction onto one is a trivial fibration |
 | `SingularPath.lean` | The singular simplicial set of a path space |
@@ -493,7 +518,23 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `GmSmashLocalIso.lean` | `𝔾ₘ^{∧q}` and `Q_q` have the same Nisnevich sheaf (V4, step 1): the comparison map is locally injective and locally surjective on the affine smooth schemes, covers by finitely many clopen parts refined by affine opens |
 | `GmSmashAffineLine.lean` | `Q_q` is `𝔸¹`-invariant (V4, step 2): idempotent polynomials over a reduced ring are constant, so clopen parts of `𝔸¹ × X` are pulled back from `X`, as units are |
 | `GmSmashSpace.lean` | `Q_q` as a pointed space that is local and discrete (V4, step 3): motivically fibrant, its homotopy groups in positive simplicial degree vanish |
+| `LocallyConstantSheaf.lean` | Locally constant functions on smooth schemes over a field: they glue, are `𝔸¹`-invariant and extend from `U ×_X V` to `V` (`H¹_Nis = 0`, V5, step 1); the constant sheaf as a discrete motivic space |
+| `GmClopen.lean` | A locally constant function on `𝔾ₘ × V` is determined by its restriction to the unit section |
+| `MotivicFlasque.lean` | A second criterion for motivic fibrancy: strict pullbacks along Kan fibrations for distinguished squares, and `𝔸¹`-invariance |
+| `ConstantKan.lean` | The locally constant functions with values in a Kan complex are motivically fibrant, over a field; restriction along the unit section of `𝔾ₘ × V` is an isomorphism on them |
+| `CircleModel.lean` | The sheaf `C(-, Bℤ)` has no homotopy groups above `π₁` |
+| `MotivicTrivialFibration.lean` | The generating maps of the motivic model lift against objectwise trivial fibrations |
+| `MotivicWeakComparison.lean` | Two maps out of a fibrant replacement `R` of `A` that agree on `A`: if one is an objectwise weak equivalence, so is the other |
+| `MotivicFibrantCoproduct.lean` | A motivically fibrant presheaf takes finite disjoint unions to products, up to weak equivalence |
+| `ComponentsPresheaf.lean` | The product `V ↦ ∏_c R(V_c)` over the connected components, over a field |
+| `SphereContraction.lean` | The contractions of the homotopy sheaves of the simplicial spheres vanish: a constant space is compared with the locally constant functions into a Kan complex |
+| `CircleContraction.lean` | The simplicial circle has no motivic homotopy sheaves above `π₁` |
+| `GmSmashContraction.lean` | The spheres `S^{q,q} = 𝔾ₘ^{∧q}` have no motivic homotopy sheaves in positive simplicial degree: a space is compared with a fibrant presheaf that agrees with it over connected schemes |
+| `GmSmashFibration.lean` | The fibrant replacement of a space maps to a fibrant presheaf with discrete values by an objectwise trivial fibration, if the two agree over connected schemes |
+| `GmSmashFaces.lean` | A section of the local model of `𝔾ₘ^{∧q}` over `𝔾ₘ^b × V` that is the base point on each unit section is the base point, for `b > q` |
+| `GmSmashWeights.lean` | `π_{b,b}(S^{q,q})` is a point for `b > q` |
 | `MotivicHomotopy.lean` | The motivic homotopy sheaves `π_{a,b}`, for `a ≥ b + 1` |
+| `MotivicExceptional.lean` | The split simply connected `F₄`, `E₆`, `E₇`, `E₈` as functors on rings, from TauCeti's Chevalley group schemes over `ℤ`; the torus, and the centre and perfectness of the subgroup generated by the root subgroups, as checks; not proved: smoothness, and that this subgroup is everything over a field |
 | `MotivicHomotopySet.lean` | The motivic homotopy sheaves `π_{a,b}` as sheaves of sets, for `a ≥ b` |
 | `MotivicLiftUnique.lean` | The suspension map does not depend on the chosen extension |
 | `MotivicGroups.lean` | The split group `G₂` as a functor on rings, and `Sp₂ = SL₂` as motivic spaces; the spaces of `SLₙ`, `Spₙ` and `G₂` for the statements are in `Interface/MotivicGroups.lean` |
@@ -507,11 +548,13 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `MotivicSuspensionSet.lean` | The motivic homotopy sheaves of sets on maps of pointed spaces, and their `𝔾ₘ`-suspension in every degree `n ≥ 0`; in positive degree it is the suspension of the groups |
 | `MotivicSuspensionSetZero.lean` | The simplicial suspension on the motivic homotopy sheaves of sets in degree zero, `π_{0+w,w}(E) ⟶ π_{1+w,w}(E')`, through the exchange `Ω_{𝔾ₘ}^w Ω ⟶ Ω Ω_{𝔾ₘ}^w` and `π_0(Ω K) ≃ π_1(K)` |
 | `MotivicStabilizationSet.lean` | The stabilization `π_{n+b,b}(S^{d+q,q}) ⟶ π_{s,w}(𝟙)` out of the sheaves of sets, for every `n ≥ 0` (degree 0 through the simplicial suspension on sets), into the underlying sheaf of sets |
+| `MotivicStableGroups.lean` | The stable split groups `SL` and `Sp` as functors from rings to groups, the colimits along `A ↦ 1 ⊕ A`, and the inclusions of `SLₙ` and `Sp₂ₙ` on the pointed motivic spaces |
 | `MotivicStable.lean` | The stable motivic homotopy sheaves of the sphere, `π_{s,w}(𝟙)` |
 | `MotivicSuspension.lean` | The map `R E ⟶ Ω^{2,1} R E'` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
 | `MotivicSuspensionMap.lean` | The suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
 | `LocalizedSheaves.lean` | `F ⊗ A` for a sheaf `F` and a group `A` (`F[1/n]`, `F ⊗ ℚ`), and the `n`-torsion of `F` |
 | `LocallyTorsion.lean` | Locally torsion sheaves of groups, every section locally of finite order: the present reading of "rationally 0" on a sheaf of groups (decision 36); on abelian sheaves it is `F ⊗ ℚ = 0` (proved) |
+| `SheafProducts.lean` | Products of sheaves of sets and of groups, their sections; homomorphisms from a sheaf of groups onto an abelian sheaf |
 | `SmFtSite.lean` | The site of smooth separated schemes of finite type, essentially small |
 | `SmoothNisnevich.lean` | Nisnevich sheaves of abelian groups on smooth schemes |
 | `StronglyA1Invariant.lean` | Strongly `𝔸¹`-invariant sheaves of groups (Morel), and the free one on a pointed sheaf of sets by its universal property |
@@ -575,6 +618,8 @@ use Morel's axioms (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltratio
 | `MilnorWittExactSequence.lean` | The exact sequence of `K^{MW}_*(F(T))` (Morel, Theorem 2.24) |
 | `MilnorWittFiltration.lean` | The filtration of `K^{MW}_*(F(T))` by the degrees of the entries |
 | `SmKTheory.lean` | Milnor–Witt and Milnor K-theory on all morphisms of smooth schemes |
+| `SmKTheoryMaps.lean` | Maps of these sheaves; the powers `𝐈ⁿ` of the fundamental ideal and `K^{MW}_n/6h`, `K^{MW}_n/12h` |
+| `FundamentalIdealSections.lean` | The sections of `𝐈ⁿ` over the base field are the `n`-th power of the fundamental ideal of the Witt ring |
 
 ### `Theory/KTheory/`: Vector bundles, Quillen's K-theory, Grothendieck–Witt theory and $\mathbf{KQ}$
 
@@ -655,6 +700,7 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | File | What it is |
 |---|---|
 | `FilteredGroups.lean` | A finite filtration of an abelian group: its order from the quotients, and when elements of order `p` exclude a hidden extension. The control: `ℤ/9` has the same quotients as `(ℤ/3)²` |
+| `PageElements.lean` | Two ways to see that a differential is zero: its target injects into a page where it is, or its source goes to a class that is hit |
 | `PageOrders.lean` | Orders of groups on the pages of a spectral sequence of abelian groups, indexed by stem and filtration (`card_next`: `|E_{r+1}|·|im d_r| = |ker d_r|`), and convergence to a group |
 | `ThreePrimary.lean` | *Conditional:* the 3-primary parts of the stems 109 and 110 are `(ℤ/3)³` and `(ℤ/3)²`, if the hypotheses `PageInputs`, `ConvergesTo` and `Lifts109` or `Lift110` hold (`threePrimary_stableStem_109`, `threePrimary_stableStem_110`) |
 | `ThreePrimaryModel.lean` | These hypotheses do not contradict each other (`exists_model`), and without `Lift110` they allow `ℤ/9` (`exists_model_zmod_nine`). The model is not the Adams–Novikov spectral sequence |
@@ -686,6 +732,53 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `ThreePrimaryTable.lean` | *Generated* by `scripts/conditional_three.py`: the table at 3 for the stems 108 to 159 |
 | `ThreePrimaryRange.lean` | *Conditional:* the 3-primary parts of the stems 109 to 158, if the table and the inputs on extensions hold (`threePrimary_stem`); part of the table is our own deduction |
 | `ThreePrimaryRangeModel.lean` | These hypotheses do not contradict each other (`exists_model_range`); without the inputs on extensions the stems 110 and 111 could be `ℤ/9` (`exists_model_range_zmod_nine`) |
+| `ShiftMap.lean` | Maps from one stem to another that raise the filtration (products, the map to a top cell); an element of a given filtration makes a class a permanent cycle (`permanentCycles_eq_top`) |
+| `GroupInvariants.lean` | A finite abelian p-group is known from the orders of its multiples `pʲG` (`nonempty_addEquiv_of_card_multiples`) |
+| `OneExtension.lean` | Stems with at most one extension: two groups are left (`nonempty_or_of_card_multiples_le`) |
+| `CoordinateModel.lean` | Tools for models: groups with a basis in given filtrations, maps between them, and one spectral sequence with limits in two stems |
+| `ChainModel.lean` | A model of a stem from its table and its chains of multiplications by 2 (`ChainFit`) |
+| `TwoPrimary105.lean` | *Conditional:* the stem 105 is `(ℤ/2)⁶` (`stableStem_105`); the class `C₁` is permanent by an argument in the cofibre of σ |
+| `TwoPrimary105Model.lean` | The hypotheses at 2 for the stem 105 do not contradict each other |
+| `TwoPrimary106.lean` | *Conditional:* the 2-primary part of the stem 106 is `ℤ/4 × (ℤ/2)ᵏ` with `k = 2`, `3` or `4` |
+| `TwoPrimary106Model.lean` | A model of these hypotheses for each `k` |
+| `TwoPrimary86.lean` | *Conditional:* the 2-primary part of the stem 86 is `(ℤ/2)⁴ × (ℤ/8)²`, by counting |
+| `TwoPrimary86Model.lean` | The hypotheses at 2 for the stem 86 do not contradict each other |
+| `TwoPrimary93.lean` | *Conditional:* the 2-primary part of the stem 93 is `ℤ/16 × (ℤ/2)⁴`; a bracket relation without brackets |
+| `TwoPrimary93Model.lean` | The hypotheses at 2 for the stem 93 do not contradict each other |
+| `TwoPrimary94.lean` | *Conditional:* the 2-primary part of the stem 94 is `ℤ/4 × (ℤ/2)⁵`; `η²u` is divisible by 2 if `2u = 0` |
+| `TwoPrimary94Model.lean` | The hypotheses at 2 for the stem 94 do not contradict each other |
+| `TwoPrimary96.lean` | *Conditional:* the 2-primary part of the stem 96 is `ℤ/8 × (ℤ/4)² × (ℤ/2)³` |
+| `TwoPrimary96Model.lean` | The hypotheses at 2 for the stem 96 do not contradict each other |
+| `TwoPrimary102.lean` | *Conditional:* the 2-primary part of the stem 102 is `ℤ/4 × (ℤ/2)⁷` |
+| `TwoPrimary102Model.lean` | The hypotheses at 2 for the stem 102 do not contradict each other |
+| `WholeStems.lean` | *Conditional:* a finite abelian group from its 2-primary part and its odd part (`HasOddPart`, a hypothesis), and the whole stems 86, 93, 94, 96 and 102 |
+| `TwoPrimaryOrders.lean` | *Conditional:* bounds for the orders of the 2-primary stems 91 to 127, from four counts for each stem, in four versions, and four pairs of neighbouring orders that determine each other, with models |
+| `TwoPrimary124.lean` | *Conditional:* the 2-primary part of the stem 124 is one of five groups, and with one more hypothesis one of three, with a model of each |
+| `TwoPrimary123.lean` | *Conditional:* the 2-primary part of the stem 123 is one of three groups, with a model of each |
+| `TwoPrimary104.lean` | *Conditional:* the 2-primary part of the stem 104 is one of five groups, from the machine table alone, with a model of each |
+| `TwoPrimary95.lean` | *Conditional:* the 2-primary part of the stem 95 is `K × ℤ/64` for one of four groups `K` of order `2¹⁰`, with a model |
+| `TwoPrimary98.lean` | *Conditional:* the 2-primary part of the stem 98 is `(ℤ/2)⁶` or `(ℤ/2)⁴ × ℤ/4` |
+| `TwoPrimary98Model.lean` | A model for each of the two groups |
+| `TwoPrimary101.lean` | *Conditional:* the 2-primary part of the stem 101 is `(ℤ/2)⁷` or `(ℤ/2)⁵ × ℤ/4` |
+| `TwoPrimary101Model.lean` | A model for each of the two groups |
+| `TwoPrimary101Whole.lean` | *Conditional:* with a comparison of `S/2` with a complex of five cells, the 2-primary part is `(ℤ/2)⁷`, and the whole stem 101 |
+| `TwoPrimary101WholeModel.lean` | These hypotheses do not contradict each other, and the other group does not satisfy them |
+| `TopCell.lean` | *Conditional:* a second general reader, from the rows for the map of `S/2` to its top cell (`TopCellTable.nonempty_addEquiv_of_isTower`) |
+| `TopCellModel.lean` | The hypotheses of `TopCell.lean` do not contradict each other (`TopCellTable.exists_model`) |
+| `TopCellStems.lean` | *Conditional:* the stems 70, 82, 90, 91, 92 and 97 |
+| `TopCellStemsLow.lean` | *Conditional:* the 2-primary parts of the stems 66, 68, 69, 72, 73, 77 and 80 |
+| `JSummand.lean` | *Conditional:* a reader for stems in which the image of `J` is a direct summand, by the `e`-invariant (`JTable.nonempty_addEquiv`) |
+| `JSummandModel.lean` | The hypotheses of `JSummand.lean` do not contradict each other (`JTable.exists_model`) |
+| `JStems.lean` | *Conditional:* the 2-primary parts of the stems 47, 51, 63, 67, 79, 83, 87, and of 95 up to a group of order `2¹⁰` |
+| `TwoPrimary23.lean` | *Conditional:* the stem 23, where a class outside the image of `J` lies in its lowest filtration; with a model |
+| `TwoPrimary45.lean` | *Conditional:* the stem 45, decided by a printed hidden extension by 4; with a model |
+| `TwoPrimary71.lean` | *Conditional:* the stem 71, with two towers outside the image of `J`; with a model |
+| `TwoPrimaryTwoTowers.lean` | *Conditional:* two groups are left at 2 in the stems 74, 78 and 81; the 2-primary part of the stem 85 is `(ℤ/2)⁵ × (ℤ/4)²`, with a map to the cofibre of τ |
+| `WholeStemsLow.lean` | *Conditional:* the odd parts added to the 65 stems of `CompleteStems.lean` whose group is found there |
+| `WholeStemsTo85.lean` | *Conditional:* the whole stems 47, 63, 66, 67, 69, 72, 73, 77, 80 and 85 |
+| `TwoPart.lean` | 2-primary parts of maps, products and finite groups, and counting along an exact sequence |
+| `UnstableStems.lean` | *Conditional:* six known unstable groups at 2, from `π₆(S³)` to `π₁₀(S⁶)`, by the EHP sequence; what Lean knows about spheres is used and proved (`known_spheres`) |
+| `UnstableStemsModel.lean` | These hypotheses do not contradict each other |
 
 ### Prepared for mathlib and TauCeti
 
@@ -724,7 +817,7 @@ What the Lean definitions of the atlases of groups are. What about them is not p
 
 ### The split groups as motivic spaces (SPEC §13.54)
 
-- **Lean.** `Interface/MotivicGroups.lean` names the spaces `MotSL`, `MotSp`, `MotG2`, `MotSpin` and the sheaf `KQSheaf` of Quillen K-theory; a value whose sheaf has a Lean form is stated on them. $F_4$ to $E_8$, the stable groups and the maps have no statement.
+- **Lean.** `Interface/MotivicGroups.lean` names the spaces `MotSL`, `MotSp`, `MotSpin`, `MotG2`, `MotF4`, `MotE6`, `MotE7`, `MotE8` and the sheaf `KQSheaf` of Quillen K-theory; a value whose sheaf has a Lean form is stated on them. The stable $\operatorname{Spin}$, and most maps, have no statement (`research/lean-missing-statements.md`).
 
 ### The split spin groups (SPEC §13.56)
 

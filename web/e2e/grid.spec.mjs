@@ -24,6 +24,8 @@ test("the split groups: a page for each group, its picker, a cell and the compac
   await expect(page.locator(".sphere-pick summary")).toContainText("choose a group (4)");
   const cell = page.locator('#grid button.cell[aria-label*="a = 10, b = 6"]');
   await expect(cell).toContainText("Z/120");
+  // the grid starts at weight 0, and weight 6 lies above its window
+  await page.getByRole("button", { name: "Whole grid" }).click();
   await cell.click();
   await expect(page.locator("#drawer")).toContainText("Theorem 7.5");
   await expect(page.locator('#drawer a[href^="/sp/#cell=2_10"]').first()).toBeVisible();
@@ -88,7 +90,7 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await expect(page.locator("nav.lcars")).not.toContainText("Wild");
   const drawer = page.locator("#drawer");
   const dt = drawer.locator("dt");
-  await grid.locator('button.cell[aria-label^="i = 35, n = 2:"]').click(); // π₃₅(S²): open / unknown
+  await grid.locator('button.cell[aria-label^="i = 58, n = 2:"]').click(); // π₅₈(S²): open / unknown
   await expect(drawer).toBeVisible();
   await expect(drawer.locator("dt", { hasText: /^Status$/ }).locator("xpath=following-sibling::dd[1]")).toHaveText(
     "open / unknown; the bound under “Known” is proved in the literature", // SPEC §2.3.3
@@ -101,7 +103,7 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await expect(guess).toContainText("not mathematics: as if suspension (stabilization) were an isomorphism here");
   // ... and links to its own row among its atlas's open cells, /open/<atlas>/ (Konrad, 2026-12-07)
   const openLink = drawer.locator("dt", { hasText: /^Open problems$/ }).locator("xpath=following-sibling::dd[1]//a");
-  await expect(openLink).toHaveAttribute("href", "/open/classical-unstable/#cell-classical_unstable-2_35");
+  await expect(openLink).toHaveAttribute("href", "/open/classical-unstable/#cell-classical_unstable-2_58");
   // a cell with a known value has none
   await drawer.locator("[data-close]").click();
   // far from the cell opened before: focus brings it into view on the map, as Tab would
@@ -111,8 +113,8 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await expect(drawer.locator("dt", { hasText: /^Wild guess$/ })).toHaveCount(0);
   await expect(drawer.locator("dt", { hasText: /^Open problems$/ })).toHaveCount(0);
   // the row exists, once, and is the target
-  await page.goto("/open/classical-unstable/#cell-classical_unstable-2_35");
-  const openRow = page.locator('tr[id="cell-classical_unstable-2_35"]');
+  await page.goto("/open/classical-unstable/#cell-classical_unstable-2_58");
+  const openRow = page.locator('tr[id="cell-classical_unstable-2_58"]');
   await expect(openRow).toHaveCount(1);
   await expect(openRow).toBeInViewport();
   await expect(openRow.locator(".open-guess")).toContainText("wild guess, not mathematics:");
@@ -153,7 +155,10 @@ test("a cell link opens its drawer with the links to other atlases", async ({ pa
   expect(w.errors).toEqual([]);
 });
 
-test("a copied value says in words where it comes from; a map shows its strongest statement", async ({ page, baseURL }) => {
+test("a copied value says in words where it comes from; a map shows its strongest statement", async ({
+  page,
+  baseURL,
+}) => {
   const w = watch(page, baseURL);
   await page.goto("/motivic-stable/?base=R#cell=_.11.2");
   const d = page.locator("#drawer");
@@ -162,7 +167,9 @@ test("a copied value says in words where it comes from; a map shows its stronges
   await expect(how.locator("a").first()).toHaveAttribute("href", /^\/c2-stable\/.*#cell=_\.11\.2$/);
   await expect(d.locator("dl")).not.toContainText("c2_stable_realization"); // names, not ids
   await page.goto("/classical-unstable/#cell=3_6");
-  const li = d.locator("section.links li li").filter({ has: page.locator('a[href*="/motivic-unstable/s/3-2/"][href*="6.4"]') });
+  const li = d
+    .locator("section.links li li")
+    .filter({ has: page.locator('a[href*="/motivic-unstable/s/3-2/"][href*="6.4"]') });
   await expect(li.locator(":scope > .legend")).toContainText("an isomorphism");
   await expect(li.locator(":scope > .legend")).not.toContainText("surjective");
   await expect(li.locator("details.more-sources")).toContainText("surjective");
@@ -434,7 +441,8 @@ test(
     // keys on the focused map: 0 shows the whole grid, + zooms in
     await map.focus();
     await page.keyboard.press("0");
-    await expect(map).toHaveClass(/\bfar\b/);
+    // as above: under load the polling of `expect` holds up the frames of the flight (22 s without one were measured)
+    await page.waitForSelector(".gridwrap.map.far");
     await page.getByRole("button", { name: "Back to the start: the smallest spheres and stems" }).click();
     await expect.poll(t).toContain("scale(1)");
     // a linked cell far from the start comes into view, left of the open drawer
@@ -738,11 +746,7 @@ test("a cell without a value is framed too when it is selected", async ({ page }
   await expect(page.locator("#drawer")).toBeVisible();
 });
 
-test("a copied formula pastes as TeX; the drawer leads down to its notes", async ({
-  page,
-  baseURL,
-  browserName,
-}) => {
+test("a copied formula pastes as TeX; the drawer leads down to its notes", async ({ page, baseURL, browserName }) => {
   test.skip(browserName !== "chromium", ONLY_CHROMIUM);
   const w = watch(page, baseURL);
   await page.goto("/classical-stable/t/toda_stable_stems/");
@@ -780,6 +784,41 @@ test("an address of a cell the table does not have says so; a click clears it", 
   expect(w.errors).toEqual([]);
 });
 
+test("the home page leads to a group as people type it, and says why where there is none", async ({
+  page,
+  baseURL,
+}) => {
+  const { foreign, errors } = watch(page, baseURL);
+  await page.goto("/");
+  const field = page.getByRole("searchbox", { name: "Go to a group" });
+  const say = page.locator("form.find-group [role=status]");
+  await field.fill("pi_3(S^5)");
+  await field.press("Enter");
+  await expect(say).toHaveText("π_3(S^5) = 0, since 3 is smaller than 5.");
+  await field.fill("π₇(S⁴)");
+  await expect(say).toHaveText("");
+  await field.press("Enter");
+  await expect(page).toHaveURL(/\/classical-unstable\/#cell=4_7$/);
+  await expect(page.locator("#drawer")).toContainText("12");
+  // one address of every kind opens its cell or page
+  for (const [typed, url] of [
+    ["20-stem", /\/classical-stable\/stem\/20\/$/],
+    ["pi_7(SU(3))", /\/su\/#cell=3_7$/],
+    ["pi_6(G_2)", /\/exceptional\/#cell=2_6$/],
+    ["pi_{3,2}(S^{2,1})", /\/motivic-unstable\/s\/2-1\/#cell=2\.1_3\.2$/],
+    ["pi^{C_2}_{1,0}", /\/c2-stable\/#cell=_\.1\.0$/],
+  ]) {
+    await page.goto("/");
+    await field.fill(typed);
+    await page.getByRole("button", { name: "Go", exact: true }).click();
+    await expect(page).toHaveURL(url);
+    if (!typed.endsWith("stem")) await expect(page.locator("#drawer")).toBeVisible();
+    await expect(page.locator(".no-cell")).toHaveCount(0);
+  }
+  expect(foreign).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
 test("a browser that refuses to change the address (Safari after 100 changes) still draws and opens cells", async ({
   page,
   baseURL,
@@ -811,6 +850,9 @@ test("the panel of a cell: no word of the program, and every link leads somewher
   for (const path of atlases) {
     await page.goto(path);
     await expect(page.locator("#grid button.cell").first()).toBeAttached();
+    // the statements, notes and corrections come with the first cell that is opened
+    await page.locator("#grid button.cell").first().dispatchEvent("click");
+    await expect(page.locator("#cards")).toBeAttached();
     const { opened, wrong, hrefs } = await page.evaluate(() => {
       const all = [...document.querySelectorAll("#grid button.cell")];
       const step = Math.max(1, Math.floor(all.length / 60));
@@ -821,7 +863,8 @@ test("the panel of a cell: no word of the program, and every link leads somewher
         cell.click();
         const text = drawer.cloneNode(true);
         for (const x of text.querySelectorAll("annotation, code, pre")) x.remove();
-        if (drawer.hidden || /undefined|NaN|\[object|@\{/.test(text.textContent)) wrong.push(cell.getAttribute("aria-label"));
+        if (drawer.hidden || /undefined|NaN|\[object|@\{/.test(text.textContent))
+          wrong.push(cell.getAttribute("aria-label"));
         for (const a of drawer.querySelectorAll("a")) hrefs.add(a.getAttribute("href"));
       }
       return { opened: some.length, wrong, hrefs: [...hrefs] };

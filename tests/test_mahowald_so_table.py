@@ -89,6 +89,10 @@ def test_rows() -> None:
     assert [len(r.split()) for r in ROWS] == [16] * 15
 
 
+# where the atlas does not follow the table (erratum `mahowald_1967_table_4_1_extensions`)
+CORRECTED = {(18, 31): Counter({0: 1, 2: 3})}
+
+
 def test_the_new_cells() -> None:
     cells = next(
         t
@@ -97,7 +101,8 @@ def test_the_new_cells() -> None:
     )["cells"]
     for c in cells:
         n, q = c["target"]["n"], c["source"]["i"]
-        assert parsed(c["value"]["plain"]) == group(n, q), (n, q)
+        expected = CORRECTED.get((n, q), group(n, q))
+        assert parsed(c["value"]["plain"]) == expected, (n, q)
     want = {
         (n, q)
         for q in range(30, 37)

@@ -131,8 +131,10 @@ function groupLength(plain) {
 const lengths = new Map();
 /** The item with the groups that entered the atlas from this page. */
 const ENTERED = "c2_stems_adams";
-/** What the values rest on: Araki and Iriye, the charts of Guillou and Isaksen alone, our groups over ℝ, the last page below, or an entry for one group. */
-const origins = { iriye: 0, charts: 0, real: 0, adams: 0, single: 0 };
+/** The item with the groups that need elements on the cells of projective spaces as well. */
+const ON_CELLS = "c2_stems_on_cells";
+/** What the values rest on: Araki and Iriye, the charts of Guillou and Isaksen alone, our groups over ℝ, the last page below, that page with elements on the cells of projective spaces, or an entry for one group. */
+const origins = { iriye: 0, charts: 0, real: 0, adams: 0, cells: 0, single: 0 };
 for (const cell of A.pages.flatMap((p) => p.cells)) {
   const { s, w } = cell.source;
   const bound = counted.get(`${s},${s - w}`);
@@ -150,6 +152,7 @@ for (const cell of A.pages.flatMap((p) => p.cells)) {
     if (from.some((id) => id.includes("iriye"))) origins.iriye += 1;
     else if (from.some((id) => id.startsWith("r_stems_") || id === "c2_stems_adams_8_11")) origins.real += 1;
     else if (from.every((id) => id === ENTERED)) origins.adams += 1;
+    else if (from.every((id) => id === ON_CELLS)) origins.cells += 1;
     else if (from.every((id) => id === "gi_c2_stable_stems")) origins.charts += 1;
     else if (from.every((id) => id.startsWith("c2_stable_pi_"))) origins.single += 1;
     else throw new Error(`ext: where does the C₂-equivariant group in (${s}, ${w}) come from: ${from.join(", ")}?`);
@@ -214,7 +217,7 @@ for (const cell of A.pages.flatMap((p) => p.cells)) {
     const possible = field(r, "possible");
     if (!known || !possible) continue;
     if (!possible.some((g) => g.join() === known.join())) throw new Error(`ext: the last page over C₂ excludes the group of the atlas in (${s}, ${w})`);
-    if (cell.cands.some((x) => (x.root ?? x.origin_id) === ENTERED)) continue;
+    if (cell.cands.some((x) => [ENTERED, ON_CELLS].includes(x.root ?? x.origin_id))) continue;
     tested[possible.length === 1 ? "forced" : "among"] += 1;
     break;
   }
@@ -279,9 +282,9 @@ const adamsPart =
   '<h3 id="last-page">What stays</h3><p>For each stem a basis over 𝔽₂ of the last page. In coweight 0 the endless tower is left out; it is the ℤ₂ in the group.</p>\n' +
   ADAMS_COWEIGHTS.map(lastPage).join("") +
   '<h2 id="groups">Which groups follow</h2><p><strong>The step from the last page to the groups is our own argument, which nobody has refereed.</strong> The last page gives the order. For the structure we use 2 = h − ρη and the hidden extensions by ρ, h and η, which Guillou and Isaksen list completely in this range (Tables 12.1, 13.1 and 13.2 <a href="#table-12.1">below</a>). ' +
-  `They bound the subgroups 2ⁿM and M[2ⁿ] of each group M. In ${forced} of ${judged} places one group is left. The numbered proofs are in ${note}.</p>` +
+  `They bound the subgroups 2ⁿM and M[2ⁿ] of each group M. For some places we also use elements on the cells of stunted projective spectra (section 8 of the note). In ${forced} of ${judged} places one group is left. The numbered proofs are in ${note}.</p>` +
   `<p>We compared the result with the groups that the atlas has from other sources: ${tested.forced} are the only group left, ${tested.among} are among several, and none is excluded; the build fails if one is. In stems 12 and higher most of them come from the charts of the same paper, so they do not test its tables. ` +
-  `The ${tables[ENTERED].cells.length} groups that the atlas did not have entered it from here, as <a href="${itemUrl(ENTERED)}">an item of its own</a>. In coweight 8 the lists of hidden extensions end, and we have only the order.</p>` +
+  `The ${tables[ENTERED].cells.length} groups that the atlas did not have entered it from here, as <a href="${itemUrl(ENTERED)}">an item of its own</a>; ${tables[ON_CELLS].cells.length} more needed the elements on the cells and are <a href="${itemUrl(ON_CELLS)}">a second item</a>. In coweight 8 the lists of hidden extensions end, and we have only the order.</p>` +
   "<p>The groups are completed at 2. A link leads to the place in the atlas; its value counts where several groups are left here. In coweight 0 the splitting is shown only for stems 6 to 17.</p>" +
   groupTable(GROUP_COWEIGHTS.filter((c) => c < 4)) +
   groupTable(GROUP_COWEIGHTS.filter((c) => c >= 4));
@@ -368,7 +371,7 @@ page(PATH, {
     `The build compares this with every finite group that <a href="${atlasCanon("c2_stable")}">the atlas</a> has in this range, ${compared} of them, and fails if one is too large. In ${equal} the order is exactly 2ⁿ (in bold); in the others there must be differentials. ` +
     `For example stem 15 in coweight 1 has ${counted.get("15,1").join(" + ")} classes and a group of order ${powerOf2(lengths.get("15,1"))}. A sign ∞ stands for a tower without end.</p>\n` +
     `<p>The comparison is not independent in every place. In ${origins.iriye} of the ${compared} the atlas has a value of Araki and Iriye, found by other methods. In ${origins.charts} the group rests only on the charts of the same paper (${read("Figure 14.5")}). ` +
-    `In ${origins.real} it comes from the groups over ℝ that we found ourselves with Ext over ℝ, ${origins.adams} are read off the last page <a href="#groups">below</a>, and ${origins.single} are entries of their own.</p>\n` +
+    `In ${origins.real} it comes from the groups over ℝ that we found ourselves with Ext over ℝ, ${origins.adams} are read off the last page <a href="#groups">below</a>, ${origins.cells} follow from it with elements on the cells of projective spaces, and ${origins.single} are entries of their own.</p>\n` +
     `<h3 id="counts-negative">Coweights ${minus(COUNT_COWEIGHTS[0])} to 1</h3>${countTable(COUNT_COWEIGHTS.filter((c) => c < 2))}` +
     `<h3 id="counts-positive">Coweights 2 to ${COUNT_COWEIGHTS.at(-1)}</h3>${countTable(COUNT_COWEIGHTS.filter((c) => c >= 2))}` +
     `<h2 id="chart">Charts</h2><p>${COWEIGHTS.map((c) => `<a href="#coweight-${c}">Coweight ${minus(c)}</a>`).join(", ")}.</p>\n` +

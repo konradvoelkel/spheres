@@ -133,6 +133,8 @@ class Value:
     # an open value's bounds (SPEC §2.3.1): (kind, LaTeX) with kind `contains` or `surjects_onto`, and
     # ("nonzero", "") for `nonzero: true`
     bounds: tuple[tuple[str, str], ...] = ()
+    # the order of the p-primary torsion (SPEC §2.3.2) as (p, log_min, log_max); None: no upper bound
+    order: tuple[int, int, int | None] | None = None
 
 
 @dataclass(frozen=True)
@@ -515,7 +517,13 @@ def _value(A: Atlas, v: Mapping[str, Any]) -> Value:
         for k in ("contains", "surjects_onto")
         for x in b.get(k) or []
     ) + ((("nonzero", ""),) if b.get("nonzero") else ())
-    return Value(str(v["latex"]), str(v["plain"]), term, bounds=bounds)
+    o = b.get("order")
+    order = (
+        (int(o["p"]), int(o.get("log_min", 0)), o.get("log_max")) if o else None
+    )
+    return Value(
+        str(v["latex"]), str(v["plain"]), term, bounds=bounds, order=order
+    )
 
 
 def _item_fields(it: Mapping[str, Any]) -> dict[str, Any]:

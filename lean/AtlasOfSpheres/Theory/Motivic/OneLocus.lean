@@ -39,9 +39,11 @@ variable {X Y : Scheme.{u}}
 /-- *The locus where `g` is locally `1`*: the points where its germ is `1`. -/
 def oneLocus (g : Γ(X, ⊤)) : Set X := {x | X.presheaf.germ ⊤ x trivial g = 1}
 
+/-- A point is in the locus of `g` when the germ of `g` there is `1`. -/
 lemma mem_oneLocus {g : Γ(X, ⊤)} {x : X} :
     x ∈ oneLocus g ↔ X.presheaf.germ ⊤ x trivial g = 1 := Iff.rfl
 
+/-- The function `1` is `1` everywhere. -/
 @[simp]
 lemma oneLocus_one : oneLocus (1 : Γ(X, ⊤)) = Set.univ :=
   Set.eq_univ_of_forall fun _ ↦ map_one _
@@ -55,7 +57,8 @@ lemma oneLocus_inter_subset_mul (a b : Γ(X, ⊤)) : oneLocus a ∩ oneLocus b �
 lemma isOpen_oneLocus (g : Γ(X, ⊤)) : IsOpen (oneLocus g) := by
   rw [isOpen_iff_forall_mem_open]
   intro x hx
-  have h : X.presheaf.germ ⊤ x trivial g = X.presheaf.germ ⊤ x trivial 1 := hx.trans (map_one _).symm
+  have h : X.presheaf.germ ⊤ x trivial g = X.presheaf.germ ⊤ x trivial 1 :=
+    hx.trans (map_one _).symm
   obtain ⟨W, hxW, i₁, i₂, e⟩ := X.presheaf.germ_eq x trivial trivial g 1 h
   refine ⟨W, fun y hy ↦ ?_, W.isOpen, hxW⟩
   rw [mem_oneLocus, ← X.presheaf.germ_res_apply i₁ y hy, e, X.presheaf.germ_res_apply, map_one]
@@ -78,7 +81,8 @@ theorem isClosed_oneLocus [IsLocallyNoetherian X] [∀ x : X, IsDomain (X.preshe
   let c := irreducibleComponentOf x
   have hxc : x ∈ (c : Set X) := irreducibleComponentOf_eq_iff.1 rfl
   have hco : IsOpen (c : Set X) :=
-    isOpen_of_mem_irreducibleComponents_of_unique_minimalPrime_stalk (fun _ ↦ inferInstance) c.2
+    isOpen_of_mem_irreducibleComponents_of_unique_minimalPrime_stalk (fun _ ↦ inferInstance)
+      c.property
   refine ⟨c, fun y hyc hy ↦ hx ?_, hco, hxc⟩
   let U : X.Opens := ⟨c, hco⟩
   let s : Γ(X, U) := X.presheaf.map (homOfLE le_top : U ⟶ ⊤).op (g - 1)
@@ -86,7 +90,7 @@ theorem isClosed_oneLocus [IsLocallyNoetherian X] [∀ x : X, IsDomain (X.preshe
     rw [Scheme.basicOpen_res]
     refine eq_bot_iff.2 fun z ⟨hzc, hzb⟩ ↦ ?_
     by_contra
-    obtain ⟨w, hwc, hwb, hwo⟩ := c.2.1.2 _ _ (X.basicOpen (g - 1)).isOpen (isOpen_oneLocus g)
+    obtain ⟨w, hwc, hwb, hwo⟩ := c.property.1.2 _ _ (X.basicOpen (g - 1)).isOpen (isOpen_oneLocus g)
       ⟨z, hzc, hzb⟩ ⟨y, hyc, hy⟩
     rw [SetLike.mem_coe, Scheme.mem_basicOpen _ _ _ trivial, map_sub, map_one] at hwb
     rw [mem_oneLocus] at hwo

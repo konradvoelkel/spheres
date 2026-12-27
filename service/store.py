@@ -19,7 +19,7 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS submissions (
   id INTEGER PRIMARY KEY,
   created TEXT NOT NULL,
-  status TEXT NOT NULL CHECK (status IN ('pending','accepted','published','rejected','failed')),
+  status TEXT NOT NULL CHECK (status IN ('pending','accepted','published','rejected','noted','failed')),
   atlas TEXT, target TEXT, source TEXT, base TEXT, item TEXT,
   reference TEXT NOT NULL, ref_id TEXT, description TEXT NOT NULL,
   proposed_value TEXT, proposed_status TEXT, locator TEXT,
@@ -117,6 +117,7 @@ class Store:
                     r["name"] for r in c.execute(f"PRAGMA table_info({table})")
                 }:
                     c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
+            _allow_noted(c)
             # The votes ended (Konrad, 2026-12-23), and what was stored for them goes, as the privacy page says.
             c.execute("DROP TABLE IF EXISTS votes")
 
@@ -193,7 +194,7 @@ class Store:
         reason: str | None,
         final_yaml: str | None = None,
     ) -> None:
-        assert status in ("accepted", "rejected")
+        assert status in ("accepted", "rejected", "noted")
         self.update_submission(
             sid,
             status=status,
@@ -228,6 +229,39 @@ class Store:
                 "SELECT * FROM submissions WHERE status = 'accepted' ORDER BY decided_at, id LIMIT 1"
             ).fetchone()
             return dict(r) if r else None
+
+
+def _allow_noted(c: sqlite3.Connection) -> None:
+    """The state "noted" (2026-12-27) in a table made before: SQLite cannot change a CHECK, so the table is
+    made anew, with all rows. The services start together: the look and the change are one transaction."""
+
+    def table() -> str:
+        r = c.execute(
+            "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'submissions'"
+        ).fetchone()
+        return str(r["sql"])
+
+    if "'noted'" in table():
+        return
+    c.execute("BEGIN IMMEDIATE")
+    try:
+        sql = table()
+        if "'noted'" not in sql:
+            new = sql.replace("'rejected',", "'rejected','noted',", 1)
+            if "'noted'" not in new:
+                raise RuntimeError(
+                    "submissions: the list of states was not found"
+                )
+            c.execute("ALTER TABLE submissions RENAME TO submissions_before")
+            c.execute(new)
+            c.execute(
+                "INSERT INTO submissions SELECT * FROM submissions_before"
+            )
+            c.execute("DROP TABLE submissions_before")
+        c.execute("COMMIT")
+    except Exception:
+        c.execute("ROLLBACK")
+        raise
 
 
 def _connect(path: Path) -> sqlite3.Connection:

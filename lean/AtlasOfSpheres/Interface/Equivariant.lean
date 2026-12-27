@@ -12,6 +12,14 @@ import AtlasOfSpheres.Theory.Equivariant.EquivariantStableThree
 import AtlasOfSpheres.Theory.Equivariant.EquivariantStableFour
 import AtlasOfSpheres.Theory.Equivariant.EquivariantSignDegree
 import AtlasOfSpheres.Theory.Equivariant.EquivariantStemOne
+import AtlasOfSpheres.Theory.Equivariant.EquivariantRational
+import AtlasOfSpheres.Theory.Equivariant.EquivariantForget
+import AtlasOfSpheres.Theory.Equivariant.EquivariantHopf
+import AtlasOfSpheres.Theory.Equivariant.EquivariantFixedSection
+import AtlasOfSpheres.Theory.Equivariant.EquivariantSquare
+import AtlasOfSpheres.Theory.Equivariant.EquivariantEvenHopf
+import AtlasOfSpheres.Theory.Equivariant.EquivariantHopfShift
+import AtlasOfSpheres.Theory.Equivariant.EquivariantNegOne
 
 /-!
 # The notions of the `C₂`-equivariant atlases

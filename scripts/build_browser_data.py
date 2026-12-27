@@ -278,7 +278,12 @@ def display_form(
         else None
     )
     try:
-        shown = T.tidy(t, rs)
+        cut = t
+        if table is not None:  # a group, not a sheaf
+            cut = T.drop_quotients(
+                t, lambda sheaf, n: A.zero_mod(sheaf, n, base)
+            )
+        shown = T.tidy(cut, rs)
         cell = T.invariant_factors(shown)
     except (T.TermError, ExprError):
         return
@@ -290,6 +295,8 @@ def display_form(
     if shown == T.canon(t):
         return
     d["printed"] = d["latex"]
+    if cut != t and d.get("derived") is None:
+        d["derived"] = "evaluation"
     d["latex"] = shown_latex(A, shown)
     d["plain"] = T.render_plain(shown, A.voc)
     if seen:
@@ -1045,17 +1052,22 @@ def write_data_files(
     bundle: dict[str, Any],
     plain: dict[str, Any],
     goals: list[dict[str, Any]],
+    lean: dict[str, Any],
 ) -> None:
     """The cells as data (/data/, SPEC §13.26): every atlas in one file and one file per atlas; and
     each page's raw data, /data/<page path>.json (scripts/export_pages.py). Old files go first."""
     out.mkdir(parents=True, exist_ok=True)
-    for old in out.rglob("*.json"):
-        old.unlink()
+    for old in [*out.rglob("*.json"), out / export_cells.CSV_NAME]:
+        old.unlink(missing_ok=True)
     header = dataset_header(bundle["version"])
     items = export_cells.item_index(plain)
     origin = export_cells.origin_of(bundle)
+    marks = export_cells.Marks(
+        export_cells.unchecked_preprints(plain),
+        export_cells.lean_statements(bundle, lean),
+    )
     pages = {
-        a["id"]: export_cells.cells_by_page(a, origin, items)
+        a["id"]: export_cells.cells_by_page(a, origin, items, marks)
         for a in bundle["atlases"]
     }
     cells = export_cells.documents(bundle, plain, header, pages)
@@ -1066,6 +1078,15 @@ def write_data_files(
     ):
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         (out / name).write_text(text, encoding="utf-8")
+    every = cells[export_cells.ALL_NAME][1]
+    (out / export_cells.CSV_NAME).write_text(
+        export_cells.table(every), encoding="utf-8"
+    )
+    # for the pages of the works (web/site/pages/refs.mjs), not served
+    out.with_name("resting.json").write_text(
+        json.dumps(export_cells.resting(every), sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
 
 
 def bad_findings(atlas: Path, schema: Path, strict: bool) -> int:
@@ -1193,6 +1214,7 @@ def main(argv: list[str] | None = None) -> int:
         bundle,
         plain,
         goals,
+        rep,
     )
     for c in rep["companions"]:
         if c["unknown"]:

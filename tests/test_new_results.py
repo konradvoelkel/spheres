@@ -1,0 +1,47 @@
+"""The page /new-results/ (SPEC §13.61): web/content/new-results.json places every conclusion of the atlas exactly once."""
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+from typing import Any
+
+from conftest import ROOT, real_plain
+
+KINDS = {"own", "order", "assembled", "small", "elsewhere"}
+GROUPS: list[dict[str, Any]] = json.loads(
+    (ROOT / "web/content/new-results.json").read_text(encoding="utf-8")
+)["groups"]
+PAGE = (ROOT / "web/content/new-results.md").read_text(encoding="utf-8")
+
+
+def ours() -> dict[str, str]:
+    """id -> atlas of every entry, family and table with ``conclusion: atlas``."""
+    data = real_plain()
+    return {
+        x["id"]: x["atlas"]
+        for part in ("entries", "families", "tables")
+        for x in data[part]
+        if x.get("conclusion") == "atlas"
+    }
+
+
+def test_every_conclusion_has_one_place() -> None:
+    items = ours()
+    named = Counter(i for g in GROUPS for i in g.get("items", []))
+    assert [i for i, n in named.items() if n > 1] == []
+    assert sorted(set(named) - set(items)) == []
+    defaults = Counter(a for g in GROUPS for a in g.get("atlases", []))
+    assert [a for a, n in defaults.items() if n > 1] == []
+    homeless = sorted(
+        i for i, a in items.items() if i not in named and a not in defaults
+    )
+    assert homeless == [], "give these a group in web/content/new-results.json"
+
+
+def test_the_groups_are_on_the_page() -> None:
+    assert {g["kind"] for g in GROUPS} <= KINDS
+    for g in GROUPS:
+        if g["kind"] in ("own", "order"):
+            assert f"{{{{list_{g['key']}}}}}" in PAGE, g["key"]
+    assert "list_elsewhere" not in PAGE

@@ -152,6 +152,7 @@ def mapCylInr {A B : SPsh S} (s : A ⟶ B) : B ⟶ mapCyl s := pushout.inr _ _
 lemma isPushout_mapCyl {A B : SPsh S} (s : A ⟶ B) :
     IsPushout (cylι A 1) s (mapCylInl s) (mapCylInr s) := IsPushout.of_hasPushout _ _
 
+/-- The start of the cylinder, in the mapping cylinder. -/
 lemma mapCylι_eq {A B : SPsh S} (s : A ⟶ B) : cylι A 0 ≫ mapCylInl s = mapCylι s := rfl
 
 /-- The cylinder in the mapping cylinder, followed by the projection, is the projection of the

@@ -124,6 +124,60 @@ shows that $\pi_2$ of the mod 2 Moore spectrum $C2$ has order 4. So it is $\math
 
 **In the image of J** a bracket can be computed with fractions: [ten examples](/notes/image-of-j/#brackets-inside-the-image).
 
+## Dividing the sphere by q
+
+The group $\mathbb{Z}/4$ above has a consequence. Let $S/q$ be the cofibre of multiplication by $q$ on the sphere, the Moore spectrum, with $i\colon S^0\to S/q$ and $\pi\colon S/q\to S^1$. One should think that multiplying by $q$ on $S/q$ is zero. For $q=2$ it is not, as $2\tilde\eta\neq0$. The general rule is [@ArakiToda1965, Theorem 1.1, p. 75]:
+
+$$
+q\cdot1_{S/q}=\begin{cases}i\,\eta\,\pi&\text{if }q\equiv2\pmod4,\\0&\text{otherwise.}\end{cases}
+$$
+
+Araki and Toda computed the stable maps $\Sigma^kS/q\to S/q$ for small $k$ [@ArakiToda1965, Theorem 4.1, p. 97]. We write $(q,24)$ for the greatest common divisor:
+
+| $k$ | $q$ odd | $q\equiv0$ mod 4 | $q\equiv2$ mod 4 |
+|---|---|---|---|
+| $-1$ | $\mathbb{Z}/q$ | $\mathbb{Z}/q$ | $\mathbb{Z}/q$ |
+| $0$ | $\mathbb{Z}/q$ | $\mathbb{Z}/q\oplus\mathbb{Z}/2$ | $\mathbb{Z}/2q$ |
+| $1$ | $0$ | $(\mathbb{Z}/2)^3$ | $(\mathbb{Z}/2)^2$ |
+| $2$ | $\mathbb{Z}/(q,24)$ | $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/(q,24)$ | $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/(q,24)$ |
+
+(We checked the orders with the stems 0 to 3.)
+
+**Is $S/q$ a ring,** as $\mathbb{Z}/q$ is? A product with a unit would make $q$ zero on $S/q$, since $q$ times the unit is zero. So for $q=2,6,10,\dots$ there is no product, and $\eta$ is to blame. For all other $q$ there is one [@ArakiToda1965, Theorem 5.9, pp. 114–115]. One can count modulo 4 on the sphere, but not modulo 2.
+
+In K-theory $\eta$ is zero, and products exist for all $q$. But something of $\eta$ is left. Araki and Toda count the products on K-theory modulo $q$ that are compatible with K-theory and with the Bockstein map $\delta$ [@ArakiToda1966, Theorem 6.1 (p. 82), Corollaries 7.8 (p. 88), 7.12 and 7.14 (p. 91)]:
+
+| | $q$ odd | $q\equiv0$ mod 4 | $q\equiv2$ mod 4 |
+|---|---|---|---|
+| products | $q$ | $q$ | $q$ |
+| of them commutative | 1 | 2 | 0 |
+
+All of them are associative [@ArakiToda1966, Corollary 10.8, p. 107]. (For odd $q$ the 1 comes from [@ArakiToda1965, Corollary 3.11, p. 94].) Modulo 2 there are two products, and each is the other one read backwards: they differ by $\beta(\delta x\cdot\delta y)$, with the Bott map $\beta$ [@ArakiToda1966, Corollary 7.8, p. 88].
+
+**How associative can a product be?** For a prime $p\geq5$ the product on $S/p$ is commutative and associative, but only up to homotopy. For no prime can it be made strictly associative, that is with all higher homotopies [@Schwede2013Topological, Remark 8.5, p. 45]. The failure only comes later as $p$ grows: at $p=2$ there is no product, at $p=3$ [no associative one](/notes/odd-primes/#modulo-3-multiplication-is-not-associative), and at every $p$ something fails in the end.
+
+**Higher powers do better.** One would not expect help from dividing by more. Mahowald conjectured that no quotient $S/\alpha$ of the sphere, except by $\alpha=0$, has a strictly associative product. Burklund showed in 2022 that this is wrong [@Burklund2022Moore, Theorems 1.1 and 1.2, p. 1]. The spectrum $S/8$ has such a product, and so has $S/p^2$ for every odd $p$. Products can even be commutative to some degree, measured by a number $n$: for $n=1$ they are strictly associative, and the larger $n$, the more homotopies make them commutative. Such an $\mathbb{E}_n$-product exists on
+
+$$
+S/2^q\ \text{ for } q\geq\tfrac32(n+1),\qquad S/p^q\ \text{ for } q\geq n+1,\ p\text{ odd},
+$$
+
+so on $S/8$ for $n=1$, on $S/32$ for $n=2$, on $S/64$ for $n=3$. The reason is a picture. Every obstruction to the product can be given a place in the [Adams chart](/notes/reading-an-ext-chart/) of $S/2^q$. At the prime 2 and for large $q$ all these places lie above a line of slope $1/2$, where a refined (synthetic) version of the chart is empty [@Burklund2022Moore, Theorems 3.1 and 3.2, Lemma 3.3 and Figure 1, pp. 6–8]. In stable homotopy itself the obstruction groups are not zero; only the row in which the obstruction must appear shows that it vanishes.
+
+**With quadratic forms** the question can be asked for more than numbers. In motivic homotopy theory one can divide the sphere by any quadratic form $\alpha$, or by a power of $\eta$. Over a field of characteristic 0 Röndigs found [@Rondigs2019Moore, Theorems 5.3 and 5.4, Lemmas 5.5 and 5.7, pp. 9–11]:
+
+| divide by | is there a product with unit? |
+|---|---|
+| a form of rank $2,6,10,\dots$ | no |
+| $\langle1\rangle+\langle-1\rangle+\langle1\rangle+\dots$ ($n$ terms) | yes, if $n\not\equiv2$ mod 4 |
+| $\eta$ | no |
+| $\eta^2,\eta^3,\dots$ | yes |
+| any square $\alpha^2$ | yes |
+
+A rank divisible by 4 is not enough. Take two times $\langle1\rangle$ and eleven hyperbolic planes, a form of rank 24. Over $\mathbb{R}$ there is no product, because on real points the hyperbolic planes disappear and the form becomes the number 2. When $\sqrt{-1}$ is added to the field, the same form becomes 24, and there is a product [@Rondigs2019Moore, p. 10].
+
+The formula with $\eta$ is more than a remark about the sphere. In any homotopy theory that is made from spaces or spectra, every object $A$ has a map $\eta\colon\Sigma A\to A$ with $2\eta=0$, and twice the identity of $A/2$ is $i\eta\pi$ [@MuroSchwedeStrickland2007, Proposition 15, p. 8]. For complexes of abelian groups one can take $\eta=0$. Muro, Schwede and Strickland found a system that satisfies all the usual axioms for exact triangles and has no such $\eta$: the free modules over $\mathbb{Z}/4$, with the triangle in which all three maps are multiplication by 2. So it comes from no homotopy theory at all.
+
 ## Over the complex numbers
 
 Motivic brackets have a weight as well, and it adds up. Over $\mathbb{C}$, after 2-completion, $\langle2,\eta,2\rangle$ lies in weight 1 and $\eta^2$ in weight 2. The value is $\tau\eta^2$ [@Isaksen2019StableStems, Table 23]: the element [$\tau$](/notes/what-tau-is/) makes up the difference.

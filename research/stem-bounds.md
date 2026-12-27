@@ -219,13 +219,18 @@ a class is permanent and not hit by a known differential, or it is hit, or it su
 the next stem dies on it: in each page the classes that are hit in one stem are as many as the classes of the next stem that support a differential, and the known pairs cancel. The page that the data set gives for such a class seems to be an upper bound only
 (its description does not say so; we see it from the pattern of the levels), so the program uses the number of these classes and not the page. This lowers the upper ends of 102, 131, 148, 152, 157, 160, 164, 167, 168 and 172 by 1 to 3.
 
-**Lower end, counted.** The permanent classes, less those that undetermined differentials can hit, each at most one, on its first open page or later. Two kinds of classes are out of reach:
+**Lower end, counted.** The permanent and the undetermined classes, less the largest number that can be lost. A class is lost if it supports a differential or is hit, and not by both. An undetermined class can support one on its first open page or later, and each source and each target counts once. So the largest loss is a flow in a small graph (`Table.ends`):
+from the classes of the stem to the targets in the stem below and to the undetermined classes of the stem above. The flow counts dimensions, not basis elements, so it covers two classes of one place with the same value: their sum lives on, and to die it needs a target of its own. *Example:* in stem 100 four classes are undetermined, and two of them, $h_1x_{99,7}$ and $h_3x_{93,8}$, reach only
+one class, $d_0gMg$ (99,18). So at most three die, and one more survives than the permanent classes alone. Two kinds of classes are out of reach:
 
 - *Seen by tmf.* A class that is hit goes to a class that is hit under $S\to\mathrm{tmf}$. So the classes of a place that can be hit lie in the kernel of the map to $E_\infty(\mathrm{tmf})$, and at most (number of classes) − (rank) of them can be.
 - *Image of J.* In the stems $8k-1$ one class in each filtration from $4k-3-v_2(k)$ to $4k$ detects it (Davis and Mahowald, quoted by Bruner and Rognes, arXiv 2105.02601v3, Remark 1.4, pp. 3–4). In the stems $8k$, $8k+1$, $8k+3$ the classes $P^{k-1}c_0$, $P^{k-1}h_1c_0$ and
   $P^kh_2,P^kh_0h_2,P^kh_0^2h_2$ survive and are not zero (Remark 1.3, p. 3). At least one class of each of these places is never hit.
 
-An undetermined class for which no target is left is permanent: no class of the stem below on its open pages or later is undetermined, recorded as hit without a source, or permanent and within reach. This decides one class each in the places (112,16), (157,22) and (168,21). Above the first, $x_{112,16}$, stem 111 has only the image of J: 1 more at the lower end of 112. The other two change no range.
+An undetermined class for which no target is left is permanent, and the count sees that by itself: such classes are in the places (112,16), (157,22) and (168,21).
+
+*Until 2026-12-27* the count took each target once only for the differentials from the next stem, and left all undetermined classes of the stem itself out of the lower end. The lower ends were right but too low. The flow raises them in 19 stems: 100, 107, 117, 121, 126, 128, 129, 130, 132, 134, 135, 140, 141, 146, 147, 149, 152, 154 and 157. No upper end changes.
+A second program, written without this one, gives the same ranges in all 83 stems, and an exhaustive search the same lower ends in the stems 91 to 128 except 101 and 102, where a class is recorded as hit without a source.
 
 **Lower end, direct.** For $7\le n<192$ the order is at least $2^{S(n)+T(n)}$:
 
@@ -240,8 +245,10 @@ The larger of the two ends is taken, never their sum. Only two stems use more. I
 nonzero element of Kervaire invariant 0 (`classical_stable_pi_126_two_primary_coker_j_kervaire_zero`). Other periodic families are not added: those that tmf sees are in $T(n)$ already, and for the others we have no argument that they are independent of it and of the classes counted.
 For the stems 174, 175 and 176, beyond the ranges, the direct ends are 0, 5 and 1; the file has them all under `j_and_tmf`.
 
-**Test.** In all 88 stems to 90 whose 2-primary order the atlas has, both lower ends are at most the order and the upper end is at least the order; the program stops otherwise. The direct end alone is the exact order in 20 of them. The same holds for the count when all differentials from $d_5$, $d_4$ or $d_3$ on are
-withheld from the table. To stem 90 what tmf and J see changes no lower end, so these stems test that part only for contradictions.
+**Test.** In all 88 stems to 90 whose 2-primary order the atlas has, both lower ends are at most the order and the upper end is at least the order; the program stops otherwise. The direct end alone is the exact order in 20 of them.
+
+*The blind test.* To withhold the differentials from $d_3$, $d_4$ or $d_5$ on tests the upper end only: then every undetermined class is one that does support a differential, all of them must die, and a lower end that is too high cannot show. (Until 2026-12-27 this section gave that test for both ends.) So the program also calls a random part of the permanent classes undetermined: 30%, 60% or all of them, with the differentials from
+$d_3$, $d_4$, $d_5$, $d_6$ or $d_8$ on withheld. In all 2640 cases the known order lies in the range, and in 944 the lower end is the order. `tests/test_stem_bounds.py` does the same with made-up tables and compares the count with a search through all maps. To stem 90 what tmf and J see changes no lower end, so these stems test that part only for contradictions.
 
 **Permanent cycles from known elements.** The data set lists only what its own proofs give. $\theta_6$ exists (Lin, Wang and Xu, arXiv 2412.10876v2, Theorem 1.1), so $h_6^2$ and its products with the permanent cycles $h_1$, $h_3$, $h_1h_3$ and $c_0$ are permanent; $\eta_7$ exists (Mahowald, cited by Behrens, Hill, Hopkins
 and Mahowald, p. 46), so $h_1h_7$ is. The program counts them as permanent. This adds 2 to the lower end in stem 127, 1 in 128 and 133, 2 in 134.

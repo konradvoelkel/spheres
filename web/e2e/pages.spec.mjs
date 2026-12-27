@@ -16,7 +16,7 @@ test("a stem says why: its notes and essays; the essays, also on a phone", async
   await expect(page.locator('ul.why a[href="/notes/kervaire_invariant_one/"]')).toBeVisible();
   await page.goto("/notes/");
   const essays = await page.locator("ul.essay-group a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  expect(essays.length).toBe(29); // and the history, which stands above the groups
+  expect(essays.length).toBe(44); // and the history, which stands above the groups
   await expect(page.locator('#essays ~ p a[href="/notes/history/"]')).toBeVisible();
   await expect(page.locator("ul.essay-paths li")).toHaveCount(3);
   essays.push("/notes/history/");
@@ -155,22 +155,22 @@ test("bounds: one statement per row, and Toda's bounds at single primes as one g
 }) => {
   const w = watch(page, baseURL);
   await page.goto("/classical-unstable/s/2/");
-  const row = page.locator("tr#pi-38");
+  const row = page.locator("tr#pi-58");
   await expect(row).toContainText("unknown; nonzero (Ivanov–Mikhailov–Wu, Theorem 1); contains");
   await expect(row).toContainText(
-    /contains Z\/399 = Z\/3\s*⊕\s*Z\/7\s*⊕\s*Z\/19 \(the bounds of 3 results together, see Sources\)/,
+    /contains Z\/435 = Z\/3\s*⊕\s*Z\/5\s*⊕\s*Z\/29 \(the bounds of 3 results together, see Sources\)/,
   );
-  await expect(page.locator("tr#pi-42")).not.toContainText("nonzero — nonzero");
-  await expect(page.locator("tr#pi-42")).not.toContainText("mod 8");
+  await expect(page.locator("tr#pi-50")).not.toContainText("nonzero — nonzero");
+  await expect(page.locator("tr#pi-50")).not.toContainText("mod 8");
   // each prime's result is listed under Sources
-  for (const p of [3, 7, 19]) await expect(page.locator(`#src-toda_1960_alpha_p${p}`)).toHaveCount(1);
+  for (const p of [3, 5, 29]) await expect(page.locator(`#src-toda_1960_alpha_p${p}`)).toHaveCount(1);
   // the drawer: the combined bound under "Known", the bounds one by one, each with its source, under "All values here"
-  await page.goto("/classical-unstable/#cell=2_38");
+  await page.goto("/classical-unstable/#cell=2_58");
   const d = page.locator("#drawer");
   await expect(d).toBeVisible();
   const dd = (t) => d.locator("dt", { hasText: new RegExp(`^${t}$`) }).locator("xpath=following-sibling::dd[1]");
-  await expect(dd("Known")).toContainText(/nonzero \(Ivanov–Mikhailov–Wu, Theorem 1\); contains Z\/399 = Z\/3\s*⊕/);
-  await expect(dd("All values here").locator("li", { hasText: /^contains Z\/19 — / })).toHaveCount(1);
+  await expect(dd("Known")).toContainText(/nonzero \(Ivanov–Mikhailov–Wu, Theorem 1\); contains Z\/435 = Z\/3\s*⊕/);
+  await expect(dd("All values here").locator("li", { hasText: /^contains Z\/29 — / })).toHaveCount(1);
   // π_n(S^n) = Z on a sphere above S^8 comes from the classical degree theorem, not from Morel via a map (audit A1)
   await page.goto("/classical-unstable/s/10/");
   await expect(page.locator("tr#pi-10")).toContainText("Hopf 1931, Introduction, p. 638");
@@ -267,6 +267,7 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
     "/conventions/",
     "/data/",
     "/news/",
+    "/new-results/",
     "/progress/",
     "/tools/",
     "/tools/speed/",
@@ -521,21 +522,21 @@ test(
     const { errors } = watch(page, baseURL);
     const drawer = page.locator("#drawer");
     const dd = (k) => drawer.locator("dt", { hasText: new RegExp(`^${k}$`) }).locator("xpath=following-sibling::dd[1]");
-    // ℤ view: π₅₀(S¹⁷) has only a 3-primary 0 and a rationalized 0; the cell is muted, the drawer says so
-    await page.goto("/classical-unstable/#cell=17_50");
-    const c50 = page.locator('#grid button.cell[aria-label^="i = 50, n = 17:"]');
-    await expect(c50).toHaveClass(/partial/);
-    await expect(c50).toHaveAttribute("aria-label", /not catalogued integrally; only 0/);
+    // ℤ view: π₇₀(S¹⁷) has only a 3-primary 0 and a rationalized 0; the cell is muted, the drawer says so
+    await page.goto("/classical-unstable/#cell=17_70");
+    const c70 = page.locator('#grid button.cell[aria-label^="i = 70, n = 17:"]');
+    await expect(c70).toHaveClass(/partial/);
+    await expect(c70).toHaveAttribute("aria-label", /not catalogued integrally; only 0/);
     await expect(dd("Value")).toHaveText("not catalogued integrally");
     await expect(dd("Localized value")).toContainText("3-complete value");
     await expect(dd("Status")).toHaveText("proved in the literature (the 3-complete value)");
     // the longer texts, of which the data keeps each once: the note on a localization, and the generators
-    await page.goto("/classical-unstable/#cell=4_36");
+    await page.goto("/classical-unstable/#cell=4_70");
     await expect(dd("Localized value")).toContainText("the groups tensored with");
     await page.goto("/classical-unstable/#cell=3_6");
     await expect(dd("Generators")).toContainText("at the prime 2");
     // the localization's note is typeset, not raw TeX
-    await page.goto("/classical-unstable/?coef=Q#cell=17_50");
+    await page.goto("/classical-unstable/?coef=Q#cell=17_70");
     await expect(dd("Localized")).toContainText("rationalized value");
     await expect(drawer).not.toContainText("$\\mathbb");
     await expect(drawer).not.toContainText("zero sheaf");
@@ -854,7 +855,7 @@ test("notes and maps: a page each, linked from a line; old addresses arrive", as
   const w = watch(page, baseURL);
   await page.setViewportSize({ width: 1280, height: 800 });
   for (const [path, line, most] of [
-    ["/notes/", (id) => id, 11], // one line for each note; 10.3 screens with the notes on the stems 81 to 92
+    ["/notes/", (id) => id, 12.5], // one line for each note; 11.1 screens with 36 essays
     ["/maps/", (id) => `map-${id}`, 11],
   ]) {
     await page.goto(path);
@@ -1089,14 +1090,25 @@ test("pages claim no more than the data (SPEC §13.43)", async ({ page }) => {
 });
 
 test("an open group with a settled bound says both (SPEC §2.3.3)", async ({ page }) => {
-  await page.goto("/classical-stable/e/classical_stable_pi_101_two_primary_order/");
+  await page.goto("/classical-stable/e/classical_stable_pi_95_two_primary_order/");
   await expect(page.locator(".answer")).toContainText("open; order concluded here: 2-primary torsion of order");
   await expect(page.locator("main .badge.open_unknown").first()).toHaveText("group open");
   await expect(page.locator("main .badge.own").first()).toHaveText("order concluded here");
   await page.goto("/classical-unstable/t/baer_orders_stems_33_50/");
   await expect(page.locator(".answer")).toContainText("open; order bounds proved");
   await expect(page.locator("main .badge.own")).toHaveCount(0);
-  await page.goto("/classical-stable/?base=two_primary#cell=_.101");
+  await page.goto("/classical-stable/?base=two_primary#cell=_.95");
   const status = page.locator("#drawer dt", { hasText: /^Status$/ }).locator("xpath=following-sibling::dd[1]");
   await expect(status).toContainText("open / unknown; its order is concluded here from the sources cited");
+});
+
+test("the page of a stem has the same stem over ℂ, over ℝ and with C₂, by weight", async ({ page }) => {
+  await page.goto("/classical-stable/stem/3/");
+  const rows = page.locator("#other-theories ~ .tablewrap").first().locator("tbody tr");
+  await expect(rows).toHaveCount(4); // the weights 0 to 3, all different
+  await expect(rows.last().locator("td")).toHaveCount(3);
+  await expect(rows.first().locator("td a").first()).toHaveAttribute("href", /^\/motivic-stable\/#cell=/);
+  await page.goto("/classical-stable/stem/60/"); // equal weights in one row, and where the grids end
+  await expect(page.locator("#other-theories ~ .tablewrap").first()).toContainText("1 to 18");
+  await expect(page.locator("#other-theories + p")).toContainText("The grids end at weight 18");
 });

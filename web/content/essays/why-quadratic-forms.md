@@ -63,6 +63,30 @@ unit: there $\langle u\rangle=1$.
 
 In our opinion this is the real reason: in algebra a finite set of oriented points is a commutative algebra that is its own dual, and such a duality is a symmetric form.
 
+## Counting lines
+
+The degree is a form, so everything that is counted with degrees can be counted with forms. The most famous count in geometry is that of Cayley and Salmon: on a smooth cubic surface over $\mathbb{C}$ there are 27 lines. Over $\mathbb{R}$ some of them may be missing; a real cubic surface has 3, 7, 15 or 27 real lines.
+
+Kass and Wickelgren gave each line a form [@KassWickelgren2021, Theorem 2, p. 3]. A plane through a line $\ell$ cuts the surface in $\ell$ and a conic, and the conic meets $\ell$ in two points. The map of $\ell$ to itself that exchanges these two points has two fixed points, defined over $L(\sqrt D)$ if $\ell$ is defined over $L$. The line counts as the form $\operatorname{Tr}_{L/k}\langle D\rangle$. Then for every smooth cubic surface over a field of characteristic $\neq2$
+
+$$
+\sum_{\text{lines}}\operatorname{Tr}_{L/k}\langle D\rangle=15\,\langle1\rangle+12\,\langle-1\rangle.
+$$
+
+The rank is $15+12=27$, the number over $\mathbb{C}$. The signature is $15-12=3$, and this is a law for the real lines: those with $D=1$ minus those with $D=-1$ are always 3, while pairs of complex lines contribute $\langle1\rangle+\langle-1\rangle$. Over a finite field one can read off the discriminant and gets a rule modulo 2.
+
+Take the surface $x^3+y^3+z^3+w^3=0$ over $\mathbb{Q}$. Three lines are rational, such as $x+y=z+w=0$. The other 24 come in 12 pairs over $\mathbb{Q}(\sqrt{-3})$. All of them have $D=1$. To see this, take the line $x=-uy$, $z=-vw$ with $u^3=v^3=1$, and $(y:w)$ as coordinates on it. The plane $b(x+uy)=a(z+vw)$ cuts out a conic which meets the line where $au^2y^2+bv^2w^2=0$. So the two points are exchanged by $(y:w)\mapsto(-y:w)$, and the fixed points $(1:0)$ and $(0:1)$ are defined wherever the line is. The sum is therefore
+
+$$
+3\,\langle1\rangle+12\,\bigl(\langle2\rangle+\langle-6\rangle\bigr).
+$$
+
+This is the form of the theorem in disguise. The numbers 2 and 6 are sums of four squares, so $4\langle2\rangle=4\langle1\rangle$ and $4\langle-6\rangle=4\langle-1\rangle$. (The example is worked out by us; the paper has it over finite fields, p. 2.)
+
+The form can forbid what the numbers allow. No cubic surface over $\mathbb{Q}$ has 27 rational lines of which 13 have $D=1$, 12 have $D=-1$ and two have $D=3$. Rank, signature and discriminant would be right, but at the prime 3 the forms $\langle3\rangle+\langle3\rangle$ and $\langle1\rangle+\langle1\rangle$ differ [@KassWickelgren2021, p. 3].
+
+A smaller count of the same kind: four lines in space in general position are met by exactly two lines, if the field is algebraically closed. Over another field the two may be a conjugate pair. If each of the four lines is defined over $k$, and the characteristic is not 2, the answer as a form is $\langle1\rangle+\langle-1\rangle$ [@SrinivasanWickelgren2021, Theorem 1, p. 2]. The form of a line is $\langle\lambda-\mu\rangle$, the difference of two cross-ratios: of its four points on the given lines, and of the four planes that it spans with them. So if both lines are real, they have opposite signs.
+
 ## Why Milnor–Witt K-theory
 
 Since $\mathbb{G}_m$ is itself a sphere, there is more than the degree. A unit $u$ is a point of $\mathbb{G}_m$ and gives a map $[u]\colon S^0\to\mathbb{G}_m$. Over $\mathbb{C}$ topology does not see it, since $\mathbb{C}^\times$ is connected. The relations between these
@@ -72,7 +96,7 @@ maps come from the geometry of $\mathbb{G}_m$ ([Morel 2012](/refs/#ref-Morel2012
   $[uv]=[u]+[v]+\eta[u][v]$, and $\langle u\rangle=1+\eta[u]$.
 - **Multiplication is commutative.** So $\eta$ does not change when the two factors are exchanged. The exchange is not $-1$, as for two circles, but $-\langle-1\rangle$. Hence $\eta(1+\langle-1\rangle)=0$. Over $\mathbb{C}$ this
   says $2\eta=0$.
-- **Steinberg relation.** The map $x\mapsto(x,1-x)$ from $\mathbb{P}^1\smallsetminus\{0,1,\infty\}$ to $\mathbb{G}_m\wedge\mathbb{G}_m$ becomes trivial after one suspension. Hence $[u][1-u]=0$.
+- **Steinberg relation.** The map $x\mapsto(x,1-x)$ from $\mathbb{P}^1\smallsetminus\{0,1,\infty\}$ to $\mathbb{G}_m\wedge\mathbb{G}_m$ becomes trivial after one suspension. Hence $[u][1-u]=0$. For symbols without $\eta$, [two curves](#two-curves) prove it by hand.
 
 These relations, and that $\eta$ commutes with the $[u]$, define [Milnor–Witt K-theory](/techniques/milnor_witt_k_theory/). Morel's theorem says again that there are no others: $K^{MW}_n(k)$ is the group of stable maps from $S^0$ to
 $\mathbb{G}_m^{\wedge n}$, for every integer $n$ ([Morel 2012](/refs/#ref-Morel2012), Introduction, Corollary 25). These groups are [the zero line of the motivic stable stems](/motivic-stable/f/morel_stable_zero_line/).
@@ -80,6 +104,26 @@ $\mathbb{G}_m^{\wedge n}$, for every integer $n$ ([Morel 2012](/refs/#ref-Morel2
 Outside characteristic 2 such a group consists of pairs. One part lies in Milnor K-theory $K^M_n(k)$, which has the relations above with $\eta=0$. The other lies in $I^n(k)$, a power of the ideal of forms of even rank in the Witt ring
 $W(k)=\mathrm{GW}(k)/(\langle1\rangle+\langle-1\rangle)$. Both must agree in $I^n/I^{n+1}$ ([Morel 2004](/refs/#ref-Morel2004Witt), Theorem 5.3; for $n<0$ one puts $K^M_n=0$ and $I^n=W(k)$). Inverting $\eta$ leaves
 [the Witt ring](/notes/eta_inverted_sphere/), the start of the [η-periodic atlas](/eta-periodic/).
+
+## Two curves
+
+If one forgets $\eta$, the symbols become those of Milnor K-theory, and they live in motivic cohomology. There a finite set of points may move along a line, as the roots of a polynomial whose coefficients depend on $t$. What one has at $t=0$ equals what one has at $t=1$. Suslin and Voevodsky prove both rules for symbols in this way [@SuslinVoevodsky2000, Proposition 3.4.3, pp. 25–26].
+
+**The rule $[ab]=[a]+[b]$.** Look at the roots of
+
+$$
+x^2-\bigl(t(a+b)+(1-t)(1+ab)\bigr)x+ab=0.
+$$
+
+At $t=1$ they are $a$ and $b$, at $t=0$ they are $ab$ and $1$. Their product is always $ab$, so no root ever becomes 0. Hence $[a]+[b]=[ab]+[1]$, and $[1]=0$.
+
+**The rule $[a][1-a]=0$.** Now take
+
+$$
+x^3-t(a^3+1)x^2+t(a^3+1)x-a^3=0,
+$$
+
+and for each root $x$ the pair $(x,1-x)$. For $x=0$ the left side is $-a^3$, for $x=1$ it is $1-a^3$, whatever $t$ is. So the roots avoid 0 and 1 (if $a^3\neq1$). At $t=0$ the roots are the three cube roots of $a^3$, namely $a,\xi a,\xi^2a$ with $\xi^3=1$. The product of the three numbers $1-x$ is $1-a^3$, so up to elements killed by 3 the sum of the three symbols is $[a][1-a^3]$. At $t=1$ the polynomial is $(x-a^3)(x^2-x+1)$. One root gives $[a^3][1-a^3]$, which is $3\,[a][1-a^3]$; the other two are sixth roots of unity and cancel each other. Compare both ends and multiply by 3: twice the symbol $[a^3][1-a^3]$ is zero. Take $a^3$ as the new $a$, and remove the factor by passing to field extensions and back.
 
 ## Is motivic = classical + quadratic forms + Galois?
 
