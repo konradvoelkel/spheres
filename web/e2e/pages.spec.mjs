@@ -530,7 +530,7 @@ test(
     await expect(dd("Localized value")).toContainText("3-complete value");
     await expect(dd("Status")).toHaveText("proved in the literature (the 3-complete value)");
     // the longer texts, of which the data keeps each once: the note on a localization, and the generators
-    await page.goto("/classical-unstable/#cell=4_36");
+    await page.goto("/classical-unstable/#cell=4_70");
     await expect(dd("Localized value")).toContainText("the groups tensored with");
     await page.goto("/classical-unstable/#cell=3_6");
     await expect(dd("Generators")).toContainText("at the prime 2");

@@ -35693,7 +35693,7 @@ tables:
     localization: {kind: completion, at: 2}
   - id: c2_stems_on_cells
     atlas: c2_stable
-    title: 'Five $C_2$-stable stems, 18 to 23, by stunted projective spectra'
+    title: 'Five $C_2$-stable stems by stunted projective spectra'
     base: {id: C2}
     level: sections
     group_kind: abelian
