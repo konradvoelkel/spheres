@@ -185,6 +185,15 @@ over finite fields until after v1.0.
 - [ ] Conditional theorems (`research/conditional-stems.md` §26): remove the hypotheses of `UnstableStems.lean` that follow from others (`two_nu'`, `P₃₂`) or should follow from `HopfSplitting.lean` (`ν_span`, `ν_free`), and find a source for $[\iota_5,\iota_5]\neq0$ that does not use $\pi_{10}(S^6)=0$.
 - [ ] Conditional theorems, later and only if wanted: the unstable groups in the stems 33 to 50, with inputs written by a program (§26), and one general rule for extensions at 3 (`research/conditional-stems-plan.md`, package G).
 - [ ] The items without a statement, the open proofs and the open points of single files: `research/lean-plan.md` §3.
+- [ ] Ideas from the Lean library of `openai/math` (Konrad, 2026-12-27): read it for statements and routes, as with the Stacks project; copy nothing, no dependency (Lean 4.34.1, dense code far from mathlib's style). Looked through on
+  2026-12-27 at `0364b3e0`, by file names and statements only; nothing built. Worth reading, in this order, each time after a look at what TauCeti has by then:
+  1. $\pi_n(K)\cong\pi_n(\mathrm{Sing}|K|)$ for a Kan complex $K$, which V6 and the first route to stability need (`research/lean-plan.md` §3.6). In `lean/OAI/CategoryTheory/Thomason/Simplicial/`: a map from the realization of the
+     nerve of a finite poset to $|K|$ is homotopic to a simplicial one, and two simplicial ones are homotopic if their realizations are (`SubcomplexFaceLifting.lean`); the unit $K\to\mathrm{Sing}|K|$ for finite cubical models and contractible
+     realizations, and the reduction of the general case to Kan complexes (`FinitePosetCoordinates.lean`, `SubdivisionFaceImages.lean`, `SingularCounitSurjectivity.lean`). The theorem for every Kan complex was not found there. First step: write
+     down the route from these pieces to it, and compare with TauCeti's `SimplicialSet/KanComplex/`.
+  2. Only when the task comes up: the homotopy fibre of a realized Kan fibration (`KanSimplexContinuousFibers.lean`, over simplices and cubes) for a simplicial `IsFiberSequence`; $\mathrm{Ex}^\infty$ as a fibrant replacement
+     (`AlgebraicTopology/SimplicialSet/KanQuillen.lean`).
+  By file names there is nothing on the suspension theorem, Blakers–Massey, the Hopf invariant, Milnor K-theory or motivic spaces; `Hurewicz.lean` is only the case of an acyclic space.
 
 ### Code and CI
 
