@@ -143,6 +143,36 @@ def test_the_equivariant_stems() -> None:
         assert sorted(want.elements()) == group(36 - k, k), k
 
 
+def test_other_equivariant_stems() -> None:
+    """pi^C2_(s,w) is pi_c(P_(-w)), c = s - w, for c < -1 and where pi_c = pi_(c+1) = 0, and has pi_c beside it for s >= 2w. The program for
+    P_(-w) leaves the group that the atlas has, mostly from Araki, Iriye, Guillou and Isaksen (step 26)."""
+    far, seen = P.computation_far(), 0
+    stable = {1: [2], 2: [2], 3: [8], 7: [16], 8: [2, 2]}
+    left = {n: far.possible(n, 17) for n in range(16, 27)}
+    for t in real_plain()["tables"]:
+        if t["atlas"] != "c2_stable" or t["base"]["id"] != "C2":
+            continue
+        for cell in t["cells"]:
+            s, w = cell["source"].get("s"), cell["source"].get("w")
+            if not (isinstance(s, int) and isinstance(w, int)):
+                continue
+            c, plain = s - w, cell["value"]["plain"]
+            if not (6 <= w <= 16 and 1 <= s <= 17) or "pi" in plain:
+                continue
+            if c < -1 or c in (4, 12):
+                more = []
+            elif s >= 2 * w and c in stable:
+                more = stable[c]
+            else:
+                continue
+            found = mahowald.parsed(plain.replace("Z_2", "Z")).elements()
+            want = sorted(a & -a for a in found if a % 2 == 0)
+            groups = [sorted([2**a for a in g] + more) for g in left[32 - w][s]]
+            assert want in groups, (s, w)
+            seen += 1
+    assert seen >= 30
+
+
 def test_the_groups_in_weight_12() -> None:
     """Steps 23 to 25: pi_3, pi_4, pi_5 of P_(-12), the last modulo nu^2; and Ext of P_(-12) is that of P_20."""
     plain = {
