@@ -132,7 +132,7 @@ function restingText(r) {
     `<h2 id="resting">What rests on it</h2><p>${cells(all)} of the atlas ${all === 1 ? "shows" : "show"} a value with this work ` +
     `among its sources, directly or through a map or a rule. ` +
     (alone ? `${which} nothing else for the value.` : `For each of them the atlas cites another work too.`) +
-    `</p><ul>${per.map(([a, [n, m]]) => `<li>${atlasTag(a)}: ${cells(n)}${m && m < n ? `, ${fmtN(m)} with no other source` : ""}</li>`).join("")}</ul>`
+    `</p><ul>${per.map(([a, [n, m]]) => `<li>${atlasTag(a)}: ${cells(n)}${m && alone < all ? `, ${m === n ? (n === 1 ? "" : "all ") : `${fmtN(m)} `}with no other source` : ""}</li>`).join("")}</ul>`
   );
 }
 // A page that only repeats the line of the list, with few words of ours on the work and few results that cite it, would be a
