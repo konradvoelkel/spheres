@@ -2,6 +2,9 @@ araki_iriye_low_stems.s0_w0
 araki_iriye_low_stems.s0_w1
 araki_iriye_low_stems.s0_w2
 araki_iriye_low_stems.s0_w3
+araki_iriye_low_stems.s0_wm1
+araki_iriye_low_stems.s0_wm2
+araki_iriye_low_stems.s0_wm3
 araki_iriye_low_stems.s1_w1
 araki_iriye_low_stems.s1_w2
 araki_iriye_low_stems.s1_w3
@@ -23,8 +26,12 @@ araki_iriye_low_stems.sm2_wm2
 araki_iriye_low_stems.sm2_wm3
 araki_iriye_low_stems.sm2_wm4
 araki_iriye_low_stems.sm2_wm5
+araki_iriye_more_stems.s0_wm4
 araki_iriye_more_stems.sm1_wm5
 araki_iriye_more_stems.sm2_wm6
+araki_iriye_wide_stems.s0_wm5
+araki_iriye_wide_stems.s0_wm6
+araki_iriye_wide_stems.s0_wm7
 araki_iriye_wide_stems.sm1_wm6
 araki_iriye_wide_stems.sm1_wm7
 araki_iriye_wide_stems.sm1_wm8
@@ -66,6 +73,8 @@ heller_ormsby_rational_c2_integer_degrees
 heller_ormsby_rational_c2_zero
 hopf_edge_suspension_iso
 hopf_splitting_s4_s8
+iriye_c2_stems_high_degree.s0_wm8
+iriye_c2_stems_high_degree.s0_wm9
 kachi_mimura_1999_three_primary.n2_i3
 kachi_mimura_1999_three_primary.n2_i4
 kachi_mimura_1999_three_primary.n2_i5

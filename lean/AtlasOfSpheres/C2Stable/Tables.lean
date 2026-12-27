@@ -58,7 +58,7 @@ Value: `Z/2 + pi^s_1`. See [the atlas](https://spheres.konradvoelkel.com/c2-stab
 theorem araki_iriye_low_stems.s0_wm1 :
     Nonempty (C2StablePi 0 (-1) ≃+ ZMod 2 × StableStem 1) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_zero_neg_of_odd (k := 1) (by decide)
 -- ATLAS-STUB-END: araki_iriye_low_stems.s0_wm1
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.s0_wm2  sha256:780ceec7966faa1a
@@ -68,7 +68,7 @@ Value: `Z + pi^s_2`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable
 theorem araki_iriye_low_stems.s0_wm2 :
     Nonempty (C2StablePi 0 (-2) ≃+ ℤ × StableStem 2) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_zero_neg_of_even (k := 2) (by norm_num) (by decide)
 -- ATLAS-STUB-END: araki_iriye_low_stems.s0_wm2
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.s0_wm3  sha256:50376bdc95324df6
@@ -78,7 +78,7 @@ Value: `Z/2 + pi^s_3`. See [the atlas](https://spheres.konradvoelkel.com/c2-stab
 theorem araki_iriye_low_stems.s0_wm3 :
     Nonempty (C2StablePi 0 (-3) ≃+ ZMod 2 × StableStem 3) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_zero_neg_of_odd (k := 3) (by decide)
 -- ATLAS-STUB-END: araki_iriye_low_stems.s0_wm3
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.s1_w0  sha256:4a07cd5da45ba412
@@ -648,7 +648,7 @@ Value: `Z + pi^s_4`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable
 theorem araki_iriye_more_stems.s0_wm4 :
     Nonempty (C2StablePi 0 (-4) ≃+ ℤ × StableStem 4) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_zero_neg_of_even (k := 4) (by norm_num) (by decide)
 -- ATLAS-STUB-END: araki_iriye_more_stems.s0_wm4
 
 -- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s10_w10  sha256:4d6bb69b5e73756a
@@ -1038,7 +1038,7 @@ Value: `Z/2 + pi^s_5`. See [the atlas](https://spheres.konradvoelkel.com/c2-stab
 theorem araki_iriye_wide_stems.s0_wm5 :
     Nonempty (C2StablePi 0 (-5) ≃+ ZMod 2 × StableStem 5) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_zero_neg_of_odd (k := 5) (by decide)
 -- ATLAS-STUB-END: araki_iriye_wide_stems.s0_wm5
 
 -- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s0_wm6  sha256:5a2ed04a13f21318
@@ -1048,7 +1048,7 @@ Value: `Z + pi^s_6`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable
 theorem araki_iriye_wide_stems.s0_wm6 :
     Nonempty (C2StablePi 0 (-6) ≃+ ℤ × StableStem 6) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_zero_neg_of_even (k := 6) (by norm_num) (by decide)
 -- ATLAS-STUB-END: araki_iriye_wide_stems.s0_wm6
 
 -- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s0_wm7  sha256:8895bef655c15185
@@ -1058,7 +1058,7 @@ Value: `Z/2 + pi^s_7`. See [the atlas](https://spheres.konradvoelkel.com/c2-stab
 theorem araki_iriye_wide_stems.s0_wm7 :
     Nonempty (C2StablePi 0 (-7) ≃+ ZMod 2 × StableStem 7) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_zero_neg_of_odd (k := 7) (by decide)
 -- ATLAS-STUB-END: araki_iriye_wide_stems.s0_wm7
 
 -- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s10_w11  sha256:0097af632f41ea79
@@ -2378,7 +2378,7 @@ Value: `Z + pi^s_8`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable
 theorem iriye_c2_stems_high_degree.s0_wm8 :
     Nonempty (C2StablePi 0 (-8) ≃+ ℤ × StableStem 8) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_zero_neg_of_even (k := 8) (by norm_num) (by decide)
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s0_wm8
 
 -- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s0_wm9  sha256:0ad88067473f5621
@@ -2388,7 +2388,7 @@ Value: `Z/2 + pi^s_9`. See [the atlas](https://spheres.konradvoelkel.com/c2-stab
 theorem iriye_c2_stems_high_degree.s0_wm9 :
     Nonempty (C2StablePi 0 (-9) ≃+ ZMod 2 × StableStem 9) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_zero_neg_of_odd (k := 9) (by decide)
 -- ATLAS-STUB-END: iriye_c2_stems_high_degree.s0_wm9
 
 -- ATLAS-STUB-BEGIN: iriye_c2_stems_high_degree.s10_w0  sha256:b07891b5429bf571
