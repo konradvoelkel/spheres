@@ -9,8 +9,8 @@
 | 16 | | $8,4$ | $8,2^2$ | $4,2^4$ | $2^4$ | |
 | 17 | | | $8,2^2$ | $2^8$ | | |
 
-($64,2^2$ is $\mathbb{Z}/64\oplus(\mathbb{Z}/2)^2$.) Entry: `so_metastable_stunted_projective`; correction: `mahowald_1967_table_4_1_extensions`. The program is `scripts/tables/stunted_projective.py`; it takes seconds.
-Mahowald's Table 4.1 of 1967 has the rows 15 to 17 too. It is not used here; the comparison is in section 4.
+($64,2^2$ is $\mathbb{Z}/64\oplus(\mathbb{Z}/2)^2$.) Entries: `so_metastable_stunted_projective`; with section 6 also `mahowald_1967_so_metastable` (the rows $k\leq14$, $18\leq n\leq37$) and `c2_stable_pi_15_12`, `_16_12`, `_17_12` ($n=-12$). Correction: `mahowald_1967_table_4_1_extensions`. The program is `scripts/tables/stunted_projective.py`; it takes half a minute.
+Mahowald's Table 4.1 of 1967 has these groups too. It is used only where section 5 says so, in a second proof; the comparisons are in the sections 4 and 6.
 
 ## 1. What is taken from the literature
 
@@ -21,7 +21,7 @@ Mahowald's Table 4.1 of 1967 has the rows 15 to 17 too. It is not used here; the
 
 ## 2. The orders
 
-1. *Ext.* `stunted_ext.cpp` computes minimal resolutions over the Steenrod algebra $A$ and over $A(2)$ for $S$, for $P_n$ with $15\leq n\leq26$, and for all of them smashed with the Moore spectrum $S/2$. It also computes the maps of $S^n\to P_n\to P_{n+1}\to S^{n+1}$,
+1. *Ext.* `stunted_ext.cpp` computes minimal resolutions over the Steenrod algebra $A$ and over $A(2)$ for $S$, for $P_n$ with $15\leq n\leq42$, and for all of them smashed with the Moore spectrum $S/2$. It also computes the maps of $S^n\to P_n\to P_{n+1}\to S^{n+1}$,
    of $X\to X/2\to X$, of $\operatorname{Ext}_A\to\operatorname{Ext}_{A(2)}$, and the products. Stems are counted from the bottom cell; the range is $k\leq24$, filtration $\leq17$. The long exact sequences are exact, and the resolution of
    `tests/test_stunted_projective_ext.py`, an independent program, gives the same dimensions in the range that the test computes.
 2. *Rules.* The engine of the atlas (`scripts/stems/spectra_engine.py`) keeps, for each class, the pages on which it lives and the possible values of its differentials. It draws the conclusions of naturality for all maps of step 1, of the products with 17 permanent
@@ -64,15 +64,15 @@ After these steps one group is left in each place of the table above, except in 
 
 14. *$C_2$-equivariant groups.* As $\pi_4^s=\pi_5^s=0$, $\pi^{C_2}_{k,k-4}=\pi_4(P_{4-k})$ at 2. The column $4-k$ modulo 16 is $n=22,21,20,19$ for $k=14,15,16,17$ (the table of 1967 depends on $n$ modulo 16 only, outside its letters). The atlas has $(\mathbb{Z}/2)^2$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$ and
     $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$ there, from the charts of Guillou and Isaksen (`gi_c2_stable_stems`) and, for $k=16$, `c2_stable_pi_16_12`: the groups found here.
-    For $k=16$ only the order comes from the charts; the atlas took the extension from Mahowald's table.
+    For $k=16$ only the order comes from the charts; the extension there is that of section 6.
 15. *Mahowald's table, $17\leq n\leq22$, $k\leq17$, in the range of (S).* Where it has a group, it is the same, but for two places. At $k=15$, $n\equiv5$ it prints $(\mathbb{Z}/2)^4$; see step 12, and step 14 for a published group in this column.
     At $k=14$, $n\equiv2$ it prints $(\mathbb{Z}/2)^2$, and we find $(\mathbb{Z}/2)^3$. The three classes are $h_1$ times the class of the 31-cell and the images of $h_3^2$ and $d_0$ on the bottom cell; step 17 is a second proof. In the same column $\pi_0(P_{-14})$ has order 8 as well:
     $\pi^{C_2}_{14,14}=\mathbb{Z}_2\oplus(\mathbb{Z}/2)^2$ (`gi_c2_stable_stems`), and $\eta$ is no fixed point of an element of $\pi^{C_2}_{15,14}$, as its root invariant is $\nu$. The atlas has our group at $\pi_{31}(\operatorname{SO}(18))$.
-16. *The place with order 7 at $k=11$, $n\equiv12$.* The same computation for $15\leq n\leq42$ gives $\mathbb{Z}/32\oplus\mathbb{Z}/4$ for $\pi_{39}(P_{28})$, where the table prints $\mathbb{Z}/16\oplus\mathbb{Z}/8$. Araki and Iriye's $\pi^{C_2}_{11,4}$ says the same for $\pi_7(P_{-4})$ (erratum).
+16. *The place with order 7 at $k=11$, $n\equiv12$.* The computation gives $\mathbb{Z}/32\oplus\mathbb{Z}/4$ for $\pi_{39}(P_{28})$, where the table prints $\mathbb{Z}/16\oplus\mathbb{Z}/8$. Araki and Iriye's $\pi^{C_2}_{11,4}$ says the same for $\pi_7(P_{-4})$ (erratum).
 
 ## 5. A second way (from the second reading, also by Claude)
 
-Ext of $P_n$ and $P_n/2$ was computed again for $17\leq n\leq23$, $k\leq18$, filtration $\leq10$ by another program: all dimensions agree. The steps 17 and 18 use those charts, no result of the program of section 2, and of Mahowald's table only the rows $k\leq14$ without the place $(14,2)$.
+Ext of $P_n$ and $P_n/2$ was computed again for $17\leq n\leq23$, $k\leq18$, filtration $\leq10$ by another program: all dimensions agree. The steps 17 and 18 use those charts, no result of the program of section 2, and of Mahowald's table only the rows $k\leq14$ without the place $(14,2)$. For $18\leq n\leq37$ and degrees up to 36 the program finds the same groups there (step 22), so this proof is a check of the computation and not needed for the entries.
 
 17. *$\pi_{32}(P_{18})=(\mathbb{Z}/2)^3$.*
     - Order. As $\pi_{13}^s=0$ at 2, $\pi^s_{14}\to\pi_{32}(P_{18})\to\pi_{32}(P_{19})\to0$ is exact, and $\pi_{32}(P_{19})=\mathbb{Z}/2$ (row 13 of the table). In stem 32 the images of $h_3^2$ and $d_0$ are the classes in filtration 2 and 4. Stem 33 has nothing in filtration 0, so $i(h_3^2)$ is not hit. In filtration 1 there is only $i(h_4)$, with $d_2=i(h_0h_3^2)\neq0$; the three classes in filtration 2 are products by $h_0$, $h_1$, $h_3$, and
@@ -86,6 +86,34 @@ Ext of $P_n$ and $P_n/2$ was computed again for $17\leq n\leq23$, $k\leq18$, fil
     - Mahowald's table has the letter $\overline B$ in these six places. With Proposition 4.1 (p. 5) and $n+k+1=32$ it is $\mathbb{Z}/64$. That gives the same groups, but for $n=20$, where it gives $\mathbb{Z}/64\oplus\mathbb{Z}/8$, of the same order; compare step 16.
 19. *The steps 12 and 13 again.* Besides $2X$ and $2\tilde\kappa$, only $2Z$ could add to $2G$. For $n=21$, $u_6=h_1v$ and $h_1u_6\neq0$ on the last page (every class in these stems survives, by the orders). So $2Z$ does not involve the class $\eta v$ of $u_6$: $\eta\cdot2Z=0$, and $\eta\cdot i\eta\kappa=2\eta\tilde\kappa=0$. For $n=20$ the same holds for $u_7$ with the last pages of section 2, and $u_6$ goes to the case $n=21$. So $2G$ is generated by $i\eta\kappa\neq0$ in both, which gives $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$ and $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$ from the orders $2^4$ and $2^6$.
 
-## 6. What it rests on
+## 6. The rows $k\leq14$ for $18\leq n\leq37$, and $n=-12$
 
-The program and the engine (steps 1 to 9; the engine is the one of the atlas's stable stems), the literature of section 1, and the steps 10 to 13, which are by hand. The proofs of the cited theorems were not read. `tests/test_stunted_projective.py` runs the program and tests the comparisons and what the steps 10 to 13 use of the last pages.
+The program of section 2, for $15\leq n\leq42$. In the 92 places $n+k-1=i$, $30\leq i\leq36$, $1\leq k\leq14$ where the table has a group, one group is left, but for two places; there both $\mathbb{Z}/16\oplus\mathbb{Z}/4$ and $(\mathbb{Z}/8)^2$ are left. These steps are ours, by hand:
+
+20. *$n=24$, $k=11$: no element of order 16.* Let $j$ be the fibre of $\psi^3-1$ on $KO$ at 2, $X=\mathbb{RP}^\infty_+$, $Q=\mathbb{Z}/2^\infty$.
+    - (a) $24L$ is a spin bundle, so $KO_{36}(P_{24};Q)\cong KO_{12}(X;Q)$, dual to $KO^{16}(X)\cong KO^0(X)$, which is the completed real representation ring of $C_2$, $\mathbb{Z}_2^2$ with the basis $1,L$. In the same way $K_{36}(P_{24};Q)$ is dual to $K^{12}(X)\cong\mathbb{Z}_2^2$. The complexification $A=KO_{36}(P_{24};Q)\to B=K_{36}(P_{24};Q)$ is dual to $1\mapsto2$, $L\mapsto2L$,
+      so it is $2\varphi$ with an isomorphism $\varphi$. It commutes with $\psi^3$, and $A$ is divisible; so $\varphi$ commutes with $\psi^3$ too.
+    - (b) $KO_{37}(P_{24};Q)$ is dual to $KO^{17}(X)=0$, and $\psi^3-1$ is invertible on $KO_{36}(P_{24};\mathbb{Q})$. So $j_{35}(P_{24})\cong\ker(\psi^3-1\mid A)\cong\ker(\psi^3-1\mid B)$. The last group is the dual of the group of extensions of step 5 for $t=12$, $j=6$: $\mathbb{Z}_2^2$ modulo $(3^{12}(3^6-1),0)$ and $(-c,3^{18}-1)$, $c=\frac12(3^{12}-1)$ (up to units).
+      At 2 the three numbers $3^6-1$, $3^{18}-1$ and $c$ are $8$ times odd numbers. So $j_{35}(P_{24})\cong(\mathbb{Z}/8)^2$.
+    - (c) $j_{35}(S^{24})\to j_{35}(P_{24})$ is injective, because $KO_{12}(S^0;Q)\to KO_{12}(X;Q)$ is. $\pi_{11}^s\to j_{11}$ is injective at 2: $\pi_{11}^s$ is the image of J, with a generator of real $e$-invariant $1/504$ (Adams, *On the groups $J(X)$. IV*, Example 7.17, p. 45).
+    - (d) Let $y\in\pi_{35}(P_{24})$ have order 16. $\pi_{35}(P_{25})=\mathbb{Z}/8$ by the program, so $8y\neq0$ comes from $\pi_{11}^s$. By (c) its image in $j_{35}(P_{24})$ is not 0; by (b) it is $8$ times something in $(\mathbb{Z}/8)^2$, so 0. Hence the group is $(\mathbb{Z}/8)^2$.
+21. *$n=32$, $k=3$: $\mathbb{Z}/8$ is a direct summand.* $32L$ is stably trivial over $\mathbb{RP}^4$, as $\widetilde{KO}(\mathbb{RP}^4)=\mathbb{Z}/8$. So $P_{32}^{36}=S^{32}\wedge\mathbb{RP}^4_+$, and $\pi_3^s=\mathbb{Z}/8$ splits off $\pi_{35}(P_{32})$. Hence the group is $(\mathbb{Z}/8)^2$.
+    Without the program: the other summand is $\pi_3^s(\mathbb{RP}^4)=\pi_3^s(\mathbb{RP}^\infty)$, and this is $\mathbb{Z}/8$ too.
+22. *Comparison.* With $k=0$, where $\pi_n(P_n)=H_n(P_n)$ is $\mathbb{Z}$ or $\mathbb{Z}/2$, these are the 99 cells of `mahowald_1967_so_metastable`. The table has the same group in 98 of them. The other one is $\pi_{32}(P_{18})$ (steps 15 and 17).
+23. *Negative $n$.* $P_{-12}$ is up to suspension $P_{M-12}$, $M=2^{20}$, in the range used here (James periodicity; for 19 cells the period is $2^{10}$). Ext, its products and the maps, for stems up to 24, depend on $n$ modulo 32 only, because $\binom{n+32}{i}\equiv\binom ni$ mod 2 for $i<32$. So the file for $n=20$ serves for $n=-12$. The rules of section 2 are the same.
+    Two steps depend on $n$ itself. Step 4 is taken with $m=M-12+k+1$, and step 5 holds for every even $n>0$. The program leaves one order in each stem $k\leq17$, and the groups as for $n=20$: for $k=15$ and $16$ those of the steps 11 and 13 with one other each, for $k=17$ only $(\mathbb{Z}/2)^8$.
+24. *Steps 11 and 13 for $n=M-12$.* The last pages in the stems 15 and 16 are the same. Step 11: $t=\frac M2-6$, $j=8$. $3^{t+8}-1$ and $3^t-1$ are $8$ times odd numbers, $3^8-1$ is $32$ times an odd number and $c$ is $4$ times one, as for $t=10$; so the group of extensions has exponent 64 again. Step 13 uses $n$ only through $\binom n2$ being even and through step 12, where $n$ is only odd.
+    Step 11 also follows as step 20 does. $-12L$ is spin, so $KO_4(P_{-12};Q)$ is dual to $KO^{20}(X)$, where realification from $K^{20}(X)$ is an isomorphism, and $KO_5(P_{-12};Q)$ is dual to $KO^{21}(X)=0$. So $j_3(P_{-12})$ is the group of step 5 for $t=-6$, $j=8$, which is $\mathbb{Z}/64\oplus\mathbb{Z}/4$, and the image of J in $\pi_{15}^s$ goes injectively to it.
+    So $\pi_3(P_{-12})=\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$, $\pi_4(P_{-12})=\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$, $\pi_5(P_{-12})=(\mathbb{Z}/2)^8$, as the table prints for $n\equiv4$.
+25. *The $C_2$-equivariant stems.* $\pi^s_{k-11}\to\pi_{k-12}(P_{-12})\to\pi^{C_2}_{k,12}\to\pi^s_{k-12}$ is exact.
+    - $k=16$: $\pi^s_4=\pi^s_5=0$, so $\pi^{C_2}_{16,12}=\pi_4(P_{-12})$. The chart (p. 96) has 6 classes, in the filtrations of step 13.
+    - $k=15$: $\pi^s_4=0$, so $\pi_3(P_{-12})$, of order $2^{11}$, is a subgroup. The chart of Guillou and Isaksen (Figure 14.5, p. 95) has 11 classes in this stem, in the filtrations of step 11, so it is everything.
+      Without the chart: the root invariants of $\nu$, $2\nu$, $4\nu$ are $\sigma$, $\eta\sigma$, $\nu^3$, in the stems 7, 8, 9 (Behrens, *Some root invariants at the prime 2*, Theorem 11.1, p. 30). So these elements are not 0 in $\pi_2(P_{-N})$ from $N=5$, 6, 7 on, and $\pi_3^s\to\pi_2(P_{-12})$ is injective.
+    - $k=17$: $\pi^s_5=0$, so $\pi^{C_2}_{17,12}$ is the quotient of $(\mathbb{Z}/2)^8$ by the image of $\pi_6^s=\mathbb{Z}/2$. The chart (p. 97) has 7 classes, so the image is not 0, and the quotient is $(\mathbb{Z}/2)^7$.
+    - The three groups also come out of the $C_2$-equivariant Adams spectral sequence with Guillou and Isaksen's tables of hidden extensions ([`ext-c2-groups.md`](ext-c2-groups.md), §5), without the groups of $P_{-12}$.
+26. *A second reading (by Claude) of the steps 20 to 25.* Ext of $P_n$ for $27\leq n\leq42$, stems to 15, filtrations to 8, comes out the same from the Lambda algebra (`tests/test_stunted_projective_lambda.py`), which shares nothing with the resolutions; so does Ext of $P_n/2$ for $23\leq n\leq38$ (one run, not a test).
+    The differentials were tested on the $C_2$-equivariant stems of the atlas, most of them published (Araki and Iriye, Iriye, Guillou and Isaksen): where $\pi^{C_2}_{s,w}$ is $\pi_{s-w}(P_{-w})$, or this and $\pi^s_{s-w}$, the program for $P_{-w}$ leaves the group that the atlas has, alone or as one of a few (`test_other_equivariant_stems`).
+
+## 7. What it rests on
+
+The program and the engine (steps 1 to 9; the engine is the one of the atlas's stable stems), the literature of section 1, and the steps 10 to 13, 20, 21 and 24, which are by hand. The proofs of the cited theorems were not read. `tests/test_stunted_projective.py` runs the program and tests the comparisons and what the steps 10 to 13 use of the last pages, for $n=-12$ too.

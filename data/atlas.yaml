@@ -26403,7 +26403,7 @@ families:
       projective spaces and the image-of-J spectrum, after inverting $v_1$. Theorem 1.5 lifts the classes of
       $J_j(P^{2n})$ to $\pi_j(\Omega^{2n+1}S^{2n+1})$; for $n\equiv3,5\pmod 8$ the calculations of §7 show that these
       groups are nonzero in every degree $j\ge n$. The range of Theorem 1.5 is too large, and the printed end of its proof
-      does not treat $n\le j\le2n-2$ for $n\ge11$ (erratum `mahowald_1982_theorem_1_5_range`). So the family does not rest on it alone: a
+      does not treat $n\le j\le2n-2$ for $n\ge11$ (erratum `mahowald_1982_theorem_1_5_range`). So the family does not rest on it: a
       proof of ours for all $k\ge33$, which nobody has refereed, extends $[\iota_n,\iota_n]$ to a Moore space, composes with
       powers of the Adams map and detects the result in the KO-homology of $\mathbb{RP}^{n-1}$
       (`research/nonzero-groups-odd-spheres.md`); for $k\le32$ the groups are in the tables of the atlas.
@@ -26411,8 +26411,8 @@ families:
       - {id: ehp_spectral_sequence, role: primary}
       - {id: bo_resolution, role: contributory}
     citations:
-      - {ref: Mahowald1982, locator: 'Theorem 1.6 (p. 68)', note: 'π_{j+n}(S^n) ≠ 0 for all j ≥ n when n ≡ 3, 5 mod 8, n > 3 (2-local throughout the paper)'}
-      - {ref: Mahowald1982, locator: 'Theorem 1.5 (p. 68) and the paragraph after Theorem 1.6 (p. 69)', note: 'the derivation of 1.6 from 1.5 and the table after 7.9; the range of 1.5 is too large, see the erratum'}
+      - {ref: Mahowald1982, locator: 'Theorem 1.6 (p. 68)', role: original, note: 'π_{j+n}(S^n) ≠ 0 for all j ≥ n when n ≡ 3, 5 mod 8, n > 3 (2-local throughout the paper)'}
+      - {ref: Mahowald1982, locator: 'Theorem 1.5 (p. 68) and the paragraph after Theorem 1.6 (p. 69)', role: confirmation, note: 'the derivation of 1.6 from 1.5 and the table after 7.9; the range of 1.5 is too large, see the erratum'}
       - {ref: Mahowald1982, locator: 'pp. 65–67 and Theorem 7.10 (p. 99)', role: confirmation, note: 'the Snaith maps to projective spaces, and the images of ν and σ; used in our proof'}
       - {ref: Adams1966, locator: 'Lemma 12.5 to Proposition 12.17 (pp. 65–69)', role: confirmation, note: 'the Adams map and the elements μ, used in our proof'}
       - {ref: BenderskyDavis1992, locator: 'Proposition 2.2 (pp. 468–469)', role: confirmation, note: 'the orders of the periodic groups, used in our proof'}
@@ -44042,7 +44042,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      **The odd components, not the integral groups:** $\pi_i(\operatorname{SU}(5))\otimes\mathbb{Z}[1/2]$ for $25\leq i\leq36$ without $31$ and $35$. The components at $3$ are Oka's, those at the primes from $5$ on Imanishi's. In the degrees $31$ and $35$ Oka leaves an extension at $3$ open.
+      **The odd components, not the integral groups:** $\pi_i(\operatorname{SU}(5))\otimes\mathbb{Z}[1/2]$ for $25\leq i\leq36$ without $31$ and $35$. The components at $3$ are Oka's, those at the primes from $5$ on Imanishi's. In the degrees $31$ and $35$ Oka leaves an extension at $3$ open; `su_5_6_degrees_31_35_odd_part` decides it.
     sketch: >-
       At $3$, $\pi_i(\operatorname{SU}(5))\cong\pi_i(B_1(3))\oplus\pi_i(B_2(3))$ for all $i$ (Oka, (0.3) with $p=3$, $n=2$), where $B_n(3)$ is a bundle over $S^{2n+5}$ with fibre $S^{2n+1}$. Theorem 0.6 there gives the 3-primary components of $\pi_{2n+1+k}(B_n(3))$ for $k<43$. At $p\geq5$ the degrees up to $36$ lie in the range of Imanishi's Theorem 1.
     techniques: []
@@ -44104,6 +44104,42 @@ tables:
       - {target: {n: 6}, source: {i: 36}, value: {latex: '\mathbb{Z}/765', plain: 'Z/765'}}
       - {target: {n: 7}, source: {i: 29}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}}
       - {target: {n: 7}, source: {i: 30}, value: {latex: '\mathbb{Z}/135135', plain: 'Z/135135'}}
+    localization: {kind: inversion, at: [2], note: 'the components at all odd primes together; the 2-primary component is not stated'}
+  - id: su_5_6_degrees_31_35_odd_part
+    atlas: classical_su
+    title: 'Odd parts of $\operatorname{SU}(5)$ and $\operatorname{SU}(6)$, degrees 31 and 35'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **The odd components, not the integral groups:** $\pi_{31}$ and $\pi_{35}$ of $\operatorname{SU}(5)$ and $\operatorname{SU}(6)$, tensored with $\mathbb{Z}[1/2]$. At $3$ Oka leaves an extension open in both degrees; K-theory decides it, and the group is the one with the larger cyclic summand. No source at hand states these groups.
+    sketch: >-
+      At $p\geq5$ the groups are Imanishi's. The rest is at $3$. (1) As in `su_6_7_odd_part_by_harris`, $\pi_i(\operatorname{SU}(5))\cong\pi_i(\operatorname{Sp}(2))\oplus\pi_i(X)$ and $\pi_i(\operatorname{SU}(6))\cong\pi_i(\operatorname{Sp}(3))\oplus\pi_i(X)$, where $\pi_i(X)$ is the group of Oka's $B_2(3)$. The groups of $\operatorname{Sp}(2)$ and $\operatorname{Sp}(3)$ are $0$, $\mathbb{Z}/3$ in degree $31$ and $0$, $0$ in degree $35$.
+      (2) Oka: $\pi_{31}(X)$ is $\mathbb{Z}/27$ or $\mathbb{Z}/9\oplus\mathbb{Z}/3$, and $\pi_{35}(X)$ is $\mathbb{Z}/3\oplus G$ with $G=\mathbb{Z}/9$ or $(\mathbb{Z}/3)^2$.
+      (3) $\pi_{2m-1}(\operatorname{SU}(n))\cong\pi_{2m}(\operatorname{SU}/\operatorname{SU}(n))$ for $m\geq n$ (Bott), and for $2m<6n+3$ this is the stable group of $T_n=\Sigma\mathbb{CP}^\infty/\mathbb{CP}^{n-1}$ (James, quoted by Imanishi, and James periodicity). So $n=6$ covers both degrees.
+      (4) Complex conjugation splits $T_n$ at $3$ into $T_n^+$ and $T_n^-$, with the cells of dimension $2j+1$ for $j$ even and $j$ odd. So $\pi_{31}(\operatorname{SU}(6))$ and $\pi_{35}(\operatorname{SU}(6))$ map onto $\pi_{32}^s(T_6^+)$ and $\pi_{36}^s(T_6^+)$.
+      (5) Let $j$ be the connective image-of-J theory at $3$, the fibre of $\psi^2-1:\ell\to\Sigma^4\ell$. Up to stem $25$, $\pi_*^s\to j_*$ is onto, with kernel $\beta_1,\alpha_1\beta_1,\beta_1^2,\alpha_1\beta_1^2$ in the stems $10,13,20,23$. Add the cells $13,17,21,\dots$ one by one. In the degrees $31$ and $35$ a class $\beta_1$ occurs, on the cells $21$ and $25$; it goes to $\pm\alpha_1\beta_1\neq0$ on the cell below, since $P^1x^j=jx^{j+2}$ is not zero for $j=8,10$. So the group one degree lower is $0$ at each step, and $\pi_{32}^s(T_6^+)\to j_{32}(T_6^+)$ and $\pi_{36}^s(T_6^+)\to j_{36}(T_6^+)$ are onto (five lemma).
+      (6) $j_{2m}(T_n^\pm)$ is the cokernel of $f(w)\mapsto2^mf(w/2)-f(w)$, from the polynomials of degree $\leq m$ with values in $\mathbb{Z}_{(3)}$ at the integers and with the parity of $m$, to those of degree $\leq m-2$, both modulo degree $<n$. Elementary divisors give $j_{32}(T_6^+)=\mathbb{Z}/27$ and $j_{36}(T_6^+)=\mathbb{Z}/9$. (7) So $\pi_{31}(X)\oplus\mathbb{Z}/3$ has an element of order $27$ and $\pi_{35}(X)$ one of order $9$. By (2), $\pi_{31}(X)=\mathbb{Z}/27$ and $\pi_{35}(X)=\mathbb{Z}/9\oplus\mathbb{Z}/3$.
+    techniques: []
+    citations:
+      - {ref: Oka1969, locator: 'Theorem 0.6 (p. 163), (6.5) (p. 188), (6.7) (p. 188), (6.8)(iii) and (vii) (pp. 189–190)', note: 'the two candidates in each degree'}
+      - {ref: Imanishi1967, locator: '(1.1), (1.2) (p. 223); Theorem 1 (p. 222)', note: 'the reduction to a stable group, after James; the components at p ≥ 5'}
+      - {ref: Harris1961, locator: '(1) (p. 407); §6, the proof of (4), case k = n (p. 413)', note: 'the splittings of SU(2m) and SU(2m+1) away from 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Steps (3) to (6) are ours and unrefereed. A second instance of Claude derived the four groups on its own, without Oka, before reading the proof, and found the same (2026-12-27). $\pi_{31}(\operatorname{Sp}(3))$ is our argument too (`sp3_degrees_30_to_35_odd_part`). The recipe gives the 3-primary groups in all 125 cells of odd degree up to 35 that the atlas had in the stable range; 18 of them use the rules for the classes $\beta_1$, and none tests the rule for $\alpha_1\beta_1^2$. It also agrees with Imanishi's theorems for $n\leq40$, in 402 more groups, 40 of them with these rules (`tests/test_stunted_projective_odd_parts.py`). The $v_1$-periodic groups of $\operatorname{SU}(5)$, computed separately, are $\mathbb{Z}/27$ and $\mathbb{Z}/9$ in these degrees.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 5}, source: {i: 31}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}}
+      - {target: {n: 5}, source: {i: 35}, value: {latex: '\mathbb{Z}/45\oplus\mathbb{Z}/3', plain: 'Z/45 + Z/3'}}
+      - {target: {n: 6}, source: {i: 31}, value: {latex: '\mathbb{Z}/27\oplus\mathbb{Z}/3', plain: 'Z/27 + Z/3'}}
+      - {target: {n: 6}, source: {i: 35}, value: {latex: '\mathbb{Z}/45\oplus\mathbb{Z}/3', plain: 'Z/45 + Z/3'}}
     localization: {kind: inversion, at: [2], note: 'the components at all odd primes together; the 2-primary component is not stated'}
   - id: lundell_1992_sp
     atlas: classical_sp
@@ -46043,7 +46079,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        The argument is ours and unrefereed; the groups it uses were read earlier. In degrees 31 and 32 the groups of $\operatorname{Sp}(4)$ (`sp_4n_plus_15_integral`, also our argument) give the same values by another way, since $\pi_i(S^{15})=0$ away from $2$ for $31\leq i\leq33$. In degrees 33, 34 and 36 the exact sequences leave more than one group.
+        The argument is ours and unrefereed; the groups it uses were read earlier. In degrees 31 and 32 the groups of $\operatorname{Sp}(4)$ (`sp_4n_plus_15_integral`, also our argument) give the same values by another way, since $\pi_i(S^{15})=0$ away from $2$ for $31\leq i\leq33$. The degrees 33, 34 and 36 are in `sp_3_4_degrees_33_34_odd_part` and `sp_3_4_degrees_35_36_odd_part`.
     added: '2026-12-26'
     cells:
       - {target: {n: 3}, source: {i: 30}, value: {latex: '\mathbb{Z}/135135', plain: 'Z/135135'}}
@@ -46082,6 +46118,46 @@ tables:
       - {target: {n: 3}, source: {i: 36}, value: {latex: '0', plain: '0'}}
       - {target: {n: 4}, source: {i: 35}, value: {latex: '0', plain: '0'}}
       - {target: {n: 4}, source: {i: 36}, value: {latex: '0', plain: '0'}}
+    localization: {kind: inversion, at: [2], note: 'the components at all odd primes together; the 2-primary component is not stated'}
+  - id: sp_3_4_degrees_33_34_odd_part
+    atlas: classical_sp
+    title: 'Odd parts of $\operatorname{Sp}(3)$ and $\operatorname{Sp}(4)$, degrees 33 and 34'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **The odd components, not the integral groups:** $\pi_{33}$ and $\pi_{34}$ of $\operatorname{Sp}(3)$ and $\operatorname{Sp}(4)$, tensored with $\mathbb{Z}[1/2]$. No source at hand states them at $3$.
+    sketch: >-
+      At $p\geq5$ this is Imanishi's Theorem 2. The rest is at $3$. (1) $\pi_{33}(\operatorname{Sp}(3))$. The boundary $\pi_i(S^{11})\to\pi_{i-1}(\operatorname{Sp}(2))$ is composition with a class $\chi\in\pi_{11}(B\operatorname{Sp}(2))$. Since $\pi_{10}(S^7)\to\pi_9(S^3)$ is an isomorphism, $\chi$ is the image of a class $a$ of $BS^3$ (the class $\alpha_2(3)$).
+      (2) $\pi_{33}(\operatorname{Sp}(2))$, $\pi_{33}(S^7)$ are $\mathbb{Z}/3$ and $\pi_{32}(S^3)=0$, so $\pi_{33}(\operatorname{Sp}(2))\to\pi_{33}(S^7)$ is an isomorphism and $\pi_{33}(S^3)\to\pi_{33}(\operatorname{Sp}(2))$ is $0$. By (1) the boundary $\pi_{34}(S^{11})\to\pi_{33}(\operatorname{Sp}(2))$ is $0$. As $\pi_{32}(\operatorname{Sp}(2))=0$ and $\pi_{33}(S^{11})=\mathbb{Z}/3$, the group $\pi_{33}(\operatorname{Sp}(3))$ has order $9$.
+      (3) Let $x$ generate $\pi_{33}(S^{11})$. Three times a lift of $x$ is, up to sign, in the image of $\langle\chi,x,3\rangle$. As $a\circ x\in\pi_{32}(S^3)=0$, this bracket contains an element from $\pi_{33}(S^3)$, which is $0$ by (2); its indeterminacy is $0$ too. So $\pi_{33}(\operatorname{Sp}(3))=(\mathbb{Z}/3)^2$.
+      (4) $\pi_{33}(\operatorname{Sp}(4))$. With $T_n^\pm$ and $j$ as in `su_5_6_degrees_31_35_odd_part`, $\pi_{33}(\operatorname{SU}(n))\cong\pi_{34}^s(T_n^+)\oplus\pi_{34}^s(T_n^-)$ at $3$ for $n=7,8$. The first summand is $0$: only $\alpha_1\beta_1$ on the cell $21$ has degree $34$, and $\beta_1$ on the cell $25$ kills it.
+      In the second, all classes of degree $34$ are in the image of J. The class $\alpha_1$ on the cell $31$ is no cycle: it goes to $\langle\alpha_1,\alpha_1,\alpha_1\rangle=\pm\beta_1$ on the cell $23$, since $P^1x^{11}$ and $P^1x^{13}$ are not zero. The class $\alpha_2$ on the cell $27$ is one, since $\alpha_1\alpha_2=0$. So $\pi_{34}^s(T_n^-)$ is the subgroup of $j_{34}(T_n^-)$ that the cells up to $27$ generate, and this is $(\mathbb{Z}/3)^2$ for $n=7$ and for $n=8$.
+      By Harris $\pi_{33}(\operatorname{SU}(7))\cong\pi_{33}(\operatorname{Sp}(3))\oplus\pi_{33}(Y)$ and $\pi_{33}(\operatorname{SU}(8))\cong\pi_{33}(\operatorname{Sp}(4))\oplus\pi_{33}(Y)$ with one space $Y$. By (3) $\pi_{33}(Y)=0$, so $\pi_{33}(\operatorname{Sp}(4))=(\mathbb{Z}/3)^2$.
+      (5) $\pi_{34}(\operatorname{Sp}(4))$. $\pi_{35}(S^{19})=\pi_{33}(S^{19})=0$, $\pi_{34}(S^{19})=\mathbb{Z}/3$, $\pi_{34}(\operatorname{Sp}(5))=\mathbb{Z}/81$ and $\pi_{33}(\operatorname{Sp}(5))=\mathbb{Z}/3$. By (4) the boundary $\pi_{34}(S^{19})\to\pi_{33}(\operatorname{Sp}(4))$ is one-to-one, so $\pi_{34}(\operatorname{Sp}(4))\cong\pi_{34}(\operatorname{Sp}(5))$.
+      (6) $\pi_{34}(\operatorname{Sp}(3))$. $\pi_{33}(\operatorname{Sp}(3))\to\pi_{33}(\operatorname{Sp}(4))$ is onto, as $\pi_{33}(S^{15})=0$, so by (3) and (4) an isomorphism. With $\pi_{35}(\operatorname{Sp}(4))=0$ and $\pi_{35}(S^{15})=\pi_{34}(S^{15})=\mathbb{Z}/3$ this gives $0\to\mathbb{Z}/3\to\pi_{34}(\operatorname{Sp}(3))\to\mathbb{Z}/27\to0$. By (2) the group maps onto $\pi_{34}(S^{11})=\mathbb{Z}/9\oplus\mathbb{Z}/3$, so it is not cyclic: it is $\mathbb{Z}/27\oplus\mathbb{Z}/3$.
+    techniques: []
+    citations:
+      - {ref: Imanishi1967, locator: '(1.1), (1.2) (p. 223); Theorem 2 (p. 222)', note: 'the reduction to a stable group, after James; the components at p ≥ 5, and Sp(5)'}
+      - {ref: Harris1961, locator: '(1) (p. 407); §6, the proof of (4), case k = n (p. 413)', note: 'the splittings of SU(2m) and SU(2m+1) away from 2'}
+      - {ref: Toda2003, locator: 'table 5.6 (p. 60)', note: 'the 3-primary groups of the spheres'}
+      - {ref: Toda1962, locator: 'Lemma 13.8 (p. 180)', note: 'β₁ is the bracket of three α₁'}
+      - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The argument is ours and unrefereed. A second instance of Claude derived the four groups on its own before reading the proof, and found the same (2026-12-27). $\pi_{33}(\operatorname{Sp}(3))$ comes out twice, by brackets and by K-theory. For $\pi_{33}(\operatorname{Sp}(4))$ the second reader also has the order $9$ from the $E_2$-term of the unstable Adams spectral sequence, given $\pi_{32}(\operatorname{Sp}(4))=0$ and the groups of $S^{11}$; with (3) and $\pi_{33}(S^{15})=0$ this gives $(\mathbb{Z}/3)^2$ again. The groups of $\operatorname{Sp}(2)$ and $\pi_{35}(\operatorname{Sp}(4))=0$ are the atlas's, the second our argument (`sp_3_4_degrees_35_36_odd_part`). A check: the largest cyclic summands of $\pi_{34}$ have the order that the formula $\min\nu_p(j!\,S(17,j))$ over $j>2k$ gives, at every odd prime.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 3}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 3}, source: {i: 34}, value: {latex: '\mathbb{Z}/208845\oplus\mathbb{Z}/3', plain: 'Z/208845 + Z/3'}}
+      - {target: {n: 4}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 4}, source: {i: 34}, value: {latex: '\mathbb{Z}/6891885', plain: 'Z/6891885'}}
     localization: {kind: inversion, at: [2], note: 'the components at all odd primes together; the 2-primary component is not stated'}
   - id: yang_2026_so_29
     atlas: classical_so
@@ -46271,7 +46347,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      **The odd components, not the integral groups:** $\pi_i(\operatorname{SO}(n))\otimes\mathbb{Z}[1/2]$ for $7\leq n\leq19$ and $30\leq i\leq36$, in 71 cells whose integral group we do not have. Left out are the degrees $33$ and $34$ for $n\leq10$, where the groups of $\operatorname{Sp}(3)$ and $\operatorname{Sp}(4)$ at $3$ are open.
+      **The odd components, not the integral groups:** $\pi_i(\operatorname{SO}(n))\otimes\mathbb{Z}[1/2]$ for $7\leq n\leq19$ and $30\leq i\leq36$, in 71 cells whose integral group we do not have. Left out are the degrees $33$ and $34$ for $n\leq10$, which are in `so_7_to_10_degrees_33_34_odd_part`.
     sketch: >-
       Away from $2$, $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$ and $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$, for all $i\geq2$ (Harris). For $m\geq6$, for $m=5$ and $i\leq34$ and for $m=4$, $i=30$ the group of $\operatorname{Sp}(m)$ is Imanishi's Theorem 2 at every odd prime.
       The others are in the atlas: $\operatorname{Sp}(5)$ and $\operatorname{Sp}(4)$ in the degrees $31$, $32$, $35$, $36$ (`sp_4n_plus_15_integral`, `sp_3_4_degrees_35_36_odd_part`) and $\operatorname{Sp}(3)$ (`sp3_degrees_30_to_35_odd_part`, `sp_3_4_degrees_35_36_odd_part`). The groups of the spheres are the atlas's.
@@ -46361,6 +46437,40 @@ tables:
       - {target: {n: 18}, source: {i: 36}, value: {latex: '\mathbb{Z}/33', plain: 'Z/33'}}
       - {target: {n: 19}, source: {i: 36}, value: {latex: '0', plain: '0'}}
     localization: {kind: inversion, at: [2], note: 'the components at all odd primes together; the 2-primary component is not stated'}
+  - id: so_7_to_10_degrees_33_34_odd_part
+    atlas: classical_so
+    title: 'Odd parts of $\operatorname{SO}(7)$ to $\operatorname{SO}(10)$, degrees 33 and 34'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **The odd components, not the integral groups:** $\pi_{33}(\operatorname{SO}(n))\otimes\mathbb{Z}[1/2]$ and $\pi_{34}(\operatorname{SO}(n))\otimes\mathbb{Z}[1/2]$ for $7\leq n\leq10$. No source at hand states them at $3$.
+    sketch: >-
+      Away from $2$, $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$ and $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$ (Harris). The groups of $\operatorname{Sp}(3)$ and $\operatorname{Sp}(4)$ are in `sp_3_4_degrees_33_34_odd_part`. $\pi_{33}(S^7)$ and $\pi_{34}(S^7)$ are $\mathbb{Z}/3$ away from $2$, $\pi_{33}(S^9)$ and $\pi_{34}(S^9)$ vanish there.
+    techniques: []
+    citations:
+      - {ref: Harris1961, locator: '(3) (p. 407)', note: 'π_i(Sp(m)) ≅ π_i(SO(2m+1)) up to 2-primary groups, for all i'}
+      - {ref: Harris1962, locator: 'Theorem 1 and the pairs after it (p. 295)', note: 'away from 2, π_i(Spin(2m+2)) ≅ π_i(Spin(2m+1)) ⊕ π_i(S^(2m+1))'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        All eight cells rest on our argument for $\operatorname{Sp}(3)$ and $\operatorname{Sp}(4)$, unrefereed; a second instance of Claude found the same groups (2026-12-27). The groups of the spheres are the atlas's.
+    added: '2026-12-27'
+    cells:
+      - {target: {n: 7}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 7}, source: {i: 34}, value: {latex: '\mathbb{Z}/208845\oplus\mathbb{Z}/3', plain: 'Z/208845 + Z/3'}}
+      - {target: {n: 8}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}}
+      - {target: {n: 8}, source: {i: 34}, value: {latex: '\mathbb{Z}/208845\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/208845 + (Z/3)^2'}}
+      - {target: {n: 9}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 9}, source: {i: 34}, value: {latex: '\mathbb{Z}/6891885', plain: 'Z/6891885'}}
+      - {target: {n: 10}, source: {i: 33}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
+      - {target: {n: 10}, source: {i: 34}, value: {latex: '\mathbb{Z}/6891885', plain: 'Z/6891885'}}
+    localization: {kind: inversion, at: [2], note: 'the components at all odd primes together; the 2-primary component is not stated'}
   - id: mahowald_1967_so_metastable
     atlas: classical_so
     title: '$\pi_i(\operatorname{SO}(n))$ in degrees 30 to 36 (Mahowald 1967)'
@@ -46371,20 +46481,21 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      For $n\geq13$ and $i<2(n-1)$ a theorem of Barratt and Mahowald splits $\pi_i(\operatorname{SO}(n))$ into the stable group and $\pi_{i+1}(V_{2n,n})$, a stable homotopy group of the stunted projective space $P_n=\mathbb{RP}^\infty/\mathbb{RP}^{n-1}$. Mahowald's table gives the 2-primary part of $\pi_{n+k}(P_n)$ by $n$ modulo 16. At $\pi_{31}(\operatorname{SO}(18))$ we correct it: a factor $\mathbb{Z}/2$ is missing there. The cells are $30\leq i\leq36$ and $0\leq i+1-n\leq14$, without the six places where the table has a letter instead of a group. The odd components are ours: no source at hand states these integral groups.
+      For $n\geq13$ and $i<2(n-1)$ a theorem of Barratt and Mahowald splits $\pi_i(\operatorname{SO}(n))$ into the stable group and $\pi_{i+1}(V_{2n,n})$, a stable homotopy group of the stunted projective space $P_n=\mathbb{RP}^\infty/\mathbb{RP}^{n-1}$. We computed the 2-primary part of these groups. Mahowald's table of 1967 has them too, by $n$ modulo 16, and agrees in 98 of the 99 cells; at $\pi_{31}(\operatorname{SO}(18))$ it lacks a factor $\mathbb{Z}/2$. The cells are $30\leq i\leq36$ and $0\leq i+1-n\leq14$, without the six places where the table has a letter instead of a group; those are in `so_metastable_stunted_projective`. The odd components are ours: no source at hand states these integral groups.
     sketch: >-
-      At 2: $\pi_i(\operatorname{SO}(n))\cong\pi_i(\operatorname{SO})\oplus\pi_{i+1}(P_n)$. At odd primes, for $n=2m+1$, $\pi_i(\operatorname{SO}(n))\cong\pi_i(\operatorname{Sp}(m))$, which is stable for $i<4m+2$ and so without odd torsion. For $n=2m+2$ there is one more summand, $\pi_i(S^{n-1})$. Its stem $i+1-n$ is at most $n-2$, where suspension is an isomorphism at odd primes; so the summand is the odd part of the stable stem $i+1-n$.
-    techniques: []
+      At 2: $\pi_i(\operatorname{SO}(n))\cong\pi_i(\operatorname{SO})\oplus\pi_{i+1}(P_n)$. The groups of $P_n$ come from the Adams spectral sequence, as in `so_metastable_stunted_projective`. In two places it leaves two groups: at $\pi_{35}(P_{32})$ the bottom cell splits off, and at $\pi_{35}(P_{24})$ real $K$-theory excludes an element of order 16. Numbered steps: `research/stunted-projective-groups.md`, §6. At odd primes, for $n=2m+1$, $\pi_i(\operatorname{SO}(n))\cong\pi_i(\operatorname{Sp}(m))$, which is stable for $i<4m+2$ and so without odd torsion. For $n=2m+2$ there is one more summand, $\pi_i(S^{n-1})$. Its stem $i+1-n$ is at most $n-2$, where suspension is an isomorphism at odd primes; so the summand is the odd part of the stable stem $i+1-n$.
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
       - {ref: Mahowald1968On, locator: 'Theorem 2 (p. 639)', note: 'the splitting. The page prints $\pi_{q-1}(V_{2n,n})$; the exact sequence of $O(n)\to O(2n)\to V_{2n,n}$ gives $\pi_{q+1}$'}
-      - {ref: Mahowald1967Metastable, locator: '§4 (p. 5) and Table 4.1, rows 0 to 14 (p. 6)', note: 'the groups of $P_n$, and the splitting for $BSO(n)$, there with the right degree'}
+      - {ref: Mahowald1967Metastable, locator: '§4 (p. 5) and Table 4.1, rows 0 to 14 (p. 6)', role: confirmation, note: 'the groups of $P_n$, all but one the same as ours, and the splitting for $BSO(n)$, there with the right degree'}
+      - {ref: Adams1966, locator: '§1 (pp. 21–22) and §7 (pp. 41–46)', note: 'the e-invariant on the image of J'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd-primary comparison with Sp(m) and spheres, after Harris 1961'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
-      date: '2026-12-26'
+      date: '2026-12-27'
       note: >-
-        Both pages read as images; the table was copied twice, independently, with the same result. In the degrees up to 29 the same rows and the same rule give every group of $\operatorname{SO}(n)$, $n\geq13$, that the atlas has from other sources (`tests/test_mahowald_so_table.py`). The proofs were not read. Mahowald warns (p. 12) that not all group extensions in the table are settled. The value at $n=18$, $i=31$ is not the printed one: it is our conclusion, proved twice and not refereed (`research/stunted-projective-groups.md`, steps 15 and 17). Of its rows 15 to 29 and the places with letters only those are entered that our own computation decides (`so_metastable_stunted_projective`).
+        The groups of $P_n$ are our conclusion, by a program that does not know the table (`scripts/tables/stunted_projective.py`) and by two arguments for $\pi_{35}(P_{24})$ and $\pi_{35}(P_{32})$ (`research/stunted-projective-groups.md`, steps 20 and 21); nobody has refereed it; a second reader, also Claude, checked these two steps and computed Ext again by another method (step 26). Mahowald's table was read as an image and copied twice, independently. It has the same group in all cells but $n=18$, $i=31$, where our value is proved in two ways (steps 15 and 17). He warns (p. 12) that not all group extensions in it are settled. In the degrees up to 29 its rows and the same rule give every group of $\operatorname{SO}(n)$, $n\geq13$, that the atlas has from other sources (`tests/test_mahowald_so_table.py`). The proofs of the cited theorems were not read.
     added: '2026-12-26'
     cells:
       - {target: {n: 18}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z + (Z/2)^3'}, note: 'our own value; the table has one factor $\mathbb{Z}/2$ less (erratum `mahowald_1967_table_4_1_extensions`)'}
@@ -46498,11 +46609,11 @@ tables:
     statement: >-
       $\pi_i(\operatorname{SO}(n))$ for $17\leq n\leq22$: all of them in degree $30$, and those with $n+14\leq i\leq36$, $i<2(n-1)$. At 2 they are the stable group and $\pi_{i+1}$ of the stunted projective space $P_n=\mathbb{RP}^\infty/\mathbb{RP}^{n-1}$, which we computed. Eleven of the twelve groups with $i\geq n+14$ are also in Mahowald's table of 1967; for $\pi_{36}(P_{21})$ it has $(\mathbb{Z}/2)^4$ in place of $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$ (erratum `mahowald_1967_table_4_1_extensions`). In degree $30$ it has the letter $\overline B$ with a rule for its order.
     sketch: >-
-      The splitting and the odd parts are as in `mahowald_1967_so_metastable`. For $\pi_{n+k}(P_n)$: Ext over the Steenrod algebra for all $P_n$, $15\leq n\leq26$, with the maps $S^n\to P_n\to P_{n+1}\to S^{n+1}$ and the products. The differentials follow by naturality from those of the sphere, from the comparison with $\operatorname{Ext}_{A(2)}$, from Adams's theorem on vector fields and from the $e$-invariant. They give every order. The same computation for $P_n$ smashed with the Moore spectrum of $\mathbb{Z}/2$ gives the number of cyclic summands, and with it all but four of the groups; in these four a short argument excludes the other possibility. Numbered steps: `research/stunted-projective-groups.md`.
+      The splitting and the odd parts are as in `mahowald_1967_so_metastable`. For $\pi_{n+k}(P_n)$: Ext over the Steenrod algebra for all $P_n$, $15\leq n\leq42$, with the maps $S^n\to P_n\to P_{n+1}\to S^{n+1}$ and the products. The differentials follow by naturality from those of the sphere, from the comparison with $\operatorname{Ext}_{A(2)}$, from Adams's theorem on vector fields and from the $e$-invariant. They give every order. The same computation for $P_n$ smashed with the Moore spectrum of $\mathbb{Z}/2$ gives the number of cyclic summands, and with it all but four of the groups; in these four a short argument excludes the other possibility. Numbered steps: `research/stunted-projective-groups.md`.
     techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
       - {ref: Mahowald1968On, locator: 'Theorem 2 (p. 639)', note: 'the splitting, with the degree corrected as in `mahowald_1967_so_metastable`'}
-      - {ref: Mahowald1967Metastable, locator: '§4 (p. 5) and Table 4.1, rows 15 to 17 (p. 7)', note: 'the 2-primary groups for $i\geq n+14$, but one'}
+      - {ref: Mahowald1967Metastable, locator: '§4 (p. 5) and Table 4.1, rows 15 to 17 (p. 7)', role: confirmation, note: 'the 2-primary groups for $i\geq n+14$, but one'}
       - {ref: Ravenel2003, locator: 'Theorems 1.5.15 and 1.5.16 (pp. 30–31)', note: 'the theorem on vector fields, and the splitting of the top cell of a stunted projective space; used in degree 30 only'}
       - {ref: Adams1966, locator: '§1 (pp. 21–22) and §7 (pp. 41–46)', note: 'the e-invariant on the image of J'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd-primary comparison with Sp(m) and spheres, after Harris 1961'}
@@ -63883,21 +63994,27 @@ entries:
     value:
       latex: \mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}
       plain: Z/64 + Z/4 + (Z/2)^3
-    statement: $\pi^{C_2}_{15,12}\cong\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem. The order is confirmed by the number of classes in those charts. The group structure rests on that table, and Mahowald warns (p. 12) that not all its extensions are settled; one more extension by 2 is not excluded.
-    sketch: Isotropy separation gives an exact sequence $\pi^s_4\to\pi_3(P_{-12})\to\pi^{C_2}_{15,12}\to\pi^s_3\to\pi_2(P_{-12})$. Here $\pi^s_4=0$, and the last map is injective because the root invariants of $\nu$ and of its multiples live on cells above dimension $-12$. So the group is $\pi_3(P_{-12})$. By James periodicity $\pi_3(P_{-12})$ is read in Mahowald's column $n\equiv4$ mod $16$, row $k=15$.
-    techniques: []
+    statement: $\pi^{C_2}_{15,12}\cong\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from its own computation of the 2-primary stable homotopy of the stunted projective spectrum $P_{-12}$, which nobody has refereed; no source read states it as a $C_2$-equivariant stem. The order agrees with the number of classes in those charts, and the group with Mahowald's table of 1967.
+    sketch: >-
+      Isotropy separation gives an exact sequence $\pi^s_4\to\pi_3(P_{-12})\to\pi^{C_2}_{15,12}\to\pi^s_3\to\pi_2(P_{-12})$. Here $\pi^s_4=0$, so $\pi_3(P_{-12})$ is a subgroup; it has order $2^{11}$, as many elements as the chart allows, so it is the whole group. The Adams spectral sequence gives the order of $\pi_3(P_{-12})$ and leaves two groups, $\mathbb{Z}/128\oplus(\mathbb{Z}/2)^4$ and the one here; the $e$-invariant excludes an element of order $128$. Numbered steps: `research/stunted-projective-groups.md`, §§2, 3 and 6.
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
-      - ref: Mahowald1967Metastable
-        locator: Table 4.1, column n ≡ 4 mod 16, row k = 15 (p. 7)
-        note: 2³, 4, 64
       - ref: GuillouIsaksen2024
-        locator: Figure 14.5, coweight 3, stem 15 (v1, pp. 95–97)
+        locator: Figure 14.5, coweight 3, stem 15 (v1, p. 95)
         note: 11 classes, which gives the same order
+      - ref: Adams1966
+        locator: '§1 (pp. 21–22) and §7 (pp. 41–46)'
+        note: the e-invariant on the image of J
+      - ref: Mahowald1967Metastable
+        role: confirmation
+        locator: Table 4.1, column n ≡ 4 mod 16, row k = 15 (p. 7)
+        note: 'the same group $\pi_3$(P₋₁₂), printed 2³, 4, 64; not all extensions in the table are settled (p. 12)'
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-15'
-      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled, "particularly" in Table 4.1 (p. 12, also p. 51). At $(15,8)$ his row $k=15$ also disagrees with the atlas (erratum `gi_bi_two_extension_stem_15_coweight_7`). On 2026-12-25 the $E_2$-page of $P_{-12}$ was computed again by a separate resolution. Its multiplications by $h_0$ agree with the group, but a hidden extension is not excluded by it, so the earlier computation of the atlas is no independent proof of the structure.
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The computation and the arguments by hand are ours, drafted by Claude; nobody has refereed them, and a second reader, also Claude, checked the steps for $P_{-12}$ (`research/stunted-projective-groups.md`, steps 23 to 26). The $C_2$-equivariant Adams spectral sequence gives the same group by another way (`research/ext-c2-groups.md`, §5). The computation does not use Mahowald's table, in which several entries are wrong (errata `mahowald_1967_table_4_1_extensions` and `mahowald_1967_table_4_1_three_entries`). The table, read on the page image of p. 7, has the same group. Test: `tests/test_stunted_projective.py`.
     lean:
       status: none
     added: '2026-12-15'
@@ -63920,21 +64037,24 @@ entries:
     value:
       latex: \mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}
       plain: Z/4 + (Z/2)^4
-    statement: $\pi^{C_2}_{16,12}\cong\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem. The order is confirmed by the number of classes in those charts. The group structure rests on that table, and Mahowald warns (p. 12) that not all its extensions are settled; one more extension by 2 is not excluded.
-    sketch: Isotropy separation gives an exact sequence $\pi^s_5\to\pi_4(P_{-12})\to\pi^{C_2}_{16,12}\to\pi^s_4$ with $\pi^s_4=\pi^s_5=0$. So the group is $\pi_4(P_{-12})$. By James periodicity $\pi_4(P_{-12})$ is read in Mahowald's column $n\equiv4$ mod $16$, row $k=16$.
-    techniques: []
+    statement: $\pi^{C_2}_{16,12}\cong\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from its own computation of the 2-primary stable homotopy of the stunted projective spectrum $P_{-12}$, which nobody has refereed; no source read states it as a $C_2$-equivariant stem. The order agrees with the number of classes in those charts, and the group with Mahowald's table of 1967.
+    sketch: >-
+      Isotropy separation gives an exact sequence $\pi^s_5\to\pi_4(P_{-12})\to\pi^{C_2}_{16,12}\to\pi^s_4$ with $\pi^s_4=\pi^s_5=0$. So the group is $\pi_4(P_{-12})$. The Adams spectral sequence gives its order $2^6$ and leaves two groups, $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^3$ and the one here; elements on the Moore spectrum of the cells $-11$ and $-10$ exclude an element of order $8$. Numbered steps: `research/stunted-projective-groups.md`, §§2, 3 and 6.
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
-      - ref: Mahowald1967Metastable
-        locator: Table 4.1, column n ≡ 4 mod 16, row k = 16 (p. 7)
-        note: 2⁴, 4
       - ref: GuillouIsaksen2024
-        locator: Figure 14.5, coweight 4, stem 16 (v1, pp. 95–97)
+        locator: Figure 14.5, coweight 4, stem 16 (v1, p. 96)
         note: 6 classes, which gives the same order
+      - ref: Mahowald1967Metastable
+        role: confirmation
+        locator: Table 4.1, column n ≡ 4 mod 16, row k = 16 (p. 7)
+        note: 'the same group $\pi_4$(P₋₁₂), printed 2⁴, 4; not all extensions in the table are settled (p. 12)'
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-15'
-      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled, "particularly" in Table 4.1 (p. 12, also p. 51). At $(15,8)$ his row $k=15$ also disagrees with the atlas (erratum `gi_bi_two_extension_stem_15_coweight_7`). On 2026-12-25 the $E_2$-page of $P_{-12}$ was computed again by a separate resolution. Its multiplications by $h_0$ agree with the group, but a hidden extension is not excluded by it, so the earlier computation of the atlas is no independent proof of the structure.
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The computation and the arguments by hand are ours, drafted by Claude; nobody has refereed them, and a second reader, also Claude, checked the steps for $P_{-12}$ (`research/stunted-projective-groups.md`, steps 23 to 26). The $C_2$-equivariant Adams spectral sequence gives the same group by another way (`research/ext-c2-groups.md`, §5). The computation does not use Mahowald's table, in which several entries are wrong (errata `mahowald_1967_table_4_1_extensions` and `mahowald_1967_table_4_1_three_entries`). The table, read on the page image of p. 7, has the same group. Test: `tests/test_stunted_projective.py`.
     lean:
       status: none
     added: '2026-12-15'
@@ -63957,21 +64077,24 @@ entries:
     value:
       latex: (\mathbb{Z}/2)^{7}
       plain: (Z/2)^7
-    statement: $\pi^{C_2}_{17,12}\cong(\mathbb{Z}/2)^{7}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem. The order is confirmed by the number of classes in those charts. The group structure rests on that table, and Mahowald warns (p. 12) that not all its extensions are settled; one more extension by 2 is not excluded.
-    sketch: Isotropy separation gives an exact sequence $\pi^s_6\to\pi_5(P_{-12})\to\pi^{C_2}_{17,12}\to\pi^s_5=0$. The group $\pi^s_6=\mathbb{Z}/2\cdot\nu^2$ injects, so the stem is $\pi_5(P_{-12})/(\mathbb{Z}/2)$. By James periodicity $\pi_5(P_{-12})$ is read in Mahowald's column $n\equiv4$ mod $16$, row $k=17$.
-    techniques: []
+    statement: $\pi^{C_2}_{17,12}\cong(\mathbb{Z}/2)^{7}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from its own computation of the 2-primary stable homotopy of the stunted projective spectrum $P_{-12}$, which nobody has refereed; no source read states it as a $C_2$-equivariant stem. The order agrees with the number of classes in those charts, and the group with Mahowald's table of 1967.
+    sketch: >-
+      Isotropy separation gives an exact sequence $\pi^s_6\to\pi_5(P_{-12})\to\pi^{C_2}_{17,12}\to\pi^s_5=0$. The Adams spectral sequences of $P_{-12}$ and of $P_{-12}$ smashed with the Moore spectrum of $\mathbb{Z}/2$ give $\pi_5(P_{-12})=(\mathbb{Z}/2)^8$. The chart has 7 classes, so $\pi^s_6=\mathbb{Z}/2\cdot\nu^2$ injects, and the stem is $(\mathbb{Z}/2)^8/(\mathbb{Z}/2)$. Numbered steps: `research/stunted-projective-groups.md`, §§2, 3 and 6.
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
-      - ref: Mahowald1967Metastable
-        locator: Table 4.1, column n ≡ 4 mod 16, row k = 17 (p. 7)
-        note: 2⁸
       - ref: GuillouIsaksen2024
-        locator: Figure 14.5, coweight 5, stem 17 (v1, pp. 95–97)
+        locator: Figure 14.5, coweight 5, stem 17 (v1, p. 97)
         note: 7 classes, which gives the same order
+      - ref: Mahowald1967Metastable
+        role: confirmation
+        locator: Table 4.1, column n ≡ 4 mod 16, row k = 17 (p. 7)
+        note: 'the same group $\pi_5$(P₋₁₂), printed 2⁸; not all extensions in the table are settled (p. 12)'
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-15'
-      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled, "particularly" in Table 4.1 (p. 12, also p. 51). At $(15,8)$ his row $k=15$ also disagrees with the atlas (erratum `gi_bi_two_extension_stem_15_coweight_7`). On 2026-12-25 the $E_2$-page of $P_{-12}$ was computed again by a separate resolution. Its multiplications by $h_0$ agree with the group, but a hidden extension is not excluded by it, so the earlier computation of the atlas is no independent proof of the structure.
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        The computation and the arguments by hand are ours, drafted by Claude; nobody has refereed them, and a second reader, also Claude, checked the steps for $P_{-12}$ (`research/stunted-projective-groups.md`, steps 23 to 26). The $C_2$-equivariant Adams spectral sequence gives the same group by another way (`research/ext-c2-groups.md`, §5). The computation does not use Mahowald's table, in which several entries are wrong (errata `mahowald_1967_table_4_1_extensions` and `mahowald_1967_table_4_1_three_entries`). The table, read on the page image of p. 7, has the same group. Test: `tests/test_stunted_projective.py`.
     lean:
       status: none
     added: '2026-12-15'
@@ -73278,7 +73401,7 @@ errata:
   - id: gi_2024_two_extensions_stems_15_17
     kind: unclear
     title: 'Guillou–Isaksen: multiplication by 2 at $\pi^{C_2}_{15,12}$, $\pi^{C_2}_{16,12}$, $\pi^{C_2}_{17,12}$'
-    statement: "Guillou–Isaksen give the 2-completed $C_2$-equivariant stems as an Adams $E_\\infty$-page with all hidden extensions by $\\rho$, $\\mathsf{h}$ and $\\eta$ in their range (Tables 12.1, 13.1, 13.2), and say the groups can be read from the charts. Multiplication by 2 is not among the tabulated extensions: $\\mathsf{h}=2+\\rho\\eta$ is detected by $h_0$, so $2x=\\mathsf{h}x-\\rho\\eta x$, and the tables fix $\\mathsf{h}x$ and $\\rho\\eta x$ only up to elements of higher Adams filtration. At the stems 15, 16, 17 in coweights 3, 4, 5 (the atlas's cells $(15,12)$, $(16,12)$, $(17,12)$) the atlas's reading of the charts on 2026-12-04 found both products detected by the same class with a class of higher filtration present, so $2x$ is either $0$ or that higher class. The paper states no 2-extensions in $C_2$-equivariant homotopy and leaves other hidden extensions unresolved (§12, p. 52). Mahowald's table of the 2-primary stable homotopy of stunted projective spaces decides them: away from the stem $0$ the group $\\pi^{C_2}_{s,12}$ is $\\pi_{s-12}$ of the stunted projective space $P_{-12}$, which depends on the bottom dimension mod 16, divided by the image of $\\pi^s_{s-11}$."
+    statement: "Guillou–Isaksen give the 2-completed $C_2$-equivariant stems as an Adams $E_\\infty$-page with all hidden extensions by $\\rho$, $\\mathsf{h}$ and $\\eta$ in their range (Tables 12.1, 13.1, 13.2), and say the groups can be read from the charts. Multiplication by 2 is not among the tabulated extensions: $\\mathsf{h}=2+\\rho\\eta$ is detected by $h_0$, so $2x=\\mathsf{h}x-\\rho\\eta x$, and the tables fix $\\mathsf{h}x$ and $\\rho\\eta x$ only up to elements of higher Adams filtration. At the stems 15, 16, 17 in coweights 3, 4, 5 (the atlas's cells $(15,12)$, $(16,12)$, $(17,12)$) the atlas's reading of the charts on 2026-12-04 found both products detected by the same class with a class of higher filtration present, so $2x$ is either $0$ or that higher class. The paper states no 2-extensions in $C_2$-equivariant homotopy and leaves other hidden extensions unresolved (§12, p. 52). The 2-primary stable homotopy of stunted projective spaces decides them: in these three stems the group $\\pi^{C_2}_{s,12}$ is $\\pi_{s-12}$ of the stunted projective spectrum $P_{-12}$, divided by the image of $\\pi^s_{s-11}$."
     sources:
       - ref: GuillouIsaksen2024
         locator: §12, first paragraph (v1, p. 52)
@@ -73313,10 +73436,8 @@ errata:
           w: 12
     resolution:
       state: resolved
-      text: The 2-completed groups are $\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$ at $(15,12)$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$ at $(16,12)$ and $(\mathbb{Z}/2)^7$ at $(17,12)$, the last after dividing by the image of $\nu^2$. So the undecided products $2x$ can be taken to be $0$; the $\mathbb{Z}/4$ at $(16,12)$ comes from another pair of classes. A computation of the atlas with the Adams spectral sequence of $P_{-12}$, which uses Guillou–Isaksen's dot counts, gives the same three groups.
+      text: The 2-completed groups are $\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$ at $(15,12)$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$ at $(16,12)$ and $(\mathbb{Z}/2)^7$ at $(17,12)$, the last after dividing by the image of $\nu^2$. So the undecided products $2x$ can be taken to be $0$; the $\mathbb{Z}/4$ at $(16,12)$ comes from another pair of classes. This rests on our own computation of $\pi_3$, $\pi_4$ and $\pi_5$ of $P_{-12}$, which nobody has refereed (`research/stunted-projective-groups.md`, §6). Mahowald's table of 1967 has the same groups.
       by:
-        - ref: Mahowald1967Metastable
-          locator: Table 4.1, column $n\equiv4$ (16) (p. 7)
         - ref: GuillouIsaksen2024
           locator: Figure 14.5 (v1, pp. 95–97)
       basis: atlas
@@ -73459,7 +73580,7 @@ errata:
       **(b)** For $k=11$ and $n\equiv12$ it prints $\mathbb{Z}/16\oplus\mathbb{Z}/8$. In Ext of $P_{28}$ there is a tower of five classes $x,h_0x,\dots,h_0^4x$ that survive, so the group has an element of order $32$. With the printed order $2^7$ and two generators it is $\mathbb{Z}/32\oplus\mathbb{Z}/4$.
 
 
-      **(c)** For $k=14$ and $n\equiv2$ it prints $(\mathbb{Z}/2)^2$. For $n=18$ the sequence $\pi^s_{14}\to\pi_{32}(P_{18})\to\pi_{32}(P_{19})\to\pi^s_{13}$ has $\pi^s_{13}=0$ at $2$, $\pi_{32}(P_{19})=\mathbb{Z}/2$ as printed, and $\pi^s_{14}=(\mathbb{Z}/2)^2$, generated by $\sigma^2$ and $\kappa$. The first map is injective: in the Adams spectral sequence no differential reaches the images of $h_3^2$ and $d_0$. So the order is $2^3$, and the group is $(\mathbb{Z}/2)^3$.
+      **(c)** For $k=14$ and $n\equiv2$ it prints $(\mathbb{Z}/2)^2$. For $n=18$ the sequence $\pi^s_{14}\to\pi_{32}(P_{18})\to\pi_{32}(P_{19})\to\pi^s_{13}$ has $\pi^s_{13}=0$ at $2$, $\pi_{32}(P_{19})=\mathbb{Z}/2$, as printed and as we compute it, and $\pi^s_{14}=(\mathbb{Z}/2)^2$, generated by $\sigma^2$ and $\kappa$. The first map is injective: in the Adams spectral sequence no differential reaches the images of $h_3^2$ and $d_0$. So the order is $2^3$, and the group is $(\mathbb{Z}/2)^3$.
     sources:
       - ref: Mahowald1967Metastable
         locator: Table 4.1 (pp. 6–7), row $k=15$, columns $5$ and $13$; row $k=11$, column $12$; row $k=14$, column $2$
@@ -73480,7 +73601,7 @@ errata:
         - {ref: GuillouIsaksen2024, locator: 'Figure 14.5, coweights 0 and 4 (v1, pp. 91–99)'}
         - {ref: DuggerIsaksen2017, locator: 'Table 1 (v1, p. 10), after Araki–Iriye 1982 and Iriye 1982'}
       basis: atlas
-    atlas_choice: The atlas uses its own groups, in `so_metastable_stunted_projective` and, at $\pi_{31}(\operatorname{SO}(18))$, in `mahowald_1967_so_metastable`.
+    atlas_choice: The atlas uses its own groups, in `so_metastable_stunted_projective` and `mahowald_1967_so_metastable`; they differ from the printed ones at $\pi_{36}(P_{21})$ and $\pi_{32}(P_{18})$.
     verification:
       level: citation_checked
       by: claude-opus-5-6

@@ -2251,4 +2251,44 @@ theorem su_6_7_odd_part_by_harris.n7_i30 :
   sorry
 -- ATLAS-STUB-END: su_6_7_odd_part_by_harris.n7_i30
 
+-- ATLAS-STUB-BEGIN: su_5_6_degrees_31_35_odd_part.n5_i31  sha256:eb2e67b26c4ca050
+/-- Atlas table cell `su_5_6_degrees_31_35_odd_part.n5_i31`: Odd parts of $`\operatorname{SU}(5)` and $`\operatorname{SU}(6)`, degrees 31 and 35.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/27; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/su/t/su_5_6_degrees_31_35_odd_part/). -/
+theorem su_5_6_degrees_31_35_odd_part.n5_i31 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 5 31)) (Localization.Away (2 : ℤ)) ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su_5_6_degrees_31_35_odd_part.n5_i31
+
+-- ATLAS-STUB-BEGIN: su_5_6_degrees_31_35_odd_part.n5_i35  sha256:a9b824bd77b3ff73
+/-- Atlas table cell `su_5_6_degrees_31_35_odd_part.n5_i35`: Odd parts of $`\operatorname{SU}(5)` and $`\operatorname{SU}(6)`, degrees 31 and 35.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/45 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/su/t/su_5_6_degrees_31_35_odd_part/). -/
+theorem su_5_6_degrees_31_35_odd_part.n5_i35 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 5 35)) (Localization.Away (2 : ℤ)) ≃+ ZMod 45 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su_5_6_degrees_31_35_odd_part.n5_i35
+
+-- ATLAS-STUB-BEGIN: su_5_6_degrees_31_35_odd_part.n6_i31  sha256:93207ab07d5fcf7c
+/-- Atlas table cell `su_5_6_degrees_31_35_odd_part.n6_i31`: Odd parts of $`\operatorname{SU}(5)` and $`\operatorname{SU}(6)`, degrees 31 and 35.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/27 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/su/t/su_5_6_degrees_31_35_odd_part/). -/
+theorem su_5_6_degrees_31_35_odd_part.n6_i31 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 6 31)) (Localization.Away (2 : ℤ)) ≃+ ZMod 27 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su_5_6_degrees_31_35_odd_part.n6_i31
+
+-- ATLAS-STUB-BEGIN: su_5_6_degrees_31_35_odd_part.n6_i35  sha256:368da53d5b44dd31
+/-- Atlas table cell `su_5_6_degrees_31_35_odd_part.n6_i35`: Odd parts of $`\operatorname{SU}(5)` and $`\operatorname{SU}(6)`, degrees 31 and 35.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/45 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/su/t/su_5_6_degrees_31_35_odd_part/). -/
+theorem su_5_6_degrees_31_35_odd_part.n6_i35 :
+    Nonempty (TensorProduct ℤ (Additive (SUPi 6 35)) (Localization.Away (2 : ℤ)) ≃+ ZMod 45 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: su_5_6_degrees_31_35_odd_part.n6_i35
+
 end AtlasOfSpheres.ClassicalSU

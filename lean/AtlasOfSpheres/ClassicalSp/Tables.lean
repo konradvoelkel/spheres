@@ -965,4 +965,44 @@ theorem mimura_toda_1964_sp_3_4.n4_i24 :
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n4_i24
 
+-- ATLAS-STUB-BEGIN: sp_3_4_degrees_33_34_odd_part.n3_i33  sha256:cb4380897407bba3
+/-- Atlas table cell `sp_3_4_degrees_33_34_odd_part.n3_i33`: Odd parts of $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 33 and 34.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_3_4_degrees_33_34_odd_part/). -/
+theorem sp_3_4_degrees_33_34_odd_part.n3_i33 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_3_4_degrees_33_34_odd_part.n3_i33
+
+-- ATLAS-STUB-BEGIN: sp_3_4_degrees_33_34_odd_part.n3_i34  sha256:df50f2469b956b0d
+/-- Atlas table cell `sp_3_4_degrees_33_34_odd_part.n3_i34`: Odd parts of $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 33 and 34.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/208845 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_3_4_degrees_33_34_odd_part/). -/
+theorem sp_3_4_degrees_33_34_odd_part.n3_i34 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 208845 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_3_4_degrees_33_34_odd_part.n3_i34
+
+-- ATLAS-STUB-BEGIN: sp_3_4_degrees_33_34_odd_part.n4_i33  sha256:f7bb5b75636d8ffc
+/-- Atlas table cell `sp_3_4_degrees_33_34_odd_part.n4_i33`: Odd parts of $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 33 and 34.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_3_4_degrees_33_34_odd_part/). -/
+theorem sp_3_4_degrees_33_34_odd_part.n4_i33 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 4 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_3_4_degrees_33_34_odd_part.n4_i33
+
+-- ATLAS-STUB-BEGIN: sp_3_4_degrees_33_34_odd_part.n4_i34  sha256:f5fdf8642466b2b0
+/-- Atlas table cell `sp_3_4_degrees_33_34_odd_part.n4_i34`: Odd parts of $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 33 and 34.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6891885; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_3_4_degrees_33_34_odd_part/). -/
+theorem sp_3_4_degrees_33_34_odd_part.n4_i34 :
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 4 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 6891885) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_3_4_degrees_33_34_odd_part.n4_i34
+
 end AtlasOfSpheres.ClassicalSp

@@ -49,7 +49,7 @@ $O(n)\to O(2n)\to V_{2n,n}$ gives $q+1$, and so does the comparison below. The t
 $\pi^s_{q-n+1}$, from the splitting off of $S^{n-1}$. With it the values would be integral.
 
 **Limits.** The letters A, B, C in the table stand for groups that depend on more than $n$ modulo 16 and need Proposition 4.1 there. The memoir says that not all extensions are settled. Its row $k$ goes beyond our comparison from $k=15$ on: the 131 cells use
-the rows 1 to 14 only. A second source or a computation of our own for the rows 15 to 29 would be right before entering them.
+the rows 1 to 14 only. Several entries of the table are wrong (errata `mahowald_1967_table_4_1_*`), so what the atlas has from it rests on a computation of our own, and the table confirms it: [`stunted-projective-groups.md`](stunted-projective-groups.md).
 
 ### 2.2 The root invariant (theorem)
 

@@ -6280,4 +6280,84 @@ theorem so_degrees_30_to_36_odd_part.n9_i36 :
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n9_i36
 
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n10_i33  sha256:f68c0067e6b70051
+/-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n10_i33`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+theorem so_7_to_10_degrees_33_34_odd_part.n10_i33 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 10 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n10_i33
+
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n10_i34  sha256:9a9fbcfb51597554
+/-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n10_i34`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6891885; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+theorem so_7_to_10_degrees_33_34_odd_part.n10_i34 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 10 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 6891885) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n10_i34
+
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n7_i33  sha256:b7ef4cf91ad2fa12
+/-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n7_i33`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+theorem so_7_to_10_degrees_33_34_odd_part.n7_i33 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 7 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n7_i33
+
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n7_i34  sha256:4de6d4dd01ce71dd
+/-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n7_i34`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/208845 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+theorem so_7_to_10_degrees_33_34_odd_part.n7_i34 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 7 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 208845 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n7_i34
+
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n8_i33  sha256:41ec7c17ba501a06
+/-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n8_i33`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+theorem so_7_to_10_degrees_33_34_odd_part.n8_i33 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 8 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n8_i33
+
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n8_i34  sha256:be4a0ef112deabfd
+/-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n8_i34`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/208845 + (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+theorem so_7_to_10_degrees_33_34_odd_part.n8_i34 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 8 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 208845 × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n8_i34
+
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n9_i33  sha256:d5236323f9d58c48
+/-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n9_i33`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+theorem so_7_to_10_degrees_33_34_odd_part.n9_i33 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 9 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n9_i33
+
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n9_i34  sha256:be2e6d978dd0d9f5
+/-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n9_i34`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6891885; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+theorem so_7_to_10_degrees_33_34_odd_part.n9_i34 :
+    Nonempty (TensorProduct ℤ (Additive (SOPi 9 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 6891885) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n9_i34
+
 end AtlasOfSpheres.ClassicalSO
