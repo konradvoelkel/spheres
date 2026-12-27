@@ -1,6 +1,7 @@
 // The explorer: the grid, its map, the console, the drawer, the signs.
 import { test, expect } from "@playwright/test";
-import { FIRST_SCREEN, watch } from "./common.mjs";
+import { existsSync, readFileSync } from "node:fs";
+import { FIRST_SCREEN, LIVE, watch } from "./common.mjs";
 
 test("home opens on the classical unstable atlas and lists every atlas", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
@@ -154,7 +155,10 @@ test("a cell link opens its drawer with the links to other atlases", async ({ pa
   expect(w.errors).toEqual([]);
 });
 
-test("a copied value says in words where it comes from; a map shows its strongest statement", async ({ page, baseURL }) => {
+test("a copied value says in words where it comes from; a map shows its strongest statement", async ({
+  page,
+  baseURL,
+}) => {
   const w = watch(page, baseURL);
   await page.goto("/motivic-stable/?base=R#cell=_.11.2");
   const d = page.locator("#drawer");
@@ -163,7 +167,9 @@ test("a copied value says in words where it comes from; a map shows its stronges
   await expect(how.locator("a").first()).toHaveAttribute("href", /^\/c2-stable\/.*#cell=_\.11\.2$/);
   await expect(d.locator("dl")).not.toContainText("c2_stable_realization"); // names, not ids
   await page.goto("/classical-unstable/#cell=3_6");
-  const li = d.locator("section.links li li").filter({ has: page.locator('a[href*="/motivic-unstable/s/3-2/"][href*="6.4"]') });
+  const li = d
+    .locator("section.links li li")
+    .filter({ has: page.locator('a[href*="/motivic-unstable/s/3-2/"][href*="6.4"]') });
   await expect(li.locator(":scope > .legend")).toContainText("an isomorphism");
   await expect(li.locator(":scope > .legend")).not.toContainText("surjective");
   await expect(li.locator("details.more-sources")).toContainText("surjective");
@@ -730,10 +736,7 @@ test("a cell without a value is framed too when it is selected", async ({ page }
   await expect(page.locator("#drawer")).toBeVisible();
 });
 
-test("a copied formula pastes as TeX; the drawer leads down to its notes", async ({
-  page,
-  baseURL,
-}) => {
+test("a copied formula pastes as TeX; the drawer leads down to its notes", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/classical-stable/t/toda_stable_stems/");
   const copied = await page.evaluate(() => {
@@ -770,7 +773,10 @@ test("an address of a cell the table does not have says so; a click clears it", 
   expect(w.errors).toEqual([]);
 });
 
-test("the home page leads to a group as people type it, and says why where there is none", async ({ page, baseURL }) => {
+test("the home page leads to a group as people type it, and says why where there is none", async ({
+  page,
+  baseURL,
+}) => {
   const { foreign, errors } = watch(page, baseURL);
   await page.goto("/");
   const field = page.getByRole("searchbox", { name: "Go to a group" });
@@ -800,4 +806,54 @@ test("the home page leads to a group as people type it, and says why where there
   }
   expect(foreign).toEqual([]);
   expect(errors).toEqual([]);
+});
+
+// The panel is written by the browser, so the build cannot check its links. A sample of 145,757 cells, over every page
+// and base, was read this way once (2026-12-27); here some of each atlas's first page.
+test("the panel of a cell: no word of the program, and every link leads somewhere", async ({ page, baseURL }) => {
+  test.skip(LIVE, "reads the built pages from the disk");
+  test.setTimeout(120_000);
+  const w = watch(page, baseURL);
+  const links = new Set();
+  const atlases = JSON.parse(readFileSync("dist/atlas.json", "utf8")).atlases.map((a) => `/${a.path}/`);
+  expect(atlases.length).toBeGreaterThan(10);
+  for (const path of atlases) {
+    await page.goto(path);
+    await expect(page.locator("#grid button.cell").first()).toBeAttached();
+    // the statements, notes and corrections come with the first cell that is opened
+    await page.locator("#grid button.cell").first().dispatchEvent("click");
+    await expect(page.locator("#cards")).toBeAttached();
+    const { opened, wrong, hrefs } = await page.evaluate(() => {
+      const all = [...document.querySelectorAll("#grid button.cell")];
+      const step = Math.max(1, Math.floor(all.length / 60));
+      const some = all.filter((_, i) => i % step === 0);
+      const drawer = document.querySelector("#drawer");
+      const [wrong, hrefs] = [[], new Set()];
+      for (const cell of some) {
+        cell.click();
+        const text = drawer.cloneNode(true);
+        for (const x of text.querySelectorAll("annotation, code, pre")) x.remove();
+        if (drawer.hidden || /undefined|NaN|\[object|@\{/.test(text.textContent))
+          wrong.push(cell.getAttribute("aria-label"));
+        for (const a of drawer.querySelectorAll("a")) hrefs.add(a.getAttribute("href"));
+      }
+      return { opened: some.length, wrong, hrefs: [...hrefs] };
+    });
+    expect(opened, path).toBeGreaterThan(20);
+    expect(wrong, path).toEqual([]);
+    for (const h of hrefs) links.add(h);
+  }
+  const pages = new Map();
+  const dead = [...links].filter((h) => {
+    if (/^(https?:|mailto:)/.test(h)) return false;
+    const u = new URL(h, baseURL);
+    const file = `dist${u.pathname}${u.pathname.endsWith("/") ? "index.html" : ""}`;
+    if (!existsSync(file)) return true;
+    if (!u.hash || u.hash.includes("=") || h.startsWith("#")) return false;
+    if (!pages.has(file)) pages.set(file, readFileSync(file, "utf8"));
+    return !pages.get(file).includes(` id="${decodeURIComponent(u.hash.slice(1))}"`);
+  });
+  expect(links.size).toBeGreaterThan(500);
+  expect(dead).toEqual([]);
+  expect(w.errors).toEqual([]);
 });

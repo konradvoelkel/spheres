@@ -36,6 +36,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
   For the stem 85 it found a step that the entry does not give (why $4x=0$), and an argument for it: `research/conditional-stems.md` §21.
 - **Dead links on the Ext pages**: the stems from 128 on in [the large table](https://spheres.konradvoelkel.com/ext/large/) and three references to misprints led nowhere.
 - **Formulas instead of their source** on the pages of families: "contains ℤ/p" where `\mathbb{Z}/@{p}` stood.
+- **A deleted e-mail address is overwritten** in the database file of the submissions, not only marked as deleted. No address was due for deletion yet.
 - **A copied formula pastes as it was written**: long lists carried `\allowbreak` commands of ours.
 - **A contribution with a slip in its form gets an explanation**: a date that does not exist, `base: C` for `base: {id: C}` or an index without a value gave the moderator an empty page, and a value like `(Z/2)^999999999` kept the check busy without end. An entry for a stable group (`n: inf`) can be added beside those with a number.
 - **Sharper lower ends for the orders of the 2-primary stable stems beyond 90** (2026-12-27): 19 ranges are narrower, among them the stems 100 ($2^6$ to $2^9$), 107 ($2^7$ to $2^9$), 117 ($2^5$ to $2^{10}$), 121 ($2^7$ to $2^9$) and 135 ($2^{13}$ to $2^{27}$). The inputs are the same; the count now sees when several open classes share too few targets, so that not all of them can die (`research/stem-bounds.md` §6).

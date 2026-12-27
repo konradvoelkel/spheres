@@ -70046,7 +70046,6 @@ problems:
       The Khovanov spectrum of a link splits into pieces. Is there a link for which one of the pieces is a suspension of $\mathbb{CP}^2$, two cells glued by $\eta$ and nothing else?
     remaining: >-
       Everything: no such link is known, and no reason why there should be none. The searches named here stop at 11 to 15 crossings.
-    remaining: 'All of it, for knots and for links. No link with 11 crossings or fewer is an example.'
     history:
       - {date: 2012, event: 'asked by Lipshitz and Sarkar in a preprint, printed in 2014; they found none with up to 11 crossings', ref: LipshitzSarkar2014Square, locator: 'arXiv v3, Question 5.2 (p. 37)'}
       - {date: 2012, event: 'none in the computations of Seed either, for knots and hyperbolic links with up to 14 crossings and many knots with 15', ref: Seed2012, locator: 'arXiv v1, Remark 3 (p. 3)'}
@@ -70065,7 +70064,6 @@ problems:
       Does every closed smooth spin manifold of dimension 4 satisfy $b_2\geq\frac{11}8|\text{signature}|$? In terms of the intersection form $2pE_8\oplus qH$ the question is whether $q\geq3p$.
     remaining: >-
       The forms with $p\geq4$ and $q<3p$ for which an equivariant map between spheres exists. The first is $p=4$, $q=11$. There a proof has to use more of the equations than the homotopy class of a map.
-    remaining: 'The cases with p at least 4. Beyond them equivariant maps between spheres alone do not suffice.'
     history:
       - {date: 2022, event: 'Hopkins, Lin, Shi and Xu find the exact bound that equivariant maps between spheres can give; it proves the conjecture for p up to 3 and leaves the rest', ref: HopkinsLinShiXu2022, locator: 'arXiv v3, Conjectures 1.7 and 1.9 (p. 4), Theorem 1.21 and Remark 1.23 (p. 9)'}
     about: [atlas: classical_stable]
@@ -70083,7 +70081,6 @@ problems:
       Let $L_n^f$ be the finite localizations, which are made with telescopes. Is $\mathbb{S}_{(p)}\to\lim_nL_n^f\mathbb{S}$ an isomorphism on homotopy groups, at least in high degrees? For the chromatic localizations $L_n$ this is a theorem of Hopkins and Ravenel, in all degrees.
     remaining: >-
       The sphere is a summand of the limit. Whether the other summand is zero, or zero in high degrees, is open.
-    remaining: 'All of it, at every prime. We did not search for later work.'
     history:
       - {date: 1992, event: 'the chromatic version, by Hopkins and Ravenel', ref: Ravenel1992Orange, locator: 'Theorem 7.5.7'}
       - {date: 2023, event: 'Blumberg, Mandell and Yuan call the telescopic version not known, and out of reach for K(S); the sphere is a summand of the limit', ref: BlumbergMandellYuan2023, locator: 'arXiv v2, p. 4'}
@@ -70102,7 +70099,6 @@ problems:
       Let $\alpha$ be an element of weight $w$ in the 2-completed stable stems over $\mathbb{R}$, and $\varepsilon=-\langle-1\rangle$. If $(1-\varepsilon)\alpha$ is not zero, is $w$ even? If so, two usual conventions for the sign in products give the same ring.
     remaining: >-
       All of it. The search of the authors found no counterexample; we did not search for later work.
-    remaining: 'All of it. The search of the authors found no counterexample; we did not search for later work.'
     history:
       - {date: 2024, event: 'conjectured by Dugger, Dundas, Isaksen and Østvær, after a search in a large range', ref: DuggerDundasIsaksenOstvaer2024, locator: 'Conjecture (p. 5)'}
     about: [atlas: motivic_stable]
@@ -70120,7 +70116,6 @@ problems:
       Is a map between finite spectra zero if it induces zero on all stable homotopy groups? In the form completed at a prime $p$: is $\pi_*$ faithful on finite spectra? If so, the ring of stable stems, completed at $p$, is injective as a module over itself, and its only finitely presented ideals are 0 and the whole ring.
     remaining: >-
       All of it, at every prime. We did not check the literature after 2013.
-    remaining: 'All of it, at every prime. We did not check the literature after 2013.'
     history:
       - {date: 1966, event: stated by Freyd, ref: SheppersonStrickland2012, locator: 'Conjecture 1.1 and the text after it (pp. 1–2)', second_hand: true}
       - {date: 2013, event: 'no proof and no counterexample in sight; the consequences are listed', ref: SheppersonStrickland2012, locator: 'p. 2, Theorem 1.3'}
@@ -77818,6 +77813,33 @@ errata:
       basis: atlas
     atlas_choice: 'No group of the atlas depends on it.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the pages were read as rendered; the numbers were computed again'}
+    added: '2026-12-27'
+  - id: mahowald_1982_tables_of_j_homology
+    kind: error
+    title: 'Mahowald 1982, the tables of $J_j(P^{8n+2})$ and $J_j(P^{8n+4})$: groups too large'
+    statement: >-
+      Two tables on p. 98 give the $J$-homology of real projective spaces in the degrees $j=8k-2$ and $8k-1$ as cyclic groups. Their order is the smaller of two numbers: one depends on $k$, the other is the order of the line bundle, $2^{4n+2}$ over $P^{8n+2}$ and $2^{4n+3}$ over $P^{8n+4}$. The second number should be $2^{4n}$ and $2^{4n+1}$. For $n=0$ one sees it by hand. The table gives $J_j(P^2)=\mathbb{Z}/4$, but the group is $0$: the cells of $P^2$ have dimension 1 and 2, and only the groups $KO_i$ with $i\equiv4,5,6,7$ mod $8$ could contribute, with $H_2(P^2;\mathbb{Z})=0$ where $KO_4=\mathbb{Z}$ would. For $P^4$ the table gives $\mathbb{Z}/8$, but $KO_{8k-1}(P^4)$ and $KO_{8k-2}(P^4)$ have order at most 2 and $KO_{8k}(P^4)=0$, so there is no element of order 8. The printed groups are right as long as $k$ is odd and $n\geq1$, since then the first number is the smaller one.
+
+
+      In the same table $\mathbb{Z}/8\oplus\mathbb{Z}/2$ for $j\equiv2,3$ mod $8$ is too large for $P^2$. This space is a suspended Moore space, and 4 times its identity is stably zero.
+    correction:
+      ref: Mahowald1982
+      place: 'the last lines of the third and the fourth table on p. 98; the line $j\equiv2,3$ of the third for $n=0$'
+      printed: '$\bar A_k(8n+2)$ and $\bar A_k(8n+4)$, where the order of the line bundle is $2^{4n+2}$ and $2^{4n+3}$'
+      correct: 'the same with $2^{4n}$ and $2^{4n+1}$ in place of the order of the line bundle'
+    sources:
+      - {ref: Mahowald1982, locator: 'the tables on p. 98', says: 'the printed groups'}
+    about:
+      - atlas: classical_unstable
+    resolution:
+      state: resolved
+      text: >-
+        Concluded here. For $n=0$ the argument is above. For $n\geq1$ the exponents come from two programs of ours that compute $KO_*(P^m)$ from the action of the Steenrod algebra, by two instances of Claude; nobody has refereed this. The author's correction of 1984 changes $8k+i$ to $8k-i$ in the fourth table and does not mention the orders.
+      by:
+        - {ref: Mahowald1982, locator: 'the definition of $\bar A_k(j)$ (p. 98)'}
+      basis: atlas
+    atlas_choice: 'The atlas uses none of these lines. The groups that rest on $J$-homology use orders computed again (`research/unstable-groups-plan.md`, §13).'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 98 read on the page image'}
     added: '2026-12-27'
   - id: mahowald_1982_theorem_1_5_range
     kind: error

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -18,6 +19,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from atlas import contrib
+from atlas.loader import yaml_rt
 from conftest import SMALL_AND_REAL, small_repo
 
 from service import drafting, web
@@ -470,6 +473,84 @@ def test_mod_accept_needs_valid_yaml_and_tokens(
         ["add", "references", "TestRef2026"],
         ["add", "entries", "test_pi_4_0_of_s_3_2"],
     ]
+
+
+def test_the_queue_lists_each_submission_under_its_state(
+    moderation: tuple[str, Store, modmod.Mod],
+) -> None:
+    base, store, _ = moderation
+    new = store.add_submission(
+        {"reference": "Toda <1962>", "description": "D", "atlas": "cl"}
+    )
+    slip = store.add_submission(
+        {"reference": "R2", "description": "D", "about": "mistake"}
+    )
+    old = store.add_submission({"reference": "R3", "description": "D"})
+    store.decide(old, "rejected", "no")
+    st, page = req(f"{base}/mod/")
+    assert st == 200
+    heads = re.findall(r"<h2>(\w+) \((\d+)\)</h2>", page)
+    assert heads == [
+        ("Pending", "2"),
+        ("Failed", "0"),
+        ("Accepted", "0"),
+        ("Published", "0"),
+        ("Rejected", "1"),
+    ]
+    rows = dict(re.findall(r'<tr><td><a href="/mod/s/(\d+)">(.*?)</tr>', page))
+    assert set(rows) == {str(new), str(slip), str(old)}
+    assert "Toda &lt;1962&gt;" in rows[str(new)]
+    assert ["Mistake" in rows[str(i)] for i in (new, slip, old)] == [
+        False,
+        True,
+        False,
+    ]
+    assert page.count("<table") == page.count("</table>") == 2
+
+
+def test_the_template_is_the_item_that_the_sender_started_from(
+    moderation: tuple[str, Store, modmod.Mod],
+) -> None:
+    _, store, m = moderation
+    sid = store.add_submission(
+        {"reference": "R", "description": "D", "item": "vanish"}
+    )
+    text = modmod.skeleton(sub(store, sid), m.atlas_text())
+    (change,) = yaml_rt().load(text)["changes"]
+    assert (change["action"], change["collection"]) == ("replace", "rules")
+    assert change["item"]["id"] == "vanish"
+    # sent back as it is, it changes nothing and is valid
+    assert contrib.apply(m.atlas_text(), text, m.schema).ok
+
+
+def test_a_draft_does_not_survive_a_restart(
+    moderation: tuple[str, Store, modmod.Mod],
+) -> None:
+    _, store, m = moderation
+    one, two = (
+        store.add_submission({"reference": "R", "description": "D"})
+        for _ in range(2)
+    )
+    store.update_submission(one, draft_state="running")
+    store.update_submission(two, draft_state="done")
+    modmod.Mod(store, m.ledger_db, m.repo, b"k" * 32, FakeClient)
+    assert str(sub(store, one)["draft_state"]).startswith("interrupted")
+    assert sub(store, two)["draft_state"] == "done"
+
+
+def test_the_cost_page_says_what_was_paid_and_what_is_booked(
+    moderation: tuple[str, Store, modmod.Mod],
+) -> None:
+    base, _, m = moderation
+    paid = m.ledger_db.reserve(5.0, 1.5, 7, "claude-x")
+    m.ledger_db.reserve(5.0, 1.25, 0, "claude-y")
+    assert paid
+    m.ledger_db.settle(paid, 0.2, {"input_tokens": 10})
+    st, page = req(f"{base}/mod/ledger")
+    rows = re.findall(r"<tr><td>(.*?)</tr>", page)
+    assert st == 200 and len(rows) == 2 and "Today $1.45 of" in page
+    assert "leads pipeline" in rows[0] and "booked $1.25" in rows[0]
+    assert "#7" in rows[1] and "<td>$0.20</td>" in rows[1]
 
 
 def test_mod_answers_a_malformed_request(
@@ -1159,3 +1240,21 @@ def test_the_leads_programs_start_from_what_is_shipped(
     shipped: Path, program: str
 ) -> None:
     isolated(shipped, f"scripts/{program}.py", "--help")
+
+
+def test_a_deleted_address_is_gone_from_the_file_too(tmp_path: Path) -> None:
+    """The privacy page: the e-mail address is deleted six months after the decision. SQLite only marks the place of what is
+    deleted as free, unless it is told to overwrite it."""
+    store = Store(tmp_path / "s.db")
+    address = "somebody.with.a.long.address@example.org"
+    sid = store.add_submission(
+        {"reference": "R", "description": "D", "email": address}
+    )
+    store.decide(sid, "rejected", "no")
+
+    def files() -> bytes:
+        return b"".join(p.read_bytes() for p in tmp_path.iterdir())
+
+    assert address.encode() in files()
+    assert store.purge_contacts(days=-1) == 1
+    assert address.encode() not in files()
