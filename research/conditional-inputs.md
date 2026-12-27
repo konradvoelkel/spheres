@@ -7,7 +7,7 @@ theorems are worth is decided here. What such a theorem gives and does not give:
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 99 confirmed, 9 not read again, 11 partly.
+State: 107 confirmed, 12 partly.
 
 ## `rows-110`
 
@@ -2879,7 +2879,7 @@ The Adams spectral sequence of the sphere at 2 has in stem 93 these 47 classes o
 - Used in: `twoPrimary_stableStem_93`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 93 and 94
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. I compared the Lean list with the file by a program. Both have 47 lines and they are equal, and the basis file has 47 monomials in stem 93. The eight lines of level 9000 are in filtrations 5, 10, 11, 13 (three times), 14 and 15. No line of stem 93 or 94 has [NULL] at a level other than 9000. The one open line nearby is g_3 at (92,4), level 9995; its differential leaves stem 92 and does not touch stem 93, so HasRows decides nothing silently. A point that can confuse: IWX Lemma 5.65 has d_5(h_1 g_3) = h_1 h_6 d_0^2 over C, while the table has h_1 g_3 permanent. Both can hold. IWX also have d_3(Delta h_2^2 h_6) = tau h_1 h_6 d_0^2, and the classical file has the same as d_3 from (93,7) to (92,10), base 1. So on page 5 the target is killed by tau: h_1 g_3 does not survive over C, but tau h_1 g_3 can, and h_1 g_3 can classically.
 
 In Lean (`TwoPrimary93.lean`, `rows93`, fingerprint `8da342c57826`):
 
@@ -2914,7 +2914,7 @@ Twice the identity of S/2 is the composite S/2 -> S^1 -> S^0 -> S/2 with eta in 
 - Source: Beaudry, Goerss, Henn, arXiv 1712.08182v4, Lemma 3.1.5 (p. 21), with 2j = 0
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Remark 7.11 (2 theta_5 = 0)
 - Source: this atlas, the long exact sequence of a cofibre sequence
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The lemma gives one lift y with 2y = j(x) eta. Two lifts differ by j(z), and 2 j(z) = 0, so the formula holds for every w, as the Lean field says. The stems 62, 63, 92 and 93 of P, Q, R and B fit the maps. The extension of theta_4 exists because 2 theta_4 = 0. The order of theta_5 is no extra assumption: IWX Table 1 has 2^4 in stem 62, so every element of the 2-primary stem has order 2, and in the cofseq file all classes of stem 62 come from S/2.
 
 In Lean (`TwoPrimary93.lean`, `ThetaBracket.two_W`, fingerprint `a957c10e4e1a`):
 
@@ -2942,7 +2942,7 @@ theta_4 theta_5 is divisible by 2, for an element theta_5 of the bracket of 2, t
 - Used in: `twoPrimary_stableStem_93`
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Lemma 5.83 with its proof
 - Source: Burklund, Xu, arXiv 2302.11869v3, proof of Theorem 7.20: the same theta_5 lies in the bracket and has order 2
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. IWX say it as the card does: theta_4 theta_5 lies in theta_4 <2, theta_4, theta_4, 2> = <theta_4, 2, theta_4, theta_4> 2, so it is divisible by 2. The bracket is strictly defined because theta_4^2 = 0 and the 2-primary stem 61 is zero. Xu's Corollary 1.3 only says that some theta_5 has order 2, not that this one lies in the bracket. Burklund and Xu join the two facts without comment. This does no harm, because all of the 2-primary stem 62 has exponent 2. The proof in Lean uses only that eta theta_4 theta_5 = 0, which is weaker.
 
 In Lean (`TwoPrimary93.lean`, `ThetaBracket.theta_mul`, fingerprint `08cda230d8d1`):
 
@@ -2958,14 +2958,14 @@ In Lean (`TwoPrimary93.lean`, `ThetaBracket.theta_mul`, fingerprint `08cda230d8d
 
 ## `theta-bracket-93`
 
-The product of a lift of theta_5 to S/2 with an extension of theta_4 over S/2, an element of the bracket of theta_4, 2, theta_5, is detected by h_1 g_3: it is not in filtration 6, for one choice of lift and extension. In the cofibre of tau the bracket is detected by h_0^3 h_4^2 h_6 in filtration 6, so over C the element has filtration at most 6, and in weight 48 only tau h_1 g_3 is left there.
+The product of a lift of theta_5 to S/2 with an extension of theta_4 over S/2, an element of the bracket of theta_4, 2, theta_5, is detected by h_1 g_3: it is not in filtration 6. This holds for every choice of lift and extension, because the indeterminacy has filtration at least 13 in the cofibre of tau. There the bracket is detected by h_0^3 h_4^2 h_6 in filtration 6: this is one sentence of the source, which gives no proof for it, so over C the element has filtration at most 6, and in weight 48 only tau h_1 g_3 is left there.
 
 - Kind: ours, from print; tables over C
 - Used in: `twoPrimary_stableStem_93`
-- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, proof of Lemma 5.65
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, proof of Lemma 5.65 (the detection); Example 3.1 (the bracket does not contain zero)
 - Source: this atlas, data/ext/motivic-c-large.csv.gz, stem 93, weight 48, filtrations up to 6
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stem 93: the classes of the filtrations 3, 4, 5 and 6 other than h_1 g_3 support differentials
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. The deduction holds, but the detection by h_0^3 h_4^2 h_6 is one sentence of IWX without a proof. (a) e(w) is a composite of a lift of theta_5 with an extension of theta_4, so it lies in the bracket up to sign. The indeterminacy modulo tau is theta_4 times degree (63,32) plus theta_5 times degree (31,16). In the atlas's table the survivors there start in filtration 26 and 11, so the indeterminacy has filtration at least 13. Hence if one element of the bracket modulo tau is detected by h_0^3 h_4^2 h_6 in filtration 6, all are, also the image of the element over C. The card says "for one choice", which is enough, but it holds for every choice of lift and extension. (b) Inclusion of the bottom cell does not lower the filtration, so the element over C has filtration at most 6. The classes of weight 48 there are h_4^2 h_6, h_0 h_4^2 h_6, h_0^2 h_4^2 h_6, tau h_1 g_3 and h_0^3 h_4^2 h_6; no class of the table in these places is tau-torsion. Classically all but h_1 g_3 support a d_4 or d_5 that is not zero, also in sums with h_1 g_3, so they are no permanent cycles over C either. So the element is on tau h_1 g_3, and after inverting tau it is on h_1 g_3, which is not hit: the filtration is exactly 5. (c) The choice of theta_5 does not matter. Modulo tau the other lifts from degree (62,32) to S/2 have filtration 9 or more, so they change the product only in filtration 10 or more. (d) The weak place is the input. IWX state the detection without proof or table entry. Example 3.1 gives, from computer data, only that the bracket does not contain zero in degree (93,48); the card should cite it. Burklund and Xu leave the point open: they say that the element is detected by h_1 g_3 or is further divisible by lambda. The atlas's table has other survivors in degree (93,48), in filtrations 10, 11, 13, 14, 15 and 17, so Example 3.1 alone does not give filtration 6. *Since then:* The card now says that the input is one sentence of the source without a proof there, names Example 3.1, and says that every element of the bracket has this filtration.
 
 In Lean (`TwoPrimary93.lean`, `Stem93Two.y_not_mem`, fingerprint `ee17401f9349`):
 
@@ -2986,7 +2986,7 @@ An element of stem 93 that comes from the top cell of S/2 is killed by 2.
 - Kind: standard
 - Used in: `twoPrimary_stableStem_93`
 - Source: this atlas, the long exact sequence of a cofibre sequence
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. S/2 -> S^1 -> S^1 with the second map 2 is part of the cofibre sequence. The map goes from stem 94 of S/2 to stem 93 of S, as in the Lean statement, and the composite is zero.
 
 In Lean (`TwoPrimary93.lean`, `Stem93Two.two_q`, fingerprint `de6365f5bb29`):
 
@@ -3008,7 +3008,7 @@ In stem 93 in filtration 10 every permanent cycle is, up to classes that are hit
 - Used in: `twoPrimary_stableStem_93`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, (94,10), base 1: target base 1, level 10000; C2_AdamsE2_ss.csv, (94,10), base 1: level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. In (93,10) base 1 is permanent, base 0 supports a d_2 and base 2 a d_6, and nothing is hit. So the permanent cycles are 0 and base 1. The line 1,94,10,1,1,10000 sends the permanent class (94,10), base 1, to it with jump 0. The Lean statement says the same and allows a difference in the boundaries, as (3.4) needs.
 
 In Lean (`TwoPrimary93.lean`, `Stem93Two.ten`, fingerprint `86b0b3f40452`):
 
@@ -3031,7 +3031,7 @@ Stem 93 has an element of filtration exactly 11, on h_0^4 Delta h_2^2 h_6, whose
 - Used in: `twoPrimary_stableStem_93`
 - Source: Burklund, Isaksen, Xu, arXiv 2408.00987v1, Proposition 3.29 and Remark 3.30 (pp. 19-20)
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (93,11), base 1: level 9000
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. BIX claim the 2-extension to P^2 h_6 d_0 without an error term. The error term tau^2 M^2 h_2 belongs only to the other argument, by the cofibre of tau. The weights fit the card: M^2 h_2 has weight 50, and the only permanent classical class that comes from weight 50 is h_0 x_{93,12}. The Lean field leaves p free, so either value is allowed. There is a second argument from the LWX files alone. The class of P^2 d_0 h_6 goes to S/2 with jump at least 1, so into filtration 14 or more, and there only (93,14), base 2, is left, which is already the image of h_0 x_{93,12}. So P^2 d_0 h_6 or P^2 d_0 h_6 + h_0 x_{93,12} detects a double. If the element of filtration 5 has order 2, only an element of filtration 11 can have this double. The choice of z does not matter, since a change lies in filtration 13 or more and its double in filtration 14 or more.
 
 In Lean (`TwoPrimary93.lean`, `Stem93Two.detects_z`, fingerprint `e61fba65ad58`):
 
@@ -3057,7 +3057,7 @@ h_0^2 times the class of the double is h_0^2 P^2 d_0 h_6 in filtration 15, and i
 - Used in: `twoPrimary_stableStem_93`
 - Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 2, (93,13), base 0, and (93,14), base 0: level 9999, target base 0; (93,13), base 3, comes from S/2, so its double is zero; S0_AdamsE2_ss.csv, (93,15), base 0: level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The basis file writes (93,14), base 0, and (93,15), base 0, as h_0 and h_0^2 times the monomial of (93,13), base 0, so the product in Ext is read off directly. Both are permanent and not hit. If p contains h_0 x_{93,12}, its h_0^2-multiple is h_0^3 x_{93,12} = (93,15), base 1, which is hit by a d_2, so the sum is still not hit. A summand h_1 x_{92,12} would vanish because h_0 h_1 = 0. The statement holds for every possible p.
 
 In Lean (`TwoPrimary93.lean`, `Stem93Two.h0_tower`, fingerprint `bf30410f56bb`):
 
@@ -3081,7 +3081,7 @@ The permanent cycles of (93,13) are spanned, up to classes that are hit, by the 
 - Used in: `twoPrimary_stableStem_93`
 - Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, (93,13): base 0, 2, 3 of level 9000, base 1 supports a d_6; cofseq_S0__C2__S0.csv, iC = 1: (94,13), base 1, goes to base 2 with level 10000, and (94,12), base 1, to base 3 with level 9999; C2_AdamsE2_ss.csv: both are of level 9000
 - Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Bases 0, 2 and 3 are permanent, base 1 supports a d_6, and nothing in (93,13) is hit. So the permanent cycles are spanned by bases 0, 2, 3, and also by p, base 2 and base 3 when p contains base 0. The line of base 3 has jump 1, so by (3.3) its value is known only up to base 2, the image of jump 0. One corrects the element of S/2 by the one for base 2, so an x' as in the Lean field exists. Bases 2 and 3 are h_1 x_{92,12} and h_0 x_{93,12} by the generator file.
 
 In Lean (`TwoPrimary93.lean`, `Stem93Two.thirteen`, fingerprint `b5e9ce15b510`):
 
