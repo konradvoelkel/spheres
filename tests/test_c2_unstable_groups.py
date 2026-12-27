@@ -1,9 +1,10 @@
 """Unstable C_2-groups from the group structure of S^3 (`scripts/tables/c2_unstable_groups.py`,
-`research/c2-unstable-splitting.md`, §§16 to 20): the table, every value from elsewhere, and four independent tests."""
+`research/c2-unstable-splitting.md`, §§16 to 23): the tables, every value from elsewhere, and five independent tests."""
 
 from __future__ import annotations
 
 from collections.abc import Iterator
+from fractions import Fraction
 from functools import cache
 from math import prod
 
@@ -12,6 +13,7 @@ import c2_unstable_above as above
 import c2_unstable_groups as groups
 from conftest import real_plain
 from test_c2_unstable import (
+    BEYOND,
     SPHERE,
     known,
     pi,
@@ -46,23 +48,53 @@ def test_the_earlier_values_agree() -> None:
     assert seen == 59
 
 
-def test_the_table_is_what_the_program_gives() -> None:
-    table = next(t for t in real_plain()["tables"] if t["id"] == SPHERE)
-    entered = {
-        (
-            x["target"]["p"],
-            x["target"]["q"],
-            x["source"]["a"],
-            x["source"]["b"],
-        ): (x["value"]["latex"], x["value"]["plain"])
-        for x in table["cells"]
-    }
-    assert len(entered) == 95
-    assert entered == {
-        (p, q, a, b): c2.write(g)
-        for p, q, a, b, g in window()
-        if earlier(p, q, a, b) is None
-    }
+def test_the_tables_are_what_the_program_gives() -> None:
+    for name, count, far in ((SPHERE, 95, False), (BEYOND, 64, True)):
+        table = next(t for t in real_plain()["tables"] if t["id"] == name)
+        entered = {
+            (
+                x["target"]["p"],
+                x["target"]["q"],
+                x["source"]["a"],
+                x["source"]["b"],
+            ): (x["value"]["latex"], x["value"]["plain"])
+            for x in table["cells"]
+        }
+        assert len(entered) == count
+        assert entered == {
+            (p, q, a, b): c2.write(g)
+            for p, q, a, b, g in window()
+            if earlier(p, q, a, b) is None and ((p, q) in groups.FAR) == far
+        }
+
+
+def test_the_exact_sequence_of_one_sign_coordinate() -> None:
+    """§13.1: the order divides |pi_a(S^p)| |G(a-1, b-1)|, and the groups on both sides bound it from below."""
+
+    def value(p: int, q: int, a: int, b: int) -> c2.Group | None:
+        g = groups.cell(p, q, a, b, pi)
+        return earlier(p, q, a, b) if g is None else g
+
+    def order(g: c2.Group | None) -> int | None:
+        return None if g is None or 0 in g else prod(g)
+
+    seen = 0
+    for p, q, a, b, g in window():
+        if a - b < 1 or b < 2:
+            continue
+        here, top = order(g), order(pi(p, a))
+        rest = order(value(p, q, a - 1, b - 1))
+        if here is None or top is None or rest is None:
+            continue
+        assert top * rest % here == 0, (p, q, a, b)
+        seen += 1
+        bottom, left = order(pi(p, a - 1)), order(value(p, q, a, b - 1))
+        if bottom is not None and left is not None:
+            least = max(Fraction(top, left), Fraction(1))
+            least *= max(Fraction(rest, bottom), Fraction(1))
+            assert least <= here, (p, q, a, b)
+            seen += 1
+    assert seen > 150
 
 
 def test_one_sign_coordinate_moves() -> None:
@@ -93,7 +125,7 @@ def test_the_three_primary_orders() -> None:
         return prod(3 for x in g if x and x % 3 == 0)
 
     for p, q, a, b, g in window():
-        if p == 3:
+        if p in (3, 5):
             expected = at_three(p - q, a - b)
             expected *= at_three(p, a - b + 1) if q % 2 == 0 else 1
             expected *= at_three(p, a) if (b + q) % 2 == 0 else 1
