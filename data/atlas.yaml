@@ -58920,6 +58920,30 @@ errata:
       date: '2026-12-26'
       note: The table read on the rendered pages of a scan. The calculation with the exact sequences is in `tests/test_c2_stems_from_r.py`, Ext of the two spaces in `tests/test_stunted_projective_ext.py`. A second reader, also Claude, read the entries again and found the second argument for (b).
     added: '2026-12-26'
+  - id: mahowald_1967_table_4_1_misprints
+    kind: misprint
+    title: 'Mahowald 1967, Table 4.1: $5^2$ for $2^5$, and $n(8)$ for $n(16)$'
+    statement: >-
+      On p. 6 the row $k=8$ has $5^2$ in column $8$. In the notation of the table this would be $(\mathbb{Z}/5)^2$, but the table is 2-primary; $2^5$, that is $(\mathbb{Z}/2)^5$, is meant, as in column $16$. The heading $n(8)=$ stands over sixteen columns, so $n$ is to be taken modulo $16$.
+    correction:
+      ref: Mahowald1967Metastable
+      place: 'Table 4.1 (p. 6), row $k=8$, column $8$; the heading of the columns'
+      printed: '$5^2$; $n(8)=$'
+      correct: '$2^5$; $n(16)=$'
+    sources:
+      - {ref: Mahowald1967Metastable, locator: 'Table 4.1 (p. 6)', says: 'the printed entry and heading'}
+    about:
+      - {atlas: classical_so, target: {n: 24}, source: {i: 31}}
+    resolution:
+      state: resolved
+      text: >-
+        Our own computation gives $(\mathbb{Z}/2)^5$ for $\pi_{n+8}(P_n)$ at $n=16$ and $n=24$ (`scripts/tables/stunted_projective.py`).
+      by:
+        - {ref: Mahowald1967Metastable, locator: 'Table 4.1 (p. 6), row $k=8$, column $16$'}
+      basis: atlas
+    atlas_choice: 'The atlas reads $2^5$ and takes $n$ modulo $16$.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the table read on the page image'}
+    added: '2026-12-27'
   - id: mahowald_1967_table_4_1_extensions
     kind: error
     title: 'Mahowald 1967, Table 4.1: $k=15$, $n\equiv5,13$; $k=11$, $n\equiv12$; $k=14$, $n\equiv2$ (16)'
