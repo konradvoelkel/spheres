@@ -86,6 +86,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`kuhn-bibliography.md`](kuhn-bibliography.md) | the works of Nicholas J. Kuhn, with what was obtained and read |
 | [`hopf-ideas.md`](hopf-ideas.md) | ideas for the atlas from the early works of Heinz Hopf; 1 to 5 are built, 6 to 8 undecided |
 | [`hopf-bibliography.md`](hopf-bibliography.md) | the works of Heinz Hopf, with what was obtained and read |
+| [`four-manifolds-ideas.md`](four-manifolds-ideas.md) | ideas for the atlas from papers on four-manifolds and knots; 1 to 4 are built, 5 to 9 undecided |
 | [`motivic-chromatic-ideas.md`](motivic-chromatic-ideas.md) | ideas for the atlas from recent motivic and chromatic papers; 1 to 6 are built, 7 to 16 undecided |
 | [`greenlees-ideas.md`](greenlees-ideas.md) | ideas for the atlas from the works of John Greenlees, Daniel Dugger and Michael Hill; 1 to 6 are built, 7 to 12 undecided |
 | [`greenlees-bibliography.md`](greenlees-bibliography.md) | the works of John Greenlees, with what was obtained and read |

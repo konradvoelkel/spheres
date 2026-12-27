@@ -1,0 +1,25 @@
+[
+  {
+    "id": "KronheimerMrowka2020",
+    "authors": [
+      "P. B. Kronheimer",
+      "T. S. Mrowka"
+    ],
+    "title": "The Dehn twist on a sum of two K3 surfaces",
+    "year": 2020,
+    "arxiv": "2001.08771",
+    "venue": "Mathematical Research Letters",
+    "read": "Read as arXiv v2, whose pages are cited: pp. 1, 8, 12 and 13."
+  },
+  {
+    "id": "Lin2023",
+    "authors": [
+      "Jianfeng Lin"
+    ],
+    "title": "Isotopy of the Dehn twist on K3#K3 after a single stabilization",
+    "year": 2023,
+    "arxiv": "2003.03925",
+    "venue": "Geometry & Topology",
+    "read": "Read as arXiv v6, whose pages are cited: pp. 1–3."
+  }
+]

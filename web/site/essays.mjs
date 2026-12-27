@@ -223,6 +223,15 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "four-manifolds",
+    title: "Four-manifolds and the stems",
+    line: "The K3 surface is η, a twist of two of them is 12ν, and which intersection forms are possible is a question about maps between spheres.",
+    description:
+      "The K3 surface is η: how equations on four-manifolds become maps between spheres, " +
+      "what this says about the 11/8 conjecture, and a Dehn twist that is 12ν.",
+    notes: [],
+  },
+  {
     slug: "kinds-of-commutativity",
     title: "Kinds of commutativity",
     line: "With a symmetry there is more than one way to be commutative: two for a reflection, five for a quarter turn, and a Catalan number for each cyclic group of prime power order.",
@@ -458,7 +467,7 @@ export const ESSAY_GROUPS = [
   ],
   [
     "Groups, bundles and manifolds",
-    ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "spheres-from-discs", "kervaire-invariant-one"],
+    ["bott-periodicity", "exceptional-groups", "vector-bundles", "exotic-spheres", "spheres-from-discs", "four-manifolds", "kervaire-invariant-one"],
   ],
 ].map(([label, slugs]) => [
   label,
@@ -513,7 +522,7 @@ export const HISTORY_CHAPTERS = [
       "maps-between-the-atlases",
     ],
   ],
-  ["The quadratic form comes back", ["kervaire-invariant-one"]],
+  ["The quadratic form comes back", ["kervaire-invariant-one", "four-manifolds"]],
   ["What a space is", ["homotopy-sheaves"]],
 ].map(([label, slugs]) => [label, slugs.map((slug) => bySlug(slug, `history, ${label}`))]);
 {

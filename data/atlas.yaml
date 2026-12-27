@@ -8140,6 +8140,36 @@ references:
       Which of the classes $e_0g^k$ exist over $\mathbb{C}$ with weight $12k+10$, and what they become when $h_1$ is inverted.
     read: >-
       Read as arXiv v1: pp. 1, 2, 5 and 6.
+  - id: HopkinsLinShiXu2022
+    type: preprint
+    authors: [Michael J. Hopkins, Jianfeng Lin, XiaoLin Danny Shi, Zhouli Xu]
+    title: 'Intersection forms of spin 4-manifolds and the $\operatorname{Pin}(2)$-equivariant Mahowald invariant'
+    year: 2022
+    arxiv: '1812.04052'
+    contains: >-
+      For which $p$ and $q$ there is a $\operatorname{Pin}(2)$-equivariant map $S^{p\mathbb{H}}\to S^{q\tilde{\mathbb{R}}}$ of the kind that a spin four-manifold gives (Theorem 1.21, p. 9).
+    read: >-
+      Read as arXiv v3: pp. 4 to 7 and 9.
+  - id: Bauer2004
+    type: preprint
+    authors: [Stefan Bauer]
+    title: 'A stable cohomotopy refinement of Seiberg–Witten invariants: II'
+    year: 2004
+    arxiv: 'math/0204267'
+    contains: >-
+      The connected sum of four-manifolds corresponds to the product of their stable cohomotopy invariants; examples.
+    read: >-
+      Read as arXiv v1: pp. 1 to 3, 15 and 16.
+  - id: BauerFuruta2004
+    type: preprint
+    authors: [Stefan Bauer, Mikio Furuta]
+    title: 'A stable cohomotopy refinement of Seiberg–Witten invariants: I'
+    year: 2004
+    arxiv: 'math/0204340'
+    contains: >-
+      The invariant of a four-manifold in a stable cohomotopy group, and the kernel of the Hurewicz map for complex projective spaces (Lemma 3.5, p. 15).
+    read: >-
+      Read as the arXiv version: pp. 2 and 15.
   - id: HuangWuYang2026
     type: preprint
     authors: [Ruizhi Huang, Jie Wu, Juxin Yang]
@@ -55703,6 +55733,21 @@ notes:
       note: "Statements read in the text layer, pp. 188–193 of the article and pp. 3, 29, 38 of the second preprint also on the page images (pp. 156, 189). The bidegrees in the atlas's indexing are the atlas's translation. Checked against the atlas: $\\pi_{10,6}(S^{6,3})=0$ over perfect fields (`afw_pi_10_6_of_s_6_3`), and over $\\mathbb{C}$ the groups $\\pi_{5,3}$ and $\\pi_{6,4}$ of $S^{3,2}$ are $\\mathbb{Z}/2$ and $\\mathbb{Z}/12$. The long homotopies and diagrams of the proofs were not checked; the reason given for minimality ($\\eta_4\\nu_5$, $\\nu_5\\eta_8$) is the atlas's, from Toda's tables."
     discovered: 2024
 problems:
+  - id: eleven_eighths_conjecture
+    title: The 11/8 conjecture
+    status: open
+    statement: >-
+      Does every closed smooth spin manifold of dimension 4 satisfy $b_2\geq\frac{11}8|\text{signature}|$? In terms of the intersection form $2pE_8\oplus qH$ the question is whether $q\geq3p$.
+    history:
+      - {date: 2022, event: 'Hopkins, Lin, Shi and Xu find the exact bound that equivariant maps between spheres can give; it proves the conjecture for p up to 3 and leaves the rest', ref: HopkinsLinShiXu2022, locator: 'arXiv v3, Conjectures 1.7 and 1.9 (p. 4), Theorem 1.21 and Remark 1.23 (p. 9)'}
+    about: [atlas: classical_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Pages 4, 5 and 9 of arXiv v3 read on the page images. We did not search for later work.
+    added: '2026-12-27'
   - id: telescopic_convergence_of_the_sphere
     title: Is the sphere the limit of its telescopic localizations?
     status: open
@@ -56568,6 +56613,30 @@ problems:
         pp. 1 and 2 of arXiv v1 read on the page images.
     added: '2026-12-27'
 errata:
+  - id: bauer_2004_four_summands
+    kind: error
+    title: 'Bauer 2004: the condition for a sum of four manifolds'
+    statement: >-
+      Proposition 4.5 and Corollary 1.6 say that the invariant of a connected sum of four suitable almost complex manifolds is not zero exactly if $b_2^+\equiv4$ modulo 8. The proof gives the condition that 8 divides $d$, and this means $b_2^+\equiv12$ modulo 16.
+    correction:
+      ref: Bauer2004
+      place: 'arXiv v1, Corollary 1.6 (p. 3) and Proposition 4.5 with its last line (p. 16)'
+      printed: '$d$ is divisible by 8 if and only if $b_2^+(X)\equiv4$ modulo 8'
+      correct: '$d$ is divisible by 8 if and only if $b_2^+(X)\equiv12$ modulo 16'
+    sources:
+      - {ref: Bauer2004, locator: 'arXiv v1, pp. 15–16', says: '$2d=b_2^++1$ for an almost complex manifold; the invariant is not zero iff 8 divides $d$'}
+      - {ref: BauerFuruta2004, locator: 'arXiv version, Lemma 3.5 (p. 15)', says: 'the torsion for $k=3$ and even $d$ is cyclic of order $\gcd(24,d)$'}
+    resolution:
+      state: resolved
+      text: >-
+        The argument is ours. The numbers $d$ of the summands add up, so $2d=b_2^++4$ for four summands, and 8 divides $d$ exactly if 16 divides $b_2^++4$. An example is the sum of three K3 surfaces and an elliptic surface with $b_2^+=11$. It has $b_2^+=20$, which is 4 modulo 8, but $d=12$, and there $12\nu$ is zero. For four K3 surfaces $b_2^+=12$ and $d=8$, so their invariant is not zero, as the paper says.
+      by:
+        - {ref: Bauer2004, locator: 'arXiv v1, pp. 15–16'}
+        - {ref: BauerFuruta2004, locator: 'arXiv version, Lemma 3.5 (p. 15)'}
+      basis: atlas
+    atlas_choice: 'The [essay on four-manifolds](/notes/four-manifolds/) uses the statement only for K3 surfaces.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 3, 15 and 16 of arXiv v1 of the second paper and p. 15 of the first on the page images; the published versions were not seen'}
+    added: '2026-12-27'
   - id: isaksen_kong_2025_periodic_family
     kind: misprint
     title: 'Isaksen–Kong–Li–Ruan–Zhu 2025: which class becomes vₙ'

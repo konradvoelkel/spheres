@@ -901,3 +901,10 @@ The checksums are the first 16 digits of SHA-256. All cited pages were read on p
 - **Toda brackets**, dividing by forms: Röndigs, arXiv 1910.00834v1 (`0add9c3358b6b17c`), pp. 9–11. The explanation with real points is ours.
 - **From the sphere to the integers** and the problem `telescopic_convergence_of_the_sphere`: Blumberg–Mandell–Yuan, arXiv 2110.03733v2 (`815cef3839ab90c3`), pp. 2–4. The table of negative groups is ours, from the K-groups of the integers.
 - **Errata** `isaksen_kong_2025_periodic_family`; `beaudry_2017_d3_alpha_family` (arXiv 1712.09083v1, `3d4c7649b82acff6`, p. 4).
+
+## Log, 2026-12-27 (Claude: four-manifolds and the stems)
+
+The checksums are the first 16 digits of SHA-256. The cited pages were read on page images, except Lin's, which were read as text.
+
+- **Four-manifolds and the stems** (new essay) and the problem `eleven_eighths_conjecture`: Hopkins–Lin–Shi–Xu, arXiv 1812.04052v3 (`29e155791ad04ad5`), pp. 4–7 and 9; Bauer, arXiv math/0204267v1 (`ec6c4b2e329eb948`), pp. 1–3, 15 and 16; Bauer–Furuta, arXiv math/0204340 (`c47e295d56158811`), pp. 2 and 15; Kronheimer–Mrowka, arXiv 2001.08771v2 (`52924608416332dd`), pp. 1, 8, 12 and 13; Lin, arXiv 2003.03925v6 (`a8a5bc680e9b381b`), pp. 1–3. **Ours:** the formula $\bar x\,i\,x$, the comparison of the three bounds. `tests/test_four_manifolds.py`. From memory, not from a source: Rokhlin's theorem, and that the integer invariant of K3 is 1.
+- **Erratum** `bauer_2004_four_summands`: the argument is ours.
