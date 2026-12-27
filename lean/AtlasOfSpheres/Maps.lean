@@ -486,4 +486,14 @@ theorem afh_alpha1_squared_realization_splits (p q a b : ℤ) (h : p = 3 ∧ q =
   sorry
 -- ATLAS-STUB-END: afh_alpha1_squared_realization_splits
 
+-- ATLAS-STUB-BEGIN: metastable_stabilization_iso  sha256:45495f0860c9ea02
+/-- Atlas map rule `metastable_stabilization_iso`: Four families of unstable groups that are already stable.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem metastable_stabilization_iso (n i : ℤ) (h : (i = (2 * n) + 4 ∧ n % 8 = 5) ∨ (i = (2 * n) + 5 ∧ n % 8 = 4 ∧ n ≥ 12) ∨ (i = (2 * n) + 11 ∧ n % 8 = 1 ∧ n ≥ 9) ∨ (i = (2 * n) + 13 ∧ n % 16 = 15)) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Function.Bijective (stabClassical n.toNat i.toNat (-n + i)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_stabilization_iso
+
 end AtlasOfSpheres.Maps
