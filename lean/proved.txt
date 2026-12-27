@@ -59,6 +59,8 @@ classical_hopf_iso
 classical_stable_vanishing
 classical_vanishing
 fixed_points_negative
+fixed_points_onto_2w
+fixed_points_split
 freudenthal_edge
 freudenthal_even_sphere_2n_surjective
 freudenthal_iso

@@ -223,7 +223,9 @@ of the build before stating 1,864 and 5,100 classes.
   $(-1)^{p-q}$, but acts by a sign only stably, since $(-\iota)\circ\alpha=-\alpha+[\iota,\iota]\circ H(\alpha)$; `congrEquiv (trivRot a b)` is $(-1)^b$ for $n\ge2$;
   (3) `sphereSuspensionHom` commutes with a reindexing that fixes the last coordinate, hence the ρ-suspension; (4) signs $\varepsilon_n$ that make a cocone. Then: `C2StablePi` does not
   depend on its start, and `c2Stab` is a homomorphism.
-- `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w` do not follow from the exact sequence alone; no route is written.
+- `fixed_points_split_2w` (a section on the line $s=2w$, $0\le w\le30$) does not follow from the square $f\wedge f$, which is not additive there; no route is written.
+- `s1_w0` and `s2_w1` say the same: $\pi_{1,0}\cong\pi_1\oplus\pi_{2,1}$, since the underlying map is split in weight 0. What is missing is $\mathrm{tr}(\eta)\ne0$ in $\pi_{1,0}$,
+  that is, no element of $\pi_{1,-1}$ has underlying map $\eta$. A route (ours, not checked): $Sq^2Sq^2=Sq^3Sq^1$ in the Borel cohomology of the cofibre; it needs Steenrod operations there.
 - **Spheres as one-point compactifications** (L, optional): `LSph V` as the one model, its smash product by $x\wedge y=(x,y)$; about 1,500 lines would become 300 to
   400. Open: fixed points, $S^0$, and `ComplexRealization.lean`.
 
@@ -277,8 +279,8 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
   both suspensions are compared with TauCeti's up to coordinate permutations (`EquivariantUnderlying.lean`), what is open is
   the sign suspension for `b = 0` (`S^{0σ} = S⁰`, smashing with the south pole), that the two permutations act by `±1`
   on the stable stems, and with that a cocone of the underlying maps on the `ρ`-suspensions, up to signs. For the fixed-point map `c2StableFixedPoints`: that it commutes with `c2Stab` and the unstable
-  `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proofs of
-  `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w`.
+  `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proof of
+  `fixed_points_split_2w`.
 - Refactoring towards mathlib (§3.3, §3.7). Konrad decides when a file of
   `research/lean-upstream.md` goes upstream. Small things left:
   - `essentiallySmall_homologicalComplex` (`GrothendieckWittSheaf.lean`), `isDistinguishedAt_of_dvd`, `prime_coe`: TauCeti has
@@ -344,9 +346,6 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
 - Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.
 - Ext in Lean beyond t ≤ 30 (over ℂ, classical, modulo τ): the fast check (`MotivicBitCheck.lean`) stops at 30 because it encodes ξ₁ to ξ₄ only. Next: a fifth variable, rows by weight and
   only modulo τ, one proof per degree; from t = 34 on `pairCheck` must allow units with a higher power of τ. The plan and the measurements are in `research/verified-programs.md` §7.
-- `fixed_points_split` ($s>2w$) by the section $F(t,u,v)=f(t,u)\wedge f(t,v)$, additive because $t$ is shared (sharing more coordinates gives
-  the smaller weights; needed at one stage past Freudenthal's range only), and `fixed_points_onto_2w` by $f\wedge f$ in the same file. To build:
-  $S^n\wedge S^n$ with the swap as $S^{2n,n}$, and the degree of the diagonal on fixed points.
 - PaperLib reused without depending on it (efforts `paperlib_*`):
   mirror its `adamsDenom` to kernel-check the values of `adamsM` (`Core.lean`) for $s=4,\dots,22$ (mathlib only,
   Apache-2.0 attribution).
