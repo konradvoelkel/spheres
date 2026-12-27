@@ -481,7 +481,16 @@ of cofibre sequences, and the squares of `DoublingStep` commute. Adding in front
 - **`reads` needs that $h_0x_{108,6}$ is the only class but zero in $(108,7)$.** It is. For another stem this has to be checked.
 - **Two second reasons.** The class of $S/2$ in $(108,8)$ is no permanent cycle also because $h_2$ times it is the image of $x_{111,9,2}$, whose $d_5$ is not zero in the sphere (§12 of `stems-push.md` says the same). And $d_9=0$ at 3 also because its target is gone from page 6 on.
 
-*Still open:* the machine proof of $d_5(x_{111,9,2})=h_2x_{107,13}$ goes through another spectrum and was not traced; the tables themselves were not checked. The reader is a language model of the same kind as the author.
+**The machine proof of $d_5(x_{111,9,2})=h_2x_{107,13}$, traced** (2026-12-27; Table of Proofs of LWX, by row number). It is short, but for one step:
+
+1. *In $S/2$:* the class in $(124,12)$ over $x_{123,12}+h_0^2h_6[B_4]$ has $d_3=i(h_4x_{108,14})$ (row 530024, by naturality from $C(\nu,\sigma)$).
+2. *In the sphere:* $d_3(x_{124,9}+h_0x_{124,8})=x_{123,12}$ (row 720347, by naturality from $C(\sigma^2)$). There 64 values in $(138,12)$ are possible, zero among them, and the program excludes 63, one by one, nearly all by products with permanent classes (rows 720283 to 720345). This is the step we did not follow in detail.
+3. *The generalized Leibniz rule* with multiplication by 2 gives from both $d_5(h_0x_{124,9}+h_0^2x_{124,8})=h_4x_{108,14}$ (row 2411723; the row says that there is no crossing. The class $h_0^2h_6[B_4]$ in 1, which 2 does not have, is hit by a $d_5$).
+4. *In $C(\sigma,\nu)$*, with cells in $0,8,12$, let $h_1[12]$ be the class in $(13,1)$; it is a permanent cycle. The product $h_1[12]\cdot x_{111,9,2}$ is $h_0x_{124,9}+h_1x_{123,9}$ on the bottom cell, which differs from the class of 3 by a boundary of $d_2$.
+So its $d_5$ is $h_4x_{108,14}$, not zero there on page 5; hence $d_5(x_{111,9,2})\ne0$ (row 2419584).
+5. *The value:* of the three classes in $(110,14)$ one is hit by a $d_3$ and one supports a $d_3$; $h_2x_{107,13}$ is left (row 2419585).
+
+For the class of $S/2$ in $(108,8)$: $h_2$ times it is $i(x_{111,9,2})$, and $i(h_2x_{107,13})$ is not hit before page 5 in $S/2$. We computed both products again, from the relations of the data set. *Still open:* the rows behind 1 and 2, and the tables themselves. The reader is a language model of the same kind as the author.
 
 **Wrong inputs** (run once on copies of `TwoPrimary108.lean` and `DoublingLemma.lean`; the unchanged copies pass). The proof breaks without any one of: the lifts of 4; the orders and the differentials of 1; the table of the stem 109; the facts over $\mathbb C$; the step of the tower;
 each of the two facts of 7; each of the two lifts of 3; the zero $d_9$ at 3; and, in the lemma, each square, each exactness and each reading. It also breaks if the class in filtration 7, or both classes in filtration 10, are entered as permanent. As in §13, this shows that our proof uses them all, not that no other proof could do without.

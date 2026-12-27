@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -124,7 +125,7 @@ def motivic_table() -> dict[tuple[int, int], list[tuple[int, int]]]:
     out: dict[tuple[int, int], list[tuple[int, int]]] = defaultdict(list)
     with gzip.open(ROOT / "data/ext/motivic-c-large.csv.gz", "rt") as f:
         for r in csv.DictReader(f):
-            if r["stem"] in ("108", "109"):
+            if r["stem"] in ("105", "108", "109"):
                 out[int(r["stem"]), int(r["filtration"])].append(
                     (int(r["weight"]), int(r["tau_torsion"] or 0))
                 )
@@ -262,6 +263,241 @@ def test_the_rows_of_the_stem_108_are_those_of_the_data_set() -> None:
         if (r["stem"], r["s"]) == ("108", "8")
     ]
     assert moore == [("0", "9995")]
+
+
+FIVE = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary105.lean"
+
+
+def rows105() -> list[tuple[int, str]]:
+    text = FIVE.read_text(encoding="utf-8")
+    block = text[text.index("def rows105") : text.index("structure Stem98")]
+    return [
+        (int(s), fate)
+        for s, fate in re.findall(
+            r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+        )
+    ]
+
+
+def test_the_rows_of_the_stem_105_count_the_classical_ext() -> None:
+    table = Counter(
+        {
+            s: n
+            for s in range(60)
+            if (n := sum(not torsion for _, torsion in motivic(105, s)))
+        }
+    )
+    assert Counter(s for s, _ in rows105()) == table
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_105_are_in_the_data_set() -> None:
+    """The rows of the stem, then the facts of TwoPrimary105.lean marked as table, by field."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    def fate(r: dict[str, str]) -> str:
+        level = int(r["level"])
+        if level < 5000:
+            return f"hit {level}"
+        if r["diff"] != "[NULL]":
+            return f"supports {10000 - level}"
+        return "permanent" if level == 9000 else f"open {10000 - level}"
+
+    def table(name: str) -> dict[int, list[tuple[int, str, str]]]:
+        out: dict[int, list[tuple[int, str, str]]] = defaultdict(list)
+        for r in lines(f"{name}_AdamsE2_ss.csv"):
+            out[int(r["stem"])].append((int(r["s"]), r["base"], fate(r)))
+        return out
+
+    sphere, moore, sigma = table("S0"), table("C2"), table("Csigma")
+    assert Counter(rows105()) == Counter((s, f) for s, _, f in sphere[105])
+    # card_in: one open line comes from the stem 106; card_106_low, card_106_6
+    assert [x for x in sphere[106] if "open" in x[2]] == [(6, "0", "open 12")]
+    assert [x for x in sphere[106] if x[0] < 7] == [(6, "0", "open 12")]
+    # gap, card_eleven
+    left = [s for s, _, f in sphere[98] if f == "permanent"]
+    assert not [x for x in sphere[98] if "open" in x[2]]
+    assert not [x for x in sphere[99] if "open" in x[2] and x[0] > 8]
+    assert left == [6, 8, 11, 14, 14, 15, 50]
+    # g_not_hit: the stem 107 of C sigma begins in filtration 5
+    assert min(s for s, _, _ in sigma[107]) == 5
+    # card_M_low, card_M_6, card_M_8, card_M_9
+    low = [x for x in moore[106] if x[0] < 10]
+    assert [x[0] for x in low] == [6, 8, 8, 9]
+    assert [x[2] for x in low] == ["open 13", "hit 2", "supports 2", "open 7"]
+    # not_hit: the class is left, and only (106, 6) and (106, 9) are open
+    assert (21, "2", "permanent") in moore[105]
+    assert [x[0] for x in moore[106] if "open" in x[2]] == [6, 9]
+
+    def rows(name: str, stem: int, s: int, base: str) -> list[tuple[str, int]]:
+        return [
+            (r["diff"], int(r["level"]))
+            for r in lines(f"cofseq_S0__{name}__S0.csv")
+            if (r["stem"], r["s"], r["base"]) == (str(stem), str(s), base)
+        ]
+
+    # j_eight, nu_eleven, detects_c, fifty; the rows of S -> S/2 for not_hit
+    assert ("0,2", 9999) in rows("Cnu", 98, 8, "1")
+    assert ("0", 9997) in rows("Cnu", 98, 11, "0")
+    assert ("0,1", 9998) in rows("Csigma", 98, 8, "1")
+    assert ("0", 9998) in rows("Csigma", 98, 50, "0")
+    assert ("2", 10000) in rows("C2", 105, 21, "0")
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_106_are_in_the_data_set() -> None:
+    """The fields of Stem106Two marked as table (TwoPrimary106.lean)."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    def stem(name: str, n: int) -> list[tuple[int, str, int, str]]:
+        return [
+            (int(r["s"]), r["base"], int(r["level"]), r["diff"])
+            for r in lines(f"{name}_AdamsE2_ss.csv")
+            if r["stem"] == str(n)
+        ]
+
+    sphere, above = stem("S0", 106), stem("S0", 107)
+    moore, moore_above = stem("C2", 107), stem("C2", 108)
+    # card_low, card_6, card_8, gone, ten: what is left, or may be left
+    left = [(s, b) for s, b, level, to in sphere if to == "[NULL]"]
+    assert left == [
+        (6, "0"),
+        (8, "0"),
+        (10, "0"),
+        (12, "1"),
+        (15, "1"),
+        (54, "0"),
+    ]
+    assert min(s for s, *_ in sphere) == 6
+    assert [b for s, b, *_ in sphere if s in (6, 8)] == ["0", "0"]
+    # not_hit_6, and no open line of the stem 107 reaches the filtrations 8, 10 and 54
+    assert min(s for s, *_ in above) == 5
+    open_above = [
+        (s, s + 10000 - level)
+        for s, _, level, to in above
+        if to == "[NULL]" and level != 9000
+    ]
+    assert open_above == [(6, 12), (7, 12), (9, 15)]
+    # card_M_low, card_M_5, card_M_6, h_mem, h_not_mem
+    assert [x for x in moore if x[0] < 7] == [
+        (5, "0", 9000, "[NULL]"),
+        (6, "0", 9998, "1"),
+    ]
+    assert min(s for s, *_ in moore_above) > 3
+    # q_h_mem, lines: the lines of S/2 -> S^1
+    top = {
+        (int(r["s"]), r["base"]): (r["diff"], int(r["level"]))
+        for r in lines("cofseq_S0__C2__S0.csv")
+        if r["iC"] == "1" and r["stem"] == "107"
+    }
+    assert top[5, "0"] == ("0", 9997)
+    for s, base, target in [
+        (10, "0", "0"),
+        (12, "0", "1"),
+        (15, "1", "1"),
+        (54, "0", "0"),
+    ]:
+        assert top[s, base] == (target, 10000)
+        assert (s, base, 9000, "[NULL]") in moore
+
+
+NINETY_FOUR = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary94.lean"
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_94_are_in_the_data_set() -> None:
+    """The rows and the fields of Stem94Two marked as table (TwoPrimary94.lean)."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    def stem(name: str, n: int) -> list[tuple[int, str, int, str]]:
+        return [
+            (int(r["s"]), r["base"], int(r["level"]), r["diff"])
+            for r in lines(f"{name}_AdamsE2_ss.csv")
+            if r["stem"] == str(n)
+        ]
+
+    def left(rows: list[tuple[int, str, int, str]]) -> list[tuple[int, str]]:
+        return sorted((s, b) for s, b, _, to in rows if to == "[NULL]")
+
+    def fate(level: int, to: str) -> str:
+        if to == "[NULL]":
+            assert level == 9000
+            return "permanent"
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    text = NINETY_FOUR.read_text(encoding="utf-8")
+    block = text[text.index("def rows94") : text.index("/-! ## Two lemmas")]
+    ours = re.findall(r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block)
+    sphere, above = stem("S0", 94), stem("S0", 95)
+    assert Counter((int(s), f) for s, f in ours) == Counter(
+        (s, fate(level, to)) for s, _, level, to in sphere
+    )
+    # card_in: the open lines of the stem 95; five, card_95_9
+    open_above = [
+        (s, b, 10000 - level)
+        for s, b, level, to in above
+        if to == "[NULL]" and level != 9000
+    ]
+    assert open_above == [(5, "1", 11), (9, "0", 7)]
+    assert next(x for x in above if x[0] == 5) == (5, "0", 9000, "[NULL]")
+    assert [x[2] for x in above if x[0] == 9] == [9993, 9998]
+    # gone_T, gone_93, gone_92, u_mem, thirteen
+    assert max(s for s, _ in left(stem("Ceta", 94))) < 16
+    below = stem("S0", 93)
+    assert left(below) == [
+        (5, "0"),
+        (10, "1"),
+        (11, "1"),
+        (13, "0"),
+        (13, "2"),
+        (13, "3"),
+        (14, "0"),
+        (15, "0"),
+    ]
+    assert all(level == 9000 for _, _, level, to in below if to == "[NULL]")
+    assert max(left(stem("S0", 92))) == (12, "0")
+
+    def rows(name: str) -> dict[tuple[str, int, int, str], tuple[str, int]]:
+        return {
+            (r["iC"], int(r["stem"]), int(r["s"]), r["base"]): (
+                r["diff"],
+                int(r["level"]),
+            )
+            for r in lines(f"cofseq_S0__{name}__S0.csv")
+        }
+
+    eta, two = rows("Ceta"), rows("C2")
+    # double
+    assert two["1", 95, 4, "0"] == ("0", 10000)
+    assert two["1", 95, 6, "1"] == ("1", 10000)
+    assert two["1", 95, 9, "0"] == ("1", 10000)
+    for s, level in [(6, 9990), (10, 9994), (11, 9995)]:
+        assert two["2", 94, s, "0"] == ("[NULL]", level)
+        assert s + 10000 - level == 16
+    # eta_five, lines, detects_f, h0_lines
+    assert eta["2", 93, 5, "0"] == ("1", 9999)
+    assert eta["1", 95, 10, "0"] == ("1", 10000)
+    assert eta["1", 95, 11, "0"] == ("1", 10000)
+    assert eta["1", 95, 13, "2"] == ("3", 10000)
+    cofibre = left(stem("Ceta", 95))
+    assert {(10, "0,2"), (11, "0"), (13, "2")} <= set(cofibre)
+    assert two["2", 93, 13, "0"] == ("0", 9999)
+    assert two["2", 93, 14, "0"] == ("0", 9999)
 
 
 def two_part(plain: str) -> Counter[int]:
@@ -434,10 +670,925 @@ def test_no_differential_of_the_range_can_be_left_out() -> None:
         table.ranks[d] = rank
 
 
+NINETY_THREE = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary93.lean"
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_93_are_in_the_data_set() -> None:
+    """The rows and the fields of Stem93Two marked as table (TwoPrimary93.lean)."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    def fate(level: int, to: str) -> str:
+        if to == "[NULL]":
+            assert level == 9000  # no open line
+            return "permanent"
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    text = NINETY_THREE.read_text(encoding="utf-8")
+    block = text[text.index("def rows93") : text.index("/-! ## The element")]
+    ours = re.findall(r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block)
+    sphere = lines("S0_AdamsE2_ss.csv")
+    table = [
+        (int(r["s"]), r["base"], fate(int(r["level"]), r["diff"]))
+        for r in sphere
+        if r["stem"] == "93"
+    ]
+    assert Counter((int(s), f) for s, f in ours) == Counter(
+        (s, f) for s, _, f in table
+    )
+    assert all(
+        fate(int(r["level"]), r["diff"]) for r in sphere if r["stem"] == "94"
+    )
+    assert sorted((s, b) for s, b, f in table if f == "permanent") == [
+        (5, "0"),
+        (10, "1"),
+        (11, "1"),
+        (13, "0"),
+        (13, "2"),
+        (13, "3"),
+        (14, "0"),
+        (15, "0"),
+    ]
+    # ten, detects_c, detects_f: from permanent classes of S/2, by their jump
+    maps = {
+        (r["iC"], int(r["stem"]), int(r["s"]), r["base"]): (
+            r["diff"],
+            int(r["level"]),
+        )
+        for r in lines("cofseq_S0__C2__S0.csv")
+    }
+    moore = {
+        (int(r["s"]), r["base"]): (r["diff"], int(r["level"]))
+        for r in lines("C2_AdamsE2_ss.csv")
+        if r["stem"] == "94"
+    }
+    for s, base, target, level in [
+        (10, "1", "1", 10000),
+        (13, "1", "2", 10000),
+        (12, "1", "3", 9999),
+    ]:
+        assert maps["1", 94, s, base] == (target, level)
+        assert moore[s, base] == ("[NULL]", 9000)
+    # h0_tower
+    assert maps["2", 93, 13, "0"] == maps["2", 93, 14, "0"] == ("0", 9999)
+    # what the table leaves open, and the other hypotheses settle
+    assert maps["2", 93, 5, "0"] == ("[NULL]", 9995)
+    assert maps["2", 93, 11, "1"] == ("[NULL]", 9998)
+
+
+HUNDRED_TWO = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary102.lean"
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_102_are_in_the_data_set() -> None:
+    """The rows and the fields of Stem102Two marked as table (TwoPrimary102.lean)."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    def stem(name: str, n: int) -> list[tuple[int, str, int, str]]:
+        return [
+            (int(r["s"]), r["base"], int(r["level"]), r["diff"])
+            for r in lines(f"{name}_AdamsE2_ss.csv")
+            if r["stem"] == str(n)
+        ]
+
+    def maps(name: str) -> dict[tuple[str, int, int, str], tuple[str, int]]:
+        return {
+            (r["iC"], int(r["stem"]), int(r["s"]), r["base"]): (
+                r["diff"],
+                int(r["level"]),
+            )
+            for r in lines(f"cofseq_S0__{name}__S0.csv")
+        }
+
+    sphere, above, below = stem("S0", 102), stem("S0", 103), stem("S0", 101)
+    # the one line whose target the source does not name
+    unnamed = [x for x in sphere if x[3] == "[NULL]" and x[2] != 9000]
+    assert unnamed == [(30, "0", 9996, "[NULL]")]
+    assert sum(x[0] == 30 and x[2] == 9996 for x in sphere) == 2
+    assert [x[2] for x in below if x[0] == 34] == [4, 4]
+
+    def fate(level: int) -> str:
+        if level == 9000:
+            return "permanent"
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    text = HUNDRED_TWO.read_text(encoding="utf-8")
+    block = text[
+        text.index("def rows102") : text.index("/-! ## The hypotheses")
+    ]
+    ours = re.findall(r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block)
+    assert Counter((int(s), f) for s, f in ours) == Counter(
+        (s, fate(level)) for s, _, level, _ in sphere
+    )
+    # card_in: the open lines of the stem 103; seven, nine
+    assert [
+        (s, b, 10000 - level)
+        for s, b, level, to in above
+        if to == "[NULL]" and level != 9000
+    ] == [(7, "0", 5), (9, "0", 3)]
+    assert sorted(x[2] for x in above if x[0] == 7) == [2, 9995]
+    assert [x[2] for x in above if x[0] == 9] == [9997]
+    # lines, detects_f: permanent classes of S/2 with jump 0; ten
+    moore = {(s, b): (level, to) for s, b, level, to in stem("C2", 103)}
+    two = maps("C2")
+    for s, base, target in [
+        (6, "0", "0"),
+        (8, "0", "1"),
+        (8, "1", "2"),
+        (10, "0", "1"),
+        (12, "0", "0"),
+    ]:
+        assert two["1", 103, s, base] == (target, 10000)
+        assert moore[s, base] == (9000, "[NULL]")
+    left = [(s, b) for s, b, level, _ in sphere if level == 9000]
+    assert left == [
+        (6, "0"),
+        (8, "2"),
+        (8, "1"),
+        (10, "1"),
+        (10, "2"),
+        (12, "0"),
+        (13, "0"),
+        (13, "1"),
+        (17, "0"),
+    ]
+    # detects_B: the lift has a d_3; h3_B
+    assert (9, "0", 9997, "0") in stem("C2", 96)
+    assert maps("Csigma")["2", 95, 11, "1"] == ("0", 9999)
+    # gone_105, nu_17
+    last = stem("S0", 105)
+    assert not [x for x in last if 14 <= x[0] <= 17 and x[3] == "[NULL]"]
+    assert (18, "1", 9000, "[NULL]") in last
+    assert maps("Cnu")["2", 102, 17, "0"] == ("1", 9999)
+
+
+NINETY_SIX = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary96.lean"
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_96_are_in_the_data_set() -> None:
+    """The rows and the fields of Stem96Two marked as table (TwoPrimary96.lean)."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    def stem(name: str, n: int) -> list[tuple[int, str, int, str]]:
+        return [
+            (int(r["s"]), r["base"], int(r["level"]), r["diff"])
+            for r in lines(f"{name}_AdamsE2_ss.csv")
+            if r["stem"] == str(n)
+        ]
+
+    def maps(name: str) -> dict[tuple[str, int, int, str], tuple[str, int]]:
+        return {
+            (r["iC"], int(r["stem"]), int(r["s"]), r["base"]): (
+                r["diff"],
+                int(r["level"]),
+            )
+            for r in lines(f"cofseq_S0__{name}__S0.csv")
+        }
+
+    sphere, above = stem("S0", 96), stem("S0", 97)
+    # card_out: the open lines of the stem; five, eight
+    assert [
+        (s, b, 10000 - level)
+        for s, b, level, to in sphere
+        if to == "[NULL]" and level != 9000
+    ] == [(5, "0", 11), (8, "0", 3)]
+    # card_in: nothing is open in the stem 97
+    assert all(x[2] == 9000 for x in above if x[3] == "[NULL]")
+
+    def fate(s: int, base: str, level: int) -> str:
+        if level == 9000 or (s, base) in [(5, "0"), (8, "0")]:
+            return "permanent"
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    text = NINETY_SIX.read_text(encoding="utf-8")
+    block = text[text.index("def rows96") : text.index("/-! ## The hypotheses")]
+    ours = re.findall(r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block)
+    assert Counter((int(s), f) for s, f in ours) == Counter(
+        (s, fate(s, b, level)) for s, b, level, _ in sphere
+    )
+    # lines, detects_f, span: permanent classes of S/2 with jump 0
+    moore = {(s, b): (level, to) for s, b, level, to in stem("C2", 97)}
+    two, left = (
+        maps("C2"),
+        [(s, b) for s, b, level, _ in sphere if level == 9000],
+    )
+    assert left == [
+        (6, "0"),
+        (8, "1"),
+        (12, "0,1"),
+        (13, "2"),
+        (15, "0"),
+        (16, "0"),
+        (17, "0"),
+        (47, "0"),
+    ]
+    for s, base, target in [
+        (6, "0", "0"),
+        (8, "0", "1"),
+        (13, "0", "2"),
+        (17, "0", "0"),
+        (47, "0", "0"),
+    ]:
+        assert two["1", 97, s, base] == (target, 10000)
+        assert moore[s, base] == (9000, "[NULL]")
+    # w_mem: the two ends of a jump of length 2, neither with its partner
+    assert two["1", 97, 14, "0"] == ("[NULL]", 9998)
+    assert two["2", 96, 16, "0"] == ("[NULL]", 2)
+    assert moore[14, "0"] == (9000, "[NULL]")
+    assert [k for k in moore if k[0] == 14] == [(14, "0")]
+    # two_twelve, eta_twelve
+    assert two["2", 96, 12, "0,1"] == ("2", 9999)
+    assert maps("Ceta")["2", 96, 12, "0,1"] == ("0", 9999)
+    assert (13, "0", 9000, "[NULL]") in above
+    # two_x: the class of (96,6) is h_0 times that of (96,5)
+    basis = {
+        r["s"]: r["mon"]
+        for r in lines("S0_AdamsE2_basis.csv")
+        if r["stem"] == "96" and r["s"] in ("5", "6")
+    }
+    assert basis["6"] == "0,1," + basis["5"]
+
+
+EIGHTY_SIX = ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary86.lean"
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_86_are_in_the_data_set() -> None:
+    """The rows and the fields of Stem86Two marked as table (TwoPrimary86.lean)."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    def stem(name: str, n: int) -> list[tuple[int, str, int, str]]:
+        return [
+            (int(r["s"]), r["base"], int(r["level"]), r["diff"])
+            for r in lines(f"{name}_AdamsE2_ss.csv")
+            if r["stem"] == str(n)
+        ]
+
+    def maps(name: str) -> dict[tuple[str, int, int, str], tuple[str, int]]:
+        return {
+            (r["iC"], int(r["stem"]), int(r["s"]), r["base"]): (
+                r["diff"],
+                int(r["level"]),
+            )
+            for r in lines(f"cofseq_S0__{name}__S0.csv")
+        }
+
+    sphere, above, below = stem("S0", 86), stem("S0", 87), stem("S0", 85)
+    # card_out: the one line whose target the source does not name
+    unnamed = [x for x in sphere if x[3] == "[NULL]" and x[2] != 9000]
+    assert unnamed == [(22, "0", 9996, "[NULL]")]
+    assert sum(x[0] == 22 and x[2] == 9996 for x in sphere) == 2
+    assert [x[2] for x in below if x[0] == 26] == [4, 4]
+    # card_in: the open lines of the stem 87; five, seven, ten
+    assert [
+        (s, b, 10000 - level)
+        for s, b, level, to in above
+        if to == "[NULL]" and level != 9000
+    ] == [(5, "0", 11), (7, "0", 7), (10, "0", 4)]
+    for s in (5, 7, 10):
+        assert sum(x[0] == s for x in above) == 1
+
+    def fate(s: int, base: str, level: int) -> str:
+        if (s, base) == (16, "0"):  # Lemma 5.78 of arXiv 2001.04511v3
+            assert level == 9000
+            return "hit 6"
+        if level == 9000:
+            return "permanent"
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    text = EIGHTY_SIX.read_text(encoding="utf-8")
+    block = text[text.index("def rows86") : text.index("/-! ## The hypotheses")]
+    ours = re.findall(r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block)
+    assert Counter((int(s), f) for s, f in ours) == Counter(
+        (s, fate(s, b, level)) for s, b, level, _ in sphere
+    )
+    # lines: permanent classes of S/2 with jump 0
+    moore = {(s, b): (level, to) for s, b, level, to in stem("C2", 87)}
+    two = maps("C2")
+    left = {(s, b) for s, b, level, _ in sphere if level == 9000}
+    for s, base, target in [
+        (5, "0", "0"),
+        (6, "0", "1"),
+        (10, "0", "0"),
+        (13, "0", "0"),
+        (14, "0", "1"),
+    ]:
+        assert two["1", 87, s, base] == (target, 10000)
+        assert moore[s, base] == (9000, "[NULL]")
+        assert (s, target) in left
+    # two_delta, four_delta, two_eps, four_eps
+    for s, base, target, jump in [
+        (6, "0", "1", 1),
+        (7, "1", "0", 3),
+        (11, "1", "1", 1),
+        (12, "1", "0", 1),
+    ]:
+        assert two["2", 86, s, base] == (target, 10000 - jump)
+        assert {(s, base), (s + jump, target)} <= left
+    # two_alpha: the table leaves it open
+    assert two["2", 86, 7, "0"] == ("[NULL]", 9997)
+
+
+def data_set() -> tuple[
+    Callable[[str, int], list[tuple[int, str, int, str]]],
+    dict[tuple[str, int, int, str], tuple[str, int]],
+]:
+    """The spectral sequences, and the maps of the cofibre sequence of 2."""
+    folder = Path(os.environ["LWX_DIR"])
+
+    def lines(name: str) -> list[dict[str, str]]:
+        raw = (folder / name).read_bytes()
+        text = raw.decode("utf-16" if raw[:2] == b"\xff\xfe" else "utf-8-sig")
+        return list(csv.DictReader(io.StringIO(text)))
+
+    def stem(name: str, n: int) -> list[tuple[int, str, int, str]]:
+        return [
+            (int(r["s"]), r["base"], int(r["level"]), r["diff"])
+            for r in lines(f"{name}_AdamsE2_ss.csv")
+            if r["stem"] == str(n)
+        ]
+
+    return stem, {
+        (r["iC"], int(r["stem"]), int(r["s"]), r["base"]): (
+            r["diff"],
+            int(r["level"]),
+        )
+        for r in lines("cofseq_S0__C2__S0.csv")
+    }
+
+
+def compare_rows(
+    n: int, sphere: list[tuple[int, str, int, str]], own: dict[int, str]
+) -> None:
+    """The list `rows<n>` against the table; `own` has our values, by filtration."""
+
+    def fate(s: int, to: str, level: int) -> str:
+        if s in own and to == "[NULL]" and level != 9000:
+            return own[s]
+        if level == 9000:
+            return "permanent"
+        assert to != "[NULL]"
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    text = (
+        ROOT / f"lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary{n}.lean"
+    ).read_text(encoding="utf-8")
+    block = text[text.index(f"def rows{n}") : text.index("/-! ## The hypo")]
+    ours = re.findall(r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block)
+    assert Counter((int(s), f) for s, f in ours) == Counter(
+        (s, fate(s, to, level)) for s, _, level, to in sphere
+    )
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_98_are_in_the_data_set() -> None:
+    """The lists of the two cases (TwoPrimary98.lean)."""
+    stem, two = data_set()
+    sphere = stem("S0", 98)
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary98.lean"
+    ).read_text(encoding="utf-8")
+    table = Counter(
+        (
+            s,
+            "permanent"
+            if level == 9000
+            else f"hit {level}"
+            if level < 5000
+            else f"supports {10000 - level}",
+        )
+        for s, _, level, _ in sphere
+    )
+    left = Counter(s for s, _, level, _ in sphere if level == 9000)
+    assert left == Counter([6, 8, 11, 14, 14, 15, 50])
+    for name, s, r in [("Seven", 14, 7), ("Eight", 15, 8)]:
+        block = text[text.index(f"def table98{name} ") :].split("\n\n")[0]
+        ours = Counter(
+            (int(a), f)
+            for a, f in re.findall(
+                r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+            )
+        )
+        expected = (
+            table - Counter([(s, "permanent")]) + Counter([(s, f"hit {r}")])
+        )
+        assert ours == expected
+        lifts = re.findall(r"\d+", re.findall("lifts := (.*)", block)[0])
+        assert {int(x) for x in lifts} == set(left - Counter([s])) - {8}
+    # the open differential
+    assert [
+        (s, b, 10000 - level)
+        for s, b, level, to in stem("S0", 99)
+        if to == "[NULL]" and level != 9000
+    ] == [(7, "0", 7)]
+    # in S/2 the image of e_0 g A is hit by a d_3, so S/2 does not decide the d_7
+    moore = {(s, b): (level, to) for s, b, level, to in stem("C2", 98)}
+    assert moore[14, "2"] == (3, "1")
+    # lifts: permanent classes of S/2 with jump 0
+    above = {(s, b): level for s, b, level, _ in stem("C2", 99)}
+    for s in (6, 11, 14, 50):
+        assert two["1", 99, s, "0"] == ("0", 10000)
+        assert above[s, "0"] == 9000
+    # the source and the jump are not named, the jump is at most 7
+    assert two["2", 98, 14, "1"] == ("[NULL]", 7)
+    # the question that is left open
+    assert two["2", 98, 8, "1"] == ("[NULL]", 9997)
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_facts_for_the_stem_101_are_in_the_data_set() -> None:
+    """The rows and the fields of Stem101Two marked as table (TwoPrimary101.lean)."""
+    stem, two = data_set()
+    sphere, above = stem("S0", 101), stem("S0", 102)
+    compare_rows(101, sphere, {7: "permanent", 34: "hit 4"})
+    # card_out and seven: the open line; the d_4 onto (101,34)
+    assert [x for x in sphere if x[3] == "[NULL]" and x[2] != 9000] == [
+        (7, "0", 9991, "[NULL]"),
+        (34, "0", 4, "[NULL]"),
+    ]
+    assert [x for x in above if x[3] == "[NULL]" and x[2] != 9000] == [
+        (30, "0", 9996, "[NULL]")
+    ]
+    assert sum(x[0] == 34 and x[2] == 4 for x in sphere) == 2
+    assert sum(x[0] == 30 and x[2] == 9996 for x in above) == 2
+    # i_ne_zero
+    moore = {(s, b): level for s, b, level, _ in stem("C2", 101)}
+    left = [(s, b) for s, b, level, _ in sphere if level == 9000]
+    assert sorted(left) == [
+        (7, "2"),
+        (9, "1"),
+        (9, "2"),
+        (11, "1"),
+        (14, "0"),
+        (15, "0"),
+    ]
+    for s, base, target, jump in [
+        (9, "1", "3", 0),
+        (9, "2", "0", 1),
+        (11, "1", "3", 0),
+        (14, "0", "1", 0),
+    ]:
+        assert two["0", 101, s, base] == (target, 10000 - jump)
+        assert moore[s + jump, target] == 9000
+
+
+# stem: (the lines that are ours: (filtration, level in the table, fate), the open lines of the
+# stem above, the filtrations with a class that the table does not have as coming from S/2)
+TOP_CELL = {
+    70: ([(4, 9995, "supports 5"), (14, 9996, "supports 4")], [], []),
+    82: ([], [(5, 9)], []),
+    90: ([], [], [12]),
+    91: ([(9, 9000, "hit 5")], [(4, 5)], []),
+    92: ([(4, 9995, "supports 5")], [], []),
+    97: ([], [], []),
+    # TopCellStemsLow.lean
+    69: ([(9, 9000, "hit 5")], [(4, 5), (14, 4)], []),
+    73: ([(7, 9995, "supports 5")], [], []),
+    77: ([], [], [3]),
+    80: ([(5, 9996, "supports 4")], [], []),
+}
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+@pytest.mark.parametrize("n", TOP_CELL)
+def test_the_lists_for_the_top_cell_are_in_the_data_set(n: int) -> None:
+    """The tables of TopCellStems.lean and TopCellStemsLow.lean."""
+    stem, two = data_set()
+    own, above, printed = TOP_CELL[n]
+    sphere = stem("S0", n)
+    low = "Low" if n in (69, 73, 77, 80) else ""
+    text = (
+        ROOT / f"lean/AtlasOfSpheres/Theory/Conditional/TopCellStems{low}.lean"
+    ).read_text(encoding="utf-8")
+    block = text[text.index(f"def table{n} ") :].split("\n\n")[0]
+    rows = Counter(
+        (int(s), f)
+        for s, f in re.findall(
+            r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+        )
+    )
+    lifts = [
+        int(x)
+        for x in re.findall(r"\d+", re.findall("lifts := (.*)", block)[0])
+    ]
+    doubles = [
+        (int(a), int(b))
+        for a, b in re.findall(
+            r"\((\d+), (\d+)\)", re.findall("doubles := (.*)", block)[0]
+        )
+    ]
+
+    rest = list(own)
+
+    def fate(s: int, level: int, to: str) -> str:
+        for x in rest:
+            if to == "[NULL]" and x[:2] == (s, level):
+                rest.remove(x)
+                return x[2]
+        if level == 9000:
+            return "permanent"
+        assert to != "[NULL]" or level < 5000
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    assert rows == Counter(
+        (s, fate(s, level, to)) for s, _, level, to in sphere
+    )
+    assert not rest
+    assert [
+        (s, 10000 - level)
+        for s, _, level, to in stem("S0", n + 1)
+        if to == "[NULL]" and 5000 < level != 9000
+    ] == above
+    left = Counter({s: k for (s, f), k in rows.items() if f == "permanent"})
+    reached = Counter(
+        s
+        for (cell, m, s, _), (_, level) in two.items()
+        if (cell, m) == ("2", n) and level < 5000
+    )
+    for s in lifts:
+        if s in printed:
+            jump = {77: 5, 90: 2}[n]
+            assert two["2", n, s, "0"] == ("[NULL]", 10000 - jump)
+        else:
+            gone = [x for x in own if x[0] == s and x[1] == 9000]
+            assert reached[s] == left[s] + len(gone)
+    steps = {
+        (s, 10000 - level)
+        for (cell, m, s, _), (to, level) in two.items()
+        if (cell, m) == ("2", n)
+        and level > 5000
+        and (to != "[NULL]" or (n, s) == (77, 6))
+    }
+    assert set(doubles) == steps
+    assert set(lifts) | {s for s, _ in doubles} == set(left)
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_lists_for_the_stems_66_and_72_are_in_the_data_set() -> None:
+    """The tables of TopCellStemsLow.lean with rows for S -> S/2."""
+    stem, two = data_set()
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TopCellStemsLow.lean"
+    ).read_text(encoding="utf-8")
+    for n, hit in [(66, []), (72, [(12, "hit 5")])]:
+        block = text[text.index(f"def mapTable{n} ") :].split("\n\n")[0]
+        rows = Counter(
+            (int(s), f)
+            for s, f in re.findall(
+                r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+            )
+        )
+        table = Counter(
+            (
+                s,
+                "permanent"
+                if level == 9000
+                else f"hit {level}"
+                if level < 5000
+                else f"supports {10000 - level}",
+            )
+            for s, _, level, _ in stem("S0", n)
+        )
+        gone = Counter((s, "permanent") for s, _ in hit)
+        assert rows == table - gone + Counter(hit)
+        for field, cell in [("image", "0"), ("doubles", "2")]:
+            ours = Counter(
+                (int(a), int(b))
+                for a, b in re.findall(
+                    r"\((\d+), (\d+)\)",
+                    re.findall(f"{field} := (.*)", block)[0],
+                )
+            )
+            assert ours == Counter(
+                (s, 10000 - level)
+                for (c, m, s, _), (to, level) in two.items()
+                if (c, m) == (cell, n)
+                and level > 5000
+                and to != "[NULL]"
+                and not (cell == "2" and (s + 10000 - level, "hit 5") in hit)
+            )
+    # what print has to settle
+    assert [
+        (s, 10000 - level)
+        for s, _, level, to in stem("S0", 67)
+        if to == "[NULL]" and level != 9000
+    ] == [(5, 7)]
+    assert [
+        (s, 10000 - level)
+        for s, _, level, to in stem("S0", 73)
+        if to == "[NULL]" and level != 9000
+    ] == [(7, 5)]
+    assert [
+        (n, s, 10000 - level)
+        for n in (67, 73)
+        for s, _, level, to in stem("C2", n)
+        if to == "[NULL]" and 5000 < level != 9000
+    ] == [(73, 6, 7)]
+    assert two["2", 72, 6, "0"] == ("[NULL]", 9993)
+
+
+# JStems.lean: our fates for lines the table leaves open, the open lines of the stem above, the
+# lifts and doubles from print or from products with h_0, the first class of the image of J
+J_STEMS = {
+    47: ([], [], [], set(), 20),
+    51: ([], [], [], set(), 25),
+    63: ([], [], [], set(), 26),
+    67: ([(5, 9993, "permanent")], [], [], {(5, 1)}, 33),
+    71: ([], [], [3], set(), 33),
+    79: (
+        [(5, 9997, "supports 3"), (9, 9000, "hit 4")],
+        [(5, 4)],
+        [3, 8],
+        set(),
+        36,
+    ),
+    83: ([(5, 9991, "permanent")], [], [], {(5, 1)}, 41),
+    87: (
+        [
+            (5, 9989, "permanent"),
+            (7, 9993, "permanent"),
+            (10, 9996, "supports 6"),
+        ],
+        [],
+        [5],
+        {(7, 2)},
+        41,
+    ),
+    95: (
+        [(5, 9989, "permanent"), (9, 9993, "permanent")],
+        [(5, 11), (8, 3)],
+        [],
+        set(),
+        43,
+    ),
+}
+
+# lifts: filtration and base of the lines from the top cell; doubles: base and filtration of both ends
+TWO_TOWERS = {
+    74: (
+        {8, 16, 38},
+        {((6, 1), (8, 0)), ((7, 0), (8, 1)), ((14, 0), (16, 0))},
+        0,
+    ),
+    78: ({6, 9, 13}, {((8, 2), (9, 1)), ((10, 1), (13, 0))}, 1),
+    81: (
+        {5, 7, 8, 11, 13, 40, 41},
+        {((3, 0), (4, 0)), ((4, 0), (5, 1)), ((12, 0), (13, 0))},
+        0,
+    ),
+}
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+@pytest.mark.parametrize("n", TWO_TOWERS)
+def test_the_stems_with_two_towers_are_in_the_data_set(n: int) -> None:
+    """The tables and the doubles of TwoPrimaryTwoTowers.lean."""
+    stem, two = data_set()
+    lifts, doubles, hit = TWO_TOWERS[n]
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimaryTwoTowers.lean"
+    ).read_text(encoding="utf-8")
+    block = text[text.index(f"def table{n} ") :].split("\n\n")[0]
+    rows = Counter(
+        (int(s), f)
+        for s, f in re.findall(
+            r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+        )
+    )
+
+    def fate(level: int, to: str) -> str:
+        if level == 9000:
+            return "permanent"
+        assert to != "[NULL]"
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    table = Counter((s, fate(level, to)) for s, _, level, to in stem("S0", n))
+    # stem 78: one line of the table is hit, from print
+    table[8, "permanent"] -= hit
+    table[8, "hit 3"] += hit
+    assert +table == rows
+    line = re.findall(r"lifts := (.*)", block)[0]
+    assert {int(x) for x in re.findall(r"\d+", line)} == lifts
+    here = {
+        (s, b): x for (cell, m, s, b), x in two.items() if (cell, m) == ("2", n)
+    }
+    reached = Counter(s for (s, _), (_, level) in here.items() if level < 5000)
+    assert all(reached[s] == rows[s, "permanent"] for s in lifts)
+    if n == 78:
+        assert here[8, "0"][1] < 5000
+    # each double has the filtration and the class that Lean names, and there are no others
+    assert {
+        ((s, int(b)), (s + 10000 - level, int(to)))
+        for (s, b), (to, level) in here.items()
+        if level > 5000
+    } == doubles
+
+
+# doubles of the table that are not in the list: lines without a target, which only say that the
+# jump is large, a double that is a hypothesis of its own, and a double whose target is hit
+J_FILES = {71: "TwoPrimary71"}
+NO_DOUBLES = {71: {(3, 6), (4, 2)}, 79: {(3, 7), (8, 1)}}
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+@pytest.mark.parametrize("n", J_STEMS)
+def test_the_lists_with_the_image_of_j_are_in_the_data_set(n: int) -> None:
+    """The tables of JStems.lean."""
+    stem, two = data_set()
+    own, above, printed, more, start = J_STEMS[n]
+    text = (
+        ROOT
+        / f"lean/AtlasOfSpheres/Theory/Conditional/{J_FILES.get(n, 'JStems')}.lean"
+    ).read_text(encoding="utf-8")
+    block = text[text.index(f"def jTable{n} ") :].split("\n\n")[0]
+    rows = Counter(
+        (int(s), f)
+        for s, f in re.findall(
+            r"\((\d+), \.(permanent|hit \d+|supports \d+)\)", block
+        )
+    )
+
+    def numbers(field: str) -> list[int]:
+        line = re.findall(rf"{field} := (.*)", block)[0]
+        return [int(x) for x in re.findall(r"\d+", line)]
+
+    def fate(s: int, level: int, to: str) -> str:
+        for x in own:
+            if to == "[NULL]" and x[:2] == (s, level):
+                return x[2]
+        if level == 9000:
+            return "permanent"
+        assert to != "[NULL]"
+        return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
+
+    assert rows == Counter(
+        (s, fate(s, level, to)) for s, _, level, to in stem("S0", n)
+    )
+    assert [
+        (s, 10000 - level)
+        for s, _, level, to in stem("S0", n + 1)
+        if to == "[NULL]" and 5000 < level != 9000
+    ] == above
+    left = Counter({s: k for (s, f), k in rows.items() if f == "permanent"})
+    reached = Counter(
+        s
+        for (cell, m, s, _), (_, level) in two.items()
+        if (cell, m) == ("2", n) and level < 5000
+    )
+    for s in numbers("lifts"):
+        assert s in printed or reached[s] == left[s]
+    length = numbers("length")[0]
+    assert numbers("start") == [start]
+    assert [s for s in sorted(left) if s >= start] == list(
+        range(start, start + length)
+    )
+    steps = {
+        (s, 10000 - level)
+        for (cell, m, s, _), (_, level) in two.items()
+        if (cell, m) == ("2", n) and level > 5000
+    }
+    # the image of J is one tower (`JTable.steps`)
+    assert {x for x in steps if x[0] >= start} == {
+        (s, 1) for s in range(start, start + length - 1)
+    }
+    if n != 95:
+        flat = numbers("doubles")
+        doubles = set(zip(flat[::2], flat[1::2], strict=True))
+        left_out = NO_DOUBLES.get(n, set())
+        assert left_out <= steps
+        assert doubles == {x for x in steps if x[0] < start} - left_out | more
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_table_of_the_stem_23_is_in_the_data_set() -> None:
+    """The lists of TwoPrimary23.lean; the row that leaves the filtration 6 has no target there."""
+    stem, two = data_set()
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary23.lean"
+    ).read_text(encoding="utf-8")
+    block = text[text.index("def table23 ") :].split("\n\n")[0]
+    rows = Counter(re.findall(r"\((\d+), \.(\w+)(?: (\d+))?\)", block))
+    assert rows == Counter(
+        (str(s), "permanent", "")
+        if level == 9000
+        else (str(s), "hit", str(level))
+        if level < 5000
+        else (str(s), "supports", str(10000 - level))
+        for s, _, level, _ in stem("S0", 23)
+    )
+    assert not [x for x in stem("S0", 24) if x[3] == "[NULL]" and x[2] != 9000]
+
+    def steps(cell: str) -> set[tuple[int, int]]:
+        return {
+            (s, 10000 - level)
+            for (c, m, s, _), (_, level) in two.items()
+            if (c, m) == (cell, 23) and level > 5000
+        }
+
+    # the class P h_1 d_0 in filtration 9 has a line without a target for S -> S/2
+    assert steps("0") == {(4, 0), (5, 0), (9, 1)}
+    assert "image := [(4, 0), (5, 0), (9, 1)]" in block
+    assert steps("2") == {(5, 1), (6, 3), (9, 1), (10, 1), (11, 1)}
+
+
+def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
+    """The conclusions in WholeStems.lean are those of ClassicalStable/Entries.lean."""
+    folder = ROOT / "lean/AtlasOfSpheres"
+    whole = (folder / "Theory/Conditional/WholeStems.lean").read_text(
+        encoding="utf-8"
+    )
+    entries = (folder / "ClassicalStable/Entries.lean").read_text(
+        encoding="utf-8"
+    )
+
+    def conclusion(text: str, name: str) -> str:
+        body = text[text.index(f"theorem {name}") :]
+        found = re.search(
+            r"Nonempty \(StableStem \d+ ≃\+ .*?\) := by", body, re.S
+        )
+        assert found
+        return " ".join(found[0].split())
+
+    for n in (86, 93, 94, 96, 102):
+        assert conclusion(whole, f"stableStem_{n}") == conclusion(
+            entries, f"classical_stable_pi_{n} :"
+        )
+    second = (folder / "Theory/Conditional/JStems.lean").read_text(
+        encoding="utf-8"
+    )
+    for n, source in [(51, "iwx"), (83, "bix"), (87, "iwx_2023")]:
+        name = f"classical_stable_pi_{n}_{source}"
+        assert name in second
+        assert conclusion(second, f"stableStem_{n} ") == conclusion(
+            entries, f"{name} :"
+        )
+    tables = (folder / "ClassicalStable/Tables.lean").read_text(
+        encoding="utf-8"
+    )
+    for n, file in [(23, "TwoPrimary23"), (45, "TwoPrimary45"), (79, "JStems")]:
+        text = (folder / f"Theory/Conditional/{file}.lean").read_text(
+            encoding="utf-8"
+        )
+        assert conclusion(text, f"stableStem_{n}") == conclusion(
+            tables, f"iwx_stable_stems_20_90.k{n} :"
+        )
+    text = (folder / "Theory/Conditional/TwoPrimary71.lean").read_text(
+        encoding="utf-8"
+    )
+    assert conclusion(text, "stableStem_71") == conclusion(
+        entries, "classical_stable_pi_71_lwx :"
+    )
+    top = (folder / "Theory/Conditional/TopCellStems.lean").read_text(
+        encoding="utf-8"
+    )
+    for n in (70, 82, 90, 91, 92, 97):
+        name = f"classical_stable_pi_{n}_{'bix' if n == 82 else 'lwx'}"
+        assert name in top
+        assert conclusion(top, f"stableStem_{n} ") == conclusion(
+            entries, f"{name} :"
+        )
+
+
 def test_the_cards_of_the_hypotheses_are_up_to_date() -> None:
     subprocess.run(
         [sys.executable, ROOT / "scripts/conditional_cards.py"], check=True
     )
+
+
+# Fields of the structures for the stems 86 to 106 that need no card: spectral sequences, groups,
+# maps and elements that the other fields speak about, and the general facts of the cards
+# `convergence` and `finite` (finite filtrations and pages, one spectral sequence for two stems).
+DATA_FIELDS = set(
+    re.findall(
+        r"\S+",
+        """A B C D E K M M' N P R S S' T c e g h i i' j q u y σ ν nuTilde lift double equiv
+        E_eq EM_eq raises finite_A finite_B finite_C finite_M finite_M' finite_S finite_S'
+        finite_T finite_two finite_106 finite_107 finite_M_106 L U W f p r t x η η' raises_L
+        finite_L finite_N finite_T_94 finite_92 finite_93 finite_95
+        P Q R θ θ' w x' z bracket β ν finite_105 δ d v a α ε theta b""",
+    )
+)
 
 
 def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
@@ -493,4 +1644,55 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "lifts109",
         "Stem109Two.diff_108",
         "Stem109Two.tower",
+        "HasOddPart.odd",
+        "Lifts.lifts",
+        "Hypotheses.tower",
+        "Lifts.two_q",
+        "Stem98Two",
+        "table98Seven",
+        *(f"table{n}" for n in TOP_CELL),
+        *(f"jTable{n}" for n in J_STEMS),
+        "Splitting.e_top",
+        "Splitting.jTower",
+        "mapTable66",
+        "mapTable72",
+        "table23",
+        "table74",
+        "table78",
+        "table81",
     } <= cards
+    # the stems 86 to 106: a field with a type of its own is data, the others are statements
+    for file, structures in [
+        (
+            "TwoPrimary105.lean",
+            ["Stem98", "CSigmaLift", "SigmaMultiple", "Stem105Two"],
+        ),
+        ("TwoPrimary106.lean", ["Stem106Two"]),
+        ("TwoPrimary94.lean", ["Stem94Two"]),
+        ("TwoPrimary93.lean", ["ThetaBracket", "Stem93Two"]),
+        ("TwoPrimary102.lean", ["Stem102Two"]),
+        ("TwoPrimary96.lean", ["Stem96Two"]),
+        ("TwoPrimary86.lean", ["Stem86Two"]),
+        ("TwoPrimary101.lean", ["Stem101Two"]),
+        ("TwoPrimary23.lean", ["Stem23Two"]),
+        ("TwoPrimary45.lean", ["Stem45Two"]),
+        ("TwoPrimary71.lean", ["Stem71Two"]),
+        (
+            "TwoPrimaryTwoTowers.lean",
+            ["Stem74Two", "Stem78Two", "Stem81Two"],
+        ),
+    ]:
+        shown = {
+            x.split("#")[1]
+            for r in yaml.safe_load(text)["inputs"]
+            for x in [r["lean"], *r.get("with", [])]
+        }
+        source = (folder / file).read_text(encoding="utf-8")
+        for structure in structures:
+            body = source[source.index(f"structure {structure} ") :]
+            body = body[: body.index("\n\n")]
+            fields = set(re.findall(r"^  (\w+'?) :", body, re.M))
+            missing = {
+                f for f in fields if f"{structure}.{f}" not in shown
+            } - DATA_FIELDS
+            assert not missing, (structure, missing)
