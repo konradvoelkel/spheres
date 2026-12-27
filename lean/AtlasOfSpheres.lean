@@ -123,6 +123,8 @@ import AtlasOfSpheres.Theory.Conditional.TwoPrimary96Model
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary98
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary98Model
 import AtlasOfSpheres.Theory.Conditional.WholeStems
+import AtlasOfSpheres.Theory.Conditional.WholeStemsLow
+import AtlasOfSpheres.Theory.Conditional.WholeStemsTo80
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitCheck
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitData
 import AtlasOfSpheres.Theory.Steenrod.MotivicBitExt

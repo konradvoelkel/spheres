@@ -1163,6 +1163,7 @@ TOP_CELL = {
     92: ([(4, 9995, "supports 5")], [], []),
     97: ([], [], []),
     # TopCellStemsLow.lean
+    68: ([], [], [7]),
     69: ([(9, 9000, "hit 5")], [(4, 5), (14, 4)], []),
     73: ([(7, 9995, "supports 5")], [], []),
     77: ([], [], [3]),
@@ -1177,7 +1178,7 @@ def test_the_lists_for_the_top_cell_are_in_the_data_set(n: int) -> None:
     stem, two = data_set()
     own, above, printed = TOP_CELL[n]
     sphere = stem("S0", n)
-    low = "Low" if n in (69, 73, 77, 80) else ""
+    low = "Low" if n in (68, 69, 73, 77, 80) else ""
     text = (
         ROOT / f"lean/AtlasOfSpheres/Theory/Conditional/TopCellStems{low}.lean"
     ).read_text(encoding="utf-8")
@@ -1228,8 +1229,8 @@ def test_the_lists_for_the_top_cell_are_in_the_data_set(n: int) -> None:
     )
     for s in lifts:
         if s in printed:
-            jump = {77: 5, 90: 2}[n]
-            assert two["2", n, s, "0"] == ("[NULL]", 10000 - jump)
+            base, jump = {68: ("0,1", 6), 77: ("0", 5), 90: ("0", 2)}[n]
+            assert two["2", n, s, base] == ("[NULL]", 10000 - jump)
         else:
             gone = [x for x in own if x[0] == s and x[1] == 9000]
             assert reached[s] == left[s] + len(gone)
@@ -1357,6 +1358,7 @@ TWO_TOWERS = {
         {((3, 0), (4, 0)), ((4, 0), (5, 1)), ((12, 0), (13, 0))},
         0,
     ),
+    85: ({7, 9, 11, 14, 17}, {((13, 0), (14, 1))}, 0),
 }
 
 
@@ -1380,7 +1382,7 @@ def test_the_stems_with_two_towers_are_in_the_data_set(n: int) -> None:
     def fate(level: int, to: str) -> str:
         if level == 9000:
             return "permanent"
-        assert to != "[NULL]"
+        assert to != "[NULL]" or level < 5000
         return f"hit {level}" if level < 5000 else f"supports {10000 - level}"
 
     table = Counter((s, fate(level, to)) for s, _, level, to in stem("S0", n))
@@ -1394,15 +1396,25 @@ def test_the_stems_with_two_towers_are_in_the_data_set(n: int) -> None:
         (s, b): x for (cell, m, s, b), x in two.items() if (cell, m) == ("2", n)
     }
     reached = Counter(s for (s, _), (_, level) in here.items() if level < 5000)
-    assert all(reached[s] == rows[s, "permanent"] for s in lifts)
+    # stem 85: two classes come from the top cell by statements from print
+    printed = {7: 1, 14: 1} if n == 85 else {}
+    assert all(
+        reached[s] + printed.get(s, 0) == rows[s, "permanent"] for s in lifts
+    )
     if n == 78:
         assert here[8, "0"][1] < 5000
     # each double has the filtration and the class that Lean names, and there are no others
     assert {
         ((s, int(b)), (s + 10000 - level, int(to)))
         for (s, b), (to, level) in here.items()
-        if level > 5000
+        if level > 5000 and to != "[NULL]"
     } == doubles
+    # stem 85: the table leaves three rows open
+    assert {
+        (s, int(b), 10000 - level)
+        for (s, b), (to, level) in here.items()
+        if level > 5000 and to == "[NULL]"
+    } == ({(5, 1, 2), (7, 0, 4), (14, 0, 3)} if n == 85 else set())
 
 
 # doubles of the table that are not in the list: lines without a target, which only say that the
@@ -1553,6 +1565,28 @@ def test_the_whole_stems_have_the_statements_of_the_entries() -> None:
         assert conclusion(text, f"stableStem_{n}") == conclusion(
             tables, f"iwx_stable_stems_20_90.k{n} :"
         )
+    text = (folder / "Theory/Conditional/WholeStemsTo80.lean").read_text(
+        encoding="utf-8"
+    )
+    for n in re.findall(r"^theorem stableStem_(\d+) ", text, re.M):
+        assert conclusion(text, f"stableStem_{n} ") == conclusion(
+            tables, f"iwx_stable_stems_20_90.k{n} :"
+        )
+    # the stems whose 2-primary group is in CompleteStems.lean
+    text = (folder / "Theory/Conditional/WholeStemsLow.lean").read_text(
+        encoding="utf-8"
+    )
+    complete = COMPLETE.read_text(encoding="utf-8")
+    low = re.findall(r"^theorem stableStem_(\d+) ", text, re.M)
+    assert low == re.findall(r"^theorem twoPrimary_stem(\d+) ", complete, re.M)
+    assert len(low) == 65
+    for n in low:
+        name = re.findall(
+            rf"whole stem \$`{n}`\*, the statement\s+of\s+`(.*?)`", text
+        )[0]
+        assert conclusion(text, f"stableStem_{n} ") == conclusion(
+            entries if name.startswith("classical") else tables, f"{name} :"
+        )
     text = (folder / "Theory/Conditional/TwoPrimary71.lean").read_text(
         encoding="utf-8"
     )
@@ -1660,6 +1694,7 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         "table74",
         "table78",
         "table81",
+        "table85",
     } <= cards
     # the stems 86 to 106: a field with a type of its own is data, the others are statements
     for file, structures in [
@@ -1679,7 +1714,7 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         ("TwoPrimary71.lean", ["Stem71Two"]),
         (
             "TwoPrimaryTwoTowers.lean",
-            ["Stem74Two", "Stem78Two", "Stem81Two"],
+            ["Stem74Two", "Stem78Two", "Stem81Two", "Stem85Two"],
         ),
     ]:
         shown = {
