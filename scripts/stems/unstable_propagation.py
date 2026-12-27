@@ -1432,6 +1432,7 @@ DERIVED = {
     "unstable_groups_stems_33_50",
     "unstable_compared_groups_stems_34_49",
     "integral_unstable_stems_33_42",
+    "integral_unstable_stems_43_50",
 }
 
 
