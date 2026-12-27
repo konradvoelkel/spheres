@@ -131,14 +131,14 @@ g = (24,m+2), N' = 24/g, t = (2m+3)!/N' for m odd and 2(2m+3)!/N' for m even, r 
 
 For b = 0 this is the sheaf π_n(SL_n) itself. Example: **π_3(SL_3) = K_6/3 ⊕ K_5/12 ⊕ K_3/6 ⊕ K^ind_4**, and K^ind_4 has the layers H^{2,3} and H^{0,2}.
 
-*Not checked in detail, and not in the atlas:* for π_{n+1}(SL_n), n ≥ 4, w ≤ −4, one expects products as in §3 with raised indices, and the quotient K^Q_{1−w} modulo its pieces q ≥ −w.
+The third sheaf π_{n+1}(SL_n) in the weights w ≤ −4: §8.
 
 **Sp_{2m}, m ≥ 1.** §4 holds for m = 1 too: d = 4, the 1-stem is stable there (Asok–Bachmann–Hopkins, Theorem 7.2.1, d ≥ 4), a ≡ ±3, g = 3, r = 12, and ηv = 6c is η³ = 6ν'. One weight further, w = −4, weight 2m−2:
 
 - The bottom is as before, its divisible part H^{3,4} covered by GW_5.
 - The bottom gets no more relations (†): GW_5 covers H^{3,4}, as the forgetful map after the hyperbolic one is 2 there and the cell gives (2m+1)!; symbols times constants of contraction 4 to 6 give nothing, as those constants are 0 or go to 0.
 - m odd: GW^2_4 has the layers K_4, K_2/2, K_1/2 and H^{0,2} (Theorem 2.38 of Röndigs–Spitzweck–Østvær together with Du, arXiv 2612.28733v1, Proposition 7.12, which does not assume H^{0,2} = 0). The Z/2 of GW^1_3 is no further layer, as it injects into K_3^ind(Q̄) (†). Let v' be the constant of order 2 in weight 2m−1 (§4, w = −3). ηv' = v: the kernel of η on GW^n_j is H(K_j), and v' is not in it (†); over C they realize to xη and xη². Λ = c·K_3 + v·K_2 + v'·K_1 + H^{0,2}.
-- m even: GW^0_4 = K^MW_4 . H^{0,2}, and Λ = I⁵ ⊕ c·K_3 ⊕ H^{0,2}.
+- m even: GW^0_4 = K^MW_4 . H^{0,2} ([`motivic-groups-exceptional-lower.md`](motivic-groups-exceptional-lower.md) §6), and Λ = I⁵ ⊕ c·K_3 ⊕ H^{0,2}.
 - H^{0,2} is uniquely divisible and the rest has bounded exponent or (I⁵, K_j/N) exponent 2 and N, so it is a direct summand.
 
 | m | w = −4, weight 2m−2 |
@@ -168,3 +168,28 @@ So for m = 1 **the whole sheaf π_3(S^{3,2}) = π_3(SL_2)**, under (Q̄), from w
 - *§6, SL_3 → SL_4 → A⁴∖0* (†) gives the layers of π_3(SL_3) again, without the cells of SL/SL_3: π_4(A⁴∖0) hits K_6/3, and π_3(SL_4) = T_5 . K^Q_4 leaves K_5/12, K_3/6 and K^ind_4.
 - *§6, rationally*: π_3(S^{3,2}) ⊗ Q = H^{0,2} ⊗ Q, as Asok–Fasel–Hopkins prove (arXiv 1909.05185v3, Corollary 5.3.7).
 - *§6, weight 0*: the image of GW^2_4 in the bottom of π_2(SL_2) is 6h·K^MW_4, as in Du's Theorem C.
+
+## 8. The third unstable sheaf of SL_n in all lower weights
+
+Written in one session and gone through by another, which confirmed every row, replaced one false sentence on the stems of low weight and supplied the steps marked (*).
+
+Under (Q̄), n ≥ 4, w ≤ −3, that is b ≤ n − 2. For j ≥ 4 let L_j be the quotient of K^Q_j by its pieces H^{2q−j,q} with q ≥ j − 1; it is a successive extension of H^{2q−j,q}, 2 ≤ q ≤ j − 2, all divisible. (L_4 = H^{0,2}; L_5 has the layers H^{1,3} and H^{−1,2}.) Then **π_{n+1}(SL_n)_{−b} = prod_w ⊕ L_{1−w}**:
+
+| n | prod_w |
+|---|---|
+| 0 mod 8 | K_{4−w}/2 ⊕ K_{3−w}/r ⊕ K_{2−w}/T ⊕ [K_{1−w}/g ǀ K_{−w}/2 ǀ K_{−1−w}/2 ǀ K_{−2−w}/n!] ⊕ K_{−w}/R |
+| 4 mod 8 | K_{4−w}/2 ⊕ K_{3−w}/r ⊕ K_{2−w}/T ⊕ [K_{1−w}/g ǀ K_{−w}/R] ⊕ [K_{−w}/2 ǀ K_{−1−w}/2 ǀ K_{−2−w}/n!] |
+| 2 mod 4 | K_{3−w}/r ⊕ K_{2−w}/T ⊕ [K_{1−w}/g ǀ K_{−w}/R] ⊕ [K_{−w}/2 ǀ K_{−1−w}/2 ǀ K_{−2−w}/n!] |
+| 1 mod 8 | [K_{4−w}/2 ǀ K_{3−w}/r] ⊕ K_{2−w}/T ⊕ K_{1−w}/g' ⊕ K_{−w}/(R/2) ⊕ K_{−2−w}/n! |
+| 5 mod 8 | [K_{4−w}/2 ǀ K_{3−w}/r ǀ K_{2−w}/T] ⊕ [K_{1−w}/g' ǀ K_{−w}/(R/2)] ⊕ K_{−2−w}/n! |
+| 3 mod 8 | K_{3−w}/r ⊕ K_{2−w}/T ⊕ K_{1−w}/g' ⊕ K_{−w}/(R/2) ⊕ K_{−2−w}/n! |
+| 7 mod 8 | [K_{3−w}/r ǀ K_{2−w}/T] ⊕ K_{1−w}/g' ⊕ K_{−w}/(R/2) ⊕ K_{−2−w}/n! |
+
+For w = −3 this is the table of §3, for n = 3 and w = −4 it is `motivic-groups-small-rank.md` §9.
+
+*Proof.* Put j = 1 − w. V_w is an extension of Λ = ker(K^Q_j → π_{n+1}(SL/SL_n)_{−b}) by P/K^Q_{j+1}.
+(i) *P/K^Q_{j+1}.* P is made of the 2-stem of cell 0, the 1-stem of cell 1, the 0-stem of cell 2. The divisible parts are H^{j−3,j−1} (cell 0) and H^{j−1,j} (cell 1); in every weight the 1-stem maps onto π_1 of the very effective cover kq with the kernel K_{2−w}/24 (Röndigs–Spitzweck–Østvær, Theorem 4.1), and the kernel of the 2-stem to π_2(kq) is that of their Theorem 5.8; by their Lemmas 2.30 to 2.37, 3.19 and 3.22 the layers are the same in every weight, and the slice s_0 = HZ gives the only divisible one (*). The spheres are in the stable range in weight 0 too: the fibre of S^{9,5} → QS^{9,5} is in O(S^{17,10}) (*). The pieces q = j − 1 and q = j of K^Q_{j+1}, which are H^{j−3,j−1} and H^{j−1,j}, cover them, by n! and (n+1)! up to units. K_{j+1} acts on cell 2 as before. The pieces q ≤ j − 2 are divisible and go to 0 modulo the image of the others, as that quotient has bounded exponent. The kernels of the maps on the divisible parts consist of products of symbols with constants of finite order of the weights that occur for w ≥ −3; they give no relation that is not in the table for w = −3.
+(ii) *Λ.* On K_j the map is R or R/2 on cell 1, which leaves e·K_{j−1}. The piece q = j − 1, H^{j−2,j−1}, goes to the same sheaf on cell 0 by n!, which leaves c·K_{j−3}, with ηc = θ for n even and 0 for n odd. The image of the pieces q ≤ j − 2 is 0 modulo that of the others, so Λ → L_j is onto.
+(iii) *The splitting.* prod_w has a bounded exponent e. The multiplication by e on V factors as φ : L_j → V. L_j[e] is a successive extension of the sheaves K_i/e, i = 2q − j − 1 ≤ j − 5. φ maps L_j[e] into prod_w, as L_j → V → L_j is e (*). Over Q̄ a map K_i/e → prod_w is a constant of prod_{w+i}(Q̄), w + i ≤ −4, and prod_w(Q̄) = 0 for w ≤ −3. So φ kills L_j[e], φ = e·σ, and σ is a section. ∎
+
+*Tests.* Contraction takes w to w + 1: L_j contracts to L_{j−1}, as H^{2q−j−1,q−1} is the piece q − 1 of K^Q_{j−1}, and H^{i,1} = 0 for i ≤ 0. Rationally SL_n has K_{d}-pieces of the degrees d = 2, …, n, which give H^{2d−(n+2),d} in π_{n+1}: for b = 0, j = n + 2, these are the pieces 2 ≤ q ≤ n = j − 2 of L_{n+2}.
