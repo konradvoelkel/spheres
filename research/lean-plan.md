@@ -40,7 +40,7 @@ The roadmaps to watch, all pull requests of `TauCetiProject/TauCetiRoadmap`:
 | Grothendieck–Witt and Witt rings, $K^{MW}$ | our draft `research/roadmaps/MilnorWittKTheory/`, `QuadraticFormInvariantsPartII` |
 
 **Paused until then**, not abandoned: the rest of the Betti realization functor; the completed $C_2$-sphere; the values $\pi_{b,b}$ of the smash powers of
-$\mathbb{G}_m$; stability (§3.6); model structures and base change for motivic spaces; the rational homology of $K(\mathbb{Z},n)$ and Serre's rational theorem.
+$\mathbb{G}_m$; stability (§3.6); model structures and base change for motivic spaces.
 **The pause ends** when #5273 and #7211 are merged and two questions are answered: who owns `GW` of symmetric bilinear forms, and where Morel's unstable theory
 goes. Then the statements move onto TauCeti's definitions, with §3.2 as the checklist.
 
@@ -175,12 +175,6 @@ $H_{m+1}(K;H_0F)\to H_{m-d}(K;H_dF)\to H_m(E)\to H_m(K;H_0F)\to H_{m-d-1}(K;H_dF
 3. any base, by `arbitraryBaseSerreSpectralSequence…TwistedHomology` and `serreSpectralObjectPullbackAbutmentIso` (80 to 150 lines). Bundles over CW complexes
    do not need it.
 
-**Serre's rational theorem** (`serre_rational_*`; ours, paused, needs the sequence above). For odd $n$ by induction: if $S^n\to K(\mathbb{Z},n)$ is a rational
-homology isomorphism, the fibration $K(\mathbb{Z},n)\to *\to K(\mathbb{Z},n+1)$ gives $K(\mathbb{Z},n+1)$ the Betti numbers of $\Omega S^{n+2}$. The map
-$\Omega S^{n+2}\to K(\mathbb{Z},n+1)$ is not zero in the degrees $j(n+1)$, because $(S^{n+1})^j\to K(\mathbb{Z},n+1)$ pulls the $j$-th power of the generator back to
-$j!$ times the top class. So it is an isomorphism, its fibre is rationally acyclic, and the rational Hurewicz theorem gives $\pi_i(S^{n+2})\otimes\mathbb{Q}=0$. For
-even $n$ the unit tangent bundle $S^{n-1}\to V\to S^n$ has the rational homology of $S^{2n-1}$.
-
 **Blakers–Massey, and Freudenthal for $n$-connected spaces.** No atlas statement depends on them, and TauCeti plans them. The route is Rezk's
 ([*Proof of the Blakers–Massey theorem*](https://rezk.web.illinois.edu/freudenthal-and-blakers-massey.pdf), 19 January 2015, 9 pages, read in full) with one change
 (ours, not checked in Lean): his fibrewise truncation and descent (1.11–1.16) are replaced by Hatcher, Proposition 4K.1 (pp. 476–478), which only subdivides a cube.
@@ -221,6 +215,9 @@ of the build before stating 1,864 and 5,100 classes.
 
 ### 3.5 Over $C_2$
 
+- **The forgetful map in other weights.** `EquivariantForget.lean` splits $\pi^{C_2}_{s,0}\cong\pi_s\oplus\pi^{C_2}_{s+1,1}$ for $s\ge0$, so the cells `s1_w0` and
+  `s2_w1` of Araki and Iriye say the same, and so do `s2_w0` and `s3_w1`, up to the known stem. Missing for both: $\pi^{C_2}_{2,1}\cong\mathbb{Z}/2\oplus\pi_1$, in other words
+  the stable stem $\pi_1$ of $\mathbb{RP}^\infty_+$.
 - **`s1_w2`, $\pi^{C_2}_{1,2}=0$** (by hand, not in Lean): at the edge of the equivariant suspension theorem $\pi_{p+1}(S^p)=\mathbb{Z}/2$ maps onto the group, and its generator is the
   image of η under the fibre inclusion. The equivariant Hopf map $S^{1+2\sigma}\to S^{1+\sigma}$ has underlying class η, so by naturality this image is the Hopf map
   composed with a class of $\pi^{C_2}_{0,1}=0$. Missing: that Hopf map, its underlying class, the naturality. $\pi^{C_2}_{2,3}=0$ is the same with $\eta^2$.

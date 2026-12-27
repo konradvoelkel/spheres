@@ -98,7 +98,7 @@ Value: Z. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/araki_ir
 theorem araki_iriye_low_stems.s1_w1 :
     Nonempty (C2StablePi 1 1 ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StablePi_one_one
 -- ATLAS-STUB-END: araki_iriye_low_stems.s1_w1
 
 -- ATLAS-STUB-BEGIN: araki_iriye_low_stems.s1_w2  sha256:484612d5e8d3ccc2

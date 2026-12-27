@@ -307,6 +307,7 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `EquivariantRationalSteps.lean` | The exact sequences of `Map_*(S^{bσ}, X)^{C₂}` around stem `0`, up to torsion: where the generator of `C₂` acts on `π_*(Ω^{cσ} X)` by the inverse, the boundary of a class of the fibre is twice that class |
 | `EquivariantRepSign.lean` | The generator of `C₂` acts on `π_p(S^{p,q})` by `(-1)^q`, and on `π_{p-c}(Ω^{cσ} S^{p,q})` by `(-1)^{c+q}` |
 | `EquivariantRational.lean` | **The rational `C₂`-equivariant stable stems**: `π^{C₂}_{s,w} ⊗ ℚ` is `ℚ` for `s = w ≠ 0` and for `s = 0`, `w ≠ 0` even, and `π^{C₂}_{s,w}` is torsion for all other `(s, w) ≠ (0, 0)`; hence `π^{C₂}_{1,4j} ≅ (ℤ/2)²` |
+| `EquivariantForget.lean` | The boundary map over the fixed points is their inclusion; the forgetful map `π^{C₂}_{s,0} → π_s` splits: `π^{C₂}_{s,0} ≅ π_s ⊕ π^{C₂}_{s+1,1}` for `s ≥ 0`, and **`π^{C₂}_{1,1} ≅ ℤ`** |
 | `EquivariantCompression.lean` | The equivariant Whitehead theorem for the spheres `S^{bσ}`, in a range: a based `C₂`-map that is `m₁`-connected on the fixed points and `m₂`-connected on the underlying spaces induces a map of `Map_*(S^{bσ}, −)^{C₂}` that is bijective on `π_n` for `n < m₁`, `n + b < m₂`, cell by cell |
 | `EquivariantFixedPoints.lean` | The fixed-point map of the `C₂`-equivariant stable stems |
 | `EquivariantGroups.lean` | `SU(n)` with complex conjugation and `Sp(n)` with conjugation by `i` as `C₂`-spaces, which matrices are fixed, and their homotopy groups `C2SUPi`, `C2SpPi` |
