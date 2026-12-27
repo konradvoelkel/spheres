@@ -253,7 +253,7 @@ VALID: dict[str, Callable[[Names], list[str]]] = {
     "classical_sp": _sphere_valid,
     "motivic_sl": _split_group_valid,
     "motivic_sp": lambda v: [*_split_group_valid(v), f"{v['n']} % 2 = 0"],
-    "motivic_spin": _split_group_valid,
+    "motivic_spin": lambda v: [f"3 ≤ {v['n']}", *_split_group_valid(v)[1:]],
     "motivic_exceptional": lambda v: [
         *_split_group_valid(v),
         " ∨ ".join(f"{v['n']} = {n}" for n in EXCEPTIONAL),

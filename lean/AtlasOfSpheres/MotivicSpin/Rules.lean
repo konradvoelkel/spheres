@@ -11,51 +11,51 @@ namespace AtlasOfSpheres.MotivicSpin
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: mspin_connected  sha256:c38fd424b34979e5
+-- ATLAS-STUB-BEGIN: mspin_connected  sha256:41212a68768817aa
 /-- Atlas vanishing rule `mspin_connected`: $`\operatorname{Spin}_n` is $`\mathbb{A}^1`-connected.
 Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/r/mspin_connected/). -/
-theorem mspin_connected (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : a = b) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+theorem mspin_connected (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : a = b) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
     SetSheaf.Iso (UnstablePiSet k (MotSpin k n.toNat) a.toNat b.toNat) (AbSheaf.toSet (ZeroSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_connected
 
--- ATLAS-STUB-BEGIN: mspin_pi1_vanishing  sha256:c1e45132924a6229
+-- ATLAS-STUB-BEGIN: mspin_pi1_vanishing  sha256:1b407e9b150bbce8
 /-- Atlas vanishing rule `mspin_pi1_vanishing`: $`\pi_1` of $`\operatorname{Spin}_n`, $`n\geq6`, vanishes in weights above $`2`.
 Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/r/mspin_pi1_vanishing/). -/
-theorem mspin_pi1_vanishing (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : n ≥ 6 ∧ a = b + 1 ∧ b ≥ 3) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+theorem mspin_pi1_vanishing (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : n ≥ 6 ∧ a = b + 1 ∧ b ≥ 3) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
     GrpSheaf.Iso (UnstablePiGrp k (MotSpin k n.toNat) a.toNat b.toNat) (AbSheaf.toGrp (ZeroSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_pi1_vanishing
 
--- ATLAS-STUB-BEGIN: mspin_pi2_vanishing  sha256:911f646bc4968d97
+-- ATLAS-STUB-BEGIN: mspin_pi2_vanishing  sha256:f50732b4833cbcbe
 /-- Atlas vanishing rule `mspin_pi2_vanishing`: $`\pi_2` of $`\operatorname{Spin}_n`, $`n\geq7`, vanishes in positive weight.
 Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/r/mspin_pi2_vanishing/). -/
-theorem mspin_pi2_vanishing (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n a b : ℤ) (h : n ≥ 7 ∧ a - b = 2 ∧ b ≥ 1) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+theorem mspin_pi2_vanishing (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n a b : ℤ) (h : n ≥ 7 ∧ a - b = 2 ∧ b ≥ 1) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
     AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) a.toNat b.toNat) (ZeroSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_pi2_vanishing
 
--- ATLAS-STUB-BEGIN: mspin_4_splitting  sha256:ca92df0378eefe05
+-- ATLAS-STUB-BEGIN: mspin_4_splitting  sha256:09df745ffc8ffb99
 /-- Atlas direct sum rule `mspin_4_splitting`: $`\operatorname{Spin}_4` is $`\operatorname{SL}_2\times\operatorname{SL}_2`.
 Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
 Value: a direct sum of cells. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/r/mspin_4_splitting/). -/
-theorem mspin_4_splitting (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : n = 4) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+theorem mspin_4_splitting (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : n = 4) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
     (SetSheaf.Iso (UnstablePiSet k (MotSpin k n.toNat) a.toNat b.toNat) (SetSheaf.prod (UnstablePiSet k (MotSphere k 3 2) a.toNat b.toNat) (UnstablePiSet k (MotSphere k 3 2) a.toNat b.toNat))) ∧ (∀ _ : b.toNat + 1 ≤ a.toNat, GrpSheaf.Iso (UnstablePiGrp k (MotSpin k n.toNat) a.toNat b.toNat) (GrpSheaf.prod (UnstablePiGrp k (MotSphere k 3 2) a.toNat b.toNat) (UnstablePiGrp k (MotSphere k 3 2) a.toNat b.toNat))) ∧ (∀ _ : b.toNat + 2 ≤ a.toNat, AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) a.toNat b.toNat) (AbSheaf.sum (UnstablePi k (MotSphere k 3 2) a.toNat b.toNat) (UnstablePi k (MotSphere k 3 2) a.toNat b.toNat))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_4_splitting
 
--- ATLAS-STUB-BEGIN: mspin_8_splitting  sha256:cd3b96b04104b7a1
+-- ATLAS-STUB-BEGIN: mspin_8_splitting  sha256:01a591421a945833
 /-- Atlas direct sum rule `mspin_8_splitting`: $`\operatorname{Spin}_8` is $`\operatorname{Spin}_7\times S^{7,4}`.
 Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
 Value: a direct sum of cells. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/r/mspin_8_splitting/). -/
-theorem mspin_8_splitting (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : n = 8) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+theorem mspin_8_splitting (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : n = 8) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
     (SetSheaf.Iso (UnstablePiSet k (MotSpin k n.toNat) a.toNat b.toNat) (SetSheaf.prod (UnstablePiSet k (MotSpin k 7) a.toNat b.toNat) (UnstablePiSet k (MotSphere k 7 4) a.toNat b.toNat))) ∧ (∀ _ : b.toNat + 1 ≤ a.toNat, GrpSheaf.Iso (UnstablePiGrp k (MotSpin k n.toNat) a.toNat b.toNat) (GrpSheaf.prod (UnstablePiGrp k (MotSpin k 7) a.toNat b.toNat) (UnstablePiGrp k (MotSphere k 7 4) a.toNat b.toNat))) ∧ (∀ _ : b.toNat + 2 ≤ a.toNat, AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) a.toNat b.toNat) (AbSheaf.sum (UnstablePi k (MotSpin k 7) a.toNat b.toNat) (UnstablePi k (MotSphere k 7 4) a.toNat b.toNat))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

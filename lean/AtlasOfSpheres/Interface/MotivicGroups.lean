@@ -161,30 +161,40 @@ def motSLFourSpin (k : Type u) [CommRing k] : MotSL k 4 ≅ MotSpin k 6 := grpSp
 /-- `Sp₄ ≅ Spin₅` on the pointed motivic spaces. -/
 def motSpFourSpin (k : Type u) [CommRing k] : MotSp k 4 ≅ MotSpin k 5 := grpSpaceIso _ spFourSpin
 
-/-- The isomorphism `SLₙ ≅ Spinₘ` for `(n, m) = (2, 3)` and `(4, 6)`. -/
-def motSLInSpinMap (k : Type u) [CommRing k] (n m : ℕ) (h : n = 2 ∧ m = 3 ∨ n = 4 ∧ m = 6) :
-    MotSL k n ⟶ MotSpin k m :=
-  if h₂ : n = 2 ∧ m = 3 then
-    eqToHom (by rw [h₂.1]) ≫ (motSLTwoSpin k).hom ≫ eqToHom (by rw [h₂.2])
+/-- The isomorphisms `SL₂ ≅ Spin₃` and `SL₄ ≅ Spin₆`, with the rank `3n/2` of the target. -/
+def motSLInSpinMap (k : Type u) [CommRing k] (n : ℕ) (hn : n = 2 ∨ n = 4) :
+    MotSL k n ⟶ MotSpin k (3 * n / 2) :=
+  if h₂ : n = 2 then
+    eqToHom (by rw [h₂]) ≫ (motSLTwoSpin k).hom ≫ eqToHom (by rw [h₂])
   else
-    have h₄ : n = 4 ∧ m = 6 := h.resolve_left h₂
-    eqToHom (by rw [h₄.1]) ≫ (motSLFourSpin k).hom ≫ eqToHom (by rw [h₄.2])
+    have h₄ : n = 4 := hn.resolve_left h₂
+    eqToHom (by rw [h₄]) ≫ (motSLFourSpin k).hom ≫ eqToHom (by rw [h₄])
 
-/-- `π_{a,b}(SLₙ)(k) → π_{a,b}(Spinₘ)(k)` for `(n, m) = (2, 3)` and `(4, 6)`, induced by the
+/-- For `n = 2` it is `SL₂ ≅ Spin₃`. -/
+lemma motSLInSpinMap_two (k : Type u) [CommRing k] :
+    motSLInSpinMap k 2 (.inl rfl) = (motSLTwoSpin k).hom :=
+  (Category.id_comp _).trans (Category.comp_id _)
+
+/-- For `n = 4` it is `SL₄ ≅ Spin₆`. -/
+lemma motSLInSpinMap_four (k : Type u) [CommRing k] :
+    motSLInSpinMap k 4 (.inr rfl) = (motSLFourSpin k).hom :=
+  (Category.id_comp _).trans (Category.comp_id _)
+
+/-- `π_{a,b}(SLₙ)(k) → π_{a,b}(Spin_{3n/2})(k)` for `n = 2` and `n = 4`, induced by the
 isomorphisms `SL₂ ≅ Spin₃` and `SL₄ ≅ Spin₆`, for every `a ≥ b`. The map of the atlas map
 `msl_in_mspin`. -/
-def motSLInSpin (k : Type u) [CommRing k] (n m a b : ℕ) (hn : n = 2 ∧ m = 3 ∨ n = 4 ∧ m = 6)
+def motSLInSpin (k : Type u) [CommRing k] (n a b : ℕ) (hn : n = 2 ∨ n = 4)
     (h : b ≤ a) : (UnstablePiSet k (MotSL k n) a b h).sections →
-      (UnstablePiSet k (MotSpin k m) a b h).sections :=
-  motivicMapSet k (motSLInSpinMap k n m hn) a b h
+      (UnstablePiSet k (MotSpin k (3 * n / 2)) a b h).sections :=
+  motivicMapSet k (motSLInSpinMap k n hn) a b h
 
 /-- `SL₂ ≅ Spin₃` and `SL₄ ≅ Spin₆` are bijective on every homotopy sheaf. -/
-theorem bijective_motSLInSpin (k : Type u) [CommRing k] (n m a b : ℕ)
-    (hn : n = 2 ∧ m = 3 ∨ n = 4 ∧ m = 6) (h : b ≤ a) :
-    Function.Bijective (motSLInSpin k n m a b hn h) := by
-  have : IsIso (motSLInSpinMap k n m hn) := by
-    rw [motSLInSpinMap]
-    split_ifs <;> infer_instance
+theorem bijective_motSLInSpin (k : Type u) [CommRing k] (n a b : ℕ)
+    (hn : n = 2 ∨ n = 4) (h : b ≤ a) : Function.Bijective (motSLInSpin k n a b hn h) := by
+  have : IsIso (motSLInSpinMap k n hn) := by
+    rcases hn with rfl | rfl
+    · rw [motSLInSpinMap_two]; infer_instance
+    · rw [motSLInSpinMap_four]; infer_instance
   exact bijective_motivicMapSet k _ a b h
 
 /-- `π_{a,b}(Sp₄)(k) → π_{a,b}(Spin₅)(k)`, induced by the isomorphism `Sp₄ ≅ Spin₅`, for every
