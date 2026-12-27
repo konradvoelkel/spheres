@@ -328,6 +328,22 @@ def test_a_long_quotation(where: str) -> None:
     assert findings(d) == [("E046", where)]
 
 
+@pytest.mark.parametrize(
+    "where",
+    [
+        "notes[why].citations[0]",
+        "problems[prob].history[0]",
+        "vocabularies.techniques[hurewicz].summary.citations[0]",
+        "vocabularies.techniques[hurewicz].example.citations[0]",
+    ],
+)
+def test_a_citation_without_its_place(where: str) -> None:
+    """E046: beside a text of ours each citation has a locator."""
+    d = full()
+    put(d, f"{where}.locator", None)
+    assert findings(d) == [("E046", where)]
+
+
 def test_bases_that_specialize_each_other() -> None:
     """E022: also through a third one, and the walk ends when a cycle is above a base, not through it."""
     d = full()
