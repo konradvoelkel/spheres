@@ -13,16 +13,27 @@ import operator
 from collections.abc import Callable, Mapping
 from fractions import Fraction
 from functools import cache, lru_cache
-from math import comb, gcd, isqrt
+from math import comb, gcd
 from math import factorial as _factorial
 
 import deal
 
-_BIN = {
+
+class ExprError(ValueError):
+    pass
+
+
+def _mod(a: int, b: int) -> int:
+    if b == 0:
+        raise ExprError(f"{a} % 0 is not defined")
+    return a % b
+
+
+_BIN: dict[type[ast.operator], Callable[[int, int], int]] = {
     ast.Add: operator.add,
     ast.Sub: operator.sub,
     ast.Mult: operator.mul,
-    ast.Mod: operator.mod,
+    ast.Mod: _mod,
     ast.FloorDiv: operator.floordiv,  # by a positive constant only (_check)
 }
 _CMP = {
@@ -34,9 +45,9 @@ _CMP = {
     ast.GtE: operator.ge,
 }
 
-
-class ExprError(ValueError):
-    pass
+# Far above what the atlas has (610 characters, 9 levels): no expression may exhaust the interpreter's stack.
+MAX_LENGTH = 4000
+MAX_DEPTH = 60
 
 
 # ---- functions -----------------------------------------------------------------------------
@@ -60,8 +71,10 @@ def adams_m(k: int) -> int:
     """Adams' m(2s) for the stem k = 4s - 1: the denominator of B_{2s}/4s (J(X) IV, §2).
 
     The order of the image of J in the stable stem k, e.g. 24, 240, 504, 480 for k = 3, 7, 11, 15."""
-    if k < 3 or k % 4 != 3:
-        raise ExprError(f"adams_m({k}): the stem must be 4s - 1 with s >= 1")
+    if not 3 <= k <= 2003 or k % 4 != 3:
+        raise ExprError(
+            f"adams_m({k}): the stem must be 4s - 1 with s >= 1, and at most 2003"
+        )
     s = (k + 1) // 4
     return (bernoulli(2 * s) / (4 * s)).denominator
 
@@ -69,8 +82,8 @@ def adams_m(k: int) -> int:
 def landweber_b(n: int) -> int:
     """Landweber's b_n (Ann. of Math. 89, 1969, §2): a_n = 2^theta(n), theta(n) the number of
     0 < k < n with k = 0, 1, 2, 4 mod 8; b_n = 2 a_n for n not divisible by 4, else 4 a_n."""
-    if n < 1:
-        raise ExprError(f"landweber_b({n}): n must be positive")
+    if not 1 <= n <= 2000:
+        raise ExprError(f"landweber_b({n}): n must be between 1 and 2000")
     theta = sum(1 for k in range(1, n) if k % 8 in (0, 1, 2, 4))
     return int(2**theta * (4 if n % 4 == 0 else 2))
 
@@ -107,10 +120,29 @@ def prime_part(p: int, n: int) -> int:
     return q
 
 
+BASES = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41)
+DECIDED = 3_317_044_064_679_887_385_961_981
+
+
 def is_prime(n: int) -> bool:
     """Whether n is a prime number; False for every n < 2, negative n included, so a family may
-    say `is_prime(p) and p >= 5` while its parameters run over negative values too."""
-    return n >= 2 and all(n % d for d in range(2, isqrt(n) + 1))
+    say `is_prime(p) and p >= 5` while its parameters run over negative values too.
+
+    The test of Miller and Rabin with the first 13 primes as bases, which is exact below `DECIDED` (Sorenson and Webster,
+    Math. Comp. 86, 2017). A larger number that passes it is not decided, and counts as no prime."""
+    if n < 2:
+        return False
+    for p in BASES:
+        if n % p == 0:
+            return n == p
+    odd = (n - 1) // two_part(n - 1)
+    for a in BASES:
+        x, d = pow(a, odd, n), odd
+        while d != n - 1 and x not in (1, n - 1):
+            x, d = x * x % n, 2 * d
+        if x != n - 1 and d % 2 == 0:
+            return False
+    return n < DECIDED
 
 
 # the number of arguments is 1 but for those in ARITY
@@ -133,7 +165,7 @@ def names_read(src: object) -> set[str]:
         return set()
     try:
         tree = ast.parse(src.strip(), mode="eval")
-    except SyntaxError:
+    except (SyntaxError, RecursionError, MemoryError):
         return set()
     called = {
         id(n.func)
@@ -171,10 +203,14 @@ def _compiled(
         return lambda env: const
     if not src.strip():
         raise ExprError("empty expression")
+    if len(src) > MAX_LENGTH:
+        raise ExprError(f"an expression of {len(src)} characters")
     try:
         tree = ast.parse(src.strip(), mode="eval").body
     except SyntaxError as e:
         raise ExprError(f"syntax error in {src!r}: {e.msg}") from None
+    except (RecursionError, MemoryError):
+        raise ExprError("an expression nested too deeply") from None
     _check(tree, names, src)
     return _closure(tree)
 
@@ -222,7 +258,9 @@ def possible(
         return True
 
 
-def _check(n: ast.AST, names: frozenset[str], src: str) -> None:
+def _check(n: ast.AST, names: frozenset[str], src: str, depth: int = 0) -> None:
+    if depth > MAX_DEPTH:
+        raise ExprError("an expression nested too deeply")
     if isinstance(n, ast.Constant):
         if type(n.value) is not int:
             raise ExprError(f"only integer constants allowed in {src!r}")
@@ -238,8 +276,8 @@ def _check(n: ast.AST, names: frozenset[str], src: str) -> None:
             and n.right.value > 0
         ):
             raise ExprError(f"`//` only by a positive constant in {src!r}")
-        _check(n.left, names, src)
-        _check(n.right, names, src)
+        _check(n.left, names, src, depth + 1)
+        _check(n.right, names, src, depth + 1)
     elif isinstance(n, ast.Call):
         if not (
             isinstance(n.func, ast.Name)
@@ -251,16 +289,16 @@ def _check(n: ast.AST, names: frozenset[str], src: str) -> None:
                 f"only {', '.join(sorted(FUNCS))} may be called, each with its number of arguments, in {src!r}"
             )
         for arg in n.args:
-            _check(arg, names, src)
+            _check(arg, names, src, depth + 1)
     elif isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.USub, ast.Not)):
-        _check(n.operand, names, src)
+        _check(n.operand, names, src, depth + 1)
     elif isinstance(n, ast.BoolOp) and isinstance(n.op, (ast.And, ast.Or)):
         for v in n.values:
-            _check(v, names, src)
+            _check(v, names, src, depth + 1)
     elif isinstance(n, ast.Compare) and all(type(o) in _CMP for o in n.ops):
-        _check(n.left, names, src)
+        _check(n.left, names, src, depth + 1)
         for c in n.comparators:
-            _check(c, names, src)
+            _check(c, names, src, depth + 1)
     else:
         raise ExprError(f"forbidden syntax {type(n).__name__} in {src!r}")
 

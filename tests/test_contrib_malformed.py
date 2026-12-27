@@ -94,3 +94,44 @@ def test_the_stable_group_stands_after_the_numbers() -> None:
 def test_the_entry_itself_is_accepted() -> None:
     r = apply(ATLAS, contribution(GOOD), SCHEMA)
     assert r.ok, r.errors
+
+
+@pytest.mark.parametrize(
+    ("plain", "why"),
+    [
+        ("(Z/2)^999999999", "summands"),
+        ("(((Z/2)^100)^100)^100", "summands"),
+        ("Z/" + "9" * 40, "factor"),
+        ("(" * 200 + "Z" + ")" * 200, "nested"),
+        ("Z" + "/2" * 200, "nested"),
+        ("Z . " * 200 + "Z", "nested"),
+        ("Z + " * 2000 + "Z", "characters"),
+    ],
+)
+def test_a_value_that_would_keep_the_check_busy_is_no_term(
+    plain: str, why: str
+) -> None:
+    item = {**GOOD, "value": {"latex": "x", "plain": plain}}
+    r = apply(ATLAS, contribution(item), SCHEMA)
+    assert [f["code"] for f in r.findings] == ["W067"], r.findings
+    assert why in r.findings[0]["message"]
+
+
+@pytest.mark.parametrize("where", ["1 % 0", "k % 0 == 0", "adams_m(1) == 2"])
+@pytest.mark.parametrize("collection", ["rules", "map_rules", "families"])
+def test_a_condition_without_a_value_is_a_finding(
+    collection: str, where: str
+) -> None:
+    item = {**minimal()[collection][0], "id": "another"}
+    if collection == "families":
+        where = where.replace("k", item["params"][0])
+    item["where"] = where
+    r = apply(ATLAS, contribution(item, collection), SCHEMA)
+    assert "E050" in {f["code"] for f in r.errors}, r.findings
+
+
+def test_an_integer_is_written_as_one() -> None:
+    r = apply(
+        ATLAS, contribution({**GOOD, "target": {"p": 3.0, "q": 2}}), SCHEMA
+    )
+    assert [f["code"] for f in r.errors] == ["E001"]

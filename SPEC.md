@@ -260,13 +260,15 @@ constant; comparisons, also chained; `and`, `or`, `not`; and these functions, `p
 
 | function | value | in Lean (§15.5) |
 |---|---|---|
-| `adams_m(k)` | Adams' $m(2s)$ for the stem $k=4s-1$, the denominator of $B_{2s}/4s$ (24, 240, 504, 480, 264 for $k=3,7,11,15,19$; J(X) IV); an error for other $k$ | `adamsM k` |
-| `landweber_b(n)` | Landweber's $b_n$ (Ann. of Math. 89, 1969, §2): with $a_n=2^{\theta(n)}$, $\theta(n)=\#\{0<k<n: k\equiv0,1,2,4 \bmod 8\}$, it is $2a_n$, or $4a_n$ for $4\mid n$ | none |
+| `adams_m(k)` | Adams' $m(2s)$ for the stem $k=4s-1$, the denominator of $B_{2s}/4s$ (24, 240, 504, 480, 264 for $k=3,7,11,15,19$; J(X) IV); an error for other $k$ and above 2003 | `adamsM k` |
+| `landweber_b(n)` | Landweber's $b_n$ (Ann. of Math. 89, 1969, §2): with $a_n=2^{\theta(n)}$, $\theta(n)=\#\{0<k<n: k\equiv0,1,2,4 \bmod 8\}$, it is $2a_n$, or $4a_n$ for $4\mid n$; for $n\leq2000$ | none |
 | `two_part(n)` | the largest power of 2 dividing $n$ | `twoPart n` |
 | `prime_part(p, n)` | the largest power of $p$ dividing $n$, for $n\neq0$ | none |
 | `is_prime(n)` | false below 2 | `Nat.Prime (Int.toNat n)` |
 | `factorial(n)` | $n!$, for $0\le n\le1000$ | `factorialZ n` |
 | `gcd24(n)` | $\gcd(n,24)$ | `gcd24 n` |
+
+An expression has at most 4,000 characters and 60 levels. Where a function or `%` is not defined, the item gets E050.
 
 An item that needs a function without a Lean rendering has no statement (category `expression`).
 
@@ -2150,6 +2152,7 @@ symbol := a name from vocabularies.sheaves or .symbols, with its indices (intege
 - **$p$-adic integers**: `Z_p` for a concrete prime (`Z_2`, `Z_3`; `Z_4` is an error) is $\mathbb{Z}_p$, its own summand of the normal form ($\mathbb{Z}_p/n=\mathbb{Z}/p^e$ with
   $p^e$ the $p$-part of $n$). It belongs only to items completed at $p$ (§13.11, E035). `Q` belongs only to rationalized items (§13.20, E036).
 - `?` is the unknown value. A `plain` that does not parse is kept as free text, gets no Lean statement and is compared as text; W067 lists these.
+- A `plain` of more than 2,000 characters, 40 levels or 1,000 summands (powers written out), and a quotient by a number with two prime factors above a million, count as not parsed, so that no value can keep the check busy.
 - **Normal form.** The finitely generated abelian part (sums, powers and quotients of `0`, `Z`, `Z/n`) becomes ℤ^r ⊕ ⊕ ℤ/p^e (primary decomposition); the remaining summands
   (symbols, extensions, unknowns), normalized recursively, form a sorted multiset; sheaf `normalize` rules apply (`K^MW_0` is `GW`). An extension `A . B` of known groups is
   replaced by `A + B` only when it must split (`B` free, or `A` and `B` finite of coprime orders); `Z . Z/2` stays opaque (it is ℤ or ℤ ⊕ ℤ/2). `A/1` is 0.

@@ -237,7 +237,12 @@ def check_maps_agree(A: Atlas) -> Findings:
         table = A.base_table()
     except (ExprError, KeyError):
         return
-    for edge in A.edges():
+    try:
+        edges = A.edges()
+    except (ExprError, KeyError, ValueError) as ex:
+        yield Finding("E050", f"map rule evaluation failed: {ex}")
+        return
+    for edge in edges:
         for prop in ("iso", "completion"):
             yield from _edge_agrees(A, table, edge, prop)
 

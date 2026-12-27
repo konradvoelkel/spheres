@@ -191,6 +191,13 @@ class Vocabulary:
 # ---- parsing -------------------------------------------------------------------------------
 
 
+# Far above what the atlas has (135 characters, 3 levels, 12 equal summands): no value may exhaust the interpreter's stack or
+# keep the check busy.
+MAX_LENGTH = 2000
+MAX_DEPTH = 40
+MAX_SUMMANDS = 1000
+
+
 def parse(text: str, voc: Vocabulary) -> Term:
     """The term a plain value writes; each text is read once per vocabulary (terms are immutable). Raises
     TermError."""
@@ -203,17 +210,36 @@ def parse(text: str, voc: Vocabulary) -> Term:
 @deal.raises(TermError)
 @deal.ensure(lambda text, voc, result: well_formed(result, voc))
 def _parse(text: str, voc: Vocabulary) -> Term:
+    if len(text) > MAX_LENGTH:
+        raise TermError(f"a value of {len(text)} characters")
     p = _Parser(text, voc)
     t = p.sum()
     p.ws()
     if p.pos != len(text):
         raise TermError(f"cannot read {text[p.pos :]!r} in {text!r}")
+    if _copies(t) > MAX_SUMMANDS:
+        raise TermError(f"more than {MAX_SUMMANDS} summands in {text!r}")
     return t
+
+
+def _copies(t: Term) -> int:
+    """How many summands stand there once every power is written out."""
+    match t:
+        case Sum(parts):
+            return sum(_copies(p) for p in parts)
+        case Ext(sub, quo):
+            return _copies(sub) + _copies(quo)
+        case Pow(base, k):
+            return _copies(base) * k
+        case Quot(base) | Compl(base):
+            return _copies(base)
+    return 1
 
 
 class _Parser:
     def __init__(self, text: str, voc: Vocabulary) -> None:
         self.s, self.pos, self.voc = text, 0, voc
+        self.depth = 0
         self.syms = voc.by_length()
 
     def ws(self) -> None:
@@ -233,18 +259,32 @@ class _Parser:
             parts.append(self.ext())
         return parts[0] if len(parts) == 1 else Sum(tuple(parts))
 
+    def deeper(self) -> None:
+        self.depth += 1
+        if self.depth > MAX_DEPTH:
+            raise TermError(f"nested too deeply: {self.s!r}")
+
     def ext(self) -> Term:
         first = self.quot()
         if self.eat("."):
-            return Ext(first, self.ext())
+            self.deeper()
+            rest = self.ext()
+            self.depth -= 1
+            return Ext(first, rest)
         return first
 
     def quot(self) -> Term:
         t = self.power()
+        quotients = 0
         while self.eat("/"):
             n = self.index()
             if n == 0:
                 raise TermError("a quotient by 0: write the group itself")
+            if isinstance(n, int):
+                prime_powers(n)  # raises for a number we cannot factor
+            quotients += 1
+            if quotients > MAX_DEPTH:
+                raise TermError(f"nested too deeply: {self.s!r}")
             t = Quot(t, n)
         return t
 
@@ -260,7 +300,9 @@ class _Parser:
         self.ws()
         if self.s.startswith("(", self.pos):
             self.pos += 1
+            self.deeper()
             inner = self.sum()
+            self.depth -= 1
             if not self.eat(")"):
                 raise TermError(f"missing ) in {self.s!r}")
             if self.eat("^_l"):
@@ -538,17 +580,23 @@ class NF:
         )
 
 
+MAX_FACTOR = 1_000_000
+
+
 @deal.raises(TermError)
 @deal.ensure(lambda n, result: math.prod(result) == abs(n))
 @deal.ensure(lambda n, result: all(_is_prime_power(q) for q in result))
 @deal.ensure(lambda n, result: _coprime(result))
 def prime_powers(n: int) -> tuple[int, ...]:
-    """Z/n as a sum of Z/p^e."""
+    """Z/n as a sum of Z/p^e. Raises for a number with two prime factors above `MAX_FACTOR`, or one above its square:
+    the orders that occur have small ones (the largest here is 4446092851200)."""
     n = abs(n)
     if n == 0:
         raise TermError("Z/0 is Z; write Z")
     out, p = [], 2
     while p * p <= n:
+        if p > MAX_FACTOR:
+            raise TermError(f"cannot factor {n}")
         if n % p == 0:
             q = 1
             while n % p == 0:
