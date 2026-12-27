@@ -159,7 +159,7 @@ In the other cells the targets are nonzero in the stable stem, except these. Und
 
 ## 10. All spheres at once, stems 33 to 50 (2026-12-27)
 
-417 more groups, table `unstable_groups_stems_33_50`. The argument is ours and unrefereed; everything rests on Baer's data (pages, products, maps $E$, $H$, $P$). Groups are 2-primary parts, cells are $(n,s)$, and $x_f$ has a class of filtration $f$.
+420 more groups, table `unstable_groups_stems_33_50`. The argument is ours and unrefereed; everything rests on Baer's data (pages, products, maps $E$, $H$, $P$). Groups are 2-primary parts, cells are $(n,s)$, and $x_f$ has a class of filtration $f$.
 
 **Carrying representatives.** For a cell and each $j$ two subspaces of the last page are kept in each filtration: classes that have a representative $x$ with $2^jx=0$ (or $2^jx\in F^{f+r}$), and classes that detect some $2^jx$; each with a lower and an upper bound.
 
@@ -184,7 +184,7 @@ So $t$ is an alternating sum of orders. The rank of $E^2$ on the last page bound
 
 **Five by hand.** On $(15,38)$ the programs leave two groups: $4\nu\bar\kappa\ne0$ in $\pi^s_{23}$ and $P(4\nu\bar\kappa)\ne0$, so the class of filtration 8 that suspends to $P(2\nu\bar\kappa)$ has a double of filtration 10; with $h_0$ from 7 to 8 this is $\mathbb{Z}/8$ beside $\mathbb{Z}/16$. On $(17,38)$ $P$ takes the class of filtration 7 to one whose double is $P$ of the class of filtration 10: again $\mathbb{Z}/8$. $(8,45)$ is $(7,45)\oplus(15,38)$, and in the same way $(8,39)$ is $(7,39)\oplus(15,32)$. On $(3,50)$ a third double of filtration 12 would make the rank at least 5 and the number of doubles at most 2. On $(5,48)$ the open $d_4$ is zero by the orders of the neighbours, and the count gives one double.
 
-**Checks.** With the stable stems as the only groups given, the reader's program finds 408 known groups in the stems 1 to 32 and 86 in the stems 33 to 50, none wrong. That a group agrees with several programs tests the arguments, not Baer's data, which all share. `scripts/stems/unstable_propagation.py` derives 374 of the 417 groups again and writes each chain of steps down; `tests/test_unstable_propagation.py` checks the chains from saved data, without the program. The test names the other 43 and what they rest on: §14, a product, a count of ranks, or a search over all cells with an argument by hand (§15).
+**Checks.** With the stable stems as the only groups given, the reader's program finds 408 known groups in the stems 1 to 32 and 86 in the stems 33 to 50, none wrong. That a group agrees with several programs tests the arguments, not Baer's data, which all share. `scripts/stems/unstable_propagation.py` derives 398 of the 420 groups again and writes each chain of steps down; `tests/test_unstable_propagation.py` checks the chains from saved data, without the program. The test names the other 22 and what they rest on: §14, a product, a count of ranks, or a search over all cells with an argument by hand (§15).
 
 ## 11. A second way through all spheres, stems 33 to 50 (2026-12-27)
 
@@ -329,6 +329,24 @@ Ours and unrefereed; at 2, on Baer's data; notation of §10 and §14, $x_f$ has 
 
 **How many readers.** Each group of the table was found by two programs that do not use each other's lists, or by one program and a second reader's argument. A search over all cells at once, without the lists of the program that found most of them, gives 346 of 381 groups again and contradicts none; the 36 added last each have two sources.
 
-**A differential that was only computed.** $(6,47)$, $(7,47)$, $(6,48)$ and with them $(8,47)$, $(4,50)$ need that nothing goes from $(6,48)$, filtration 7, to $(6,47)$, filtration 11. An integer program over all exact sequences says so; here is a proof, by another reader. $\eta^2\bar\kappa^2$ is stably not 0 and is detected in filtration 12 (two hidden extensions, Isaksen, *Stable stems*, Table 24), so on $S^{11}$ in filtration 12 too, the only place there. As $[\iota_5,\eta^2]=0$, there is $w\in\pi_{53}(S^6)$ with $H(w)=\eta^2\bar\kappa^2$, and $w$ has filtration at most 13. The classes of $(6,47)$ in filtration 8, 10 and 13 are suspensions and can be subtracted, the one in filtration 6 has another Hopf invariant. So the class in filtration 11 detects an element. The other targets are stable, or their Hopf invariants are not hit (§13). For $S^7$, $S^8$ suspend, for $S^4$ split.
+**Three more classes that are not hit.** $(22,38)$, filtration 11, and $(26,50)$, filtration 15. The classes just below them in filtration, 10 and 13, are permanent and come from $S^{16}$ and $S^{26}$ with the Hopf invariants $\rho_{23}$ and $\eta^2\rho_{23}$, a generator of the image of $J$ and $\eta^2$ times one. As in §14, their values in the $K(1)$-local group of $P^{n-1}$ are four times a generator of $\mathbb{Z}/16$ and of $\mathbb{Z}/8$, and what the class in question detects has a value that is not 0 either. $(6,35)$, filtration 16. If it were hit, there would be $z\in\pi_{42}(S^{11})$ with $P(z)$ detected by the class of $(5,35)$ in filtration 16, as those in higher filtration are suspensions. $\pi_{42}(S^{11})$ is $\mathbb{Z}/16\oplus\mathbb{Z}/2$ and $\pi^s_{31}(J)$ is $\mathbb{Z}/64$, so the value of $z$ there is divisible by 4. The attaching map of the 5-cell to $P^3$ is killed by 4, so $P(z)$ has the value 0 in the $J$-homology of $P^4$. But the class in question has a value that is not 0.
 
-**The weakest.** The arguments of this section were written on one day, and a third reading is under way.
+**A differential that was only computed.** $(6,47)$, $(7,47)$, $(6,48)$ and with them $(8,47)$, $(4,50)$ need that nothing goes from $(6,48)$, filtration 7, to $(6,47)$, filtration 11. An integer program over all exact sequences says so; here is a proof, by another reader. $\eta^2\bar\kappa^2$ is stably not 0 and is detected in filtration 12 (two hidden extensions, Isaksen, *Stable stems*, Table 24), so on $S^{11}$ in filtration at most 12. As $[\iota_5,\eta^2]=0$, there is $w\in\pi_{53}(S^6)$ with $H(w)=\eta^2\bar\kappa^2$, for example $\sigma''\circ\bar\kappa^2$, as $H(\sigma'')=\eta^2$; $w$ has filtration at most 13. The classes of $(6,47)$ in filtration 8, 10 and 13 are suspensions and can be subtracted, the one in filtration 6 has another Hopf invariant. So the class in filtration 11 detects an element. The other targets are stable, or their Hopf invariants are not hit (§13). For $S^7$, $S^8$ suspend, for $S^4$ split.
+
+The filtration of $w$ is at least 11 by a product in Baer's data, so $H(w)$ has filtration at least 10, and up to 12 there is only the class in 12.
+
+**$(7,48)$, $(8,48)$, $(26,50)$.** $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^8$, by the program and by hand: the cokernel of $E$ from $S^6$ has representatives of order 2, so the image splits off. $S^8$ splits. $(26,50)$ comes from two programs without common lists.
+
+**A third reading** went through the arguments of this section and found no wrong group. In $(5,49)$ one differential, from filtration 9 to 14, stays open; the group is not in the atlas.
+
+## 16. Beyond stem 50, further from the stable range (2026-12-27)
+
+**What is new.** 84 integral groups with $51\le s\le89$ and $13\le s-n\le18$: `metastable_groups_stems_51_89_wider`. The proof is in the entry; it uses neither Baer's data nor a periodicity.
+
+**What each group rests on.** The step of §12, which is ours and rests on $KO^*(C)=0$ (Miller and Priddy, who cite Snaith) and on the second stage of the Goodwillie tower; the machine-computed stable groups of Lin, Wang and Xu; our own computation of $\pi_*^s(P_n)$ for all $n$ mod 32. The step for $i_*\eta\kappa$ decides five groups: $(60,75)$, $(67,82)$, $(68,83)$, $(71,87)$, $(72,87)$.
+
+**Where $K$ is not what Mahowald's Table 4.1 prints.** In three classes the order is the same and the type is not. $\pi^s_{n+14}(P_n)$, $n\equiv10$ mod 16, is $\mathbb{Z}/4\oplus\mathbb{Z}/2$, as $h_0[11]h_2=[0]h_3^2$ in $\mathrm{Ext}$. $\pi^s_{n+15}(P_n)$, $n\equiv5$ mod 8, contains $\mathbb{Z}/4$, as the bottom of $P_n$ is a Moore spectrum and twice the coextension of $\kappa$ is $i\eta\kappa$; the known $\pi_{40}(S^{13})$ needs it. And $\pi^s_{n+15}(P_n)$, $n\equiv8$ mod 16, has cyclic summands of orders 64 and 8, the lengths of its $h_0$-towers, where the table has 32 and 16.
+
+**The test on known groups.** 17 right, none wrong, no answer in 75 places. Two rules were repaired after a known group contradicted them, so $(55,69)$ and $(54,69)$ are no blind successes. No answer has $s-n\ge17$.
+
+**Open next to this.** 28 groups with a list of two to four candidates, and 84 without. One hidden extension in $\pi_*^s(P_n)$, $n\equiv9$ mod 16, decides on $(41,56)$, $(57,72)$ and $(73,88)$; $\mathbb{Z}/8$ or $\mathbb{Z}/4\oplus\mathbb{Z}/2$ in $\pi^s_{n+17}(P_n)$, $n\equiv3$ mod 8, helps with five more.

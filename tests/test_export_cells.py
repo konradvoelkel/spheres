@@ -187,7 +187,7 @@ def test_real_cells_hold_what_the_site_shows(real: dict[str, Any]) -> None:
     )
     # whole_group: the group itself, not a part of it
     assert (c["whole_group"], z3["whole_group"]) == (True, False)
-    for cid, plain in (("4_49", "0"), ("9_54", "Z/9 + Z/3")):
+    for cid, plain in (("4_48", "0"), ("31_100", "Z/9")):
         part = cell(real, "classical_unstable", cid)
         v = part["shown"]["sections"]["integral"]
         assert (v["plain"], v["status"]) == (plain, "proved")

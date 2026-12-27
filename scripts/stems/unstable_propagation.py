@@ -404,6 +404,28 @@ def conjugate(steps: Iterable[int]) -> Partition:
     return tuple(sum(x > i for x in s) for i in range(s[0] if s else 0))
 
 
+def partitions(total: int, most: int) -> Iterator[Partition]:
+    if not total:
+        yield ()
+    for first in range(min(total, most), 0, -1):
+        for rest in partitions(total - first, first):
+            yield first, *rest
+
+
+def with_order_in_j(state: State, e: int) -> list[Partition]:
+    """The groups that the bounds allow and the rule for `ORDER_IN_J`."""
+    out = []
+    for g in partitions(state.total, state.total):
+        ranks = ranks_of(g)
+        if all(
+            low <= ranks[j] <= high
+            for j in range(1, state.top + 2)
+            for low, high in (state.rank(j),)
+        ) and (g[0] == e or g[0] > e <= (*g, 0)[1]):
+            out.append(g)
+    return out
+
+
 def ranks_of(group: Partition) -> dict[int, int]:
     """log2 of the order of 2^j G, j ≥ 1"""
     return {j: sum(max(x - j, 0) for x in group) for j in range(1, MANY)}
@@ -460,8 +482,35 @@ PERMANENT = {"5_47_10": "5_46_22"}
 # Not hit, with K(1)-local homotopy of P^m as in `image_of_j_survives`:
 # 8(σ_9∘r) ≠ 0 for a generator r of the image of J in the stem 39; so 9_46_22
 # survives, and 9_46_18, for a hit would raise the filtration of 8(σ_9∘r) too
-# far. 27_50_14 detects E^3 V ≠ 0, V ∈ π_74(S^24) detected by 24_50_14.
-NOT_HIT = ("9_46_18", "9_46_22", "27_50_14")
+# far. 27_50_14 detects E^3 V ≠ 0, V ∈ π_74(S^24) detected by 24_50_14. For the
+# others see research/unstable-groups-plan.md, sections 10, 13 and 15.
+NOT_HIT = (
+    "6_35_16",
+    "9_46_18",
+    "9_46_22",
+    "20_44_14",
+    "21_46_17",
+    "22_38_11",
+    "26_50_15",
+    "27_50_14",
+)
+
+
+# An element of order 2^e whose value in J_*(P^{n-1}) has order 2^e, where 2^e
+# kills that group (research/unstable-groups-plan.md, section 14, by hand).
+# So an element of higher order brings Z/2^(e+1) ⊕ Z/2^e with it.
+ORDER_IN_J: dict[Cell, int] = {
+    (18, 34): 3,
+    (9, 38): 4,
+    (10, 38): 4,
+    (11, 38): 4,
+    (13, 38): 4,
+    (7, 42): 3,
+    (15, 42): 3,
+    (17, 42): 3,
+    (9, 46): 4,
+    (34, 50): 3,
+}
 
 
 def tri(name: str) -> tuple[Tri, int]:
@@ -1230,6 +1279,7 @@ class Propagation:
         self.log: list[Change] = []
         self.steps: dict[int, Step] = {}  # number of the change -> step
         self.split: dict[int, tuple[int, Cell]] = {}
+        self.ruled: dict[int, tuple[int, Cell]] = {}
         self.states = {
             c: State(rows, known_ranks(c, rows, given), self.log, c)
             for c, rows in pages.items()
@@ -1283,6 +1333,7 @@ class Propagation:
             for c in dirty:
                 self.states[c].close()
             dirty |= set(self._splittings(number))
+            dirty |= set(self._orders_in_j(number))
             todo = sorted({i for c in dirty for i in at[c]})
             found = [
                 x
@@ -1326,6 +1377,17 @@ class Propagation:
                 self.split[len(self.log)] = number, c
                 state.close()
                 yield c
+
+    def _orders_in_j(self, number: int) -> Iterator[Cell]:
+        for c, e in ORDER_IN_J.items():
+            if c in self.states and self.group(c) is None:
+                state = self.states[c]
+                left = with_order_in_j(state, e)
+                if len(left) == 1:
+                    state.learn(ranks_of(left[0]), state.reasons())
+                    self.ruled[len(self.log)] = number, c
+                    state.close()
+                    yield c
 
     def group(self, c: Cell) -> Partition | None:
         return self.states[c].group() if c in self.states else None
@@ -1544,12 +1606,13 @@ def fixture(
         needed |= p.needed_by(needed)
     steps = sorted({p.steps[i] for i in needed if i in p.steps})
     splittings = sorted({p.split[i] for i in needed if i in p.split})
+    ruled = sorted({p.ruled[i] for i in needed if i in p.ruled})
     used = sorted({i for step in steps for i in step.path})
     if c in groups:
         used = sorted({*used, *p.suspensions(c)})
     place = {i: k for k, i in enumerate(used)}
     maps = [p.maps[i] for i in used]
-    cells = {*groups, onto, *(x for _, x in splittings)}
+    cells = {*groups, onto, *(x for _, x in splittings + ruled)}
     cells |= {q for _, x in splittings for q in summands(x)}
     for step in steps:
         cells.add(cell(p.maps[step.path[0]].source))
@@ -1577,6 +1640,7 @@ def fixture(
             for r, way, path, key in steps
         ],
         "splittings": [[r, *x] for r, x in splittings],
+        "orders_in_j": [[r, *x] for r, x in ruled],
         # log2 |π_{n+s}(S^n)|, s = 1, 2, …, for the count of ranks on S^5
         "orders": {
             str(n): [

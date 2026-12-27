@@ -283,13 +283,13 @@ test("the page of a stable stem to 60 names its generators and products (SPEC §
 
 test("the drawer gives the order of the 2-primary part on the integral base too (SPEC §2.3.2)", async ({ page }) => {
   const dd = page.locator("#drawer dt", { hasText: /^Known$/ }).locator("xpath=following-sibling::dd[1]");
-  await page.goto("/classical-unstable/#cell=4_49"); // after Baer; the integral base has the 5-primary part only
+  await page.goto("/classical-unstable/#cell=4_48"); // after Baer; the integral base has the 5-primary part only
   await expect(dd).toContainText("2-primary torsion of order between");
   await expect(dd.locator('a[href*="baer_orders_stems_33_50"]')).toBeVisible();
   // ... which our own argument narrows: that order first, both with their source
   await expect(dd.locator("a").first()).toHaveAttribute("href", /baer_orders_narrowed_stems_36_50/);
   await expect(dd).toContainText("; concluded here)");
-  await page.goto("/classical-unstable/?base=two_primary#cell=4_49");
+  await page.goto("/classical-unstable/?base=two_primary#cell=4_48");
   await expect(dd).toContainText("by counting in the isomorphism with");
   await expect(dd).toHaveCount(1); // once, on its own base
   const row = (name) => page.locator("#drawer dt", { hasText: name }).locator("xpath=following-sibling::dd[1]");
