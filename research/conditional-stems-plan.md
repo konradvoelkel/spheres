@@ -143,7 +143,7 @@ As proposed in `conditional-stems.md` §6: one line below the argument, a link t
 | G boundary theorem | C, the lists of E | F |
 | H, checker for LWX | C, G; the count of rows first | – |
 
-What is left at 2 is what the inputs do not decide: 74, 78, 81, 98 and 101 (two groups), 106 (three), 95 (four), and the stems with open differentials, 99, 100, 103, 104, 107 and from 111 on. More Lean does not help there; a new argument in homotopy would. For the orders of those stems there are bounds (`conditional-stems.md` §25).
+What is left at 2 is what the inputs do not decide: 74, 78, 81, 98 and 101 (two groups), 106 (three), 95 (four), 104 (five), and the stems with open differentials, 99, 100, 103, 107 and from 111 on. More Lean does not help there; a new argument in homotopy would. For the orders of those stems there are bounds (`conditional-stems.md` §25).
 
 ## 5. Rules for all packages
 

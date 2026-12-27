@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 244 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 247 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 218 confirmed, 1 not read again, 25 partly.
+State: 219 confirmed, 3 not read again, 25 partly.
 
 ## `rows-110`
 
@@ -6481,7 +6481,7 @@ def OrderInputs (E : StemSpectralSequence) (T : List (ℤ × ℕ × ℕ × ℕ))
 
 ## `capped-counts`
 
-The counts of the card settled-counts with a cap: the last number of a stem m is at least the greatest number of the open lines of m that can support a non-zero differential. An open line of filtration s whose first undecided page is r hits a class of filtration at least s + r in the stem m - 1. As targets count the lines of level 9000, the settled permanent cycles and the open lines of the stem m - 1, and different differentials need different targets. Left out as targets: the image of J (arXiv 2105.02601v3, Remarks 1.3 and 1.4), what tmf sees, the target of a settled differential, and the classes that the list NOT_HIT excludes: in 116 the lines (116,20) and (116,21), in 120 the lines (120,21) and (120,24). The caps: 3 of 4 in stem 100, 2 of 3 in 107, 2 of 3 in 112, 3 of 3 in 114, 2 of 2 in 115, 1 of 2 in 117, 4 of 4 in 118 and in 119, 2 of 2 in 120, 1 of 5 in 121, 1 of 1 in 104, 122 and 123, 2 of 2 in 125.
+The counts of the card settled-counts with a cap: the last number of a stem m is at least the greatest number of the open lines of m that can support a non-zero differential. An open line of filtration s whose first undecided page is r hits a class of filtration at least s + r in the stem m - 1. As targets count the lines of level 9000, the settled permanent cycles and the open lines of the stem m - 1, and different differentials need different targets. Left out as targets: the image of J (arXiv 2105.02601v3, Remarks 1.3 and 1.4), what tmf sees, the target of a settled differential, and the classes that the list NOT_HIT excludes: in 116 the lines (116,20) and (116,21), in 120 the lines (120,21) and (120,24). For the caps of the stems 117 and 121 this is a conclusion about the sources: an open line whose targets are all excluded supports nothing. In 121 the settled differential is the d_4 onto (120,20). (106,54) is the class P^13 h_1^2. The caps: 3 of 4 in stem 100, 2 of 3 in 107, 2 of 3 in 112, 3 of 3 in 114, 2 of 2 in 115, 1 of 2 in 117, 4 of 4 in 118 and in 119, 2 of 2 in 120, 1 of 5 in 121, 1 of 1 in 104, 122 and 123, 2 of 2 in 125.
 
 - Kind: table; print; ours
 - Used in: `twoPrimary_stem_order_bounds_capped`
@@ -6489,7 +6489,7 @@ The counts of the card settled-counts with a cap: the last number of a stem m is
 - Source: Bruner, Rognes, arXiv 2105.02601v3, Remarks 1.3 and 1.4: the filtrations of the image of J
 - Source: Behrens, Hill, Hopkins, Mahowald, arXiv 1708.06854v4, Proposition 12.1: the sixth power of kappa-bar is not zero, for (120,24)
 - Source: this atlas, research/stems-push.md §18, the weights for (116,20), (116,21), (120,21); scripts/tables/ext_published_ranges.py, NOT_HIT and Seen
-- **Not read again yet**
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Counts: a program of mine finds the last number of cappedCounts in all 35 stems. The other three numbers are those of settledCounts. All 16 settled lines are open in the table. It computes the minimum over T of (open lines that reach only below T are allowed) + (targets in filtration at least T), which is the greatest matching. Upper bound: it holds for the rank, not only for single lines. An open line or a sum of lines has its new boundary in filtration at least s + r; the boundaries that no known differential gives lie in the span of the permanent and open lines modulo the hit ones, and this count bounds their dimension in every range of filtrations. Open lines of the stem below are counted as targets (stems 115, 119, 122). The case to fear is an open line that hits, by a shorter differential, a class that the table records as hit by a longer one; the recorded source is then free and could hit something else, even a target that was excluded only for the open lines. I searched all stems 91 to 125 for a place where this can begin: there is none. Even if there were one, the new target would lie higher than s + r of the open line, so the filtration count would stand. The only hit line without a source is (101,34); its source (102,30) is settled, and no cap uses it. Left-out targets, exactly: stem 100 (reach 9, 13, 18, 18) needs (99,49), (99,50), (99,51), image of J. Stem 107 (reach 12, 12, 15) needs (106,54). This is P^13 h_1^2. It is in Remark 1.3, but the function image_of_j does not list the stems 8k+2; in the script it is seen by tmf (its image is h_1^2 w_1^13, level 9000 in tmf). It is the only place where tmf is needed, and Remark 1.3 alone is enough. Stem 112 (reach 16, 16, 21) needs (111,52) to (111,56), image of J by Remark 1.4 with k = 14. Stem 117 (reach 17, 17) needs both (116,20) and (116,21), NOT_HIT; without one of them the cap is 2. Stem 121 (reach 20, 20, 20, 20, 21) has the targets (120,20) twice, (120,21), (120,24), (120,59). The cap 1 needs all four exclusions: one dimension of (120,20) is used by the settled d_4 of d_0 x_{107,12}; (120,21) by weight; (120,24) is g^6; (120,59) is P^14 c_0, Remark 1.3. Each one that fails raises the cap by 1. What is left is one dimension in (120,20). In the other stems the cap equals the number of open lines, and nothing need be left out. Sources: each exclusion has the source that the card names. g^6: the proposition says that the sixth power of kappa-bar is not zero; the step to "g^6 is not hit" is the one of §18 (above filtration 24 only (120,59) is left) and is right. The weights 60, 60, 62 are in our table. §18 states the exclusion for both open lines of 117 and the second reading for all six of 121, so the use here is covered. For (120,21) the argument also uses an entry of our own table of the cofibre of tau in weight 62 that nobody has published; the entries for 116 are published, according to the second reading. Wording: the script says that NOT_HIT is used only for the count in its own stem, "not to conclude that a source without a target is permanent". This card does draw a conclusion about the sources. It is allowed, because of the search above, but the card should say so. For the same reason the bounds are sharper at the lower end than data/ext/stem-ranges-lwx-2.json: 6 instead of 5 in stem 100, 7 instead of 6 in 107, 5 instead of 4 in 117, 7 instead of 3 in 121. They lie inside those ranges, so this is no contradiction, but it is a new claim of ours. The card could also name P^13 h_1^2, and the source of the d_4 in stem 121. Contradictions: none found with the table or with the cards that mention the open lines of these stems (found by a text search, not by reading all cards). Weakest point: stem 121, and there (120,21). Without it the cap is 2 and the lower end in 121 falls from 7 to 6 and in 120 from 4 to 3. Not checked: the weight rule was read, not computed again (the loss of weight of the lifts, the cofibre of tau, the published entries for 116); seen_by_tmf was not run, only the one class was checked; the proof of Proposition 12.1 and the theorem of Davis and Mahowald behind Remark 1.4 were not read; the d_4 in stem 121 was taken as given; no Lean was run. *Since then:* The claim now says where the excluded targets are used for the sources, and names the settled differential of 121 and the class (106,54). The numbers are the same.
 
 In Lean (`TwoPrimaryOrders.lean`, `cappedCounts`, fingerprint `6ef09b8d5bd8`):
 
@@ -6514,5 +6514,103 @@ def OrderInputs (E : StemSpectralSequence) (T : List (ℤ × ℕ × ℕ × ℕ))
 <details><summary>The comment in Lean</summary>
 
 *The counts with caps*: as `settledCounts`, but the last number is the greatest number of the open lines that can support a differential, by the places where such a differential could end.
+
+</details>
+
+## `tables-104`
+
+The Adams spectral sequence of the sphere at 2 has in stem 104 these 51 classes on its page 2, with these fates. The table leaves one differential open in the stem, on (104,9), base 1, from d_6 on; a target in filtration 15 or more of the stem 103 is only (103,15), beside the image of J in the filtrations 49 to 52, so the open class supports a d_6 or is permanent. The two lists are these two cases. No line of the stem 105 is open, so nothing else is hit.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_104`
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 103, 104 and 105; the open line is (104,9), base 1, level 9994, target [NULL]
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, Notation 3.5 (how a line is read)
+- **Not read again yet**
+
+In Lean (`TwoPrimary104.lean`, `Stem104Two.cases`, fingerprint `a21c113894fc`):
+
+```lean
+  cases : T = table104Six ∨ T = table104Permanent
+
+def table104Six : TopCellTable where
+  stem := 104
+  rows := [(4, .supports 2), (5, .supports 2), (6, .permanent), (8, .supports 2), (9, .supports 6),
+    (9, .supports 2), (10, .permanent), (11, .hit 2), (11, .hit 4), (12, .hit 2), (12, .hit 4),
+    (12, .supports 2), (13, .hit 3), (13, .permanent), (14, .hit 3), (16, .permanent),
+    (17, .hit 2), (17, .permanent), (18, .hit 2), (18, .hit 3), (18, .supports 2), (19, .hit 3),
+    (19, .hit 6), (20, .hit 3), (21, .hit 2), (21, .supports 2), (22, .hit 2), (22, .supports 4),
+    (24, .supports 2), (25, .hit 2), (25, .supports 2), (26, .supports 3), (26, .supports 3),
+    (27, .hit 3), (28, .hit 2), (28, .supports 2), (29, .supports 2), (31, .hit 4),
+    (34, .supports 4), (34, .supports 2), (35, .hit 2), (36, .hit 2), (37, .hit 2),
+    (37, .supports 4), (40, .hit 4), (42, .hit 3), (43, .supports 2), (44, .supports 2),
+    (45, .supports 4), (50, .hit 2), (51, .permanent)]
+  lifts := [6, 13, 16, 17, 51]
+  doubles := []
+
+def table104Permanent : TopCellTable where
+  stem := 104
+  rows := [(4, .supports 2), (5, .supports 2), (6, .permanent), (8, .supports 2), (9, .permanent),
+    (9, .supports 2), (10, .permanent), (11, .hit 2), (11, .hit 4), (12, .hit 2), (12, .hit 4),
+    (12, .supports 2), (13, .hit 3), (13, .permanent), (14, .hit 3), (16, .permanent),
+    (17, .hit 2), (17, .permanent), (18, .hit 2), (18, .hit 3), (18, .supports 2), (19, .hit 3),
+    (19, .hit 6), (20, .hit 3), (21, .hit 2), (21, .supports 2), (22, .hit 2), (22, .supports 4),
+    (24, .supports 2), (25, .hit 2), (25, .supports 2), (26, .supports 3), (26, .supports 3),
+    (27, .hit 3), (28, .hit 2), (28, .supports 2), (29, .supports 2), (31, .hit 4),
+    (34, .supports 4), (34, .supports 2), (35, .hit 2), (36, .hit 2), (37, .hit 2),
+    (37, .supports 4), (40, .hit 4), (42, .hit 3), (43, .supports 2), (44, .supports 2),
+    (45, .supports 4), (50, .hit 2), (51, .permanent)]
+  lifts := [6, 13, 16, 17, 51]
+  doubles := []
+```
+
+<details><summary>The comment in Lean</summary>
+
+*They are those of one of the two cases* (table).
+
+</details>
+
+## `lifts-104`
+
+In stem 104 every element of filtration 6, 13, 16, 17 or 51 comes from the top cell of S/2, up to elements of higher filtration. In each of these filtrations one class is left. Four have a row of the map to the top cell, from (105,6), (105,13), (105,15) with jump 1, and (105,51). For (104,17) the table says that it comes from the top cell with jump 10, without a name for the source.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_104`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 1, stem 105: (6,0), (13,0), (15,1), (51,0); iC = 2, stem 104: (6,0), (13,0), (51,0) level 0, (16,0) level 1, (17,0) level 10, target [NULL]; S0_AdamsE2_ss.csv, the classes of level 9000
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TopCell.lean`, `Lifts.lifts`, fingerprint `47cf73e43078`):
+
+```lean
+  lifts : ∀ s ∈ T.lifts, ∀ y ∈ (filtration finite_S).stage s,
+    ∃ x, y - q x ∈ (filtration finite_S).stage (s + 1)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*In the listed filtrations every element comes from the top cell*, up to elements of higher filtration (table).
+
+</details>
+
+## `ten-104`
+
+Stem 104: no element of filtration exactly 10 is divisible by 2. One class is left there, (104,10), base 0. Its row for S -> S/2 has jump 1 and goes to (104,11), base 0, of S/2, which has level 9000 and is not hit: the open differentials out of the stem 105 of S/2 are on (105,7) from d_7 on and on (105,9) from d_5 on, so they end in filtration 14 or more. So the image in S/2 of an element of filtration 10 is not zero.
+
+- Kind: table
+- Used in: `twoPrimary_stableStem_104`
+- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, iC = 0, (104,10), base 0: target base 0, level 9999; C2_AdamsE2_ss.csv, (104,11), and stem 105: (7,0) level 9993, (9,"0,1") level 9995
+- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
+- **Not read again yet**
+
+In Lean (`TwoPrimary104.lean`, `Stem104Two.ten`, fingerprint `88de9add8a84`):
+
+```lean
+  ten : ∀ y, 2 • y ∈ (filtration lifts.finite_S).stage 10 →
+    2 • y ∈ (filtration lifts.finite_S).stage 11
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The class in the filtration $`10` does not detect a double* (table): its image in $`S/2` is not hit.
 
 </details>
