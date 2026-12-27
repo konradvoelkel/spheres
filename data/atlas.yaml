@@ -55483,7 +55483,7 @@ problems:
       Hornbostel asks over which fields $k$ and in which bidegrees every torsion element of $\pi_{*,*}(\mathbb{1}_k)$ is
       nilpotent, as in Nishida's theorem (`nilpotence_barratt`). Over $\mathbb{C}$, $\eta\in\pi_{1,1}$ and $\mu_9\in\pi_{9,5}$ are
       $2$-torsion and not nilpotent; over $\mathbb{R}$ a torsion class $d_1\in\pi_{32,18}$ is not (unpublished computations of Isaksen). On the line
-      $s=w$ Zibrowius settles it: yes for $s\le0$, and for all $s$ exactly when $k$ is formally real. An unstable motivic
+      $s=w$ Zibrowius settles it for perfect $k$ of characteristic $\neq2$: yes for $s\le0$, and for all $s$ exactly when $k$ is formally real. An unstable motivic
       Kahn–Priddy theorem at $p$ would give it for $p$-power torsion in stems $s\geq1$; at $p=2$ it fails over fields that are not
       formally real. Our conclusions, unrefereed (`research/motivic-nilpotence.md`): Balderrama's stable theorem gives it on the line
       $s=2w>0$ over every field, for torsion prime to the characteristic; over $\mathbb{C}$ it holds for $2w\leq s$; at every odd
@@ -55513,8 +55513,9 @@ problems:
         text layer; v1 (13 pp.) compared in its text layer for Question 2.1, Corollary 1.2 and Corollary 2.8. Andrews–Miller
         and Isaksen's unpublished computations are reported by Hornbostel and were not read. Balderrama arXiv 2604.12679v1 read
         2026-12-22 in the text layer, pp. 1–4 and 10–12.
-        Read as rendered on 2026-12-27: Hornbostel pp. 5 and 9, Balderrama pp. 11–12, Mattis–Tubach p. 12, Stahn pp. 16 and 18.
-        The three conclusions marked as ours are proved in the research note from cited results; no source states them.
+        Read as rendered on 2026-12-27: Hornbostel pp. 5 and 9, Balderrama pp. 11–12, Mattis–Tubach p. 12, Stahn pp. 16–18.
+        The three conclusions marked as ours are argued in the research note from cited results; none of the sources read here states them. A. Krause's thesis (Bonn 2018), on
+        periodicity over $\mathbb{C}$, was not read.
     added: '2026-12-05'
   - id: af_lifting_first_p_torsion
     title: Does the first $p$-torsion of $\pi_*(S^3)$ lift to $\mathrm{SL}_2$ over $\mathbb{C}$?
