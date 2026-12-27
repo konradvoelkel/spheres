@@ -70044,8 +70044,6 @@ problems:
     status: open
     statement: >-
       The Khovanov spectrum of a link splits into pieces. Is there a link for which one of the pieces is a suspension of $\mathbb{CP}^2$, two cells glued by $\eta$ and nothing else?
-    remaining: >-
-      Everything: no such link is known, and no reason why there should be none. The searches named here stop at 11 to 15 crossings.
     remaining: 'All of it, for knots and for links. No prime link with up to 11 crossings is an example, and no knot or hyperbolic link with up to 14.'
     history:
       - {date: 2012, event: 'asked by Lipshitz and Sarkar in a preprint, printed in 2014; they found none among the prime links with up to 11 crossings', ref: LipshitzSarkar2014Square, locator: 'arXiv v3, Question 5.2 (p. 37)'}
@@ -70063,8 +70061,6 @@ problems:
     status: open
     statement: >-
       Does every closed smooth spin manifold of dimension 4 satisfy $b_2\geq\frac{11}8|\text{signature}|$? In terms of the intersection form $2pE_8\oplus qH$ the question is whether $q\geq3p$.
-    remaining: >-
-      The forms with $p\geq4$ and $q<3p$ for which an equivariant map between spheres exists. The first is $p=4$, $q=11$. There a proof has to use more of the equations than the homotopy class of a map.
     remaining: 'The cases with p at least 4. For these cases equivariant maps between spheres alone do not suffice.'
     history:
       - {date: 2022, event: 'Hopkins, Lin, Shi and Xu find the exact bound that equivariant maps between spheres can give; it gives the conjecture for p up to 3, which was known before, and no further', ref: HopkinsLinShiXu2022, locator: 'arXiv v3, Conjectures 1.7 and 1.9 (p. 4), Theorem 1.21 and Remark 1.23 (p. 9)'}
@@ -70081,8 +70077,7 @@ problems:
     status: open
     statement: >-
       Let $L_n^f$ be the finite localizations, which are made with telescopes. Is $\mathbb{S}_{(p)}\to\lim_nL_n^f\mathbb{S}$ an isomorphism on homotopy groups, at least in high degrees? For the chromatic localizations $L_n$ this is a theorem of Hopkins and Ravenel, in all degrees.
-    remaining: >-
-      The sphere is a summand of the limit. Whether the other summand is zero, or zero in high degrees, is open.
+    remaining: 'All of it, at every prime. We did not search for later work.'
     history:
       - {date: 1992, event: 'the chromatic version, by Hopkins and Ravenel', ref: Ravenel1992Orange, locator: 'Theorem 7.5.7', note: 'the book was not read for this entry'}
       - {date: 2023, event: 'Blumberg, Mandell and Yuan call the telescopic version not known, and out of reach for K(S); the sphere is a summand of the limit', ref: BlumbergMandellYuan2023, locator: 'arXiv v2, p. 4'}
@@ -70115,8 +70110,7 @@ problems:
     status: open
     statement: >-
       Is a map between finite spectra zero if it induces zero on all stable homotopy groups? In the form completed at a prime $p$: is $\pi_*$ faithful on finite spectra? If so, the ring of stable stems, completed at $p$, is injective as a module over itself, and its only finitely presented ideals are 0 and the whole ring.
-    remaining: >-
-      All of it, at every prime. We did not check the literature after 2013.
+    remaining: 'All of it, at every prime. We did not check the literature after 2013.'
     history:
       - {date: 1966, event: stated by Freyd, ref: SheppersonStrickland2012, locator: 'Conjecture 1.1 and the text after it (pp. 1–2)', second_hand: true}
       - {date: 2013, event: 'no proof and no counterexample in sight; the consequences are listed', ref: SheppersonStrickland2012, locator: 'p. 2, Theorem 1.3'}
