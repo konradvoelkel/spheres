@@ -3301,4 +3301,54 @@ theorem c2_stems_adams.s22_w16 :
   sorry
 -- ATLAS-STUB-END: c2_stems_adams.s22_w16
 
+-- ATLAS-STUB-BEGIN: c2_stems_on_cells.s18_w15  sha256:82673cf7b31d4518
+/-- Atlas table cell `c2_stems_on_cells.s18_w15`: Five $`C_2`-stable stems, 18 to 23, by stunted projective spectra.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/8 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_on_cells/). -/
+theorem c2_stems_on_cells.s18_w15 :
+    Nonempty (TensorProduct ℤ (C2StablePi 18 15) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_on_cells.s18_w15
+
+-- ATLAS-STUB-BEGIN: c2_stems_on_cells.s19_w16  sha256:f95f3176e859031b
+/-- Atlas table cell `c2_stems_on_cells.s19_w16`: Five $`C_2`-stable stems, 18 to 23, by stunted projective spectra.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/8)^2 + (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_on_cells/). -/
+theorem c2_stems_on_cells.s19_w16 :
+    Nonempty (TensorProduct ℤ (C2StablePi 19 16) ℤ_[2] ≃+ (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_on_cells.s19_w16
+
+-- ATLAS-STUB-BEGIN: c2_stems_on_cells.s21_w16  sha256:d478dc60bd79982f
+/-- Atlas table cell `c2_stems_on_cells.s21_w16`: Five $`C_2`-stable stems, 18 to 23, by stunted projective spectra.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_on_cells/). -/
+theorem c2_stems_on_cells.s21_w16 :
+    Nonempty (TensorProduct ℤ (C2StablePi 21 16) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_on_cells.s21_w16
+
+-- ATLAS-STUB-BEGIN: c2_stems_on_cells.s22_w15  sha256:228208bece2a0fbc
+/-- Atlas table cell `c2_stems_on_cells.s22_w15`: Five $`C_2`-stable stems, 18 to 23, by stunted projective spectra.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/16 + Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_on_cells/). -/
+theorem c2_stems_on_cells.s22_w15 :
+    Nonempty (TensorProduct ℤ (C2StablePi 22 15) ℤ_[2] ≃+ ZMod 16 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_on_cells.s22_w15
+
+-- ATLAS-STUB-BEGIN: c2_stems_on_cells.s23_w16  sha256:2a6814d58b5c074e
+/-- Atlas table cell `c2_stems_on_cells.s23_w16`: Five $`C_2`-stable stems, 18 to 23, by stunted projective spectra.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: (Z/16)^2 + (Z/8)^2 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/c2-stable/t/c2_stems_on_cells/). -/
+theorem c2_stems_on_cells.s23_w16 :
+    Nonempty (TensorProduct ℤ (C2StablePi 23 16) ℤ_[2] ≃+ (ZMod 16 × ZMod 16) × (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_stems_on_cells.s23_w16
+
 end AtlasOfSpheres.C2Stable
