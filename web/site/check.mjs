@@ -62,7 +62,7 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
     problems.push(
       `${relative(OUT, f)}: ${(Buffer.byteLength(html) / 1048576).toFixed(1)} MB, more than the 2 MB a page may have`,
     );
-  for (const m of html.matchAll(/data-src="([^"]*)"/g))
+  for (const m of html.matchAll(/data-(?:src|cards)="([^"]*)"/g))
     if (!DATA.has(m[1])) problems.push(`${relative(OUT, f)}: data module ${m[1]} missing`);
   if (
     /<script(?! src="\/assets\/theme\.js">|[^>]*(type="module" src="\/assets\/(app|download|progress)\.js"|type="application\/(ld\+)?json"))/.test(
@@ -129,6 +129,9 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
 // what the drawer says of a value is HTML, its formulas typeset
 for (const name of DATA) {
   const text = readFileSync(join(OUT, "assets/data", name), "utf8");
+  if (name.includes("-cards."))
+    for (const formula of rawFormulas(JSON.parse(text.slice("export default ".length, -2))))
+      problems.push(`assets/data/${name}: a formula stayed TeX: ${formula}`);
   for (const [note] of text.matchAll(/"note":"(?:[^"\\]|\\.)*/g))
     if (note.replace(/ data-tex=\\"(?:[^"\\]|\\\\)*\\"/g, "").includes("$")) {
       problems.push(`assets/data/${name}: a note's formula stayed TeX: ${note.slice(0, 120)}`);
@@ -193,7 +196,10 @@ if (smPaths.length !== indexable.size || smPaths.some((p) => !indexable.has(p)))
 if (
   STAGING &&
   (!readFileSync(join(OUT, "robots.txt"), "utf8").includes("Disallow: /\n") ||
-    files.some((f) => f.endsWith(".html") && !readFileSync(f, "utf8").includes('<meta name="robots" content="noindex, nofollow">')))
+    files.some(
+      (f) =>
+        f.endsWith(".html") && !readFileSync(f, "utf8").includes('<meta name="robots" content="noindex, nofollow">'),
+    ))
 )
   problems.push("staging: robots.txt or a page does not hide the site");
 if (problems.length) {

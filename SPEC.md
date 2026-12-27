@@ -1486,10 +1486,11 @@ Many comparison theorems hold only after completion; Dugger–Isaksen's $\mathbb
   (`<span class="katex ktx">`). KaTeX still checks every formula; one that would not look like KaTeX's own output keeps KaTeX's markup. Screen readers get a value as plain text (`Z/84 + (Z/2)^2`).
 - **The grid's data in a module per atlas**, `assets/data/<atlas>[-<sphere>].<hash>.js`, named by the table (`data-src`) and imported relative to `app.js`. `/` and
   `/classical-unstable/` load the same one. A module and not JSON: while the write path is off, the server's CSP says `connect-src 'none'`, and `import()` needs only `script-src 'self'`.
+- **What the drawer copies in a second module**, `…-cards.<hash>.js` (`data-cards`): the statements, notes and corrections of the page's cells as templates. It loads when the first cell is opened. If it does not load, the drawer has the value, its source and the link to the entry's page.
 - **Without JavaScript** the page shows the static table of the default view, each cell linked to its source. If loading the module fails, the page says so and keeps the table.
 - **The unstable classical atlas**: its static table ends at $S^{35}$ and stem 73 (`FIRST_PART`), as does the explorer's first drawing; the rest is added when the reader moves past
   the edge, asks for the whole grid or follows a link there. Its open cells are on two pages, to $S^{24}$ and from $S^{25}$ on (`OPEN_SPLIT`).
-- **The check**: `web/build.mjs` fails on an HTML page above 2 MB and on a `data-src` without its module.
+- **The check**: `web/build.mjs` fails on an HTML page above 2 MB and on a `data-src` or `data-cards` without its module.
 - **Column widths** (`fitTables` in `web/lib/tables.mjs`, for every page) are set by the build as `--cw` on the cells of the first row with one cell in every column, so that no URL or Lean name widens the page. On a phone a wide table scrolls.
 - **Without a mouse** (`web/assets/reach.js`, on every page). A box that scrolls sideways is a stop for the Tab key while it does. A
   badge for the verification is a button that shows what was checked, and when; the build writes it as text with a title, so the pages stay small. On
