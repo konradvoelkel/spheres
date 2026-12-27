@@ -45,7 +45,11 @@ const isEntry = new Set(B.entries.map((x) => x.id));
 const places = (x) => (isTable.has(x.id) ? x.cells.map((c) => place(x, c)) : [isEntry.has(x.id) ? place(x, x) : x.id]);
 const count = (...items) => new Set(items.flat().flatMap(places)).size;
 const inGroups = (...keys) => keys.flatMap((k) => members.get(k) ?? fail(`no group ${k}`));
-const n = (...keys) => fmtN(count(inGroups(...keys)));
+// cells that only combine published theorems, or that an older table already prints, are listed but not counted
+const left = (key, why) => Object.values(SORTED.find((g) => g.key === key)?.[why] ?? {}).reduce((a, b) => a + b, 0);
+for (const g of SORTED)
+  for (const id of Object.keys({ ...g.combined, ...g.printed })) if (placeOf.get(id) !== g.key) fail(`${id} is not in the group ${g.key}`);
+const n = (key) => fmtN(count(inGroups(key)) - left(key, "combined") - left(key, "printed"));
 const item = (id) => byId.get(id) ?? fail(`no item ${id}`);
 
 const same = (a, b) => Object.keys(b).every((k) => a?.[k] === b[k]);
@@ -98,7 +102,7 @@ const NAMED = [
   ["thomeier_1966_4_2", "Thomeier 1966: the second of two formulas for $\\pi_{8l+4}(S^{4l+2})$ fails in the stems 6, 14, 30 and 62"],
   ["mimura_toda_1991_pi_23_e8", "Mimura and Toda 1991: $\\pi_{23}(E_8)$ is $\\mathbb{Z}\\oplus\\mathbb{Z}/2$, not $\\mathbb{Z}$; Kachi's table of 1968 has it right at 2"],
   ["wendt_2018_proposition_a_3_even", "Wendt 2018: for even $n$ the sheaf in the exact sequence for $\\pi_{n-2}(\\operatorname{SO}(2n-1))$ is a different one"],
-  ["abh_2023_thm_7_2_2_part_3_small_d", "Asok, Bachmann and Hopkins 2023: part (3) of Theorem 7.2.2 is false for $d=2$"],
+  ["abh_2023_thm_7_2_2_part_3_small_d", "Asok, Bachmann and Hopkins 2023: part (3) of Theorem 7.2.2 is false for $d=2$; Jean Fasel had told us that the sequence is not of this form there, the argument is ours"],
   ["behrens_shah_thm_7_4_period", "Behrens and Shah: the period of the $a$-torsion of the $C_2$-equivariant stems is too small in most stems up to 12"],
   ["miller_1981_corollary_4_10", "Miller 1981: Corollary 4.10 fails at the prime 3"],
   ["burklund_senger_2020_coker_j_23", "Burklund and Senger 2020: a summand $\\mathbb{Z}/3$ is missing in the cokernel of J in stem 23"],
@@ -110,8 +114,6 @@ const kind = (k) => settledByUs.filter((e) => e.kind === k).length;
 // --- Lean: one sentence ---
 const own = SORTED.filter((g) => g.kind === "own" || g.kind === "order").flatMap((g) => members.get(g.key));
 const proved = own.filter((x) => leanProved(x.id)).length;
-
-const combined = Object.values(SORTED.find((g) => g.key === "lie").combined).reduce((a, b) => a + b, 0);
 
 const ids = (re) => [...OURS].filter((x) => re.test(x.id) && !replaced.has(x.id));
 const rest = SORTED.filter((g) => g.kind === "assembled" || g.kind === "small");
@@ -142,13 +144,17 @@ const vars = {
   near_stems: "35 to 89",
   theta_n: fmtN(count(item("metastable_groups_stems_61_67"))),
   three_n: n("three"),
+  three_toda: left("three", "combined"),
+  baer_printed: left("baer", "printed"),
+  near_printed: left("near", "printed"),
+  orders_printed: left("orders", "printed"),
   s4_50: cell("integral_unstable_stems_43_50", { n: 4 }, { i: 50 }),
   s3_50: cell("integral_unstable_stems_43_50", { n: 3 }, { i: 50 }),
   s63_125: cell("near_stable_groups_stems_35_87", { n: 63 }, { i: 125 }),
   s81_170: cell("metastable_groups_stems_51_89", { n: 81 }, { i: 170 }),
   s9_65: item("toda_pi_65_s_9_three_primary").value.latex,
-  lie_n: fmtN(count(inGroups("lie")) - combined),
-  combined_n: combined,
+  lie_n: n("lie"),
+  combined_n: left("lie", "combined"),
   elsewhere_n: inGroups("elsewhere").length,
   f4_23: item("f4_degree_23").value?.latex ?? item("f4_degree_23").cells[0].value.latex,
   so_meta_n: count(item("so_metastable_stunted_projective")),
