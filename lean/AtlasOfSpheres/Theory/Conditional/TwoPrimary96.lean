@@ -17,11 +17,10 @@ here:
   $`ph_6`, whose double is known only up to filtration $`12`.
 * `Stem96Two.card_multiples`: *$`2\pi` has order $`2^4`.* It has elements in four filtrations, and
   the elements of order $`2` in six; as the order is $`2^{10}`, there is no more in either.
-* `FiniteFiltration.two_pow_le_card`: the count of filtrations, for any subgroup.
 
 ## Generality
 
-Only this stem, but the count is general.
+Only this stem.
 
 ## References
 
@@ -36,39 +35,6 @@ noncomputable section
 namespace AtlasOfSpheres.Conditional
 
 open TauCeti WeaklyConverging ConvergingStem StemSpectralSequence
-
-/-! ## The count of filtrations -/
-
-/-- *A subgroup with elements in $`k` filtrations has at least $`2^k` elements.* -/
-theorem FiniteFiltration.two_pow_le_card {G : Type*} [AddCommGroup G] [Finite G]
-    (F : FiniteFiltration G) (T : AddSubgroup G) {l : List ℤ} (hl : l.Pairwise (· < ·))
-    (h : ∀ s ∈ l, ∃ t ∈ T, t ∈ F.stage s ∧ t ∉ F.stage (s + 1)) {m : ℤ} (hm : ∀ s ∈ l, m ≤ s) :
-    2 ^ l.length ≤ Nat.card (T ⊓ F.stage m : AddSubgroup G) := by
-  induction l generalizing m with
-  | nil => exact Nat.card_pos
-  | cons s l ih =>
-    rw [List.pairwise_cons] at hl
-    have h1 := ih hl.2 (fun t ht ↦ h t (List.mem_cons_of_mem _ ht)) (m := s + 1)
-      fun t ht ↦ hl.1 t ht
-    obtain ⟨t, ht, hs, hs'⟩ := h s List.mem_cons_self
-    have h2 : T ⊓ F.stage (s + 1) ≤ T ⊓ F.stage m :=
-      inf_le_inf_left _ (F.antitone (by have := hm s List.mem_cons_self; lia))
-    have h3 := AddSubgroup.card_dvd_of_le h2
-    have h4 : Nat.card (T ⊓ F.stage (s + 1) : AddSubgroup G) ≠
-        Nat.card (T ⊓ F.stage m : AddSubgroup G) := fun h5 ↦ by
-      have h6 := AddSubgroup.eq_of_le_of_card_ge h2 h5.ge
-      have h7 : t ∈ T ⊓ F.stage (s + 1) := by
-        rw [h6]
-        exact ⟨ht, F.antitone (hm s List.mem_cons_self) hs⟩
-      exact hs' h7.2
-    have h5 : 0 < Nat.card (T ⊓ F.stage m : AddSubgroup G) := Nat.card_pos
-    obtain ⟨k, hk⟩ := h3
-    rw [List.length_cons, pow_succ]
-    rcases k with _ | _ | k
-    · lia
-    · lia
-    · rw [hk]
-      nlinarith
 
 /-! ## The table -/
 
