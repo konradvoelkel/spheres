@@ -892,6 +892,7 @@ be read without JavaScript, few pinned dependencies.
 | `/refs/`, `/refs/<id>/` | bibliography; a work: what it contains, what was read, what cites it, how many cells show a value that cites it and how many of them cite nothing else (§13.49, §13.50; `export_cells.resting`) |
 | `/lean/`, `/lean/statements/…`, `/lean/definitions/`, `/lean/elsewhere/` | what is proved; every statement by atlas and of the maps, with the items skipped and why; the notions and companions; formalizations in other projects (§5.5, §13.50) |
 | `/progress/`, `/news/` | §13.35; what is new |
+| `/new-results/` | what the atlas concludes itself (§13.61) |
 | `/conventions/`, `/about/`, `/impressum/`, `/privacy/` | texts in `web/content/*.md`; `/conventions/` is §1 for readers |
 | `/contribute/`, `/submissions/` | the write path (§14.4); built with `SPHERES_WRITE=0` they say that it opens soon |
 | `/data/` and the files below it, `/atlas.json`, `/atlas.schema.json` | the data, their schemas and a page that explains them (§13.25, §13.26) |
@@ -1639,7 +1640,7 @@ human-written preprints and an audit of the Lean definitions and axioms exist. H
 - **"Open all"** above each list. On paper every line is open.
 - **The sections beside the page** (`sided`): from 64rem the subnavigation (§13.22) stands left of the text, stays in view and marks the section one is in; narrower it is the row of buttons above the page. It has the page's own sections, by default from its
   `<h2>` (`sectionNav`); links to other pages stay in the row on top. So for the long text and list pages: `/ext/` and `/tools/` with all below them, `/open/`, `/lean/`, `/notes/` and the essays, `/maps/`, `/corrections/`,
-  `/tables/`, `/techniques/`, `/progress/`, `/about/`, `/conventions/`, `/data/`, `/news/`, `/real-forms/`. On the Ext pages also buttons for the parts of the chart and some stems (`stems` in `page()`), not below 64rem. `/refs/` keeps its full width and three orders.
+  `/tables/`, `/techniques/`, `/progress/`, `/about/`, `/conventions/`, `/data/`, `/news/`, `/new-results/`, `/real-forms/`. On the Ext pages also buttons for the parts of the chart and some stems (`stems` in `page()`), not below 64rem. `/refs/` keeps its full width and three orders.
   The atlases, their entries, tables and stem pages have no list beside them.
 - On `/maps/` only the exact sequences fold; notes and maps have pages (§13.50).
 
@@ -1649,7 +1650,7 @@ Strong enough to be the site's own look, quiet enough for a reader who never saw
 
 - **Top.** The site's name on an elbow that turns into a bar; the menu above it, under 79rem below it.
 - **Menu and groups** (`GROUPS` in `web/site/frame.mjs`). Eleven entries: Atlases, Maps, Ext, Open problems, Lean, Tools, Notes, Corrections, References, Contribute, About. Techniques stands under Notes; Source tables under
-  References; Other tools under Tools; Conventions, Data, Progress and What's new under About; Submissions under Contribute (with the write path on). Each page of a group begins with a row of buttons naming its sisters.
+  References; Other tools under Tools; Conventions, Data, Progress, New results and What's new under About; Submissions under Contribute (with the write path on). Each page of a group begins with a row of buttons naming its sisters.
 - **Foot.** Version (to What's new), commit, source code, licences, Impressum, Privacy.
 - **Panels.** On an item's page the key statement (`p.answer`) and the table of facts stand on a tinted ground with an edge in the colour of the atlas's theory (`data-theory` on `body`, `--edge`). Only these two.
 - On paper none of this is drawn.
@@ -2030,6 +2031,15 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 
 ---
 
+### 13.61 The new results on one page
+
+`/new-results/` says what the atlas concludes itself, for homotopy theorists: first a box that cannot be overlooked (not refereed, no claim of originality, only a pointer for researchers to what may deserve a closer look), then a summary by area, then for each area what was known before and from whom, what is added, how, and how far to trust it. The programs and Lean get one link each. It stands in the row of buttons under About (§13.32); the text links to it from `/about/`, `/news/`, the home page and `/first-unknown-stable-stem/`.
+
+- The text is `web/content/new-results.md`. Counts, groups and lists are filled in from the data by `web/site/pages/new-results.mjs`. A table counts its cells, a group of two tables counts once, an entry or a family is one.
+- `web/content/new-results.json` places every item with `conclusion: atlas` in one group of one kind: `own` (we found no source that states the value), `order` (only the order is ours), `assembled` (published parts put together), `small` (a short step from a stated result), `elsewhere` (a source states it after all). `combined` gives the cells of a table that only combine published theorems, `printed` those that an older table already prints; neither are counted. Only `own` and `order` are counted as new; `assembled` and `small` are listed under "What we do not count"; of `elsewhere` the page gives only the number.
+- An item without a place, a place without an item, or stems other than those the prose names stop the build; `tests/test_new_results.py` checks the same against `data/atlas.yaml`. A new conclusion of the atlas therefore needs a line there, or an atlas that has a default group.
+- "New" on this page means that no source we read states the value. The page never says that nobody has done something.
+
 ## 14. Contributions and moderation
 
 Readers can suggest information and report mistakes; a moderator decides; the server itself commits an accepted contribution and rebuilds the site. Pending
@@ -2056,7 +2066,7 @@ submission from π-Base, dated problem statuses from erdosproblems.com, a review
 ### 14.2 Moderation and the Claude draft
 
 - `/mod/` stands behind the web server's password: the queue by state, each submission with all its fields (name and e-mail only here), and the actions **Draft with
-  Claude**, **Validate**, **Validate and accept**, **Reject** (a public reason is required, at most 2000 characters), **Retry publishing**. Without a draft the YAML box starts
+  Claude**, **Validate**, **Validate and accept**, **Noted, no change** (for a submission that is right or useful but changes no entry) and **Reject** (both need a public reason, at most 2000 characters), **Retry publishing**. Without a draft the YAML box starts
   from the item the submitter came from (`replace`), or from a skeleton entry filled from the form.
 - **Draft with Claude** (`service/drafting.py`) runs only when a moderator clicks. It sends the submission without name and e-mail, an excerpt of the dataset, the schema and
   the conventions to `claude-opus-5-5` (adaptive thinking, effort `high`, streaming, server-side fallbacks). The model may fetch the cited source (`web_fetch`, at most 4)

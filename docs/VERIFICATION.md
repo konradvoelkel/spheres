@@ -1141,3 +1141,8 @@ Three independent readers went through the 42 new errata, tried to defend each a
 
 - `su_5_6_degrees_31_35_odd_part`, `sp_3_4_degrees_33_34_odd_part`, `so_7_to_10_degrees_33_34_odd_part`. Imanishi 1967, p. 223, (1.1) to (1.3); Oka 1969, pp. 163, 188–190, (6.5), (6.7), (6.8)(i) to (viii): as rendered. Harris, Toda and Mimura–Toda were read earlier, not again.
 - **The 16 groups are ours**, unrefereed. A second instance of Claude derived the 3-parts of the eight groups of $\operatorname{SU}$ and $\operatorname{Sp}$ before opening them, by K-theory in another basis and an unstable Adams $E_2$-term: no difference. Of the 125 agreements with groups that the atlas had, only 18 test the rule for $\beta$ classes; the same recipe agrees with Imanishi's theorems in 402 groups outside the atlas.
+
+## Log, 2026-12-27 (Claude: what a source states after all, found while making `/new-results/`)
+
+- Lundell 1992 (`1bf7c65a8b2f1c57`), pp. 258 and 260, on the page images: $\pi_{14}(\operatorname{SO}(n))$ for $n=10,11,12$ and $\pi_{15}(\operatorname{SO}(10))$ stand there. `so_degree_14`, `so_degree_15` and `su_7_9_11_odd_part` (Imanishi 1967, Theorem 1) are no longer marked as concluded by the atlas.
+- `classical_stable_pi_90_lwx` is marked so now, as its note always said. `classical_stable_pi_101` puts the 2-primary part (ours) and Nakamura's 3-primary part together; no new reading.

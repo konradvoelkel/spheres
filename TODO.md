@@ -86,8 +86,8 @@ Done when readers can suggest a value and report a mistake, a moderator accepts 
   change in `service/publish.py` and the role. Once the repository takes pull requests, before the first outside
   code pull request is merged: a merge runs its scripts and lockfiles in that unit. Until then no
   outside change to `scripts/`, `web/`, `service/`, `site/`, `.github/`, `pyproject.toml` or a lockfile is merged without reading every line.
-- [ ] Switch on the mail to the moderator (`service/notify.py`), postponed to 2027-01-03 (Konrad, 2026-12-27). Before that: deploy the code and the
-  privacy page, apply the role change in the server repository. On the day: the app password, a test mail, then a test submission.
+- [ ] Switch on the mail to the moderator (`service/notify.py`), postponed to 2027-01-03 (Konrad, 2026-12-27). On the day: the
+  app password into the server's vault, a test mail, then a test submission.
 - [ ] CAPTCHA or similar for submissions once spam appears (Konrad: "at some point, not now").
 - [ ] Comments on statements beyond the doubt resolution (admin-only for now, SPEC §14.3).
 

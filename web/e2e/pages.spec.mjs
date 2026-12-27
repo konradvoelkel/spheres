@@ -267,6 +267,7 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
     "/conventions/",
     "/data/",
     "/news/",
+    "/new-results/",
     "/progress/",
     "/tools/",
     "/tools/speed/",

@@ -56,6 +56,8 @@ What was decided, when, by whom, and why, as far as it still holds. A decision t
 | 2026-12-26 | The ranges from the weight rule for the stems 116, 119, 120, 127 and 128 enter, with $2^4$ to $2^7$ in 120; at least $2^8$ in stem 128 waits (`research/stems-push.md` §18) | Konrad |
 | 2026-12-27 | Enter as concluded here: the group in stem 105, a $\mathbb{Z}/4$ in 106, short lists for 95, 98 and 101, and narrower ranges in 112, 113, 121, 127 ($2^{16}$) and 128 ($2^9$) (`research/stems-push.md` §§18 to 21) | Konrad |
 | 2026-12-26 | A correction that our own argument settles is marked as concluded by the atlas, not as open: in the end Lean shows what is true | Konrad |
+| 2026-12-27 | The page of new results opens with a large caveat: not refereed, no claim of originality, only an indicator for researchers of what to look at more closely (SPEC §13.61) | Konrad |
+| 2026-12-27 | "New results" stands in the row of buttons under About | Konrad |
 | 2026-12-23 | One faint drawing for each area of the site, no marks beside headings (SPEC §13.51) | Konrad |
 | 2026-12-07 | The site is public and indexed. Robots of every kind are allowed, except on `/api/` and `/mod/`; `robots.txt` says yes to search, AI input and AI training; sphere pages with nothing beyond the vanishing range are `noindex` | Konrad |
 | 2026-12-04 | The contact address is `mail@spheres.konradvoelkel.com`; its name needs an MX pair of its own in the DNS | Konrad |
@@ -69,6 +71,7 @@ What was decided, when, by whom, and why, as far as it still holds. A decision t
 | 2026-12-04 | The publisher is the only writer of the site's folder on the server; a deploy only asks it to build, so that no deploy can undo an accepted suggestion | implementation |
 | 2026-12-04 | "Draft with Claude" in the moderation costs at most $5 a day; the model is `claude-opus-5-5` | Konrad; implementation |
 | 2026-12-21 | The Claude draft gets an excerpt of the dataset (150,000 tokens): the whole outgrew the model's context | implementation |
+| 2026-12-27 | A submission can end as "noted, no change", beside accepted and rejected: useful, but no entry changes | Konrad |
 | 2026-12-07 | Konrad is the only moderator for now; a separate Anthropic key when the project grows | Konrad |
 | 2026-12-07 | Pull requests are a second door beside the form, with the same rules and no contributor agreement | no explicit word of Konrad's found; in force with `CONTRIBUTING.md` |
 | 2026-12-23 | No votes. One link "Report a mistake" beside "Add information"; what the votes had stored is deleted (SPEC §14.3) | Konrad |

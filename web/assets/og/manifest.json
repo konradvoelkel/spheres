@@ -85,7 +85,7 @@
  },
  "section-maps": {
   "path": "/maps/",
-  "inputs": "c917c47f0626b683"
+  "inputs": "e560ddbc2531bcf8"
  },
  "section-open": {
   "path": "/open/",
@@ -137,7 +137,7 @@
  },
  "section-submissions": {
   "path": "/submissions/",
-  "inputs": "b3fc3cb4ddff8822"
+  "inputs": "bbbf4afa1715d4b3"
  },
  "default": {
   "path": "/",

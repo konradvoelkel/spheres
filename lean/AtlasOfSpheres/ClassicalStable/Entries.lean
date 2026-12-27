@@ -682,4 +682,15 @@ theorem classical_stable_pi_101_two_primary :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_101_two_primary
 
+-- ATLAS-STUB-BEGIN: classical_stable_pi_101  sha256:8c49a4467c92432a
+/-- Atlas `classical_stable_pi_101`: The 101-stem.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + (Z/3)^2.
+See [the atlas](https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_101/). -/
+theorem classical_stable_pi_101 :
+    Nonempty (StableStem 101 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_101
+
 end AtlasOfSpheres.ClassicalStable
