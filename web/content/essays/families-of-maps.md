@@ -1,6 +1,6 @@
 Rotate a sphere and watch the north pole. A whole family of rotations, with parameters in a sphere $S^m$, moves the pole along a map $S^m\to S^n$, an element of $\pi_m(S^n)$. Now allow all maps of the sphere to itself that can be deformed to the identity, not only rotations. Which elements of $\pi_m(S^n)$ are paths of the pole?
 
-They form a subgroup $G_m(S^n)$ of $\pi_m(S^n)$, named after Daniel Gottlieb. The same question for other spaces of maps explains why the numbers 12, 24, 40 and 120 turn up in gauge theory.
+They form a subgroup $G_m(S^n)$ of $\pi_m(S^n)$, named after Daniel Gottlieb. The same question for other spaces of maps is behind the numbers 12, 24, 40, 60 and 120 in gauge theory.
 
 ## The test
 
@@ -24,11 +24,11 @@ For $\eta$, $\nu$ and $\sigma$ the answer depends on $n$ alone. The second colum
 | $\nu_n^2$, $n\geq5$ | 1 for $n\equiv4,5,7$ mod 8 and for $n=2^i-5$, otherwise 2 |
 | $\sigma_n$, $n\geq9$ | 1 for $n\equiv15$ mod 16 and for $n=11$, 2 for the other odd $n$, 240 for even $n$ |
 
-Most of this is regular in $n$: it depends on $n$ modulo a small power of 2. The exceptions $2^i-3$ and $2^i-5$ are not. They come from Mahowald's elements $\eta_i$ in the stems $2^i$, which exist for all $i\geq3$. Such an element is born on the sphere of dimension $2^i-2$, and its Hopf invariant there is $\nu$ [@GolasinskiMukai2004, p. 21]. By the EHP sequence a class $\nu$ that is a Hopf invariant on $S^{n+1}$ has $[\iota_n,\nu_n]=0$, and here $n+1=2^i-2$. The same elements give the exceptions $2^i-5$ (same page). So these families of maps exist because of one infinite family in the stable stems. Mahowald's own memoir of 1967, ten years before he found the $\eta_i$, missed a third exception of this kind, $[\iota_n,\eta_n^2\sigma]=0$ for $n=2^i-7$ ([the correction](/corrections/mahowald_1967_whitehead_product_eta_eta_sigma/)).
+Apart from a few small $n$, most of this is regular in $n$: it depends on $n$ modulo a small power of 2. The exceptions $2^i-3$ and $2^i-5$ are not. They come from Mahowald's elements $\eta_i$ in the stems $2^i$, which exist for all $i\geq3$. Such an element is born on the sphere of dimension $2^i-2$, and its Hopf invariant there is $\nu$ [@GolasinskiMukai2004, p. 21]. By the EHP sequence a class $\nu$ that is a Hopf invariant on $S^{n+1}$ has $[\iota_n,\nu_n]=0$, and here $n+1=2^i-2$. The same elements give the exceptions $2^i-5$ (same page). So these families of maps exist because of one infinite family in the stable stems. As Golasiński and Mukai report it, Mahowald's own memoir of 1967, ten years before the $\eta_i$ were found, missed a third exception of this kind, $[\iota_n,\eta_n^2\sigma]=0$ for $n=2^i-7$ ([the correction](/corrections/mahowald_1967_whitehead_product_eta_eta_sigma/)).
 
 ## A check against our tables
 
-For $\alpha$ in $\pi_{n+k}(S^n)$ with $k\leq n-1$ the product $[\iota_n,\alpha]$ is the map $P$ of the EHP sequence, applied to a suspension of $\alpha$ [@GolasinskiMukai2004, p. 4], and every element there is such a suspension. The exact sequence then gives the order of the subgroup of all these products from the orders of homotopy groups alone. Write $c_k$ for it, at the prime 2. Counting along
+For $\alpha$ in $\pi_{n+k}(S^n)$ with $k\leq n-2$ the product $[\iota_n,\alpha]$ is the map $P$ of the EHP sequence, applied to a suspension of $\alpha$ [@GolasinskiMukai2004, p. 4], and every element there is such a suspension. The exact sequence then gives the order of the subgroup of all these products from the orders of homotopy groups alone. Write $c_k$ for it, at the prime 2. Counting along
 $$\cdots\to\pi_{2n+k+1}(S^{2n+1})\xrightarrow{P}\pi_{2n+k-1}(S^n)\xrightarrow{E}\pi_{2n+k}(S^{n+1})\xrightarrow{H}\pi_{2n+k}(S^{2n+1})\xrightarrow{P}\cdots$$
 gives
 $$c_{k}\,c_{k-1}=\frac{|\pi_{2n+k-1}(S^n)|\cdot|\pi^s_{k-1}|}{|\pi_{2n+k}(S^{n+1})|}\qquad(k\geq2).$$
@@ -72,4 +72,4 @@ For other groups the number 12 is replaced as follows, by the results listed in 
 | $\operatorname{SU}(4)$ | 60 | 12 | one prime at a time, after passing to loop spaces |
 | $\operatorname{SU}(5)$ | 120 | 16 | one prime at a time |
 
-The numbers 24, 60 and 120 are $n(n^2-1)$ for $n=3,4,5$. For every $n>2$ this product divides the order of the commutator with $\epsilon$, by a calculation that goes back to Bott [@CutlerTheriault2022, Lemma 2.1, p. 3]. For $n=2$ it would give 6, half of the true number, so $\operatorname{SU}(2)$ is an exception. For $\operatorname{SU}(n)$ with $n\geq6$ no classification was known when that paper was written.
+The numbers 24, 60 and 120 are $n(n^2-1)$ for $n=3,4,5$. For every $n>2$ this product divides the order of the commutator with $\epsilon$, by calculations of Bott and, for odd $n$, of Hamanaka and Kono [@CutlerTheriault2022, Lemma 2.1, p. 3]. For $n=2$ it would give 6, half of the true number, so $\operatorname{SU}(2)$ is an exception. For $\operatorname{SU}(n)$ with $n\geq6$ no classification was known when that paper was written.

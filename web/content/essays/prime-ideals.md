@@ -2,7 +2,7 @@ Every whole number is made of primes. What are finite complexes made of? The que
 
 ## What is a prime here?
 
-In the ring $\mathbb{Z}$ a prime ideal is a set $P$ of numbers with three properties: sums of elements of $P$ are in $P$, multiples of elements of $P$ are in $P$, and if $ab$ is in $P$ then $a$ or $b$ is. There are the ideals $(p)$, and the ideal $(0)$, which lies inside all of them.
+In the ring $\mathbb{Z}$ a prime ideal is a set $P$ of numbers, not all of $\mathbb{Z}$, with three properties: sums of elements of $P$ are in $P$, multiples of elements of $P$ are in $P$, and if $ab$ is in $P$ then $a$ or $b$ is. There are the ideals $(p)$, and the ideal $(0)$, which lies inside all of them.
 
 Now take finite spectra in place of numbers. These are finite complexes, up to suspension. The product is the smash product $X\wedge Y$, with the sphere $S$ as the unit. In place of the sum we have the cofibre: if two of $X$, $Y$ and the cofibre of a map $X\to Y$ are in $P$, then so is the third. Direct summands of elements of $P$ are also in $P$. A *prime ideal* is a set $P$ of this kind, not everything, such that $X\wedge Y\in P$ only if $X\in P$ or $Y\in P$. The definition is Balmer's and makes sense in many places [@BalmerSanders2017, p. 2].
 
@@ -40,7 +40,7 @@ The support is always closed upwards: a complex that $K(n)$ sees is seen by $K(n
 
 ## With a symmetry
 
-Let a finite group $G$ act. A finite $G$-spectrum $X$ has for every subgroup $H$ a spectrum of fixed points $\Phi^HX$, which is an ordinary finite spectrum. So every prime of the picture above gives a prime for each $H$, by asking its question about $\Phi^HX$. Balmer and Sanders proved that these are all primes, and that two of them are equal only if the subgroups are conjugate [@BalmerSanders2017, Theorems 4.9 and 4.14, stated on p. 3].
+Let a finite group $G$ act. A finite $G$-spectrum $X$ has for every subgroup $H$ a spectrum of *geometric* fixed points $\Phi^HX$, which is an ordinary finite spectrum. So every prime of the picture above gives a prime for each $H$, by asking its question about $\Phi^HX$. Balmer and Sanders proved that these are all primes, and that two of them are equal only if the subgroups are conjugate [@BalmerSanders2017, Theorems 4.9 and 4.14, stated on p. 3].
 
 For $G=C_p$ we get the picture twice, once for $H=1$ and once for $H=C_p$. The two halves are not independent. The ladders over $p$ are joined by diagonal lines, each going up one step [@BalmerSanders2017, p. 4 and diagram (1.3), p. 5]. In words, with the *type* of a $p$-local spectrum, the first $n$ with $K(n)_*X\neq0$:
 
@@ -52,13 +52,13 @@ An example of our own shows that the loss of one happens. The free set $C_p$ wit
 
 At the limit the rule contains an old theorem of P. A. Smith: if $X$ has no homology modulo $p$, then neither have the fixed points.
 
-How large can the loss be for other groups? Balmer and Sanders knew that it is at most $r$ if the index is $p^r$, and guessed that $r$ occurs. For abelian $p$-groups the answer is known [@BarthelHausmannNaumannNikolausNoelStapleton2019, Theorem 2.1, p. 5]: the loss is at most the *rank*, the number of cyclic factors, and this is best possible. So the guess holds for $C_2\times C_2$, where the loss can be 2, and fails for $C_4$, where it is at most 1.
+How large can the loss be for other groups? Balmer and Sanders knew that it is at most $r$ if the index is $p^r$, and guessed that $r$ occurs. For abelian $p$-groups the answer is known [@BarthelHausmannNaumannNikolausNoelStapleton2019, Theorems 2.1–2.3, p. 5]: the loss is at most the *rank*, the number of cyclic factors, and this is best possible. So the guess holds for $C_2\times C_2$, where the loss can be 2, and fails for $C_4$, where it is at most 1.
 
-**The circle.** For infinite groups one can at least look at the rational picture. Greenlees found that for a compact Lie group $G$ the rational primes are the closed subgroups up to conjugacy, and that one lies in another exactly if the smaller group is normal in the larger and the quotient is a torus [@Greenlees2019Balmer, Theorem 1.3, p. 4]. For the circle these are the groups $C_1,C_2,C_3,\dots$ and the circle itself, and every $C_n$ lies below the circle. So the picture has one generic point and countably many closed points, like that of the prime numbers, with every whole number $n\geq1$ in the role of a prime.
+**The circle.** For infinite groups one can at least look at the rational picture. Greenlees found that for a compact Lie group $G$ the rational primes are the closed subgroups up to conjugacy, and that one lies in another exactly if the smaller group is normal in the larger and the quotient is a torus [@Greenlees2019Balmer, Theorem 1.3, p. 4]. For the circle these are the groups $C_1,C_2,C_3,\dots$ and the circle itself, and the prime of every $C_n$ is contained in that of the circle. In our way of drawing the circle is at the bottom, like $P_0$, and the $C_n$ stand above it. So the picture has one generic point and countably many closed points, like that of the prime numbers, with every whole number $n\geq1$ in the role of a prime.
 
 ## Over the real numbers
 
-Over a field $k$ the endomorphisms of the sphere are not $\mathbb{Z}$ but the quadratic forms $\mathrm{GW}(k)$, and [with weights](/notes/why-quadratic-forms/) the Milnor–Witt K-theory $K^{MW}_*(k)$. Its homogeneous prime ideals were found by Thornton. For $k=\mathbb{R}$ they are [@HellerOrmsby2018, Theorem 2.1, pp. 5–6]:
+Over a field $k$ the endomorphisms of the sphere are not $\mathbb{Z}$ but the quadratic forms $\mathrm{GW}(k)$, and [with weights](/notes/why-quadratic-forms/) the Milnor–Witt K-theory $K^{MW}_*(k)$. Its homogeneous prime ideals were found by Thornton. For $k=\mathbb{R}$ they are [@HellerOrmsby2018Primes, Theorem 2.1, pp. 5–6]:
 
 | ideal | what is counted | does $\eta$ vanish? |
 |---|---|---|
@@ -69,9 +69,9 @@ Over a field $k$ the endomorphisms of the sphere are not $\mathbb{Z}$ but the qu
 | $([\mathbb{R}^\times],2)$ | the rank modulo 2 | no |
 | $([\mathbb{R}_{>0}],\eta,2)$ | the rank modulo 2, with $\rho=[-1]$ not zero | yes |
 
-(The middle column is our reading.) So there are two copies of the primes of $\mathbb{Z}$, one for the complex points and one for the real points. They come together at 2, since the rank and the signature of a form are congruent modulo 2. In the same way the two degrees of a $C_2$-map come together, and the pictures for [$C_2$ and for $\mathbb{R}$](/notes/c2-and-real-motivic/) are close relatives. For $k=\mathbb{C}$ only the lines without $\mathbb{R}_{>0}$ remain: the primes of $\mathbb{Z}$, and one more, over 2, in which $\eta$ is not zero.
+(The middle column is our reading.) So there are two copies of the primes of $\mathbb{Z}$, one for the complex points and one for the real points. In $\mathrm{GW}(\mathbb{R})$ the two copies meet at 2, since the rank and the signature of a form are congruent modulo 2; the two degrees of a $C_2$-map behave in the same way. In $K^{MW}_*(\mathbb{R})$ the two primes over 2 with $\eta$ stay different, but one lies inside the other. The pictures for [$C_2$ and for $\mathbb{R}$](/notes/c2-and-real-motivic/) are close relatives. For $k=\mathbb{C}$ only the lines without $\mathbb{R}_{>0}$ remain: the primes of $\mathbb{Z}$, and one more, over 2, in which $\eta$ is not zero.
 
-This last prime has no counterpart in topology. There $\eta$ is nilpotent, and a nilpotent element lies in every prime ideal of a ring. Heller and Ormsby show for every field of characteristic other than 2 that each of these ideals comes from at least one prime ideal of finite motivic spectra [@HellerOrmsby2018, Theorem 1.1, p. 2]. Over $\mathbb{R}$ the primes over all of them but one can be found by looking at real and complex points. The exception is $([\mathbb{R}^\times],2)$ [@HellerOrmsby2018, Remark 5.6, p. 16]. Over it there is a prime that belongs to [the powers of $\eta$](/notes/eta-is-not-nilpotent/), and neither the real nor the complex points see it. How many such primes are there? The paper ends with a list of open questions (§ 7, pp. 20–22), and the full picture is not known to us for any field.
+This last prime has no counterpart in topology. There $\eta$ is nilpotent, and a nilpotent element lies in every prime ideal of a ring. Heller and Ormsby show for every field of characteristic other than 2 that each of these ideals comes from at least one prime ideal of finite motivic spectra [@HellerOrmsby2018Primes, Theorem 1.1, p. 2]. Over $\mathbb{R}$ the primes over all of them but one can be found by looking at real and complex points. The exception is $([\mathbb{R}^\times],2)$ [@HellerOrmsby2018Primes, Remark 5.6, p. 16]. Over it there is a prime that belongs to [the powers of $\eta$](/notes/eta-is-not-nilpotent/), and neither the real nor the complex points see it. How many such primes are there? The paper ends with a list of open questions (§ 7, pp. 20–22), and the full picture is not known to us for any field.
 
 ## Six points
 

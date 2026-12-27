@@ -10,11 +10,11 @@ $$
 
 which keep what survives multiplication by $v_1$ again and again and forget the rest [@Davis1995Computing, Definition 2.2, p. 6]. They are defined for negative $i$ too. For spheres and for the classical groups there is a map from the ordinary homotopy groups to these *periodic* ones, and each periodic group is a direct summand of an ordinary homotopy group in some higher degree of the same space [@Davis1995Computing, Proposition 2.4, p. 6].
 
-So whatever stands in the periodic groups also stands, sooner or later, in the real ones. The theorem behind this was proved by Mahowald at 2 and by Thompson at odd primes.
+So whatever stands in the periodic groups also stands, sooner or later, in the real ones.
 
 ## Odd primes
 
-Write the degree as $2n+1+i$, so that $i$ is the stem. For odd $p$ [@Davis1995Computing, Theorem 4.2, p. 22]:
+The periodic groups of spheres can be computed, by a theorem of Mahowald at 2 and of Thompson at odd primes [@Davis1995Computing, Theorem 3.1, p. 7]. Write the degree as $2n+1+i$, so that $i$ is the stem. For odd $p$ [@Davis1995Computing, Theorem 4.2, p. 22]:
 
 $$
 v_1^{-1}\pi_{2n+1+i}(S^{2n+1};p)\cong\mathbb{Z}/p^{\min(n,\,\nu_p(a)+1)}\quad\text{for }i=qa-2\text{ and }i=qa-1,
@@ -29,18 +29,18 @@ In the stem $qa-1$ this is the [image of J](/notes/image-of-j/), cut off at $p^n
 | periodic | $\mathbb{Z}/3$ | $\mathbb{Z}/3$ | $\mathbb{Z}/3$ | $\mathbb{Z}/3$ | $\mathbb{Z}/3$ | $\mathbb{Z}/3$ | $\mathbb{Z}/3$ | $\mathbb{Z}/3$ |
 | 3-part of $\pi_{3+i}(S^3)$ | $0$ | $\mathbb{Z}/3$ | $\mathbb{Z}/3$ | $\mathbb{Z}/3$ | $\mathbb{Z}/3$ | $\mathbb{Z}/3$ | $\mathbb{Z}/3$ | $\mathbb{Z}/3$ |
 
-and nothing else in between. Only the first class is missing. On $S^5$ the first two are missing, on $S^7$ three. This continues. In our tables the summand in the stem $qa-1$ is always there. In the stem $qa-2$ there is one of order
+and the periodic groups vanish in all other stems. Only the first class is missing. On $S^5$ the first two are missing, on $S^7$ three. This continues. In our tables the summand in the stem $qa-1$ is always there. In the stem $qa-2$ there is one of order
 
 $$
 p^{\min(n,\ \nu_p(a)+1,\ a-n)}\quad\text{if }a>n,\qquad\text{and none if }a\leq n.
 $$
 
-So the higher the sphere, the later these classes begin. That is as it must be: on a sphere of infinite dimension they never come. The rule is what one gets from the groups $J_i(B^{qn})$ onto which Thompson maps the homotopy of the sphere [@Thompson1990, Theorem 1.3, p. 537]. We compared it with all our values for $p=3,5,7$, in 488 cases, and it fails in two:
+So the higher the sphere, the later these classes begin. That is as it must be: on a sphere of infinite dimension they never come. For $a>n+\nu_p(a)$ Thompson proved that the homotopy of the sphere maps onto the group $J_{qa-2}(B^{qn})$, which has this order [@Thompson1990, Theorem 1.3, p. 537, and (3.8), p. 552]. For the other $a$ the rule is our own reading of the tables. We compared it with all our values for $p=3,5,7$ with $n\leq16$ and $a\leq13$, in 488 cases, and it fails in two:
 
 - $\pi_{15}(S^5)$ has the 3-part [$\mathbb{Z}/9$](/classical-unstable/#cell=5_15), not $\mathbb{Z}/3\oplus\mathbb{Z}/3$;
 - $\pi_{47}(S^9)$ has the 5-part $\mathbb{Z}/25$.
 
-These are the stems 10 and 38 of $\beta_1$, the first class at $p=3$ and $p=5$ that does not repeat. In both cases the periodic class is there, but $p$ times $\beta_1$ equals it, up to a factor. So it is no summand yet.
+These are the stems 10 and 38 of $\beta_1$, the first class at $p=3$ and $p=5$ that does not repeat. In both cases the group is $\mathbb{Z}/p^2$, as large as the whole periodic group. So the rule, which expects a separate $\mathbb{Z}/p$ beside $\beta_1$, fails there. Both have $n<a\leq n+\nu_p(a)$, where the theorem says nothing.
 
 ## The prime 2
 
@@ -61,7 +61,7 @@ Look at $S^3$. From the stem 5 on the periodic group is a direct summand of the 
 
 From the given stem on it is a summand, up to the stem 31, and one stem earlier it is not. (We compare the groups only, not the maps.)
 
-Again the wait grows with the sphere. What is missing before is, stably, really missing: for example the groups $\mathbb{Z}/8$ in the stems $i\equiv2$ modulo 8 have no stable counterpart.
+Again the wait grows with the sphere. What is missing before is, stably, really missing: for example the groups $\mathbb{Z}/8$ in the stems $i\equiv2$ modulo 8 have no counterpart among the stable periodic groups.
 
 ## The groups $\operatorname{SU}(n)$
 
