@@ -960,6 +960,30 @@ def tidy(t: Term, resolve: Resolver | None = None) -> Term:
     return out[0] if len(out) == 1 else Sum(out)
 
 
+def drop_quotients(t: Term, zero: Callable[[str, int], bool]) -> Term:
+    """`t` without the summands S_n/m for which `zero(S, n)` holds (K^M_n(C)/m for n >= 1), also
+    inside an extension: 0.B is B and A.0 is A. Anything else stays as it is."""
+    match t:
+        case Quot(Sym(name, (int(n),)), int()) if zero(name, n):
+            return Zero()
+        case Sum(parts):
+            kept = tuple(
+                p for q in parts if (p := drop_quotients(q, zero)) != Zero()
+            )
+            if len(kept) < 2:
+                return kept[0] if kept else Zero()
+            return Sum(kept)
+        case Ext(a, b):
+            a, b = drop_quotients(a, zero), drop_quotients(b, zero)
+            if a == Zero():
+                return b
+            return a if b == Zero() else Ext(a, b)
+        case Pow(b, k):
+            b = drop_quotients(b, zero)
+            return Zero() if b == Zero() else Pow(b, k)
+    return t
+
+
 def _shown_parts(t: Term) -> int:
     """How many summands a displayed value has (a power counts once: (Z/2)^3 is one)."""
     if isinstance(t, Sum):

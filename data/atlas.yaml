@@ -2244,12 +2244,35 @@ vocabularies:
       plain: K^M_#
       indexed: true
       description: Unramified Milnor K-theory sheaf.
+      evaluations:
+        - base: C
+          mod: true
+          when: n >= 1
+          latex: '0'
+          plain: '0'
+          note: $K^{\mathrm{M}}_n$ of an algebraically closed field is divisible for $n\geq1$
+          citations: [{ref: AsokWickelgrenWilliams2017, locator: 'Remark 5.1.12 (arXiv v2, p. 45)'}]
+          verification: {level: citation_checked, by: claude-opus-5-6, date: 2026-12-27, note: 'read on the page image of the arXiv version; for n = 1 the remark says evident, and for n ≥ 2 a symbol is divisible in its first entry'}
+        - base: alg_closed
+          mod: true
+          when: n >= 1
+          latex: '0'
+          plain: '0'
+          note: $K^{\mathrm{M}}_n$ of an algebraically closed field is divisible for $n\geq1$
+          citations: [{ref: AsokWickelgrenWilliams2017, locator: 'Remark 5.1.12 (arXiv v2, p. 45)'}]
+          verification: {level: citation_checked, by: claude-opus-5-6, date: 2026-12-27, note: 'read on the page image of the arXiv version; for n = 1 the remark says evident, and for n ≥ 2 a symbol is divisible in its first entry'}
     - id: GW
       latex: \GW
       plain: GW
       indexed: false
       description: Grothendieck–Witt sheaf (unramified).
       evaluations:
+        - base: alg_closed
+          latex: \mathbb{Z}
+          plain: Z
+          note: via the rank
+          citations: [{ref: HellerOrmsby2014Galois, locator: 'proof of Theorem 3.4 (arXiv v3, p. 16)'}]
+          verification: {level: citation_checked, by: claude-opus-5-6, date: 2026-12-27, note: 'read on the page image; stated there for a quadratically closed field'}
         - base: C
           latex: \mathbb{Z}
           plain: Z
@@ -2278,6 +2301,12 @@ vocabularies:
       indexed: false
       description: Witt sheaf (unramified).
       evaluations:
+        - base: alg_closed
+          latex: \mathbb{Z}/2
+          plain: Z/2
+          note: the rank modulo 2
+          citations: [{ref: AsokWickelgrenWilliams2017, locator: 'proof of Proposition 5.2.3 (arXiv v2, p. 47)'}]
+          verification: {level: citation_checked, by: claude-opus-5-6, date: 2026-12-27, note: 'read on the page image; stated there for a quadratically closed field of characteristic 0. In every characteristic each form of rank one is ⟨1⟩, so GW is ℤ by the rank and W is its quotient by h, of rank 2'}
         - base: C
           latex: \mathbb{Z}/2
           plain: Z/2

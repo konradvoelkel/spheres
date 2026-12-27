@@ -405,6 +405,19 @@ class Atlas:
         except T.TermError:
             return None
 
+    def zero_mod(self, sheaf: str, n: int, base_id: str) -> bool:
+        """Whether the sheaf's group over the base is 0 modulo every m >= 1, by an evaluation with
+        `mod` (K^M_n of an algebraically closed field, n >= 1, is divisible)."""
+        return any(
+            ev.get("mod")
+            and ev.get("base") == base_id
+            and str(ev["plain"]) == "0"
+            and (
+                not ev.get("when") or compile_expr(ev["when"], {"n"})({"n": n})
+            )
+            for ev in (self.sheaves.get(sheaf) or {}).get("evaluations") or []
+        )
+
     def sections_value(
         self, cand: Candidate, base_id: str
     ) -> dict[str, Any] | None:
@@ -428,7 +441,7 @@ class Atlas:
                 "verification": cand.verification,
             }
         for ev in sh.get("evaluations", []) or []:
-            if ev.get("base") != base_id:
+            if ev.get("base") != base_id or ev.get("mod"):
                 continue
             if ev.get("when") and not compile_expr(ev["when"], {"n"})(
                 {"n": cand.n if cand.n is not None else 0}

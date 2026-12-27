@@ -164,7 +164,7 @@ The vocabularies:
 | `technique_categories` | `id`, `label`: foundations, realization, comparison, spectral_sequence, operations, obstruction, localization, geometric |
 | `techniques` | `id`, `label`, `category`, *`description`*, *`references`*, *`summary`*, *`example`* (each `{text, citations, verification}`, §3.1) |
 | `maps` | `id`, `label`, `kind`, `from`, `to`, `requires_property`, `to_base` (a base or `same`), `citations`, `verification`, *`bases`*, *`description`* (§2.5) |
-| `sheaves` | `id`, `latex`, `plain`, `indexed`, *`constant`*, *`description`*, *`normalize`* (`when`, `to`, `ref`, `locator`), *`evaluations`* (the value over one base: `base`, `when`, `latex`, `plain`, `note`, `citations`, `verification`) |
+| `sheaves` | `id`, `latex`, `plain`, `indexed`, *`constant`*, *`description`*, *`normalize`* (`when`, `to`, `ref`, `locator`), *`evaluations`* (the value over one base: `base`, `when`, `latex`, `plain`, `note`, `citations`, `verification`; *`mod: true`*: of the sheaf modulo every $m\geq1$, §13.24) |
 | `symbols` | `id`, `plain`, `latex`, `role`, *`cell`*, *`lean`*, *`description`* (§15.2) |
 
 ### 2.2 Entry
@@ -1508,6 +1508,8 @@ Display only: no value, status rule or verification level changes.
 - **Cell symbols.** On a group (not a sheaf, not a localized value) a value that is a bare cell symbol is replaced by the value of its cell, through the
   symbol's `cell` in the vocabulary (`cell_resolver`): over ℂ, weight 0 of the motivic stable atlas shows $\mathbb{Z}/24$ at $k=3$, not $\pi^s_3$. Status and verification are the weaker of the two.
   Only the whole value: in a sum the $C_2$ atlases' $\pi^s_k$ marks the summand the fixed point map splits off. The drawer keeps the source's writing ("As printed") and names the cells read ("Read from").
+- **Divisible groups.** $K^M_n$ of an algebraically closed field is divisible for $n\geq1$. So over such a field, on a group and not a sheaf, a summand $K^M_n/m$ is dropped, also inside an extension (`terms.drop_quotients`), by the
+  evaluation of the sheaf with `mod: true`, which has the source: $\pi_{0,-1}$ over ℂ, printed $K^M_2/2\oplus K^M_1/2$, shows 0. The drawer keeps the printed form.
 - **Invariant factors in the cell** (`terms.invariant_factors`): where every summand is $\mathbb{Z}$ or $\mathbb{Z}/n$, some prime has two or more summands, and the
   invariant-factor form has fewer summands, the grid cell shows $\mathbb{Z}^r\oplus\mathbb{Z}/d_1\oplus\mathbb{Z}/d_2\oplus\cdots$ with $d_{i+1}\mid d_i$, as Toda's and
   Ravenel's tables write it (stem 23: $\mathbb{Z}/65520\oplus\mathbb{Z}/24\oplus\mathbb{Z}/2$). The drawer keeps the form by prime as "Value" and names the other in a row "In the grid". In the

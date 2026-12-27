@@ -277,7 +277,12 @@ def display_form(
         else None
     )
     try:
-        shown = T.tidy(t, rs)
+        cut = t
+        if table is not None:  # a group, not a sheaf
+            cut = T.drop_quotients(
+                t, lambda sheaf, n: A.zero_mod(sheaf, n, base)
+            )
+        shown = T.tidy(cut, rs)
         cell = T.invariant_factors(shown)
     except (T.TermError, ExprError):
         return
@@ -289,6 +294,8 @@ def display_form(
     if shown == T.canon(t):
         return
     d["printed"] = d["latex"]
+    if cut != t and d.get("derived") is None:
+        d["derived"] = "evaluation"
     d["latex"] = shown_latex(A, shown)
     d["plain"] = T.render_plain(shown, A.voc)
     if seen:
