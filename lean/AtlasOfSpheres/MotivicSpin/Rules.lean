@@ -41,4 +41,24 @@ theorem mspin_pi2_vanishing (k : Type*) [Field k] [PerfectField k] [Infinite k] 
   sorry
 -- ATLAS-STUB-END: mspin_pi2_vanishing
 
+-- ATLAS-STUB-BEGIN: mspin_4_splitting  sha256:ca92df0378eefe05
+/-- Atlas direct sum rule `mspin_4_splitting`: $`\operatorname{Spin}_4` is $`\operatorname{SL}_2\times\operatorname{SL}_2`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: a direct sum of cells. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/r/mspin_4_splitting/). -/
+theorem mspin_4_splitting (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : n = 4) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    (SetSheaf.Iso (UnstablePiSet k (MotSpin k n.toNat) a.toNat b.toNat) (SetSheaf.prod (UnstablePiSet k (MotSphere k 3 2) a.toNat b.toNat) (UnstablePiSet k (MotSphere k 3 2) a.toNat b.toNat))) ∧ (∀ _ : b.toNat + 1 ≤ a.toNat, GrpSheaf.Iso (UnstablePiGrp k (MotSpin k n.toNat) a.toNat b.toNat) (GrpSheaf.prod (UnstablePiGrp k (MotSphere k 3 2) a.toNat b.toNat) (UnstablePiGrp k (MotSphere k 3 2) a.toNat b.toNat))) ∧ (∀ _ : b.toNat + 2 ≤ a.toNat, AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) a.toNat b.toNat) (AbSheaf.sum (UnstablePi k (MotSphere k 3 2) a.toNat b.toNat) (UnstablePi k (MotSphere k 3 2) a.toNat b.toNat))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_4_splitting
+
+-- ATLAS-STUB-BEGIN: mspin_8_splitting  sha256:cd3b96b04104b7a1
+/-- Atlas direct sum rule `mspin_8_splitting`: $`\operatorname{Spin}_8` is $`\operatorname{Spin}_7\times S^{7,4}`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: a direct sum of cells. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/r/mspin_8_splitting/). -/
+theorem mspin_8_splitting (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h : n = 8) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    (SetSheaf.Iso (UnstablePiSet k (MotSpin k n.toNat) a.toNat b.toNat) (SetSheaf.prod (UnstablePiSet k (MotSpin k 7) a.toNat b.toNat) (UnstablePiSet k (MotSphere k 7 4) a.toNat b.toNat))) ∧ (∀ _ : b.toNat + 1 ≤ a.toNat, GrpSheaf.Iso (UnstablePiGrp k (MotSpin k n.toNat) a.toNat b.toNat) (GrpSheaf.prod (UnstablePiGrp k (MotSpin k 7) a.toNat b.toNat) (UnstablePiGrp k (MotSphere k 7 4) a.toNat b.toNat))) ∧ (∀ _ : b.toNat + 2 ≤ a.toNat, AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) a.toNat b.toNat) (AbSheaf.sum (UnstablePi k (MotSpin k 7) a.toNat b.toNat) (UnstablePi k (MotSphere k 7 4) a.toNat b.toNat))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_8_splitting
+
 end AtlasOfSpheres.MotivicSpin

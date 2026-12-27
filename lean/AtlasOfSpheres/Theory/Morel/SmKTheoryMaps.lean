@@ -18,7 +18,8 @@ homogeneous element of `K^{MW}_*(ℤ)` is one.
   `K^{MW}_{n+m}` over a perfect field `k`.
 * `KMWSm.etaPowToWitt k n`: the multiplication by `η^{n+1}`, from `K^{MW}_n` to `𝐖 = K^{MW}_{-1}`.
 * `FundamentalIdealPow k n`: its image, the sheaf `𝐈ⁿ`.
-* `KMWMod6h k n`: the cokernel `K^{MW}_n/6h` of the multiplication by `6h`.
+* `KMWMod6h k n`, `KMWMod12h k n`: the cokernels `K^{MW}_n/6h` and `K^{MW}_n/12h` of the
+  multiplications by `6h` and by `12h`.
 
 ## Generality
 
@@ -276,6 +277,14 @@ def FundamentalIdealPow.ι (n : ℕ) : FundamentalIdealPow k n ⟶ WittSheafSm k
 /-- *The sheaf `K^{MW}_n/6h`*: the cokernel of the multiplication by `6h`. -/
 def KMWMod6h (n : ℤ) : AbSheaf k :=
   cokernel (KMWSm.mulConst k sixHyp n ≫ eqToHom (congrArg (KMWSm k) (zero_add n)))
+
+/-- `12h` as a constant of degree zero, `h = 1 + ⟨-1⟩`. -/
+def twelveHyp : degree ℤ 0 :=
+  12 • ⟨hyp ℤ, add_mem one_mem_degree (form_mem_degree (-1))⟩
+
+/-- *The sheaf `K^{MW}_n/12h`*: the cokernel of the multiplication by `12h`. -/
+def KMWMod12h (n : ℤ) : AbSheaf k :=
+  cokernel (KMWSm.mulConst k twelveHyp n ≫ eqToHom (congrArg (KMWSm k) (zero_add n)))
 
 end AtlasOfSpheres
 

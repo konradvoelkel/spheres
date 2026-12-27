@@ -51,4 +51,24 @@ theorem afh_rational_vanishing_above_weight_a_eq_b_plus_1 (k : Type*) [Field k] 
   sorry
 -- ATLAS-STUB-END: afh_rational_vanishing_above_weight_a_eq_b_plus_1
 
+-- ATLAS-STUB-BEGIN: hopf_split_s_4_2  sha256:7edc59d1dcb73c81
+/-- Atlas direct sum rule `hopf_split_s_4_2`: $`\pi_{a,b}(S^{4,2})` splits.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: a direct sum of cells. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/r/hopf_split_s_4_2/). -/
+theorem hopf_split_s_4_2 (k : Type*) [Field k] [PerfectField k] (p q a b : ℤ) (h : p = 4 ∧ q = 2 ∧ a - b ≥ 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ a - 1) :
+    (GrpSheaf.Iso (UnstablePiGrp k (MotSphere k p.toNat q.toNat) a.toNat b.toNat) (GrpSheaf.prod (UnstablePiGrp k (MotSphere k 7 4) a.toNat b.toNat) (UnstablePiGrp k (MotSphere k 3 2) (Int.toNat (a - 1)) b.toNat))) ∧ (∀ _ : b.toNat + 2 ≤ (Int.toNat (a - 1)), AbSheaf.Iso (UnstablePi k (MotSphere k p.toNat q.toNat) a.toNat b.toNat) (AbSheaf.sum (UnstablePi k (MotSphere k 7 4) a.toNat b.toNat) (UnstablePi k (MotSphere k 3 2) (Int.toNat (a - 1)) b.toNat))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: hopf_split_s_4_2
+
+-- ATLAS-STUB-BEGIN: hopf_split_s_8_4  sha256:e0a1611d47f83b19
+/-- Atlas direct sum rule `hopf_split_s_8_4`: $`\pi_{a,b}(S^{8,4})` in low degrees.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: a direct sum of cells. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/r/hopf_split_s_8_4/). -/
+theorem hopf_split_s_8_4 (k : Type*) [Field k] [CharZero k] (p q a b : ℤ) (h : p = 8 ∧ q = 4 ∧ a - b ≥ 4 ∧ a - b ≤ 6) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ a - 1) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k p.toNat q.toNat) a.toNat b.toNat) (UnstablePi k (MotSphere k 7 4) (Int.toNat (a - 1)) b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: hopf_split_s_8_4
+
 end AtlasOfSpheres.Unstable

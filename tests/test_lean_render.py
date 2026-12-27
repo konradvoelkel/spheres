@@ -817,6 +817,73 @@ def test_fixed_primes_inverted_on_a_motivic_atlas() -> None:
     )
 
 
+def test_the_order_of_a_two_primary_group_is_stated() -> None:
+    """`bounds.order` (SPEC §2.3.2) on an item completed at 2: the number of elements of G ⊗ ℤ_[2]. Beside another
+    bound both are stated; an infinite cell, another prime and an integral item have no such statement."""
+    by = {b.key: b.statement for b in L.inventory(DOM, PLAIN)[0]}
+    assert by["classical_stable_pi_95_two_primary_order"] == (
+        "Nat.card (TensorProduct ℤ (StableStem 95) ℤ_[2]) = 2 ^ 16"
+    )
+    assert by["baer_orders_stems_33_50.n10_i51"] == (
+        "∃ e : ℕ, 8 ≤ e ∧ e ≤ 9 ∧"
+        " Nat.card (TensorProduct ℤ (Additive (SpherePi 10 51)) ℤ_[2]) = 2 ^ e"
+    )
+    both = by["classical_stable_pi_96_two_primary_order"]
+    assert "Function.Injective f) ∧ (Nat.card (" in both
+    sphere = "TensorProduct ℤ (Additive (SpherePi {} {})) ℤ_[2]"
+    good = LT._order_statement(
+        sphere.format(3, 5), (2, 1, None), "sections", ctx()
+    )
+    assert good.startswith("∃ e : ℕ, 1 ≤ e ∧ Nat.card")
+    for lhs, p in (
+        (sphere.format(4, 7), 2),  # ℤ ⊕ ℤ/12
+        (sphere.format(4, 4), 2),
+        ("TensorProduct ℤ (StableStem 0) ℤ_[2]", 2),
+        (sphere.format(3, 5), 3),
+        ("Additive (SpherePi 3 5)", 2),
+    ):
+        with pytest.raises(LT.Unexpressible):
+            LT._order_statement(lhs, (p, 1, 1), "sections", ctx())
+
+
+def test_a_direct_sum_of_sheaves_is_stated_at_every_level() -> None:
+    by = {b.key: b.statement for b in L.inventory(DOM, PLAIN)[0]}
+    # degree 0 and higher: sets, groups, abelian groups
+    spin = by["mspin_4_splitting"]
+    assert spin.startswith("(SetSheaf.Iso (UnstablePiSet k (MotSpin k n.toNat)")
+    assert "(∀ _ : b.toNat + 1 ≤ a.toNat, GrpSheaf.Iso " in spin
+    assert "(∀ _ : b.toNat + 2 ≤ a.toNat, AbSheaf.Iso " in spin
+    # the second summand has the degree a - b - 1, so for a - b = 2 it is a sheaf of groups
+    hopf = by["hopf_split_s_4_2"]
+    assert "SetSheaf" not in hopf
+    assert hopf.startswith("(GrpSheaf.Iso (UnstablePiGrp k ")
+    assert "∀ _ : b.toNat + 2 ≤ (Int.toNat (a - 1)), AbSheaf.Iso" in hopf
+    # abelian throughout
+    assert by["hopf_split_s_8_4"].startswith("AbSheaf.Iso (UnstablePi k ")
+
+
+def test_bounds_of_sheaves_of_groups_and_extensions_in_a_bound() -> None:
+    by = {b.key: b.statement for b in L.inventory(DOM, PLAIN)[0]}
+    assert by["pi1_s1_gm_contractions_open"].startswith(
+        "GrpSheaf.SurjectsOnto (UnstablePiGrp k "
+    )
+    assert by["abh_s2_first_stem_char0"].startswith(
+        "(∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k "
+    )
+    with pytest.raises(LT.Unexpressible):
+        LT._bound_statement(
+            "contains", "UnstablePiGrp k X 3 2", "ZSheaf k", "sheaf", ctx("k")
+        )
+    assert (
+        "(c2FixedPointsHom p.toNat q.toNat a.toNat b.toNat).comp g"
+        in by["c2_fixed_points_split_below_target"]
+    )
+    # Lean proves a - b ≥ 1 from the hypotheses; it is no further assumption
+    assert by["c2_fixed_points_split_below_target"].startswith(
+        "haveI : NeZero (a.toNat - b.toNat) := ⟨by omega⟩; "
+    )
+
+
 def test_the_residue_field_of_a_p_adic_field_in_a_bound() -> None:
     """q is the number of elements of the residue field (choice C10 of research/lean-plan.md)."""
     by = {b.key: b for b in L.inventory(DOM, PLAIN)[0]}

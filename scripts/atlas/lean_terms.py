@@ -132,6 +132,12 @@ SHEAF_OVER_RING_LEAN = {
 }
 
 
+# symbols of sheaves with a Lean definition that the vocabulary (`lean`) does not name
+SYMBOL_SHEAF_LEAN = {
+    "KMWmod12h": "KMWMod12h {k} #0",
+}
+
+
 def _sheaf_on_all_morphisms(name: str, fld: str | None) -> str:
     """The Lean sheaf on all morphisms of smooth schemes over the base `fld`."""
     if fld in NOT_A_FIELD:
@@ -1198,10 +1204,75 @@ def known_end(t: T.Term | None) -> tuple[str, T.Term] | None:
     return ("surjects_onto", t.quot) if sub else ("contains", t.sub)
 
 
+def _bind(
+    exts: list[tuple[str, str, str]], main: str, level: str, ctx: Ctx
+) -> str:
+    """`main`, a statement that names the variables `exts`, with each of them bound: an extension of its two ends."""
+    if not exts:
+        return main
+    if level == "sheaf":
+        binder = f" : AbSheaf {need_field(ctx, 'a sheaf')}"
+        cond = "AbSheaf.IsExtension ({a}) {x} ({b})"
+    else:
+        binder = " : Type) (_ : AddCommGroup {x}"
+        cond = "IsExtension ({a}) {x} ({b})"
+    xs = " ".join(f"({x}{binder.format(x=x)})" for x, _, _ in exts)
+    conds = " ∧ ".join(cond.format(a=a, x=x, b=b) for x, a, b in exts)
+    return f"∃ {xs}, {conds} ∧ {main}"
+
+
+# a homotopy group of a sphere, or a stable stem, that is infinite is ℤ up to a finite group: i = n, i = 2n - 1
+# for even n, and the stem 0
+FINITE_STEM = re.compile(r"StableStem ([1-9]\d*)")
+FINITE_PI = re.compile(r"Additive \(SpherePi (\d+) (\d+)\)")
+
+
+def _is_finite_cell(cell: str) -> bool:
+    """Whether the classical cell (Lean, with numbers as indices) is a finite group, by Serre's theorem."""
+    if FINITE_STEM.fullmatch(cell):
+        return True
+    m = FINITE_PI.fullmatch(cell)
+    if not m:
+        return False
+    n, i = int(m[1]), int(m[2])
+    return i > n >= 1 and not (n % 2 == 0 and i == 2 * n - 1)
+
+
+def _order_statement(
+    lhs: str, order: tuple[int, int, int | None], level: str, ctx: Ctx
+) -> str:
+    """The order of the p-primary part of a finite cell (SPEC §2.3.2), for an item completed at p: `G ⊗ ℤ_p` has
+    2^e elements, e in the range. `Nat.card` of an infinite type is 0, so this says that `G ⊗ ℤ_p` is finite."""
+    p, low, high = order
+    tensor = re.fullmatch(r"TensorProduct ℤ \((.+)\) ℤ_\[(\d+)\]", lhs)
+    if level == "sheaf" or ctx.sphere or not tensor or int(tensor[2]) != p:
+        raise Unexpressible(
+            "the order of the torsion is stated only for an item completed at the same prime",
+            "bound",
+        )
+    if not _is_finite_cell(tensor[1]):
+        raise Unexpressible(
+            "the order of the torsion of a group that is not known to be finite",
+            "bound",
+        )
+    card = f"Nat.card ({lhs})"
+    if low == high:
+        return f"{card} = {p} ^ {low}"
+    upper = "" if high is None else f"e ≤ {high} ∧ "
+    return f"∃ e : ℕ, {low} ≤ e ∧ {upper}{card} = {p} ^ e"
+
+
 def _bound_statement(
     kind: str, lhs: str, bound: str, level: str, ctx: Ctx
 ) -> str:
-    """One bound of a cell: `contains`, `surjects_onto` or `nonzero`."""
+    """One bound of a cell: `contains`, `surjects_onto` or `nonzero`. A sheaf of groups (not abelian) has the
+    second only."""
+    if level == "sheaf" and mot_sub(lhs) == "Grp":
+        if kind != "surjects_onto":
+            raise Unexpressible(
+                f"the bound `{kind}` on a sheaf of groups", "bound"
+            )
+        return f"GrpSheaf.SurjectsOnto ({lhs}) ({bound})"
     if level == "sheaf":
         if kind == "nonzero":
             zero = f"ZeroSheaf {need_field(ctx, 'a sheaf')}"
@@ -1247,14 +1318,18 @@ def _rational_bound(
 @deal.post(lambda r: r and _balanced(r) and "?" not in r)
 def bounds_statement(lhs: str, value: Value, level: str, ctx: Ctx) -> str:
     """An open value's bounds: `contains A` as an injection A → G, `surjects_onto A` as a surjection
-    G → A, `nonzero` as `Nontrivial G` (SPEC §2.3.1). An extension with one unknown end states the other
-    (`known_end`). Without a bound the value is open and has no statement."""
+    G → A, `nonzero` as `Nontrivial G` (SPEC §2.3.1), `order` as the number of elements (§2.3.2). An extension
+    with one unknown end states the other (`known_end`); an extension inside that end is a group or sheaf that the
+    statement binds, one inside another bound is refused. Without a bound the value is open and has no statement."""
     read = sheaf if level == "sheaf" else group
     parts = []
     end = known_end(value.term)
     if end:
-        bound = _without_extension(end[1], ctx, read)
-        parts.append(_bound_statement(end[0], lhs, bound, level, ctx))
+        n = len(ctx.exts)
+        bound = read(end[1], ctx)
+        main = _bound_statement(end[0], lhs, bound, level, ctx)
+        parts.append(_bind(ctx.exts[n:], main, level, ctx))
+        del ctx.exts[n:]
     for k, latex in value.bounds:
         rational = RATIONAL_BOUND.fullmatch(latex)
         if k != "nonzero" and rational:
@@ -1262,6 +1337,8 @@ def bounds_statement(lhs: str, value: Value, level: str, ctx: Ctx) -> str:
             continue
         bound = "" if k == "nonzero" else _bound(latex, ctx, read)
         parts.append(_bound_statement(k, lhs, bound, level, ctx))
+    if value.order:
+        parts.append(_order_statement(lhs, value.order, level, ctx))
     if not parts:
         raise Unexpressible("the value is open", "open")
     parts = list(dict.fromkeys(parts))
@@ -1420,11 +1497,12 @@ def _symbol_sheaf(t: T.Sym, ctx: Ctx) -> str:
     sym = ctx.symbols.get(t.id) or {}
     if sym.get("role") == "cell":
         return _cell_symbol(sym, t, ctx, "sheaf")
-    if sym.get("role") != "sheaf" or not sym.get("lean"):
+    lean = sym.get("lean") or SYMBOL_SHEAF_LEAN.get(t.id)
+    if sym.get("role") != "sheaf" or not lean:
         raise Unexpressible(
             f"symbol {t.id} is not a sheaf with a Lean rendering", "symbol"
         )
-    return _fill(str(sym["lean"]), t.idx, ctx)
+    return _fill(str(lean), t.idx, ctx)
 
 
 def _paren(s: str) -> str:
@@ -1456,14 +1534,11 @@ def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
     if isinstance(t, T.Unknown) or known_end(t):
         return bounds_statement(lhs, value, level, ctx)
     if level == "sheaf":
-        k = need_field(ctx, "a sheaf")
         if isinstance(t, T.Ext):
             a, b = sheaf(t.sub, ctx), sheaf(t.quot, ctx)
             main = f"AbSheaf.IsExtension ({a}) ({lhs}) ({b})"
         else:
             main = f"AbSheaf.Iso ({lhs}) ({sheaf(t, ctx)})"
-        binder = f" : AbSheaf {k}"
-        cond = "AbSheaf.IsExtension ({a}) {x} ({b})"
     else:
         if isinstance(t, T.Ext):
             a, b = group(t.sub, ctx), group(t.quot, ctx)
@@ -1471,13 +1546,7 @@ def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
             main = f"{ext} ({a}) ({lhs}) ({b})"
         else:
             main = f"Nonempty ({lhs} ≃+ {group(t, ctx)})"
-        binder = " : Type) (_ : AddCommGroup {x}"
-        cond = "IsExtension ({a}) {x} ({b})"
-    if not ctx.exts:
-        return main
-    xs = " ".join(f"({x}{binder.format(x=x)})" for x, _, _ in ctx.exts)
-    conds = " ∧ ".join(cond.format(a=a, x=x, b=b) for x, a, b in ctx.exts)
-    return f"∃ {xs}, {conds} ∧ {main}"
+    return _bind(ctx.exts, main, level, ctx)
 
 
 def _finite_p_group(t: T.Term, p: int) -> bool:
@@ -1547,15 +1616,8 @@ def _iso_tensor(lhs: str, t: T.Term, level: str, ctx: Ctx) -> str:
         main = f"AbSheaf.Iso ({lhs}) ({side(t)})"
     else:
         main = f"Nonempty ({lhs} ≃+ {side(t)})"
-    if not ctx.exts:
-        return main
     # only sheaves come here (`_localized_with_extension`)
-    k = need_field(ctx, "a sheaf")
-    xs = " ".join(f"({x} : AbSheaf {k})" for x, _, _ in ctx.exts)
-    conds = " ∧ ".join(
-        f"AbSheaf.IsExtension ({a}) {x} ({b})" for x, a, b in ctx.exts
-    )
-    return f"∃ {xs}, {conds} ∧ {main}"
+    return _bind(ctx.exts, main, "sheaf", ctx)
 
 
 def _localized_with_extension(
@@ -1608,7 +1670,7 @@ def _iso_below_abelian(
     if isinstance(t, T.Sym) and t.id == FREE_A1:
         return _free_a1(sub, lhs, t, level, ctx)
     if isinstance(t, T.Unknown):
-        if level == "sheaf":
+        if level == "sheaf" and (sub == "Set" or not value.bounds):
             raise _unexpressible(t)
         if sub == "Set" and any(k != "nonzero" for k, _ in value.bounds):
             raise Unexpressible(

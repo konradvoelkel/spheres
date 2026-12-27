@@ -18,6 +18,8 @@ the image on the sections, and `[a₁]⋯[aₙ]` goes to `±⟨⟨a₁, …, a�
 * `MilnorWittK.map_toWitt_degree`: the map `K^{MW}_n(F) → W(F)` has the image `I(F)ⁿ`.
 * `AbSheaf.sections_image`: the sections of the image of a map of sheaves over `Spec k`.
 * `WittSheafSm.sectionsEquiv`: the sections of `𝐖` over `Spec k` are the Witt ring.
+* `KMWSm.sectionsEquiv_mulTwelveHyp`: the map whose cokernel is `K^{MW}_n/12h` multiplies the
+  sections over `Spec k` by `12(1 + ⟨-1⟩)`.
 * `FundamentalIdealPow.range_sections`: in the Witt ring the sections of `𝐈ⁿ` are `I(k)ⁿ`.
 
 ## Generality
@@ -170,6 +172,19 @@ theorem KMWSm.sectionsEquiv_eqToHom {m n : ℤ} (h : m = n) (x : (KMWSm k m).sec
       MilnorWittK k) = KMWSm.sectionsEquiv k m x := by
   subst h
   rfl
+
+/-- *On the sections over `Spec k` the map whose cokernel is `KMWMod12h k n` is the multiplication
+by `12h = 12(1 + ⟨-1⟩)`*. -/
+theorem KMWSm.sectionsEquiv_mulTwelveHyp (n : ℤ) (x : (KMWSm k n).sections) :
+    (KMWSm.sectionsEquiv k n (AbSheaf.sectionsMap
+        (KMWSm.mulConst k twelveHyp n ≫ eqToHom (congrArg (KMWSm k) (zero_add n))) x) :
+      MilnorWittK k) = 12 * (1 + form (-1)) * (KMWSm.sectionsEquiv k n x : MilnorWittK k) := by
+  have h : const twelveHyp k = 12 * (1 + form (-1)) := by
+    change MilnorWittK.map _ (12 • (1 + form (-1 : ℤˣ))) = _
+    have hu : Units.map ((Int.castRingHom k : ℤ →+* k) : ℤ →* k) (-1) = -1 := by ext; simp
+    rw [map_nsmul, map_add, map_one, map_form, hu, nsmul_eq_mul, Nat.cast_ofNat]
+  rw [AbSheaf.sectionsMap_comp, KMWSm.sectionsEquiv_eqToHom k (zero_add n),
+    KMWSm.sectionsEquiv_mulConst, h]
 
 variable [Invertible (2 : k)]
 

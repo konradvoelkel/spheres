@@ -5,6 +5,7 @@ import AtlasOfSpheres.Theory.Motivic.GmSheaf
 import AtlasOfSpheres.Theory.Motivic.StronglyA1Invariant
 import AtlasOfSpheres.Theory.Motivic.LocalizedSheaves
 import AtlasOfSpheres.Theory.Motivic.LocallyTorsion
+import AtlasOfSpheres.Theory.Motivic.SheafProducts
 import AtlasOfSpheres.Theory.Stable.Motivic.MotivicCompletion
 import AtlasOfSpheres.Theory.Motivic.MotivicSpace
 import AtlasOfSpheres.Theory.Motivic.MotivicHomotopy
@@ -325,5 +326,9 @@ def AbSheaf.Contains {k : Type u} [CommRing k] (G A : AbSheaf k) : Prop :=
 (onto locally in the Nisnevich topology). -/
 def AbSheaf.SurjectsOnto {k : Type u} [CommRing k] (G B : AbSheaf k) : Prop :=
   ∃ f : G ⟶ B, CategoryTheory.Epi f
+
+/-! The same bound on a sheaf of groups is `GrpSheaf.SurjectsOnto`, and the products of sheaves of
+sets and of groups are `SetSheaf.prod` and `GrpSheaf.prod`
+(`AtlasOfSpheres/Theory/Motivic/SheafProducts.lean`). -/
 
 end AtlasOfSpheres

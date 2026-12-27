@@ -239,6 +239,7 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 | File | What it is |
 |---|---|
 | `PadicFields.lean` | The ring of integers of a finite extension of `ℚ_p` and the number of elements of its residue field |
+| `PadicTensor.lean` | For a finite abelian group `G` the group `G ⊗ ℤ_p` has as many elements as the `p`-primary part of `G`: what the statements about orders mean |
 | `CubeExtension.lean` | Extending maps from the boundary of a cube |
 | `CubeLifting.lean` | Maps that lift cubes relative to their boundary |
 | `CubeCompression.lean` | Maps that compress cubes relative to their boundary, up to homotopy: such a map is bijective or onto on `π_n` at every base point, and an `m`-connected map compresses `n`-cubes for `n ≤ m` |
@@ -553,6 +554,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `MotivicSuspensionMap.lean` | The suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'` |
 | `LocalizedSheaves.lean` | `F ⊗ A` for a sheaf `F` and a group `A` (`F[1/n]`, `F ⊗ ℚ`), and the `n`-torsion of `F` |
 | `LocallyTorsion.lean` | Locally torsion sheaves of groups, every section locally of finite order: the present reading of "rationally 0" on a sheaf of groups (decision 36); on abelian sheaves it is `F ⊗ ℚ = 0` (proved) |
+| `SheafProducts.lean` | Products of sheaves of sets and of groups, their sections; homomorphisms from a sheaf of groups onto an abelian sheaf |
 | `SmFtSite.lean` | The site of smooth separated schemes of finite type, essentially small |
 | `SmoothNisnevich.lean` | Nisnevich sheaves of abelian groups on smooth schemes |
 | `StronglyA1Invariant.lean` | Strongly `𝔸¹`-invariant sheaves of groups (Morel), and the free one on a pointed sheaf of sets by its universal property |
@@ -616,7 +618,7 @@ use Morel's axioms (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltratio
 | `MilnorWittExactSequence.lean` | The exact sequence of `K^{MW}_*(F(T))` (Morel, Theorem 2.24) |
 | `MilnorWittFiltration.lean` | The filtration of `K^{MW}_*(F(T))` by the degrees of the entries |
 | `SmKTheory.lean` | Milnor–Witt and Milnor K-theory on all morphisms of smooth schemes |
-| `SmKTheoryMaps.lean` | Maps of these sheaves; the powers `𝐈ⁿ` of the fundamental ideal and `K^{MW}_n/6h` |
+| `SmKTheoryMaps.lean` | Maps of these sheaves; the powers `𝐈ⁿ` of the fundamental ideal and `K^{MW}_n/6h`, `K^{MW}_n/12h` |
 | `FundamentalIdealSections.lean` | The sections of `𝐈ⁿ` over the base field are the `n`-th power of the fundamental ideal of the Witt ring |
 
 ### `Theory/KTheory/`: Vector bundles, Quillen's K-theory, Grothendieck–Witt theory and $\mathbf{KQ}$

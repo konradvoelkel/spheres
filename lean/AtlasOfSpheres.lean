@@ -11,6 +11,7 @@ import AtlasOfSpheres.Theory.Equivariant.EquivariantSuspension
 import AtlasOfSpheres.Theory.Equivariant.EquivariantStable
 import AtlasOfSpheres.Theory.Equivariant.EquivariantFixedPoints
 import AtlasOfSpheres.Theory.Equivariant.EquivariantUnderlying
+import AtlasOfSpheres.Theory.Foundations.PadicTensor
 import AtlasOfSpheres.Theory.Foundations.CubeExtension
 import AtlasOfSpheres.Theory.Foundations.CubeLifting
 import AtlasOfSpheres.Theory.Equivariant.SignHemisphere

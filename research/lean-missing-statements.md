@@ -10,7 +10,7 @@ Package 2 needs even less theory than package 1. It comes second because almost 
 | | Package | Items | New theory | Size | Risk |
 |---|---|---|---|---|---|
 | 1 | Split $F_4$, $E_6$, $E_7$, $E_8$ | 64 | none: TauCeti has the Chevalley groups | done | |
-| 2 | Known orders, and other renderings | 182 | none | small | low |
+| 2 | Known orders, and other renderings | 182 | none | done | |
 | 3 | Maps between split groups | 10 | small | medium | low |
 | 4 | Complex realization of split groups | 8 | medium | medium | medium |
 | 5 | Groups with an involution | 27 | medium | large | medium |
@@ -31,14 +31,14 @@ Only these depend on each other: 4 uses the groups of 1 and some maps of 3; the 
 Built on 2026-12-27: `lean/AtlasOfSpheres/Theory/Motivic/MotivicExceptional.lean`, which says what is proved and what is not; `Interface/MotivicGroups.lean`. The generator now counts 7779 statements and 642 items without one, 177 of these with an open value.
 Another 17 items about split exceptional groups also need a symbol or a map of the packages 3, 4, 6, 7 or 8.
 
-### 2. Known orders, and other renderings (182)
+### 2. Known orders, and other renderings (182): done
 
-- **Orders (171):** the 2-primary group has order $2^e$, or an order between two powers of 2 (`baer_orders_stems_33_50`, `exact_orders_stems_34_50`, `baer_orders_narrowed_stems_36_50`, `classical_stable_pi_95/101/105_two_primary_order`). The generator does not read `bounds.order`. To state: the cardinality of $G\otimes\mathbb{Z}_{(2)}$, with finiteness, since `Nat.card` of an infinite type is 0. The group stays open; the statement claims only the order.
-- **Direct sums of homotopy sheaves (4):** `hopf_split_s_4_2`, `hopf_split_s_8_4`, `mspin_4_splitting`, `mspin_8_splitting`. For the last two the degrees 0 and 1 must be read as sheaves of sets and of groups.
-- **$K^{MW}_n/12h$ (3):** `s_p_2_first_stem_*`; the cokernel of the multiplication by $12h$.
-- **Bounds (3):** `pi1_s1_gm_contractions_open`, `pi1_s1_gm_odd_contractions` (an epimorphism from a sheaf of groups), `abh_s2_first_stem_char0` (an extension inside a bound).
-- **`c2_fixed_points_split_below_target` (1):** the map is a homomorphism only for $a-b\ge1$; the lowest degree has to be stated for pointed sets.
-- **How to see that it is right:** for a group that is in the atlas with its value, the order statement follows from the value (a lemma); $12h$ maps to 24 under the rank.
+Built on 2026-12-27. SPEC §5.7 has the rules. The generator now counts 7961 statements and 460 items without one, 4 of these with an open value.
+
+- **Orders (171):** $G\otimes\mathbb{Z}_2$ has $2^e$ elements, $e$ known or in a range. The group stays open. The stems 96, 98 and 108 had a statement for another bound before, and it now has the order too. `Theory/Foundations/PadicTensor.lean` proves that for a finite group this number is the order of the 2-primary part.
+- **Direct sums of homotopy sheaves (4), bounds on sheaves of groups (2):** `Theory/Motivic/SheafProducts.lean`.
+- **$K^{MW}_n/12h$ (3):** `KMWMod12h`, beside `KMWMod6h`.
+- **An extension inside a bound (1), a section of the fixed-point map (1):** only the generator.
 
 ### 3. Maps between split groups (10)
 

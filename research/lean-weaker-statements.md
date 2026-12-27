@@ -20,6 +20,7 @@ the list: there the text often names generators too, but the statement gives the
 | `classical_stable_pi_62_theta5` | that the element of order 2 is a $\theta_5$ | nothing new: `∃ x : StableStem 62, 2 • x = 0 ∧ ¬ StableStem.AdamsFiltrationAtLeast 2 3 x` (in stem 62 the lines 0 to 2 hold only $h_5^2$) |
 | `classical_stable_pi_125_nonzero` | the class $\bar\kappa^4\{w\}$, and that it is not in the image of $J$, which the title says | the title can be said now: an element outside the range of `JSuspension.stableJHom 125` (`lean/AtlasOfSpheres/Theory/Groups/JStableHom.lean`); the class needs products and $w$ |
 | `classical_stable_pi_126_two_primary_coker_j_kervaire_zero`; the 13 cells of `bhhm_coker_j_two_primary_stems_96_122` | not in the image of $J$; Kervaire invariant 0 | "not in the image of $J$" can be said now, as above; in stem 126 invariant 0 is filtration $\geq3$, in the other stems it is no condition |
+| `classical_stable_pi_{96,98,108}_two_primary_order` | $\eta_6\{d_1\}$, Adams's class, $\eta_6\{g_2\}$, not in the image of $J$; for 96 also the summand from the image of $J$ | "not in the image of $J$" can be said now, as above; the classes need the Adams spectral sequence |
 | `classical_stable_pi_112_three_primary_coker_j` | $\beta_{6/3}\beta_1^3$, not in the image of $J$ | the second part can be said now, as above; the class needs the $\beta$ family |
 | `classical_stable_pi_{110,114,118,122,126}_three_primary_beta_*` (5) | the class $\beta_{9/j}$ | the Adams–Novikov spectral sequence, or a filtration by $BP$-homology like the one by mod $p$ homology |
 | `mrw_beta_family_nonzero`, `mrw_alpha1_beta_products_nonzero` | $\beta_t$, $\alpha_1\beta_s$; that $p$ does not divide $\beta_t$ | Toda's construction of $\beta_t$ by self-maps of cofibres; products |
@@ -38,11 +39,17 @@ the list: there the text often names generators too, but the statement gives the
 |---|---|
 | `levine_weight_zero_faithful`, `zargar_weight_zero_away_from_p` | the constant functor $c$ |
 | `rondigs_z_p_first_stem` | the unit map to $\mathbf{kq}$ |
+| `pi1_s1_gm_contractions_open` | the contracted Hurewicz map |
+| `pi1_s1_gm_odd_contractions` | the projection of Du's central extension; Lean also leaves out its summand $2\mathbf{K}^M_{2i-b}$ and its kernel |
+| `abh_s2_first_stem_char0` | the suspension, whose kernel the text names; that the extension *is* the first stem of $S^{3+d,d}$ (Lean has two separate surjections) |
+| `c2_fixed_points_split_below_target` | the map and its section are in Lean; the kernel and the formula for $b=1$ are not |
+| `mspin_4_splitting`, `mspin_8_splitting` | an isomorphism of schemes; Lean has isomorphisms of the homotopy sheaves, for each $(a,b)$ by itself, like every direct-sum rule |
 
-**The text says that an extension does not split, Lean says only that the group is an extension**, as the value in the data does: `mexc_e6_pi5_low`, `mexc_f4_pi4_low` (found on 2026-12-27
-when the split exceptional groups got their statements; the other extensions of the atlas were not gone through). A faithful statement needs "no exact sequence with these ends and this middle has a section".
+**The text says that an extension does not split, Lean says only that the group is an extension**, as the value in the data does: `mexc_e6_pi5_low`, `mexc_f4_pi4_low`, `s_p_2_first_stem_low` (found on 2026-12-27
+when they got their statements; the other extensions of the atlas were not gone through). A faithful statement needs "no exact sequence with these ends and this middle has a section".
 
-**The statement is a bound, and the text has more** (two or more alternatives for the $2$-primary part): `classical_stable_pi_{70,71,82,83,84,85,86,87,90}_iwx`.
+**The statement is a bound, and the text has more** (two or more alternatives for the $2$-primary part): `classical_stable_pi_{70,71,82,83,84,85,86,87,90}_iwx`, and, with the order in Lean, `classical_stable_pi_{95,98,101}_two_primary_order`
+(four, two and two groups; the alternatives can be stated now, but the data have them only in words).
 
 **The same shape, nothing missing**: `imw_s2_s3_nonvanishing`, `imw_s2_s3_contains_z3`, `imw_s2_s3_contains_z15`, `mahowald_image_of_j_nonvanishing` (they claim no more than
 that the groups are nonzero or contain $\mathbb{Z}/n$).
