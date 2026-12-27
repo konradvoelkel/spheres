@@ -133,6 +133,7 @@ import AtlasOfSpheres.Theory.Conditional.TwoPrimary96Model
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary98
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary98Model
 import AtlasOfSpheres.Theory.Conditional.UnstableStems
+import AtlasOfSpheres.Theory.Conditional.SteinbergRelation
 import AtlasOfSpheres.Theory.Conditional.UnstableStemsModel
 import AtlasOfSpheres.Theory.Conditional.WholeStems
 import AtlasOfSpheres.Theory.Conditional.WholeStemsLow

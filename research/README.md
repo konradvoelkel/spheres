@@ -43,6 +43,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`conditional-stems-plan.md`](conditional-stems-plan.md) | packages for more of it; A to F are built, the rest is proposed |
 | [`conditional-three-primary.csv`](conditional-three-primary.csv) | the differentials at 3 in the stems 108 to 159 that the conditional theorem uses, each with a reason and a source; read by `scripts/conditional_three.py` |
 | [`conditional-inputs.md`](conditional-inputs.md) | the hypotheses of these theorems as cards, with sources and the result of a reading by a fresh agent; written by a script from `conditional-inputs.yaml` |
+| [`steinberg-relation.md`](steinberg-relation.md) | the Steinberg relation in motivic homotopy (Hu–Kriz, Hoyois): a proof by gluing alone, its two hypotheses, and the plan for Lean |
 | [`lean-upstream.md`](lean-upstream.md) | files prepared for mathlib and TauCeti, and how TauCeti takes work |
 | [`lean-weaker-statements.md`](lean-weaker-statements.md) | statements that say less than their item; §3 is a proposal |
 | [`lean-k-theory-sheaves.md`](lean-k-theory-sheaves.md) | why the K-theory sheaves are defined as they are |
