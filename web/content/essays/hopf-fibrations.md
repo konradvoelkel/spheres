@@ -87,6 +87,38 @@ On $S^3$ one can see the twelve. Two multiplications agree if one factor is the 
 
 The number $2m-1$ is odd, so the difference is never zero. And it has the full order 12 exactly for the eight that are associative up to homotopy. Only two of the eight contain a multiplication that is associative on the nose: the quaternions and their mirror image, $m=0$ and $m=1$ [@James1957Multiplication2, p. 546].
 
+## Products of sums of squares
+
+The absolute value of complex numbers is multiplicative. Written out, this is an identity:
+
+$$
+(x_1^2+x_2^2)(y_1^2+y_2^2)=(x_1y_1-x_2y_2)^2+(x_1y_2+x_2y_1)^2.
+$$
+
+The quaternions and the octonions give the same with 4 and with 8 squares. One can also ask for a mixed form: $r$ squares times $s$ squares is a sum of $n$ squares, and each of the $n$ terms is linear in the $x$ and in the $y$. For example 3 squares times 5 squares can be 7 squares: split 5 into $4+1$, use the quaternions for the 4, and multiply out the rest, which gives 3. For which $r,s,n$ is there such a formula?
+
+Over the real numbers it gives a map $\mathbb{RP}^{r-1}\times\mathbb{RP}^{s-1}\to\mathbb{RP}^{n-1}$, and Hopf looked at it in cohomology. With $x\mapsto a+b$ and $x^n=0$ one needs $(a+b)^n=0$, where $a^r=0$ and $b^s=0$. So the binomial coefficients $\binom ni$ with $n-r<i<s$ must all be even. We computed the smallest $n$ that passes this test:
+
+| $r\backslash s$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 2 | 2 | 4 | 4 | 6 | 6 | 8 | 8 | 10 |
+| 3 | 3 | 4 | 4 | 4 | 7 | 8 | 8 | 8 | 11 |
+| 4 | 4 | 4 | 4 | 4 | 8 | 8 | 8 | 8 | 12 |
+| 5 | 5 | 6 | 7 | 8 | 8 | 8 | 8 | 8 | 13 |
+| 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 16 |
+
+For $r=s=n$ the test says that $n$ is a power of 2. That only 1, 2, 4 and 8 remain takes more.
+
+**The same over other fields.** Over a field like $\mathbb{F}_3$ or $\mathbb{C}$ there is no such map of projective spaces, because a sum of squares can be zero. Whether the test holds in characteristic $p>2$ was an open problem. Dugger and Isaksen remove the points where the sum of squares is zero, and compute the motivic cohomology of what is left. It is almost that of $\mathbb{RP}^{n-1}$, and Hopf's argument goes through: the test holds over every field of characteristic other than 2 [@DuggerIsaksen2007Hopf, Theorem 1.2, p. 1]. They say of this proof that perhaps there is no point where topology ends and algebra begins (p. 2).
+
+**A finer test.** Stronger theories than cohomology exclude more. The test above allows 11 squares times 15 squares to be 17 squares. With a theory that sees $v_1$ and $v_2$, Dugger and Isaksen get a condition for the existence that can be checked by hand [@DuggerIsaksen2008Etale, Theorem 1.1, p. 3]. The vector $(-126,126,-84,36)$ would have to be a whole-number combination of
+
+$$
+(2,0,0,0),\quad(0,2,2,2),\quad(0,0,4,4),\quad(0,0,0,2).
+$$
+
+It is not: after 63 times the second vector is taken off, the third entry is $-210$, and this is no multiple of 4. So there is no such formula over any field of characteristic other than 2.
+
 ## A proof with a 2×2 matrix
 
 Adams's first proof is long. K-theory gives a short one, and the following version is Snaith's ([Snaith 2009](/refs/#ref-Snaith2009), Theorem 6.3.2, pp. 129–130). It answers the same question on the fibre sphere: a map $S^{2n+1}\to S^{n+1}$ of Hopf invariant one

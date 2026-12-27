@@ -34,5 +34,29 @@
     "arxiv": "1311.0796",
     "venue": "Proceedings of the American Mathematical Society",
     "read": "Read as arXiv v1, whose pages are cited: pp. 1–6."
+  },
+  {
+    "id": "DuggerIsaksen2007Hopf",
+    "authors": [
+      "Daniel Dugger",
+      "Daniel C. Isaksen"
+    ],
+    "title": "The Hopf condition for bilinear forms over arbitrary fields",
+    "year": 2007,
+    "arxiv": "math/0309197",
+    "venue": "Annals of Mathematics",
+    "read": "Read as arXiv v1, whose pages are cited: pp. 1 and 2."
+  },
+  {
+    "id": "DuggerIsaksen2008Etale",
+    "authors": [
+      "Daniel Dugger",
+      "Daniel C. Isaksen"
+    ],
+    "title": "Étale homotopy and sums-of-squares formulas",
+    "year": 2008,
+    "arxiv": "math/0609301",
+    "venue": "Mathematical Proceedings of the Cambridge Philosophical Society",
+    "read": "Read as the arXiv version, whose pages are cited: pp. 3 and 6."
   }
 ]

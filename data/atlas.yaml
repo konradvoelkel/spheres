@@ -8090,6 +8090,36 @@ references:
       A strictly commutative ring spectrum $\mathrm{tmf}_1(3)$ with homotopy $\mathbb{Z}_{(2)}[v_1,v_2]$ (Theorem 1.1, p. 3).
     read: >-
       Read as arXiv v3: pp. 1–7 and 46–54, in part.
+  - id: Greenlees2025Rank1
+    type: preprint
+    authors: [J. P. C. Greenlees]
+    title: 'The rational homotopy groups of virtual spheres for rank 1 compact Lie groups'
+    year: 2025
+    arxiv: '2506.18085'
+    contains: >-
+      Rational stems graded by representations for $SO(2)$, $O(2)$, $SO(3)$ and their double covers.
+    read: >-
+      Read as arXiv v4: pp. 1, 7, 8, 10 and 13.
+  - id: DuggerDundasIsaksenOstvaer2024
+    type: preprint
+    authors: [Daniel Dugger, Bjørn Ian Dundas, Daniel C. Isaksen, Paul Arne Østvær]
+    title: 'The multiplicative structures on motivic homotopy groups'
+    year: 2024
+    arxiv: '2212.03938'
+    contains: >-
+      The sign conventions for products of motivic stems (Remarks 2 and 3, p. 4) and a conjecture on weights (p. 5).
+    read: >-
+      Read as the arXiv version: pp. 4 and 5.
+  - id: HillHopkinsRavenel2017
+    type: preprint
+    authors: [Michael A. Hill, M. J. Hopkins, D. C. Ravenel]
+    title: 'The slice spectral sequence for the $C_4$ analog of real $K$-theory'
+    year: 2017
+    arxiv: '1502.07611'
+    contains: >-
+      Which classes of the stems are seen by the height 2 analogue of real K-theory for $C_4$ (Theorem 9.8, p. 46).
+    read: >-
+      Read as arXiv v2: p. 47.
   - id: HuangWuYang2026
     type: preprint
     authors: [Ruizhi Huang, Jie Wu, Juxin Yang]
@@ -55581,6 +55611,21 @@ notes:
       note: "Statements read in the text layer, pp. 188–193 of the article and pp. 3, 29, 38 of the second preprint also on the page images (pp. 156, 189). The bidegrees in the atlas's indexing are the atlas's translation. Checked against the atlas: $\\pi_{10,6}(S^{6,3})=0$ over perfect fields (`afw_pi_10_6_of_s_6_3`), and over $\\mathbb{C}$ the groups $\\pi_{5,3}$ and $\\pi_{6,4}$ of $S^{3,2}$ are $\\mathbb{Z}/2$ and $\\mathbb{Z}/12$. The long homotopies and diagrams of the proofs were not checked; the reason given for minimality ($\\eta_4\\nu_5$, $\\nu_5\\eta_8$) is the atlas's, from Toda's tables."
     discovered: 2024
 problems:
+  - id: weights_and_the_motivic_sign
+    title: Even weights and the motivic sign
+    status: open
+    statement: >-
+      Let $\alpha$ be an element of weight $w$ in the 2-completed stable stems over $\mathbb{R}$, and $\varepsilon=-\langle-1\rangle$. If $(1-\varepsilon)\alpha$ is not zero, is $w$ even? If so, two usual conventions for the sign in products give the same ring.
+    history:
+      - {date: 2024, event: 'conjectured by Dugger, Dundas, Isaksen and Østvær, after a search in a large range', ref: DuggerDundasIsaksenOstvaer2024, locator: 'Conjecture (p. 5)'}
+    about: [atlas: motivic_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Read on the page images, pp. 4 and 5. We did not search for later work.
+    added: '2026-12-27'
   - id: freyd_generating_hypothesis
     title: Freyd's generating hypothesis
     status: open
@@ -56415,6 +56460,73 @@ problems:
         pp. 1 and 2 of arXiv v1 read on the page images.
     added: '2026-12-27'
 errata:
+  - id: greenlees_quigley_2022_orientations
+    kind: error
+    title: 'Greenlees–Quigley 2022: orientations for three groups of order 4 to 2p'
+    statement: >-
+      Theorem 2.3 gives the rank of $\pi_V^G$ as a number of conjugacy classes of subgroups $H$, namely those for which $V^H$ has dimension 0 and is not reversed by the normalizer of $H$. In the examples for Klein's four-group, for $Q_8$ and for the dihedral groups of order $2p$ some of the lattices are not the right ones. For Klein's group the rank of $\pi_V$ at $V=\sigma_i-\sigma_j$ is 2, not 3.
+    correction:
+      ref: GreenleesQuigley2022
+      place: 'arXiv v2, §§6.4–6.6 (pp. 8–11), the lattices $N_e^+$, for $Q_8$ also $N_{C_2}^+$, for $D_{2p}$ also $N_{C_2}$ and $N_{C_p}^+$'
+      printed: 'for Klein''s group: $\sigma_i-\sigma_j$ lies in $N_e^+$; for $D_{2p}$: $1-\sigma$ lies in $N_{C_2}$, and only $2\phi_1$ lies in $N_{C_p}^+$'
+      correct: 'for Klein''s group: $\sigma_i-\sigma_j$ is reversed by $k$ and does not lie in $N_e^+$, but $3-\sigma_i-\sigma_j-\sigma_k$ does; for $D_{2p}$: $\sigma$ lies in $N_{C_2}$, $\phi_1$ in $N_{C_p}^+$ and $3-\sigma-\phi_1$ in $N_e^+$'
+    sources:
+      - {ref: GreenleesQuigley2022, locator: 'arXiv v2, Theorem 2.3 (p. 4) and Proposition 6.5 (p. 9)', says: 'the general rule, and rank 3 for $V=\sigma_a-\sigma_{a''}$'}
+    resolution:
+      state: resolved
+      text: >-
+        The argument is ours. The determinant of $\sigma_i\oplus\sigma_j$ is the character $\sigma_i\sigma_j=\sigma_k$, which is not trivial. A reflection in $D_{2p}$ has determinant $-1$ on the plane $\phi_1$ and acts as $-1$ on $\sigma$, so $\sigma\oplus\phi_1$ is orientable; and $\sigma$ has no points fixed by a reflection. Theorem 2.3 and the results for cyclic groups are not affected.
+      by:
+        - {ref: GreenleesQuigley2022, locator: 'Theorem 2.3 (p. 4)'}
+      basis: atlas
+    atlas_choice: 'The atlas uses only the result for $C_2$. The [essay on degrees with symmetry](/notes/degrees-with-symmetry/) has a table for $S_3$ from the general rule.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 4 and 7–11 of arXiv v2 on the page images; ranks recomputed in tests/test_infinite_ranks.py; the published version was not seen'}
+    added: '2026-12-27'
+  - id: greenlees_2025_fixed_dimensions
+    kind: misprint
+    title: 'Greenlees 2025: dimensions of fixed points for SO(3) and SU(2)'
+    statement: >-
+      Two formulas for the dimension of fixed points are not right as printed. For the representation $W_{2i+1}$ of $SO(3)$ and a dihedral subgroup of order $2t$ the summand 1 for even $i$ is missing. For the representation $V_{2i}$ of $SU(2)$, of real dimension $4i$, the count must run over the odd weights.
+    correction:
+      ref: Greenlees2025Rank1
+      place: 'arXiv v4, §6.C (p. 10) and §8.C (p. 13)'
+      printed: '$d''_{W_{2i+1}}(t)=\delta(i,t)$, and the number of $j\in[1,i]$ with $s\mid j$ as the dimension of $V_{2i}^{C_s}$'
+      correct: '$\delta(i,t)+1$ if $i$ is even, $\delta(i,t)$ if $i$ is odd; and four times the number of $j\in[1,i]$ with $s\mid2j-1$'
+    sources:
+      - {ref: Greenlees2025Rank1, locator: 'arXiv v4, §6.C (p. 10)', says: 'the restriction of $W_{2i+1}$ to $O(2)$ is $\delta^i+\sigma_1+\dots+\sigma_i$, from which the first correction follows'}
+    resolution:
+      state: resolved
+      text: >-
+        By counting. For $i=0$ the representation $W_1$ is trivial, and its fixed points have dimension 1. For $s=1$ the whole of $V_{2i}$ is fixed, which has dimension $4i$; its weights are the odd numbers from $-(2i-1)$ to $2i-1$, each twice as a real dimension.
+      by:
+        - {ref: Greenlees2025Rank1, locator: 'arXiv v4, §§6.C and 8.C'}
+      basis: source
+    atlas_choice: 'The atlas has no table for these groups.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 10 and 13 of arXiv v4 on the page images'}
+    added: '2026-12-27'
+  - id: hill_hopkins_ravenel_2017_nu_cubed
+    kind: misprint
+    title: 'Hill–Hopkins–Ravenel 2017: ν³ is not ηε'
+    statement: >-
+      The proof of Theorem 9.8 uses $\nu^3=\eta\varepsilon$ in the stable stems. The relation has one more term: $\nu^3=\eta^2\sigma+\eta\varepsilon$, and $\eta^2\sigma$ is not zero.
+    correction:
+      ref: HillHopkinsRavenel2017
+      place: 'arXiv v2, p. 47, first line'
+      printed: '$\nu^3=\eta\epsilon$'
+      correct: '$\nu^3=\eta^2\sigma+\eta\epsilon$'
+    sources:
+      - {ref: HillHopkinsRavenel2017, locator: 'arXiv v2, p. 47', says: '$\nu^3=\eta\epsilon$ in $\pi_*S^0$'}
+      - {ref: Isaksen2019StableStems, locator: 'Table 34 (v2, p. 124)', says: 'the relation with three terms, over $\mathbb{C}$'}
+    resolution:
+      state: resolved
+      text: >-
+        The relation is Toda's. The proof needs that $\varepsilon$ has a non-zero image. This still follows if $\eta^2\sigma$ goes to zero in the spectrum in question, as it does in topological modular forms, where the seventh homotopy group is zero.
+      by:
+        - {ref: Isaksen2019StableStems, locator: 'Table 34 (v2, p. 124)'}
+      basis: source
+    atlas_choice: 'The atlas has $\nu^3=\eta^2\sigma+\eta\varepsilon$ in the ninth stem.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 47 of arXiv v2 on the page image; the published version was not seen'}
+    added: '2026-12-27'
   - id: lawson_naumann_2012_series
     kind: misprint
     title: 'Lawson–Naumann 2012: a coefficient of a power series'
