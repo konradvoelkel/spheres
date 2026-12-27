@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from collections.abc import Callable
 from fractions import Fraction
 from functools import cache
 from math import factorial, gcd
@@ -70,7 +71,11 @@ def sp(p: int, n: int, i: int) -> list[int] | None:
     ("atlas", "theorem", "at_least"),
     [("classical_su", su, 205), ("classical_sp", sp, 90)],
 )
-def test_the_theorems_of_imanishi(atlas, theorem, at_least) -> None:
+def test_the_theorems_of_imanishi(
+    atlas: str,
+    theorem: Callable[[int, int, int], list[int] | None],
+    at_least: int,
+) -> None:
     checked = 0
     for (a, n, i), g in groups().items():
         if a != atlas:
@@ -115,7 +120,9 @@ def orders_at_2() -> dict[tuple[str, int, int], int]:
 @pytest.mark.parametrize(
     ("n", "printed"), [(3, {24: 2, 25: 4}), (4, {28: 3, 29: 8}), (5, {33: 4})]
 )
-def test_morisugi_needs_the_corrections(n: int, printed: dict) -> None:
+def test_morisugi_needs_the_corrections(
+    n: int, printed: dict[int, int]
+) -> None:
     """Between two degrees where a map vanishes the orders have alternating sum 0: erratum morisugi_1987_main_theorem."""
 
     o = orders_at_2()

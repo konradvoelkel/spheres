@@ -806,3 +806,8 @@ Each argument of our own named here was read by a second instance of Claude with
 - Morisugi 1987 (J. Math. Kyoto Univ. 27): pp. 367–368; Lundell 1992, pp. 255–257. Our check sees orders only and does not settle $n\equiv6\pmod 8$.
 - Shimomura 2000 (Hiroshima Math. J. 30): pp. 345–346, with Belmont–Shimomura, arXiv v2, p. 2. Mimura–Oda 1981 (J. Math. Kyoto Univ. 21): pp. 171–172, 182–186. Harris 1963 (Trans. AMS 106): pp. 174–175, nothing entered. Nomura 1980: skimmed only.
 - **The steps of ours** ($\operatorname{SU}(6)$, $\operatorname{SU}(7)$, $\operatorname{Sp}(3)$, $\operatorname{Sp}(4)$, 22 cells of $\operatorname{SO}(n)$) are unrefereed. A second instance of Claude derived the 120 cells again with Adams operations and exact sequences before looking at the values: no difference; in a few cells at 3 only the order.
+
+## Log, 2026-12-27 (Claude: unstable groups over $C_2$ beyond the metastable range)
+
+- `c2_unstable_three_sphere_groups`, `c2_unstable_beyond_range_groups`. Toda 1962, pp. 40, 42, 43 and 61, as rendered. **The 159 groups are our own argument**, unrefereed; 59 cells known before agree with the program that gives the first table, the 64 cells of the second have no value from elsewhere.
+- Two further instances of Claude read them. One wrote down 19 of the 95 cells of the first table before opening the proofs, all equal, and followed the proofs of the rest; 12 disagreements with a scratch check are faults or omissions of the check (§20). The other derived the 64 cells of the second table by another exact sequence: 62 equal; for one it had only the order, for one it had made a slip at 3. Both used the values of Toda and the stable groups of §11 as cited.
