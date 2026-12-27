@@ -32,10 +32,10 @@ the result, which loads nothing from other servers. `service/` is the form for s
 publisher that rebuilds the site.
 
 In Lean 4, on mathlib and TauCeti, there are <!--n:lean.statements-->7,645<!--/n--> statements, and
-for <!--n:lean.proved-->206<!--/n--> of them there is a proof: <!--n:lean.proved.classical-->66<!--/n--> classical ones,
+for <!--n:lean.proved-->211<!--/n--> of them there is a proof: <!--n:lean.proved.classical-->66<!--/n--> classical ones,
 among them Freudenthal's suspension theorem, the first stem $\mathbb{Z}/2$ and the splittings of $\pi_i(S^4)$ and
 $\pi_i(S^8)$; <!--n:lean.proved.groups-->60<!--/n--> about the classical groups; <!--n:lean.proved.c2-->67<!--/n--> over
-$C_2$, among them the equivariant suspension theorem; and <!--n:lean.proved.motivic-->4<!--/n--> motivic ones about
+$C_2$, among them the equivariant suspension theorem; and <!--n:lean.proved.motivic-->9<!--/n--> motivic ones about
 $\mathbb{G}_m$. The other statements type-check, and their proofs are still `sorry`.
 
 ## Quick start

@@ -77,7 +77,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
   above gives the counts per section. There is no expert-review level (Konrad, 2026-12-07); an item whose Lean
   statements are all proved is shown as "proved in Lean".
 - Every finding code of the validator has a failing fixture. The Python code passes ruff and mypy `strict`.
-- The Lean statements type-check against mathlib and TauCeti; no axiom of our own is left (2026-12-16). **<!--n:lean.proved-->206<!--/n--> are proved**, with only the
+- The Lean statements type-check against mathlib and TauCeti; no axiom of our own is left (2026-12-16). **<!--n:lean.proved-->211<!--/n--> are proved**, with only the
   three standard axioms under them; every other proof is `sorry`:
   - <!--n:lean.proved.classical_unstable-->60<!--/n--> classical unstable: $\pi_i(S^n)=0$ for $i<n$, $\pi_n(S^n)\cong\mathbb{Z}$ for every $n\geq1$, the circle,
     $\pi_3(S^2)\cong\mathbb{Z}$, the Hopf isomorphism $\pi_i(S^2)\cong\pi_i(S^3)$, and Freudenthal's suspension theorem (`Freudenthal.lean`:
@@ -100,7 +100,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
     $\pi^{C_2}_{0,0}\cong\mathbb{Z}\oplus\pi^s_0$, $\pi^{C_2}_{0,1}=0$, $\pi^{C_2}_{0,2}\cong\mathbb{Z}$, from unstable values in the range and at its edge, and $\pi^{C_2}_{0,0}\otimes\mathbb{Q}\cong\mathbb{Q}\oplus\mathbb{Q}$;
     and $\pi^{C_2}_{0,3}\cong\mathbb{Z}/2$, $\pi^{C_2}_{1,3}\cong\mathbb{Z}/2$: the based $C_2$-maps $S^{3\sigma}\to S^p$ are the homotopy fibre of the fixed points of $\Omega^\sigma\Omega^\sigma S^p$
     in the whole space, and the boundary map of that fibration is the doubling on $\pi_*(S^p)$ (the free 3-cell of $S^{3\sigma}$ is attached by degree 2);
-  - <!--n:lean.proved.motivic-->4<!--/n--> motivic (`MotivicGmValues.lean`), the homotopy sheaves of $S^{1,1}=\mathbb{G}_m$: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in
+  - <!--n:lean.proved.motivic-->9<!--/n--> motivic (`MotivicGmValues.lean`), the homotopy sheaves of $S^{1,1}=\mathbb{G}_m$: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in
     $\pi_{b,b}$ for $b\ge2$, and $0$ off that line.
 - <!--n:lean.completed.statements-->289<!--/n--> of the statements (<!--n:lean.completed.items-->36<!--/n--> items of the stable motivic atlas) are about the sphere completed at a prime. They are stated for every
   completion of the sphere, an object of $\operatorname{SH}(k)$ with the universal property of the localization at $\mathbb{1}/\ell$
