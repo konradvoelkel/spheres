@@ -196,6 +196,15 @@ export const ESSAYS = [
     notes: [],
   },
   {
+    slug: "commutators",
+    title: "Homotopy groups as commutators",
+    line: "Words that become trivial when any letter is removed, modulo the obvious ones: that is πₙ(S²).",
+    description:
+      "Wu's formula for the homotopy groups of the 2-sphere in a free group, with an element of order 2 in π₄ and one of " +
+      "order 3 in π₆.",
+    notes: [],
+  },
+  {
     slug: "permutations",
     title: "Permutations and the first stems",
     line: "A transposition is η, two commuting permutations are η², and a group with 24 elements gives ν.",
@@ -426,7 +435,7 @@ export const ESSAY_PATHS = [
 /** Chapters of the history (their headings) and the essays on the same matter; the links go both ways. */
 export const HISTORY_CHAPTERS = [
   ["A zero that lasted fourteen years", ["hopf-fibrations"]],
-  ["The path space", ["why-24", "from-unstable-to-stable", "braids"]],
+  ["The path space", ["why-24", "from-unstable-to-stable", "braids", "commutators"]],
   ["The groups that act", ["image-of-j", "permutations", "matrices-over-the-sphere", "from-the-sphere-to-the-integers", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres"]],
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],

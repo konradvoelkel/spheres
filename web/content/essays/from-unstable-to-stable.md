@@ -177,6 +177,8 @@ are whole numbers. Atiyah and Todd showed that this is necessary, Adams and Walk
 
 So $S^3$ has one complex field, but the first sphere with two is $S^{47}$, on which there are eight real ones. By hand: $(\log(1+y)/y)^n=1-\frac n2y+\frac{n(3n+5)}{24}y^2-\cdots$, and both coefficients are whole numbers first for $n=24$. The first sphere with one quaternionic field is $S^{95}$; that 24 is the [order of the 3-stem](/notes/why-24/).
 
+**Smaller groups in general.** With $r$ fields the tangent bundle of a sphere can be glued together with smaller matrices. Can one do better if the small group enters through some other representation? Čadek and Crabb answered this for the groups $\operatorname{SO}(k)$ with $k\geq4$, $\operatorname{SU}(k)$ and $\operatorname{Sp}(k)$ with $k\geq2$, and all spheres of dimension at least 8 [@CadekCrabb2006, Theorem 2.1, p. 3]. Only the standard representations occur, with trivial summands added, and two more on the sphere $S^{15}$: $\operatorname{SU}(4)$ on $\mathbb{C}^4\oplus\mathbb{R}^6\oplus\mathbb{R}$, where it acts on $\mathbb{R}^6$ as $\operatorname{Spin}(6)$, and $\operatorname{Sp}(3)$ on its exterior square $\mathbb{R}^{15}$. For real tangent bundles the condition for $\operatorname{SU}(n-k)$ on $S^{2n-1}$ needs only the power of 2 in $b_k$. So $\operatorname{SU}(4)$ is enough for $S^{15}$, as $b_4=24$ and 8 divides 8, although $S^{15}$ has just one complex field.
+
 ## Odd primes
 
 For $n$ even the sequence above fails at odd primes. In stem 7 and for $n=2$ it would be $\mathbb{Z}/3\to\mathbb{Z}/15\to\mathbb{Z}/2$, which is not exact: the elements of order 5 in $\mathbb{Z}/15$ go to zero in $\mathbb{Z}/2$ but do not come from $\mathbb{Z}/3$.
