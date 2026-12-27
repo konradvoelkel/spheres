@@ -8008,7 +8008,7 @@ references:
     pages: 99–161
     doi: 10.32917/hmj/1206137810
     contains: >-
-      The $p$-primary stable stems in degrees up to $(p^2+2p)q-4$, $q=2(p-1)$, for $p\geq5$ (Theorem A) and up to $76$ for $p=3$ (Theorem B), with generators, brackets and relations.
+      The $p$-primary stable stems in degrees up to $(p^2+3p+1)q-6$, $q=2(p-1)$, for $p\geq5$ (Theorem A) and up to $76$ for $p=3$ (Theorem B), with generators, brackets and relations.
     notation: >-
       Its $\lambda$ and $\mu$ are the $x_{68}$ and $x_{75}$ of the atlas.
     read: >-
@@ -35926,7 +35926,7 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      **The odd components, not the integral groups:** $\pi_i(\operatorname{SU}(n))\otimes\mathbb{Z}[1/2]$ for $5\leq n\leq12$, where the atlas has no integral group and as far as Imanishi's theorem reaches at $3$, that is up to $i=2n+14$. He gives the $p$-primary components for every odd $p$ as formulas in $n$; the cells are these formulas evaluated.
+      **The odd components, not the integral groups:** $\pi_i(\operatorname{SU}(n))\otimes\mathbb{Z}[1/2]$ for $5\leq n\leq12$, where the atlas has no integral group and as far as Imanishi's theorem reaches at $3$, that is up to $i=2n+14$. The theorem gives the $p$-primary components for every odd $p$ as formulas in $n$; the cells are these formulas evaluated.
     techniques: []
     citations:
       - {ref: Imanishi1967, locator: 'Theorem 1, (0.2) and (0.3), with the definitions of N and N′ (pp. 221–222)', note: 'the p-primary components of SU(n) for every odd p, in this range'}
@@ -35935,7 +35935,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        Read as rendered, enlarged; §§4 and 5 (pp. 236–239) read too, the rest of the proof not. Evaluated by a program: the odd parts of all 171 groups of $\operatorname{SU}(n)$, $n\leq12$, and of all 93 of $\operatorname{Sp}(n)$, $n\leq6$, that the atlas had in the range agree. The exponent $N'(n,k)$ is the least exponent of $p$ in $j!\,S(n+k,j)$, $n\leq j\leq n+k$, in 3213 cases at $3$, $5$ and $7$.
+        Read as rendered, enlarged; §§4 and 5 (pp. 236–239) read too, the rest of the proof not. Evaluated by a program: the odd parts of all 171 groups of $\operatorname{SU}(n)$, $n\leq12$, and of all 93 of $\operatorname{Sp}(n)$, $n\leq6$, that the atlas had in the range agree. The exponent $N'(n,k)$ is the least exponent of $p$ in $j!\,S(n+k,j)$, $n\leq j\leq n+k$, in 3213 cases at $3$, $5$ and $7$. A second instance of Claude derived all 28 groups another way, from the Adams operations on $\mathbb{CP}^\infty$ and the classes $\beta_1$, $\alpha_1\beta_1$ at $3$ (2026-12-27).
     added: '2026-12-27'
     cells:
       - {target: {n: 5}, source: {i: 23}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
@@ -35979,7 +35979,7 @@ tables:
     statement: >-
       **The odd components, not the integral groups:** $\pi_i(\operatorname{SU}(5))\otimes\mathbb{Z}[1/2]$ for $25\leq i\leq36$ without $31$ and $35$. The components at $3$ are Oka's, those at the primes from $5$ on Imanishi's. In the degrees $31$ and $35$ Oka leaves an extension at $3$ open.
     sketch: >-
-      At $3$, $\pi_i(\operatorname{SU}(5))\cong\pi_i(B_1(3))\oplus\pi_i(B_2(3))$ for all $i$ (Oka, (0.3) with $p=3$, $n=2$), where $B_n(3)$ is a bundle over $S^{2n+5}$ with fibre $S^{2n+1}$. His Theorem 0.6 gives the 3-primary components of $\pi_{2n+1+k}(B_n(3))$ for $k<43$. At $p\geq5$ the degrees up to $36$ lie in the range of Imanishi's Theorem 1.
+      At $3$, $\pi_i(\operatorname{SU}(5))\cong\pi_i(B_1(3))\oplus\pi_i(B_2(3))$ for all $i$ (Oka, (0.3) with $p=3$, $n=2$), where $B_n(3)$ is a bundle over $S^{2n+5}$ with fibre $S^{2n+1}$. Theorem 0.6 there gives the 3-primary components of $\pi_{2n+1+k}(B_n(3))$ for $k<43$. At $p\geq5$ the degrees up to $36$ lie in the range of Imanishi's Theorem 1.
     techniques: []
     citations:
       - {ref: Oka1969, locator: 'Theorem 0.1 (p. 161), Theorem 0.6 with (6.4)–(6.10) (pp. 187–192)', note: 'the 3-primary components of SU(5): the sum of those of B₁(3) and B₂(3)'}
@@ -35989,7 +35989,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        The definitions read as rendered, enlarged, and evaluated by a program. Compared: with Imanishi for $\operatorname{SU}(5)$ at $3$, $\operatorname{SU}(9)$ at $5$ and $\operatorname{SU}(13)$ at $7$, the 157 degrees where both speak, all equal; at $3$ the groups of $B_1(3)$ with those of $\operatorname{Sp}(2)$ in the degrees 12 to 36, all equal. One line of the definitions is wrong for $n=1$ (erratum `oka_1969_b1_degree_4p_minus_3`), outside these degrees. The proof in §§3–5 was not followed.
+        The definitions read as rendered, enlarged, and evaluated by a program. Compared: with Imanishi for $\operatorname{SU}(5)$ at $3$, $\operatorname{SU}(9)$ at $5$ and $\operatorname{SU}(13)$ at $7$, the 157 degrees where both speak, all equal; at $3$ the groups of $B_1(3)$ with those of $\operatorname{Sp}(2)$ in the degrees 12 to 36, all equal. One line of the definitions is wrong for $n=1$ (erratum `oka_1969_b1_degree_4p_minus_3`), outside these degrees. The proof in §§3–5 was not followed. A second instance of Claude read Theorem 0.6 again by hand (2026-12-27); the orders fit the exact sequence of $S^5\to B_2(3)\to S^9$, and in the degrees 26 to 30 the groups follow without Theorem 0.6 from Imanishi's for $\operatorname{SU}(6)$, $\operatorname{SU}(7)$, $\operatorname{SU}(8)$ and the atlas's for $\operatorname{Sp}(2)$ to $\operatorname{Sp}(4)$.
     added: '2026-12-27'
     cells:
       - {target: {n: 5}, source: {i: 25}, value: {latex: '\mathbb{Z}/105\oplus\mathbb{Z}/3', plain: 'Z/105 + Z/3'}}
@@ -36028,7 +36028,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        The steps are ours and unrefereed. The groups of $\operatorname{Sp}(3)$ are those of `sp_4n_plus_13_integral`, `sp3_degree_29_odd_part`, `sp3_degrees_30_to_35_odd_part` and `sp_3_4_degrees_35_36_odd_part`, partly our arguments too. In the degrees 20 to 26 the same steps give the groups of $\operatorname{SU}(6)$ in Lundell, Ôguchi and Imanishi.
+        The steps are ours and unrefereed. The groups of $\operatorname{Sp}(3)$ are those of `sp_4n_plus_13_integral`, `sp3_degree_29_odd_part`, `sp3_degrees_30_to_35_odd_part` and `sp_3_4_degrees_35_36_odd_part`, partly our arguments too. In the degrees 20 to 26 the same steps give the groups of $\operatorname{SU}(6)$ in Lundell, Ôguchi and Imanishi. A second instance of Claude checked the steps (2026-12-27) and found $\pi_i(X)$ for $m=2$, $27\leq i\leq30$, again without Oka: from the bundle $\operatorname{SU}(7)/\operatorname{Sp}(3)\to S^{13}$ with fibre $X$.
     added: '2026-12-27'
     cells:
       - {target: {n: 6}, source: {i: 27}, value: {latex: '\mathbb{Z}/15', plain: 'Z/15'}}
@@ -38014,7 +38014,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        The argument is ours and unrefereed. The groups of the spheres are the atlas's, read earlier; those of $\operatorname{Sp}(5)$ at $3$ are our argument.
+        The argument is ours and unrefereed. The groups of the spheres are the atlas's, read earlier; those of $\operatorname{Sp}(5)$ at $3$ are our argument. A second instance of Claude checked the steps (2026-12-27) and found the groups of $\operatorname{Sp}(5)$ again: at $3$, $\pi_{36}(\operatorname{Sp}(6))=\mathbb{Z}/3$ maps isomorphically to $\pi_{36}(S^{23})$, which $\alpha_1\beta_1$ generates.
     added: '2026-12-27'
     cells:
       - {target: {n: 3}, source: {i: 36}, value: {latex: '0', plain: '0'}}
@@ -38212,7 +38212,8 @@ tables:
       **The odd components, not the integral groups:** $\pi_i(\operatorname{SO}(n))\otimes\mathbb{Z}[1/2]$ for $7\leq n\leq19$ and $30\leq i\leq36$, in 71 cells whose integral group we do not have. Left out are the degrees $33$ and $34$ for $n\leq10$, where the groups of $\operatorname{Sp}(3)$ and $\operatorname{Sp}(4)$ at $3$ are open.
     sketch: >-
       Away from $2$, $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$ and $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$, for all $i\geq2$ (Harris). For $m\geq6$, for $m=5$ and $i\leq34$ and for $m=4$, $i=30$ the group of $\operatorname{Sp}(m)$ is Imanishi's Theorem 2 at every odd prime.
-      The others are in the atlas: $\operatorname{Sp}(5)$ and $\operatorname{Sp}(4)$ in the degrees $31$, $32$, $35$, $36$ (`sp_4n_plus_15_integral`, `sp_3_4_degrees_35_36_odd_part`) and $\operatorname{Sp}(3)$ (`sp3_degrees_30_to_35_odd_part`). The groups of the spheres are the atlas's.
+      The others are in the atlas: $\operatorname{Sp}(5)$ and $\operatorname{Sp}(4)$ in the degrees $31$, $32$, $35$, $36$ (`sp_4n_plus_15_integral`, `sp_3_4_degrees_35_36_odd_part`) and $\operatorname{Sp}(3)$ (`sp3_degrees_30_to_35_odd_part`, `sp_3_4_degrees_35_36_odd_part`). The groups of the spheres are the atlas's.
+      So 22 cells rest on arguments of ours at $3$: all of $\operatorname{SO}(7)$ and $\operatorname{SO}(8)$; $\operatorname{SO}(9)$ and $\operatorname{SO}(10)$ in the degrees $31$, $32$, $35$, $36$; $\operatorname{SO}(11)$ and $\operatorname{SO}(12)$ in $35$, $36$.
     techniques: []
     citations:
       - {ref: Imanishi1967, locator: 'Theorem 2 (p. 222)', note: 'the p-primary components of Sp(m) for every odd p, in this range'}
@@ -38223,7 +38224,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        Evaluated by a program. The same program gives the odd parts of all 204 integral groups of $\operatorname{SO}(n)$, $n\geq5$, that the atlas had in the range, without a difference. For $n\leq12$ some values rest on our arguments for $\operatorname{Sp}(3)$, $\operatorname{Sp}(4)$, $\operatorname{Sp}(5)$, unrefereed.
+        Evaluated by a program. The same program gives the odd parts of all 204 integral groups of $\operatorname{SO}(n)$, $n\geq5$, that the atlas had in the range, without a difference. The 22 cells named above rest on arguments of ours, unrefereed. A second instance of Claude recomputed the symplectic groups another way, from K-theory and the exact sequences of the bundles over spheres (2026-12-27).
     added: '2026-12-27'
     cells:
       - {target: {n: 7}, source: {i: 30}, value: {latex: '\mathbb{Z}/135135', plain: 'Z/135135'}}
@@ -47985,6 +47986,7 @@ relations:
       At the prime 3. Oka defines $\varepsilon'$ by this bracket.
     citations:
       - {ref: Oka1972, locator: 'Theorem B, with the relations of Theorem A (p. 100)'}
+      - {ref: Ravenel2003, locator: 'Table A3.4, stem 37 (p. 369)', role: confirmation}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read as rendered'}
     added: '2026-12-27'
   - id: stable_bracket_varepsilon_1_3_alpha_1
@@ -48013,6 +48015,7 @@ relations:
       At the prime 3. The element $\varphi$ of order $9$ is chosen in this bracket, and $3\varphi=\alpha_1\varepsilon_2$.
     citations:
       - {ref: Oka1972, locator: 'Theorem B, with the relations of Theorem A (p. 100)'}
+      - {ref: Ravenel2003, locator: 'Table A3.4, stem 45 (p. 369)', role: confirmation, note: 'the element is x₄₅, and ε₁ is β_{3/2}'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read as rendered'}
     added: '2026-12-27'
   - id: stable_bracket_varphi_alpha_1_alpha_1
@@ -48027,6 +48030,7 @@ relations:
       At the prime 3, up to sign.
     citations:
       - {ref: Oka1972, locator: 'Theorem B, with the relations of Theorem A (p. 100)'}
+      - {ref: Ravenel2003, locator: 'Table A3.4, stem 52 (p. 369)', role: confirmation, note: 'x₄₅ is φ'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read as rendered'}
     added: '2026-12-27'
   - id: stable_bracket_beta_1_varepsilon_1_alpha_1
@@ -48055,6 +48059,7 @@ relations:
       At the prime 3, up to sign. Oka defines $\lambda$ by the fourfold bracket $\langle\beta_2,\beta_1^3,3,\beta_1\rangle$.
     citations:
       - {ref: Oka1972, locator: 'Theorem B, with the relations of Theorem A (p. 100)'}
+      - {ref: Ravenel2003, locator: 'Table A3.4, stem 72 (p. 369)', role: confirmation, note: 'x₆₈ is λ'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read as rendered'}
     added: '2026-12-27'
   - id: stable_bracket_lambda_alpha_1_alpha_1
@@ -48069,6 +48074,7 @@ relations:
       At the prime 3; Oka writes $\mu$ for $x_{75}$. It has order $9$, and up to sign $3x_{75}=\alpha_1\beta_1^2\beta_2^2=\alpha_2\lambda=\beta_1^3\varphi=\varepsilon'\varepsilon_1$.
     citations:
       - {ref: Oka1972, locator: 'Theorem B, with the relations of Theorem A (p. 100)'}
+      - {ref: Ravenel2003, locator: 'Table A3.4, stem 75 (p. 369)', role: confirmation, note: 'x₆₈ is λ'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read as rendered'}
     added: '2026-12-27'
   - id: stable_product_beta_1_varepsilon_1
@@ -56932,13 +56938,14 @@ notes:
     title: At 3, multiples of $\beta_{10}$, $\beta_{19}$, … by powers of $\beta_1$
     text: >-
       At the prime $3$ let $\beta_{9t+1}$ be the element of the stem $144t+10$. Shimomura shows that $\beta_1^i\beta_{9t+1}\neq0$ exactly for $i<5$, for every $t\geq0$. For $t=0$ this is Toda's $\beta_1^5\neq0$, $\beta_1^6=0$.
-      So the stems $154$, $164$, $174$, $184$ and $194$ have 3-torsion. He also has $\beta_1^j\beta_2\beta_{9t+1}\neq0$ exactly for $j<2$. For $t>1$ the elements come from a self map of $V(1)$ that induces $v_2^9$, whose existence he assumes.
+      So the stems $154$, $164$, $174$, $184$ and $194$ have 3-torsion. Theorem A also has $\beta_1^j\beta_2\beta_{9t+1}\neq0$ exactly for $j<2$. For $t>1$ the paper assumes a self map of $V(1)$ that induces $v_2^9$; Behrens and Pemmaraju have since constructed one.
     about:
       - {atlas: classical_stable, source: {k: 10}}
       - {atlas: classical_stable, source: {k: 50}}
       - {atlas: classical_stable, source: {k: 60}}
     citations:
       - {ref: Shimomura2000, locator: 'the abstract (p. 345), Theorem A and the remark after it (p. 346)', role: original}
+      - {ref: BelmontShimomura2022, locator: '§1 (arXiv v2, p. 2)', note: 'cites Behrens and Pemmaraju for the v₂⁹ self map and the classes β_{9t+1}'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -63301,12 +63308,12 @@ errata:
     kind: error
     title: 'Morisugi 1987: $\pi_{4n+12}$ and $\pi_{4n+13}$ of $\operatorname{Sp}(n)$ at 2'
     statement: >-
-      Two of the six lines of the Main theorem are not right as printed. In 3) the 2-primary component of $\pi_{4n+12}(\operatorname{Sp}(n))$ for even $n\geq4$ has one summand $\mathbb{Z}/2$ too many. In 4) that of $\pi_{4n+13}(\operatorname{Sp}(n))$ is wrong for $n\equiv1,3,4,5,6$ mod $8$; for odd $n$ it is not always $\mathbb{Z}/16$.
+      Two of the six lines of the Main theorem are not right as printed. In 3) the 2-primary component of $\pi_{4n+12}(\operatorname{Sp}(n))$ for even $n\geq4$ has one summand $\mathbb{Z}/2$ too many. In 4) that of $\pi_{4n+13}(\operatorname{Sp}(n))$ is $\mathbb{Z}/16$ for odd $n$, which holds only for $n\equiv7$ mod $8$; for $n\equiv4$ mod $8$ it is right only if $n\equiv12$ mod $32$; and for $n\equiv6$ mod $8$ it does not fit the neighbouring groups.
     correction:
       ref: Morisugi1987
       place: 'Main theorem, 3) and 4) (p. 368)'
       printed: '3) $(\mathbb{Z}/2)^3$ for even $n\geq2$; 4) $\mathbb{Z}/16$ for odd $n\geq3$, and further lines for even $n$'
-      correct: '3) $(\mathbb{Z}/2)^2$ for even $n\geq4$; 4) $\mathbb{Z}/(4\cdot\gcd(n-3,32))$ for odd $n\geq3$; for $n\equiv4,6$ mod $8$ Lundell’s line $k=12$'
+      correct: '3) $(\mathbb{Z}/2)^2$ for even $n\geq4$; 4) $\mathbb{Z}/(4\cdot\gcd(n-3,32))$ for odd $n\geq3$; $\mathbb{Z}/(\gcd(n+4,128)/2)\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$ for $n\equiv4$ mod $8$; for $n\equiv6$ mod $8$ we give no group'
     sources:
       - {ref: Morisugi1987, locator: 'Main theorem, 3) and 4) (p. 368)', says: '$\pi_{25}(\operatorname{Sp}(3))$, $\pi_{28}(\operatorname{Sp}(4))$, $\pi_{29}(\operatorname{Sp}(4))$, $\pi_{33}(\operatorname{Sp}(5))$ have 2-primary order $2^4$, $2^3$, $2^8$, $2^4$'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 11, 12, and the references for 9 ≤ k ≤ 14 (pp. 256–257)', says: 'orders $2^7$, $2^2$, $2^6$, $2^3$; cited as Morisugi’s paper “with corrections by the author, Preprint 1989”'}
@@ -63318,7 +63325,8 @@ errata:
     resolution:
       state: resolved
       text: >-
-        Lundell's table has the corrected groups and names corrections by the author, whose preprint we have not seen. Our check: in the exact sequence of $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$ the 2-primary orders, with alternating signs in the exponent, must add up to $0$. For $n=3,4,5$ they do with Lundell's groups, and give $3$, $-1$, $-1$ with the printed ones.
+        Lundell's table has the corrected groups and names corrections by the author, whose preprint we have not seen. Our check, for every $n\geq3$ with $n\not\equiv6$ mod $8$: in the exact sequence of $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$ from $\pi_{4n+14}(\operatorname{Sp}(n))$ to $\pi_{4n+8}(\operatorname{Sp}(n+1))$ the exponents of the 2-primary orders, with alternating signs, must add up to $0$. They do with Lundell's groups; with the printed lines 3) and 4) they do so only for $n\equiv7$ mod $8$, where both agree with Lundell.
+        For $n=3,4,5$ the sums are $3$, $-1$, $-1$. The check sees orders, not the groups. For $n\equiv6$ mod $8$ the printed orders do not fit either, but the check does not settle the right one; the first such group is $\pi_{37}(\operatorname{Sp}(6))$, outside the degrees of the atlas.
       by:
         - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 11, 12 (p. 256)'}
       basis: other
@@ -63342,7 +63350,7 @@ errata:
       printed: 'for $n=r-1$'
       correct: 'for $n=r-1$, $r>2$'
     sources:
-      - {ref: Oka1969, locator: '(6.8)(ii) (p. 189) and Theorem 0.6', says: '$\pi_{4p-3}(B_1(p);p)$ contains $\mathbb{Z}/p$'}
+      - {ref: Oka1969, locator: '(6.8)(ii) (p. 189) and Theorem 0.6 (p. 187)', says: '$\pi_{4p-3}(B_1(p);p)$ contains $\mathbb{Z}/p$'}
       - {ref: Oka1969, locator: 'Theorem 0.1 (p. 161)', says: '$B_1(3)$ is $\operatorname{Sp}(2)$ at $3$, and $B_1(p)$ a factor of $\operatorname{SU}(p+1)$'}
     about:
       - {atlas: classical_sp, target: {n: 2}, source: {i: 9}}
