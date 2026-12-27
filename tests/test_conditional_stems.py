@@ -4,6 +4,7 @@ atlas's table of the Adams-Novikov E_2 term, with the image of J on line 1; at 2
 import csv
 import functools
 import gzip
+import importlib
 import io
 import json
 import os
@@ -1770,7 +1771,7 @@ def test_the_overview_of_all_stems_is_that_of_the_lean_files() -> None:
             )
         }
     note = (ROOT / "research/conditional-stems.md").read_text(encoding="utf-8")
-    note = note[note.index("## 24.") :]
+    note = note[note.index("## 24.") : note.index("## 25.")]
     shown: dict[int, str] = {}
     only_two: set[int] = set()
     for stems, what, files in re.findall(
@@ -1792,3 +1793,214 @@ def test_the_overview_of_all_stems_is_that_of_the_lean_files() -> None:
     assert set(range(1, 99)) <= whole.keys() | two
     assert f"{len(whole)} stems have a theorem on the whole group" in note
     assert len(only_two) == 7
+
+
+def test_the_four_groups_of_the_stem_95_are_those_of_the_entry() -> None:
+    """TwoPrimary95.lean against the note of classical_stable_pi_95_two_primary_order."""
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary95.lean"
+    ).read_text(encoding="utf-8")
+    text = text[text.index("theorem twoPrimary_stableStem_95_or") :]
+    text = text[: text.index("H.exists_addEquiv")]
+    ours = set()
+    for group in re.findall(r"Nonempty \(K ≃\+(.*?)\)\)\)", text, re.S):
+        found = Counter[int]()
+        for n, base, power in re.findall(
+            r"Fin (\d+) → ZMod (?:\((\d+) \^ (\d+)|2)", group
+        ):
+            found[int(power) if base else 1] += int(n)
+        ours.add(tuple(sorted(found.elements())))
+    assert "≃+ K × ZMod 64)" in text
+    entry = next(
+        e
+        for e in yaml.load(
+            (ROOT / "data/atlas.yaml").read_text(encoding="utf-8"),
+            Loader=yaml.CSafeLoader,
+        )["entries"]
+        if e["id"] == "classical_stable_pi_95_two_primary_order"
+    )
+    note = entry["value"]["bounds"]["note"]
+    powers = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+    listed = set()
+    for group in note[note.index("one of") + 6 :].split(","):
+        found = Counter[int]()
+        for order, n in re.findall(r"ℤ/(\d+)\)?([⁰¹²³⁴⁵⁶⁷⁸⁹]*)", group):
+            found[int(order).bit_length() - 1] += int(n.translate(powers) or 1)
+        listed.add(tuple(sorted(found.elements())))
+    assert "ℤ/64" in note
+    assert len(ours) == 4
+    assert all(sum(x) == 10 for x in ours)
+    assert ours == listed
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_doubles_in_the_stem_95_are_in_the_data_set() -> None:
+    """The rows for the elements a, c, D and β of TwoPrimary95.lean."""
+    stem, two = data_set()
+    # no target, and a jump at least into the filtration 11
+    for s, base, jump in [(5, "0", 6), (6, "0", 5), (7, "1", 4)]:
+        assert two["2", 95, s, base] == ("[NULL]", 10000 - jump)
+        assert s + jump == 11
+    # the lines of h_2 g_3 and h_1 x_{94,8} are open, so there is no row for them
+    assert ("2", 95, 5, "1") not in two
+    assert ("2", 95, 9, "0") not in two
+    # the image of J goes to filtrations of the stem 102 in which nothing is left
+    assert [(s, x) for s, _, x, _ in stem("S0", 102) if s >= 44] == [
+        (48, 4),
+        (49, 2),
+        (50, 2),
+    ]
+
+
+def order_lists(name: str) -> list[tuple[int, ...]]:
+    """A list of TwoPrimaryOrders.lean."""
+    text = (
+        ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimaryOrders.lean"
+    ).read_text(encoding="utf-8")
+    block = text[text.index(f"def {name} ") :].split("\n\n")[0]
+    return [
+        tuple(int(x) for x in row.split(","))
+        for row in re.findall(r"\((\d+(?:, \d+)+)\)", block)
+    ]
+
+
+def test_the_bounds_for_the_orders_contain_those_of_the_atlas() -> None:
+    """The ranges of the atlas use more, so they lie inside those of the conditional theorems."""
+    ranges = {
+        n: (low, high)
+        for n, low, high in json.loads(
+            (ROOT / "data/ext/stem-ranges-lwx-2.json").read_text(
+                encoding="utf-8"
+            )
+        )["rows"]
+    }
+    table = {n: (a, b) for n, a, b in order_lists("orderBounds")}
+    settled = {n: (a, b) for n, a, b in order_lists("settledBounds")}
+    capped = {n: (a, b) for n, a, b in order_lists("cappedBounds")}
+    assert list(table) == list(settled) == list(capped) == list(range(91, 125))
+    better = {}
+    for n, (low, high) in ranges.items():
+        if n in table:
+            assert table[n][0] <= settled[n][0] <= low, n
+            assert high <= settled[n][1] <= table[n][1], n
+            assert low <= capped[n][0] <= capped[n][1] == high, n
+            if low < capped[n][0]:
+                better[n] = (low, capped[n][0])
+    assert better == {100: (5, 6), 107: (6, 7), 117: (4, 5), 121: (3, 7)}
+    # §25 has the stems without a theorem on the group
+    note = (ROOT / "research/conditional-stems.md").read_text(encoding="utf-8")
+    rows = re.findall(
+        r"^\| (\d+) \| (\d+) to (\d+) \| (\d+) to (\d+) \| (\d+) to (\d+) \|$",
+        note[note.index("## 25.") :],
+        re.M,
+    )
+    assert [tuple(map(int, row)) for row in rows] == [
+        (n, *table[n], *settled[n], *capped[n])
+        for n in [99, 100, 103, 104, 107, *range(111, 125)]
+    ]
+
+
+# the open lines that `settledCounts` settles: stem, filtration, basis; True for a differential
+SETTLED_LINES = {
+    (92, 4, "0"): True,
+    (95, 5, "1"): False,
+    (95, 9, "0"): False,
+    (96, 5, "0"): False,
+    (96, 8, "0"): False,
+    (99, 7, "0"): True,
+    (101, 7, "0"): False,
+    (102, 30, "0"): True,
+    (103, 7, "0"): False,
+    (103, 9, "0"): False,
+    (106, 6, "0"): False,
+    (108, 7, "0"): True,
+    (109, 5, "0"): True,
+    (113, 10, "0"): True,
+    (120, 16, "0,1"): False,
+    (121, 16, "1"): True,
+}
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_counts_for_the_orders_are_those_of_the_data_set() -> None:
+    """The four numbers for each stem in the two lists of TwoPrimaryOrders.lean."""
+    stem, _ = data_set()
+    met = set()
+    for (n, lines, known, open_), (n2, lines2, known2, open2) in zip(
+        order_lists("orderCounts"), order_lists("settledCounts"), strict=True
+    ):
+        levels = [(level, to) for _, _, level, to in stem("S0", n)]
+        assert lines == lines2 == len(levels)
+        assert known == sum(x > 5000 and to != "[NULL]" for x, to in levels)
+        left = {
+            (n, s, base)
+            for s, base, level, to in stem("S0", n)
+            if to == "[NULL]" and 5000 < level != 9000
+        }
+        assert open_ == len(left)
+        here = left & SETTLED_LINES.keys()
+        met |= here
+        assert n2 == n
+        assert known2 == known + sum(SETTLED_LINES[x] for x in here)
+        assert open2 == open_ - len(here)
+    assert met == SETTLED_LINES.keys()
+
+
+# classes that tmf sees, so no differential hits them (one in each place)
+SEEN_BY_TMF = {
+    *((100, 20), (105, 21), (105, 53), (106, 54), (110, 22), (113, 57)),
+    *((114, 58), (117, 21), (121, 61), (122, 62)),
+}
+
+
+@pytest.mark.skipif("LWX_DIR" not in os.environ, reason="needs the data set")
+def test_the_caps_for_the_orders_count_the_targets(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The last number of `cappedCounts`: how many open lines of a stem can have targets of their own in the stem below."""
+    monkeypatch.syspath_prepend(str(ROOT / "scripts/tables"))
+    ranges = importlib.import_module("ext_published_ranges")
+    stem, _ = data_set()
+
+    def left(n: int) -> tuple[list[int], list[tuple[int, int]]]:
+        """The filtrations of the permanent lines, and the open lines with their first page."""
+        rows = [
+            (s, base, 10000 - level)
+            for s, base, level, to in stem("S0", n)
+            if to == "[NULL]" and level > 5000
+        ]
+        return (
+            [
+                s
+                for s, b, r in rows
+                if r == 1000 or SETTLED_LINES.get((n, s, b)) is False
+            ],
+            [
+                (s, r)
+                for s, b, r in rows
+                if r != 1000 and (n, s, b) not in SETTLED_LINES
+            ],
+        )
+
+    for n, _, _, cap in order_lists("cappedCounts"):
+        permanent, below = left(n - 1)
+        _, open_lines = left(n)
+        # one class less where the image of J, tmf or an argument on the weights keeps one
+        kept = {
+            *ranges.image_of_j(n - 1),
+            *(s for k, s in ranges.NOT_HIT if k == n - 1),
+            *(s for k, s in SEEN_BY_TMF if k == n - 1),
+        }
+        for s in kept:
+            permanent.remove(s)
+        for (k, s), length in ranges.SETTLED.items():
+            if k == n and s + length in permanent:
+                permanent.remove(s + length)
+        places = sorted(permanent + [s for s, _ in below])
+        found = 0
+        for least in sorted((s + r for s, r in open_lines), reverse=True):
+            target = next((t for t in places if t >= least), None)
+            if target is not None:
+                places.remove(target)
+                found += 1
+        assert found == cap, n
