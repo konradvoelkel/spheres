@@ -1,8 +1,8 @@
-"""The integral unstable groups of stems 23 to 31 are put together from their primary parts: this is the
+"""The integral unstable groups of the stems 23 to 31, and those of the stems 33 to 42 whose 2-primary part is known, are put together from their primary parts: this is the
 sum, done again from the parts alone. The same sum gives the stems 20 to 22, which Mimura and Toda
 printed integrally.
 
-2-primary parts: the tables of Mimura-Mori-Oda and Oda. Odd parts: Toda's tables for odd spheres, and for
+2-primary parts: the tables of Mimura-Mori-Oda and Oda; from stem 33 on those found from Baer's last page. Odd parts: Toda's tables for odd spheres, and for
 even n Serre's isomorphism pi_i(S^n)_(p) = pi_{i-1}(S^{n-1})_(p) + pi_i(S^{2n-1})_(p).
 """
 
@@ -25,7 +25,12 @@ ODD = (
     17,
     19,
 )  # p-torsion starts in stem 2p - 3, 43 for p = 23
-ASSEMBLED = ("integral_unstable_stems_23_24", "integral_unstable_stems_25_31")
+LATER = "integral_unstable_stems_33_42"
+ASSEMBLED = (
+    "integral_unstable_stems_23_24",
+    "integral_unstable_stems_25_31",
+    LATER,
+)
 
 Group = tuple[int, Counter[int]]  # rank, orders of the cyclic p-power summands
 
@@ -83,7 +88,7 @@ def odd_part(n: int, k: int, p: int) -> Counter[int]:
         n = k + 1 + k % 2
     if k < 20:
         return part(group(min(values()[n, k, None]))[1], p)
-    assert 3 <= n <= min(k + 2, 35) and k <= 31
+    assert 3 <= n <= k + 2 and k <= 42
     # Toda's tables list the nonzero components only
     got = values().get((n, k, p), {"0"})
     assert len(got) == 1
@@ -115,12 +120,22 @@ def test_the_sum_gives_the_printed_groups(k: int) -> None:
 def test_the_assembled_tables() -> None:
     seen = set()
     for t in real_plain()["tables"]:
-        if t["id"] in ASSEMBLED:
+        if t["id"] in ASSEMBLED[:2]:
             for c in t["cells"]:
                 n, k = c["target"]["n"], c["source"]["i"] - c["target"]["n"]
                 assert group(c["value"]["plain"]) == assembled(n, k), (n, k)
                 seen.add((n, k))
     assert seen == {(n, k) for k in range(23, 32) for n in range(3, k + 2)}
+
+
+def test_the_stems_33_to_42() -> None:
+    table = next(t for t in real_plain()["tables"] if t["id"] == LATER)
+    for c in table["cells"]:
+        n, k = c["target"]["n"], c["source"]["i"] - c["target"]["n"]
+        assert group(c["value"]["plain"]) == assembled(n, k), (n, k)
+        if n % 2:  # 3-primary: in Toda's table or in a row for all large n
+            assert (n, k, 3) in values() or n > 35, (n, k)
+    assert len(table["cells"]) == 182
 
 
 def test_the_7_part_of_pi_28_s5() -> None:
