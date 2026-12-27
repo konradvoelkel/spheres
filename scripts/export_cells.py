@@ -292,6 +292,40 @@ def unchecked_preprints(plain: dict[str, Any]) -> frozenset[str]:
     )
 
 
+def resting(cells: list[dict[str, Any]]) -> dict[str, dict[str, list[int]]]:
+    """What rests on each work, for its page: work -> atlas -> [cells that show a value which cites it, those of them
+    where nothing else is cited for this value]. "Shows" is meant on any base; a cell counts once."""
+    out: dict[str, dict[str, list[int]]] = {}
+    for c in cells:
+        values = c["values"]
+        works = [{r["ref"] for r in v["sources"]} for v in values]
+        uses: set[str] = set()
+        alone: set[str] = set()
+        for level, per_base in c["shown"].items():
+            for base, s in per_base.items():
+                v = values[s["value"]]
+                if v["status"] == "open_unknown":
+                    continue
+                cited: set[str] = set()
+                for w, by in zip(values, works, strict=True):
+                    if (w["plain"], w["localization"], w["level"]) == (
+                        v["plain"],
+                        v["localization"],
+                        level,
+                    ) and base in w[
+                        "bases"
+                    ]:  # the same value from another entry
+                        cited |= by
+                uses |= works[s["value"]]
+                if len(cited) == 1:
+                    alone |= cited
+        for r in uses:
+            n = out.setdefault(r, {}).setdefault(c["atlas"], [0, 0])
+            n[0] += 1
+            n[1] += r in alone
+    return out
+
+
 def origin_of(bundle: dict[str, Any]) -> str:
     return str(bundle["citation"]["url"]).rstrip("/")
 

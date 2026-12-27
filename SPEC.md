@@ -886,7 +886,7 @@ be read without JavaScript, few pinned dependencies.
 | `/corrections/`, `/corrections/<id>/` | mistakes in the literature and the atlas's own (§13.14); `/dissent/`, the former name, forwards |
 | `/techniques/`, `/techniques/<id>/` | per technique a summary, where there is one a worked example, both with locators, and its coverage; "Highlight in the atlas" opens a view in which the technique highlights at least one cell; an open cell is never highlighted |
 | `/notes/`, `/notes/<id>/`, `/notes/<slug>/`, `/notes/history/works/` | notes (§13.7) and essays; a note is also shown in the drawer of the cells it is about and on the page of its stem |
-| `/refs/`, `/refs/<id>/` | bibliography; a work: what it contains, what was read, what cites it (§13.49, §13.50) |
+| `/refs/`, `/refs/<id>/` | bibliography; a work: what it contains, what was read, what cites it, how many cells show a value that cites it and how many of them cite nothing else (§13.49, §13.50; `export_cells.resting`) |
 | `/lean/`, `/lean/statements/…`, `/lean/definitions/`, `/lean/elsewhere/` | what is proved; every statement by atlas and of the maps, with the items skipped and why; the notions and companions; formalizations in other projects (§5.5, §13.50) |
 | `/progress/`, `/news/` | §13.35; what is new |
 | `/conventions/`, `/about/`, `/impressum/`, `/privacy/` | texts in `web/content/*.md`; `/conventions/` is §1 for readers |

@@ -1045,6 +1045,15 @@ def write_data_files(
     for name, text in files.items():
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         (out / name).write_text(text, encoding="utf-8")
+    # for the pages of the works (web/site/pages/refs.mjs), not served
+    out.with_name("resting.json").write_text(
+        json.dumps(
+            export_cells.resting(cells[export_cells.ALL_NAME][1]),
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
 
 
 def bad_findings(atlas: Path, schema: Path, strict: bool) -> int:

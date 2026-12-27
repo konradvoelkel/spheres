@@ -2,7 +2,7 @@
 // site link the line (/refs/#ref-<id>), where the work and its link are; the line links the page.
 import { esc, inline } from "../../lib/md.mjs";
 import { WRITE } from "../config.mjs";
-import { B, ERRATA, ERRATA_BY_ID, LIT_NUMBERS, NOTES, PROBLEMS, PROBLEMS_BY_ID } from "../bundle.mjs";
+import { B, ERRATA, ERRATA_BY_ID, LIT_NUMBERS, NOTES, PROBLEMS, PROBLEMS_BY_ID, RESTING } from "../bundle.mjs";
 import { refBibtex } from "../citation.mjs";
 import { atlasTag, itemLink, itemUrl, kindOf, noteUrl, problemUrl, refUrl, shortRef } from "../links.mjs";
 import { erratumUrl } from "../errata.mjs";
@@ -120,6 +120,21 @@ function refPageTitle(r) {
   const alone = B.references.filter((x) => fullTitle(x).startsWith(first)).length === 1;
   return whole.length > 70 && first.length >= 40 && alone ? first : whole;
 }
+/** How many cells show a value that cites the work, by atlas, and for how many of them the atlas cites nothing else. */
+function restingText(r) {
+  const per = Object.entries(RESTING[r.id] || {}).sort(([, a], [, b]) => b[0] - a[0]);
+  if (!per.length) return "";
+  const sum = (i) => per.reduce((n, [, x]) => n + x[i], 0);
+  const [all, alone] = [sum(0), sum(1)];
+  const cells = (n) => `${fmtN(n)} ${n === 1 ? "cell" : "cells"}`;
+  const which = all === 1 ? "It cites" : alone === all ? "All of them cite" : `${fmtN(alone)} of them ${alone === 1 ? "cites" : "cite"}`;
+  return (
+    `<h2 id="resting">What rests on it</h2><p>${cells(all)} of the atlas ${all === 1 ? "shows" : "show"} a value with this work ` +
+    `among its sources, directly or through a map or a rule. ` +
+    (alone ? `${which} nothing else for the value.` : `For each of them the atlas cites another work too.`) +
+    `</p><ul>${per.map(([a, [n, m]]) => `<li>${atlasTag(a)}: ${cells(n)}${m && m < n ? `, ${fmtN(m)} with no other source` : ""}</li>`).join("")}</ul>`
+  );
+}
 // A page that only repeats the line of the list, with few words of ours on the work and few results that cite it, would be a
 // thin page in a search index: it is `noindex, follow`, and /refs/ stands for it.
 const THIN_WORDS = 40;
@@ -175,6 +190,7 @@ function refPage(r) {
             .join("") +
           "</ul>"
         : "") +
+      restingText(r) +
       (errata.length
         ? `<h2 id="corrections">Corrections</h2><ul>` +
           errata

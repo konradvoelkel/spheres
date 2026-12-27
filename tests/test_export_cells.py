@@ -285,3 +285,41 @@ def test_groups_as_numbers_and_the_table(real: dict[str, Any]) -> None:
     )
     assert (row["invariant_factors"], row["order"]) == ("480 2", "960")
     assert not any(r["order"] for r in rows if r["whole_group"] == "no")
+
+
+def test_what_rests_on_a_work_counts_a_cell_once_and_sees_other_sources() -> (
+    None
+):
+    import export_cells
+
+    def val(plain: str, works: list[str], bases: list[str]) -> dict[str, Any]:
+        return {
+            "plain": plain,
+            "level": "sections",
+            "localization": None,
+            "bases": bases,
+            "status": "proved",
+            "sources": [{"ref": w} for w in works],
+        }
+
+    def cell(
+        values: list[dict[str, Any]], shown: dict[str, int]
+    ) -> dict[str, Any]:
+        per = {b: {"value": i} for b, i in shown.items()}
+        return {"atlas": "a", "values": values, "shown": {"sections": per}}
+
+    cells = [
+        # the same value from another entry with another work
+        cell([val("Z/2", ["X"], ["b"]), val("Z/2", ["Y"], ["b"])], {"b": 0}),
+        # another value beside it is no second source, and two bases are one cell
+        cell(
+            [val("Z/4", ["X"], ["b", "c"]), val("Z/2", ["Z"], ["b"])],
+            {"b": 0, "c": 0},
+        ),
+        # two works on one entry
+        cell([val("Z/8", ["X", "Y"], ["b"])], {"b": 0}),
+    ]
+    assert export_cells.resting(cells) == {
+        "X": {"a": [3, 1]},
+        "Y": {"a": [1, 0]},
+    }
