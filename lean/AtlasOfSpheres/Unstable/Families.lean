@@ -242,9 +242,9 @@ theorem abh_first_stem_punctured_high (k : Type*) [Field k] [CharZero k] (d j : 
   sorry
 -- ATLAS-STUB-END: abh_first_stem_punctured_high
 
--- ATLAS-STUB-BEGIN: fasel_first_stem_p1_wedge_2  sha256:9192d808c7bb0e4c
+-- ATLAS-STUB-BEGIN: fasel_first_stem_p1_wedge_2  sha256:aca609298158baff
 /-- Atlas family `fasel_first_stem_p1_wedge_2`: First stem of $`(\mathbb{P}^1)^{\wedge2}` splits as $`\KMW_4\oplus\pi_2(\mathbb{A}^2\smallsetminus0)`.
-Status `announced`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
 Value: `K^MW_@{4-r} + pi_{@{2+r},@{r}}(S^{3,2})`. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/fasel_first_stem_p1_wedge_2/). -/
 theorem fasel_first_stem_p1_wedge_2 (k : Type*) [Field k] [PerfectField k] (r : ℤ) (h : r ≥ 0) (h1 : 0 ≤ 3 + r) (h2 : 0 ≤ 2 + r) :
     AbSheaf.Iso (UnstablePi k (MotSphere k 4 2) (Int.toNat (3 + r)) r.toNat) (AbSheaf.sum (KMWSm k (4 - r)) (UnstablePi k (MotSphere k 3 2) (Int.toNat (2 + r)) r.toNat)) := by
@@ -461,5 +461,55 @@ theorem s_p_2_first_stem_weight_3 (k : Type*) [Field k] [CharZero k] (s b : ℤ)
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: s_p_2_first_stem_weight_3
+
+-- ATLAS-STUB-BEGIN: pi_3_s_3_2_weight_high  sha256:da240c9cbfd2a5cc
+/-- Atlas family `pi_3_s_3_2_weight_high`: $`\pi_{3+b,b}(S^{3,2})` in high weight.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/pi_3_s_3_2_weight_high/). -/
+theorem pi_3_s_3_2_weight_high (k : Type*) [Field k] [CharZero k] (b : ℤ) (h : b ≥ 7) (h1 : 0 ≤ 3 + b) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 3 2) (Int.toNat (3 + b)) b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_3_s_3_2_weight_high
+
+-- ATLAS-STUB-BEGIN: pi_4_s_3_2_weight_high  sha256:60e49473a9afa2ff
+/-- Atlas family `pi_4_s_3_2_weight_high`: $`\pi_{4+b,b}(S^{3,2})` in high weight.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: W/8. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/pi_4_s_3_2_weight_high/). -/
+theorem pi_4_s_3_2_weight_high (k : Type*) [Field k] [CharZero k] (b : ℤ) (h : b ≥ 7) (h1 : 0 ≤ 4 + b) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 3 2) (Int.toNat (4 + b)) b.toNat) (AbSheaf.modN (WittSheafSm k) 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_4_s_3_2_weight_high
+
+-- ATLAS-STUB-BEGIN: pi_4_s_5_3_weight_high  sha256:aea1a175b3431e96
+/-- Atlas family `pi_4_s_5_3_weight_high`: $`\pi_{4+b,b}(S^{5,3})` in high weight.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/pi_4_s_5_3_weight_high/). -/
+theorem pi_4_s_5_3_weight_high (k : Type*) [Field k] [CharZero k] (b : ℤ) (h : b ≥ 8) (h1 : 0 ≤ 4 + b) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 5 3) (Int.toNat (4 + b)) b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_4_s_5_3_weight_high
+
+-- ATLAS-STUB-BEGIN: pi_5_s_5_2_weight_high  sha256:890b28d2bf93b61a
+/-- Atlas family `pi_5_s_5_2_weight_high`: $`\pi_{5+b,b}(S^{5,2})` in high weight.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/pi_5_s_5_2_weight_high/). -/
+theorem pi_5_s_5_2_weight_high (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (b : ℤ) (h : b ≥ 7) (h1 : 0 ≤ 5 + b) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 5 2) (Int.toNat (5 + b)) b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_5_s_5_2_weight_high
+
+-- ATLAS-STUB-BEGIN: pi_5_s_6_3_weight_high  sha256:eb6f2680db4ebdb3
+/-- Atlas family `pi_5_s_6_3_weight_high`: $`\pi_{5+b,b}(S^{6,3})` in high weight.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/pi_5_s_6_3_weight_high/). -/
+theorem pi_5_s_6_3_weight_high (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (b : ℤ) (h : b ≥ 8) (h1 : 0 ≤ 5 + b) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 6 3) (Int.toNat (5 + b)) b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_5_s_6_3_weight_high
 
 end AtlasOfSpheres.Unstable
