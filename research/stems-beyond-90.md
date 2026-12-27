@@ -119,7 +119,7 @@ Two targets of the same filtration are not told apart. Of the differentials into
 | 96 | 10 | none | none |
 | 97 | 7 | none | none |
 | 98 | 6 | none | none |
-| 99 | 9 to 12 | $h_0 h_4 c_3$ (100,5): $d_{4}$, $d_{5}$, $d_{6}$, $d_{8}$, $d_{11}$, $d_{13}$; $x h_6$ (100,6): $d_{7}$, $d_{10}$, $d_{12}$; $h_1 x_{99,7}$ (100,8): $d_{10}$; $h_3 x_{93,8}$ (100,9): $d_{9}$ | $M_1h_2$ (99,7): supports a $d_8$ |
+| 99 | 9 to 12 | $h_0 h_4 c_3$ (100,5): $d_{4}$, $d_{5}$, $d_{6}$, $d_{8}$, $d_{11}$, $d_{13}$; $x h_6$ (100,6): $d_{7}$, $d_{10}$, $d_{12}$; $h_1 x_{99,7}$ (100,8): $d_{10}$; $h_3 x_{93,8}$ (100,9): $d_{9}$ | $M_1h_2$ (99,7): supports a $d_7$ or a $d_8$ |
 | 100 | 5 to 9 | none | $h_0 h_4 c_3$ (100,5): $d_{4}$, $d_{5}$, $d_{6}$, $d_{8}$, $d_{11}$, $d_{13}$; $x h_6$ (100,6): $d_{7}$, $d_{10}$, $d_{12}$; $h_1 x_{99,7}$ (100,8): $d_{10}$; $h_3 x_{93,8}$ (100,9): $d_{9}$ |
 | 101 | 7 | $d_0 x_{88,26}$ (102,30): supports a $d_4$ (the data set has its target as hit) | none |
 | 102 | 9 | none | $d_0 x_{88,26}$ (102,30): supports a $d_4$ (the data set has its target as hit) |
