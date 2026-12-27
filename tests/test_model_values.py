@@ -8,8 +8,10 @@ from typing import Any
 
 import pytest
 from atlas import terms as T
+from atlas.kinds import INFTY, cell_key
 from atlas.model import Atlas
-from conftest import minimal
+from conftest import CHECKED, minimal
+from test_base_rules import base_rule
 from test_model_properties import AT2, candidate
 
 
@@ -149,3 +151,133 @@ def test_the_values_of_a_cell_stand_in_their_order_however_they_come() -> None:
         (slot,) = Atlas.resolve(list(order)).values()
         assert [c.origin_id for c in slot["cands"]] == want
         assert slot["pick"] == {"integral": 0}
+
+
+# ---- groups: the row of the stable group, and sums of classical groups ------------------------
+
+
+def with_group(kind: str, base: str) -> dict[str, Any]:
+    """The fixture with an atlas `G` of the homotopy of a series of groups, sizes 2 and 3, and a family of zeros in it."""
+    d = minimal()
+    if base not in {b["id"] for b in d["vocabularies"]["bases"]}:
+        d["vocabularies"]["bases"].append(
+            {"id": base, "label": base, "symbol": "", "properties": ["c2"]}
+        )
+    two = kind != "classical_su"  # two indices of the sphere
+    d["atlases"].append(
+        {
+            "id": "G",
+            "label": "groups",
+            "kind": kind,
+            "path": "g",
+            "bases": [base],
+            "display": {"n_min": 2, "n_max": 3, "i_min": 1, "i_max": 3}
+            | ({"b_min": 0, "b_max": 0} if two else {}),
+        }
+    )
+    d["families"] = [
+        {
+            **d["families"][0],
+            "id": "evens",
+            "atlas": "G",
+            "params": ["n", "i"],
+            "where": "n >= 2 and i == 2",
+            "target": {"n": "n"},
+            "source": {"a": "i", "b": "0"} if two else {"i": "i"},
+            "base": {"id": base},
+            "level": "sections",
+            "value": {"latex": "0", "plain": "0"},
+        }
+    ]
+    return d
+
+
+@pytest.mark.parametrize(
+    "kind, base", [("classical_su", "integral"), ("c2_spin", "C2")]
+)
+def test_a_family_reaches_the_row_of_the_stable_group(
+    kind: str, base: str
+) -> None:
+    A = Atlas(with_group(kind, base))
+    sizes = {t["n"] for t, _ in A.window("G")}
+    assert INFTY in sizes
+    got = {c.target["n"] for c in A.candidates() if c.origin_id == "evens"}
+    assert got == {n for n in sizes if n >= 2}
+
+
+def test_a_family_of_spheres_has_no_stable_row() -> None:
+    d = minimal()
+    d["families"][0] |= {
+        "atlas": "cl",
+        "params": ["n"],
+        "where": "n >= 1",
+        "target": {"n": "n"},
+        "source": {"i": "n"},
+        "base": {"id": "integral"},
+        "level": "sections",
+        "value": {"latex": "Z", "plain": "Z"},
+    }
+    got = [
+        c.target["n"] for c in Atlas(d).candidates() if c.origin_id == "line"
+    ]
+    assert sorted(got) == [1, 2, 3, 4, 5, 6]
+
+
+def test_a_group_with_an_involution_is_a_sum_of_classical_groups() -> None:
+    d = with_group("c2_spin", "C2")
+    d["families"] = []
+    d["rules"].append(
+        {
+            **{k: d["rules"][0][k] for k in ("title", "status", "statement")},
+            "id": "split",
+            "atlas": "G",
+            "kind": "direct_sum",
+            "where": "n == 3 and a == 3 and b == 0",
+            "summands": [
+                {"atlas": "cl", "target": {"n": 3}, "source": {"i": "a"}},
+                {"atlas": "cl", "target": {"n": 3}, "source": {"i": "a"}},
+            ],
+            "base": {"id": "C2"},
+            "techniques": [],
+            "citations": [{"ref": "Ref1", "locator": "Thm 6"}],
+            "verification": dict(CHECKED),
+            "added": "2026-12-27",
+        }
+    )
+    (c,) = [c for c in Atlas(d).candidates() if c.origin == "rule_sum"]
+    assert (c.atlas, c.bases) == ("G", ["C2"])
+    A = Atlas(d)
+    t = A.plain_term(c.plain)
+    assert t and T.normalize(t, A.voc) == T.NF(rank=2)
+
+
+# ---- what a base rule reads ----------------------------------------------------------------
+
+
+@pytest.mark.parametrize("evaluated", [True, False])
+def test_a_base_rule_reads_a_sheaf_where_its_sections_are_known(
+    evaluated: bool,
+) -> None:
+    """GW over the field ℂ is ℤ; without that evaluation there is nothing to complete."""
+    d = minimal()
+    d["families"] = []
+    # without the map to π_3(S^3) = ℤ, which would bring the sections by another way
+    d["entries"][0] |= {"base": {"id": "C"}, "level": "sheaf"}
+    d["entries"][0]["implications"] = []
+    if evaluated:
+        d["vocabularies"]["sheaves"][1]["evaluations"] = [
+            {
+                "base": "C",
+                "latex": "\\mathbb{Z}",
+                "plain": "Z",
+                "verification": {"level": "unverified"},
+            }
+        ]
+    d["rules"].append(base_rule())
+    at = cell_key({"p": 3, "q": 2}, {"a": 3, "b": 2})
+    got = [
+        (c.plain, c.localization)
+        for c in Atlas(d).candidates()
+        if c.origin == "transport" and (c.atlas, c.key) == ("mot", at)
+    ]
+    assert got == ([("Z_2", AT2)] if evaluated else [])
