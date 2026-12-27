@@ -22,12 +22,21 @@ from atlas.findings import Finding
 from atlas.loader import format_path, line_of, load_rt, parse_plain
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import best_match
+from jsonschema.validators import extend
 from ruamel.yaml.error import MarkedYAMLError
+
+# JSON Schema counts 3.0 as an integer; the programs that read the data do not.
+Validator = extend(
+    Draft202012Validator,
+    type_checker=Draft202012Validator.TYPE_CHECKER.redefine(
+        "integer", lambda _, x: isinstance(x, int) and not isinstance(x, bool)
+    ),
+)
 
 
 def schema_findings(plain: object, schema: dict[str, Any]) -> list[Finding]:
     out = []
-    v = Draft202012Validator(schema)
+    v = Validator(schema)
     for err in sorted(
         v.iter_errors(plain), key=lambda e: list(map(str, e.absolute_path))
     ):

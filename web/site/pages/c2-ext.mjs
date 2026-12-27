@@ -9,7 +9,7 @@ import { BASE_LOC, atlasCanon } from "../group-index.mjs";
 import { C2_ADAMS as ADAMS, C2_CONE as T, C2_PRINTED as PRINTED, powerOf2, stemGroup, stemLength } from "../ext.mjs";
 import { page } from "../frame.mjs";
 import { pageGraph } from "../jsonld.mjs";
-import { cellUrl, itemUrl } from "../links.mjs";
+import { cellUrl, idUrl, itemUrl } from "../links.mjs";
 import { arxiv, cite, computedLine, crumbs, SUB, zenodo } from "./ext.mjs";
 
 const PATH = "/ext/c2/";
@@ -313,7 +313,7 @@ const printed = (t) => {
   const misprint = MISPRINTS[t.table];
   return (
     `<h3 id="table-${t.table}">${t.title}</h3><p>${read(t.locator)}. ${FOUND[t.table]}` +
-    (misprint ? ` The row ${misprint[0]} is shown as printed; it has <a href="${itemUrl(misprint[1])}">a misprint</a>, and the target should be ${m(misprint[2])}.` : "") +
+    (misprint ? ` The row ${misprint[0]} is shown as printed; it has <a href="${idUrl(misprint[1])}">a misprint</a>, and the target should be ${m(misprint[2])}.` : "") +
     '</p><div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem, filtration, coweight</th><th scope="col">Class</th>' +
     `${page_ ? '<th scope="col">Page</th>' : ""}<th scope="col">${t.kind === "extension" ? `Times ${FACTOR[t.table]}` : "Differential"}</th></tr></thead><tbody>` +
     t.rows

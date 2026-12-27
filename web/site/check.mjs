@@ -51,6 +51,8 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
     const ok = existsSync(join(OUT, t)) && (statSync(join(OUT, t)).isFile() || existsSync(join(OUT, t, "index.html")));
     if (!ok) problems.push(`${relative(OUT, f)}: broken link ${t}`);
   }
+  for (const m of html.matchAll(/\s(?:href|src)="(?![/#?]|https?:\/\/|mailto:)([^"]*)"/g))
+    problems.push(`${relative(OUT, f)}: a link that is no address: “${m[1]}”`);
   for (const m of html.matchAll(/href="(\/[^"#?]*)?(?:\?[^"#]*)?#([^"=]+)"/g)) {
     const to = m[1] ? join(OUT, m[1], m[1].endsWith("/") ? "index.html" : "") : f;
     if (to.endsWith(".html") && existsSync(to) && !idsOf(to).has(m[2].replace(/&amp;/g, "&")))

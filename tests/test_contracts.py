@@ -303,7 +303,7 @@ def test_compiled_expressions_mean_what_python_means(
     try:
         want = eval(src, {"__builtins__": {}}, full)
     except ZeroDivisionError:
-        with pytest.raises(ZeroDivisionError):
+        with pytest.raises(ExprError):
             f(full)
     else:
         assert f(full) == want

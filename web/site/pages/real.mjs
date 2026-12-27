@@ -6,7 +6,7 @@ import { classText, groupText } from "../../lib/ext.mjs";
 import { REAL, REAL_ADAMS as ADAMS, REAL_CLASSES, REAL_COMPUTED as COMPUTED } from "../ext.mjs";
 import { page } from "../frame.mjs";
 import { atlasCanon } from "../group-index.mjs";
-import { cellUrl, itemUrl } from "../links.mjs";
+import { cellUrl, idUrl, itemUrl } from "../links.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { COMPUTED_BADGE } from "../badges.mjs";
 import { cite, crumbs, SUB } from "./ext.mjs";
@@ -152,7 +152,7 @@ page(PATH, {
     `<p>The coweight is the stem minus the weight, and ρ, in stem −1 and weight −1, has coweight 0. <a href="/ext/motivic-r/classes/">Ext over ℝ</a>, computed by us, has its own page with charts. The paper shows the E<sub>∞</sub> page only in charts, which the atlas does not read off; ` +
     `<a href="#last-page">ours</a> is computed from the tables. The groups the atlas knows are in <a href="${atlasCanon("motivic_stable")}">the atlas of the motivic stable stems</a>.</p>\n` +
     `<p>We typed the tables from arXiv version 1 of ${read("Tables 4, 5, 7, 8 and 12 to 17")}, and compared them with the pages. A test checks that every class and every target has the degree its row asks for. ` +
-    `It found <a href="${itemUrl("belmont_isaksen_table_7_tau_power")}">one misprint</a>, corrected here. The mathematics is theirs; none of it is proved in Lean.</p>\n` +
+    `It found <a href="${idUrl("belmont_isaksen_table_7_tau_power")}">one misprint</a>, corrected here. The mathematics is theirs; none of it is proved in Lean.</p>\n` +
     `<p>Tables 4, 5, 7 and 8 we also checked by a computation of our own, a minimal resolution over the ℝ-motivic Steenrod algebra to stem + filtration ${COMPUTED.stem_plus_filtration_of_the_target_to}: every printed differential occurs in its degree with its length, ` +
     "and every printed hidden extension is divisible by exactly the printed power of ρ. The comparison is by degrees, not by names, and it does not test the statements that there are no others. The Adams differentials we do not find without the printed values; <a href=\"#differentials\">below</a> we check these against each other. " +
     'The differentials that the program finds, by degree: <a href="/data/ext/motivic-r-2.json" download>motivic-r-2.json</a>.</p>\n' +
