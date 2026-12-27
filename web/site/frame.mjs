@@ -9,7 +9,7 @@ import { BING, DATA_DIR, ORIGIN, REPO, ROOT, SITE, STAGING, WRITE } from "./conf
 import { ATLAS_ORDER, atlases, B, RELEASE, VDATE, VERSION } from "./bundle.mjs";
 import { idUrl } from "./links.mjs";
 import { descText, markScripts, plainLabel, untilStable } from "./text.mjs";
-import { pageMeta, pages } from "./output.mjs";
+import { pageMeta, pages, writePage } from "./output.mjs";
 import { ATLAS_BUTTON } from "./console.mjs";
 import { atlasCanon, atlasHead } from "./group-index.mjs";
 import { breadcrumbs, jsonLd } from "./jsonld.mjs";
@@ -249,7 +249,7 @@ export function page(
   const backdrop = BACKDROPS[path]
     ? `<div class="${["backdrop", BACKDROPS[path], kind].filter(Boolean).join(" ")}" aria-hidden="true"></div>\n`
     : "";
-  pages.set(
+  writePage(
     path,
     `<!doctype html>\n<html lang="en">\n${head(path, name, meta, { content, jsonld, script })}` +
       // the colour of an atlas's pages (style.css: --edge)

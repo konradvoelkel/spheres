@@ -1,23 +1,17 @@
 // Writes dist/: pages, assets, data, robots.txt, llms.txt, the sitemap.
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { BUNDLE, DATA_DIR, ORIGIN, OUT, REPO, ROOT, SITE, STAGING } from "./config.mjs";
 import { B, GS, GU, READING_LIST, READING_LIST_FILE, RELEASE, VDATE, VERSION } from "./bundle.mjs";
 import { styleSheet } from "../lib/stylesheet.mjs";
 import { plainLabel } from "./text.mjs";
-import { DATA, pageMeta, pages, writeLater } from "./output.mjs";
+import { pageMeta, pages, PART, writeLater } from "./output.mjs";
 import { atlasPath } from "./links.mjs";
 import { SPHERE_NS, sphereUrl, STEM_PAGE } from "./group-index.mjs";
 import { OG, OG_DIR, page } from "./frame.mjs";
 import { PROVED_JSON } from "./lean-report.mjs";
 import { EXT_FILES, LARGE, LAST_STEM } from "./ext.mjs";
 
-rmSync(OUT, { recursive: true, force: true });
-mkdirSync(OUT, { recursive: true });
-for (const [path, html] of pages) {
-  mkdirSync(join(OUT, path), { recursive: true });
-  writeFileSync(join(OUT, path, "index.html"), html);
-}
 page("/404/", {
   title: "Not found",
   description: "Page not found.",
@@ -28,14 +22,14 @@ page("/404/", {
     'href="/refs/">references</a>.</p>',
   narrow: true,
 });
-writeFileSync(join(OUT, "404.html"), pages.get("/404/"));
+pages.delete("/404/");
+// every page and data module is written: the new tree takes the place of the old one
+rmSync(OUT, { recursive: true, force: true });
+renameSync(PART, OUT);
 for (const [path, text] of writeLater) {
   mkdirSync(dirname(join(OUT, path)), { recursive: true });
   writeFileSync(join(OUT, path), text);
 }
-pages.delete("/404/");
-mkdirSync(join(OUT, "assets/data"), { recursive: true });
-for (const [name, text] of DATA) writeFileSync(join(OUT, "assets/data", name), text);
 mkdirSync(join(OUT, "assets/katex"), { recursive: true });
 for (const f of [
   "nojs.css",
@@ -197,7 +191,7 @@ writeFileSync(
 );
 // Only pages that are their own canonical and may be indexed (a paged atlas's landing page points to its default
 // sphere).
-const inSitemap = [...pages.keys()].filter((p) => pageMeta.get(p).canonical === p && !pageMeta.get(p).noindex);
+const inSitemap = [...pages].filter((p) => pageMeta.get(p).canonical === p && !pageMeta.get(p).noindex);
 writeFileSync(
   join(OUT, "sitemap.xml"),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

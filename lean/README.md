@@ -24,7 +24,7 @@ them. The proof below that line belongs to people and survives the next run. Eve
 
 ## Build
 
-Needed: [elan](https://github.com/leanprover/elan) (it installs the pinned Lean) and 11 to 14 GB for `lean/.lake`, in each checkout. In `lean/`:
+Needed: [elan](https://github.com/leanprover/elan) (it installs the pinned Lean) and 17 to 18 GB for `lean/.lake`, in each checkout. In `lean/`:
 
 ```bash
 lake exe cache get && lake build
@@ -84,45 +84,49 @@ Three things are pinned together: TauCeti by a nightly tag `main-YYYY-MM-DD` in 
 TauCeti uses. `lake-manifest.json` holds the exact commits (`SPEC.md` §5.4). Nothing forces a raise. Do it for something TauCeti has now, by hand, in a commit
 of its own, and plan a day. What broke in earlier raises is in `research/lean-plan.md` §5.
 
-These steps are put together from the configuration and the three raises of December 2026; they were **not run** in this form.
+The steps are those of the raises of 2026-12-25 (a new Lean, a new mathlib) and 2026-12-26 (TauCeti alone). Both were done by Claude; no person has followed this text yet.
 
-1. Start on a new branch from a clean tree with a green build. Check the space: a second `.lake` needs 11 to 14 GB.
+1. Start on a new branch from a clean tree with a green build. Best in a checkout of its own, so that the old build stays usable. Check the space: a second `.lake` takes 17 to 18 GB.
 
    ```bash
    df -h . && git switch -c raise-tauceti
    ```
 
-2. Choose a tag from TauCeti's list and write it into `rev` in `lakefile.toml`.
-
-   ```bash
-   git ls-remote --tags https://github.com/TauCetiProject/TauCeti 'main-*' | tail
-   ```
-
-   What the newest one means for us (needs the packages in `lean/.lake`; writes a report to `build/tauceti-survey/`):
+2. Before anything is changed, ask what the newest tag means for us: whether Lean or mathlib move, which modules we import have changed, which names TauCeti has now that
+   we have too. It needs the packages of the old pin in `lean/.lake` and writes a report to `build/tauceti-survey/`; `--new main-YYYY-MM-DD` asks about another tag.
 
    ```bash
    uv run python scripts/tauceti_pin.py
    ```
 
-3. In `lean/`, update the manifest and compare the toolchains. If they differ, copy TauCeti's file over ours and repeat the update.
+   All tags:
+
+   ```bash
+   git ls-remote --tags https://github.com/TauCetiProject/TauCeti 'main-*' | tail
+   ```
+
+3. Write the tag into `rev` in `lean/lakefile.toml`. Then, in `lean/`, update the manifest. Lake sets `lean-toolchain` itself if TauCeti's Lean is newer, and mathlib fetches its compiled files at the end.
 
    ```bash
    lake update TauCeti
    ```
 
+   The two toolchains must now agree (no output). If they do not, copy TauCeti's file over ours and repeat the update.
+
    ```bash
    diff lean-toolchain .lake/packages/TauCeti/lean-toolchain
    ```
 
-4. Fetch mathlib and build. TauCeti is compiled from source, then our files. TauCeti's own program for fetching its build is **not** used: it runs remote code that is not pinned.
+   Only `lakefile.toml`, `lake-manifest.json` and perhaps `lean-toolchain` have changed: `git status --short`.
+
+4. Build. TauCeti is compiled from source, then our files: 31 minutes with 12 threads, more than an hour beside other work. `LEAN_NUM_THREADS=8 lake build` takes fewer cores and less memory.
+   A build that was stopped goes on where it was. TauCeti's own program for fetching its build is **not** used: it runs remote code that is not pinned.
 
    ```bash
-   lake exe cache get
+   lake build 2>&1 | grep -E "^(error|✖)|Build completed" | cut -c1-300
    ```
 
-   ```bash
-   lake build 2>&1 | grep -E "^error|Build completed" | cut -c1-300 | head -100
-   ```
+   It ends with "Build completed" or with the list of the files (✖) that failed. If mathlib is being compiled too, stop it, run `lake exe cache get` and build again.
 
 5. Repair file by file with `lake build <module>`. "Incompatible header" is an `.olean` of the old toolchain; the same command repairs it. No generated statement may change. Look for
    declarations that TauCeti has now and drop ours; note the search in `research/lean-upstream.md`.
@@ -136,10 +140,11 @@ These steps are put together from the configuration and the three raises of Dece
    LEAN=1 ./check.sh
    ```
 
-7. The number of statements and of proofs must be as before. Commit `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`, `THIRD_PARTY_NOTICES.md` and the repaired files; write the changelog
+7. The number of statements and of proofs must be as before (the check compares the proofs with `lean/proved.txt`). Commit `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`, `THIRD_PARTY_NOTICES.md` and the repaired files; write the changelog
    entry; add what broke to `research/lean-plan.md` §5.
-8. After the push, the Lean job of CI builds TauCeti once (57 minutes on 2026-12-21; its limit is 120) and keeps it. Its caches are keyed by the manifest and the toolchain, and
+8. After the push, the Lean job of CI builds TauCeti once (60 to 80 minutes; its limit is 120) and keeps it. Its caches are keyed by the manifest and the toolchain, and
    the inputs of `scripts/lean_key.py` change, so nothing there has to be edited.
+9. Every other checkout that builds Lean needs the new version too: after it has the commit, `lake exe cache get` and `lake build` in its `lean/`, about as long as in step 4.
 
 **Back.** Before the commit, in `lean/`:
 

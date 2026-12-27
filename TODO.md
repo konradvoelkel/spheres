@@ -181,11 +181,8 @@ over finite fields until after v1.0.
   octonion reference (Baez, "The octonions") is not in the library.
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
-- [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`.
-- [ ] Property tests, what is left of the round of 2026-12-17: `model.py` (10 of 45 planted errors unnoticed: the transport and completion engine and
-  `resolve`; wait for the engine on `domain.py`, M9 above, and test it there); in `sequences.py` an unproved candidate that ranks before a proved one
-  (`_read` skips it) and a sequence whose first atlas has other bases than its second (`bases`), neither built; the example tests of
-  `tests/test_lean_render.py` stay (they fix the exact text of the Lean files).
+- [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`;
+  `tests/test_model_properties.py` says what it has to do afterwards.
 - [ ] Efforts (SPEC §13.17): refresh the open pull requests now and then; `resolution_lean_2026` stays partly unconfirmed until there is an audit.
 - [ ] Computational roadmap (named on the about page, not started): mark which items rest on a machine computation
   (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could

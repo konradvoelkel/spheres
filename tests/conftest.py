@@ -469,6 +469,7 @@ SECONDS = {
     "test_draft_context": 15,
     "test_integral_assembly": 15,
     "test_domain": 10,
+    "test_model_properties": 15,
     "test_loader": 8,
     "test_lean_report": 6,
 }

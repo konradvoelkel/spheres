@@ -383,7 +383,7 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
 
 ## 5. Traps
 
-**The machine.** Each checkout needs its own `lean/.lake` of 11 to 14 GB; check `df -h` first. Packages cannot be shared by hard links: Lake writes absolute
+**The machine.** Each checkout needs its own `lean/.lake` of 17 to 18 GB (2026-12-27); check `df -h` first. Packages cannot be shared by hard links: Lake writes absolute
 paths into them. `git clone --local` of the packages works only if the copies are marked as partial clones too (`extensions.partialClone`,
 `remote.origin.promisor`, `remote.origin.partialclonefilter`) and stand at the new revisions before `lake update`. A full build log can reach several GB: filter it,
 never keep it whole.
@@ -391,7 +391,7 @@ never keep it whole.
 **"incompatible header"** means an `.olean` of an older toolchain. `lake build <module>` for that module repairs it. A fresh checkout can also miss TauCeti modules;
 build them one by one the same way.
 
-**Raising the pin** (steps in `lean/README.md`). A pin raise costs a build of TauCeti from source: 20 to 31 minutes on Konrad's machine, about an hour in CI. What broke so far:
+**Raising the pin** (steps in `lean/README.md`). A pin raise costs a build of TauCeti from source: 20 to 31 minutes on Konrad's machine when it is free, 60 to 80 in CI. What broke so far:
 
 | Raise | What broke | The fix |
 |---|---|---|

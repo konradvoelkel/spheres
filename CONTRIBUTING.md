@@ -44,7 +44,7 @@ when it meets the rules every entry meets (`SPEC.md` has them in full):
   ```yaml
   changes:
     - action: add          # add | replace
-      collection: entries  # entries | families | tables | rules | map_rules | references | problems | errata
+      collection: entries  # entries | families | tables | rules | map_rules | references | problems | errata | efforts
       item: {...}          # the whole item, as it would stand in data/atlas.yaml
   ```
 
