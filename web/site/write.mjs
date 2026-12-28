@@ -11,6 +11,7 @@ import { SPHERE_NS, sphereUrl, STEM_PAGE } from "./group-index.mjs";
 import { OG, OG_DIR, page } from "./frame.mjs";
 import { PROVED_JSON } from "./lean-report.mjs";
 import { EXT_FILES, LARGE, LAST_STEM } from "./ext.mjs";
+import { securityTxt } from "../lib/security-txt.mjs";
 
 page("/404/", {
   title: "Not found",
@@ -62,6 +63,9 @@ writeFileSync(
     : "User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\nDisallow: /api/\nDisallow: " +
         `/mod/\nSitemap: ${ORIGIN}/sitemap.xml\n`,
 );
+// The server answers 404 on every other path that begins with a dot (role spheres of the server repository).
+mkdirSync(join(OUT, ".well-known"), { recursive: true });
+writeFileSync(join(OUT, ".well-known/security.txt"), securityTxt(ORIGIN, REPO));
 // /llms.txt (llmstxt.org): where programs and agents find the data, rather than scraping the pages
 // (SPEC §13.26). It promises /stem/<k>/ for every k of a range: the stems are that range, without a
 // gap (checked below).

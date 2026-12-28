@@ -9,6 +9,7 @@ import { el, sayBeside, setAddress, typeset } from "./dom.js";
 import { drawerBody } from "./drawer.js";
 import { cellShows, correspond, counts, layout, parseState, rowName, serializeState, variantFor } from "./grid-core.js";
 import { mountMap } from "./gridmap.js";
+import { setHtml } from "./html.js";
 import { reach } from "./reach.js";
 
 const CHOICES = ["base", "level", "axes", "hl", "verif", "coef", "p"];
@@ -328,7 +329,7 @@ class Explorer {
       return;
     }
     const { cell, D } = details;
-    title.innerHTML = D.html[cell.title];
+    setHtml(title, D.html[cell.title]);
     // the value the cell shows (outside the ℚ view not a rationalized one where another exists), else the cell's
     const { v, full, filled } = cellShows(cell, st, D.fill);
     const write = () => {
