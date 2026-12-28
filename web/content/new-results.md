@@ -75,7 +75,7 @@ The steps from the dataset and the arguments to these groups are checked in Lean
 
 **Here.** {{three_n}} groups that needed an argument. In 22 places in the stems 58, 59, 70 and 71 it shows that the cyclic subgroup is a direct summand, which Toda states only for other stems. In the other places it settles a case that Toda leaves open, or decides where the report contradicts itself or is wrong. For $S^5$ to $S^8$ in the stems 76 and 77 the result is what Toda prints as an example, for one of two possible cases. On $S^9$ we have ${{s9_65}}$ for $\pi_{65}(S^9)$ in place of the printed $(\mathbb{Z}/3)^2$. The lists have {{three_toda}} more groups that follow from what Toda states; we do not count them.
 
-**How sure.** Toda's report is not refereed. A second instance of Claude read the splittings in the stems 58 and 70 and the arguments for $S^5$ to $S^8$ and $S^{17}$ in the stems 76 and 77. $\pi_{65}(S^9)$ had no second reader.
+**How sure.** Toda's report is not refereed. A second instance of Claude read the splittings in the stems 58 and 70 and the arguments for $S^5$ to $S^8$ and $S^{17}$ in the stems 76 and 77. $\pi_{65}(S^9)$ was derived again by a second instance.
 
 {{list_three}}
 

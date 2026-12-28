@@ -338,10 +338,9 @@ p. 33. **read**, checked on the page image.
 - **derived**: so π_{s,w}(kgl) = K_{s−2w}(k) for w ≥ 0. This is the "symbol" form of the cells.
 - **read**: π_{−1,−1}(kgl) ≅ K₁(F) = F^×. Over ℂ this distinguishes kgl from the Isaksen–Shkembi cover, whose π_{−1,−1} is 0.
   Source: ARØ, p. 8, (2.3) and the text after it.
-- **derived, with a caveat**: weights w < 0 in general. The slice spectral sequence with s_q kgl = Σ^{2q,q}MZ (q ≥ 0; ARØ
-  Theorem 3.1, p. 8) suggests π_{s,w}kgl = K_{s−2w}(k) when s ≥ w, and 0 when s < w. This rests on the motivic filtration of
-  K_*(k) and needs Beilinson–Soulé vanishing for the integral statement. RØ (1311.5833v2, §7, p. 36) say that conjecture holds
-  for finite and number fields. **Not read as a theorem anywhere; open.**
+- **derived**: weights w < 0. The slices s_q kgl = Σ^{2q,q}MZ (q ≥ 0; ARØ Theorem 3.1, p. 8) lack those of KGL with w ≤ q < 0.
+  For w = −1, −2 these have no groups in degrees s ≥ w but on the 0-line, so π_{s,w}kgl = K_{s−2w}(k) for s > w. On the 0-line the
+  group is K^M_{−w}, the cokernel of η (Proposition 2.11). For w ≤ −3 and s > w the group is open over a general field.
 
 ### Covers
 
@@ -396,7 +395,8 @@ coefficients.
 ### Form and gaps
 
 - **Form**: symbols plus closed formulas. Over ℂ and ℝ, use 2-complete values or mod 2^ν.
-- **Gaps**: π_{s,w}kgl for w < 0 needs a source.
+- **Negative weights**: the 0-line is K^M_{−w}; for w = −1, −2 the groups above it are K_{s−2w}(k); for w ≤ −3 only the part of K_{s−2w}(k) from motivic cohomology of weights ≥ −w can occur
+  (items `kgl_zero_line_negative`, `kgl_weights_minus_one_two`, `kgl_negative_weights_open`; ARØ, p. 8, has the degree (−1,−1)).
 
 ---
 

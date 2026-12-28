@@ -645,12 +645,12 @@ theorem sp_4n_plus_13_integral.n3_i28 :
   sorry
 -- ATLAS-STUB-END: sp_4n_plus_13_integral.n3_i28
 
--- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n4_i29  sha256:25cd7a0a6e0a322d
+-- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n4_i29  sha256:3ae0f31a8fdaf171
 /-- Atlas table cell `sp_4n_plus_13_integral.n4_i29`: Five groups of $`\operatorname{Sp}(3)`, $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/36 + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_13_integral/). -/
+Value: Z/72 + Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_13_integral/). -/
 theorem sp_4n_plus_13_integral.n4_i29 :
-    Nonempty (Additive (CompactSpPi 4 29) ≃+ ZMod 36 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+    Nonempty (Additive (CompactSpPi 4 29) ≃+ ZMod 72 × ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_4n_plus_13_integral.n4_i29
@@ -1005,9 +1005,9 @@ theorem sp_3_4_degrees_33_34_odd_part.n4_i34 :
   sorry
 -- ATLAS-STUB-END: sp_3_4_degrees_33_34_odd_part.n4_i34
 
--- ATLAS-STUB-BEGIN: sp3_degree_29_two_part_order.n3_i29  sha256:c67382705c2c2211
+-- ATLAS-STUB-BEGIN: sp3_degree_29_two_part_order.n3_i29  sha256:845cdc9b21b4eb8f
 /-- Atlas table cell `sp3_degree_29_two_part_order.n3_i29`: The order of $`\pi_{29}(\operatorname{Sp}(3))` at the prime 2.
-Status `open_unknown`; verification `unverified`; base 2-primary part (2-completed) (requires: none).
+Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: ? (2-primary torsion of order 2^5); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp3_degree_29_two_part_order/). -/
 theorem sp3_degree_29_two_part_order.n3_i29 :
     Nat.card (TensorProduct ℤ (Additive (CompactSpPi 3 29)) ℤ_[2]) = 2 ^ 5 := by

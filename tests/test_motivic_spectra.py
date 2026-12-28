@@ -62,8 +62,6 @@ def test_over_c_every_cell_is_the_ring(e: int) -> None:
     )
     seen = 0
     for s, w in WINDOW:
-        if e == KGL and w < 0:  # no source there
-            continue
         if s < w:
             continue
         found = {v for v, at in values(e, "C", s, w) if at == 2 or v == "0"}
@@ -98,7 +96,12 @@ def test_over_a_finite_field() -> None:
             continue
         want = (KSP if w % 4 else KO)[n % 8]
         got = over_fq(KQ, s, w)
-        if want == "0" and w % 4:
-            assert got <= {"0"}  # not entered: the symplectic zeros
-        else:
-            assert got == {want or cyclic}, (s, w)
+        assert got == {want or cyclic}, (s, w)
+
+
+def test_kgl_over_a_finite_field_in_negative_weights() -> None:
+    """Only the slices j >= 0: H^(1,j-w) = Z/(q^(j-w)-1) in the stem 2j-1. On the line s = w the value is K^M_-w."""
+    for s, w in WINDOW:
+        if w < 0 and s > w:
+            want = f"Z/(q^{(s + 1) // 2 - w}-1)" if s % 2 and s >= -1 else "0"
+            assert over_fq(KGL, s, w) == {want}, (s, w)

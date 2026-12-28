@@ -384,3 +384,23 @@ If the program leaves more than one group for $\pi^s_{s+1}(P_m)$, all must have 
 The rule needs $\pi^s_{n+k}(P_n)$, not only its order. The program of `stunted-projective-groups.md` was run for $15\le n\le85$, $k\le19$. With $k=s+1-n$ the rule applies to 770 places where the atlas has the group, and gives it each time. It gives 17 new groups: `metastable_groups_by_splitting`. In particular $\pi^s_{n+17}(P_n)=\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$ for $n=19,27,35,43,51,59,67$, the question that §16 left open; the known $\pi_{70}(S^{27})$ needs the same.
 
 **Not decided:** $\pi_{138}(S^{64})$, where $\pi^s_{75}(P_{64})$ is $(\mathbb{Z}/8)^2$ or $\mathbb{Z}/16\oplus\mathbb{Z}/4$, and $\pi_{143}(S^{64})$. Everywhere else the smaller spheres have no group of this form yet. In $\pi_{118}(S^{51})$, $\pi_{134}(S^{59})$ and $\pi_{150}(S^{67})$ the lifts are open.
+
+## 20. The splitting on the open places (2026-12-28)
+
+$(25,40)$ is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{10}$, so $\pi_{65}(S^{25})=\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{10}$. The rule of §19 starts at $S^{21}$ for $s=40$, and $\pi^s_{41}(P_{25})=(\mathbb{Z}/2)^5$ by step 27 of `stunted-projective-groups.md`. The group is one of the two that §17's programs had left.
+
+**A wider form of the rule.** The section on $S^m$ needs only that $\pi_{m+s}(S^m)\to\pi^s_s$ is onto and that every extension with this middle group is split; $m$ need not be in the metastable range. That the map is onto can be read off where every stable class of Baer's last page is the image of one on $S^m$. The section then starts at $S^9$ for $s=35$, 36, 43, at $S^{15}$ for $s=41$, 44, at $S^{16}$ for 45, $S^{21}$ for 40, 47 and $S^{23}$ for 48, 49. No known group contradicts it. For $s=34$, 38, 42, 46 and 50 it starts nowhere below the stable range.
+
+**What is left there** is a question about $P_n$ alone: $\pi_{n+s}(S^n)=\pi^s_s\oplus\pi^s_{s+1}(P_n)$ for
+
+| $(n,s)$ | order of $\pi^s_{s+1}(P_n)$ | left |
+|---|---|---|
+| $(22,40)$ | $2^5$ | $\mathbb{Z}/8\oplus\mathbb{Z}/4$, $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$ |
+| $(23,40)$ | $2^5$ | $(\mathbb{Z}/2)^5$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$ |
+| $(24,40)$ | $2^9$ | $(\mathbb{Z}/2)^9$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^7$ |
+| $(23,44)$ | $2^3$ | $(\mathbb{Z}/2)^3$, $\mathbb{Z}/4\oplus\mathbb{Z}/2$ |
+| $(24,44)$ | $2^5$ | $(\mathbb{Z}/2)^5$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$ |
+
+For $(24,40)$ the orders make $0\to\pi^s_{17}\to\pi^s_{41}(P_{24})\to\pi^s_{41}(P_{25})\to0$ exact, with elementary groups at both ends; only its extension is open. A map $P_n\to L_{K(1)}S^0$ as in step 27 exists for other $n$ too and may exclude more.
+
+**Not from this rule:** $(20,40)$. The group of $S^{19}$ would have to map onto the stem 40, and on Baer's last page one class is missing there.

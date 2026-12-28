@@ -1228,3 +1228,17 @@ Three independent readers went through the 42 new errata, tried to defend each a
 - **Mahowald 1967** (Memoirs 72), Table 4.2 (pp. 8–9), page images, rows $k=33$ to $40$ read twice by the same instance, with Table 4.1 for the summands $\pi_{k+1}(P_n)$. It has the same 2-primary group as 65 cells of `unstable_groups_stems_33_50` and 4 of `unstable_last_page_groups_stems_36_45`; each of these cites it as a confirmation.
   The table uses the stable stems of its time, some of them wrong, so it differs in many other cells (`research/mahowald-ideas.md` §2.9). No second instance has checked the comparison.
 - `metastable_groups_stems_51_89_wider`: the note counted the stems 82 and 87 as our conclusions; they are Burklund–Isaksen–Xu's and Isaksen–Wang–Xu's. No value changed.
+
+## Log, 2026-12-28 (Claude, Opus 5.6): second readings of our newest values
+
+Three instances of Claude got the claims and the sources, wrote down their own derivation, and only then read our arguments. Nobody has refereed any of this.
+
+- **`sp3_degree_29_two_part_order`**: order $2^5$ confirmed in three ways. The item now cites the pages that the reader read as rendered: Toda 1962, (10.23), Proposition 1.2 ii) and Lemma 10.7; Morisugi 1987, p. 372; Lundell 1992, pp. 253, 256, 257. The first instance looked again at Morisugi, pp. 372 and 379, and Lundell, pp. 253 and 256, and Toda, pp. 10, 107, 110 and 111.
+  Not read: the proofs behind Lundell's $\pi_{28}(\operatorname{Sp}(3))$ and $\pi_{28}(\operatorname{Sp}(4))$.
+- **`sp_4n_plus_13_integral`, $\pi_{29}(\operatorname{Sp}(4))$**: the reader found $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2$ at 2 against Lundell's $(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^2$; a second program (`tests/test_sp4_degree_29.py`) agrees. Errata `lundell_1992_sp_k12_group_at_2` and `morisugi_1987_main_theorem`. Morisugi's corrections of 1989 were not seen.
+- **$\mathbf{kq}$ and $\mathbf{kgl}$** (SPEC §13.62): all values confirmed. The open cells of $\mathbf{kgl}$ in negative weights were wrong in saying that there is no source: Ananyevskiy, Röndigs and Østvær (arXiv 1712.01349v1, p. 8) have the degree $(-1,-1)$. The symplectic values over $\mathbb{F}_q$ now rest on Bachmann, arXiv 1610.01346v3, §5 (pp. 16–18). Read on the page images by the first instance: ARØ, p. 8, Proposition 2.11, Theorem 4.2, Lemma 2.4; Bachmann, p. 16.
+- **`c_motivic_elements_31_to_40`, `r_motivic_elements_mw_0_to_3`**: generators, orders and multiples by $\tau$ agree (182 degrees over ℂ, 47 cells over ℝ); wording only. The tables of Isaksen, Wang and Xu were taken as given.
+- **`toda_pi_65_s_9_three_primary`**: $(\mathbb{Z}/3)^3$ derived again.
+- **`f4_degree_23`**: a second instance went through the argument on 2026-12-27 and found no error.
+- **Emming, arXiv 2509.11266v2**: Tables 8 and 17 to 21 compared with our computation of Ext over $A(2)$ over ℝ (`data/ext/README.md`); pp. 35 and 49 read on the page images. Erratum `emming_2025_degree_tau_p_h0_squared_e`.
+- **`metastable_groups_by_splitting`, cell $\pi_{65}(S^{25})$** (new): ours. No source was read anew; it rests on the known group of $S^{21}$ and on step 27 of `research/stunted-projective-groups.md`, an argument with $KO$-theory and the $K(1)$-local sphere from standard facts, which a second instance of Claude checked sentence by sentence.

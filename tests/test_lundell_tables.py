@@ -1,5 +1,5 @@
 """The groups of SU(n) and Sp(n) against the formulas of Lundell 1992 (pp. 252-257), with the two lines corrected as in the
-errata `lundell_1992_su_k10_odd_part` and `lundell_1992_sp_k12_primes_5_7`."""
+errata `lundell_1992_su_k10_odd_part`, `lundell_1992_sp_k12_primes_5_7` and `lundell_1992_sp_k12_group_at_2`."""
 
 from __future__ import annotations
 
@@ -199,6 +199,8 @@ def test_sp() -> None:
             if i > 36:
                 continue
             want = group(sp(n, k))
+            if (n, i) == (4, 29):  # erratum lundell_1992_sp_k12_group_at_2
+                want = group([72, 4, 2])
             got = have[n, i]
             if k >= 14:  # the table leaves the 3-component open
                 got = Counter({q: m for q, m in got.items() if q % 3})
