@@ -678,7 +678,7 @@ def e8Involution : GroupInvolution E8 :=
 /-! ### The groups `π^{C₂}_{a,b}` -/
 
 /-- A topological group with an involution. -/
-structure C2Group where
+structure GroupWithInvolution where
   /-- The group. -/
   G : Type
   /-- It is a group. -/
@@ -690,7 +690,7 @@ structure C2Group where
 
 /-- The compact exceptional group of rank `n` with the involution of the split form, for `n` one of
 `2, 4, 6, 7, 8`; for the other `n` the trivial group, without meaning. -/
-def c2Exceptional : ℕ → C2Group
+def c2Exceptional : ℕ → GroupWithInvolution
   | 2 => ⟨G2, g2Involution⟩
   | 4 => ⟨F4, f4Involution⟩
   | 6 => ⟨E6, e6Involution⟩
