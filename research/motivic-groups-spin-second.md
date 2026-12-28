@@ -148,6 +148,6 @@ m = 6: b = 7: [K_2/2 ǀ K_1/24] ⊕ K_1/4 ⊕ (Z/2)²; b = 8: K_1/2 ⊕ Z/24 ⊕
 ## 8. What is open
 
 - Whether the extensions by GW split in the weights that §6 does not cover.
-- The argument of §6 for s ≡ 0 mod 4 applies to the first unstable sheaf too (S §1, the entries `W . W`); this is not carried out.
+- For the first unstable sheaf all these extensions split, in every weight (S §7). The lemma there (S §7 (ii)) may settle more of them here; this is not carried out.
 - All of this without (Q̄), and Spin_7, Spin_8, Spin_9 are special cases of other notes.
 - The third unstable sheaf: it needs the 2-stem on β and γ.
