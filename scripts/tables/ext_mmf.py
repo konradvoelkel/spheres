@@ -26,8 +26,8 @@ from collections import defaultdict
 from functools import cache
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent), str(HERE)]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ext_certificate_cmot import MARKER, number, operations
 from ext_motivic import (
@@ -40,6 +40,8 @@ from ext_motivic import (
     motivic_bars,
     motivic_products,
 )
+
+HERE = Path(__file__).resolve().parent
 
 type Dual = dict[tuple[int, int], list[int]]
 type Sum = list[list[int]]  # [row, p]: tau^p times the class of the row
@@ -222,7 +224,7 @@ class Unit:
 
     def add(self, a: Sum, b: Sum, power: int = 0) -> Sum:
         """a + tau^power b, in one degree of Ext over A(2)."""
-        out = {row: p for row, p in a}
+        out = {term[0]: term[1] for term in a}
         for row, p in b:
             kill = self.mmf[row].kill
             if kill is not None and p + power >= kill:
@@ -255,7 +257,9 @@ class Unit:
                 for row, p in image:
                     right = self.add(right, there[row][i], p)
                 if left != right:
-                    raise ArithmeticError(f"phi(h{i} x) != h{i} phi(x), {b.row}")
+                    raise ArithmeticError(
+                        f"phi(h{i} x) != h{i} phi(x), {b.row}"
+                    )
                 count += bool(right)
         for i in HOPF_WEIGHT:
             for one, two in zip(there, self.products[f"h{i}"], strict=True):
@@ -317,7 +321,6 @@ def write(u: Unit, folder: Path) -> None:
         for b, image in zip(u.sphere, u.phi, strict=True):
             if image is not None:
                 out.writerow([*start(b, u.number[b.row]), cell(u, image)])
-
 
     names = list(u.products)
     with (folder / "products-mmf.csv").open("w", newline="") as fh:

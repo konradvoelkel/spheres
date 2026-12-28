@@ -657,13 +657,11 @@ class Data:
                 en.add(Map(f"{name} on mmf", sp, sp, f.shift, columns, f.by))
         if tmf:
             found = Identify(m, tmf)
-            en.add(
-                Map("invert tau", sp, found.table(), (0, 0, 0), found.loc)
-            )
+            en.add(Map("invert tau", sp, found.table(), (0, 0, 0), found.loc))
         for n, w in sorted({(d[0], d[2]) for d in listed if d[0] <= m.stem}):
-            for f in sorted(f for k, f in m.at if k == n):
-                if m.dim((n, f, w)):
-                    self.lines["mmf", n, w].append((n, f, w))
+            for k in sorted(k for k in m.at if k[0] == n):
+                if m.dim((*k, w)):
+                    self.lines["mmf", n, w].append((*k, w))
 
     def mmf_columns(self, name: str, f: Map, deg: Deg) -> list[int] | None:
         return self.mmf.times(name, plus(deg, f.shift), deg)

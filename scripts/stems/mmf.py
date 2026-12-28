@@ -21,10 +21,8 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
-sys.path[:0] = [
-    str(Path(__file__).resolve().parents[1]),
-    str(Path(__file__).resolve().parents[1] / "tables"),
-]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tables"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from spectra_engine import INF, Deg, Table
 from tmf_map import Tmf, polynomial, read
@@ -133,7 +131,9 @@ class Mmf:
 
     def tau(self, deg: Deg) -> list[int]:
         to = deg[0], deg[1], deg[2] - 1
-        return [self.vector(to, ((0, g[2]),), j + 1) for g, j in self.basis(deg)]
+        return [
+            self.vector(to, ((0, g[2]),), j + 1) for g, j in self.basis(deg)
+        ]
 
     # The free classes at tau = 1
 
@@ -210,7 +210,7 @@ class Identify:
         """The differentials of tmf over our classes; a degree without a complete identification is left out."""
         out = Table("tmf")
         dims, found = AllWeights(), AllWeights()
-        out.dims, out.rows = dims, found  # type: ignore[assignment]
+        out.dims, out.rows = dims, found
         out.last = self.mmf.stem
         columns: dict[tuple[int, int], list[int]] = {}
         self.unknown = []
@@ -245,7 +245,9 @@ class Identify:
                     new.append((x, 0, 0, INF))
                     continue
                 y = None if d is None else moved((k[0] - 1, k[1] + page), d)
-                new.append((x, 0, 0, page - 1) if y is None else (x, page, y, INF))
+                new.append(
+                    (x, 0, 0, page - 1) if y is None else (x, page, y, INF)
+                )
             found[k] = new
         return out
 
