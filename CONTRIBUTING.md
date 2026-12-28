@@ -63,8 +63,8 @@ renders the static site (one module per subject in `web/site/`, the browser's pa
 `README.md` has the architecture in one paragraph and `SPEC.md` the details; section numbers there are stable, so
 cite them in a pull request.
 
-Please keep to what is there: ruff and mypy `strict` for Python, prettier's style for JavaScript and CSS
-(`.prettierrc.json`; prettier itself is not a dependency), contracts on the pure core (`SPEC.md` §15), no
+Please keep to what is there: ruff and mypy `strict` for Python, prettier for JavaScript
+(`npm run format` writes it, `./check.sh` compares) and its style for CSS, contracts on the pure core (`SPEC.md` §15), no
 request to another server from the site, no new dependency without a reason in the pull request (every dependency
 is pinned, and `THIRD_PARTY_NOTICES.md` and `service/requirements.txt` are regenerated from the lockfiles). Changes
 to lockfiles, workflows or the build are read line by line before a merge, so keep them in a pull request of their
@@ -78,7 +78,7 @@ npm ci --ignore-scripts
 ./check.sh
 ```
 
-`./check.sh` runs what CI runs: ruff, mypy, the formatter, the validator (`--strict`), pytest, the Lean stubs in
+`./check.sh` runs what CI runs: ruff, prettier, mypy, the data's formatter, the validator (`--strict`), pytest, the Lean stubs in
 sync, the Node tests, the site build and the browser tests (Playwright with Chromium), side by side; the output of each is in
 `build/check/`. Other browsers by hand, after a site build:
 `E2E_WAIT=60000 npx playwright test --browser=firefox --workers=1 --timeout=180000`, or `--browser=webkit`
