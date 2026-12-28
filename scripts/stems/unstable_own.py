@@ -147,9 +147,12 @@ class OwnPages(Pages):
                 continue
             targets: dict[Tri, list[int]] = {}
             for r, values in classes[v].values.items():
-                if any(values):
-                    targets[n, s - 1, f + r] = [w for w in values if w]
-            if not targets and s > 0:  # only targets out of range are left
+                # what a shorter differential hits is 0 on this page
+                below = self.classes.get((n, s - 1, f + r), {})
+                if left := [w for w in values if w and below[w].hit >= r]:
+                    targets[n, s - 1, f + r] = left
+            beyond = s - 1 + f + LAST - 1 > self.range
+            if not targets and beyond:  # only targets out of range are left
                 first = max(LAST - 1, classes[v].life)
                 targets[n, s - 1, f + first] = []
             if targets:

@@ -527,6 +527,10 @@ OWN_DECIDED: dict[Tri, Tri] = {
     (10, 38, 10): (10, 37, 13),
     (10, 46, 14): (10, 45, 17),
 }
+# Not by the orders: (14, 35, 10) detects P(η²κ̄) = [ι_14, η²]∘κ̄, and this is 0
+# as [ι_n, η²] = 0 for n = 2 mod 4 (Hilton and Whitehead); so the class is hit,
+# and only one differential can do it.
+OWN_BY_HAND: dict[Tri, Tri] = {(14, 36, 7): (14, 35, 10)}
 # A class that dies by d3 or by d4: source, target, r. (10, 46) has two classes
 # too many. One is that of filtration 14, which is no cycle by the line above;
 # so d4 of (10, 47, 10) cannot hit it, and d3 is not 0.
@@ -714,9 +718,9 @@ class Own(Archive):
                 p.choose_kernel(x, name, zero)
         self.doubtful = p.kernels | p.images
         loose, died = set(), set[Tri]()
+        known = OWN_BY_HAND | (OWN_DECIDED if decided else {})
         for (t, i), targets in sorted(p.sources.items(), reverse=True):
-            if decided and t in OWN_DECIDED:
-                u = OWN_DECIDED[t]
+            if u := known.get(t):
                 # 0 if the target is hit in any case
                 values = {reduce(v, p.boundaries[u]) for v in targets[u]}
                 if values != {0}:
