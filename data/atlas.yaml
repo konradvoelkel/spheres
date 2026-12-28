@@ -67259,7 +67259,7 @@ entries:
     value:
       latex: (\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/3)^{2}
       plain: (Z/2)^5 + (Z/3)^2
-    statement: "$\\pi^s_{84}\\cong(\\mathbb{Z}/2)^{5}\\oplus(\\mathbb{Z}/3)^{2}$. The 2023 table of Isaksen, Wang and Xu gives $(\\mathbb{Z}/2)^6$ or $(\\mathbb{Z}/2)^5$ at the prime 2; the choice depends on the one Adams differential $d_9$ from filtration 6 in stem 85 to $M\\Delta h_1d_0$, which their Table 9 marks with a question mark. In the dataset of Lin, Wang and Xu this $d_9$ is non-zero, five classes survive in stem 84 and 2 is zero on all of them. The differentials are machine-proved and published as a dataset; the atlas read the tables and did not rerun the computation. No text read here states the group: the reading is the atlas's. Supersedes the open entry from the survey."
+    statement: "$\\pi^s_{84}\\cong(\\mathbb{Z}/2)^{5}\\oplus(\\mathbb{Z}/3)^{2}$. The 2023 table of Isaksen, Wang and Xu gives $(\\mathbb{Z}/2)^6$ or $(\\mathbb{Z}/2)^5$ at the prime 2; the choice depends on whether $M\\Delta h_1d_0$ is hit from stem 85, by one of two differentials that their Table 9 marks with a question mark, $d_{10}(h_1f_2)$ and a $d_9$ from filtration 6. In the dataset of Lin, Wang and Xu this $d_9$ is non-zero and five classes survive in stem 84. All five lift to $S/2$, so the kernel of 2 has order $2^5$ and is the whole 2-primary part; this also excludes $(\\mathbb{Z}/2)^4\\oplus\\mathbb{Z}/4$, the third alternative of their survey. The differentials are machine-proved and published as a dataset; the atlas read the tables and did not rerun the computation. No text read here states the group: the reading is the atlas's. Supersedes the open entry from the survey."
     techniques:
       - id: adams_spectral_sequence
         role: primary
@@ -67272,7 +67272,7 @@ entries:
         note: the undecided differentials d_10(h_1f_2) and d_9(τx_{85,6} + h_0^3c_3), both with target a multiple of MΔh_1d_0
       - ref: LinWangXu2024Dataset
         locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 84
-        note: five surviving classes, in filtrations 4, 6, 9, 10, 14; the class (84,15) is hit by d_9 of the class (85,6); multiplication by 2 is zero on all five
+        note: five surviving classes, in filtrations 4, 6, 9, 10, 14; the class (84,15) is hit by d_9 of the class (85,6); all five are images of classes of S/2 in stem 85 (rows iC = 2)
       - ref: LinWangXu2024Dataset
         locator: Table of Proofs, rows 2670051 and 2670052
         note: 'd_9 on (85,6) is not zero: the assumption that the class is a permanent cycle is refuted over the Moore spectrum'
@@ -67287,7 +67287,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: the 2023 rows read on the page images of v3 on 2026-12-15; the dataset read by a script. The value is the atlas’s own conclusion from the two, the odd-primary part is that of both tables
+      note: the 2023 rows read on the page images of v3 on 2026-12-15; the dataset read by a script. The value is the atlas’s own conclusion from the two, the odd-primary part is that of both tables. A second instance of Claude read the group from the sources on 2026-12-28, before this entry, and found the same
     lean:
       status: none
     added: '2026-12-15'
@@ -67606,7 +67606,7 @@ entries:
     value:
       latex: (\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3
       plain: (Z/2)^3 + Z/8 + Z/3
-    statement: "$\\pi^s_{90}\\cong(\\mathbb{Z}/2)^{3}\\oplus\\mathbb{Z}/8\\oplus\\mathbb{Z}/3$: the 2-primary $v_1$-torsion $(\\mathbb{Z}/2)^2\\oplus\\mathbb{Z}/8$, the $v_1$-periodic $\\mathbb{Z}/2$ and the odd-primary $\\mathbb{Z}/3$. Isaksen, Wang and Xu give $(\\mathbb{Z}/2)^3\\oplus\\mathbb{Z}/8$ or $(\\mathbb{Z}/2)^2\\oplus\\mathbb{Z}/8$ for the first part; the choice depends on the differential $d_9(h_4^2D_3)$ from stem 91, which their Table 9 marks with a question mark. In the dataset of Lin, Wang and Xu it is non-zero. Five $v_1$-torsion classes survive, with the 2-extensions $14\\to15\\to16$ (filtrations); the dataset leaves open only whether 2 is zero on the class of filtration 12, $M^2$, and Isaksen–Wang–Xu's Lemma 7.51 says that it is. The differentials are machine-proved and published as a dataset; the atlas read the tables and did not rerun the computation. No text read here states the group: the reading is the atlas's. Supersedes the open entry from the survey."
+    statement: "$\\pi^s_{90}\\cong(\\mathbb{Z}/2)^{3}\\oplus\\mathbb{Z}/8\\oplus\\mathbb{Z}/3$: the 2-primary $v_1$-torsion $(\\mathbb{Z}/2)^2\\oplus\\mathbb{Z}/8$, the $v_1$-periodic $\\mathbb{Z}/2$ and the odd-primary $\\mathbb{Z}/3$. Isaksen, Wang and Xu give $(\\mathbb{Z}/2)^3\\oplus\\mathbb{Z}/8$ or $(\\mathbb{Z}/2)^2\\oplus\\mathbb{Z}/8$ for the first part; the choice depends on the differential $d_9(h_4^2D_3)$ from stem 91, which their Table 9 marks with a question mark. In the dataset of Lin, Wang and Xu it is non-zero. Five $v_1$-torsion classes survive, with the 2-extensions $14\\to15\\to16$ (filtrations); the dataset leaves open only whether 2 is zero on the class of filtration 12, $M^2$, and Isaksen–Wang–Xu's Lemma 7.51 says that it is: $M^2$ detects $\\theta_{4.5}^2$, and $\\theta_{4.5}$ has odd degree. Without the lemma the 2-primary part could be $(\\mathbb{Z}/2)^2\\oplus\\mathbb{Z}/16$. The differentials are machine-proved and published as a dataset; the atlas read the tables and did not rerun the computation. No text read here states the group: the reading is the atlas's. Supersedes the open entry from the survey."
     techniques:
       - id: adams_spectral_sequence
         role: primary
@@ -67615,8 +67615,8 @@ entries:
         locator: Table 1, row 90 (v3, p. 7)
         note: two alternatives at the prime 2
       - ref: IsaksenWangXu2023
-        locator: Table 9, row (91, 6, 48) (v3, p. 115); Lemma 7.51 (v3, p. 75)
-        note: the undecided d_9(h_4^2D_3); no hidden 2 extension on M^2
+        locator: Table 9, row (91, 6, 48) (v3, p. 115); Lemma 7.51 (v3, p. 75); Lemma 7.144 (v3, p. 90)
+        note: the undecided d_9(h_4^2D_3); no hidden 2 extension on M^2, which detects θ_{4.5}^2
       - ref: LinWangXu2024Dataset
         locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 90
         note: 'surviving: filtrations 12, 14, 15, 16, 18 and the $v_1$-periodic 46; the class (90,15) is hit by d_9 of the class (91,6); 2-extensions 14 → 15 → 16; multiplication by 2 on filtration 12 undetermined'
@@ -67634,7 +67634,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: the 2023 rows and Lemma 7.51 read on 2026-12-15 in v3; the dataset read by a script. The value is the atlas’s own conclusion from the two
+      note: the 2023 rows and Lemma 7.51 read on 2026-12-15 in v3; the dataset read by a script. The value is the atlas’s own conclusion from the two. A second instance of Claude read the group from the sources on 2026-12-28, before this entry, and found the same
     lean:
       status: none
     added: '2026-12-15'
@@ -67653,7 +67653,7 @@ entries:
     value:
       latex: (\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{3}\oplus\mathbb{Z}/47
       plain: (Z/2)^2 + Z/8 + (Z/3)^3 + Z/47
-    statement: '$\pi^s_{91}\cong(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{3}\oplus\mathbb{Z}/47$, of order 40608. No text read here states this group: it is the atlas''s conclusion from published tables and one lemma. At the prime 2, the dataset of Lin, Wang and Xu leaves six classes, in filtrations 9, 12, 13, 45, 46 and 47, and one differential open, $d_5(g_3)$ from stem 92 into filtration 9. Lemma 5.65 of Isaksen, Wang and Xu says $d_5(g_3)=h_6d_0^2$, which removes the class in filtration 9, so the order is $2^5$. The classes in filtrations 45, 46 and 47 form the $\mathbb{Z}/8$ of the image of J, a direct summand. In the same dataset the classes in filtrations 12 and 13 ($M^2h_1$) have nonzero image in the homotopy of $S/2$, so no element detected by them is divisible by 2; the 2-primary part has three cyclic summands. At odd primes: $(\mathbb{Z}/3)^3$ (Ravenel), of which one $\mathbb{Z}/3$ is in the image of J, nothing at 5, and the $\mathbb{Z}/47$ of the image of J. The differentials of the dataset are machine-proved; the atlas read the tables and did not rerun the computation.'
+    statement: '$\pi^s_{91}\cong(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{3}\oplus\mathbb{Z}/47$, of order 40608. No text read here states this group: it is the atlas''s conclusion from published tables and one lemma. At the prime 2, the dataset of Lin, Wang and Xu leaves six classes, in filtrations 9, 12, 13, 45, 46 and 47, and one differential open, $d_5(g_3)$ from stem 92 into filtration 9. Lemma 5.65 of Isaksen, Wang and Xu says $d_5(g_3)=h_6d_0^2$, which removes the class in filtration 9, so the order is $2^5$; the dataset does not decide this differential, and if $g_3$ were a permanent cycle, the 2-primary part would be $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/8$. The classes in filtrations 45, 46 and 47 form the $\mathbb{Z}/8$ of the image of J, a direct summand. In the same dataset the classes in filtrations 12 and 13 ($M^2h_1$) have nonzero image in the homotopy of $S/2$, so no element detected by them is divisible by 2; the 2-primary part has three cyclic summands. At odd primes: $(\mathbb{Z}/3)^3$ (Ravenel), of which one $\mathbb{Z}/3$ is in the image of J, nothing at 5, and the $\mathbb{Z}/47$ of the image of J. The differentials of the dataset are machine-proved; the atlas read the tables and did not rerun the computation.'
     techniques:
       - id: adams_spectral_sequence
         role: primary
@@ -67680,7 +67680,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-23'
-      note: The dataset was read by a script from the archive logged on 2026-12-15, and the lemma in the text of v3 (its proof was not checked step by step). The value is the atlas’s own conclusion, with no second reader. The same reading of the two tables gives the atlas's group in every stem up to 90 with a value, except in ten stems where the dataset leaves something open
+      note: The dataset was read by a script from the archive logged on 2026-12-15, and the lemma in the text of v3 (its proof was followed on 2026-12-28; not checked is one computer input, that the bracket ⟨θ₄, 2, θ₅⟩ in the cofibre of τ is detected by h_0^3h_4^2h_6). The value is the atlas’s own conclusion. A second instance of Claude read the group from the sources on 2026-12-28, before this entry, and found the same. The same reading of the two tables gives the atlas's group in every stem up to 90 with a value, except in ten stems where the dataset leaves something open
     lean:
       status: none
     added: '2026-12-23'
@@ -67699,7 +67699,7 @@ entries:
     value:
       latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{2}'
       plain: '(Z/2)^3 + Z/4 + (Z/3)^2'
-    statement: '$\pi^s_{92}\cong(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{2}$, of order 288. No text read here states this group: it is the atlas''s conclusion from published tables and one lemma. At the prime 2, the dataset of Lin, Wang and Xu has five classes that survive, in filtrations 5, 6, 7, 10 and 12, and one differential open, $d_5(g_3)$ on filtration 4. Lemma 5.65 of Isaksen, Wang and Xu says $d_5(g_3)=h_6d_0^2$, so $g_3$ does not survive and the order is $2^5$. In the dataset multiplication by 2 is decided on all five classes: it takes the class of filtration 5 to that of filtration 6, and the other four detect elements killed by 2. So the kernel of 2 has order $2^4$, there are four cyclic summands, and the group is $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$. At odd primes: $(\mathbb{Z}/3)^2$ (Ravenel), and nothing for $p\ge5$. The differentials and extensions of the dataset are machine-proved; the atlas read the tables and did not rerun the computation.'
+    statement: '$\pi^s_{92}\cong(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{2}$, of order 288. No text read here states this group: it is the atlas''s conclusion from published tables and one lemma. At the prime 2, the dataset of Lin, Wang and Xu has five classes that survive, in filtrations 5, 6, 7, 10 and 12, and one differential open, $d_5(g_3)$ on filtration 4. Lemma 5.65 of Isaksen, Wang and Xu says $d_5(g_3)=h_6d_0^2$, so $g_3$ does not survive and the order is $2^5$; the dataset does not decide this differential, and if $g_3$ were a permanent cycle, the 2-primary part would be $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/8$. In the dataset multiplication by 2 is decided on all five classes: it takes the class of filtration 5 to that of filtration 6, and the other four detect elements killed by 2. So the kernel of 2 has order $2^4$, there are four cyclic summands, and the group is $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$. At odd primes: $(\mathbb{Z}/3)^2$ (Ravenel), and nothing for $p\ge5$. The differentials and extensions of the dataset are machine-proved; the atlas read the tables and did not rerun the computation.'
     techniques:
       - id: adams_spectral_sequence
         role: primary
@@ -67726,7 +67726,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-23'
-      note: 'The dataset was read by a script from the archive logged on 2026-12-15. The value is the atlas’s own conclusion, with no second reader. The same reading (order and number of cyclic summands, with the open entries as ranges) agrees with the atlas’s 2-primary group in all 88 stems up to 90 that have one. The proof of the lemma was not checked step by step'
+      note: 'The dataset was read by a script from the archive logged on 2026-12-15. The value is the atlas’s own conclusion, read a second time from the sources on 2026-12-28 by another instance of Claude, before this entry, with the same result. The same reading (order and number of cyclic summands, with the open entries as ranges) agrees with the atlas’s 2-primary group in all 88 stems up to 90 that have one. The proof of the lemma was followed on 2026-12-28, except for one computer input (see the entry of stem 91)'
     lean:
       status: none
     added: '2026-12-23'
@@ -68073,7 +68073,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-23'
-      note: 'The dataset was read by a script from the archive logged on 2026-12-15. The value is the atlas’s own conclusion, with no second reader. The same reading (order and number of cyclic summands, with the open entries as ranges) agrees with the atlas’s 2-primary group in all 88 stems up to 90 that have one'
+      note: 'The dataset was read by a script from the archive logged on 2026-12-15. The value is the atlas’s own conclusion, read a second time from the sources on 2026-12-28 by another instance of Claude, before this entry, with the same result. The same reading (order and number of cyclic summands, with the open entries as ranges) agrees with the atlas’s 2-primary group in all 88 stems up to 90 that have one'
     lean:
       status: none
     added: '2026-12-23'
