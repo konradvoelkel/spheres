@@ -249,6 +249,13 @@ Done when the repository is linked to Zenodo, the tag is out and the release is 
   serve, or clone, `uv sync`, build and run `service.dev` as an editable edition. The built site is about 580 MB without the
   compressed copies, its largest page 1.6 MB (2026-12-27; the build stops above 2 MB).
 
+## Later, after all of the above (Konrad, 2026-12-28)
+
+- [ ] Use the atlas to say something about vector bundles and $G$-bundles on varieties with a linear group action: from equations to cells, and from the cells
+  and the tables of $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$, $\operatorname{Spin}_n$ and $G_2$ to the bundles. A first look says that it is feasible as an essay after `vector-bundles`, with a
+  table of the bundles on the split quadrics $Q_4$ to $Q_{11}$ as the first step; its own arguments need a second reading. Examples, open questions and
+  papers to read: local notes `bundles-on-varieties-2026-12-28.md`.
+
 ## Postponed indefinitely (Konrad, 2026-12-21 and 2026-12-28)
 
 Not to be started or offered until Konrad brings one up again.
