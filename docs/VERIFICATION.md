@@ -1265,7 +1265,7 @@ Three instances of Claude got the claims and the sources, wrote down their own d
 
 ## Log, 2026-12-28 (Claude, Opus 5.6): the second unstable sheaf of Spin_n
 
-41 families `mspin_second_unstable_*` (39 at first; two were divided later that day, where the extension splits); the proof is ours: `research/motivic-groups-spin-second.md`. Nobody has refereed it.
+39 families `mspin_second_unstable_*`; the proof is ours: `research/motivic-groups-spin-second.md`. Nobody has refereed it.
 
 - **Second reader** (another instance of Claude, which was asked to break the argument): all layers, orders and the extensions between Milnor K-sheaves confirmed. One error in the values: a constant sheaf $\mathbb{Z}/N$ on top of a chain is a direct summand. Three justifications were wrong with a right conclusion. After the corrections it read the changed text and the new §6, on the splitting of the stable sheaf in high weights, and found no error.
 - **Sources**: no source was opened anew. The cited statements are those read for `research/motivic-groups-spin.md` and `research/motivic-groups-lower-weights.md`, at the same locators. Barratt–Mahowald's splitting (Mahowald 1968, Theorem 2) and the groups of Kervaire and of Hirato, Kachi and Mukai were taken from the atlas.
@@ -1278,7 +1278,7 @@ Three instances of Claude got the claims and the sources, wrote down their own d
 The extensions by the stable sheaf in `mspin_unstable_*` are now direct sums in all weights; over every perfect field of characteristic $\neq2$ the same holds in some high weights (`mspin_first_unstable_contracted_odd_high`, `_contracted_odd_z`, `_witt_extension`, `_weight_m`, `_even_witt_0`, `_even_contracted_split`). The proof is ours: `research/motivic-groups-spin.md`, §7. Nobody has refereed it.
 
 - **Second reader** (another instance of Claude, asked to break the argument): every step confirmed. One general claim was false for $a=0$ and harmless; four steps were not said. It read all changed entries and compared the values with the tables of the note by a program of its own: no wrong value. Citations, dates and wording were corrected.
-- **The second sheaf**: the same reader compared the 39 entries of the log above with the note, 782 cells: no wrong value. In three weights an entry showed an extension that splits; they are entries of their own now. The same in `mspin_7_9_pi4_weight_5`.
+- **The second sheaf**: the same reader compared the 39 entries of the log above with the note, 782 cells: no wrong value. In three weights an entry showed an extension that splits; since the log below all of them are direct sums. The same in `mspin_7_9_pi4_weight_5`.
 - **One step was found by the reader** and checked by the first session, by a shorter argument: the quotient $\mathbb{Z}/2$ splits off in characteristic $0$ (§7 (vi)).
 - **Sources**: no source was opened anew; the citations are those of the older entries, at the same locators.
 - **Not read**: the proofs in the sources, among them the $\mathbb{P}^1$-Freudenthal theorem of Asok, Bachmann and Hopkins; the form of $d_1$ in Röndigs–Østvær, Theorem 5.5 was taken from `research/motivic-groups-exceptional-lower.md`.

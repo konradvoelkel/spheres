@@ -1,31 +1,34 @@
-"""The first unstable sheaf of Spin_n over an algebraically closed field, against π_i(SO(n)): the groups, not only
-their orders, so that a wrong splitting is seen (`research/motivic-groups-spin.md`, §7)."""
+"""The first two unstable sheaves of Spin_n over an algebraically closed field, against π_i(SO(n)): the groups, not only
+their orders, so that a wrong splitting is seen (`research/motivic-groups-spin.md`, §7, and
+`research/motivic-groups-spin-second.md`, §9)."""
 
 import re
 from typing import Any
 
 import pytest
-from test_spin_second_sheaf import DATA, SO, at
+from test_spin_second_sheaf import DATA, SO, at, torsion
 
 ITEMS: list[dict[str, Any]] = [
-    e for e in DATA["families"] if e["id"].startswith("mspin_unstable_")
+    e
+    for e in DATA["families"]
+    if e["id"].startswith(("mspin_unstable_", "mspin_second_unstable_"))
 ]
 
 
 def finite_part(plain: str) -> list[int]:
-    """The constants of finite order over Q̄. Only the chain of two Milnor sheaves may have a dot."""
-    plain = re.sub(r"(K\^M_\d+/4) \. (K\^M_\d+)", r"\1 + \2", plain)
+    """The constants of finite order over Q̄. Only chains of Milnor sheaves may have dots."""
+    plain = re.sub(r"(K\^M_\d+/\d+) \. (?=K\^M_\d+)", r"\1 + ", plain)
     out: list[int] = []
     for t in plain.split(" + "):
         if t == "W":
             out.append(2)
         elif m := re.fullmatch(r"K\^M_0/(\d+)|Z/(\d+)", t):
-            out.append(int(m[1] or m[2]))
+            out += torsion(f"Z/{m[1] or m[2]}")
         elif m := re.fullmatch(r"GW\^(-?\d+)_(\d+)", t):
             out += [2] * ((int(m[2]) - 2 * int(m[1])) % 8 in (1, 2))
         else:
             assert re.fullmatch(
-                r"(K\^M|K\^MW|I)[\^_][1-9]\d*(/\d+)?|GW|Z|0", t
+                r"(K\^M|K\^MW|I)[\^_][1-9]\d*(/\d+)?|Hsh\^\{\d+,\d+\}|GW|Z|0", t
             ), t
     return sorted(out)
 
@@ -34,7 +37,7 @@ def cells() -> list[tuple[int, int, str, str]]:
     out = []
     for e in ITEMS:
         for m in range(5, 14):
-            for b in range(m - 1, m + 3):
+            for b in range(m - 1, m + 9):
                 env = {"m": m, "b": b}
                 if not eval(e["where"], {}, env):
                     continue
