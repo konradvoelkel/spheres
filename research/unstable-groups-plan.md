@@ -404,3 +404,36 @@ $(25,40)$ is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{10}$, so $\pi_{65}(S^{25})=\math
 For $(24,40)$ the orders make $0\to\pi^s_{17}\to\pi^s_{41}(P_{24})\to\pi^s_{41}(P_{25})\to0$ exact, with elementary groups at both ends; only its extension is open. A map $P_n\to L_{K(1)}S^0$ as in step 27 exists for other $n$ too and may exclude more.
 
 **Not from this rule:** $(20,40)$. The group of $S^{19}$ would have to map onto the stem 40, and on Baer's last page one class is missing there.
+
+## 21. The $E_2$ page by a program of our own (2026-12-28)
+
+`programs/unstable-ext`, in Rust: $E_2$ of all spheres at once with $E$, $H$ and $P$. It does not use the lambda algebra, on which Baer's program and our Python script rest, but a minimal resolution of each sphere in the category of unstable modules (how: `programs/unstable-ext/README.md`).
+
+**The whole range of Baer's $E_2$ page takes 46 seconds and 0.5 GB** on 16 threads (8 cores). For the same step his README gives about 6 hours to 76 on a laptop, and 3.2 minutes to 70.
+
+| stem + filtration to | 40 | 50 | 60 | 66 | 76 |
+|---|---|---|---|---|---|
+| time | 0.15 s | 0.6 s | 3.8 s | 9.4 s | 46 s |
+| memory | 10 MB | 26 MB | 85 MB | 172 MB | 522 MB |
+
+From 66 to 76 the time grows by a factor of 5 and the memory by 3. If that goes on, 90 would take 7 to 10 minutes and 2 to 3 GB; this is not measured.
+
+**Comparison** (`scripts/tables/unstable_compare.py`). The bases differ, so it compares what does not depend on them, in stems above 0:
+
+| | against | range | differences |
+|---|---|---|---|
+| dimensions | Baer's data | $S^2$ to $S^{76}$, $s+f\le76$; 40,516 places not 0 | 600, all explained below |
+| ranks of $E$ and of each $E^k$ | the same | 36,930 places not 0 | none |
+| rank of $H$ | the same | 7,739 places not 0 | the same 600 |
+| ranks of $P$ and of $HP$ | the same | 5,072 and 3,204 places not 0 | none |
+| dimensions, ranks of $E^k$ | our Python script | $S^1$ to $S^{27}$, $s+f\le27$ | none |
+
+The 600 places lie in the infinite towers under $h_0$ of the even spheres (stem $n-1$), from filtration 28 on, where his files stop; each lacks exactly one class. In stem 0 the towers stop there too; below that the dimensions and maps agree, except $P$ into the last three filtrations before the cut.
+
+Equal ranks do not prove that there is one isomorphism of all pages that respects all three maps. No second program has checked that.
+
+**What the next stages need.**
+
+- *Compositions.* $x\circ y$ is a Yoneda product: lift $x$ on $S^n$ to a chain map from the resolution of $S^n$ to the one of $S^{n+s+f}$, and read it on generators; $y$ is suspended $f$ times. All resolutions are there already. For all classes in positive stems to 76 these are 16.4 million values, 100 times the number for $E$, $H$ and $P$. Our guess is hours at most, and memory for one sphere at a time; a run to 50 will tell.
+- *Names.* The scripts `scripts/stems/unstable_*.py` use Baer's classes. Either they are changed to ours, or an isomorphism that respects the maps and compositions is computed; the maps alone leave choices.
+- *Differentials.* Baer's $d_2$ to $d_8$ come from the stable ones of the sphere and of $S/2$, by naturality and the Leibniz rule, with two short lists decided by hand. This needs three things: the map from the unstable pages to Ext of $S/2$, a program that narrows the possible differentials step by step, and the stable differentials to 80. We take the last from Lin, Wang and Xu; without external data they are a task of their own.

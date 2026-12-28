@@ -1,0 +1,17 @@
+[package]
+name = "unstable-ext"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "E2 of the unstable Adams spectral sequence at 2 for all spheres, with the maps E, H and P"
+publish = false
+
+[dependencies]
+
+[profile.release]
+debug = 1
+lto = true
+codegen-units = 1
+
+[profile.test]
+opt-level = 3
