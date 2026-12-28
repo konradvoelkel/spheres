@@ -92,7 +92,7 @@ targets; the last ones are done by hand with the two theorems (§7 there). The c
 | E, hidden extensions through $C\tau$ | $\pi(C\tau)$ with 2, η, ν | extensions; deaths | yes, to stem 83 | crossing; the target is known up to higher filtration | have it for generators, not for τ-multiples as sources |
 | Exactness for τ | $E_\infty$ of $S$ and $C\tau$ | hidden τ extensions, orders | yes, if few classes are open in the stem | one open class spoils the count in its degree | have it (`tau-extensions.md`), not for orders |
 | Transfer of extensions across τ | the last line, extensions | extensions | yes | crossing in both filtrations | have it (`tau-extensions.md`) |
-| Moss convergence | Massey products, differentials | a class detects a bracket | yes for $h$'s, else too many triples | crossing; which α is meant | not; `cmot_products` has the Massey products |
+| Moss convergence | Massey products, differentials | a class detects a bracket | yes for $h$'s, else too many triples | crossing; which α is meant | the hypotheses on differentials are decided by program (§13); `cmot_products` has the Massey products |
 | Generalized Leibniz, Mahowald trick | Ext and differentials of several spectra, maps | differentials, extensions | yes, if the spectra are chosen | crossing | not; M and F are special cases without the condition |
 | Shuffles | a table of brackets with indeterminacy | relations | no: the search has no natural end | indeterminacy; choice of elements | not |
 | Squares | $\mathrm{Sq}^k$ on Ext | differentials | yes | the formula has cases | not; $\mathrm{Sq}^k$ on Ext is missing |
@@ -267,7 +267,7 @@ An estimate, not a measurement: with the rules of §7, up to 98 % of the differe
 | 3 | *Done, §11 and §12:* full Leibniz rule for one class of degree at most 60; all classical $d_2$ as a table; products by permanent classes on the cofibres | hoped for up to 8 of 23 differentials; §11 has what it brought | done |
 | 4 | Differentials from hidden extensions in $C\tau$, for τ-multiples too | 4 of 23 differentials, 15 of the missing extensions | medium |
 | 5 | mmf over $\mathbb C$ | 1 of 23 differentials, 15 extensions | large: φ, Ext over the motivic $A(2)$ beyond 140 |
-| 6 | Generalized Leibniz rule with the test for crossings, Moss's theorem | brackets as facts, the basis for shuffles | large: here a general engine pays |
+| 6 | Generalized Leibniz rule with the test for crossings; Moss's theorem: *the test of its hypotheses is built, §13* | brackets as facts, the basis for shuffles | large: here a general engine pays |
 
 One small improvement of rule F is left: a lift that may die on a class that is already hit in the sphere need not count.
 
@@ -396,6 +396,84 @@ The engine to stem 96 without the rule of §11, with 30 factors, basis elements 
 ```bash
 uv run python scripts/tables/ext_d2_classical.py --reference DIR --products DIR --last 113 --out D2.csv     # 20 seconds
 uv run python scripts/stems/spectra_tables.py ... --modules --classical-d2 D2.csv --max-stem 96 --out OUT     # 21 minutes, 5.1 GB
+```
+
+## 13. The hypotheses of Moss's theorem
+
+*Built 2026-12-28: `scripts/stems/moss.py`, `scripts/stems/moss_blind_test.py`, `tests/test_moss.py`. The theorem is Moss's; that the program reads it rightly is ours and nobody has refereed it. The counts were only computed. The full Leibniz rule (§11) is not used:
+the program stops if the file of facts has one by it.*
+
+**The theorem.** R. M. F. Moss, *Secondary compositions and the Adams spectral sequence*, Math. Z. 115 (1970), Theorem 1.2 with (1.3), p. 285, read in the original. Over $\mathbb C$: Belmont and Kong, arXiv 2112.08689v2, Theorem 1.1 with Definition 2.4, for all spectral
+sequences of this kind. Let $a,b,c$ be permanent cycles that detect α, β, γ, with
+
+1. $ab=0=bc$ on $E_r$,
+2. $\alpha\beta=0=\beta\gamma$ in homotopy,
+3. for $(s,f,w)$ the degree of $ab$, and the same for $bc$: for all $0\le f'\le f-r$ every element of $E_{f-f'+1}$ in stem $s+1$, filtration $f'$ and weight $w$ is a permanent cycle.
+
+Then $\langle a,b,c\rangle$ on $E_r$ contains a permanent cycle that detects an element of $\langle\alpha,\beta,\gamma\rangle$. Condition 3 is "no crossing differentials". It is the same as Definition 2.14 of IWX: a $d_t(x)$ from filtration $f'$ that ends above $f$ has
+$t\ge f-f'+1$, and "above $f$, below $f+n+1$" for a $d_{r+n}$ says $f'\le f-r$.
+
+**What the program decides.** That $a,b,c$ are permanent cycles, (1) and (3), from the facts of the engine, for every vector of a degree and not only a basis.
+
+- *holds*: each condition is proved. *fails*: one of them is proved to be false. *open*: neither, with what is missing.
+- An unknown product, a degree beyond the tables, a stem that was not studied, a differential that is only possible: each gives *open*.
+- A later page has weaker conditions, but its Massey product is another one and often says only "0 or higher filtration". So the program answers page by page, and as one answer it gives that of the first page on which both products are zero.
+
+**What it does not see.** That $\alpha\beta=0=\beta\gamma$; which α is meant, if $a$ detects several; the Massey product and its indeterminacy. *So "holds" is no statement about a Toda bracket.*
+
+### Blind test
+
+Engine to stem 96 with products on the cofibres and the classical $d_2$ (last run of §12). Neither the brackets nor the charts are an input, but the table of $d_2$ and the charts share an author.
+
+**The crossing condition by itself**, in every degree to stem 89 and on every page, against the charts of IWX (252,629 cases):
+
+| in print | here: holds | fails | open |
+|---|---|---|---|
+| no crossing | 215,694 | 0 | 3,055 |
+| a crossing | 0 | 716 | 301 |
+| the charts do not say | 32,732 | 3 | 128 |
+
+No disagreement. The run with our own tables and 78 factors, without the $d_2$, has none either (213,911 and 700 decided).
+
+**Table 10 of IWX.** 51 rows of threefold brackets have a Massey product or one differential as their proof, which means Moss's theorem (IWX, proof of Theorem 6.3). On the page that they use:
+
+| | rows | |
+|---|---|---|
+| holds | 28 | |
+| holds if $\theta_5$ exists | 16 | the rows $\langle\alpha,2,\theta_5\rangle$. That $h_5^2$ is permanent is a published theorem, which the engine does not have |
+| open | 5 | $d_5(A')$ is missing for three (IWX cite it), $d_6(h_2^2H_1)$ and $d_3(M\Delta^2h_1)$ for one each |
+| **fails** | 2 | see below |
+
+**Other places.** Print and program agree on Moss's Example (i) (*holds*) and Example (ii) (*fails*), IWX Example 2.23 (*holds* on $E_4$) and 2.24 (*fails*), and Lemma 7.83 (*holds*; there the lemma concludes that $\eta\alpha\ne0$). For $\langle\kappa,2,\theta_5\rangle$ the program says *fails* on $E_3$, because
+$h_0d_0\neq0$ there, and *holds* on $E_4$ with $\theta_5$; that is why IWX need Lemma 6.24 for it. *Open*: Lemmas 5.42, 7.92, 5.38, 5.64 and 5.78, in the last three because it is open here that $a$ supports a differential, which is what these lemmas prove.
+For Lemma 5.78 the crossing condition, which its proof does not discuss (`stems-push.md`), fails only if a $d_{10}$ or $d_{13}$
+leaves $\tau^3g_2^2$, $\tau h_1x_{87,7}$ or their sum in (88, 8, 45), or a $d_{12}$ leaves $\tau^3h_0g_2^2$ in (88, 9, 45); the engine does not exclude them, the charts of IWX show none there. Lemma 5.57 is the last row of Table 10. Lemma 5.69 uses a row that holds and brackets that Moss's theorem does not give; Remark 5.82 has no bracket.
+
+**Two rows of Table 10 where a differential crosses.** Their proof is a Massey product on $E_2$, and on $E_2$ condition 3 is false, by differentials that are in IWX themselves:
+
+- (75, 42), $\langle\Delta h_0^2d_0e_0,h_1,h_1^3h_4\rangle$. The product $h_1\cdot\Delta h_0^2d_0e_0$ lies in (56, 15, 31), and $d_4(\tau^3e_0g^2)=\tau d_0^4$ goes from (57, 12, 31) to filtration 16. *Used in* Lemma 5.45, $d_4(\Delta^2h_1h_3g)$. The engine finds a $d_4$ on this class without the bracket.
+- (82, 45), $\langle\Delta e_1+C_0,h_1^3,h_1h_4\rangle$. The product by $h_1^3$ lies in (65, 11, 36), and $h_2C'$ in (66, 8, 36) supports a $d_4$ to filtration 12 (IWX: $d_4(C')=Mh_2d_0$). *Used in* Lemma 7.127, a hidden ν extension. We have not looked for another proof of it.
+
+This does not say that the two brackets are wrong, only that Theorem 2.16 does not give them as it is stated. They may follow otherwise, for instance if $\alpha\beta=0$ has a null homotopy of high filtration. *A question for the authors or for someone who knows the subject; nothing is entered anywhere.*
+
+### Counts
+
+All $\langle a,b,c\rangle$ with $a,c$ among the 44 factors that are permanent cycles, $b$ a generator that is one, and both products zero or hit, to stem 96, on the first page where both products are zero:
+
+| | triples | holds | fails | open |
+|---|---|---|---|---|
+| with the classical $d_2$ | 1,425,878 | 1,305,381 | 91,638 | 28,859 |
+| own tables, 78 factors | 1,425,059 | 1,297,172 | 91,170 | 36,717 |
+
+Every *fails* and every *open* is a crossing, by the way the triples are chosen. Most triples are of no interest: the Massey product is zero or decomposable. The number says only that the condition is rarely the obstacle: it is false for 6 %, and unknown for 2 %.
+
+**Tests.** 22 on made-up spectral sequences. Of 26 changes to the program that shift a bound or drop a condition they find 24; the other two change nothing, as the engine makes the same check again.
+
+**Not done.** The Massey product with its indeterminacy next to the verdict; fourfold brackets, which need the condition for the subbrackets too; condition 2 from extensions; stems beyond 95.
+
+```bash
+uv run python scripts/stems/moss.py --tables DIR --cofibre DIR --products DIR --more-products DIR --max-stem 96 --facts OUT/facts.csv --triple "h3 * h3, h0, h1"     # 6 seconds; --count: one minute
+uv run python scripts/stems/moss_blind_test.py (the same) --reference DIR     # 35 seconds
 ```
 
 ## Appendix: how the lemmas of IWX were sorted

@@ -467,7 +467,7 @@ class Data:
             f = Map(name, self.s, self.s, shift, columns, by)
             self.engine.add(f)
             self.engine.factors[name] = f, deg, x
-        tables = [table]
+        self.tables = tables = [table]
         if self.args.more_products:
             more = Products(
                 self.args.more_products,
