@@ -547,7 +547,7 @@ detected in the filtration of $y$, by a class with the image $\varphi(y)$.
 What is missing for the 13 is only the input: a table of the hidden extensions by 2, η and ν in tmf (Bruner and Rognes have them), and for these weights the step from tmf to mmf.
 
 **IWX's Table 2** lists 30 values of the unit map that are hidden, that is, of higher filtration than φ says. In 28 rows this fits: φ is zero on a class that lives, and mmf has a class that lives in the filtration of the value. Two rows have a misprinted degree. $\tau^3h_1e_0^2$ lies in (35,9,18), not (35,8,18): $e_0^2$ is in filtration 8. And
-$Ph_2h_5j$ lies in (68,13,36), not (68,13,37), as their own Table 21 has it. With the corrected degrees both rows fit. (Read in arXiv 2001.04511v3, p. 98. Not in the atlas's list of corrections yet.)
+$Ph_2h_5j$ lies in (68,13,36), not (68,13,37), as their own Table 21 has it. With the corrected degrees both rows fit. (Read in arXiv 2001.04511v3, p. 98. In the atlas: `isaksen_wang_xu_2023_table_2_degrees`.)
 
 **Beyond the published rows.** The full engine (with the cofibres of 2, η, ν and the classical $d_2$, as in §12) leaves 289 of 16,181 basis elements open to stem 96; with mmf and tmf it leaves 263. Seven more classes are permanent cycles:
 62.8.1, 62.8.3, 63.9.1, 69.9.3, 76.8.0, 86.12.4 and 96.15.2 (stem, filtration, number in the table of `cmot`). Of two more only multiples are: $\tau^2$ times 88.9.0 and τ times 91.12.3; the classes themselves stay open. One supports a $d_3$: 94.38.8, the row $P^6i^2$ of IWX, (94,38,48). For 155 more vectors fewer pages are left. So most of what mmf gives was known to the engine by other rules; the gain in the

@@ -1333,3 +1333,7 @@ A second instance of Claude got the list of the products and the sources, with t
 - **Sources**: no source was opened anew by the first session; the citations are those of the older entries, at the same locators. The reader opened Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.1, 1.2, 2.32, 2.38 and 5.8, and Asok–Bachmann–Hopkins (2306.04631v3), Theorem 6.3.3. The classical groups are those of the atlas.
 - **Not read**: the proofs in the sources.
 - **Test** (`tests/test_exceptional_next_sheaves.py`): the finite constants against the classical groups. It does not see the sheaves $\KM_j$, $j\geq1$, nor $\mathbf{H}^{s,w}$. The $C_2$ atlas has no value in these degrees; over $\mathbb{R}$ the entries say nothing.
+
+## Log, 2026-12-28 (Claude, a misprint in Table 2 of Isaksen–Wang–Xu)
+
+- `isaksen_wang_xu_2023_table_2_degrees`: arXiv 2001.04511v3, Tables 2 (p. 98), 4 (p. 101) and 21 (p. 131) on the page images, the proof of Theorem 2.11 in the text layer. The degrees of all 30 rows of Table 2 were computed from the generators; two are misprinted. The published version was not compared.

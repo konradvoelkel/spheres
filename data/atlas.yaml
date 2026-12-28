@@ -80178,6 +80178,38 @@ errata:
       note: >-
         Read in arXiv v3: p. 41 and the row of Table 6 on the page image, Lemma 5.50 and Table 4 in the text layer. The published version was not compared.
     added: '2026-12-26'
+  - id: isaksen_wang_xu_2023_table_2_degrees
+    kind: misprint
+    title: 'Isaksen–Wang–Xu 2023, Table 2: the degrees of $\tau^3h_1e_0^2$ and $Ph_2h_5j$'
+    statement: >-
+      Table 2 lists $\tau^3h_1e_0^2$ in the degree $(s,f,w)=(35,8,18)$ and $Ph_2h_5j$ in $(68,13,37)$. The right degrees are $(35,9,18)$ and $(68,13,36)$. By Table 4, $h_1$ lies in $(1,1,1)$ and $e_0$ in $(17,4,10)$,
+      and $\tau$ lowers the weight by $1$; this gives the first one. Table 21 has $Ph_2h_5j$ in $(68,13,36)$, and so has the product $d_0\cdot h_0h_5i$, which the proof of Theorem 2.11 uses.
+    correction:
+      ref: IsaksenWangXu2023
+      place: 'Table 2, rows 5 and 22 (arXiv v3, p. 98)'
+      printed: '$(35,8,18)$ for $\tau^3h_1e_0^2$; $(68,13,37)$ for $Ph_2h_5j$'
+      correct: '$(35,9,18)$; $(68,13,36)$'
+    sources:
+      - {ref: IsaksenWangXu2023, locator: 'Table 2 (v3, p. 98)', says: '$(35,8,18)$, $\tau^3h_1e_0^2$; $(68,13,37)$, $Ph_2h_5j$'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 4 (v3, p. 101)', says: '$h_1$ in $(1,1,1)$, $d_0$ in $(14,4,8)$, $e_0$ in $(17,4,10)$'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 21 (v3, p. 131)', says: '$Ph_2h_5j$ in $(68,13,36)$'}
+    about:
+      - {atlas: classical_stable, source: {k: 35}}
+      - {atlas: classical_stable, source: {k: 68}}
+    resolution:
+      state: resolved
+      text: Settled by Tables 4 and 21 of the same paper. The hidden values themselves are not affected.
+      by:
+        - {ref: IsaksenWangXu2023, locator: 'Tables 4 and 21 (v3, pp. 101, 131)'}
+      basis: source
+    atlas_choice: 'None: no value of the atlas depends on the printed degrees.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: >-
+        Read in arXiv v3 on the page images: Table 2 (p. 98), Table 4 (p. 101), Table 21 (p. 131); the proof of Theorem 2.11 in the text layer. The degrees of all 30 rows of Table 2 were computed from the generators; the other 28 are right. The published version was not compared.
+    added: '2026-12-28'
   - id: isaksen_wang_xu_2023_table_12_filtration
     kind: misprint
     title: 'Isaksen–Wang–Xu 2023, Table 12: $\tau^3gm^2$ has filtration $18$, not $19$'

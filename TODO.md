@@ -99,7 +99,6 @@ over finite fields until after v1.0.
 
 ### Sources and corrections
 
-- [ ] Two degrees in Table 2 of Isaksen–Wang–Xu that look like misprints: $\tau^3h_1e_0^2$ and $Ph_2h_5j$ (`research/stems-procedure.md` §14): a second look, then enter them.
 - [ ] The 2026 resolution release (effort `resolution_lean_2026`, note `beyond_char_p_inverted_and_resolution_2026`):
   watch for the human-written preprints and an audit of the Lean definitions and axioms; then move the effort on from
   `announced` and look again for a source deriving integral characteristic-$p$ values from resolution. Checked
