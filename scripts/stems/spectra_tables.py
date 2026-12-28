@@ -29,6 +29,7 @@ from cofibre_transport import Space
 from complex_transport import COMPLEXES, Complex, Sphere, Unknown, rows, solve
 from duality_transport import ORDERS
 from hidden_extensions import Homotopy
+from mmf import Identify, Mmf
 from product_transport import TAU, Products
 from proof_trace import Ids, Ledger
 from spectra_engine import (
@@ -45,6 +46,9 @@ from spectra_engine import (
     image,
     plus,
 )
+
+# the factors of the products on the sphere that go to a named generator of Ext over A(2)
+MMF_FACTORS = {"h0": "h0", "h1": "h1", "h2": "h2", "c0": "c", "d0": "d"}
 
 type Columns = Callable[[Deg], Sequence[int] | None]
 
@@ -422,6 +426,8 @@ class Data:
         if args.complexes:
             for name in COMPLEXES:
                 self.read_complex(name, listed)
+        if args.mmf:
+            self.read_mmf(args.mmf, args.tmf, listed)
         if args.classical_d2:
             self.classical_d2 = self.read_d2(args.classical_d2)
             en.outside.append(self.tell_d2)
@@ -627,6 +633,39 @@ class Data:
         for d in sorted(both):
             self.lines[name, d[0], d[2]].append(d)
 
+    def read_mmf(
+        self, folder: Path, tmf: Path | None, listed: Iterable[Deg]
+    ) -> None:
+        """mmf with the unit map; with `tmf` also the published differentials of tmf, through the map that inverts tau."""
+        en, s = self.engine, self.s
+        self.mmf = m = Mmf(folder)
+        sp = en.spectrum("mmf", m.dim)
+        en.add(
+            Map(
+                "unit",
+                s,
+                sp,
+                (0, 0, 0),
+                lambda d: m.unit(d, self.sphere.basis(d)),
+            )
+        )
+        en.add(Map("tau on mmf", sp, sp, (0, 0, -1), m.tau))
+        for name, own in MMF_FACTORS.items():
+            if name in en.factors:
+                f = en.factors[name][0]
+                columns = partial(self.mmf_columns, own, f)
+                en.add(Map(f"{name} on mmf", sp, sp, f.shift, columns, f.by))
+        if tmf:
+            found = Identify(m, tmf)
+            en.add(Map("invert tau", sp, found.table(), (0, 0, 0), found.loc))
+        for n, w in sorted({(d[0], d[2]) for d in listed if d[0] <= m.stem}):
+            for k in sorted(k for k in m.at if k[0] == n):
+                if m.dim((*k, w)):
+                    self.lines["mmf", n, w].append((*k, w))
+
+    def mmf_columns(self, name: str, f: Map, deg: Deg) -> list[int] | None:
+        return self.mmf.times(name, plus(deg, f.shift), deg)
+
     def read_orders(self) -> dict[tuple[str, Deg, int], str]:
         out = {}
         for (name, e), why in ORDERS.items():
@@ -790,7 +829,9 @@ def inputs(
 def own_inputs(f: Fact) -> frozenset[str]:
     out = {"ext"}
     name = str(f.args[0]) if f.args else ""
-    if f.spectrum != "S" or name.startswith(("j ", "q ", "mod tau ")):
+    if f.spectrum == "mmf" or name == "unit":
+        out.add("tmf" if name == "invert tau" else "mmf")
+    elif f.spectrum != "S" or name.startswith(("j ", "q ", "mod tau ")):
         out.add("complexes")
     elif f.rule in ("pull", "push") and name not in ("i", "p", "tau"):
         out.add("products")
@@ -885,6 +926,16 @@ def arguments() -> argparse.ArgumentParser:
         default=0,
         metavar="T",
         help="the rule `product`, with the classes y of stem + filtration <= T; 0: without it",
+    )
+    ap.add_argument(
+        "--mmf",
+        type=Path,
+        help="the folder of `ext_mmf.py`: Ext over A(2) over C and the map from the sphere",
+    )
+    ap.add_argument(
+        "--tmf",
+        type=Path,
+        help="with --mmf: also the published differentials of tmf (Lin, Wang and Xu, Zenodo 14272279)",
     )
     ap.add_argument(
         "--classical-d2",

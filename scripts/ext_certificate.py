@@ -15,7 +15,8 @@ import sys
 import textwrap
 from functools import cache
 
-PRIMES = [2, 3, 5, 7, 11, 13]
+# xi_i has the degree 2^i - 1: eight of them reach every degree below 511
+PRIMES = [2, 3, 5, 7, 11, 13, 17, 19]
 
 Pair = tuple[int, int]
 
