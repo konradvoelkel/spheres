@@ -72,13 +72,9 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 ### Accessibility (Google's Modern Web Guidance at `64a6d70`, read 2026-12-21; the quick fixes are in)
 
-- [ ] Grid map on touch: `touch-action: none` on a box up to 75 % of the viewport, so a swipe there never scrolls the page; a trade with
-  panning (accessibility §5).
 - [ ] Trusted Types (security): `require-trusted-types-for 'script'` with one policy for the few `innerHTML` sinks (`dom.js`, `cells.js`,
   `explorer.js`, `progress.js`), and a report endpoint; in the server repo and here.
-- [ ] Smaller: the global `*` reset (`02-base.css`); the zoomed-out map shows status by
-  colour alone (its key says which); five font preloads on grid pages (two or three advised); the labels of the concept map are 10 px high to
-  the finger on a phone.
+- [ ] Smaller: the global `*` reset (`02-base.css`); five font preloads on grid pages (two or three advised).
 - [ ] A test with a real screen reader and a real phone: the badges' texts (`reach.js`), the open drawer, the hidden TeX marks (`u.tx`,
   `font-size: 0`), Windows' high contrast (so far only Chromium's emulation).
 

@@ -1609,10 +1609,9 @@ human-written preprints and an audit of the Lean definitions and axioms exist. H
 ### 13.28 The grid as a map: zoom and pan
 
 - **One world, moved by a transform** (`web/assets/gridmap.js`). The table stays a table (screen readers, links, printing); the box around it (`.gridwrap.map`) hides its overflow and moves it by `translate(…) scale(…)`.
-- **Input.** Drag moves and opens no cell; pinch and Ctrl + wheel zoom about the pointer; the plain wheel moves the grid and scrolls the page at the grid's edge; buttons "+", "−", "Whole grid", "Start"; keys: arrows, + and −, 0 for the whole grid.
+- **Input.** Drag moves and opens no cell; a swipe up or down at that edge of the grid scrolls the page; pinch and Ctrl + wheel zoom about the pointer; the plain wheel moves the grid and scrolls the page at the grid's edge; buttons "+", "−", "Whole grid", "Start"; keys: arrows, + and −, 0 for the whole grid.
 - **Rulers.** Column and row numbers stay in view and thin out when zoomed out.
-- **Zoomed out** (below half size) the cells are marks coloured by status (proved in Lean, proved, announced, conditional, conjecture, open; vanishing rules grey; hatched empty). A group known only in part is
-  striped. A key under the map names the marks it has.
+- **Zoomed out** (below half size) the cells are marks by status, each with a shape as well as a colour: proved full, in Lean darker, a zero by a vanishing rule pale with a line, a group known only in part striped, announced in bars, conditional the lower half, a conjecture a spot, open a frame. A key under the map names the marks it has.
 - **Where it starts.** Zoom 1 at the bottom left, the smallest spheres and stems. A linked cell and a cell opened by click come into view left of the drawer, which lies over the map's right part; so does a cell reached with Tab.
 - **Without JavaScript** the box scrolls, with the static table (§13.23). Printing shows the whole table, scaled to the paper.
 - **Open** (`TODO.md`): drawing only the cells in view, the current view in the address, the plain table on a page `/<atlas>/table/`.
@@ -1996,7 +1995,7 @@ One faint drawing per area of the site and no mark beside a heading (Konrad, 202
 
 ### 13.55 Two pictures of the atlases
 
-`web/site/concept-map.mjs` draws both. A new atlas needs a place in each; without one the build stops.
+`web/site/concept-map.mjs` draws both. A new atlas needs a place in each; without one the build stops. On a touch screen both are wide enough that every box and label can be pressed on a height of 24 px, and scroll sideways.
 
 - **The overview** (`/`, `/maps/`, `assets/atlas-map.svg`). The theories across, as on the board of the console; the groups, the spheres and the stable spheres down. The atlases of groups are three boxes, split, with an involution, and compact, so a map they share is one arrow. Its label links the page of
   the map, or, where it stands for several, their section of `/maps/`. The maps between groups of one theory (inclusions, spin coverings) are left out; `/maps/` lists them.

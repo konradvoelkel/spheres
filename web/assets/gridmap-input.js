@@ -13,6 +13,7 @@ export function listenToPointers(map) {
   let moved = false;
   let began = null;
   let pinch = null;
+  let swipe = null; // whether the finger moves the map (true) or the page (false); null until its direction is known
   const spread = () => {
     const [a, b] = [...pointers.values()];
     return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
@@ -24,12 +25,19 @@ export function listenToPointers(map) {
     map.stop();
     box = wrap.getBoundingClientRect();
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.size === 1) began = { x: e.clientX, y: e.clientY };
+    if (pointers.size === 1) {
+      began = { x: e.clientX, y: e.clientY };
+      swipe = null;
+    }
     if (pointers.size === 2) pinch = spread();
   });
 
   const drag = (e, from) => {
     if (!moved && Math.hypot(e.clientX - began.x, e.clientY - began.y) < DRAG_FROM) return;
+    if (e.pointerType === "touch") {
+      swipe ??= map.takes(e.clientX - began.x, e.clientY - began.y);
+      if (!swipe) return;
+    }
     moved = true;
     wrap.classList.add("dragging");
     map.panBy(e.clientX - from.x, e.clientY - from.y);
@@ -50,6 +58,19 @@ export function listenToPointers(map) {
     if (pointers.size === 1) drag(e, from);
     else if (pointers.size === 2) zoom(e);
   });
+
+  // The browser scrolls the page with a finger unless its first moves are refused here; two fingers are the map's pinch.
+  wrap.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!e.cancelable || !began) return; // the page scrolls already
+      const [{ clientX, clientY }, second] = e.touches;
+      if (second) swipe = true;
+      else if (clientX !== began.x || clientY !== began.y) swipe ??= map.takes(clientX - began.x, clientY - began.y);
+      if (swipe) e.preventDefault();
+    },
+    { passive: false },
+  );
 
   const up = (e) => {
     pointers.delete(e.pointerId);

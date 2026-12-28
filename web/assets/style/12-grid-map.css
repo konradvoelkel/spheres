@@ -28,12 +28,12 @@ table.grid thead th:first-child {
   position: relative;
   overflow: hidden;
   max-height: none;
-  touch-action: none;
+  touch-action: pan-x pan-y; /* a swipe at the edge of the grid scrolls the page (gridmap-input.js); no zoom of the page */
   cursor: grab;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--bg);
-  overscroll-behavior: contain;
+  overscroll-behavior: contain auto; /* up and down the page scrolls on, for the wheel and the finger */
   overflow-anchor: none; /* rows are added above the cells in view (grow): the page must not scroll after them */
 }
 .gridwrap.map:focus-visible {
@@ -136,7 +136,8 @@ table.grid thead th:first-child {
   outline: 3px solid var(--brand);
   outline-offset: 1px;
 }
-/* Far out the cells are marks coloured by status: the shape of the atlas instead of unreadable groups. */
+/* Far out the cells are marks by status: the shape of the atlas instead of unreadable groups. Each has a shape as well as a
+   colour (WCAG 1.4.1): full, darker for Lean; a line for a zero; stripes for a part; the lower half, bars, a spot, a frame. */
 .gridwrap.map.far .cell {
   color: transparent;
   text-decoration: none;
@@ -152,23 +153,25 @@ table.grid thead th:first-child {
 }
 .gridwrap.map.far .cell[data-status="announced"],
 .map-key .cell[data-status="announced"] {
-  background: color-mix(in oklab, var(--announced) 45%, transparent);
+  background: repeating-linear-gradient(90deg, var(--announced) 0 20%, transparent 20% 40%);
 }
 .gridwrap.map.far .cell[data-status="conditional"],
 .map-key .cell[data-status="conditional"] {
-  background: color-mix(in oklab, var(--conditional) 45%, transparent);
+  background: linear-gradient(to top, color-mix(in oklab, var(--conditional) 70%, transparent) 50%, transparent 50%);
 }
 .gridwrap.map.far .cell[data-status="conjecture"],
 .map-key .cell[data-status="conjecture"] {
-  background: color-mix(in oklab, var(--conjecture) 40%, transparent);
+  background: radial-gradient(closest-side, var(--conjecture) 60%, transparent 62%);
 }
 .gridwrap.map.far .cell[data-status="open_unknown"],
 .map-key .cell[data-status="open_unknown"] {
-  background: color-mix(in oklab, var(--open) 40%, transparent);
+  background: none;
+  box-shadow: inset 0 0 0 calc(1px / var(--z, 1)) color-mix(in oklab, var(--open) 75%, transparent);
 }
 .gridwrap.map.far .cell[data-origin="rule_vanishing"],
 .map-key .cell[data-origin="rule_vanishing"] {
-  background: color-mix(in oklab, var(--muted) 18%, transparent);
+  --pale: color-mix(in oklab, var(--muted) 14%, transparent);
+  background: linear-gradient(var(--pale) 42%, color-mix(in oklab, var(--muted) 60%, transparent) 42% 58%, var(--pale) 58%);
 }
 /* Only a part of the group is known (one prime, or a summand is missing): stripes, not the colour of a whole group. */
 .gridwrap.map.far .cell.partial,
@@ -180,7 +183,7 @@ table.grid thead th:first-child {
 }
 .gridwrap.map.far .cell.lean:not(.hl),
 .map-key .cell.lean:not(.hl) {
-  background: var(--brand);
+  background: color-mix(in oklab, var(--brand) 72%, var(--ink)); /* 3 : 1 against a whole group without Lean */
 }
 .map-key {
   display: flex;
