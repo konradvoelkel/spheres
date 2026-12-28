@@ -154,9 +154,6 @@ structure Inputs where
   ehp₃₂ : EHPAt X E 3 0 2 1
   /-- The sequence for $`\pi_6(S^2) \to \pi_7(S^3)` (James). -/
   ehp₄₂ : EHPAt X E 4 0 3 2
-  /-- The two are parts of one sequence, exact at $`\pi_7(S^5)` too (James):
-  $`\pi_7(S^3) \xrightarrow{H} \pi_7(S^5) \xrightarrow{P} \pi_5(S^2)`. -/
-  exact₇ : ∀ x, ehp₃₂.P x = 0 ↔ x ∈ ehp₄₂.H.range
   /-- $`P` maps $`\pi_8(S^5)` onto $`\pi_6(S^2)`: $`P(\nu_5) = \pm\eta_2 \circ \nu'`. -/
   P₄₂ : Function.Surjective ehp₄₂.P
   /-- The sequence for $`\pi_8(S^4) \to \pi_9(S^5)` (James). -/
@@ -254,10 +251,6 @@ theorem surjective_H₃₂ : Function.Surjective I.ehp₃₂.H := by
   have : Finite (Two (X 1 3)) := Nat.finite_of_card_ne_zero (by rw [h2]; decide)
   exact AddMonoidHom.range_eq_top.1 (AddSubgroup.eq_top_of_card_eq _ ((cards K I).2.2.trans h2.symm))
 
-/-- $`H` maps $`\pi_7(S^3)` onto $`\pi_7(S^5)`. -/
-theorem surjective_H₄₂ : Function.Surjective I.ehp₄₂.H := fun x ↦
-  (I.exact₇ x).1 (by rw [P₃₂_eq_zero K I, zero_apply])
-
 lemma card_pi_six_three : Nat.card (Two (X 3 1)) = 4 := (cards K I).1
 
 /-- *At $`2`, $`\pi_6(S^3)` is $`\mathbb{Z}/4`.* -/
@@ -276,6 +269,68 @@ theorem two_nu' (x : Two (X 3 1)) (hx : I.ehp₃₂.H x ≠ 0) : 2 • x ≠ 0 :
   refine f.injective ?_
   rw [hy, map_nsmul, map_nsmul, map_zero]
   exact (by decide : ∀ a : ZMod 2, 2 • a = 0) _
+
+omit K in
+/-- Twice an element of the image of $`P` in $`\pi_9(S^5)` is zero, so $`2[\iota_5, \iota_5] = 0`. -/
+theorem two_w₅ (x : X 0 9) : 2 • I.seq₅.P x = 0 := by
+  rw [← map_nsmul]
+  exact (I.seq₅.exact_P _).2 ((I.even₆ _).2 ⟨x, rfl⟩)
+
+/-- $`P` is not zero, so $`[\iota_5, \iota_5] \neq 0`. -/
+theorem w₅_ne : ∃ x, I.seq₅.P x ≠ 0 := by
+  obtain ⟨z⟩ := K.pi_11_11
+  refine ⟨z.symm 1, fun h ↦ ?_⟩
+  obtain ⟨y, hy⟩ := (I.even₆ _).1 ((I.seq₅.exact_P _).1 h)
+  have h1 : (1 : ℤ) = 2 • z y := by rw [← map_nsmul, ← hy, z.apply_symm_apply]
+  rw [nsmul_eq_mul] at h1
+  lia
+
+/-- The count for $`\pi_9(S^5)`: at $`2` it has half the order of $`\pi_8(S^4)`. -/
+lemma card_pi_nine_five : Nat.card (Two (X 4 3)) * 2 = Nat.card (Two (X 4 2)) := by
+  obtain ⟨z⟩ := K.pi_9_9
+  have h9 : Subsingleton (Two (X 0 7)) := by
+    refine ⟨fun x y ↦ ?_⟩
+    have h : ∀ x : Two (X 0 7), x = 0 := fun x ↦ by
+      obtain ⟨n, hn⟩ := mem_two.1 x.2
+      refine Subtype.ext (z.injective ?_)
+      have h1 : 2 ^ n • z x = 0 := by rw [← map_nsmul, hn, map_zero]
+      exact ((smul_eq_zero.1 h1).resolve_left (by positivity)).trans (map_zero z).symm
+    rw [h x, h y]
+  have h := I.ehp₄₄.card
+  have h1 : Nat.card I.ehp₄₄.H.range = 1 :=
+    Nat.card_eq_one_iff_unique.2 ⟨⟨fun x y ↦ Subtype.ext (h9.elim _ _)⟩, ⟨0⟩⟩
+  rwa [h1, ← Nat.card_congr (AddMonoidHom.ofInjective I.P₄₄).toEquiv,
+    card_two_of_zmod K.pi_10_9, mul_one] at h
+
+omit I in
+/-- The splitting of $`\pi_8(S^4)` at $`2`, in orders. -/
+lemma card_pi_eight_four : Nat.card (Two (X 4 2)) = Nat.card (Two (X 4 1)) * 2 := by
+  obtain ⟨e⟩ := K.hopf_4
+  rw [Nat.card_congr ((twoEquiv e).trans twoProd).toEquiv, Nat.card_prod,
+    card_two_of_zmod K.pi_8_7]
+
+/-- $`H` maps $`\pi_7(S^3)` onto $`\pi_7(S^5)`. If not, the counts would leave nothing of
+$`\pi_9(S^5)` at $`2`, but $`[\iota_5, \iota_5]` is there. -/
+theorem surjective_H₄₂ : Function.Surjective I.ehp₄₂.H := by
+  have h2 : Nat.card (Two (X 2 3)) = 2 := card_two_of_zmod K.pi_7_5
+  have : Finite (Two (X 2 3)) := Nat.finite_of_card_ne_zero (by rw [h2]; decide)
+  have h3 : Nat.card I.ehp₄₂.H.range ∣ Nat.card (Two (X 2 3)) :=
+    AddSubgroup.card_addSubgroup_dvd_card I.ehp₄₂.H.range
+  rcases (Nat.dvd_prime Nat.prime_two).1 (h3.trans h2.dvd) with h4 | h4
+  · exfalso
+    obtain ⟨e⟩ := K.hopf_2
+    have h := I.ehp₄₂.card
+    rw [h4, AddMonoidHom.range_eq_top.2 I.P₄₂, AddSubgroup.card_top,
+      Nat.card_congr (twoEquiv e).toEquiv, card_pi_six_three K I] at h
+    have h5 := card_pi_nine_five K I
+    rw [card_pi_eight_four K] at h5
+    have h6 : Nat.card (Two (X 4 3)) = 1 := by lia
+    have := (Nat.card_eq_one_iff_unique.1 h6).1
+    obtain ⟨x, hx⟩ := w₅_ne K I
+    have h7 : 2 ^ 1 • I.seq₅.P x = 0 := by rw [pow_one, two_w₅ I]
+    exact hx (congrArg Subtype.val
+      (Subsingleton.elim (⟨I.seq₅.P x, mem_two.2 ⟨1, h7⟩⟩ : Two (X 4 3)) 0))
+  · exact AddMonoidHom.range_eq_top.1 (AddSubgroup.eq_top_of_card_eq _ (h4.trans h2.symm))
 
 /-- *At $`2`, $`\pi_7(S^3)` is $`\mathbb{Z}/2`.* -/
 theorem pi_seven_three : Nonempty (Two (X 4 1) ≃+ ZMod 2) := by
@@ -383,37 +438,9 @@ theorem pi_eight_five : Nonempty (Two (X 3 3) ≃+ ZMod 8) := by
 /-- *At $`2`, $`\pi_9(S^5)` is $`\mathbb{Z}/2`.* -/
 theorem pi_nine_five : Nonempty (Two (X 4 3) ≃+ ZMod 2) := by
   obtain ⟨e⟩ := pi_eight_four K I
-  obtain ⟨z⟩ := K.pi_9_9
-  have h9 : Subsingleton (Two (X 0 7)) := by
-    refine ⟨fun x y ↦ ?_⟩
-    have h : ∀ x : Two (X 0 7), x = 0 := fun x ↦ by
-      obtain ⟨n, hn⟩ := mem_two.1 x.2
-      refine Subtype.ext (z.injective ?_)
-      have h1 : 2 ^ n • z x = 0 := by rw [← map_nsmul, hn, map_zero]
-      exact ((smul_eq_zero.1 h1).resolve_left (by positivity)).trans (map_zero z).symm
-    rw [h x, h y]
-  have h := I.ehp₄₄.card
-  have h1 : Nat.card I.ehp₄₄.H.range = 1 :=
-    Nat.card_eq_one_iff_unique.2 ⟨⟨fun x y ↦ Subtype.ext (h9.elim _ _)⟩, ⟨0⟩⟩
-  rw [h1, ← Nat.card_congr (AddMonoidHom.ofInjective I.P₄₄).toEquiv, Nat.card_congr e.toEquiv,
-    Nat.card_prod, Nat.card_zmod, mul_one] at h
-  rw [card_two_of_zmod K.pi_10_9] at h
+  have h := card_pi_nine_five K I
+  rw [Nat.card_congr e.toEquiv, Nat.card_prod, Nat.card_zmod] at h
   exact nonempty_addEquiv_of_card_two (Nat.eq_of_mul_eq_mul_right two_pos h)
-
-omit K in
-/-- Twice an element of the image of $`P` in $`\pi_9(S^5)` is zero, so $`2[\iota_5, \iota_5] = 0`. -/
-theorem two_w₅ (x : X 0 9) : 2 • I.seq₅.P x = 0 := by
-  rw [← map_nsmul]
-  exact (I.seq₅.exact_P _).2 ((I.even₆ _).2 ⟨x, rfl⟩)
-
-/-- $`P` is not zero, so $`[\iota_5, \iota_5] \neq 0`. -/
-theorem w₅_ne : ∃ x, I.seq₅.P x ≠ 0 := by
-  obtain ⟨z⟩ := K.pi_11_11
-  refine ⟨z.symm 1, fun h ↦ ?_⟩
-  obtain ⟨y, hy⟩ := (I.even₆ _).1 ((I.seq₅.exact_P _).1 h)
-  have h1 : (1 : ℤ) = 2 • z y := by rw [← map_nsmul, ← hy, z.apply_symm_apply]
-  rw [nsmul_eq_mul] at h1
-  lia
 
 /-- *At $`2`, $`\pi_{10}(S^6)` is zero*, the stable stem $`4`. -/
 theorem pi_ten_six : Subsingleton (Two (X 4 4)) := by

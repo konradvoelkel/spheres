@@ -157,7 +157,6 @@ theorem exists_model_inputs : Nonempty (Inputs (fun k j ↦ group k j) suspensio
       exact_H := exact_twoMap (A := ZMod 4) (B := ZMod 2) (C := ZMod 2) (n := 2) (by decide)
         (f := 0) (by decide) }
   P₄₂ := surjective_twoMap (A := ZMod 8) (B := ZMod 4) (n := 3) (by decide) (by decide)
-  exact₇ := fun x ↦ ⟨fun _ ↦ ⟨x, rfl⟩, fun _ ↦ rfl⟩
   ehp₄₄ :=
     { P := twoMap (AddMonoidHom.inl (ZMod 2) (ZMod 2))
       H := twoMap (0 : ZMod 2 →+ ℤ)

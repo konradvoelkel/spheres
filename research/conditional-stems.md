@@ -720,7 +720,7 @@ The stems without a theorem on the group, and 104, 123 and 124, with the range o
 | Hypothesis | Why it is not needed |
 |---|---|
 | $P=0$ on $\pi_7(S^5)$, $H$ onto $\pi_6(S^5)$, $2x\neq0$ if $H(x)\neq0$ | $\pi_6(S^3)$ has an element of order 4; then the count leaves one possibility |
-| $H$ onto $\pi_7(S^5)$ | exactness of the sequence at $\pi_7(S^5)$, which is assumed now (`exact₇`): James's theorem in place of a value |
+| $H$ onto $\pi_7(S^5)$ | if not, the counts would leave nothing of $\pi_9(S^5)$ at 2, but $[\iota_5,\iota_5]\neq0$ is there. So $\pi_7(S^3)$ rests on the Hopf invariant too |
 | $\nu$ generates a complement of the suspensions in $\pi_7(S^4)$ (two hypotheses) | a theorem, from `HopfSplitting.bijective_coprod` |
 | $\pi_6(S^3)$ and $\pi_9(S^5)$ are finite | the first is torsion, by our proof of Serre's theorem, and that is enough; the second is not used |
 | $[\iota_5,\iota_5]$ is not zero, has order 2 and generates the kernel of $E$ | the sequence for $n=5$ and the Hopf invariants on $\pi_{11}(S^6)$, both assumed now |
