@@ -759,50 +759,50 @@ theorem complex_msp_iso (n a b : ℤ) (h : n < 500 ∧ a = (2 * n) + 2 ∧ b = n
   sorry
 -- ATLAS-STUB-END: complex_msp_iso
 
--- ATLAS-STUB-BEGIN: g2_unstable_betti_divisible  sha256:3ac2bccd83110450
+-- ATLAS-STUB-BEGIN: g2_unstable_betti_divisible  sha256:9b1156c0fe2cc79e
 /-- Atlas map rule `g2_unstable_betti_divisible`: Complex realization of $`G_2` is an isomorphism up to a uniquely divisible group in a range.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+Value: `split_surjective`, with a uniquely divisible kernel. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
 theorem g2_unstable_betti_divisible (a b : ℤ) (h : a ≥ 4 ∧ a ≠ 10 ∧ a ≠ 11 ∧ b ≥ 1 ∧ b ≤ 6 ∧ a ≥ (2 * b) - 1) (h1 : b ≤ a) (h2 : 0 ≤ b) (h3 : 0 ≤ a) [NeZero a.toNat] :
     (∃ g : Additive (G2Pi a.toNat) →+ (UnstablePi ℂ (MotG2 ℂ) a.toNat b.toNat).sections, (motivicComplexG2 a.toNat b.toNat (by omega)).comp g = AddMonoidHom.id _) ∧ UniquelyDivisible (motivicComplexG2 a.toNat b.toNat (by omega)).ker := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: g2_unstable_betti_divisible
 
--- ATLAS-STUB-BEGIN: s_3_2_unstable_betti_divisible  sha256:617ac3251cf21906
+-- ATLAS-STUB-BEGIN: s_3_2_unstable_betti_divisible  sha256:b8c442faac6e6ab7
 /-- Atlas map rule `s_3_2_unstable_betti_divisible`: Complex realization of $`S^{3,2}` is an isomorphism up to a uniquely divisible group in a range.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+Value: `split_surjective`, with a uniquely divisible kernel. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
 theorem s_3_2_unstable_betti_divisible (p q a b : ℤ) (h : p = 3 ∧ q = 2 ∧ a ≥ 4 ∧ b ≥ 1 ∧ b ≤ 6 ∧ a ≥ (2 * b) - 3) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
     (∃ g : Additive (SpherePi p.toNat a.toNat) →+ (UnstablePiGrp ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections, (motivicComplexGrp p.toNat q.toNat a.toNat b.toNat (by omega) (by omega)).comp g = AddMonoidHom.id _) ∧ UniquelyDivisible (motivicComplexGrp p.toNat q.toNat a.toNat b.toNat (by omega) (by omega)).ker := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: s_3_2_unstable_betti_divisible
 
--- ATLAS-STUB-BEGIN: sl_unstable_betti_divisible  sha256:4745ae2b4a754928
+-- ATLAS-STUB-BEGIN: sl_unstable_betti_divisible  sha256:9170755f282486ee
 /-- Atlas map rule `sl_unstable_betti_divisible`: Complex realization of $`\operatorname{SL}_n` is an isomorphism up to a uniquely divisible group in a range.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+Value: `split_surjective`, with a uniquely divisible kernel. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
 theorem sl_unstable_betti_divisible (n a b : ℤ) (h : n ≥ 2 ∧ a ≥ 2 * n ∧ b ≥ 1 ∧ b ≤ (2 * n) + 2 ∧ a ≥ (2 * b) - 3) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) [NeZero a.toNat] :
     (∃ g : Additive (SUPi n.toNat a.toNat) →+ (UnstablePiGrp ℂ (MotSL ℂ n.toNat) a.toNat b.toNat).sections, (motivicComplexSLGrp n.toNat a.toNat b.toNat (by omega)).comp g = AddMonoidHom.id _) ∧ UniquelyDivisible (motivicComplexSLGrp n.toNat a.toNat b.toNat (by omega)).ker := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sl_unstable_betti_divisible
 
--- ATLAS-STUB-BEGIN: sp_unstable_betti_divisible  sha256:a3817599f741b899
+-- ATLAS-STUB-BEGIN: sp_unstable_betti_divisible  sha256:7042212563733005
 /-- Atlas map rule `sp_unstable_betti_divisible`: Complex realization of $`\operatorname{Sp}_{2m}` is an isomorphism up to a uniquely divisible group in a range.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+Value: `split_surjective`, with a uniquely divisible kernel. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
 theorem sp_unstable_betti_divisible (n a b : ℤ) (h : n ≥ 4 ∧ n % 2 = 0 ∧ a ≥ 2 * n ∧ b ≥ 1 ∧ b ≤ 6 ∧ a ≥ (2 * b) - 2) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : n % 2 = 0) (h5 : 0 ≤ a) [NeZero a.toNat] :
     (∃ g : Additive (CompactSpPi (n.toNat / 2) a.toNat) →+ (UnstablePi ℂ (MotSp ℂ n.toNat) a.toNat b.toNat).sections, (motivicComplexSp n.toNat a.toNat b.toNat (by omega)).comp g = AddMonoidHom.id _) ∧ UniquelyDivisible (motivicComplexSp n.toNat a.toNat b.toNat (by omega)).ker := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_unstable_betti_divisible
 
--- ATLAS-STUB-BEGIN: spin_7_8_unstable_betti_divisible  sha256:ef40b631bf2e9b19
+-- ATLAS-STUB-BEGIN: spin_7_8_unstable_betti_divisible  sha256:e114ffe14f6b1bca
 /-- Atlas map rule `spin_7_8_unstable_betti_divisible`: Complex realization of $`\operatorname{Spin}_7` and $`\operatorname{Spin}_8` is an isomorphism up to a uniquely divisible group in a range.
 Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
-Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+Value: `split_surjective`, with a uniquely divisible kernel. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
 theorem spin_7_8_unstable_betti_divisible (n a b : ℤ) (h : (n = 7 ∨ n = 8) ∧ a ≥ 4 ∧ a ≠ 6 ∧ a ≠ 7 ∧ a ≠ 10 ∧ a ≠ 11 ∧ b ≥ 1 ∧ b ≤ 6 ∧ a ≥ (2 * b) - 1) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) [NeZero a.toNat] :
     (∃ g : Additive (SOPi n.toNat a.toNat) →+ (UnstablePi ℂ (MotSpin ℂ n.toNat) a.toNat b.toNat).sections, (motivicComplexSpin n.toNat a.toNat b.toNat (by omega)).comp g = AddMonoidHom.id _) ∧ UniquelyDivisible (motivicComplexSpin n.toNat a.toNat b.toNat (by omega)).ker := by
 -- ATLAS-PROOF (human-owned below this line)

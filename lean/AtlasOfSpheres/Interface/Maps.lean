@@ -18,8 +18,8 @@ The realization maps from the motivic atlases to the classical and the `C₂`-eq
 the names the generated statements use. The other maps (stabilization, fixed points, completion, the
 maps of the groups) are defined with the notions of their atlases.
 
-The five maps read a class on the cube and in the sphere by the same identifications;
-`AtlasOfSpheres/Theory/Realization/RealizationMaps.lean` has the list. With them realization
+The maps of the spheres and of the stems read a class on the cube and in the sphere by the same
+identifications; `AtlasOfSpheres/Theory/Realization/RealizationMaps.lean` has the list. With them realization
 commutes with the two suspensions without a sign when the new coordinates of the cube and of the
 sphere are placed last (`sphereVal_circleSuspension`, `sphereVal_gmSuspension`), which is the order
 of the stable maps along their sequence. The unstable maps order the coordinates in blocks; for
@@ -31,9 +31,11 @@ The maps out of the split groups (`motivicComplexSL`, `motivicComplexSp`, `motiv
 `motivicComplexG2`) go to the compact groups: a section over a scheme has a value in `G(ℂ)` at each
 complex point, and this value goes to the compact group by the polar decomposition of matrices.
 Classes are read on the cube as for the spheres. That `G(ℂ)` has the homotopy type of the compact
-group is not used and, except for `SLₙ`, not proved. For `Spinₙ` and `G₂` the map depends on a
-choice of orthonormal coordinates; another choice changes it by an automorphism of the target. That
-the maps of `SL₂` and `S^{3,2}` agree is not proved.
+group is not used and, except for `SLₙ`, not proved. The target of
+the map of `Spinₙ` is `πₐ(SO(n))`, which is `πₐ(Spin(n))` for `a ≥ 2` only. For `Spinₙ` and `G₂` the
+map depends on coordinates over `ℂ`: for `Spinₙ` some in which the form is the sum of the squares,
+for `G₂` some in which the division octonions are the real vectors. How another choice changes the
+map is not proved. That the maps of `SL₂` and `S^{3,2}` agree is not proved.
 
 On the first term of its sequence `motivicComplexStable` is `complexPiHom`, the map on the
 homotopy presheaves from which `motivicComplex` is defined, followed by the stabilization
@@ -97,12 +99,14 @@ noncomputable def motivicComplexSpGrp (n a b : ℕ) (hb : b + 1 ≤ a) [NeZero a
 /-- *Complex realization* `π_{a,b}(Spinₙ)(ℂ) → πₐ(SO(n))`, the atlas map `complex_mspin`, for
 `a ≥ b + 2` (the abelian level). An element acts on the quadratic space by a complex
 orthogonal matrix, whose unitary factor is real (`spinTarget`,
-`AtlasOfSpheres/Theory/Realization/SpinRetraction.lean`). -/
+`AtlasOfSpheres/Theory/Realization/SpinRetraction.lean`). For `a ≥ 2` the target is `πₐ(Spin(n))`,
+as `Spin(n) → SO(n)` is a covering. -/
 noncomputable def motivicComplexSpin (n a b : ℕ) (hb : b + 2 ≤ a) [NeZero a] :
     (UnstablePi ℂ (MotSpin ℂ n) a b).sections →+ Additive (SOPi n a) :=
   (spinTarget n).realizationAb a b hb
 
-/-- `motivicComplexSpin` on the sheaves of groups, for `a ≥ b + 1`. -/
+/-- `motivicComplexSpin` on the sheaves of groups, for `a ≥ b + 1`. For `a = 1` the target
+`π₁(SO(n))` is not `π₁(Spin(n))`; the atlas states nothing there. -/
 noncomputable def motivicComplexSpinGrp (n a b : ℕ) (hb : b + 1 ≤ a) [NeZero a] :
     (UnstablePiGrp ℂ (MotSpin ℂ n) a b).sections →+ Additive (SOPi n a) :=
   (spinTarget n).realization a b hb

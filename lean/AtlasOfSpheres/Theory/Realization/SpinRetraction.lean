@@ -26,7 +26,9 @@ complex point of `Spinₙ` gives a matrix of `SO_n(ℂ)`, and its unitary factor
 `det_vectorMatrix`: the matrix of a complex point of `Spinₙ` has determinant `1`; over `ℂ` the
 atlas's `Spinₙ` is Mathlib's (`mem_spinGroup_of_mem_splitSpin`). Not proved: that
 `Spinₙ(ℂ) → SO(n)` is, up to homotopy, the universal covering for `n ≥ 3`, so that it induces
-isomorphisms on `π_i` for `i ≥ 2`.
+isomorphisms on `π_i` for `i ≥ 2`. TauCeti's `CliffordAlgebra.spinPolarHomotopyEquiv` is the
+homotopy equivalence for the complex `Spin` group of a definite real form; the passage to the split
+form and the covering are missing.
 
 ## References
 

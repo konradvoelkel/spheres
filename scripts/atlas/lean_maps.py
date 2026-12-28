@@ -509,6 +509,11 @@ def _split_group_realization(
         )
     if need_field(ctx, "the motivic atlas") != "ℂ":
         raise Unexpressible(f"{map_id} is defined over ℂ", "map")
+    if map_id == "complex_mspin":
+        # π₁(SO(n)) is not π₁ of the covering Spin(n)
+        least = degree_floor(s["a"], 0, [*ctx.facts, *ctx.hyps])
+        if least is None or least < 2:
+            raise Unexpressible("π_1(SO(n)) is not π_1(Spin(n))", "map")
     source, _ = cell(kind, "sections", t, s, ctx)
     level = mot_sub(source) or ""
     if level == "Set":
