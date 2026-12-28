@@ -1315,3 +1315,7 @@ A second instance of Claude got the list of the products and the sources, with t
 - **Computed after it**: the ranges, with a program of its own and our other inputs (differentials, permanent cycles, classes not hit) taken over unchecked: the same in all 83 stems.
 - **Corrected.** That $\theta_6$ exists was cited from the wrong paper of the same authors: it is Theorem 1.4 of arXiv 2412.10879v2 (`research/stem-bounds.md`, the program, its data file, one card of `research/conditional-inputs.yaml`). New in the note: 17 of the products are not hit; stem 166 rests on a count with no margin.
 - **Not done**: the names of the classes were not compared with a second table, and the machine proofs were not run again.
+## Log, 2026-12-28 (Claude, Opus 5.6): version 3 of Carrick–Davies on periodic families
+
+- **`CarrickDavies2025`** (arXiv 2506.20507v3, 7 December 2026): pp. 1–7 and 22–26 read, Table 1 (p. 3) on the page image, the rest in the text layer; the proofs of §4 not read again. Table 1 has the same stems, orders and $J_0(3)$ column as v2. Used by `cd_192_periodic_order_8`, `_4` and `_2`, whose locators now name v3.
+- **Changed**: v2 counted 125 families. Remark 1.4 of v3 (p. 5) gives the count up, because some of the families may coincide. The counts are gone from our text; no stem and no order changes.
