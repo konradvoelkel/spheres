@@ -34,6 +34,8 @@ As the level is a power of 2, this gives the following table (the thresholds are
 | $S^4$, $S^6$ | 8 |
 | $S^8$, $S^{10}$, $S^{12}$, $S^{14}$ | 16 |
 
+For some fields this says:
+
 | field | level | even spheres that can be combed |
 |---|---|---|
 | $\mathbb{R}$, $\mathbb{Q}$, every field with an ordering | $\infty$ | none |

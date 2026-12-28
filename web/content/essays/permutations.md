@@ -40,7 +40,7 @@ $$
 \begin{pmatrix}0&-1\\1&-1\end{pmatrix},
 $$
 
-which has determinant 1 and is a product of elementary matrices, so it can be deformed into the unit matrix. This works over the integers [@HoyoisJelisiejewNardinTotaroYakerson2021, Remark 3.7, p. 8]. Two points on two axes run together in the same way, and the exchange acts by $-1$ on the one direction that is left (our remark). The determinant $-1$ cannot be deformed away. It is the image of $\eta$ in the K-theory of $\mathbb{Z}$.
+which has determinant 1 and is a product of elementary matrices, so it can be deformed into the unit matrix. This works over the integers [@HoyoisJelisiejewNardinTotaroYakerson2021, Remark 3.7, pp. 8–9]. Two points on two axes run together in the same way, and the exchange acts by $-1$ on the one direction that is left (our remark). The determinant $-1$ cannot be deformed away. It is the image of $\eta$ in the K-theory of $\mathbb{Z}$.
 
 **Stem 2.** Take the permutations $a=(12)(34)$ and $b=(13)(24)$. They commute, so they define a map from a torus to $BA_4$. Their lifts to $\tilde A_4$ do not commute: they are the quaternions $\pm i$ and $\pm j$ (up to the choice of axes), and $ij=-ji$. This sign is $\eta^2$. For stem 2 as for [Pontryagin's framed surfaces](/notes/history/), a torus is what carries the class.
 

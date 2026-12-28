@@ -29,9 +29,12 @@ How sure each statement is: **theorem** (proved in print, with the place), **our
 |---|---|---|---|
 | Kylling, Röndigs, Østvær 1811.03940v1, p. 3, after (1.9) | the sign of $\zeta_F(1-q)$ is negative if $r_1$ is odd | the sign is $(-1)^{r_1q/2}$ | certain: $\zeta(-3)=+1/120$ |
 | the same, (5.2), p. 44 | a factor $2^{r_1}$ | none | $\mathbb{Q}$, $k=1$: the 2-part of $\zeta(-1)=-1/12$ is $1/4=2/8$; the formula gives $1/2$. It also disagrees with their Theorem 5.1. The orders 2 and 8 follow from their own (1.7) and (1.8) |
-| Levine, Raksit 1808.08385v3, Examples 8.11 (1) and (2), p. 39 | $\chi$ of a quadric surface $\langle2\rangle+\langle-2a_0a_1a_2a_3\rangle$; of a blow-up $\langle1\rangle-\operatorname{Tr}\langle1\rangle$ | $\langle1\rangle+\langle-1\rangle$ added to each, and $+\langle-1\rangle\operatorname{Tr}\langle1\rangle$ for the last term | certain for the rank: $\chi=4$ and $3+r$. The published version is not compared |
+| Levine, Raksit 1808.08385v3, Examples 8.11 (1) and (2), p. 39 | $\chi$ of a quadric surface $\langle2\rangle+\langle-2a_0a_1a_2a_3\rangle$; of a blow-up $\langle1\rangle-\operatorname{Tr}\langle1\rangle$ | $\langle1\rangle+\langle-1\rangle$ added to each, and $+\langle-1\rangle\operatorname{Tr}\langle1\rangle$ for the last term | certain for the rank: $\chi=4$ and $3+r$. |
 | the same, Example 8.12, p. 40 | $-\operatorname{Tr}\langle\delta\rangle$ | $+\operatorname{Tr}\langle-\delta\rangle$ | the same reason |
-| Isaksen 2001.01758v1, Corollary 1.2, p. 2 | $h_1^3x=0$ | $h_0^3x=0$ | certain: the example $x=h_1$ below it has $h_1^4\neq0$ over $\mathbb{C}$. A second slip on p. 7 ($v_3^3$ for $v_3^2$) by a helper |
+| Isaksen 2020, after Corollary 1.2, p. 184 in print | the examples $h_0$ and $h_0^2$ | not in the domain of $M$, since $h_0^3x\neq0$ | certain. The hypothesis $h_1^3x=0$, which we first took for a misprint, is meant so |
+| the same, proof of Theorem 6.1, p. 189 | $h_1e_0v_3^3$ | $h_1e_0v_3^2$ | certain, by Theorem 1.1 |
+
+The published versions of the three papers were compared on 2026-12-28; all these places stand in print.
 
 Hornbostel and Naumann (math/0508466, Remark 11, p. 16) say that the $f$-invariant of $\beta_1$ in a paper of Laures lacks its second summand. That summand is $-\frac1p\bigl(\frac{E_{p-1}-1}{p}\bigr)^p$. Laures's paper is not compared.
 
