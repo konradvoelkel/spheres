@@ -1,5 +1,6 @@
 // The pictures of /progress/ and the home page: what stands under the pointer. They are drawn at build time; the data file is fetched
 // when a picture is first pointed at, and without it they only say nothing.
+import { setHtml } from "./html.js";
 import { says } from "./progress-core.js";
 
 const tip = document.createElement("div");
@@ -26,7 +27,7 @@ async function show(svg, ev) {
   const html = says(rec, svg.dataset.view, (ev.clientX - box.left) / box.width, (ev.clientY - box.top) / box.height);
   tip.hidden = !html;
   if (!html) return;
-  tip.innerHTML = html;
+  setHtml(tip, html);
   const { offsetWidth: w, offsetHeight: h } = tip;
   tip.style.left = `${Math.max(6, Math.min(document.documentElement.clientWidth - w - 6, ev.clientX + 12))}px`;
   tip.style.top = `${ev.clientY - h - 12 < 4 ? ev.clientY + 16 : ev.clientY - h - 12}px`;

@@ -1,5 +1,6 @@
 // Small helpers for building the page in the browser. No markup goes through el(): its children are text or nodes.
-// typeset() takes HTML, and only the formulas typeset by our own build (the grid's data module), never user input.
+// typeset() takes HTML, and only what html.js allows: formulas typeset by our own build, never user input.
+import { setHtml } from "./html.js";
 
 // Built with SPHERES_WRITE=0, the server has no /api and its CSP forbids fetch: no "Add information".
 export const WRITE = !document.querySelector('meta[name="spheres-write"][content="off"]');
@@ -22,7 +23,7 @@ export function el(tag, props, ...children) {
 /** An element around a formula of our own build. */
 export function typeset(tag, cls, html) {
   const node = el(tag, cls);
-  node.innerHTML = html;
+  setHtml(node, html);
   return node;
 }
 

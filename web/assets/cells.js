@@ -3,6 +3,7 @@
 import { coefMark, coefView, coefWords, groupHtml } from "./coef.js";
 import { el, typeset } from "./dom.js";
 import { leanShown, secondValue, shownIn, techClass, visible } from "./grid-core.js";
+import { setHtml } from "./html.js";
 import { GLYPH, glyphText, hypWords, OWN, statusWords } from "./words.js";
 
 /** A value as its grid cell shows it: a long value by prime as its invariant factors (π^s_23 = ℤ/65520⊕ℤ/24⊕ℤ/2,
@@ -78,13 +79,13 @@ export function cellButton(view, c, v, s) {
   // Another coefficient than ℤ (SPEC §13.15): a proved value for it, else one the atlas computes, else the integral one.
   const cv = coefView(v, s.coef, s.p, D.chars?.[s.base]);
   if (cv) return coefButton(view, btn, c, s, cv);
-  btn.innerHTML = cellHtml(D, v);
+  setHtml(btn, cellHtml(D, v));
   // A localized value beside the integral one (SPEC §13.11): a small second line with its mark.
   const sv = secondValue(v);
   if (sv) {
     btn.classList.add("two");
     const second = mark("alt", null, sv.lz.w);
-    second.innerHTML = `${sv.lz.m} ${cellHtml(D, sv)}`;
+    setHtml(second, `${sv.lz.m} ${cellHtml(D, sv)}`);
     btn.append(second);
   }
   if (v.lz) btn.append(mark("loc", v.lz.m, v.lz.w));
@@ -112,7 +113,7 @@ function coefButton(view, btn, c, s, cv) {
   btn.dataset.origin = x.o;
   btn.dataset.coef = kind;
   if (kind === "computed") btn.append(typeset("span", "cv", groupHtml(cv.g)));
-  else btn.innerHTML = cellHtml(D, x);
+  else setHtml(btn, cellHtml(D, x));
   const words = coefWords(s.coef, s.p);
   const [text, title] = {
     proved: [`${cellPlain(x)}, proved for this localization`, `proved for ${words}`],
