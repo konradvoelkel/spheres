@@ -40,13 +40,11 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
   that the "Data" issue template sets, more topics. On already: secret scanning, Dependabot's security updates, private vulnerability reporting.
 - [ ] Konrad: the announcement (where, when).
 - [ ] Strike what will never be done in `research/site-wishes.md`.
-- [ ] Five questions of the maintenance of December 2026, left open by Konrad on 2026-12-27, each with our recommendation:
-  1. A command that deletes one submission, for a contributor who withdraws consent: yes, after v0.11.0.
-  2. Handover: who is the second person that can run the atlas, and where a copy of the files that are only on Konrad's computer goes: one person
+- [ ] Three questions of the maintenance of December 2026, left open by Konrad on 2026-12-27, each with our recommendation:
+  1. Handover: who is the second person that can run the atlas, and where a copy of the files that are only on Konrad's computer goes: one person
      tries the instructions once, and an encrypted copy is kept elsewhere.
-  3. Rehearse "Go back" (`docs/MAINTENANCE.md`) once on the live site: yes, right after v0.11.0.
-  4. Who may mark a citation as checked once others contribute: whoever has read the statement at its place, with their name in `docs/VERIFICATION.md`.
-  5. The grid's data as JSON (`research/site-wishes.md`): no, since the grid would stay a fixed table whenever submissions are off.
+  2. Who may mark a citation as checked once others contribute: whoever has read the statement at its place, with their name in `docs/VERIFICATION.md`.
+  3. The grid's data as JSON (`research/site-wishes.md`): no, since the grid would stay a fixed table whenever submissions are off.
 - [ ] A question from the data below: whether the kernel-checked comparator statements of the 2026 resolution release change the rule of
   2026-12-07.
 
@@ -255,7 +253,7 @@ Done when the repository is linked to Zenodo, the tag is out and the release is 
   serve, or clone, `uv sync`, build and run `service.dev` as an editable edition. The built site is about 580 MB without the
   compressed copies, its largest page 1.6 MB (2026-12-27; the build stops above 2 MB).
 
-## Postponed indefinitely (Konrad, 2026-12-21)
+## Postponed indefinitely (Konrad, 2026-12-21 and 2026-12-28)
 
 Not to be started or offered until Konrad brings one up again.
 
@@ -265,3 +263,5 @@ Not to be started or offered until Konrad brings one up again.
   goes into README, `CITATION.cff` and the about page; the first entry of `/news/` loses "not yet released".
 - [ ] Dissent entries that rest on the atlas's own argument (Yiğit 2021; Asok–Wickelgren–Williams Conj. 5.2.10; Bachmann 2021
   Example 1.2; Ormsby–Østvær §8.10; Toda 2003 at $(9,56)$): whether to tell the authors.
+- [ ] A command that deletes one submission, for a contributor who withdraws consent (2026-12-28).
+- [ ] Rehearse "Go back" (`docs/MAINTENANCE.md`) once on the live site (2026-12-28).

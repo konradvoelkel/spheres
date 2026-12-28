@@ -124,6 +124,7 @@ The decisions about single definitions, proofs and TauCeti are in [`research/lea
 | Date | Decision | By |
 |---|---|---|
 | 2026-12-21 | Until Konrad brings them up again: mails to authors about open entries under Corrections; Zenodo and the DOI (and with it `v1.0.0`) | Konrad |
+| 2026-12-28 | Until Konrad brings them up again: a command that deletes one submission; the rehearsal of "Go back" on the live site | Konrad |
 
 ## Releases
 
