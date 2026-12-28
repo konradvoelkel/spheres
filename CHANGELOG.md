@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **The number of 192-periodic families that vanish in $\mathrm{TMF}$ is no longer given.** Carrick and Davies counted 125 in version 2 of their paper and give up the count in version 3, because some may coincide. The stems and the orders stay (2026-12-28).
 - **The first unstable homotopy sheaf of $\operatorname{Spin}_n$ is now a sheaf and not an extension**: the stable Grothendieck–Witt sheaf is a direct summand in all weights, over fields of characteristic $0$ that contain an algebraically closed subfield; over every perfect field of characteristic $\neq2$ in some high weights
   ([the proof](https://github.com/konradvoelkel/spheres/blob/main/research/motivic-groups-spin.md), §7; ours, not refereed) (2026-12-28).
 - **The second unstable homotopy sheaf of $\operatorname{Spin}_n$** for all $n\geq10$ and in all weights, over fields of characteristic $0$ that contain an algebraically closed subfield: 39 entries; here too the stable sheaf is a direct summand

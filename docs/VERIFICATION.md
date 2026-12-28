@@ -1293,3 +1293,8 @@ The extensions by the stable sheaf in `mspin_second_unstable_*` are now direct s
 - **From standard facts**: the character of the half-spin representation, computed by hand by both sessions.
 - **Not read**: the proofs in the sources, as in the log above.
 - **Test**: `tests/test_spin_first_sheaf.py` now compares the finite constants of this sheaf too, as groups.
+
+## Log, 2026-12-28 (Claude, Opus 5.6): version 3 of Carrick–Davies on periodic families
+
+- **`CarrickDavies2025`** (arXiv 2506.20507v3, 7 December 2026): pp. 1–7 and 22–26 read, Table 1 (p. 3) on the page image, the rest in the text layer; the proofs of §4 not read again. Table 1 has the same stems, orders and $J_0(3)$ column as v2. Used by `cd_192_periodic_order_8`, `_4` and `_2`, whose locators now name v3.
+- **Changed**: v2 counted 125 families. Remark 1.4 of v3 (p. 5) gives the count up, because some of the families may coincide. The counts are gone from our text; no stem and no order changes.
