@@ -409,16 +409,18 @@ For $(24,40)$ the orders make $0\to\pi^s_{17}\to\pi^s_{41}(P_{24})\to\pi^s_{41}(
 
 `programs/unstable-ext`, in Rust: $E_2$ of all spheres at once with $E$, $H$, $P$ and all compositions. It does not use the lambda algebra, on which Baer's program and our Python script rest, but a minimal resolution of each sphere in the category of unstable modules (how: `programs/unstable-ext/README.md`).
 
-**The whole range of Baer's $E_2$ page takes 46 seconds and 0.5 GB** on 16 threads (8 cores). For the same step his README gives about 6 hours to 76 on a laptop, and 3.2 minutes to 70.
+**The whole range of Baer's $E_2$ page takes 42 seconds and 0.4 GB** on 16 threads (8 cores, no other work on the machine). For the same step his README gives about 6 hours to 76 on a laptop, and 3.2 minutes to 70.
 
 | stem + filtration to | 40 | 50 | 60 | 66 | 76 |
 |---|---|---|---|---|---|
-| time | 0.15 s | 0.6 s | 3.8 s | 9.4 s | 46 s |
-| memory | 10 MB | 26 MB | 85 MB | 172 MB | 522 MB |
+| time | 0.15 s | 0.7 s | 3.4 s | 8.8 s | 42 s |
+| memory | 10 MB | 21 MB | 66 MB | 137 MB | 0.4 GB |
+| time with compositions | – | 1.3 s | 5.7 s | 15 s | 73 s |
+| memory with compositions | 37 MB | 127 MB | 397 MB | 0.8 GB | 2.6 GB |
 
 From 66 to 76 the time grows by a factor of 5 and the memory by 3. If that goes on, 90 would take 7 to 10 minutes and 2 to 3 GB; this is not measured.
 
-**Compositions** to 76 take 961 seconds of processor time and 2.6 GB, everything included; that was 9 minutes on 8 threads while other work filled the machine. To 50 it is 13 seconds and 125 MB. The program computes 13.9 million values, and 697,790 compositions of basis elements are not 0.
+**Compositions.** To 76 the program computes 13.9 million values, and 697,790 compositions of basis elements are not 0.
 
 **Comparison** (`scripts/tables/unstable_compare.py`). The bases differ, so it compares what does not depend on them, in stems above 0 (the compositions also with factors in stem 0):
 

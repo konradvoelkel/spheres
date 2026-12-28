@@ -1,6 +1,7 @@
 // /tools/: the atlas's own programs; /tools/speed/: what they cost and why cmot is fast (SPEC §13.50); /tools/others/: the
 // computational tools of others.
 import { esc, inline } from "../../lib/md.mjs";
+import { REPO } from "../config.mjs";
 import { page, subnav } from "../frame.mjs";
 import { plural } from "../text.mjs";
 import { curves } from "../../lib/curves.mjs";
@@ -291,6 +292,35 @@ const ODD_PRIMES =
   `p = 3 before (<a href="https://github.com/ebelmont/ANSS_data">their data</a>, described by ${arxiv("2109.01059", "Belmont and Shimomura")}, §3). The one pass and the use of the binomial formula were found while writing this program; ` +
   "whether someone had them before was not searched. The code was written with Claude and shares none with the other programs.</p>\n";
 
+/** The program for the unstable Adams spectral sequence, a folder of this repository (Konrad, 2026-12-28). */
+const UNSTABLE_SOURCE = REPO
+  ? `<a href="${esc(REPO)}/tree/main/programs/unstable-ext"><code>programs/unstable-ext</code></a>, with a README`
+  : "<code>programs/unstable-ext</code>";
+const UNSTABLE =
+  '<h2 id="unstable">Our program: the unstable Adams E₂-page of all spheres</h2>' +
+  "<p><code>unstable-ext</code> computes the E₂-page of the unstable Adams spectral sequence at the prime 2 for all spheres at once. With it come the maps E, H and P of the algebraic " +
+  "EHP sequence, which joins Sⁿ, Sⁿ⁺¹ and S²ⁿ⁺¹, and on request all compositions x∘y, for x on Sⁿ in stem s and y on Sⁿ⁺ˢ. It computes no Adams differential, so by itself it gives no " +
+  `homotopy group. It is Rust without dependencies. Its source is in the repository of the atlas: ${UNSTABLE_SOURCE}.</p>` +
+  "<p>Up to stem + filtration 76, E₂ with the three maps takes 42 seconds and 0.4 GB of memory on an AMD Ryzen 7 5700X with 16 threads, without a graphics card; with all compositions it is 73 seconds and " +
+  '2.6 GB. <a href="/tools/speed/#unstable-cost">More times</a>.</p>' +
+  '<h3 id="unstable-idea">How it works</h3><ol>' +
+  "<li><strong>One small resolution for each sphere.</strong> E₂ of Sⁿ is Ext in the category of unstable modules over the Steenrod algebra. The program computes a minimal resolution for each " +
+  "sphere; its generators are a basis of E₂. The usual way, the algorithm of Curtis on the lambda algebra, has to carry long cycles along.</li>" +
+  "<li><strong>One multiplication table for all of them.</strong> A free unstable module on a class of degree m is the Steenrod algebra without the Milnor basis elements of excess greater than m. With " +
+  "the basis sorted by excess, all these modules read the same table and stop at different places in it.</li>" +
+  "<li><strong>The maps are chain maps.</strong> They are stored by their values on generators, which is little. A matrix exists only while one place is computed, and all places with the same " +
+  "stem + filtration are computed side by side.</li></ol>" +
+  '<h3 id="unstable-checks">What was checked</h3><p>Jake Baer published the same data up to stem + filtration 76 in 2026 ' +
+  `(${arxiv("2609.23984")}, <a href="https://doi.org/10.5281/zenodo.22820890">Zenodo 22820890</a>), computed with the lambda algebra. The two programs choose different bases, so only what does not depend on a ` +
+  "basis was compared:</p><ul>" +
+  "<li>The dimensions, and the ranks of E, of its iterates, of H, of P and of HP, agree on S² to S⁷⁶ in all stems above 0, except in 600 places. These lie in the infinite h₀-towers of " +
+  "the even spheres, from filtration 28 on, where his files stop.</li>" +
+  "<li>The ranks of the compositions agree in all 423,837 pairs of places that his table has. Ours has 238,425 more, all products within the infinite h₀-towers.</li></ul>" +
+  "<p>Equal ranks do not show that one isomorphism matches all the maps and compositions at once; we have not checked that. Further tests: the EHP sequence is exact up to stem + filtration 26, and up to 22 " +
+  "the compositions are associative and compatible with E, H and P. None of this is a proof in Lean, and no expert has reviewed the program.</p>" +
+  '<h3 id="unstable-credits">Whose work it is</h3><p>That unstable modules give this E₂-page, and the EHP sequence in it, are known mathematics. <a href="#credits">sseq</a> also has examples that resolve unstable modules; we ' +
+  "did not use them. Of Baer’s program we read the documentation and the file formats. No code was taken over from either. The code was written with Claude.</p>\n";
+
 const SUB = subnav("Sections of this page", [
   [
     "Tools",
@@ -298,6 +328,7 @@ const SUB = subnav("Sections of this page", [
       ["#our-program", "Ext over ℂ", "cmot"],
       ["#algebraic-novikov", "Algebraic Novikov", "algnov"],
       ["#odd-primes", "Odd primes", "oddnov"],
+      ["#unstable", "Unstable Adams", "unstable-ext"],
       ["#other-tools", "The programs of others"],
     ],
   ],
@@ -306,17 +337,16 @@ const SUB = subnav("Sections of this page", [
 page("/tools/", {
   title: "Our computational tools",
   description:
-    "The atlas’s own programs: Ext over ℂ, the algebraic Novikov spectral sequence, and Ext at the odd primes. " +
-    "How they work and whose ideas they use.",
+    "The atlas’s own programs: Ext over ℂ, the algebraic Novikov spectral sequence, Ext at the odd primes, and the unstable Adams E₂-page of all spheres.",
   sided: true,
   sub: SUB,
   body:
-    '<h1>Our computational tools</h1><p class="lede">Three programs were written for the atlas: <a href="#our-program">one for Ext over ℂ</a>, ' +
-    '<a href="#algebraic-novikov">one for the algebraic Novikov spectral sequence</a> at 2, and <a href="#odd-primes">one for the odd primes</a>. All build on the algorithms of ' +
+    '<h1>Our computational tools</h1><p class="lede">Four programs were written for the atlas: <a href="#our-program">one for Ext over ℂ</a>, ' +
+    '<a href="#algebraic-novikov">one for the algebraic Novikov spectral sequence</a> at 2, <a href="#odd-primes">one for the odd primes</a>, and <a href="#unstable">one for the unstable Adams spectral sequence</a>. All build on the algorithms of ' +
     'others. <a href="/ext/explainer/">What these spectral sequences are</a>, and what a table from a program of the ' +
     "atlas proves, is said in plain words.</p>\n" +
     // The programs of others stood on this page until 2026-12-22: the ids keep the links to them alive.
-    `${OURS}${NOVIKOV}${ODD_PRIMES}<h2 id="other-tools">The programs of others</h2><p><a href="/tools/others/">A page of its own</a> says what each computes and how far it ` +
+    `${OURS}${NOVIKOV}${ODD_PRIMES}${UNSTABLE}<h2 id="other-tools">The programs of others</h2><p><a href="/tools/others/">A page of its own</a> says what each computes and how far it ` +
     `got: ${TOOLS.map((ef) => `<a id="effort-${esc(ef.id)}" href="${esc(effortUrl(ef))}">${inline(ef.title, ef.id)}</a>`).join("; ")}.</p>` +
     `<template id="moved" data-moved="${esc(JSON.stringify(MOVED))}"></template>`,
 });
@@ -332,11 +362,25 @@ const ODD_COST =
   ).join("") +
   '</tbody></table></div><p>The runs for p = 7 and 13 used the first version of the program, the others <a href="/tools/#odd-memory">the present one</a>, which needs much less memory: a product into degree t needs only the degrees t, t − 1 and t − p, so older ones can be dropped. Memory sets the range at the larger primes.</p>';
 
+const UNSTABLE_COST =
+  '<h2 id="unstable-cost">Cost of <code>unstable-ext</code></h2><p>Measured on 28 December 2026 on an AMD Ryzen 7 5700X (8 cores) with 16 threads, without a graphics card and with no other long computation running. ' +
+  "Each time is from the start, the memory is the peak.</p>" +
+  '<div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col">Stem + filtration</th><th scope="col">E₂ with E, H, P</th><th scope="col">RAM</th>' +
+  '<th scope="col">With all compositions</th><th scope="col">RAM</th></tr></thead><tbody>' +
+  [
+    [50, "0.7 s", "21 MB", "1.3 s", "127 MB"],
+    [60, "3.4 s", "66 MB", "5.7 s", "397 MB"],
+    [66, "8.8 s", "137 MB", "15 s", "0.8 GB"],
+    [76, "42 s", "0.4 GB", "73 s", "2.6 GB"],
+  ]
+    .map(([t, ...cells]) => `<tr><th scope="row">${t}</th>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`)
+    .join("") +
+  "</tbody></table></div>";
+
 page(SPEED, {
   title: "What our programs cost, and why cmot is fast",
   description:
-    "Measured time and memory of cmot (Ext over ℂ), algnov (algebraic Novikov) and oddnov (odd primes) against the stem, how far cmot would get, and " +
-    "why it is fast.",
+    "Measured time and memory of cmot (Ext over ℂ), algnov (algebraic Novikov), oddnov (odd primes) and unstable-ext, and why cmot is fast.",
   sided: true,
   sub: subnav("Sections of this page", [
     [
@@ -346,6 +390,7 @@ page(SPEED, {
         ["#speedup", "Why it is fast", "five steps"],
         ["#novikov-cost", "Cost of algnov", "time and memory"],
         ["#odd-cost", "Cost of oddnov", "one run per prime"],
+        ["#unstable-cost", "Cost of unstable-ext", "time and memory"],
       ],
     ],
   ]),
@@ -353,7 +398,7 @@ page(SPEED, {
     '<h1>What our programs cost, and why cmot is fast</h1><p class="lede">' +
     `On one computer <code>cmot</code> computes Ext over ℂ up to stem + filtration ${degree[last]} in ${time(T16[last])}, and <code>algnov</code> the algebraic Novikov ` +
     `spectral sequence up to stem ${novStems[novLast]} in ${time(novTime[novLast])}. What they compute and how to get them is on <a href="/tools/">Our tools</a>.</p>\n` +
-    `${COST}\n${SPEEDUP}${NOVIKOV_COST}${ODD_COST}`,
+    `${COST}\n${SPEEDUP}${NOVIKOV_COST}${ODD_COST}${UNSTABLE_COST}`,
 });
 
 page("/tools/others/", {
