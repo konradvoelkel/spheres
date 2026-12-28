@@ -1283,3 +1283,13 @@ The extensions by the stable sheaf in `mspin_unstable_*` are now direct sums in 
 - **Sources**: no source was opened anew; the citations are those of the older entries, at the same locators.
 - **Not read**: the proofs in the sources, among them the $\mathbb{P}^1$-Freudenthal theorem of Asok, Bachmann and Hopkins; the form of $d_1$ in Röndigs–Østvær, Theorem 5.5 was taken from `research/motivic-groups-exceptional-lower.md`.
 - **Test** (`tests/test_spin_first_sheaf.py`): the finite constants as groups against $\pi_i(\operatorname{SO}(n))$. It would have seen $\mathbb{Z}/4$ in place of $(\mathbb{Z}/2)^2$. It does not see the sheaves $\KM_j$, $j\geq1$.
+
+## Log, 2026-12-28 (Claude, Opus 5.6): the second unstable sheaf of Spin_n splits
+
+The extensions by the stable sheaf in `mspin_second_unstable_*` are now direct sums in all weights, for $n\geq10$. For $\operatorname{Spin}_7$ and $\operatorname{Spin}_9$ the extension by $\KM_6/8$ alone does not split in weights $\leq4$ (`mspin_7_9_pi4_low`, `_weight_4`, `_weight_0`), though the whole sheaf has the stable sheaf as a summand. The proof is ours: `research/motivic-groups-spin-second.md`, §9. Nobody has refereed it.
+
+- **Second reader** (the same as in the log above): the result and all steps confirmed, except one wrong reason with a right conclusion (odd rank, $m\equiv2$); several steps were not said. It read all 39 statements and compared 782 cells with the note: no wrong value. Taken over, with the missing citations.
+- **Read for this**, statements only: Asok–Fasel, KO-degree (1403.4588v2), Theorem 2; Berrick–Karoubi–Schlichting–Østvær (1011.4977v3), Definition 2.1 and Theorem 2.2 (p. 3); Weibel, *The K-book*, Chapter VI (2012; `efca16d77ed59873`), Theorem 1.3, Proposition 1.4, Remark 1.4.1 and Theorem 1.6 (pp. 2–5), 4.3.1 and 4.3.2; Riou (0907.2710v2), Definition 6.2.3.9. The published versions were not compared.
+- **From standard facts**: that the homotopy fixed points of $ku$ agree with $KO$ in degrees $\geq0$, and the character of the half-spin representation, computed by hand twice.
+- **Not read**: the proofs in the sources, as in the log above.
+- **Test**: `tests/test_spin_first_sheaf.py` now compares the finite constants of this sheaf too, as groups.
