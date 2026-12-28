@@ -6,7 +6,7 @@ admissible monomials with first index < n. A class has a leading monomial I; it
 is born on the sphere S^{i_1 + 1} and dies on a later sphere or never.
 
 A check in low degrees (2 seconds to stem + filtration 27, 86 seconds to 32),
-not a way to a large table: Baer's data go to 76.
+not a way to a large table: that is `programs/unstable-ext`.
 
     uv run python scripts/tables/unstable_ext.py 20
 """
