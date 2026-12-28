@@ -74,7 +74,7 @@ PERMANENT = {
     # research/stems-push.md, section 13, ours: Delta_1 g_2, and so its product with h_3
     (96, 8, "0"),
     (103, 9, "0"),
-    # theta_6 exists (Lin, Wang and Xu, arXiv 2412.10876v2, Theorem 1.1): h_6^2, and times h_1, h_3, h_1 h_3, c_0
+    # theta_6 exists (Lin, Wang and Xu, arXiv 2412.10879v2, Theorem 1.4): h_6^2, and times h_1, h_3, h_1 h_3, c_0
     (126, 2, "0"),
     (127, 3, "0"),
     (133, 3, "0"),
@@ -576,7 +576,7 @@ def main() -> None:
                 "arxiv:2011.08956v4, Theorem 1.2",
                 "arxiv:2105.02601v3, Remarks 1.3 and 1.4",
                 "arxiv:1708.06854v4, Table 1, Proposition 12.1 and p. 46",
-                "arxiv:2412.10876v2, Theorem 1.1",
+                "arxiv:2412.10879v2, Theorem 1.4",
             ],
             "j_and_tmf": [[k, direct(k)] for k in range(FIRST, 177)],
             "rows": rows,

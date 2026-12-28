@@ -1305,3 +1305,13 @@ A second instance of Claude got the five groups and the sources, not our entries
 - **Corrected in the entries.** 84: two differentials of Table 9 could hit $M\Delta h_1d_0$, not one, and that 2 is zero on the classes does not exclude $\mathbb Z/4$; the count of the lifts to $S/2$ does. 90: what Lemma 7.51 excludes, and why. 91 and 92: what hangs on Lemma 5.65.
 - **The method alone is not safe.** On the stems 1 to 90 the same reading of the tables agrees with Table 1 of Isaksen–Wang–Xu in 76 and differs in 14: 13 of these are next to a row that the data set leaves open. In stem 45 nothing is marked open, and the 2-extensions of the table suggest $\mathbb Z/8\oplus\mathbb Z/4\oplus(\mathbb Z/2)^2$ in place of $\mathbb Z/16\oplus(\mathbb Z/2)^3$. In the five stems order, rank and exponent leave one group.
 - **Not done**: the machine proofs were not run again; Adams 1966, cited for stem 97, was not opened.
+
+## Log, 2026-12-28 (Claude, Opus 5.6): the 24 products in the stems 134 to 173 a second time
+
+A second instance of Claude got the list of the products and the sources, with the task to refute it (`research/stem-bounds.md` §6). **All 24 hold, and no range changes.** Nobody has refereed this.
+
+- **Read for it.** The data set of Lin, Wang and Xu: the files of the sphere and of tmf are the same bytes in Zenodo 14272279 and 14875701. Lin–Wang–Xu, arXiv 2412.10876v2, Notations 2.1 to 2.3 and 3.5; arXiv 2412.10879v2, Theorem 1.4 (p. 2) and the proof of Corollary 1.5 (p. 3); Behrens–Hill–Hopkins–Mahowald, arXiv 1708.06854v4, pp. 46 and 49 (all text layer). *Not opened*: Mahowald's paper on $\eta_7$, which both cite.
+- **Computed before our text was read**: the products from the generators and relations of the data set, with 13,270 tests of the Leibniz rule for $d_2$ and 2,249 of associativity. Each product is one row of the list and new; no row of the data set contradicts one. To stem 173 there are exactly 24, and two more in stem 174.
+- **Computed after it**: the ranges, with a program of its own and our other inputs (differentials, permanent cycles, classes not hit) taken over unchecked: the same in all 83 stems.
+- **Corrected.** That $\theta_6$ exists was cited from the wrong paper of the same authors: it is Theorem 1.4 of arXiv 2412.10879v2 (`research/stem-bounds.md`, the program, its data file, one card of `research/conditional-inputs.yaml`). New in the note: 17 of the products are not hit; stem 166 rests on a count with no margin.
+- **Not done**: the names of the classes were not compared with a second table, and the machine proofs were not run again.
