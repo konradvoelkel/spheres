@@ -76,12 +76,16 @@ export const UNSEEN = [...B.references]
   .filter((r) => r.not_seen)
   .sort((a, b) => refAlpha(a).localeCompare(refAlpha(b)));
 
-/** One line for the sources marked `proofs_unchecked` (SPEC §13.42): recent preprints whose proofs nobody here has checked. */
+/** One line for each kind of source marked `proofs_unchecked` (SPEC §13.42): recent preprints, and articles, whose proofs nobody here has checked. */
 export function uncheckedNote(citations) {
   const ids = [...new Set((citations || []).map((c) => c.ref))].filter((id) => refs[id]?.proofs_unchecked);
-  if (!ids.length) return "";
-  const names = ids.map((id) => `<a href="/refs/#ref-${esc(id)}">${esc(shortRef(refs[id]))}</a>`).join(", ");
-  return ids.length === 1
-    ? `<p class="legend proofs-unchecked">${names} is a recent preprint; its proofs were not checked here.</p>`
-    : `<p class="legend proofs-unchecked">${names} are recent preprints; their proofs were not checked here.</p>`;
+  const names = (some) => some.map((id) => `<a href="/refs/#ref-${esc(id)}">${esc(shortRef(refs[id]))}</a>`).join(", ");
+  const line = (text) => `<p class="legend proofs-unchecked">${text} not checked here.</p>`;
+  const articles = ids.filter((id) => refs[id].type === "article");
+  const preprints = ids.filter((id) => refs[id].type !== "article");
+  return (
+    (preprints.length === 1 ? line(`${names(preprints)} is a recent preprint; its proofs were`) : "") +
+    (preprints.length > 1 ? line(`${names(preprints)} are recent preprints; their proofs were`) : "") +
+    (articles.length ? line(`The proofs in ${names(articles)} were`) : "")
+  );
 }

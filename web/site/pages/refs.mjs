@@ -92,7 +92,7 @@ const citingUrl = (id) =>
   id.startsWith("note:") ? noteUrl(id.slice(5)) : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id);
 
 const citing = (r) => [...(citedBy[r.id] || [])].sort().filter(citingUrl);
-const UNCHECKED = '<span class="badge">recent preprint, proofs not checked here</span>';
+const unchecked = (r) => `<span class="badge">${r.type === "article" ? "" : "recent preprint, "}proofs not checked here</span>`;
 
 /** What we say of a work: what it contains, how its notation translates, what was read (SPEC §13.49). */
 const refNotes = (r) =>
@@ -112,7 +112,7 @@ function refLine(r) {
   const marks =
     (r.not_seen
       ? ` <a class="badge unverified" href="#unseen-${esc(r.id)}" title="No copy at hand">not yet seen</a>`
-      : "") + (r.proofs_unchecked ? ` ${UNCHECKED}` : "");
+      : "") + (r.proofs_unchecked ? ` ${unchecked(r)}` : "");
   return (
     `<li id="ref-${esc(r.id)}" data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}">` +
     `<strong>${esc(r.authors.join(", "))}</strong>, <a href="${refUrl(r.id)}"><em>${inline(r.title, r.id)}</em></a>` +
@@ -202,7 +202,7 @@ function refPage(r) {
       (r.not_seen
         ? `<p><a class="badge unverified" href="/refs/#unseen-${esc(r.id)}">not yet seen</a> We have found no copy of this work.</p>`
         : "") +
-      (r.proofs_unchecked ? `<p>${UNCHECKED}</p>` : "") +
+      (r.proofs_unchecked ? `<p>${unchecked(r)}</p>` : "") +
       refNotes(r) +
       (n
         ? `<h2 id="cited-by">Cited by ${n}</h2><ul>` +

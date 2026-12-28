@@ -1003,6 +1003,10 @@ test("a recent preprint whose proofs were not checked is named under the answer 
   expect(await html("/motivic-unstable/e/pi_2_0_of_s_3_2/")).toContain(line);
   expect(await html("/exceptional/t/g2_degree_25/")).not.toContain(line);
   expect(await html("/refs/")).toContain("recent preprint, proofs not checked here");
+  // an article is not called a preprint
+  const lundell = await html("/corrections/lundell_1992_sp_k12_group_at_2/");
+  expect(lundell).toContain("The proofs in ");
+  expect(lundell).not.toContain("recent preprint");
   expect(await html("/maps/complex_unstable/")).toContain(line);
 });
 
