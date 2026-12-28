@@ -63,7 +63,7 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
     problems.push(
       `${relative(OUT, f)}: ${(Buffer.byteLength(html) / 1048576).toFixed(1)} MB, more than the 2 MB a page may have`,
     );
-  for (const m of html.matchAll(/data-(?:src|cards)="([^"]*)"/g))
+  for (const m of html.matchAll(/data-(?:src|next|cards)="([^"]*)"/g))
     if (!DATA.has(m[1])) problems.push(`${relative(OUT, f)}: data module ${m[1]} missing`);
   if (
     /<script(?! src="\/assets\/data\/site\.[0-9a-f]{12}\/theme\.js">|[^>]*(type="module" src="\/assets\/data\/site\.[0-9a-f]{12}\/(app|download|progress)\.js"|type="application\/(ld\+)?json"))/.test(

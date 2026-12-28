@@ -39,7 +39,7 @@ const citeData = (a, pg) =>
 /** The grid of the default view, for readers without JavaScript. */
 function staticGrid(a, D, st, corner) {
   const all = layout(D.cells, st.axes, D.ranges);
-  const end = corner ?? D.first; // a large grid: only its first part (grid-data.mjs)
+  const end = corner ?? D.corners.at(-1); // a large grid: only its first part (grid-data.mjs)
   const { at } = all;
   const xs = end ? all.xs.filter((x) => x <= end[0]) : all.xs;
   const ys = end ? all.ys.filter((y) => y <= end[1]) : all.ys;
@@ -244,13 +244,14 @@ const HOME_CORNER = [15, 10];
 
 /** The body of an atlas page. `afterGrid`: what the home page shows right under the grid. */
 export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
-  const { D, items, notes, errata } = gridData(a, pg);
+  const grid = gridData(a, pg);
+  const { D, items, notes, errata } = grid;
   const st = parseState("", D); // the default view
   const answer =
     `<span class="answer">${esc(answerLine(a, pg, D.cells, st))}</span> Click a cell for its value, status and ` +
     "source, and for what the other atlases say.";
   const name = ATLAS_BUTTON[a.id] || [plainLabel(a.label)];
-  const src = dataModule(a.paged ? `${a.path}-${pg.key}` : a.path, D);
+  const files = gridModules(a.paged ? `${a.path}-${pg.key}` : a.path, grid);
   const cards = cardsModule(a, pg, home, items, notes, errata);
   return [
     frame(
@@ -261,7 +262,7 @@ export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     '<div class="explorer">',
     `${emptyNote(a)}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its ` +
       "source.</p>",
-    `<div class="gridwrap"><table id="grid" class="grid" data-src="${src}" data-cards="${cards}">` +
+    `<div class="gridwrap"><table id="grid" class="grid" data-src="${files.src}" ${files.next ? `data-next="${files.next}" ` : ""}data-cards="${cards}">` +
       `${staticGrid(a, D, st, home ? HOME_CORNER : undefined)}</table></div>`,
     `${afterGrid}<p id="counter" aria-live="polite"></p>`,
     filters(a, st),
@@ -272,6 +273,18 @@ export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     DRAWER,
     `<script type="application/json" id="cite-data">${citeData(a, pg)}</script>`,
   ].join("\n");
+}
+
+/** The files of a grid (SPEC §13.23): the first step with what the explorer needs for any cell, the later steps, the details in
+ *  pieces, and the items, one file for all atlases. `next`: the step that a wide screen draws at once with the first. */
+function gridModules(stem, { D, steps, details }) {
+  const [first, ...later] = steps;
+  const names = {
+    steps: later.map((step) => dataModule(`${stem}-more`, step)),
+    details: details.map((file) => dataModule(`${stem}-cells`, file)),
+    items: dataModule("items", allItems),
+  };
+  return { src: dataModule(stem, { ...D, ...first, files: names }), next: names.steps.length > 1 ? names.steps[0] : null };
 }
 
 /** What the drawer copies: the statements, notes and corrections of the page's cells as templates. They are a module of

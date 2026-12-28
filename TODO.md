@@ -66,8 +66,6 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 ### Faults
 
-- [ ] The home page's data file (21 MB, 0.5 MB compressed) causes most of the 1.6 s in which a phone does not react (Google's test,
-  2026-12-27): split it, so that the first view loads a small part. `JSON.parse` in the module was slower in a test.
 - [ ] A page or essay on the classical Hurewicz theorem: a search for it leads to our $\mathbb{A}^1$ version. Needs a source read first.
 - [ ] Four nearly empty Lean pages: fill them or merge them into `/lean/statements/` (`classical-spectra`, `c2-exceptional`, `c2-spin`, `etale`; 39 to 109 words).
 - [ ] Mid-January 2027: look at Search Console again. On 2026-12-27: 24,495 impressions and 19 clicks in 24 days, 40 of the 127 stable stems in the

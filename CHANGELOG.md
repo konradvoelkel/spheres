@@ -7,6 +7,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 - **[The Adams–Novikov $E_2$ page at 3](https://spheres.konradvoelkel.com/ext/odd/3/) is complete to stem 321** (before: 261), with its products by $\alpha_1$ and $\beta_1$: 4,053 classes in place of 2,082. The earlier table is contained in it unchanged.
   No second program has checked the new range, and it gives no new stable stem (2026-12-28).
+- **The grids load in pieces.** The home page starts with 0.4 MB of data in place of 21 MB, and the details of a cell come when it is opened. In a test like Google's for phones the page is
+  blocked for about 0.3 s while it loads; before, it was 1.3 s (2026-12-28).
 
 ## 2026-12-27 — v0.11.0: eleven more stems, ten new atlases, forty essays
 
