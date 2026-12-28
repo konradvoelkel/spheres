@@ -101,7 +101,7 @@ the use of AI is named in the pull request.
 (mathlib of 2026-11-30, TauCeti of 2026-12-06) to 2026-12-20 (TauCeti `main-2026-12-17`, mathlib `b19a33d`). TauCeti grows
 daily: search the current versions again before a pull request. Not every new file is general; the files with nothing to
 offer are listed at the end, with the duplicates of library lemmas found on the way. What the two pins since then mean for our
-files is in "Since the pin of 2026-12-20", "Since the pin of 2026-12-24" and "Since the pin of 2026-12-25".
+files is in "Since the pin of 2026-12-20", "Since the pin of 2026-12-24", "Since the pin of 2026-12-25" and "Since the pin of 2026-12-26".
 
 ## `ForMathlib/`
 
@@ -144,6 +144,7 @@ files is in "Since the pin of 2026-12-20", "Since the pin of 2026-12-24" and "Si
 | `AlgebraicTopology/KanComplex/GroupOne.lean` | the class of the constant simplex is the unit of the group `π (n + 1) X x` | not to be offered: since Lean v4.38 the two elements `1` are equal by `rfl` outside of module files. Our module files (`Commutative.lean`, `PathHomotopy.lean`, `Fibration.lean`) still need the lemma |
 | `AlgebraicTopology/KanComplex/Commutative.lean` | `π_n` of a Kan complex is commutative for `n ≥ 2` | none |
 | `AlgebraicTopology/KanComplex/Fibration.lean` | the connecting map is natural, and bijective for a total space with trivial homotopy groups; base change | none. The degree-0 complement belongs here: `δ` from `π_1` of the base to `π_0` of the fibre is bijective when the total space has trivial `π_0` and `π_1` (`KanDegreeZero.δ_zero_injective`, `δ_zero_surjective`, `δEquivZero`, `subsingleton_π_zero_of_rlp` in `Theory/Simplicial/PointedLoopsZero.lean`, to move first); TauCeti's `HomotopySequence.lean` defines `δ` there without it |
+| `AlgebraicTopology/KanComplex/MayerVietoris.lean` | the boundary, exactness at the base and gluing of the Mayer–Vietoris sequence of a pullback along a Kan fibration, down to degree 0; two classes with the same image under the connecting map differ by a class of the total space | none found in TauCeti's `HomotopySequence.lean`, which it extends; not searched for further |
 | `AlgebraicTopology/KanComplex/PathHomotopy.lean` | maps of Kan complexes that a path joins agree on homotopy groups | none |
 | `AlgebraicGeometry/FiniteTypeSmall.lean` | quasi-compact schemes locally of finite type over a base are essentially small | a TODO of mathlib; the proof uses a lemma of TauCeti (`Scheme.exists_family_Spec_locallyOfFiniteType`), which would have to go to mathlib first |
 | `RingTheory/RegularLocalRing/Parameters.lean` | regular systems of parameters of a local ring: quotients, transversal parameters | none as a notion |
@@ -248,6 +249,19 @@ duplicate: `continuous_comp_curry` (`Theory/Equivariant/EquivariantMapping.lean`
 - Whitehead's theorem for abelian spaces ([7deb510](https://github.com/TauCetiProject/TauCeti/commit/7deb51067ca));
 - $K_2$ of a finite field is trivial ([41b5440](https://github.com/TauCetiProject/TauCeti/commit/41b54405d11));
 - the group schemes $\operatorname{GPin}(q)$ and $\operatorname{GSpin}(q)$ ([5bafd70](https://github.com/TauCetiProject/TauCeti/commit/5bafd70dcab)).
+
+## Since the pin of 2026-12-26
+
+Read on 2026-12-27 in TauCeti `main-2026-12-26` (rev `7e5df54`; mathlib and Lean unchanged) with `scripts/tauceti_pin.py`: 2,023 commits, 45 of the
+241 modules we import changed, none deleted or renamed. 80 new names agree with one of ours. Those in files near the atlas were compared: other objects, or the same
+construction for other spaces (`homotopyFiberMap` is for topological pairs, ours for simplicial presheaves; `boundaryHom` for quasifibrations, ours for Serre
+fibrations), so nothing was dropped; the rest were judged by their file only. What an open item could use:
+
+- Whitehead's theorem for Kan complexes ([d088840](https://github.com/TauCetiProject/TauCeti/commit/d0888401e)): perhaps for `simplicial_sphere_degree` (V6 in `lean-plan.md` §3.6);
+- the admissible basis of the mod 2 Steenrod algebra and its Milnor dual ([eeb6a03](https://github.com/TauCetiProject/TauCeti/commit/eeb6a0363));
+- the Hopf invariant of a map followed by a map of spheres ([4255fba](https://github.com/TauCetiProject/TauCeti/commit/4255fba10));
+- the homology of the loops on a suspension ([ba6b803](https://github.com/TauCetiProject/TauCeti/commit/ba6b8037f)), quasifibrations ([6f7dc9d](https://github.com/TauCetiProject/TauCeti/commit/6f7dc9d6c));
+- the affine quadric is homotopy equivalent to a sphere ([60aa5d3](https://github.com/TauCetiProject/TauCeti/commit/60aa5d34a)).
 
 ## New files with nothing general (2026-12-20)
 

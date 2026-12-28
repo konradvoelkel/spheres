@@ -1,4 +1,4 @@
-"""The Adams spectral sequence over C to stem 30 (scripts/tables/ext_motivic_c_adams.py): the printed names against the classes of our table, and the
+"""The Adams spectral sequence over C to stem 40 (scripts/tables/ext_motivic_c_adams.py): the printed names against the classes of our table, and the
 groups it gives against those of the atlas (SPEC §13.38)."""
 
 from __future__ import annotations
@@ -75,10 +75,23 @@ def test_every_printed_name_has_the_degree_of_its_class(
 def test_the_generators_are_those_of_table_8() -> None:
     """The list typed from Isaksen-Wang-Xu, Table 4, against the file of Table 8 of Stable stems."""
     rows = json.loads((EXT / "stable-stems-table8.json").read_text())["rows"]
+    # what the older source calls otherwise; "t" would be tau in our file
+    other = {
+        "r": "D h2^2",
+        "q": "D h1 h3",
+        "Pj": "P j",
+        "t": "T",
+        "y": "D h3^2",
+        "u": "D h1 d0",
+        "z": "D h0^2 e0",
+    }
     first = {
         (
             (r["stem"], r["f"], r["w"]),
-            "D h2^2" if r["name"] == "r" else r["name"].replace("τ", "t "),
+            other.get(
+                " ".join(r["name"].replace("τ", "t ").split()),
+                " ".join(r["name"].replace("τ", "t ").split()),
+            ),
         )
         for r in rows
         if r["stem"] <= C.LAST + 1
@@ -119,8 +132,13 @@ def test_the_differentials_that_follow(table: C.Table) -> None:
         for x in xs:
             assert (x[0] - 1, x[1] + r) == y[:2]
             assert w <= table.weight[x] and w <= table.weight[y]
-    # h_1 d_0^2 is the only class to stem 30 that is on the last page in some of its weights only
-    assert DOC["stays_partly"] == [[[29, 9, 0], 17, 17]]
+    # h_1 d_0^2, h_1 d_1, h_0 e_0 g and h_1^2 e_1 are on the last page in some of their weights only
+    assert DOC["stays_partly"] == [
+        [[29, 9, 0], 17, 17],
+        [[33, 5, 0], 19, 19],
+        [[37, 9, 0], 22, 21],
+        [[40, 6, 0], 23, 23],
+    ]
 
 
 def tau_rank(
@@ -182,11 +200,12 @@ def test_a_hidden_extension_by_2_is_counted_in_every_weight(
 OURS = {
     "c_motivic_stems_10_to_22_high_weights",
     "c_motivic_stems_23_to_30_high_weights",
+    "c_motivic_stems_31_to_33_high_weights",
 }
 
 
 def test_e_infinity_gives_the_groups_of_the_atlas() -> None:
-    """The group over C that the atlas shows in each cell of the stems 1 to 30, integral or completed at 2: its 2-primary part is the one of the
+    """The group over C that the atlas shows in each cell of the stems 1 to 40, integral or completed at 2: its 2-primary part is the one of the
     file. The values come from the classical stems, from vanishing and from papers, not from this file; those of `OURS`
     are not counted."""
     A, cells = real_atlas(), real_table()

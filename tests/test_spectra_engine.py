@@ -54,7 +54,7 @@ def matrix(
     return columns.get
 
 
-def lines(en: Engine, *of: tuple[Spectrum, dict[Deg, int]]) -> None:
+def lines(en: Engine, *of: tuple[Spectrum, dict[Deg, int]]) -> set[str]:
     out: dict[tuple[str, int, int], list[Deg]] = {}
     for sp, dims in of:
         for deg in sorted(dims):
@@ -72,6 +72,7 @@ def lines(en: Engine, *of: tuple[Spectrum, dict[Deg, int]]) -> None:
         en.spectra[n].hits.update(hits)
         en.spectra[n].highs.clear()
     en.disputes[:] = disputes
+    return {f.rule for f in replay.facts}
 
 
 def look_up(
@@ -1036,3 +1037,215 @@ def test_one_value_that_may_be_hit_leaves_all_longer_ones_open(
     en.leibniz(t, x, 1)
     assert cell(s, fx, 1, 3) == {0, 1}
     assert cell(s, fx, 1, 4) == ({0, 1} if hit else {0})
+
+
+# The rule `product`: y in (5, 1) and x in (10, 2) with y x in (15, 3); u = d_r(y) and v = d_r(x)
+
+YY, XX = at(5, 1), at(10, 2)
+
+
+def leibniz_of_a_product(
+    r: int,
+    ux: int,
+    yv: int,
+    yx: int = 1,
+    more: dict[Deg, int] | None = None,
+    known: bool = True,
+) -> tuple[Engine, Spectrum, Deg, Deg]:
+    """d_r(y) = u, u x = `ux`, y v = `yv`, y x = `yx` times the class in (15, 3); all other classes are missing."""
+    up, u, v = at(15, 3), at(4, 1 + r), at(9, 2 + r)
+    top = at(14, 3 + r)
+    dims = {YY: 1, XX: 1, up: 1, u: 1, v: 1, top: 2, **(more or {})}
+    en = Engine()
+    s = spectrum(en, "S", dims)
+    by_y = Map(
+        "by 5.1.0.1", s, s, YY, matrix({XX: [yx], v: [yv]}), by=(s, YY, 1)
+    )
+    by_u = Map(f"by 4.{1 + r}.0.1", s, s, u, matrix({XX: [ux]}), by=(s, u, 1))
+    en.multiple = lambda deg, w: (
+        by_y if deg == YY else by_u if deg == u and known else None
+    )
+    return en, s, up, top
+
+
+def apply(en: Engine) -> None:
+    en.product(YY, 1, XX, 1)
+
+
+@pytest.mark.parametrize("r", [2, 3])
+def test_a_product_has_both_terms(r: int) -> None:
+    en, s, up, _ = leibniz_of_a_product(r, ux=1, yv=2)
+    tell(s, YY, 1, life=r, cells={r: {1}})
+    tell(s, XX, 1, life=r, cells={r: {1}})
+    apply(en)
+    assert s.life(up, 1) == r
+    assert cell(s, up, 1, r) == {3}
+
+
+def test_a_product_lives_only_as_long_as_both() -> None:
+    en, s, up, _ = leibniz_of_a_product(3, ux=1, yv=2)
+    tell(s, YY, 1, life=2, cells={2: {1}})
+    tell(s, XX, 1, life=3, cells={3: {1}})
+    apply(en)
+    assert s.life(up, 1) == 2
+    assert cell(s, up, 1, 3) == {0, 1, 2, 3}
+
+
+def test_a_value_that_is_open_leaves_both() -> None:
+    en, s, up, _ = leibniz_of_a_product(2, ux=1, yv=2)
+    tell(s, YY, 1, cells={2: {1}})
+    apply(en)
+    assert cell(s, up, 1, 2) == {1, 3}
+
+
+def test_a_product_with_the_value_that_is_not_known_says_nothing() -> None:
+    en, s, up, _ = leibniz_of_a_product(2, ux=1, yv=2, known=False)
+    tell(s, YY, 1, cells={2: {1}})
+    tell(s, XX, 1, cells={2: {1}})
+    tell(s, up, 1, cells={2: {0}})
+    apply(en)
+    assert cell(s, up, 1, 2) == {0}
+    assert cell(s, XX, 1, 2) == {1}
+
+
+def test_a_product_is_known_up_to_what_may_be_hit() -> None:
+    en, s, up, _ = leibniz_of_a_product(3, 1, 2, more={at(15, 4): 1})
+    tell(s, YY, 1, life=3, cells={3: {1}})
+    tell(s, XX, 1, life=3, cells={3: {1}})
+    tell(s, at(15, 4), 1, cells={2: {0, 1}})
+    apply(en)
+    assert cell(s, up, 1, 3) == {2, 3}
+
+
+def test_a_factor_from_its_product() -> None:
+    """d(y x) = 0 and d(y) x = y v: so d(x) is v, not 0."""
+    en, s, up, _ = leibniz_of_a_product(2, ux=1, yv=1)
+    tell(s, YY, 1, cells={2: {1}})
+    tell(s, up, 1, life=INF)
+    apply(en)
+    assert cell(s, XX, 1, 2) == {1}
+
+
+def test_a_factor_from_a_product_that_is_zero() -> None:
+    """y x = 0 in Ext: u x + y v is hit by a shorter differential, and of d_2 there is none."""
+    en, s, _, _ = leibniz_of_a_product(2, ux=1, yv=1, yx=0)
+    tell(s, YY, 1, cells={2: {1}})
+    apply(en)
+    assert cell(s, XX, 1, 2) == {1}
+
+
+@pytest.mark.parametrize("hit", [False, True])
+def test_a_factor_dies_with_its_product_only_if_the_value_is_not_hit(
+    hit: bool,
+) -> None:
+    """There is no v: d_3(y x) = u x, and it is known that d_3(y x) = 0. So x is gone before E_3, unless u x may be hit."""
+    en, s, up, _ = leibniz_of_a_product(
+        3, 1, 0, more={at(9, 5): 0, at(9, 4): 1, at(15, 4): int(hit)}
+    )
+    tell(s, YY, 1, life=3, cells={3: {1}})
+    tell(s, up, 1, life=INF)
+    apply(en)
+    assert s.end(XX, 1) == (INF if hit else 2)
+
+
+def test_the_longer_differentials_of_x_are_not_read_off_a_product_with_y() -> (
+    None
+):
+    """y is gone after d_2: a dead y x says nothing about d_3(x)."""
+    en, s, up, _ = leibniz_of_a_product(3, 0, 1)
+    tell(s, YY, 1, end=2)
+    tell(s, up, 1, end=2)
+    apply(en)
+    assert s.end(XX, 1) == INF
+    assert cell(s, XX, 1, 3) == {0, 1}
+
+
+def test_a_product_that_is_zero_gives_a_hit() -> None:
+    en, s, _, top = leibniz_of_a_product(3, 1, 2, yx=0)
+    tell(s, YY, 1, life=3, cells={3: {1}})
+    tell(s, XX, 1, life=3, cells={3: {1}})
+    apply(en)
+    assert 3 in s.low(top, 3)
+    assert 3 not in s.low(top, 2)
+
+
+def test_a_product_that_is_zero_with_two_possible_values_gives_no_hit() -> None:
+    en, s, _, top = leibniz_of_a_product(3, 1, 2, yx=0)
+    tell(s, YY, 1, life=3, cells={3: {1}})
+    tell(s, XX, 1, life=3)
+    apply(en)
+    assert not s.hits[top]
+
+
+def test_the_rule_product_in_a_run_is_replayed() -> None:
+    en, s, up, _ = leibniz_of_a_product(2, ux=1, yv=2)
+    s.dim(up)
+    pages = {(YY, 1): 2, (XX, 1): 2}
+    en.given = lambda _, deg, x: (2, pages.get((deg, x), INF))
+    en.candidates = []
+    by = en.multiple(YY, 1)
+    assert by is not None
+    en.active[YY, 1] = by
+    en.out_of["S"].append(by)
+    en.into["S"].append(by)
+    assert "product" in lines(en, (s, {YY: 1, XX: 1, up: 1}))
+    assert cell(s, up, 1, 2) == {3}
+
+
+def test_the_classes_that_are_tried() -> None:
+    """y dies by d_2; h y lives to E_3 and is tried, h h y, which lives as long, is not."""
+    h, hy, hhy = at(0, 1), at(5, 2), at(5, 3)
+    en = Engine()
+    s = spectrum(en, "S", {h: 1, YY: 1, hy: 1, hhy: 1})
+    f = en.add(Map("h", s, s, h, matrix({YY: [1], hy: [1]})))
+    en.factors["h"] = f, h, 1
+    maps = {
+        d: Map(f"by {d}", s, s, d, matrix({}), by=(s, d, 1))
+        for d in (YY, hy, hhy)
+    }
+    en.multiple = lambda deg, _: maps.get(deg)
+    en.candidates = [YY, hy, hhy]
+    tell(s, YY, 1, end=2)
+    tell(s, hy, 1, life=3)
+    tell(s, hhy, 1, life=3)
+    en.choose()
+    assert list(en.active) == [(hy, 1)]
+
+
+def test_a_product_with_a_class_that_dies_before_y() -> None:
+    """x is gone after d_2, y lives on: nothing is known of d_3(y x)."""
+    en, s, up, _ = leibniz_of_a_product(3, ux=1, yv=2)
+    tell(s, YY, 1, life=3, cells={3: {1}})
+    tell(s, XX, 1, end=2)
+    apply(en)
+    assert s.life(up, 1) == 2
+    assert cell(s, up, 1, 3) == {0, 1, 2, 3}
+
+
+def test_a_term_that_is_not_known_is_not_zero() -> None:
+    """u x is not in the table: d(x) and d(y x) stay open."""
+    en, s, up, _ = leibniz_of_a_product(2, ux=1, yv=1, known=False)
+    tell(s, YY, 1, cells={2: {1}})
+    tell(s, up, 1, cells={2: {1}})
+    apply(en)
+    assert cell(s, XX, 1, 2) == {0, 1}
+    tell(s, XX, 1, cells={2: {0}})
+    en, s, up, _ = leibniz_of_a_product(2, ux=1, yv=1, known=False)
+    tell(s, YY, 1, cells={2: {1}})
+    tell(s, XX, 1, cells={2: {0}})
+    apply(en)
+    assert cell(s, up, 1, 2) == {0, 1, 2, 3}
+
+
+def test_the_lives_are_among_the_premises() -> None:
+    """d_3(y) = 0 as y lives to E_4, and d_3(x) = v; and the other way round."""
+    for long, short in ((YY, XX), (XX, YY)):
+        en, s, up, _ = leibniz_of_a_product(3, ux=1, yv=2)
+        tell(s, long, 1, life=4)
+        tell(s, short, 1, life=3, cells={3: {1}})
+        lives = {s.state(YY, 1).life_id, s.state(XX, 1).life_id}
+        apply(en)
+        made = [f for f in en.facts if f.rule == "product" and f.kind == "cell"]
+        assert made
+        assert all(lives <= set(f.premises) for f in made)
+        assert cell(s, up, 1, 3) == {2 if long == YY else 1}

@@ -1873,4 +1873,134 @@ theorem nakamura_1975_three_primary_stem_101.k101 :
   sorry
 -- ATLAS-STUB-END: nakamura_1975_three_primary_stem_101.k101
 
+-- ATLAS-STUB-BEGIN: three_primary_stems_107_124_settled.k107  sha256:7042235c0c65b6f3
+/-- Atlas table cell `three_primary_stems_107_124_settled.k107`: The 3-primary stable stems 107, 108 and 124.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/81 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/three_primary_stems_107_124_settled/). -/
+theorem three_primary_stems_107_124_settled.k107 :
+    Nonempty (TensorProduct ℤ (StableStem 107) ℤ_[3] ≃+ ZMod 81 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: three_primary_stems_107_124_settled.k107
+
+-- ATLAS-STUB-BEGIN: three_primary_stems_107_124_settled.k108  sha256:cbfd40f77f06e9e8
+/-- Atlas table cell `three_primary_stems_107_124_settled.k108`: The 3-primary stable stems 107, 108 and 124.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/three_primary_stems_107_124_settled/). -/
+theorem three_primary_stems_107_124_settled.k108 :
+    Nonempty (TensorProduct ℤ (StableStem 108) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: three_primary_stems_107_124_settled.k108
+
+-- ATLAS-STUB-BEGIN: three_primary_stems_107_124_settled.k124  sha256:2b8ae27141de7755
+/-- Atlas table cell `three_primary_stems_107_124_settled.k124`: The 3-primary stable stems 107, 108 and 124.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/three_primary_stems_107_124_settled/). -/
+theorem three_primary_stems_107_124_settled.k124 :
+    Nonempty (TensorProduct ℤ (StableStem 124) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: three_primary_stems_107_124_settled.k124
+
+-- ATLAS-STUB-BEGIN: three_primary_stems_111_126_bounds.k111  sha256:d0f0847a7cbe5da0
+/-- Atlas table cell `three_primary_stems_111_126_bounds.k111`: Orders of the 3-primary stable stems 111 to 126: bounds.
+Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: ? (contains Z/3) (3-primary torsion of order 3^1 to 3^3); completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/three_primary_stems_111_126_bounds/). -/
+theorem three_primary_stems_111_126_bounds.k111 :
+    (∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 111) ℤ_[3], Function.Injective f) ∧ (∃ e : ℕ, 1 ≤ e ∧ e ≤ 3 ∧ Nat.card (TensorProduct ℤ (StableStem 111) ℤ_[3]) = 3 ^ e) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: three_primary_stems_111_126_bounds.k111
+
+-- ATLAS-STUB-BEGIN: three_primary_stems_111_126_bounds.k113  sha256:c10b906d766ff4f8
+/-- Atlas table cell `three_primary_stems_111_126_bounds.k113`: Orders of the 3-primary stable stems 111 to 126: bounds.
+Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: ? (3-primary torsion of order 3^0 to 3^1); completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/three_primary_stems_111_126_bounds/). -/
+theorem three_primary_stems_111_126_bounds.k113 :
+    ∃ e : ℕ, 0 ≤ e ∧ e ≤ 1 ∧ Nat.card (TensorProduct ℤ (StableStem 113) ℤ_[3]) = 3 ^ e := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: three_primary_stems_111_126_bounds.k113
+
+-- ATLAS-STUB-BEGIN: three_primary_stems_111_126_bounds.k115  sha256:200eb51217e15712
+/-- Atlas table cell `three_primary_stems_111_126_bounds.k115`: Orders of the 3-primary stable stems 111 to 126: bounds.
+Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: ? (contains Z/3) (3-primary torsion of order 3^1 to 3^2); completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/three_primary_stems_111_126_bounds/). -/
+theorem three_primary_stems_111_126_bounds.k115 :
+    (∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 115) ℤ_[3], Function.Injective f) ∧ (∃ e : ℕ, 1 ≤ e ∧ e ≤ 2 ∧ Nat.card (TensorProduct ℤ (StableStem 115) ℤ_[3]) = 3 ^ e) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: three_primary_stems_111_126_bounds.k115
+
+-- ATLAS-STUB-BEGIN: three_primary_stems_111_126_bounds.k116  sha256:04f3c4605fb54871
+/-- Atlas table cell `three_primary_stems_111_126_bounds.k116`: Orders of the 3-primary stable stems 111 to 126: bounds.
+Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: ? (3-primary torsion of order 3^0 to 3^2); completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/three_primary_stems_111_126_bounds/). -/
+theorem three_primary_stems_111_126_bounds.k116 :
+    ∃ e : ℕ, 0 ≤ e ∧ e ≤ 2 ∧ Nat.card (TensorProduct ℤ (StableStem 116) ℤ_[3]) = 3 ^ e := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: three_primary_stems_111_126_bounds.k116
+
+-- ATLAS-STUB-BEGIN: three_primary_stems_111_126_bounds.k117  sha256:a122396dbd731001
+/-- Atlas table cell `three_primary_stems_111_126_bounds.k117`: Orders of the 3-primary stable stems 111 to 126: bounds.
+Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: ? (3-primary torsion of order 3^0 to 3^3); completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/three_primary_stems_111_126_bounds/). -/
+theorem three_primary_stems_111_126_bounds.k117 :
+    ∃ e : ℕ, 0 ≤ e ∧ e ≤ 3 ∧ Nat.card (TensorProduct ℤ (StableStem 117) ℤ_[3]) = 3 ^ e := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: three_primary_stems_111_126_bounds.k117
+
+-- ATLAS-STUB-BEGIN: three_primary_stems_111_126_bounds.k119  sha256:ec9d1f7d391ed99b
+/-- Atlas table cell `three_primary_stems_111_126_bounds.k119`: Orders of the 3-primary stable stems 111 to 126: bounds.
+Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: ? (contains Z/9) (3-primary torsion of order 3^2 to 3^5); completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/three_primary_stems_111_126_bounds/). -/
+theorem three_primary_stems_111_126_bounds.k119 :
+    (∃ f : ZMod 9 →+ TensorProduct ℤ (StableStem 119) ℤ_[3], Function.Injective f) ∧ (∃ e : ℕ, 2 ≤ e ∧ e ≤ 5 ∧ Nat.card (TensorProduct ℤ (StableStem 119) ℤ_[3]) = 3 ^ e) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: three_primary_stems_111_126_bounds.k119
+
+-- ATLAS-STUB-BEGIN: three_primary_stems_111_126_bounds.k120  sha256:a44283dc40349ddc
+/-- Atlas table cell `three_primary_stems_111_126_bounds.k120`: Orders of the 3-primary stable stems 111 to 126: bounds.
+Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: ? (3-primary torsion of order 3^0 to 3^2); completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/three_primary_stems_111_126_bounds/). -/
+theorem three_primary_stems_111_126_bounds.k120 :
+    ∃ e : ℕ, 0 ≤ e ∧ e ≤ 2 ∧ Nat.card (TensorProduct ℤ (StableStem 120) ℤ_[3]) = 3 ^ e := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: three_primary_stems_111_126_bounds.k120
+
+-- ATLAS-STUB-BEGIN: three_primary_stems_111_126_bounds.k121  sha256:afc465426541cf7f
+/-- Atlas table cell `three_primary_stems_111_126_bounds.k121`: Orders of the 3-primary stable stems 111 to 126: bounds.
+Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: ? (3-primary torsion of order 3^0 to 3^2); completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/three_primary_stems_111_126_bounds/). -/
+theorem three_primary_stems_111_126_bounds.k121 :
+    ∃ e : ℕ, 0 ≤ e ∧ e ≤ 2 ∧ Nat.card (TensorProduct ℤ (StableStem 121) ℤ_[3]) = 3 ^ e := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: three_primary_stems_111_126_bounds.k121
+
+-- ATLAS-STUB-BEGIN: three_primary_stems_111_126_bounds.k123  sha256:75d37f561fc40695
+/-- Atlas table cell `three_primary_stems_111_126_bounds.k123`: Orders of the 3-primary stable stems 111 to 126: bounds.
+Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: ? (contains Z/3) (3-primary torsion of order 3^1 to 3^2); completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/three_primary_stems_111_126_bounds/). -/
+theorem three_primary_stems_111_126_bounds.k123 :
+    (∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 123) ℤ_[3], Function.Injective f) ∧ (∃ e : ℕ, 1 ≤ e ∧ e ≤ 2 ∧ Nat.card (TensorProduct ℤ (StableStem 123) ℤ_[3]) = 3 ^ e) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: three_primary_stems_111_126_bounds.k123
+
+-- ATLAS-STUB-BEGIN: three_primary_stems_111_126_bounds.k125  sha256:68c75fdbf35da563
+/-- Atlas table cell `three_primary_stems_111_126_bounds.k125`: Orders of the 3-primary stable stems 111 to 126: bounds.
+Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: ? (3-primary torsion of order 3^0 to 3^1); completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-stable/t/three_primary_stems_111_126_bounds/). -/
+theorem three_primary_stems_111_126_bounds.k125 :
+    ∃ e : ℕ, 0 ≤ e ∧ e ≤ 1 ∧ Nat.card (TensorProduct ℤ (StableStem 125) ℤ_[3]) = 3 ^ e := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: three_primary_stems_111_126_bounds.k125
+
 end AtlasOfSpheres.ClassicalStable

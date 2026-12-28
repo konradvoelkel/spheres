@@ -1,7 +1,7 @@
 // The explorer: the grid of an atlas page, its controls and the console above it, the selected cell and its drawer.
-// The grid's data is a module beside this file, assets/data/<name>.<hash>.js, named by the table's data-src, written at
-// build time; every HTML string in it is a formula typeset by our own build (KaTeX, or plain HTML in KaTeX's fonts),
-// never user input.
+// The grid's data are modules, assets/data/<name>.<hash>.js, beside this file's folder, written at build time (SPEC §13.23): the
+// first is named by the table's data-src and names the others, which are loaded when they are needed. Every HTML string in them
+// is a formula typeset by our own build (KaTeX, or plain HTML in KaTeX's fonts), never user input.
 import { linkUrl } from "./cell-links.js";
 import { cellButton, emptyButton, filledButton } from "./cells.js";
 import { coefMark, coefWords, NEEDS_PRIME } from "./coef.js";
@@ -11,17 +11,20 @@ import { cellShows, correspond, counts, layout, parseState, rowName, serializeSt
 import { mountMap } from "./gridmap.js";
 import { reach } from "./reach.js";
 
-const PHONE_PART = [24, 20]; // [last x, last y] of the corner of a large grid that a phone draws first
 const CHOICES = ["base", "level", "axes", "hl", "verif", "coef", "p"];
 
 const pressed = (btn, on) => btn.setAttribute("aria-pressed", String(on));
 
+/** What a data module holds. The browser loads each once. */
+const load = async (name) => (await import(new URL(`../${name}`, import.meta.url).href)).default;
+
 /** Load the grid's data and start the explorer. Until then, and if loading fails, the page shows the static grid of the
  *  default view, as without JavaScript. */
 export async function loadGrid(table) {
-  let data;
+  let explorer;
   try {
-    data = (await import(new URL(`data/${table.dataset.src}`, import.meta.url).href)).default;
+    explorer = new Explorer(table, await load(table.dataset.src));
+    await explorer.loadPart(explorer.part);
   } catch {
     const note = document.querySelector(".nojs");
     if (note) {
@@ -31,7 +34,7 @@ export async function loadGrid(table) {
     }
     return;
   }
-  new Explorer(table, data).start();
+  explorer.start();
   document.documentElement.dataset.grid = "ready";
 }
 
@@ -46,26 +49,57 @@ class Explorer {
   // and carried to the corresponding cell when the reader switches atlas in the console. `from` is the cell this one was
   // reached from in another atlas (&from=<atlas>:<id> in the hash), so that switching back returns to it. All in the
   // URL: the explorer stores nothing in the browser (SPEC §13.8, privacy page).
+  // `sel` is a cell of the grid, `details` what the drawer needs of it, once that is loaded (detailsOf).
   sel = null;
+  details = null;
   from = null;
-  // A large grid is drawn up to D.first ([last x, last y]) and the rest when the reader gets there (grow): laying out
+  // A large grid is drawn up to a corner ([last x, last y]) and the rest when the reader gets there (grow): laying out
   // all of the unstable classical atlas takes more than a second (2026-12-25).
-  // On a phone a corner comes before that: laying out 2,600 cells took it two seconds more (2026-12-26). `parts` are the
-  // limits in turn, null for no limit; `part` is where the grid stands.
+  // A phone starts with a smaller corner: laying out 2,600 cells took it two seconds more (2026-12-26). `parts` are the
+  // limits in turn, null for no limit; `part` is where the grid stands, `loaded` the last one whose cells are here.
   parts = [null];
   part = 0;
+  loaded = 0;
   drawn = { xs: [], ys: [] };
   tds = new Map(); // a cell of the data -> its td
 
   /** D: the data of this grid. */
   constructor(table, D) {
     Object.assign(this, { table, D });
+    this.parts = [...D.corners, null];
+    if (D.corners.length && !matchMedia("(max-width: 48rem)").matches) this.part = D.corners.length - 1;
     this.map = mountMap(table.closest(".gridwrap"), table, this.drawer); // zoom and pan: the grid's box becomes a map
-    const phone = matchMedia("(max-width: 48rem)").matches;
-    if (D.first)
-      this.parts = [...(phone ? [D.first.map((last, i) => Math.min(last, PHONE_PART[i]))] : []), D.first, null];
     this.map.grow = () => this.grow();
     this.st = parseState(location.search, D);
+  }
+
+  // ---------- the data that is not loaded at the start ----------
+  /** Load the cells of the grid's parts up to number `n`. */
+  async loadPart(n) {
+    const steps = await Promise.all(this.D.files.steps.slice(this.loaded, n).map(load));
+    const first = n - steps.length;
+    steps.forEach(({ cells, html }, i) => {
+      if (first + i !== this.loaded) return; // came with another call
+      this.D.cells.push(...cells);
+      this.D.html.push(...html);
+      this.loaded++;
+    });
+  }
+
+  /** Everything known of a cell of the grid: {cell, D}, D with the formulas and texts that the cell's numbers mean. */
+  async detailsOf(c) {
+    const { files } = this.D;
+    const [{ cells, ...texts }, items] = await Promise.all([load(files.details[c.f]), load(files.items)]);
+    return { cell: cells[c.id], D: { ...this.D, ...texts, items } };
+  }
+
+  /** The cell with this id, or undefined; loads more of the grid until it is found. */
+  async find(id) {
+    for (;;) {
+      const c = this.D.cells.find((x) => x.id === id);
+      if (c || !this.parts[this.loaded]) return c;
+      await this.loadPart(this.loaded + 1);
+    }
   }
 
   start() {
@@ -173,10 +207,19 @@ class Explorer {
   // ---------- the selection and the drawer ----------
   select(c, open) {
     this.sel = c;
-    this.sayNoCell(null);
+    this.details = null;
+    this.say(null);
     this.setHash(this.selHash(open));
     this.markSelected();
     this.retarget();
+    this.detailsOf(c).then(
+      (details) => {
+        if (this.sel !== c) return;
+        this.details = details;
+        this.retarget();
+      },
+      () => {}, // the drawer says it
+    );
   }
 
   /** Bring the selected cell into view. If it is not drawn yet, the browser first shows what stands (the drawer with the
@@ -186,9 +229,9 @@ class Explorer {
     const show = () => this.map.show(this.table.querySelector("td.selected"), smooth);
     if (this.tds.has(c) || this.whole) return show();
     requestAnimationFrame(() =>
-      setTimeout(() => {
+      setTimeout(async () => {
+        while (this.sel === c && !this.tds.has(c) && (await this.grow()));
         if (this.sel !== c) return;
-        while (!this.tds.has(c) && this.grow());
         this.markSelected();
         show();
       }),
@@ -196,7 +239,7 @@ class Explorer {
   }
 
   unselect() {
-    this.sel = this.from = null;
+    this.sel = this.details = this.from = null;
     this.setHash("");
     this.markSelected();
     this.retarget();
@@ -207,17 +250,21 @@ class Explorer {
     return `#${open ? "cell" : "sel"}=${sel.id}${from ? `&from=${from.atlas}:${from.id}` : ""}`;
   }
 
-  openFromHash() {
-    const m = location.hash.match(/^#(cell|sel)=((?:inf|[-0-9._])+)(?:&from=([a-z0-9_]+):((?:inf|[-0-9._])+))?$/);
-    const c = m && this.D.cells.find((x) => x.id === m[2]);
-    this.sayNoCell(c ? null : location.hash);
-    if (!c) return;
+  async openFromHash() {
+    const { hash } = location;
+    const m = hash.match(/^#(cell|sel)=((?:inf|[-0-9._])+)(?:&from=([a-z0-9_]+):((?:inf|[-0-9._])+))?$/);
+    let c = null;
+    try {
+      c = m && (await this.find(m[2]));
+    } catch {
+      this.say("The rest of the grid could not be loaded. Reloading the page may help.");
+      return;
+    }
+    if (location.hash !== hash) return; // the reader opened another cell meanwhile
+    if (!c) return this.sayNoCell(hash);
     this.from = m[3] ? { atlas: m[3], id: m[4] } : null;
-    if (m[1] === "cell") {
-      // the value the cell shows (outside the ℚ view not a rationalized one where another exists), else the cell's
-      const { v, full, filled } = cellShows(c, this.st, this.D.fill);
-      this.openDrawer(c, v || full, v || full ? null : filled, false);
-    } else {
+    if (m[1] === "cell") this.openDrawer(c, false);
+    else {
       this.showDrawer(false);
       this.select(c, false);
       this.showSelected(false);
@@ -226,54 +273,79 @@ class Explorer {
 
   /** An address that names no cell of this table (a mistyped or outdated link) says so above the grid. */
   sayNoCell(hash) {
-    this.noCell?.remove();
-    this.noCell = null;
-    const id = /^#(?:cell|sel)=([^&]*)/.exec(hash || "")?.[1];
-    if (id === undefined) return;
+    const id = /^#(?:cell|sel)=([^&]*)/.exec(hash)?.[1];
+    if (id === undefined) return this.say(null);
     const { D, st } = this;
     const { x, y } = D.ranges[st.axes];
     const [xLabel, yLabel] = D.modeLabels[st.axes];
     const columns = `${xLabel} from ${x[0]} to ${x[1]}`;
     const rows = yLabel ? ` and ${yLabel} from ${rowName(y[0], D.rowNames)} to ${rowName(y[1], D.rowNames)}` : "";
-    this.noCell = el(
-      "p",
-      { className: "no-cell", role: "status" },
-      `There is no cell “${id.slice(0, 40)}” in this table. It covers ${columns}${rows}.`,
-    );
-    this.table.closest(".gridwrap").before(this.noCell);
+    this.say(`There is no cell “${id.slice(0, 40)}” in this table. It covers ${columns}${rows}.`);
+  }
+
+  /** A line above the grid; null takes it away. */
+  say(words) {
+    this.noCell?.remove();
+    this.noCell = words && el("p", { className: "no-cell", role: "status" }, words);
+    if (words) this.table.closest(".gridwrap").before(this.noCell);
   }
 
   /** A click on a cell: where the reader came from no longer counts. */
-  open(c, v, filled) {
+  open(c) {
     this.from = null;
-    this.openDrawer(c, v, filled);
+    this.openDrawer(c);
   }
 
-  openDrawer(c, v, filled = null, smooth = true) {
-    const { drawer, copyLink } = this;
+  /** Opens the drawer at once, with the cell's indices, and fills it when the cell's details are there. */
+  async openDrawer(c, smooth = true) {
+    const { drawer, copyLink, st, console } = this;
     if (copyLink) copyLink.textContent = "Copy link";
     this.showDrawer(true); // before select(): the atlas buttons then carry the open drawer along
     this.select(c, true);
-    drawer.querySelector(".drawer-title").innerHTML = this.D.html[c.title];
+    const title = drawer.querySelector(".drawer-title");
     const body = drawer.querySelector("[data-body]");
+    title.textContent = c.coords;
+    body.replaceChildren(el("p", "legend", "Loading…"));
+    drawer.setAttribute("aria-busy", "true");
+    drawer.querySelector("[data-close]").focus();
+    // clear of the drawer, which lies over the map's right part; a cell that is not drawn yet comes after the answer
+    const drawn = this.tds.has(c);
+    if (drawn) this.showSelected(smooth);
+    const opened = (this.opened = {});
+    const cards = document.getElementById("cards") ? null : this.loadCards();
+    let details = null;
+    try {
+      details = await this.detailsOf(c);
+    } catch {
+      /* said below */
+    }
+    if (this.opened !== opened) return; // another cell was opened meanwhile
+    drawer.removeAttribute("aria-busy");
+    if (!drawn) this.showSelected(smooth);
+    if (!details) {
+      body.replaceChildren(el("p", null, "The details of this cell could not be loaded. Reloading the page may help."));
+      return;
+    }
+    const { cell, D } = details;
+    title.innerHTML = D.html[cell.title];
+    // the value the cell shows (outside the ℚ view not a rationalized one where another exists), else the cell's
+    const { v, full, filled } = cellShows(cell, st, D.fill);
     const write = () => {
-      body.replaceChildren(...drawerBody(this, c, v, filled));
+      body.replaceChildren(...drawerBody({ D, st, console }, cell, filled ? null : v || full, filled));
       reach(drawer);
     };
     write();
     // the statement, the notes and the corrections come with the page's cards, a moment later for the first cell
-    if (!document.getElementById("cards")) this.loadCards().then(() => this.opened === write && write());
-    this.opened = write;
-    drawer.querySelector("[data-close]").focus();
-    this.showSelected(smooth); // clear of the drawer, which lies over the map's right part
+    await cards;
+    if (cards && this.opened === opened) write();
   }
 
   /** The templates the drawer copies, put into the page once. If they do not load, the drawer still has the value, its
    *  source and the link to the page of the entry. */
   loadCards() {
-    this.cards ??= import(new URL(`data/${this.table.dataset.cards}`, import.meta.url).href).then(
+    this.cards ??= load(this.table.dataset.cards).then(
       (cards) => {
-        const box = typeset("div", null, cards.default);
+        const box = typeset("div", null, cards);
         box.id = "cards";
         box.hidden = true;
         document.body.append(box);
@@ -320,7 +392,7 @@ class Explorer {
     table.createTBody();
     this.fill();
     this.markSelected(false);
-    this.counter.textContent = this.countWords(s);
+    this.count(s);
     this.map.refresh();
   }
 
@@ -358,10 +430,17 @@ class Explorer {
     this.drawn = { xs, ys };
   }
 
-  /** Draw the next part of a large grid. Returns whether there was any. */
+  /** Draw the next part of a large grid. Returns whether there was any; a promise of that where its cells are still to be
+   *  loaded. */
   grow() {
     if (this.whole) return false;
-    this.part++;
+    const next = this.part + 1;
+    if (next > this.loaded)
+      return this.loadPart(next).then(
+        () => this.part >= next || this.grow(), // another call may have drawn it
+        () => false, // the next move tries again
+      );
+    this.part = next;
     this.fill();
     this.table.caption.replaceWith(this.caption(this.st));
     this.map.grown();
@@ -426,15 +505,31 @@ class Explorer {
     );
   }
 
-  countWords(s) {
-    const { D, st } = this;
-    const n = counts(D.cells, D.items, s, D.chars);
-    const techs = [...st.techs];
+  /** The counter's line. The build counted the views without filters; for the others all cells must be here. */
+  async count(s) {
+    const { D } = this;
+    const { base, level } = parseState("", D);
+    const plain = !serializeState({ ...s, base, level }, D);
+    let words = "";
+    try {
+      if (!plain) await this.loadPart(this.parts.length - 1);
+      words = this.countWords(s, plain, s.techs.size ? await load(D.files.items) : {});
+    } catch {
+      /* no line */
+    }
+    if (this.st === s) this.counter.textContent = words;
+  }
+
+  countWords(s, plain, items) {
+    const { D } = this;
+    const techs = [...s.techs];
+    const shown = plain && D.counts[`${s.level}|${s.base}`];
+    const n = plain ? { shown } : counts(D.cells, items, s, D.chars);
     if (!techs.length)
-      return `${n.shown} cells shown here; ${n.items} catalogued results in all atlases. Select techniques to highlight.`;
+      return `${n.shown} cells shown here; ${D.itemCount} catalogued results in all atlases. Select techniques to highlight.`;
     return (
       `${n.hit} of ${n.shown} shown cells and ${n.itemHit} of ${n.items} catalogued results involve ` +
-      `${techs.join(" or ")}${st.hl === "primary" ? " as a primary technique." : "."}`
+      `${techs.join(" or ")}${s.hl === "primary" ? " as a primary technique." : "."}`
     );
   }
 
@@ -486,10 +581,11 @@ class Explorer {
       .join(" · ");
   }
 
-  /** Where the selected cell goes in another atlas: its recorded link, or null. */
+  /** Where the selected cell goes in another atlas: its recorded link, or null (also until the cell's details are there). */
   target(atlas) {
-    const { sel, st, from } = this;
-    return sel ? correspond(sel, variantFor(sel, st), st, atlas, from?.atlas === atlas ? from.id : null) : null;
+    const { details, st, from } = this;
+    const cell = details?.cell;
+    return cell ? correspond(cell, variantFor(cell, st), st, atlas, from?.atlas === atlas ? from.id : null) : null;
   }
 
   /** Atlas buttons lead to the corresponding cell, with its drawer open if the drawer is open here. */

@@ -22,7 +22,7 @@
 }
 /* Proved in Lean (UX review 2026-12-07): a word and a tint, not a second small sign beside the ✓ (Konrad, 2026-12-16). */
 .lean-mark {
-  color: var(--brand);
+  color: color-mix(in srgb, var(--brand) 82%, var(--ink)); /* at least 4.5:1 on the tinted cell */
   font-weight: 700;
   font-size: 0.9em;
   letter-spacing: -0.01em;

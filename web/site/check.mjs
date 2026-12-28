@@ -1,4 +1,5 @@
 // Reads dist/ back and checks it; the build fails on any problem.
+import { FONT_DIR } from "./assets.mjs";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { texCount, texStats } from "../lib/md.mjs";
@@ -62,10 +63,10 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
     problems.push(
       `${relative(OUT, f)}: ${(Buffer.byteLength(html) / 1048576).toFixed(1)} MB, more than the 2 MB a page may have`,
     );
-  for (const m of html.matchAll(/data-(?:src|cards)="([^"]*)"/g))
+  for (const m of html.matchAll(/data-(?:src|next|cards)="([^"]*)"/g))
     if (!DATA.has(m[1])) problems.push(`${relative(OUT, f)}: data module ${m[1]} missing`);
   if (
-    /<script(?! src="\/assets\/theme\.js">|[^>]*(type="module" src="\/assets\/(app|download|progress)\.js"|type="application\/(ld\+)?json"))/.test(
+    /<script(?! src="\/assets\/data\/site\.[0-9a-f]{12}\/theme\.js">|[^>]*(type="module" src="\/assets\/data\/site\.[0-9a-f]{12}\/(app|download|progress)\.js"|type="application\/(ld\+)?json"))/.test(
       html,
     )
   )
@@ -186,9 +187,9 @@ for (const [p, m] of pageMeta) {
 if (STEM_KS.some((k, i) => k !== STEM_KS[0] + i))
   problems.push(`llms.txt: the stem pages ${STEM_KS[0]}–${STEM_KS.at(-1)} have a gap`);
 for (const k of STEM_KS) if (!pages.has(STEM_PAGE.get(k))) problems.push(`${STEM_PAGE.get(k)}: no stem page`);
-const katexCss = readFileSync(join(OUT, "assets/katex/katex.min.css"), "utf8");
+const katexCss = readFileSync(join(OUT, FONT_DIR, "katex/katex.min.css"), "utf8");
 if (/font-display:\s*(?!swap)/.test(katexCss) || !katexCss.includes("font-display:swap"))
-  problems.push("assets/katex/katex.min.css: a font-display other than swap");
+  problems.push("katex.min.css: a font-display other than swap");
 const sm = readFileSync(join(OUT, "sitemap.xml"), "utf8");
 const smPaths = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1].slice(ORIGIN.length));
 if (smPaths.length !== indexable.size || smPaths.some((p) => !indexable.has(p)))

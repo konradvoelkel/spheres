@@ -1,8 +1,9 @@
 // The explorer of an atlas page, as it is without JavaScript: heading, console, the grid of the default view, filters,
 // legend, "About these values", the results used; and the templates and data the browser's explorer works from.
 import { cellShows, concludedHere, layout, parseState, rowName, secondValue } from "../assets/grid-core.js";
+import { supNum } from "../lib/groups.mjs";
 import { esc, inline, tex } from "../lib/md.mjs";
-import { frame } from "../lib/signs.mjs";
+import { frame, isSpectra } from "../lib/signs.mjs";
 import { answerLine, atlasIntro, dataBox } from "./about-values.mjs";
 import { groupBadges, STATUS_FILTERS, STATUS_LABEL } from "./badges.mjs";
 import { atlases, B, bases, PROBLEMS_BY_ID, RELEASE, V, VDATE, VERSION } from "./bundle.mjs";
@@ -13,7 +14,7 @@ import { contribUrl } from "./contribute.mjs";
 import { erratumTemplate } from "./errata.mjs";
 import { gridData } from "./grid-data.mjs";
 import { atlasTitle, groupIndex } from "./group-index.mjs";
-import { atlasWords, kindOf, pageUrl, pageWord, titleHtml } from "./links.mjs";
+import { atlasPath, atlasWords, kindOf, pageUrl, pageWord, titleHtml } from "./links.mjs";
 import { noteTemplate } from "./notes.mjs";
 import { dataModule } from "./output.mjs";
 import { problemTemplate } from "./problems.mjs";
@@ -36,9 +37,9 @@ const citeData = (a, pg) =>
   }).replace(/</g, "\\u003c");
 
 /** The grid of the default view, for readers without JavaScript. */
-function staticGrid(a, D, st) {
+function staticGrid(a, D, st, corner) {
   const all = layout(D.cells, st.axes, D.ranges);
-  const end = D.first; // a large grid: only its first part (grid-data.mjs)
+  const end = corner ?? D.corners.at(-1); // a large grid: only its first part (grid-data.mjs)
   const { at } = all;
   const xs = end ? all.xs.filter((x) => x <= end[0]) : all.xs;
   const ys = end ? all.ys.filter((y) => y <= end[1]) : all.ys;
@@ -50,7 +51,7 @@ function staticGrid(a, D, st) {
   return (
     `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${st.level === "sheaf" ? "Sheaves" : "Groups"} ` +
     `over ${esc(D.baseLabels[st.base])}. <a href="#databox-${a.id}">What the tables cover</a>; ` +
-    `<a href="/conventions/">indexing conventions</a>.${end ? ` Without JavaScript this table ends at S³⁵ and stem 73; the pages by sphere have the rest.` : ""}</caption>\n` +
+    `<a href="/conventions/">indexing conventions</a>.${end ? ` Without JavaScript this table ends at S${supNum(end[1])} and stem ${end[0]}; ${corner ? `the <a href="${atlasPath(a.id)}">atlas's page</a> has more, and ` : ""}the pages by sphere have the rest.` : ""}</caption>\n` +
     `<thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead>` +
     `<tbody>${rows.join("\n")}</tbody>`
   );
@@ -157,7 +158,7 @@ function spherePicker(a, pg) {
         ),
       ]
     : ["Small number: cells with a value.", "", [`<tr>${a.pages.map((p) => cell(p.target[kx])).join("")}</tr>`]];
-  const label = ky ? `S<sup>${a.target_keys.join(",")}</sup>` : "G";
+  const label = ky ? `S<sup>${a.target_keys.join(",")}</sup>` : isSpectra(a.id) ? "E" : "G";
   return (
     `<details class="sphere-pick"><summary><span class="sp-label">${label}</span> ` +
     `<span class="legend">choose a ${word} (${a.pages.length})</span></summary>\n` +
@@ -232,20 +233,25 @@ function pageHead(a, pg, { isIndex, home, answer }) {
   return (
     `${heading}\n<p class="lede">${description} ${esc(atlasIntro(a))}</p>\n` +
     `<div class="heading-row"><h2 class="sphere-heading">${tex(pg.sphere_tex, false, "h2")} ` +
-    `<span class="legend">one of its ${a.pages.length} ${pageWord(a.id)}s</span></h2>${picker}</div>\n` +
+    `<span class="legend">one of its ${a.pages.length} ${pageWord(a.id, a.pages.length)}</span></h2>${picker}</div>\n` +
     `<p class="lede">${answer}</p>`
   );
 }
 
+/** [last stem, last n] of the table in the HTML of the home page: what a first screen shows. app.js draws the rest; in the page
+ *  the larger table was four fifths of its size, and it is on the atlas's own page (2026-12-27). */
+const HOME_CORNER = [15, 10];
+
 /** The body of an atlas page. `afterGrid`: what the home page shows right under the grid. */
 export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
-  const { D, items, notes, errata } = gridData(a, pg);
+  const grid = gridData(a, pg);
+  const { D, items, notes, errata } = grid;
   const st = parseState("", D); // the default view
   const answer =
     `<span class="answer">${esc(answerLine(a, pg, D.cells, st))}</span> Click a cell for its value, status and ` +
     "source, and for what the other atlases say.";
   const name = ATLAS_BUTTON[a.id] || [plainLabel(a.label)];
-  const src = dataModule(a.paged ? `${a.path}-${pg.key}` : a.path, D);
+  const files = gridModules(a.paged ? `${a.path}-${pg.key}` : a.path, grid);
   const cards = cardsModule(a, pg, home, items, notes, errata);
   return [
     frame(
@@ -256,17 +262,29 @@ export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     '<div class="explorer">',
     `${emptyNote(a)}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its ` +
       "source.</p>",
-    `<div class="gridwrap"><table id="grid" class="grid" data-src="${src}" data-cards="${cards}">` +
-      `${staticGrid(a, D, st)}</table></div>`,
+    `<div class="gridwrap"><table id="grid" class="grid" data-src="${files.src}" ${files.next ? `data-next="${files.next}" ` : ""}data-cards="${cards}">` +
+      `${staticGrid(a, D, st, home ? HOME_CORNER : undefined)}</table></div>`,
     `${afterGrid}<p id="counter" aria-live="polite"></p>`,
     filters(a, st),
     LEGEND,
     dataBox(a, pg, D.cells, items, st),
-    `${groupIndex(a)}<h2>Results used here</h2>${usedItems(items)}`,
+    groupIndex(a) + (home ? "" : `<h2>Results used here</h2>${usedItems(items)}`), // the home page leaves them to the atlas's page
     "</div>",
     DRAWER,
     `<script type="application/json" id="cite-data">${citeData(a, pg)}</script>`,
   ].join("\n");
+}
+
+/** The files of a grid (SPEC §13.23): the first step with what the explorer needs for any cell, the later steps, the details in
+ *  pieces, and the items, one file for all atlases. `next`: the step that a wide screen draws at once with the first. */
+function gridModules(stem, { D, steps, details }) {
+  const [first, ...later] = steps;
+  const names = {
+    steps: later.map((step) => dataModule(`${stem}-more`, step)),
+    details: details.map((file) => dataModule(`${stem}-cells`, file)),
+    items: dataModule("items", allItems),
+  };
+  return { src: dataModule(stem, { ...D, ...first, files: names }), next: names.steps.length > 1 ? names.steps[0] : null };
 }
 
 /** What the drawer copies: the statements, notes and corrections of the page's cells as templates. They are a module of

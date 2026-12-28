@@ -82,6 +82,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # the sitemap's dates come from the history (web/site/dates.mjs); without the old files' contents
+          fetch-depth: 0
+          filter: blob:none
       - uses: ./.github/actions/setup
       - name: "Build site (no precompression: no test reads the compressed siblings; placeholder imprint data)"
         run: |

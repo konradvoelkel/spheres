@@ -1,11 +1,12 @@
-"""The generators of the C-motivic stable stems 0 to 30 (`c_motivic_elements_to_20`, `c_motivic_elements_21_to_30`) against the last page of the
+"""The generators of the C-motivic stable stems 0 to 40 (`c_motivic_elements_to_20`, `c_motivic_elements_21_to_30`,
+`c_motivic_elements_31_to_40`) against the last page of the
 Adams spectral sequence over C, the values of the atlas and the classical generators (SPEC §13.39)."""
 
 from __future__ import annotations
 
 import json
 from collections import defaultdict
-from math import prod
+from math import gcd, prod
 from pathlib import Path
 from typing import Any
 
@@ -15,8 +16,12 @@ from atlas.checks_elements import combination
 from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parent.parent
-LAST = 30
-TABLES = ("c_motivic_elements_to_20", "c_motivic_elements_21_to_30")
+LAST = 40
+TABLES = (
+    "c_motivic_elements_to_20",
+    "c_motivic_elements_21_to_30",
+    "c_motivic_elements_31_to_40",
+)
 # the place of a class -> the stem and the filtration of the class that detects tau times its element
 HIDDEN_BY_TAU = {
     (s, f, w): (target[0], target[1])
@@ -66,9 +71,13 @@ def bases(rows: Rows, classical: dict[str, dict[str, Any]]) -> Cells:
         if e.get("basis"):
             s, w = e["source"]["s"], e["source"]["w"]
             out[s, w].append(e)
-            if classical.get(e["realizes_to"], {}).get("basis"):
+            c = classical.get(e["realizes_to"], {})
+            if c.get("basis"):
+                # {tau g^2} has order 8, its multiple bar kappa^2 has order 4
+                n = e["order"], c["order"]
+                below = e if "infinite" in n else {**e, "order": gcd(*n)}
                 for v in range(-6, w):
-                    out[s, v].append(e)
+                    out[s, v].append(below)
             for v in range(w - e.get("tau_torsion", 1) + 1, w):
                 out[s, v].append(e)
     return out
@@ -121,6 +130,13 @@ def test_every_class_left_is_named_or_a_multiple(
     if the element has all its multiples by tau there, and only in this one if tau kills the element; the exceptions are the hidden extensions
     by tau, where the multiple is detected by a class of higher filtration."""
     classes = {(x[0], x[1], high): low for x, high, low in survivors}
+    # two classes of one place: h_2 d_1, which stays in all lower weights, and h_1^4 h_5; f_1 and h_1^2 h_3 h_5, which both stay
+    assert len(survivors) == len(classes) + 2
+    only_there = {(x[0], x[1], high) for x, high, low in survivors if low}
+    forever_there = {
+        (x[0], x[1], high) for x, high, low in survivors if not low
+    }
+    assert only_there & forever_there == {(35, 5, 20)}
     hidden = HIDDEN_BY_TAU
     seen = set()
     for e in rows:
@@ -138,10 +154,15 @@ def test_every_class_left_is_named_or_a_multiple(
             assert forever == (e["realizes_to"] != "0"), e["name"]
             assert ("tau_torsion" in e) == (not forever), e["name"]
         else:
-            assert (e["realizes_to"] == "0") == (classes[at] == w), e["name"]
-            assert "tau_torsion" not in e
-    # h_1 c_0 d_0 in the degree (23, 8, 14) is no generator, but 4{h_2 g}
-    assert hidden.keys() - seen == {(23, 8, 14)}
+            # {h_2 e_0 g}: a hidden extension by tau starts at the last multiple of its class
+            goes_on = at in forever_there or (*at[:2], w - 1) in hidden
+            assert at in only_there or goes_on
+            if at != (35, 5, 20):
+                assert goes_on == (e["realizes_to"] != "0"), e["name"]
+            # nu{e_0^2} has a multiple by tau on the last page, but realizes to 0
+            assert ("tau_torsion" in e) == (at == (37, 9, 22)), e["name"]
+    # no generators: h_1 c_0 d_0 in the degree (23, 8, 14) detects 4{h_2 g}, and tau h_0 g^2 in (40, 9, 23) twice {tau g^2}
+    assert hidden.keys() - seen == {(23, 8, 14), (40, 9, 23)}
 
 
 def test_inverting_tau_gives_the_classical_generators(

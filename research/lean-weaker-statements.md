@@ -1,6 +1,6 @@
 # Lean statements that say less than their item
 
-2026-12-22. The list and the proposal for a note on the page; nothing of §3 is decided or built. The entry `classical_stable_pi_126_theta6` was the
+2026-12-22. The list, and the note on the page (§3, built). The entry `classical_stable_pi_126_theta6` was the
 occasion: its Lean statement said only that $\pi^s_{126}\neq0$, which already follows from the $3$-primary class of
 `classical_stable_pi_126_three_primary_beta_9_4`. It now says that some element does not have mod 2 Adams filtration $\geq3$
 (`lean/AtlasOfSpheres/Theory/Classical/AdamsFiltration.lean`; the file explains in words why this is the survival of $h_6^2$).
@@ -44,6 +44,8 @@ the list: there the text often names generators too, but the statement gives the
 | `abh_s2_first_stem_char0` | the suspension, whose kernel the text names; that the extension *is* the first stem of $S^{3+d,d}$ (Lean has two separate surjections) |
 | `c2_fixed_points_split_below_target` | the map and its section are in Lean; the kernel and the formula for $b=1$ are not |
 | `mspin_4_splitting`, `mspin_8_splitting` | an isomorphism of schemes; Lean has isomorphisms of the homotopy sheaves, for each $(a,b)$ by itself, like every direct-sum rule |
+| `eval_mspin_split` | a section of the map of spaces; Lean has, for each $(a,b)$ by itself, that the map is onto and for $a>b$ a homomorphism that is a section |
+| `stab_mspin_iso`, `stab_mspin_pi2`, `eval_msl_2_iso`, `eval_msp_2_iso`, `msl_in_mspin_iso`, `msp_in_mspin_iso`, `mg2_in_mspin_iso` | an isomorphism of sheaves; Lean says bijective on the sections over the base field, as for `stab_msl_iso`. For `msl_in_mspin_iso` and `msp_in_mspin_iso` the sheaves are proved isomorphic too (`isPiEquivalence_motSLInSpinMap`, `isPiEquivalence_motSpFourSpin`) |
 
 **The text says that an extension does not split, Lean says only that the group is an extension**, as the value in the data does: `mexc_e6_pi5_low`, `mexc_f4_pi4_low`, `s_p_2_first_stem_low` (found on 2026-12-27
 when they got their statements; the other extensions of the atlas were not gone through). A faithful statement needs "no exact sequence with these ends and this middle has a section".
@@ -54,17 +56,10 @@ when they got their statements; the other extensions of the atlas were not gone 
 **The same shape, nothing missing**: `imw_s2_s3_nonvanishing`, `imw_s2_s3_contains_z3`, `imw_s2_s3_contains_z15`, `mahowald_image_of_j_nonvanishing` (they claim no more than
 that the groups are nonzero or contain $\mathbb{Z}/n$).
 
-## 3. Proposal: a note on the page
+## 3. The note on the page
 
-An optional field `lean.weaker` for entries, families and tables: one sentence that says what the Lean statement leaves out. Where it is set, the page
-shows under the statement
+Built on 2026-12-27 on Konrad's word: the field `lean_weaker` (SPEC §5.7), set on all items of §2 and on those with the same shapes that were found with it, and `tests/test_lean_weaker.py`. None of the statements is proved today (`lean/proved.txt`).
 
-> The Lean statement is weaker than the text: it says only that the group contains an element of order 2, not that this element is $\theta_5$.
-
-A proof of such a statement would not prove the item, so "proved in Lean" would have to read "a weaker statement is proved in Lean" there. None of the
-statements above is proved today (`lean/proved.txt`). A test can require the field for every statement of the three shapes of §1, with an
-explicit "nothing missing" for the last group, so that a new item cannot slip through.
-
-Order of work: the field and the test; then $\theta_5$ and the $2$-primary parts, which need no new notion; then the items about the image of $J$ (38 statements), for which
+What is left, the faithful statements themselves, in this order: $\theta_5$ and the $2$-primary parts, which need no new notion; then the items about the image of $J$ (38 statements), for which
 `JSuspension.stableJHom` is there. `scripts/atlas/lean_maps.py` still refuses the map rules of `stable_j_homomorphism` with the reason "has no Lean
 definition yet"; that is to be looked at in the same step.

@@ -32,6 +32,16 @@ test("plainmath: group values and indices as KaTeX reads them", () => {
     "i\\ge3",
     "x\\neq 0",
     "\\operatorname{char}k\\ne2",
+    "f'",
+    "\\nu_6'\\sigma",
+    "\\alpha_{18}''",
+    "\\hat{x}",
+    "\\bar\\nu_6",
+    "\\bar{\\varepsilon}_3'",
+    "\\equiv0\\pmod4",
+    "n\\equiv2\\pmod{12}",
+    "k\\equiv43\\bmod{44}",
+    "3\\nmid n",
   ]) {
     const p = plainTex(s, M);
     assert.ok(p, `plain: ${s}`);
@@ -45,11 +55,10 @@ test("plainmath: what it does not read is left to KaTeX", () => {
   for (const s of [
     "\\frac{1}{2}",
     "a\\colon b",
-    "f'",
-    "\\hat{x}",
+    "f'^2",
+    "\\hat{xy}",
     "\\text{if } n",
     "\\mathcal{O}",
-    "\\equiv0\\pmod4",
     "x\\mapsto y",
     "\\left(x\\right)",
     "\\mathbb{Z",
@@ -70,7 +79,7 @@ test("plainmath: extracted text reads as TeX (hidden _ and ^, braces around long
 test("md.tex: a negated relation KaTeX draws is one character, no private-use glyph", () => {
   for (const [s, c] of [
     ["i\\not\\equiv1\\pmod 8", "≢"],
-    ["\\bar\\kappa^4\\neq0", "≠"],
+    ["\\overline{\\kappa}^4\\neq0", "≠"],
   ]) {
     const h = tex(s);
     assert.doesNotMatch(h, /\uE020/, s);

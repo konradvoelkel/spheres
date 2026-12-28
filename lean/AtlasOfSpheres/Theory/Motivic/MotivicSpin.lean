@@ -21,8 +21,9 @@ TauCeti only, no `sorry`, no axioms beyond the standard three. For the atlas `mo
 ## What is not proved
 
 * That this functor is the simply connected Chevalley group scheme of type `B` or `D`, or a smooth
-  affine group scheme at all; that it is a double covering of the split `SOₙ`; the coincidences
-  `Spin₃ = SL₂`, `Spin₅ = Sp₄`, `Spin₆ = SL₄`.
+  affine group scheme at all; that it is a double covering of the split `SOₙ`. The coincidences
+  `Spin₃ = SL₂`, `Spin₅ = Sp₄` and `Spin₆ = SL₄` are proved in `SpinCoincidences.lean` and
+  `SpinCoincidenceSix.lean`.
 * Any homotopy sheaf.
 -/
 
@@ -46,6 +47,7 @@ def splitForm (R : Type u) [CommRing R] (n : ℕ) : QuadraticForm R (SplitModule
       ((LinearMap.proj j).comp ((LinearMap.snd R _ _).comp (LinearMap.snd R _ _)))
       ((LinearMap.proj j).comp ((LinearMap.snd R _ _).comp (LinearMap.snd R _ _)))
 
+/-- The value of the split form: $`\sum x_i y_i + \sum z_j^2`. -/
 lemma splitForm_apply (R : Type u) [CommRing R] (n : ℕ) (v : SplitModule R n) :
     splitForm R n v = ∑ i, v.1 i * v.2.1 i + ∑ j, v.2.2 j * v.2.2 j := by
   simp [splitForm]
@@ -99,6 +101,7 @@ variable {R A B : Type u} [CommRing R] [CommRing A] [CommRing B] (n : ℕ)
 def splitModuleMap (f : R →+* A) (v : SplitModule R n) : SplitModule A n :=
   (f ∘ v.1, f ∘ v.2.1, f ∘ v.2.2)
 
+/-- The split form is compatible with a ring homomorphism. -/
 lemma splitForm_map (f : R →+* A) (v : SplitModule R n) :
     splitForm A n (splitModuleMap n f v) = f (splitForm R n v) := by
   simp [splitForm_apply, splitModuleMap]
@@ -122,12 +125,14 @@ def cliffordMap (f : R →+* A) : SplitClifford R n →+* SplitClifford A n :=
       rw [CliffordAlgebra.ι_sq_scalar, splitForm_map]
       rfl⟩).toRingHom
 
+/-- The map of Clifford algebras on a vector. -/
 lemma cliffordMap_ι (f : R →+* A) (v : SplitModule R n) :
     cliffordMap n f (CliffordAlgebra.ι _ v) = CliffordAlgebra.ι _ (splitModuleMap n f v) := by
   let _ : Algebra R (SplitClifford A n) :=
     ((algebraMap A (SplitClifford A n)).comp f).toAlgebra' fun r x ↦ Algebra.commutes (f r) x
   exact CliffordAlgebra.lift_ι_apply _ _ v
 
+/-- The map of Clifford algebras on a scalar. -/
 lemma cliffordMap_algebraMap (f : R →+* A) (r : R) :
     cliffordMap n f (algebraMap R _ r) = algebraMap A _ (f r) := by
   let _ : Algebra R (SplitClifford A n) :=
@@ -146,9 +151,11 @@ lemma clifford_ringHom_ext {C : Type u} [Ring C] {g h : SplitClifford R n →+* 
   | mul a b ha hb => rw [map_mul, map_mul, ha, hb]
   | add a b ha hb => rw [map_add, map_add, ha, hb]
 
+/-- The identity of `R` induces the identity on the Clifford algebra. -/
 lemma cliffordMap_id : cliffordMap n (RingHom.id R) = RingHom.id _ :=
   clifford_ringHom_ext n (fun r ↦ cliffordMap_algebraMap n _ r) fun v ↦ cliffordMap_ι n _ v
 
+/-- The map of Clifford algebras is compatible with composition. -/
 lemma cliffordMap_comp (f : R →+* A) (g : A →+* B) :
     cliffordMap n (g.comp f) = (cliffordMap n g).comp (cliffordMap n f) :=
   clifford_ringHom_ext n
@@ -157,6 +164,7 @@ lemma cliffordMap_comp (f : R →+* A) (g : A →+* B) :
       rw [RingHom.comp_apply, cliffordMap_ι, cliffordMap_ι, cliffordMap_ι]
       rfl
 
+/-- The map of Clifford algebras commutes with the reversal. -/
 lemma cliffordMap_reverse (f : R →+* A) (x : SplitClifford R n) :
     cliffordMap n f (CliffordAlgebra.reverse x) = CliffordAlgebra.reverse (cliffordMap n f x) := by
   induction x using CliffordAlgebra.induction with
@@ -165,6 +173,7 @@ lemma cliffordMap_reverse (f : R →+* A) (x : SplitClifford R n) :
   | mul a b ha hb => simp only [CliffordAlgebra.reverse.map_mul, map_mul, ha, hb]
   | add a b ha hb => simp only [map_add, ha, hb]
 
+/-- The map of Clifford algebras preserves the even part. -/
 lemma cliffordMap_even (f : R →+* A) {x : SplitClifford R n}
     (hx : x ∈ CliffordAlgebra.evenOdd (splitForm R n) 0) :
     cliffordMap n f x ∈ CliffordAlgebra.evenOdd (splitForm A n) 0 := by

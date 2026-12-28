@@ -63,7 +63,7 @@ Konrad, 2026-12-21, all as proposed:
 
 ## 5. Open: Ext, differentials, extensions
 
-- **P6, over ℂ.** Differentials and hidden extensions to stem 30 are on `/ext/motivic-c/`, and give the values the atlas has (SPEC §13.38). Open: the stems from 31 on, with the same two sources; the hidden extensions as items with
+- **P6, over ℂ.** Differentials and hidden extensions to stem 40 are on `/ext/motivic-c/`, and give the values the atlas has (SPEC §13.38). Open: the stems from 41 on, with the same two sources; the hidden extensions as items with
   relations between elements over ℂ; a few are in. Classically this is done at 2 by another way: `scripts/tables/low_stems.py` derives the
   groups to stem 29 (SPEC §13.52).
 - **P7, over ℝ.** Ext, the printed tables of differentials and hidden extensions, and the groups they give in part are in (SPEC §13.58). Open: whether Tables 5, 7 and 8 of Belmont–Isaksen are complete, and the
@@ -89,13 +89,7 @@ In: the stable stems 0 to 60, the stems 0 to 30 over ℂ with their complex real
 
 What holds for the atlas that is built, `classical_spectra` with ko, ku, tmf and the $K(1)$-local sphere at 2, 3, 5 and 7, is in `SPEC.md` §13.40. What was read, with locators, is in `research/spectra-reading.md`.
 
-- **W6, what is left.** Undecided: whether the page of a stem names its $v_1$-periodic part, the target of the unit map to the $K(1)$-local sphere.
-- **W7.** `motivic_kgl` and `motivic_kq` over fields. Their values are symbols of the base ($K$-groups, Grothendieck–Witt and Witt groups), concrete over ℂ, ℝ and finite fields. What the sources read so far give (`research/spectra-reading.md` §4 and §5):
-  - *kgl, with a source*: $\pi_{s,w}=K_{s-2w}(k)$ for $w\geq0$ and $0$ for $s<w$; over $\mathbb{F}_q$ the groups of Quillen; over ℂ and ℝ only completed or with finite coefficients.
-  - *kgl, missing*: weights $w<0$ with $s\geq w$, that is, half of the grid.
-  - *kq, with a source*: $0$ for $s<w$, the 0-line, the 1-line up to one extension; over ℂ, completed at 2, the whole ring (Belmont–Isaksen–Kong); over $\mathbb{F}_q$ with $q\equiv1\bmod4$ the even weights (Morris).
-  - *kq, missing*: a source for $\pi_{s,w}=GW^{[-w]}_{s-2w}$ in weights $w\geq0$, which would give the symbols; ℝ, where only charts were found; $q\equiv3\bmod4$, where Kylling's computation is about the effective cover and leaves the convergence open.
-  - *To decide*: whether to build with these gaps shown as open cells, and whether ℂ and ℝ show completed groups under the integral symbol of a general field.
-- **W8.** The covers. Those of $KGL$ are shifts of $kgl$, $f_qKGL\simeq\Sigma^{2q,q}kgl$ (from Bachmann, arXiv 1610.01346v3, Lemma 8), so a rule of `motivic_kgl`, and it waits for that atlas. The very effective covers of $KQ$ come in three kinds up to periodicity, $\tilde f_{n+4}\simeq\Sigma^{8,4}\tilde f_n$ and $\tilde f_3=\tilde f_4$: $kq$,
+- **W7** is built as one atlas, `motivic_spectra` (SPEC §13.62). Missing sources, shown as open or empty cells: kgl in the weights $w<0$ with $s\geq w$; kq over ℝ, where only charts were found; a general source for $\pi_{s,w}(\mathbf{kq})=GW^{[-w]}_{s-2w}$ in weights $w\geq0$; the odd weights of kq over $\mathbb{F}_q$, where Kylling's computation is about the effective cover and leaves the convergence open.
+- **W8.** The covers. Those of $KGL$ are shifts of $kgl$, $f_qKGL\simeq\Sigma^{2q,q}kgl$ (from Bachmann, arXiv 1610.01346v3, Lemma 8), so a rule of `motivic_spectra`. The very effective covers of $KQ$ come in three kinds up to periodicity, $\tilde f_{n+4}\simeq\Sigma^{8,4}\tilde f_n$ and $\tilde f_3=\tilde f_4$: $kq$,
   $\tilde f_1KQ$ and $\Sigma^{4,2}ksp$ (Bachmann, arXiv 1610.01346v3, Thm 16; Morris, arXiv 2506.16672v3, §3.2; both read). Proposal K3: rows for $kq$ and $ksp$, $\tilde f_1KQ$ open with a reason (no computation of it was found), and the rule.
 - **Later:** $kR$, $ko_{C_2}$ and their like beside the $C_2$-equivariant stems.

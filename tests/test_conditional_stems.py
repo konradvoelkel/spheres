@@ -2055,6 +2055,12 @@ def test_the_overview_of_all_stems_is_that_of_the_lean_files() -> None:
     assert set(range(1, 99)) <= whole.keys() | two
     assert f"{len(whole)} stems have a theorem on the whole group" in note
     assert len(only_two) == 9
+    # the numbers in the section on /lean/
+    page = (ROOT / "web/site/pages/lean.mjs").read_text(encoding="utf-8")
+    assert (
+        f"CONDITIONAL = {{ whole: {len(whole)}, onlyAtTwo: {len(only_two)}, "
+        "all: 98 }" in page
+    )
 
 
 def test_the_four_groups_of_the_stem_95_are_those_of_the_entry() -> None:

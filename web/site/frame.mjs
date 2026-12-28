@@ -1,4 +1,5 @@
 // The page frame: menu, subnavigation, preview image, footer; page() adds a page to the output.
+import { FONT_DIR, SITE_DIR } from "./assets.mjs";
 import { join } from "node:path";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { esc } from "../lib/md.mjs";
@@ -12,6 +13,7 @@ import { descText, markScripts, plainLabel, untilStable } from "./text.mjs";
 import { pageMeta, pages, writePage } from "./output.mjs";
 import { ATLAS_BUTTON } from "./console.mjs";
 import { atlasCanon, atlasHead } from "./group-index.mjs";
+import { pageDate } from "./dates.mjs";
 import { breadcrumbs, jsonLd } from "./jsonld.mjs";
 import { EXT_FILES } from "./ext.mjs";
 
@@ -94,7 +96,7 @@ const groupOf = (path) => GROUPS.find(([, ps]) => ps.some(([p]) => p === path));
 
 const preloadFont = (url) => `<link rel="preload" href="${url}" as="font" type="font/woff2" crossorigin>\n`;
 // The site's text font in the two weights every page starts with (the others follow with the style sheet).
-const TEXT_PRELOAD = ["Regular", "Bold"].map((w) => preloadFont(`/assets/fonts/NotoSans-${w}.woff2`)).join("");
+const TEXT_PRELOAD = ["Regular", "Bold"].map((w) => preloadFont(`${FONT_DIR}/NotoSans-${w}.woff2`)).join("");
 // The two KaTeX fonts nearly every formula uses; preloaded where formulas are, so that the fallback font katex.min.css
 // shows meanwhile (font-display: swap, rewritten when it is copied below) is seldom seen.
 // Formulas written as plain HTML (plainmath.mjs) have the class "katex ktx"; ℤ and its kin are in KaTeX_AMS.
@@ -103,11 +105,12 @@ const KATEX_PRELOAD = (body) =>
     ? ["KaTeX_Main-Regular", "KaTeX_Math-Italic", ...(body.includes("mathbb") ? ["KaTeX_AMS-Regular"] : [])]
     : []
   )
-    .map((f) => preloadFont(`/assets/katex/fonts/${f}.woff2`))
+    .map((f) => preloadFont(`${FONT_DIR}/katex/fonts/${f}.woff2`))
     .join("");
 
 /**
  * title: the page's own title; " · Atlas of Spheres" is appended unless fullTitle.
+ * searchTitle: what <title> says in place of it, where the page's own title ("Notes") does not name the subject.
  * noindex: utility pages (forms, lists loaded by JavaScript) stay out of search and the sitemap; "follow" says so.
  * ld: schema.org data for this page (without @context).
  * text: a sided page of prose keeps the line length of a narrow one.
@@ -199,6 +202,7 @@ export function page(
   path,
   {
     title,
+    searchTitle = title,
     fullTitle = false,
     description,
     body,
@@ -232,16 +236,17 @@ export function page(
   const head0 = (group ?? groupOf(`/${top}/`))?.[1][0][0];
   const current = head0 ?? (path === "/" || atlas ? "/" : `/${top}/`);
   const name = descText(title);
+  const searched = descText(searchTitle);
   const meta = {
     // the site's name only where the title leaves room for it (search results cut titles at about 60 characters)
-    title: fullTitle || name.length > 50 ? name : `${name} · ${SITE}`,
+    title: fullTitle || searched.length > 50 ? searched : `${searched} · ${SITE}`,
     description: descText(description),
     canonical,
     noindex,
     og: ogImage(path)?.[0],
-    // the newest date of the items the page shows; none on a page of text: the build's date, which stood there, changes
-    // with every deploy and says nothing (SEO audit 2026-12-16)
-    lastmod,
+    // when the content of the page last changed (dates.mjs), never the build's date, which changes with every deploy and says
+    // nothing (SEO audit 2026-12-16)
+    lastmod: lastmod ?? pageDate(path),
   };
   pageMeta.set(path, meta);
   const jsonld = jsonLd(ld || breadcrumbs(defaultTrail(path, name)));
@@ -261,9 +266,9 @@ export function page(
       backdrop +
       `<main id="main"${width}>\n${main}\n${downloads(path, canonical)}</main>\n` +
       FOOTER +
-      (script ? '<script type="module" src="/assets/app.js"></script>\n' : "") +
-      (module ? `<script type="module" src="/assets/${module}"></script>\n` : "") +
-      '<script type="module" src="/assets/download.js"></script>\n</body>\n</html>\n',
+      (script ? `<script type="module" src="${SITE_DIR}/app.js"></script>\n` : "") +
+      (module ? `<script type="module" src="${SITE_DIR}/${module}"></script>\n` : "") +
+      `<script type="module" src="${SITE_DIR}/download.js"></script>\n</body>\n</html>\n`,
   );
 }
 
@@ -323,8 +328,9 @@ function modulesOf(file, seen = new Set()) {
     if (!seen.has(imported)) modulesOf(imported, seen.add(imported));
   return seen;
 }
-const modulePreload = (url) => `<link rel="modulepreload" href="${esc(url)}">`;
-const preloads = (files) => files.map((file) => modulePreload(`/assets/${file}`)).join("");
+const modulePreload = (url, media) =>
+  `<link rel="modulepreload" href="${esc(url)}"${media ? ` media="${media}"` : ""}>`;
+const preloads = (files) => files.map((file) => modulePreload(`${SITE_DIR}/${file}`)).join("");
 const PRELOAD = preloads([...modulesOf("download.js")]); // on every page
 const APP_PRELOAD = preloads([...modulesOf("app.js").difference(modulesOf("download.js"))]);
 
@@ -334,7 +340,7 @@ function head(path, name, { title, description, canonical, noindex }, { content,
   const meta = (key, value) => `<meta name="${key}" content="${value}">`;
   const og = (key, value) => `<meta property="og:${key}" content="${value}">`;
   const image = ogImage(path);
-  const gridData = /<table id="grid"[^>]* data-src="([^"]+)"/.exec(content)?.[1];
+  const [, gridData, gridNext] = /<table id="grid"[^>]* data-src="([^"]+)"(?: data-next="([^"]+)")?/.exec(content) ?? [];
   // the page's own JSON in the head too, so a program or agent that reads the HTML finds it without guessing
   const json = path === "/404/" ? null : dataHref(path);
   const lines = [
@@ -368,12 +374,14 @@ function head(path, name, { title, description, canonical, noindex }, { content,
       // the browser's bar in the page's own background (01-colours.css, --bg), light and dark
       '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">' +
       '<meta name="theme-color" content="#111417" media="(prefers-color-scheme: dark)">',
-    '<script src="/assets/theme.js"></script>',
+    `<script src="${SITE_DIR}/theme.js"></script>`,
     PRELOAD,
     script && APP_PRELOAD + (gridData ? modulePreload(`/assets/data/${gridData}`) : ""),
-    `${TEXT_PRELOAD}${KATEX_PRELOAD(content)}<link rel="stylesheet" href="/assets/katex/katex.min.css">`,
-    '<link rel="stylesheet" href="/assets/style.css">',
-    content.includes(" data-js") && '<noscript><link rel="stylesheet" href="/assets/nojs.css"></noscript>',
+    // drawn at once where it is not a phone (explorer.js)
+    script && gridNext && modulePreload(`/assets/data/${gridNext}`, "(min-width: 48.01rem)"),
+    `${TEXT_PRELOAD}${KATEX_PRELOAD(content)}<link rel="stylesheet" href="${FONT_DIR}/katex/katex.min.css">`,
+    `<link rel="stylesheet" href="${SITE_DIR}/style.css">`,
+    content.includes(" data-js") && `<noscript><link rel="stylesheet" href="${SITE_DIR}/nojs.css"></noscript>`,
   ];
   return `${lines.filter(Boolean).join("\n")}\n${jsonld}</head>\n`;
 }
@@ -384,7 +392,7 @@ function header(current) {
   );
   return (
     '<header class="site">\n' +
-    `<a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="30" height="30">${SITE}</a>\n` +
+    `<a class="brand" href="/"><img src="${SITE_DIR}/logo-mark.svg" alt="" width="30" height="30">${SITE}</a>\n` +
     `<nav aria-label="Main">${links.join("")}</nav>\n` +
     '<button type="button" class="theme" data-theme-switch hidden>' +
     '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">' +

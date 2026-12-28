@@ -3,6 +3,7 @@ import { generatorsLine, lieGroupLine } from "../elements.mjs";
 import { leanAnchor, leanDefAnchor, proofLabel, proofShort } from "../../lib/lean.mjs";
 import { esc, inline, tex } from "../../lib/md.mjs";
 import { templateTex } from "../../lib/raw-formula.mjs";
+import { runs } from "../../lib/runs.mjs";
 import { asciiTex } from "../../lib/groups.mjs";
 import { isSphereAtlas, isSpectra } from "../../lib/signs.mjs";
 import { ORIGIN } from "../config.mjs";
@@ -43,11 +44,12 @@ import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { citeBox } from "../citation.mjs";
 import { minus } from "../about-values.mjs";
+import { byRow, groupName, tableScope } from "../table-scope.mjs";
 import { coordsOf } from "../grid-data.mjs";
 import { alsoWritten, baseFacts, boundsHtml, itemTitle, relatedList, valueBlock } from "../item-parts.mjs";
 import { crumb, itemDate, itemH1, itemMeta, LOC_WORD, overBase, supersededBanner, verifNote } from "../item-search.mjs";
 import { ADAPTER, adapterLine, GLOSSARY_PAGE, stmtBlock } from "../lean-blocks.mjs";
-import { LEAN_LEGEND, leanFacts, leanSection, leanTitle, provedOf } from "../efforts.mjs";
+import { LEAN_LEGEND, leanFacts, leanSection, leanTitle, provedOf, weakerHtml } from "../efforts.mjs";
 
 /** What the table states, in its own words, and the definitions its Lean statements use: the text that tells a table's Lean
  *  page from the others (SEO report 2026-12-09: the pages looked alike), above the facts and the code. */
@@ -113,6 +115,7 @@ function tableLeanPage(t) {
       "page</a>.</p>\n" +
       `${leanTableIntro(t, ss)}\n` +
       `${leanFacts(ss)}\n` +
+      `${weakerHtml(t.id)}\n` +
       `${adapterLine(ss)}\n` +
       `${ss.map((s) => stmtBlock(s, false)).join("")}\n` +
       `<details class="lean"><summary>How these statements are made</summary>${LEAN_LEGEND}</details>`,
@@ -228,10 +231,42 @@ for (const e of B.entries) {
   page(`${atlasPath(e.atlas)}e/${e.id}/`, { ...itemMeta(e, "entry"), body, script: true });
 }
 
+// A list of more cells than this is given as ranges: one page listed 8,054 of them one by one (2026-12-27).
+const LISTED_CELLS = 200;
+/** The cells a family gives: each one, or where they are many the ranges of the last index for each sphere or group. */
+function cellsShown(f, a) {
+  const head = `<h2>Cells shown (${fmtN(f.cells.length)})</h2>`;
+  if (f.cells.length > LISTED_CELLS && a.source_keys.length === 1 && !a.paged) return head + cellRanges(f, a);
+  const rows = [...Map.groupBy(f.cells, (c) => c.page)].map(
+    ([pk, cs]) =>
+      `<tr><td><a href="${pageUrl(f.atlas, pk)}">` +
+      (a.paged ? tex(a.pages.find((p) => p.key === pk)?.sphere_tex || "", false, f.id) : inline(a.label, f.id)) +
+      "</a></td><td>" +
+      cs.map((c) => `<a href="${cellUrl(f.atlas, pk, c.target, c.source)}">${tex(c.latex, false, f.id)}</a>`).join(", ") +
+      "</td></tr>",
+  );
+  return `${head}<div class="tablewrap"><table><tbody>${rows.join("")}</tbody></table></div>`;
+}
+function cellRanges(f, a) {
+  const [key] = a.source_keys;
+  const one = new Set(f.cells.map((c) => c.latex)).size === 1;
+  const link = (c) => `<a href="${cellUrl(f.atlas, c.page, c.target, c.source)}">${c.source[key]}</a>`;
+  const run = ([x, y, step, n]) =>
+    (n === 1 ? link(x) : step === 1 ? `${link(x)} to ${link(y)}` : `${link(x)}, ${x.source[key] + step}, …, ${link(y)}`) +
+    (one ? "" : `: ${tex(x.latex, false, f.id)}`);
+  const rows = [...Map.groupBy(f.cells, (c) => a.target_keys.map((k) => `${k} = ${c.target[k]}`).join(", "))].map(([name, cs]) => {
+    const sorted = cs.toSorted((x, y) => x.source[key] - y.source[key]);
+    return `<tr><th scope="row">${name}</th><td>${runs(sorted, (c) => c.source[key], (c) => c.latex).map(run).join(one ? ", " : "; ")}</td></tr>`;
+  });
+  return (
+    `<p>The cells as ranges of ${key}${one ? `; ${f.cells[0].latex.trim() === "?" ? "the group is open" : `the value is ${tex(f.cells[0].latex, false, f.id)}`} in each` : ""}. ` +
+    "A number leads to its cell in the grid; the raw data at the end of the page list every cell.</p>" +
+    `<div class="tablewrap"><table><thead><tr><th scope="col">${a.target_keys.join(", ")}</th><th scope="col">${key}</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`
+  );
+}
+
 for (const f of B.families) {
   const a = atlases[f.atlas];
-  const byPage = {};
-  for (const c of f.cells) (byPage[c.page] ??= []).push(c);
   const exprs = (o) =>
     Object.entries(o || {})
       .map(([k, x]) => `${k} = ${x}`)
@@ -258,66 +293,16 @@ for (const f of B.families) {
     (f.sketch ? `<h2>Sketch</h2><p>${inline(f.sketch, f.id)}</p>` : "") +
     "\n" +
     `<h2 id="citations">Citations</h2>${citeList(f.citations, f.id)}<h2>Techniques</h2>${techList(f.techniques)}\n` +
-    `<h2>Cells shown (${f.cells.length})</h2><div class="tablewrap"><table><tbody>` +
-    Object.entries(byPage)
-      .map(
-        ([pk, cs]) =>
-          `<tr><td><a href="${pageUrl(f.atlas, pk)}">` +
-          (a.paged ? tex(a.pages.find((p) => p.key === pk)?.sphere_tex || "", false, f.id) : inline(a.label, f.id)) +
-          "</a></td><td>" +
-          cs
-            .map((c) => `<a href="${cellUrl(f.atlas, pk, c.target, c.source)}">${tex(c.latex, false, f.id)}</a>`)
-            .join(", ") +
-          "</td></tr>",
-      )
-      .join("") +
-    "</tbody></table></div>\n" +
+    `${cellsShown(f, a)}\n` +
     `${actions(f, false)}\n` +
     `<h2 id="lean">Lean</h2>${leanSection(f.id)}\n` +
     `${citeBox(f)}`;
   page(`${atlasPath(f.atlas)}f/${f.id}/`, { ...itemMeta(f, "family"), body, script: true });
 }
 
-/** The Lie group of a cell of SU(n), SO(n), Sp(n) or the exceptional groups, or the spectrum: "SO(10)", "G₂", "tmf". */
-const groupName = (c) => plainLabel(c.group_tex.replace(/^.*?\}\((.*)\)$/, "$1"));
-/** One cell for each Lie group or spectrum of a table, in the order of their numbers (`t`: the index that holds it). */
-const byRow = (cs, t) =>
-  [...new Map(cs.map((c) => [c.target[t], c])).values()].sort((x, y) => x.target[t] - y.target[t]);
-/** "G₂", "G₂ and F₄", "SO(10) to SO(16)". */
-const listed = (xs) => (xs.length > 2 ? `${xs[0]} to ${xs.at(-1)}` : xs.join(" and "));
-
 /** A table's answer: how many groups it gives, over which indices, laid out how, from which source. */
 function tableAnswer(t, matrix) {
-  const a = atlases[t.atlas];
   const cs = t.cells_rendered;
-  const sk = a.source_keys;
-  const tk = a.target_keys;
-  const span = (v, xs) => {
-    const lo = Math.min(...xs);
-    const hi = Math.max(...xs);
-    return lo === hi ? `${v} = ${minus(lo)}` : `${v} from ${minus(lo)} to ${minus(hi)}`;
-  };
-  const scope = !cs.length
-    ? ""
-    : !isSphereAtlas(t.atlas)
-      ? `, for ${listed(byRow(cs, tk[0]).map(groupName))}, in ${span(
-          `degree ${sk[0] === "a" ? "i" : sk[0]}`,
-          cs.map((c) => (sk[0] === "a" ? c.source.a - c.source.b : c.source[sk[0]])), // the split groups are indexed by (a, b), i = a − b
-        )}`
-      : sk.length === 1 && tk.length === 1
-        ? `, for ${span(
-            tk[0],
-            cs.map((c) => c.target[tk[0]]),
-          )} and stems ${span(
-            "k",
-            cs.map((c) => c.source[sk[0]] - c.target[tk[0]]),
-          )}`
-        : sk.length === 1 && !tk.length
-          ? `, in stems ${span(
-              sk[0],
-              cs.map((c) => c.source[sk[0]]),
-            )}`
-          : "";
   const st = BOUND_ONLY.has(t.id)
     ? ", bounds only"
     : settledWords(t)
@@ -327,7 +312,7 @@ function tableAnswer(t, matrix) {
         : "";
   return answerP(
     `This table gives ${fmtN(cs.length)} ${esc(homotopyGroups(t.atlas, cs.length))}` +
-      `${scope}${st}` +
+      `${tableScope(t)}${st}` +
       (isOwn(t) && !settledWords(t) ? ", concluded here from the sources cited" : ""),
     t,
   );

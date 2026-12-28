@@ -12,11 +12,31 @@ The first stable version of the Atlas of Spheres, with a DOI. Until then every r
 
 What v1.0.0 will contain, counted on this build:
 
-- {{atlases}} atlases (motivic unstable and stable, η-periodic, classical unstable and stable, $C_2$-equivariant unstable and stable, étale; the groups $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ and the exceptional groups; the spectra ko, ku and tmf and the $K(1)$-local sphere), joined by {{maps}} maps and {{map_rules}} map rules that carry values and constraints across;
+- {{atlases}} atlases (motivic unstable and stable, η-periodic, classical unstable and stable, $C_2$-equivariant unstable and stable, étale; the groups $\operatorname{SU}(n)$, $\operatorname{SO}(n)$, $\operatorname{Sp}(n)$ and the exceptional groups, also $C_2$-equivariant and motivic; the spectra ko, ku and tmf and the $K(1)$-local sphere, and the motivic spectra kq and kgl), joined by {{maps}} maps and {{map_rules}} map rules that carry values and constraints across;
 - {{entries}} entries, {{families}} families, {{rules}} rules and {{tables}} source tables with {{table_cells}} cells, each with its sources at a theorem, table or page, its status in the literature and how far the atlas has checked it;
 - the [open problems](/open/), the [Lean statements](/lean/) of the proved results, the [notes](/notes/) on why the numbers are what they are, and the [corrections](/corrections/): misprints and disagreements in the literature, with what the atlas enters;
 - the first [proofs in Lean](/lean/), of classical, $C_2$-equivariant and motivic values and of values of the groups;
 - the whole dataset as [atlas.json](/atlas.json) and every cell as [data files](/data/), under CC BY 4.0.
+
+## v0.11.0 — 27 December 2026, a preview
+
+**What the atlas adds.** A new page, [New results](/new-results/), collects what we conclude ourselves: what was known before, what we add, how, and how far to trust it. No expert has refereed these results, and some rest on data that we did not compute again; the page says which are the least certain.
+
+**Stable stems.** The atlas now gives whole groups in eleven more stems from 85 to 110, for example $\pi_{85}^s$ and $\pi_{110}^s$. The first stem without a group is [95](/first-unknown-stable-stem/), where four groups remain possible.
+
+**Unstable groups.** Several hundred groups are new. At the prime 2 they lie in the stems 33 to 50; most of these rest on a preprint of Baer whose proofs we did not check. Between the stems 35 and 89 there are whole groups near the stable range, for example $\pi_{125}(S^{63})$. More [$C_2$-equivariant groups](/c2-unstable/) and more groups of [$\operatorname{SU}(n)$](/su/), [$\operatorname{SO}(n)$](/so/) and [$\operatorname{Sp}(n)$](/sp/) are in too.
+
+**New atlases.** The split groups [$\operatorname{SL}_n$](/motivic-sl/), [$\operatorname{Sp}_{2n}$](/motivic-sp/), [$\operatorname{Spin}_n$](/motivic-spin/) and [$G_2$ to $E_8$](/motivic-exceptional/) as motivic spaces, the compact groups [with an involution](/c2-su/), and [spectra other than the sphere](/classical-spectra/): $ko$, $ku$ and $tmf$. Their motivic relatives [$\mathbf{kq}$ and $\mathbf{kgl}$](/motivic-spectra/), hermitian and algebraic $K$-theory, have cells left open where we found no source.
+
+**Motivic stable stems.** Over $\mathbb{C}$ the [Adams spectral sequence](/ext/motivic-c/) is there up to stem 40, with differentials, hidden extensions, groups and generators.
+
+**Forty new essays.** Among them are [the history](/notes/history/) of the subject told through the works we use, [why quadratic forms appear](/notes/why-quadratic-forms/) in motivic homotopy theory, [braids and the homotopy groups of $S^2$](/notes/braids/), [knots](/notes/knots/) and [four-manifolds](/notes/four-manifolds/). The [notes page](/notes/) suggests three ways in.
+
+**Lean.** The Steinberg relation in motivic homotopy is proved in [Lean](/lean/), in a form for motivically fibrant spaces; that this is the usual statement is so far only on paper. The homotopy groups of $F_4$ in degrees 1 to 5 are proved too. That makes 213 statements proved, after 158. For the new stable stems, Lean checks [the steps from named hypotheses to the groups](/lean/#conditional), not the hypotheses. A page now says so when its Lean statement is weaker than its text.
+
+**Easier to use.** Pages are lighter and shorter, and "Go to a group" on the home page finds a group by its name.
+
+**Thanks.** Our thanks to Alon Amit, who pointed us to the papers of Thomeier and Toda on the unstable groups. With Claude, he compared our groups with his own data: all 910 of our 3-primary groups up to stem 79, and 265 groups and 57 orders near the stable range in the stems 34 to 89. No difference was found.
 
 ## v0.10.0 — 23 December 2026, a preview
 

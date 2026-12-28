@@ -1039,8 +1039,50 @@ def test_maps_into_the_stable_split_groups_are_functions_on_sets() -> None:
         "stab_msl_edge": f"Function.Surjective (stabMotSL k n.toNat {kab})",
         "stab_msp_iso": f"Function.Bijective (stabMotSp k n.toNat {kab})",
         "stab_msp_edge": f"Function.Surjective (stabMotSp k n.toNat {kab})",
+        "stab_mspin_iso": f"Function.Bijective (stabMotSpin k n.toNat {kab})",
+        "stab_mspin_edge": f"Function.Surjective (stabMotSpin k n.toNat {kab})",
+        "stab_mspin_pi2": f"Function.Bijective (stabMotSpin k n.toNat {kab})",
     }.items():
         assert by[key].statement == statement
+    # Spin_n is in the atlas from n = 3 on
+    assert "3 ≤ n" in by["stab_mspin_iso"].binders
+
+
+def test_maps_between_split_groups() -> None:
+    # Interface/MotivicGroups.lean; a map out of one group only has no variable for its number
+    blocks, _ = L.blocks(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    kab = "a.toNat b.toNat (by omega)"
+    for key, statement in {
+        "msl_in_mspin_iso": f"Function.Bijective (motSLInSpin k n.toNat {kab} (by omega))",
+        "msp_in_mspin_iso": f"Function.Bijective (motSpInSpin k {kab})",
+        "mg2_in_mspin_iso": f"Function.Bijective (motG2InSpin k {kab})",
+        "mg2_in_mspin_onto": f"Function.Surjective (motG2InSpin k {kab})",
+    }.items():
+        assert by[key].statement == statement
+    assert "(n a b : ℤ) (h : n = 2 ∨ n = 4)" in by["msl_in_mspin_iso"].binders
+    for key in ("msp_in_mspin_iso", "mg2_in_mspin_iso", "mg2_in_mspin_onto"):
+        assert "(a b : ℤ)" in by[key].binders
+        assert not re.search(r"\bn\b", by[key].binders)
+
+
+def test_evaluations_of_split_groups_name_the_sphere_up_to_equivalence() -> (
+    None
+):
+    # the target is 𝔸ⁿ ∖ 0 or a quadric; the statement says that some identification with S^{p,q} exists
+    blocks, _ = L.blocks(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    sl = by["eval_msl_2_iso"].statement
+    assert sl == (
+        "∃ e : PiZigzag (MotPunctured k (⟨0, by omega⟩ : Fin n.toNat))"
+        " (MotSphere k (Int.toNat (2 * n - 1)) n.toNat), Function.Bijective"
+        " (e.onSections a.toNat b.toNat (by omega) ∘ evalMotSL k n.toNat a.toNat b.toNat (by omega) (by omega))"
+    )
+    assert "evalMotSp k n.toNat" in by["eval_msp_2_iso"].statement
+    spin = by["eval_mspin_split"]
+    assert "(h : n = 4 ∨ n = 8)" in spin.binders
+    assert "(MotSphere k (Int.toNat (n - 1)) (n.toNat / 2))" in spin.statement
+    assert "MotSpinEvalSplits k n.toNat" in spin.statement
 
 
 def test_motivic_unstable_cells_take_the_level_of_their_degree() -> None:

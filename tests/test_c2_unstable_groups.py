@@ -52,7 +52,7 @@ def test_the_earlier_values_agree() -> None:
 
 
 def test_the_tables_are_what_the_program_gives() -> None:
-    for name, count, far in ((SPHERE, 95, False), (BEYOND, 64, True)):
+    for name, count, far in ((SPHERE, 95, False), (BEYOND, 70, True)):
         table = next(t for t in real_plain()["tables"] if t["id"] == name)
         entered = {
             (
@@ -146,7 +146,7 @@ def test_the_three_primary_orders() -> None:
         found = prod(3 for x in g if x and x % 3 == 0)
         assert found == expected, (p, q, a, b)
         beyond += (p, q) in groups.FAR
-    assert beyond == 64
+    assert beyond == 70
 
 
 # The unstable Adams spectral sequence for [Sigma^n RP^b, S^3]: words of Lambda(3) on the classes x^1, ..., x^b.

@@ -224,6 +224,96 @@ def product_columns(
     return out
 
 
+class Words:
+    """Classes of S as sums of products of the factors and tau, and with them the product by such a class.
+
+    A word is a product of factors. In each tridegree with stem + filtration <= `last` words are kept that span what words reach there.
+    """
+
+    def __init__(
+        self, products: Sequence[Products], s: Spectrum, last: int
+    ) -> None:
+        self.s, self.last = s, last
+        # each factor with the first table that has it, and its degree
+        self.factors: dict[str, tuple[Products, Deg]] = {}
+        for table in products:
+            for name, (_, shift) in table.factors.items():
+                self.factors.setdefault(name, (table, shift))
+        self.spans: dict[Deg, list[tuple[int, tuple[str, ...]]]] = {
+            (0, 0, 0): [(1, ())]
+        }
+        self.maps: dict[tuple[Deg, int], Map | None] = {}
+        self.sums: dict[Deg, dict[int, tuple[tuple[str, ...], ...]]] = {}
+
+    def span(self, deg: Deg) -> list[tuple[int, tuple[str, ...]]]:
+        """Independent vectors in this degree, each with its word."""
+        n, f, w = deg
+        if n < 0 or f < 0 or n + f > self.last or w > n:
+            return []
+        if deg not in self.spans:
+            found, seen = [], {0}
+            for name, (table, shift) in self.factors.items():
+                at = plus(deg, shift, -1)
+                if not self.s.dim(deg) or w - n - f > 0:
+                    break
+                if name == TAU and not self.s.dim(at):
+                    continue
+                for v, word in self.span(at):
+                    y = table.times_vector(name, at, v)
+                    if y is not None and y not in seen:
+                        seen |= {y ^ a for a in seen}
+                        found.append((y, (*word, name)))
+            self.spans[deg] = found
+        return self.spans[deg]
+
+    def sum_of(self, deg: Deg, y: int) -> tuple[tuple[str, ...], ...] | None:
+        """y as a sum of words."""
+        if deg not in self.sums:
+            out: dict[int, tuple[tuple[str, ...], ...]] = {0: ()}
+            for v, word in self.span(deg):
+                out |= {a ^ v: (*words, word) for a, words in out.items()}
+            self.sums[deg] = out
+        return self.sums[deg].get(y)
+
+    def multiple(self, deg: Deg, y: int) -> Map | None:
+        key = deg, y
+        if key not in self.maps:
+            words = self.sum_of(deg, y)
+            self.maps[key] = (
+                None
+                if not words
+                else Map(
+                    f"by {deg[0]}.{deg[1]}.{deg[2]}.{y}",
+                    self.s,
+                    self.s,
+                    deg,
+                    partial(self.columns, words),
+                    (self.s, deg, y),
+                )
+            )
+        return self.maps[key]
+
+    def columns(
+        self, words: Sequence[tuple[str, ...]], deg: Deg
+    ) -> Sequence[int] | None:
+        out = [0] * (self.s.dim(deg) or 0)
+        for word in words:
+            for k in range(len(out)):
+                at, v = deg, 1 << k
+                for name in word:
+                    table, shift = self.factors[name]
+                    got = table.times_vector(name, at, v)
+                    if got is None:
+                        return None
+                    at, v = plus(at, shift), got
+                    if not v:
+                        break
+                    if self.s.dim(at) is None:
+                        return None
+                out[k] ^= v
+        return out
+
+
 class View(Ledger):
     """The basis elements of S as the old ledger would show them, for `hidden_extensions.Homotopy`; the numbers are those of our facts."""
 
@@ -349,6 +439,40 @@ class Data:
             f = Map(name, self.s, self.s, shift, columns, by)
             self.engine.add(f)
             self.engine.factors[name] = f, deg, x
+        tables = [table]
+        if self.args.more_products:
+            more = Products(
+                self.args.more_products,
+                self.sphere,
+                above,
+                self.args.more_products_to - 1,
+            )
+            tables.append(more)
+            for name, (e, shift) in more.factors.items():
+                if name not in table.factors:
+                    x = 1 << self.index(e, shift)
+                    columns = partial(product_columns, more, self.s, name)
+                    self.engine.add(
+                        Map(
+                            f"times {name}",
+                            self.s,
+                            self.s,
+                            shift,
+                            columns,
+                            (self.s, shift, x),
+                        )
+                    )
+        if self.args.product:
+            self.words = words = Words(tables, self.s, self.args.product + 20)
+            self.engine.multiple = words.multiple
+            self.engine.candidates = [
+                d
+                for d in sorted(
+                    (d for line in self.lines.values() for d in line),
+                    key=lambda d: (d[0] + d[1], -d[2]),
+                )
+                if 0 < d[0] + d[1] <= self.args.product and words.span(d)
+            ]
 
     def ask_homotopy(self) -> None:
         """Rule E of the old ledger: a product that is not zero in the homotopy of Ctau, and that no class can detect."""
@@ -588,6 +712,8 @@ def own_inputs(f: Fact) -> frozenset[str]:
         out |= {"algnov", "maps"}
     if f.rule == "pairing":
         out |= {"complexes", "products"}
+    if f.rule == "product":
+        out.add("products")
     if f.rule == "leibniz":
         out |= (
             {"algnov", "maps"}
@@ -653,6 +779,25 @@ def arguments() -> argparse.ArgumentParser:
         action="store_false",
         help="without the rule `leibniz`, to see what it gives",
     )
+    ap.add_argument(
+        "--more-products",
+        type=Path,
+        help="a second folder like --products, with more factors in a shorter range",
+    )
+    ap.add_argument(
+        "--more-products-to",
+        type=int,
+        default=170,
+        metavar="T",
+        help="the stem + filtration to which that folder is complete",
+    )
+    ap.add_argument(
+        "--product",
+        type=int,
+        default=0,
+        metavar="T",
+        help="the rule `product`, with the classes y of stem + filtration <= T; 0: without it",
+    )
     return ap
 
 
@@ -689,6 +834,7 @@ def main() -> None:
                 "facts by rule": Counter(f.rule for f in en.facts),
                 "facts by spectrum": Counter(f.spectrum for f in en.facts),
                 "contradictions": len(en.disputes),
+                "classes y of the rule product": len(en.active),
             },
             indent=1,
         )

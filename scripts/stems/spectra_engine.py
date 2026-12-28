@@ -26,10 +26,12 @@ RULES. Each only makes a set smaller, a life longer or an end earlier.
     triangle  A -f-> B -g-> C -p-> A: d_r(x) = p(z) and d_s(z) = g(w) give d_(r+s-1)(f x) = w, if nothing crosses
     leibniz   A -f-> B -g-> C -p-> A: what d_r(x) = v and the differentials on the z over v say about f(x), about v, and about z
     pairing   d_r(u z) = d_r(u) z + u d_r(z)
+    product   d_r(y x) = d_r(y) x + y d_r(x), y and x in the sphere, neither of them a permanent cycle
     axiom     an input: classical deaths, and published theorems
     outside   an argument that is no rule here, with what it read as premises; the engine asks for these when nothing else is new
 
-A map may be a product by a permanent cycle; then the fact that it is one is a premise. Every fact has a number and the numbers of its
+A map may be a product by a permanent cycle; then the fact that it is one is a premise. The conditions of `product` are in
+`research/stems-procedure.md` §11. Every fact has a number and the numbers of its
 premises, and `replay` derives it again from these alone. All rules but `triangle`, `leibniz` and `pairing` are the definition of a map of
 spectral sequences; the proof of `triangle` is ours and in `research/tau-multiples.md`, that of `leibniz` is ours and in
 `research/several-spectra-plan.md` §10. It is the Generalized Leibniz Rule and the Generalized Mahowald Trick of Lin, Wang and Xu
@@ -490,6 +492,12 @@ class Engine:
         self.pairings: list[Pairing] = []
         # products by a class of S, by name, with this class
         self.factors: dict[str, tuple[Map, Deg, int]] = {}
+        # the product by any class of S that is a sum of products of the factors: (degree, class) -> the map, None if there is none
+        self.multiple: Callable[[Deg, int], Map | None] = lambda *_: None
+        # the classes y tried in the rule `product`, and the degrees they are taken from
+        self.active: dict[tuple[Deg, int], Map] = {}
+        self.candidates: list[Deg] = []
+        self.seen: dict[tuple[Deg, int], int] = {}
         # life and end given from outside: (spectrum, degree, x) -> pages
         self.given: Callable[[str, Deg, int], tuple[int, int]] = lambda *_: (
             2,
@@ -683,6 +691,11 @@ class Engine:
         return sp.pages_of[deg]
 
     def map_named(self, name: str) -> Map:
+        if name.startswith("by "):
+            n, f, w, y = map(int, name[3:].split("."))
+            found = self.multiple((n, f, w), y)
+            assert found is not None
+            return found
         return next(f for f in self.maps if f.name == name)
 
     def holds(self, f: Map) -> bool:
@@ -1285,6 +1298,147 @@ class Engine:
                                     k, name, plus(deg, f.shift, -1), a, swap
                                 )
 
+    def product(self, dy: Deg, y: int, deg: Deg, x: int) -> None:
+        """d_r(y x) = d_r(y) x + y d_r(x) on E_r, for r up to the page to which both y and x survive. Read for y x, and for x."""
+        f = self.multiple(dy, y)
+        if f is None or not isinstance(f.source, Spectrum):
+            return
+        sp, up, table = f.source, plus(deg, f.shift), f.table(deg)
+        args = "product", dy, y, deg, x
+        if table is None or sp.state(dy, y).life == INF:
+            return
+        z = table[x]
+        self.begin(*args)
+        ly = sp.life(dy, y)
+        if z:
+            self.set_life(sp, up, z, min(ly, sp.life(deg, x)))
+        there = set(self.places(sp, up))
+        for r in self.pages(up):
+            self.begin(*args)
+            if r > min(sp.life(dy, y), sp.life(deg, x)):
+                break
+            if r not in there:
+                continue
+            s, top = sp.state(up, z), target(up, r)
+            if z and (r < s.life or r > s.end):
+                continue
+            first, second = self.first_term(f, r, deg, x), 0
+            if first is None:
+                continue
+            if r < sp.state(deg, x).life:
+                sp.life(deg, x)
+                second = 1  # 0 represents d_r(x)
+            else:
+                over = f.table(target(deg, r))
+                if over is None:
+                    continue
+                for v in members(sp.cell(deg, x, r)):
+                    second |= 1 << over[v]
+            out = added(first, second)
+            if z:
+                self.set_cell(sp, up, z, r, added(out, sp.high(top, r)))
+            elif out.bit_count() == 1 and out != 1:
+                self.set_hit(sp, top, out.bit_length() - 1, r)
+        self.factor(f, deg, x, z)
+
+    def first_term(self, f: Map, r: int, deg: Deg, x: int) -> int | None:
+        """The set of u x for one representative u of d_r(y) if it is 0, and for all possible ones if not. None if a product is not known."""
+        assert f.by is not None
+        sp, dy, y = f.by
+        if r < sp.state(dy, y).life:
+            sp.life(dy, y)
+            return 1
+        out, du = 0, target(dy, r)
+        for u in members(sp.cell(dy, y, r)):
+            by = self.multiple(du, u) if u else None
+            table = by.table(deg) if by else None
+            if u and table is None:
+                return None
+            out |= 1 << (table[x] if table else 0)
+        return out
+
+    def factor(self, f: Map, deg: Deg, x: int, z: int) -> None:
+        """If x survives to E_r, then so does z = y x, and u x + y v represents d_r(z) for all representatives u of d_r(y) and v of d_r(x)."""
+        assert f.by is not None
+        sp, dy, y = f.by
+        up = plus(deg, f.shift)
+        for r in self.pages(deg):
+            self.begin("product", dy, y, deg, x)
+            s = sp.state(deg, x)
+            if r > sp.life(dy, y) or r > s.end:
+                break
+            to, top = target(deg, r), target(up, r)
+            if r < s.life or sp.dim(to) is None or sp.dim(top) is None:
+                continue
+            goal = sp.cell(up, z, r)
+            if goal == sp.full(top):
+                continue
+            first, over = self.first_term(f, r, deg, x), f.table(to)
+            if first is None or over is None:
+                continue
+            old = sp.cell(deg, x, r)
+            out = sum(
+                1 << v for v in members(old) if moved(first, over[v]) & goal
+            )
+            if out != old:
+                self.set_cell(sp, deg, x, r, out)
+
+    def choose(self) -> None:
+        """The classes y for the rule `product`: those that are no sum of products of others that live as long. A choice, no premise."""
+        begun = self.rule, self.reads
+        for deg in self.candidates:
+            sp = self.spectra["S"]
+            lives = {
+                y: sp.state(deg, y).life
+                for y in range(1, 1 << (sp.dim(deg) or 0))
+                if self.multiple(deg, y) is not None
+            }
+            known = Span()
+            for page in sorted({v for v in lives.values() if v > 2})[::-1]:
+                for f in (*self.maps, *self.active.values()):
+                    if f.source is not sp or f.to is not sp:
+                        continue
+                    if f.by and f.by[0].state(f.by[1], f.by[2]).life < page:
+                        continue
+                    at = plus(deg, f.shift, -1)
+                    if at[1] < 0:
+                        continue
+                    table = f.table(at)
+                    for a, y in enumerate(table or ()):
+                        if (
+                            y
+                            and at != (0, 0, 0)
+                            and sp.state(at, a).life >= page
+                            and self.multiple(at, a) is not None
+                        ):
+                            known.add(y, frozenset())
+                for name, (_, d, v) in self.factors.items():
+                    if d == deg and lives.get(v, 0) >= page and name:
+                        known.add(v, frozenset())
+                for y, life in lives.items():
+                    if life == page and known.add(y, frozenset()):
+                        if (deg, y) in self.active:
+                            continue
+                        g = self.multiple(deg, y)
+                        assert g is not None
+                        self.active[deg, y] = g
+                        self.out_of[sp.name].append(g)
+                        self.into[sp.name].append(g)
+        self.rule, self.reads = begun
+
+    def products(self, sp: Spectrum, deg: Deg) -> None:
+        """The rule `product` for every x here."""
+        here = self.version
+        for (dy, y), f in self.active.items():
+            if sp.state(dy, y).life < INF and self.news(
+                "product",
+                f.name,
+                deg,
+                *(here(sp, deg), here(sp, plus(deg, f.shift)), here(sp, dy)),
+            ):
+                for x in range(1, 1 << (sp.dim(deg) or 0)):
+                    self.product(dy, y, deg, x)
+
     # The order in which the rules are tried
 
     def finished(self, sp: Spectrum, deg: Deg, x: int) -> bool:
@@ -1351,6 +1505,8 @@ class Engine:
                     for z in over.get(x, ()):
                         self.triangle(t, src, z)
         self.sequences(sp, deg)
+        if sp.name == "S":
+            self.products(sp, deg)
         below = deg[0] - 1, 0, deg[2]
         if self.news("own", sp.name, deg, here(sp, deg), here(sp, below)):
             for x in left():
@@ -1467,6 +1623,15 @@ class Engine:
                     if sp and self.pairings and sp is self.pairings[0].q.to:
                         for deg in lines[line]:
                             self.pair(sp, deg)
+                if self.candidates and not self.dirty:
+                    self.choose()
+                    sp = self.spectra["S"]
+                    now_seen = {
+                        k: sp.version[k[0][0], k[0][2]] for k in self.active
+                    }
+                    if now_seen != self.seen:
+                        self.seen = now_seen
+                        self.dirty |= {k for k in lines if k[0] == "S"}
                 for argument in () if self.dirty else self.outside:
                     argument()
             self.dirty &= lines.keys()

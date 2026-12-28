@@ -1,5 +1,5 @@
 name = "AtlasOfSpheres"
-version = "0.10.0"
+version = "0.11.0"
 defaultTargets = ["AtlasOfSpheres"]
 
 # TauCeti brings mathlib (and its toolchain) with it: mathlib is pinned through TauCeti's
@@ -8,7 +8,7 @@ defaultTargets = ["AtlasOfSpheres"]
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "main-2026-12-25"
+rev = "main-2026-12-26"
 
 [[lean_lib]]
 name = "AtlasOfSpheres"

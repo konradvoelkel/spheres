@@ -13,6 +13,7 @@ import {
   thinPage,
 } from "../../lib/groups.mjs";
 import { atlases, B, entries, GS, GU, mapRules, NOTES, refs, rules, SUPERSEDED_BY, V } from "../bundle.mjs";
+import { newest } from "../dates.mjs";
 import { plainLabel, plural } from "../text.mjs";
 import {
   atlasPath,
@@ -30,7 +31,7 @@ import {
   titleHtml,
 } from "../links.mjs";
 import { REPO } from "../config.mjs";
-import { groupBadges, itemBadge, statusPhrase, verifBadge } from "../badges.mjs";
+import { byModel, groupBadges, itemBadge, statusPhrase, verifBadge } from "../badges.mjs";
 import { citeInline, citeRole, locatorHtml, SRC_SKIP } from "../sources.mjs";
 import { locMark } from "../console.mjs";
 import { noteBody, sameIdx, whyHtml } from "../notes.mjs";
@@ -47,7 +48,7 @@ import {
   STEM_PAGE,
   stemUrl,
 } from "../group-index.mjs";
-import { bornHtml, elementsHtml, sphereElementsHtml } from "../elements.mjs";
+import { bornHtml, elementsDate, elementsHtml, sphereElementsHtml } from "../elements.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { leanOf, ownValue } from "../grid-data.mjs";
@@ -165,15 +166,62 @@ function otherTheoriesHtml(k) {
     "</tbody></table></div>\n"
   );
 }
-/** Status, verification (as the item has it, so that its date and checker show), proved in Lean for this very value. */
-function groupStatusHtml(a, c, v) {
+// The v₁-periodic part of a stem at p is the target of the unit map to the K(1)-local sphere, which is onto and splits for k ≥ 2
+// (SPEC §13.40; Konrad, 2026-12-27: on the pages of the stems). Prime -> degree -> cell; the row of the prime p is e = 100 + p.
+const PERIODIC = new Map(
+  [2, 3, 5, 7].map((p) => [
+    p,
+    new Map(
+      atlases.classical_spectra.pages
+        .flatMap((pg) => pg.cells)
+        .filter((c) => c.target.e === 100 + p)
+        .map((c) => [c.source.k, c]),
+    ),
+  ]),
+);
+/** Empty for k < 2, where the map is not onto at 2, and where the atlas does not have all four groups. */
+function periodicHtml(k) {
+  if (k < 2) return "";
+  const found = [...PERIODIC].map(([p, cells]) => {
+    const c = cells.get(k);
+    const v = c && cellValues(c, atlases.classical_spectra.bases, BASE_LOC)[0];
+    return v && { p, v, url: cellUrl("classical_spectra", null, c.target, c.source) };
+  });
+  if (found.some((x) => !x)) return "";
+  const P = `π<sub>${k}</sub><sup>s</sup>`;
+  const parts = found.filter(({ v }) => v.x.plain !== "0");
+  const target = `<a href="${atlasPath("classical_spectra")}">K(1)-local sphere</a>`;
+  const text = parts.length
+    ? `${parts
+        .map(({ p, v, url }) => `<a href="${url}">${groupValueHtml(v, "stem page v₁")}</a> at ${p} (<a href="${itemUrl(`unit_k1_${p}_onto`)}">why</a>)`)
+        .join(", ")}. This is a direct summand of ${P}, which the unit map sends isomorphically to the homotopy of the ${target}: ` +
+      `${k % 8 === 2 ? `the element ημ<sub>${k - 1}</sub>` : `the image of J${k % 8 === 1 ? ` and the element μ<sub>${k}</sub>` : ""}`}. ` +
+      `${parts.length < 4 ? "At the others of the primes 2, 3, 5 and 7 it is 0. " : ""}`
+    : `At the primes 2, 3, 5 and 7 it is 0: the unit map to the ${target} sends all of ${P} to 0. `;
+  return `<h2 id="v1-periodic">The v₁-periodic part</h2><p>${text}Larger primes are not in the atlas of spectra.</p>\n`;
+}
+/** The normal case, which the text above a sphere's table says once: proved in the literature, the citation checked by Claude. */
+const isNormal = (v, it) =>
+  v.x.status === "proved" &&
+  !ownValue(v.cand) &&
+  v.x.verification === "citation_checked" &&
+  it?.verification?.level === "citation_checked" &&
+  byModel(it.verification);
+const NORMAL_NOTE =
+  '<p>✓ means: the value is proved in the literature, and Claude, an AI model, has read the cited statement. Every other status is ' +
+  "written out. No expert has checked the values.</p>\n";
+/** Status, verification (as the item has it, so that its date and checker show), proved in Lean for this very value.
+ *  `short`: the normal case as ✓. */
+function groupStatusHtml(a, c, v, short) {
   const [, it] = kindOf(valueItem(v.cand));
   // without the note, which the Sources list below carries once per result (a row each made a sphere's page 200 kB)
   const vf =
     it?.verification?.level === v.x.verification ? { ...it.verification, note: "" } : { level: v.x.verification };
   const lq = leanOf(a, c, v.cand).lq;
   return (
-    `${groupBadges({ status: v.x.status, value: v.cand }, ownValue(v.cand))} ${verifBadge(vf)}` +
+    (short && isNormal(v, it)
+      ? '<span title="proved in the literature, citation checked by Claude">✓</span>'
+      : `${groupBadges({ status: v.x.status, value: v.cand }, ownValue(v.cand))} ${verifBadge(vf)}`) +
     (lq
       ? ` <a class="badge lean_proved" href="${leanHref(v.cand.origin_id, lq)}" title="This value's own Lean ` +
         'statement is proved, with no sorry and no axiom of its own.">proved in Lean</a>'
@@ -181,14 +229,14 @@ function groupStatusHtml(a, c, v) {
   );
 }
 /** Rows of one group: the group cell (rowspan) on the first, then value, status, source on each. */
-function groupRows(a, c, vals, lead, used, rowId) {
+function groupRows(a, c, vals, lead, used, rowId, short = false) {
   const where = `group page ${a.id}`;
   if (!vals.length) return `<tr id="${rowId}">${lead(1)}<td>nothing catalogued yet</td><td></td><td></td></tr>`;
   return vals
     .map(
       (v, j) =>
         `<tr${j ? "" : ` id="${rowId}"`}>${j ? "" : lead(vals.length)}<td>${groupValueHtml(v, where, c, used)}</td>` +
-        `<td>${groupStatusHtml(a, c, v)}</td><td>${valueSource(v.cand, used)}</td></tr>`,
+        `<td>${groupStatusHtml(a, c, v, short)}</td><td>${valueSource(v.cand, used)}</td></tr>`,
     )
     .join("");
 }
@@ -327,7 +375,7 @@ for (const n of SPHERE_NS) {
       ? `<br><span class="legend">stable: <a href="${stemUrl(r.k)}">π<sub>${r.k}</sub><sup>s</sup></a></span>`
       : "") +
     "</td>";
-  const body_rows = rows.map((r) => groupRows(a, r.c, r.vals, lead(r), used, `pi-${r.i}`)).join("\n");
+  const body_rows = rows.map((r) => groupRows(a, r.c, r.vals, lead(r), used, `pi-${r.i}`, true)).join("\n");
   const known = rows.filter((r) => knownKind(r.vals) === "integral").map((r) => [r, r.vals[0]]);
   const said = known.slice(0, 5).map(([r, v]) => `π${subNum(r.i)}(${S}) = ${valuePlain(v)}${unverifiedMark(v)}`);
   const zero =
@@ -344,7 +392,10 @@ for (const n of SPHERE_NS) {
   );
   const sTitle = `π_{${n}+k}(${S}): homotopy groups of ${sphereWords(n)}`;
   const sDesc = desc.length >= 50 ? desc : `${desc} The ${esc(atlasWords(a.id))} atlas.`;
-  const changed = newestDate(itemsOf(rows.flatMap((r) => r.vals)));
+  const changed = newest(
+    newestDate(itemsOf(rows.flatMap((r) => r.vals))),
+    elementsDate((e) => e.target?.n === n),
+  );
   page(sphereUrl(n), {
     title: sTitle,
     description: sDesc,
@@ -377,7 +428,8 @@ for (const n of SPHERE_NS) {
       `<p>Of these ${rows.length} groups: ${esc(knownLine(rows.map((r) => r.vals)))}.` +
       (thin ? " Nothing is catalogued for this sphere beyond the vanishing range yet." : "") +
       "</p>\n" +
-      `<div class="tablewrap"><table class="groups"><caption class="legend">k: the stem, i = ${n} + k. A value ` +
+      NORMAL_NOTE +
+      `<div class="tablewrap"><table class="groups values"><caption class="legend">k: the stem, i = ${n} + k. A value ` +
       "marked p-complete is the group after completion at p (for a finite group its p-primary part), not the group " +
       "itself. Each group links its cell in the grid.</caption>\n" +
       '<thead><tr><th scope="col">k</th><th scope="col">Group</th><th scope="col">Value</th>' +
@@ -570,7 +622,10 @@ for (const [k, c] of STEM_CELLS) {
   const stTitles = [`${value}: ${name} (${k}-stem)`, `${value}: ${name}`, `${value} (${k}-stem)`];
   const stTitle = stTitles.find((t) => t.length <= 70) ?? stTitles.at(-1);
   const shown = [...vals, ...unstable.flatMap(([, x]) => cellValues(x, GU.bases, BASE_LOC).slice(0, 1))];
-  const changed = newestDate([...itemsOf(shown), ...(STEM_ENTRIES.get(k) || [])]);
+  const changed = newest(
+    newestDate([...itemsOf(shown), ...(STEM_ENTRIES.get(k) || [])]),
+    elementsDate((e) => !e.target && e.source.k === k),
+  );
   page(STEM_PAGE.get(k), {
     title: stTitle,
     description: desc,
@@ -600,7 +655,7 @@ for (const [k, c] of STEM_CELLS) {
       `<p class="lede">${lede}</p>\n` +
       alsoWritten(`pi_${k}^s`, `pi^s_{${k}}`, `${k}-stem`) +
       "\n" +
-      '<div class="tablewrap"><table class="groups"><caption class="legend">A value marked p-complete is the group ' +
+      '<div class="tablewrap"><table class="groups values"><caption class="legend">A value marked p-complete is the group ' +
       "after completion at p (for a finite group its p-primary part), not the group itself. The group links its " +
       "cell in the grid.</caption>\n" +
       '<thead><tr><th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th>' +
@@ -608,6 +663,7 @@ for (const [k, c] of STEM_CELLS) {
       `${table}\n` +
       "</tbody></table></div>\n" +
       `${elementsHtml(k)}${whyHtml(a.id, c.source)}${stemEntriesHtml(k)}\n${adamsHtml(k, vals.some((v) => leanOf(a, c, v.cand).lq))}` +
+      periodicHtml(k) +
       otherTheoriesHtml(k) +
       (uRows
         ? `<h2 id="unstable">The unstable groups of stem ${k}</h2><p>π<sub>n+${k}</sub>(S<sup>n</sup>) on the ` +

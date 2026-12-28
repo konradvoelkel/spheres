@@ -85,3 +85,8 @@ ul.ext-classes {
 .ext-classes li:target {
   background: var(--hl);
 }
+
+/* Stem, s, t and Adams filtration of a class: a number never breaks. */
+.ext-classes td:nth-child(-n + 5) {
+  white-space: nowrap;
+}

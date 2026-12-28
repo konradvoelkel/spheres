@@ -17,6 +17,7 @@ The site does not need any of the programs below: it reads these files. They mat
 | `c2-adams-2` | `ext_c2_groups.py --write`, with the matrices of `ext_c2_maps.py`, the differentials of `ext_c2_adams.py` and the printed tables in `c2-guillou-isaksen` | five minutes, 1 GB |
 | `motivic-r-adams-2` | `ext_motivic_r_adams.py --write`, with the products of `ext_motivic_r_products.py` and the rules of `ext_motivic_r_groups.py`; the printed values it uses are in the first script | two to four minutes |
 | `motivic-c-adams-2` | `ext_motivic_c_adams.py --write`; the printed values it uses are in the script | a second |
+| `stunted-projective-2-n43.txt.gz` (text, no JSON) | the same program with the arguments `43 47 24 17`; read by `tests/test_metastable_splitting.py` for $\pi_{102}(S^{43})$ |
 | `stunted-projective-2.txt.gz` (text, no JSON) | `stunted_ext.cpp`, in C++; its head has the command and says what the lines mean; $15\leq n\leq42$. Read by `stunted_projective.py` | three seconds |
 | `low-stems-2` | `low_stems.py` (without `--write`; it writes by default) | reads `motivic-c-large.csv.gz`, `mod-tau-2`, `names-c-2` |
 
@@ -37,7 +38,7 @@ Three programs in Rust, each in a public repository with a README on its use and
 | `motivic-c-large.csv.gz`, `large-2` | `cmot`, `bc1744f507`, to stem + filtration 269; `cmot_table.py` of the same repository turns its output into a table | `ext_large.py TABLE.csv --tmax 269 --commit bc1744f507 --reference DIR`, DIR = Zenodo 8021736 | about 70 hours in several parts, up to 49 GB of memory and a graphics card. To 205: 35 minutes, 7.5 GB |
 | `mod-tau-2` | `algnov 116 41 14 table.csv - NAMES cofibres`, then its `scripts/cmot_basis.py` (to stem 115, s ≤ 40, r ≤ 14) and `cmot_maps.py` (to stem 112, stem + filtration 224); commit `5cd94ef` | `mod_tau_tables.py TABLES MAPS COFIBRES` | 11 minutes, 5.4 GB |
 | `mod-tau-cofibre-2`, `-eta`, `-nu` | the same, then `scripts/cofibre_tables.py`; commit `5d42756` | the same command | not recorded |
-| `adams-novikov-3` to `-23` | `oddnov` through its `scripts/far.py`, `stems.py`; commit `51a534e` for p = 3, 5, 11, 17, 19, 23 and `fea9dff` for 7, 13 | `odd_prime_tables.py RUNS` | 2 to 12 minutes, 1 to 4 GB; `program_run` in each file |
+| `adams-novikov-3` to `-23` | `oddnov` through its `scripts/far.py`, `stems.py`; commit `51a534e` for p = 3, 5, 11, 17, 19, 23 and `fea9dff` for 7, 13 | `odd_prime_tables.py RUNS` | at 3: 28 minutes, 13.5 GB on 8 threads; the others 2 to 12 minutes, 1 to 4 GB on 2; `program_run` in each file |
 | `stem-bounds-2` | `algnov-180.csv`, stored in the repository of `algnov` at `5d55f17` (3 hours, 46 GB) | `ext_bounds.py --reference DIR --algnov FILE --tmf DIR2 --write`, DIR = Zenodo 8021736, 6987157, 6987227; DIR2 = 14272279 | the script itself: not recorded |
 
 **What can be repeated exactly, and what cannot.**
@@ -95,8 +96,8 @@ The pages that show them, and the rules for what a page may say: `SPEC.md`, in t
   differential goes from one class to one class, each class a sum of images $x$ and lifts $\bar x$ of classes over ℂ, the $h_1$-towers after their first class left out. `/ext/mod-tau/2/`, `/eta/` and `/nu/` do the same for the cofibres of 2, η and ν modulo τ
   (`mod-tau-cofibre-*.json`), whose classes are named by the classes of the cofibre of τ on the two cells, $x[0]$ and $x[n]$. Each has two pages, stems 0 to 60 and 61 to 95 (`higher/`): the published names end at 95. Where only $d_r=0$ for $r\le14$ is proved, the file
   (`zero_through`) and the page say so: one class in stem 95 modulo 2, and one in stem 96 of the cofibre of τ.
-- **The Adams spectral sequence over ℂ to stem 30**, `/ext/motivic-c/#differentials`: `scripts/tables/ext_motivic_c_adams.py` holds the printed $d_2$, $d_3$, $d_4$ and hidden extensions by τ, 2, η and ν of Isaksen–Wang–Xu (arXiv 2001.04511v3, §8) and of Isaksen, *Stable stems*, each with its
-  locator, matches the names with our classes by stem, filtration and weight, continues the differentials by the products with τ, $h_0,h_1,h_2$, and writes the last page and the groups (`data/ext/motivic-c-adams-2.json`). Only $f_0$ has a second class in its place, with the same $d_2$.
+- **The Adams spectral sequence over ℂ to stem 40**, `/ext/motivic-c/#differentials`: `scripts/tables/ext_motivic_c_adams.py` holds the printed $d_2$, $d_3$, $d_4$ and hidden extensions by τ, 2, η and ν of Isaksen–Wang–Xu (arXiv 2001.04511v3, §8) and of Isaksen, *Stable stems*, each with its
+  locator, matches the names with our classes by stem, filtration and weight, continues the differentials by the products with τ, $h_0,h_1,h_2$, and writes the last page and the groups (`data/ext/motivic-c-adams-2.json`). Only $f_0$, $f_1$ and $\Delta h_3^2$ have a second class in their place, with the same differentials.
   `tests/test_ext_motivic_c_adams.py` checks the degrees and compares the groups with every group over ℂ that the atlas has in stems 1 to 30; the build does the same with the cells it shows. It also compares the orders, in the stems 2 to 30 and all weights, with
   the exact sequence of the cofibre of τ and `mod-tau-2.json`.
 - **Names.** `scripts/tables/ext_names.py` matches the classes with the published chart data of Isaksen–Wang–Xu: all identifications that respect degree, torsion and the products with $h_0,h_1,h_2$. A class gets a name (or a sum of names) if all of them agree on it, up to

@@ -1,5 +1,5 @@
 // The cells of the grid as buttons: a value with its marks, a value in a coefficients view, an empty cell.
-// `view` is the Explorer (explorer.js): its data D, its state st, and open(cell, value, filled).
+// `view` is the Explorer (explorer.js): its data D, its state st, and open(cell).
 import { coefMark, coefView, coefWords, groupHtml } from "./coef.js";
 import { el, typeset } from "./dom.js";
 import { leanShown, secondValue, shownIn, techClass, visible } from "./grid-core.js";
@@ -20,9 +20,9 @@ const newCell = () => el("button", { type: "button", className: "cell" });
 const mark = (className, text, title) => el("span", { className, title, "aria-hidden": "true" }, text);
 
 /** What every cell has: its label and the click that opens the drawer. */
-function finish(view, btn, c, label, v, filled = null) {
+function finish(view, btn, c, label) {
   btn.setAttribute("aria-label", `${c.coords}: ${label}`);
-  btn.addEventListener("click", () => view.open(c, v, filled));
+  btn.addEventListener("click", () => view.open(c));
   return btn;
 }
 
@@ -50,11 +50,11 @@ function addGlyph(D, btn, v, mayBeLean = true) {
  *  not show here (a rationalized one outside the ℚ view, SPEC §13.20); the drawer lists it. */
 export function emptyButton(view, c, full) {
   const btn = newCell();
-  const linked = c.links.length > 0;
+  const linked = !!c.lk;
   btn.classList.add(linked ? "linkonly" : "nothing");
   btn.textContent = linked ? "·" : "";
   const only = full ? `; only a rationalized value, ${full.pl} (the ℚ view shows it)` : "";
-  return finish(view, btn, c, `nothing catalogued here${only}${linked ? "; links to other atlases" : ""}`, full);
+  return finish(view, btn, c, `nothing catalogued here${only}${linked ? "; links to other atlases" : ""}`);
 }
 
 /** A cell with the value v, as the state s shows it. */
@@ -77,7 +77,7 @@ export function cellButton(view, c, v, s) {
   if (!visible(shown.x, s, shown.computed)) btn.classList.add("filtered");
   // Another coefficient than ℤ (SPEC §13.15): a proved value for it, else one the atlas computes, else the integral one.
   const cv = coefView(v, s.coef, s.p, D.chars?.[s.base]);
-  if (cv) return coefButton(view, btn, c, v, s, cv);
+  if (cv) return coefButton(view, btn, c, s, cv);
   btn.innerHTML = cellHtml(D, v);
   // A localized value beside the integral one (SPEC §13.11): a small second line with its mark.
   const sv = secondValue(v);
@@ -94,19 +94,19 @@ export function cellButton(view, c, v, s) {
     `${cellPlain(v)}; ${statusWords(v)}${lean}${v.fallback ? "; sheaf value" : ""}` +
     (v.o === "transport" ? "; carried over from another atlas or base" : "") +
     `${v.lz ? `; ${v.lz.w}` : ""}${hyp}${sv ? `; also ${cellPlain(sv)}, ${sv.lz.w}` : ""}`;
-  return finish(view, btn, c, label, v);
+  return finish(view, btn, c, label);
 }
 
 /** A cell in a coefficients view: "proved" (a source states it for this localization), "computed" (by the atlas, from
  *  an explicit integral value) or "none" (the integral value, dimmed: nothing is computed from it). */
-function coefButton(view, btn, c, v, s, cv, filled = null) {
+function coefButton(view, btn, c, s, cv) {
   const { D } = view;
   const { x, kind } = cv;
   if (!x) {
     // nothing for this view: no integral value to compute from, and none proved for it (SPEC §13.15)
     btn.classList.add("nothing");
     btn.dataset.coef = "none";
-    return finish(view, btn, c, `nothing in this view: ${cv.why}`, v);
+    return finish(view, btn, c, `nothing in this view: ${cv.why}`);
   }
   btn.dataset.status = x.st;
   btn.dataset.origin = x.o;
@@ -126,7 +126,7 @@ function coefButton(view, btn, c, v, s, cv, filled = null) {
   if (cv.warn) btn.append(mark("warn", "⚠", "the proved value differs from the integral value localized"));
   const warning = cv.warn ? "; warning: it differs from the integral value localized" : "";
   const { lean, hyp } = addGlyph(D, btn, x, kind !== "computed");
-  return finish(view, btn, c, `${text}${warning}; ${statusWords(x)}${lean}${hyp}`, filled ? null : v, filled);
+  return finish(view, btn, c, `${text}${warning}; ${statusWords(x)}${lean}${hyp}`);
 }
 
 /** A cell of a completed base with no value of its own, filled with the completion of the integral value (SPEC §13.21):
@@ -135,5 +135,5 @@ export function filledButton(view, c, filled, s) {
   const { x, g, p } = filled;
   const btn = newCell();
   if (!visible(x, s, true)) btn.classList.add("filtered");
-  return coefButton(view, btn, c, x, { ...s, coef: "comp", p }, { kind: "computed", x, g }, filled);
+  return coefButton(view, btn, c, { ...s, coef: "comp", p }, { kind: "computed", x, g });
 }

@@ -2,10 +2,12 @@
 // atlas's own computation (data/ext/low-stems-2.json); names and hidden products are read in the sources cited.
 import { esc, inline, tex } from "../lib/md.mjs";
 import { B } from "./bundle.mjs";
+import { dataDate } from "./dates.mjs";
 import { className, EXT } from "./ext.mjs";
+import { foldRow } from "./frame.mjs";
 import { SPHERE_CELLS, sphereUrl, stemUrl } from "./group-index.mjs";
 import { citeInline } from "./sources.mjs";
-import { untilStable } from "./text.mjs";
+import { plural, untilStable } from "./text.mjs";
 
 const TABLES = (B.element_tables || []).filter((t) => t.atlas === "classical_stable");
 const RELATIONS = (B.relations || []).filter((r) => r.atlas === "classical_stable");
@@ -74,7 +76,14 @@ export function generatorsLine(k) {
 // The generators over ℂ (`realizes_to`): a row stands in the highest weight of its element, and its multiples by τ belong
 // to the lower weights if it realizes to a classical basis element, or for the powers of τ below `tau_torsion`.
 const OVER_C = (B.element_tables || []).filter((t) => t.atlas === "motivic_stable" && t.base.id === "C");
-const CLASSICAL_BASIS = new Set(TABLES.flatMap((t) => t.elements.filter((e) => e.basis).map((e) => e.name)));
+const OVER_R = (B.element_tables || []).filter((t) => t.atlas === "motivic_stable" && t.base.id === "R");
+const CLASSICAL_BASIS = new Map(TABLES.flatMap((t) => t.elements.filter((e) => e.basis).map((e) => [e.name, e.order])));
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+/** The order of the element in the weight w: that of a multiple by τ is the order of the classical element, where that is smaller. */
+const orderIn = (e, w) => {
+  const o = e.source.w > w ? CLASSICAL_BASIS.get(e.realizes_to) : undefined;
+  return typeof o === "number" && typeof e.order === "number" ? gcd(e.order, o) : e.order;
+};
 const tauTimes = (k, name) => (k ? (name === "\\iota" ? "" : `\\,${name}`).replace(/^/, k === 1 ? "\\tau" : `\\tau^{${k}}`) : name);
 
 /** One line for the drawer: the generators of a stem over ℂ in one weight. */
@@ -83,8 +92,15 @@ export function motivicLine(s, w) {
     (e) => e.basis && e.source.s === s && (e.source.w === w || (e.source.w > w && (CLASSICAL_BASIS.has(e.realizes_to) || w > e.source.w - (e.tau_torsion ?? 1)))),
   );
   if (!mine.length) return "";
-  const list = mine.map((e) => tex(tauTimes(e.source.w - w, e.name)) + (e.order === "infinite" ? "" : ` (order ${e.order})`));
+  const list = mine.map((e) => tex(tauTimes(e.source.w - w, e.name)) + (e.order === "infinite" ? "" : ` (order ${orderIn(e, w)})`));
   return `${list.join(", ")}, for the group completed at 2`;
+}
+
+/** The same over ℝ, where τ is no element and each group has its own rows. */
+export function realLine(s, w) {
+  const mine = OVER_R.flatMap((t) => t.elements).filter((e) => e.basis && e.source.s === s && e.source.w === w);
+  if (!mine.length) return "";
+  return `${mine.map((e) => tex(e.name) + (e.order === "infinite" ? "" : ` (order ${e.order})`)).join(", ")}, for the group completed at 2`;
 }
 
 // The unstable groups at 2 and at the odd primes to 19 (SPEC §13.53): Toda's generators with the element each suspends to.
@@ -160,7 +176,9 @@ export function lieGroupLine(atlas, n, i) {
   const mine = GROUPS.get(`${atlas} ${n} ${i}`);
   if (!mine) return "";
   const said = mine.filter((e) => e.note).map((e) => `${tex(e.name)}: ${inline(e.note, "elements")}`);
-  const list = mine.map((e) => tex(e.name) + (e.order === "infinite" ? " (infinite order)" : ` (order ${e.order})`)).join(", ");
+  const list = mine
+    .map((e) => tex(e.name) + (e.aliases || []).map((a) => `, also written ${tex(a)}`).join("") + (e.order === "infinite" ? " (infinite order)" : ` (order ${e.order})`))
+    .join("; ");
   return `${mine.every((e) => e.order === "infinite") ? "" : "at the prime 2: "}${list}${said.length ? `. ${said.join("; ")}` : ""}`;
 }
 
@@ -178,7 +196,18 @@ export function unstableLine(n, k) {
 }
 
 /** The sections on the page of a sphere. */
-export const sphereElementsHtml = (n) => PRIMES.map((p) => sectionHtml(n, p) + (p === 2 ? boundaryHtml(n) : "")).join("");
+export function sphereElementsHtml(n) {
+  const odd = PRIMES.filter((p) => p > 2 && onSphere(n, p).length);
+  return (
+    (onSphere(n, 2).length ? `<h2 id="${anchor(2)}">Generators at the prime 2</h2>\n${sectionHtml(n, 2)}` : "") +
+    boundaryHtml(n) +
+    (odd.length
+      ? '<h2 id="generators-odd">Generators at the odd primes</h2>\n' +
+        odd.map((p) => foldRow({ id: anchor(p), title: `At the prime ${p}`, tags: plural(onSphere(n, p).length, "generator"), body: sectionHtml(n, p) })).join("\n") +
+        "\n"
+      : "")
+  );
+}
 
 /** The map Δ of the EHP sequence into the groups of a sphere, and the composites of generators that have another name. */
 function boundaryHtml(n) {
@@ -220,7 +249,6 @@ function sectionHtml(n, p) {
   const last = Math.max(...gaps, ...STEMS.filter((k) => onSphere(Math.min(n, k + 2), p, k).length));
   const hopf = mine.some((e) => e.hopf_invariant);
   return (
-    `<h2 id="${anchor(p)}">Generators at the prime ${p}</h2>\n` +
     `<p>The ${p}-primary part of each group with 1 ≤ k ≤ ${last} is the direct sum of the cyclic groups generated by the elements listed with it. ` +
     (gaps.length ? `Left out, as we do not know the group or its generators: k = ${gaps.join(", ")}. ` : "") +
     "Suspension leads to the next sphere, and from there on to the stable groups. " +
@@ -308,3 +336,7 @@ export function elementsHtml(k) {
     `<p class="legend">Read in: ${citeInline([...cites.values()].map(({ note: _, ...c }) => c), esc("elements"))}</p>\n`
   );
 }
+
+/** The newest date of the element tables that have an element with `on`: what a sphere's or a stem's page shows of them. */
+export const elementsDate = (on) =>
+  dataDate((B.element_tables || []).filter((t) => /^classical_(un)?stable$/.test(t.atlas) && t.elements.some(on)));

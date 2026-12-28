@@ -92,7 +92,7 @@ The lemma would still be needed for Morel's strong $\mathbb{A}^1$-invariance and
 | Deshmukh–Hogadi–Kulkarni–Yadav, arXiv 1906.09931v4 | Theorem 1.1 | Noetherian domain, all residue fields infinite (so not $\mathbb{Z}_{(r)}$) | Nisnevich-local |
 | Bachmann, arXiv 2406.11526v1 | Theorem 2.1, Remark 2.2 | any field | collects the first and the third row; a modern account of Morel's theory |
 | Schmidt–Strunk, arXiv 1602.08356v3 | Theorem 2.1 | henselian discrete valuation ring, infinite residue field | Nisnevich-local |
-| Bouis–Kundu, arXiv 2506.09910 | Corollary 2.25 (reported by an automatic fetch of the arXiv page; the text was not read) | henselian local, any residue field | Nisnevich-local |
+| Bouis–Kundu, arXiv 2506.09910v2 | Corollary 2.2 (pp. 4–6, read with proof), Theorem E (p. 3) | any scheme, any residue field | Nisnevich-local; from the lemma over the residue field by spreading out |
 | Česnavičius, arXiv 2009.05299v7 | Proposition 3.6, Lemma 6.3 (read) | field; semilocal ring | the lemma in two steps: a fibration into curves, then a map of the curve to $\mathbb{A}^1$ |
 
 - **Theorem 3.1.1.** $X$ smooth, affine, irreducible of dimension $d$ over an infinite field, $t_1,\dots,t_r\in X$, $Z\subset X$ closed of positive codimension. Then there are

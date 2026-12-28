@@ -79,6 +79,7 @@ COMMON = [
     "implications",
     "verification",
     "lean",
+    "lean_weaker",
     "added",
     "cells",
 ]

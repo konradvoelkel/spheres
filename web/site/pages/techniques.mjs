@@ -3,11 +3,13 @@ import { esc, inline } from "../../lib/md.mjs";
 import { SITE } from "../config.mjs";
 import { ATLAS_ORDER, atlases, bases, refs, V } from "../bundle.mjs";
 import { defaultBase } from "../console.mjs";
+import { dataDate } from "../dates.mjs";
 import { metaText, plainLabel, sentencesFit, SUB, SUP } from "../text.mjs";
-import { atlasTag, crumbsNav, itemLink, pageUrl, shortRef } from "../links.mjs";
+import { atlasTag, crumbsNav, itemLink, kindOf, pageUrl, shortRef } from "../links.mjs";
 import { verifBadge } from "../badges.mjs";
 import { citeList } from "../sources.mjs";
 import { allItems } from "../templates.mjs";
+import { ESSAYS, essayUrl } from "../essays.mjs";
 import { page } from "../frame.mjs";
 
 // "Highlight in the atlas" (UX review 2026-12-04): per atlas the view (sphere, base, level) in which the grid
@@ -55,6 +57,7 @@ function highlightIn(tid) {
 const usesOf = (tid) => Object.entries(allItems).filter(([, it]) => it.tp.includes(tid) || it.tc.includes(tid));
 page("/techniques/", {
   title: "Techniques",
+  searchTitle: "Techniques for homotopy groups of spheres",
   description:
     `How the values of the atlases were found, grouped by category: ${V.techniques.length} techniques, each with ` +
     "the results that use it.",
@@ -85,7 +88,14 @@ page("/techniques/", {
 /** A technique's description: whole sentences of its summary, else of its one-line description, else what the page
  *  holds (SEO audit 2026-12-07: 28 were cut off with "…", one inside a formula; a sentence cut at a comma can say
  *  something else than the whole, so none is cut). */
+const DESCRIPTIONS = {
+  // the site's most frequent search term: what they are, before what they give (SEO audit 2026-12-27)
+  hopf_fiber_sequences:
+    "The Hopf fibrations S³→S², S⁷→S⁴ and S¹⁵→S⁸ are bundles of spheres with fibers S¹, S³ and S⁷. " +
+    "The first gives πᵢ(S³) ≅ πᵢ(S²) for i ≥ 3.",
+};
 function techDesc(t, n) {
+  if (DESCRIPTIONS[t.id]) return DESCRIPTIONS[t.id];
   // not plainLabel: a script without a Unicode form keeps its ^ (Ω^VΣ^VY, not ΩVΣVY)
   const txt = (md) => metaText(md).replace(/([_^])([^\s{}\\])/g, (m, op, ch) => (op === "_" ? SUB : SUP)[ch] ?? m);
   const sum = t.summary ? txt(t.summary.text) : "";
@@ -103,6 +113,7 @@ for (const t of V.techniques) {
   page(`/techniques/${t.id}/`, {
     title: t.label,
     description: techDesc(t, u.length),
+    lastmod: dataDate([t, ...u.map(([id]) => kindOf(id)[1]).filter(Boolean)]),
     body:
       crumbsNav(
         '<a href="/techniques/">Techniques</a>',
@@ -110,6 +121,9 @@ for (const t of V.techniques) {
       ) +
       `<h1>${esc(t.label)}</h1>` +
       (t.description ? `<p class="lede">${inline(t.description, t.id)}</p>` : "") +
+      ESSAYS.filter((e) => e.technique === t.id)
+        .map((e) => `<p>Longer: <a href="${essayUrl(e)}">${esc(e.title)}</a></p>`)
+        .join("") +
       (t.summary
         ? '<section class="summary" aria-labelledby="brief"><h2 id="brief">In brief</h2>' +
           `<p>${inline(t.summary.text, t.id)}</p>` +

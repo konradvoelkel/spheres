@@ -1,4 +1,4 @@
-# The stems 23 to 30 over ℂ, completed at 2
+# The stems 23 to 40 over ℂ, completed at 2
 
 **Status.** The step from the published tables to the groups, the generators and the equations is ours, and nobody has refereed it. Two Claude readings: the first wrote the argument, the second computed the groups of all weights before it opened the argument,
 and agreed with all 19 cells, all generators and the four equations; it also corrected steps 3 and 6 and proposed the shorter proofs in 5, 14, 16 and 18.
@@ -13,7 +13,7 @@ $\pi_{s,w}$ is the homotopy of the 2-completed motivic sphere over $\mathbb{C}$,
 - I: Isaksen, *Stable stems*, arXiv 1407.8418v2. Tables 1, 8, 20, 21, 25, 27, 29, 31; Definition 4.1.2; Propositions 4.1.8, 4.1.14, 4.1.19, 4.1.24; Lemmas 4.2.16, 4.2.17, 4.2.83.
 - GI: Gheorghe–Isaksen, arXiv v1, Theorem 4.5: for $s>0$, $w\leq\frac12s+1$, realization $\pi_{s,w}\to\pi_s$ is an isomorphism onto the 2-completed classical stem.
 
-IWX and I agree in the differentials and hidden extensions to stem 30. IWX call $\Delta h_2^2$ what I calls $r$, and take $\rho_{23}$ detected by $h_0^2i+\tau Ph_1d_0$ instead of $h_0^2i$.
+IWX and I agree in the differentials and hidden extensions to stem 40. IWX call $\Delta h_2^2$ what I calls $r$, and take $\rho_{23}$ detected by $h_0^2i+\tau Ph_1d_0$ instead of $h_0^2i$.
 
 ## The last page
 
@@ -63,10 +63,24 @@ The number of classes in a degree is now known, and with it the order of the gro
 19. **Multiples by $\tau$ that are not 0 although $\tau$ kills the class.** There are four hidden extensions by $\tau$ to stem 30 (IWX, Table 14 and Theorem 7.4): $\tau\eta^2\bar\kappa$ is detected by $Pd_0$, $\tau\cdot4x=4\nu\bar\kappa$ by $Ph_1d_0$, $\tau y=\kappa^2$ by $d_0^2$, $\tau\nu^2x=\eta\kappa^2$ by $h_1d_0^2$.
     Only $\nu^2x$ realizes to 0 among the generators with such a multiple; it has `tau_torsion: 2` (SPEC §13.39).
 
+## The stems 31 to 40
+
+No second reader yet. The atlas shows weights up to 18, so only four cells were open: $\pi_{31,17}=(\mathbb{Z}/2)^2$, $\pi_{31,18}=0$, $\pi_{32,18}=\mathbb{Z}/2$, $\pi_{33,18}=(\mathbb{Z}/2)^4$ (`c_motivic_stems_31_to_33_high_weights`). The generators are in `c_motivic_elements_31_to_40`.
+
+20. **The last page.** As in steps 1 to 3, now with the rows of IWX, Tables 4, 6, 7 to stem 41. A zero that the degrees do not force is needed for seven classes: $d_3$ on $h_1h_5$, $t$, $h_3h_5$, $f_1$, $Ph_1h_5$, $\Delta h_0^2e_0$ and $d_4$ on $h_0h_2h_5$; Theorems 5.7 and 5.37 give it. Four classes stay in some of their weights only: $h_1d_0^2$, $h_1d_1$ (weight 19), $h_0e_0g$ (22, 21), $h_1^2e_1$ (23).
+21. **Extensions by 2** (Table 15): one, $\tau^2g^2\to\Delta h_1^2d_0$ in the degree $(40,22)$. With the lemma of step 6, all groups in the weights $w>\frac12s+1$ are sums of $\mathbb{Z}/2$ but in stem 40: $\mathbb{Z}/4\oplus\mathbb{Z}/2$, $\mathbb{Z}/8\oplus\mathbb{Z}/2$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$ in the weights 24, 23, 22, and in stem 39 only from weight 20 on.
+22. **Choices.** $\tau$ is onto between two weights if no class of the last page begins in the lower one. If a class $b$ is there in all lower weights, some element of $\{b\}$ realizes to an element of the classical $\{b\}$. The classical names are fixed only up to higher filtration, and we take them for these realizations. Products then go to products.
+23. **$e=\{e_0^2\}$** with $\tau e=\kappa\bar\kappa$: the difference of the two sides is $0$ or $\eta^3\rho_{31}$ for some $e\in\{e_0^2\}$. $\eta^2$ kills $\kappa\bar\kappa$, and $\eta^2e\in\pi_{36,22}=0$, but $\eta^5\rho_{31}\neq0$. So it is $0$.
+24. **$\nu e$** is detected by $h_2e_0^2=h_0e_0g$, which is left in the weights 22 and 21. $\tau^2\nu e$ lies in $\pi_{37,20}$ in filtration at least 9, where nothing is left. So `tau_torsion: 2`.
+25. **$\{h_1^3h_5\}$** with $\tau\{h_1^3h_5\}=2\{h_0h_2h_5\}$: $\tau h_1^3h_5=h_0^2h_2h_5$, and the image of $\tau$ in $\pi_{34,18}$ has all elements of filtration at least 4 but those with $\eta\mu_{33}$ in them. $KO$ sees $\eta\mu_{33}$, and $2\{h_0h_2h_5\}$ goes to $0$ in $KO_{34}=\mathbb{Z}/2$.
+26. **Killed by τ.** $\tau\eta^3=4\nu$, and $4\nu$ kills $\eta_5$, $\rho_{31}$, $\mu_{33}$ (degrees of step 10 for the last two; $2\eta_5=0$ for the first), so $\tau\eta^k$ does for $k\geq3$. $\tau\eta\kappa_1=0$: $\eta\kappa_1$ is the only element of its degree that is not $0$, and no extension by $\tau$ is hidden on $h_1d_1$ (Table 14, Theorem 7.4).
+27. **$\tau\eta z=0$ for $z=\{h_1e_1\}$.** Table 14 does not say this, since $2\{\tau g^2\}$ has higher filtration than $\eta z$ and $\tau\cdot2\{\tau g^2\}\neq0$. $\tau\eta z$ is $0$ or $\eta\{u\}$, the only element of $\pi_{40,22}$ of filtration above 8 but $0$ (it is no $\bar\kappa^2+\dots$, which has order 4). In $mmf$ the element $\tau\eta\{u\}$ is detected in filtration 11 (Table 2). But all classes of $\operatorname{Ext}$ over $A(2)$ in the stem 39 and the weight 22 have filtration at least 12 (`data/ext/motivic-c-A2-2.json`), so the image of $\tau^2\eta z$ has filtration at least 13. So it is $0$.
+28. **Stem 40.** $x=\{\tau g^2\}$ has $h_0$-multiples to $\tau h_0^2g^2$, so it has order 8, and $\tau x$ is $\bar\kappa^2$ or $3\bar\kappa^2$; an odd multiple of $x$ gives $\bar\kappa^2$. $v=\{h_2e_0g\}$ has order 4, and $\tau v=\pm2x$, since only $4x$ has higher filtration; the sign is chosen.
+
 ## What a machine compares
 
-- `tests/test_ext_motivic_c_adams.py`: the groups with every group over ℂ in the stems 1 to 30 that the atlas has from other sources; the orders with the exact sequence $\pi_{s,w+1}\to\pi_{s,w}\to\pi_{s,w}(S/\tau)\to\pi_{s-1,w+1}\to\pi_{s-1,w}$ and the table of $S/\tau$ from another program (`data/ext/mod-tau-2.json`).
+- `tests/test_ext_motivic_c_adams.py`: the groups with every group over ℂ in the stems 1 to 40 that the atlas has from other sources; the orders with the exact sequence $\pi_{s,w+1}\to\pi_{s,w}\to\pi_{s,w}(S/\tau)\to\pi_{s-1,w+1}\to\pi_{s-1,w}$ and the table of $S/\tau$ from another program (`data/ext/mod-tau-2.json`).
   This does not see the extensions by 2.
 - `tests/test_c_motivic_elements.py`: the generators with the last page in every weight, and with the classical generators.
 
-Open: the stems from 31 on.
+Open: the stems from 41 on, and a second reading of steps 20 to 28.

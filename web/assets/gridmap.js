@@ -116,7 +116,9 @@ class GridMap {
   #drawnZ = null;
   #marksFor = null;
   #started = false;
-  /** Draws the next part of a large grid, and says whether there was any (set by the explorer). */
+  #path = []; // the two ends of a flight
+  #owed = { x: 0, y: 0 }; // how far the reader moved past the edge while the next part of the grid was loading
+  /** Draws the next part of a large grid, and says whether there was any, at once or as a promise (set by the explorer). */
   grow = () => false;
 
   constructor(wrap, table, cover) {
@@ -155,7 +157,7 @@ class GridMap {
     tools.append(
       button("+", "Zoom in", () => this.zoomIn()),
       button("−", "Zoom out", () => this.zoomIn(-1)),
-      button("Whole grid", "Show the whole grid", () => this.flyTo(this.whole())),
+      button("Whole grid", "Show the whole grid", () => this.showWhole()),
       button("Start", "Back to the start: the smallest spheres and stems", () => this.flyTo(this.start())),
     );
     return tools;
@@ -178,7 +180,12 @@ class GridMap {
     const row = middle(this.rows, (this.box.h / 2 - ty) / z);
     this.measure();
     const shift = (ruler, l) => (l ? l.at - (ruler.labels.find((m) => m.text === l.text)?.at ?? l.at) : 0);
-    this.view = { z, tx: tx + shift(this.cols, col) * z, ty: ty + shift(this.rows, row) * z };
+    const [dx, dy] = [shift(this.cols, col), shift(this.rows, row)];
+    const { x, y } = this.#owed;
+    this.#owed = { x: 0, y: 0 };
+    const moved = (v) => ({ z: v.z, tx: v.tx + dx * v.z + x, ty: v.ty + dy * v.z + y });
+    this.view = moved(this.view);
+    this.#path = this.#path.map(moved); // a flight goes on over the larger grid
     this.#fillKey();
     this.draw();
   }
@@ -188,7 +195,13 @@ class GridMap {
     const { z, tx, ty } = view;
     const past = ty > 0 || tx + this.world.w * z < this.box.w;
     const old = this.view;
-    if (!past || !this.grow()) return view;
+    const drawn = past && this.grow();
+    if (drawn instanceof Promise) {
+      const kept = this.clamped(view);
+      this.#owed.x += Math.min(0, tx - kept.tx);
+      this.#owed.y += Math.max(0, ty - kept.ty);
+    }
+    if (drawn !== true) return view;
     const k = z / old.z;
     return { z, tx: tx + (this.view.tx - old.tx) * k, ty: ty + (this.view.ty - old.ty) * k };
   }
@@ -300,16 +313,18 @@ class GridMap {
 
   flyTo(to) {
     this.stop();
+    this.#owed = { x: 0, y: 0 };
     if (this.#reduced) {
       this.view = { ...to };
       this.draw();
       return;
     }
-    const from = this.view;
+    this.#path = [this.view, to];
     const began = performance.now();
     const step = (now) => {
       const t = Math.min(1, (now - began) / 300);
       const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+      const [from, to] = this.#path;
       const mix = (k) => from[k] + (to[k] - from[k]) * eased;
       this.view = { z: mix("z"), tx: mix("tx"), ty: mix("ty") };
       this.draw();
@@ -318,9 +333,9 @@ class GridMap {
     this.#flight = requestAnimationFrame(step);
   }
 
-  whole() {
-    while (this.grow());
-    return this.clamped({ z: this.minZ, tx: Infinity, ty: Infinity });
+  async showWhole() {
+    while (await this.grow());
+    this.flyTo(this.clamped({ z: this.minZ, tx: Infinity, ty: Infinity }));
   }
 
   /** The start: zoom 1 with the start cell (web/site/explorer.mjs, data-start: π_n(S^n) of the smallest sphere, or stem

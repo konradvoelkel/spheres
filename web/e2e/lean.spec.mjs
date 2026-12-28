@@ -157,6 +157,7 @@ test("proved in Lean per cell, an honest Completeness line, targets that are sti
   expect(await litOnly.count()).toBeGreaterThan(0);
   await page.goto("/classical-unstable/#cell=3_4");
   // Completeness: a cell with only a p-primary or a rationalized value is not one "with a value"; the parts add up
+  await page.locator(".databox summary").click();
   const line = await page.locator(".databox [data-complete] [data-view]:visible").textContent();
   expect(line).not.toContain("cells with a value");
   const total = Number(/of the (\d+) cells/.exec(line)[1]);

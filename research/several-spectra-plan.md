@@ -158,6 +158,7 @@ what may be hit. "Unknown" is a set that is too large, never a zero. $d_r(x)=0$ 
 | a value is a permanent cycle, and what is hit is one | K, D |
 | the triangle of τ, with its test for crossings | H |
 | the pairing $M\wedge M\to S$ | F and O |
+| the full Leibniz rule in $S$ (`product`, 2026-12-27; `stems-procedure.md` §11) | new |
 | an input | C |
 
 **Rule E is not a case.** It argues with homotopy groups of $C\tau$, not with differentials. The old program is asked when nothing else is new, and its answers enter as facts with their premises. To stem 96 it gives 3 facts; without it two deaths of the ledger, 57.7.0 and 68.5.0, stay open. The hidden extensions

@@ -73,7 +73,9 @@ def test_primes_from_11_on_are_those_of_mimura_toda() -> None:
         (8, "mimura_nishida_toda_1977_e8_p_geq_7"),
     ):
         old, new = cells("mimura_toda_1970_p_geq_11", n), cells(table, n)
-        assert old.keys() == new.keys()
+        # degree 74 of E8 is misprinted in the source and stands only in the table concluded by the atlas
+        assert new.keys() - old.keys() == ({74} if n == 8 else set())
+        assert old.keys() <= new.keys()
         for i in old:
             assert group(new[i], PRIMES[4:]) == group(old[i]), (n, i)
 
@@ -101,5 +103,25 @@ def test_orders_at_7_against_su() -> None:
     )
     assert 7 ** su_exponent(7, 14, 19) == 49
     assert group(e7[38], (7,)) == {49: 1}
-    for i in (50, 62):
+    for i in (50, 62, 74):
         assert group(e8[i], (7,)) == {7 ** su_exponent(7, 20, i // 2): 1}
+
+
+def test_e8_in_degree_74_from_the_factors() -> None:
+    """The primes from 11 on, from the sphere bundles and spheres of Mimura and Toda's Table 1, corrected."""
+    k = 37
+    dims = (2, 8, 12, 14, 18, 20, 24, 30)  # S^(2m-1)
+    found: Group = Counter()
+    for p in PRIMES[4:]:
+        q = p - 1
+        for m in dims:
+            if m - q in dims:
+                continue  # the upper sphere of a bundle
+            i, rest = divmod(k - m + 1, q)
+            if rest or i < 1:
+                continue
+            bundle = m + q in dims
+            # B_n(p): Z/p^2 from i = 2 on (Theorem 3.2); over S^3 only alpha_i of S^3
+            found[p * p if bundle and i >= 2 and m > 2 else p] += 1
+    e8 = cells("mimura_nishida_toda_1977_e8_p_geq_7", 8)
+    assert found == group(e8[74], PRIMES[4:])
