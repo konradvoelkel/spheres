@@ -386,7 +386,7 @@ The engine to stem 96 without the rule of §11, with 30 factors, basis elements 
 
 - **The table of $d_2$ does most of it.** It is applied in one weight of each stem; τ, the cofibres and the products carry it to the others. It is an input from print, so the last row but one no longer shows what our own tables reach alone.
 - **Blind test**, charts of Isaksen–Wang–Xu to stem 90: 4,971 degrees page by page, no violation. **Lin–Wang–Xu**, classical: 1,333 bidegrees of the stems 1 to 95 of the sphere, no violation. For the cofibres of 2, η and ν themselves, which the test above does not see: 4,563 bidegrees to stem 95, no violation.
-  (These charts use the published $d_2$ too, so for the last row but one the $d_2$ are not blind.)
+  (The authors of the charts took some of their $d_2$ from work by Chua, who is also an author of the table. So for the row with the table the $d_2$ are not blind.)
 - **Replay:** all 1,104,184 facts of the run with the products follow from their premises alone, and all 1,135,465 of the run with both.
 - **The reading of the charts was wrong in one place.** Their last file has the page $E_6$ and every longer differential, and `p` marks one that is only possible. The test took all of these for certain $d_6$, so it reported a violation at $h_1^2f_2$ (86,6,46), for which the paper leaves a $d_{10}$ open, as the engine does.
   The program now takes the length from the filtrations and counts `p` as possible only (`tests/test_vector_verdicts.py`). The rank in print is therefore 2,041 and not 2,047 as in §11. The runs of §11 to the stems 96 and 112 were tested again: no violation.
