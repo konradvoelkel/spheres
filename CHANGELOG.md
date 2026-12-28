@@ -5,6 +5,9 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Ext over $A(2)$ over ℝ**, computed by us (`data/ext/motivic-r-A2-2.json`), agrees with the tables and charts of Emming (2025) at all 10,517 places compared; one printed degree there is a [misprint](https://spheres.konradvoelkel.com/corrections/emming_2025_degree_tau_p_h0_squared_e/) (2026-12-28).
+- **Second readings of our newest values** (2026-12-28), by an instance of Claude that saw the claims before our arguments: the order of $\pi_{29}(\operatorname{Sp}(3))$ at 2, the generators of the stems 31 to 40 over ℂ and over ℝ, $\mathbf{kq}$ and $\mathbf{kgl}$, $\pi_{65}(S^9)$ at 3. All values hold. Two things changed on the way:
+  $\pi_{29}(\operatorname{Sp}(4))$ is $\mathbb{Z}/72\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2$ and not the group of [Lundell's table](https://spheres.konradvoelkel.com/corrections/lundell_1992_sp_k12_group_at_2/) (ours, not refereed), and $\mathbf{kgl}$ has values in negative weights, where the atlas had said that there is no source.
 - **[The Adams–Novikov $E_2$ page at 3](https://spheres.konradvoelkel.com/ext/odd/3/) is complete to stem 321** (before: 261), with its products by $\alpha_1$ and $\beta_1$: 4,053 classes in place of 2,082. The earlier table is contained in it unchanged.
   No second program has checked the new range, and it gives no new stable stem (2026-12-28).
 - **The grids load in pieces.** The home page starts with 0.4 MB of data in place of 21 MB, and the details of a cell come when it is opened. In a test like Google's for phones the page is

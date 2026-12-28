@@ -131,6 +131,19 @@ def admissible(top: int) -> list[Seq]:
     return sorted(out, key=lambda s: (degree(s), s))
 
 
+class Algebra:
+    """The Steenrod algebra on the admissible basis. A subalgebra has a basis of its own (`ext_motivic_r_a2.py`), of words closed under removing the first letter."""
+
+    def basis(self, top: int) -> list[Seq]:
+        return admissible(top)
+
+    def times(self, k: int, s: Seq) -> Terms:
+        """Sq^k times a basis element."""
+        return times(k, s)
+
+
+STEENROD = Algebra()
+
 Generator = tuple[int, int, tuple[tuple[Seq, int], ...]]  # t, weight, boundary
 
 
@@ -150,9 +163,16 @@ Cycles = list[dict[int, list[Element]]]  # for each e, by degree
 class Stage:
     """One free module of the resolution, built degree by degree over the last one, `old`."""
 
-    def __init__(self, old: list[Generator], cycles: Cycles, top: int) -> None:
+    def __init__(
+        self,
+        old: list[Generator],
+        cycles: Cycles,
+        top: int,
+        algebra: Algebra = STEENROD,
+    ) -> None:
         self.old, self.cycles, self.top = old, cycles, top
-        self.basis = admissible(top)
+        self.algebra = algebra
+        self.basis = algebra.basis(top)
         self.names = [
             (s, g)
             for g, (t, _, _) in enumerate(old)
@@ -183,7 +203,7 @@ class Stage:
             j, h = self.names[r]
             e = tau_power(p - self.old[h][0], v - self.old[h][1], j)
             for q in past_tau(k, e):
-                for z in times(q, j):
+                for z in self.algebra.times(q, j):
                     out ^= 1 << self.row[z, h]
         return out
 
@@ -232,15 +252,15 @@ class Stage:
         return out
 
 
-def resolution(top: int) -> list[list[Generator]]:
+def resolution(top: int, algebra: Algebra = STEENROD) -> list[list[Generator]]:
     """The generators of a minimal resolution in the topological degrees <= top, with their boundaries."""
     cycles: Cycles = [defaultdict(list) for _ in range(top + 1)]
-    for s in admissible(top)[1:]:
+    for s in algebra.basis(top)[1:]:
         for e in range((degree(s) + 1) // 2, degree(s) - weight(s) + 1):
             cycles[e][degree(s)].append(((s, 0),))
     stages: list[list[Generator]] = [[(0, 0, ())]]
     while any(cycles):
-        stage = Stage(stages[-1], cycles, top)
+        stage = Stage(stages[-1], cycles, top, algebra)
         cycles = stage.run()
         if stage.new:
             stages.append(stage.new)
@@ -301,15 +321,15 @@ class Cochains:
 
 
 @cache
-def right_of(s: Seq, n: int) -> Terms:
-    """Sq^s tau^n in the admissible basis."""
+def right_of(s: Seq, n: int, algebra: Algebra = STEENROD) -> Terms:
+    """Sq^s tau^n in the basis of the algebra."""
     out: Terms = frozenset({()})
     p, w = 0, n
     for k in reversed(s):
         step: Terms = frozenset()
         for y in out:
             for q in past_tau(k, tau_power(p, w, y)):
-                step ^= times(q, y)
+                step ^= algebra.times(q, y)
         out, p, w = step, p + k, w + k // 2
     return out
 
@@ -338,7 +358,13 @@ class Reduced:
 class Groups:
     """Ext over R in one coweight: cocycles, multiples of rho, and the products with h_0 and h_1."""
 
-    def __init__(self, stages: list[list[Generator]], coweight: int) -> None:
+    def __init__(
+        self,
+        stages: list[list[Generator]],
+        coweight: int,
+        algebra: Algebra = STEENROD,
+    ) -> None:
+        self.algebra = algebra
         self.complex = Cochains(stages, coweight)
         self.above = Cochains(
             stages, coweight + 1
@@ -389,7 +415,7 @@ class Groups:
         some = set(bits(x))
         for h, (_, _, d) in enumerate(self.stages[f + 1]):
             n = sum(
-                (2**i,) in right_of(s, self.complex.tau(f, g))
+                (2**i,) in right_of(s, self.complex.tau(f, g), self.algebra)
                 for s, g in d
                 if g in some
             )
@@ -422,9 +448,13 @@ class Basis:
     """Ext over R in one coweight as an F2[rho]-module: the ends of the bars, and free generators."""
 
     def __init__(
-        self, stages: list[list[Generator]], coweight: int, top: int
+        self,
+        stages: list[list[Generator]],
+        coweight: int,
+        top: int,
+        algebra: Algebra = STEENROD,
     ) -> None:
-        self.groups = Groups(stages, coweight)
+        self.groups = Groups(stages, coweight, algebra)
         self.stages, self.top = stages, top
         self.ends: dict[tuple[int, int], list[tuple[int, int]]] = defaultdict(
             list

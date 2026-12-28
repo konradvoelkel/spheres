@@ -2880,6 +2880,16 @@ references:
       of other cohomology theories.
     read: >-
       Read as a preprint of 68 pages: §3 (pp. 12–19). Page numbers are those of the preprint.
+  - id: Emming2025
+    type: preprint
+    authors: [Konstantin Emming]
+    title: The cohomology of $\mathbb{R}$-motivic $\mathcal{A}(2)$
+    year: 2025
+    arxiv: '2509.11266'
+    contains: >-
+      Ext over the subalgebra $\mathcal{A}(2)$ of the $\mathbb{R}$-motivic Steenrod algebra at $2$, by the $\rho$-Bockstein spectral sequence from the same over $\mathbb{C}$: all differentials (Table 8), generators (Table 17), hidden extensions (Tables 18 to 21), and the $d_2$ of a hypothetical Adams spectral sequence for modular forms over $\mathbb{R}$. The charts are data of their own (doi 10.5281/zenodo.17114000).
+    read: >-
+      Read as arXiv v2 (19 June 2026): Tables 8 and 17 to 22. Our own computation agrees with Tables 8 and 18 to 21 and with the charts (`data/ext/README.md`).
   - id: Ormsby2026Pi0
     type: preprint
     authors: [Kyle Ormsby]
@@ -4523,6 +4533,18 @@ references:
       Its $\pi_{s,w}$ and Milnor–Witt degree $s-w$ are the atlas's.
     read: >-
       Read as arXiv v2: §11 (pp. 32–38). The published version was not compared.
+  - id: Bachmann2017Slices
+    type: article
+    authors: [Tom Bachmann]
+    title: The generalized slices of hermitian $K$-theory
+    year: 2017
+    venue: Journal of Topology
+    volume: '10'
+    arxiv: '1610.01346'
+    contains: >-
+      The generalized slices of hermitian $K$-theory over a perfect field of characteristic $\neq2$, with the effective homotopy $t$-structure.
+    read: >-
+      Read as arXiv v3: §5 (pp. 16–18). The published version was not compared.
   - id: AnanyevskiyRondigsOstvaer2017
     type: preprint
     authors: [Alexey Ananyevskiy, Oliver Röndigs, Paul Arne Østvær]
@@ -11327,6 +11349,42 @@ rules:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images; the shift is our step'}
     added: '2026-12-27'
+  - id: kq_slope_two_zero
+    atlas: motivic_spectra
+    title: 'Zeros of $\mathbf{kq}$ in the degrees $(8j+6,4j+3)$'
+    kind: vanishing
+    where: e == 1 and w > 0 and s == 2*w and w % 4 == 3
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_{2w,w}(\mathbf{kq})=0$ for $w>0$, $w\equiv3$ modulo $4$.
+    sketch: >-
+      For $s\geq w\geq0$ the sheaves of $\mathbf{kq}$ are those of $\mathbf{KQ}$, and $\pi_{2w,w}(\mathbf{KQ})=\pi_0(GW^{[-w]})$. The index counts modulo $4$, and $\pi_0(GW^{[1]})=0$.
+    techniques: []
+    citations:
+      - {ref: Bachmann2017Slices, locator: '§5 with Table 1 (arXiv v3, p. 16)', note: 'the sheaves π₀(GW^{[n]}) are GW, 0, ℤ, ℤ/2 for n = 0, 1, 2, 3'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; putting the two together is our step'}
+    added: '2026-12-28'
+  - id: kq_shifted_witt_zero
+    atlas: motivic_spectra
+    title: 'More zeros of $\mathbf{kq}$ below the line of slope 2'
+    kind: vanishing
+    where: e == 1 and m > 0 and w > m and (m % 4 == 2 or m % 4 == 3)
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    status: proved
+    statement: >-
+      $\pi_{s,w}(\mathbf{kq})=0$ if $m=s-w>0$ is $2$ or $3$ modulo $4$ and $w>m$.
+    sketch: >-
+      (1) In the cofibre sequence $\Sigma^{1,1}\mathbf{kq}\to\mathbf{kq}\to\mathbf{kgl}$ of $\eta$ the group $\pi_{s,w}(\mathbf{kgl})$ is zero for $w>0$ and $s<2w$. So $\eta\colon\pi_{s-1,w-1}(\mathbf{kq})\to\pi_{s,w}(\mathbf{kq})$ is onto for $w>m$, and $m$ stays the same: it is enough to treat $w=m+1$. (2) For $m\equiv3$ modulo $4$ the group $\pi_{2m,m}(\mathbf{kq})$ is $0$. (3) For $m\equiv2$ it is $\mathbb{Z}$, the Grothendieck group of symplectic forms, and the kernel of $\eta$ is the image of the hyperbolic map from $\pi_{2m+2,m+1}(\mathbf{kgl})=\mathbb{Z}$. This map is onto, as every symplectic form over a field is hyperbolic.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Proposition 2.11 with its proof (v1, pp. 6–7) and Theorem 4.2 (p. 12)', note: 'the cofibre sequence of η; the 0-line of kq is Milnor–Witt K-theory'}
+      - {ref: Bachmann2017Slices, locator: '§5 with Table 1 (arXiv v3, p. 16)', note: 'the sheaves π₀(GW^{[n]}) are GW, 0, ℤ, ℤ/2 for n = 0, 1, 2, 3'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; the argument is ours; in other words the shifted Witt groups of degree 1 and 2 modulo 4 of a field vanish'}
+    added: '2026-12-28'
   - id: kgl_fq_even
     atlas: motivic_spectra
     title: 'Even $K$-groups of a finite field'
@@ -11343,6 +11401,23 @@ rules:
       - {ref: Quillen1971Cohomology, locator: 'Theorem 1 (p. 51)', note: 'K_{2i}(𝔽_q) = 0 for i ≥ 1'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both read'}
     added: '2026-12-27'
+  - id: kgl_fq_negative_zero
+    atlas: motivic_spectra
+    title: 'Zeros of $\mathbf{kgl}$ over a finite field in negative weights'
+    kind: vanishing
+    where: e == 2 and w < 0 and m > 0 and (s % 2 == 0 or s < -1)
+    base: {id: F_q}
+    level: sections
+    status: proved
+    statement: >-
+      $\pi_{s,w}(\mathbf{kgl})(\mathbb{F}_q)=0$ for $w<0$ and $s>w$ if $s$ is even or $s<-1$. (For $s=w\leq-2$ it is $K^{\mathrm{M}}_{-w}(\mathbb{F}_q)$, which is $0$ too.) For odd $s\leq-3$ this differs from $K_{s-2w}(\mathbb{F}_q)$.
+    sketch: >-
+      The computation of `kgl_fq_odd_negative` with the slices $\Sigma^{2j,j}\mathbf{M}\mathbb{Z}$, $j\geq0$: the groups $H^{2j-s,j-w}(\mathbb{F}_q)$ vanish except for $s=2j-1$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Lemma 2.4 (v1, p. 4), and p. 8 with (2.3) and Theorem 3.1', note: 'kgl = f₀KGL; the same comparison for w = −1, with π_{−1,−1}kgl = F^×; the slices of kgl are those of KGL in degrees ≥ 0, and 0 below'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; the computation with slices is ours; the motivic cohomology of a finite field is used without a page'}
+    added: '2026-12-28'
   - id: kq_fq_zero
     atlas: motivic_spectra
     title: 'Zeros of $\mathbf{kq}$ over a finite field'
@@ -11359,6 +11434,25 @@ rules:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period, and kq as a cover of KQ'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images; Friedlander 1976 itself was read before (research/spectra-reading.md)'}
     added: '2026-12-27'
+  - id: kq_fq_symplectic_zero
+    atlas: motivic_spectra
+    title: 'Zeros of $\mathbf{kq}$ over a finite field: symplectic groups'
+    kind: vanishing
+    where: e == 1 and w > 0 and w % 4 == 2 and s > 2*w and ((s - 4) % 8 == 0 or (s - 4) % 8 == 1 or (s - 4) % 8 == 2)
+    base: {id: F_q}
+    level: sections
+    status: proved
+    statement: >-
+      For $w>0$, $w\equiv2$ modulo $4$, and $n=s-2w>0$ the group $\pi_{s,w}(\mathbf{kq})(\mathbb{F}_q)$ is the symplectic $K$-group $KSp_n(\mathbb{F}_q)$. It is zero for $n\equiv0,1,2$ modulo $8$.
+    sketch: >-
+      The identification is that of `kq_fq_symplectic_cyclic`.
+    techniques: []
+    citations:
+      - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7)', note: 'KSp_n(𝔽_q) after Friedlander, for odd q and n > 0'}
+      - {ref: Bachmann2017Slices, locator: '§5 (arXiv v3, pp. 16–18)', note: 'KQ is made of the spaces GW^{[n]} with period 4, and GW^{[2]} is symplectic K-theory, integrally'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; Friedlander 1976 was read before (research/spectra-reading.md)'}
+    added: '2026-12-28'
   - id: kq_c_zero
     atlas: motivic_spectra
     title: 'Zeros of $\mathbf{kq}$ over $\mathbb{C}$, completed at 2'
@@ -11392,6 +11486,24 @@ rules:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Lemma 2.4 (v1, p. 4)', note: 'in weights ≥ 0 the groups of kgl are those of KGL'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both read; that the two together give this is our step'}
     added: '2026-12-27'
+    localization: {kind: completion, at: 2}
+  - id: kgl_c_negative_zero
+    atlas: motivic_spectra
+    title: 'Zeros of $\mathbf{kgl}$ over $\mathbb{C}$ in negative weights, at 2'
+    kind: vanishing
+    where: e == 2 and w < 0 and m >= 0 and (s % 2 == 1 or s < 0)
+    base: {id: C}
+    level: sections
+    status: proved
+    statement: >-
+      After completion at $2$, $\pi_{s,w}(\mathbf{kgl}_{\mathbb{C}})=0$ for $w<0$ if $s$ is odd or negative.
+    sketch: >-
+      The computation of `kgl_c_even_negative`: the slices have groups only in the even stems $s\geq0$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Lemma 2.4 (v1, p. 4), and p. 8 with (2.3) and Theorem 3.1', note: 'kgl = f₀KGL; the same comparison for w = −1, with π_{−1,−1}kgl = F^×; the slices of kgl are those of KGL in degrees ≥ 0, and 0 below'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; the computation with slices is ours; the 2-complete motivic cohomology of ℂ is used without a page'}
+    added: '2026-12-28'
     localization: {kind: completion, at: 2}
 map_rules:
   - id: sl_unstable_betti_divisible
@@ -14381,17 +14493,17 @@ map_rules:
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
     added: '2026-12-27'
   - id: forgetful_kq_rank
-    title: 'The rank map from $\mathbf{kq}$ to $\mathbf{kgl}$ in degree $(0,0)$'
+    title: 'The rank map from $\mathbf{kq}$ to $\mathbf{kgl}$ on the 0-line'
     map: forgetful_kq
-    where: e == 1 and s == 0 and w == 0
+    where: e == 1 and m == 0 and w <= 0
     property: surjective
     base: {id: perfect_field, requires: [char_ne_2]}
     status: proved
     statement: >-
-      $\GW(k)=\pi_{0,0}(\mathbf{kq})\to\pi_{0,0}(\mathbf{kgl})=\mathbb{Z}$ is the rank, which is onto.
+      $\KMW_{-w}=\pi_{w,w}(\mathbf{kq})\to\pi_{w,w}(\mathbf{kgl})=\KM_{-w}$ is onto for $w\leq0$, with kernel the multiples of $\eta$. For $w=0$ it is the rank $\GW(k)\to\mathbb{Z}$.
     citations:
-      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Proposition 2.11 (v1, p. 7)', note: 'surjectivity of the rank map'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Proposition 2.11 with its proof (v1, pp. 6–7) and Theorem 4.2 (p. 12)', note: 'the cofibre sequence of η, and surjectivity of the rank map'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images; w < 0 is our step'}
     added: '2026-12-27'
 sequences:
   - id: james_ehp_odd
@@ -32550,6 +32662,30 @@ families:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images; the shift for j ≥ 1 is our step'}
     added: '2026-12-27'
+  - id: kq_z_shift
+    atlas: motivic_spectra
+    title: '$\mathbf{kq}$ in the degrees $(8j+4,4j+2)$'
+    params: [j]
+    where: j >= 0
+    target: {e: '1'}
+    source: {s: 8*j + 4, w: 4*j + 2}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbb{Z}', plain: 'Z'}
+    statement: >-
+      $\pi_{8j+4,4j+2}(\mathbf{kq})\cong\mathbb{Z}$ for $j\geq0$: the Grothendieck group of symplectic forms.
+    sketch: >-
+      For $s\geq w\geq0$ the sheaves of $\mathbf{kq}$ are those of $\mathbf{KQ}$, and $\pi_{2w,w}(\mathbf{KQ})=\pi_0(GW^{[-w]})$. The index counts modulo $4$, and for $-w\equiv2$ the sheaf is $\mathbb{Z}$.
+    techniques: []
+    citations:
+      - {ref: Bachmann2017Slices, locator: '§5 with Table 1 (arXiv v3, p. 16)', note: 'the sheaves π₀(GW^{[n]}) are GW, 0, ℤ, ℤ/2 for n = 0, 1, 2, 3'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; putting the two together is our step'}
+    added: '2026-12-28'
   - id: kq_first_line_weight_zero
     atlas: motivic_spectra
     title: '$\mathbf{kq}$ in the degrees $(8j+1,4j)$'
@@ -32614,11 +32750,57 @@ families:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Lemma 2.4 (v1, p. 4)', note: 'for t ≥ 0 the presheaf [Σ^{s,t}X₊, f₀KGL] is K_{s−2t}(X)'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
     added: '2026-12-27'
+  - id: kgl_zero_line_negative
+    atlas: motivic_spectra
+    title: 'The 0-line of $\mathbf{kgl}$ in negative weights'
+    params: [w]
+    where: w <= -1
+    target: {e: '2'}
+    source: {s: w, w: w}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value: {sheaf: KM, index: -w}
+    statement: >-
+      $\pi_{w,w}(\mathbf{kgl})\cong\KM_{-w}$ for $w\leq-1$, in characteristic $\neq2$: Milnor $K$-theory, and not Quillen $K$-theory for $w\leq-3$.
+    sketch: >-
+      In the cofibre sequence $\Sigma^{1,1}\mathbf{kq}\to\mathbf{kq}\to\mathbf{kgl}\to\Sigma^{2,1}\mathbf{kq}$, whose first map is $\eta$, the group $\pi_{w,w}(\Sigma^{2,1}\mathbf{kq})=\pi_{w-2,w-1}(\mathbf{kq})$ is zero. So $\pi_{w,w}(\mathbf{kgl})$ is the cokernel of $\eta\colon\KMW_{-w+1}\to\KMW_{-w}$, which is $\KM_{-w}$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Proposition 2.11 with its proof (v1, pp. 6–7) and Theorem 4.2 (p. 12)', note: 'the cofibre sequence of η; the 0-line of kq is Milnor–Witt K-theory'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; the source states the case w = −1 (p. 8); the step for all w is ours, found by a second reader'}
+    added: '2026-12-28'
+  - id: kgl_weights_minus_one_two
+    atlas: motivic_spectra
+    title: '$\mathbf{kgl}$ in the weights $-1$ and $-2$'
+    params: [m, w]
+    where: m >= 1 and (w == -1 or w == -2)
+    target: {e: '2'}
+    source: {s: m + w, w: w}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbf{K}^{\mathrm{Q}}_{@{m-w}}', plain: 'K^Q_@{m-w}'}
+    statement: >-
+      $\pi_{s,w}(\mathbf{kgl})\cong\mathbf{K}^{\mathrm{Q}}_{s-2w}$ for $w=-1,-2$ and $s>w$.
+    sketch: >-
+      Let $w=-1$ or $-2$. The effective cover $f_w\mathbf{KGL}$ has the groups of $\mathbf{KGL}$ in weight $w$, and between it and $\mathbf{kgl}=f_0\mathbf{KGL}$ lie the slices $\Sigma^{2q,q}\mathbf{M}\mathbb{Z}$ with $w\leq q\leq-1$. Their groups in degree $(s,w)$ are $H^{2q-s,q-w}(k)$: for $q=w$ this is $\mathbb{Z}$ at $s=2w$, and for $w=-2$, $q=-1$ it is $k^\times$ at $s=-3$. All of these have $s<w$, so nothing changes for $s\geq w$. For $w=-1$ this is the argument of the source in degree $(-1,-1)$.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Lemma 2.4 (v1, p. 4), and p. 8 with (2.3) and Theorem 3.1', note: 'kgl = f₀KGL; the same comparison for w = −1, with π_{−1,−1}kgl = F^×; the slices of kgl are those of KGL in degrees ≥ 0, and 0 below'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; the source has this argument for the degree (−1,−1); the other degrees are ours, found by a second reader'}
+    added: '2026-12-28'
   - id: kgl_negative_weights_open
     atlas: motivic_spectra
-    title: '$\mathbf{kgl}$ in negative weights'
+    title: '$\mathbf{kgl}$ in weights below $-2$'
     params: [m, w]
-    where: m >= 0 and w <= -1
+    where: m >= 1 and w <= -3
     target: {e: '2'}
     source: {s: m + w, w: w}
     base: {id: perfect_field}
@@ -32628,11 +32810,11 @@ families:
     status: open_unknown
     value: {latex: '?', plain: '?'}
     statement: >-
-      We found no source for the groups $\pi_{s,w}(\mathbf{kgl})$ with $w<0$ and $s\geq w$. There $\mathbf{kgl}$ and $\mathbf{KGL}$ may differ: the slice spectral sequence suggests $K_{s-2w}(k)$, but the integral statement then needs the vanishing conjectured by Beilinson and Soulé.
+      Not known in general for $w\leq-3$ and $s>w$. In these degrees $\mathbf{kgl}$ and $\mathbf{KGL}$ differ: the slice spectral sequence of $\mathbf{kgl}$ has only the part of $K_{s-2w}(k)$ that comes from the motivic cohomology of weights $\geq-w$. For $s\geq-2$ that is all of $K_{s-2w}(k)$ if the vanishing conjectured by Beilinson and Soulé holds for $k$. The 0-line is `kgl_zero_line_negative`.
     techniques: []
     citations:
-      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Lemma 2.4 (v1, p. 4)', note: 'the groups are given for t ≥ 0 only'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the lemma covers weights ≥ 0 only; the rest is our remark'}
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Lemma 2.4 (v1, p. 4), and p. 8 with (2.3) and Theorem 3.1', note: 'kgl = f₀KGL; the same comparison for w = −1, with π_{−1,−1}kgl = F^×; the slices of kgl are those of KGL in degrees ≥ 0, and 0 below'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; the rest is our remark. Until 2026-12-28 this item covered all weights below 0 and said that no source was found; the paper cited gives the group in degree (−1,−1).'}
     added: '2026-12-27'
   - id: kgl_fq_odd
     atlas: motivic_spectra
@@ -32655,6 +32837,30 @@ families:
       - {ref: Quillen1971Cohomology, locator: 'Theorem 1 (p. 51)', note: 'K_{2i−1}(𝔽_q) = Z/(q^i − 1)'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both read'}
     added: '2026-12-27'
+  - id: kgl_fq_odd_negative
+    atlas: motivic_spectra
+    title: '$\mathbf{kgl}$ over a finite field in negative weights'
+    params: [i, w]
+    where: i >= 0 and w <= -1
+    target: {e: '2'}
+    source: {s: 2*i - 1, w: w}
+    base: {id: F_q}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbb{Z}/(q^{@{i-w}}-1)', plain: 'Z/(q^@{i-w}-1)'}
+    statement: >-
+      $\pi_{2i-1,w}(\mathbf{kgl})(\mathbb{F}_q)\cong\mathbb{Z}/(q^{i-w}-1)$ for $i\geq0$ and $w\leq-1$. This is $K_{s-2w}(\mathbb{F}_q)$ with $s=2i-1$.
+    sketch: >-
+      The slices of $\mathbf{kgl}$ are $\Sigma^{2j,j}\mathbf{M}\mathbb{Z}$ with $j\geq0$: $\pi_{s,w}$ of the $j$-th is $H^{2j-s,j-w}(\mathbb{F}_q)$. As $j-w>0$, this is zero except for $s=2j-1$, where it is $H^{1,j-w}(\mathbb{F}_q)=\mathbb{Z}/(q^{j-w}-1)$. So there is one group in each odd stem $s\geq-1$, and no differential or extension.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Lemma 2.4 (v1, p. 4), and p. 8 with (2.3) and Theorem 3.1', note: 'kgl = f₀KGL; the same comparison for w = −1, with π_{−1,−1}kgl = F^×; the slices of kgl are those of KGL in degrees ≥ 0, and 0 below'}
+      - {ref: Quillen1971Cohomology, locator: 'Theorem 1 (p. 51)', note: 'the K-groups of 𝔽_q'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images (Quillen: read before, 2026-12-27); the computation with slices is ours; the motivic cohomology of a finite field is used without a page'}
+    added: '2026-12-28'
   - id: kgl_c_even
     atlas: motivic_spectra
     title: '$\mathbf{kgl}$ over $\mathbb{C}$ in weights $w\geq0$, completed at 2'
@@ -32677,6 +32883,30 @@ families:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Lemma 2.4 (v1, p. 4)', note: 'in weights ≥ 0 the groups of kgl are those of KGL'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both read; that the two together give this is our step'}
     added: '2026-12-27'
+    localization: {kind: completion, at: 2}
+  - id: kgl_c_even_negative
+    atlas: motivic_spectra
+    title: '$\mathbf{kgl}$ over $\mathbb{C}$ in negative weights, completed at 2'
+    params: [n, w]
+    where: n >= 0 and w <= -1
+    target: {e: '2'}
+    source: {s: 2*n, w: w}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    value: {latex: '\mathbb{Z}_2', plain: 'Z_2'}
+    statement: >-
+      After completion at $2$, $\pi_{s,w}(\mathbf{kgl}_{\mathbb{C}})\cong\mathbb{Z}_2$ for $w<0$ and even $s\geq0$, generated by $\tau^{s/2-w}\beta^{s/2}$.
+    sketch: >-
+      The slices of $\mathbf{kgl}$ are $\Sigma^{2j,j}\mathbf{M}\mathbb{Z}$ with $j\geq0$. The 2-complete motivic cohomology of $\mathbb{C}$ is $\mathbb{Z}_2[\tau]$, in degree $0$, so $\pi_{s,w}$ of the $j$-th slice is $\mathbb{Z}_2$ for $s=2j$, $w\leq j$, and zero otherwise. All of it is in even stems, one group in each.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Lemma 2.4 (v1, p. 4), and p. 8 with (2.3) and Theorem 3.1', note: 'kgl = f₀KGL; the same comparison for w = −1, with π_{−1,−1}kgl = F^×; the slices of kgl are those of KGL in degrees ≥ 0, and 0 below'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; the computation with slices is ours; the 2-complete motivic cohomology of ℂ is used without a page'}
+    added: '2026-12-28'
     localization: {kind: completion, at: 2}
   - id: kq_c_free
     atlas: motivic_spectra
@@ -32823,7 +33053,8 @@ families:
     citations:
       - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KSp_n(𝔽_q) after Friedlander, n > 0; π_{s,w}(KQ) = KSp_{s−2w} for w ≡ 2 mod 4'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
-    verification: {level: unverified, by: claude-opus-5-6, date: '2026-12-27', note: 'The identification with the symplectic $K$-groups is read in a paper where everything is completed at 2. Integrally it is due to Hornbostel, whose paper was not read.'}
+      - {ref: Bachmann2017Slices, locator: '§5 (arXiv v3, pp. 16–18)', note: 'KQ is made of the spaces GW^{[n]} with period 4, and GW^{[2]} is symplectic K-theory, integrally (after Panin and Walter)'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; Friedlander 1976 was read before (research/spectra-reading.md)'}
     added: '2026-12-27'
   - id: kq_fq_symplectic_order_two
     atlas: motivic_spectra
@@ -32844,7 +33075,8 @@ families:
     citations:
       - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KSp_n(𝔽_q) after Friedlander, n > 0'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
-    verification: {level: unverified, by: claude-opus-5-6, date: '2026-12-27', note: 'The identification with the symplectic $K$-groups is read in a paper where everything is completed at 2. Integrally it is due to Hornbostel, whose paper was not read.'}
+      - {ref: Bachmann2017Slices, locator: '§5 (arXiv v3, pp. 16–18)', note: 'KQ is made of the spaces GW^{[n]} with period 4, and GW^{[2]} is symplectic K-theory, integrally (after Panin and Walter)'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; Friedlander 1976 was read before (research/spectra-reading.md)'}
     added: '2026-12-27'
   - id: kq_fq_symplectic_order_four
     atlas: motivic_spectra
@@ -32865,7 +33097,8 @@ families:
     citations:
       - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KSp_n(𝔽_q) after Friedlander, n > 0'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
-    verification: {level: unverified, by: claude-opus-5-6, date: '2026-12-27', note: 'The identification with the symplectic $K$-groups is read in a paper where everything is completed at 2. Integrally it is due to Hornbostel, whose paper was not read.'}
+      - {ref: Bachmann2017Slices, locator: '§5 (arXiv v3, pp. 16–18)', note: 'KQ is made of the spaces GW^{[n]} with period 4, and GW^{[2]} is symplectic K-theory, integrally (after Panin and Walter)'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; Friedlander 1976 was read before (research/spectra-reading.md)'}
     added: '2026-12-27'
 tables:
   - id: s32_away_from_2_char0
@@ -45552,12 +45785,15 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      $\pi_{25}$, $\pi_{27}$ and $\pi_{28}$ of $\operatorname{Sp}(3)$, $\pi_{29}(\operatorname{Sp}(4))$ and $\pi_{33}(\operatorname{Sp}(5))$. The components at $2$, and in the degrees $4n+13$ those at $3$, are Lundell’s. For $\operatorname{Sp}(3)$ the odd part is that of $\operatorname{SO}(7)$; for the other two groups we show that there is no torsion at the primes from $5$ on.
+      $\pi_{25}$, $\pi_{27}$ and $\pi_{28}$ of $\operatorname{Sp}(3)$, $\pi_{29}(\operatorname{Sp}(4))$ and $\pi_{33}(\operatorname{Sp}(5))$. The components at $2$, and in the degrees $4n+13$ those at $3$, are Lundell’s, but for one: at $2$ he has $(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^2$ for $\pi_{29}(\operatorname{Sp}(4))$, and we find $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2$ (erratum `lundell_1992_sp_k12_group_at_2`). For $\operatorname{Sp}(3)$ the odd part is that of $\operatorname{SO}(7)$; for the other two groups we show that there is no torsion at the primes from $5$ on.
     sketch: >-
       Take $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$ in degree $4n+13$, $n=4,5$, at $p\geq5$. The group $\pi_{4n+14}(S^{4n+3})$ is $\mathbb{Z}/7$ at $7$ and $0$ at the other such primes. By Lundell’s line $k=13$ for $n$ and $k=9$ for $n+1$, the group $\pi_{4n+14}(\operatorname{Sp}(n+1))$ has at $7$ order $49$ and $\pi_{4n+14}(\operatorname{Sp}(n))$ order $7$. So $\pi_{4n+14}(\operatorname{Sp}(n+1))\to\pi_{4n+14}(S^{4n+3})$ is onto at $7$, and at every $p\geq5$ the map $\pi_{4n+13}(\operatorname{Sp}(n))\to\pi_{4n+13}(\operatorname{Sp}(n+1))$ is one-to-one. The target has no such torsion by the line $k=8$ for $n+1$.
+
+      *$\pi_{29}(\operatorname{Sp}(4))$ at $2$.* (1) It is $\mathbb{Z}/2\oplus\pi_{30}(\operatorname{Sp}/\operatorname{Sp}(4))$ (Morisugi, Proposition 3.1), and the second summand is the stable group of the quasi-projective space with cells in the dimensions $19,23,27,31$. (2) In degree $30$ these cells carry the stems $11$, $7$, $3$ and $0$. The first three are image of $J$, so the group embeds in the $J$-homology, which is $\mathbb{Z}/8\oplus\mathbb{Z}/8$ by $KO$-theory with $\psi^3$. (3) On the cell in dimension $27$ only the even multiples of $\nu$ survive, since it is attached to the one below by an odd multiple of $\nu$ and $\nu^2\neq0$, which $J$ does not see. That is a subgroup of index $2$, and it is $\mathbb{Z}/8\oplus\mathbb{Z}/4$.
     techniques: []
     citations:
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 8 and 12 to 15 (pp. 256–257)', note: 'the 2-primary components, and the 3-primary ones for k = 12; the footnote puts the 3-components for k = 14, 15 outside the range computed'}
+      - {ref: Morisugi1987, locator: 'Proposition 3.1 and the text after Theorem 3.2 (p. 372); §5 (p. 379)', note: 'the splitting off of Z/2, the reduction to the quasi-projective space, and his determination of the same group'}
       - {ref: Harris1961, locator: '(3) (p. 407)', note: 'up to 2-primary groups, π_i(Sp(n)) ≅ π_i(SO(2n+1))'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Proposition 10.8.1 and its proof (v4, p. 132)', note: 'π_25(Sp(3)) = Z/21 at odd primes'}
       - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
@@ -45566,13 +45802,13 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        Lundell’s table read as rendered; putting the parts together is ours and unrefereed. His line $k=12$ prints no component at $5$ or $7$ for $n>1$ (erratum `lundell_1992_sp_k12_primes_5_7`). $\pi_{27}$ and $\pi_{28}$ of $\operatorname{SO}(7)$ have no odd torsion by `so_degrees_26_to_29_integral`, itself our argument. Directly: at $3$, $\pi_{17}(\operatorname{Sp}(3))$ and $\pi_{28}(\operatorname{Sp}(5))$ vanish, so the generator $\gamma$ of $\pi_{18}(\operatorname{Sp}(4))$ goes to $\pm\alpha_1$ on $S^{15}$, and $\gamma\circ\beta_1$ generates $\pi_{28}(\operatorname{Sp}(4))=\mathbb{Z}/3$ and goes to $\pm\alpha_1\beta_1\neq0$; with $\pi_{27}(\operatorname{Sp}(4))=0$ and $\pi_{29}(S^{15})=0$ at $3$, both groups of $\operatorname{Sp}(3)$ have no 3-torsion. A second instance of Claude found the same odd parts by another way, from K-theory and Bott periodicity (2026-12-26).
+        The 2-primary group $\pi_{29}(\operatorname{Sp}(4))$ was Lundell's here until 2026-12-28. A second reader found the other group; we computed it again with a program written apart from the reader's (`tests/test_sp4_degree_29.py`). Both are instances of Claude, and nobody has refereed it. Lundell’s table read as rendered; putting the parts together is ours and unrefereed. His line $k=12$ prints no component at $5$ or $7$ for $n>1$ (erratum `lundell_1992_sp_k12_primes_5_7`). $\pi_{27}$ and $\pi_{28}$ of $\operatorname{SO}(7)$ have no odd torsion by `so_degrees_26_to_29_integral`, itself our argument. Directly: at $3$, $\pi_{17}(\operatorname{Sp}(3))$ and $\pi_{28}(\operatorname{Sp}(5))$ vanish, so the generator $\gamma$ of $\pi_{18}(\operatorname{Sp}(4))$ goes to $\pm\alpha_1$ on $S^{15}$, and $\gamma\circ\beta_1$ generates $\pi_{28}(\operatorname{Sp}(4))=\mathbb{Z}/3$ and goes to $\pm\alpha_1\beta_1\neq0$; with $\pi_{27}(\operatorname{Sp}(4))=0$ and $\pi_{29}(S^{15})=0$ at $3$, both groups of $\operatorname{Sp}(3)$ have no 3-torsion. A second instance of Claude found the same odd parts by another way, from K-theory and Bott periodicity (2026-12-26).
     added: '2026-12-26'
     cells:
       - {target: {n: 3}, source: {i: 25}, value: {latex: '\mathbb{Z}/2688', plain: 'Z/2688'}}
       - {target: {n: 3}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
       - {target: {n: 3}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
-      - {target: {n: 4}, source: {i: 29}, value: {latex: '\mathbb{Z}/36\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/36 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 29}, value: {latex: '\mathbb{Z}/72\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/72 + Z/4 + Z/2'}}
       - {target: {n: 5}, source: {i: 33}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}}
   - id: lundell_1992_sp_two_primary
     atlas: classical_sp
@@ -47434,18 +47670,21 @@ tables:
       The 2-primary component of $\pi_{29}(\operatorname{Sp}(3))$ has order $2^5$. The group is not determined. No text read here states the order.
     sketch: >-
       All groups are 2-primary; $\Delta$ is the boundary map of $\operatorname{Sp}(3)\to\operatorname{Sp}(4)\to S^{15}$. (1) $\pi_{28}(\operatorname{Sp}(3))$ and $\pi_{28}(\operatorname{Sp}(4))$ have order $4$ and $\pi_{28}(S^{15})=0$, so they are isomorphic and $\pi_{29}(\operatorname{Sp}(4))$, of order $64$, maps onto $\pi_{29}(S^{15})$, of order $8$.
-      So the order sought is $8$ times that of the image of $\Delta$ on $\pi_{30}(S^{15})=\mathbb{Z}/32\,\rho_{15}\oplus\mathbb{Z}/2\,\eta_{15}\kappa_{16}$. (2) $\Delta(\eta_{15}\kappa_{16})=0$: $\bar\nu_{15}$ lifts to an element of order $2$, so $\langle\bar\nu_{15},2\nu,\nu\rangle$ lifts. It is $\eta\kappa$, because $\langle\varepsilon,2\nu,\nu\rangle=\eta\kappa$ and $\langle\eta\sigma,2\nu,\nu\rangle=0$; the latter as $\langle\sigma,2\nu,\nu\rangle$ has image $0$ in $\pi_{14}(\mathrm{tmf})$.
-      (3) Let $X=\operatorname{Sp}/\operatorname{Sp}(3)$, up to dimension $33$ a complex with cells in dimension $15,19,23,27,31$. As $\pi_{30}(\operatorname{Sp})=0$, $\pi_{30}(X)$ embeds in $\pi_{29}(\operatorname{Sp}(3))$, and $\Delta\rho_{15}$ is $\rho$ on the bottom cell. $\pi_{30}(X)$ embeds in the stable group, as for $S^{15}$. (4) In the homology theory $J$, from $KO$ and $\psi^3$, that element has order $4$. (5) The stable group of the cells up to $27$ maps to its $J$-homology with kernel at most $\{\eta\kappa\}$ on the bottom cell. So $4\rho$ is a multiple of the attaching map of the $31$-cell, up to $\eta\kappa$, and with (2) $4\Delta\rho_{15}=0$.
+      So the order sought is $8$ times that of the image of $\Delta$ on $\pi_{30}(S^{15})=\mathbb{Z}/32\,\rho_{15}\oplus\mathbb{Z}/2\,\eta_{15}\kappa_{16}$. (2) $\Delta(\eta_{15}\kappa_{16})=0$: $\bar\nu_{15}$ lifts to an element of order $2$, so $\langle\bar\nu_{15},2\nu,\nu\rangle$ lifts. It is $\eta\kappa$: Toda proves $\langle\bar\nu,2\iota,\nu^2\rangle=\eta\kappa$, this bracket lies in $\langle\bar\nu,2\nu,\nu\rangle$, and that is a single element, since $\bar\nu\sigma=0$ and $\pi^s_{12}=0$.
+      (3) Let $X=\operatorname{Sp}/\operatorname{Sp}(3)$, up to dimension $33$ a complex with cells in dimension $15,19,23,27,31$. As $\pi_{30}(\operatorname{Sp})=0$, $\pi_{30}(X)$ embeds in $\pi_{29}(\operatorname{Sp}(3))$, and $\Delta\rho_{15}$ is $\rho$ on the bottom cell. $\pi_{30}(X)$ embeds in the stable group: the kernel comes from the quadratic part, whose cells $S^{30}\cup_2e^{31}\cup_\eta e^{32}$ have no homotopy in degree $31$. (4) In the homology theory $J$, from $KO$ and $\psi^3$, that element has order $4$. (5) The stable group of the cells up to $27$ maps to its $J$-homology with kernel at most $\{\eta\kappa\}$ on the bottom cell. So $4\rho$ is a multiple of the attaching map of the $31$-cell, up to $\eta\kappa$, and with (2) $4\Delta\rho_{15}=0$.
     techniques: []
     citations:
       - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
-      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 12, 13, 15 (pp. 256–257)', note: 'π_28(Sp(4)), π_29(Sp(4)), π_28(Sp(3))'}
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 11, 12, 15 (pp. 256–257)', note: 'π_28(Sp(4)), the order of π_29(Sp(4)), π_28(Sp(3))'}
+      - {ref: Toda1962, locator: '(10.23) with its proof (pp. 110–111), Proposition 1.2 ii) (p. 10), Lemma 10.7 (p. 107)', note: 'the bracket for ηκ'}
+      - {ref: Morisugi1987, locator: 'Proposition 3.1 and the text after it (p. 372)', note: 'the quasi-projective space in place of Sp/Sp(3)'}
+      - {ref: Lundell1992, locator: 'the quaternionic James numbers X{n,k}, k = 4, 5 (p. 253)', note: 'X{8,5}/X{8,4} is 8 at 2: the order of the boundary of the 31-cell on S^15, without KO-theory'}
     verification:
-      level: unverified
+      level: citation_checked
       by: claude-opus-5-6
-      date: '2026-12-27'
+      date: '2026-12-28'
       note: >-
-        Ours, and read by nobody else. The $KO$-theory of $\operatorname{Sp}/\operatorname{Sp}(3)$ with $\psi^3$ in step (4), $\varepsilon\in$ brackets and $\pi_*(\mathrm{tmf})$ in step (2) are used from memory. `tests/test_sp3_degree_29.py` computes step (4); the same program gives the orders of $\Delta$ on the image of $J$ in five other places, where the groups of the atlas fix them.
+        Ours, unrefereed. A second instance of Claude found the order before it saw this argument, by the same way and by two others, and then found no wrong step (2026-12-28); it read the pages cited as rendered. Everything rests on Lundell's $\pi_{28}(\operatorname{Sp}(3))$ and $\pi_{28}(\operatorname{Sp}(4))$, whose proofs were not read. `tests/test_sp3_degree_29.py` computes step (4); the same program gives the orders of $\Delta$ on the image of $J$ in five other places, where the groups of the atlas fix them.
     added: '2026-12-27'
     cells:
       - {target: {n: 3}, source: {i: 29}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}, note: 'by the exact sequence of $S^{15}$ and $KO$-theory; the group is open'}}}
@@ -57346,7 +57585,7 @@ element_tables:
     statement: >-
       **Generators of the 2-completed groups, not of the integral ones.** The table `c_motivic_elements_21_to_30` continued to the stems $31\leq s\leq40$, with the same rule: each generator stands once, in the highest weight in which it exists, and in the lower weights stand its multiples by $\tau$, if it realizes to one of our generators of the classical stem. The classical names $\kappa_1$, $\{n\}$, $\{p\}$ and the like fix an element only up to higher filtration; here they mean the realizations of the elements named.
 
-      Besides the multiples of $\varepsilon$, $\mu$ and $\rho$ by powers of $\eta$, these generators realize to $0$: $\eta^k\eta_5$ for $3\leq k\leq6$, $\eta\kappa_1$, $\eta^2\kappa_1$, $\eta\{h_1e_1\}$ and $\nu\{e_0^2\}$. All but the last are killed by $\tau$; $\tau\nu\{e_0^2\}=\nu\kappa\bar\kappa$ is not zero, and $\tau^2$ kills it. In stem 40 the element $\{\tau g^2\}$ of order $8$ has the multiple $\tau\{\tau g^2\}=\bar\kappa^2$ of order $4$.
+      Besides the multiples of $1$, $\varepsilon$, $\mu$ and $\rho$ by powers of $\eta$, these generators realize to $0$: $\eta^k\eta_5$ for $3\leq k\leq6$, $\eta\kappa_1$, $\eta^2\kappa_1$, $\eta\{h_1e_1\}$ and $\nu\{e_0^2\}$. All but the last are killed by $\tau$; $\tau\nu\{e_0^2\}=\nu\kappa\bar\kappa$ is not zero, and $\tau^2$ kills it. In stem 40 the element $\{\tau g^2\}$ of order $8$ has the multiple $\tau\{\tau g^2\}=\bar\kappa^2$ of order $4$.
 
       The orders, the realizations and the multiples by $\tau$ are our conclusions, not read in a source, and nobody has refereed them. The argument is numbered in `research/c-motivic-stems-23-to-30.md`, steps 20 to 28.
     citations:
@@ -57354,7 +57593,7 @@ element_tables:
       - {ref: IsaksenWangXu2023, locator: '§8, Tables 14, 15, 18 and 21 (v3, pp. 123, 125, 127, 131); Theorem 7.4', note: 'the hidden extensions by τ, 2, η and ν'}
       - {ref: IsaksenWangXu2023, locator: '§8, Table 2 (v3, p. 98)', note: 'the image of τΔh₁²d₀ in the homotopy of mmf, used for τη{h₁e₁} = 0'}
       - {ref: GheorgheIsaksen2016, locator: 'Theorem 4.5 (v1, p. 6)', note: 'multiplication by τ and realization are isomorphisms for w ≤ s/2 + 1, s > 0'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the rows of the tables named read on the rendered pages. The rest is ours; tests/test_c_motivic_elements.py compares it, in every weight, with the last page of the Adams spectral sequence and with the classical generators. No second reading'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the rows of the tables named read on the rendered pages. The rest is ours; tests/test_c_motivic_elements.py compares it, in every weight, with the last page of the Adams spectral sequence and with the classical generators. A second instance of Claude derived generators, orders and multiples by τ again before it saw the argument and found no error (2026-12-28); unrefereed'}
     added: '2026-12-27'
     ext: iwx-motivic-c-e2-2
     elements:
@@ -57498,11 +57737,11 @@ element_tables:
       $\tau\eta$, $\tau^2\omega$, $\tau\nu^2$, $\tau^2\nu$ are single symbols. The bar in $\bar\epsilon$ keeps it apart from the element $\epsilon=1-\omega$ of $\hat\pi_{0,0}$.
 
       In three groups our generators differ from those of the source. Since $\omega\rho=\omega\eta=0$, on multiples of $\rho$ and of $\eta$ the number $2$ acts as $-\rho\eta$. So $4\rho\eta\sigma=\rho^3\eta^3\sigma$, and $\eta^3\sigma$ is detected by $h_1^2c_0$. As $\rho^3h_1^2c_0\neq0$ detects $16\sigma$, this is $16\sigma\neq0$. So $\rho\eta\sigma$ and $\eta\sigma$ have
-      order 8, not 4, and $\eta^2\sigma$ has order 8, not 2. The groups stay the same: $4(\rho\eta\sigma-4\sigma)=0$, in the same way $4(\eta\sigma-\bar\epsilon)=0$, and $2\nu^3=0$; with the other generators these elements span the group, and the product of the orders is the order of the group.
+      order 8, not 4, and $\eta^2\sigma$ has order 8, not 2. The groups stay the same: $4(\rho\eta\sigma-4\sigma)=0$, in the same way $4(\eta\sigma-\bar\epsilon)=0$, and $2\nu^3=0$ since $\eta\nu=0$ and $\omega\nu^2=0$; with the other generators these elements span the group, and the product of the orders is the order of the group.
     citations:
       - {ref: DuggerIsaksen2017MW, locator: 'Figure 4 (v1, p. 31) and its key (v1, p. 26)', role: original, note: 'the generators as modules over Π0, and the multiplications by ρ and η'}
       - {ref: DuggerIsaksen2017MW, locator: '§§8.1–8.7 (v1, pp. 18–21)', note: 'the choices of τη, τ²ω, τ²ν, ε̄; ω kills ρ and η; the classes that detect the elements of the 3-stem and the 7-stem of Π3; the hidden extension from η²σ to η²ε̄'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'Figure 4 and p. 21 read on the rendered page, §8 in the text. The generators of (7,4), (8,5) and (9,6), and the realizations, are ours; no second reader'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'Figure 4 and p. 21 read on the rendered page, §8 in the text. The generators of (7,4), (8,5) and (9,6), and the realizations, are ours; a second instance of Claude confirmed all 47 cells (2026-12-28); unrefereed'}
     added: '2026-12-27'
     elements:
       - {name: '\iota', source: {s: 0, w: 0}, order: infinite, basis: true, filtration: 0, realizes_to: '\iota'}
@@ -62980,7 +63219,7 @@ entries:
       latex: (\mathbb{Z}/3)^{3}
       plain: (Z/3)^3
     statement: "**The 3-primary component** $\\pi_{65}(S^9)\\otimes\\mathbb{Z}_{(3)}\\cong(\\mathbb{Z}/3)^3$, not the integral group. This is the atlas's conclusion from Toda's 2003 report, against its printed value: table 6.5 and Theorem 6.1 have $(\\mathbb{Z}/3)^2$, without the summand that Proposition 5.1 of the same report gives (erratum `toda_2003_cell_9_56`). No source read states the group with three summands."
-    sketch: Theorem 6.1(3) gives two summands $\mathbb{Z}/3$, both double suspensions from $S^7$. By Proposition 5.1 with $m=4$ the element $P(E')$, of order $3$, lies in this group and has $HP(E')=B^4\neq0$, so it is not a double suspension. $B^4$ generates the group $Q^7_{62}$ into which $H$ maps, so these three summands are everything; the orders in Toda's exact sequence (5.1.3) then fit at $S^7$, $S^9$ and $S^{11}$.
+    sketch: Theorem 6.1(3) gives two summands $\mathbb{Z}/3$, both double suspensions from $S^7$. By Proposition 5.1 with $m=4$ the element $P(E')$, of order $3$, lies in this group and has $HP(E')=B^4\neq0$, so it is not a double suspension. $B^4$ generates the group $Q^7_{62}$ into which $H$ maps, so these three summands are everything, and the group splits, since $P(E')$ has order $3$ and $H(P(E'))$ generates the image of $H$; the orders in Toda's exact sequence (5.1.3) then fit at $S^7$, $S^9$ and $S^{11}$.
     techniques: []
     citations:
       - ref: Toda2003
@@ -62996,7 +63235,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: The pages cited read on the page images. The value is the atlas's own conclusion, drafted by Claude and checked with a script for exactness of orders; not checked by a second reader.
+      note: The pages cited read on the page images. The value is the atlas's own conclusion, drafted by Claude and checked with a script for exactness of orders. A second instance of Claude derived the group again from the report (2026-12-28), with the same result; unrefereed.
     lean:
       status: none
     added: '2026-12-15'
@@ -74757,6 +74996,30 @@ errata:
       The table on [Over ℝ](/ext/motivic-r/) has the corrected class.
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: 'read on the page image of arXiv 2001.03606v1; the journal version not seen'}
     added: '2026-12-25'
+  - id: emming_2025_degree_tau_p_h0_squared_e
+    kind: misprint
+    title: 'Emming 2025, Tables 17 and 22: $\tau Ph_0^2e$ lies in $(25,10,13)$, not $(25,12,13)$'
+    statement: >-
+      Tables 17 and 22 give the indecomposable $\tau Ph_0^2e$ of Ext over the $\mathbb{R}$-motivic $\mathcal{A}(2)$ the degree $(s,f,w)=(25,12,13)$. The degrees of the factors add up to $(25,10,13)$, and Table 18 of the paper has this degree.
+    correction:
+      ref: Emming2025
+      place: 'Table 17 (arXiv v2, p. 35) and Table 22 (p. 49), the row $\tau Ph_0^2e$'
+      printed: '$(25,12,13)$'
+      correct: '$(25,10,13)$'
+    sources:
+      - {ref: Emming2025, locator: 'Table 17 (v2, p. 35) and Table 22 (v2, p. 49)', says: '$\tau Ph_0^2e$ in $(25,12,13)$, below $\tau^3Ph_0^2e$ in $(25,10,11)$'}
+      - {ref: Emming2025, locator: 'Table 18 (v2, p. 38), the table on p. 50, and Lemma 7.10 (p. 52)', says: '$\tau Ph_0^2e$ in $(25,10,13)$'}
+    resolution:
+      state: resolved
+      text: >-
+        $\tau^3Ph_0^2e$ stands in the row above with filtration $10$, and $\tau$ has filtration $0$. Our computation of the same Ext (`data/ext/motivic-r-A2-2.json`) has the class there too.
+      by:
+        - {ref: Emming2025, locator: 'Table 18 (v2, p. 38)'}
+      basis: source
+    atlas_choice: >-
+      No item of the atlas uses this degree; `data/ext/motivic-r-A2-2.json` has the class in $(25,10,13)$.
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'Tables 17 and 22 read on the page images of arXiv 2509.11266v2, the other places in the text layer'}
+    added: '2026-12-28'
   - id: belmont_isaksen_table_8_missing_row
     kind: misprint
     title: 'Belmont–Isaksen, Table 8: the row $(21,5,11)$, $h_1\cdot\tau^2h_1g=\rho\tau h_2^2e_0$, is missing'
@@ -79194,6 +79457,38 @@ errata:
       note: >-
         Both lines read as rendered, enlarged. The argument is ours and unrefereed.
     added: '2026-12-26'
+  - id: lundell_1992_sp_k12_group_at_2
+    kind: error
+    title: 'Lundell 1992, $\pi_{4n+13}(\operatorname{Sp}(n))$ at 2 for $n\equiv4,6$ mod 8'
+    statement: >-
+      In the table of $\pi_{4n+1+k}(\operatorname{Sp}(n))$ the line $k=12$ gives for $n\equiv4$ mod $8$ the right order at $2$, but not the right group, and for $n\equiv6$ mod $8$ an order that is twice too large. The first cases are $\pi_{29}(\operatorname{Sp}(4))$ and $\pi_{37}(\operatorname{Sp}(6))$.
+    correction:
+      ref: Lundell1992
+      place: 'the line $k=12$ for $n>1$ (p. 256)'
+      printed: 'at 2: $\mathbb{Z}/(\gcd(n+4,128)/2)\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$ for $n\equiv4$ mod $8$, and $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2$ for $n\equiv6$ mod $8$ (the formulas evaluated)'
+      correct: '$\mathbb{Z}/(\gcd(n+4,128)/2)\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$ for $n\equiv4$ mod $8$, and $\mathbb{Z}/16\oplus\mathbb{Z}/2$ for $n\equiv6$ mod $8$'
+    sources:
+      - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 12 (p. 256)', says: '$\pi_{29}(\operatorname{Sp}(4))$ is $(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^2$ at 2'}
+      - {ref: Morisugi1987, locator: '§5, the cases $n\equiv6$ mod $8$ and $n\equiv4$ mod $8$ (p. 379)', says: 'the attaching map of the last cell from its e-invariant; for $n\equiv6$ mod $8$ the quotient is $\mathbb{Z}/8\oplus\mathbb{Z}/4$'}
+    about:
+      - {atlas: classical_sp, target: {n: 4}, source: {i: 29}}
+    resolution:
+      state: resolved
+      text: >-
+        Concluded here; nobody has refereed it. By Morisugi's Proposition 3.1 the group is $\mathbb{Z}/2\oplus\pi^s_{4n+14}(Q)$, where $Q$ has cells in the dimensions $4n+3$, $4n+7$, $4n+11$, $4n+15$. For even $n$ the group $\pi^s_{4n+14}(Q)$ embeds in $J$-homology, where the stems $11$, $7$, $3$ are all seen, and its image consists of the elements with an even multiple of $\nu$ on the cell of dimension $4n+11$.
+        We computed it from $KO$-theory with $\psi^3$ for all $n\equiv4,6$ mod $8$ below $260$. The same computation gives Lundell's groups for the other $n$ up to $119$ and his whole line $k=8$. For $n\equiv6$ mod $8$ the new order is also the one that makes the orders in the exact sequence of $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$ fit. For $n=4$ the contradiction is short: the group contains $\pi_{30}(\operatorname{Sp}/\operatorname{Sp}(4))$, which has an element of order $8$. Lundell cites corrections by Morisugi, a preprint of 1989 that we have not seen.
+      by:
+        - {ref: Morisugi1987, locator: 'Proposition 3.1 and the text after Theorem 3.2 (p. 372)'}
+      basis: atlas
+    atlas_choice: >-
+      `sp_4n_plus_13_integral` has our group for $\pi_{29}(\operatorname{Sp}(4))$. $\pi_{37}(\operatorname{Sp}(6))$ lies outside the degrees of the atlas.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: >-
+        Lundell, p. 256, and Morisugi, pp. 372 and 379, read as rendered. Found by a second reader (Claude) of another item and computed again by a second program, `tests/test_sp4_degree_29.py`.
+    added: '2026-12-28'
   - id: lundell_1992_sp_k12_primes_5_7
     kind: error
     title: 'Lundell 1992, $\pi_{4n+13}(\operatorname{Sp}(n))$: the parts at 5 and 7 are missing'
@@ -79231,12 +79526,12 @@ errata:
     kind: error
     title: 'Morisugi 1987: $\pi_{4n+12}$ and $\pi_{4n+13}$ of $\operatorname{Sp}(n)$ at 2'
     statement: >-
-      Two of the six lines of the Main theorem are not right as printed. In 3) the 2-primary component of $\pi_{4n+12}(\operatorname{Sp}(n))$ for even $n\geq4$ has one summand $\mathbb{Z}/2$ too many. In 4) that of $\pi_{4n+13}(\operatorname{Sp}(n))$ is $\mathbb{Z}/16$ for odd $n$, which holds only for $n\equiv7$ mod $8$; for $n\equiv4$ mod $8$ it is right only if $n\equiv12$ mod $32$; and for $n\equiv6$ mod $8$ it does not fit the neighbouring groups.
+      Two of the six lines of the Main theorem are not right as printed. In 3) the 2-primary component of $\pi_{4n+12}(\operatorname{Sp}(n))$ for even $n\geq4$ has one summand $\mathbb{Z}/2$ too many. In 4) that of $\pi_{4n+13}(\operatorname{Sp}(n))$ is $\mathbb{Z}/16$ for odd $n$, which holds only for $n\equiv7$ mod $8$; for $n\equiv4$ mod $8$ and $n\equiv6$ mod $8$ it is not right either.
     correction:
       ref: Morisugi1987
       place: 'Main theorem, 3) and 4) (p. 368)'
       printed: '3) $(\mathbb{Z}/2)^3$ for even $n\geq2$; 4) $\mathbb{Z}/16$ for odd $n\geq3$, and further lines for even $n$'
-      correct: '3) $(\mathbb{Z}/2)^2$ for even $n\geq4$; 4) $\mathbb{Z}/(4\cdot\gcd(n-3,32))$ for odd $n\geq3$; $\mathbb{Z}/(\gcd(n+4,128)/2)\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$ for $n\equiv4$ mod $8$; for $n\equiv6$ mod $8$ we give no group'
+      correct: '3) $(\mathbb{Z}/2)^2$ for even $n\geq4$; 4) $\mathbb{Z}/(4\cdot\gcd(n-3,32))$ for odd $n\geq3$; $\mathbb{Z}/(\gcd(n+4,128)/2)\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$ for $n\equiv4$ mod $8$; $\mathbb{Z}/16\oplus\mathbb{Z}/2$ for $n\equiv6$ mod $8$'
     sources:
       - {ref: Morisugi1987, locator: 'Main theorem, 3) and 4) (p. 368)', says: '$\pi_{25}(\operatorname{Sp}(3))$, $\pi_{28}(\operatorname{Sp}(4))$, $\pi_{29}(\operatorname{Sp}(4))$, $\pi_{33}(\operatorname{Sp}(5))$ have 2-primary order $2^4$, $2^3$, $2^8$, $2^4$'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 11, 12, and the references for 9 ≤ k ≤ 14 (pp. 256–257)', says: 'orders $2^7$, $2^2$, $2^6$, $2^3$; cited as Morisugi’s paper “with corrections by the author, Preprint 1989”'}
@@ -79248,13 +79543,13 @@ errata:
     resolution:
       state: resolved
       text: >-
-        Lundell's table has the corrected groups and names corrections by the author, whose preprint we have not seen. Our check, for every $n\geq3$ with $n\not\equiv6$ mod $8$: in the exact sequence of $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$ from $\pi_{4n+14}(\operatorname{Sp}(n))$ to $\pi_{4n+8}(\operatorname{Sp}(n+1))$ the exponents of the 2-primary orders, with alternating signs, must add up to $0$. They do with Lundell's groups; with the printed lines 3) and 4) they do so only for $n\equiv7$ mod $8$, where both agree with Lundell.
-        For $n=3,4,5$ the sums are $3$, $-1$, $-1$. The check sees orders, not the groups. For $n\equiv6$ mod $8$ the printed orders do not fit either, but the check does not settle the right one; the first such group is $\pi_{37}(\operatorname{Sp}(6))$, outside the degrees of the atlas.
+        Lundell's table has other groups, with the right orders except for $n\equiv6$ mod $8$, and names corrections by the author, whose preprint we have not seen. Our check, for every $n\geq3$ with $n\not\equiv6$ mod $8$: in the exact sequence of $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$ from $\pi_{4n+14}(\operatorname{Sp}(n))$ to $\pi_{4n+8}(\operatorname{Sp}(n+1))$ the exponents of the 2-primary orders, with alternating signs, must add up to $0$. They do with Lundell's groups; with the printed lines 3) and 4) they do so only for $n\equiv7$ mod $8$, where both agree with Lundell.
+        For $n=3,4,5$ the sums are $3$, $-1$, $-1$. The check sees orders, not the groups. The groups for $n\equiv4,6$ mod $8$ in line 4) are our computation (erratum `lundell_1992_sp_k12_group_at_2`), which nobody has refereed.
       by:
         - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 11, 12 (p. 256)'}
       basis: other
     atlas_choice: >-
-      The groups of $\operatorname{Sp}(n)$ in these degrees are Lundell's (`lundell_1992_sp`, `sp_4n_plus_13_integral`).
+      The groups of $\operatorname{Sp}(n)$ in these degrees are Lundell's, but for $\pi_{29}(\operatorname{Sp}(4))$ at $2$ (`lundell_1992_sp`, `sp_4n_plus_13_integral`).
     verification:
       level: citation_checked
       by: claude-opus-5-6

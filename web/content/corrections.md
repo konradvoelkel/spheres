@@ -2,6 +2,8 @@ What the atlas itself had wrong since the site became public on 7 December 2026.
 
 | What | Was | Is | Since, and why |
 |---|---|---|---|
+| $\pi_{29}(\operatorname{Sp}(4))$ | $\mathbb{Z}/36\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$ | $\mathbb{Z}/72\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2$ | 2026-12-28. Taken from [Lundell's table](/corrections/lundell_1992_sp_k12_group_at_2/), whose order is right. The new group is our computation. |
+| $\pi_{w,w}(\mathbf{kgl})$ for $w\leq-1$ | open, with the guess $K_{-w}$ of Quillen | Milnor $K$-theory $\mathbf{K}^{\mathrm{M}}_{-w}$ | 2026-12-28, a day after it was entered. We had overlooked what our own source says in the degree $(-1,-1)$. |
 | $\pi_{31}(\operatorname{SO}(18))$ | $\mathbb{Z}\oplus(\mathbb{Z}/2)^2$ | $\mathbb{Z}\oplus(\mathbb{Z}/2)^3$ | 2026-12-27, a day after it was entered. [Mahowald's table of 1967](/corrections/mahowald_1967_table_4_1_extensions/) has a factor 2 too few. |
 | $\pi_{m-2}^{\mathbb{A}^1}(\operatorname{Spin}_{2m-1})$ for even $m$, contracted at least $m+1$ times | $\mathbf{W}/2$ | $0$ | 2026-12-26, a day after it was entered. Taken from [a proposition with a wrong sheaf](/corrections/wendt_2018_proposition_a_3_even/). |
 | $\pi_{22}(\operatorname{SU}(11))$, 2-primary | $0$, beside the right integral group $\mathbb{Z}/11!$ | $\mathbb{Z}/256$ | 2026-12-26. Copied from [a theorem that its own paper contradicts](/corrections/oguchi_1964_thm_7_10_degree_22/). |
