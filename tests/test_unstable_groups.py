@@ -1,5 +1,7 @@
 """The unstable E2 page in low degrees and the groups a last page allows."""
 
+import csv
+import io
 import json
 from collections import Counter
 from itertools import product
@@ -61,13 +63,12 @@ def test_possible_agrees_with_all_choices() -> None:
     assert sampled <= everything
 
 
-def test_an_open_differential_spoils_source_and_target(tmp_path: Path) -> None:
-    chart = tmp_path / "chart.csv"
-    chart.write_text(
+def test_an_open_differential_spoils_source_and_target() -> None:
+    text = (
         "name,n,stem,Adams filtration,h0target,nulldif\n"
         "a,5,20,3,b,\nb,5,20,4,,\nc,5,21,3,,d\nd,5,19,2,,\n"
     )
-    cells, h0 = ug.read(chart)
+    cells, h0 = ug.read(csv.DictReader(io.StringIO(text)))
     assert cells == {(5, 19): {2: ["d"]}}
     assert h0 == {"a": ["b"]}
 

@@ -380,9 +380,12 @@ impl Engine {
                 }
                 if (c.life as usize) <= r {
                     self.rule = "coset";
+                    // x survives to E_r and not beyond: d_r(x) is not 0
+                    let not_zero = c.life as usize == r && c.end as usize == r;
                     let mut kept = EMPTY;
                     for v in members(&c.cells[r]) {
                         if self.places[t].classes[v].end == NEVER
+                            && !(not_zero && has(&low, v))
                             && members(&low).all(|b| has(&c.cells[r], v ^ b))
                         {
                             put(&mut kept, v);
