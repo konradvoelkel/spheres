@@ -407,7 +407,7 @@ For $(24,40)$ the orders make $0\to\pi^s_{17}\to\pi^s_{41}(P_{24})\to\pi^s_{41}(
 
 ## 21. The $E_2$ page by a program of our own (2026-12-28)
 
-`programs/unstable-ext`, in Rust: $E_2$ of all spheres at once with $E$, $H$ and $P$. It does not use the lambda algebra, on which Baer's program and our Python script rest, but a minimal resolution of each sphere in the category of unstable modules (how: `programs/unstable-ext/README.md`).
+`programs/unstable-ext`, in Rust: $E_2$ of all spheres at once with $E$, $H$, $P$ and all compositions. It does not use the lambda algebra, on which Baer's program and our Python script rest, but a minimal resolution of each sphere in the category of unstable modules (how: `programs/unstable-ext/README.md`).
 
 **The whole range of Baer's $E_2$ page takes 46 seconds and 0.5 GB** on 16 threads (8 cores). For the same step his README gives about 6 hours to 76 on a laptop, and 3.2 minutes to 70.
 
@@ -418,7 +418,9 @@ For $(24,40)$ the orders make $0\to\pi^s_{17}\to\pi^s_{41}(P_{24})\to\pi^s_{41}(
 
 From 66 to 76 the time grows by a factor of 5 and the memory by 3. If that goes on, 90 would take 7 to 10 minutes and 2 to 3 GB; this is not measured.
 
-**Comparison** (`scripts/tables/unstable_compare.py`). The bases differ, so it compares what does not depend on them, in stems above 0:
+**Compositions** to 76 take 961 seconds of processor time and 2.6 GB, everything included; that was 9 minutes on 8 threads while other work filled the machine. To 50 it is 13 seconds and 125 MB. The program computes 13.9 million values, and 697,790 compositions of basis elements are not 0.
+
+**Comparison** (`scripts/tables/unstable_compare.py`). The bases differ, so it compares what does not depend on them, in stems above 0 (the compositions also with factors in stem 0):
 
 | | against | range | differences |
 |---|---|---|---|
@@ -426,14 +428,16 @@ From 66 to 76 the time grows by a factor of 5 and the memory by 3. If that goes 
 | ranks of $E$ and of each $E^k$ | the same | 36,930 places not 0 | none |
 | rank of $H$ | the same | 7,739 places not 0 | the same 600 |
 | ranks of $P$ and of $HP$ | the same | 5,072 and 3,204 places not 0 | none |
+| ranks of $x,y\mapsto x\circ y$, on either factor and on the tensor product | Baer's data | 423,837 pairs of places in his table | none; 238,425 pairs are only in ours |
 | dimensions, ranks of $E^k$ | our Python script | $S^1$ to $S^{27}$, $s+f\le27$ | none |
 
 The 600 places lie in the infinite towers under $h_0$ of the even spheres (stem $n-1$), from filtration 28 on, where his files stop; each lacks exactly one class. In stem 0 the towers stop there too; below that the dimensions and maps agree, except $P$ into the last three filtrations before the cut.
 
-Equal ranks do not prove that there is one isomorphism of all pages that respects all three maps. No second program has checked that.
+In each of the 238,425 pairs both factors and the product lie in infinite towers under $h_0$ (stem 0, or stem $n-1$ on an even sphere). Such products are easy to know, and his table does not list them.
+
+Equal ranks do not prove that there is one isomorphism of all pages that respects all maps and compositions. No second program has checked that.
 
 **What the next stages need.**
 
-- *Compositions.* $x\circ y$ is a Yoneda product: lift $x$ on $S^n$ to a chain map from the resolution of $S^n$ to the one of $S^{n+s+f}$, and read it on generators; $y$ is suspended $f$ times. All resolutions are there already. For all classes in positive stems to 76 these are 16.4 million values, 100 times the number for $E$, $H$ and $P$. Our guess is hours at most, and memory for one sphere at a time; a run to 50 will tell.
-- *Names.* The scripts `scripts/stems/unstable_*.py` use Baer's classes. Either they are changed to ours, or an isomorphism that respects the maps and compositions is computed; the maps alone leave choices.
+- *Names.* The scripts `scripts/stems/unstable_*.py` use Baer's classes. Either they are changed to ours, or an isomorphism that respects the maps and compositions is computed; whether they leave choices is not known.
 - *Differentials.* Baer's $d_2$ to $d_8$ come from the stable ones of the sphere and of $S/2$, by naturality and the Leibniz rule, with two short lists decided by hand. This needs three things: the map from the unstable pages to Ext of $S/2$, a program that narrows the possible differentials step by step, and the stable differentials to 80. We take the last from Lin, Wang and Xu; without external data they are a task of their own.

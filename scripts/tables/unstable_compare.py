@@ -2,7 +2,10 @@
 
 The bases differ, so only what does not depend on them is compared: all
 dimensions, and in each place the ranks of E, H and P, of E^k for every k, and
-of the composite H P (the first differential of the algebraic EHP sequence).
+of the composite H P (the first differential of the algebraic EHP sequence). If
+both folders have compositions, these too: for each two places the ranks of
+the bilinear map x, y -> x y, as a map on either factor and on the tensor
+product.
 
     uv run python scripts/tables/unstable_compare.py OURS OTHER TOP [MOST]
 
@@ -79,6 +82,11 @@ def read_ours(folder: Path) -> Page:
     return Page(dimension, *maps)
 
 
+def _split(name: str) -> tuple[Place, int]:
+    n, s, f, *index = map(int, name.split("_"))
+    return (n, s, f), index[0] if index else 0
+
+
 def read_baer(folder: Path) -> Page:
     dimension = {
         (int(n), int(s), int(f)): int(d)
@@ -86,21 +94,72 @@ def read_baer(folder: Path) -> Page:
         if int(n) > 0
     }
 
-    def split(name: str) -> tuple[Place, int]:
-        n, s, f, *index = map(int, name.split("_"))
-        return (n, s, f), index[0] if index else 0
-
     maps = []
     for name in "EHP":
         images = _filled(dimension)
         for source, image in _rows(folder / f"{name}.csv"):
-            place, i = split(source)
+            place, i = _split(source)
             if image != "0":
                 images[place][i] = sum(
-                    1 << split(x)[1] for x in image.split(" + ")
+                    1 << _split(x)[1] for x in image.split(" + ")
                 )
         maps.append(images)
     return Page(dimension, *maps)
+
+
+type Pair = tuple[Place, Place]  # x on S^n, y on S^{n + stem of x}
+type Bilinear = dict[Pair, dict[tuple[int, int], int]]
+
+
+def read_our_compositions(folder: Path) -> Bilinear:
+    out: Bilinear = defaultdict(dict)
+    for row in _rows(folder / "compositions.csv"):
+        n, s, f, i, s2, f2, j = map(int, row[:7])
+        out[(n, s, f), (n + s, s2, f2)][i, j] = sum(
+            1 << int(k) for k in row[7].split()
+        )
+    return out
+
+
+def read_baer_compositions(folder: Path) -> Bilinear:
+    out: Bilinear = defaultdict(dict)
+    for left, right, image in _rows(folder / "compositions.csv"):
+        (x, i), (y, j) = _split(left), _split(right)
+        if x[2] and y[2]:  # not the identity
+            out[x, y][i, j] = sum(1 << _split(z)[1] for z in image.split(" + "))
+    return out
+
+
+def ranks(table: dict[tuple[int, int], int]) -> tuple[int, int, int]:
+    """The ranks of a bilinear map: in x, in y, on the tensor product."""
+    width = max((v.bit_length() for v in table.values()), default=0)
+    by_x: dict[int, int] = defaultdict(int)
+    by_y: dict[int, int] = defaultdict(int)
+    for (i, j), value in table.items():
+        by_x[i] |= value << j * width
+        by_y[j] |= value << i * width
+    return rank(by_x.values()), rank(by_y.values()), rank(table.values())
+
+
+def different_compositions(
+    ours: Bilinear, other: Bilinear, top: int, most: int
+) -> tuple[int, dict[str, list[Pair]]]:
+    """How many pairs of places with a product not 0, and the differences:
+    `less` where ours has no larger rank and one smaller, and so on."""
+    pairs = [
+        k
+        for k in ours.keys() | other.keys()
+        if sum(k[0][1:] + k[1][1:]) <= top and 2 <= k[0][0] <= most
+    ]
+    wrong: dict[str, list[Pair]] = {"less": [], "more": [], "unclear": []}
+    for k in sorted(pairs):
+        a, b = ranks(ours.get(k, {})), ranks(other.get(k, {}))
+        if a == b:
+            continue
+        less = all(x <= y for x, y in zip(a, b, strict=True))
+        more = all(x >= y for x, y in zip(a, b, strict=True))
+        wrong["less" if less else "more" if more else "unclear"].append(k)
+    return len(pairs), wrong
 
 
 def suspensions(page: Page, place: Place, most: int) -> list[int]:
@@ -200,6 +259,18 @@ def differences_from_curtis(
     return out
 
 
+def main_compositions(ours: Path, folder: Path, top: int, most: int) -> int:
+    baer = (folder / "rank.csv").exists()
+    other = (read_baer_compositions if baer else read_our_compositions)(folder)
+    pairs, wrong = different_compositions(
+        read_our_compositions(ours), other, top, most
+    )
+    print(f"products  {pairs:7} pairs of places, not zero")
+    for name, where in wrong.items():
+        print(f"  ours {name}: {len(where)}", *where[:6])
+    return sum(map(len, wrong.values()))
+
+
 def main() -> int:
     top = int(sys.argv[3])
     ours = read_ours(Path(sys.argv[1]))
@@ -217,7 +288,11 @@ def main() -> int:
             f"{len(wrong)} different",
             *wrong[:8],
         )
-    return int(any(wrong for _, _, wrong in found.values()))
+    bad = any(wrong for _, _, wrong in found.values())
+    one, two = Path(sys.argv[1]), Path(sys.argv[2])
+    if all((x / "compositions.csv").exists() for x in (one, two)):
+        bad |= main_compositions(one, two, top, most) > 0
+    return int(bad)
 
 
 if __name__ == "__main__":

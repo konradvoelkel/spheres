@@ -5,7 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
-- **The unstable $E_2$ page at 2 by a program of our own** (`programs/unstable-ext`): all spheres to stem + filtration 76, with the maps $E$, $H$ and $P$, in under a minute. It agrees with Baer's published data wherever these are complete (2026-12-28).
+- **The unstable $E_2$ page at 2 by a program of our own** (`programs/unstable-ext`): all spheres to stem + filtration 76, with the maps $E$, $H$ and $P$ in under a minute, and all compositions in a few more. It agrees with Baer's published data wherever these are complete (2026-12-28).
 - **Easier to use by touch and without colours.** A swipe over a grid, or the mouse wheel, scrolls the page once the grid is at its edge; the marks of the zoomed-out grid differ in shape, not only in colour; the boxes
   and labels of the map of the atlases are large enough for a finger (2026-12-28).
 - **$\pi_{65}(S^{25})=\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{10}$**: the stable group splits off, because it does on $S^{21}$, and $\pi^s_{41}(P_{25})$ has no element of order 4. Ours, not refereed (2026-12-28).

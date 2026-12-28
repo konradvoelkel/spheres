@@ -105,22 +105,7 @@ impl Matrix {
                 m.flip(j, i);
             }
         }
-        let mut pivots = Vec::new();
-        for column in 0..self.rows {
-            let at = pivots.len();
-            let Some(found) = (at..m.rows).find(|&i| m.get(i, column)) else {
-                continue;
-            };
-            if found != at {
-                m.add_row(at, found);
-            }
-            for i in 0..m.rows {
-                if i != at && m.get(i, column) {
-                    m.add_row(i, at);
-                }
-            }
-            pivots.push(column);
-        }
+        let pivots = m.reduce(self.rows);
         let vector = |column: usize| {
             let mut x = vec![0u64; self.rows.div_ceil(64)];
             for (i, &p) in pivots.iter().enumerate() {
@@ -148,6 +133,58 @@ impl Matrix {
             })
             .collect();
         (kernel, solutions)
+    }
+}
+
+impl Matrix {
+    /// A matrix Q with b · Q · self = b for every b in the span of the rows.
+    pub fn quasi_inverse(&self) -> Matrix {
+        // the transposed matrix, with the unit matrix as further columns
+        let mut m = Matrix::new(self.columns, self.rows + self.columns);
+        for i in 0..self.rows {
+            for j in ones(self.row(i)) {
+                m.flip(j, i);
+            }
+        }
+        for j in 0..self.columns {
+            m.flip(j, self.rows + j);
+        }
+        let pivots = m.reduce(self.rows);
+        let mut out = Matrix::new(self.columns, self.rows);
+        for (i, &p) in pivots.iter().enumerate() {
+            for c in ones(m.row(i)).filter(|&c| c >= self.rows) {
+                out.flip(c - self.rows, p);
+            }
+        }
+        out
+    }
+
+    /// Row reduction in the first `columns` columns; the pivot of each row.
+    fn reduce(&mut self, columns: usize) -> Vec<usize> {
+        let mut pivots = Vec::new();
+        for column in 0..columns {
+            let at = pivots.len();
+            let Some(found) = (at..self.rows).find(|&i| self.get(i, column)) else {
+                continue;
+            };
+            if found != at {
+                self.add_row(at, found);
+            }
+            for i in 0..self.rows {
+                if i != at && self.get(i, column) {
+                    self.add_row(i, at);
+                }
+            }
+            pivots.push(column);
+        }
+        pivots
+    }
+
+    /// The product of a row vector with the matrix.
+    pub fn times(&self, x: &[u64]) -> Vec<u64> {
+        let mut out = vec![0; self.words];
+        ones(x).for_each(|i| add(&mut out, self.row(i)));
+        out
     }
 }
 
@@ -226,6 +263,8 @@ mod tests {
         assert_eq!(kernel.len() + m.clone().echelon().rank(), rows);
         assert!(kernel.iter().all(|k| apply(k).iter().all(|&w| w == 0)));
         assert_eq!(apply(solutions[0].as_ref().unwrap()), m.row(77));
+        let q = m.quasi_inverse();
+        assert!((0..rows).all(|i| m.times(&q.times(m.row(i))) == m.row(i)));
         assert!(solutions[1].is_none());
     }
 

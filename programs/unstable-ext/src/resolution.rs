@@ -21,36 +21,50 @@ use crate::linear::{Echelon, Matrix, add_at, ones};
 use crate::parallel::parallel_map;
 
 /// A basis element of a free module: element `index` of the algebra times a
-/// generator.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Term {
-    pub generator: u32,
-    pub index: u32,
+/// generator, in one word.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub struct Term(u32);
+
+const INDEX_BITS: u32 = 12;
+
+impl Term {
+    pub fn new(generator: usize, index: usize) -> Self {
+        assert!(index < 1 << INDEX_BITS && generator < 1 << (32 - INDEX_BITS));
+        Self((generator as u32) << INDEX_BITS | index as u32)
+    }
+
+    pub fn generator(self) -> usize {
+        (self.0 >> INDEX_BITS) as usize
+    }
+
+    pub fn index(self) -> usize {
+        (self.0 & ((1 << INDEX_BITS) - 1)) as usize
+    }
 }
 
-type Element = Vec<Term>;
+pub type Element = Vec<Term>;
 
 pub struct Generator {
     /// Stem + filtration.
     pub t: usize,
-    d: Element,
+    pub d: Element,
 }
 
 /// One homological degree of a resolution of S^n, or of its Ω.
 #[derive(Clone, Copy)]
-struct Free<'a> {
+pub struct Free<'a> {
     generators: &'a [Generator],
     /// The generator in degree t spans F(bound + t).
     bound: usize,
 }
 
-struct Layout {
+pub struct Layout {
     offsets: Vec<usize>,
-    dimension: usize,
+    pub dimension: usize,
 }
 
 impl Free<'_> {
-    fn below(&self, t: usize) -> usize {
+    pub fn below(&self, t: usize) -> usize {
         self.generators.partition_point(|g| g.t < t)
     }
 
@@ -59,7 +73,7 @@ impl Free<'_> {
         alg.dimension(t - g, self.bound + g)
     }
 
-    fn layout(&self, alg: &Algebra, t: usize) -> Layout {
+    pub fn layout(&self, alg: &Algebra, t: usize) -> Layout {
         let mut offsets = Vec::new();
         let mut dimension = 0;
         for i in 0..self.below(t + 1) {
@@ -71,7 +85,7 @@ impl Free<'_> {
 
     /// Adds a · x to `row`; a is element `index` of degree t - t0, and x an
     /// element of degree t0.
-    fn add_multiple(
+    pub fn add_multiple(
         &self,
         alg: &Algebra,
         (index, t0): (usize, usize),
@@ -81,29 +95,21 @@ impl Free<'_> {
         row: &mut [u64],
     ) {
         for term in x {
-            let g = term.generator as usize;
+            let g = term.generator();
             let count = self.part(alg, g, t);
-            let product = alg.product(
-                t - t0,
-                index,
-                t0 - self.generators[g].t,
-                term.index as usize,
-            );
+            let product = alg.product(t - t0, index, t0 - self.generators[g].t, term.index());
             add_at(row, layout.offsets[g], product, count);
         }
     }
 
-    fn terms(&self, layout: &Layout, row: &[u64]) -> Element {
+    pub fn terms(&self, layout: &Layout, row: &[u64]) -> Element {
         let mut generator = 0;
         ones(row)
             .map(|i| {
                 while layout.offsets.get(generator + 1).is_some_and(|&o| o <= i) {
                     generator += 1;
                 }
-                Term {
-                    generator: generator as u32,
-                    index: (i - layout.offsets[generator]) as u32,
-                }
+                Term::new(generator, i - layout.offsets[generator])
             })
             .collect()
     }
@@ -111,7 +117,7 @@ impl Free<'_> {
 
 /// The matrix of d in degree t; a row for each basis element of `source`.
 /// `count` is the number of generators of the source that are used.
-fn differential(alg: &Algebra, source: Free, target: Free, t: usize, count: usize) -> Matrix {
+pub fn differential(alg: &Algebra, source: Free, target: Free, t: usize, count: usize) -> Matrix {
     let layout = target.layout(alg, t);
     let rows = (0..count).map(|i| source.part(alg, i, t)).sum();
     let mut m = Matrix::new(rows, layout.dimension);
@@ -138,8 +144,8 @@ fn apply(
 ) {
     let layout = target.layout(alg, t);
     for term in x {
-        let g = term.generator as usize;
-        let by = (term.index as usize, source[g].t + shift);
+        let g = term.generator();
+        let by = (term.index(), source[g].t + shift);
         target.add_multiple(alg, by, &images[g], t, &layout, row);
     }
 }
@@ -149,8 +155,8 @@ type Map = Vec<Vec<Element>>;
 
 pub struct Spheres {
     pub top: usize,
-    threads: usize,
-    alg: Algebra,
+    pub threads: usize,
+    pub alg: Algebra,
     /// `generators[n][f]` for 1 <= n <= top; `S^top` is stable in our range.
     pub generators: Vec<Vec<Vec<Generator>>>,
     e: Vec<Map>,
@@ -185,10 +191,7 @@ impl Spheres {
         let empty = || vec![vec![Vec::new(); top + 2]; top + 1];
         let mut e = empty();
         for map in &mut e {
-            map[0].push(vec![Term {
-                generator: 0,
-                index: 0,
-            }]);
+            map[0].push(vec![Term::new(0, 0)]);
         }
         Self {
             top,
@@ -206,7 +209,7 @@ impl Spheres {
         n.min(self.top)
     }
 
-    fn free(&self, n: usize, f: usize) -> Free<'_> {
+    pub fn free(&self, n: usize, f: usize) -> Free<'_> {
         Free {
             generators: &self.generators[n][f],
             bound: n,
@@ -345,9 +348,7 @@ impl Spheres {
                 let source = self.free(n + 1, 1);
                 let mut found = self.lift(source, target, t, &[row]);
                 let omega = self.omega(n, 1);
-                found[0].retain(|x| {
-                    (x.index as usize) < omega.part(&self.alg, x.generator as usize, t)
-                });
+                found[0].retain(|x| x.index() < omega.part(&self.alg, x.generator(), t));
                 return found;
             }
             let target = self.omega(n, f);
@@ -419,10 +420,10 @@ impl Spheres {
     }
 
     /// The generators of degree t that occur in the value of a map.
-    fn bottom(generators: &[Generator], t: usize, value: &[Term]) -> Vec<usize> {
+    pub fn bottom(generators: &[Generator], t: usize, value: &[Term]) -> Vec<usize> {
         value
             .iter()
-            .map(|x| x.generator as usize)
+            .map(|x| x.generator())
             .filter(|&g| generators[g].t == t)
             .collect()
     }

@@ -4,42 +4,54 @@
 mod algebra;
 mod linear;
 mod parallel;
+mod products;
 mod resolution;
 
 use std::fmt::Write as _;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::Instant;
 use std::{env, fs, io, process, thread};
 
-use resolution::Spheres;
+use parallel::parallel_map;
+use products::Lifts;
+use resolution::{Maps, Spheres};
 
-const USAGE: &str = "usage: unstable-ext TOP [--out DIR] [--threads N]
+const USAGE: &str = "usage: unstable-ext TOP [--out DIR] [--threads N] [--compositions]
   TOP   the largest stem + filtration
-  DIR   where dimensions.csv, E.csv, H.csv and P.csv are written";
+  DIR   where dimensions.csv, E.csv, H.csv and P.csv are written,
+        and compositions.csv if they are asked for";
 
 struct Options {
     top: usize,
     out: Option<PathBuf>,
     threads: usize,
+    compositions: bool,
 }
 
 fn options() -> Option<Options> {
     let mut args = env::args().skip(1);
     let mut top = None;
     let mut out = None;
+    let mut compositions = false;
     let mut threads = thread::available_parallelism().map_or(1, |n| n.get());
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--out" => out = Some(PathBuf::from(args.next()?)),
             "--threads" => threads = args.next()?.parse().ok().filter(|&n| n > 0)?,
+            "--compositions" => compositions = true,
             _ if top.is_none() => top = arg.parse().ok().filter(|t| (1..=126).contains(t)),
             _ => return None,
         }
     }
-    top.map(|top| Options { top, out, threads })
+    top.map(|top| Options {
+        top,
+        out,
+        threads,
+        compositions,
+    })
 }
 
-fn write(spheres: &Spheres, dir: &PathBuf) -> io::Result<()> {
+fn write(spheres: &Spheres, maps: &Maps, dir: &Path) -> io::Result<()> {
     fs::create_dir_all(dir)?;
     let top = spheres.top;
     let mut text = String::from("sphere,stem,filtration,dimension\n");
@@ -55,13 +67,6 @@ fn write(spheres: &Spheres, dir: &PathBuf) -> io::Result<()> {
     }
     fs::write(dir.join("dimensions.csv"), text)?;
 
-    let maps = spheres.maps();
-    // a class is sphere, stem, filtration and its number in that place
-    let class = |n: usize, f: usize, i: usize| {
-        let g = &spheres.generators[spheres.stand_in(n)][f];
-        let t = g[i].t;
-        (t - f, f, i - g.partition_point(|g| g.t < t))
-    };
     for (name, map) in [("E", &maps.e), ("H", &maps.h), ("P", &maps.p)] {
         let mut text = String::from("sphere,stem,filtration,index,image\n");
         for (n, by_filtration) in map.iter().enumerate() {
@@ -72,10 +77,10 @@ fn write(spheres: &Spheres, dir: &PathBuf) -> io::Result<()> {
                         "H" => (n + 1, 2 * n + 1, f.wrapping_sub(1)),
                         _ => (2 * n + 1, n, f + 2),
                     };
-                    let (stem, _, index) = class(from, f, i);
+                    let (stem, index) = place(spheres, from, f, i);
                     let image: Vec<String> = image
                         .iter()
-                        .map(|&j| class(to, up, j as usize).2.to_string())
+                        .map(|&j| place(spheres, to, up, j as usize).1.to_string())
                         .collect();
                     let _ = writeln!(text, "{from},{stem},{f},{index},{}", image.join(" "));
                 }
@@ -84,6 +89,38 @@ fn write(spheres: &Spheres, dir: &PathBuf) -> io::Result<()> {
         fs::write(dir.join(format!("{name}.csv")), text)?;
     }
     Ok(())
+}
+
+/// The stem of a generator and its number in that place.
+fn place(spheres: &Spheres, n: usize, f: usize, i: usize) -> (usize, usize) {
+    let g = &spheres.generators[spheres.stand_in(n)][f];
+    let t = g[i].t;
+    (t - f, i - g.partition_point(|g| g.t < t))
+}
+
+fn write_compositions(spheres: &Spheres, maps: &Maps, lifts: &Lifts, dir: &Path) -> io::Result<()> {
+    let all: Vec<usize> = (1..=spheres.top).collect();
+    let parts = parallel_map(spheres.threads, &all, |&n| {
+        let mut text = String::new();
+        for c in lifts.compositions(maps, n) {
+            let ((f, i), (g, j)) = (c.left, c.right);
+            let (stem, index) = place(spheres, n, f, i);
+            let (stem2, index2) = place(spheres, n + stem, g, j);
+            let image: Vec<String> = c
+                .image
+                .iter()
+                .map(|&k| place(spheres, n, f + g, k as usize).1.to_string())
+                .collect();
+            let image = image.join(" ");
+            let _ = writeln!(text, "{n},{stem},{f},{index},{stem2},{g},{index2},{image}");
+        }
+        text
+    });
+    let head = "sphere,stem,filtration,index,stem2,filtration2,index2,image\n";
+    fs::write(
+        dir.join("compositions.csv"),
+        head.to_owned() + &parts.concat(),
+    )
 }
 
 /// The largest amount of memory used so far in MB, where the system tells.
@@ -98,7 +135,13 @@ fn peak() -> Option<usize> {
 }
 
 fn main() {
-    let Some(Options { top, out, threads }) = options() else {
+    let Some(Options {
+        top,
+        out,
+        threads,
+        compositions,
+    }) = options()
+    else {
         eprintln!("{USAGE}");
         process::exit(2);
     };
@@ -113,10 +156,28 @@ fn main() {
             peak().unwrap_or(0)
         );
     }
-    if let Some(dir) = out
-        && let Err(error) = write(&spheres, &dir)
-    {
-        eprintln!("{}: {error}", dir.display());
+    let maps = spheres.maps();
+    let mut done = out
+        .as_deref()
+        .map_or(Ok(()), |dir| write(&spheres, &maps, dir));
+    if compositions && done.is_ok() {
+        let mut lifts = Lifts::new(&spheres);
+        for v in 1..top {
+            lifts.extend(v);
+            eprintln!(
+                "compositions, second factor {v}: {:.1} s, {} MB",
+                start.elapsed().as_secs_f64(),
+                peak().unwrap_or(0)
+            );
+        }
+        let (values, terms) = lifts.size();
+        eprintln!("{values} values with {terms} terms");
+        if let Some(dir) = &out {
+            done = write_compositions(&spheres, &maps, &lifts, dir);
+        }
+    }
+    if let Err(error) = done {
+        eprintln!("{}: {error}", out.unwrap_or_default().display());
         process::exit(1);
     }
 }
