@@ -497,3 +497,40 @@ The $d_{20}$ and $d_{43}$ that the engine leaves on (104,9) go into the image of
 - **95.** Orders are not in question, only $4c$ and $2D$ (§21). These are extensions, and the engine knows differentials only.
 - **123.** $d_{12}$ lies beyond our tables for the cofibre of τ, which end at stem 112.
 - **108, a cross-check.** With the new tables the engine finds by itself that $h_0x_{108,6}$ (108,7) supports a $d_4$, the step of §12. It uses facts of Lin, Wang and Xu, so this is not independent of their data; the chain of facts was not kept and not replayed.
+
+## 25. Stem 95 at 2: the group stays open, and what $2D$ now depends on (2026-12-28; ours, unrefereed)
+
+**The four groups of §21 all remain.** Notation as there and in §13: $c$ on $h_2g_3$, $D$ on $\Delta h_1h_3h_6$, $\beta$ on $h_1x_{94,8}$, $b=2\beta$ on $B=h_0x_{95,10}$, $A=h_2x_{92,10}$; open are $4c$ and $2D$. Everything is modulo the image of $J$, and $i\colon S\to C\eta$ is the bottom cell.
+
+**Claim.** Let $z\in\pi_{94}$ have Adams filtration at least 8. Then
+
+1. $\eta z$ is not detected by $A$ or $A+B$;
+2. if $\eta z$ is detected by $g^3m$ (95,19), then $d_{10}(h_2x_{93,8}[0])=g^3m[0]$ in the Adams spectral sequence of $C\eta$.
+
+*Argument.*
+
+- Let $Y_n$ be the $n$-th stage of a minimal Adams tower of $S$ (so $d_1=0$ in the sphere). In stem 96 every class of filtration at most 8 is a permanent cycle: $ph_6$ (`stem-bounds.md` §6), $\Delta_1g_2$ (§13), and the others by LWX. So $\pi_{95}Y_9\to\pi_{95}S$ is injective, and an equation in $\pi_{95}S$ between elements of filtration at least 9 already holds in $\pi_{95}Y_9$.
+- Suppose $\eta z=x$ with $x$ detected by $t$. Then $i(x)$ is 0 already in $\pi_{95}(Y_8\wedge C\eta)$. So $t[0]$, if it is not 0 on $E_2(C\eta)$, is hit there by a differential from filtration at least 8. A source that is a boundary on $E_1$ changes nothing: it is permanent up to higher filtration.
+- LWX have $A[0]$ and $g^3m[0]$ nonzero, permanent, and not hit by any differential they know. The only undetermined sources of filtration at least 8 in stem 96 of $C\eta$ are $\Delta_1g_2[0]$, permanent by §13, and $h_2x_{93,8}[0]$ (96,9), of which they say that nothing shorter than $d_{10}$ is left. It reaches filtration 19, but not 11. $\square$
+
+**What it gives for $2D$.** From $D\in\langle q,2,\theta_5\rangle$, with $q$ on $\Delta h_1h_3$ (32,6), we have $2D=\eta q\theta_5$ up to $\{0,b\}$ (§21), and $q\theta_5$ has filtration at least 8. Let $E$ be the class $\Delta h_2^2Mg+h_1M(\Delta^2h_1)$ (95,16). The claim says nothing about $E$: LWX have $d_6$ from the class over $x_{94,10}$ onto $\Delta h_2^2Mg[0]$, so η times an element on $x_{94,10}$ is on $E$.
+$P^3c_0h_6$ (95,16) lives over $\mathbb C$ in weight at most 49 only, while $\eta q\theta_5$ and $b$ have weight 50, so it plays no part. Hence $2D$ is outside $\{0,b\}$ only if one of these holds:
+
+1. $d_{10}(h_2x_{93,8}[0])=g^3m[0]$ in $C\eta$. In the sphere $h_2x_{93,8}$ supports $d_4$ onto $h_2x_{92,12}$, which a $d_2$ hits in $C\eta$; that is why the class lives longer there. In homotopy: η times an element on $h_1x_{93,10}$ (94,11) is on $g^3m$.
+2. $\eta q\theta_5$ is on $B$ and differs from $b$ by an element on $g^3m$. Then $i(b)=2\,i(\beta)$ is on $g^3m[0]$, a hidden extension by 2 in $C\eta$ from filtration 10 or more.
+3. $\eta q\theta_5$ is on $E$, or is on $B$ and differs from $b$ by an element on $E$. The first half needs $q\theta_5$ on $x_{94,10}$. A comparison of weights in $C\tau$ speaks against it: the image of $q\theta_5$ in $\pi_{94,49}(C\tau)$ would have to contain one of two classes, and neither goes to 0 under $C\tau\to S^{1,-1}$.
+   That comparison uses our engine and has had no second reading. It does not touch the second half.
+
+LWX leave all three open. If all are excluded, two groups remain: $\mathbb{Z}/64\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^6$ and $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$.
+
+**Dead ends, so that nobody repeats them.**
+
+- *tmf.* $\pi_{95}\mathrm{tmf}=0$ at 2: the image of $g^3m$ in (95,19) is hit by a $d_3$ (LWX's table of tmf). So tmf says nothing about $4c$ or $2D$.
+- *Weights.* An element on $\tau^6g^3m$ in weight 50 is divisible by τ, because nothing in $\pi_{95,50}(C\tau)$ of filtration 20 or more goes to 0 under $C\tau\to S^{1,-1}$. No contradiction follows.
+- *$4c$ through $\theta_4\theta_5$.* As $\theta_4\theta_5=2\beta'$ with $\beta'$ on $h_0g_3$ (Isaksen–Wang–Xu, Lemma 5.83), $4c=\nu\theta_4\theta_5$ up to $2F^7$. With $\nu\theta_4$ on $p$ and $p\in\langle\eta\theta_4,\eta,2\rangle$ this is $\eta\theta_4\cdot\langle\eta,2,\theta_5\rangle$ up to multiples of η, that is, η times an element on $h_1h_4^2h_6$ (94,4). Here the filtration is only 4,
+  and in $C\eta$ the sources over $h_1h_4^2h_6$, $h_1^2g_3$ and $nh_6$ stay open. LWX also leave $p\cdot\theta_5$ and the products of $\theta_4$ with stem 65 open. The other juggling formulas we tried lead back to the same product.
+- *$q\theta_5$ as a multiple of σ.* $h_3\Delta h_1H_1$ does not help: $\Delta h_1H_1$ (87,10) is not permanent.
+
+A second instance of Claude answered the question before it saw this section, found the claim by itself, and tried to refute it; the claim stood. It found that a first version of the list for $2D$ lacked case 3. It did not check the remark on weights in the dead ends.
+
+*Weak points.* The rows of LWX for $C\eta$, machine-made, carry the argument, and so do the orders of §13. *What would refute the claim:* a source of filtration 8 or more in stem 96 of $C\eta$, other than $h_2x_{93,8}[0]$, that hits $A[0]$ or $g^3m[0]$.
