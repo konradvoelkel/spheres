@@ -1241,3 +1241,4 @@ Three instances of Claude got the claims and the sources, wrote down their own d
 - **`toda_pi_65_s_9_three_primary`**: $(\mathbb{Z}/3)^3$ derived again.
 - **`f4_degree_23`**: a second instance went through the argument on 2026-12-27 and found no error.
 - **Emming, arXiv 2509.11266v2**: Tables 8 and 17 to 21 compared with our computation of Ext over $A(2)$ over ℝ (`data/ext/README.md`); pp. 35 and 49 read on the page images. Erratum `emming_2025_degree_tau_p_h0_squared_e`.
+- **`metastable_groups_by_splitting`, cell $\pi_{65}(S^{25})$** (new): ours. No source was read anew; it rests on the known group of $S^{21}$ and on step 27 of `research/stunted-projective-groups.md`, an argument with $KO$-theory and the $K(1)$-local sphere from standard facts, which a second instance of Claude checked sentence by sentence.

@@ -498,7 +498,9 @@ BY_HAND: dict[Place, Callable[[Group], bool]] = {
     (20, 16): lambda g: g[0] <= 2,  # no element of order 8
     (21, 15): lambda g: g[0] <= 2,  # no element of order 8
     (24, 11): lambda g: g[0] <= 3,  # no element of order 16
+    (25, 16): lambda g: g[0] <= 1,  # no element of order 4
     (32, 3): lambda g: 3 in g,  # Z/8 is a direct summand
+    (33, 16): lambda g: g[0] <= 1,  # no element of order 4
 }
 # the same steps for n - 32
 BY_HAND |= {(n - 32, k): BY_HAND[n, k] for n, k in ((20, 15), (20, 16))}

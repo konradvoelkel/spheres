@@ -41032,4 +41032,14 @@ theorem metastable_groups_by_splitting.n66_i145 :
   sorry
 -- ATLAS-STUB-END: metastable_groups_by_splitting.n66_i145
 
+-- ATLAS-STUB-BEGIN: metastable_groups_by_splitting.n25_i65  sha256:4b8993d6d2b8a441
+/-- Atlas table cell `metastable_groups_by_splitting.n25_i65`: Groups that split off the stable stem on a smaller sphere.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/2)^10. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_by_splitting/). -/
+theorem metastable_groups_by_splitting.n25_i65 :
+    Nonempty (Additive (SpherePi 25 65) ≃+ ZMod 12 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_by_splitting.n25_i65
+
 end AtlasOfSpheres.ClassicalUnstable

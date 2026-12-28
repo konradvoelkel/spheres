@@ -89,4 +89,4 @@ def test_the_groups() -> None:
         assert two(metastable.orders(cell["value"]["plain"])) == tuple(
             sorted(stable[s] + k, reverse=True)
         ), (n, s)
-    assert len(TABLE["cells"]) == 17
+    assert len(TABLE["cells"]) == 18

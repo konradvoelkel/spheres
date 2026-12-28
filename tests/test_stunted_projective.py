@@ -211,7 +211,7 @@ def test_the_rows_to_14_beyond_degree_29() -> None:
 
 
 def test_the_places_decided_by_hand() -> None:
-    """The steps 10 to 13, 20, 21 and 24 each exclude one group."""
+    """The steps 10 to 13, 20, 21, 24 and 27 each exclude one group."""
     near, far = P.computation(), P.computation_far()
     for (n, k), allowed in P.BY_HAND.items():
         c, at = (far, n + 32) if n < 0 else (near, n)
@@ -220,6 +220,18 @@ def test_the_places_decided_by_hand() -> None:
         assert len(left) == 2, (n, k)
     # step 20 (d)
     assert near.possible(25, 10)[10] == [(3,)]
+
+
+def test_the_last_pages_of_step_27() -> None:
+    """In stem 16, from filtration 7 on, P_n has i(Pc0) and a class that goes to i(w_1^2) over A(2); both are not 0 in P_n/2."""
+    c = P.computation()
+    for n in (25, 33):
+        dims = [c.en.spectra[str(n)].dim((16, f, 0)) for f in range(7, 18)]
+        assert dims == [1, 1] + [0] * 9
+        for name in (f"i {n}", f"j {n}"):
+            assert c.maps[name].table((16, 7, 0)) == [0, 1]
+        for name in (f"i t{n}", f"res {n}", f"j {n}"):
+            assert c.maps[name].table((16, 8, 0)) == [0, 1]
 
 
 def test_the_last_pages_used_by_hand() -> None:
