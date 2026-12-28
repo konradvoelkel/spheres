@@ -5,6 +5,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **The suspended Steinberg map is null, in Lean**: $S^1\wedge(\mathbb{A}^1\smallsetminus\{0,1\})_+\to S^1\wedge\mathbb{G}_m\wedge\mathbb{G}_m$, $a\mapsto a\wedge(1-a)$, over every quasi-compact separated base, and with it $[a][1-a]=0$ in $\pi_1$
+  ([the argument](https://github.com/konradvoelkel/spheres/blob/main/research/steinberg-relation.md), §4). Null means: homotopic to the constant map in the fibrant replacement of this library (2026-12-28).
 - **The first unstable homotopy sheaf of $\operatorname{Spin}_n$ is now a sheaf and not an extension**: the stable Grothendieck–Witt sheaf is a direct summand in all weights, over fields of characteristic $0$ that contain an algebraically closed subfield; over every perfect field of characteristic $\neq2$ in some high weights
   ([the proof](https://github.com/konradvoelkel/spheres/blob/main/research/motivic-groups-spin.md), §7; ours, not refereed) (2026-12-28).
 - **The second unstable homotopy sheaf of $\operatorname{Spin}_n$** for all $n\geq10$ and in all weights, over fields of characteristic $0$ that contain an algebraically closed subfield: 39 entries; here too the stable sheaf is a direct summand

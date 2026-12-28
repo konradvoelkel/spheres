@@ -24,13 +24,13 @@ Fibrancy is defined by lifting against generating maps over representatives of t
 carries descent for two opens, and the surjectivity of
 $`\pi_n(Z(U)) \to \pi_n(Z(U \times \mathbb{A}^1))`, over to all objects.
 
-## What is not proved
+## What follows, and what is not proved
 
-On paper, for $`n = 0` and all `Z` the theorem says that the suspension of
+`MotivicSteinbergNull.lean` derives from the case $`n = 0` that the suspension of
 $`(\mathbb{A}^1 \smallsetminus \{0, 1\})_+ \to \mathbb{G}_m \wedge \mathbb{G}_m`,
-$`a \mapsto (a, 1 - a)`, is null in the pointed motivic homotopy category, the form in which Hoyois
-states it. This translation is not in Lean. It also uses that the fibrant spaces of this library are
-those of the motivic model structure, which is not formalized.
+$`a \mapsto (a, 1 - a)`, is null: pointed homotopic to the constant map in a fibrant replacement.
+Hoyois states it in the pointed motivic homotopy category. That the two are the same uses that the
+fibrant spaces of this library are those of the motivic model structure, which is not formalized.
 
 ## Generality
 

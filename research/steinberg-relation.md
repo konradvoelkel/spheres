@@ -1,6 +1,6 @@
 # The Steinberg relation in motivic homotopy: a Lean proof
 
-> 2026-12-27, asked for by Konrad. State: *proved in Lean, without hypotheses*, for every pointed motivically fibrant space over a quasi-compact separated base (`MotSpaceFtOn.steinbergRelation` in `lean/AtlasOfSpheres/Theory/Motivic/MotivicSteinberg.lean`). On paper, not in Lean: that this says that the suspended map $\Sigma\,\mathrm{st}$ is null (§1). A fresh reader (another instance of Claude) found no error in the argument of §2 before it was formalized.
+> 2026-12-27, asked for by Konrad. State: *proved in Lean, without hypotheses*, for every pointed motivically fibrant space over a quasi-compact separated base (`MotSpaceFtOn.steinbergRelation` in `lean/AtlasOfSpheres/Theory/Motivic/MotivicSteinberg.lean`). Since 2026-12-28 also in Lean: the suspended map $\Sigma\,\mathrm{st}$ is null, and $[a][1-a]=0$ (`MotivicSteinbergNull.lean`, §4). Not in Lean: that our fibrant spaces are those of the literature. A fresh reader (another instance of Claude) found no error in the argument of §2 before it was formalized.
 
 ## 1. What is to be proved
 
@@ -8,7 +8,7 @@
 
 **The form in Lean** (`SteinbergRelation`). $S$ is quasi-compact and separated, so that it lies in our site. $Z$ is a pointed motivically fibrant space over $S$ and $n\ge0$. Let $\alpha\in\pi_{n+1}(Z(\mathbb G_m\times\mathbb G_m))$ be trivial wherever one of the coordinates is 1. Then $\alpha$ is trivial at each point $(a,b)$ with $a+b=1$.
 
-*Why this is the theorem.* For fibrant $Z$ we have $[\Sigma(X_+),Z]=\pi_1(Z(X))$, and $[\Sigma(\mathbb G_m\wedge\mathbb G_m),Z]$ is the subgroup of the $\alpha\in\pi_1(Z(\mathbb G_m^2))$ that are trivial on both axes. It is the whole subgroup, and injects, because the axes split off after one suspension. So the statement for $n=0$ and all $Z$ says that $\Sigma\,\mathrm{st}$ induces the trivial map on $[-,Z]$ for all $Z$, that is, that it is null. This translation is not in Lean yet. It also uses that the library's fibrant spaces are those of the literature, which is not formalized. Hoyois proves a little more: already the Zariski localization makes $\Sigma\,\mathrm{st}$ null.
+*Why this is the theorem.* For fibrant $Z$ we have $[\Sigma(X_+),Z]=\pi_1(Z(X))$, and $[\Sigma(\mathbb G_m\wedge\mathbb G_m),Z]$ is the subgroup of the $\alpha\in\pi_1(Z(\mathbb G_m^2))$ that are trivial on both axes. It is the whole subgroup, and injects, because the axes split off after one suspension. So the statement for $n=0$ and all $Z$ says that $\Sigma\,\mathrm{st}$ induces the trivial map on $[-,Z]$ for all $Z$, that is, that it is null. In Lean the statement that it is null is proved directly (§4), without the subgroup. To read it in the motivic homotopy category one uses that the library's fibrant spaces are those of the literature, which is not formalized. Hoyois proves a little more: already the Zariski localization makes $\Sigma\,\mathrm{st}$ null.
 
 This covers quasi-compact separated $S$. The general case follows on paper by base change from $\operatorname{Spec}\mathbb Z$, where $\mathrm{st}$ is already defined.
 
@@ -44,11 +44,19 @@ It follows Hoyois, but without the blow-up and without a suspension: only gluing
 
 They hold for $G=\pi_{n+1}(Z(-))$ and $P=\pi_n(Z(-))$ for every fibrant $Z$; in Lean first for the isomorphic presheaf $V\mapsto\mathrm{Map}(yV,Z)$. Neither mentions the Steinberg relation, $\mathbb G_m$ or Lemma 2 of Hu and Kriz; step 1 takes the place of that lemma.
 
-## 4. What is left
+## 4. The suspended map and the symbols
 
-1. *The translation* of §1 to $\Sigma\,\mathrm{st}$, for the motivic homotopy category; the library has the fibrant objects but not the model structure.
-2. *The symbols* $[a][1-a]=0$ in $\pi_1$ of a fibrant replacement of $S^1\wedge\mathbb G_m\wedge\mathbb G_m$, from the theorem for that one $Z$.
-3. That the library's fibrant spaces are those of the literature. This is open for the whole motivic part, not only here.
+`lean/AtlasOfSpheres/Theory/Motivic/MotivicSteinbergNull.lean`, over every quasi-compact separated $S$, without hypotheses:
+
+- *$\Sigma\,\mathrm{st}$ is null* (`isNull_circle_steinbergMap`). `IsNull f` says that $f\colon X\to Y$, followed by $Y\to RY$ to the fibrant replacement, is pointed homotopic to the constant map; equivalently, that this holds after every map from $Y$ to a fibrant space (`isNull_iff`).
+- *$[a][1-a]=0$* (`symbol_eq_one`): for units with $a+b=1$ on a smooth $U$ the loop $s\mapsto s\wedge a\wedge b$ is trivial in $\pi_1$ of $R(S^1\wedge\mathbb G_m\wedge\mathbb G_m)(U)$.
+
+*The argument.* Let $\varphi\colon S^1\wedge\mathbb G_m\wedge\mathbb G_m\to Z$ with $Z$ fibrant. The two coordinates of $\mathbb G_m^2$ give a loop in $Z(\mathbb G_m^2)$, whose class $\alpha\in\pi_1$ is trivial on both axes, because there the smash product is the base point. So it is trivial at $(a,1-a)$: over $\mathbb A^1\smallsetminus\{0,1\}$ there is an edge in $\Omega Z$ from $a\wedge(1-a)$ to the base point. By Yoneda an edge over $U$ is a pointed homotopy of maps out of $(yU)_+$ (`SPshPlus.lean`), and its adjoint is the null homotopy. It is not needed that $[\Sigma(\mathbb G_m\wedge\mathbb G_m),Z]$ injects into $\pi_1(Z(\mathbb G_m^2))$.
+
+*What is left:*
+
+1. That `IsNull` is the vanishing in the pointed motivic homotopy category. It needs that the library's fibrant spaces are those of the literature, and that the source is cofibrant; the library has no model structure on motivic spaces. This is open for the whole motivic part, not only here.
+2. Bases that are not quasi-compact and separated (on paper by base change, §1).
 
 ## 5. Sources
 
