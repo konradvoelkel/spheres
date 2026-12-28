@@ -985,6 +985,12 @@ target's own value.
   complete, that HEAD contains `origin/main` and that `data/` equals it. `DRY_RUN` may only be `1` or unset; the first line of output says which. Every push and
   every deploy waits for Konrad's word. The steps, and how to go back, are in `docs/MAINTENANCE.md`.
 - **The server** (DNS, web server, users, units) is managed from a repository of its own; this one only delivers files.
+- **Trusted Types**: only `web/assets/html.js` turns a string into markup in the browser, through the one policy `spheres`, and only strings of our own build or code; what a
+  reader typed, the address or an answer of `/api/` goes into the page as text (`el()` in `dom.js`). The header `require-trusted-types-for 'script'; trusted-types
+  spheres` holds browsers to it; its switch is `spheres_trusted_types` in the server repository. `web/test/trusted-types.test.mjs` fails on any other place that writes HTML, and `service/dev.py` sends the header, so that the browser tests run under it. There is no
+  report address: a report would carry data about a visitor.
+- **`/.well-known/security.txt`** (RFC 9116, `web/lib/security-txt.mjs`): GitHub's private report and the Impressum as contacts. A test fails from 60 days before it expires;
+  whoever maintains the site renews it (`docs/MAINTENANCE.md`).
 - **Privacy**: no request to another host, no analytics, no cookies, fonts served by the site itself.
 
 ---

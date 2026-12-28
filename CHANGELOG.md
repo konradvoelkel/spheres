@@ -5,6 +5,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Safer against injected scripts**: in the browser only one small file (`web/assets/html.js`) may turn text into markup, and only markup of our own; a test and the browser tests see to it. The server's header that enforces it, and HSTS for the
+  names below the site's, are prepared in the server repository. New: `/.well-known/security.txt` (RFC 9116), which says where to report a security problem (2026-12-28).
 - **The first unstable homotopy sheaf of $\operatorname{Spin}_n$ is now a sheaf and not an extension**: the stable Grothendieck–Witt sheaf is a direct summand in all weights, over fields of characteristic $0$ that contain an algebraically closed subfield; over every perfect field of characteristic $\neq2$ in some high weights
   ([the proof](https://github.com/konradvoelkel/spheres/blob/main/research/motivic-groups-spin.md), §7; ours, not refereed) (2026-12-28).
 - **The second unstable homotopy sheaf of $\operatorname{Spin}_n$** for all $n\geq10$ and in all weights, over fields of characteristic $0$ that contain an algebraically closed subfield: 39 entries; here too the stable sheaf is a direct summand

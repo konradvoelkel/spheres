@@ -57,6 +57,8 @@ A failed build does no harm: the server builds beside the live site and copies o
 git revert COMMIT
 ```
 
+Before the site goes back to a version without `web/assets/html.js` (2026-12-28), set `spheres_trusted_types: none` in the server repository and apply it: that version writes HTML in a way that the server's header forbids, and its grids would stay as they are without JavaScript.
+
 Then push and run `site/deploy.sh` as above (and `site/deploy-app.sh`, if the commit touched the services). Never reset `main` to an older commit: the server commits accepted suggestions to it.
 
 ## Release
@@ -78,6 +80,10 @@ Every dependency is pinned. Nothing has to be raised for the site to go on worki
 - **Node.** Change the version in `package.json` and run `npm install --package-lock-only --ignore-scripts`, then `npm ci --ignore-scripts` and `scripts/third_party.py` as above. KaTeX changes how formulas look: look at a few pages. A new Playwright needs its browser once: `npx playwright install chromium`.
 - **GitHub Actions** are pinned by commit in `.github/`.
 - **Lean, mathlib and TauCeti** move together: [`lean/README.md`](../lean/README.md), "Raising the pin". Plan a day; it needs 17 to 18 GB of disk for each checkout, and proofs may break.
+
+## Renew security.txt
+
+`/.well-known/security.txt` says where to report a security problem, and until when that holds. `npm test` fails from 60 days before that day, also in CI's nightly run. Then open both contacts in the file, see that they work (GitHub: Settings, "Private vulnerability reporting" is on), move `EXPIRES` in `web/lib/security-txt.mjs` on, to at most a year ahead, and deploy.
 
 ## When something is broken
 
