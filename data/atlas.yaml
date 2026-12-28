@@ -19464,7 +19464,7 @@ families:
     citations:
       - ref: AsokBachmannHopkins2023
         locator: 'Theorem 7.2.1 (v3)'
-        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint That the extension does not split: `research/motivic-groups-spin-second.md`, §9 (2026-12-28).'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
       - ref: AsokHoyoisWendt2018AffineIII
         locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
         note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
@@ -19490,7 +19490,7 @@ families:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-28'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`. That the extension does not split: `research/motivic-groups-spin-second.md`, §9 (2026-12-28).'
     added: '2026-12-27'
 
   - id: mspin_7_9_pi4_weight_4
@@ -19528,7 +19528,7 @@ families:
     citations:
       - ref: AsokBachmannHopkins2023
         locator: 'Theorem 7.2.1 (v3)'
-        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint That the extension does not split: `research/motivic-groups-spin-second.md`, §9 (2026-12-28).'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
       - ref: AsokHoyoisWendt2018AffineIII
         locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
         note: 'A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9'
@@ -19548,7 +19548,7 @@ families:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-28'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`. That the extension does not split: `research/motivic-groups-spin-second.md`, §9 (2026-12-28).'
     added: '2026-12-27'
 
   - id: mspin_7_9_pi4_weight_5
@@ -19861,7 +19861,7 @@ families:
     citations:
       - ref: RondigsOstvaer2016
         locator: 'Theorem 5.5 (arXiv 1311.5833v2)'
-        note: 'the first slice differential of KQ That the extension does not split: `research/motivic-groups-spin-second.md`, §9 (2026-12-28).'
+        note: 'the first slice differential of KQ'
       - ref: RondigsSpitzweckOstvaer2024
         locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
         note: 'the first stable stem, and that of KQ'
@@ -19884,7 +19884,7 @@ families:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-28'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`. That the extension does not split: `research/motivic-groups-spin-second.md`, §9 (2026-12-28).'
     added: '2026-12-27'
 
   - id: mspin_unstable_odd_rank_even_m
@@ -22296,15 +22296,12 @@ families:
       - ref: Weibel2013KBook
         locator: 'Chapter VI, Theorem 1.6 (p. 4 of the chapter)'
         note: 'the K-groups of an algebraically closed field of characteristic 0: divisible, with torsion ℚ/ℤ in odd degrees'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 1.3, Proposition 1.4 and Remark 1.4.1 (pp. 2–4 of the chapter)'
-        note: 'rigidity: K-theory with finite coefficients is that of the field of complex numbers, and that is topological K-theory'
-      - ref: BerrickKaroubiSchlichtingOstvaer2015
-        locator: 'Theorem 2.2 (v3, p. 3)'
-        note: 'with 2-primary coefficients, hermitian K-theory is the homotopy fixed points of K-theory; used for KO_3 of an algebraically closed field'
       - ref: Riou2010
         locator: 'Definition 6.2.3.9 (arXiv v2)'
         note: 'the Chern character of algebraic K-theory over a perfect field; used for our rational comparison of the half-spin representation with the forgetful map'
+      - ref: AsokFasel2017KOdegree
+        locator: 'Corollary 4.3.4 (v2, p. 32)'
+        note: 'KO_3 of a field of characteristic not 2 is K_3 modulo Milnor K-theory; used for an algebraically closed field'
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -22942,6 +22939,9 @@ families:
       - ref: Kervaire1960
         locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
         note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+      - ref: AsokFasel2017KOdegree
+        locator: 'Theorem 2 (v2)'
+        note: 'K^MW_3 → GW^3_3 is an isomorphism; used for the generator of the stable sheaf'
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -23011,6 +23011,9 @@ families:
       - ref: Kervaire1960
         locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
         note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+      - ref: AsokFasel2017KOdegree
+        locator: 'Theorem 2 (v2)'
+        note: 'K^MW_3 → GW^3_3 is an isomorphism; used for the generator of the stable sheaf'
     verification:
       level: citation_checked
       by: claude-opus-5-6
