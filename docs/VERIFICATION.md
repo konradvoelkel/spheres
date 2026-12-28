@@ -1293,3 +1293,13 @@ The extensions by the stable sheaf in `mspin_second_unstable_*` are now direct s
 - **From standard facts**: the character of the half-spin representation, computed by hand by both sessions.
 - **Not read**: the proofs in the sources, as in the log above.
 - **Test**: `tests/test_spin_first_sheaf.py` now compares the finite constants of this sheaf too, as groups.
+
+## Log, 2026-12-28 (Claude, Opus 5.6): $\pi_6(E_6)$ and $\pi_5(F_4)$
+
+11 families `mexc_e6_pi6_*` and `mexc_f4_pi5_*`; in `mexc_e6_pi5_lowest` and `mexc_e7_pi6_low` the divisible layer is now a direct summand. The proof is ours: `research/motivic-groups-e6-f4-next.md`. Nobody has refereed it.
+
+- **Second reader** (a new instance of Claude, asked to break the argument): derived all values again, no wrong value. One formula in the proof was wrong with a right conclusion, one reference to our own notes was wrong, and the argument that the matrices of the cells are invertible over $\operatorname{GW}$ had a gap; it is replaced by a simpler one. It took the theorems of our older notes as given, and it read the note, not the entries.
+- **Computed**: the Chevalley matrices of the orbits in the 56-dimensional representation of $E_7$ and the adjoint representation of $E_8$, by two independent programs.
+- **Sources**: no source was opened anew by the first session; the citations are those of the older entries, at the same locators. The reader opened Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.1, 1.2, 2.32, 2.38 and 5.8, and Asok–Bachmann–Hopkins (2306.04631v3), Theorem 6.3.3. The classical groups are those of the atlas.
+- **Not read**: the proofs in the sources.
+- **Test** (`tests/test_exceptional_next_sheaves.py`): the finite constants against the classical groups. It does not see the sheaves $\KM_j$, $j\geq1$, nor $\mathbf{H}^{s,w}$. The $C_2$ atlas has no value in these degrees; over $\mathbb{R}$ the entries say nothing.
