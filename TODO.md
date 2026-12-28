@@ -65,7 +65,6 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 ### Faults
 
 - [ ] A page or essay on the classical Hurewicz theorem: a search for it leads to our $\mathbb{A}^1$ version. Needs a source read first.
-- [ ] Four nearly empty Lean pages: fill them or merge them into `/lean/statements/` (`classical-spectra`, `c2-exceptional`, `c2-spin`, `etale`; 39 to 109 words).
 - [ ] Mid-January 2027: look at Search Console again. On 2026-12-27: 24,495 impressions and 19 clicks in 24 days, 40 of the 127 stable stems in the
   index, 113 table pages shown 5,373 times without a click (new descriptions since then).
 - [ ] Server repo (role `spheres`), not here: a redirect for `//about/` (answers 200), HSTS

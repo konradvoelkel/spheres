@@ -1927,6 +1927,7 @@ ticks in the form ("I agree …") keep theirs: there the reader speaks.
   forwards. Without JavaScript the reader lands on the old page, which links the new one. An item that leaves the data because another replaces it gets a line in `web/site/pages/retired.mjs`: its address forwards to the new item, a cell's anchor included.
 - **So built**: `/lean/` (with `/lean/definitions/` and `/lean/elsewhere/`); `/corrections/` with a page per entry; `/refs/` with a page per work, `/refs/<id>/`; `/open/` with `/open/groups/` and `/open/solved/`; `/tools/` with `/tools/speed/`; `/notes/` with
   `/notes/<id>/`; `/maps/` with `/maps/<id>/`, its rules at `#rule-<id>` (`/maps/` forwards `#rule-…` and `#rules-…`).
+- An atlas has a page `/lean/statements/<atlas>/` where two of its items have a statement (`hasLeanPage`). Otherwise `/lean/statements/` has a line for it, with what is stated and why the rest is not, and the page's address forwards there.
 - Citations link the line, `/refs/#ref-<id>`: who follows one wants the work and its link. A work with fewer than 40 words of ours and fewer than 5 citing items has a page that is `noindex, follow`.
 
 ### 13.51 The drawings beside the headings

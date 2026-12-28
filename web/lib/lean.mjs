@@ -138,6 +138,11 @@ export function itemRows(LN, atlasId, kinds = KIND_ORDER) {
   );
 }
 
+/** Whether an atlas has a page of its own under /lean/statements/: two of its items have a statement (map rules have a page
+ *  themselves). With fewer, the page would say only what one line in the list of the atlases says too. */
+export const hasLeanPage = (LN, atlasId) =>
+  itemRows(LN, atlasId, KIND_ORDER.filter((k) => k !== "map_rule")).length > 1;
+
 // ---- doc strings: Lean's Unicode notation in backticks, rendered as math where it is math ----
 const SUB = {
   "₀": "0",

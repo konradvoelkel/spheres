@@ -34,12 +34,13 @@ function anchor() {
 // link still arrives where its text is now (SPEC §13.50).
 function moved() {
   const { moved: list, page } = document.getElementById("moved")?.dataset ?? {};
-  if (page) location.replace(page + location.hash); // the whole page has a new address
+  const go = (to) => location.replace(to.includes("#") ? to : to + location.hash);
+  if (page) go(page); // the whole page has a new address
   const id = anchor();
   if (page) return true;
   if (!list || !id || document.getElementById(id)) return false;
   const to = JSON.parse(list).find(([start]) => id.startsWith(start));
-  if (to) location.replace(to[1] + location.hash);
+  if (to) go(to[1]);
   return Boolean(to);
 }
 // The lines that open (web/site/frame.mjs foldRow) are <details> in the page, and work without JavaScript. Screen readers
