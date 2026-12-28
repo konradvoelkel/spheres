@@ -1293,3 +1293,9 @@ The extensions by the stable sheaf in `mspin_second_unstable_*` are now direct s
 - **From standard facts**: the character of the half-spin representation, computed by hand by both sessions.
 - **Not read**: the proofs in the sources, as in the log above.
 - **Test**: `tests/test_spin_first_sheaf.py` now compares the finite constants of this sheaf too, as groups.
+
+## Log, 2026-12-28 (Claude, Opus 5.6): a blind reading of three papers
+
+- A second instance (Sonnet) read passages of the published versions of Kylling–Röndigs–Østvær 2020 (pp. 508–509, 574–575), Levine–Raksit 2020 (pp. 1847–1849) and Isaksen 2020 (pp. 184–185, 187–189). It was told neither our claims nor that there were any. It found all five entered corrections, with the same corrected text.
+- It found more. Three are entered, after we read the places and computed them again: `kro_2020_zeta_index`, `kro_2020_rho_squared`, `levine_raksit_2020_square_roots`. Not entered, as nothing hangs on them: Kylling–Röndigs–Østvær p. 508, "$d_q=0$ occurs only if $q$ is even" fails for $q=1$ and $F=\mathbb{Q}$; slips of wording on the same page and in Isaksen, p. 188.
+- Isaksen's Corollary 1.2 does not name the hypothesis $h_0^3x=0$; it is contained in the definition of $M$.

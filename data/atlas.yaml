@@ -76385,7 +76385,7 @@ errata:
         - {ref: KyllingRondigsOstvaer2020, locator: 'p. 509 (arXiv v1, p. 3)'}
       basis: atlas
     atlas_choice: 'The atlas uses the formula nowhere.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 3 of arXiv v1 read; the same in the published version, read 2026-12-28'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 3 of arXiv v1 read; the same in the published version, read 2026-12-28; found again on 2026-12-28 by a second instance that had not seen our claim'}
     added: '2026-12-27'
   - id: kro_2020_zeta_factor
     kind: misprint
@@ -76408,8 +76408,52 @@ errata:
         - {ref: KyllingRondigsOstvaer2020, locator: 'pp. 508–509 and 574–575 (arXiv v1, pp. 3 and 44)'}
       basis: source
     atlas_choice: 'The atlas uses the formula nowhere.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 3 and 44 of arXiv v1 read; the same in the published version, read 2026-12-28; the paper of Kolster quoted there was not read'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 3 and 44 of arXiv v1 read; the same in the published version, read 2026-12-28; the paper of Kolster quoted there was not read; found again on 2026-12-28 by a second instance that had not seen our claim'}
     added: '2026-12-27'
+  - id: kro_2020_zeta_index
+    kind: misprint
+    title: 'Kylling–Röndigs–Østvær 2020: an index one step too low in Theorem 5.1'
+    statement: >-
+      The last formula of Theorem 5.1 gives $\zeta_F(-3-4k)$, up to odd multiples, by the groups $\mathbf{KQ}_{8k+2,2}$ and $\mathbf{KQ}_{8k+3,2}$. These belong to $\zeta_F(1-4k)$.
+    correction:
+      ref: KyllingRondigsOstvaer2020
+      place: 'Cambridge J. Math. 8, p. 575, last line of Theorem 5.1; arXiv v1, p. 44'
+      printed: '$\mathbf{KQ}_{8k+2,2}$ and $\mathbf{KQ}_{8k+3,2}$'
+      correct: '$\mathbf{KQ}_{8k+10,2}$ and $\mathbf{KQ}_{8k+11,2}$'
+    sources:
+      - {ref: KyllingRondigsOstvaer2020, locator: 'Table 9, p. 573', says: 'the 2-adic groups $\mathbf{KQ}_{8k+2,4k''+2}$ and $\mathbf{KQ}_{8k+3,4k''+2}$ are made of cohomology in the weights $4k$ and $4k+1$'}
+    resolution:
+      state: resolved
+      text: >-
+        Take $F=\mathbb{Q}$ and $k=0$. Then $\mathbf{KQ}_{2,2}$ is the Witt group $W(\mathbb{Z}[\frac12])$, with torsion of order 2, and $\mathbf{KQ}_{3,2}=0$. The orders of $h^{2,3}$ and $h^{1,1}$ are 2 and 4. So the right side is $4\cdot\frac24\cdot2=4$, but $\zeta(-3)=\frac1{120}$. The value $\zeta_F(-3-4k)$ needs the weight $4k+4$, which Table 9 has one period higher.
+      by:
+        - {ref: KyllingRondigsOstvaer2020, locator: 'Table 9, p. 573, and Theorem 5.1, pp. 574–575'}
+      basis: atlas
+    atlas_choice: 'The atlas uses the formula nowhere.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'published version read on the page images; found by a second instance and computed again by us for the rational numbers; the corrected formula was not proved for other fields'}
+    added: '2026-12-28'
+  - id: kro_2020_rho_squared
+    kind: error
+    title: 'Kylling–Röndigs–Østvær 2020: when ρ² is zero over imaginary quadratic fields'
+    statement: >-
+      The introduction says it is unknown when $\rho^2\neq0$ over totally imaginary quadratic number fields. It is known: exactly when 2 splits in the field.
+    correction:
+      ref: KyllingRondigsOstvaer2020
+      place: 'Cambridge J. Math. 8, p. 508, first paragraph; arXiv v1, p. 2'
+      printed: 'it is unknown when $\rho^2\neq0$ over totally imaginary quadratic number fields'
+      correct: 'for $\mathbb{Q}(\sqrt{-d})$ with $d>0$ squarefree, $\rho^2\neq0$ exactly when $d\equiv7$ modulo 8'
+    sources:
+      - {ref: KyllingRondigsOstvaer2020, locator: 'p. 508 (arXiv v1, p. 2)', says: '$\rho^n\neq0$ for all $n\geq1$ if the field has a real embedding'}
+    resolution:
+      state: resolved
+      text: >-
+        $\rho^2$ is the class of the quaternion algebra $(-1,-1)$ in the Brauer group. Over $\mathbb{Q}$ this algebra is ramified at 2 and at the real place only. An extension of $\mathbb{Q}_2$ of degree 2 splits it. So over an imaginary quadratic field it stays nonzero exactly when the field has a place over 2 of degree 1, that is, when 2 splits.
+      by:
+        - {ref: KyllingRondigsOstvaer2020, locator: 'p. 508'}
+      basis: atlas
+    atlas_choice: 'The atlas does not use the remark.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'published version read on the page image; found by a second instance and argued again by us'}
+    added: '2026-12-28'
   - id: levine_raksit_2020_rank
     kind: error
     title: 'Levine–Raksit 2020: Euler characteristics of surfaces with the wrong rank'
@@ -76430,8 +76474,30 @@ errata:
         - {ref: LevineRaksit2020, locator: 'pp. 1848–1849 (arXiv v3, pp. 39–40)'}
       basis: atlas
     atlas_choice: 'The atlas uses the examples nowhere.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 39–40 of arXiv v3 read; ranks and real signatures compared by us; the same in the published version, read 2026-12-28'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 39–40 of arXiv v3 read; ranks and real signatures compared by us; the same in the published version, read 2026-12-28; found again on 2026-12-28 by a second instance that had not seen our claim'}
     added: '2026-12-27'
+  - id: levine_raksit_2020_square_roots
+    kind: misprint
+    title: 'Levine–Raksit 2020: two square roots in the examples of surfaces'
+    statement: >-
+      In Example 8.11 (1) a factor of the quadric has $\sqrt{-a_1}$, and in Example 8.12 the vectors $v_i$ have the factor $\sqrt d$. Neither gives the next formula of the example.
+    correction:
+      ref: LevineRaksit2020
+      place: 'Algebra Number Theory 14, Example 8.11 (1), p. 1848, and Example 8.12, p. 1849; arXiv v3, pp. 39–40'
+      printed: '$X_0-\sqrt{-a_1}X_1$ (also in the equations of $\ell_1$ and $\ell_2$); $v_i=\sqrt d(\ell_{z_i}-\ell''_{z_i})$'
+      correct: '$X_0-\sqrt{-a_1/a_0}X_1$; $v_i=\sqrt{\delta(z_i)}(\ell_{z_i}-\ell''_{z_i})$'
+    sources:
+      - {ref: LevineRaksit2020, locator: 'p. 1849', says: 'the intersection form on the $v_i$ is diagonal with the entries $-4\delta(z_i)$; $d$ is the degree of a closed point $c_0$'}
+    resolution:
+      state: resolved
+      text: >-
+        The product of the two factors must be $X_0^2+\frac{a_1}{a_0}X_1^2$. The two lines of a singular fibre have self-intersection $-1$ and meet once, so $(\ell_{z_i}-\ell'_{z_i})^2=-4$, and the entry $-4\delta(z_i)$ needs the factor $\sqrt{\delta(z_i)}$.
+      by:
+        - {ref: LevineRaksit2020, locator: 'pp. 1848–1849'}
+      basis: atlas
+    atlas_choice: 'The atlas uses the examples nowhere.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'published version read on the page images; found by a second instance and computed again by us'}
+    added: '2026-12-28'
   - id: isaksen_2020_corollary_1_2_examples
     kind: error
     title: 'Isaksen 2020: two examples on which the Mahowald operator is not defined'
@@ -76452,7 +76518,7 @@ errata:
         - {ref: Isaksen2020MahowaldOperator, locator: 'pp. 184 and 187; arXiv v1, p. 2'}
       basis: atlas
     atlas_choice: 'The atlas does not use the corollary.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'both versions read on the page images; that the other examples satisfy the second hypothesis, on the image in Ext over A(2), was not checked'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'both versions read on the page images; that the other examples satisfy the second hypothesis, on the image in Ext over A(2), was not checked; found again on 2026-12-28 by a second instance that had not seen our claim'}
     added: '2026-12-28'
   - id: isaksen_2020_theorem_6_1_exponent
     kind: misprint
@@ -76474,7 +76540,7 @@ errata:
         - {ref: Isaksen2020MahowaldOperator, locator: 'Theorem 1.1, p. 184'}
       basis: source
     atlas_choice: 'The atlas does not use the theorem.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'pp. 184 and 189 read on the page images'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'pp. 184 and 189 read on the page images; found again on 2026-12-28 by a second instance that had not seen our claim'}
     added: '2026-12-28'
   - id: guth_2013_torsion_elements
     kind: misprint

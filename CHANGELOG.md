@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Three more corrections** to papers of [Kylling, Röndigs and Østvær](https://spheres.konradvoelkel.com/corrections/kro_2020_zeta_index/) and of [Levine and Raksit](https://spheres.konradvoelkel.com/corrections/levine_raksit_2020_square_roots/), found when a second instance of Claude read them without knowing our claims; it also confirmed the five we had (2026-12-28).
 - **The first unstable homotopy sheaf of $\operatorname{Spin}_n$ is now a sheaf and not an extension**: the stable Grothendieck–Witt sheaf is a direct summand in all weights, over fields of characteristic $0$ that contain an algebraically closed subfield; over every perfect field of characteristic $\neq2$ in some high weights
   ([the proof](https://github.com/konradvoelkel/spheres/blob/main/research/motivic-groups-spin.md), §7; ours, not refereed) (2026-12-28).
 - **The second unstable homotopy sheaf of $\operatorname{Spin}_n$** for all $n\geq10$ and in all weights, over fields of characteristic $0$ that contain an algebraically closed subfield: 39 entries; here too the stable sheaf is a direct summand
