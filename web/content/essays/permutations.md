@@ -14,7 +14,7 @@ A state is a pair of finite sets, the positive and the negative points. In one s
 
 ## Three covers
 
-The space $B\Sigma_\infty^+$ has $\pi^s_1,\pi^s_2,\dots$ as its homotopy groups. Take away the lowest group, and the next one becomes visible in homology, by the theorem of Hurewicz. Here each step is again a group [@EpaGanter2016, Theorem 5.2 and p. 17]:
+The space $B\Sigma_\infty^+$ has $\pi^s_1,\pi^s_2,\dots$ as its homotopy groups. Take away the lowest group, and the next one becomes visible in homology, by the [theorem of Hurewicz](/techniques/hurewicz/). Here each step is again a group [@EpaGanter2016, Theorem 5.2 and p. 17]:
 
 $$
 \pi^s_1=H_1(\Sigma_\infty),\qquad \pi^s_2=H_2(A_\infty),\qquad \pi^s_3=H_3(\tilde A_\infty).

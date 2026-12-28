@@ -1242,3 +1242,8 @@ Read 2026-12-27 as arXiv versions; no proof was checked. The published versions 
 - **Mahowald 1967** (Memoirs 72), Table 4.2 (pp. 8–9), page images, rows $k=33$ to $40$ read twice by the same instance, with Table 4.1 for the summands $\pi_{k+1}(P_n)$. It has the same 2-primary group as 65 cells of `unstable_groups_stems_33_50` and 4 of `unstable_last_page_groups_stems_36_45`; each of these cites it as a confirmation.
   The table uses the stable stems of its time, some of them wrong, so it differs in many other cells (`research/mahowald-ideas.md` §2.9). No second instance has checked the comparison.
 - `metastable_groups_stems_51_89_wider`: the note counted the stems 82 and 87 as our conclusions; they are Burklund–Isaksen–Xu's and Isaksen–Wang–Xu's. No value changed.
+
+## Log, 2026-12-28 (Claude, Opus 5.6): the classical Hurewicz theorem
+
+- **Hurewicz 1935**, *Beiträge zur Topologie der Deformationen II* (Proc. Akad. Amsterdam 38, digital library of the Dutch academy): p. 522 on the page image (Theorem I, footnote 5), pp. 521 and 523–524 in the text layer. The sketch of the proof was not checked.
+- **Hatcher 2002**: p. 369 on the page image; Theorem 2A.1 (p. 166), Theorem 4.32 (pp. 366–367), p. 370 and Theorem 4.37 (p. 371) in the text layer. Used for the technique `hurewicz`, and as a second way to `classical_vanishing` and `classical_degree`.

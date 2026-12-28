@@ -6,7 +6,7 @@ Throughout, $p$ is odd and $q=2p-2$, so $q=4$ at 3.
 ## Why nothing happens before stem $2p-3$
 
 Let $F$ be the fibre of the map $S^3\to K(\mathbb{Z},3)$ that is an isomorphism on $\pi_3$. It has the homotopy groups of $S^3$ from $\pi_4$ on. A short computation with the cohomology of
-$K(\mathbb{Z},2)=\mathbb{CP}^\infty$ gives $H_{2m}(F)=\mathbb{Z}/m$ for $m>1$, first divisible by $p$ at $m=p$, and zero in the other positive degrees [@Ravenel2003, Lemma 1.2.3]. By the Hurewicz theorem at $p$, the first
+$K(\mathbb{Z},2)=\mathbb{CP}^\infty$ gives $H_{2m}(F)=\mathbb{Z}/m$ for $m>1$, first divisible by $p$ at $m=p$, and zero in the other positive degrees [@Ravenel2003, Lemma 1.2.3]. By the [Hurewicz theorem](/techniques/hurewicz/) at $p$, the first
 $p$-torsion of $S^3$ is a $\mathbb{Z}/p$ in $\pi_{2p}(S^3)$ [@Ravenel2003, Corollary 1.2.4], and $2p=3+(2p-3)$.
 
 Serre proved that the stem is the same on every sphere from $S^3$ on: for $n\ge3$ the $p$-primary torsion of $\pi_{n+k}(S^n)$ is zero for $0<k<2p-3$ and cyclic, not zero, for $k=2p-3$ [@Serre1951, Ch. V, Proposition 5]. [A note](/notes/serre_odd_primes_even_and_odd_spheres/)

@@ -6,6 +6,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 ## Unreleased
 
 - **Two new essays**: [Which maps between spheres are polynomial?](https://spheres.konradvoelkel.com/notes/polynomial-maps/) and [Combing a sphere over a field](https://spheres.konradvoelkel.com/notes/combing-spheres/) (2026-12-27).
+- **A page on the classical [Hurewicz theorem](https://spheres.konradvoelkel.com/techniques/hurewicz/)**, after Hurewicz 1935 and Hatcher, beside the one on its $\mathbb{A}^1$ version (2026-12-28).
 - **From recent papers in motivic homotopy theory** (2026-12-27): passages on exotic complex projective spaces, with a [new open problem](https://spheres.konradvoelkel.com/open/#problem-exotic_complex_projective_spaces), on sums of squares and K-theory, lines on hypersurfaces, norms that forbid inverting $\eta$, rows that are no matrix, and the counterexamples to the relatives of Freyd's generating hypothesis; five corrections to three papers, whose published versions we compared (2026-12-28).
 - **[The Adams–Novikov $E_2$ page at 3](https://spheres.konradvoelkel.com/ext/odd/3/) is complete to stem 321** (before: 261), with its products by $\alpha_1$ and $\beta_1$: 4,053 classes in place of 2,082. The earlier table is contained in it unchanged.
   No second program has checked the new range, and it gives no new stable stem (2026-12-28).
