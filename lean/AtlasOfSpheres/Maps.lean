@@ -729,4 +729,164 @@ theorem msl_in_mspin_iso (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h
   exact bijective_motSLInSpin k _ _ _ _ _
 -- ATLAS-STUB-END: msl_in_mspin_iso
 
+-- ATLAS-STUB-BEGIN: complex_mexc_g2_iso  sha256:afdb7bc853b7a5fc
+/-- Atlas map rule `complex_mexc_g2_iso`: Complex realization of $`G_2`.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem complex_mexc_g2_iso (a b : ℤ) (h : (a = 3 ∧ b = 2) ∨ (a = 6 ∧ b = 4)) (h1 : b ≤ a) (h2 : 0 ≤ b) (h3 : 0 ≤ a) [NeZero a.toNat] :
+    Function.Bijective (motivicComplexG2Grp a.toNat b.toNat (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: complex_mexc_g2_iso
+
+-- ATLAS-STUB-BEGIN: complex_msl_iso  sha256:5ce4253b2e7a77e8
+/-- Atlas map rule `complex_msl_iso`: Complex realization of $`\operatorname{SL}_n` at the edge of the stable range.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem complex_msl_iso (n a b : ℤ) (h : n ≥ 3 ∧ n < 1000 ∧ ((a = (2 * n) - 1 ∧ b = n) ∨ (a = 2 * n ∧ b = n + 1))) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) [NeZero a.toNat] :
+    Function.Bijective (motivicComplexSL n.toNat a.toNat b.toNat (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: complex_msl_iso
+
+-- ATLAS-STUB-BEGIN: complex_msp_iso  sha256:6b7c0c134a4261f2
+/-- Atlas map rule `complex_msp_iso`: Complex realization of $`\operatorname{Sp}_n` at the edge of the stable range.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem complex_msp_iso (n a b : ℤ) (h : n < 500 ∧ a = (2 * n) + 2 ∧ b = n + 2) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : n % 2 = 0) (h5 : 0 ≤ a) [NeZero a.toNat] :
+    Function.Bijective (motivicComplexSp n.toNat a.toNat b.toNat (by omega)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: complex_msp_iso
+
+-- ATLAS-STUB-BEGIN: g2_unstable_betti_divisible  sha256:9b1156c0fe2cc79e
+/-- Atlas map rule `g2_unstable_betti_divisible`: Complex realization of $`G_2` is an isomorphism up to a uniquely divisible group in a range.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: `split_surjective`, with a uniquely divisible kernel. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem g2_unstable_betti_divisible (a b : ℤ) (h : a ≥ 4 ∧ a ≠ 10 ∧ a ≠ 11 ∧ b ≥ 1 ∧ b ≤ 6 ∧ a ≥ (2 * b) - 1) (h1 : b ≤ a) (h2 : 0 ≤ b) (h3 : 0 ≤ a) [NeZero a.toNat] :
+    (∃ g : Additive (G2Pi a.toNat) →+ (UnstablePi ℂ (MotG2 ℂ) a.toNat b.toNat).sections, (motivicComplexG2 a.toNat b.toNat (by omega)).comp g = AddMonoidHom.id _) ∧ UniquelyDivisible (motivicComplexG2 a.toNat b.toNat (by omega)).ker := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: g2_unstable_betti_divisible
+
+-- ATLAS-STUB-BEGIN: s_3_2_unstable_betti_divisible  sha256:b8c442faac6e6ab7
+/-- Atlas map rule `s_3_2_unstable_betti_divisible`: Complex realization of $`S^{3,2}` is an isomorphism up to a uniquely divisible group in a range.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: `split_surjective`, with a uniquely divisible kernel. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem s_3_2_unstable_betti_divisible (p q a b : ℤ) (h : p = 3 ∧ q = 2 ∧ a ≥ 4 ∧ b ≥ 1 ∧ b ≤ 6 ∧ a ≥ (2 * b) - 3) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
+    (∃ g : Additive (SpherePi p.toNat a.toNat) →+ (UnstablePiGrp ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections, (motivicComplexGrp p.toNat q.toNat a.toNat b.toNat (by omega) (by omega)).comp g = AddMonoidHom.id _) ∧ UniquelyDivisible (motivicComplexGrp p.toNat q.toNat a.toNat b.toNat (by omega) (by omega)).ker := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: s_3_2_unstable_betti_divisible
+
+-- ATLAS-STUB-BEGIN: sl_unstable_betti_divisible  sha256:9170755f282486ee
+/-- Atlas map rule `sl_unstable_betti_divisible`: Complex realization of $`\operatorname{SL}_n` is an isomorphism up to a uniquely divisible group in a range.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: `split_surjective`, with a uniquely divisible kernel. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem sl_unstable_betti_divisible (n a b : ℤ) (h : n ≥ 2 ∧ a ≥ 2 * n ∧ b ≥ 1 ∧ b ≤ (2 * n) + 2 ∧ a ≥ (2 * b) - 3) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) [NeZero a.toNat] :
+    (∃ g : Additive (SUPi n.toNat a.toNat) →+ (UnstablePiGrp ℂ (MotSL ℂ n.toNat) a.toNat b.toNat).sections, (motivicComplexSLGrp n.toNat a.toNat b.toNat (by omega)).comp g = AddMonoidHom.id _) ∧ UniquelyDivisible (motivicComplexSLGrp n.toNat a.toNat b.toNat (by omega)).ker := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sl_unstable_betti_divisible
+
+-- ATLAS-STUB-BEGIN: sp_unstable_betti_divisible  sha256:7042212563733005
+/-- Atlas map rule `sp_unstable_betti_divisible`: Complex realization of $`\operatorname{Sp}_{2m}` is an isomorphism up to a uniquely divisible group in a range.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: `split_surjective`, with a uniquely divisible kernel. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem sp_unstable_betti_divisible (n a b : ℤ) (h : n ≥ 4 ∧ n % 2 = 0 ∧ a ≥ 2 * n ∧ b ≥ 1 ∧ b ≤ 6 ∧ a ≥ (2 * b) - 2) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : n % 2 = 0) (h5 : 0 ≤ a) [NeZero a.toNat] :
+    (∃ g : Additive (CompactSpPi (n.toNat / 2) a.toNat) →+ (UnstablePi ℂ (MotSp ℂ n.toNat) a.toNat b.toNat).sections, (motivicComplexSp n.toNat a.toNat b.toNat (by omega)).comp g = AddMonoidHom.id _) ∧ UniquelyDivisible (motivicComplexSp n.toNat a.toNat b.toNat (by omega)).ker := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: sp_unstable_betti_divisible
+
+-- ATLAS-STUB-BEGIN: spin_7_8_unstable_betti_divisible  sha256:e114ffe14f6b1bca
+/-- Atlas map rule `spin_7_8_unstable_betti_divisible`: Complex realization of $`\operatorname{Spin}_7` and $`\operatorname{Spin}_8` is an isomorphism up to a uniquely divisible group in a range.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: `split_surjective`, with a uniquely divisible kernel. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem spin_7_8_unstable_betti_divisible (n a b : ℤ) (h : (n = 7 ∨ n = 8) ∧ a ≥ 4 ∧ a ≠ 6 ∧ a ≠ 7 ∧ a ≠ 10 ∧ a ≠ 11 ∧ b ≥ 1 ∧ b ≤ 6 ∧ a ≥ (2 * b) - 1) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) [NeZero a.toNat] :
+    (∃ g : Additive (SOPi n.toNat a.toNat) →+ (UnstablePi ℂ (MotSpin ℂ n.toNat) a.toNat b.toNat).sections, (motivicComplexSpin n.toNat a.toNat b.toNat (by omega)).comp g = AddMonoidHom.id _) ∧ UniquelyDivisible (motivicComplexSpin n.toNat a.toNat b.toNat (by omega)).ker := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: spin_7_8_unstable_betti_divisible
+
+-- ATLAS-STUB-BEGIN: stab_c2sp_edge  sha256:c97dc33928d1449e
+/-- Atlas map rule `stab_c2sp_edge`: Edge of the stable range of $`\operatorname{Sp}(n)` with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_c2sp_edge (n a b : ℤ) (h : a - b ≤ 2 * n ∧ a ≤ (4 * n) + 2 ∧ (a - b = 2 * n ∨ a = (4 * n) + 2)) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Surjective (stabC2Sp n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_c2sp_edge
+
+-- ATLAS-STUB-BEGIN: stab_c2sp_iso  sha256:fcf0fb9da69eb0ea
+/-- Atlas map rule `stab_c2sp_iso`: Stable range of $`\operatorname{Sp}(n)` with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_c2sp_iso (n a b : ℤ) (h : a - b ≤ (2 * n) - 1 ∧ a ≤ (4 * n) + 1) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Bijective (stabC2Sp n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_c2sp_iso
+
+-- ATLAS-STUB-BEGIN: stab_c2su_edge  sha256:ed46679472e47ac6
+/-- Atlas map rule `stab_c2su_edge`: Edge of the stable range of $`\operatorname{SU}(n)` with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_c2su_edge (n a b : ℤ) (h : a - b ≤ n - 1 ∧ a ≤ 2 * n ∧ (a - b = n - 1 ∨ a = 2 * n)) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Surjective (stabC2SU n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_c2su_edge
+
+-- ATLAS-STUB-BEGIN: stab_c2su_iso  sha256:52dc2752dd300b93
+/-- Atlas map rule `stab_c2su_iso`: Stable range of $`\operatorname{SU}(n)` with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_c2su_iso (n a b : ℤ) (h : a - b ≤ n - 2 ∧ a ≤ (2 * n) - 1) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Bijective (stabC2SU n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_c2su_iso
+
+-- ATLAS-STUB-BEGIN: c2sp_in_c2spin_iso  sha256:eb48f7d45ff37872
+/-- Atlas map rule `c2sp_in_c2spin_iso`: $`\operatorname{Sp}(1)=\operatorname{Spin}(3)`, $`\operatorname{Sp}(2)=\operatorname{Spin}(5)`, with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem c2sp_in_c2spin_iso (n a b : ℤ) (h : n = 1 ∨ n = 2) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    ∃ e : C2GroupIso (spInvolution n.toNat) (spinInvolution (2 * n.toNat + 1)), Function.Bijective (e.onPi a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2sp_in_c2spin_iso
+
+-- ATLAS-STUB-BEGIN: c2su_in_c2spin_iso  sha256:67041692c83df4e9
+/-- Atlas map rule `c2su_in_c2spin_iso`: $`\operatorname{SU}(2)=\operatorname{Spin}(3)`, $`\operatorname{SU}(4)=\operatorname{Spin}(6)`, with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem c2su_in_c2spin_iso (n a b : ℤ) (h : n = 2 ∨ n = 4) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    ∃ e : C2GroupIso (suInvolution n.toNat) (spinInvolution (3 * n.toNat / 2)), Function.Bijective (e.onPi a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2su_in_c2spin_iso
+
+-- ATLAS-STUB-BEGIN: stab_c2spin_edge  sha256:f325aa48d130f54c
+/-- Atlas map rule `stab_c2spin_edge`: Edge of the stable range of $`\operatorname{Spin}(n)` with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_c2spin_edge (n a b : ℤ) (h : a - b ≤ (n / 2) - 1 ∧ a ≤ n - 1 ∧ (a - b = (n / 2) - 1 ∨ a = n - 1)) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Surjective (stabC2Spin n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_c2spin_edge
+
+-- ATLAS-STUB-BEGIN: stab_c2spin_iso  sha256:8b5f6415da2bf0ec
+/-- Atlas map rule `stab_c2spin_iso`: Stable range of $`\operatorname{Spin}(n)` with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_c2spin_iso (n a b : ℤ) (h : a - b ≤ (n / 2) - 2 ∧ a ≤ n - 2) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Bijective (stabC2Spin n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_c2spin_iso
+
 end AtlasOfSpheres.Maps

@@ -57,9 +57,8 @@ The definitions make sense over any base scheme `S`, and are stated so; Morel wo
 and the atlas uses the free sheaf of groups on `𝔾ₘ` over a perfect field. The smooth schemes `X`
 of the definition are the quasi-compact separated ones (`SmFtSite S`, the site of Morel and
 Voevodsky), on which `X × 𝔸¹` is defined; the sheaves and their cohomology live on all smooth
-`S`-schemes. A base point of a sheaf of sets is a section over `S`, the terminal object. The next
-instance would be the free sheaf of groups on `𝔾ₘ^{∧ n}` (Morel's $`\mathbf{F}^{\mathbb{A}^1}(n)`),
-which needs the smash product of pointed sheaves of sets.
+`S`-schemes. A base point of a sheaf of sets is a section over `S`, the terminal object. The free
+sheaf of groups on `𝔾ₘ^{∧ n}` (Morel's $`\mathbf{F}^{\mathbb{A}^1}(n)`) is in `GmSmashFree.lean`.
 
 ## References
 

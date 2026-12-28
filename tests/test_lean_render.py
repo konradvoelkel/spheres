@@ -539,17 +539,44 @@ def test_exceptional_groups_with_a_definition_are_stated() -> None:
             b for b in blocks if b.atlas == "exceptional" and f".n{n}_" in b.key
         ]
         assert cells and all(name in b.statement for b in cells)
-    # the only ones left: the two maps from the split G₂ to the compact one
-    assert {s.key for s in skipped if s.category == "exceptional"} == {
-        "g2_unstable_betti_divisible",
-        "complex_mexc_g2_iso",
-    }
+    assert not {s.key for s in skipped if s.category == "exceptional"}
     # π₁ at a prime is a tensor product: π₁ of a topological group is commutative
     by = {b.key: b for b in blocks}
     assert (
         "TensorProduct ℤ (Additive (E6Pi 1)) ℤ_[2]"
         in by["kachi_1968_e678_two_primary.n6_i1"].statement
     )
+
+
+def test_complex_realization_of_the_split_groups() -> None:
+    """The maps to the compact groups: on the sheaf of groups where a - b may be 1, the rank n / 2 for Sp, no rank for
+    G₂; and the kernel wherever the text of a split surjection calls it uniquely divisible."""
+    by = {b.key: b.statement for b in L.inventory(DOM, PLAIN)[0]}
+    assert (
+        by["complex_msp_iso"]
+        == "Function.Bijective (motivicComplexSp n.toNat a.toNat b.toNat (by omega))"
+    )
+    assert (
+        by["complex_mexc_g2_iso"]
+        == "Function.Bijective (motivicComplexG2Grp a.toNat b.toNat (by omega))"
+    )
+    sl = by["sl_unstable_betti_divisible"]
+    assert (
+        "→+ (UnstablePiGrp ℂ (MotSL ℂ n.toNat) a.toNat b.toNat).sections" in sl
+    )
+    assert (
+        "Additive (CompactSpPi (n.toNat / 2) a.toNat)"
+        in (by["sp_unstable_betti_divisible"])
+    )
+    rules = [
+        r
+        for r in PLAIN["map_rules"]
+        if r["property"] == "split_surjective"
+        and "uniquely divisible kernel" in r["statement"]
+    ]
+    assert {r["id"] for r in rules} == LM.DIVISIBLE_KERNEL
+    for key in LM.DIVISIBLE_KERNEL:
+        assert by[key].endswith(".ker") and "∧ UniquelyDivisible (" in by[key]
 
 
 def test_the_split_exceptional_groups_are_stated_by_type() -> None:
@@ -588,8 +615,8 @@ def test_the_split_groups_are_stated_on_their_motivic_spaces() -> None:
 
 
 def test_the_groups_with_an_involution_are_stated_on_their_c2_spaces() -> None:
-    """SU(n) and Sp(n) (EquivariantGroups.lean); like the spheres, a cell is a group for a - b ≥ 1, and a zero is one
-    point. Spin(n) and the exceptional groups have no C₂-space in Lean yet."""
+    """SU(n) and Sp(n) (EquivariantGroups.lean), Spin(n) (EquivariantSpin.lean) and the exceptional groups
+    (EquivariantExceptional.lean); like the spheres, a cell is a group for a - b ≥ 1, and a zero is one point."""
     blocks, skipped = L.inventory(DOM, PLAIN)
     by = {b.key: b for b in blocks}
     assert (
@@ -602,10 +629,35 @@ def test_the_groups_with_an_involution_are_stated_on_their_c2_spaces() -> None:
         == "Subsingleton (C2SUPi n.toNat b.toNat b.toNat)"
     )
     assert "NeZero" not in by["c2su_connected"].binders
-    left = {s.reason for s in skipped if s.category == "c2_group"}
-    assert left == {
-        "this compact group with an involution has no Lean definition"
-    }
+    assert (
+        by["c2exc_connected"].statement
+        == "Subsingleton (C2ExcPi n.toNat b.toNat b.toNat)"
+    )
+    assert (
+        "Additive (C2SpinPi 7 a.toNat b.toNat)"
+        in by["c2spin_8_splitting"].statement
+    )
+    # an exceptional isomorphism is not constructed: that there is one is a part of the statement
+    assert by["c2su_in_c2spin_iso"].statement == (
+        "∃ e : C2GroupIso (suInvolution n.toNat) (spinInvolution (3 * n.toNat / 2)), "
+        "Function.Bijective (e.onPi a.toNat b.toNat)"
+    )
+    assert by["stab_c2spin_iso"].statement == (
+        "Function.Bijective (stabC2Spin n.toNat a.toNat b.toNat)"
+    )
+    assert not [s for s in skipped if s.atlas.startswith("c2_s")]
+
+
+def test_an_item_about_the_stable_row_is_stated_on_the_stable_group() -> None:
+    """`n >= 1000` is the row n = ∞ (SPEC §13.36), not every large n, at which the item would be false."""
+    by = {b.key: b for b in L.inventory(DOM, PLAIN)[0]}
+    rule = by["c2spin_stable_weight_0"]
+    assert "1000" not in rule.binders + rule.statement
+    assert "(n " not in rule.binders
+    assert "Additive (C2SpinStableGroup a.toNat b.toNat)" in rule.statement
+    assert rule.statement.count("Additive (SOStablePi a.toNat)") == 2
+    left = [b for b in by.values() if "≥ 1000" in b.binders]
+    assert not left
 
 
 def test_a_requirement_without_a_rendering_leaves_no_statement() -> None:
@@ -658,6 +710,42 @@ def test_a_quotient_of_a_symbol_in_a_completed_value() -> None:
         with pytest.raises(LT.Unexpressible) as ex:
             LT.group(T.parse(value, voc), c)
         assert ex.value.category == "localized"
+
+
+def test_the_cokernels_of_the_first_unstable_groups() -> None:
+    """𝐒, 𝐓, 𝐓', 𝐃 and 𝐃' are cokernels of π(G) → π(G/H) (FirstUnstableSheaves.lean), 𝐒 only for even and 𝐓 only
+    for odd index; the ones with a second index are contracted."""
+    blocks, _ = L.inventory(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    odd = by["msl_first_unstable_odd"]
+    assert "(AsokFaselS k (n + 1))" in odd.statement
+    assert "n % 2 = 1" in odd.binders
+    even = by["msl_first_unstable_even_contracted"]
+    assert (
+        "(AbSheaf.contracted (AsokFaselT k (n + 1)) b.toNat)" in even.statement
+    )
+    assert "n % 2 = 0" in even.binders
+    used = {b.key for b in blocks if "AsokFaselS k" in b.statement}
+    assert used == {
+        "msl_first_unstable_odd",
+        "msl_first_unstable_odd_contracted",
+        "mexc_g2_pi2_weight_1",
+    }
+    assert by["mexc_e_pi3"].statement == (
+        "IsUnitCokernelFour k (UnstablePi k (MotExceptional k n.toNat) 3 0)"
+    )
+
+
+def test_the_free_sheaf_of_groups_on_a_smash_power() -> None:
+    """Du's 𝐏_n: the universal property, the abelianization and the nilpotence class of one and the same cell."""
+    by = {b.key: b for b in L.inventory(DOM, PLAIN)[0]}
+    cell = "(UnstablePiGrp k (MotSphere k (Int.toNat (1 + i)) i.toNat) 1 0)"
+    for key in ("pi1_s1_gm_even", "pi1_s1_gm_odd"):
+        assert by[key].statement == (
+            f"(∃ F : FA1GmSmash k i.toNat, GrpSheaf.Iso {cell} F.obj) ∧ "
+            f"GrpSheaf.HasAbelianization {cell} (KMWSm k i) ∧ "
+            f"GrpSheaf.HasClass {cell} (if i % 2 = 0 then 2 else 3)"
+        )
 
 
 def test_the_free_strongly_a1_invariant_sheaf_of_groups() -> None:

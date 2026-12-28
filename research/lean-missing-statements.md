@@ -12,11 +12,11 @@ Package 2 needs even less theory than package 1. It comes second because almost 
 | 1 | Split $F_4$, $E_6$, $E_7$, $E_8$ | 64 | none: TauCeti has the Chevalley groups | done | |
 | 2 | Known orders, and other renderings | 182 | none | done | |
 | 3 | Maps between split groups | 10 | small | done | |
-| 4 | Complex realization of split groups | 8 | medium | medium | medium |
-| 5 | Groups with an involution | 27 | medium | large | medium |
-| 6 | Cokernel sheaves of the first unstable groups | 14 | medium | medium | medium |
+| 4 | Complex realization of split groups | 8 | medium | done | |
+| 5 | Groups with an involution | 27 | medium | done | |
+| 6 | Cokernel sheaves of the first unstable groups | 13 | medium | done | |
 | 7 | Motivic cohomology sheaves | 108 | large | very large | high |
-| 8 | $K^{\mathrm{ind}}$ and its relatives | 30 | medium, after 7 for four items | medium | high |
+| 8 | $K^{\mathrm{ind}}$ and its relatives | 31 | medium, after 7 for four items | medium | high |
 | 9 | $KO$, $KU$ and the $K(1)$-local sphere | 35 | large | large | medium |
 | 10 | Maps after completion, and the stable $J$ | 16 | medium | large | high |
 | 11 | Single symbols | 6 | with named hypotheses | small | medium |
@@ -47,25 +47,34 @@ Built on 2026-12-27. The generator now counts 7971 statements and 450 items with
 - **The spin groups:** `Theory/Motivic/SpinCoincidences.lean`, `SpinCoincidenceSix.lean` and `SplitG2Spin.lean` have $SL_2\cong\operatorname{Spin}_3$, $Sp_4\cong\operatorname{Spin}_5$, $SL_4\cong\operatorname{Spin}_6$ and $G_2\to\operatorname{Spin}_7$ over every ring; `MotivicSpinStable.lean` has the stable $\operatorname{Spin}$. So `msl_in_mspin_iso` and `msp_in_mspin_iso` are proved.
 - **Evaluations:** `MotivicEvaluation.lean`. The target is $\mathbb{A}^n\smallsetminus0$ or the quadric $q=1$, and the statement says that it can be identified with $S^{p,q}$. That these identifications exist is not proved. The next step is the punctured plane: glue $\mathbb{A}^1\times\mathbb{G}_m$ and $\mathbb{G}_m\times\mathbb{A}^1$ along $\mathbb{G}_m\times\mathbb{G}_m$.
 
-### 4. Complex realization of split groups (8)
+### 4. Complex realization of split groups (8): done
 
-- **Items:** `sl_unstable_betti_divisible`, `sp_unstable_betti_divisible`, `g2_unstable_betti_divisible`, `spin_7_8_unstable_betti_divisible`, `s_3_2_unstable_betti_divisible`, `complex_msl_iso`, `complex_msp_iso`, `complex_mexc_g2_iso`.
-- **Missing:** the realization of a homotopy class with values in $G(\mathbb{C})$, and the equivalence of $G(\mathbb{C})$ with the compact group.
-- **Risk:** that the compact group is a deformation retract is a theorem (the polar decomposition). For $SL_n$ and $Sp_{2n}$ it can be proved; for $\operatorname{Spin}$ and $G_2$ the statement should go to $G(\mathbb{C})$ itself, or carry the retraction as a named hypothesis.
-- **How to see that it is right:** on $SL_2$ it agrees with the realization of $S^{3,2}$, which exists.
+Built on 2026-12-28; SPEC §5.1.9 has the maps. The generator now counts 8046 statements and 471 items without one, 4 of these with an open value, on the data of v0.11.0.
 
-### 5. Groups with an involution (27)
+- **The maps:** `Theory/Realization/GroupRealization.lean` realizes a motivic space $U\mapsto G(\mathcal{O}(U))$ for a continuous map $G(\mathbb{C})\to K$. The maps to $\operatorname{SU}(n)$, $\operatorname{Sp}(n)$, $\operatorname{SO}(n)$ and the compact $G_2$ are the unitary factors of the polar decomposition (`CompactRetraction.lean`, `SpinRetraction.lean`, `G2Retraction.lean`). None of them is a hypothesis.
+- **The kernel:** five items say that it is uniquely divisible, and so do their statements (`UniquelyDivisible`).
+- **Not proved:** that $G(\mathbb{C})$ has the homotopy type of the compact group, except for $SL_n$ (TauCeti); that the map of $SL_2$ agrees with the realization of $S^{3,2}$.
 
-- **Items:** the 21 of `c2_spin` and `c2_exceptional`, `stab_c2su_*` and `stab_c2sp_*` (4), `c2su_in_c2spin_iso`, `c2sp_in_c2spin_iso`.
-- **Missing:** the involution of the split form on the compact $\operatorname{Spin}(n)$, $G_2$, $F_4$, $E_6$, $E_7$, $E_8$, and the stable groups as colimits. The compact groups and `GroupInvolution` exist. The stable $SU$ and $Sp$ are the easy start.
-- **How to see that it is right:** for $\operatorname{Spin}(n)$ it lies over conjugation by a diagonal matrix with $\lfloor n/2\rfloor$ signs $-1$; for the others the dimension of the fixed Lie algebra is 6, 24, 36, 63, 120, which alone picks out the split form.
-- **Risk:** for $E_6$ to $E_8$ that count is a calculation in large matrices.
+### 5. Groups with an involution (27, done)
 
-### 6. Cokernel sheaves of the first unstable groups (14)
+Built on 2026-12-28; SPEC §5.1.3 has the definitions. The generator now counts 8073 statements and 444 items without one, 4 of these with an open value.
 
-- **Items:** those with `SAF`, `SAFc`, `TAF`, `TAFc`, `Tprimec`, `DWendt`, `DWendtc`, `DWendtp`, `DWendtpc` and `CokUnitGW44`, and `pi1_s1_gm_even`, `pi1_s1_gm_odd` (`Pdu`).
-- **Missing:** cokernels of named maps, and their contractions. The maps of Asok–Fasel are Chern classes from $K$-theory sheaves; `CokUnitGW44` needs the unit $K^{MW}_4\to GW^4_4$; the ones for $\operatorname{Spin}$ need boundary maps of fibre sequences. `Pdu` is the free strongly $\mathbb{A}^1$-invariant sheaf of groups on $\mathbb{G}_m^{\wedge n}$, to be stated by its universal property.
-- **Risk:** a cokernel "of the map" is the wrong sheaf if the map is another one. Where the source only proves an exact sequence, state the exact sequence.
+- **$\operatorname{Spin}(n)$:** the involution lies over the conjugation by a diagonal matrix with $\lfloor n/2\rfloor$ signs $-1$ (`EquivariantSpin.lean`).
+- **$G_2$ to $E_8$:** one antilinear map of the complex octonions, whose fixed points are the split octonions, gives all five involutions (`EquivariantExceptional.lean`). The dimensions of the fixed Lie algebras are 6, 24, 36, 63, 120 (`lean/numerics/split_involutions.py`), which alone picks out the split form.
+- **The stable groups** are colimits (`EquivariantGroupsStable.lean`). `c2spin_stable_weight_0`, whose region is the row $n=\infty$, is stated on the stable group.
+- **Existence only:** `c2su_in_c2spin_iso` and `c2sp_in_c2spin_iso` say that an isomorphism of groups with involution exists; none is constructed.
+- **Weaker than the entry:** `c2spin_4_splitting` and `c2spin_8_splitting` leave out the cells with $a=b$, where Lean has only a pointed set. `c2spin_pi1` and `c2spin_connected` are stated for finite $n$, not for the row $n=\infty$.
+- **Not proved:** what the fixed groups of $\operatorname{Spin}(n)$ and of $G_2$ to $E_8$ are, and that the compact groups with involution are the complex points of the split groups.
+
+### 6. Cokernel sheaves of the first unstable groups (13, done)
+
+Built on 2026-12-28; SPEC §5.1 and §5.7 have the definitions. The generator now counts 8086 statements and 431 items without one, 4 of these with an open value.
+
+- **The cokernels:** $\mathbf{S}_n$, $\mathbf{T}_n$, $\mathbf{D}_m$ and $\mathbf{D}'_m$ are cokernels of $\pi_i(G)\to\pi_i(G/H)$, like $\mathbf{T}'_n$ (`FirstUnstableSheaves.lean`), so no Chern class or boundary map is needed. Contraction is a functor of sheaves (`Contraction.lean`).
+- **The unit $K^{MW}_4\to GW^4_4$** is not constructed. The statement asks for a homomorphism whose contraction is an isomorphism, which fixes the cokernel.
+- **$\mathbf{P}_n$** has its universal property on $\mathbb{G}_m^{\wedge n}$, its abelianization and its nilpotence class (`GmSmashFree.lean`).
+- **Weaker than the entry:** `pi1_s1_gm_even` and `pi1_s1_gm_odd` do not describe $\gamma_2$ and $\gamma_3$ by Milnor–Witt K-theory, nor say that $\gamma_2$ has exponent $2$ (even $n$) or that some commutators have infinite order (odd $n$). The items with $\mathbf{T}_n$ do not say that it is the fibre product of $\mathbf{I}^n$ and $\mathbf{S}_n$, those with $\mathbf{S}_n$ not that it is a quotient of $K^M_n/(n-1)!$, and those with $\mathbf{D}_m$ and $\mathbf{D}'_m$ not which K-theory sheaves they are quotients of. `msl_first_unstable_odd` does not say that the sequence does not split for $n=3$. As for every extension in the atlas, the statement is that a short exact sequence exists, not that its maps are the stabilization maps.
+- **Moved to package 8:** `mexc_g2_pi2`, whose value also has $K^{\mathrm{ind}}_3$.
 
 ### 7. Motivic cohomology sheaves (108)
 
@@ -75,9 +84,9 @@ Built on 2026-12-27. The generator now counts 7971 statements and 450 items with
 - **How to see that it is right:** $\mathcal{H}^{0,0}=\mathbb{Z}$, $\mathcal{H}^{s,0}=0$ for $s\ne0$, $\mathcal{H}^{1,1}=\mathbb{G}_m$, $\mathcal{H}^{s,w}=0$ for $s>w$, and $\mathcal{H}^{w,w}(F)=K^M_w(F)$ on fields.
 - **First step:** a note that compares both ways, for Konrad to decide.
 
-### 8. $K^{\mathrm{ind}}$ and its relatives (30)
+### 8. $K^{\mathrm{ind}}$ and its relatives (31)
 
-- **Items:** 26 with `Kind`, the cokernel of $K^M_n\to K^Q_n$; four with `Klow`.
+- **Items:** 27 with `Kind`, among them `mexc_g2_pi2` from package 6, the cokernel of $K^M_n\to K^Q_n$; four with `Klow`.
 - **Missing:** the map from Milnor to Quillen $K$-theory, so products on our $K$-theory of rings, or at least the products of units. `Klow` also needs pieces of the motivic spectral sequence and so package 7.
 - **How to see that it is right:** the map is an isomorphism for $n=0,1$ and sends $\{a,b\}$ to the known Steinberg symbol for $n=2$.
 - **Risk:** to define the map only by its values on symbols hides that it respects the Steinberg relation, which has to be proved.

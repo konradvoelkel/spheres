@@ -75,7 +75,7 @@ then as a term of the generator, with the statement and the tests.
 **The programs.** `AxiomAudit.lean`, run by `scripts/sync_lean_stubs.py --status-from-lean`, prints the axioms of every statement and companion as `#print axioms` would, in one
 walk with one cache (`AtlasOfSpheres/AxiomWalk.lean`): under a minute, where one `#print axioms` per statement takes about 45 since Lean `v4.38.0-rc1`.
 `ArgumentExport.lean`, run by `scripts/argument_page.py`, follows a proof through our declarations and writes what the page of its argument is made from. `scripts/lean_debt.py` lists what
-the files on those paths still owe to the style; the areas in its `CLEAN` must owe nothing. `numerics/yokota_check.py` tests formulas of the exceptional groups numerically; no check runs
+the files on those paths still owe to the style; the areas in its `CLEAN` must owe nothing. `numerics/yokota_check.py` and `numerics/split_involutions.py` test formulas and involutions of the exceptional groups numerically; no check runs
 it.
 
 ## Raising the pin
@@ -206,7 +206,7 @@ Commit it all with the changelog entry and run `LEAN=1 ./check.sh`. Without `LAN
 In `AtlasOfSpheres/`. The titles are those of the files. `tests/test_lean_readme.py` fails when a file is missing here or stands under the wrong folder.
 
 **Modules.** Part of the library consists of Lean `module`s with TauCeti's header (`module`, `public import`, `@[expose] public section`): all of `ForMathlib/` and `ForTauCeti/`;
-`TauCeti.lean`; of `Theory/`: `Equivariant/` except `EquivariantGroups`, `EquivariantGroupsValues` and `EquivariantGroupsMaps`; `Classical/{SphereReflection, ProjectivePlane, Freudenthal, LoopCup, FirstStem,
+`TauCeti.lean`; of `Theory/`: `Equivariant/` except `EquivariantGroups`, `EquivariantGroupsValues`, `EquivariantGroupsMaps`, `EquivariantGroupsStable`, `EquivariantSpin` and `EquivariantExceptional`; `Classical/{SphereReflection, ProjectivePlane, Freudenthal, LoopCup, FirstStem,
 AdamsFiltration}`; `Foundations/{FlipFirst, CubeCompression, CubeExtension, CubeLifting, FibreHomology, SimplyConnectedCW, ConnectedMapHomology}`; `Simplicial/{MappingPath, SingularPath}`. That
 is 55 files besides the 55 in `ForMathlib/` and `ForTauCeti/` (2026-12-26; `grep -rlx module AtlasOfSpheres`). The other files, the generated ones among them, are to follow from
 the bottom up. A changed proof in a module does not rebuild the modules that import it. Two rules follow:
@@ -220,7 +220,7 @@ the bottom up. A changed proof in a module does not rebuild the modules that imp
 
 What the generated statements are written with. `Interface/` has one file per atlas, and a generated file imports only its own, so that work on one
 atlas does not rebuild the statements of the others: `Values.lean` (the groups and functions that values denote), `Classical.lean` (with the étale
-atlas), `Groups.lean`, `Equivariant.lean`, `EquivariantGroups.lean`, `Motivic.lean`, `MotivicGroups.lean`, `Maps.lean`. `Core.lean` imports them all but `EquivariantGroups.lean` and `MotivicGroups.lean`; start there.
+atlas), `Groups.lean`, `Equivariant.lean`, `EquivariantGroups.lean`, `Motivic.lean`, `MotivicFree.lean`, `MotivicGroups.lean`, `Maps.lean`. `Core.lean` imports them all but `EquivariantGroups.lean`, `MotivicFree.lean` and `MotivicGroups.lean`; start there.
 
 | File | What it is |
 |---|---|
@@ -324,6 +324,9 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `EquivariantCompression.lean` | The equivariant Whitehead theorem for the spheres `S^{bσ}`, in a range: a based `C₂`-map that is `m₁`-connected on the fixed points and `m₂`-connected on the underlying spaces induces a map of `Map_*(S^{bσ}, −)^{C₂}` that is bijective on `π_n` for `n < m₁`, `n + b < m₂`, cell by cell |
 | `EquivariantFixedPoints.lean` | The fixed-point map of the `C₂`-equivariant stable stems |
 | `EquivariantGroups.lean` | `SU(n)` with complex conjugation and `Sp(n)` with conjugation by `i` as `C₂`-spaces, which matrices are fixed, and their homotopy groups `C2SUPi`, `C2SpPi` |
+| `EquivariantGroupsStable.lean` | Stable groups with an involution: the homotopy sets, and for `a > b` groups, as colimits along the inclusions, with `SU` and `Sp` and the maps `stabC2SU`, `stabC2Sp` into them |
+| `EquivariantSpin.lean` | `Spin(n)` with the involution of the split form, which changes the sign of every second coordinate, its homotopy groups `C2SpinPi`, the stable group, and isomorphisms of groups with involution (`C2GroupIso`) |
+| `EquivariantExceptional.lean` | `G₂`, `F₄`, `E₆`, `E₇`, `E₈` with the involution of the split form, the conjugation by the antilinear map of the complex octonions that fixes the split octonions, and their homotopy groups `C2ExcPi n` |
 | `EquivariantGroupsValues.lean` | The fixed groups are `SO(n)` and `U(n)`; the groups $\pi^{C_2}_{b,b}$ ($b \le 2$) and $\pi^{C_2}_{1+b,b}$ ($b \le 1$) of `SU(n)` and `Sp(n)`; $\pi_1(\operatorname{SO}(n)) \cong \mathbb{Z}/2$ and $\pi_1(\operatorname{U}(n)) \cong \mathbb{Z}$ |
 | `EquivariantGroupsMaps.lean` | The maps out of $\pi^{C_2}_{a,b}$ of `SU(n)` and `Sp(n)`: the fixed points into $\pi_{a-b}(\operatorname{SO}(n))$ (`c2SUFixed`), bijective for $b = 0$ or $a \le 2$ and onto for $a \le 3$, and into $\pi_{a-b}(\operatorname{SU}(n))$ (`c2SpFixed`), bijective for $b = 0$ and $a \ge 2$; the first column into $\pi^{C_2}_{a,b}$ of a representation sphere (`c2EvalSU`, `c2EvalSp`), bijective for `SU(2)` and `Sp(1)` |
 | `EquivariantHomotopy.lean` | Homotopy classes, the group law and the underlying map of `π^{C₂}_{a,b}(S^{p,q})` |
@@ -401,6 +404,11 @@ From motivic spaces to spaces and to `C₂`-spaces: complex points, singular com
 | `RealizationLoops.lean` | Loops in `𝔾ₘ` of the mapping presheaf of a realization functor |
 | `RealizationMaps.lean` | Complex, real and `C₂`-equivariant realization on homotopy groups of motivic spheres |
 | `ComplexRealizationSet.lean` | Complex realization `π_{a,b}(S^{p,q})(ℂ) → π_a(S^p)` out of the sheaf of sets, for every `a ≥ b`: in degree 0 through the derived `𝔾ₘ`-loops of `Map(T(-), S^p)` and `π_0` of a singular simplicial set as path components |
+| `GroupRealization.lean` | Complex realization of the motivic space of a group-valued functor `G`: the map `π_{a,b}(G)(ℂ) → π_a(K)` for a continuous map `G(ℂ) → K` |
+| `CompactRetraction.lean` | `SLₙ(ℂ) → SU(n)` and `Sp₂ₙ(ℂ) → Sp(n)`, the unitary factor of the polar decomposition |
+| `OrthogonalRetraction.lean` | The unitary factor of a complex orthogonal matrix is real |
+| `SpinRetraction.lean` | `Spinₙ(ℂ) → SO(n)`, through the complex orthogonal matrices |
+| `G2Retraction.lean` | The complex points of the split `G₂` go to the compact `G₂`: the unitary factor of an automorphism of the split octonions is an automorphism of the division octonions |
 | `RealizationPairing.lean` | Suspension pairings on the mapping presheaves of a realization functor |
 | `RealizationPi.lean` | The motivic homotopy presheaves under a realization functor |
 | `RealizationSuspension.lean` | The two motivic suspensions under a realization functor |
@@ -502,6 +510,8 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `BaseSections.lean` | The sections over the base of a Nisnevich sheafification |
 | `EtaMotivic.lean` | Multiplication by `η`, and the homotopy sheaves of the `η`-periodic sphere |
 | `GmLaurent.lean` | Invertible functions on `𝔾ₘ × V`, `𝔾ₘ × 𝔾ₘ × V` and `𝔸¹ × V`, by Laurent polynomials |
+| `Contraction.lean` | The contraction `F₋₁(U) = ker (F(𝔾ₘ × U) → F(U))` of a Nisnevich sheaf of abelian groups, as a functor, and its iterates |
+| `GmSmashFree.lean` | The pointed sheaf of sets `𝔾ₘ^{∧ n}` and the free strongly `𝔸¹`-invariant sheaf of groups on it, by the universal property; the nilpotence class and the abelianization of a sheaf of groups |
 | `GmProduct.lean` | The functor `𝔾ₘ × -` on the site of smooth separated schemes of finite type |
 | `GmSheaf.lean` | The sheaf `𝔾ₘ` on smooth schemes |
 | `LaurentUnits.lean` | Units of Laurent polynomial rings over a reduced ring |
@@ -638,6 +648,7 @@ use Morel's axioms (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltratio
 |---|---|
 | `AlgebraicSimplices.lean` | The algebraic simplices |
 | `AsokFaselSheaves.lean` | Asok–Fasel's sheaves `𝐓'_{2n+2}` and `𝐅_{2n+1}` |
+| `FirstUnstableSheaves.lean` | The cokernels of `π(G) → π(G/H)` for `SL_{n-1} ⊂ SL_n` (Asok–Fasel's `𝐒_n` for even `n`, `𝐓_n` for odd `n`) and for `Spin_n ⊂ Spin_{n+2}` |
 | `BasedFreeModules.lean` | Free modules with a coded basis |
 | `BottForm.lean` | The Bott form on the two-term complex of a function |
 | `ComplexDuality.lean` | The shifted dualities of cochain complexes |
@@ -836,5 +847,5 @@ What the Lean definitions of the atlases of groups are. What about them is not p
 
 ### The groups with an involution (SPEC §13.57)
 
-- **Lean.** $\operatorname{SU}(n)$ with complex conjugation and $\operatorname{Sp}(n)$ with conjugation by $i$ are $C_2$-spaces (`C2SUPi`, `C2SpPi`), and their values are stated; $\operatorname{Spin}(n)$, the exceptional groups and the maps are not. A cell with $a=b$ is only a pointed
+- **Lean.** $\operatorname{SU}(n)$ with complex conjugation and $\operatorname{Sp}(n)$ with conjugation by $i$ are $C_2$-spaces (`C2SUPi`, `C2SpPi`), and their values are stated; so are those of $\operatorname{Spin}(n)$ (`C2SpinPi`), of the exceptional groups (`C2ExcPi`) and the maps. A cell with $a=b$ is only a pointed
   set there (`research/lean-weaker-statements.md`).

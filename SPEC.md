@@ -610,8 +610,14 @@ All files are in `Theory/Equivariant/`. $C_2$ is `ℤˣ`; the representation sph
 - **Exceptional groups** (`ExceptionalGroups.lean`): `G2`, `F4`, `E6`, `E7`, `E8` are automorphism groups after Yokota (arXiv 0902.0431v1), `G2Pi` to `E8Pi` their homotopy
   groups. **Proved**: they are topological groups, the Jacobi identity of $\mathfrak{e}_8$ (`e8Bracket_jacobi`, `ExceptionalJacobi.lean`), the stabilizer $\operatorname{SU}(3)$ in $G_2$ and
   low homotopy groups of $G_2$ and $F_4$ (`G2LowHomotopy.lean`, `G2PiFive.lean`, `F4LowHomotopy.lean`). **Not proved**: that they are the compact, simply connected Lie groups of these types. Some facts behind the definitions are only checked numerically (`lean/numerics/yokota_check.py`).
-- **With an involution** (`Theory/Equivariant/EquivariantGroups.lean`): `C2SUPi`, `C2SpPi`. **Not proved**: that these $C_2$-spaces are the complex points of the split groups
-  up to equivariant homotopy. $\operatorname{Spin}(n)$ and the exceptional groups with an involution, and the stable groups, have no definition, so their items have no statement. The maps out of these groups are in `EquivariantGroupsMaps.lean`.
+- **With an involution** (`Theory/Equivariant/`): `C2SUPi`, `C2SpPi` (`EquivariantGroups.lean`), `C2SpinPi` (`EquivariantSpin.lean`) and `C2ExcPi n` for the exceptional group of rank $n$
+  (`EquivariantExceptional.lean`). On $\operatorname{Spin}(n)$ the involution comes from the change of sign of every second coordinate of $\mathbb{R}^n$; on $G_2$ to $E_8$ it is the conjugation by the antilinear map of the
+  complex octonions whose fixed points are the split octonions. **Proved**: this map respects the products and forms that define the groups. **Not proved**: that these $C_2$-spaces are the complex points of the
+  split groups up to equivariant homotopy, and what the fixed groups of $\operatorname{Spin}(n)$ and of $G_2$ to $E_8$ are; the dimensions of the last five are checked numerically, for $E_8$ from the number for $E_7$ and a trace computed by hand (`lean/numerics/split_involutions.py`).
+  The maps out of $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$ are in `EquivariantGroupsMaps.lean`. The stable groups are colimits (`EquivariantGroupsStable.lean`): `C2SUStablePi`, `C2SpStablePi`, `C2SpinStablePi` of sets, for all $a\geq b$, with
+  the maps `stabC2SU`, `stabC2Sp`, `stabC2Spin` into them, and `C2SpinStableGroup` of groups, for $a>b$. The exceptional isomorphisms onto $\operatorname{Spin}(3)$, $\operatorname{Spin}(5)$ and $\operatorname{Spin}(6)$ are not constructed: a statement says that an
+  isomorphism of topological groups with involution (`C2GroupIso`) exists.
+- **The stable row alone**: an item whose region says `n >= 1000` is about $n=\infty$ (§13.36). It is stated on the stable group, without a variable $n$.
 - **Split groups** (`Interface/MotivicGroups.lean`): `MotSL`, `MotSp` (indexed by the size $n$ of the matrices, $n$ even), `MotSpin`, `MotG2`, `MotF4`, `MotE6`, `MotE7`, `MotE8` are the pointed motivic spaces of a functor from rings
   to groups (`grpSpace`). **Not proved**: that the functors are represented by smooth affine group schemes, and that `splitSpin` (`Theory/Motivic/MotivicSpin.lean`) is the simply connected Chevalley
   group. The stable groups $\operatorname{SL}$, $\operatorname{Sp}$ and $\operatorname{Spin}$ are the unions of the $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$ (`MotivicStableGroups.lean`) and $\operatorname{Spin}_{2n+1}$ (`MotivicSpinStable.lean`). $F_4$, $E_6$, $E_7$, $E_8$ are the points of TauCeti's simply connected Chevalley group schemes
@@ -664,7 +670,7 @@ The kernel formula is wrong for $\pi_0$ (away from the base component the map on
   `MotivicStabilizationSet.lean`). They suspend first by $S^1$, then by $\mathbb{G}_m$, to a sphere $S^{2M,M}$. **Not proved**: that the result does not depend on $M$ or on the order of the suspensions; that in degree $0$ it agrees with the
   suspension of the groups one degree up. There is no homomorphism out of the level $a=b+1$ as such.
 - **`FA1Gm k`**, the symbol $\mathbf{F}^{\mathbb{A}^1}(1)$, is a structure and not a sheaf: a strongly $\mathbb{A}^1$-invariant sheaf of groups (Morel's Definition 7) with a pointed map from $\mathbb{G}_m$ through which every such map factors
-  uniquely (`StronglyA1Invariant.lean`). See §5.7 for what a statement with it says.
+  uniquely (`StronglyA1Invariant.lean`). See §5.7 for what a statement with it says. **`FA1GmSmash k n`** is the same on the sheaf of sets $\mathbb{G}_m^{\wedge n}$ (`GmSmashFree.lean`); it stands for Du's $\mathbf{P}_n$.
 
 #### 5.1.6 Stable motivic homotopy, η, completions and covers
 
@@ -716,6 +722,11 @@ All files are in `Theory/KTheory/`. There is no axiom for the Q-construction or 
 - **`KSpSheaf k n`** is $\mathbf{GW}^2_n$ by definition; that it is symplectic K-theory (arXiv 2507.21029v1, Proposition 2.1) is not proved.
 - **Asok and Fasel's sheaves** (`AsokFaselSheaves.lean`): `TprimeSheaf` ($\mathbf{T}'_n$, even $n\geq4$) is the cokernel of $\pi_{n-1}(\operatorname{Sp}_n)\to\pi_{n-1}(\operatorname{Sp}_n/\operatorname{Sp}_{n-2})$ (arXiv 1204.0770, §3), `FSheaf` ($\mathbf{F}_n$, odd $n\geq3$) that of
   $\pi_{n-1}(\operatorname{SL}_n/\operatorname{Sp}_{n-1})\to\pi_{n-1}(\operatorname{SL}_n/\operatorname{SL}_{n-1})$ (arXiv 1209.5631v4, proof of Theorem 4.3.1). So neither needs a map from $\mathbf{GW}$ to Milnor K-theory. For other $n$ they have no meaning. Their description by K-sheaves is not proved.
+  `AsokFaselS` ($\mathbf{S}_n$, even $n\geq4$) and `AsokFaselT` ($\mathbf{T}_n$, odd $n\geq3$) are the cokernel of $\pi_{n-1}(\operatorname{SL}_n)\to\pi_{n-1}(\operatorname{SL}_n/\operatorname{SL}_{n-1})$ (`FirstUnstableSheaves.lean`). The source (arXiv 1204.4538v3) defines $\mathbf{S}_n$ by a map
+  $\mathbf{K}^{\mathrm{Q}}_n\to\KM_n$ and $\mathbf{T}_n$ as a fibre product; **not proved**: that these are the same sheaves (its Lemmas 3.5 and 3.13 and Theorem 3.14). `SpinOddCokernel` ($\mathbf{D}_m$) and `SpinEvenCokernel` ($\mathbf{D}'_m$) are the same cokernels for $\operatorname{Spin}_{2m-1}\subset\operatorname{Spin}_{2m+1}$ and
+  $\operatorname{Spin}_{2m}\subset\operatorname{Spin}_{2m+2}$.
+- **Contraction** (`Contraction.lean`): `AbSheaf.contracted F j` is $F_{-j}$, with $F_{-1}(U)=\ker(F(\mathbb{G}_m\times U)\to F(U))$, sheafified. **Not proved**: that this presheaf is a sheaf already, that contraction is exact on strictly $\mathbb{A}^1$-invariant sheaves (on all sheaves it is only left exact), and that for a pointed $\mathbb{A}^1$-connected space and $i\geq1$ the sheaf $\pi_{i+j,j}$ is the $j$-fold contraction of $\pi_i$ (Morel).
+- **The unit cokernel** (`IsUnitCokernelFour`): the unit map $\KMW_4\to\GWsh^4_4$ is not constructed. The statement says that the cell is the cokernel of some homomorphism whose contraction is an isomorphism; every such homomorphism is the unit map times a unit of $\GW(k)$, so the cokernel is the same (not proved).
 - **$\mathbf{KQ}$** (`HermitianKSpectrum.lean`): `KQ S` is a motivic spectrum from bounded complexes of based free modules on algebraic simplices; based, because a presheaf needs strict functoriality. **Proved**: the presheaves and the structure maps (the product with the Bott
   element). **Not proved**: that it is the $\mathbf{KQ}$ of the literature where $2$ is invertible. Four steps are missing: free and perfect complexes agree Nisnevich locally; the algebraic simplices are an $\mathbb{A}^1$-equivalence; the collapsed space is contractible; the form is the Bott
   element of $\mathbb{P}^1$. `PiF0KQ` and `PiKQ` are the homotopy sheaves of its effective and its very effective cover (§5.1.6).
@@ -727,16 +738,20 @@ The maps are in `Interface/Maps.lean`, the constructions in `Theory/Realization/
 | Map | Source | Target |
 |---|---|---|
 | `motivicComplex` | $\pi_{a,b}(S^{p,q})(\mathbb{C})$, $a\geq b+2$ | $\pi_a(S^p)$ |
+| `motivicComplexGrp` | the same, $a\geq b+1$ | $\pi_a(S^p)$ |
 | `motivicComplexSet` | the same, $a\geq b$, a function | $\pi_a(S^p)$ |
+| `motivicComplexSL`, `motivicComplexSp`, `motivicComplexSpin`, `motivicComplexG2` and their `…Grp` | $\pi_{a,b}$ of $\operatorname{SL}_n$, $\operatorname{Sp}_n$, $\operatorname{Spin}_n$, $G_2$ over $\mathbb{C}$, $a\geq b+2$ and $a\geq b+1$ | $\pi_a$ of $\operatorname{SU}(n)$, $\operatorname{Sp}(n/2)$, $\operatorname{SO}(n)$, $G_2$ |
 | `motivicReal`, `motivicRealGrp` | over $\mathbb{R}$, $a\geq b+2$ and $a\geq b+1$ | $\pi_{a-b}(S^{p-q})$ |
 | `motivicComplexStable` | $\pi_{s,w}(\mathbb{1})(\mathbb{C})$ | $\pi^s_s$ |
 | `motivicC2Stable` | $\pi_{s,w}(\mathbb{1})(\mathbb{R})$ | $\pi^{C_2}_{s,w}$ |
 
 - **Construction**: the presheaf of equivariant maps from the complex points to a pointed space is motivically fibrant (proved, `MappingPresheaf.lean`), and the sphere maps to the one of its realization. The real map is the
   $C_2$-equivariant one followed by the fixed points. On the stems the maps come from the terms of the colimit.
+- **Split groups**: a section of $G$ has a value in $G(\mathbb{C})$ at each complex point, which goes to the compact group by the unitary factor of the polar decomposition (`GroupTarget`, `GroupRealization.lean`). For $\operatorname{Spin}_n$ and $G_2$ this is the
+  factor of a complex orthogonal matrix, which is real (`OrthogonalRetraction.lean`); for $G_2$ it is again an automorphism of the octonions (`isOctonionMul_polar`). The coordinates are a choice: for $\operatorname{Spin}_n$ some in which the form is the sum of the squares, for $G_2$ some in which the division octonions are the real vectors. The target for $\operatorname{Spin}_n$ is $\pi_a(\operatorname{SO}(n))$, so a rule needs $a\geq2$.
 - **Proved**: over a field the sections of the sheaf are those of the presheaf (`BaseSections.lean`); the suspensions by $S^1$ and $\mathbb{G}_m$ go to the topological ones, for $C_2$ to the trivial and the sign suspension
   (`c2Val_circle`, `c2Val_sign`), which the stable maps need.
-- **Not proved**: that the maps are induced by a realization functor on the unstable or stable homotopy categories, with the signs that the order of the loop coordinates brings; their naturality; that they commute with the stabilizations; that `motivicComplexSet` is `motivicComplex` on the underlying sets. No
+- **Not proved**: that the maps are induced by a realization functor on the unstable or stable homotopy categories, with the signs that the order of the loop coordinates brings; their naturality; that they commute with the stabilizations; that `motivicComplexSet` is `motivicComplex` on the underlying sets; how another choice of coordinates changes the maps of $\operatorname{Spin}_n$ and $G_2$; that $\operatorname{Sp}_{2n}(\mathbb{C})$ and $G_2(\mathbb{C})$ have the homotopy type of their compact groups, and $\operatorname{Spin}_n(\mathbb{C})$ that of the covering of $\operatorname{SO}(n)$; that the maps of $\operatorname{SL}_2$ and $S^{3,2}$ agree. No
   statement about them is proved. A first step to a functor $\operatorname{SH}(\mathbb{R})\to\operatorname{SH}(C_2)$ is in `BettiRealization.lean`, on presheaves only (decision 38 (a) of `research/lean-plan.md`).
 
 #### 5.1.10 Hypotheses on the base field
@@ -834,8 +849,10 @@ The list with what a faithful statement needs: `research/lean-weaker-statements.
 - **Level** of an unstable motivic cell (§5.1.5): from the least degree $a-b$ the item allows, exact for a cell, for a family or rule the least over the integer points of a sample box that satisfy its hypotheses (if the sample misleads, `omega` fails and the file does not compile). Below the abelian level the cell is compared with
   the underlying sheaf of groups or sets of the value (`AbSheaf.toGrp`, `AbSheaf.toSet`), and an extension has no statement.
 - $\pi_0$ is not a group: a variable $i$ carries `[NeZero i]`. For $a=b$ the value $0$ of a $C_2$ cell is `Subsingleton`.
-- **$\mathbf{F}^{\mathbb{A}^1}$** has a rendering for the index $1$ only (others need the smash powers of $\mathbb{G}_m$), at the level of sheaves of groups: `∃ F : FA1Gm k, GrpSheaf.Iso (cell) F.obj`. That a free sheaf exists is part of the statement, not a hypothesis and not hidden in a definition (unlike the completed sphere, which a statement takes as
+- **$\mathbf{F}^{\mathbb{A}^1}$** has a rendering for the index $1$ only, at the level of sheaves of groups: `∃ F : FA1Gm k, GrpSheaf.Iso (cell) F.obj`. That a free sheaf exists is part of the statement, not a hypothesis and not hidden in a definition (unlike the completed sphere, which a statement takes as
   given). Any two are isomorphic (proved). The isomorphism is abstract: it does not name Morel's map $\theta\colon\mathbb{G}_m\to\pi_1^{\mathbb{A}^1}(\Sigma\mathbb{G}_m)$, and until `IsStronglyA1Invariant` is shown to pass to isomorphic sheaves it does not give in Lean that the cell itself is strongly $\mathbb{A}^1$-invariant.
+- **$\mathbf{P}_n$** (Du) is rendered the same way with `FA1GmSmash k n`. The statement also says that $\KMW_n$ is the abelianization of the cell (`GrpSheaf.HasAbelianization`) and that its nilpotence class is $2$ for even $n$ and $3$ for odd $n$ (`GrpSheaf.HasClass`). It does not say what the
+  terms of the lower central series are.
 - **$\mathbf{KQ}$, $\mathbf{kq}$**: `pi_f0KQ` and `pi_kq` are `PiF0KQ` and `PiKQ`, without a rendering where $2$ is not invertible (`TWO_NOT_INVERTIBLE`: $\operatorname{Spec}\mathbb{Z}$, characteristic 2). The two items there (Röndigs, arXiv 2610.03069v2) take $\mathbf{KQ}$ from Calmès–Harpaz–Nardin, built on homotopy
   symmetric forms (his §4, first sentence, and the proof of Proposition 4.6); ours has the symmetric forms of Schlichting's complexes, and that the two agree there is a theorem we do not have.
 
@@ -843,7 +860,7 @@ The list with what a faithful statement needs: `research/lean-weaker-statements.
 - A base becomes hypotheses on $k$; $\mathbb{F}_q$ carries `ringChar k ≠ 2` ($q$ is odd). A requirement without a Lean rendering leaves the item without a statement (category `requirement`) instead of being dropped.
 - Families and rules are quantified over their parameters, with `where` as a hypothesis. `adams_m`, `two_part`, `factorial`, `gcd24` are `adamsM`, `twoPart`, `factorialZ`, `gcd24`; another function has no statement (category `expression`).
 - A vanishing rule states the value $0$ on its region; an isomorphism rule the isomorphism of two cells. **Exponent** and **direct-sum rules**: §2.4.1, §2.4.2; at the level of sheaves a direct-sum rule has no statement, and an exponent rule only with an unnamed bound.
-- **Map rules** state one property of the map: bijective, injective, surjective, split surjective, non-zero, image contained in $nB$, or a completion (the map induces $A\otimes\mathbb{Z}_\ell\cong B$). A map out of a cell that may be only a set (`motivicStabSet`, `motivicComplexSet`, `c2Stab`, the maps out of the split groups) is a function and is stated only as bijective, injective or surjective. A rule with a qualifier, or with a
+- **Map rules** state one property of the map: bijective, injective, surjective, split surjective (with a uniquely divisible kernel, `UniquelyDivisible`, where the text says so: `lean_maps.DIVISIBLE_KERNEL`), non-zero, image contained in $nB$, or a completion (the map induces $A\otimes\mathbb{Z}_\ell\cong B$). A map out of a cell that may be only a set (`motivicStabSet`, `motivicComplexSet`, `c2Stab`, the maps between split groups) is a function and is stated only as bijective, injective or surjective. A rule with a qualifier, or with a
   map that has no Lean definition between its cells, has no statement (categories `qualifier`, `map`).
 
 **Localized values** (§13.11, §13.20, §13.41).

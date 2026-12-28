@@ -6,14 +6,17 @@ real fixed-point map `c2StableFixedPoints` (`EquivariantFixedPoints.lean`), `sta
 `motivicStab` (`MotivicStabilization.lean`, out of the abelian level) and, out of the sheaf of sets, the function
 `motivicStabSet` (`MotivicStabilizationSet.lean`), stated like a map out of an unstable C₂ cell, `completion` the map `etaleCompletion` into the
 homotopy groups `EtalePi` of the Bousfield–Kan completion (`BousfieldKan.lean`), `complex_unstable` and
-`real_unstable` the real realizations `motivicComplex`, `motivicReal` and `motivicRealGrp` (`RealizationMaps.lean`) and,
+`real_unstable` the real realizations `motivicComplex`, `motivicComplexGrp`, `motivicReal` and `motivicRealGrp`
+(`RealizationMaps.lean`, `GroupRealization.lean`) and,
 out of the sheaf of sets, the function `motivicComplexSet` (`ComplexRealizationSet.lean`);
 a map out of an unstable C₂ cell is a function, stated only as bijective, injective or surjective, and so are
 `fixed_points_c2su`, `fixed_points_c2sp`, `eval_c2su` and `eval_c2sp` (`c2SUFixed`, `c2SpFixed`, `c2EvalSU`, `c2EvalSp`,
-`EquivariantGroupsMaps.lean`) out of the groups with an involution, and the maps out of the split groups
+`EquivariantGroupsMaps.lean`), `stab_c2su` and `stab_c2sp` (`stabC2SU`, `stabC2Sp`, `EquivariantGroupsStable.lean`) out of the groups with an involution, and the maps out of the split groups
 (`Interface/MotivicGroups.lean`): `stab_msl`, `stab_msp`, `stab_mspin` into the stable groups, `msl_in_mspin`,
 `msp_in_mspin`, `mg2_in_mspin` into the spin groups, and `eval_msl`, `eval_msp`, `eval_mspin` onto a punctured affine
-space or a quadric, which the statement identifies with the motivic sphere; `complex_stable`
+space or a quadric, which the statement identifies with the motivic sphere; `complex_msl`, `complex_msp`,
+`complex_mspin` and `complex_mexc` (for G₂) the homomorphisms `motivicComplexSL` and so on into the homotopy groups of
+the compact groups (`Interface/Maps.lean`); `complex_stable`
 and `c2_stable_realization` the real stable realizations `motivicComplexStable` and `motivicC2Stable`
 (`StableRealization.lean`, `StableC2Realization.lean`). No map is a placeholder: a rule of a map without a
 definition gets no statement.
@@ -49,6 +52,7 @@ from .lean_terms import (
     nexpr,
     quantify,
 )
+from .lean_terms import _degree as group_degree
 from .lean_terms import _py as lean_to_py
 
 
@@ -232,16 +236,41 @@ def eta_completion_statement(
     )
 
 
+# the map rules whose text says that the kernel of the split surjection is uniquely divisible, which the property alone
+# does not say (tests/test_lean_render.py compares the list with the texts)
+DIVISIBLE_KERNEL = frozenset(
+    {
+        "sl_unstable_betti_divisible",
+        "s_3_2_unstable_betti_divisible",
+        "sp_unstable_betti_divisible",
+        "g2_unstable_betti_divisible",
+        "spin_7_8_unstable_betti_divisible",
+    }
+)
+
+
+def _property(mr: MapRule, **parts: str | None) -> str:
+    """What the rule says of the homomorphism `f`: its property, and the kernel for `DIVISIBLE_KERNEL`."""
+    statement = PROPERTY[mr.property].format(**parts)
+    if mr.id in DIVISIBLE_KERNEL:
+        return f"({statement}) ∧ UniquelyDivisible ({parts['f']}).ker"
+    return statement
+
+
 def _own_statement(
     mr: MapRule, map_id: str, t: dict[str, Ix], s: dict[str, Ix], ctx: Ctx
 ) -> str | None:
     """The statement for a map whose Lean function takes the indices themselves and not the two cells."""
     if map_id in C2_GROUP_MAPS:
         f = _c2_group_map(mr, map_id, t, s, ctx)
+    elif map_id in C2_GROUP_ISOS:
+        return _c2_group_iso(mr, map_id, t, s, ctx)
     elif map_id in STABLE_SPLIT_GROUPS | SPLIT_INCLUSIONS:
         f = _split_group_map(mr, map_id, t, s, ctx)
     elif map_id in SPLIT_EVALUATIONS:
         return _split_evaluation(mr, map_id, t, s, ctx)
+    elif map_id in COMPLEX_SPLIT_GROUPS:
+        return _split_group_realization(mr, map_id, t, s, ctx)
     elif (
         map_id == "fixed_points_c2_unstable"
         and mr.property == "split_surjective"
@@ -319,7 +348,7 @@ def map_statement(
             ctx.inst(f"[Nontrivial (Fin {nexpr(s['i'], ctx)})]")
         f = f"localizedHom ℤ_[{(mr.localization or {})['at']}] ({f})"
     n = lean_expr(mr.multiple, ctx.env) if mr.multiple is not None else ""
-    statement = PROPERTY[mr.property].format(f=f, a=a, b=b, ell=ell, n=n)
+    statement = _property(mr, f=f, a=a, b=b, ell=ell, n=n)
     return statement, binder, names
 
 
@@ -392,7 +421,7 @@ SPLIT_INCLUSIONS = {
     "mg2_in_mspin": "motG2InSpin",
 }
 # those out of one group only, whose Lean function does not take its number; the number must be this one
-ONE_GROUP = {"msp_in_mspin": 4, "mg2_in_mspin": 2}
+ONE_GROUP = {"msp_in_mspin": 4, "mg2_in_mspin": 2, "complex_mexc": 2}
 
 
 def _split_group_map(
@@ -460,13 +489,84 @@ def _split_evaluation(
     )
 
 
+# complex realization of the split groups: the kind of the source, the Lean map and the homotopy groups of the compact
+# group (Interface/Maps.lean)
+COMPLEX_SPLIT_GROUPS = {
+    "complex_msl": ("motivic_sl", "motivicComplexSL", "SUPi {n}"),
+    "complex_msp": ("motivic_sp", "motivicComplexSp", "CompactSpPi ({n} / 2)"),
+    "complex_mspin": ("motivic_spin", "motivicComplexSpin", "SOPi {n}"),
+    "complex_mexc": ("motivic_exceptional", "motivicComplexG2", "G2Pi"),
+}
+
+
+def _split_group_realization(
+    mr: MapRule, map_id: str, t: dict[str, Ix], s: dict[str, Ix], ctx: Ctx
+) -> str:
+    """`motivicComplexSL n a b : π_{a,b}(SLₙ)(ℂ) → πₐ(SU(n))` and the like, on the sheaf of groups (`…Grp`) where the
+    rule contains a cell with a - b = 1. The compact group of `Sp` has the rank n / 2, which is not affine."""
+    kind, name, target = COMPLEX_SPLIT_GROUPS[map_id]
+    if map_id in ONE_GROUP and t["n"] != ONE_GROUP[map_id]:
+        raise Unexpressible(
+            "only G₂ has a complex realization in Lean", "exceptional"
+        )
+    if need_field(ctx, "the motivic atlas") != "ℂ":
+        raise Unexpressible(f"{map_id} is defined over ℂ", "map")
+    if map_id == "complex_mspin":
+        # π₁(SO(n)) is not π₁ of the covering Spin(n)
+        least = degree_floor(s["a"], 0, [*ctx.facts, *ctx.hyps])
+        if least is None or least < 2:
+            raise Unexpressible("π_1(SO(n)) is not π_1(Spin(n))", "map")
+    source, _ = cell(kind, "sections", t, s, ctx)
+    level = mot_sub(source) or ""
+    if level == "Set":
+        raise Unexpressible(
+            f"the map {map_id} out of a sheaf of sets has no Lean function yet",
+            "map",
+        )
+    n = "" if kind == "motivic_exceptional" else nexpr(t["n"], ctx)
+    a, _ = group_degree(s["a"], ctx)
+    indices = " ".join(x for x in (n, a, nexpr(s["b"], ctx)) if x)
+    return _property(
+        mr,
+        f=f"{name}{level} {indices}{OMEGA}",
+        a=source,
+        b=f"Additive ({target.format(n=n)} {a})",
+    )
+
+
 # the maps out of a C₂ group cell with a Lean function (EquivariantGroupsMaps.lean)
 C2_GROUP_MAPS = {
     "fixed_points_c2su": "c2SUFixed",
     "fixed_points_c2sp": "c2SpFixed",
     "eval_c2su": "c2EvalSU",
     "eval_c2sp": "c2EvalSp",
+    "stab_c2su": "stabC2SU",
+    "stab_c2sp": "stabC2Sp",
+    "stab_c2spin": "stabC2Spin",
 }
+# the exceptional isomorphisms onto Spin(m): the Lean involutions of the two groups, m as in kinds.RANKS. A rule says
+# that there is an isomorphism of topological groups with involution, bijective on the cells (`C2GroupIso.onPi`)
+C2_GROUP_ISOS = {
+    "c2su_in_c2spin": ("suInvolution", "3 * {n} / 2"),
+    "c2sp_in_c2spin": ("spInvolution", "2 * {n} + 1"),
+}
+
+
+def _c2_group_iso(
+    mr: MapRule, map_id: str, t: dict[str, Ix], s: dict[str, Ix], ctx: Ctx
+) -> str:
+    """`∃ e : C2GroupIso (suInvolution n) (spinInvolution (3 * n / 2)), Function.Bijective (e.onPi a b)`: no
+    isomorphism is constructed, so that there is one is a part of the statement (EquivariantSpin.lean)."""
+    if mr.property != "iso":
+        raise Unexpressible(
+            f"property {mr.property} of an exceptional isomorphism", "map"
+        )
+    n, a, b = (nexpr(i, ctx) for i in (t["n"], s["a"], s["b"]))
+    involution, rank = C2_GROUP_ISOS[map_id]
+    return (
+        f"∃ e : C2GroupIso ({involution} {n}) (spinInvolution ({rank.format(n=n)})), "
+        f"Function.Bijective (e.onPi {a} {b})"
+    )
 
 
 def _c2_group_map(
@@ -478,7 +578,7 @@ def _c2_group_map(
 ) -> str:
     """A map out of `π^{C₂}_{a,b}` of SU(n) or Sp(n), a function because the cell is only a pointed set for a = b:
     `c2SUFixed n a b` into `SOPi n (a - b)`, `c2SpFixed n a b` into `SUPi n (a - b)`, `c2EvalSU n p a b` and
-    `c2EvalSp n p q a b` into `C2Pi p q a b`."""
+    `c2EvalSp n p q a b` into `C2Pi p q a b`, `stabC2SU n a b`, `stabC2Sp n a b` and `stabC2Spin n a b` into the stable groups."""
     if mr.property not in C2_PROPERTIES:
         raise Unexpressible(
             f"property {mr.property} of a map out of a pointed set", "map"
@@ -487,7 +587,7 @@ def _c2_group_map(
     f = C2_GROUP_MAPS[map_id]
     kind = "c2_sp" if f == "c2EvalSp" else "c2_su"
     target = _integers(affine("evaluation", kind, "c2_unstable")[0])
-    if f in ("c2SUFixed", "c2SpFixed"):
+    if f in ("c2SUFixed", "c2SpFixed", "stabC2SU", "stabC2Sp", "stabC2Spin"):
         return f"{f} {n} {a} {b}"
     p, q = (nexpr(target[i], ctx) for i in "pq")
     if f == "c2EvalSU":
@@ -597,7 +697,7 @@ def _complex_unstable(a: str, b: str) -> str | None:
         return None
     grp, indices, dst = hit
     p, _, i, _ = indices.split(" ")
-    if grp == "Grp" or (dst[1], dst[2]) != (p, i):
+    if (dst[1], dst[2]) != (p, i):
         return None
     # out of the sheaf of sets: the function `motivicComplexSet` (ComplexRealizationSet.lean)
     return f"motivicComplex{grp} {indices}{OMEGA * 2}"

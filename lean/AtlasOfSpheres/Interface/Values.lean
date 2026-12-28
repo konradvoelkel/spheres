@@ -21,10 +21,11 @@ import Mathlib.RingTheory.Localization.Away.Basic
 /-!
 # The groups and functions that values denote
 
-What every atlas uses to write a value (SPEC §15.5): `ℤ`, `ZMod n`, products and `Unit` are mathlib's;
-here are `ModN` (`A ⊗ ℤ/n` as `A/nA`), `IsExtension`, the integers localized at a prime
-(`IntLocalization`), the instances `Fact p.Prime` for the primes at which values are completed, and the
-functions of the data's expression language (`adamsM`, `twoPart`, `factorialZ`, `gcd24`). A value
+What every atlas uses to write a value (SPEC §15.5): `ℤ`, `ZMod n`, products and `Unit` are
+mathlib's; here are `ModN` (`A ⊗ ℤ/n` as `A/nA`), `IsExtension`, `UniquelyDivisible`, the integers
+localized at a prime (`IntLocalization`), the instances `Fact p.Prime` for the primes at which
+values are completed, and the functions of the data's expression language (`adamsM`, `twoPart`,
+`factorialZ`, `gcd24`). A value
 completed at `p` is a statement about `TensorProduct ℤ G ℤ_[p]`, a rationalized one about
 `TensorProduct ℤ G ℚ`, and `G[1/n]` is `TensorProduct ℤ G (Localization.Away (n : ℤ))`; this file
 imports what these need.
@@ -81,6 +82,27 @@ def IsExtension (A G B : Type*) [AddCommGroup A] [AddCommGroup G] [AddCommGroup 
 /-- `A . B` for a group that is only known to be a group (e.g. a low homotopy group). -/
 def IsExtension' (A G B : Type*) [AddCommGroup A] [AddGroup G] [AddCommGroup B] : Prop :=
   ∃ (f : A →+ G) (g : G →+ B), Function.Injective f ∧ Function.Surjective g ∧ f.range = g.ker
+
+/-- `A` is *uniquely divisible*: multiplication by every `n ≥ 1` is a bijection of `A`. For an
+abelian group this says that `A` is a vector space over `ℚ`. The definition asks for no
+commutativity, so that it can be used for the kernel of a homomorphism of groups. -/
+def UniquelyDivisible (A : Type*) [AddGroup A] : Prop :=
+  ∀ n : ℕ, n ≠ 0 → Function.Bijective fun x : A ↦ n • x
+
+/-- `ℚ` is uniquely divisible. -/
+lemma uniquelyDivisible_rat : UniquelyDivisible ℚ := fun n hn ↦
+  ⟨fun x y h ↦ by simpa [hn] using h, fun y ↦ ⟨y / n, by simp; field_simp⟩⟩
+
+/-- `ℤ` is not uniquely divisible. -/
+lemma not_uniquelyDivisible_int : ¬ UniquelyDivisible ℤ := fun h ↦ by
+  obtain ⟨x, hx⟩ := (h 2 two_ne_zero).2 1
+  simp only [nsmul_eq_mul, Nat.cast_ofNat] at hx
+  omega
+
+/-- A uniquely divisible group has no torsion. -/
+lemma UniquelyDivisible.eq_zero {A : Type*} [AddGroup A] (h : UniquelyDivisible A) {n : ℕ}
+    (hn : n ≠ 0) {x : A} (hx : n • x = 0) : x = 0 :=
+  (h n hn).1 (by simpa using hx)
 
 /-! ## Functions that values use
 

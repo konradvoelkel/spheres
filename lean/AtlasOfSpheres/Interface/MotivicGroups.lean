@@ -1,4 +1,6 @@
 import AtlasOfSpheres.Interface.Motivic
+import AtlasOfSpheres.Theory.KTheory.FirstUnstableSheaves
+import AtlasOfSpheres.Theory.Motivic.Contraction
 import AtlasOfSpheres.Theory.Motivic.MotivicEvaluation
 import AtlasOfSpheres.Theory.Motivic.MotivicExceptional
 import AtlasOfSpheres.Theory.Motivic.MotivicGroups
@@ -34,6 +36,9 @@ motivic space, `UnstablePiSet`, `UnstablePiGrp` and `UnstablePi` (`Interface/Mot
 * `MotF4 k`, `MotE6 k`, `MotE7 k`, `MotE8 k`: the spaces of the other split simply connected
   exceptional groups (`Theory/Motivic/MotivicExceptional.lean`), and `MotExceptional k n` for the
   one of rank `n`, `G₂` included.
+* `AbSheaf.contracted F j`: the contraction `F₋ⱼ`; `AsokFaselS`, `AsokFaselT`, `SpinOddCokernel` and
+  `SpinEvenCokernel`: the cokernels of `π(G) → π(G/H)` in the first unstable groups;
+  `IsUnitCokernelFour`: to be the cokernel of the unit map `𝐊^{MW}_4 ⟶ 𝐆𝐖^4_4`.
 * `KQSheaf k n`: Quillen K-theory `𝐊^Q_n`, the stable values of `SLₙ`.
 -/
 
@@ -92,6 +97,46 @@ K-theory, which is not formalized. -/
 def KQSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
   if n < 0 then ZeroSheaf k else if n = 0 then ZSheaf k
   else quillenKSheaf (Spec (.of k)) n.toNat
+
+/-- The `j`-fold contraction `F₋ⱼ` of a sheaf over `k`: `contractionIter`
+(`Theory/Motivic/Contraction.lean`). -/
+def AbSheaf.contracted {k : Type u} [CommRing k] (F : AbSheaf k) (j : ℕ) : AbSheaf k :=
+  (contractionIter _ j).obj F
+
+/-- *Asok–Fasel's sheaf `𝐒_n`*, for even `n ≥ 4`: the cokernel of
+`π_{n-1}(SL_n) ⟶ π_{n-1}(SL_n/SL_{n-1})`. The paper defines it by a map from `𝐊^Q_n` to `𝐊^M_n`;
+`asokFaselST` (`Theory/KTheory/FirstUnstableSheaves.lean`) says why this is the same. For odd `n`
+the value is not `𝐒_n`. -/
+def AsokFaselS (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
+  asokFaselST (Spec (.of k)) n.toNat
+
+/-- *Asok–Fasel's sheaf `𝐓_n`*, for odd `n ≥ 3`: the same cokernel as for `AsokFaselS`. The paper
+defines it as the fibre product of `𝐈^n` and `𝐒_n` over `𝐊^M_n/2`; that this is the same sheaf is
+not proved here. For even `n` the value is not `𝐓_n`. -/
+def AsokFaselT (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
+  asokFaselST (Spec (.of k)) n.toNat
+
+/-- *The atlas's sheaf `𝐃_m`*, for `m ≥ 3`: the cokernel of
+`π_{m-1}(Spin_{2m+1}) ⟶ π_{m-1}(Spin_{2m+1}/Spin_{2m-1})`. -/
+def SpinOddCokernel (k : Type u) [CommRing k] (m : ℤ) : AbSheaf k :=
+  spinCokernel (Spec (.of k)) (2 * m - 1).toNat (m - 2).toNat
+
+/-- *The atlas's sheaf `𝐃'_m`*, for `m ≥ 2`: the cokernel of
+`π_m(Spin_{2m+2}) ⟶ π_m(Spin_{2m+2}/Spin_{2m})`. -/
+def SpinEvenCokernel (k : Type u) [CommRing k] (m : ℤ) : AbSheaf k :=
+  spinCokernel (Spec (.of k)) (2 * m).toNat (m - 1).toNat
+
+/-- *`G` is the cokernel of the unit map `𝐊^{MW}_4 ⟶ 𝐆𝐖^4_4`*, for `k` a perfect field of
+characteristic not `2`. The unit map is not constructed. It is pinned down up to a factor that does
+not change the cokernel: a homomorphism `𝐊^{MW}_4 ⟶ 𝐆𝐖^4_4` is a multiple of the unit map by an
+element of `GW(k)`, since the fourth contraction of `𝐆𝐖^4_4` is `𝐆𝐖`; its contraction
+`𝐊^{MW}_3 ⟶ 𝐆𝐖^3_3` is an isomorphism if and only if this element is a unit. For that, the
+contraction of the unit map is the unit map in degree `3` up to a unit of `GW(k)`, and that one is
+an isomorphism on fields (Asok–Fasel, arXiv:1403.4588v2, Theorem 2), so also on these strictly
+`𝔸¹`-invariant sheaves. These facts are not proved here. -/
+def IsUnitCokernelFour (k : Type u) [Field k] [PerfectField k] (G : AbSheaf k) : Prop :=
+  ∃ u : KMWSm k 4 ⟶ GWSheaf k 4 4,
+    CategoryTheory.IsIso ((contraction _).map u) ∧ AbSheaf.Iso G (Limits.cokernel u)
 
 /-- The pointed motivic space over `k` of the stable group `SL`, the union of the `SLₙ`. -/
 abbrev MotSLStable (k : Type u) [CommRing k] : MotSpace k :=

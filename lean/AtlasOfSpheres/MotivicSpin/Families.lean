@@ -371,4 +371,44 @@ theorem mspin_unstable_odd_rank_odd_m_weight_0 (k : Type*) [Field k] [CharZero k
   sorry
 -- ATLAS-STUB-END: mspin_unstable_odd_rank_odd_m_weight_0
 
+-- ATLAS-STUB-BEGIN: mspin_first_unstable  sha256:2a931c5653788a00
+/-- Atlas family `mspin_first_unstable`: $`\pi_{m-2}(\operatorname{Spin}_{2m-1})`: the first unstable sheaf.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `D_@{m} . GW^0_@{m-1}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable/). -/
+theorem mspin_first_unstable (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m : ℤ) (h : m ≥ 5 ∧ m < 1000) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ m - 2) :
+    AbSheaf.IsExtension (SpinOddCokernel k m) (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat (m - 2)) 0) (GWSheaf k 0 (m - 1)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_first_unstable
+
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_contracted  sha256:96d70d99c297b2c4
+/-- Atlas family `mspin_first_unstable_contracted`: Contractions of $`\pi_{m-2}(\operatorname{Spin}_{2m-1})`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `D_@{m}^(-@{b}) . GW^@{-b}_@{m-1-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_contracted/). -/
+theorem mspin_first_unstable_contracted (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m b : ℤ) (h : m ≥ 6 ∧ m < 1000 ∧ m % 2 = 0 ∧ b ≥ 1 ∧ b ≤ m - 1) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (m - 2) + b) (h3 : 0 ≤ b) :
+    AbSheaf.IsExtension (AbSheaf.contracted (SpinOddCokernel k m) b.toNat) (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 2) + b)) b.toNat) (GWSheaf k (-b) ((m - 1) - b)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_first_unstable_contracted
+
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_even  sha256:ae9393b9d00e1d18
+/-- Atlas family `mspin_first_unstable_even`: $`\pi_{m-1}(\operatorname{Spin}_{2m})`: the first unstable sheaf.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `D'_@{m} . GW^0_@{m}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_even/). -/
+theorem mspin_first_unstable_even (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m : ℤ) (h : m ≥ 5 ∧ m < 1000) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ m - 1) :
+    AbSheaf.IsExtension (SpinEvenCokernel k m) (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat (m - 1)) 0) (GWSheaf k 0 m) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_first_unstable_even
+
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_even_contracted  sha256:6bf52037293a284b
+/-- Atlas family `mspin_first_unstable_even_contracted`: Contractions of $`\pi_{m-1}(\operatorname{Spin}_{2m})`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `D'_@{m}^(-@{b}) . GW^@{-b}_@{m-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_even_contracted/). -/
+theorem mspin_first_unstable_even_contracted (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m b : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ b ≥ 1 ∧ b ≤ m) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (m - 1) + b) (h3 : 0 ≤ b) :
+    AbSheaf.IsExtension (AbSheaf.contracted (SpinEvenCokernel k m) b.toNat) (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((m - 1) + b)) b.toNat) (GWSheaf k (-b) (m - b)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_first_unstable_even_contracted
+
 end AtlasOfSpheres.MotivicSpin

@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Interface.Motivic
+import AtlasOfSpheres.Interface.MotivicFree
 
 /-!
 # Atlas statements: families of the `motivic_unstable` atlas
@@ -511,5 +511,25 @@ theorem pi_5_s_6_3_weight_high (k : Type*) [Field k] [CharZero k] (hac : Contain
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_5_s_6_3_weight_high
+
+-- ATLAS-STUB-BEGIN: pi1_s1_gm_even  sha256:1d219cd9779953be
+/-- Atlas family `pi1_s1_gm_even`: $`\pi_1` of $`S^1\wedge\mathbb{G}_m^{\wedge i}`, even $`i\geq4`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `P_@{i}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/pi1_s1_gm_even/). -/
+theorem pi1_s1_gm_even (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (i : ℤ) (h : i ≥ 4 ∧ i % 2 = 0) (h1 : 0 ≤ 1 + i) (h2 : 0 ≤ i) :
+    (∃ F : FA1GmSmash k i.toNat, GrpSheaf.Iso (UnstablePiGrp k (MotSphere k (Int.toNat (1 + i)) i.toNat) 1 0) F.obj) ∧ GrpSheaf.HasAbelianization (UnstablePiGrp k (MotSphere k (Int.toNat (1 + i)) i.toNat) 1 0) (KMWSm k i) ∧ GrpSheaf.HasClass (UnstablePiGrp k (MotSphere k (Int.toNat (1 + i)) i.toNat) 1 0) (if i % 2 = 0 then 2 else 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi1_s1_gm_even
+
+-- ATLAS-STUB-BEGIN: pi1_s1_gm_odd  sha256:d79835b0c9b41ecb
+/-- Atlas family `pi1_s1_gm_odd`: $`\pi_1` of $`S^1\wedge\mathbb{G}_m^{\wedge i}`, odd $`i\geq3`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `P_@{i}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/pi1_s1_gm_odd/). -/
+theorem pi1_s1_gm_odd (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (i : ℤ) (h : i ≥ 3 ∧ i % 2 = 1) (h1 : 0 ≤ 1 + i) (h2 : 0 ≤ i) :
+    (∃ F : FA1GmSmash k i.toNat, GrpSheaf.Iso (UnstablePiGrp k (MotSphere k (Int.toNat (1 + i)) i.toNat) 1 0) F.obj) ∧ GrpSheaf.HasAbelianization (UnstablePiGrp k (MotSphere k (Int.toNat (1 + i)) i.toNat) 1 0) (KMWSm k i) ∧ GrpSheaf.HasClass (UnstablePiGrp k (MotSphere k (Int.toNat (1 + i)) i.toNat) 1 0) (if i % 2 = 0 then 2 else 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi1_s1_gm_odd
 
 end AtlasOfSpheres.Unstable

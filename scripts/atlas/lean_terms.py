@@ -135,6 +135,18 @@ SHEAF_OVER_RING_LEAN = {
 # symbols of sheaves with a Lean definition that the vocabulary (`lean`) does not name
 SYMBOL_SHEAF_LEAN = {
     "KMWmod12h": "KMWMod12h {k} #0",
+    # the cokernels of π(G) → π(G/H) for the first unstable groups, and their contractions
+    # (Interface/MotivicGroups.lean); `AsokFaselS` is 𝐒_n for even n and `AsokFaselT` is 𝐓_n for odd n,
+    # the only indices in the data
+    "SAF": "AsokFaselS {k} #0",
+    "SAFc": "AbSheaf.contracted (AsokFaselS {k} #0) nat#1",
+    "TAF": "AsokFaselT {k} #0",
+    "TAFc": "AbSheaf.contracted (AsokFaselT {k} #0) nat#1",
+    "Tprimec": "AbSheaf.contracted (TprimeSheaf {k} #0) nat#1",
+    "DWendt": "SpinOddCokernel {k} #0",
+    "DWendtc": "AbSheaf.contracted (SpinOddCokernel {k} #0) nat#1",
+    "DWendtp": "SpinEvenCokernel {k} #0",
+    "DWendtpc": "AbSheaf.contracted (SpinEvenCokernel {k} #0) nat#1",
 }
 
 
@@ -190,6 +202,11 @@ TWO_NOT_INVERTIBLE = frozenset({"Spec_Z", "char2_field"})
 # that there is such a structure with the cell as its sheaf of groups, so that one exists is a part of the
 # statement and no hypothesis of it (SPEC §5)
 FREE_A1 = "FA1"
+# Du's 𝐏_n = 𝐅^{𝔸¹}(n), n ≥ 3, by the universal property on 𝔾ₘ^{∧ n} (`FA1GmSmash`, Interface/MotivicFree.lean); the
+# statement also says that the abelianization is 𝐊^MW_n and that the class is 2 or 3; not what γ₂ and γ₃ are
+FREE_A1_DU = "Pdu"
+# the cokernel of the unit map 𝐊^MW_4 → 𝐆𝐖^4_4: a property of the cell (`IsUnitCokernelFour`), not a sheaf with a name
+UNIT_COKERNEL = "CokUnitGW44"
 KQ_SYMBOLS = frozenset({"pi_kq", "pi_f0KQ"})
 # symbols that are a group defined for every commutative ring, with no sheaf behind them: the naive Milnor–Witt
 # K-theory of the base ring is the degree-n part of Morel's presentation over it (MilnorWitt.lean)
@@ -520,11 +537,21 @@ def paren_arg(s: str) -> str:
     return s if re.fullmatch(r"[\w.']+", s) or _enclosed(s) else f"({s})"
 
 
+# the size of the group in an item about the stable row alone, which the atlas writes `n >= 1000` (SPEC §13.36)
+STABLE_ROW = "∞"
+STABLE_ONLY = re.compile(r"\bn >= 1000 and ")
+
+
 def ix_of(i: T.Index, ctx: Ctx) -> Ix:
     """A term's index (integer or template source) as an index of the statement."""
     if isinstance(i, int):
         return i
-    return Z(lean_expr(i, ctx.env))
+    if ctx.env.get(i) == STABLE_ROW:
+        return INFTY
+    e = lean_expr(i, ctx.env)
+    if STABLE_ROW in e:
+        raise Unexpressible(f"the index {i} of a stable group", "index")
+    return Z(e)
 
 
 def indices(d: Mapping[str, T.Index], ctx: Ctx) -> dict[str, Ix]:
@@ -721,14 +748,6 @@ def _no_spectrum(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     raise Unexpressible("this spectrum has no Lean definition", "spectrum")
 
 
-def _no_c2_group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
-    """π^{C₂}_{i+bσ} of Spin(n) or an exceptional group with its involution, which is no C₂-space in Lean yet."""
-    raise Unexpressible(
-        "this compact group with an involution has no Lean definition",
-        "c2_group",
-    )
-
-
 def _motivic_stable(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     k = need_field(ctx, "the motivic atlas")
     if ctx.sphere:
@@ -836,17 +855,26 @@ def _c2_unstable(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return f"Additive ({c2_set(t, s, ctx)})", False
 
 
+# the stable group with its involution: the colimit over n in groups (EquivariantGroupsStable.lean)
+C2_STABLE_GROUP = {"C2SpinPi": "C2SpinStableGroup"}
+
+
 def _c2_group(name: str) -> Cell:
-    """π^{C₂}_{a,b} of SU(n) or Sp(n) with the split involution (`EquivariantGroups.lean`), like `_c2_unstable`."""
+    """π^{C₂}_{a,b} of SU(n), Sp(n), Spin(n) or the exceptional group of rank n with the split involution
+    (`EquivariantGroups.lean`, `EquivariantSpin.lean`, `EquivariantExceptional.lean`), like `_c2_unstable`."""
 
     def group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
         if t["n"] == INFTY:
-            raise Unexpressible(
-                "the stable group with an involution has no Lean definition",
-                "index",
-            )
+            if name not in C2_STABLE_GROUP:
+                raise Unexpressible(
+                    "this stable group with an involution has no Lean definition",
+                    "index",
+                )
+            head = C2_STABLE_GROUP[name]
+        else:
+            head = f"{name} {nexpr(t['n'], ctx)}"
         a, b = s["a"], s["b"]
-        lhs = f"Additive ({name} {nexpr(t['n'], ctx)} {nexpr(a, ctx)} {nexpr(b, ctx)})"
+        lhs = f"Additive ({head} {nexpr(a, ctx)} {nexpr(b, ctx)})"
         if isinstance(a, int) and isinstance(b, int):
             if a - b < 1:
                 raise Unexpressible(
@@ -886,8 +914,8 @@ GROUP_CELLS: dict[str, Cell] = {
     "exceptional": _exceptional,
     "c2_su": _c2_group("C2SUPi"),
     "c2_sp": _c2_group("C2SpPi"),
-    "c2_spin": _no_c2_group,
-    "c2_exceptional": _no_c2_group,
+    "c2_spin": _c2_group("C2SpinPi"),
+    "c2_exceptional": _c2_group("C2ExcPi"),
     "classical_spectra": _no_spectrum,
 }
 
@@ -901,15 +929,24 @@ def c2_set(t: Indices, s: Indices, ctx: Ctx) -> str:
     )
 
 
-C2_GROUP = re.compile(r"Additive \((C2(?:|SU|Sp)Pi .+)\)")
+C2_GROUP = re.compile(r"Additive \((C2(?:|SU|Sp|Spin|Exc)Pi .+)\)")
 
 
 def quantify(
     kind: str, where: str, ctx: Ctx
 ) -> tuple[list[str], dict[str, Ix], dict[str, Ix]]:
     """A statement about every cell of a kind with `where`: the index names, which become variables over ℤ, and
-    the target and source they make. The conditions go to the hypotheses."""
+    the target and source they make. The conditions go to the hypotheses. An item about the row n = ∞ alone is about
+    the stable group, and has no variable n: at a finite n ≥ 1000 it would be false in high degrees."""
     k = KINDS[kind]
+    if k.target == ("n",) and STABLE_ONLY.search(where):
+        v = {n: n for n in k.source}
+        ctx.env = {**v, "n": STABLE_ROW}
+        ctx.hyp(lean_expr(STABLE_ONLY.sub("", where), ctx.env))
+        for h in VALID[kind](ctx.env):
+            if STABLE_ROW not in h:
+                ctx.hyp(h)
+        return [*k.source], {"n": INFTY}, {n: Z(n) for n in k.source}
     names = [*k.target, *k.source]
     v = {n: n for n in names}
     ctx.env = {**v, **COORDS[kind](v)} if kind in COORDS else v
@@ -1541,6 +1578,8 @@ def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
         return _iso_below_abelian(sub, lhs, t, value, level, ctx)
     if isinstance(t, T.Unknown) or known_end(t):
         return bounds_statement(lhs, value, level, ctx)
+    if isinstance(t, T.Sym) and t.id == UNIT_COKERNEL and level == "sheaf":
+        return f"IsUnitCokernelFour {need_field(ctx, 'a sheaf')} ({lhs})"
     if level == "sheaf":
         if isinstance(t, T.Ext):
             a, b = sheaf(t.sub, ctx), sheaf(t.quot, ctx)
@@ -1649,8 +1688,8 @@ def _localized_with_extension(
 
 def _free_a1(sub: str, lhs: str, t: T.Sym, level: str, ctx: Ctx) -> str:
     """`iso` for a cell of groups whose value is `F^A1(1)`: there is a free strongly 𝔸¹-invariant sheaf of groups
-    on 𝔾ₘ whose sheaf of groups is the cell. Other indices would need the smash powers of 𝔾ₘ as pointed sheaves
-    of sets, which Lean does not have."""
+    on 𝔾ₘ whose sheaf of groups is the cell. Other indices, which no value has,
+    would use `FA1GmSmash` (`_free_a1_du`)."""
     if sub != "Grp" or level != "sheaf":
         raise Unexpressible(
             f"symbol {t.id} is a sheaf of groups, and the cell is not stated as one",
@@ -1669,6 +1708,23 @@ def _free_a1(sub: str, lhs: str, t: T.Sym, level: str, ctx: Ctx) -> str:
     return f"∃ F : FA1Gm {k}, GrpSheaf.Iso ({lhs}) F.obj"
 
 
+def _free_a1_du(sub: str, lhs: str, t: T.Sym, level: str, ctx: Ctx) -> str:
+    """`iso` for a cell of groups whose value is `P_n`: the cell is a free strongly 𝔸¹-invariant sheaf of groups on
+    𝔾ₘ^{∧ n}, its abelianization is 𝐊^MW_n, and its nilpotence class is 2 for even n and 3 for odd n."""
+    if sub != "Grp" or level != "sheaf" or ctx.loc is not None:
+        raise Unexpressible(
+            f"symbol {t.id} is a sheaf of groups, and the cell is not stated as one",
+            "symbol",
+        )
+    n, pi = ix_of(t.idx[0], ctx), f"({lhs})"
+    kmw = _fill(SHEAF_LEAN["KMW"], t.idx, ctx)
+    return (
+        f"(∃ F : FA1GmSmash {need_field(ctx, 'a sheaf')} {nexpr(n, ctx)}, GrpSheaf.Iso {pi} F.obj) ∧ "
+        f"GrpSheaf.HasAbelianization {pi} ({kmw}) ∧ "
+        f"GrpSheaf.HasClass {pi} (if {zexpr(n)} % 2 = 0 then 2 else 3)"
+    )
+
+
 def _iso_below_abelian(
     sub: str, lhs: str, t: T.Term, value: Value, level: str, ctx: Ctx
 ) -> str:
@@ -1677,6 +1733,8 @@ def _iso_below_abelian(
     what = "sets" if sub == "Set" else "groups"
     if isinstance(t, T.Sym) and t.id == FREE_A1:
         return _free_a1(sub, lhs, t, level, ctx)
+    if isinstance(t, T.Sym) and t.id == FREE_A1_DU:
+        return _free_a1_du(sub, lhs, t, level, ctx)
     if isinstance(t, T.Unknown):
         if level == "sheaf" and (sub == "Set" or not value.bounds):
             raise _unexpressible(t)

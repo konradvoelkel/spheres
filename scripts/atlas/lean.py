@@ -34,6 +34,7 @@ from .domain import (
 )
 from .kinds import KINDS
 from .lean_maps import (
+    DIVISIBLE_KERNEL,
     completed_map,
     eta_completion_statement,
     eta_on_completion,
@@ -673,6 +674,8 @@ def map_rule_block(
         )
     ctx, binder = _ctx(dom, mr.base.id, symbols)
     value: str = _code(mr.property)
+    if mr.id in DIVISIBLE_KERNEL:
+        value += ", with a uniquely divisible kernel"
     if eta_on_completion(dom, mr):
         statement, binder, names = eta_completion_statement(
             dom, mr, ctx, binder
