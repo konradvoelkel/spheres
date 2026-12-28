@@ -12,10 +12,10 @@ the sum of `n` squares. The reflection `δ` of `ℝⁿ` that changes the sign of
 preserves the form, so it induces an involution of `Spin(n)` (`spinInvolution`), which lies over the
 conjugation `A ↦ δAδ` of `SO(n)`.
 
-This is the involution of the split form: the complex points of the split `Spinₙ` over `ℝ`, with
-complex conjugation, have as maximal compact subgroup the group of a form with `⌈n/2⌉` positive and
-`⌊n/2⌋` negative squares, and on this compact group complex conjugation is the involution above. Its
-fixed points are, up to a double covering, `SO(⌈n/2⌉) × SO(⌊n/2⌋)`.
+This is the involution of the split form. The real points of the split `Spinₙ` are the spin group of
+a form with `⌈n/2⌉` positive and `⌊n/2⌋` negative squares; complex conjugation maps the maximal
+compact subgroup `Spin(n)` of the complex points to itself, and there it is the involution above.
+Its fixed points are, up to a double covering, `SO(⌈n/2⌉) × SO(⌊n/2⌋)`.
 
 ## Main definitions
 

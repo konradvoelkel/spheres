@@ -35,10 +35,11 @@ real structure of the split form. The involution of the group is the conjugation
 ## What is and is not proved
 
 Not proved: that the fixed groups are, up to finite coverings, `SO(4)`, `Sp(3) × Sp(1)`, `Sp(4)`,
-`SU(8)` and the half-spin group of rank `16`, and the comparison with the complex points of the
-split groups. Checked numerically, outside Lean (`lean/numerics/split_involutions.py`): the fixed
-Lie algebras have the dimensions `6`, `24`, `36`, `63` and `120`, those of the maximal compact
-subgroups of the split forms.
+`SU(8)` and the half-spin group, a quotient of `Spin(16)`, and the comparison with the complex
+points of the split groups. Checked numerically, outside Lean
+(`lean/numerics/split_involutions.py`): the fixed Lie algebras have the dimensions `6`, `24`, `36`,
+`63` and `120`, those of the maximal compact subgroups of the split forms; for `E₈` the number comes
+from the one for `E₇` and a trace computed by hand.
 
 ## Generality
 

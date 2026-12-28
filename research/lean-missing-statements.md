@@ -63,6 +63,7 @@ Built on 2026-12-28; SPEC §5.1.3 has the definitions. The generator now counts 
 - **$G_2$ to $E_8$:** one antilinear map of the complex octonions, whose fixed points are the split octonions, gives all five involutions (`EquivariantExceptional.lean`). The dimensions of the fixed Lie algebras are 6, 24, 36, 63, 120 (`lean/numerics/split_involutions.py`), which alone picks out the split form.
 - **The stable groups** are colimits (`EquivariantGroupsStable.lean`). `c2spin_stable_weight_0`, whose region is the row $n=\infty$, is stated on the stable group.
 - **Existence only:** `c2su_in_c2spin_iso` and `c2sp_in_c2spin_iso` say that an isomorphism of groups with involution exists; none is constructed.
+- **Weaker than the entry:** `c2spin_4_splitting` and `c2spin_8_splitting` leave out the cells with $a=b$, where Lean has only a pointed set. `c2spin_pi1` and `c2spin_connected` are stated for finite $n$, not for the row $n=\infty$.
 - **Not proved:** what the fixed groups of $\operatorname{Spin}(n)$ and of $G_2$ to $E_8$ are, and that the compact groups with involution are the complex points of the split groups.
 
 ### 6. Cokernel sheaves of the first unstable groups (14)

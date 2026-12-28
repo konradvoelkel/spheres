@@ -324,7 +324,7 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `EquivariantCompression.lean` | The equivariant Whitehead theorem for the spheres `S^{bσ}`, in a range: a based `C₂`-map that is `m₁`-connected on the fixed points and `m₂`-connected on the underlying spaces induces a map of `Map_*(S^{bσ}, −)^{C₂}` that is bijective on `π_n` for `n < m₁`, `n + b < m₂`, cell by cell |
 | `EquivariantFixedPoints.lean` | The fixed-point map of the `C₂`-equivariant stable stems |
 | `EquivariantGroups.lean` | `SU(n)` with complex conjugation and `Sp(n)` with conjugation by `i` as `C₂`-spaces, which matrices are fixed, and their homotopy groups `C2SUPi`, `C2SpPi` |
-| `EquivariantGroupsStable.lean` | The stable `SU` and `Sp` with an involution: the homotopy sets as colimits along the block embeddings, and the maps `stabC2SU`, `stabC2Sp` into them |
+| `EquivariantGroupsStable.lean` | Stable groups with an involution: the homotopy sets, and for `a > b` groups, as colimits along the inclusions, with `SU` and `Sp` and the maps `stabC2SU`, `stabC2Sp` into them |
 | `EquivariantSpin.lean` | `Spin(n)` with the involution of the split form, which changes the sign of every second coordinate, its homotopy groups `C2SpinPi`, the stable group, and isomorphisms of groups with involution (`C2GroupIso`) |
 | `EquivariantExceptional.lean` | `G₂`, `F₄`, `E₆`, `E₇`, `E₈` with the involution of the split form, the conjugation by the antilinear map of the complex octonions that fixes the split octonions, and their homotopy groups `C2ExcPi n` |
 | `EquivariantGroupsValues.lean` | The fixed groups are `SO(n)` and `U(n)`; the groups $\pi^{C_2}_{b,b}$ ($b \le 2$) and $\pi^{C_2}_{1+b,b}$ ($b \le 1$) of `SU(n)` and `Sp(n)`; $\pi_1(\operatorname{SO}(n)) \cong \mathbb{Z}/2$ and $\pi_1(\operatorname{U}(n)) \cong \mathbb{Z}$ |
@@ -844,5 +844,5 @@ What the Lean definitions of the atlases of groups are. What about them is not p
 
 ### The groups with an involution (SPEC §13.57)
 
-- **Lean.** $\operatorname{SU}(n)$ with complex conjugation and $\operatorname{Sp}(n)$ with conjugation by $i$ are $C_2$-spaces (`C2SUPi`, `C2SpPi`), and their values are stated; $\operatorname{Spin}(n)$, the exceptional groups and the maps are not. A cell with $a=b$ is only a pointed
+- **Lean.** $\operatorname{SU}(n)$ with complex conjugation and $\operatorname{Sp}(n)$ with conjugation by $i$ are $C_2$-spaces (`C2SUPi`, `C2SpPi`), and their values are stated; so are those of $\operatorname{Spin}(n)$ (`C2SpinPi`), of the exceptional groups (`C2ExcPi`) and the maps. A cell with $a=b$ is only a pointed
   set there (`research/lean-weaker-statements.md`).
