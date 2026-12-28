@@ -163,8 +163,9 @@ class Pages:
     def coordinates(self, x: Tri, v: int) -> int | None:
         """An E_2 vector over the last page; None if that is not known: out of
         range, or not a class of the last page (an open differential)."""
-        if x[1] + x[2] > RANGE:
-            return None
+        return None if x[1] + x[2] > RANGE else self._coordinates(x, v)
+
+    def _coordinates(self, x: Tri, v: int) -> int | None:
         hit = rref(self.boundaries.get(x, []))
         v = reduce(v, hit)
         rows = [reduce(b, hit) for b in self.last.get(x, [])]

@@ -1,26 +1,27 @@
-"""The groups that Baer's last pages allow for the 2-primary π_{n+s}(S^n).
+"""The groups that the last pages allow for the 2-primary π_{n+s}(S^n).
 
-research/unstable-groups-plan.md, stage 2. From the E8 page (which is the last
-one, Baer 2026 §4.6) one reads the quotients E^f = F^f / F^{f+1} of the Adams
+research/unstable-groups-plan.md, stage 2. From the page after d_8 one reads the quotients E^f = F^f / F^{f+1} of the Adams
 filtration and h0: E^f → E^{f+1}, which is doubling, since composition with 2 on
 the right doubles. `possible` lists every abelian group with such a filtration.
 Every group that can occur is on the list; not every one on it has to occur.
 
     uv run python scripts/stems/unstable_groups.py DIR
 
-DIR is the unpacked archive adams-ehp-v1.0.0 (doi 10.5281/zenodo.22820890).
+DIR holds the tables of our own programs (`unstable_own`); to compare, it can
+be Baer's unpacked archive adams-ehp-v1.0.0 (doi 10.5281/zenodo.22820890).
 Prints a cell a line: n, stem, the groups as lists of exponents of 2; a line
 with "at least" was too large to list and only sampled. Cells with an open
 differential are left out.
 """
 
-import csv
 import random
 import sys
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from itertools import pairwise, product
 from pathlib import Path
+
+from unstable_own import last_page
 
 type Partition = tuple[int, ...]
 # filtration -> names of a basis; name -> names whose sum is h0 times it
@@ -141,7 +142,7 @@ def _sampled(page: Page, h0: Doubling) -> set[Partition]:
 
 
 def read(
-    chart: Path, top_stem: int = 50
+    chart: Iterable[Mapping[str, str]], top_stem: int = 50
 ) -> tuple[dict[tuple[int, int], dict[int, list[str]]], dict[str, list[str]]]:
     """The cells (n, s) without an open differential, s > 0, up to the first
     stable one, and h0. The cells s = n - 1, n even, are infinite: left out."""
@@ -150,23 +151,25 @@ def read(
     )
     h0 = {}
     unsure = set()
-    with chart.open() as file:
-        for row in csv.DictReader(file):
-            n, s = int(row["n"]), int(row["stem"])
-            if row["nulldif"]:  # noted at the source; it may hit stem s - 1
-                unsure |= {(n, s), (n, s - 1)}
-            if n < 2 or not 0 < s <= top_stem or n > s + 2:
-                continue
-            if n % 2 == 0 and s == n - 1:
-                continue
-            cells[n, s][int(row["Adams filtration"])].append(row["name"])
-            if row["h0target"]:
-                h0[row["name"]] = row["h0target"].split(";")
+    for row in chart:
+        n, s = int(row["n"]), int(row["stem"])
+        if row["nulldif"]:  # noted at the source; it may hit stem s - 1
+            unsure |= {(n, s), (n, s - 1)}
+        if row.get("doubtful") or row["h0target"] == "?":
+            unsure.add((n, s))
+            continue
+        if n < 2 or not 0 < s <= top_stem or n > s + 2:
+            continue
+        if n % 2 == 0 and s == n - 1:
+            continue
+        cells[n, s][int(row["Adams filtration"])].append(row["name"])
+        if row["h0target"]:
+            h0[row["name"]] = row["h0target"].split(";")
     return {k: dict(v) for k, v in cells.items() if k not in unsure}, h0
 
 
 def main() -> None:
-    cells, h0 = read(Path(sys.argv[1]) / "charts" / "data" / "E8_76.csv")
+    cells, h0 = read(last_page(Path(sys.argv[1])))
     for (n, s), page in sorted(cells.items()):
         groups, complete = possible(page, h0)
         text = " or ".join(str(list(g)) for g in sorted(groups))

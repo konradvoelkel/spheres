@@ -9,11 +9,12 @@ from) any structure of the neighbour is impossible. Repeated until nothing
 changes. Cells with an open differential, or where one after d_8 is not
 excluded (`Late`), are left out altogether.
 
-    uv run python scripts/stems/unstable_neighbours.py ARCHIVE CHAINS KNOWN OUT
+    uv run python scripts/stems/unstable_neighbours.py DIR KNOWN OUT
 
-ARCHIVE and CHAINS are the unpacked archives of doi 10.5281/zenodo.22820890,
-KNOWN a JSON list of [n, s, [exponents of 2]] (n = s + 2 is the stable group).
-OUT gets, as JSON, the groups still possible in each cell, and which map
+DIR holds the tables of our own programs (`unstable_own`). To compare: with
+--chains CHAINS, DIR and CHAINS are the unpacked archives of Baer's data (doi
+10.5281/zenodo.22820890). KNOWN is a JSON list of [n, s, [exponents of 2]]
+(n = s + 2 is the stable group). OUT gets, as JSON, the groups still possible in each cell, and which map
 excluded how many structures. With --blind only the stable groups are used:
 then every group of KNOWN must still be possible.
 """
@@ -28,6 +29,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from unstable_groups import Group, Partition
+from unstable_own import OwnPages
 from unstable_pages import Basis, Pages, Tri, rref
 from unstable_structures import (
     Structure,
@@ -496,14 +498,15 @@ class Run:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", type=Path)
-    parser.add_argument("chains", type=Path)
+    parser.add_argument("dir", type=Path)
     parser.add_argument("known", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--chains", type=Path)
     parser.add_argument("--blind", action="store_true")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
-    last = Last(Pages(args.archive, args.chains))
+    pages = Pages(args.dir, args.chains) if args.chains else OwnPages(args.dir)
+    last = Last(pages)
     known: dict[Cell, Partition] = {
         (n, s): tuple(g) for n, s, g in json.loads(args.known.read_text())
     }

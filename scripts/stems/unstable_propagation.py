@@ -60,6 +60,8 @@ from itertools import pairwise
 from pathlib import Path
 from typing import Any, NamedTuple
 
+from unstable_own import OwnPages
+
 type Table = Mapping[str, Any]  # of the atlas
 type Fixture = dict[str, list[Any] | dict[str, Any]]
 
@@ -443,6 +445,8 @@ def moved(key: Key, shift: int, target: State) -> Key:
 
 type Tri = tuple[int, int, int]  # sphere, stem, filtration
 type Class = tuple[Tri, int]  # a vector of the last page
+type Table2 = dict[Tri, dict[int, tuple[Tri, int]]]  # a map on E2
+type Products = dict[tuple[Tri, Tri], dict[tuple[int, int], int]]
 
 TOP_STEM = 50
 LAST = TOP_STEM + 1  # of the maps; differentials come from one stem more
@@ -548,6 +552,9 @@ class Archive:
     """The last page: for each tridegree representatives in the basis of E2 and
     the boundaries, and the classes that may support an open differential."""
 
+    doubtful = DOUBTFUL
+    either: Tri | None = EITHER
+
     def __init__(self, root: Path, decided: Mapping[str, str]) -> None:
         self.root = root
         named: dict[Tri, dict[str, int]] = defaultdict(dict)
@@ -616,6 +623,14 @@ class Archive:
                 length = min(tri(x)[0][2] for x in targets) - t[2]
                 self.open[t] = min(length, self.open.get(t, length))
 
+    def usable(self, m: "Map") -> bool:
+        if m.source == self.either:
+            return m.name[0] in "EH"
+        return not (
+            m.source in self.doubtful
+            or (m.factor and m.factor[0] in self.doubtful)
+        )
+
     def coordinates(self, t: Tri, v: int) -> int | None:
         """None: not a cycle on the charts. This happens where they know the
         rank of a differential and not the kernel; then no map is used."""
@@ -626,6 +641,73 @@ class Archive:
             self._coordinates[t] = table
         rest, c = self._coordinates[t].reduce(v)
         return None if rest else c
+
+    def table(self, x: str) -> Table2:
+        """The map x on E2, by tridegree and number in the basis."""
+        out: Table2 = defaultdict(dict)
+        for row in rows_of(self.root / "data" / f"{x}.csv"):
+            t, i = tri(row["element"])
+            out[t][i] = self._names(row["image"])
+        return out
+
+    def products(self) -> Products:
+        """The compositions on E2 of tridegrees that are on the last page."""
+        out: Products = defaultdict(dict)
+        for row in rows_of(self.root / "data" / "compositions.csv"):
+            y, i = tri(row["factor1"])
+            z, k = tri(row["factor2"])
+            if y[1] + z[1] <= LAST and y in self.reps and z in self.reps:
+                out[y, z][i, k] = self._names(row["result"])[1]
+        return out
+
+    @staticmethod
+    def _names(text: str) -> tuple[Tri, int]:
+        v = 0
+        t = (0, 0, 0)
+        for name in text.replace(" + ", ";").split(";"):
+            t, i = tri(name)
+            v ^= 1 << i
+        return t, v
+
+
+class Own(Archive):
+    """The same from our own programs. What `decided` names is zero or not by
+    the orders of the groups, as for Baer's data; here by tridegrees, with the
+    value that the program leaves."""
+
+    either = None
+
+    def __init__(self, folder: Path, decided: Iterable[Tri]) -> None:
+        self.pages = p = OwnPages(folder, TOP_STEM + 3)
+        self.zero = p.boundaries
+        self.open = {}
+        self._coordinates = {}
+        self.doubtful = p.kernels | p.images
+        wanted = set(decided)
+        for (t, i), targets in sorted(p.sources.items(), reverse=True):
+            if t in wanted:
+                values = {(u, v) for u, vs in targets.items() for v in vs}
+                ((u, v),) = values
+                p.kill(u, v)
+                del p.last[t][i]
+            else:
+                length = min(u[2] for u in targets) - t[2]
+                self.open[t] = min(length, self.open.get(t, length))
+        self.reps = defaultdict(list, p.last)
+
+    def table(self, x: str) -> Table2:
+        out: Table2 = defaultdict(dict)
+        for (t, i), v in self.pages.maps[x].items():
+            if v:
+                out[t][i] = self.pages.apply(x, t, 1 << i)
+        return out
+
+    def products(self) -> Products:
+        out: Products = defaultdict(dict)
+        for ((y, i), (z, k)), v in self.pages.products.items():
+            if y[1] + z[1] <= LAST and y in self.reps and z in self.reps:
+                out[y, z][i, k] = v
+        return out
 
 
 class Map(NamedTuple):
@@ -661,29 +743,13 @@ class Maps:
         self.maps: list[Map] = []
         self.undefined: set[tuple[str, Tri]] = set()
         self.unclear: set[Tri] = set()  # the same for a class y in y∘z
-        self.e2 = {x: self._table(x) for x in "EHP"}
+        self.e2 = {x: archive.table(x) for x in "EHP"}
         self._to_edge: dict[Tri, tuple[Matrix, Matrix]] = {}
         for x, table in self.e2.items():
             for t in list(archive.reps):
                 if self._inside(t):
                     self._published(x, table, t)
         self._compositions()
-
-    def _table(self, x: str) -> dict[Tri, dict[int, tuple[Tri, int]]]:
-        out: dict[Tri, dict[int, tuple[Tri, int]]] = defaultdict(dict)
-        for row in rows_of(self.a.root / "data" / f"{x}.csv"):
-            t, i = tri(row["element"])
-            out[t][i] = self._names(row["image"])
-        return out
-
-    @staticmethod
-    def _names(text: str) -> tuple[Tri, int]:
-        v = 0
-        t = (0, 0, 0)
-        for name in text.replace(" + ", ";").split(";"):
-            t, i = tri(name)
-            v ^= 1 << i
-        return t, v
 
     def _inside(self, t: Tri) -> bool:
         return 1 <= t[1] <= LAST and t[0] >= 2 and bool(self.a.reps.get(t))
@@ -757,17 +823,9 @@ class Maps:
             self.maps.append(Map(name, source, target, m, factor))
 
     def _compositions(self) -> None:
-        products: dict[tuple[Tri, Tri], dict[tuple[int, int], int]] = (
-            defaultdict(dict)
-        )
         reps = self.a.reps
-        for row in rows_of(self.a.root / "data" / "compositions.csv"):
-            y, i = tri(row["factor1"])
-            z, k = tri(row["factor2"])
-            if y[1] + z[1] <= LAST and y in reps and z in reps:
-                products[y, z][i, k] = self._names(row["result"])[1]
         self.h0: dict[Tri, Matrix] = {}
-        for (y, z), table in products.items():
+        for (y, z), table in self.a.products().items():
             t = (y[0], y[1] + z[1], y[2] + z[2])
             if t not in reps:
                 continue
@@ -955,11 +1013,13 @@ class Late:
             if v and 2 <= t[0] <= t[1] + 2 and 1 <= t[1] <= LAST + 1
         }
         self.open = archive.open
-        self.maps = [m for m in maps.maps if usable(m)]
+        self.doubtful = archive.doubtful - {archive.either}
+        self._stable_unknown = archive.doubtful
+        self.maps = [m for m in maps.maps if archive.usable(m)]
         self.maps += [
             Map("h0", t, (t[0], t[1], t[2] + 1), m)
             for t, m in maps.h0.items()
-            if any(m) and t in self.dims and t not in DOUBTFUL
+            if any(m) and t in self.dims and t not in archive.doubtful
         ]
         self.undefined, self.unclear = maps.undefined, maps.unclear
         self._works = [False] * len(self.maps)
@@ -1186,13 +1246,7 @@ class Late:
 
     def unsure(self) -> set[Cell]:
         out = {cell(t) for pair in self.possible() for t in pair}
-        return out | {cell(t) for t in DOUBTFUL if t != EITHER}
-
-
-def usable(m: Map) -> bool:
-    if m.source == EITHER:
-        return m.name[0] in "EH"
-    return not (m.source in DOUBTFUL or (m.factor and m.factor[0] in DOUBTFUL))
+        return out | {cell(t) for t in self.doubtful}
 
 
 # ------------------------------------------------------------ the propagation
@@ -1555,12 +1609,23 @@ def hidden_doubles(chart: Mapping[str, Any]) -> dict[Cell, tuple[int, int]]:
     }
 
 
+# The same for our own pages, which leave less open
+OWN_DECIDED: tuple[Tri, ...] = ()
+
+
+def read_pages(root: Path, decided: bool = True) -> Archive:
+    """Baer's archive, or the folder with the tables of our own programs."""
+    if (root / CHART.format(8)).exists():
+        return Archive(root, DECIDED if decided else {})
+    return Own(root, OWN_DECIDED if decided else ())
+
+
 def run(
     root: Path,
     given: Mapping[Cell, Partition],
     doubles: Mapping[Cell, tuple[int, int]],
 ) -> tuple[Propagation, Late]:
-    archive = Archive(root, DECIDED)
+    archive = read_pages(root)
     maps = Maps(archive)
     late = Late(archive, maps, given)
     out = late.unsure()
@@ -1578,7 +1643,7 @@ def run(
     used = [
         m
         for m in maps.maps
-        if usable(m) and max(m.source[1], m.target[1]) <= TOP_STEM
+        if archive.usable(m) and max(m.source[1], m.target[1]) <= TOP_STEM
     ]
     return Propagation(pages, given, used, doubles), late
 
@@ -1586,7 +1651,7 @@ def run(
 def check_decided(root: Path, given: Mapping[Cell, Partition]) -> None:
     """Without the differentials DECIDED the page of each of their targets is
     too large by one class for the exact sequences."""
-    archive = Archive(root, {})
+    archive = read_pages(root, decided=False)
     late = Late(archive, Maps(archive), given)
     for name in DECIDED.values():
         c = cell(tri(name)[0])
