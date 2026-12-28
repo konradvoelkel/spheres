@@ -297,10 +297,10 @@ const UNSTABLE_SOURCE = REPO
   ? `<a href="${esc(REPO)}/tree/main/programs/unstable-ext"><code>programs/unstable-ext</code></a>, with a README`
   : "<code>programs/unstable-ext</code>";
 const UNSTABLE =
-  '<h2 id="unstable">Our program: the unstable Adams E₂-page of all spheres</h2>' +
+  '<h2 id="unstable">Our program: the unstable Adams spectral sequence of all spheres</h2>' +
   "<p><code>unstable-ext</code> computes the E₂-page of the unstable Adams spectral sequence at the prime 2 for all spheres at once. With it come the maps E, H and P of the algebraic " +
-  "EHP sequence, which joins Sⁿ, Sⁿ⁺¹ and S²ⁿ⁺¹, and on request all compositions x∘y, for x on Sⁿ in stem s and y on Sⁿ⁺ˢ. It computes no Adams differential, so by itself it gives no " +
-  `homotopy group. It is Rust without dependencies. Its source is in the repository of the atlas: ${UNSTABLE_SOURCE}.</p>` +
+  'EHP sequence, which joins Sⁿ, Sⁿ⁺¹ and S²ⁿ⁺¹, and on request all compositions x∘y, for x on Sⁿ in stem s and y on Sⁿ⁺ˢ. <a href="#unstable-differentials">A second program</a> beside it finds ' +
+  `Adams differentials from stable ones. Both are Rust without dependencies. The source is in the repository of the atlas: ${UNSTABLE_SOURCE}.</p>` +
   "<p>Up to stem + filtration 76, E₂ with the three maps takes 42 seconds and 0.4 GB of memory on an AMD Ryzen 7 5700X with 16 threads, without a graphics card; with all compositions it is 73 seconds and " +
   '2.6 GB. <a href="/tools/speed/#unstable-cost">More times</a>.</p>' +
   '<h3 id="unstable-idea">How it works</h3><ol>' +
@@ -310,16 +310,22 @@ const UNSTABLE =
   "the basis sorted by excess, all these modules read the same table and stop at different places in it.</li>" +
   "<li><strong>The maps are chain maps.</strong> They are stored by their values on generators, which is little. A matrix exists only while one place is computed, and all places with the same " +
   "stem + filtration are computed side by side.</li></ol>" +
+  '<h3 id="unstable-differentials">The differentials</h3><p><code>unstable-pages</code> takes the stable Adams differentials of the sphere and of the mod 2 Moore spectrum that ' +
+  '<a href="https://doi.org/10.5281/zenodo.14875701">Lin, Wang and Xu</a> published, and finds from them d₂ to d₈ on all spheres up to stem + filtration 76. It uses two rules: differentials commute with ' +
+  "E, H, P and a map to the Moore spectrum, and the Leibniz rule holds for compositions. For each class it keeps the set of all values that its differential can still have, and the rules make these sets " +
+  "smaller until nothing changes. What the rules do not decide stays open; longer differentials are not studied. The method is Baer’s. No group in the atlas rests on this program yet.</p>" +
   '<h3 id="unstable-checks">What was checked</h3><p>Jake Baer published the same data up to stem + filtration 76 in 2026 ' +
   `(${arxiv("2609.23984")}, <a href="https://doi.org/10.5281/zenodo.22820890">Zenodo 22820890</a>), computed with the lambda algebra. The two programs choose different bases, so only what does not depend on a ` +
   "basis was compared:</p><ul>" +
   "<li>The dimensions, and the ranks of E, of its iterates, of H, of P and of HP, agree on S² to S⁷⁶ in all stems above 0, except in 600 places. These lie in the infinite h₀-towers of " +
   "the even spheres, from filtration 28 on, where his files stop.</li>" +
-  "<li>The ranks of the compositions agree in all 423,837 pairs of places that his table has. Ours has 238,425 more, all products within the infinite h₀-towers.</li></ul>" +
+  "<li>The ranks of the compositions agree in all 423,837 pairs of places that his table has. Ours has 238,425 more, all products within the infinite h₀-towers.</li>" +
+  "<li>The differentials: wherever both programs decide the rank of a d<sub>r</sub>, the ranks are equal, more than 11,000 times not 0. Baer decides 35 ranks that ours leaves open, some of them by hand. " +
+  "His differentials were not an input; the rules are the same.</li></ul>" +
   "<p>Equal ranks do not show that one isomorphism matches all the maps and compositions at once; we have not checked that. Further tests: the EHP sequence is exact up to stem + filtration 26, and up to 22 " +
   "the compositions are associative and compatible with E, H and P. None of this is a proof in Lean, and no expert has reviewed the program.</p>" +
   '<h3 id="unstable-credits">Whose work it is</h3><p>That unstable modules give this E₂-page, and the EHP sequence in it, are known mathematics. <a href="#credits">sseq</a> also has examples that resolve unstable modules; we ' +
-  "did not use them. Of Baer’s program we read the documentation and the file formats. No code was taken over from either. The code was written with Claude.</p>\n";
+  "did not use them. Of Baer’s work we read the paper, the documentation, the file formats and some of the scripts. No code was taken over from either. The code was written with Claude.</p>\n";
 
 const SUB = subnav("Sections of this page", [
   [

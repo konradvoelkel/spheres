@@ -442,4 +442,38 @@ Equal ranks do not prove that there is one isomorphism of all pages that respect
 **What the next stages need.**
 
 - *Names.* The scripts `scripts/stems/unstable_*.py` use Baer's classes. Either they are changed to ours, or an isomorphism that respects the maps and compositions is computed; whether they leave choices is not known.
-- *Differentials.* Baer's $d_2$ to $d_8$ come from the stable ones of the sphere and of $S/2$, by naturality and the Leibniz rule, with two short lists decided by hand. This needs three things: the map from the unstable pages to Ext of $S/2$, a program that narrows the possible differentials step by step, and the stable differentials to 80. We take the last from Lin, Wang and Xu; without external data they are a task of their own.
+- *Differentials.* Done in §22, with the stable differentials of Lin, Wang and Xu; without external data these are a task of their own.
+
+## 22. The differentials by our own rules (2026-12-28)
+
+`unstable-ext --moore` computes the map from the odd spheres to Ext of $S/2$, and a second program in the same folder, `unstable-pages`, the differentials $d_2$ to $d_8$ of all spheres to stem + filtration 76. The rules are Baer's: naturality for $E$, $H$, $P$ and the map to $S/2$, and the Leibniz rule for compositions (`programs/unstable-ext/README.md` has them in full). His differentials are not an input.
+
+**What is taken from others.**
+
+- *The stable differentials* of the sphere and of $S/2$: Lin, Wang and Xu, *Machine proofs for Adams differentials and extension problems among CW spectra*, the data set (Zenodo 14875701, CC BY 4.0). `scripts/stems/unstable_input.py` translates them. Their classes are monomials; which of our classes a generator is, follows from their relations. Of 191 generators to 76, 24 keep more than one choice; a fact is then used only if it holds for each choice, which weakens what is known of 2 of 1,379 classes.
+- *The Leibniz rule* $d_r(x\circ Ey)=d_r(x)\circ y+x\circ d_r(Ey)$ for $x$ on $S^n$ in stem $s$ and $y$ on $S^{n+s-1}$: Proposition `prop:leibniz` of Baer 2026, which cites Bousfield and Kan (1973) and Ivanov, Mikhailov and Wu (2018). We have not read the proofs there. We use it only if $x$ and $y$ live to $E_r$. The other Leibniz rule, that of `research/stems-procedure.md` §11, is not used.
+- *That the map to $S/2$ is one of spectral sequences* (Mahowald; Theorem `thm:mah` there). Our algebraic map is computed from the resolutions; to 76 it is 0 on double suspensions (26,421 classes) and, where $H$ is not 0 stably (1,288 classes), its top cell is $H$.
+
+**The map to $S/2$ against Baer's.** The ranks agree with his `C2.csv` in all but nine places. In six of them our map is not 0 on the class of Hopf invariant one in stem $2^k-1$, whose image has filtration 0; his file leaves these out. The other three are $(5,52,8)$, $(7,54,8)$ and $(15,62,8)$, all with image in stem 49, filtration 7 of $S/2$. There his file has no row, so his map is read as 0. But by his own `H.csv` and `E.csv` a class in each has a Hopf invariant that is not 0 stably, and the top cell of the map is the stable $H$. So rows seem to be missing in his file; whether his results change by that we have not examined. From $(5,52,8)$ every differential whose rank both decide has rank 0 in both; at the other two places both leave the ranks open.
+
+**Time.** On 16 threads: $E_2$ with all maps, compositions and the map to $S/2$ in 83 seconds and 2.7 GB, the differentials then in 64 seconds on one thread with 1.4 GB. No rule contradicts another one.
+
+**The blind test** (`scripts/tables/unstable_compare_pages.py`): the rank of each $d_r$ in each place of $S^2$ to $S^{76}$ where source and target are not 0 on Baer's page and lie in the range. **No rank that both decide is different.**
+
+| | $d_2$ | $d_3$ | $d_4$ | $d_5$ | $d_6$ | $d_7$ | $d_8$ |
+|---|---|---|---|---|---|---|---|
+| equal and not 0 | 7,888 | 2,086 | 1,412 | 0 | 0 | 0 | 0 |
+| equal and 0 | 14,357 | 7,025 | 4,154 | 2,602 | 2,097 | 1,784 | 1,451 |
+| only we decide | 235 | 1,239 | 1,880 | 1,558 | 1,222 | 1,162 | 905 |
+| only Baer decides | 2 | 15 | 6 | 3 | 4 | 2 | 3 |
+| both open | 307 | 575 | 620 | 617 | 491 | 441 | 352 |
+
+A rank of his counts as decided only if no open differential of an earlier page touches the place. Most places that only we decide lie near the end of his range, above stem + filtration 60. The test is not independent in everything: the rules are the same, and so may be the stable input.
+
+**What he decided by hand.** Of his 17 $d_3$ by contradiction (`python/stable/Contradiction3.txt`) our rules find 11, with the same rank: $(5,47,10)$, $(6,37,10)$, $(6,43,10)$, $(6,45,14)$, $(6,48,7)$, $(7,47,16)$, $(10,41,10)$, $(10,49,14)$, $(11,51,10)$, $(13,51,9)$ and $(14,47,11)$, as (sphere, stem, filtration). The other six stay open here: $(6,34,10)$, $(6,42,14)$, $(10,38,10)$, $(10,46,14)$, $(10,47,10)$ and $(14,36,7)$. Several more of the 35 places that only he decides rest on these, by his proof chains: $(6,48,14)$, $(6,56,18)$, $(10,52,14)$, $(14,50,11)$ and $(14,58,15)$, all $d_3$. His second list by hand, of $d_4$ (`Spurious4.txt`), was not compared line by line.
+
+**A second test, against Toda's method.** For the 574 finite groups in the stems 1 to 32 that Toda, Mimura, Mori, Oda, Miyauchi and Mukai give, the classes that may survive to $E_9$ bound the order from above. In 563 the bound is the order, in 11 it is twice the order, and in none it is smaller.
+
+**Without the Leibniz rule** (`--naturality-only`) no rank is different either, but 3,734 places that Baer decides stay open instead of 35, and 547 of the 574 orders come out.
+
+**What stays open.** Differentials from $d_9$ on; the places in the table; the names of the classes, so the scripts `scripts/stems/unstable_*.py` still start from Baer's pages. No value of the atlas rests on this section.

@@ -68,7 +68,7 @@ impl Free<'_> {
         self.generators.partition_point(|g| g.t < t)
     }
 
-    fn part(&self, alg: &Algebra, generator: usize, t: usize) -> usize {
+    pub fn part(&self, alg: &Algebra, generator: usize, t: usize) -> usize {
         let g = self.generators[generator].t;
         alg.dimension(t - g, self.bound + g)
     }
@@ -133,7 +133,7 @@ pub fn differential(alg: &Algebra, source: Free, target: Free, t: usize, count: 
 
 /// The value of a map on an element x of degree t. `images` are the values on
 /// the generators; the one of a generator in degree g has degree g + shift.
-fn apply(
+pub fn apply(
     alg: &Algebra,
     source: &[Generator],
     images: &[Element],
@@ -224,6 +224,14 @@ impl Spheres {
         }
     }
 
+    /// Homological degree f of Ω^k P(n).
+    pub fn omega_by(&self, k: usize, n: usize, f: usize) -> Free<'_> {
+        Free {
+            generators: &self.generators[n][f],
+            bound: n - k,
+        }
+    }
+
     /// The generators of degree t of S^n in filtration f.
     pub fn in_degree(&self, n: usize, f: usize, t: usize) -> std::ops::Range<usize> {
         let g = &self.generators[n][f];
@@ -287,7 +295,7 @@ impl Spheres {
     }
 
     /// Lifts the elements `right` of degree t through d: `source` -> `target`.
-    fn lift(&self, source: Free, target: Free, t: usize, right: &[Vec<u64>]) -> Vec<Element> {
+    pub fn lift(&self, source: Free, target: Free, t: usize, right: &[Vec<u64>]) -> Vec<Element> {
         let m = differential(&self.alg, source, target, t, source.below(t + 1));
         let layout = source.layout(&self.alg, t);
         let (_, solutions) = m.solve(right);

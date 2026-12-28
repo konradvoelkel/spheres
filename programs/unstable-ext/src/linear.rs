@@ -54,6 +54,10 @@ impl Matrix {
         }
     }
 
+    pub fn words(&self) -> usize {
+        self.words
+    }
+
     pub fn row(&self, i: usize) -> &[u64] {
         &self.bits[i * self.words..(i + 1) * self.words]
     }
@@ -189,12 +193,17 @@ impl Matrix {
 }
 
 /// Rows with different leading ones.
+#[derive(Clone)]
 pub struct Echelon {
     pivot: Vec<Option<usize>>,
     rows: Vec<Vec<u64>>,
 }
 
 impl Echelon {
+    pub fn rows(&self) -> &[Vec<u64>] {
+        &self.rows
+    }
+
     pub fn rank(&self) -> usize {
         self.rows.len()
     }

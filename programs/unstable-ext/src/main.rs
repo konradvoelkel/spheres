@@ -3,6 +3,7 @@
 
 mod algebra;
 mod linear;
+mod moore;
 mod parallel;
 mod products;
 mod resolution;
@@ -12,20 +13,23 @@ use std::path::{Path, PathBuf};
 use std::time::Instant;
 use std::{env, fs, io, process, thread};
 
+use moore::Moore;
 use parallel::parallel_map;
 use products::Lifts;
 use resolution::{Maps, Spheres};
 
-const USAGE: &str = "usage: unstable-ext TOP [--out DIR] [--threads N] [--compositions]
+const USAGE: &str = "usage: unstable-ext TOP [--out DIR] [--threads N] [--compositions] [--moore]
   TOP   the largest stem + filtration
   DIR   where dimensions.csv, E.csv, H.csv and P.csv are written,
-        and compositions.csv if they are asked for";
+        compositions.csv if they are asked for, and with --moore the maps
+        to Ext of S/2 (moore.csv, moore_products.csv, to_moore.csv)";
 
 struct Options {
     top: usize,
     out: Option<PathBuf>,
     threads: usize,
     compositions: bool,
+    moore: bool,
 }
 
 fn options() -> Option<Options> {
@@ -33,12 +37,14 @@ fn options() -> Option<Options> {
     let mut top = None;
     let mut out = None;
     let mut compositions = false;
+    let mut moore = false;
     let mut threads = thread::available_parallelism().map_or(1, |n| n.get());
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--out" => out = Some(PathBuf::from(args.next()?)),
             "--threads" => threads = args.next()?.parse().ok().filter(|&n| n > 0)?,
             "--compositions" => compositions = true,
+            "--moore" => moore = true,
             _ if top.is_none() => top = arg.parse().ok().filter(|t| (1..=126).contains(t)),
             _ => return None,
         }
@@ -48,6 +54,7 @@ fn options() -> Option<Options> {
         out,
         threads,
         compositions,
+        moore,
     })
 }
 
@@ -123,6 +130,62 @@ fn write_compositions(spheres: &Spheres, maps: &Maps, lifts: &Lifts, dir: &Path)
     )
 }
 
+fn write_moore(spheres: &Spheres, moore: &Moore, dir: &Path) -> io::Result<()> {
+    let top = spheres.top;
+    let mut classes = String::from("stem,filtration,index,cell,sphere_classes\n");
+    let mut map = String::from("sphere,stem,filtration,index,image\n");
+    let number = |f: usize, g: usize| place(spheres, top, f, g).1.to_string();
+    for t in 0..=top {
+        for f in 0..=t {
+            let here = moore.place(f, t);
+            let cells = [("bottom", here.bottom.iter().map(|&g| vec![g]).collect())]
+                .into_iter()
+                .chain([("top", here.top.clone())]);
+            let mut index = 0;
+            for (cell, elements) in cells {
+                for x in elements {
+                    let x: Vec<String> = x.iter().map(|&g| number(f, g)).collect();
+                    let _ = writeln!(classes, "{},{f},{index},{cell},{}", t - f, x.join(" "));
+                    index += 1;
+                }
+            }
+            for n in 1..=(top - t) / 2 {
+                if 2 * n + 1 > top {
+                    continue;
+                }
+                for (i, image) in moore.images(n, f, t + 2 * n, &here).iter().enumerate() {
+                    if !image.is_empty() {
+                        let image: Vec<String> = image.iter().map(u32::to_string).collect();
+                        let _ = writeln!(
+                            map,
+                            "{},{},{},{i},{}",
+                            2 * n + 1,
+                            t + 2 * n - f - 1,
+                            f + 1,
+                            image.join(" ")
+                        );
+                    }
+                }
+            }
+        }
+    }
+    let mut products = String::from("stem,filtration,index,stem2,filtration2,index2,image\n");
+    for x in moore.products() {
+        let ((f, t, i), (g, y)) = (x.left, x.right);
+        let (stem2, j) = place(spheres, top, g, y);
+        let image: Vec<String> = x.image.iter().map(u32::to_string).collect();
+        let _ = writeln!(
+            products,
+            "{},{f},{i},{stem2},{g},{j},{}",
+            t - f,
+            image.join(" ")
+        );
+    }
+    fs::write(dir.join("moore_products.csv"), products)?;
+    fs::write(dir.join("moore.csv"), classes)?;
+    fs::write(dir.join("to_moore.csv"), map)
+}
+
 /// The largest amount of memory used so far in MB, where the system tells.
 fn peak() -> Option<usize> {
     let status = fs::read_to_string("/proc/self/status").ok()?;
@@ -140,6 +203,7 @@ fn main() {
         out,
         threads,
         compositions,
+        moore,
     }) = options()
     else {
         eprintln!("{USAGE}");
@@ -160,6 +224,12 @@ fn main() {
     let mut done = out
         .as_deref()
         .map_or(Ok(()), |dir| write(&spheres, &maps, dir));
+    if let Some(dir) = out.as_deref().filter(|_| moore && done.is_ok()) {
+        let moore = Moore::new(&spheres);
+        eprintln!("map to Ext of S/2: {:.1} s", start.elapsed().as_secs_f64());
+        done = write_moore(&spheres, &moore, dir);
+        eprintln!("with products: {:.1} s", start.elapsed().as_secs_f64());
+    }
     if compositions && done.is_ok() {
         let mut lifts = Lifts::new(&spheres);
         for v in 1..top {

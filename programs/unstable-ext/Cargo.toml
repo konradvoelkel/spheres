@@ -5,6 +5,7 @@ edition = "2024"
 license = "Apache-2.0"
 description = "E2 of the unstable Adams spectral sequence at 2 for all spheres, with the maps E, H and P"
 publish = false
+default-run = "unstable-ext"
 
 [dependencies]
 
