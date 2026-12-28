@@ -8,14 +8,15 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti, no `sorry`, no axioms beyond the standard three.
 
 For groups `H ⊂ G` with `G/H` highly connected, the kernel of `π_{i-1}(H) ⟶ π_{i-1}(G)` is the
-cokernel of `π_i(G) ⟶ π_i(G/H)`. Three sheaves of the literature are cokernels of this kind, and
-they are defined here as such, over any base, like `𝐓'` in `AsokFaselSheaves.lean`:
+cokernel of `π_i(G) ⟶ π_i(G/H)`. Asok–Fasel's `𝐒_n` and `𝐓_n`, and the sheaves that the atlas calls
+`𝐃_m` and `𝐃'_m`, are of this kind, and they are defined here as such, over any base, like `𝐓'` in
+`AsokFaselSheaves.lean`:
 
 * `asokFaselST S n`, for `SL_{n-1} ⊂ SL_n` and `i = n - 1`. Asok and Fasel (arXiv:1204.4538v3)
   define `𝐒_n` as the cokernel of a map `ψ_n : 𝐊^Q_n ⟶ 𝐊^M_n` (Definition 3.6) and, for odd `n`,
   `𝐓_n` as the fibre product of `𝐈^n` and `𝐒_n` over `𝐊^M_n/2` (p. 20). For even `n` the sheaf here
   is `𝐒_n`, because the image of `π_{n-1}(SL_n)` in `𝐊^{MW}_n` contains the multiples of `η`
-  (Lemma 3.5); for odd `n` it is `𝐓_n` (Theorem 3.14 and its proof).
+  (Lemma 3.5); for odd `n` it is `𝐓_n` (Lemma 3.13, and Theorem 3.14 with its proof).
 * `spinCokernel S n i`, for `Spin_n ⊂ Spin_{n+2}`.
 
 These two identifications with K-theory sheaves are not used and not formalized.

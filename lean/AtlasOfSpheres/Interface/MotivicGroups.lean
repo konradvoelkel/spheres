@@ -130,8 +130,10 @@ def SpinEvenCokernel (k : Type u) [CommRing k] (m : ℤ) : AbSheaf k :=
 characteristic not `2`. The unit map is not constructed. It is pinned down up to a factor that does
 not change the cokernel: a homomorphism `𝐊^{MW}_4 ⟶ 𝐆𝐖^4_4` is a multiple of the unit map by an
 element of `GW(k)`, since the fourth contraction of `𝐆𝐖^4_4` is `𝐆𝐖`; its contraction
-`𝐊^{MW}_3 ⟶ 𝐆𝐖^3_3` is an isomorphism if and only if this element is a unit, because that of the
-unit map is one (Asok–Fasel, arXiv:1403.4588v2, Theorem 2). These facts are not proved here. -/
+`𝐊^{MW}_3 ⟶ 𝐆𝐖^3_3` is an isomorphism if and only if this element is a unit. For that, the
+contraction of the unit map is the unit map in degree `3` up to a unit of `GW(k)`, and that one is
+an isomorphism on fields (Asok–Fasel, arXiv:1403.4588v2, Theorem 2), so also on these strictly
+`𝔸¹`-invariant sheaves. These facts are not proved here. -/
 def IsUnitCokernelFour (k : Type u) [Field k] [PerfectField k] (G : AbSheaf k) : Prop :=
   ∃ u : KMWSm k 4 ⟶ GWSheaf k 4 4,
     CategoryTheory.IsIso ((contraction _).map u) ∧ AbSheaf.Iso G (Limits.cokernel u)

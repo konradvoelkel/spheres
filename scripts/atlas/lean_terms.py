@@ -203,7 +203,7 @@ TWO_NOT_INVERTIBLE = frozenset({"Spec_Z", "char2_field"})
 # statement and no hypothesis of it (SPEC §5)
 FREE_A1 = "FA1"
 # Du's 𝐏_n = 𝐅^{𝔸¹}(n), n ≥ 3, by the universal property on 𝔾ₘ^{∧ n} (`FA1GmSmash`, Interface/MotivicFree.lean); the
-# statement also says what the value's extension says: the abelianization 𝐊^MW_n and the class, 2 or 3
+# statement also says that the abelianization is 𝐊^MW_n and that the class is 2 or 3; not what γ₂ and γ₃ are
 FREE_A1_DU = "Pdu"
 # the cokernel of the unit map 𝐊^MW_4 → 𝐆𝐖^4_4: a property of the cell (`IsUnitCokernelFour`), not a sheaf with a name
 UNIT_COKERNEL = "CokUnitGW44"
