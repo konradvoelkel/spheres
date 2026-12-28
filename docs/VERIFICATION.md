@@ -1272,3 +1272,24 @@ Three instances of Claude got the claims and the sources, wrote down their own d
 - **Not read**: the proof of the $\mathbb{P}^1$-Freudenthal theorem of Asok, Bachmann and Hopkins; whether $\operatorname{Spin}/\operatorname{Spin}_n$ satisfies its hypothesis was taken from `research/motivic-groups-proofs.md` §13.
 - **Test** (`tests/test_spin_second_sheaf.py`): the constants of finite order against $\pi_i(\operatorname{SO}(n))$. $\pi_{22}(\operatorname{SO}(20))=\mathbb{Z}/48\oplus\mathbb{Z}/4$ was no input. The test does not see the layers $\KM_j$, $j\geq1$.
   `tests/test_real_points.py` skips these entries, as $\mathbb{R}$ contains no algebraically closed subfield; the number of copies of $\W$ in high weights agrees with the real points for $5\leq m\leq8$. The $C_2$ atlas has no value in these degrees to compare with.
+
+## Log, 2026-12-28 (Claude, Opus 5.6): the first unstable sheaf of Spin_n splits
+
+The extensions by the stable sheaf in `mspin_unstable_*` are now direct sums in all weights; over every perfect field of characteristic $\neq2$ the same holds in some high weights (`mspin_first_unstable_contracted_odd_high`, `_contracted_odd_z`, `_witt_extension`, `_weight_m`, `_even_witt_0`, `_even_contracted_split`). The proof is ours: `research/motivic-groups-spin.md`, §7. Nobody has refereed it.
+
+- **Second reader** (another instance of Claude, asked to break the argument): every step confirmed. One general claim was false for $a=0$ and harmless; four steps were not said. It read all changed entries and compared the values with the tables of the note by a program of its own: no wrong value. Citations, dates and wording were corrected.
+- **The second sheaf**: the same reader compared the 39 entries of the log above with the note, 782 cells: no wrong value. In three weights an entry showed an extension that splits; since the log below all of them are direct sums. The same in `mspin_7_9_pi4_weight_5`.
+- **One step was found by the reader** and checked by the first session, by a shorter argument: the quotient $\mathbb{Z}/2$ splits off in characteristic $0$ (§7 (vi)).
+- **Sources**: no source was opened anew; the citations are those of the older entries, at the same locators.
+- **Not read**: the proofs in the sources, among them the $\mathbb{P}^1$-Freudenthal theorem of Asok, Bachmann and Hopkins; the form of $d_1$ in Röndigs–Østvær, Theorem 5.5 was taken from `research/motivic-groups-exceptional-lower.md`.
+- **Test** (`tests/test_spin_first_sheaf.py`): the finite constants as groups against $\pi_i(\operatorname{SO}(n))$. It would have seen $\mathbb{Z}/4$ in place of $(\mathbb{Z}/2)^2$. It does not see the sheaves $\KM_j$, $j\geq1$.
+
+## Log, 2026-12-28 (Claude, Opus 5.6): the second unstable sheaf of Spin_n splits
+
+The extensions by the stable sheaf in `mspin_second_unstable_*` are now direct sums in all weights, for $n\geq10$. For $\operatorname{Spin}_7$ and $\operatorname{Spin}_9$ the extension by $\KM_6/8$ alone does not split in weights $\leq4$ (`mspin_7_9_pi4_low`, `_weight_4`, `_weight_0`), though the whole sheaf has the stable sheaf as a summand. The proof is ours: `research/motivic-groups-spin-second.md`, §9. Nobody has refereed it.
+
+- **Second reader** (the same as in the log above): the result and all steps confirmed, except one wrong reason with a right conclusion (odd rank, $m\equiv2$); several steps were not said. It read all 39 statements and compared 782 cells with the note: no wrong value. Taken over, with the missing citations. It then read the corrected text and the new citations, and found the short way to $KO_3$ of an algebraically closed field (Corollary 4.3.4).
+- **Read for this**, statements only: Asok–Fasel, KO-degree (1403.4588v2), Theorem 2 and Corollary 3, which is Corollary 4.3.4 (pp. 3, 32); Weibel, *The K-book*, Chapter VI (2012; `efca16d77ed59873`), Theorem 1.6 (pp. 4–5), 4.3.1 and 4.3.2; Riou (0907.2710v2), Definition 6.2.3.9. The published versions were not compared.
+- **From standard facts**: the character of the half-spin representation, computed by hand by both sessions.
+- **Not read**: the proofs in the sources, as in the log above.
+- **Test**: `tests/test_spin_first_sheaf.py` now compares the finite constants of this sheaf too, as groups.

@@ -31,12 +31,12 @@ theorem mspin_first_unstable_witt (k : Type*) [Field k] [PerfectField k] (hchar 
   sorry
 -- ATLAS-STUB-END: mspin_first_unstable_witt
 
--- ATLAS-STUB-BEGIN: mspin_first_unstable_witt_extension  sha256:f538e8484aa4e5e3
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_witt_extension  sha256:691ad9406d490797
 /-- Atlas family `mspin_first_unstable_witt_extension`: $`\pi_{m-2}(\operatorname{Spin}_{2m-1})`, $`m\equiv1\pmod4`, in high weight.
 Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
-Value: W . W. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_witt_extension/). -/
+Value: W + W. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_witt_extension/). -/
 theorem mspin_first_unstable_witt_extension (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m b : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ m % 4 = 1 ∧ b ≥ m + 1) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (m - 2) + b) (h3 : 0 ≤ b) :
-    AbSheaf.IsExtension (WittSheafSm k) (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 2) + b)) b.toNat) (WittSheafSm k) := by
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 2) + b)) b.toNat) (AbSheaf.sum (WittSheafSm k) (WittSheafSm k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_first_unstable_witt_extension
@@ -221,12 +221,12 @@ theorem mspin_first_unstable_even_zero (k : Type*) [Field k] [CharZero k] (m b :
   sorry
 -- ATLAS-STUB-END: mspin_first_unstable_even_zero
 
--- ATLAS-STUB-BEGIN: mspin_first_unstable_weight_m  sha256:293d1b750fdce0c7
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_weight_m  sha256:439f55b1a60c4cdc
 /-- Atlas family `mspin_first_unstable_weight_m`: $`\pi_{m-2}(\operatorname{Spin}_{2m-1})`, $`m\equiv1\pmod4`, weight $`m`.
 Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
-Value: W . W. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_weight_m/). -/
+Value: W + W. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_weight_m/). -/
 theorem mspin_first_unstable_weight_m (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ m % 4 = 1) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (2 * m) - 2) (h3 : 0 ≤ m) :
-    AbSheaf.IsExtension (WittSheafSm k) (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((2 * m) - 2)) m.toNat) (WittSheafSm k) := by
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((2 * m) - 2)) m.toNat) (AbSheaf.sum (WittSheafSm k) (WittSheafSm k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_first_unstable_weight_m
@@ -251,12 +251,12 @@ theorem mspin_7_9_pi4_weight_4 (k : Type*) [Field k] [CharZero k] (hac : Contain
   sorry
 -- ATLAS-STUB-END: mspin_7_9_pi4_weight_4
 
--- ATLAS-STUB-BEGIN: mspin_7_9_pi4_weight_5  sha256:c7d0ca9afed5bf0e
+-- ATLAS-STUB-BEGIN: mspin_7_9_pi4_weight_5  sha256:341a2bcb937fba51
 /-- Atlas family `mspin_7_9_pi4_weight_5`: $`\pi_{9,5}(\operatorname{Spin}_7)` and $`\pi_{9,5}(\operatorname{Spin}_9)`.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `K^M_1/8 . GW^3_0 + K^M_2/2 + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_7_9_pi4_weight_5/). -/
+Value: `K^M_1/8 + Z/2 + K^M_2/2 + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_7_9_pi4_weight_5/). -/
 theorem mspin_7_9_pi4_weight_5 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (n : ℤ) (h : n = 7 ∨ n = 9) (h1 : 0 ≤ n) :
-    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 1) 8) X1 (GWSheaf k 3 0) ∧ AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) 9 5) (AbSheaf.sum (X1) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) 2) (AbSheaf.const k (ZMod 2)))) := by
+    AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) 9 5) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 8) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) 2) (AbSheaf.const k (ZMod 2))))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_7_9_pi4_weight_5
@@ -291,32 +291,32 @@ theorem mspin_unstable_even_m_2_mod_4_high (k : Type*) [Field k] [CharZero k] (h
   sorry
 -- ATLAS-STUB-END: mspin_unstable_even_m_2_mod_4_high
 
--- ATLAS-STUB-BEGIN: mspin_unstable_odd_m_low  sha256:876fb2401a59f04a
+-- ATLAS-STUB-BEGIN: mspin_unstable_odd_m_low  sha256:b2dd8da9813982f0
 /-- Atlas family `mspin_unstable_odd_m_low`: $`\pi_{m-1+b,b}(\operatorname{Spin}_{2m})`, $`m` odd.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_@{m+1-b}/4 . K^M_@{m-b}) . GW^@{-b}_@{m-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_unstable_odd_m_low/). -/
+Value: `K^M_@{m+1-b}/4 . K^M_@{m-b} + GW^@{-b}_@{m-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_unstable_odd_m_low/). -/
 theorem mspin_unstable_odd_m_low (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m b : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ m % 2 = 1 ∧ b ≥ 0 ∧ b ≤ m - 1) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (m - 1) + b) (h3 : 0 ≤ b) :
-    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k ((m + 1) - b)) 4) X1 (KMSm k (m - b)) ∧ AbSheaf.IsExtension (X1) (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((m - 1) + b)) b.toNat) (GWSheaf k (-b) (m - b)) := by
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k ((m + 1) - b)) 4) X1 (KMSm k (m - b)) ∧ AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((m - 1) + b)) b.toNat) (AbSheaf.sum (X1) (GWSheaf k (-b) (m - b))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_unstable_odd_m_low
 
--- ATLAS-STUB-BEGIN: mspin_unstable_odd_m_weight_m  sha256:52342f63269b9743
+-- ATLAS-STUB-BEGIN: mspin_unstable_odd_m_weight_m  sha256:b3dfaae5b19df4d3
 /-- Atlas family `mspin_unstable_odd_m_weight_m`: $`\pi_{2m-1,m}(\operatorname{Spin}_{2m})`, $`m` odd.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_1/4 + Z) . GW^@{-m}_0`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_unstable_odd_m_weight_m/). -/
+Value: `K^M_1/4 + Z + GW^@{-m}_0`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_unstable_odd_m_weight_m/). -/
 theorem mspin_unstable_odd_m_weight_m (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ m % 2 = 1) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (2 * m) - 1) (h3 : 0 ≤ m) :
-    AbSheaf.IsExtension (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 4) (ZSheaf k)) (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((2 * m) - 1)) m.toNat) (GWSheaf k (-m) 0) := by
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((2 * m) - 1)) m.toNat) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 4) (AbSheaf.sum (ZSheaf k) (GWSheaf k (-m) 0))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_unstable_odd_m_weight_m
 
--- ATLAS-STUB-BEGIN: mspin_unstable_odd_rank_even_m  sha256:af1a89144fa918dd
+-- ATLAS-STUB-BEGIN: mspin_unstable_odd_rank_even_m  sha256:0b241d3d70bdb710
 /-- Atlas family `mspin_unstable_odd_rank_even_m`: $`\pi_{m-2+b,b}(\operatorname{Spin}_{2m-1})`, $`m` even.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `K^M_@{m-b}/2 . GW^@{-b}_@{m-1-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_unstable_odd_rank_even_m/). -/
+Value: `K^M_@{m-b}/2 + GW^@{-b}_@{m-1-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_unstable_odd_rank_even_m/). -/
 theorem mspin_unstable_odd_rank_even_m (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m b : ℤ) (h : m ≥ 6 ∧ m < 1000 ∧ m % 2 = 0 ∧ b ≥ 0 ∧ b ≤ m - 1) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (m - 2) + b) (h3 : 0 ≤ b) :
-    AbSheaf.IsExtension (AbSheaf.modN (KMSm k (m - b)) 2) (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 2) + b)) b.toNat) (GWSheaf k (-b) ((m - 1) - b)) := by
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 2) + b)) b.toNat) (AbSheaf.sum (AbSheaf.modN (KMSm k (m - b)) 2) (GWSheaf k (-b) ((m - 1) - b))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_unstable_odd_rank_even_m
@@ -331,42 +331,42 @@ theorem mspin_7_9_pi3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k
   sorry
 -- ATLAS-STUB-END: mspin_7_9_pi3
 
--- ATLAS-STUB-BEGIN: mspin_first_unstable_contracted_odd  sha256:0a7e2e6eb2913276
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_contracted_odd  sha256:d2b4adc726720d7d
 /-- Atlas family `mspin_first_unstable_contracted_odd`: Contractions of $`\pi_{m-2}(\operatorname{Spin}_{2m-1})`, $`m` odd.
 Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: `I^@{m-b} . GW^@{-b}_@{m-1-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_contracted_odd/). -/
-theorem mspin_first_unstable_contracted_odd (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m b : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ m % 2 = 1 ∧ b ≥ 1 ∧ b ≤ m - 1) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (m - 2) + b) (h3 : 0 ≤ b) (h4 : 0 ≤ m - b) :
+theorem mspin_first_unstable_contracted_odd (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m b : ℤ) (h : m ≥ 7 ∧ m < 1000 ∧ b ≥ 1 ∧ ((m % 4 = 3 ∧ b ≤ m - 2) ∨ (m % 4 = 1 ∧ b ≤ m - 5))) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (m - 2) + b) (h3 : 0 ≤ b) (h4 : 0 ≤ m - b) :
     AbSheaf.IsExtension (FundamentalIdealPow k (Int.toNat (m - b))) (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 2) + b)) b.toNat) (GWSheaf k (-b) ((m - 1) - b)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_first_unstable_contracted_odd
 
--- ATLAS-STUB-BEGIN: mspin_unstable_even_m_low  sha256:1bf29a255f6400f5
+-- ATLAS-STUB-BEGIN: mspin_unstable_even_m_low  sha256:72d1677361d88edb
 /-- Atlas family `mspin_unstable_even_m_low`: $`\pi_{m-1+b,b}(\operatorname{Spin}_{2m})`, $`m` even.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^MW_@{m-b} + I^@{m+1-b}) . GW^@{-b}_@{m-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_unstable_even_m_low/). -/
+Value: `K^MW_@{m-b} + I^@{m+1-b} + GW^@{-b}_@{m-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_unstable_even_m_low/). -/
 theorem mspin_unstable_even_m_low (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m b : ℤ) (h : m ≥ 6 ∧ m < 1000 ∧ m % 2 = 0 ∧ b ≥ 0 ∧ b ≤ m - 1) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (m - 1) + b) (h3 : 0 ≤ b) (h4 : 0 ≤ (m + 1) - b) :
-    AbSheaf.IsExtension (AbSheaf.sum (KMWSm k (m - b)) (FundamentalIdealPow k (Int.toNat ((m + 1) - b)))) (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((m - 1) + b)) b.toNat) (GWSheaf k (-b) (m - b)) := by
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((m - 1) + b)) b.toNat) (AbSheaf.sum (KMWSm k (m - b)) (AbSheaf.sum (FundamentalIdealPow k (Int.toNat ((m + 1) - b))) (GWSheaf k (-b) (m - b)))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_unstable_even_m_low
 
--- ATLAS-STUB-BEGIN: mspin_unstable_even_m_weight_m  sha256:f334794431fc5c6b
+-- ATLAS-STUB-BEGIN: mspin_unstable_even_m_weight_m  sha256:d071cf6067acb72b
 /-- Atlas family `mspin_unstable_even_m_weight_m`: $`\pi_{2m-1,m}(\operatorname{Spin}_{2m})`, $`m` even.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(GW + I^1) . GW^@{-m}_0`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_unstable_even_m_weight_m/). -/
+Value: `GW + I^1 + GW^@{-m}_0`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_unstable_even_m_weight_m/). -/
 theorem mspin_unstable_even_m_weight_m (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 6 ∧ m < 1000 ∧ m % 2 = 0) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (2 * m) - 1) (h3 : 0 ≤ m) :
-    AbSheaf.IsExtension (AbSheaf.sum (GWSm k) (FundamentalIdealPow k 1)) (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((2 * m) - 1)) m.toNat) (GWSheaf k (-m) 0) := by
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((2 * m) - 1)) m.toNat) (AbSheaf.sum (GWSm k) (AbSheaf.sum (FundamentalIdealPow k 1) (GWSheaf k (-m) 0))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_unstable_even_m_weight_m
 
--- ATLAS-STUB-BEGIN: mspin_unstable_odd_rank_odd_m_weight_0  sha256:7399c6d1c23ec809
+-- ATLAS-STUB-BEGIN: mspin_unstable_odd_rank_odd_m_weight_0  sha256:39551f023f4402dd
 /-- Atlas family `mspin_unstable_odd_rank_odd_m_weight_0`: $`\pi_{m-2}(\operatorname{Spin}_{2m-1})`, $`m` odd.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `I^@{m} . GW^0_@{m-1}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_unstable_odd_rank_odd_m_weight_0/). -/
+Value: `I^@{m} + GW^0_@{m-1}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_unstable_odd_rank_odd_m_weight_0/). -/
 theorem mspin_unstable_odd_rank_odd_m_weight_0 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 7 ∧ m < 1000 ∧ m % 2 = 1) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ m - 2) (h3 : 0 ≤ m) :
-    AbSheaf.IsExtension (FundamentalIdealPow k m.toNat) (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat (m - 2)) 0) (GWSheaf k 0 (m - 1)) := by
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat (m - 2)) 0) (AbSheaf.sum (FundamentalIdealPow k m.toNat) (GWSheaf k 0 (m - 1))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_unstable_odd_rank_odd_m_weight_0
@@ -401,22 +401,22 @@ theorem mspin_first_unstable_even (k : Type*) [Field k] [PerfectField k] (hchar 
   sorry
 -- ATLAS-STUB-END: mspin_first_unstable_even
 
--- ATLAS-STUB-BEGIN: mspin_first_unstable_even_contracted  sha256:6bf52037293a284b
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_even_contracted  sha256:7f84aeeca7d21387
 /-- Atlas family `mspin_first_unstable_even_contracted`: Contractions of $`\pi_{m-1}(\operatorname{Spin}_{2m})`.
 Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: `D'_@{m}^(-@{b}) . GW^@{-b}_@{m-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_even_contracted/). -/
-theorem mspin_first_unstable_even_contracted (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m b : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ b ≥ 1 ∧ b ≤ m) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (m - 1) + b) (h3 : 0 ≤ b) :
+theorem mspin_first_unstable_even_contracted (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m b : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ b ≥ 1 ∧ b ≤ m ∧ (¬(m % 4 = 0 ∧ b ≥ m - 3)) ∧ (¬(m % 4 = 2 ∧ b = m))) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (m - 1) + b) (h3 : 0 ≤ b) :
     AbSheaf.IsExtension (AbSheaf.contracted (SpinEvenCokernel k m) b.toNat) (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((m - 1) + b)) b.toNat) (GWSheaf k (-b) (m - b)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_first_unstable_even_contracted
 
--- ATLAS-STUB-BEGIN: mspin_second_unstable_even_rank_0_mod_4_w0  sha256:55cff723b155e7f9
+-- ATLAS-STUB-BEGIN: mspin_second_unstable_even_rank_0_mod_4_w0  sha256:713f1f269d35eb83
 /-- Atlas family `mspin_second_unstable_even_rank_0_mod_4_w0`: $`\pi_{2m,m}(\operatorname{Spin}_{2m})`, $`m\equiv0\pmod4`, $`m\geq8`.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_3/2 + K^M_2/24 . K^M_1/2 + Z/2 + K^M_2/8 . K^M_1/2 + Z/2) . GW^@{-m}_1`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_even_rank_0_mod_4_w0/). -/
+Value: `K^M_3/2 + K^M_2/24 . K^M_1/2 + Z/2 + K^M_2/8 . K^M_1/2 + Z/2 + GW^@{-m}_1`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_even_rank_0_mod_4_w0/). -/
 theorem mspin_second_unstable_even_rank_0_mod_4_w0 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 8 ∧ m < 1000 ∧ m % 4 = 0) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ m) :
-    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 8) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 24) X2 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 2) (AbSheaf.sum (X2) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (AbSheaf.sum (X1) (AbSheaf.const k (ZMod 2)))))) (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat (2 * m)) m.toNat) (GWSheaf k (-m) 1) := by
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 8) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 24) X2 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat (2 * m)) m.toNat) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 2) (AbSheaf.sum (X2) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (AbSheaf.sum (X1) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (GWSheaf k (-m) 1)))))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_even_rank_0_mod_4_w0
@@ -441,22 +441,22 @@ theorem mspin_second_unstable_even_rank_0_mod_4_w2 (k : Type*) [Field k] [CharZe
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_even_rank_0_mod_4_w2
 
--- ATLAS-STUB-BEGIN: mspin_second_unstable_even_rank_0_mod_4_wm1  sha256:e7af403188e6e96f
+-- ATLAS-STUB-BEGIN: mspin_second_unstable_even_rank_0_mod_4_wm1  sha256:6aa8910dee72ca8a
 /-- Atlas family `mspin_second_unstable_even_rank_0_mod_4_wm1`: $`\pi_{2m-1,m-1}(\operatorname{Spin}_{2m})`, $`m\equiv0\pmod4`, $`m\geq8`.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_4/2 + K^M_3/24 . K^M_2/2 . K^M_1/2 + K^M_3/8 . K^M_2/2 . K^M_1/2) . GW^@{1-m}_2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_even_rank_0_mod_4_wm1/). -/
+Value: `K^M_4/2 + K^M_3/24 . K^M_2/2 . K^M_1/2 + K^M_3/8 . K^M_2/2 . K^M_1/2 + GW^@{1-m}_2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_even_rank_0_mod_4_wm1/). -/
 theorem mspin_second_unstable_even_rank_0_mod_4_wm1 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 8 ∧ m < 1000 ∧ m % 4 = 0) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (2 * m) - 1) (h3 : 0 ≤ m - 1) :
-    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 8) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X3 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 24) X4 (X3) ∧ AbSheaf.IsExtension (AbSheaf.sum (AbSheaf.modN (KMSm k 4) 2) (AbSheaf.sum (X4) (X2))) (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((2 * m) - 1)) (Int.toNat (m - 1))) (GWSheaf k (1 - m) 2) := by
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 8) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X3 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 24) X4 (X3) ∧ AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((2 * m) - 1)) (Int.toNat (m - 1))) (AbSheaf.sum (AbSheaf.modN (KMSm k 4) 2) (AbSheaf.sum (X4) (AbSheaf.sum (X2) (GWSheaf k (1 - m) 2)))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_even_rank_0_mod_4_wm1
 
--- ATLAS-STUB-BEGIN: mspin_second_unstable_even_rank_1_mod_4_w0  sha256:59ff401ecee0aff6
+-- ATLAS-STUB-BEGIN: mspin_second_unstable_even_rank_1_mod_4_w0  sha256:becda58aab0d201a
 /-- Atlas family `mspin_second_unstable_even_rank_1_mod_4_w0`: $`\pi_{2m,m}(\operatorname{Spin}_{2m})`, $`m\equiv1\pmod4`, $`m\geq5`.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_3/2 + K^M_2/12 + Z/4) . GW^@{-m}_1`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_even_rank_1_mod_4_w0/). -/
+Value: `K^M_3/2 + K^M_2/12 + Z/4 + GW^@{-m}_1`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_even_rank_1_mod_4_w0/). -/
 theorem mspin_second_unstable_even_rank_1_mod_4_w0 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ m % 4 = 1) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ m) :
-    AbSheaf.IsExtension (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) 12) (AbSheaf.const k (ZMod 4)))) (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat (2 * m)) m.toNat) (GWSheaf k (-m) 1) := by
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat (2 * m)) m.toNat) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) 12) (AbSheaf.sum (AbSheaf.const k (ZMod 4)) (GWSheaf k (-m) 1)))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_even_rank_1_mod_4_w0
@@ -481,12 +481,12 @@ theorem mspin_second_unstable_even_rank_1_mod_4_w2 (k : Type*) [Field k] [CharZe
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_even_rank_1_mod_4_w2
 
--- ATLAS-STUB-BEGIN: mspin_second_unstable_even_rank_1_mod_4_wm1  sha256:af2062ca3398db3c
+-- ATLAS-STUB-BEGIN: mspin_second_unstable_even_rank_1_mod_4_wm1  sha256:bb0e67976a46f124
 /-- Atlas family `mspin_second_unstable_even_rank_1_mod_4_wm1`: $`\pi_{2m-1,m-1}(\operatorname{Spin}_{2m})`, $`m\equiv1\pmod4`, $`m\geq5`.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_4/2 + K^M_3/12 + K^M_1/4) . GW^@{1-m}_2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_even_rank_1_mod_4_wm1/). -/
+Value: `K^M_4/2 + K^M_3/12 + K^M_1/4 + GW^@{1-m}_2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_even_rank_1_mod_4_wm1/). -/
 theorem mspin_second_unstable_even_rank_1_mod_4_wm1 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ m % 4 = 1) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (2 * m) - 1) (h3 : 0 ≤ m - 1) :
-    AbSheaf.IsExtension (AbSheaf.sum (AbSheaf.modN (KMSm k 4) 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 12) (AbSheaf.modN (KMSm k 1) 4))) (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((2 * m) - 1)) (Int.toNat (m - 1))) (GWSheaf k (1 - m) 2) := by
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((2 * m) - 1)) (Int.toNat (m - 1))) (AbSheaf.sum (AbSheaf.modN (KMSm k 4) 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 12) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 4) (GWSheaf k (1 - m) 2)))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_even_rank_1_mod_4_wm1
@@ -541,12 +541,12 @@ theorem mspin_second_unstable_even_rank_3_mod_4_wm1 (k : Type*) [Field k] [CharZ
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_even_rank_3_mod_4_wm1
 
--- ATLAS-STUB-BEGIN: mspin_second_unstable_even_rank_6_w0  sha256:c279244af5d602fe
+-- ATLAS-STUB-BEGIN: mspin_second_unstable_even_rank_6_w0  sha256:8c9f71e8a26eb26a
 /-- Atlas family `mspin_second_unstable_even_rank_6_w0`: $`\pi_{2m,m}(\operatorname{Spin}_{2m})`, $`m=6`.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_3/2 . K^M_2/24 + K^M_1/2 + Z/2 + K^M_2/4 . K^M_1/2 + Z/2) . GW^@{-m}_1`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_even_rank_6_w0/). -/
+Value: `K^M_3/2 . K^M_2/24 + K^M_1/2 + Z/2 + K^M_2/4 . K^M_1/2 + Z/2 + GW^@{-m}_1`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_even_rank_6_w0/). -/
 theorem mspin_second_unstable_even_rank_6_w0 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m = 6) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ m) :
-    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 4) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X2 (AbSheaf.modN (KMSm k 2) 24) ∧ AbSheaf.IsExtension (AbSheaf.sum (X2) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 2) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (AbSheaf.sum (X1) (AbSheaf.const k (ZMod 2)))))) (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat (2 * m)) m.toNat) (GWSheaf k (-m) 1) := by
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 4) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X2 (AbSheaf.modN (KMSm k 2) 24) ∧ AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat (2 * m)) m.toNat) (AbSheaf.sum (X2) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 2) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (AbSheaf.sum (X1) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (GWSheaf k (-m) 1)))))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_even_rank_6_w0
@@ -571,12 +571,12 @@ theorem mspin_second_unstable_even_rank_6_w2 (k : Type*) [Field k] [CharZero k] 
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_even_rank_6_w2
 
--- ATLAS-STUB-BEGIN: mspin_second_unstable_even_rank_6_wm1  sha256:b2daf926ed9a02ad
+-- ATLAS-STUB-BEGIN: mspin_second_unstable_even_rank_6_wm1  sha256:5f169ec42fc33028
 /-- Atlas family `mspin_second_unstable_even_rank_6_wm1`: $`\pi_{2m-1,m-1}(\operatorname{Spin}_{2m})`, $`m=6`.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_4/2 . K^M_3/24 + K^M_2/2 . K^M_1/2 + K^M_3/4 . K^M_2/2 . K^M_1/2) . GW^@{1-m}_2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_even_rank_6_wm1/). -/
+Value: `K^M_4/2 . K^M_3/24 + K^M_2/2 . K^M_1/2 + K^M_3/4 . K^M_2/2 . K^M_1/2 + GW^@{1-m}_2`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_even_rank_6_wm1/). -/
 theorem mspin_second_unstable_even_rank_6_wm1 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m = 6) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (2 * m) - 1) (h3 : 0 ≤ m - 1) :
-    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 4) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X3 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) 2) X4 (AbSheaf.modN (KMSm k 3) 24) ∧ AbSheaf.IsExtension (AbSheaf.sum (X4) (AbSheaf.sum (X3) (X2))) (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((2 * m) - 1)) (Int.toNat (m - 1))) (GWSheaf k (1 - m) 2) := by
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 4) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X3 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) 2) X4 (AbSheaf.modN (KMSm k 3) 24) ∧ AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((2 * m) - 1)) (Int.toNat (m - 1))) (AbSheaf.sum (X4) (AbSheaf.sum (X3) (AbSheaf.sum (X2) (GWSheaf k (1 - m) 2)))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_even_rank_6_wm1
@@ -611,12 +611,12 @@ theorem mspin_second_unstable_odd_rank_0_mod_4_high (k : Type*) [Field k] [CharZ
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_odd_rank_0_mod_4_high
 
--- ATLAS-STUB-BEGIN: mspin_second_unstable_odd_rank_0_mod_4_low  sha256:241f7542549fad82
+-- ATLAS-STUB-BEGIN: mspin_second_unstable_odd_rank_0_mod_4_low  sha256:01d227361752d503
 /-- Atlas family `mspin_second_unstable_odd_rank_0_mod_4_low`: $`\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})`, $`m\equiv0\pmod4`, $`m\geq8`, $`0\leq b\leq m-2`.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(I^@{m+1-b} + K^M_@{m-1-b}/2) . GW^@{-b}_@{m-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_odd_rank_0_mod_4_low/). -/
+Value: `I^@{m+1-b} + K^M_@{m-1-b}/2 + GW^@{-b}_@{m-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_odd_rank_0_mod_4_low/). -/
 theorem mspin_second_unstable_odd_rank_0_mod_4_low (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m b : ℤ) (h : m ≥ 8 ∧ m < 1000 ∧ m % 4 = 0 ∧ b ≥ 0 ∧ b ≤ m - 2) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (m - 1) + b) (h3 : 0 ≤ b) (h4 : 0 ≤ (m + 1) - b) :
-    AbSheaf.IsExtension (AbSheaf.sum (FundamentalIdealPow k (Int.toNat ((m + 1) - b))) (AbSheaf.modN (KMSm k ((m - 1) - b)) 2)) (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 1) + b)) b.toNat) (GWSheaf k (-b) (m - b)) := by
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 1) + b)) b.toNat) (AbSheaf.sum (FundamentalIdealPow k (Int.toNat ((m + 1) - b))) (AbSheaf.sum (AbSheaf.modN (KMSm k ((m - 1) - b)) 2) (GWSheaf k (-b) (m - b)))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_odd_rank_0_mod_4_low
@@ -651,12 +651,12 @@ theorem mspin_second_unstable_odd_rank_2_mod_4_high (k : Type*) [Field k] [CharZ
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_odd_rank_2_mod_4_high
 
--- ATLAS-STUB-BEGIN: mspin_second_unstable_odd_rank_2_mod_4_low  sha256:021c919d82a2fb67
+-- ATLAS-STUB-BEGIN: mspin_second_unstable_odd_rank_2_mod_4_low  sha256:9d7ad06dcaaada79
 /-- Atlas family `mspin_second_unstable_odd_rank_2_mod_4_low`: $`\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})`, $`m\equiv2\pmod4`, $`m\geq6`, $`0\leq b\leq m-2`.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_@{m+2-b}/2 + I^@{m+1-b} + K^M_@{m-1-b}/2) . GW^@{-b}_@{m-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_odd_rank_2_mod_4_low/). -/
+Value: `K^M_@{m+2-b}/2 + I^@{m+1-b} + K^M_@{m-1-b}/2 + GW^@{-b}_@{m-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_odd_rank_2_mod_4_low/). -/
 theorem mspin_second_unstable_odd_rank_2_mod_4_low (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m b : ℤ) (h : m ≥ 6 ∧ m < 1000 ∧ m % 4 = 2 ∧ b ≥ 0 ∧ b ≤ m - 2) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (m - 1) + b) (h3 : 0 ≤ b) (h4 : 0 ≤ (m + 1) - b) :
-    AbSheaf.IsExtension (AbSheaf.sum (AbSheaf.modN (KMSm k ((m + 2) - b)) 2) (AbSheaf.sum (FundamentalIdealPow k (Int.toNat ((m + 1) - b))) (AbSheaf.modN (KMSm k ((m - 1) - b)) 2))) (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 1) + b)) b.toNat) (GWSheaf k (-b) (m - b)) := by
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 1) + b)) b.toNat) (AbSheaf.sum (AbSheaf.modN (KMSm k ((m + 2) - b)) 2) (AbSheaf.sum (FundamentalIdealPow k (Int.toNat ((m + 1) - b))) (AbSheaf.sum (AbSheaf.modN (KMSm k ((m - 1) - b)) 2) (GWSheaf k (-b) (m - b))))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_odd_rank_2_mod_4_low
@@ -691,22 +691,22 @@ theorem mspin_second_unstable_odd_rank_2_mod_4_w2 (k : Type*) [Field k] [CharZer
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_odd_rank_2_mod_4_w2
 
--- ATLAS-STUB-BEGIN: mspin_second_unstable_odd_rank_2_mod_4_wm1  sha256:f2a735b8e0d4fe64
+-- ATLAS-STUB-BEGIN: mspin_second_unstable_odd_rank_2_mod_4_wm1  sha256:d8b2754c142b0930
 /-- Atlas family `mspin_second_unstable_odd_rank_2_mod_4_wm1`: $`\pi_{2m-2,m-1}(\operatorname{Spin}_{2m-1})`, $`m\equiv2\pmod4`, $`m\geq6`.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_3/2 + I^2 + Z/2) . GW^@{1-m}_1`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_odd_rank_2_mod_4_wm1/). -/
+Value: `K^M_3/2 + I^2 + Z/2 + GW^@{1-m}_1`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_odd_rank_2_mod_4_wm1/). -/
 theorem mspin_second_unstable_odd_rank_2_mod_4_wm1 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 6 ∧ m < 1000 ∧ m % 4 = 2) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (2 * m) - 2) (h3 : 0 ≤ m - 1) :
-    AbSheaf.IsExtension (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 2) (AbSheaf.sum (FundamentalIdealPow k 2) (AbSheaf.const k (ZMod 2)))) (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((2 * m) - 2)) (Int.toNat (m - 1))) (GWSheaf k (1 - m) 1) := by
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((2 * m) - 2)) (Int.toNat (m - 1))) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 2) (AbSheaf.sum (FundamentalIdealPow k 2) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (GWSheaf k (1 - m) 1)))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_odd_rank_2_mod_4_wm1
 
--- ATLAS-STUB-BEGIN: mspin_second_unstable_odd_rank_3_mod_4_low  sha256:e415129055cd50a5
+-- ATLAS-STUB-BEGIN: mspin_second_unstable_odd_rank_3_mod_4_low  sha256:ae61688c94f2f949
 /-- Atlas family `mspin_second_unstable_odd_rank_3_mod_4_low`: $`\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})`, $`m\equiv3\pmod4`, $`m\geq7`, $`0\leq b\leq m-2`.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_@{m+2-b}/2 . K^M_@{m+1-b}/8 . K^M_@{m-b}/2 . K^M_@{m-1-b}/2) . GW^@{-b}_@{m-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_odd_rank_3_mod_4_low/). -/
+Value: `K^M_@{m+2-b}/2 . K^M_@{m+1-b}/8 . K^M_@{m-b}/2 . K^M_@{m-1-b}/2 + GW^@{-b}_@{m-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_odd_rank_3_mod_4_low/). -/
 theorem mspin_second_unstable_odd_rank_3_mod_4_low (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m b : ℤ) (h : m ≥ 7 ∧ m < 1000 ∧ m % 4 = 3 ∧ b ≥ 0 ∧ b ≤ m - 2) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (m - 1) + b) (h3 : 0 ≤ b) :
-    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k (m - b)) 2) X1 (AbSheaf.modN (KMSm k ((m - 1) - b)) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k ((m + 1) - b)) 8) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k ((m + 2) - b)) 2) X3 (X2) ∧ AbSheaf.IsExtension (X3) (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 1) + b)) b.toNat) (GWSheaf k (-b) (m - b)) := by
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k (m - b)) 2) X1 (AbSheaf.modN (KMSm k ((m - 1) - b)) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k ((m + 1) - b)) 8) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k ((m + 2) - b)) 2) X3 (X2) ∧ AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 1) + b)) b.toNat) (AbSheaf.sum (X3) (GWSheaf k (-b) (m - b))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_odd_rank_3_mod_4_low
@@ -731,12 +731,12 @@ theorem mspin_second_unstable_odd_rank_3_mod_4_w1 (k : Type*) [Field k] [CharZer
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_odd_rank_3_mod_4_w1
 
--- ATLAS-STUB-BEGIN: mspin_second_unstable_odd_rank_3_mod_4_wm1  sha256:a7cff34cace0c63f
+-- ATLAS-STUB-BEGIN: mspin_second_unstable_odd_rank_3_mod_4_wm1  sha256:6b29a8358cf57000
 /-- Atlas family `mspin_second_unstable_odd_rank_3_mod_4_wm1`: $`\pi_{2m-2,m-1}(\operatorname{Spin}_{2m-1})`, $`m\equiv3\pmod4`, $`m\geq7`.
 Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
-Value: `(K^M_3/2 . K^M_2/8 . K^M_1/2 + Z/2) . GW^@{1-m}_1`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_odd_rank_3_mod_4_wm1/). -/
+Value: `K^M_3/2 . K^M_2/8 . K^M_1/2 + Z/2 + GW^@{1-m}_1`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_second_unstable_odd_rank_3_mod_4_wm1/). -/
 theorem mspin_second_unstable_odd_rank_3_mod_4_wm1 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 7 ∧ m < 1000 ∧ m % 4 = 3) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (2 * m) - 2) (h3 : 0 ≤ m - 1) :
-    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 8) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.sum (X2) (AbSheaf.const k (ZMod 2))) (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((2 * m) - 2)) (Int.toNat (m - 1))) (GWSheaf k (1 - m) 1) := by
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 8) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X2 (X1) ∧ AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((2 * m) - 2)) (Int.toNat (m - 1))) (AbSheaf.sum (X2) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (GWSheaf k (1 - m) 1))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_odd_rank_3_mod_4_wm1
@@ -760,5 +760,65 @@ theorem mspin_second_unstable_odd_rank_odd_m_w2 (k : Type*) [Field k] [CharZero 
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_odd_rank_odd_m_w2
+
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_contracted_odd_high  sha256:2df1c86c3d2ada6b
+/-- Atlas family `mspin_first_unstable_contracted_odd_high`: $`\pi_{m-2+b,b}(\operatorname{Spin}_{2m-1})`, $`m\equiv1\pmod4`, $`m-4\leq b\leq m-1`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `I^@{m-b} + GW^@{-b}_@{m-1-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_contracted_odd_high/). -/
+theorem mspin_first_unstable_contracted_odd_high (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m b : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ m % 4 = 1 ∧ b ≥ m - 4 ∧ b ≤ m - 1) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (m - 2) + b) (h3 : 0 ≤ b) (h4 : 0 ≤ m - b) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 2) + b)) b.toNat) (AbSheaf.sum (FundamentalIdealPow k (Int.toNat (m - b))) (GWSheaf k (-b) ((m - 1) - b))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_first_unstable_contracted_odd_high
+
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_contracted_odd_z  sha256:6608e79eb39bb57d
+/-- Atlas family `mspin_first_unstable_contracted_odd_z`: $`\pi_{2m-3,m-1}(\operatorname{Spin}_{2m-1})`, $`m\equiv3\pmod4`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: I^1 + Z. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_contracted_odd_z/). -/
+theorem mspin_first_unstable_contracted_odd_z (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m b : ℤ) (h : m ≥ 7 ∧ m < 1000 ∧ m % 4 = 3 ∧ b = m - 1) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (m - 2) + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 2) + b)) b.toNat) (AbSheaf.sum (FundamentalIdealPow k 1) (ZSheaf k)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_first_unstable_contracted_odd_z
+
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_even_witt_0  sha256:55235df0eafd6c30
+/-- Atlas family `mspin_first_unstable_even_witt_0`: $`\pi_{m-1}(\operatorname{Spin}_{2m})` in high weight, $`m\equiv0\pmod4`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: W + W + W. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_even_witt_0/). -/
+theorem mspin_first_unstable_even_witt_0 (k : Type*) [Field k] [CharZero k] (m b : ℤ) (h : m ≥ 8 ∧ m < 1000 ∧ m % 4 = 0 ∧ b ≥ m + 3) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (m - 1) + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((m - 1) + b)) b.toNat) (AbSheaf.sum (WittSheafSm k) (AbSheaf.sum (WittSheafSm k) (WittSheafSm k))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_first_unstable_even_witt_0
+
+-- ATLAS-STUB-BEGIN: mspin_unstable_even_m_0_mod_4_high  sha256:aa8c270f950c12ea
+/-- Atlas family `mspin_unstable_even_m_0_mod_4_high`: $`\pi_{m-1+b,b}(\operatorname{Spin}_{2m})`, $`m\equiv0\pmod4`, $`b=m+1`, $`m+2`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: W + W + W. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_unstable_even_m_0_mod_4_high/). -/
+theorem mspin_unstable_even_m_0_mod_4_high (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m b : ℤ) (h : m ≥ 8 ∧ m < 1000 ∧ m % 4 = 0 ∧ b ≥ m + 1 ∧ b ≤ m + 2) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (m - 1) + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((m - 1) + b)) b.toNat) (AbSheaf.sum (WittSheafSm k) (AbSheaf.sum (WittSheafSm k) (WittSheafSm k))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_unstable_even_m_0_mod_4_high
+
+-- ATLAS-STUB-BEGIN: mspin_unstable_odd_rank_odd_m_low  sha256:3c41860ee10c25c6
+/-- Atlas family `mspin_unstable_odd_rank_odd_m_low`: $`\pi_{m-2+b,b}(\operatorname{Spin}_{2m-1})`, $`m` odd, low weights.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `I^@{m-b} + GW^@{-b}_@{m-1-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_unstable_odd_rank_odd_m_low/). -/
+theorem mspin_unstable_odd_rank_odd_m_low (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m b : ℤ) (h : m ≥ 7 ∧ m < 1000 ∧ b ≥ 1 ∧ ((m % 4 = 3 ∧ b ≤ m - 2) ∨ (m % 4 = 1 ∧ b ≤ m - 5))) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ (m - 2) + b) (h3 : 0 ≤ b) (h4 : 0 ≤ m - b) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat ((m - 2) + b)) b.toNat) (AbSheaf.sum (FundamentalIdealPow k (Int.toNat (m - b))) (GWSheaf k (-b) ((m - 1) - b))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_unstable_odd_rank_odd_m_low
+
+-- ATLAS-STUB-BEGIN: mspin_first_unstable_even_contracted_split  sha256:c6dd523473933f9c
+/-- Atlas family `mspin_first_unstable_even_contracted_split`: Contractions of $`\pi_{m-1}(\operatorname{Spin}_{2m})` that split.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `D'_@{m}^(-@{b}) + GW^@{-b}_@{m-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_first_unstable_even_contracted_split/). -/
+theorem mspin_first_unstable_even_contracted_split (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m b : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ ((m % 4 = 0 ∧ b ≥ m - 3 ∧ b ≤ m) ∨ (m % 4 = 2 ∧ b = m))) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (m - 1) + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((m - 1) + b)) b.toNat) (AbSheaf.sum (AbSheaf.contracted (SpinEvenCokernel k m) b.toNat) (GWSheaf k (-b) (m - b))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_first_unstable_even_contracted_split
 
 end AtlasOfSpheres.MotivicSpin
