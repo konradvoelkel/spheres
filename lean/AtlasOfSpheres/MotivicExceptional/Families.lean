@@ -321,4 +321,14 @@ theorem mexc_pi2_contracted (k : Type*) [Field k] [PerfectField k] [Infinite k] 
   sorry
 -- ATLAS-STUB-END: mexc_pi2_contracted
 
+-- ATLAS-STUB-BEGIN: mexc_e_pi3  sha256:829e9aa75ace10a0
+/-- Atlas family `mexc_e_pi3`: $`\pi_3` of $`E_6`, $`E_7`, $`E_8`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `coker(K^MW_4 -> GW^4_4)`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e_pi3/). -/
+theorem mexc_e_pi3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n : ℤ) (h : n = 6 ∨ n = 7 ∨ n = 8) (h1 : 0 ≤ n) :
+    IsUnitCokernelFour k (UnstablePi k (MotExceptional k n.toNat) 3 0) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_e_pi3
+
 end AtlasOfSpheres.MotivicExceptional

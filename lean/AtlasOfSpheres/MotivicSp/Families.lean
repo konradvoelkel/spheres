@@ -391,4 +391,14 @@ theorem msp_third_unstable_odd_wm3 (k : Type*) [Field k] [CharZero k] (hac : Con
   sorry
 -- ATLAS-STUB-END: msp_third_unstable_odd_wm3
 
+-- ATLAS-STUB-BEGIN: msp_first_unstable_contracted  sha256:e6bdb901fa09fa79
+/-- Atlas family `msp_first_unstable_contracted`: Contractions of $`\pi_n(\operatorname{Sp}_n)`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `T'_@{n+2}^(-@{b}) . GW^@{2-b}_@{n+1-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/f/msp_first_unstable_contracted/). -/
+theorem msp_first_unstable_contracted (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n b : ℤ) (h : n ≥ 4 ∧ n < 1000 ∧ n % 2 = 0 ∧ b ≥ 1 ∧ b ≤ n + 1) (h1 : 0 ≤ n) (h2 : 0 ≤ n + b) (h3 : 0 ≤ b) :
+    AbSheaf.IsExtension (AbSheaf.contracted (TprimeSheaf k (n + 2)) b.toNat) (UnstablePi k (MotSp k n.toNat) (Int.toNat (n + b)) b.toNat) (GWSheaf k (2 - b) ((n + 1) - b)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_first_unstable_contracted
+
 end AtlasOfSpheres.MotivicSp

@@ -670,7 +670,7 @@ The kernel formula is wrong for $\pi_0$ (away from the base component the map on
   `MotivicStabilizationSet.lean`). They suspend first by $S^1$, then by $\mathbb{G}_m$, to a sphere $S^{2M,M}$. **Not proved**: that the result does not depend on $M$ or on the order of the suspensions; that in degree $0$ it agrees with the
   suspension of the groups one degree up. There is no homomorphism out of the level $a=b+1$ as such.
 - **`FA1Gm k`**, the symbol $\mathbf{F}^{\mathbb{A}^1}(1)$, is a structure and not a sheaf: a strongly $\mathbb{A}^1$-invariant sheaf of groups (Morel's Definition 7) with a pointed map from $\mathbb{G}_m$ through which every such map factors
-  uniquely (`StronglyA1Invariant.lean`). See §5.7 for what a statement with it says.
+  uniquely (`StronglyA1Invariant.lean`). See §5.7 for what a statement with it says. **`FA1GmSmash k n`** is the same on the sheaf of sets $\mathbb{G}_m^{\wedge n}$ (`GmSmashFree.lean`); it stands for Du's $\mathbf{P}_n$.
 
 #### 5.1.6 Stable motivic homotopy, η, completions and covers
 
@@ -722,6 +722,11 @@ All files are in `Theory/KTheory/`. There is no axiom for the Q-construction or 
 - **`KSpSheaf k n`** is $\mathbf{GW}^2_n$ by definition; that it is symplectic K-theory (arXiv 2507.21029v1, Proposition 2.1) is not proved.
 - **Asok and Fasel's sheaves** (`AsokFaselSheaves.lean`): `TprimeSheaf` ($\mathbf{T}'_n$, even $n\geq4$) is the cokernel of $\pi_{n-1}(\operatorname{Sp}_n)\to\pi_{n-1}(\operatorname{Sp}_n/\operatorname{Sp}_{n-2})$ (arXiv 1204.0770, §3), `FSheaf` ($\mathbf{F}_n$, odd $n\geq3$) that of
   $\pi_{n-1}(\operatorname{SL}_n/\operatorname{Sp}_{n-1})\to\pi_{n-1}(\operatorname{SL}_n/\operatorname{SL}_{n-1})$ (arXiv 1209.5631v4, proof of Theorem 4.3.1). So neither needs a map from $\mathbf{GW}$ to Milnor K-theory. For other $n$ they have no meaning. Their description by K-sheaves is not proved.
+  `AsokFaselS` ($\mathbf{S}_n$, even $n\geq4$) and `AsokFaselT` ($\mathbf{T}_n$, odd $n\geq3$) are the cokernel of $\pi_{n-1}(\operatorname{SL}_n)\to\pi_{n-1}(\operatorname{SL}_n/\operatorname{SL}_{n-1})$ (`FirstUnstableSheaves.lean`). The source (arXiv 1204.4538v3) defines $\mathbf{S}_n$ by a map
+  $\mathbf{K}^{\mathrm{Q}}_n\to\KM_n$ and $\mathbf{T}_n$ as a fibre product; **not proved**: that these are the same sheaves (its Lemma 3.5 and Theorem 3.14). `SpinOddCokernel` ($\mathbf{D}_m$) and `SpinEvenCokernel` ($\mathbf{D}'_m$) are the same cokernels for $\operatorname{Spin}_{2m-1}\subset\operatorname{Spin}_{2m+1}$ and
+  $\operatorname{Spin}_{2m}\subset\operatorname{Spin}_{2m+2}$.
+- **Contraction** (`Contraction.lean`): `AbSheaf.contracted F j` is $F_{-j}$, with $F_{-1}(U)=\ker(F(\mathbb{G}_m\times U)\to F(U))$, sheafified. **Not proved**: that this presheaf is a sheaf already, that contraction is exact, and that $\pi_{i+j,j}$ is the contraction of $\pi_i$ (Morel).
+- **The unit cokernel** (`IsUnitCokernelFour`): the unit map $\KMW_4\to\GWsh^4_4$ is not constructed. The statement says that the cell is the cokernel of some homomorphism whose contraction is an isomorphism; every such homomorphism is the unit map times a unit of $\GW(k)$, so the cokernel is the same (not proved).
 - **$\mathbf{KQ}$** (`HermitianKSpectrum.lean`): `KQ S` is a motivic spectrum from bounded complexes of based free modules on algebraic simplices; based, because a presheaf needs strict functoriality. **Proved**: the presheaves and the structure maps (the product with the Bott
   element). **Not proved**: that it is the $\mathbf{KQ}$ of the literature where $2$ is invertible. Four steps are missing: free and perfect complexes agree Nisnevich locally; the algebraic simplices are an $\mathbb{A}^1$-equivalence; the collapsed space is contractible; the form is the Bott
   element of $\mathbb{P}^1$. `PiF0KQ` and `PiKQ` are the homotopy sheaves of its effective and its very effective cover (§5.1.6).
@@ -844,8 +849,10 @@ The list with what a faithful statement needs: `research/lean-weaker-statements.
 - **Level** of an unstable motivic cell (§5.1.5): from the least degree $a-b$ the item allows, exact for a cell, for a family or rule the least over the integer points of a sample box that satisfy its hypotheses (if the sample misleads, `omega` fails and the file does not compile). Below the abelian level the cell is compared with
   the underlying sheaf of groups or sets of the value (`AbSheaf.toGrp`, `AbSheaf.toSet`), and an extension has no statement.
 - $\pi_0$ is not a group: a variable $i$ carries `[NeZero i]`. For $a=b$ the value $0$ of a $C_2$ cell is `Subsingleton`.
-- **$\mathbf{F}^{\mathbb{A}^1}$** has a rendering for the index $1$ only (others need the smash powers of $\mathbb{G}_m$), at the level of sheaves of groups: `∃ F : FA1Gm k, GrpSheaf.Iso (cell) F.obj`. That a free sheaf exists is part of the statement, not a hypothesis and not hidden in a definition (unlike the completed sphere, which a statement takes as
+- **$\mathbf{F}^{\mathbb{A}^1}$** has a rendering for the index $1$ only, at the level of sheaves of groups: `∃ F : FA1Gm k, GrpSheaf.Iso (cell) F.obj`. That a free sheaf exists is part of the statement, not a hypothesis and not hidden in a definition (unlike the completed sphere, which a statement takes as
   given). Any two are isomorphic (proved). The isomorphism is abstract: it does not name Morel's map $\theta\colon\mathbb{G}_m\to\pi_1^{\mathbb{A}^1}(\Sigma\mathbb{G}_m)$, and until `IsStronglyA1Invariant` is shown to pass to isomorphic sheaves it does not give in Lean that the cell itself is strongly $\mathbb{A}^1$-invariant.
+- **$\mathbf{P}_n$** (Du) is rendered the same way with `FA1GmSmash k n`. The statement also says that $\KMW_n$ is the abelianization of the cell (`GrpSheaf.HasAbelianization`) and that its nilpotence class is $2$ for even $n$ and $3$ for odd $n$ (`GrpSheaf.HasClass`). It does not say what the
+  terms of the lower central series are.
 - **$\mathbf{KQ}$, $\mathbf{kq}$**: `pi_f0KQ` and `pi_kq` are `PiF0KQ` and `PiKQ`, without a rendering where $2$ is not invertible (`TWO_NOT_INVERTIBLE`: $\operatorname{Spec}\mathbb{Z}$, characteristic 2). The two items there (Röndigs, arXiv 2610.03069v2) take $\mathbf{KQ}$ from Calmès–Harpaz–Nardin, built on homotopy
   symmetric forms (his §4, first sentence, and the proof of Proposition 4.6); ours has the symmetric forms of Schlichting's complexes, and that the two agree there is a theorem we do not have.
 

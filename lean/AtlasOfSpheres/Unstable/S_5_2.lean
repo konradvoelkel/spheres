@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Interface.Motivic
+import AtlasOfSpheres.Interface.MotivicFree
 
 /-!
 # Atlas statements: `S^{5,2}`

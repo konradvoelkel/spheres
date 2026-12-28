@@ -712,6 +712,42 @@ def test_a_quotient_of_a_symbol_in_a_completed_value() -> None:
         assert ex.value.category == "localized"
 
 
+def test_the_cokernels_of_the_first_unstable_groups() -> None:
+    """𝐒, 𝐓, 𝐓', 𝐃 and 𝐃' are cokernels of π(G) → π(G/H) (FirstUnstableSheaves.lean), 𝐒 only for even and 𝐓 only
+    for odd index; the ones with a second index are contracted."""
+    blocks, _ = L.inventory(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    odd = by["msl_first_unstable_odd"]
+    assert "(AsokFaselS k (n + 1))" in odd.statement
+    assert "n % 2 = 1" in odd.binders
+    even = by["msl_first_unstable_even_contracted"]
+    assert (
+        "(AbSheaf.contracted (AsokFaselT k (n + 1)) b.toNat)" in even.statement
+    )
+    assert "n % 2 = 0" in even.binders
+    used = {b.key for b in blocks if "AsokFaselS k" in b.statement}
+    assert used == {
+        "msl_first_unstable_odd",
+        "msl_first_unstable_odd_contracted",
+        "mexc_g2_pi2_weight_1",
+    }
+    assert by["mexc_e_pi3"].statement == (
+        "IsUnitCokernelFour k (UnstablePi k (MotExceptional k n.toNat) 3 0)"
+    )
+
+
+def test_the_free_sheaf_of_groups_on_a_smash_power() -> None:
+    """Du's 𝐏_n: the universal property, the abelianization and the nilpotence class of one and the same cell."""
+    by = {b.key: b for b in L.inventory(DOM, PLAIN)[0]}
+    cell = "(UnstablePiGrp k (MotSphere k (Int.toNat (1 + i)) i.toNat) 1 0)"
+    for key in ("pi1_s1_gm_even", "pi1_s1_gm_odd"):
+        assert by[key].statement == (
+            f"(∃ F : FA1GmSmash k i.toNat, GrpSheaf.Iso {cell} F.obj) ∧ "
+            f"GrpSheaf.HasAbelianization {cell} (KMWSm k i) ∧ "
+            f"GrpSheaf.HasClass {cell} (if i % 2 = 0 then 2 else 3)"
+        )
+
+
 def test_the_free_strongly_a1_invariant_sheaf_of_groups() -> None:
     """`F^A1(1)` is a structure with the universal property, not a sheaf with a name: the cell is the sheaf of
     groups of one, and that one exists is a part of the statement. Only for the index 1, and only for a cell

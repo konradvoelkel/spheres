@@ -601,4 +601,44 @@ theorem msl_second_unstable_w0_even_not_8 (k : Type*) [Field k] [CharZero k] (ha
   sorry
 -- ATLAS-STUB-END: msl_second_unstable_w0_even_not_8
 
+-- ATLAS-STUB-BEGIN: msl_first_unstable_even  sha256:27b0c1becbdadbb2
+/-- Atlas family `msl_first_unstable_even`: $`\pi_{n-1}(\operatorname{SL}_n)`, $`n` even.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `T_@{n+1} . K^Q_@{n}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_first_unstable_even/). -/
+theorem msl_first_unstable_even (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n : ℤ) (h : n ≥ 4 ∧ n < 1000 ∧ n % 2 = 0) (h1 : 0 ≤ n) (h2 : 0 ≤ n - 1) :
+    AbSheaf.IsExtension (AsokFaselT k (n + 1)) (UnstablePi k (MotSL k n.toNat) (Int.toNat (n - 1)) 0) (KQSheaf k n) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_first_unstable_even
+
+-- ATLAS-STUB-BEGIN: msl_first_unstable_even_contracted  sha256:1087158901ed0c36
+/-- Atlas family `msl_first_unstable_even_contracted`: Contractions of $`\pi_{n-1}(\operatorname{SL}_n)`, $`n` even.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `T_@{n+1}^(-@{b}) . K^Q_@{n-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_first_unstable_even_contracted/). -/
+theorem msl_first_unstable_even_contracted (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n b : ℤ) (h : n ≥ 4 ∧ n < 1000 ∧ n % 2 = 0 ∧ b ≥ 1 ∧ b ≤ n) (h1 : 0 ≤ n) (h2 : 0 ≤ (n - 1) + b) (h3 : 0 ≤ b) :
+    AbSheaf.IsExtension (AbSheaf.contracted (AsokFaselT k (n + 1)) b.toNat) (UnstablePi k (MotSL k n.toNat) (Int.toNat ((n - 1) + b)) b.toNat) (KQSheaf k (n - b)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_first_unstable_even_contracted
+
+-- ATLAS-STUB-BEGIN: msl_first_unstable_odd  sha256:8543f21be6f85af4
+/-- Atlas family `msl_first_unstable_odd`: $`\pi_{n-1}(\operatorname{SL}_n)`, $`n` odd.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `S_@{n+1} . K^Q_@{n}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_first_unstable_odd/). -/
+theorem msl_first_unstable_odd (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n : ℤ) (h : n ≥ 3 ∧ n < 1000 ∧ n % 2 = 1) (h1 : 0 ≤ n) (h2 : 0 ≤ n - 1) :
+    AbSheaf.IsExtension (AsokFaselS k (n + 1)) (UnstablePi k (MotSL k n.toNat) (Int.toNat (n - 1)) 0) (KQSheaf k n) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_first_unstable_odd
+
+-- ATLAS-STUB-BEGIN: msl_first_unstable_odd_contracted  sha256:59508ad6209d107f
+/-- Atlas family `msl_first_unstable_odd_contracted`: Contractions of $`\pi_{n-1}(\operatorname{SL}_n)`, $`n` odd.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
+Value: `S_@{n+1}^(-@{b}) . K^Q_@{n-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_first_unstable_odd_contracted/). -/
+theorem msl_first_unstable_odd_contracted (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n b : ℤ) (h : n ≥ 3 ∧ n < 1000 ∧ n % 2 = 1 ∧ b ≥ 1 ∧ b ≤ n - 2) (h1 : 0 ≤ n) (h2 : 0 ≤ (n - 1) + b) (h3 : 0 ≤ b) :
+    AbSheaf.IsExtension (AbSheaf.contracted (AsokFaselS k (n + 1)) b.toNat) (UnstablePi k (MotSL k n.toNat) (Int.toNat ((n - 1) + b)) b.toNat) (KQSheaf k (n - b)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_first_unstable_odd_contracted
+
 end AtlasOfSpheres.MotivicSL

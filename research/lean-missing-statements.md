@@ -13,10 +13,10 @@ Package 2 needs even less theory than package 1. It comes second because almost 
 | 2 | Known orders, and other renderings | 182 | none | done | |
 | 3 | Maps between split groups | 10 | small | done | |
 | 4 | Complex realization of split groups | 8 | medium | done | |
-| 5 | Groups with an involution | 27 | medium | large | medium |
-| 6 | Cokernel sheaves of the first unstable groups | 14 | medium | medium | medium |
+| 5 | Groups with an involution | 27 | medium | done | |
+| 6 | Cokernel sheaves of the first unstable groups | 13 | medium | done | |
 | 7 | Motivic cohomology sheaves | 108 | large | very large | high |
-| 8 | $K^{\mathrm{ind}}$ and its relatives | 30 | medium, after 7 for four items | medium | high |
+| 8 | $K^{\mathrm{ind}}$ and its relatives | 31 | medium, after 7 for four items | medium | high |
 | 9 | $KO$, $KU$ and the $K(1)$-local sphere | 35 | large | large | medium |
 | 10 | Maps after completion, and the stable $J$ | 16 | medium | large | high |
 | 11 | Single symbols | 6 | with named hypotheses | small | medium |
@@ -66,11 +66,15 @@ Built on 2026-12-28; SPEC §5.1.3 has the definitions. The generator now counts 
 - **Weaker than the entry:** `c2spin_4_splitting` and `c2spin_8_splitting` leave out the cells with $a=b$, where Lean has only a pointed set. `c2spin_pi1` and `c2spin_connected` are stated for finite $n$, not for the row $n=\infty$.
 - **Not proved:** what the fixed groups of $\operatorname{Spin}(n)$ and of $G_2$ to $E_8$ are, and that the compact groups with involution are the complex points of the split groups.
 
-### 6. Cokernel sheaves of the first unstable groups (14)
+### 6. Cokernel sheaves of the first unstable groups (13, done)
 
-- **Items:** those with `SAF`, `SAFc`, `TAF`, `TAFc`, `Tprimec`, `DWendt`, `DWendtc`, `DWendtp`, `DWendtpc` and `CokUnitGW44`, and `pi1_s1_gm_even`, `pi1_s1_gm_odd` (`Pdu`).
-- **Missing:** cokernels of named maps, and their contractions. The maps of Asok–Fasel are Chern classes from $K$-theory sheaves; `CokUnitGW44` needs the unit $K^{MW}_4\to GW^4_4$; the ones for $\operatorname{Spin}$ need boundary maps of fibre sequences. `Pdu` is the free strongly $\mathbb{A}^1$-invariant sheaf of groups on $\mathbb{G}_m^{\wedge n}$, to be stated by its universal property.
-- **Risk:** a cokernel "of the map" is the wrong sheaf if the map is another one. Where the source only proves an exact sequence, state the exact sequence.
+Built on 2026-12-28; SPEC §5.1 and §5.7 have the definitions. The generator now counts 8086 statements and 431 items without one, 4 of these with an open value.
+
+- **The cokernels:** $\mathbf{S}_n$, $\mathbf{T}_n$, $\mathbf{D}_m$ and $\mathbf{D}'_m$ are cokernels of $\pi_i(G)\to\pi_i(G/H)$, like $\mathbf{T}'_n$ (`FirstUnstableSheaves.lean`), so no Chern class or boundary map is needed. Contraction is a functor of sheaves (`Contraction.lean`).
+- **The unit $K^{MW}_4\to GW^4_4$** is not constructed. The statement asks for a homomorphism whose contraction is an isomorphism, which fixes the cokernel.
+- **$\mathbf{P}_n$** has its universal property on $\mathbb{G}_m^{\wedge n}$, its abelianization and its nilpotence class (`GmSmashFree.lean`).
+- **Weaker than the entry:** `pi1_s1_gm_even` and `pi1_s1_gm_odd` do not describe $\gamma_2$ and $\gamma_3$ by Milnor–Witt K-theory. The items with $\mathbf{T}_n$ do not say that it is the fibre product of $\mathbf{I}^n$ and $\mathbf{S}_n$, those with $\mathbf{S}_n$ not that it is a quotient of $K^M_n/(n-1)!$, and those with $\mathbf{D}_m$ and $\mathbf{D}'_m$ not which K-theory sheaves they are quotients of.
+- **Moved to package 8:** `mexc_g2_pi2`, whose value also has $K^{\mathrm{ind}}_3$.
 
 ### 7. Motivic cohomology sheaves (108)
 
@@ -80,9 +84,9 @@ Built on 2026-12-28; SPEC §5.1.3 has the definitions. The generator now counts 
 - **How to see that it is right:** $\mathcal{H}^{0,0}=\mathbb{Z}$, $\mathcal{H}^{s,0}=0$ for $s\ne0$, $\mathcal{H}^{1,1}=\mathbb{G}_m$, $\mathcal{H}^{s,w}=0$ for $s>w$, and $\mathcal{H}^{w,w}(F)=K^M_w(F)$ on fields.
 - **First step:** a note that compares both ways, for Konrad to decide.
 
-### 8. $K^{\mathrm{ind}}$ and its relatives (30)
+### 8. $K^{\mathrm{ind}}$ and its relatives (31)
 
-- **Items:** 26 with `Kind`, the cokernel of $K^M_n\to K^Q_n$; four with `Klow`.
+- **Items:** 27 with `Kind`, among them `mexc_g2_pi2` from package 6, the cokernel of $K^M_n\to K^Q_n$; four with `Klow`.
 - **Missing:** the map from Milnor to Quillen $K$-theory, so products on our $K$-theory of rings, or at least the products of units. `Klow` also needs pieces of the motivic spectral sequence and so package 7.
 - **How to see that it is right:** the map is an isomorphism for $n=0,1$ and sends $\{a,b\}$ to the known Steinberg symbol for $n=2$.
 - **Risk:** to define the map only by its values on symbols hides that it respects the Steinberg relation, which has to be proved.

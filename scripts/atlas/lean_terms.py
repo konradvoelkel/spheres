@@ -135,6 +135,18 @@ SHEAF_OVER_RING_LEAN = {
 # symbols of sheaves with a Lean definition that the vocabulary (`lean`) does not name
 SYMBOL_SHEAF_LEAN = {
     "KMWmod12h": "KMWMod12h {k} #0",
+    # the cokernels of π(G) → π(G/H) for the first unstable groups, and their contractions
+    # (Interface/MotivicGroups.lean); `AsokFaselS` is 𝐒_n for even n and `AsokFaselT` is 𝐓_n for odd n,
+    # the only indices in the data
+    "SAF": "AsokFaselS {k} #0",
+    "SAFc": "AbSheaf.contracted (AsokFaselS {k} #0) nat#1",
+    "TAF": "AsokFaselT {k} #0",
+    "TAFc": "AbSheaf.contracted (AsokFaselT {k} #0) nat#1",
+    "Tprimec": "AbSheaf.contracted (TprimeSheaf {k} #0) nat#1",
+    "DWendt": "SpinOddCokernel {k} #0",
+    "DWendtc": "AbSheaf.contracted (SpinOddCokernel {k} #0) nat#1",
+    "DWendtp": "SpinEvenCokernel {k} #0",
+    "DWendtpc": "AbSheaf.contracted (SpinEvenCokernel {k} #0) nat#1",
 }
 
 
@@ -190,6 +202,11 @@ TWO_NOT_INVERTIBLE = frozenset({"Spec_Z", "char2_field"})
 # that there is such a structure with the cell as its sheaf of groups, so that one exists is a part of the
 # statement and no hypothesis of it (SPEC §5)
 FREE_A1 = "FA1"
+# Du's 𝐏_n = 𝐅^{𝔸¹}(n), n ≥ 3, by the universal property on 𝔾ₘ^{∧ n} (`FA1GmSmash`, Interface/MotivicFree.lean); the
+# statement also says what the value's extension says: the abelianization 𝐊^MW_n and the class, 2 or 3
+FREE_A1_DU = "Pdu"
+# the cokernel of the unit map 𝐊^MW_4 → 𝐆𝐖^4_4: a property of the cell (`IsUnitCokernelFour`), not a sheaf with a name
+UNIT_COKERNEL = "CokUnitGW44"
 KQ_SYMBOLS = frozenset({"pi_kq", "pi_f0KQ"})
 # symbols that are a group defined for every commutative ring, with no sheaf behind them: the naive Milnor–Witt
 # K-theory of the base ring is the degree-n part of Morel's presentation over it (MilnorWitt.lean)
@@ -1561,6 +1578,8 @@ def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
         return _iso_below_abelian(sub, lhs, t, value, level, ctx)
     if isinstance(t, T.Unknown) or known_end(t):
         return bounds_statement(lhs, value, level, ctx)
+    if isinstance(t, T.Sym) and t.id == UNIT_COKERNEL and level == "sheaf":
+        return f"IsUnitCokernelFour {need_field(ctx, 'a sheaf')} ({lhs})"
     if level == "sheaf":
         if isinstance(t, T.Ext):
             a, b = sheaf(t.sub, ctx), sheaf(t.quot, ctx)
@@ -1669,8 +1688,8 @@ def _localized_with_extension(
 
 def _free_a1(sub: str, lhs: str, t: T.Sym, level: str, ctx: Ctx) -> str:
     """`iso` for a cell of groups whose value is `F^A1(1)`: there is a free strongly 𝔸¹-invariant sheaf of groups
-    on 𝔾ₘ whose sheaf of groups is the cell. Other indices would need the smash powers of 𝔾ₘ as pointed sheaves
-    of sets, which Lean does not have."""
+    on 𝔾ₘ whose sheaf of groups is the cell. Other indices, which no value has,
+    would use `FA1GmSmash` (`_free_a1_du`)."""
     if sub != "Grp" or level != "sheaf":
         raise Unexpressible(
             f"symbol {t.id} is a sheaf of groups, and the cell is not stated as one",
@@ -1689,6 +1708,23 @@ def _free_a1(sub: str, lhs: str, t: T.Sym, level: str, ctx: Ctx) -> str:
     return f"∃ F : FA1Gm {k}, GrpSheaf.Iso ({lhs}) F.obj"
 
 
+def _free_a1_du(sub: str, lhs: str, t: T.Sym, level: str, ctx: Ctx) -> str:
+    """`iso` for a cell of groups whose value is `P_n`: the cell is a free strongly 𝔸¹-invariant sheaf of groups on
+    𝔾ₘ^{∧ n}, its abelianization is 𝐊^MW_n, and its nilpotence class is 2 for even n and 3 for odd n."""
+    if sub != "Grp" or level != "sheaf" or ctx.loc is not None:
+        raise Unexpressible(
+            f"symbol {t.id} is a sheaf of groups, and the cell is not stated as one",
+            "symbol",
+        )
+    n, pi = ix_of(t.idx[0], ctx), f"({lhs})"
+    kmw = _fill(SHEAF_LEAN["KMW"], t.idx, ctx)
+    return (
+        f"(∃ F : FA1GmSmash {need_field(ctx, 'a sheaf')} {nexpr(n, ctx)}, GrpSheaf.Iso {pi} F.obj) ∧ "
+        f"GrpSheaf.HasAbelianization {pi} ({kmw}) ∧ "
+        f"GrpSheaf.HasClass {pi} (if {zexpr(n)} % 2 = 0 then 2 else 3)"
+    )
+
+
 def _iso_below_abelian(
     sub: str, lhs: str, t: T.Term, value: Value, level: str, ctx: Ctx
 ) -> str:
@@ -1697,6 +1733,8 @@ def _iso_below_abelian(
     what = "sets" if sub == "Set" else "groups"
     if isinstance(t, T.Sym) and t.id == FREE_A1:
         return _free_a1(sub, lhs, t, level, ctx)
+    if isinstance(t, T.Sym) and t.id == FREE_A1_DU:
+        return _free_a1_du(sub, lhs, t, level, ctx)
     if isinstance(t, T.Unknown):
         if level == "sheaf" and (sub == "Set" or not value.bounds):
             raise _unexpressible(t)

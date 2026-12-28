@@ -220,7 +220,7 @@ the bottom up. A changed proof in a module does not rebuild the modules that imp
 
 What the generated statements are written with. `Interface/` has one file per atlas, and a generated file imports only its own, so that work on one
 atlas does not rebuild the statements of the others: `Values.lean` (the groups and functions that values denote), `Classical.lean` (with the étale
-atlas), `Groups.lean`, `Equivariant.lean`, `EquivariantGroups.lean`, `Motivic.lean`, `MotivicGroups.lean`, `Maps.lean`. `Core.lean` imports them all but `EquivariantGroups.lean` and `MotivicGroups.lean`; start there.
+atlas), `Groups.lean`, `Equivariant.lean`, `EquivariantGroups.lean`, `Motivic.lean`, `MotivicFree.lean`, `MotivicGroups.lean`, `Maps.lean`. `Core.lean` imports them all but `EquivariantGroups.lean`, `MotivicFree.lean` and `MotivicGroups.lean`; start there.
 
 | File | What it is |
 |---|---|
@@ -510,6 +510,8 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `BaseSections.lean` | The sections over the base of a Nisnevich sheafification |
 | `EtaMotivic.lean` | Multiplication by `η`, and the homotopy sheaves of the `η`-periodic sphere |
 | `GmLaurent.lean` | Invertible functions on `𝔾ₘ × V`, `𝔾ₘ × 𝔾ₘ × V` and `𝔸¹ × V`, by Laurent polynomials |
+| `Contraction.lean` | The contraction `F₋₁(U) = ker (F(𝔾ₘ × U) → F(U))` of a Nisnevich sheaf of abelian groups, as a functor, and its iterates |
+| `GmSmashFree.lean` | The pointed sheaf of sets `𝔾ₘ^{∧ n}` and the free strongly `𝔸¹`-invariant sheaf of groups on it, by the universal property; the nilpotence class and the abelianization of a sheaf of groups |
 | `GmProduct.lean` | The functor `𝔾ₘ × -` on the site of smooth separated schemes of finite type |
 | `GmSheaf.lean` | The sheaf `𝔾ₘ` on smooth schemes |
 | `LaurentUnits.lean` | Units of Laurent polynomial rings over a reduced ring |
@@ -646,6 +648,7 @@ use Morel's axioms (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltratio
 |---|---|
 | `AlgebraicSimplices.lean` | The algebraic simplices |
 | `AsokFaselSheaves.lean` | Asok–Fasel's sheaves `𝐓'_{2n+2}` and `𝐅_{2n+1}` |
+| `FirstUnstableSheaves.lean` | The cokernels of `π(G) → π(G/H)` for `SL_{n-1} ⊂ SL_n` (Asok–Fasel's `𝐒_n` for even `n`, `𝐓_n` for odd `n`) and for `Spin_n ⊂ Spin_{n+2}` |
 | `BasedFreeModules.lean` | Free modules with a coded basis |
 | `BottForm.lean` | The Bott form on the two-term complex of a function |
 | `ComplexDuality.lean` | The shifted dualities of cochain complexes |

@@ -54,7 +54,7 @@ INTERFACE = {
     "Exceptional": "Groups",
     "C2Stable": "Equivariant",
     "C2Unstable": "Equivariant",
-    "Unstable": "Motivic",
+    "Unstable": "MotivicFree",
     "MotivicStable": "Motivic",
     "EtaPeriodic": "Motivic",
     "MotivicSL": "MotivicGroups",
