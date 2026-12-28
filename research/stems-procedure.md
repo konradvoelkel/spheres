@@ -264,7 +264,7 @@ An estimate, not a measurement: with the rules of §7, up to 98 % of the differe
 |---|---|---|---|
 | 1 | *Done:* premises in the ledger, `facts.csv` (§4) | no new verdict; without it nothing further can be trusted or checked | small |
 | 2 | *Done, but not for orders of stems:* exactness for τ, then extensions across τ | hoped for up to 41 of the 103 missing to stem 80; it brought 18 | medium; needs stems where little is open |
-| 3 | *Done, §11:* full Leibniz rule for one class of degree at most 60. Not done: all classical $d_2$ as a table | hoped for up to 8 of 23 differentials; §11 has what it brought | for the $d_2$: a table from another program |
+| 3 | *Done, §11 and §12:* full Leibniz rule for one class of degree at most 60; all classical $d_2$ as a table; products by permanent classes on the cofibres | hoped for up to 8 of 23 differentials; §11 has what it brought | done |
 | 4 | Differentials from hidden extensions in $C\tau$, for τ-multiples too | 4 of 23 differentials, 15 of the missing extensions | medium |
 | 5 | mmf over $\mathbb C$ | 1 of 23 differentials, 15 extensions | large: φ, Ext over the motivic $A(2)$ beyond 140 |
 | 6 | Generalized Leibniz rule with the test for crossings, Moss's theorem | brackets as facts, the basis for shuffles | large: here a general engine pays |
@@ -343,10 +343,59 @@ Of the 48 new factors the permanent ones are used as in rule P too, for instance
 - **Replay:** all 1,099,794 facts of the run to stem 96 with 78 factors follow from their premises alone, and all 1,069,874 of the run with 30. The runs to stem 112 were not replayed.
 - **Mutations:** of 20 changes to the rule that take a condition out, the tests find 17; the other three change no result.
 
-**Not done.** Products on the cofibres of 2, η, ν ($d_r(ym)=d_r(y)m+y\,d_r(m)$); pairs in which both classes have degree above 60; a table of all classical $d_2$. A run to stem 112 with the classical data. The proof trees were not read one by one, and no second reader has seen the rule.
+**Not done.** The Leibniz rule on the cofibres of 2, η, ν for a $y$ that is not permanent ($d_r(ym)=d_r(y)m+y\,d_r(m)$; for permanent $y$ see §12); pairs in which both classes have degree above 60. A run to stem 112 with the classical data. The proof trees were not read one by one, and no second reader has seen the rule.
 
 ```bash
 uv run python scripts/stems/spectra_tables.py --tables DIR --cofibre DIR --complexes DIR --products DIR --more-products DIR --product 60 --duality orders --groups FILE --groups-cofibre DIR --max-stem 96 --out OUT     # 9 minutes, 4.7 GB; to stem 112 37 minutes, 7.9 GB
+```
+
+## 12. The classical $d_2$ as a table, and products on the cofibres
+
+*Built 2026-12-28. Neither uses the rule of §11. The arguments are ours and nobody has refereed them; the counts were only computed.*
+
+### The classical $d_2$
+
+`scripts/tables/ext_d2_classical.py` writes the published $d_2$ (Beauvais-Feisthauer, Chatham, Chua, Zenodo 8021736) in our basis. Their basis is another one, and nothing says which class is which. The program does not guess:
+
+1. At $\tau=1$ the comparison of the two copies of Ext is a ring isomorphism $\varphi$. For each factor $f$ of our table that is alone in its bidegree, $\varphi(f)$ is the one nonzero class there. So $\varphi(1)=1$ and $\varphi(fx)=\varphi(f)\varphi(x)$ for all $x$. These are linear equations over $\mathbb F_2$ for the matrices of $\varphi$, all bidegrees together.
+2. For a class $x$ of ours the table lists $\varphi^{-1}d_2\varphi(x)$ for *every* solution $\varphi$ that is invertible in the two bidegrees. The true value is on the list. One entry means that it is known.
+
+So no differential of ours and no name of a class enters. To stem 90 all 899 classes have one value, 296 of them not zero; to stem 113 it is 1,846 of 1,854 (633 not zero), and the other eight have two or three. The tables of products with 30 factors and with 78 give the same file to stem 90.
+
+`spectra_tables.py --classical-d2 FILE` reads it, in the least weight of each stem only, where τ is an isomorphism on Ext in the stem and beside it. The facts it gives rest on the input `d2`.
+
+**Against the engine**, which found its $d_2$ without this table (run to stem 112 with 30 factors and without the rule of §11): 2,531 vectors agree, **none disagrees**. 137 vectors were open on $E_2$ in the engine; the table decides 123. To stem 62 the engine had every $d_2$ already, and the table changes nothing there.
+
+### Products on the cofibres
+
+Let $M$ be the cofibre of 2, η or ν and $y\in\pi_{**}$ on a class of a factor. Then $y$ acts on $M$, and the map $M\to M$ gives on Ext the product by the class. Option `--modules`: the engine gets τ and every factor as a map of $M$, and the rules *pull* and *push* read it as they read the factors on the sphere. If it is open whether the factor is permanent, the map says nothing.
+
+- On the bottom cell $y\cdot j(a)=j(ya)$.
+- A lift of $e$ goes to a lift of $ye$. No table has Ext of $M$ as a module, so it is known up to $j(\mathrm{Ext}(S))$ only. The engine carries this set along: it concludes for a class on a lift only what holds for every value in the set.
+
+### What they give
+
+The engine to stem 96 without the rule of §11, with 30 factors, basis elements in all studied weights:
+
+| | open, stems 0 to 90 | open, 91 to 96 | rank of the forced deaths, of 2,041 in print |
+|---|---|---|---|
+| before | 442 | 287 | 1,906 |
+| products on the cofibres | 410 | 265 | 1,908 |
+| and the classical $d_2$ | **159** | **130** | **1,973** |
+| *for comparison: the rule of §11, 78 factors* | 189 | 117 | 1,964 |
+
+- **The table of $d_2$ does most of it.** It is applied in one weight of each stem; τ, the cofibres and the products carry it to the others. It is an input from print, so the last row but one no longer shows what our own tables reach alone.
+- **Blind test**, charts of Isaksen–Wang–Xu to stem 90: 4,971 degrees page by page, no violation. **Lin–Wang–Xu**, classical: 1,333 bidegrees of the stems 1 to 95 of the sphere, no violation. For the cofibres of 2, η and ν themselves, which the test above does not see: 4,563 bidegrees to stem 95, no violation.
+  (These charts use the published $d_2$ too, so for the last row but one the $d_2$ are not blind.)
+- **Replay:** all 1,104,184 facts of the run with the products follow from their premises alone, and all 1,135,465 of the run with both.
+- **The reading of the charts was wrong in one place.** Their last file has the page $E_6$ and every longer differential, and `p` marks one that is only possible. The test took all of these for certain $d_6$, so it reported a violation at $h_1^2f_2$ (86,6,46), for which the paper leaves a $d_{10}$ open, as the engine does.
+  The program now takes the length from the filtrations and counts `p` as possible only (`tests/test_vector_verdicts.py`). The rank in print is therefore 2,041 and not 2,047 as in §11. The runs of §11 to the stems 96 and 112 were tested again: no violation.
+- **A bound without the rule of §11:** with these verdicts `ext_pages.py` gives at most $2^{16}$ in stem 95, which is our order; see `stem-bounds.md` §7.
+- **No group changes.**
+
+```bash
+uv run python scripts/tables/ext_d2_classical.py --reference DIR --products DIR --last 113 --out D2.csv     # 20 seconds
+uv run python scripts/stems/spectra_tables.py ... --modules --classical-d2 D2.csv --max-stem 96 --out OUT     # 21 minutes, 5.1 GB
 ```
 
 ## Appendix: how the lemmas of IWX were sorted

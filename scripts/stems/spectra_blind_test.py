@@ -17,7 +17,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from spectra_engine import INF
-from vector_blind_test import PAGES, Degree, Printed
+from vector_blind_test import Degree, Printed
 
 
 class ByPage(Printed):
@@ -84,7 +84,7 @@ def compare(
             continue
         count["compared"] += 1
         count["dimension"] += d
-        for page in (*range(2, len(PAGES) + 2), INF):
+        for page in (*range(2, 12), INF):
             few, many = printed.rank(deg, page)
             live = log(1 + sum(a > page or a == INF for a, _ in vectors))
             may = log(1 + sum(b > page or b == INF for _, b in vectors))

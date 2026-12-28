@@ -34,9 +34,10 @@ type Degree = tuple[int, int, int]  # stem, filtration, weight
 
 
 def power_of_tau(info: str) -> int:
-    """`t`, `t2` or `t^2` in the column `drinfo`; anything else is a remark."""
-    text = info.strip().removeprefix("t").removeprefix("^")
-    if not info.strip().startswith("t"):
+    """`t`, `t2` or `t^2` in the column `drinfo`, after a `p` for a differential that is only possible; anything else is a remark."""
+    info = info.strip().removeprefix("p ")
+    text = info.removeprefix("t").removeprefix("^")
+    if not info.startswith("t"):
         return 0
     return int(text) if text.isdigit() else 1
 
@@ -105,11 +106,18 @@ class Printed:
                 continue
             # a target that is not a name of its page is a sum, or its tau-torsion is not known
             alive = order is not None and (not order or j + power < order)
-            value = page, r["drtarget"], j + power
-            if alive:
+            value = self.length(page, r), r["drtarget"], j + power
+            if alive and not r["drinfo"].strip().startswith("p"):
                 least[n, f, w - j].add(value)
             if alive or order is None:
                 most[n, f, w - j].add(value)
+
+    def length(self, page: str, r: dict[str, str]) -> str:
+        """The last file has the page E_6 and all differentials from there on: their length is in the filtrations."""
+        if page != PAGES[-1]:
+            return page
+        to = self.filtration.get((int(r["stem"]) - 1, r["drtarget"]))
+        return f"E{to - int(r['Adams filtration'])}" if to else page
 
     def summand(
         self,
