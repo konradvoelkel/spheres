@@ -1,7 +1,11 @@
 [
   {
     "id": "AsokHoyoisWendt2017",
-    "authors": ["Aravind Asok", "Marc Hoyois", "Matthias Wendt"],
+    "authors": [
+      "Aravind Asok",
+      "Marc Hoyois",
+      "Matthias Wendt"
+    ],
     "title": "Affine representability results in $\\mathbb{A}^1$-homotopy theory, I: vector bundles",
     "year": 2017,
     "venue": "Duke Mathematical Journal",
@@ -13,7 +17,11 @@
   },
   {
     "id": "AsokFaselLerbet2025",
-    "authors": ["Aravind Asok", "Jean Fasel", "Samuel Lerbet"],
+    "authors": [
+      "Aravind Asok",
+      "Jean Fasel",
+      "Samuel Lerbet"
+    ],
     "title": "Splitting vector bundles over real algebraic varieties",
     "year": 2025,
     "arxiv": "2511.15616",
@@ -21,7 +29,12 @@
   },
   {
     "id": "DavisDulaGonzalezMahowald2008",
-    "authors": ["Donald M. Davis", "Giora Dula", "Jesús González", "Mark Mahowald"],
+    "authors": [
+      "Donald M. Davis",
+      "Giora Dula",
+      "Jesús González",
+      "Mark Mahowald"
+    ],
     "title": "Immersions of RP^{2^e−1}",
     "year": 2008,
     "venue": "Algebraic & Geometric Topology 8",
@@ -31,7 +44,9 @@
   },
   {
     "id": "DavisImmersions",
-    "authors": ["Donald M. Davis"],
+    "authors": [
+      "Donald M. Davis"
+    ],
     "title": "Table of immersions and embeddings of real projective spaces",
     "year": 2011,
     "venue": "web page; the year is that of the latest entry",
@@ -40,7 +55,11 @@
   },
   {
     "id": "CadavidGonzalezGuzman2016",
-    "authors": ["Natalia Cadavid-Aguilar", "Jesús González", "Aldo Guzmán-Sáenz"],
+    "authors": [
+      "Natalia Cadavid-Aguilar",
+      "Jesús González",
+      "Aldo Guzmán-Sáenz"
+    ],
     "title": "The stability of the higher topological complexity of real projective spaces: an approach to their immersion dimension",
     "year": 2016,
     "arxiv": "1609.07565",
@@ -48,11 +67,35 @@
   },
   {
     "id": "Davis2011App",
-    "authors": ["Donald M. Davis"],
+    "authors": [
+      "Donald M. Davis"
+    ],
     "title": "Algebraic topology: there’s an app for that",
     "year": 2011,
     "venue": "Math Horizons",
     "url": "https://www.lehigh.edu/~dmd1/horizons.pdf",
     "read": "Read. An article for a wide audience."
+  },
+  {
+    "id": "DuboulozDegliseOstvaer2021",
+    "authors": [
+      "Adrien Dubouloz",
+      "Frédéric Déglise",
+      "Paul Arne Østvær"
+    ],
+    "title": "Stable motivic homotopy theory at infinity",
+    "year": 2021,
+    "arxiv": "2104.03222",
+    "read": "Read as the arXiv version: p. 12."
+  },
+  {
+    "id": "Fasel2012Degree",
+    "authors": [
+      "Jean Fasel"
+    ],
+    "title": "A degree map on unimodular rows",
+    "year": 2012,
+    "arxiv": "1103.4780",
+    "read": "Read as arXiv v2: pp. 1–2 and 11–14."
   }
 ]

@@ -38,5 +38,16 @@
     "year": 2026,
     "arxiv": "2604.00335",
     "read": "Read as arXiv v1, whose pages are cited: pp. 1 and 7."
+  },
+  {
+    "id": "BachmannHoyois2021",
+    "authors": [
+      "Tom Bachmann",
+      "Marc Hoyois"
+    ],
+    "title": "Norms in motivic homotopy theory",
+    "year": 2021,
+    "arxiv": "1711.03061",
+    "read": "Read as the arXiv version: pp. 65–66."
   }
 ]

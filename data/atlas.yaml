@@ -420,7 +420,7 @@ vocabularies:
       references: [Serre1951, Serre1953, Serre1953CMH]
       summary:
         text: >-
-          The first nonzero homotopy group of a simply connected space is its first homology group (Hurewicz). To reach the next one, Serre replaces the space by one with the same higher homotopy groups and the lowest removed, and computes its homology with the spectral sequence of a fibration. Working modulo a class of groups, such as the finite groups of order prime to $p$, treats one prime at a time. He proved that $\pi_i(S^n)$ is finite for $i>n$, except $\pi_{2n-1}(S^n)$ for even $n$.
+          The first nonzero homotopy group of a simply connected space is its first homology group ([Hurewicz](/techniques/hurewicz/)). To reach the next one, Serre replaces the space by one with the same higher homotopy groups and the lowest removed, and computes its homology with the spectral sequence of a fibration. Working modulo a class of groups, such as the finite groups of order prime to $p$, treats one prime at a time. He proved that $\pi_i(S^n)$ is finite for $i>n$, except $\pi_{2n-1}(S^n)$ for even $n$.
         citations:
           - {ref: Serre1951, locator: 'Ch. V, no. 1 (pp. 489–490): the method'}
           - {ref: Serre1951, locator: 'Ch. V, Proposition 5 (p. 498)', note: 'finiteness'}
@@ -472,13 +472,45 @@ vocabularies:
           date: '2026-12-25'
           note: >-
             Written by Claude from the cited passages, read 2026-12-25.
+    - id: hurewicz
+      label: Hurewicz theorem
+      category: foundations
+      description: The first nonzero homotopy group of a simply connected space is its first nonzero homology group.
+      references: [Hurewicz1935II, Hatcher2002]
+      summary:
+        text: >-
+          Let $X$ be a space with $\pi_i(X)=0$ for all $i<n$, where $n\geq2$. Then $H_i(X)=0$ for $0<i<n$, and $\pi_n(X)\cong H_n(X)$ by the Hurewicz map, which sends the class of $f\colon S^n\to X$ to $f_*[S^n]$. For $n=1$ and $X$ path-connected, $H_1(X)$ is $\pi_1(X)$ made abelian. Above degree $n$ the groups can differ. Hurewicz stated the theorem in 1935. [Serre's method](/techniques/serre_method/) uses it to reach higher groups. Over a field [Morel's version](/techniques/a1_hurewicz/) has sheaves in place of groups.
+        citations:
+          - {ref: Hurewicz1935II, locator: 'Theorem I (p. 522)', note: 'for connected, locally contractible spaces; the case n = 1 is called known on p. 521'}
+          - {ref: Hatcher2002, locator: 'Theorem 4.32 (p. 366)'}
+          - {ref: Hatcher2002, locator: 'the Hurewicz map (pp. 369–370) and Theorem 4.37 (p. 371)', note: 'that the isomorphism is this map'}
+          - {ref: Hatcher2002, locator: 'Theorem 2A.1 (p. 166)', note: 'n = 1'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-28'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-28; Hurewicz's p. 522 and Hatcher's p. 369 on the page images.
+      example:
+        text: >-
+          For $n\geq2$ the sphere $S^n$ is simply connected, and its first homology group in a positive degree is $H_n(S^n)=\mathbb{Z}$. So $\pi_i(S^n)=0$ for $i<n$ and $\pi_n(S^n)=\mathbb{Z}$, and the Hurewicz map is the degree. So each sphere of [the table](/classical-unstable/) begins with zeros and a $\mathbb{Z}$. About $\pi_3(S^2)=\mathbb{Z}$ the theorem says nothing: $H_3(S^2)=0$, so the Hurewicz map is zero on the Hopf map. Hurewicz gave this example himself. A space with a fundamental group needs its universal cover first. For the projective plane it is $S^2$, so $\pi_2(\mathbb{RP}^2)=H_2(S^2)=\mathbb{Z}$, although $H_2(\mathbb{RP}^2)=0$.
+        citations:
+          - {ref: Hatcher2002, locator: 'p. 370', note: 'for X = Sⁿ the Hurewicz map is the degree'}
+          - {ref: Hatcher2002, locator: 'p. 367', note: 'π₂ of a space is H₂ of its universal cover'}
+          - {ref: Hurewicz1935II, locator: 'p. 522, footnote 5', note: 'the third homotopy group of S² as an example that the groups differ'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-6
+          date: '2026-12-28'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-28. The projective plane is our example.
     - id: a1_hurewicz
       label: A¹-Hurewicz theorem
       category: foundations
       description: The first non-trivial homotopy sheaf of a highly connected space is its first A¹-homology sheaf.
       references: [Morel2012]
       summary:
-        text: For a pointed $(n-1)$-$\mathbb{A}^1$-connected space with $n\geq2$, the Hurewicz map $\pi^{\mathbb{A}^1}_n\to H^{\mathbb{A}^1}_n$ to the first non-vanishing $\mathbb{A}^1$-homology sheaf is an isomorphism; for $n=1$ it is the universal map from $\pi^{\mathbb{A}^1}_1$ to a strictly $\mathbb{A}^1$-invariant sheaf. Applied to $\mathbb{A}^n\smallsetminus0$ it identifies the first homotopy sheaf as the free strictly $\mathbb{A}^1$-invariant sheaf on $\Gm^{\wedge n}$, Milnor–Witt K-theory.
+        text: For a pointed $(n-1)$-$\mathbb{A}^1$-connected space with $n\geq2$, the Hurewicz map $\pi^{\mathbb{A}^1}_n\to H^{\mathbb{A}^1}_n$ to the first non-vanishing $\mathbb{A}^1$-homology sheaf is an isomorphism; for $n=1$ it is the universal map from $\pi^{\mathbb{A}^1}_1$ to a strictly $\mathbb{A}^1$-invariant sheaf. For topological spaces this is the [Hurewicz theorem](/techniques/hurewicz/), with groups in place of sheaves. Applied to $\mathbb{A}^n\smallsetminus0$ it identifies the first homotopy sheaf as the free strictly $\mathbb{A}^1$-invariant sheaf on $\Gm^{\wedge n}$, Milnor–Witt K-theory.
         citations:
           - ref: Morel2012
             locator: ms Theorems 5.35 and 5.37
@@ -2649,6 +2681,82 @@ vocabularies:
         base (the field, or $\mathbb{Z}$ over $\operatorname{Spec}\mathbb{Z}$): rational motivic
         cohomology $H^{2i-j}(-,\mathbb{Q}(i))$. Used for rationalized values only.
 references:
+  - id: HouKongXu2026
+    type: preprint
+    authors: [Yueshi Hou, Hana Jia Kong, Zhouli Xu]
+    title: Exotic smooth structures on complex projective spaces
+    year: 2026
+    arxiv: '2611.08406'
+    contains: >-
+      Conjecture A, and two theorems toward it: exotic smooth structures on $\mathbb{CP}^n$ exist for a set of $n$ of density 1 and for all $n\geq4$ in 266 residue classes modulo 288.
+    read: Read as arXiv v1 (5 Nov 2026), pp. 1–5.
+    proofs_unchecked: true
+  - id: MaShiXuZhang2026
+    type: preprint
+    authors: [Sihao Ma, XiaoLin Danny Shi, Zhouli Xu, Shangjie Zhang]
+    title: Equivariant generating hypotheses for finite groups
+    year: 2026
+    arxiv: '2609.24390'
+    contains: >-
+      Counterexamples to the equivariant generating hypothesis for every nontrivial finite group.
+    read: Read as arXiv v3 (15 Dec 2026), pp. 1–2.
+    proofs_unchecked: true
+  - id: MaXu2026Generating
+    type: preprint
+    authors: [Sihao Ma, Zhouli Xu]
+    title: Generating hypotheses along the motivic deformation
+    year: 2026
+    arxiv: '2609.15253'
+    contains: >-
+      Counterexamples at every prime to the generating hypothesis for $BP_*BP$-comodules, its local forms, and its cellular $\mathbb{C}$-motivic form.
+    read: Read as arXiv v2 (22 Sep 2026), pp. 1–3.
+    proofs_unchecked: true
+  - id: BachmannElmanto2019
+    type: preprint
+    authors: [Tom Bachmann, Elden Elmanto]
+    title: Voevodsky's slice conjectures via Hilbert schemes
+    year: 2019
+    arxiv: '1912.01595'
+    contains: >-
+      A proof over perfect fields that the zeroth slice of the sphere is $H\mathbb{Z}$, through the rationality of Hilbert schemes of framed points.
+    read: Read as arXiv v2 (5 Jul 2021), p. 6.
+  - id: KyllingRondigsOstvaer2020
+    type: article
+    authors: [Jonas Irgens Kylling, Oliver Röndigs, Paul Arne Østvær]
+    title: Hermitian K-theory, Dedekind zeta-functions, and quadratic forms over rings of integers in number fields
+    year: 2020
+    venue: Cambridge Journal of Mathematics
+    volume: '8'
+    pages: 505–607
+    arxiv: '1811.03940'
+    doi: 10.4310/CJM.2020.v8.n3.a3
+    contains: >-
+      Special values of zeta functions and the orders of hermitian K-groups. No cell takes a value from it.
+    read: Read in the journal version, pp. 508–509 and 574–575, and in arXiv v1 (9 Nov 2018), pp. 3 and 43–44.
+  - id: LevineRaksit2020
+    type: article
+    authors: [Marc Levine, Arpon Raksit]
+    title: Motivic Gauss–Bonnet formulas
+    year: 2020
+    venue: Algebra & Number Theory
+    volume: '14'
+    pages: 1801–1851
+    arxiv: '1808.08385'
+    doi: '10.2140/ant.2020.14.1801'
+    contains: >-
+      The motivic Euler characteristic as a quadratic form, with examples for surfaces. No cell takes a value from it.
+    read: Read in the journal version, pp. 1848–1849, and in arXiv v3 (26 Feb 2020), pp. 39–40.
+  - id: Isaksen2020MahowaldOperator
+    type: article
+    authors: [Daniel C. Isaksen]
+    title: The Mahowald operator in the cohomology of the Steenrod algebra
+    year: 2020
+    venue: Tbilisi Mathematical Journal, special issue (Homotopy Theory, Spectra)
+    pages: 183–190
+    arxiv: '2001.01758'
+    contains: >-
+      The operator $M$ on Ext over $\mathbb{C}$, detected in the cohomology of a small Hopf algebra. No cell takes a value from it.
+    read: Read in the journal version, pp. 183–184 and 187–189, and in arXiv v1 (6 Jan 2020), pp. 1–2 and 7. They differ in the examples after Corollary 1.2.
   - id: MillerPriddy1978
     type: incollection
     authors: [Haynes R. Miller, Stewart B. Priddy]
@@ -7625,6 +7733,18 @@ references:
       2–4, pp. 2476–2477). Théorème 2 prints $\pi_{10}(S^4)=Z_2+Z_{24}$ (erratum `serre_1953_cras_pi_10_s4`).
     read: >-
       Read in a scan of the tome.
+  - id: Hurewicz1935II
+    type: article
+    authors: [Witold Hurewicz]
+    title: 'Beiträge zur Topologie der Deformationen (II. Homotopie- und Homologiegruppen)'
+    year: 1935
+    venue: Proceedings of the Koninklijke Akademie van Wetenschappen te Amsterdam
+    volume: '38'
+    pages: 521–528
+    url: https://dwc.knaw.nl/DL/publications/PU00016726.pdf
+    contains: >-
+      Theorem I (p. 522): if the first $n-1$ homotopy groups of a connected, locally contractible space vanish, $n\geq2$, then the $n$-th is isomorphic to the $n$-th homology group; its first consequences, and a sketch of the proof.
+    read: Read in the digital library of the Dutch academy, pp. 521–524.
   - id: Hopf1935
     type: article
     authors: [Heinz Hopf]
@@ -9635,10 +9755,12 @@ rules:
     base: {id: integral}
     status: proved
     statement: $\pi_i(S^n)=0$ for $i<n$.
-    techniques: []
+    techniques:
+      - {id: hurewicz, role: contributory}
     citations:
       - {ref: Hatcher2002, locator: Corollary 4.9}
       - {ref: Brunerie2016, locator: 'Propositions 2.4.1 and 2.4.2 (v1, p. 57)', note: 'in homotopy type theory: S^n is (n − 1)-connected'}
+      - {ref: Hatcher2002, locator: 'Theorem 4.32 (p. 366)', note: 'a second way, by homology, for n ≥ 2: Sⁿ is simply connected, and its homology vanishes in the degrees from 1 to n − 1'}
     verification:
       level: citation_checked
       by: claude
@@ -26714,12 +26836,14 @@ families:
       The suspensions $\pi_1(S^1)\to\pi_2(S^2)\to\pi_3(S^3)\to\cdots$ are onto, and isomorphisms from the second on
       (Freudenthal), so $\pi_n(S^n)$ is cyclic, generated by the identity; the map $z\mapsto z^k$ of $S^1$ and its
       suspensions have degree $k$, so the group is infinite and the degree an isomorphism.
-    techniques: []
+    techniques:
+      - {id: hurewicz, role: contributory}
     citations:
       - {ref: Hopf1931, locator: 'Introduction, p. 638 and footnote 1', note: 'maps S^n → S^n are classified by the degree, after Brouwer (1911) and Hopf (Math. Annalen 96, 1926)'}
       - {ref: Hopf1926, locator: 'Satz III, p. 218', note: 'for every closed oriented n-manifold in place of the first sphere, n ≥ 1'}
       - {ref: Hatcher2002, locator: 'Corollary 4.25 and its proof (p. 361)', note: 'π_n(S^n) ≈ Z, generated by the identity map, for all n ≥ 1; the degree map π_n(S^n) → Z is an isomorphism'}
       - {ref: Hatcher2002, locator: '§2.2, the degree, property (c) (p. 134)', note: 'that maps of equal degree are homotopic is "a fundamental theorem of Hopf from around 1925", proved in Corollary 4.25'}
+      - {ref: Hatcher2002, locator: 'Theorem 4.32 (p. 366)', note: 'a second way, by homology, for n ≥ 2: the first nonzero homotopy group is Hₙ(Sⁿ) = ℤ'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -72181,6 +72305,24 @@ notes:
       note: >-
         A preprint; the proof was not checked. Isaksen's question is as Nishimura quotes it.
 problems:
+  - id: exotic_complex_projective_spaces
+    title: Exotic complex projective spaces
+    status: open
+    statement: >-
+      Is there for every $n\geq4$ a smooth manifold that is homeomorphic and not diffeomorphic to $\mathbb{CP}^n$? Hou, Kong and Xu conjecture that there is. The question is one about stable cohomotopy: which stable maps $\mathbb{CP}^n\to S^0$ come from a smooth structure, and is one of them not zero?
+    asked: Hou, Kong and Xu, 2026
+    remaining: >-
+      The $n\geq4$ with one of 22 remainders modulo 288: 16, 18, 26, 30, 74, 79, 80, 84, 112, 146, 159, 160, 170, 174, 175, 176, 180, 218, 234, 242, 255, 256, as far as they are not covered by the theorem on density, which names no single $n$.
+    history:
+      - {date: 2026, event: 'stated as Conjecture A; true for a set of n of density 1 (Theorem B), and for all n ≥ 4 in 266 residue classes modulo 288 (Theorem C)', ref: HouKongXu2026, locator: 'Conjecture A, Theorem B (v1, p. 2), Theorem C (p. 3)', note: 'preprint; proofs not checked. The paper reports the earlier results: Farrell–Jones for n = 4m + 1, Kasilingam for n = 3 (only one structure) and 4 ≤ n ≤ 8, and others'}
+    about: [atlas: classical_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-27'
+      note: >-
+        Hou–Kong–Xu read as arXiv v1, pp. 1–5. The number 266 and the 22 remaining classes are recomputed from the two printed lists (tests/test_motivic_tasters.py). The earlier papers were not read.
+    added: '2026-12-27'
   - id: small_dilation_of_homotopy_classes
     title: Which homotopy classes have maps that shrink volumes?
     status: open
@@ -72268,17 +72410,19 @@ problems:
     status: open
     statement: >-
       Is a map between finite spectra zero if it induces zero on all stable homotopy groups? In the form completed at a prime $p$: is $\pi_*$ faithful on finite spectra? If so, the ring of stable stems, completed at $p$, is injective as a module over itself, and its only finitely presented ideals are 0 and the whole ring.
-    remaining: 'All of it, at every prime. We did not check the literature after 2013.'
+    remaining: 'All of it, at every prime, as far as we know. The analogues with a finite group acting, for $BP_*BP$-comodules and over $\mathbb{C}$ are false (claimed in 2026).'
     history:
       - {date: 1966, event: stated by Freyd, ref: SheppersonStrickland2012, locator: 'Conjecture 1.1 and the text after it (pp. 1–2)', second_hand: true}
       - {date: 2013, event: 'no proof and no counterexample in sight; the consequences are listed', ref: SheppersonStrickland2012, locator: 'p. 2, Theorem 1.3'}
+      - {date: '2026-09', event: 'false for comodules over $BP_*BP$ and for cellular motivic spectra over $\mathbb{C}$, at every prime; the original question remains open', ref: MaXu2026Generating, locator: 'Abstract and p. 1; Theorem 1.2 (v2, p. 3)', note: 'preprint; proofs not checked'}
+      - {date: '2026-09', event: 'false for $G$-spectra, for every nontrivial finite group $G$; the original question remains open', ref: MaShiXuZhang2026, locator: 'Abstract and §1 (v3, p. 1)', note: 'preprint; proofs not checked'}
     about: [atlas: classical_stable]
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        Shepperson–Strickland read on the page images, pp. 1 and 2; the paper of Freyd was not read. Whether anything was settled after 2013 was not found out by a search of our own.
+        Shepperson–Strickland read on the page images, pp. 1 and 2; the paper of Freyd was not read. That the question was open in September 2026 is stated in both preprints of that month (first pages read).
     added: '2026-12-27'
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture
@@ -72614,6 +72758,7 @@ problems:
       - {date: 2002, event: 'stated (Conjecture 10); divisibility part unknown even over a field of characteristic 0', ref: Voevodsky2002, locator: 'Conjecture 10 and the paragraph after it (p. 12); Introduction (p. 4)', note: 'lecture at Irvine, 1998; published 2002'}
       - {date: 2004, event: 'proved over fields of characteristic 0', ref: Voevodsky2004ZeroSlice, locator: 'Theorem 6.6 (arXiv v1, p. 15)'}
       - {date: 2008, event: 'proved over perfect fields: σ_0 1 ≅ HZ, the 0th layer of the homotopy coniveau tower, which is the slice tower', ref: Levine2008, locator: 'Theorem 10.5.1 (arXiv v1, p. 59); Introduction (p. 5)'}
+      - {date: 2019, event: 'a new proof over perfect fields, by the rationality of Hilbert schemes of framed points; over every field the slice is the framed suspension spectrum of $\mathbb{Z}$', ref: BachmannElmanto2019, locator: 'Theorem 4.1 (arXiv v2, p. 6)', note: 'the step to HZ uses Conjecture 1.2 of the same paper, proved there for perfect fields, and Levine''s slice of KGL'}
       - {date: 2025, event: 'over every qcqs scheme, with HZ defined as s^0 KGL: the unit induces s^0(1) ≃ HZ; Conjectures 10, 12 and 17 established', ref: BachmannElmantoMorrow2025, locator: 'Theorem 1.6(1) (v1, p. 5); Remark 1.7 (p. 6)'}
     about:
       - {atlas: motivic_stable}
@@ -73163,6 +73308,117 @@ problems:
         pp. 1 and 2 of arXiv v1 read on the page images.
     added: '2026-12-27'
 errata:
+  - id: kro_2020_zeta_sign
+    kind: error
+    title: 'Kylling–Röndigs–Østvær 2020: the sign of a zeta value'
+    statement: >-
+      After formula (1.9), which gives $\zeta_F(1-q)$ for even $q\geq2$ up to sign, the sign is said to depend only on the number $r_1$ of real embeddings of $F$. It depends on $q$ too.
+    correction:
+      ref: KyllingRondigsOstvaer2020
+      place: 'Cambridge J. Math. 8, p. 509, the parenthesis after (1.9); arXiv v1, p. 3'
+      printed: 'the sign in (1.9) is positive if $r_1$ is even and negative if $r_1$ is odd'
+      correct: 'the sign is $(-1)^{r_1q/2}$'
+    sources:
+      - {ref: KyllingRondigsOstvaer2020, locator: 'pp. 508–509 (arXiv v1, p. 3)', says: 'for a totally real field and even $q$, $\zeta_F(1-q)$ is a nonzero rational number'}
+    resolution:
+      state: resolved
+      text: >-
+        For $F=\mathbb{Q}$ we have $r_1=1$, and $\zeta(-1)=-\frac1{12}$ is negative, but $\zeta(-3)=\frac1{120}$ is positive. In general the functional equation has the factor $\cos(\pi q/2)$ to the power $r_1$. The orders in (1.9) are not affected.
+      by:
+        - {ref: KyllingRondigsOstvaer2020, locator: 'p. 509 (arXiv v1, p. 3)'}
+      basis: atlas
+    atlas_choice: 'The atlas uses the formula nowhere.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 3 of arXiv v1 read; the same in the published version, read 2026-12-28'}
+    added: '2026-12-27'
+  - id: kro_2020_zeta_factor
+    kind: misprint
+    title: 'Kylling–Röndigs–Østvær 2020: a power of 2 too many in (5.2)'
+    statement: >-
+      Formula (5.2) gives $\zeta_F(1-2k)$, up to odd multiples, as a quotient of the orders of two étale cohomology groups of $\mathcal{O}_F[\frac12]$, times $2^{r_1}$. The factor does not belong there.
+    correction:
+      ref: KyllingRondigsOstvaer2020
+      place: 'Cambridge J. Math. 8, p. 575, formula (5.2); arXiv v1, p. 44'
+      printed: '$\zeta_F(1-2k)=2^{r_1}\,\#H^2/\#H^1$ up to odd multiples'
+      correct: '$\zeta_F(1-2k)=\#H^2/\#H^1$ up to odd multiples'
+    sources:
+      - {ref: KyllingRondigsOstvaer2020, locator: '(1.7) and (1.8), p. 508 (arXiv v1, p. 3)', says: '$\zeta_F(1-q)$ is, up to sign, the order of $H^2$ divided by $w_q(F)$, and $\zeta_F(-1)=\pm\#K_2(\mathcal{O}_F)/w_2(F)$; no power of 2'}
+      - {ref: KyllingRondigsOstvaer2020, locator: 'Theorem 5.1, p. 574 (arXiv v1, p. 44)', says: 'the first equality for both kinds of values has no power of 2'}
+    resolution:
+      state: resolved
+      text: >-
+        For $F=\mathbb{Q}$ and $k=1$ the orders at 2 are $\#H^2=2$ and $\#H^1=8$, by (1.7) and (1.8), as $K_2(\mathbb{Z})=\mathbb{Z}/2$ and $w_2(\mathbb{Q})=24$. The quotient is $\frac14$, the 2-part of $\zeta(-1)=-\frac1{12}$. With the factor it would be $\frac12$. The factor belongs to the formula (1.9) with K-groups.
+      by:
+        - {ref: KyllingRondigsOstvaer2020, locator: 'pp. 508–509 and 574–575 (arXiv v1, pp. 3 and 44)'}
+      basis: source
+    atlas_choice: 'The atlas uses the formula nowhere.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 3 and 44 of arXiv v1 read; the same in the published version, read 2026-12-28; the paper of Kolster quoted there was not read'}
+    added: '2026-12-27'
+  - id: levine_raksit_2020_rank
+    kind: error
+    title: 'Levine–Raksit 2020: Euler characteristics of surfaces with the wrong rank'
+    statement: >-
+      Examples 8.11 and 8.12 give the quadratic Euler characteristic of a quadric surface, of a blow-up of the plane and of a conic bundle. The forms are right in the Witt ring, that is, up to hyperbolic planes. In the Grothendieck–Witt ring, where they are stated, the rank is wrong.
+    correction:
+      ref: LevineRaksit2020
+      place: 'Algebra Number Theory 14, Examples 8.11 (1) and (2), p. 1848, and 8.12, p. 1849; arXiv v3, pp. 39–40'
+      printed: '(1) $\langle2\rangle+\langle-2a_0a_1a_2a_3\rangle$; (2) $\langle1\rangle-\operatorname{Tr}_{Z/k}\langle1\rangle$; 8.12: $m\cdot H-\operatorname{Tr}_{k(Z)/k}\langle\delta\rangle$'
+      correct: '(1) $H+\langle2\rangle+\langle-2a_0a_1a_2a_3\rangle$; (2) $H+\langle1\rangle+\langle-1\rangle\operatorname{Tr}_{Z/k}\langle1\rangle$; 8.12: $m\cdot H+\operatorname{Tr}_{k(Z)/k}\langle-\delta\rangle$'
+    sources:
+      - {ref: LevineRaksit2020, locator: 'pp. 1848–1849 (arXiv v3, pp. 39–40)', says: 'for a cubic surface, with $Z$ of degree 5, $2H-\operatorname{Tr}_{Z/k}\langle\delta\rangle$'}
+    resolution:
+      state: resolved
+      text: >-
+        The rank is the Euler characteristic of the complex surface: 4 for a quadric, $3+r$ for the plane blown up in $r$ points, 9 for a cubic surface. The printed forms have the ranks 2, $1-r$ and $-1$. The missing summand $H=\langle1\rangle+\langle-1\rangle$ comes from the cohomology in degree 0 and 4, and $-\langle u\rangle$ and $\langle-u\rangle$ differ by $H$.
+      by:
+        - {ref: LevineRaksit2020, locator: 'pp. 1848–1849 (arXiv v3, pp. 39–40)'}
+      basis: atlas
+    atlas_choice: 'The atlas uses the examples nowhere.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 39–40 of arXiv v3 read; ranks and real signatures compared by us; the same in the published version, read 2026-12-28'}
+    added: '2026-12-27'
+  - id: isaksen_2020_corollary_1_2_examples
+    kind: error
+    title: 'Isaksen 2020: two examples on which the Mahowald operator is not defined'
+    statement: >-
+      Corollary 1.2 says when $M^kx$ is not zero. The list of examples for $x$ after it begins with $h_0$ and $h_0^2$. The operator $M$ is not defined on them.
+    correction:
+      ref: Isaksen2020MahowaldOperator
+      place: 'Tbilisi Math. J., special issue 2020, p. 184, after Corollary 1.2'
+      printed: '$h_0$, $h_0^2$, $\tau h_1$, $h_2$, or $h_0h_2$'
+      correct: '$\tau h_1$, $h_2$, or $h_0h_2$'
+    sources:
+      - {ref: Isaksen2020MahowaldOperator, locator: 'Definition 4.1, p. 187', says: '$Mx$ is the bracket $\langle g_2,h_0^3,x\rangle$, for $x$ with $h_0^3x=0$'}
+    resolution:
+      state: resolved
+      text: >-
+        No power of $h_0$ is zero: $h_0^k$ detects $2^k$ in the stem 0. So $h_0^3x\neq0$ for $x=h_0$ and $x=h_0^2$. The other three examples satisfy $h_0^3x=0$. The arXiv version has another list, which begins with $h_1$; that one does not satisfy the hypothesis $h_1^3x=0$ of the corollary, because over $\mathbb{C}$ no power of $h_1$ is zero either.
+      by:
+        - {ref: Isaksen2020MahowaldOperator, locator: 'pp. 184 and 187; arXiv v1, p. 2'}
+      basis: atlas
+    atlas_choice: 'The atlas does not use the corollary.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'both versions read on the page images; that the other examples satisfy the second hypothesis, on the image in Ext over A(2), was not checked'}
+    added: '2026-12-28'
+  - id: isaksen_2020_theorem_6_1_exponent
+    kind: misprint
+    title: 'Isaksen 2020: an exponent in the image of Mh₁'
+    statement: >-
+      The proof of Theorem 6.1 quotes Theorem 1.1 for the image of $Mh_1$, with $v_3^3$ in both terms. The first one has $v_3^2$.
+    correction:
+      ref: Isaksen2020MahowaldOperator
+      place: 'Tbilisi Math. J., special issue 2020, p. 189, proof of Theorem 6.1; arXiv v1, p. 7'
+      printed: '$h_1e_0v_3^3+h_1^4v_3^3$, and the differential $h_1^3d_0v_3^3$'
+      correct: '$h_1e_0v_3^2+h_1^4v_3^3$, and the differential $h_1^3d_0v_3^2$'
+    sources:
+      - {ref: Isaksen2020MahowaldOperator, locator: 'Theorem 1.1, p. 184', says: '$p_*(Mx)=(e_0v_3^2+h_1^3v_3^3)\,p_*(x)$'}
+    resolution:
+      state: resolved
+      text: >-
+        Multiply the formula of Theorem 1.1 by $h_1$. The two terms then lie in the same degree, which they do not as printed. The argument of the proof is not affected.
+      by:
+        - {ref: Isaksen2020MahowaldOperator, locator: 'Theorem 1.1, p. 184'}
+      basis: source
+    atlas_choice: 'The atlas does not use the theorem.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'pp. 184 and 189 read on the page images'}
+    added: '2026-12-28'
   - id: guth_2013_torsion_elements
     kind: misprint
     title: 'Guth 2013: which elements of the seventh group of S⁴ are suspensions'

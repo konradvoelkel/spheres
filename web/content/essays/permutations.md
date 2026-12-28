@@ -14,7 +14,7 @@ A state is a pair of finite sets, the positive and the negative points. In one s
 
 ## Three covers
 
-The space $B\Sigma_\infty^+$ has $\pi^s_1,\pi^s_2,\dots$ as its homotopy groups. Take away the lowest group, and the next one becomes visible in homology, by the theorem of Hurewicz. Here each step is again a group [@EpaGanter2016, Theorem 5.2 and p. 17]:
+The space $B\Sigma_\infty^+$ has $\pi^s_1,\pi^s_2,\dots$ as its homotopy groups. Take away the lowest group, and the next one becomes visible in homology, by the [theorem of Hurewicz](/techniques/hurewicz/). Here each step is again a group [@EpaGanter2016, Theorem 5.2 and p. 17]:
 
 $$
 \pi^s_1=H_1(\Sigma_\infty),\qquad \pi^s_2=H_2(A_\infty),\qquad \pi^s_3=H_3(\tilde A_\infty).
@@ -33,6 +33,14 @@ How many things must one permute? The maps from $\Sigma_n$, $A_n$ and $\tilde A_
 ## Four things
 
 **Stem 1.** $H_1$ is the largest abelian quotient. For permutations it is the sign. So $\eta$ is a transposition, and $2\eta=0$ says that exchanging two things twice does nothing.
+
+A cycle of three things is an even permutation, so it is zero in this stem. In algebra one can watch it become trivial. Let the three points move on the three coordinate axes, so that the coordinates $x,y,z$ always add up to $t$. For $t\neq0$ they are three points, and the cycle permutes them. For $t=0$ they have run together in the origin and left a fat point with two tangent directions. There the cycle acts by the matrix
+
+$$
+\begin{pmatrix}0&-1\\1&-1\end{pmatrix},
+$$
+
+which has determinant 1 and is a product of elementary matrices, so it can be deformed into the unit matrix. This works over the integers [@HoyoisJelisiejewNardinTotaroYakerson2021, Remark 3.7, pp. 8–9]. Two points on two axes run together in the same way, and the exchange acts by $-1$ on the one direction that is left (our remark). The determinant $-1$ cannot be deformed away. It is the image of $\eta$ in the K-theory of $\mathbb{Z}$.
 
 **Stem 2.** Take the permutations $a=(12)(34)$ and $b=(13)(24)$. They commute, so they define a map from a torus to $BA_4$. Their lifts to $\tilde A_4$ do not commute: they are the quaternions $\pm i$ and $\pm j$ (up to the choice of axes), and $ij=-ji$. This sign is $\eta^2$. For stem 2 as for [Pontryagin's framed surfaces](/notes/history/), a torus is what carries the class.
 

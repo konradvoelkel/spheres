@@ -1,0 +1,41 @@
+[
+  {
+    "id": "AnanyevskiyLevine2025",
+    "authors": [
+      "Alexey Ananyevskiy",
+      "Marc Levine"
+    ],
+    "title": "Combing a hedgehog over a field",
+    "year": 2025,
+    "arxiv": "2311.07486",
+    "read": "Read as arXiv v4: pp. 1–6 and 16–18."
+  },
+  {
+    "id": "AnanyevskiyFasel2026",
+    "authors": [
+      "Alexey Ananyevskiy",
+      "Jean Fasel"
+    ],
+    "title": "The vector fields problem on smooth affine quadrics",
+    "year": 2026,
+    "arxiv": "2611.35285",
+    "read": "Read as arXiv v1: pp. 1–5."
+  },
+  {
+    "id": "GuoLiLuMaWuXuYangZhang2026",
+    "authors": [
+      "Manyi Guo",
+      "Guchuan Li",
+      "Yunze Lu",
+      "Sihao Ma",
+      "Yuchen Wu",
+      "Zhouli Xu",
+      "Albert Jinghui Yang",
+      "Shangjie Zhang"
+    ],
+    "title": "A Hurewicz theorem for RO(C₂)-graded equivariant homology governed by vector fields on spheres",
+    "year": 2026,
+    "arxiv": "2605.26334",
+    "read": "Read as arXiv v1: pp. 1–5 and 25–26."
+  }
+]

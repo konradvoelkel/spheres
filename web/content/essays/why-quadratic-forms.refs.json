@@ -10,5 +10,26 @@
     "arxiv": "1810.03503",
     "venue": "Transactions of the American Mathematical Society",
     "read": "Read as arXiv v3, whose pages are cited: pp. 1 and 2."
+  },
+  {
+    "id": "Levine2019Euler",
+    "authors": [
+      "Marc Levine"
+    ],
+    "title": "Motivic Euler characteristics and Witt-valued characteristic classes",
+    "year": 2019,
+    "arxiv": "1806.10108",
+    "read": "Read as the arXiv version: pp. 39–40."
+  },
+  {
+    "id": "LevinePauli2022",
+    "authors": [
+      "Marc Levine",
+      "Sabrina Pauli"
+    ],
+    "title": "Quadratic counts of twisted cubics",
+    "year": 2022,
+    "arxiv": "2206.05729",
+    "read": "Read as the arXiv version: pp. 1–3."
   }
 ]

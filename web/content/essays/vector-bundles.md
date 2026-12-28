@@ -78,6 +78,16 @@ Its determinant is $(a_0b_0+a_1b_1+a_2b_2)^2=1$.
 
 **Topology says why $r!$.** Over $\mathbb{C}$ the numbers $(a,b)$ with $\sum a_ib_i=1$ form a space like the sphere $S^{2r+1}$, and the row of powers is a map of degree $n_0\cdots n_r$ from it to $S^{2r+1}$. This lifts to $\operatorname{SU}(r+1)$ exactly if the degree is a multiple of $r!$, because [$\pi_{2r}(\operatorname{SU}(r))=\mathbb{Z}/r!$](/notes/bott-periodicity/). So the condition cannot be weakened (this argument is ours). Without powers, for $r=2$, one gets a bundle of rank 2 that is not trivial, over every field [@Suslin1980Cancellation, Corollary, p. 327].
 
+**What the obstruction is.** The universal row of length 3 lives on the quadric $Q_5$, $x_1y_1+x_2y_2+x_3y_3=1$. Its bundle $\xi$ has rank 2, and all its Chern classes are zero. Its Euler class lies in $\KMW_{-1}(k)$, the [Witt ring](/notes/eta-is-not-nilpotent/#all-fields-the-rank-modulo-2) of $k$, and it is $\eta$ [@DuboulozDegliseOstvaer2021, Remark 3.3.5, p. 12]. This is never zero, so $\xi$ does not split over any field, although no Chern class says so.
+
+**The dimension is not enough.** Suslin's condition can be put as follows: the quotient of the polynomial ring in $a_0,\dots,a_r$ by the ideal of the powers $a_i^{n_i}$ has dimension $n_0\cdots n_r$, and this must be a multiple of $r!$. Nori asked whether it is enough, for any row of polynomials in the $a_i$ with 0 as its only zero over the algebraic closure, that the dimension is a multiple of $r!$. Fasel's answer is no. Over a field $k$ in which $-1$ is not a square, the row
+
+$$
+(x_1^2-x_2^2,\ x_1x_2,\ x_3)
+$$
+
+on $Q_5$ is not the first row of a matrix with determinant 1, but the dimension is 4 [@Fasel2012Degree, Theorem 4.7, p. 14]. What counts is a form in the Witt ring again. For this row it is $\langle1\rangle+\langle1\rangle$. For Suslin's row $(x_1^2,x_2,x_3)$ it is $\langle1\rangle+\langle-1\rangle=0$. Over $\mathbb{R}$ one can see the difference (our check): Fasel's row is, up to a factor 2, $z\mapsto z^2$ in $(x_1,x_2)$ and the identity in $x_3$, of degree 2. In Suslin's row $x_1\mapsto x_1^2$ has degree 0.
+
 **A cube.** Take the ring $A$ of polynomial functions on the six planes of a cube, $X(X-1)Y(Y-1)Z(Z-1)=0$, over $\mathbb{R}$. The surface is a sphere up to homotopy. The row
 
 $$

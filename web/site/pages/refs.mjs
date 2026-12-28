@@ -124,7 +124,12 @@ function refLine(r) {
 /** A title for the tab and for search: who, when and what, at most 70 characters where the title's first clause allows it
  *  and names no second work (Oda's two papers of 1977 differ in their last clause). */
 const refWho = (r) => (r.authors.length > 3 ? `${r.authors[0].split(" ").at(-1)} et al. ${r.year}` : shortRef(r));
-const fullTitle = (r) => `${refWho(r)}: ${descText(metaText(r.title))}`;
+const fullTitle = (r) => {
+  const what = descText(metaText(r.title));
+  const all = `${refWho(r)}: ${what}`;
+  // web/site/check.mjs allows 130 characters: three authors with a long title are "First et al." too
+  return all.length > 130 && r.authors.length === 3 ? `${r.authors[0].split(" ").at(-1)} et al. ${r.year}: ${what}` : all;
+};
 function refPageTitle(r) {
   const whole = fullTitle(r);
   const first = `${refWho(r)}: ${descText(metaText(r.title)).split(/[:;] /)[0]}`;

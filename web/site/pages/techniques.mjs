@@ -93,6 +93,10 @@ const DESCRIPTIONS = {
   hopf_fiber_sequences:
     "The Hopf fibrations S³→S², S⁷→S⁴ and S¹⁵→S⁸ are bundles of spheres with fibers S¹, S³ and S⁷. " +
     "The first gives πᵢ(S³) ≅ πᵢ(S²) for i ≥ 3.",
+  // the summary's first sentence has a formula that reads badly as plain text
+  hurewicz:
+    "The first nonzero homotopy group of a simply connected space is its first nonzero homology group. " +
+    "So πₙ(Sⁿ) = ℤ, and πᵢ(Sⁿ) = 0 for i < n.",
 };
 function techDesc(t, n) {
   if (DESCRIPTIONS[t.id]) return DESCRIPTIONS[t.id];
