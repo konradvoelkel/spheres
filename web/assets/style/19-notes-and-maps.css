@@ -82,6 +82,12 @@
   height: auto;
   font-family: inherit;
 }
+/* For a finger the pictures are wider, so that what can be pressed is 24 px high (web/site/concept-map.mjs, touchArea). */
+@media (pointer: coarse) {
+  .concept-map-svg {
+    min-width: 910px;
+  }
+}
 .concept-map-svg a.cm-node:hover rect,
 .concept-map-svg a.cm-node:focus rect {
   stroke-width: 3;

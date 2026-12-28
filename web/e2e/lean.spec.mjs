@@ -32,6 +32,7 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
     ["glossary", "/lean/definitions/"],
     ["lean-def-StableStem", "/lean/definitions/"],
     ["atlas-classical_su", "/lean/statements/su/"],
+    ["atlas-etale", "/lean/statements/"], // one item with a statement: a line, no page (2026-12-28)
     ["skipped", "/lean/statements/"],
   ]) {
     await page.goto(`/lean/#${anchor}`);
@@ -39,6 +40,11 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
     await expect(page.locator(`#${anchor}`)).toBeInViewport();
     await page.goto("about:blank");
   }
+  // an atlas with hardly any statement has a line among the atlases; its old address leads there
+  await page.goto("/lean/statements/classical-spectra/");
+  await expect(page).toHaveURL(/\/lean\/statements\/#atlas-classical_spectra$/);
+  await expect(page.locator("#atlas-classical_spectra")).toBeInViewport();
+  await expect(page.locator("#atlas-classical_spectra")).toContainText(/no statement; \d+ values or rules without one, \d+ because the spectra/);
   await page.goto("/lean/statements/");
   // an open value without a bound has nothing to state: listed apart, not among the missing statements (Konrad, 2026-12-18)
   await expect(page.locator("#open-values")).toHaveText("Open values");

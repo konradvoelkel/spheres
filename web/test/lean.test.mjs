@@ -9,6 +9,7 @@ import {
   linkDecls,
   representative,
   atlasSummary,
+  hasLeanPage,
   itemRows,
   leanAnchor,
   leanDefAnchor,
@@ -151,6 +152,10 @@ test("per atlas: kinds, statements, skipped items; rows group a table's cells", 
     open: 1,
   });
   assert.deepEqual(atlasSummary(LN, "ms"), { statements: 1, kinds: { entry: 1 }, skipped: 0, open: 1 });
+  // two items with a statement, a map rule not counted: a page of its own; with one item none
+  assert.equal(hasLeanPage(LN, "cu"), true);
+  assert.equal(hasLeanPage(LN, "ms"), false);
+  assert.equal(hasLeanPage(LN, "none"), false);
   const rows = itemRows(LN, "cu", ["entry", "family", "rule", "table"]);
   assert.deepEqual(
     rows.map((r) => [r.item, r.statements.length, r.skipped, r.open]),

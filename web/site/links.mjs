@@ -1,5 +1,5 @@
 // Addresses of items, cells and pages, and links to them.
-import { leanAnchor } from "../lib/lean.mjs";
+import { hasLeanPage, leanAnchor } from "../lib/lean.mjs";
 import { esc, inline } from "../lib/md.mjs";
 import { isGroupAtlas, isSpectra, isSphereAtlas, sign } from "../lib/signs.mjs";
 import {
@@ -11,6 +11,7 @@ import {
   ERRATA_BY_ID,
   families,
   LEAN_PAGE,
+  LN,
   mapRules,
   NOTES_BY_ID,
   PROBLEMS_BY_ID,
@@ -27,7 +28,10 @@ export const LEAN_PAGES = {
   definitions: "/lean/definitions/",
   elsewhere: "/lean/elsewhere/",
 };
-export const leanAtlasUrl = (aid) => `${LEAN_PAGES.statements}${atlases[aid].path}/`;
+/** Where an atlas's Lean statements are listed: on a page of its own, or in its line among the atlases with one or none. */
+export const leanAtlasUrl = (aid) =>
+  hasLeanPage(LN, aid) ? leanAtlasPath(aid) : `${LEAN_PAGES.statements}#atlas-${aid}`;
+export const leanAtlasPath = (aid) => `${LEAN_PAGES.statements}${atlases[aid].path}/`;
 export const leanPageUrl = (id) => `${itemUrl(id)}lean/`;
 /** The page that shows an item's Lean statements, with a statement's anchor (leanAnchor) where one is given. */
 export const leanHref = (id, anchor = "lean") =>

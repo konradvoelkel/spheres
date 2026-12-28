@@ -2,6 +2,7 @@
 // page per atlas and one for the map rules, /lean/definitions/, /lean/elsewhere/.
 import {
   atlasSummary,
+  hasLeanPage,
   companionAnchor,
   itemRows,
   KIND_WORDS,
@@ -18,12 +19,14 @@ import { REPO } from "../config.mjs";
 import { cellResult, provedResultsHtml } from "../lean-results.mjs";
 import { writeLater } from "../output.mjs";
 import {
+  atlasPath,
   atlasTag,
   itemLink,
   itemTitleText,
   itemUrl,
   kindOf,
   LEAN_PAGES,
+  leanAtlasPath,
   leanAtlasUrl,
   leanHref,
   shortRef,
@@ -94,12 +97,6 @@ const atlasLean = (aid) => {
     .filter((k) => sm.kinds[k])
     .map((k) => `${sm.kinds[k]} ${kindWord(k, sm.kinds[k])}`);
   const notes = withoutNotes(sm);
-  if (!sm.statements)
-    return (
-      "<p>No statements" +
-      (notes.length ? `; ${notes.join("; ")}` : ": nothing with a value is catalogued here yet") +
-      ".</p>"
-    );
   return (
     `<p>${plural(sm.statements, "statement")}: ${kinds.join(", ")}.` +
     (notes.length ? ` ${notes.join("; ")}.` : "") +
@@ -127,6 +124,33 @@ const atlasLean = (aid) => {
           .join("") +
         "</tbody></table></div>"
       : "")
+  );
+};
+
+/** An atlas with fewer than two items that have a statement, in one line: its statements, and why the others have none. */
+const fewLine = (aid) => {
+  const stated = itemRows(LN, aid);
+  const missing = LN.skipped.filter((s) => s.atlas === aid);
+  const reasons = Object.entries(countOf(missing.map((s) => s.category)))
+    .sort(([, m], [, n]) => n - m)
+    .map(
+      ([category, n], _, all) =>
+        `${all.length > 1 ? `${n} ` : ""}because ${esc(LN.categories[category].replace(/ \(SPEC .*\)$|: .*$/, ""))}`,
+    );
+  const open = OPEN_VALUES.filter((s) => s.atlas === aid).length;
+  const statedWords = stated.map(
+    (row) => `<a href="${leanHref(row.item)}">${titleHtml(kindOf(row.item)[1])}</a> (${row.statements.length === 1 ? esc(proofLabel(row.statements[0])) : proofSummary(row.statements)})`,
+  );
+  return (
+    `<li id="atlas-${aid}"><a href="${atlasPath(aid)}">${atlasTag(aid)}</a>: ` +
+    [
+      statedWords.length ? `a statement for ${statedWords.join(", and for ")}` : "no statement",
+      reasons.length && `<a href="#skipped">${plural(missing.length, "value or rule", "values or rules")} without one</a>, ${reasons.join(", ")}`,
+      open && `<a href="#open-values">${plural(open, "open value")}</a>`,
+    ]
+      .filter(Boolean)
+      .join("; ") +
+    ".</li>"
   );
 };
 
@@ -386,14 +410,16 @@ page("/lean/", {
     "\n" +
     MORE,
 });
+const withoutPage = leanAtlases.filter((aid) => !hasLeanPage(LN, aid));
 page(LEAN_PAGES.statements, {
   title: "Lean statements by atlas",
-  description: `The ${LS.statements} Lean 4 statements of the Atlas of Spheres, a page per atlas, and the items that have none, with the reason.`,
+  description: `The ${LS.statements} Lean 4 statements of the Atlas of Spheres, atlas by atlas, and the items that have none, with the reason.`,
   body:
     `<h1>Lean statements by atlas</h1><p class="lede">${LS.statements} statements, ${nProvedLean} of them proved. An atlas's page lists its items; each ` +
     "item links to its own page, where the statements stand in full. The files are in the repository under " +
     `<code>lean/AtlasOfSpheres/</code>.</p>${back}\n<h2 id="by-atlas">By atlas</h2>\n<ul>` +
     leanAtlases
+      .filter((aid) => hasLeanPage(LN, aid))
       .map(
         (aid) =>
           `<li><a href="${leanAtlasUrl(aid)}">${atlasTag(aid)}</a> <span class="legend">${plural(atlasSummary(LN, aid).statements, "statement")}</span></li>`,
@@ -403,6 +429,7 @@ page(LEAN_PAGES.statements, {
       ? `<li><a href="${LEAN_PAGES.maps}">Map rules</a> <span class="legend">${plural(mapRuleStmts.length, "statement")}</span></li>`
       : "") +
     "</ul>\n" +
+    (withoutPage.length ? `<h3 id="few">Atlases with few statements or none</h3>\n<ul>${withoutPage.map(fewLine).join("")}</ul>\n` : "") +
     '<h2 id="skipped">Without a statement</h2>\n' +
     "<p>An item gets no statement where its value has no faithful Lean rendering yet. Nothing is dropped silently: " +
     "each case is listed with the reason the generator gave.</p>\n" +
@@ -445,7 +472,21 @@ page(LEAN_PAGES.statements, {
 });
 for (const aid of leanAtlases) {
   const name = plainLabel(atlases[aid].label);
-  page(leanAtlasUrl(aid), {
+  if (!hasLeanPage(LN, aid)) {
+    // its address stays (SPEC §13.50); the page comes back when a second item has a statement
+    page(leanAtlasPath(aid), {
+      title: `Lean statements: ${name}`,
+      description: "Apart from map rules, this atlas has at most one item with a Lean 4 statement; the page forwards to its line in the list of all atlases.",
+      canonical: LEAN_PAGES.statements,
+      noindex: "follow",
+      body:
+        `<h1>Lean statements: ${esc(name)}</h1><p>Apart from map rules, at most one item of this atlas has a Lean statement. ` +
+        `<a href="${leanAtlasUrl(aid)}">What it has, and why there is no more</a>.</p>` +
+        `<template id="moved" data-page="${leanAtlasUrl(aid)}"></template>`,
+    });
+    continue;
+  }
+  page(leanAtlasPath(aid), {
     title: `Lean statements: ${name}`,
     description: `The Lean 4 statements of the atlas “${name}”, item by item, with how far each proof is.`,
     body: `<h1 id="atlas-${aid}">Lean statements: ${esc(name)}</h1><p class="legend"><a href="${LEAN_PAGES.statements}">All atlases</a></p>${atlasLean(aid)}`,

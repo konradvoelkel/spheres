@@ -30,6 +30,13 @@ const mapLabel = (id) => esc(plainLabel(V.maps.find((m) => m.id === id).label));
 const names = (id) => (ATLAS_BUTTON[id] || [plainLabel(atlases[id].label), ""]).map(esc);
 const count = (id) => valuesIn(atlases[id]).whole.toLocaleString("en");
 
+/** What a finger can hit of a label: 34 units high, 24 px at the width the picture has on a phone (19-notes-and-maps.css). */
+const touchArea = (x, y, body, anchor) => {
+  const w = Math.max(34, 7.2 * [...body.replace(/&[^;]+;/g, "x")].length);
+  const left = { start: x, middle: x - w / 2, end: x - w }[anchor];
+  return `<rect x="${left}" y="${y - 21.5}" width="${w}" height="34" fill="none" pointer-events="all"/>`;
+};
+
 /** The parts both pictures are made of, in the colours of `look`. */
 function pen(look, marker) {
   const text = (x, y, size, body, { anchor = "middle", weight = 400, fill = look.ink } = {}) =>
@@ -45,7 +52,7 @@ function pen(look, marker) {
       `${head ? `marker-end="url(#${marker})" ` : ""}${more}/>`,
     /** A label on the ground's colour: a line behind it breaks off. */
     label: (href, x, y, body, anchor = "middle") =>
-      `<a href="${esc(href)}" class="cm-lab"><text x="${x}" y="${y}" text-anchor="${anchor}" font-size="13.5" ` +
+      `<a href="${esc(href)}" class="cm-lab">${touchArea(x, y, body, anchor)}<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="13.5" ` +
       `fill="${look.label}" stroke="${look.bg}" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${body}</text></a>`,
   };
 }
@@ -107,11 +114,11 @@ const ARROWS = [
   [
     `M${C2 + 115},${GROUPS} L${CL - 118},${GROUPS}`,
     [
-      [["fixed_points_c2su", "fixed_points_c2sp"], mid(C2, CL), GROUPS - 9, "middle"],
+      [["fixed_points_c2su", "fixed_points_c2sp"], mid(C2, CL), GROUPS - 11, "middle"],
       [
         ["underlying_c2su", "underlying_c2spin", "underlying_c2sp", "underlying_c2exc"],
         mid(C2, CL),
-        GROUPS + 21,
+        GROUPS + 23,
         "middle",
       ],
     ],
@@ -120,15 +127,15 @@ const ARROWS = [
   [
     `M${MOT},${GROUPS + 54} L${MOT},${UNSTABLE - 38}`,
     [
-      [["eval_msl", "eval_mspin", "eval_msp"], MOT + 10, 225, "start"],
-      [["eval_mexc"], MOT + 10, 243, "start"],
+      [["eval_msl", "eval_mspin", "eval_msp"], MOT + 10, 208, "start"],
+      [["eval_mexc"], MOT + 10, 242, "start"],
     ],
   ],
   [
     `M${CL},${GROUPS + 54} L${CL},${UNSTABLE - 38}`,
     [
-      [["eval_su", "eval_so", "eval_sp", "eval_g2"], CL + 10, 225, "start"],
-      [["j_homomorphism"], CL + 10, 243, "start"],
+      [["eval_su", "eval_so", "eval_sp", "eval_g2"], CL + 10, 208, "start"],
+      [["j_homomorphism"], CL + 10, 242, "start"],
     ],
   ],
   [
@@ -139,8 +146,8 @@ const ARROWS = [
   [
     across(UNSTABLE, C2, CL),
     [
-      [["fixed_points_c2_unstable"], mid(C2, CL), UNSTABLE - 9, "middle"],
-      [["underlying_c2_unstable"], mid(C2, CL), UNSTABLE + 21, "middle"],
+      [["fixed_points_c2_unstable"], mid(C2, CL), UNSTABLE - 11, "middle"],
+      [["underlying_c2_unstable"], mid(C2, CL), UNSTABLE + 23, "middle"],
     ],
   ],
   [across(UNSTABLE, CL, ET), [[["completion"], CL + 134, UNSTABLE - 9, "middle"]]],
@@ -148,8 +155,8 @@ const ARROWS = [
   [
     across(STABLE, C2, CL),
     [
-      [["fixed_points_c2_stable"], mid(C2, CL), STABLE - 9, "middle", "Geom. fixed pts"],
-      [["underlying_c2_stable"], mid(C2, CL), STABLE + 21, "middle"],
+      [["fixed_points_c2_stable"], mid(C2, CL), STABLE - 11, "middle", "Geom. fixed pts"],
+      [["underlying_c2_stable"], mid(C2, CL), STABLE + 23, "middle"],
     ],
   ],
   [down(MOT, UNSTABLE, STABLE), [[["stab_motivic"], MOT + 10, 409, "start"]]],
@@ -168,7 +175,7 @@ const ARROWS = [
       ],
     ],
   ],
-  [`M${MOT + 88},${STABLE + 25} L${C2 - 92},${668 - 22}`, [[["unit_kq"], 300, 610, "end"]]],
+  [`M${MOT + 88},${STABLE + 25} L${C2 - 92},${668 - 22}`, [[["unit_kq"], 350, 640, "end"]]],
   [`M${C2 + 88},668 L${CL - 92},${ETA + 14}`, [[["complex_spectra"], mid(C2, CL), 679, "middle"]]],
   [arc(UNSTABLE, -1), [[["complex_unstable", "real_unstable"], C2, UNSTABLE - 87, "middle", both]]],
   [arc(STABLE, 1), [[["complex_stable", "real_stable"], C2, STABLE + 99, "middle", both]]],

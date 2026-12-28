@@ -426,6 +426,8 @@ test(
         .evaluate((n) => getComputedStyle(n).backgroundImage);
     expect(await ground("#grid .cell.partial")).toContain("gradient");
     expect(await ground('#grid .cell[data-status="proved"]:not(.partial, .gap, .lean)')).toBe("none");
+    // an open group is a frame, told apart without its colour
+    await expect(page.locator('#grid .cell[data-status="open_unknown"]').first()).toHaveCSS("box-shadow", /inset/);
     // Ctrl + wheel zooms in about the pointer
     await page.mouse.move(b.x + 200, b.y + 120);
     await page.keyboard.down("Control");
@@ -948,4 +950,45 @@ test("the panel of a cell: no word of the program, and every link leads somewher
   expect(links.size).toBeGreaterThan(500);
   expect(dead).toEqual([]);
   expect(w.errors).toEqual([]);
+});
+
+test("a swipe moves the grid, and at its edge the page; so does the wheel (SPEC §13.28)", async ({ browser, baseURL, browserName }) => {
+  test.skip(browserName !== "chromium", "touches are sent through Chromium's protocol");
+  const ctx = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await ctx.newPage();
+  const cdp = await ctx.newCDPSession(page);
+  await page.goto("/classical-unstable/");
+  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  const map = page.locator(".gridwrap.map");
+  await map.scrollIntoViewIfNeeded();
+  const now = () => page.evaluate(() => [scrollY, document.querySelector("#grid").style.transform]);
+  const swipe = async (dy) => {
+    const b = await map.boundingBox();
+    const [x, y] = [b.x + b.width / 2, Math.min(Math.max(b.y + b.height / 2, 250), 600)];
+    const touch = (type, touchPoints) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+    await touch("touchStart", [{ x, y }]);
+    for (let i = 1; i <= 10; i++) await touch("touchMove", [{ x, y: y + (dy * i) / 10 }]);
+    await touch("touchEnd", []);
+  };
+  const [top, start] = await now();
+  // down: the larger spheres come into view, the page stays
+  await swipe(150);
+  await expect.poll(async () => (await now())[1]).not.toBe(start);
+  expect((await now())[0]).toBe(top);
+  await swipe(-400);
+  await expect.poll(async () => (await now())[1]).toBe(start);
+  expect((await now())[0]).toBe(top);
+  // up, at the bottom of the grid: the page
+  await swipe(-150);
+  await expect.poll(async () => (await now())[0]).toBeGreaterThan(top + 50);
+  expect((await now())[1]).toBe(start);
+  await ctx.close();
+  const desk = await browser.newPage({ baseURL, viewport: { width: 1280, height: 700 } });
+  await desk.goto("/classical-unstable/");
+  await expect(desk.locator("html")).toHaveAttribute("data-grid", "ready");
+  await desk.locator(".gridwrap.map").hover();
+  const before = await desk.evaluate(() => scrollY);
+  await desk.mouse.wheel(0, 200);
+  await expect.poll(() => desk.evaluate(() => scrollY)).toBeGreaterThan(before);
+  await desk.close();
 });

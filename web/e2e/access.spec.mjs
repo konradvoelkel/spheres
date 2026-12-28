@@ -61,6 +61,34 @@ test("phone: what can be pressed is 24 px high (WCAG 2.2, 2.5.8), links in runni
   await ctx.close();
 });
 
+test("phone: the boxes and labels of the two pictures of the atlases are 24 px high, and none lies on another", async ({ browser }) => {
+  const ctx = await browser.newContext(PHONE);
+  const page = await ctx.newPage();
+  await page.goto("/maps/");
+  for (const picture of ["concept-map", "floor-map"]) {
+    const faults = await page.locator(`figure.${picture} svg`).evaluate((svg) => {
+      const areas = [...svg.querySelectorAll("a")].map((a) => ({
+        name: a.textContent,
+        box: a.querySelector("rect").getBoundingClientRect(),
+      }));
+      const low = areas.filter(({ box }) => box.height < 24).map(({ name }) => `${name}: too low`);
+      const over = areas.flatMap((a, i) =>
+        areas
+          .slice(i + 1)
+          .filter(
+            (b) =>
+              Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left) > 1 &&
+              Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top) > 1,
+          )
+          .map((b) => `${a.name} on ${b.name}`),
+      );
+      return [areas.length > 20 ? "" : "no areas", ...low, ...over].filter(Boolean);
+    });
+    expect([picture, faults]).toEqual([picture, []]);
+  }
+  await ctx.close();
+});
+
 test("the shadow at the edge of a wide table is as dark at its first row as in its middle", async ({ page }) => {
   await page.goto("/tables/");
   expect(await page.locator(".tablewrap").first().evaluate((n) => getComputedStyle(n).backgroundImage)).not.toContain("radial");

@@ -70,6 +70,7 @@ class Explorer {
     if (D.corners.length && !matchMedia("(max-width: 48rem)").matches) this.part = D.corners.length - 1;
     this.map = mountMap(table.closest(".gridwrap"), table, this.drawer); // zoom and pan: the grid's box becomes a map
     this.map.grow = () => this.grow();
+    this.map.whole = () => this.whole;
     this.st = parseState(location.search, D);
   }
 

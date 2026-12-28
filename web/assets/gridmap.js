@@ -120,6 +120,8 @@ class GridMap {
   #owed = { x: 0, y: 0 }; // how far the reader moved past the edge while the next part of the grid was loading
   /** Draws the next part of a large grid, and says whether there was any, at once or as a promise (set by the explorer). */
   grow = () => false;
+  /** Is all of the grid drawn? (set by the explorer) */
+  whole = () => true;
 
   constructor(wrap, table, cover) {
     Object.assign(this, { wrap, table, cover });
@@ -295,6 +297,13 @@ class GridMap {
   panBy(dx, dy) {
     const { z, tx, ty } = this.view;
     return this.moveTo({ z, tx: tx + dx, ty: ty + dy });
+  }
+
+  /** Does a swipe move the map? Not one up or down at that edge of the grid: it scrolls the page, as the wheel does. */
+  takes(dx, dy) {
+    if (Math.abs(dx) > Math.abs(dy)) return true;
+    const { z, tx, ty } = this.view;
+    return this.clamped({ z, tx, ty: ty + dy }).ty !== ty || (dy > 0 && !this.whole());
   }
 
   /** The view zoomed by factor f about a point of the box. */
