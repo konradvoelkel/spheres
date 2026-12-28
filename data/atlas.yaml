@@ -18534,10 +18534,10 @@ families:
     status: proved
     conclusion: atlas
     value:
-      latex: '(\KM_{@{7-b}}/2\mathbin{.}\KM_{@{6-b}}/2)\mathbin{.}\mathbf{H}^{@{5-b},@{6-b}}'
-      plain: '(K^M_@{7-b}/2 . K^M_@{6-b}/2) . Hsh^{@{5-b},@{6-b}}'
-    statement: 'For $b=1$, $2$ the sheaf $\pi_{6+b,b}(E_7)$ is the first stem of $\mathrm{kq}$ in weight $6-b$: an extension of $\mathbf{H}^{5-b,6-b}$ by $\KMW_{6-b}/(2,\eta^2)$, which has the layers $\KM_{7-b}/2$ and $\KM_{6-b}/2$. How $\mathbf{H}^{5-b,6-b}$ is attached is not decided. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'In the sequence of $E_7\to E_8\to E_8/E_7$ the sheaf $\pi_7(E_8/E_7)$ is the first stable stem on $S^{12,6}$, and $\pi_7(E_8)$ hits exactly the multiples of $\nu$, since $\pi_{14}(E_7)=0$ over $\mathbb{C}$. The proof: `research/motivic-groups-grassmannian.md`, §7.'
+      latex: '(\KM_{@{7-b}}/2\mathbin{.}\KM_{@{6-b}}/2)\oplus\mathbf{H}^{@{5-b},@{6-b}}'
+      plain: 'K^M_@{7-b}/2 . K^M_@{6-b}/2 + Hsh^{@{5-b},@{6-b}}'
+    statement: 'For $b=1$, $2$ the sheaf $\pi_{6+b,b}(E_7)$ is the first stem of $\mathrm{kq}$ in weight $6-b$: the direct sum of $\mathbf{H}^{5-b,6-b}$ and $\KMW_{6-b}/(2,\eta^2)$, which has the layers $\KM_{7-b}/2$ and $\KM_{6-b}/2$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'In the sequence of $E_7\to E_8\to E_8/E_7$ the sheaf $\pi_7(E_8/E_7)$ is the first stable stem on $S^{12,6}$, and $\pi_7(E_8)$ hits exactly the multiples of $\nu$, since $\pi_{14}(E_7)=0$ over $\mathbb{C}$. The proof: `research/motivic-groups-grassmannian.md`, §7. The layer $\mathbf{H}^{5-b,6-b}$ is divisible, and the rest has bounded exponent and no constants in weight $4$, so it splits off.'
     techniques:
       - id: affine_grassmannians
         role: primary
@@ -18561,8 +18561,8 @@ families:
     verification:
       level: citation_checked
       by: claude-opus-5-6
-      date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`. That the divisible layer splits off: `research/motivic-groups-e6-f4-next.md`, §3 (2026-12-28).'
     added: '2026-12-27'
   - id: mexc_e7_pi6_contracted
     atlas: motivic_exceptional
@@ -18662,6 +18662,659 @@ families:
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
     added: '2026-12-27'
+  - id: mexc_e6_pi6_low
+    atlas: motivic_exceptional
+    title: '$\pi_{6+b,b}(E_6)$, $1\leq b\leq3$'
+    params:
+      - b
+    where: b >= 1 and b <= 3
+    target:
+      n: 6
+    source:
+      a: 6 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{@{6-b}}/12\oplus\mathbf{H}^{@{5-b},@{6-b}}\oplus\mathbf{H}^{@{3-b},@{5-b}}'
+      plain: 'K^M_@{6-b}/12 + Hsh^{@{5-b},@{6-b}} + Hsh^{@{3-b},@{5-b}}'
+    statement: 'For $1\leq b\leq3$: $\pi_{6+b,b}(E_6)\cong\KM_{6-b}/12\oplus\mathbf{H}^{5-b,6-b}\oplus\mathbf{H}^{3-b,5-b}$, where $\mathbf{H}^{s,w}$ is the sheaf of integral motivic cohomology. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$. Up to degree $8$ the quotient $E_7/E_6$ is $S^{10,5}$, so $\pi_7(E_7/E_6)$ is the second stable stem. $\pi_7(E_7)$ hits the multiples of $\eta$ and of $\nu^2$. The kernel of $\eta$ on $\pi_6(E_7)$ is $\mathbf{H}^{5-b,6-b}$. The proof: `research/motivic-groups-e6-f4-next.md`, §4.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_e6_pi6_weight_4
+    atlas: motivic_exceptional
+    title: '$\pi_{10,4}(E_6)$'
+    params:
+      - b
+    where: b == 4
+    target:
+      n: 6
+    source:
+      a: 6 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{2}/12\oplus\mathbf{H}^{1,2}'
+      plain: 'K^M_2/12 + Hsh^{1,2}'
+    statement: '$\pi_{10,4}(E_6)\cong\KM_2/12\oplus\mathbf{H}^{1,2}$, and $\mathbf{H}^{1,2}=\mathbf{K}^{\mathrm{ind}}_3$. It is divisible over an algebraically closed field, in accordance with $\pi_{10}(E_6)=0$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$. Up to degree $8$ the quotient $E_7/E_6$ is $S^{10,5}$, so $\pi_7(E_7/E_6)$ is the second stable stem. $\pi_7(E_7)$ hits the multiples of $\eta$ and of $\nu^2$. The kernel of $\eta$ on $\pi_6(E_7)$ is $\mathbf{H}^{5-b,6-b}$. The proof: `research/motivic-groups-e6-f4-next.md`, §4.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_e6_pi6_weight_5
+    atlas: motivic_exceptional
+    title: '$\pi_{11,5}(E_6)$'
+    params:
+      - b
+    where: b == 5
+    target:
+      n: 6
+    source:
+      a: 6 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{1}/12'
+      plain: 'K^M_1/12'
+    statement: '$\pi_{11,5}(E_6)\cong\KM_1/12$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$. Up to degree $8$ the quotient $E_7/E_6$ is $S^{10,5}$, so $\pi_7(E_7/E_6)$ is the second stable stem. $\pi_7(E_7)$ hits the multiples of $\eta$ and of $\nu^2$. The kernel of $\eta$ on $\pi_6(E_7)$ is $\mathbf{H}^{5-b,6-b}$. The proof: `research/motivic-groups-e6-f4-next.md`, §4.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_e6_pi6_weight_6
+    atlas: motivic_exceptional
+    title: '$\pi_{12,6}(E_6)=\mathbb{Z}/12$'
+    params:
+      - b
+    where: b == 6
+    target:
+      n: 6
+    source:
+      a: 6 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/12'
+      plain: 'Z/12'
+    statement: '$\pi_{12,6}(E_6)\cong\mathbb{Z}/12$. Over $\mathbb{C}$ this is $\pi_{12}(E_6)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$. Up to degree $8$ the quotient $E_7/E_6$ is $S^{10,5}$, so $\pi_7(E_7/E_6)$ is the second stable stem. $\pi_7(E_7)$ hits the multiples of $\eta$ and of $\nu^2$. The kernel of $\eta$ on $\pi_6(E_7)$ is $\mathbf{H}^{5-b,6-b}$. The proof: `research/motivic-groups-e6-f4-next.md`, §4.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_e6_pi6_high
+    atlas: motivic_exceptional
+    title: '$\pi_{6+b,b}(E_6)=0$, $b\geq7$'
+    params:
+      - b
+    where: b >= 7
+    target:
+      n: 6
+    source:
+      a: 6 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '0'
+      plain: '0'
+    statement: 'For $b\geq7$: $\pi_{6+b,b}(E_6)=0$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$. Up to degree $8$ the quotient $E_7/E_6$ is $S^{10,5}$, so $\pi_7(E_7/E_6)$ is the second stable stem. $\pi_7(E_7)$ hits the multiples of $\eta$ and of $\nu^2$. The kernel of $\eta$ on $\pi_6(E_7)$ is $\mathbf{H}^{5-b,6-b}$. The proof: `research/motivic-groups-e6-f4-next.md`, §4.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_f4_pi5_low
+    atlas: motivic_exceptional
+    title: '$\pi_{5+b,b}(F_4)$, $b=1$, $2$'
+    params:
+      - b
+    where: b >= 1 and b <= 2
+    target:
+      n: 4
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{@{9-b}}/2\oplus\KM_{@{6-b}}/2\oplus(\KM_{@{6-b}}\mathbin{.}(\KM_{@{4-b}}/2\mathbin{.}\KM_{@{3-b}}/2))'
+      plain: 'K^M_@{9-b}/2 + K^M_@{6-b}/2 + K^M_@{6-b} . K^M_@{4-b}/2 . K^M_@{3-b}/2'
+    statement: 'For $b=1$, $2$: $\pi_{5+b,b}(F_4)\cong\KM_{9-b}/2\oplus\KM_{6-b}/2\oplus(\KM_{6-b}\mathbin{.}(\KM_{4-b}/2\mathbin{.}\KM_{3-b}/2))$; a dot has the subsheaf on its left and the quotient on its right, and these extensions do not split. The generator of $\KM_{6-b}$ is $\lambda$ in weight $6$, that of the top layer is $\kappa$ in weight $3$, and $\eta\lambda=0$, $2\kappa=0$, $\eta^2\kappa=\{-1\}\lambda$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $F_4\to E_6\to E_6/F_4$, where $S^{9,5}\to E_6/F_4$ is an isomorphism on $\pi_i$ for $i\leq6$. The generator of $\pi_{9,5}(E_6)$ has degree $2$ there, so the image of $\pi_6(E_6)$ is twice the second stable stem, and the kernel on $\pi_5(E_6)$ is $2\KM_{6-b}\oplus\KM_{3-b}/2$. The complex points decide how the parts are joined. The proof: `research/motivic-groups-e6-f4-next.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_f4_pi5_weight_3
+    atlas: motivic_exceptional
+    title: '$\pi_{8,3}(F_4)$'
+    params:
+      - b
+    where: b == 3
+    target:
+      n: 4
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{6}/2\oplus\KM_{3}/2\oplus(\KM_{3}\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2'
+      plain: 'K^M_6/2 + K^M_3/2 + K^M_3 . K^M_1/2 + Z/2'
+    statement: '$\pi_{8,3}(F_4)\cong\KM_6/2\oplus\KM_3/2\oplus(\KM_3\mathbin{.}\KM_1/2)\oplus\mathbb{Z}/2$, with a non-split extension of $\KM_1/2$ by $\KM_3$. Over $\mathbb{C}$ the constant $\mathbb{Z}/2$ is $\pi_8(F_4)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $F_4\to E_6\to E_6/F_4$, where $S^{9,5}\to E_6/F_4$ is an isomorphism on $\pi_i$ for $i\leq6$. The generator of $\pi_{9,5}(E_6)$ has degree $2$ there, so the image of $\pi_6(E_6)$ is twice the second stable stem, and the kernel on $\pi_5(E_6)$ is $2\KM_{6-b}\oplus\KM_{3-b}/2$. The complex points decide how the parts are joined. The proof: `research/motivic-groups-e6-f4-next.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_f4_pi5_weight_4
+    atlas: motivic_exceptional
+    title: '$\pi_{9,4}(F_4)$'
+    params:
+      - b
+    where: b == 4
+    target:
+      n: 4
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{5}/2\oplus\KM_{2}/2\oplus\KM_{2}\oplus\mathbb{Z}/2'
+      plain: 'K^M_5/2 + K^M_2/2 + K^M_2 + Z/2'
+    statement: '$\pi_{9,4}(F_4)\cong\KM_5/2\oplus\KM_2/2\oplus\KM_2\oplus\mathbb{Z}/2$. Over $\mathbb{C}$ the constant $\mathbb{Z}/2$ is $\pi_9(F_4)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $F_4\to E_6\to E_6/F_4$, where $S^{9,5}\to E_6/F_4$ is an isomorphism on $\pi_i$ for $i\leq6$. The generator of $\pi_{9,5}(E_6)$ has degree $2$ there, so the image of $\pi_6(E_6)$ is twice the second stable stem, and the kernel on $\pi_5(E_6)$ is $2\KM_{6-b}\oplus\KM_{3-b}/2$. The complex points decide how the parts are joined. The proof: `research/motivic-groups-e6-f4-next.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_f4_pi5_weight_5
+    atlas: motivic_exceptional
+    title: '$\pi_{10,5}(F_4)$'
+    params:
+      - b
+    where: b == 5
+    target:
+      n: 4
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{4}/2\oplus\KM_{1}/2\oplus\KM_{1}'
+      plain: 'K^M_4/2 + K^M_1/2 + K^M_1'
+    statement: '$\pi_{10,5}(F_4)\cong\KM_4/2\oplus\KM_1/2\oplus\KM_1$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $F_4\to E_6\to E_6/F_4$, where $S^{9,5}\to E_6/F_4$ is an isomorphism on $\pi_i$ for $i\leq6$. The generator of $\pi_{9,5}(E_6)$ has degree $2$ there, so the image of $\pi_6(E_6)$ is twice the second stable stem, and the kernel on $\pi_5(E_6)$ is $2\KM_{6-b}\oplus\KM_{3-b}/2$. The complex points decide how the parts are joined. The proof: `research/motivic-groups-e6-f4-next.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_f4_pi5_weight_6
+    atlas: motivic_exceptional
+    title: '$\pi_{11,6}(F_4)$'
+    params:
+      - b
+    where: b == 6
+    target:
+      n: 4
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{3}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}'
+      plain: 'K^M_3/2 + Z/2 + Z'
+    statement: '$\pi_{11,6}(F_4)\cong\KM_3/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}$. Over $\mathbb{C}$ this is $\pi_{11}(F_4)=\mathbb{Z}\oplus\mathbb{Z}/2$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $F_4\to E_6\to E_6/F_4$, where $S^{9,5}\to E_6/F_4$ is an isomorphism on $\pi_i$ for $i\leq6$. The generator of $\pi_{9,5}(E_6)$ has degree $2$ there, so the image of $\pi_6(E_6)$ is twice the second stable stem, and the kernel on $\pi_5(E_6)$ is $2\KM_{6-b}\oplus\KM_{3-b}/2$. The complex points decide how the parts are joined. The proof: `research/motivic-groups-e6-f4-next.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_f4_pi5_high
+    atlas: motivic_exceptional
+    title: '$\pi_{5+b,b}(F_4)$, $b\geq7$'
+    params:
+      - b
+    where: b >= 7 and b <= 9
+    target:
+      n: 4
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{@{9-b}}/2'
+      plain: 'K^M_@{9-b}/2'
+    statement: 'For $7\leq b\leq9$: $\pi_{5+b,b}(F_4)\cong\KM_{9-b}/2$, so $\mathbb{Z}/2$ for $b=9$, which over $\mathbb{C}$ is $\pi_{14}(F_4)$. It is $0$ for $b\geq10$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $F_4\to E_6\to E_6/F_4$, where $S^{9,5}\to E_6/F_4$ is an isomorphism on $\pi_i$ for $i\leq6$. The generator of $\pi_{9,5}(E_6)$ has degree $2$ there, so the image of $\pi_6(E_6)$ is twice the second stable stem, and the kernel on $\pi_5(E_6)$ is $2\KM_{6-b}\oplus\KM_{3-b}/2$. The complex points decide how the parts are joined. The proof: `research/motivic-groups-e6-f4-next.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
   - id: mexc_e6_pi5_lowest
     atlas: motivic_exceptional
     title: '$\pi_{5+b,b}(E_6)$, $1\leq b\leq3$'
@@ -18683,10 +19336,10 @@ families:
     status: proved
     conclusion: atlas
     value:
-      latex: '(\KM_{@{7-b}}/12\mathbin{.}\KM_{@{6-b}})\mathbin{.}\mathbf{H}^{@{4-b},@{5-b}}'
-      plain: '(K^M_@{7-b}/12 . K^M_@{6-b}) . Hsh^{@{4-b},@{5-b}}'
-    statement: 'For $1\leq b\leq3$ the sheaf $\pi_{5+b,b}(E_6)$ is an extension of $\mathbf{H}^{4-b,5-b}$ by a sheaf of the same form as in `mexc_e6_pi5_low`, a non-split extension of $\KM_{6-b}$ by $\KM_{7-b}/12$. How $\mathbf{H}^{4-b,5-b}$ is attached is not decided; for $b=3$ it is $\mathbf{K}^{\mathrm{ind}}_3$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$: $\pi_5(E_7)\to\pi_5(E_7/E_6)$ is $\eta$ up to a unit, with kernel $2\KM_{6-b}$, and $\pi_6(E_7/E_6)$ is the first stable stem on $S^{10,5}$, modulo $\eta$. The proof: `research/motivic-groups-grassmannian.md`, §7.'
+      latex: '(\KM_{@{7-b}}/12\mathbin{.}\KM_{@{6-b}})\oplus\mathbf{H}^{@{4-b},@{5-b}}'
+      plain: 'K^M_@{7-b}/12 . K^M_@{6-b} + Hsh^{@{4-b},@{5-b}}'
+    statement: 'For $1\leq b\leq3$ the sheaf $\pi_{5+b,b}(E_6)$ is the direct sum of $\mathbf{H}^{4-b,5-b}$ and a sheaf of the same form as in `mexc_e6_pi5_low`, a non-split extension of $\KM_{6-b}$ by $\KM_{7-b}/12$. For $b=3$ the first summand is $\mathbf{K}^{\mathrm{ind}}_3$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$: $\pi_5(E_7)\to\pi_5(E_7/E_6)$ is $\eta$ up to a unit, with kernel $2\KM_{6-b}$, and $\pi_6(E_7/E_6)$ is the first stable stem on $S^{10,5}$, modulo $\eta$. The proof: `research/motivic-groups-grassmannian.md`, §7. The layer $\mathbf{H}^{4-b,5-b}$ is divisible, and the rest has bounded exponent and no constants in weight $3$, so it splits off.'
     techniques:
       - id: affine_grassmannians
         role: primary
@@ -18710,8 +19363,8 @@ families:
     verification:
       level: citation_checked
       by: claude-opus-5-6
-      date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`. That the divisible layer splits off: `research/motivic-groups-e6-f4-next.md`, §3 (2026-12-28).'
     added: '2026-12-27'
   - id: mexc_e6_pi5_low
     atlas: motivic_exceptional

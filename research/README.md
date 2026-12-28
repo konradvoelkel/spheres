@@ -66,6 +66,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`motivic-groups-spin-second.md`](motivic-groups-spin-second.md) | the second unstable sheaf of $\operatorname{Spin}_n$ for all $n\geq10$, over the same fields |
 | [`motivic-groups-exceptional-lower.md`](motivic-groups-exceptional-lower.md) | $\pi_3$ and $\pi_4$ of the exceptional groups, $\operatorname{Spin}_7$ and $\operatorname{Spin}_9$ in low weights and in weight $0$, and $\pi_4(\operatorname{Spin}_{10})$ |
 | [`motivic-groups-grassmannian.md`](motivic-groups-grassmannian.md) | $\pi_i(E_8)$ for $i\leq7$ (the last in positive weights), $\pi_i(E_7)$ for $i\leq5$ $\pi_4(E_6)$, and in positive weights $\pi_6(E_7)$ and $\pi_5(E_6)$, by the affine Grassmannian |
+| [`motivic-groups-e6-f4-next.md`](motivic-groups-e6-f4-next.md) | $\pi_6(E_6)$ and $\pi_5(F_4)$ in positive weights, over fields of characteristic $0$ that contain an algebraically closed field |
 | [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md) | programme 1: $\pi_{n+1}(\operatorname{SL}_n)$ in weights $n+2$ to $n$, and $\pi_{2m+2}(\operatorname{Sp}_{2m})$ in weight $2m+2$ |
 | [`leads-pipeline.md`](leads-pipeline.md) | from new preprints to pull requests; the first stage runs on the server |
 | [`history-lens.md`](history-lens.md) | the history essay: its point of view and what it leaves out |

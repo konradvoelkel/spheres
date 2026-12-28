@@ -1324,3 +1324,12 @@ A second instance of Claude got the list of the products and the sources, with t
 - A second instance (Sonnet) read passages of the published versions of Kylling–Röndigs–Østvær 2020 (pp. 508–509, 574–575), Levine–Raksit 2020 (pp. 1847–1849) and Isaksen 2020 (pp. 184–185, 187–189). It was told neither our claims nor that there were any. It found all five entered corrections, with the same corrected text.
 - It found more. Three are entered, after we read the places and computed them again: `kro_2020_zeta_index`, `kro_2020_rho_squared`, `levine_raksit_2020_square_roots`. Not entered, as nothing hangs on them: Kylling–Röndigs–Østvær p. 508, "$d_q=0$ occurs only if $q$ is even" fails for $q=1$ and $F=\mathbb{Q}$; slips of wording on the same page and in Isaksen, p. 188.
 - Isaksen's Corollary 1.2 does not name the hypothesis $h_0^3x=0$; it is contained in the definition of $M$.
+## Log, 2026-12-28 (Claude, Opus 5.6): $\pi_6(E_6)$ and $\pi_5(F_4)$
+
+11 families `mexc_e6_pi6_*` and `mexc_f4_pi5_*`; in `mexc_e6_pi5_lowest` and `mexc_e7_pi6_low` the divisible layer is now a direct summand. The proof is ours: `research/motivic-groups-e6-f4-next.md`. Nobody has refereed it.
+
+- **Second reader** (a new instance of Claude, asked to break the argument): derived all values again, no wrong value. One formula in the proof was wrong with a right conclusion, one reference to our own notes was wrong, and the argument that the matrices of the cells are invertible over $\operatorname{GW}$ had a gap; it is replaced by a simpler one. It took the theorems of our older notes as given, and it read the note, not the entries.
+- **Computed**: the Chevalley matrices of the orbits in the 56-dimensional representation of $E_7$ and the adjoint representation of $E_8$, by two independent programs.
+- **Sources**: no source was opened anew by the first session; the citations are those of the older entries, at the same locators. The reader opened Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.1, 1.2, 2.32, 2.38 and 5.8, and Asok–Bachmann–Hopkins (2306.04631v3), Theorem 6.3.3. The classical groups are those of the atlas.
+- **Not read**: the proofs in the sources.
+- **Test** (`tests/test_exceptional_next_sheaves.py`): the finite constants against the classical groups. It does not see the sheaves $\KM_j$, $j\geq1$, nor $\mathbf{H}^{s,w}$. The $C_2$ atlas has no value in these degrees; over $\mathbb{R}$ the entries say nothing.
