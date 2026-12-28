@@ -60,6 +60,12 @@ const SSEQ = [
   [19, 2200, 45],
   [23, 3200, 45],
 ];
+/** The run of 2026-12-28 at 3 (research/odd-primes.md §6): what was compared, and what was not. */
+const LONGER_AT_3 =
+  '<p id="longer">An earlier table ended at stem 261. The same program, run again to there, gives the same output byte for byte, and this longer table contains it unchanged: ' +
+  "every class, algebraic differential, group and product. A run to stem 301 in between is contained in it too. The lines s = 1 and s = 2 are those of the theorems in every degree, and up to stem 48 all lines are " +
+  `(${cite("Ravenel2003", "Theorem 4.4.20")}), with <a href="/ext/odd/#checks">one exception in stem 48</a>. No second program has checked the range beyond stem + s = 184, so nothing that is new after stem 261. ` +
+  "This is the E₂ page only: it gives no new stable stem.</p>";
 const COMPUTED = computedLine('The Ext groups and their products are from <a href="/tools/#odd-primes">our program <code>oddnov</code></a>. Lean has checked none of this.');
 const LINE = "Ext<sup>s,qt</sup>";
 const order = (p, n) => (n ? `${p}${n > 1 ? supNum(n) : ""}` : "1");
@@ -164,6 +170,7 @@ for (const t of ODD) {
       `<h2 id="sources">Where the table comes from</h2><p>Computed for the atlas by <a href="/tools/#odd-primes">its program <code>oddnov</code></a>, with integers modulo ${p}${supNum(t.program_run.digits)}` +
       `${t.program_run.seconds ? `, in ${Math.round(t.program_run.seconds)} seconds on ${t.program_run.threads} threads with ${Math.max(1, Math.round(t.program_run.gigabytes))} GB of memory` : ""}. ` +
       '<a href="/ext/odd/#checks">The checks</a> are on the overview. No person has reviewed the program, and nothing here is proved in Lean.</p>' +
+      (p === 3 ? LONGER_AT_3 : "") +
       `<p>Download: <a href="/data/ext/adams-novikov-${p}.json" download>adams-novikov-${p}.json</a>, with every class and all products; ${file("scripts/tables/odd_prime_tables.py", "the script")} that writes it explains the columns.</p>`,
   });
 }
@@ -214,7 +221,8 @@ page("/ext/odd/", {
     '<h2 id="checks">What was checked</h2><ul>' +
     "<li>At every prime and in every degree of the table the lines s = 1 and s = 2 are those of the theorems above; up to stem (p² + p)q all lines are, with one exception: " +
     `at p = 3 Theorem 4.4.20 lists β₁β<sub>3/2</sub> in its last degree, stem 48, and the computation gives 0. ${cite("Ravenel2003", "pp. 279–280")} itself says that this product is a coboundary.</li>` +
-    "<li>At 3 the classes and algebraic differentials agree with the data of Belmont and Wang to stem + s = 184, below Adams filtration 38, where their run ends.</li>" +
+    "<li>At 3 the classes and algebraic differentials agree with the data of Belmont and Wang to stem + s = 184, below Adams filtration 38, where their run ends. " +
+    'Beyond that no second program has checked the table; <a href="/ext/odd/3/#longer">what we compared</a> is on the page of the prime 3.</li>' +
     `<li>The ranks of the Adams E₂ page agree with the independent program <code>sseq</code> in every place compared: ${SSEQ.map(([p, stem, f]) => `at ${p} to stem ${fmt(stem)} and filtration ${f}`).join(", ")}. ` +
     "This compares numbers in each degree, not products.</li>" +
     `<li>With published differentials the tables give the orders of ${cite("Ravenel2003", "Tables A3.4 and A3.5")}: at 3 in the stems 1 to 108 except 107, at 5 in the stems 1 to 404.</li>` +

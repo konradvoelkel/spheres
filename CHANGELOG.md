@@ -5,6 +5,9 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **[The Adams–Novikov $E_2$ page at 3](https://spheres.konradvoelkel.com/ext/odd/3/) is complete to stem 321** (before: 261), with its products by $\alpha_1$ and $\beta_1$: 4,053 classes in place of 2,082. The earlier table is contained in it unchanged.
+  No second program has checked the new range, and it gives no new stable stem (2026-12-28).
+
 ## 2026-12-27 — v0.11.0: eleven more stems, ten new atlases, forty essays
 
 - Announced on [`/news/`](https://spheres.konradvoelkel.com/news/). 213 statements are proved in Lean (158 in `v0.10.0`).

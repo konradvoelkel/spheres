@@ -153,7 +153,7 @@ $v_0=p$ made the program fast enough: $p=23$, $t\le620$ took 35 s and 0.64 GB on
 
 | $p$ | groups published to stem | table complete to stem | last run | forecast |
 |---|---|---|---|---|
-| 3 | 108 ($E_2$ to 158) | 231 | 125 s, 1.5 GB | 390 to 420 |
+| 3 | 108 ($E_2$ to 158) | 231 | 125 s, 1.5 GB | 390 to 420: wrong, see "The prime 3 to stem 321" |
 | 5 | 999 | 864 | 138 s, 1.7 GB | 1,250 to 1,350 |
 | 7 | 2,099 | 2,176 | 148 s, 2.6 GB | 3,100 |
 | 11 | 8,139 | 6,538 | 80 s, 2.2 GB | 10,000 |
@@ -171,8 +171,24 @@ pessimistic; a new one needs measurements on a quiet machine. A further saving, 
 
 **Longer runs** (2026-12-23, Konrad's stems, with the version of the section above; 2 threads, beside other work). $p=3$: $t\le78$, stem 261, 318 s, 2.1 GB. 5: $t\le137$, stem 1,046, 676 s, 3.6 GB.
 11: $t\le416$, stem 8,262, 506 s, 2.9 GB. 17: $t\le670$, stem 21,390, 408 s, 1.3 GB. 19: $t\le765$, stem 27,492, 298 s, 1.1 GB. 23: $t\le965$, stem 42,418, 354 s, 1.3 GB. These are the tables on
-the site now (7 and 13 are those above). All agree with the shorter tables on the common range and pass lines 1 and 2 and Theorem 4.4.20; `sseq` was compared only on the ranges above. The stem bounds are
+the site now, but for 3 (next paragraph; 7 and 13 are those above). All agree with the shorter tables on the common range and pass lines 1 and 2 and Theorem 4.4.20; `sseq` was compared only on the ranges above. The stem bounds are
 unchanged (they cover the published ranges only).
+
+**The prime 3 to stem 321** (2026-12-27 and 28, commit `51a534e`, 30 digits, 8 threads, no other long computation running). The table on the site is the run to $t=96$.
+
+| $t\le$ | groups complete to stem | products to stem | time | memory |
+|---|---|---|---|---|
+| 78 | 261 | 261 | 177 s | 2.6 GB |
+| 90 | 301 | 301 | 813 s | 7.0 GB |
+| 96 | 321 | 321 | 1,674 s | 13.5 GB |
+| 106, stopped | 348 ($t\le104$) | none | 3,369 s | at least 12.9 GB (its last report, at $t=96$) |
+
+- **Checked.** The run to 78 is byte for byte the one behind the earlier table. Each longer run has every line of the shorter ones in their range and no other there (the stopped one without products). Lines 1 and 2 agree with the theorems in every
+  degree, Theorem 4.4.20 as far as it goes, to stem 48. No second program was compared beyond stem + s = 184 (Belmont–Wang).
+- **Digits.** The run to 106 stopped with "R is too small" after it had written the groups to $t=104$ and before any product. So 30 digits, the most that fit in one machine word, are enough to $t=96$ and too few for a product in the degrees 97 to 104. Longer
+  numbers need two words.
+- **The forecast was wrong.** It promised stem 390 to 420 in an hour with 32 GB. From $t=78$ to 90 the time grew like $T^{10.6}$ and the memory like $T^{6.9}$, the time faster than the $T^7$ to $T^9$ above. Stem 400 needs $t$ about 120: by these powers 5 hours and about
+  60 GB with one word, and more with two. The program cannot save its state and go on; the products by $\alpha_1$ and $\beta_1$ in two runs would save memory. The forecasts for the other primes come from the same kind of fit and may be too good as well.
 
 **Larger primes** (2026-12-23, Konrad asked for 29 to 47). Runs to $t=128$ at 29, 31, 37, 41, 43, 47 take a twentieth of a second each and agree with `check_formulas.py` in every line; they lie far inside
 Toda's range ($(p^2+2p)q-4$) and Aubry's ($(3p^2+4p)q$), so nothing is new and nothing is published. At 47 the default $R=2p+2$ needs 9 words, more than the program has; $R=40$ suffices below $t=128$.

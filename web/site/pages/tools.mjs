@@ -322,13 +322,13 @@ page("/tools/", {
 });
 
 const ODD_COST =
-  '<h2 id="odd-cost">Cost of <code>oddnov</code></h2><p>One run for each table, on 2 threads of an AMD Ryzen 7 5700X, while another long computation used the machine. t is the degree ' +
+  '<h2 id="odd-cost">Cost of <code>oddnov</code></h2><p>One run for each table, on an AMD Ryzen 7 5700X: at p = 3 on 8 threads, with no other long computation running; at the other primes on 2, while another long computation used it. t is the degree ' +
   "divided by 2p − 2.</p>" +
-  '<div class="tablewrap"><table><thead><tr><th scope="col">Prime</th><th scope="col">t up to</th><th scope="col">Complete to stem</th><th scope="col">Time</th>' +
+  '<div class="tablewrap"><table><thead><tr><th scope="col">Prime</th><th scope="col">t up to</th><th scope="col">Complete to stem</th><th scope="col">Threads</th><th scope="col">Time</th>' +
   '<th scope="col">RAM</th></tr></thead><tbody>' +
   ODD.map(
     ({ path, prime, tmax, complete_to_stem: stem, program_run: r }) =>
-      `<tr><th scope="row"><a href="${path}">${prime}</a></th><td>${tmax}</td><td>${stem.toLocaleString("en-US")}</td><td>${Math.round(r.seconds)} s</td><td>${r.gigabytes.toFixed(1)} GB</td></tr>`,
+      `<tr><th scope="row"><a href="${path}">${prime}</a></th><td>${tmax}</td><td>${stem.toLocaleString("en-US")}</td><td>${r.threads}</td><td>${Math.round(r.seconds)} s</td><td>${r.gigabytes.toFixed(1)} GB</td></tr>`,
   ).join("") +
   '</tbody></table></div><p>The runs for p = 7 and 13 used the first version of the program, the others <a href="/tools/#odd-memory">the present one</a>, which needs much less memory: a product into degree t needs only the degrees t, t − 1 and t − p, so older ones can be dropped. Memory sets the range at the larger primes.</p>';
 

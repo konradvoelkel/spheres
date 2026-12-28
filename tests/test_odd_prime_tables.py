@@ -48,6 +48,26 @@ def zero(p: int, x: dict[int, int]) -> bool:
     return all(c % p ** order(p, k) == 0 for k, c in x.items())
 
 
+def rank(p: int, matrix: list[dict[int, int]]) -> int:
+    """The rank modulo p of a matrix given by its rows, column -> entry."""
+    pivots: dict[int, dict[int, int]] = {}
+    for row in matrix:
+        x = {k: c % p for k, c in row.items() if c % p}
+        while x:
+            k = min(x)
+            if k not in pivots:
+                inverse = pow(x[k], -1, p)
+                pivots[k] = {j: c * inverse % p for j, c in x.items()}
+                break
+            y, c = pivots[k], x[k]
+            x = {
+                j: e
+                for j in x.keys() | y.keys()
+                if (e := (x.get(j, 0) - c * y.get(j, 0)) % p)
+            }
+    return len(pivots)
+
+
 @every
 def test_degrees(p: int) -> None:
     d = data(p)
@@ -72,14 +92,11 @@ def test_groups_have_as_many_classes_as_their_length(p: int) -> None:
     length = Counter((r[0], r[1]) for r in data(p)["rows"])
     groups = {(s, t): e for s, t, e in data(p)["groups"]}
     assert length == {k: sum(e) for k, e in groups.items()}
-    # the kernel of p has one dimension for each cyclic summand
-    generators: dict[tuple[int, int], set[int]] = defaultdict(set)
-    for i, r in enumerate(data(p)["rows"]):
-        generators[r[0], r[1]].add(i)
+    # p e_i = sum c_ik e_k presents the group by p - (c_ik), so G/pG has the dimension #rows - rank of (c_ik) modulo p
+    matrices: dict[tuple[int, int], list[dict[int, int]]] = defaultdict(list)
     for r in data(p)["rows"]:
-        if len(r[P]) == 1 and r[P][0][1] % p:
-            generators[r[0], r[1]].discard(r[P][0][0])
-    assert {k: len(v) for k, v in generators.items()} == {
+        matrices[r[0], r[1]].append(dict(r[P]))
+    assert {k: length[k] - rank(p, m) for k, m in matrices.items()} == {
         k: len(e) for k, e in groups.items()
     }
 
@@ -205,3 +222,12 @@ def test_atlas_values(p: int, most: int) -> None:
                 different.append(k)
     assert compared >= 100
     assert len(different) <= most and set(different) <= {107}
+
+
+def test_the_range_at_3() -> None:
+    """The run to t = 96 (research/odd-primes.md §6). To t = 78 it is the table that stood here before: 2,082 classes in 1,347 groups."""
+    d = data(3)
+    assert (d["tmax"], d["complete_to_stem"]) == (96, 321)
+    assert (len(d["rows"]), len(d["groups"])) == (4053, 2201)
+    assert sum(r[1] <= 78 for r in d["rows"]) == 2082
+    assert sum(g[1] <= 78 for g in d["groups"]) == 1347

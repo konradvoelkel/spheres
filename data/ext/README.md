@@ -38,7 +38,7 @@ Three programs in Rust, each in a public repository with a README on its use and
 | `motivic-c-large.csv.gz`, `large-2` | `cmot`, `bc1744f507`, to stem + filtration 269; `cmot_table.py` of the same repository turns its output into a table | `ext_large.py TABLE.csv --tmax 269 --commit bc1744f507 --reference DIR`, DIR = Zenodo 8021736 | about 70 hours in several parts, up to 49 GB of memory and a graphics card. To 205: 35 minutes, 7.5 GB |
 | `mod-tau-2` | `algnov 116 41 14 table.csv - NAMES cofibres`, then its `scripts/cmot_basis.py` (to stem 115, s ≤ 40, r ≤ 14) and `cmot_maps.py` (to stem 112, stem + filtration 224); commit `5cd94ef` | `mod_tau_tables.py TABLES MAPS COFIBRES` | 11 minutes, 5.4 GB |
 | `mod-tau-cofibre-2`, `-eta`, `-nu` | the same, then `scripts/cofibre_tables.py`; commit `5d42756` | the same command | not recorded |
-| `adams-novikov-3` to `-23` | `oddnov` through its `scripts/far.py`, `stems.py`; commit `51a534e` for p = 3, 5, 11, 17, 19, 23 and `fea9dff` for 7, 13 | `odd_prime_tables.py RUNS` | 2 to 12 minutes, 1 to 4 GB; `program_run` in each file |
+| `adams-novikov-3` to `-23` | `oddnov` through its `scripts/far.py`, `stems.py`; commit `51a534e` for p = 3, 5, 11, 17, 19, 23 and `fea9dff` for 7, 13 | `odd_prime_tables.py RUNS` | at 3: 28 minutes, 13.5 GB on 8 threads; the others 2 to 12 minutes, 1 to 4 GB on 2; `program_run` in each file |
 | `stem-bounds-2` | `algnov-180.csv`, stored in the repository of `algnov` at `5d55f17` (3 hours, 46 GB) | `ext_bounds.py --reference DIR --algnov FILE --tmf DIR2 --write`, DIR = Zenodo 8021736, 6987157, 6987227; DIR2 = 14272279 | the script itself: not recorded |
 
 **What can be repeated exactly, and what cannot.**
