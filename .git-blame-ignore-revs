@@ -1,0 +1,4 @@
+# Commits that only format: GitHub's blame skips them, and so does `git blame --ignore-revs-file .git-blame-ignore-revs`.
+# To add one, in a clean tree:
+#   npm run format && git commit -am "Format the JavaScript: npm run format"
+#   git rev-parse HEAD >>.git-blame-ignore-revs && git commit -am "Blame skips the formatting commit"

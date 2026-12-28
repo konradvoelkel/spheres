@@ -981,7 +981,7 @@ target's own value.
 - **The build fails** (`web/site/check.mjs`) on an unfilled placeholder, a tag shown as text, a broken link or anchor, a page above 2 MB, a missing data module, a script
   other than the site's own or an inline handler, JSON-LD that does not parse, a missing or repeated title or description, a title above 130 or a description
   outside 50 to 160 characters, a wrong canonical address, or a sitemap that is not exactly the pages that may be indexed.
-- **Dates in the sitemap** (`web/site/dates.mjs`): `<lastmod>` says when the content of a page last changed: the newest date (added, checked) of the items it shows, or for a text,
+- **Dates in the sitemap** (`web/site/dates.mjs`): `<lastmod>` says when the content of a page last changed (a commit in `.git-blame-ignore-revs` only formats and does not count): the newest date (added, checked) of the items it shows, or for a text,
   a data file or the Lean part the last commit that changed the file. Never the build's date; without the whole git history, pages of the second kind have none.
 - **Titles in search results**: a page whose own title does not name the subject ("Notes", "References") gives a longer one for `<title>` (`searchTitle`); a table's description
   says how many groups it holds and which.
@@ -1033,7 +1033,7 @@ Runs on a push to `main`, on pull requests, every night and by hand. Actions are
 
 | job | what it does |
 |---|---|
-| `checks` | in a pull request, no verification level may rise (`scripts/check_levels.py`); ruff, mypy, the generated Lean statements are in step with the data, Node tests |
+| `checks` | in a pull request, no verification level may rise (`scripts/check_levels.py`); ruff, prettier, mypy, the generated Lean statements are in step with the data, Node tests |
 | `tests` | pytest in two parts; it also validates the data and their format |
 | `site` | builds the site with the example imprint and hands it on |
 | `browser` | Playwright on that site, in three parts |

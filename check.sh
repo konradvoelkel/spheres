@@ -95,6 +95,7 @@ if [ "$(cat node_modules/.spheres-lock-sha256 2>/dev/null)" != "$lock" ]; then
 fi
 
 start ruff ruff
+start prettier npm run --silent format:check
 start mypy uv run mypy
 start stubs uv run python scripts/sync_lean_stubs.py --check
 start node-tests npm test

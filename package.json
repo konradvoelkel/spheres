@@ -6,13 +6,16 @@
   "description": "Static browser for the Atlas of Spheres; KaTeX rendered at build time",
   "scripts": {
     "build": "node web/build.mjs",
+    "format": "prettier --write --log-level warn *.mjs \"{scripts,web}/**/*.{js,mjs}\"",
+    "format:check": "prettier --check *.mjs \"{scripts,web}/**/*.{js,mjs}\"",
     "test": "node --test web/test/*.test.mjs"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
-    "katex": "0.19.1"
+    "katex": "0.19.1",
+    "prettier": "3.10.3"
   },
   "dependencies": {
     "@playwright/test": "1.65.1"

@@ -2,6 +2,8 @@
 // (item-search.mjs); this module has the others. Two sources: the dates in the data (when an entry was added or last
 // checked), and for a text or a table from a file the date of the last commit that changed the file.
 import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { B, V } from "./bundle.mjs";
 import { ROOT } from "./config.mjs";
 
@@ -19,7 +21,12 @@ export const dataDate = (records) =>
     records.map((r) => [r.added, r.verification?.date, r.summary?.verification?.date, r.example?.verification?.date]),
   );
 
-/** file -> date of its last commit. Empty without the whole history: a shallow clone would give every file the newest date. */
+/** The commits that only format (.git-blame-ignore-revs): they change no page. */
+function formatting(root) {
+  const list = join(root, ".git-blame-ignore-revs");
+  return new Set(existsSync(list) ? readFileSync(list, "utf8").match(/^[0-9a-f]{40}$/gm) : []);
+}
+/** file -> date of its last commit that did more than format. Empty without the whole history: a shallow clone would give every file the newest date. */
 export function commitDates(root = ROOT) {
   const git = (...args) =>
     execFileSync("git", ["-C", root, ...args], {
@@ -30,10 +37,11 @@ export function commitDates(root = ROOT) {
   const dates = new Map();
   try {
     if (git("rev-parse", "--is-shallow-repository").trim() !== "false") return dates;
+    const skip = formatting(root);
     let day = null;
     for (const line of git(
       "log",
-      "--format=%x01%cs",
+      "--format=%x01%H %cs",
       "--name-only",
       "--no-renames", // or a clone without old file contents fetches them one by one
       "--relative",
@@ -43,8 +51,10 @@ export function commitDates(root = ROOT) {
       "data/ext",
       "lean",
     ).split("\n"))
-      if (line[0] === "\x01") day = line.slice(1);
-      else if (line && !(dates.get(line) >= day)) dates.set(line, day);
+      if (line[0] === "\x01") {
+        const [hash, date] = line.slice(1).split(" ");
+        day = skip.has(hash) ? null : date;
+      } else if (line && day && !(dates.get(line) >= day)) dates.set(line, day);
   } catch {
     // no git here: these pages have no date
   }

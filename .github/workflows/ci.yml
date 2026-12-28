@@ -37,6 +37,8 @@ jobs:
           uv run python scripts/check_levels.py --base "origin/$BASE_REF"
       - name: Lint and format (ruff)
         run: uv run ruff check --output-format github . && uv run ruff format --check .
+      - name: Format of the JavaScript (prettier)
+        run: npm run --silent format:check
       # mypy checks its cache itself, by the hashes of the files; it only saves time
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
