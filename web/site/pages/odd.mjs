@@ -157,7 +157,7 @@ for (const t of ODD) {
       `<h2 id="classes">The classes</h2><p>${fmt(t.rows.length)} classes for t ≤ ${t.tmax}, in ${fmt(t.groups.length)} groups. A class that is β₁ times another one has no line; the last column says how often ` +
       "β₁ can be applied before the product vanishes or leaves the table. β<sub>m/j,i</sub> is the generator of a cyclic group on the line s = 2, and so defined up to a unit " +
       `(${cite("MillerRavenelWilson1977", "Theorem 2.6")}); a class without a name is given by its place (stem, s). Products are exact for the classes the program chose, which are the named ones up to a unit.</p>` +
-      `<div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Class</th><th scope="col">Stem</th><th scope="col">s</th><th scope="col">t</th>` +
+      `<div class="tablewrap"><table class="ext-stems ext-classes"><thead><tr><th scope="col">Class</th><th scope="col">Stem</th><th scope="col">s</th><th scope="col">t</th>` +
       `<th scope="col">Adams filtration</th><th scope="col">times ${p}</th><th scope="col">times α₁</th><th scope="col">β₁-multiples</th></tr></thead><tbody>` +
       heads
         .map(
