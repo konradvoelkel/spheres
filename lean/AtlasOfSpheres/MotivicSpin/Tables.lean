@@ -951,4 +951,94 @@ theorem mspin_away_from_6_char0.n7_a14_b8 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: mspin_away_from_6_char0.n7_a14_b8
 
+-- ATLAS-STUB-BEGIN: mspin_away_from_6_char0.n10_a10_b4  sha256:cf279a1d53232b07
+/-- Atlas table cell `mspin_away_from_6_char0.n10_a10_b4`: $`\operatorname{Spin}_n` outside the known range, away from 6, characteristic 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/t/mspin_away_from_6_char0/). -/
+theorem mspin_away_from_6_char0.n10_a10_b4 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSpin k 10) 10 4) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_away_from_6_char0.n10_a10_b4
+
+-- ATLAS-STUB-BEGIN: mspin_away_from_6_char0.n10_a8_b3  sha256:bb9a5037deac160b
+/-- Atlas table cell `mspin_away_from_6_char0.n10_a8_b3`: $`\operatorname{Spin}_n` outside the known range, away from 6, characteristic 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_3 . K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/t/mspin_away_from_6_char0/). -/
+theorem mspin_away_from_6_char0.n10_a8_b3 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.IsExtension (AbSheaf.tensor (KMSm k 3) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSpin k 10) 8 3) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_away_from_6_char0.n10_a8_b3
+
+-- ATLAS-STUB-BEGIN: mspin_away_from_6_char0.n11_a10_b4  sha256:463baa296576cd8b
+/-- Atlas table cell `mspin_away_from_6_char0.n11_a10_b4`: $`\operatorname{Spin}_n` outside the known range, away from 6, characteristic 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/t/mspin_away_from_6_char0/). -/
+theorem mspin_away_from_6_char0.n11_a10_b4 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSpin k 11) 10 4) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_away_from_6_char0.n11_a10_b4
+
+-- ATLAS-STUB-BEGIN: mspin_away_from_6_char0.n12_a10_b4  sha256:1810bb736e01897c
+/-- Atlas table cell `mspin_away_from_6_char0.n12_a10_b4`: $`\operatorname{Spin}_n` outside the known range, away from 6, characteristic 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^ind_3 . K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/t/mspin_away_from_6_char0/). -/
+theorem mspin_away_from_6_char0.n12_a10_b4 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.IsExtension (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSpin k 12) 10 4) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_away_from_6_char0.n12_a10_b4
+
+-- ATLAS-STUB-BEGIN: mspin_away_from_6_char0.n13_a10_b4  sha256:e9b958f8bf41c309
+/-- Atlas table cell `mspin_away_from_6_char0.n13_a10_b4`: $`\operatorname{Spin}_n` outside the known range, away from 6, characteristic 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/t/mspin_away_from_6_char0/). -/
+theorem mspin_away_from_6_char0.n13_a10_b4 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSpin k 13) 10 4) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_away_from_6_char0.n13_a10_b4
+
+-- ATLAS-STUB-BEGIN: mspin_away_from_6_char0.n7_a10_b4  sha256:9afef8c30a7f946d
+/-- Atlas table cell `mspin_away_from_6_char0.n7_a10_b4`: $`\operatorname{Spin}_n` outside the known range, away from 6, characteristic 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `W + K^M_4/5 . K^M_4/7 . K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/t/mspin_away_from_6_char0/). -/
+theorem mspin_away_from_6_char0.n7_a10_b4 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 7) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 5) (Localization.Away (6 : ℤ))) X2 (X1) ∧ AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSpin k 7) 10 4) (Localization.Away (6 : ℤ))) (AbSheaf.sum (AbSheaf.tensor (WittSheafSm k) (Localization.Away (6 : ℤ))) (X2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_away_from_6_char0.n7_a10_b4
+
+-- ATLAS-STUB-BEGIN: mspin_away_from_6_char0.n7_a6_b2  sha256:c1aa7a74d089df89
+/-- Atlas table cell `mspin_away_from_6_char0.n7_a6_b2`: $`\operatorname{Spin}_n` outside the known range, away from 6, characteristic 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/t/mspin_away_from_6_char0/). -/
+theorem mspin_away_from_6_char0.n7_a6_b2 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSpin k 7) 6 2) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_away_from_6_char0.n7_a6_b2
+
+-- ATLAS-STUB-BEGIN: mspin_away_from_6_char0.n9_a10_b4  sha256:c60da08a10b34019
+/-- Atlas table cell `mspin_away_from_6_char0.n9_a10_b4`: $`\operatorname{Spin}_n` outside the known range, away from 6, characteristic 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/t/mspin_away_from_6_char0/). -/
+theorem mspin_away_from_6_char0.n9_a10_b4 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSpin k 9) 10 4) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_away_from_6_char0.n9_a10_b4
+
+-- ATLAS-STUB-BEGIN: mspin_away_from_6_char0.n9_a6_b2  sha256:ebab9e81b95731c7
+/-- Atlas table cell `mspin_away_from_6_char0.n9_a6_b2`: $`\operatorname{Spin}_n` outside the known range, away from 6, characteristic 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/t/mspin_away_from_6_char0/). -/
+theorem mspin_away_from_6_char0.n9_a6_b2 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSpin k 9) 6 2) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_away_from_6_char0.n9_a6_b2
+
 end AtlasOfSpheres.MotivicSpin

@@ -471,4 +471,44 @@ theorem mexc_e8_away_from_30_char_p.n8_a8_b6 (k : Type*) [Field k] [PerfectField
   sorry
 -- ATLAS-STUB-END: mexc_e8_away_from_30_char_p.n8_a8_b6
 
+-- ATLAS-STUB-BEGIN: mexc_away_from_6_char_p.n4_a2_b0  sha256:4600aa83387f9614
+/-- Atlas table cell `mexc_away_from_6_char_p.n4_a2_b0`: $`G_2`, $`F_4`, $`E_6`, $`E_7` away from 6, positive characteristic.
+Status `proved`; verification `unverified`; base perfect field $`k` (requires: `char_pos`).
+Value: `K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/t/mexc_away_from_6_char_p/). -/
+theorem mexc_away_from_6_char_p.n4_a2_b0 (k : Type*) [Field k] [PerfectField k] (hcharp : ringChar k ≠ 0) :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotF4 k) 2 0) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_away_from_6_char_p.n4_a2_b0
+
+-- ATLAS-STUB-BEGIN: mexc_away_from_6_char_p.n6_a2_b0  sha256:4ca65b5c81ccb91e
+/-- Atlas table cell `mexc_away_from_6_char_p.n6_a2_b0`: $`G_2`, $`F_4`, $`E_6`, $`E_7` away from 6, positive characteristic.
+Status `proved`; verification `unverified`; base perfect field $`k` (requires: `char_pos`).
+Value: `K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/t/mexc_away_from_6_char_p/). -/
+theorem mexc_away_from_6_char_p.n6_a2_b0 (k : Type*) [Field k] [PerfectField k] (hcharp : ringChar k ≠ 0) :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotE6 k) 2 0) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_away_from_6_char_p.n6_a2_b0
+
+-- ATLAS-STUB-BEGIN: mexc_away_from_6_char_p.n7_a2_b0  sha256:7cd15c977b8c21ca
+/-- Atlas table cell `mexc_away_from_6_char_p.n7_a2_b0`: $`G_2`, $`F_4`, $`E_6`, $`E_7` away from 6, positive characteristic.
+Status `proved`; verification `unverified`; base perfect field $`k` (requires: `char_pos`).
+Value: `K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/t/mexc_away_from_6_char_p/). -/
+theorem mexc_away_from_6_char_p.n7_a2_b0 (k : Type*) [Field k] [PerfectField k] (hcharp : ringChar k ≠ 0) :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotE7 k) 2 0) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_away_from_6_char_p.n7_a2_b0
+
+-- ATLAS-STUB-BEGIN: mexc_e8_away_from_30_char_p.n8_a2_b0  sha256:ccf94dfff2ead155
+/-- Atlas table cell `mexc_e8_away_from_30_char_p.n8_a2_b0`: $`E_8` away from 30, positive characteristic.
+Status `proved`; verification `unverified`; base perfect field $`k` (requires: `char_pos`).
+Value: `K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/t/mexc_e8_away_from_30_char_p/). -/
+theorem mexc_e8_away_from_30_char_p.n8_a2_b0 (k : Type*) [Field k] [PerfectField k] (hcharp : ringChar k ≠ 0) :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotE8 k) 2 0) (Localization.Away (30 : ℤ))) (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (30 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_e8_away_from_30_char_p.n8_a2_b0
+
 end AtlasOfSpheres.MotivicExceptional

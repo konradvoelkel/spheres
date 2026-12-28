@@ -11,6 +11,7 @@ import AtlasOfSpheres.Theory.Motivic.MotivicSuspensionSet
 import AtlasOfSpheres.Theory.Motivic.SpinCoincidenceSix
 import AtlasOfSpheres.Theory.Motivic.SplitG2Spin
 import AtlasOfSpheres.Theory.KTheory.KTheorySheaf
+import AtlasOfSpheres.Theory.KTheory.UnitSymbols
 
 /-!
 # The notions of the atlases of the split groups
@@ -40,6 +41,7 @@ motivic space, `UnstablePiSet`, `UnstablePiGrp` and `UnstablePi` (`Interface/Mot
   `SpinEvenCokernel`: the cokernels of `π(G) → π(G/H)` in the first unstable groups;
   `IsUnitCokernelFour`: to be the cokernel of the unit map `𝐊^{MW}_4 ⟶ 𝐆𝐖^4_4`.
 * `KQSheaf k n`: Quillen K-theory `𝐊^Q_n`, the stable values of `SLₙ`.
+* `KIndSheaf k n`: `𝐊^ind_n`, the cokernel of `𝐊^M_n ⟶ 𝐊^Q_n`, that is `𝐊^Q_n` modulo the symbols.
 -/
 
 universe u
@@ -97,6 +99,12 @@ K-theory, which is not formalized. -/
 def KQSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
   if n < 0 then ZeroSheaf k else if n = 0 then ZSheaf k
   else quillenKSheaf (Spec (.of k)) n.toNat
+
+/-- The Nisnevich sheaf `𝐊^ind_n` over `k`, the cokernel of `𝐊^M_n ⟶ 𝐊^Q_n`: for `n ≥ 1` the sheaf
+`kIndSheaf` of Quillen K-theory modulo the products of `n` units
+(`Theory/KTheory/UnitSymbols.lean`), and `0` for `n ≤ 0`, where the map is an isomorphism. -/
+def KIndSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
+  if n ≤ 0 then ZeroSheaf k else kIndSheaf (Spec (.of k)) n.toNat
 
 /-- The `j`-fold contraction `F₋ⱼ` of a sheaf over `k`: `contractionIter`
 (`Theory/Motivic/Contraction.lean`). -/

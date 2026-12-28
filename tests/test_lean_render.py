@@ -729,11 +729,28 @@ def test_the_cokernels_of_the_first_unstable_groups() -> None:
     assert used == {
         "msl_first_unstable_odd",
         "msl_first_unstable_odd_contracted",
+        "mexc_g2_pi2",
         "mexc_g2_pi2_weight_1",
     }
     assert by["mexc_e_pi3"].statement == (
         "IsUnitCokernelFour k (UnstablePi k (MotExceptional k n.toNat) 3 0)"
     )
+
+
+def test_the_cokernel_of_milnor_in_quillen_k_theory() -> None:
+    """𝐊^ind is Quillen K-theory modulo the products of units (UnitSymbols.lean)."""
+    blocks, _ = L.inventory(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    assert by["mspin_pi2"].statement == (
+        "AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) 2 0) (KIndSheaf k 3)"
+    )
+    assert by["mexc_g2_pi2"].statement == (
+        "AbSheaf.IsExtension (AbSheaf.modN (AsokFaselS k 4) 3) "
+        "(UnstablePi k (MotG2 k) 2 0) (KIndSheaf k 3)"
+    )
+    low = by["msl_second_unstable_low_3_mod_4_not_3"]
+    assert "(KIndSheaf k ((n + 1) - b))" in low.statement
+    assert len([b for b in blocks if "KIndSheaf k" in b.statement]) == 27
 
 
 def test_the_free_sheaf_of_groups_on_a_smash_power() -> None:

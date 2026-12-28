@@ -421,4 +421,14 @@ theorem mexc_f4_pi5_weight_6 (k : Type*) [Field k] [CharZero k] (hac : ContainsA
   sorry
 -- ATLAS-STUB-END: mexc_f4_pi5_weight_6
 
+-- ATLAS-STUB-BEGIN: mexc_pi2  sha256:73dd34130f856489
+/-- Atlas family `mexc_pi2`: $`\pi_2` of $`F_4`, $`E_6`, $`E_7`, $`E_8`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Value: `K^ind_3`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_pi2/). -/
+theorem mexc_pi2 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n : ℤ) (h : n = 4 ∨ n = 6 ∨ n = 7 ∨ n = 8) (h1 : 0 ≤ n) :
+    AbSheaf.Iso (UnstablePi k (MotExceptional k n.toNat) 2 0) (KIndSheaf k 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_pi2
+
 end AtlasOfSpheres.MotivicExceptional
