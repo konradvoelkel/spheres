@@ -27,7 +27,8 @@ const OURS = [...B.entries, ...B.families, ...B.tables].filter((x) => x.conclusi
 const byId = new Map(OURS.map((x) => [x.id, x]));
 const placeOf = new Map(SORTED.flatMap((g) => (g.items ?? []).map((id) => [id, g.key])));
 const defaultOf = new Map(SORTED.flatMap((g) => (g.atlases ?? []).map((a) => [a, g.key])));
-for (const id of placeOf.keys()) if (!byId.has(id)) fail(`${id} is not an item with "conclusion: atlas"; take it out of new-results.json`);
+for (const id of placeOf.keys())
+  if (!byId.has(id)) fail(`${id} is not an item with "conclusion: atlas"; take it out of new-results.json`);
 const members = new Map(SORTED.map((g) => [g.key, []]));
 // a value that a later one of ours replaces is not listed beside it
 const replaced = new Set(OURS.map((x) => x.supersedes).filter(Boolean));
@@ -48,7 +49,8 @@ const inGroups = (...keys) => keys.flatMap((k) => members.get(k) ?? fail(`no gro
 // cells that only combine published theorems, or that an older table already prints, are listed but not counted
 const left = (key, why) => Object.values(SORTED.find((g) => g.key === key)?.[why] ?? {}).reduce((a, b) => a + b, 0);
 for (const g of SORTED)
-  for (const id of Object.keys({ ...g.combined, ...g.printed })) if (placeOf.get(id) !== g.key) fail(`${id} is not in the group ${g.key}`);
+  for (const id of Object.keys({ ...g.combined, ...g.printed }))
+    if (placeOf.get(id) !== g.key) fail(`${id} is not in the group ${g.key}`);
 const n = (key) => fmtN(count(inGroups(key)) - left(key, "combined") - left(key, "printed"));
 const item = (id) => byId.get(id) ?? fail(`no item ${id}`);
 
@@ -65,8 +67,14 @@ const whole = new Map(stems.filter((x) => x.base.id === "integral").map((x) => [
 const atTwo = stems.filter((x) => x.base.id === "two_primary" && !whole.has(x.coords.k));
 const open = members.get("stems").filter((x) => x.status !== "proved" && !whole.has(x.coords.k));
 const wholeStems = [...whole.keys()].sort((a, b) => a - b);
-if (wholeStems.join() !== "84,85,86,90,91,92,93,94,96,97,101,102,105,108,109,110" || atTwo.length || open.map((x) => x.coords.k).join() !== "95,98,106")
-  fail(`the stems are now ${wholeStems}; at 2 ${atTwo.map((x) => x.coords.k)}; open ${open.map((x) => x.coords.k)}. Rewrite the page`);
+if (
+  wholeStems.join() !== "84,85,86,90,91,92,93,94,96,97,101,102,105,108,109,110" ||
+  atTwo.length ||
+  open.map((x) => x.coords.k).join() !== "95,98,106"
+)
+  fail(
+    `the stems are now ${wholeStems}; at 2 ${atTwo.map((x) => x.coords.k)}; open ${open.map((x) => x.coords.k)}. Rewrite the page`,
+  );
 const gap = [...STEM_CELLS.keys()].sort((a, b) => a - b).find((k) => k > 90 && !whole.has(k));
 const runs = (ks) => {
   const out = [];
@@ -77,7 +85,10 @@ const runs = (ks) => {
 const stemsTable =
   '<div class="tablewrap"><table><thead><tr><th scope="col">Stem</th><th scope="col">Group</th></tr></thead><tbody>' +
   wholeStems
-    .map((k) => `<tr><td><a href="${stemUrl(k)}">${k}</a></td><td>${inline(`$${whole.get(k).value.latex}$`, PATH)}</td></tr>`)
+    .map(
+      (k) =>
+        `<tr><td><a href="${stemUrl(k)}">${k}</a></td><td>${inline(`$${whole.get(k).value.latex}$`, PATH)}</td></tr>`,
+    )
     .join("") +
   "</tbody></table></div>";
 
@@ -98,17 +109,42 @@ const list = (key) => {
 // --- corrections that rest on our own argument ---
 const settledByUs = ERRATA.filter((e) => e.resolution.state === "resolved" && e.resolution.basis === "atlas");
 const NAMED = [
-  ["mahowald_1982_theorem_1_5_range", "Mahowald 1982: a map to J-homology is not onto in the whole range that Theorem 1.5 claims"],
-  ["thomeier_1966_4_2", "Thomeier 1966: the second of two formulas for $\\pi_{8l+4}(S^{4l+2})$ fails in the stems 6, 14, 30 and 62"],
-  ["mimura_toda_1991_pi_23_e8", "Mimura and Toda 1991: $\\pi_{23}(E_8)$ is $\\mathbb{Z}\\oplus\\mathbb{Z}/2$, not $\\mathbb{Z}$; Kachi's table of 1968 has it right at 2"],
-  ["wendt_2018_proposition_a_3_even", "Wendt 2018: for even $n$ the sheaf in the exact sequence for $\\pi_{n-2}(\\operatorname{SO}(2n-1))$ is a different one"],
-  ["abh_2023_thm_7_2_2_part_3_small_d", "Asok, Bachmann and Hopkins 2023: part (3) of Theorem 7.2.2 is false for $d=2$; Jean Fasel had told us that the sequence is not of this form there, the argument is ours"],
-  ["behrens_shah_thm_7_4_period", "Behrens and Shah: the period of the $a$-torsion of the $C_2$-equivariant stems is too small in most stems up to 12"],
+  [
+    "mahowald_1982_theorem_1_5_range",
+    "Mahowald 1982: a map to J-homology is not onto in the whole range that Theorem 1.5 claims",
+  ],
+  [
+    "thomeier_1966_4_2",
+    "Thomeier 1966: the second of two formulas for $\\pi_{8l+4}(S^{4l+2})$ fails in the stems 6, 14, 30 and 62",
+  ],
+  [
+    "mimura_toda_1991_pi_23_e8",
+    "Mimura and Toda 1991: $\\pi_{23}(E_8)$ is $\\mathbb{Z}\\oplus\\mathbb{Z}/2$, not $\\mathbb{Z}$; Kachi's table of 1968 has it right at 2",
+  ],
+  [
+    "wendt_2018_proposition_a_3_even",
+    "Wendt 2018: for even $n$ the sheaf in the exact sequence for $\\pi_{n-2}(\\operatorname{SO}(2n-1))$ is a different one",
+  ],
+  [
+    "abh_2023_thm_7_2_2_part_3_small_d",
+    "Asok, Bachmann and Hopkins 2023: part (3) of Theorem 7.2.2 is false for $d=2$; Jean Fasel had told us that the sequence is not of this form there, the argument is ours",
+  ],
+  [
+    "behrens_shah_thm_7_4_period",
+    "Behrens and Shah: the period of the $a$-torsion of the $C_2$-equivariant stems is too small in most stems up to 12",
+  ],
   ["miller_1981_corollary_4_10", "Miller 1981: Corollary 4.10 fails at the prime 3"],
-  ["burklund_senger_2020_coker_j_23", "Burklund and Senger 2020: a summand $\\mathbb{Z}/3$ is missing in the cokernel of J in stem 23"],
-  ["davies_2026_corollary_4_4_gap", "Davies 2026: a gap in the proof of Corollary 4.4; by our argument the statement fails in stem 130"],
+  [
+    "burklund_senger_2020_coker_j_23",
+    "Burklund and Senger 2020: a summand $\\mathbb{Z}/3$ is missing in the cokernel of J in stem 23",
+  ],
+  [
+    "davies_2026_corollary_4_4_gap",
+    "Davies 2026: a gap in the proof of Corollary 4.4; by our argument the statement fails in stem 130",
+  ],
 ];
-for (const [id] of NAMED) if (!settledByUs.some((e) => e.id === id)) fail(`${id} is not a correction settled by the atlas`);
+for (const [id] of NAMED)
+  if (!settledByUs.some((e) => e.id === id)) fail(`${id} is not a correction settled by the atlas`);
 const kind = (k) => settledByUs.filter((e) => e.kind === k).length;
 
 // --- Lean: one sentence ---
@@ -160,7 +196,9 @@ const vars = {
   c2s_n: n("c2_stable"),
   c2_23_16: cell("c2_stems_on_cells", {}, { s: 23, w: 16 }),
   motivic_items: inGroups("motivic_groups", "motivic_spheres").length,
-  du_n: inGroups("motivic_groups", "motivic_spheres").filter((x) => x.citations.some((c) => c.ref === "Du2026SheavesSimplicialDimensionOne")).length,
+  du_n: inGroups("motivic_groups", "motivic_spheres").filter((x) =>
+    x.citations.some((c) => c.ref === "Du2026SheavesSimplicialDimensionOne"),
+  ).length,
   away_n: inGroups("motivic_away").length,
   cmot_n: count(ids(/^c_motivic_stems_/)),
   rmot_n: count(ids(/^r_stems_adams_8_11$/)),
@@ -176,7 +214,9 @@ const vars = {
   corr_all: ERRATA.filter((e) => e.resolution.state === "resolved").length,
   corr_err: kind("error"),
   corr_mis: kind("misprint"),
-  corr_list: { html: `<ul>${NAMED.map(([id, t]) => `<li><a href="${erratumUrl(id)}">${inline(t, id)}</a></li>`).join("")}</ul>` },
+  corr_list: {
+    html: `<ul>${NAMED.map(([id, t]) => `<li><a href="${erratumUrl(id)}">${inline(t, id)}</a></li>`).join("")}</ul>`,
+  },
   lean: proved
     ? `${plural(proved, "item")} counted here ${proved === 1 ? "is" : "are"} proved in [Lean](/lean/), the others are not.`
     : "None of the values counted here is proved in [Lean](/lean/).",
@@ -192,7 +232,8 @@ const vars = {
 
 const TITLE = "New results";
 const DESCRIPTION =
-  "Not refereed, no claim of originality: homotopy groups for which the Atlas of Spheres found no source, as pointers for " + "researchers.";
+  "Not refereed, no claim of originality: homotopy groups for which the Atlas of Spheres found no source, as pointers for " +
+  "researchers.";
 const text = readFileSync(join(ROOT, "web/content/new-results.md"), "utf8");
 
 page(PATH, {

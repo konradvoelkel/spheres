@@ -14,7 +14,17 @@ export function oddName(raw) {
 
 /** The rows of a table as classes, with the tower of multiples by β₁ of each class: `under` is the class it is β₁ times, up to a unit. */
 export function oddClasses({ prime, q, rows }) {
-  const cs = rows.map(([s, t, f, name, p, alpha1, beta1], i) => ({ i, s, t, f, stem: q * t - s, name: name && oddName(name), p, alpha1, beta1 }));
+  const cs = rows.map(([s, t, f, name, p, alpha1, beta1], i) => ({
+    i,
+    s,
+    t,
+    f,
+    stem: q * t - s,
+    name: name && oddName(name),
+    p,
+    alpha1,
+    beta1,
+  }));
   const used = new Map();
   for (const c of cs) {
     const place = `c-${c.stem}-${c.s}`;
@@ -72,7 +82,10 @@ export function oddChart(cs, { prime, tmax, q }) {
   for (const c of cs) at.set(`${c.s},${c.t}`, [...(at.get(`${c.s},${c.t}`) || []), c]);
   const r1 = (x) => Math.round(x * 10) / 10;
   const X = new Map();
-  for (const g of at.values()) g.forEach((c, j) => X.set(c.i, r1(LEFT + (c.t + 0.5) * ux + (j - (g.length - 1) / 2) * Math.min(2.5, ux / g.length))));
+  for (const g of at.values())
+    g.forEach((c, j) =>
+      X.set(c.i, r1(LEFT + (c.t + 0.5) * ux + (j - (g.length - 1) / 2) * Math.min(2.5, ux / g.length))),
+    );
   const out = [];
   const step = [prime, 5 * prime, 10 * prime].find((n) => n * ux >= 60) ?? 20 * prime;
   for (let t = 0; t <= tmax; t += step)
@@ -81,12 +94,19 @@ export function oddChart(cs, { prime, tmax, q }) {
         `<text x="${r1(LEFT + (t + 0.5) * ux)}" y="${H - 4}" text-anchor="middle">(${q * t})</text>`,
     );
   for (let s = 2; s <= top; s += 10)
-    out.push(`<path class="g" d="M${LEFT} ${Y(s)}H${W - 10}"/><text x="${LEFT - 6}" y="${Y(s) + 4}" text-anchor="end">${s}</text>`);
+    out.push(
+      `<path class="g" d="M${LEFT} ${Y(s)}H${W - 10}"/><text x="${LEFT - 6}" y="${Y(s) + 4}" text-anchor="end">${s}</text>`,
+    );
   for (const { n, from } of heightBands(prime, top - 1, []).slice(1)) {
     const y = r1(Y(from - 0.5));
-    out.push(`<path class="height" d="M${LEFT} ${y}H${W - 10}"/><text x="${LEFT + 4}" y="${y - 3}">height ≥ ${n}</text>`);
+    out.push(
+      `<path class="height" d="M${LEFT} ${y}H${W - 10}"/><text x="${LEFT + 4}" y="${y - 3}">height ≥ ${n}</text>`,
+    );
   }
-  for (const [cls, key] of [["h2", "beta1"], ["h1", "alpha1"]]) {
+  for (const [cls, key] of [
+    ["h2", "beta1"],
+    ["h1", "alpha1"],
+  ]) {
     const lines = cs.flatMap((c) => c[key].map(([to]) => `M${X.get(c.i)} ${Y(c.s)}L${X.get(to)} ${Y(cs[to].s)}`));
     out.push(`<path class="${cls}" d="${lines.join("")}"/>`);
   }
@@ -97,5 +117,9 @@ export function oddChart(cs, { prime, tmax, q }) {
   );
 }
 /** "ℤ/9 ⊕ ℤ/3" from exponents. */
-export const cyclic = (p, exponents) => [...exponents].sort((a, b) => b - a).map((e) => `ℤ/${p ** e}`).join(" ⊕ ");
+export const cyclic = (p, exponents) =>
+  [...exponents]
+    .sort((a, b) => b - a)
+    .map((e) => `ℤ/${p ** e}`)
+    .join(" ⊕ ");
 export { subNum };

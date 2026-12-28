@@ -284,7 +284,10 @@ function gridModules(stem, { D, steps, details }) {
     details: details.map((file) => dataModule(`${stem}-cells`, file)),
     items: dataModule("items", allItems),
   };
-  return { src: dataModule(stem, { ...D, ...first, files: names }), next: names.steps.length > 1 ? names.steps[0] : null };
+  return {
+    src: dataModule(stem, { ...D, ...first, files: names }),
+    next: names.steps.length > 1 ? names.steps[0] : null,
+  };
 }
 
 /** What the drawer copies: the statements, notes and corrections of the page's cells as templates. They are a module of

@@ -727,7 +727,9 @@ test("a piece of the grid's data that does not load is named, and the page goes 
   );
   await page.goto("about:blank");
   await page.goto("/classical-unstable/#cell=60_119");
-  await expect(page.locator(".no-cell")).toHaveText("The rest of the grid could not be loaded. Reloading the page may help.");
+  await expect(page.locator(".no-cell")).toHaveText(
+    "The rest of the grid could not be loaded. Reloading the page may help.",
+  );
   await expect(page.locator("#grid tbody tr")).toHaveCount(35);
 });
 
@@ -952,9 +954,18 @@ test("the panel of a cell: no word of the program, and every link leads somewher
   expect(w.errors).toEqual([]);
 });
 
-test("a swipe moves the grid, and at its edge the page; so does the wheel (SPEC §13.28)", async ({ browser, baseURL, browserName }) => {
+test("a swipe moves the grid, and at its edge the page; so does the wheel (SPEC §13.28)", async ({
+  browser,
+  baseURL,
+  browserName,
+}) => {
   test.skip(browserName !== "chromium", "touches are sent through Chromium's protocol");
-  const ctx = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const ctx = await browser.newContext({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
   await page.goto("/classical-unstable/");

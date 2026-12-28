@@ -349,7 +349,10 @@ test("an open group with a settled bound: open and settled are two statements (S
   const open = { st: "open_unknown", pl: "?", bd: [[], [], null, 0, exact] };
   assert.equal(boundWords(open), "; its order is proved in the literature");
   assert.equal(boundWords({ ...open, ow: 1 }), "; its order is concluded here from the sources cited");
-  assert.equal(boundWords({ ...open, bd: [[], [], null, 0, range] }), "; the bounds on its order are proved in the literature");
+  assert.equal(
+    boundWords({ ...open, bd: [[], [], null, 0, range] }),
+    "; the bounds on its order are proved in the literature",
+  );
   assert.match(boundWords({ ...open, bd: [[3], [], null, 0] }), /^; the bound under “Known” is proved/);
   for (const none of [{ ...open, bd: [[], [], "a note", 0] }, { st: "open_unknown" }, { ...open, st: "proved" }])
     assert.equal(boundWords(none), "");

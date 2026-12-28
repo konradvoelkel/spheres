@@ -6,7 +6,10 @@ const urls = { serre_stem_2: "/f/serre_stem_2/", moss_theorem: "/r/moss_theorem/
 const link = (html, here) => linkIds(html, (id) => urls[id], here);
 
 test("an item's id in running text leads to the item, in code or not", () => {
-  assert.equal(link("<p>as <code>serre_stem_2</code></p>"), '<p>as <code><a href="/f/serre_stem_2/">serre_stem_2</a></code></p>');
+  assert.equal(
+    link("<p>as <code>serre_stem_2</code></p>"),
+    '<p>as <code><a href="/f/serre_stem_2/">serre_stem_2</a></code></p>',
+  );
   assert.equal(link("(see serre_stem_2)."), '(see <a href="/f/serre_stem_2/">serre_stem_2</a>).');
 });
 

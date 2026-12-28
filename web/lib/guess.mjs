@@ -235,7 +235,17 @@ export function corrected(fg, f) {
       continue;
     }
     const least = bounds.reduce((a, h) => join(a, part(h, p)), []);
-    t.push(...sized(join(part(fg, p).map((q) => Math.min(q, expAt(f, p))), least), p, f, least));
+    t.push(
+      ...sized(
+        join(
+          part(fg, p).map((q) => Math.min(q, expAt(f, p))),
+          least,
+        ),
+        p,
+        f,
+        least,
+      ),
+    );
   }
   if (f.nonzero && !r && !t.length) t.push(f.at || [2, 3, 5, 7, 11].find((p) => !f.exact.has(p)));
   return [r, t];

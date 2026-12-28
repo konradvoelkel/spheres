@@ -114,8 +114,14 @@ textVars.signs_table = {
       ["classical_so", "rings: the Lie groups, SU(n), SO(n), Sp(n), G₂ to E₈"],
       ["motivic_sl", "three rows of rings: the split groups over a field, SLₙ, Spinₙ, Spₙ, G₂ to E₈"],
       ["c2_su", "two rows of rings: the compact groups with the involution of the split form"],
-      ["classical_spectra", "one bar, unbroken, as for the stable spheres: the spectra ko, ku, tmf and the K(1)-local sphere"],
-      ["motivic_spectra", "three bars, unbroken, as for the stable motivic spheres: the spectra kq and kgl over a field"],
+      [
+        "classical_spectra",
+        "one bar, unbroken, as for the stable spheres: the spectra ko, ku, tmf and the K(1)-local sphere",
+      ],
+      [
+        "motivic_spectra",
+        "three bars, unbroken, as for the stable motivic spheres: the spectra kq and kgl over a field",
+      ],
       ["classical_unstable", "one bar in pieces: unstable"],
       ["etale", "dots instead of bars: the ℓ-completed spheres (the maps to it add no bar to the other signs)"],
     ]
@@ -216,6 +222,8 @@ for (const [slug, title, desc] of [
     body: blocks(writeOnly(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8")), slug, textVars),
     ...(["about", "conventions", "data", "news"].includes(slug) ? { sided: true, text: true } : { narrow: true }),
     script: slug === "about",
-    ...(slug === "data" ? { ld: withCatalog(pageGraph({ path: "/data/", title, description: desc, trail: [["Data", null]] })) } : {}),
+    ...(slug === "data"
+      ? { ld: withCatalog(pageGraph({ path: "/data/", title, description: desc, trail: [["Data", null]] })) }
+      : {}),
   });
 }

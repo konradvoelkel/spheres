@@ -37,7 +37,8 @@ const power = (x, n) => (n === 1 ? x : `${x}^{${n}}`);
 /** LaTeX as the atlas writes a group: ℤ² ⊕ ℤ/12 ⊕ (ℤ/2)². */
 export function groupTex([rank, torsion, complete = []]) {
   const parts = rank ? [power("\\mathbb{Z}", rank)] : [];
-  for (const p of [...new Set(complete)]) parts.push(power(`\\mathbb{Z}_{${p}}`, complete.filter((q) => q === p).length));
+  for (const p of [...new Set(complete)])
+    parts.push(power(`\\mathbb{Z}_{${p}}`, complete.filter((q) => q === p).length));
   const count = new Map();
   for (const n of invariantFactors(torsion)) count.set(n, (count.get(n) ?? 0) + 1);
   for (const [n, k] of count) parts.push(k === 1 ? `\\mathbb{Z}/${n}` : `(\\mathbb{Z}/${n})^{${k}}`);
@@ -60,4 +61,7 @@ export function knownSum(summands) {
 }
 
 /** π₁(K) for K = (simply connected × T^circles)/cyclic: ℤ for a circle that the cyclic group embeds in, else cyclic. */
-export const fundamentalGroup = ({ circles = 0, quotient = 1 }) => [circles, circles || quotient === 1 ? [] : [quotient]];
+export const fundamentalGroup = ({ circles = 0, quotient = 1 }) => [
+  circles,
+  circles || quotient === 1 ? [] : [quotient],
+];

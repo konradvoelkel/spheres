@@ -511,11 +511,33 @@ export const ESSAY_GROUPS = [
   ],
   [
     "Classical stems",
-    ["hopf-fibrations", "image-of-j", "toda-brackets", "odd-primes", "exponents", "how-big-are-the-stems", "the-part-that-repeats", "the-chromatic-picture", "prime-ideals", "the-root-invariant"],
+    [
+      "hopf-fibrations",
+      "image-of-j",
+      "toda-brackets",
+      "odd-primes",
+      "exponents",
+      "how-big-are-the-stems",
+      "the-part-that-repeats",
+      "the-chromatic-picture",
+      "prime-ideals",
+      "the-root-invariant",
+    ],
   ],
   [
     "Groups, bundles and manifolds",
-    ["bott-periodicity", "exceptional-groups", "vector-bundles", "combing-spheres", "exotic-spheres", "spheres-from-discs", "four-manifolds", "knots", "stems-in-physics", "kervaire-invariant-one"],
+    [
+      "bott-periodicity",
+      "exceptional-groups",
+      "vector-bundles",
+      "combing-spheres",
+      "exotic-spheres",
+      "spheres-from-discs",
+      "four-manifolds",
+      "knots",
+      "stems-in-physics",
+      "kervaire-invariant-one",
+    ],
   ],
 ].map(([label, slugs]) => [
   label,
@@ -551,12 +573,37 @@ export const ESSAY_PATHS = [
 export const HISTORY_CHAPTERS = [
   ["A zero that lasted fourteen years", ["hopf-fibrations", "stretching-spheres"]],
   ["The path space", ["why-24", "from-unstable-to-stable", "braids", "commutators", "families-of-maps"]],
-  ["The groups that act", ["image-of-j", "permutations", "matrices-over-the-sphere", "from-the-sphere-to-the-integers", "two-halves-of-zeta", "bott-periodicity", "exotic-spheres", "spheres-from-discs"]],
+  [
+    "The groups that act",
+    [
+      "image-of-j",
+      "permutations",
+      "matrices-over-the-sphere",
+      "from-the-sphere-to-the-integers",
+      "two-halves-of-zeta",
+      "bott-periodicity",
+      "exotic-spheres",
+      "spheres-from-discs",
+    ],
+  ],
   ["Tables", ["toda-brackets", "exceptional-groups"]],
   ["One prime at a time", ["odd-primes", "eta-is-not-nilpotent", "exponents"]],
-  ["Colours", ["the-chromatic-picture", "prime-ideals", "a-logarithm-for-units", "the-root-invariant", "the-part-that-repeats", "stems-in-physics"]],
+  [
+    "Colours",
+    [
+      "the-chromatic-picture",
+      "prime-ideals",
+      "a-logarithm-for-units",
+      "the-root-invariant",
+      "the-part-that-repeats",
+      "stems-in-physics",
+    ],
+  ],
   ["The machine", ["reading-an-ext-chart", "how-big-are-the-stems", "knots"]],
-  ["An involution enters", ["c2-and-real-motivic", "degrees-with-symmetry", "kinds-of-commutativity", "segals-conjecture"]],
+  [
+    "An involution enters",
+    ["c2-and-real-motivic", "degrees-with-symmetry", "kinds-of-commutativity", "segals-conjecture"],
+  ],
   [
     "Spheres over a field",
     [

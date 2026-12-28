@@ -3,7 +3,22 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { curves } from "../lib/curves.mjs";
 import { gunzipSync } from "node:zlib";
-import { atTauOne, classesModTau, classesOverC, classText, edgeStem, extChart, extName, groupText, inWeight, LEAN_TO, leanVerified, nameOf, twoExponents, twoLength } from "../lib/ext.mjs";
+import {
+  atTauOne,
+  classesModTau,
+  classesOverC,
+  classText,
+  edgeStem,
+  extChart,
+  extName,
+  groupText,
+  inWeight,
+  LEAN_TO,
+  leanVerified,
+  nameOf,
+  twoExponents,
+  twoLength,
+} from "../lib/ext.mjs";
 import { heightBands, lowestHeight, oddChart, oddClasses, oddName } from "../lib/odd.mjs";
 
 const file = (n) => readFileSync(new URL(`../../data/ext/${n}`, import.meta.url));
@@ -19,7 +34,11 @@ const leanPlaces = (path, name) => {
   const list = text.match(new RegExp(`def ${name} [^=]*:=\\s*\\[([^\\]]*)\\]`))[1];
   return [...list.matchAll(/\((\d+),\s*(\d+)\)/g)].map((m) => `${m[1]},${m[2]}`).sort();
 };
-const places = (cs) => cs.filter(leanVerified).map((c) => `${c.f},${c.stem + c.f}`).sort();
+const places = (cs) =>
+  cs
+    .filter(leanVerified)
+    .map((c) => `${c.f},${c.stem + c.f}`)
+    .sort();
 
 test("the classes marked as Lean-verified are those of the theorems", () => {
   assert.deepEqual(places(motivic.filter((c) => c.kill === null)), leanPlaces("MotivicBitExt.lean", "extCPlaces30"));
@@ -29,11 +48,20 @@ test("the classes marked as Lean-verified are those of the theorems", () => {
   assert.deepEqual(places(classical), leanPlaces("MotivicBitExt.lean", "extCPlaces30"));
   // modulo τ: a class that τ kills gives one more, one filtration down in the same degree
   const down = leanPlaces("MotivicBitExt.lean", "extCTorsionPlaces30").map((x) => x.replace(/^\d+/, (s) => s - 1));
-  const expected = [...leanPlaces("MotivicBitExt.lean", "extCPlaces30"), ...leanPlaces("MotivicBitExt.lean", "extCTorsionPlaces30"), ...down];
+  const expected = [
+    ...leanPlaces("MotivicBitExt.lean", "extCPlaces30"),
+    ...leanPlaces("MotivicBitExt.lean", "extCTorsionPlaces30"),
+    ...down,
+  ];
   const table = load("mod-tau-2");
   const last = Math.max(...table.rows.map((r) => r[0]));
-  const shown = classesModTau(table, classesOverC(gunzipSync(file("motivic-c-large.csv.gz")).toString("utf8"), names.rows, last));
-  const all = shown.flatMap((c) => (c.tower ? Array.from({ length: LEAN_TO }, (_, k) => ({ ...c, stem: c.stem + k, f: c.f + k })) : [c]));
+  const shown = classesModTau(
+    table,
+    classesOverC(gunzipSync(file("motivic-c-large.csv.gz")).toString("utf8"), names.rows, last),
+  );
+  const all = shown.flatMap((c) =>
+    c.tower ? Array.from({ length: LEAN_TO }, (_, k) => ({ ...c, stem: c.stem + k, f: c.f + k })) : [c],
+  );
   // the file ends the h₀-tower of stem 0 early
   const positive = (xs) => xs.filter((x) => x.split(",")[0] !== x.split(",")[1]).sort();
   assert.deepEqual(positive(places(all)), positive(expected));
@@ -65,7 +93,8 @@ test("two names are equated only if both are exactly that class", () => {
   const [h0, h1, h2] = [/h₀/, /h₁(?![₀-₉])/, /h₂(?![₀-₉])/];
   for (const c of [...classical, ...motivic])
     for (const n of [c.label, c.also])
-      if (n && !/[PΔM+]/.test(n)) assert.ok(!(h1.test(n) && (h0.test(n) || h2.test(n))), `stem ${c.stem}, filtration ${c.f}: ${n}`);
+      if (n && !/[PΔM+]/.test(n))
+        assert.ok(!(h1.test(n) && (h0.test(n) || h2.test(n))), `stem ${c.stem}, filtration ${c.f}: ${n}`);
 });
 
 test("a class has its published name, else a product that is exactly that class", () => {
@@ -80,7 +109,8 @@ test("a class has its published name, else a product that is exactly that class"
   assert.deepEqual([at(classical, 16, 6)[0].label, at(classical, 16, 6)[0].also], ["h₁²d₀", null]);
   assert.deepEqual([at(classical, 32, 14)[0].label, at(classical, 32, 14)[0].also], ["P²h₁²d₀", null]);
   assert.deepEqual([at(classical, 9, 3)[0].label, at(classical, 9, 3)[0].also], ["h₁²h₃", "h₂³"]);
-  for (const c of [...classical, ...motivic]) assert.doesNotMatch(c.also ?? "", /h₀[⁰¹²³⁴-⁹]*h₁(?![₀-₉])|h₁[⁰¹²³⁴-⁹]*h₂(?![₀-₉])/);
+  for (const c of [...classical, ...motivic])
+    assert.doesNotMatch(c.also ?? "", /h₀[⁰¹²³⁴-⁹]*h₁(?![₀-₉])|h₁[⁰¹²³⁴-⁹]*h₂(?![₀-₉])/);
   assert.equal(at(classical, 14, 2)[0].label, "h₃²");
   assert.equal(at(classical, 22, 9)[0].label, "Ph₀d₀");
   assert.equal(at(classical, 62, 2)[0].label, "h₅²");
@@ -184,14 +214,27 @@ test("the cost of the program: rows in order, never cheaper with a longer range,
   assert.ok(rows.every((r) => r.length === columns.length && r[1] >= r[0] + Math.floor((r[0] + 3) / 2)));
   assert.deepEqual(rows.at(-1).slice(0, 2), [136, 205]);
   for (let i = 1; i < rows.length; i++)
-    for (let j = 0; j < columns.length; j++) if (rows[i][j] !== null) assert.ok(rows[i][j] >= rows[i - 1][j], `${columns[j]} ${i}`);
+    for (let j = 0; j < columns.length; j++)
+      if (rows[i][j] !== null) assert.ok(rows[i][j] >= rows[i - 1][j], `${columns[j]} ${i}`);
   const novikov = load("algnov-timing");
   assert.deepEqual(
     novikov.rows.map((r) => r.slice(0, 2)),
     [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150].map((n) => [n, n <= 100 ? 5 : 1]),
   );
-  for (let i = 1; i < novikov.rows.length; i++) for (const j of [2, 3]) assert.ok(novikov.rows[i][j] > novikov.rows[i - 1][j]);
-  const dotted = curves({ xs: [50, 60], series: [{ name: "a", cls: "c1", ys: [1, 2] }], ticks: [[1, "1"], [2, "2"]], from: 40, dots: true, tip: String, label: "dots" });
+  for (let i = 1; i < novikov.rows.length; i++)
+    for (const j of [2, 3]) assert.ok(novikov.rows[i][j] > novikov.rows[i - 1][j]);
+  const dotted = curves({
+    xs: [50, 60],
+    series: [{ name: "a", cls: "c1", ys: [1, 2] }],
+    ticks: [
+      [1, "1"],
+      [2, "2"],
+    ],
+    from: 40,
+    dots: true,
+    tip: String,
+    label: "dots",
+  });
   assert.equal(dotted.match(/<circle/g).length, 2);
   assert.doesNotMatch(dotted, /NaN|undefined/);
   const svg = curves({
@@ -224,7 +267,10 @@ test("the odd primes: names, towers of β₁, and one dot for each class", () =>
     assert.equal(new Set(cs.map((c) => c.id)).size, t.rows.length);
     // every class is in exactly one tower
     const heads = cs.filter((c) => !c.under);
-    assert.equal(heads.reduce((n, c) => n + 1 + c.height, 0), t.rows.length);
+    assert.equal(
+      heads.reduce((n, c) => n + 1 + c.height, 0),
+      t.rows.length,
+    );
     const svg = oddChart(cs, t);
     assert.equal(svg.match(/h0/g).length, t.rows.length);
     assert.doesNotMatch(svg, /NaN|undefined/);
@@ -232,8 +278,14 @@ test("the odd primes: names, towers of β₁, and one dot for each class", () =>
 });
 
 test("the odd primes: the least height of a class, from its filtration", () => {
-  assert.deepEqual([2, 6, 7, 12, 13, 20, 21, 55].map((s) => lowestHeight(5, s)), [2, 2, 3, 3, 4, 4, 4, 4]);
-  assert.deepEqual([2, 6, 7, 12, 13, 20, 21, 30, 31, 53].map((s) => lowestHeight(7, s)), [2, 2, 3, 3, 4, 4, 5, 5, 6, 6]);
+  assert.deepEqual(
+    [2, 6, 7, 12, 13, 20, 21, 55].map((s) => lowestHeight(5, s)),
+    [2, 2, 3, 3, 4, 4, 4, 4],
+  );
+  assert.deepEqual(
+    [2, 6, 7, 12, 13, 20, 21, 30, 31, 53].map((s) => lowestHeight(7, s)),
+    [2, 2, 3, 3, 4, 4, 5, 5, 6, 6],
+  );
   assert.ok([2, 7, 52].every((s) => lowestHeight(3, s) === 2)); // p − 1 divides 2
   assert.throws(() => lowestHeight(5, 1)); // the line s = 1 is the image of J, height 1
   assert.throws(() => lowestHeight(2, 2));
@@ -241,7 +293,10 @@ test("the odd primes: the least height of a class, from its filtration", () => {
     const { groups, rows } = load(`adams-novikov-${p}`);
     const top = Math.max(...groups.map((g) => g[0]));
     const bands = heightBands(p, top, groups);
-    assert.equal(bands.reduce((n, b) => n + b.groups, 0), groups.length);
+    assert.equal(
+      bands.reduce((n, b) => n + b.groups, 0),
+      groups.length,
+    );
     assert.ok(bands.every((b, i) => !i || (b.from === bands[i - 1].to + 1 && b.n === bands[i - 1].n + 1)));
     // the betas of line 2 have height 2, so the bound must allow it
     assert.ok(rows.filter((r) => r[0] === 2).every((r) => lowestHeight(p, r[0]) === 2));
@@ -268,8 +323,19 @@ test("over ℂ the file of the differentials and the classes of the page fit", (
   const byKey = new Map(motivic.map((c) => [c.key, c]));
   const at = (x) => byKey.get(x.join());
   // a name of the source for a class that has another one in our table, or a power of τ before it
-  const same = { "Δh₂²": "Δh₂²", "h₀Δh₂²": "h₀r", "h₀h₂²g": "h₁³h₄c₀", "τh₁d₀²": "h₁d₀²", "τd₀e₀": "d₀e₀", "τ²d₀e₀": "d₀e₀",
-    "τh₁d₁": "h₁d₁", "τe₀g": "e₀g", "τ²e₀g": "e₀g", "τPd₀e₀": "Pd₀e₀", "τ²Pd₀e₀": "Pd₀e₀" };
+  const same = {
+    "Δh₂²": "Δh₂²",
+    "h₀Δh₂²": "h₀r",
+    "h₀h₂²g": "h₁³h₄c₀",
+    "τh₁d₀²": "h₁d₀²",
+    "τd₀e₀": "d₀e₀",
+    "τ²d₀e₀": "d₀e₀",
+    "τh₁d₁": "h₁d₁",
+    "τe₀g": "e₀g",
+    "τ²e₀g": "e₀g",
+    "τPd₀e₀": "Pd₀e₀",
+    "τ²Pd₀e₀": "Pd₀e₀",
+  };
   const named = (name) => same[classText(name)] ?? classText(name);
   for (const [r, s, f, w, name, xs, value, y] of data.differentials) {
     const b = at(y);

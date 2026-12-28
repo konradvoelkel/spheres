@@ -199,7 +199,9 @@ test("a submission that names no item, but a word JavaScript knows, hides no oth
   await expect(page.locator("#started-from")).toBeHidden();
 });
 
-test("the form accepts the stable column it was opened from (n=inf), and still refuses what is no index", async ({ page }) => {
+test("the form accepts the stable column it was opened from (n=inf), and still refuses what is no index", async ({
+  page,
+}) => {
   await page.goto("/su/#cell=inf_3");
   await page.locator("#drawer a", { hasText: "Add information" }).click();
   await expect(page).toHaveURL(/\/contribute\/\?/);
@@ -207,13 +209,22 @@ test("the form accepts the stable column it was opened from (n=inf), and still r
   await expect(target).toHaveValue("n=inf");
   const valid = () => target.evaluate((field) => field.checkValidity());
   expect(await valid()).toBe(true);
-  for (const [value, ok] of [["n = inf", true], ["p=3,q=2", true], ["n=-1", true], ["k=inf", false], ["n=infinite", false]]) {
+  for (const [value, ok] of [
+    ["n = inf", true],
+    ["p=3,q=2", true],
+    ["n=-1", true],
+    ["k=inf", false],
+    ["n=infinite", false],
+  ]) {
     await target.fill(value);
     expect([value, await valid()]).toEqual([value, ok]);
   }
 });
 
-test("an accepted submission links what it became: an effort, a tool, a problem, a reference", async ({ page, request }) => {
+test("an accepted submission links what it became: an effort, a tool, a problem, a reference", async ({
+  page,
+  request,
+}) => {
   const atlas = await (await request.get("/atlas.json")).json();
   const effort = atlas.efforts.find((ef) => ef.kind !== "tool");
   const tool = atlas.efforts.find((ef) => ef.kind === "tool");

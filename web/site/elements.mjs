@@ -16,7 +16,9 @@ for (const t of TABLES)
   for (const e of t.elements) for (const n of [e.name, ...(e.aliases || [])]) AT.set(n, { ...e, k: e.source.k });
 
 /** Names of a source that agree with an element of a stem page only up to other elements. */
-const CALLED = new Map(TABLES.flatMap((t) => t.elements.flatMap((e) => (e.called || []).map((c) => [c.name, AT.get(e.name)]))));
+const CALLED = new Map(
+  TABLES.flatMap((t) => t.elements.flatMap((e) => (e.called || []).map((c) => [c.name, AT.get(e.name)]))),
+);
 
 /** The stem a relation lands in: the sum of its terms' stems, one more for a bracket. */
 const landing = (r) => r.of.reduce((s, n) => s + AT.get(n).k, r.kind === "toda_bracket" ? 1 : 0);
@@ -47,7 +49,12 @@ const classTex = (s) =>
     s
       .split(" ")
       .filter((w) => !/^t(\^\d+)?$/.test(w)) // a power of τ, which is 1 here
-      .map((w) => w.replace(/^D(?=\^|$)/, "\\Delta ").replace(/([a-zA-Z])(\d+(?:,\d+)?)/g, "$1_{$2}").replace(/\^(\d+)/, "^{$1}"))
+      .map((w) =>
+        w
+          .replace(/^D(?=\^|$)/, "\\Delta ")
+          .replace(/([a-zA-Z])(\d+(?:,\d+)?)/g, "$1_{$2}")
+          .replace(/\^(\d+)/, "^{$1}"),
+      )
       .join(""),
   );
 
@@ -57,13 +64,20 @@ function whatHtml(e) {
   const bs = RELATIONS.filter((r) => r.kind === "toda_bracket" && names.includes(r.equals));
   return [
     ...(e.aliases || []).filter((a) => !/_\{?\d|^\\epsilon$/.test(a)).map((a) => tex(`=${a}`)),
-    ...(e.called || []).map((c) => `called ${tex(c.name)} in the unstable groups, up to ${inline(c.up_to, "elements")}`),
+    ...(e.called || []).map(
+      (c) => `called ${tex(c.name)} in the unstable groups, up to ${inline(c.up_to, "elements")}`,
+    ),
     ...(e.note ? [inline(e.note, "elements")] : []),
-    ...(bs.length ? [`in the Toda bracket${bs.length > 1 ? "s" : ""} ${bs.map((r) => tex(`\\langle ${r.of.join(",")}\\rangle`)).join(", ")}`] : []),
+    ...(bs.length
+      ? [
+          `in the Toda bracket${bs.length > 1 ? "s" : ""} ${bs.map((r) => tex(`\\langle ${r.of.join(",")}\\rangle`)).join(", ")}`,
+        ]
+      : []),
   ].join("; ");
 }
 
-const generators = (k) => TABLES.flatMap((t) => t.elements.filter((e) => e.source.k === k && e.basis).map((e) => ({ ...e, k, t })));
+const generators = (k) =>
+  TABLES.flatMap((t) => t.elements.filter((e) => e.source.k === k && e.basis).map((e) => ({ ...e, k, t })));
 
 /** One line for the drawer and for the page of a table: the generators of a stem with their orders. */
 export function generatorsLine(k) {
@@ -84,15 +98,22 @@ const orderIn = (e, w) => {
   const o = e.source.w > w ? CLASSICAL_BASIS.get(e.realizes_to) : undefined;
   return typeof o === "number" && typeof e.order === "number" ? gcd(e.order, o) : e.order;
 };
-const tauTimes = (k, name) => (k ? (name === "\\iota" ? "" : `\\,${name}`).replace(/^/, k === 1 ? "\\tau" : `\\tau^{${k}}`) : name);
+const tauTimes = (k, name) =>
+  k ? (name === "\\iota" ? "" : `\\,${name}`).replace(/^/, k === 1 ? "\\tau" : `\\tau^{${k}}`) : name;
 
 /** One line for the drawer: the generators of a stem over ℂ in one weight. */
 export function motivicLine(s, w) {
   const mine = OVER_C.flatMap((t) => t.elements).filter(
-    (e) => e.basis && e.source.s === s && (e.source.w === w || (e.source.w > w && (CLASSICAL_BASIS.has(e.realizes_to) || w > e.source.w - (e.tau_torsion ?? 1)))),
+    (e) =>
+      e.basis &&
+      e.source.s === s &&
+      (e.source.w === w ||
+        (e.source.w > w && (CLASSICAL_BASIS.has(e.realizes_to) || w > e.source.w - (e.tau_torsion ?? 1)))),
   );
   if (!mine.length) return "";
-  const list = mine.map((e) => tex(tauTimes(e.source.w - w, e.name)) + (e.order === "infinite" ? "" : ` (order ${orderIn(e, w)})`));
+  const list = mine.map(
+    (e) => tex(tauTimes(e.source.w - w, e.name)) + (e.order === "infinite" ? "" : ` (order ${orderIn(e, w)})`),
+  );
   return `${list.join(", ")}, for the group completed at 2`;
 }
 
@@ -107,7 +128,12 @@ export function realLine(s, w) {
 const primeOf = (t) => (t.base.id === "two_primary" ? 2 : t.localization?.at);
 const UNSTABLE = (B.element_tables || []).filter((t) => t.atlas === "classical_unstable" && primeOf(t));
 const BORN = new Map(
-  UNSTABLE.flatMap((t) => t.elements.map((e) => [`${primeOf(t)} ${e.name}`, { ...e, n: e.target.n, k: e.source.i - e.target.n, t, p: primeOf(t) }])),
+  UNSTABLE.flatMap((t) =>
+    t.elements.map((e) => [
+      `${primeOf(t)} ${e.name}`,
+      { ...e, n: e.target.n, k: e.source.i - e.target.n, t, p: primeOf(t) },
+    ]),
+  ),
 );
 /** The stems of the groups of a sphere that the tables leave out (`left_out`), as the group or its generators are not known. */
 const missing = (n, p) =>
@@ -134,9 +160,9 @@ const stableName = (name, p) =>
   p > 2
     ? name.replace(/\(\d+\)/g, "") // Toda's α₁(5) at odd primes, where the index is part of the name
     : name
-    .replace(/_\{(\d+),\d+\}/g, "@$1")
-    .replace(/_(\{\d+\}|\d)/g, "")
-    .replace(/@(\d+)/g, "_$1");
+        .replace(/_\{(\d+),\d+\}/g, "@$1")
+        .replace(/_(\{\d+\}|\d)/g, "")
+        .replace(/@(\d+)/g, "_$1");
 /** Whether the suspension of an element is left out, as the groups of the next sphere are not known (stem 33 on S⁹). */
 const leftOut = (e) => !e.suspends_to && e.n < e.k + 2;
 /** The stable element an unstable one becomes, as a Map from names to coefficients; empty where it dies on the way, null where that is not known. */
@@ -161,13 +187,18 @@ function stably(e) {
 }
 const order = (e) => (e.order === "infinite" ? "∞" : e.order);
 /** Whether the stable image is known only up to other elements, those the page of the stem names. */
-const upTo = (e) => (e.suspends_to ? combination(e.suspends_to, e.p).some(([, up]) => upTo(BORN.get(`${e.p} ${up}`))) : CALLED.has(stableName(e.name, e.p)));
+const upTo = (e) =>
+  e.suspends_to
+    ? combination(e.suspends_to, e.p).some(([, up]) => upTo(BORN.get(`${e.p} ${up}`)))
+    : CALLED.has(stableName(e.name, e.p));
 const image = (e, st) => (upTo(e) ? "\\equiv " : "") + sumTex(st);
 const sumTex = (sum) => [...sum].map(([name, c]) => (c === 1 ? name : `${c}${name}`)).join("+");
 
 // The generators of SU(3), SU(4) and Sp(2) at the prime 2 (SPEC §13.53).
 const GROUPS = Map.groupBy(
-  (B.element_tables || []).filter((t) => t.atlas === "classical_su" || t.atlas === "classical_sp").flatMap((t) => t.elements.map((e) => ({ ...e, atlas: t.atlas }))),
+  (B.element_tables || [])
+    .filter((t) => t.atlas === "classical_su" || t.atlas === "classical_sp")
+    .flatMap((t) => t.elements.map((e) => ({ ...e, atlas: t.atlas }))),
   (e) => `${e.atlas} ${e.target.n} ${e.source.i}`,
 );
 
@@ -177,7 +208,12 @@ export function lieGroupLine(atlas, n, i) {
   if (!mine) return "";
   const said = mine.filter((e) => e.note).map((e) => `${tex(e.name)}: ${inline(e.note, "elements")}`);
   const list = mine
-    .map((e) => tex(e.name) + (e.aliases || []).map((a) => `, also written ${tex(a)}`).join("") + (e.order === "infinite" ? " (infinite order)" : ` (order ${e.order})`))
+    .map(
+      (e) =>
+        tex(e.name) +
+        (e.aliases || []).map((a) => `, also written ${tex(a)}`).join("") +
+        (e.order === "infinite" ? " (infinite order)" : ` (order ${e.order})`),
+    )
     .join("; ");
   return `${mine.every((e) => e.order === "infinite") ? "" : "at the prime 2: "}${list}${said.length ? `. ${said.join("; ")}` : ""}`;
 }
@@ -189,7 +225,9 @@ export function unstableLine(n, k) {
   return PRIMES.map((p) => [p, onSphere(n, p, k)])
     .filter(([, mine]) => mine.length)
     .map(([p, mine]) => {
-      const list = mine.map((e) => tex(e.name) + (e.order === "infinite" ? " (infinite order)" : ` (order ${e.order})`)).join(", ");
+      const list = mine
+        .map((e) => tex(e.name) + (e.order === "infinite" ? " (infinite order)" : ` (order ${e.order})`))
+        .join(", ");
       return `at the prime ${p}: ${list}. <a href="${sphereUrl(n)}#${anchor(p)}">What they are</a>`;
     })
     .join(" ");
@@ -203,7 +241,16 @@ export function sphereElementsHtml(n) {
     boundaryHtml(n) +
     (odd.length
       ? '<h2 id="generators-odd">Generators at the odd primes</h2>\n' +
-        odd.map((p) => foldRow({ id: anchor(p), title: `At the prime ${p}`, tags: plural(onSphere(n, p).length, "generator"), body: sectionHtml(n, p) })).join("\n") +
+        odd
+          .map((p) =>
+            foldRow({
+              id: anchor(p),
+              title: `At the prime ${p}`,
+              tags: plural(onSphere(n, p).length, "generator"),
+              body: sectionHtml(n, p),
+            }),
+          )
+          .join("\n") +
         "\n"
       : "")
   );
@@ -230,11 +277,17 @@ function boundaryHtml(n) {
       ? `<h2 id="boundary">The boundary map at the prime 2</h2>\n<p>The map Δ: π<sub>i+2</sub>(S<sup>${2 * n + 1}</sup>) → π<sub>i</sub>(S<sup>${n}</sup>) on the generators, up to sign, ` +
         "for the stems k = i − n from 1 to 7. Its image is what suspension sends to 0, and its kernel consists of the Hopf invariants of elements on the next sphere. " +
         `Left out are the k where one of the two groups is zero at 2. Read in ${tables.map(source).join(", ")}.</p>\n` +
-        table("Element", delta.map((r) => [r, `\\Delta(${r.of})`]))
+        table(
+          "Element",
+          delta.map((r) => [r, `\\Delta(${r.of})`]),
+        )
       : "") +
     (composites.length
       ? `<h2 id="composites">Composites with another name</h2>\n<p>Two generators composed, the second one first, up to sign. Read in ${tables.map(source).join(", ")}.</p>\n` +
-        table("Composite", composites.map((r) => [r, r.of.join("\\circ ")]))
+        table(
+          "Composite",
+          composites.map((r) => [r, r.of.join("\\circ ")]),
+        )
       : "")
   );
 }
@@ -278,7 +331,10 @@ function sectionHtml(n, p) {
       mine.some((e) => [...(stably(e) ?? new Map()).keys()].some((x) => !AT.has(x)))
         ? "From stem 30 on some stable elements have the names of the source; we have not matched them with the generators on the pages of the stems. "
         : ""
-    }${mine.some((e) => stably(e)?.size && upTo(e)) ? "≡ means equal up to the elements that the page of the stem names. " : ""}Read in: ${citeInline([...cites.values()].map(({ note: _, ...c }) => c), esc("elements"))}</p>\n`
+    }${mine.some((e) => stably(e)?.size && upTo(e)) ? "≡ means equal up to the elements that the page of the stem names. " : ""}Read in: ${citeInline(
+      [...cites.values()].map(({ note: _, ...c }) => c),
+      esc("elements"),
+    )}</p>\n`
   );
 }
 
@@ -307,7 +363,12 @@ export function elementsHtml(k) {
   const on = products.filter((r) => r.equals !== "0" && landing(r) !== k && r.of.some((n) => AT.get(n).k === k));
   const list = (rs) => rs.map((r) => tex(productTex(r))).join(", ");
   const link = (j) => `<a href="${stemUrl(j)}">stem ${j}</a>`;
-  const cites = new Map([...mine.flatMap((e) => e.t.citations), ...here.flatMap((r) => r.citations)].map((c) => [`${c.ref} ${c.locator}`, c]));
+  const cites = new Map(
+    [...mine.flatMap((e) => e.t.citations), ...here.flatMap((r) => r.citations)].map((c) => [
+      `${c.ref} ${c.locator}`,
+      c,
+    ]),
+  );
   return (
     `<h2 id="generators">Generators</h2>\n` +
     `<p>${mine.length === 1 ? "The group is cyclic, generated by" : "The group is the direct sum of the cyclic groups generated by"} ` +
@@ -316,10 +377,10 @@ export function elementsHtml(k) {
       ? ` At the prime 2 the <a href="/ext/">Adams classes</a>, the orders and the hidden extensions by 2 are read from the data of ${citeInline([{ ref: "IsaksenWangXu2022AdamsData" }], esc("elements"))}. ` +
         "A class fixes an element only up to elements of higher filtration; {x} is an element detected by x."
       : two
-      ? ' At the prime 2 the <a href="/ext/">Adams classes</a>, and with them the orders, are <a href="/data/ext/low-stems-2.json">our own ' +
-        "computation</a>. The names come from the sources, and so does what the classes do not show. A class fixes an element only up to " +
-        "elements of higher filtration."
-      : "") +
+        ? ' At the prime 2 the <a href="/ext/">Adams classes</a>, and with them the orders, are <a href="/data/ext/low-stems-2.json">our own ' +
+          "computation</a>. The names come from the sources, and so does what the classes do not show. A class fixes an element only up to " +
+          "elements of higher filtration."
+        : "") +
     "</p>\n" +
     '<div class="tablewrap"><table class="groups elements"><thead><tr><th scope="col">Element</th><th scope="col">Order</th>' +
     `<th scope="col">Adams class</th><th scope="col">What it is</th></tr></thead><tbody>${mine
@@ -331,9 +392,14 @@ export function elementsHtml(k) {
       .join("")}</tbody></table></div>\n` +
     (some.length ? `<p>Products that land here: ${list(some)}.</p>\n` : "") +
     (zero.length ? `<p>Products that are zero here: ${zero.map((r) => tex(timesTex(r))).join(", ")}.</p>\n` : "") +
-    (on.length ? `<p>From here on: ${on.map((r) => `${tex(productTex(r))} in ${link(landing(r))}`).join(", ")}.</p>\n` : "") +
+    (on.length
+      ? `<p>From here on: ${on.map((r) => `${tex(productTex(r))} in ${link(landing(r))}`).join(", ")}.</p>\n`
+      : "") +
     bornHtml(k) +
-    `<p class="legend">Read in: ${citeInline([...cites.values()].map(({ note: _, ...c }) => c), esc("elements"))}</p>\n`
+    `<p class="legend">Read in: ${citeInline(
+      [...cites.values()].map(({ note: _, ...c }) => c),
+      esc("elements"),
+    )}</p>\n`
   );
 }
 

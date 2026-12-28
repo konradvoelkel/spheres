@@ -12,7 +12,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const at = process.argv.indexOf("--bundle");
 const bundle = JSON.parse(readFileSync(at > 0 ? process.argv[at + 1] : join(ROOT, "build/atlas-bundle.json"), "utf8"));
 const dir = join(ROOT, "web/content/essays");
-const essays = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => [f.replace(/\.md$/, ""), readFileSync(join(dir, f), "utf8")]));
+const essays = Object.fromEntries(
+  readdirSync(dir)
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => [f.replace(/\.md$/, ""), readFileSync(join(dir, f), "utf8")]),
+);
 const rows = worksUsed({ bundle, essays, log: logOfChecks(ROOT) });
 
 if (process.argv.includes("--summary")) {
@@ -41,7 +45,18 @@ if (process.argv.includes("--summary")) {
   console.log(`not in the history: ${names((r) => !r.letter && !told.has(r.id))}`);
 } else {
   const line = (cells) => console.log(cells.join("\t"));
-  line(["id", "year", "authors", "title", "venue", "used for", "marked original", "second hand", "reading", "in the log"]);
+  line([
+    "id",
+    "year",
+    "authors",
+    "title",
+    "venue",
+    "used for",
+    "marked original",
+    "second hand",
+    "reading",
+    "in the log",
+  ]);
   for (const r of rows)
     line([
       r.id,

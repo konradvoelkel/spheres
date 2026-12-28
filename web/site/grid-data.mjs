@@ -29,9 +29,9 @@ const gens = (atlas, c, base) =>
         ? motivicLine(c.source.s, c.source.w)
         : atlas === "motivic_stable" && base === "R"
           ? realLine(c.source.s, c.source.w)
-        : atlas === "classical_su" || atlas === "classical_sp"
-          ? lieGroupLine(atlas, c.target.n, c.source.i)
-          : "";
+          : atlas === "classical_su" || atlas === "classical_sp"
+            ? lieGroupLine(atlas, c.target.n, c.source.i)
+            : "";
 // The localization's note as HTML (it may hold TeX: "the groups tensored with $\mathbb{Q}$", UX review 2026-12-06).
 const locNote = (loc, where) => (loc.note ? inline(loc.note, where) : null);
 // What the bundle adds to a shown value (build_browser_data.finish, UX review 2026-12-06): the value as the source
@@ -410,7 +410,9 @@ class Shown {
     const value = (v) => ({
       h: this.#formula(html[v.h]),
       ...(v.ch === undefined ? {} : { ch: this.#formula(html[v.ch]) }),
-      ...Object.fromEntries(SHOWN.filter((k) => v[k] !== undefined && !(Array.isArray(v[k]) && !v[k].length)).map((k) => [k, v[k]])),
+      ...Object.fromEntries(
+        SHOWN.filter((k) => v[k] !== undefined && !(Array.isArray(v[k]) && !v[k].length)).map((k) => [k, v[k]]),
+      ),
       ...(v.lq ? { lq: 1 } : {}),
       ...(v.al ? { al: v.al.map(value) } : {}),
     });
@@ -469,7 +471,8 @@ function countsByView(D, cells) {
  *  carry for it. */
 export function gridData(a, pg) {
   const corners = CORNERS[a.id] ?? [];
-  if (corners.length && Object.keys(a.modes).length > 1) throw new Error(`grid-data: ${a.id} has corners and two pairs of axes`);
+  if (corners.length && Object.keys(a.modes).length > 1)
+    throw new Error(`grid-data: ${a.id} has corners and two pairs of axes`);
   const needs = { used: new Set(), notes: new Set(), errata: new Set() };
   const details = [];
   const cells = pg.cells.map((c) => {

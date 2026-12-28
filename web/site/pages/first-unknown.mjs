@@ -24,7 +24,15 @@ const gaps = [...STEM_CELLS.keys()].filter((k) => group(k) === null).sort((a, b)
 const noBound = LARGE.complete_to_stem.classical + 1;
 const lastRange = [...RANGES.keys()].at(-1);
 const exact = (k) => RANGES.get(k)[0] === RANGES.get(k)[1];
-if (gaps.slice(0, 4).join() !== "95,98,99,100" || ![85, 86, 90, 93, 94, 96, 101, 102, 105, 108, 109, 110].every(group) || !exact(93) || !exact(94) || ![95, 98, 101].every(exact) || exact(99) || LARGE.stems.has(noBound))
+if (
+  gaps.slice(0, 4).join() !== "95,98,99,100" ||
+  ![85, 86, 90, 93, 94, 96, 101, 102, 105, 108, 109, 110].every(group) ||
+  !exact(93) ||
+  !exact(94) ||
+  ![95, 98, 101].every(exact) ||
+  exact(99) ||
+  LARGE.stems.has(noBound)
+)
   throw new Error(`first-unknown: the first gaps are now ${gaps.slice(0, 4)}; rewrite the page`);
 
 const TITLE = "What is the first unknown stable stem?";
@@ -79,10 +87,7 @@ page(PATH, {
     `<a href="${stemUrl(95)}">Stem 95</a> is the first stem where we have no group.</p>\n` +
     '<div class="tablewrap"><table class="groups"><thead><tr><th scope="col">Stem</th><th scope="col">Group</th></tr></thead><tbody>' +
     [82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94]
-      .map(
-        (k) =>
-          `<tr><th scope="row"><a href="${stemUrl(k)}">π${subNum(k)}ˢ</a></th><td>${group(k)}</td></tr>`,
-      )
+      .map((k) => `<tr><th scope="row"><a href="${stemUrl(k)}">π${subNum(k)}ˢ</a></th><td>${group(k)}</td></tr>`)
       .join("") +
     "</tbody></table></div>\n" +
     '<h2 id="edge">Past the edge of the map: stem 95, then stem ' +

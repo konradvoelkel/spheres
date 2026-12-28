@@ -60,7 +60,11 @@ test("over ℂ to stem 40: differentials, hidden extensions, and the groups they
   await expect(page.locator("svg.ext-chart .d3")).toHaveCount(1);
   await expect(page.locator("#printed-differentials ~ .tablewrap").first().locator("tbody tr")).toHaveCount(30);
   await expect(page.locator("#hidden ~ .tablewrap").first().locator("tbody tr")).toHaveCount(25);
-  await page.locator("#printed-differentials ~ .tablewrap").first().getByRole("link", { name: "h₄", exact: true }).click();
+  await page
+    .locator("#printed-differentials ~ .tablewrap")
+    .first()
+    .getByRole("link", { name: "h₄", exact: true })
+    .click();
   await expect(page.locator("#c-15-1-8")).toBeInViewport();
   await expect(page.locator("#c-15-1-8")).toContainText("d₂ = h₀h₃²");
   await expect(page.locator("#c-14-5-8")).toContainText("hit by d₃ of h₀h₄");
@@ -68,8 +72,12 @@ test("over ℂ to stem 40: differentials, hidden extensions, and the groups they
   await expect(page.locator("#c-29-9-17")).toContainText("survives; τ times it is hit by d₃ of Δh₂²");
   await expect(page.locator("#c-31-8-18")).toContainText("d₃(τd₀e₀) = Pc₀d₀, d₄(τ²d₀e₀ + h₀⁷h₅) = P²d₀");
   await expect(page.locator("#c-31-5-17")).toContainText("survives");
-  await expect(page.locator("#e-infinity ~ .tablewrap").first().locator("tbody tr").nth(14)).toContainText("w ≤ 8: ℤ/32 ⊕ ℤ/2");
-  await expect(page.locator("#e-infinity ~ .tablewrap").first().locator("tbody tr").nth(22)).toContainText("w = 14: ℤ/8");
+  await expect(page.locator("#e-infinity ~ .tablewrap").first().locator("tbody tr").nth(14)).toContainText(
+    "w ≤ 8: ℤ/32 ⊕ ℤ/2",
+  );
+  await expect(page.locator("#e-infinity ~ .tablewrap").first().locator("tbody tr").nth(22)).toContainText(
+    "w = 14: ℤ/8",
+  );
   const data = await (await page.request.get("/data/ext/motivic-c-adams-2.json")).json();
   expect(data.differentials.length).toBe(30);
   expect(w.errors).toEqual([]);
@@ -129,15 +137,25 @@ test("the odd primes: one page per prime, and every link to a class has its line
   await page.setViewportSize({ width: 390, height: 844 });
   for (const p of [3, 5, 7, 11, 13, 17, 19, 23]) {
     await page.goto(`/ext/odd/${p}/`);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), String(p)).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), String(p)).toBeLessThanOrEqual(
+      0,
+    );
     const ids = await page.locator("main [id]").evaluateAll((es) => es.map((e) => e.id));
-    const links = await page.locator('main a[href^="#"]').evaluateAll((es) => es.map((e) => e.getAttribute("href").slice(1)));
-    expect(links.filter((x) => !ids.includes(x)), String(p)).toEqual([]);
+    const links = await page
+      .locator('main a[href^="#"]')
+      .evaluateAll((es) => es.map((e) => e.getAttribute("href").slice(1)));
+    expect(
+      links.filter((x) => !ids.includes(x)),
+      String(p),
+    ).toEqual([]);
   }
   expect(w.errors).toEqual([]);
 });
 
-test("over ℝ: ten printed tables and what follows from them, with the power of ρ written, and no scrolling sideways on a phone", async ({ page, baseURL }) => {
+test("over ℝ: ten printed tables and what follows from them, with the power of ρ written, and no scrolling sideways on a phone", async ({
+  page,
+  baseURL,
+}) => {
   const w = watch(page, baseURL);
   await page.goto("/ext/motivic-r/");
   // ten printed ones, d₂ and d₃ on all classes, the groups, and the last page in the coweights 4 to 11
@@ -145,7 +163,9 @@ test("over ℝ: ten printed tables and what follows from them, with the power of
   await expect(page.locator("#groups + p")).toContainText("nobody has refereed it");
   const group = page.locator('main td a[href$="cell=_.18.10"]');
   await expect(group).toHaveText("ℤ/8 ⊕ ℤ/2"); // coweight 8, as in the item r_stems_adams_8_11
-  await expect(page.locator("#d2 + div tbody tr").filter({ hasText: "(15, 1, 8)" }).locator("td").first()).toHaveText("h₀h₃²");
+  await expect(page.locator("#d2 + div tbody tr").filter({ hasText: "(15, 1, 8)" }).locator("td").first()).toHaveText(
+    "h₀h₃²",
+  );
   await page.locator("#d2 + div tbody a").first().click();
   await expect(page).toHaveURL(/\/ext\/motivic-r\/classes\/#r7-14-3$/);
   await expect(page.locator(":target")).toHaveCount(1);
@@ -171,7 +191,10 @@ test("Ext over ℝ: a chart for each coweight, and every circle leads to its cla
   expect(w.errors).toEqual([]);
 });
 
-test("Ext over C₂: charts and lists of the negative cone, the counts link the groups, the Adams spectral sequence, the printed tables", async ({ page, baseURL }) => {
+test("Ext over C₂: charts and lists of the negative cone, the counts link the groups, the Adams spectral sequence, the printed tables", async ({
+  page,
+  baseURL,
+}) => {
   const w = watch(page, baseURL);
   await page.goto("/ext/c2/");
   await expect(page.locator("main svg.ext-chart[viewBox]")).toHaveCount(22);
@@ -216,7 +239,9 @@ test("the explainer: its numbers are the large table's, and the pages it serves 
   await expect(bound).toContainText("not known");
   // the honest section: one small range of cmot is checked in Lean, and no claim beyond it
   await expect(page.locator("#layers ~ ol li").nth(1)).toContainText("certificate");
-  await expect(page.locator("main")).toContainText("Beyond that range, and for products, differentials and algnov, nothing is.");
+  await expect(page.locator("main")).toContainText(
+    "Beyond that range, and for products, differentials and algnov, nothing is.",
+  );
   await expect(page.locator("main")).toContainText("they say nothing about the program elsewhere");
   await expect(page.locator("main")).toContainText("they prove no stable stem.");
   // the four pages that carry readers here
@@ -287,10 +312,13 @@ test("the new results: a summary by area, the lists folded, and links to it", as
   expect(w.errors).toEqual([]);
 });
 
-test("the orders of the stable stems: one line to copy, a row per known stem, linked from the atlas", async ({ page }) => {
+test("the orders of the stable stems: one line to copy, a row per known stem, linked from the atlas", async ({
+  page,
+}) => {
   await page.goto("/orders-of-stable-stems/");
   await expect(page.locator("main pre code")).toContainText(/^2, 2, 24, 1, 1, 2, 240, 4, 8, 6, 504,/);
-  const row = (k) => page.locator("table.groups tbody tr").filter({ has: page.locator(`th a[href="/classical-stable/stem/${k}/"]`) });
+  const row = (k) =>
+    page.locator("table.groups tbody tr").filter({ has: page.locator(`th a[href="/classical-stable/stem/${k}/"]`) });
   await expect(row(11).locator("td").nth(1)).toHaveText("2³ · 3² · 7");
   await expect(row(93).locator("td").first()).toContainText("*"); // concluded by the atlas
   await expect(row(95)).toHaveCount(0); // no group

@@ -90,7 +90,9 @@ test("group pages: π₁₇(S¹⁰) with value and source on the page of S¹⁰,
   // the normal case: ✓, explained above the table
   await expect(row.locator(".badge.proved")).toHaveCount(0);
   await expect(row.locator('[title="proved in the literature, citation checked by Claude"]')).toHaveText("✓");
-  await expect(page.locator("main")).toContainText("✓ means: the value is proved in the literature, and Claude, an AI model, has read the cited statement.");
+  await expect(page.locator("main")).toContainText(
+    "✓ means: the value is proved in the literature, and Claude, an AI model, has read the cited statement.",
+  );
   await expect(row).toContainText("Toda 1962");
   await expect(row.locator('a[href="/classical-unstable/#cell=10_17"]')).toHaveCount(1);
   await expect(row.locator('a[href="/classical-stable/stem/7/"]')).toHaveCount(1); // in the stable range
@@ -194,8 +196,13 @@ test("static grids: every cell names its value in aria-label and has no hidden s
     const cells = [...html.matchAll(/<a class="cell[^"]*"[^>]*>([\s\S]*?)<\/a><\/td>/g)];
     expect(cells.length, p).toBeGreaterThan(5);
     // one assertion a page, not two a cell: Playwright records each, and 13,000 of them ran into the time limit
-    const bad = cells.filter(([all, inner]) => !/aria-label="[^"]+: [^"]+; [^"]+"/.test(all) || inner.includes("sr-only"));
-    expect(bad.map(([all]) => all.slice(0, 300)), p).toEqual([]);
+    const bad = cells.filter(
+      ([all, inner]) => !/aria-label="[^"]+: [^"]+; [^"]+"/.test(all) || inner.includes("sr-only"),
+    );
+    expect(
+      bad.map(([all]) => all.slice(0, 300)),
+      p,
+    ).toEqual([]);
   }
 });
 
@@ -321,15 +328,30 @@ test("the sections beside the long pages", async ({ browser, baseURL }, testInfo
   await ctx.close();
 });
 
-test("the real forms: 17 exceptional ones, with the homotopy groups of the maximal compact subgroup", async ({ page, baseURL }) => {
+test("the real forms: 17 exceptional ones, with the homotopy groups of the maximal compact subgroup", async ({
+  page,
+  baseURL,
+}) => {
   const w = watch(page, baseURL);
   await page.goto("/real-forms/");
   await expect(page.locator("#exceptional ~ .tablewrap").first().locator("tbody tr")).toHaveCount(17);
   // E8(8) has K = Spin(16)/(Z/2): pi_1 = Z/2, pi_7 = Z, pi_15 = Z + Z
   const e8 = page.locator("#type-8 + .tablewrap tbody tr");
   await expect(e8).toHaveCount(23);
-  for (const [i, tex] of [[1, "Z/2"], [7, "Z"], [15, "Z^2"]])
-    expect((await e8.nth(i - 1).locator("td").nth(1).innerText()).replace(/\s/g, "")).toBe(tex);
+  for (const [i, tex] of [
+    [1, "Z/2"],
+    [7, "Z"],
+    [15, "Z^2"],
+  ])
+    expect(
+      (
+        await e8
+          .nth(i - 1)
+          .locator("td")
+          .nth(1)
+          .innerText()
+      ).replace(/\s/g, ""),
+    ).toBe(tex);
   await page.goto("/exceptional/");
   await expect(page.locator('#real-forms ~ p a[href="/real-forms/"]').first()).toBeVisible();
   expect(w.errors).toEqual([]);
@@ -355,7 +377,9 @@ test("open cells of the larger spheres: on a second page, where the drawer leads
   await expect(page.locator("#grid td.selected")).toHaveCount(1, { timeout: 45_000 });
   const inside = () =>
     page.evaluate(() => {
-      const [cell, map] = ["#grid td.selected", ".gridwrap"].map((q) => document.querySelector(q).getBoundingClientRect());
+      const [cell, map] = ["#grid td.selected", ".gridwrap"].map((q) =>
+        document.querySelector(q).getBoundingClientRect(),
+      );
       return cell.left >= map.left && cell.right <= map.right && cell.top >= map.top && cell.bottom <= map.bottom;
     });
   await expect.poll(inside, { timeout: 45_000 }).toBe(true);
@@ -620,7 +644,9 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
   for (const picture of ["figure.concept-map", "figure.floor-map"])
     await expect(page.locator(`${picture} svg a.cm-node`)).toHaveCount(22);
   await expect(page.locator("figure.floor-map svg")).toContainText("with involution");
-  for (const href of await page.locator("figure.concept-map a.cm-lab").evaluateAll((as) => as.map((a) => a.getAttribute("href"))))
+  for (const href of await page
+    .locator("figure.concept-map a.cm-lab")
+    .evaluateAll((as) => as.map((a) => a.getAttribute("href"))))
     if (href.startsWith("/maps/#")) await expect(page.locator(href.slice("/maps/".length))).toHaveCount(1);
   expect((await request.get("/assets/atlas-floors.svg")).ok()).toBe(true);
   await page.goto("/");
@@ -630,7 +656,9 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
   await page.goto("/open/");
   const unsettled = await page.locator("section.problem").count();
   expect(unsettled).toBeGreaterThan(0);
-  await expect(page.locator("section.problem h3").locator(".badge.open_unknown, .badge.conditional")).toHaveCount(unsettled);
+  await expect(page.locator("section.problem h3").locator(".badge.open_unknown, .badge.conditional")).toHaveCount(
+    unsettled,
+  );
   await expect(page.locator("table.problem-table tbody tr")).toHaveCount(unsettled);
   const solved = page.locator("li#problem-hopf_invariant_one a");
   await expect(solved).toHaveAttribute("href", "/open/solved/#problem-hopf_invariant_one");
@@ -937,7 +965,10 @@ test("progress: a bar per atlas, every group on demand, and what stands under th
   await ctx.close();
 });
 
-test("the address of a table that another replaced leads there, with the cell (SPEC §13.50)", async ({ page, baseURL }) => {
+test("the address of a table that another replaced leads there, with the cell (SPEC §13.50)", async ({
+  page,
+  baseURL,
+}) => {
   const w = watch(page, baseURL);
   for (const [old, now, cell] of [
     ["thomeier_near_stable_orders_38_87", "near_stable_groups_stems_35_87", ""],

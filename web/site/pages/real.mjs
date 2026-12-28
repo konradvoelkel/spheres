@@ -19,14 +19,17 @@ const m = (src) => tex(src, false, PATH);
 /** What each table claims to be complete for; the wording follows the statements named in `locator`. */
 const CLAIM = {
   4: (t) => `All differentials that stay when h₁ is inverted, to coweight ${t.coweight_to}.`,
-  5: (t) => `On all other multiplicative generators of the pages the differentials vanish, to coweight ${t.coweight_to}.`,
+  5: (t) =>
+    `On all other multiplicative generators of the pages the differentials vanish, to coweight ${t.coweight_to}.`,
   7: (t) => `All that are not products of others, to coweight ${t.coweight_to}.`,
   8: (t) => `All that are not products of others, to coweight ${t.coweight_to}.`,
   12: (t) => `On all other multiplicative generators of E₂ it is zero, to coweight ${t.coweight_to}.`,
-  13: (t) => `On all other multiplicative generators of E₃ it is zero, to coweight ${t.coweight_to}, and there are no longer differentials.`,
+  13: (t) =>
+    `On all other multiplicative generators of E₃ it is zero, to coweight ${t.coweight_to}, and there are no longer differentials.`,
   14: (t) => `All, to coweight ${t.coweight_to}.`,
   15: (t) => `All, to coweight ${t.coweight_to}. Here h = 2 + ρη is the element that h₀ detects.`,
-  16: (t) => `To coweight ${t.coweight_to}. The theorem says “some”; the section announces all, and its proof excludes the others.`,
+  16: (t) =>
+    `To coweight ${t.coweight_to}. The theorem says “some”; the section announces all, and its proof excludes the others.`,
   17: (t) => `All, to coweight ${t.coweight_to}. The target is a class over ℂ.`,
 };
 const HEAD = { source: "Class", target: "Goes to", page: "Page", proof: "Proof" };
@@ -41,7 +44,10 @@ const table = (t) => {
   };
   const name = (r) => (t.families?.[t.rows.indexOf(r)] ? `${m("\\rho^3 h_1^{k+2} e_0")}, k ≥ 0` : m(r[at.source]));
   const goal = (r) => (t.families?.[t.rows.indexOf(r)] ? m("P h_1^k c_0") : target(r));
-  const place = (r) => (t.families?.[t.rows.indexOf(r)] ? `(${r[0]}+k, ${r[1]}+k, ${r[2]}+k)` : `(${r.slice(0, 3).join(", ")})`.replaceAll("-", "−"));
+  const place = (r) =>
+    t.families?.[t.rows.indexOf(r)]
+      ? `(${r[0]}+k, ${r[1]}+k, ${r[2]}+k)`
+      : `(${r.slice(0, 3).join(", ")})`.replaceAll("-", "−");
   return (
     `<h3 id="table-${t.table}">${t.title}</h3><p>${CLAIM[t.table](t)} ${read(t.locator)}.</p>` +
     `<div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem, filtration, weight</th><th scope="col">${HEAD.source}</th>` +
@@ -66,7 +72,9 @@ const known = new Set(REAL_CLASSES.rows.map((r) => r.slice(0, 4).join()));
 const generator = (r) => {
   const [c, s, f, n] = [r[DCOL.coweight], r[DCOL.stem], r[DCOL.filtration], r[DCOL.number]];
   const text = esc(classText(r[DCOL.class]));
-  return n !== null && known.has([c, s, f, n].join()) ? `<a href="/ext/motivic-r/classes/#r${c}-${s}-${f}${n ? `-${n + 1}` : ""}">${text}</a>` : text;
+  return n !== null && known.has([c, s, f, n].join())
+    ? `<a href="/ext/motivic-r/classes/#r${c}-${s}-${f}${n ? `-${n + 1}` : ""}">${text}</a>`
+    : text;
 };
 const differentialTable = (page) =>
   `<h3 id="d${page}">d<sub>${page}</sub></h3><div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Class</th><th scope="col">Differential</th><th scope="col">Stem, filtration, weight</th></tr></thead><tbody>` +
@@ -105,7 +113,9 @@ const lastPage = (c) =>
     .filter((r) => r[GCOL.coweight] === c && r[GCOL.classes].length)
     .map((r) => {
       const byFiltration = Map.groupBy(r[GCOL.classes], ([f]) => f);
-      const classes = [...byFiltration].map(([f, xs]) => `<b>${f}:</b> ${xs.map(([, x]) => esc(classText(x))).join(", ")}`).join("; ");
+      const classes = [...byFiltration]
+        .map(([f, xs]) => `<b>${f}:</b> ${xs.map(([, x]) => esc(classText(x))).join(", ")}`)
+        .join("; ");
       return `<tr><th scope="row">${r[GCOL.stem]}</th><td>${classes}</td><td>2<sup>${r[GCOL.log2_order]}</sup></td></tr>`;
     })
     .join("") +
@@ -125,12 +135,13 @@ const following =
   `The numbered proofs are in ${REPO ? `<a href="${REPO}/blob/${B.version.commit}/research/ext-r-groups.md">a note</a>` : "the note <code>research/ext-r-groups.md</code>"}.</p>` +
   "<p>As a test we compared the result with the 95 groups in coweights 4 to 11 that the atlas has in another way, from the C₂-equivariant stems. None is excluded, and 92 are the only group left. These groups do not test every rule. A second test uses none of the rules: multiplication by ρ ties the groups over ℝ to those over ℂ in a long exact sequence, and all our groups fit it. " +
   `The ${tables.r_stems_adams_8_11.cells.length} groups in coweights 8 to 11 from stem 14 on have no other source: they entered the atlas from here, as <a href="${itemUrl("r_stems_adams_8_11")}">an item of its own</a>.</p>` +
-  '<p>The groups are completed at 2. Each leads to its place in the atlas, whose value counts where two groups are left here; an empty place was not computed.</p>' +
+  "<p>The groups are completed at 2. Each leads to its place in the atlas, whose value counts where two groups are left here; an empty place was not computed.</p>" +
   groupsTable +
   '<h3 id="last-page">The last page</h3><p>For each stem a basis over 𝔽₂. Where a name says “or”, two classes over ℂ have the same degree.</p>\n' +
   COWEIGHTS.map(lastPage).join("");
 const title = "Over ℝ: differentials and hidden extensions of the Adams spectral sequence";
-const description = "The printed tables of Belmont and Isaksen for the ℝ-motivic sphere at the prime 2: Bockstein and Adams differentials, hidden extensions, and the groups.";
+const description =
+  "The printed tables of Belmont and Isaksen for the ℝ-motivic sphere at the prime 2: Bockstein and Adams differentials, hidden extensions, and the groups.";
 page(PATH, {
   sided: true,
   above: SUB(PATH),
@@ -154,7 +165,7 @@ page(PATH, {
     `<p>We typed the tables from arXiv version 1 of ${read("Tables 4, 5, 7, 8 and 12 to 17")}, and compared them with the pages. A test checks that every class and every target has the degree its row asks for. ` +
     `It found <a href="${idUrl("belmont_isaksen_table_7_tau_power")}">one misprint</a>, corrected here. The mathematics is theirs; none of it is proved in Lean.</p>\n` +
     `<p>Tables 4, 5, 7 and 8 we also checked by a computation of our own, a minimal resolution over the ℝ-motivic Steenrod algebra to stem + filtration ${COMPUTED.stem_plus_filtration_of_the_target_to}: every printed differential occurs in its degree with its length, ` +
-    "and every printed hidden extension is divisible by exactly the printed power of ρ. The comparison is by degrees, not by names, and it does not test the statements that there are no others. The Adams differentials we do not find without the printed values; <a href=\"#differentials\">below</a> we check these against each other. " +
+    'and every printed hidden extension is divisible by exactly the printed power of ρ. The comparison is by degrees, not by names, and it does not test the statements that there are no others. The Adams differentials we do not find without the printed values; <a href="#differentials">below</a> we check these against each other. ' +
     'The differentials that the program finds, by degree: <a href="/data/ext/motivic-r-2.json" download>motivic-r-2.json</a>.</p>\n' +
     `<h2 id="bockstein">From ℂ to ℝ: the ρ-Bockstein spectral sequence</h2><p>It starts with Ext over ℂ and a polynomial variable ρ. The paper leaves out the factor ρ<sup>r</sup> of a differential d<sub>r</sub>; here it is written.</p>\n` +
     part("rho_bockstein").map(table).join("") +

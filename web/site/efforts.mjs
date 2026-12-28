@@ -119,7 +119,11 @@ export const IN_OLD_LEAN = OTHER_SYSTEMS.filter((ef) => ["lean2_hott", "lean3"].
 export const IN_OTHER = OTHER_SYSTEMS.filter((ef) => !IN_HOTT.includes(ef) && !IN_OLD_LEAN.includes(ef));
 // The tools by task (Konrad, 2026-12-23), each under its main one. A tool named in no group falls under "Other", so no record can be lost.
 const TASKS = [
-  ["ext", "Compute Ext over the Steenrod algebra", ["sseq_ext_rs", "bruner_ext", "nassau_steenrod_tcl", "nassau_yacop", "min_res_wu"]],
+  [
+    "ext",
+    "Compute Ext over the Steenrod algebra",
+    ["sseq_ext_rs", "bruner_ext", "nassau_steenrod_tcl", "nassau_yacop", "min_res_wu"],
+  ],
   [
     "motivic",
     "Compute Ext in motivic and equivariant homotopy theory",
@@ -148,7 +152,11 @@ const TASKS = [
 ];
 const ALL_TOOLS = EFFORTS.filter((ef) => ef.kind === "tool");
 export const TOOL_GROUPS = [
-  ...TASKS.map(([id, title, ids]) => ({ id, title, tools: ids.map((x) => ALL_TOOLS.find((ef) => ef.id === x)).filter(Boolean) })),
+  ...TASKS.map(([id, title, ids]) => ({
+    id,
+    title,
+    tools: ids.map((x) => ALL_TOOLS.find((ef) => ef.id === x)).filter(Boolean),
+  })),
   { id: "other", title: "Other", tools: ALL_TOOLS.filter((ef) => !TASKS.some(([, , ids]) => ids.includes(ef.id))) },
 ].filter((g) => g.tools.length);
 export const TOOLS = TOOL_GROUPS.flatMap((g) => g.tools);
@@ -247,7 +255,9 @@ export function leanSection(id, facts = "") {
 /** What the Lean statement leaves out of the text (`lean_weaker`, SPEC §5.7), or "". */
 export const weakerHtml = (id) => {
   const says = statedItem(id)?.lean_weaker;
-  return says ? `<p class="lean-weaker"><strong>The Lean statement says less than the text.</strong> ${inline(says, id)}</p>` : "";
+  return says
+    ? `<p class="lean-weaker"><strong>The Lean statement says less than the text.</strong> ${inline(says, id)}</p>`
+    : "";
 };
 function statementsHtml(id, statements, facts) {
   const n = statements.length;
@@ -271,7 +281,8 @@ function statementsHtml(id, statements, facts) {
 
 function skippedHtml(id, skipped, hasStatements) {
   if (!skipped.length) return [];
-  if (skipped.length === 1 && skipped[0].key === id) return [`<p>No Lean statement: ${inline(skipped[0].reason, id)}.</p>`];
+  if (skipped.length === 1 && skipped[0].key === id)
+    return [`<p>No Lean statement: ${inline(skipped[0].reason, id)}.</p>`];
   const key = (s) => (s.key === id ? "" : `<code>${esc(s.key)}</code>: `);
   const reasons = `<ul>${skipped.map((s) => `<li>${key(s)}${inline(s.reason, id)}</li>`).join("")}</ul>`;
   return [

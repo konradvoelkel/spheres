@@ -125,7 +125,10 @@ test("a guess has an order that the atlas knows", () => {
   // but never below what the group contains; the other primes stay
   const cell = { cands: [open({ contains: [Z(8)], ...o(3, 4) })], links: [link(`${Z(16)}\\oplus(${Z(6)})^{3}`)] };
   const g = fgOfTex(guess(cell).latex);
-  assert.deepEqual([g[1].filter((q) => q % 3 === 0).length, contradiction(g, factsOf(cell, "integral", primeAt))], [3, null]);
+  assert.deepEqual(
+    [g[1].filter((q) => q % 3 === 0).length, contradiction(g, factsOf(cell, "integral", primeAt))],
+    [3, null],
+  );
   // no link: ℤ/2 only where it fits
   assert.equal(guess({ cands: [open(o(1, 1))] }).latex, Z(2));
   assert.equal(guess({ cands: [open(o(0, 0))] }).latex, "0");

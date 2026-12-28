@@ -136,13 +136,11 @@ const openRowId = (aid, c) => {
   return ` id="${esc(id)}"`;
 };
 // The problems that are open or partly settled, the open ones first; the settled ones have a page of their own (Konrad, 2026-12-23).
-const UNSETTLED = [
-  ...PROBLEMS.filter((p) => p.status === "open"),
-  ...PROBLEMS.filter((p) => p.status === "partly"),
-];
+const UNSETTLED = [...PROBLEMS.filter((p) => p.status === "open"), ...PROBLEMS.filter((p) => p.status === "partly")];
 const lastYear = (p) => String(p.history.at(-1).date).slice(0, 4);
 const SETTLED = PROBLEMS.filter(isSettled).sort((p, q) => lastYear(p) - lastYear(q));
-const theories = (p) => [...new Set(p.about.map((c) => c.atlas))].map((a) => `<a href="${atlasPath(a)}">${atlasTag(a)}</a>`).join(", ");
+const theories = (p) =>
+  [...new Set(p.about.map((c) => c.atlas))].map((a) => `<a href="${atlasPath(a)}">${atlasTag(a)}</a>`).join(", ");
 const problemTable =
   '<div class="tablewrap"><table class="problem-table"><thead><tr><th scope="col">Problem</th><th scope="col">Theory</th>' +
   '<th scope="col">Asked by</th><th scope="col">Last step</th><th scope="col">What is left</th></tr></thead><tbody>' +
@@ -182,13 +180,14 @@ const OPEN_ATLASES = subnav("Open cells on this page, by atlas", [
 page("/open/", {
   title: "Open problems",
   searchTitle: "Open problems on homotopy groups of spheres",
-  description: "What is still unsolved about homotopy groups of spheres, and what is left of each problem; conjectures and open cells across the atlases.",
+  description:
+    "What is still unsolved about homotopy groups of spheres, and what is left of each problem; conjectures and open cells across the atlases.",
   sub: OPEN_SUB,
   sided: true,
   above: OPEN_ATLASES,
   body:
     '<h1>Open problems</h1><p class="lede">Problems of the field and what is left of each, conjectures, conditional ' +
-    "results. The groups the atlases do not determine have <a href=\"#undetermined\">pages of their own</a>. A conjecture that is proved over some base (for example in characteristic 0) appears with that base " +
+    'results. The groups the atlases do not determine have <a href="#undetermined">pages of their own</a>. A conjecture that is proved over some base (for example in characteristic 0) appears with that base ' +
     "in its own atlas.</p>\n" +
     `<h2 id="problems">Problems</h2><p>${problemCount(["open"])} open and ${problemCount(["partly"])} partly settled ` +
     "problems of the field that have no cell of their own. The statement and the dated steps of each are " +
@@ -257,7 +256,10 @@ page(GROUPS_PATH, {
     "<em>concluded here</em> it is what we conclude from them. That part is settled, and only the group itself is open.</p>\n" +
     `<p class="legend"><a href="/open/">Open problems</a>, conjectures, and <a href="/open/#open-cells">every open cell by atlas</a></p>\n` +
     groupAtlases
-      .map((aid) => `<h2 id="${groupsAnchor(aid)}">${esc(plainLabel(atlases[aid].label))}</h2><ul>${groupsOf(aid).map(itemLi).join("")}</ul>\n`)
+      .map(
+        (aid) =>
+          `<h2 id="${groupsAnchor(aid)}">${esc(plainLabel(atlases[aid].label))}</h2><ul>${groupsOf(aid).map(itemLi).join("")}</ul>\n`,
+      )
       .join(""),
 });
 page(SOLVED_PATH, {
@@ -266,7 +268,8 @@ page(SOLVED_PATH, {
     ["Problems", SETTLED.map((p) => [`#problem-${esc(p.id)}`, inline(p.title, p.id)])],
   ]),
   title: "Solved problems",
-  description: "Settled problems on homotopy groups of spheres, proved or refuted, each with the dated steps that settled it and their sources.",
+  description:
+    "Settled problems on homotopy groups of spheres, proved or refuted, each with the dated steps that settled it and their sources.",
   ld: breadcrumbs([
     ["Open problems", "/open/"],
     ["Solved problems", null],
@@ -304,7 +307,12 @@ function openPages(aid) {
   const [low, rest] = [openPath(aid), openPath(aid, { n: cut })];
   const link = (path, words) => ` The cells of ${words} are on <a href="${path}">a page of their own</a>.`;
   return [
-    [low, cs.filter((c) => c.target.n < cut), `, spheres up to dimension ${cut - 1}`, link(rest, `the spheres from dimension ${cut} on`)],
+    [
+      low,
+      cs.filter((c) => c.target.n < cut),
+      `, spheres up to dimension ${cut - 1}`,
+      link(rest, `the spheres from dimension ${cut} on`),
+    ],
     [rest, cs.filter((c) => c.target.n >= cut), `, spheres from dimension ${cut} on`, link(low, "the smaller spheres")],
   ];
 }

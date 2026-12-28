@@ -22,7 +22,11 @@ export function boundWords(v) {
   if (v.st !== "open_unknown") return "";
   const noun = boundNoun(order ? [order] : [], contains.length + onto.length > 0 || !!nonzero || !!v.nz);
   if (!noun) return "";
-  const what = { order: "its order is", "order bounds": "the bounds on its order are", bound: "the bound under “Known” is" };
+  const what = {
+    order: "its order is",
+    "order bounds": "the bounds on its order are",
+    bound: "the bound under “Known” is",
+  };
   return `; ${what[noun]} ${v.ow ? "concluded here from the sources cited" : STATUS_LABEL.proved}`;
 }
 export const ORIGIN = {

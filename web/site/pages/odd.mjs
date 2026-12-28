@@ -16,7 +16,11 @@ const PUBLISHED = {
   3: { to: 108, by: cite("Ravenel2003", "Table A3.4") },
   5: { to: 999, by: cite("Ravenel2003", "Table A3.5") },
 };
-const published = (t) => PUBLISHED[t.prime] ?? { to: (3 * t.prime ** 2 + 4 * t.prime) * t.q - 1, by: `${AUBRY}, as reported by ${cite("BrunerRognes2021", "p. 464")}` };
+const published = (t) =>
+  PUBLISHED[t.prime] ?? {
+    to: (3 * t.prime ** 2 + 4 * t.prime) * t.q - 1,
+    by: `${AUBRY}, as reported by ${cite("BrunerRognes2021", "p. 464")}`,
+  };
 /** Prime, stem, filtration: how far the ranks were compared with sseq (research/odd-primes.md §6). */
 /**
  * The primes 29 to 47 (Konrad, 2026-12-23): runs to t = 128, checked against the closed formulas, and a guess of the cost to the end of Aubry's range
@@ -66,7 +70,9 @@ const LONGER_AT_3 =
   "every class, algebraic differential, group and product. A run to stem 301 in between is contained in it too. The lines s = 1 and s = 2 are those of the theorems in every degree, and up to stem 48 all lines are " +
   `(${cite("Ravenel2003", "Theorem 4.4.20")}), with <a href="/ext/odd/#checks">one exception in stem 48</a>. No second program has checked the range beyond stem + s = 184, so nothing that is new after stem 261. ` +
   "This is the E₂ page only: it gives no new stable stem.</p>";
-const COMPUTED = computedLine('The Ext groups and their products are from <a href="/tools/#odd-primes">our program <code>oddnov</code></a>. Lean has checked none of this.');
+const COMPUTED = computedLine(
+  'The Ext groups and their products are from <a href="/tools/#odd-primes">our program <code>oddnov</code></a>. Lean has checked none of this.',
+);
 const LINE = "Ext<sup>s,qt</sup>";
 const order = (p, n) => (n ? `${p}${n > 1 ? supNum(n) : ""}` : "1");
 
@@ -80,13 +86,17 @@ const heights = ({ prime: p, groups }) => {
     `Each class of E₂ has a height n, its column in the chromatic spectral sequence. By Morava’s vanishing theorem (${cite("Ravenel2003", "5.1.15")}) column n ends at the line n² + n, unless ` +
     "p − 1 divides n. So the line of a class gives a lower bound for its height. That this follows is our step; " +
     `${PICTURE} explains it. The height itself is not computed here.`;
-  if (p === 3) return `<h2 id="heights">Heights</h2><p>${why} At 3 the bound is 2 for every class of the table, since p − 1 = 2.</p>\n`;
+  if (p === 3)
+    return `<h2 id="heights">Heights</h2><p>${why} At 3 the bound is 2 for every class of the table, since p − 1 = 2.</p>\n`;
   const top = Math.max(...groups.map((g) => g[0]));
   return (
     `<h2 id="heights">Heights</h2><p>${why} The dashed lines in the chart are the steps of this table.</p>` +
     '<div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Line s</th><th scope="col">Height at least</th><th scope="col">Groups</th></tr></thead><tbody>' +
     heightBands(p, top, groups)
-      .map((b) => `<tr><th scope="row">${b.from === b.to ? b.from : `${b.from} to ${b.to}`}</th><td>${b.n}</td><td>${fmt(b.groups)}</td></tr>`)
+      .map(
+        (b) =>
+          `<tr><th scope="row">${b.from === b.to ? b.from : `${b.from} to ${b.to}`}</th><td>${b.n}</td><td>${fmt(b.groups)}</td></tr>`,
+      )
       .join("") +
     "</tbody></table></div>\n"
   );
@@ -111,7 +121,11 @@ for (const t of ODD) {
   const known = published(t);
   const beyond = t.complete_to_stem > known.to;
   const title = `The Adams–Novikov E₂ page of the sphere at the prime ${p}: table and chart`;
-  const description = `Ext over BP₊BP at the prime ${p} to stem ${fmt(t.complete_to_stem)}: groups, products with α₁ and β₁, chart, and what they allow for the stable stems.`.replace("BP₊BP", "BP_*BP");
+  const description =
+    `Ext over BP₊BP at the prime ${p} to stem ${fmt(t.complete_to_stem)}: groups, products with α₁ and β₁, chart, and what they allow for the stable stems.`.replace(
+      "BP₊BP",
+      "BP_*BP",
+    );
   const bound = p === 3 ? 109 : Infinity;
   page(t.path, {
     sided: true,
@@ -152,7 +166,12 @@ for (const t of ODD) {
               "the table lists two elements there, and the computation leaves order 3. From stem 109 on more differentials may exist, and the number is only an upper bound."
       } Stems that are not listed have only the image of J.</p>` +
       `<div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem</th><th scope="col">Order in E₂, s ≥ 2</th><th scope="col">Order left</th></tr></thead><tbody>` +
-      t.stems.map(([n, e2, left]) => `<tr><th scope="row" id="stem-${n}">${fmt(n)}</th><td>${order(p, e2)}</td><td>${n >= bound && left ? "at most " : ""}${order(p, left)}</td></tr>`).join("") +
+      t.stems
+        .map(
+          ([n, e2, left]) =>
+            `<tr><th scope="row" id="stem-${n}">${fmt(n)}</th><td>${order(p, e2)}</td><td>${n >= bound && left ? "at most " : ""}${order(p, left)}</td></tr>`,
+        )
+        .join("") +
       "</tbody></table></div>\n" +
       `<h2 id="classes">The classes</h2><p>${fmt(t.rows.length)} classes for t ≤ ${t.tmax}, in ${fmt(t.groups.length)} groups. A class that is β₁ times another one has no line; the last column says how often ` +
       "β₁ can be applied before the product vanishes or leaves the table. β<sub>m/j,i</sub> is the generator of a cyclic group on the line s = 2, and so defined up to a unit " +
@@ -176,7 +195,8 @@ for (const t of ODD) {
 }
 
 const TITLE = "The odd primes: Adams–Novikov E₂ pages from 3 to 23";
-const DESCRIPTION = "Tables of Ext over BP_*BP at the primes 3 to 23: how far they reach, what was published before, and why there is no motivic page.";
+const DESCRIPTION =
+  "Tables of Ext over BP_*BP at the primes 3 to 23: how far they reach, what was published before, and why there is no motivic page.";
 page("/ext/odd/", {
   sided: true,
   above: SUB("/ext/odd/"),

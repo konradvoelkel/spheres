@@ -130,7 +130,10 @@ function valueRows(view, facts, v, notesJump, order) {
   if (v.d) facts.row("Derived", derivedWords(v.d, D.levels));
   const hyp = (v.rq || []).map((r) => D.req?.[r]?.[0] || esc(r));
   facts.html("Base", esc(D.baseLabels[st.base]) + (hyp.length ? `, with ${hyp.join(", ")}` : ""));
-  facts.row("Status", statusWords(v) + boundWords(v) + (partial ? ` (the ${v.lz.w.replace(/[:,(].*$/, "").trim()})` : ""));
+  facts.row(
+    "Status",
+    statusWords(v) + boundWords(v) + (partial ? ` (the ${v.lz.w.replace(/[:,(].*$/, "").trim()})` : ""),
+  );
   // proved in Lean: this value's own statement (v.lq), not the item as a whole (UX review 2026-12-07)
   facts.row("Verification", verifiedBy(D, v) + (v.lq ? "; proved in Lean" : ""));
   if (v.hw) facts.row("Source", itemRef(D, v.hw.r));

@@ -28,7 +28,10 @@ const ordersTable = () => {
     '<div class="tablewrap"><table><thead><tr><th scope="col">Stem</th><th scope="col">Order of the image</th>' +
     '<th scope="col">Factors</th></tr></thead><tbody>' +
     ns
-      .map((n) => `<tr><td>${stemLink(4 * n - 1)}</td><td>${orderOfJ(n)}</td><td>${tex(factors(n), false, "essays")}</td></tr>`)
+      .map(
+        (n) =>
+          `<tr><td>${stemLink(4 * n - 1)}</td><td>${orderOfJ(n)}</td><td>${tex(factors(n), false, "essays")}</td></tr>`,
+      )
       .join("") +
     "</tbody></table></div>"
   );

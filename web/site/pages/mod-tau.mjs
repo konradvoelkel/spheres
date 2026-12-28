@@ -10,7 +10,8 @@ import { page } from "../frame.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { arxiv, computedLine, crumbs, LEAN_MARK, leanLine, SUB, zenodo } from "./ext.mjs";
 
-const FROM = 'The classes and differentials are from <a href="/tools/#algebraic-novikov">our program <code>algnov</code></a>.';
+const FROM =
+  'The classes and differentials are from <a href="/tools/#algebraic-novikov">our program <code>algnov</code></a>.';
 const UNCHECKED = `${FROM} Lean has checked none of this.`;
 /** Lean has the E₂ page of the cofibre of τ in low degrees, which are all on the first page. */
 const LEAN =
@@ -22,8 +23,26 @@ const LEAN =
   );
 /** The two pages of each complex: address, first and last stem, and the parts of the chart with the width of a stem, for the higher stems are crowded. */
 const PAGES = [
-  { slug: "", first: 0, last: 60, parts: [[0, 31, 32], [32, 47, 62], [48, 60, 76]] },
-  { slug: "higher/", first: 61, last: MOD_TAU.last, parts: [[61, 72, 84], [73, 84, 84], [85, MOD_TAU.last, 92]] },
+  {
+    slug: "",
+    first: 0,
+    last: 60,
+    parts: [
+      [0, 31, 32],
+      [32, 47, 62],
+      [48, 60, 76],
+    ],
+  },
+  {
+    slug: "higher/",
+    first: 61,
+    last: MOD_TAU.last,
+    parts: [
+      [61, 72, 84],
+      [73, 84, 84],
+      [85, MOD_TAU.last, 92],
+    ],
+  },
 ];
 /** The line of a class, on this page or on the other one; `path`: the complex. */
 const at = (path, stem) => `${path}${PAGES.find((p) => stem <= p.last).slug}`;
@@ -45,7 +64,8 @@ const namedSmall = (n) => (c) =>
 
 // ---------- where a class comes from ----------
 /** A class on the page over ℂ. The multiples in an h₁-tower have no line there. */
-const overC = ({ c }) => (c.tower === 2 ? esc(placeOr(c)) : `<a href="${EXT.motivic.path}#${c.id}">${esc(placeOr(c))}</a>`);
+const overC = ({ c }) =>
+  c.tower === 2 ? esc(placeOr(c)) : `<a href="${EXT.motivic.path}#${c.id}">${esc(placeOr(c))}</a>`;
 const tauPower = (m) => (m ? `τ${m > 1 ? supNum(m) : ""}·` : "");
 function originOverC(c) {
   const images = c.from.filter((x) => !x.lift);
@@ -109,7 +129,10 @@ function table({ classes, path, last: end }, name, origin, { first, last }) {
   const shown = classes.filter((c) => c.stem >= first && c.stem <= last && (!c.inf || c.f < TOWER));
   const count = (r) => shown.filter((c) => c.d && c.d[0] === r).length;
   const pages = [...new Set(shown.filter((c) => c.d).map((c) => c.d[0]))].sort();
-  const without = [shown.some((c) => c.tower) && "the multiples in h₁-towers", first === 0 && classes.some((c) => c.inf) && "the ends of the h₀-towers"].filter(Boolean);
+  const without = [
+    shown.some((c) => c.tower) && "the multiples in h₁-towers",
+    first === 0 && classes.some((c) => c.inf) && "the ends of the h₀-towers",
+  ].filter(Boolean);
   return (
     '\n<h2 id="stems">Stem by stem</h2>' +
     `<p>${shown.length} classes${without.length ? `, besides ${without.join(" and ")}` : ""}: ${pages.map((r) => `${count(r)} support a ${sub(r)}`).join(", ")}, ` +
@@ -154,69 +177,77 @@ const write = (t, { slug }, crumb, title, description, body) =>
   });
 /** The caveat of the first sentence, where a class is not settled; the paragraph above the table names it. */
 const butFor = ({ classes }, { first, last }) =>
-  classes.some((c) => c.through && c.stem >= first && c.stem <= last + 1) ? ', but for <a href="#stems">one class</a> whose fate is not settled' : "";
+  classes.some((c) => c.through && c.stem >= first && c.stem <= last + 1)
+    ? ', but for <a href="#stems">one class</a> whose fate is not settled'
+    : "";
 const range = (p) => `stems ${p.first} to ${p.last}`;
 const ending = (p) => (p.first ? `, ${range(p)}` : "");
 
 // ---------- the cofibre of τ ----------
-for (const p of PAGES) write(
-  MOD_TAU,
-  p,
-  `Modulo τ${ending(p)}`,
-  `The cofibre of τ over ℂ at 2: Adams differentials, ${range(p)}`,
-  `The motivic Adams spectral sequence of the cofibre of τ over ℂ at the prime 2, ${range(p)}: a chart with every ` +
-    "differential, and the fate of every class.",
-  `<h1>The cofibre of τ: the Adams spectral sequence modulo τ${ending(p)}</h1>\n` +
-    `<p class="lede">Over ℂ, at the prime 2, in the ${range(p)}: the E₂ page, and what every differential does${butFor(MOD_TAU, p)}. ` +
-    `The answer can be computed by machine.</p>\n${p.first ? computedLine(UNCHECKED) : LEAN}` +
-    "<p>The cofibre S/τ is what remains of the motivic sphere over ℂ, completed at 2, when τ is set to zero. Its stable homotopy groups are " +
-    "not those of the sphere: they are the E₂ page of the Adams–Novikov spectral sequence of the classical sphere " +
-    `(${arxiv("1809.09290", "Gheorghe–Wang–Xu", "Theorem 1.18")}). A class that survives in stem n and weight w belongs to Adams–Novikov filtration 2w − n. ` +
-    "The maps between the sphere and S/τ carry differentials from one to the other, and this is what the table is good for: " +
-    '<a href="/ext/large/#bounds">the bounds for the stems ' +
-    `${BOUND_STEMS[0]} to ${BOUND_STEMS[1]}` +
-    '</a> use it. The chart alone determines no homotopy group of a sphere.</p>\n' +
-    `<p>The same for three small complexes modulo τ: the cofibres of ${SMALL.map((x) => `<a href="${x.path}">${x.name}</a>`).join(", ")}.</p>\n` +
-    charts(MOD_TAU, "A filled circle is the image of a class over ℂ, an open one goes to a class that a power of τ kills.", p) +
-    table(MOD_TAU, named, originOverC, p) +
-    '<h2 id="names">The names</h2><p>Classes here have two sources. A class x over ℂ has an image, written x too. And if τᵐ kills x over ℂ, there is a class one stem on and one ' +
-    'filtration down that goes to τᵐ⁻¹x; it is written <span class="bar">x</span>, with a bar. It is one choice among the classes that go there. ' +
-    `The names over ℂ are explained on <a href="${EXT.motivic.path}#names">the page over ℂ</a>, with the freedom they leave. ${BASIS}</p>` +
-    '<h2 id="sources">Where the table comes from</h2><p>The atlas computed it with <a href="/tools/#algebraic-novikov">its program <code>algnov</code></a>, by the method of Guozhen Wang: ' +
-    "the spectral sequence is isomorphic to the algebraic Novikov spectral sequence, which is algebra " +
-    `(${arxiv("1809.09290", "Gheorghe–Wang–Xu", "Theorem 1.17")}). ` +
-    `${file("scripts/tables/mod_tau_tables.py", "A program")} then chose the basis and the names, with the maps from and to <a href="${EXT.motivic.path}">Ext over ℂ</a>, which a second program computed. ` +
-    `Isaksen, Wang and Xu published the first table of this kind (${zenodo(6987227, "Zenodo 6987227")}); ours finds all 2,436 differentials of their machine table. In three rows of their ` +
-    'table of names, in the stems 82, 83 and 91, <a href="/corrections/iwx_cofibre_tau_products_82_83_91/">we do not understand the products</a>. ' +
-    `${p.first ? "This page shows our result there." : "None of them is in the range of this page."}</p>` +
-    download(MOD_TAU),
-);
+for (const p of PAGES)
+  write(
+    MOD_TAU,
+    p,
+    `Modulo τ${ending(p)}`,
+    `The cofibre of τ over ℂ at 2: Adams differentials, ${range(p)}`,
+    `The motivic Adams spectral sequence of the cofibre of τ over ℂ at the prime 2, ${range(p)}: a chart with every ` +
+      "differential, and the fate of every class.",
+    `<h1>The cofibre of τ: the Adams spectral sequence modulo τ${ending(p)}</h1>\n` +
+      `<p class="lede">Over ℂ, at the prime 2, in the ${range(p)}: the E₂ page, and what every differential does${butFor(MOD_TAU, p)}. ` +
+      `The answer can be computed by machine.</p>\n${p.first ? computedLine(UNCHECKED) : LEAN}` +
+      "<p>The cofibre S/τ is what remains of the motivic sphere over ℂ, completed at 2, when τ is set to zero. Its stable homotopy groups are " +
+      "not those of the sphere: they are the E₂ page of the Adams–Novikov spectral sequence of the classical sphere " +
+      `(${arxiv("1809.09290", "Gheorghe–Wang–Xu", "Theorem 1.18")}). A class that survives in stem n and weight w belongs to Adams–Novikov filtration 2w − n. ` +
+      "The maps between the sphere and S/τ carry differentials from one to the other, and this is what the table is good for: " +
+      '<a href="/ext/large/#bounds">the bounds for the stems ' +
+      `${BOUND_STEMS[0]} to ${BOUND_STEMS[1]}` +
+      "</a> use it. The chart alone determines no homotopy group of a sphere.</p>\n" +
+      `<p>The same for three small complexes modulo τ: the cofibres of ${SMALL.map((x) => `<a href="${x.path}">${x.name}</a>`).join(", ")}.</p>\n` +
+      charts(
+        MOD_TAU,
+        "A filled circle is the image of a class over ℂ, an open one goes to a class that a power of τ kills.",
+        p,
+      ) +
+      table(MOD_TAU, named, originOverC, p) +
+      '<h2 id="names">The names</h2><p>Classes here have two sources. A class x over ℂ has an image, written x too. And if τᵐ kills x over ℂ, there is a class one stem on and one ' +
+      'filtration down that goes to τᵐ⁻¹x; it is written <span class="bar">x</span>, with a bar. It is one choice among the classes that go there. ' +
+      `The names over ℂ are explained on <a href="${EXT.motivic.path}#names">the page over ℂ</a>, with the freedom they leave. ${BASIS}</p>` +
+      '<h2 id="sources">Where the table comes from</h2><p>The atlas computed it with <a href="/tools/#algebraic-novikov">its program <code>algnov</code></a>, by the method of Guozhen Wang: ' +
+      "the spectral sequence is isomorphic to the algebraic Novikov spectral sequence, which is algebra " +
+      `(${arxiv("1809.09290", "Gheorghe–Wang–Xu", "Theorem 1.17")}). ` +
+      `${file("scripts/tables/mod_tau_tables.py", "A program")} then chose the basis and the names, with the maps from and to <a href="${EXT.motivic.path}">Ext over ℂ</a>, which a second program computed. ` +
+      `Isaksen, Wang and Xu published the first table of this kind (${zenodo(6987227, "Zenodo 6987227")}); ours finds all 2,436 differentials of their machine table. In three rows of their ` +
+      'table of names, in the stems 82, 83 and 91, <a href="/corrections/iwx_cofibre_tau_products_82_83_91/">we do not understand the products</a>. ' +
+      `${p.first ? "This page shows our result there." : "None of them is in the range of this page."}</p>` +
+      download(MOD_TAU),
+  );
 
 // ---------- the cofibres of 2, η and ν modulo τ ----------
 for (const t of SMALL) {
   const [n] = t.top_cell;
   const name = namedSmall(n);
-  for (const p of PAGES) write(
-    t,
-    p,
-    `Cofibre of ${t.name}, modulo τ${ending(p)}`,
-    `The cofibre of ${t.name} modulo τ over ℂ at 2: Adams differentials, ${range(p)}`,
-    `The motivic Adams spectral sequence of the cofibre of ${t.name} modulo τ over ℂ at 2, ${range(p)}: a chart with ` +
-      "every differential, and the fate of every class.",
-    `<h1>The cofibre of ${t.name} modulo τ${ending(p)}</h1>\n` +
-      `<p class="lede">The motivic Adams spectral sequence of S/(${t.name}, τ) over ℂ at the prime 2, in the ${range(p)}: the E₂ page, and every differential${butFor(t, p)}.</p>\n${computedLine(UNCHECKED)}` +
-      `<p>S/(${t.name}, τ) is made of two copies of <a href="${MOD_TAU.path}">the cofibre of τ</a>: one on the bottom cell, one on the top cell, ` +
-      `${n === 1 ? "one stem" : `${n} stems`} higher, joined by multiplication with ${t.name}. It is not the classical cofibre of ${t.name}, and its homotopy groups are not those of a sphere. ` +
-      "A map to or from it carries differentials: a class of the sphere whose fate S/τ does not decide can have an image here whose fate is known.</p>\n" +
-      charts(t, "A filled circle comes from the bottom cell, an open one goes to the top cell.", p) +
-      table(t, name, originOnCells, p) +
-      `<h2 id="names">The names</h2><p>x[0] is the image of the class x of <a href="${MOD_TAU.path}">the cofibre of τ</a> from the bottom cell. x[${n}] is a class that goes to x on the top cell. ` +
-      `There is one if ${{ 2: "h₀", η: "h₁", ν: "h₂" }[t.name]} times x is zero, and it is one choice among the classes that go there. Two classes on the bottom cell can have the same ` +
-      `image here; then one of the names is used. A bar belongs to <a href="${MOD_TAU.path}#names">the names on the cofibre of τ</a>. ${BASIS}</p>` +
-      '<h2 id="sources">Where the table comes from</h2><p>The atlas computed it with <a href="/tools/#algebraic-novikov">its program <code>algnov</code></a>, from the same ' +
-      `resolution as the table for the cofibre of τ. That the result is the Adams spectral sequence of S/(${t.name}, τ) follows the proof of ${arxiv("1809.09290", "Gheorghe–Wang–Xu", "§9")} for S/τ; ` +
-      "that this proof works here too is <a href=\"https://github.com/konradvoelkel/algnov/blob/main/NOTE.md\">our own argument</a> (section 9 there), and no expert has read it. We know of no published table to compare with. " +
-      "What was checked: the classes fit together with those of the two cells, and both maps carry differentials to differentials.</p>" +
-      download(t),
-  );
+  for (const p of PAGES)
+    write(
+      t,
+      p,
+      `Cofibre of ${t.name}, modulo τ${ending(p)}`,
+      `The cofibre of ${t.name} modulo τ over ℂ at 2: Adams differentials, ${range(p)}`,
+      `The motivic Adams spectral sequence of the cofibre of ${t.name} modulo τ over ℂ at 2, ${range(p)}: a chart with ` +
+        "every differential, and the fate of every class.",
+      `<h1>The cofibre of ${t.name} modulo τ${ending(p)}</h1>\n` +
+        `<p class="lede">The motivic Adams spectral sequence of S/(${t.name}, τ) over ℂ at the prime 2, in the ${range(p)}: the E₂ page, and every differential${butFor(t, p)}.</p>\n${computedLine(UNCHECKED)}` +
+        `<p>S/(${t.name}, τ) is made of two copies of <a href="${MOD_TAU.path}">the cofibre of τ</a>: one on the bottom cell, one on the top cell, ` +
+        `${n === 1 ? "one stem" : `${n} stems`} higher, joined by multiplication with ${t.name}. It is not the classical cofibre of ${t.name}, and its homotopy groups are not those of a sphere. ` +
+        "A map to or from it carries differentials: a class of the sphere whose fate S/τ does not decide can have an image here whose fate is known.</p>\n" +
+        charts(t, "A filled circle comes from the bottom cell, an open one goes to the top cell.", p) +
+        table(t, name, originOnCells, p) +
+        `<h2 id="names">The names</h2><p>x[0] is the image of the class x of <a href="${MOD_TAU.path}">the cofibre of τ</a> from the bottom cell. x[${n}] is a class that goes to x on the top cell. ` +
+        `There is one if ${{ 2: "h₀", η: "h₁", ν: "h₂" }[t.name]} times x is zero, and it is one choice among the classes that go there. Two classes on the bottom cell can have the same ` +
+        `image here; then one of the names is used. A bar belongs to <a href="${MOD_TAU.path}#names">the names on the cofibre of τ</a>. ${BASIS}</p>` +
+        '<h2 id="sources">Where the table comes from</h2><p>The atlas computed it with <a href="/tools/#algebraic-novikov">its program <code>algnov</code></a>, from the same ' +
+        `resolution as the table for the cofibre of τ. That the result is the Adams spectral sequence of S/(${t.name}, τ) follows the proof of ${arxiv("1809.09290", "Gheorghe–Wang–Xu", "§9")} for S/τ; ` +
+        'that this proof works here too is <a href="https://github.com/konradvoelkel/algnov/blob/main/NOTE.md">our own argument</a> (section 9 there), and no expert has read it. We know of no published table to compare with. ' +
+        "What was checked: the classes fit together with those of the two cells, and both maps carry differentials to differentials.</p>" +
+        download(t),
+    );
 }

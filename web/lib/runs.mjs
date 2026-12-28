@@ -4,7 +4,7 @@
  *  single items: [[first, last, step, how many], …]. */
 export function runs(xs, num, same = () => "", least = 4) {
   const out = [];
-  for (let i = 0; i < xs.length; ) {
+  for (let i = 0; i < xs.length;) {
     const step = i + 1 < xs.length ? num(xs[i + 1]) - num(xs[i]) : 0;
     let j = i;
     while (j + 1 < xs.length && num(xs[j + 1]) - num(xs[j]) === step && same(xs[j + 1]) === same(xs[i])) j++;

@@ -51,12 +51,7 @@ const datasetRef = (id, name, url, description) => ({
 });
 const siteDatasetRef = () => datasetRef(`${ORIGIN}/#dataset`, SITE, `${ORIGIN}/`, SITE_DATASET_DESC);
 export const atlasDatasetRef = (aid) =>
-  datasetRef(
-    atlasDatasetId(aid),
-    `${SITE}: ${atlasHead(aid)}`,
-    `${ORIGIN}${atlasCanon(aid)}`,
-    atlasDesc(atlases[aid]),
-  );
+  datasetRef(atlasDatasetId(aid), `${SITE}: ${atlasHead(aid)}`, `${ORIGIN}${atlasCanon(aid)}`, atlasDesc(atlases[aid]));
 /** Version and date of the data: the release or the commit it was built from. */
 export const datasetVersion = (modified = VDATE) => ({
   version: RELEASE || VERSION,
@@ -76,7 +71,17 @@ export function download(href, name) {
 }
 /** The graph of a page that is not an item: a WebPage (author, licence, the site and the atlas's Dataset it belongs to, what
  *  it is `about` with its plain-text spellings) next to its breadcrumbs. */
-export const pageGraph = ({ path, title, description, atlas, trail, about = null, parts = [], modified = null, author = null }) => ({
+export const pageGraph = ({
+  path,
+  title,
+  description,
+  atlas,
+  trail,
+  about = null,
+  parts = [],
+  modified = null,
+  author = null,
+}) => ({
   "@graph": [
     {
       "@type": "WebPage",

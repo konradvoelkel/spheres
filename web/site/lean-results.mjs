@@ -87,7 +87,9 @@ function covered(s, general) {
   if (!c || /TensorProduct/.test(s.head)) return false;
   return (
     c.cands.some((x) => general.has(x.origin_id) && !x.localization) ||
-    (general.has("fixed_points_negative") && /^\\pi\^C_2|^\\pi\^\{C_2\}/.test(c.group_tex) && (s.cell.source?.s ?? 0) < 0)
+    (general.has("fixed_points_negative") &&
+      /^\\pi\^C_2|^\\pi\^\{C_2\}/.test(c.group_tex) &&
+      (s.cell.source?.s ?? 0) < 0)
   );
 }
 export function provedGroups(statements) {
@@ -105,7 +107,9 @@ const bySubject = (ss, one) => {
   const rest = ss.filter((s) => !SUBJECTS.some(([, is]) => is(s.atlas)));
   return [...named, ["Other", rest]]
     .filter(([, xs]) => xs.length)
-    .map(([name, xs]) => `<h4>${name}</h4>\n<ul class="proved-list">${xs.map((x) => `<li>${one(x)}</li>`).join("")}</ul>`)
+    .map(
+      ([name, xs]) => `<h4>${name}</h4>\n<ul class="proved-list">${xs.map((x) => `<li>${one(x)}</li>`).join("")}</ul>`,
+    )
     .join("\n");
 };
 const url = (s) => esc(leanHref(s.item, leanAnchor(s.key)));
@@ -114,7 +118,8 @@ const cellLink = (s) => {
   return `<a href="${url(s)}" title="${esc(s.decl)}">${t ? tex(t, false, `/lean/ ${s.decl}`) : `<code>${esc(s.key)}</code>`}</a>`;
 };
 // the cells of one table in one line
-const byTable = (ss) => Object.values(Object.groupBy(ss, (s) => s.item)).map((cells) => ({ atlas: cells[0].atlas, cells }));
+const byTable = (ss) =>
+  Object.values(Object.groupBy(ss, (s) => s.item)).map((cells) => ({ atlas: cells[0].atlas, cells }));
 const cellLine = (row) => row.cells.map(cellLink).join(", ");
 /** `title(id)`: the item's title as HTML. */
 export function provedResultsHtml(statements, title) {

@@ -15,7 +15,10 @@ const SINKS = [
   [/\b(?:insertAdjacentHTML|setHTMLUnsafe|parseHTMLUnsafe|createContextualFragment|parseFromString)\b/, "parses HTML"],
   [/\bdocument\s*\.\s*write(?:ln)?\b/, "document.write"],
   [/\beval\s*\(|\bnew\s+Function\b|\bset(?:Timeout|Interval)\s*\(\s*["'`]/, "runs a string as code"],
-  [/\bnew\s+(?:Shared)?Worker\b|\bserviceWorker\b|\bimportScripts\b|createElement(?:NS)?\([^)]*["'`]script/, "loads a script"],
+  [
+    /\bnew\s+(?:Shared)?Worker\b|\bserviceWorker\b|\bimportScripts\b|createElement(?:NS)?\([^)]*["'`]script/,
+    "loads a script",
+  ],
   [/\bsetAttribute\(\s*["'`]on/, "sets an event handler as text"],
   [/\bcreatePolicy\b/, "makes a policy of its own"],
 ];
@@ -40,7 +43,11 @@ test("the patterns find each kind of sink, and leave reading alone", () => {
     'trustedTypes.createPolicy("other", {})',
   ])
     assert.equal(sinksIn(bad).length, 1, bad);
-  for (const good of ['data.setData("text/html", box.innerHTML)', "if (a.innerHTML === b) c()", "setTimeout(() => f(), 1)"])
+  for (const good of [
+    'data.setData("text/html", box.innerHTML)',
+    "if (a.innerHTML === b) c()",
+    "setTimeout(() => f(), 1)",
+  ])
     assert.deepEqual(sinksIn(good), [], good);
 });
 
@@ -55,7 +62,10 @@ test("only html.js writes HTML in the browser", () => {
     );
   // one policy, under the name the server's header allows
   const one = readFileSync(new URL(THE_ONE, ASSETS), "utf8");
-  assert.deepEqual([...one.matchAll(/createPolicy\??\.?\("(\w+)"/g)].map((m) => m[1]), ["spheres"]);
+  assert.deepEqual(
+    [...one.matchAll(/createPolicy\??\.?\("(\w+)"/g)].map((m) => m[1]),
+    ["spheres"],
+  );
   assert.equal(one.match(/\.innerHTML\s*=/g).length, 1);
 });
 

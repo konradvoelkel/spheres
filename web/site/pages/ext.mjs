@@ -1,5 +1,16 @@
 // /ext/: how the groups are computed. The E₂ pages of the Adams spectral sequence at 2, classical and over ℂ (SPEC §13.38).
-import { classText, dotChart, edgeStem, extChart, groupText, inWeight, LEAN_TO, leanVerified, TOWER, twoExponents } from "../../lib/ext.mjs";
+import {
+  classText,
+  dotChart,
+  edgeStem,
+  extChart,
+  groupText,
+  inWeight,
+  LEAN_TO,
+  leanVerified,
+  TOWER,
+  twoExponents,
+} from "../../lib/ext.mjs";
 import { esc } from "../../lib/md.mjs";
 import { cellValues, subNum, supNum } from "../../lib/groups.mjs";
 import { COMPUTED_BADGE, LEAN_COMPUTED_BADGE } from "../badges.mjs";
@@ -85,12 +96,15 @@ const LEGEND = (c) =>
     ? "; dashed where the product is τ or a power of τ times the class. A filled circle generates a free module over " +
       "𝔽₂[τ], an open one is killed by a power of τ. An arrow: every multiple by a power of h₁ is a further class, killed by " +
       "τ; the chart and the table below leave these out"
-    : ". The grey steps are <a href=\"#edge\">the edge</a>") +
+    : '. The grey steps are <a href="#edge">the edge</a>') +
   ". The tower over stem 0 goes on without end. Point at a circle for its name; it leads to its class in the table.</p>";
 /** The chart in its parts, with links to them. */
 const charts = (table, c) =>
   `<h2 id="chart">Chart</h2><p>In ${PARTS.length} parts: ${PARTS.map(([x, y]) => `<a href="#chart-${x}">stems ${x} to ${y}</a>`).join(", ")}.</p>${LEGEND(c)}` +
-  PARTS.map(([x, y]) => `<h3 id="chart-${x}">Stems ${x} to ${y}</h3>${extChart(table.classes, x, y, undefined, c ? null : edgeStem)}`).join("\n");
+  PARTS.map(
+    ([x, y]) =>
+      `<h3 id="chart-${x}">Stems ${x} to ${y}</h3>${extChart(table.classes, x, y, undefined, c ? null : edgeStem)}`,
+  ).join("\n");
 
 /** The vanishing line of the classical chart, with what our table says about it (tests/test_ext_edge.py). */
 const EDGE =
@@ -194,7 +208,10 @@ function fateOf(x) {
   const { d, hit } = FATE.get(x.key) ?? { d: [], hit: [] };
   if (d.length)
     return ` · ${d
-      .map((e) => `<strong>${dr(e.r)}</strong>${e.from.length > 1 || e.w < x.w ? `(${e.from.map((c) => inTheWeight(c, e.w)).join(" + ")})` : ""} = ${inTheWeight(e.to, e.w)}`)
+      .map(
+        (e) =>
+          `<strong>${dr(e.r)}</strong>${e.from.length > 1 || e.w < x.w ? `(${e.from.map((c) => inTheWeight(c, e.w)).join(" + ")})` : ""} = ${inTheWeight(e.to, e.w)}`,
+      )
       .join(", ")}`;
   if (x.stem > C_ADAMS.last_stem) return "";
   if (!hit.length) return " · survives";
@@ -317,7 +334,8 @@ const spectralSequence = (() => {
     const [s, w] = cell.split(",").map(Number);
     const theirs = s >= 1 && s <= last ? twoExponents(view.x.plain) : null;
     if (!theirs) continue;
-    if (theirs.join() !== inCell(s, w).join()) throw new Error(`ext: E∞ over ℂ gives another group than the atlas in stem ${s}, weight ${w}`);
+    if (theirs.join() !== inCell(s, w).join())
+      throw new Error(`ext: E∞ over ℂ gives another group than the atlas in stem ${s}, weight ${w}`);
     if (!ownValue(view.cand)) same++; // what the atlas concludes from this page confirms nothing
   }
   for (const g of gaps) if (g.s <= last) g.group = groupText(inCell(g.s, g.w));
@@ -328,7 +346,8 @@ const spectralSequence = (() => {
     const c = at.get(key.join());
     return c.tower === 2 ? esc(classText(name)) : `<a href="#${c.id}">${esc(classText(name))}</a>`;
   };
-  const row = (place, lead, from, to) => `<tr><td>${lead}</td><th scope="row">${from}</th><td>${to}</td><td>(${place.join(", ")})</td></tr>`;
+  const row = (place, lead, from, to) =>
+    `<tr><td>${lead}</td><th scope="row">${from}</th><td>${to}</td><td>(${place.join(", ")})</td></tr>`;
   const head = (lead, to) =>
     `<div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">${lead}</th><th scope="col">Class</th><th scope="col">${to}</th><th scope="col">Stem, filtration, weight</th></tr></thead><tbody>`;
   const BY = { tau: "τ", 2: "2", eta: "η", nu: "ν" };
@@ -338,7 +357,10 @@ const spectralSequence = (() => {
     return e ? { ...c, d: [e.r, e.to.i] } : c;
   });
   const weights = (high, low) => (low === null ? `w ≤ ${high}` : low === high ? `w = ${high}` : `${low} ≤ w ≤ ${high}`);
-  const survivors = (s) => inStem(EXT.motivic, s).filter((c) => c.tower < 2 && !FATE.get(c.key)?.d.length && (FATE.get(c.key)?.hit ?? []).every((e) => e.w < c.w));
+  const survivors = (s) =>
+    inStem(EXT.motivic, s).filter(
+      (c) => c.tower < 2 && !FATE.get(c.key)?.d.length && (FATE.get(c.key)?.hit ?? []).every((e) => e.w < c.w),
+    );
   return (
     `<h2 id="differentials">Differentials and hidden extensions to stem ${last}</h2>` +
     "<p>In these stems the whole Adams spectral sequence is known. From the sources are the two tables below, with the names as printed. " +
@@ -350,13 +372,27 @@ const spectralSequence = (() => {
     `(${cite("IsaksenWangXu2023", "Theorems 5.1, 5.7 and 5.37 (v3, pp. 35, 36 and 43)")}), and the later ones start beyond these stems: the first d₅ in stem 56 (Theorem 5.58 and Table 8, pp. 47 and 115), the first d<sub>r</sub> with r ≥ 6 in stem 68 (Theorem 5.68 and Table 9, pp. 50 and 115). The rest follows, since d<sub>r</sub> commutes with τ, h₀, h₁ and h₂: ` +
     `d₃(h₀²h₄) = h₀²d₀, for example. The differentials from stem ${last + 1} are here because they end in stem ${last}. <a href="#stems">The list</a> has the fate of every class.</p>` +
     head("Page", "Differential") +
-    C_ADAMS.differentials.map(([r, s, f, w, name, x, value, y]) => row([s, f, w], dr(r), name.split(" + ").map((n, i) => matched(n, x[i])).join(" + "), matched(value, y))).join("") +
+    C_ADAMS.differentials
+      .map(([r, s, f, w, name, x, value, y]) =>
+        row(
+          [s, f, w],
+          dr(r),
+          name
+            .split(" + ")
+            .map((n, i) => matched(n, x[i]))
+            .join(" + "),
+          matched(value, y),
+        ),
+      )
+      .join("") +
     "</tbody></table></div>" +
     '<h3 id="hidden">The hidden extensions</h3><p>A product of two elements can be nonzero although the product of their classes is zero on the last page; then its class has a higher filtration. ' +
     `By τ: ${sources("tau")}. By 2: ${sources("2")}. By η: ${sources("eta")}. By ν: ${sources("nu")}. Up to multiples by τ, there are no others by τ, 2, η or ν from these stems ` +
     `(${cite("Isaksen2019StableStems", "Propositions 4.1.8, 4.1.14, 4.1.19 and 4.1.24 (v2, pp. 51–54)")}). In these stems the two sources agree.</p>` +
     head("By", "Goes to") +
-    C_ADAMS.hidden_extensions.map(([by, s, f, w, name, x, target, y]) => row([s, f, w], BY[by], matched(name, x), matched(target, y))).join("") +
+    C_ADAMS.hidden_extensions
+      .map(([by, s, f, w, name, x, target, y]) => row([s, f, w], BY[by], matched(name, x), matched(target, y)))
+      .join("") +
     "</tbody></table></div>" +
     "<p>Every name lies in the stem, filtration and weight of its class; a test checks this. In each of these places but three there is a single class, or the name is a product that our table has, so it can mean no other class. The exceptions are f₀, f₁ and Δh₃², which could also be f₀ + τh₁³h₄, f₁ + h₁²h₃h₅ and Δh₃² + τ²h₂²d₁; the differentials are the same on both. " +
     "The class h₀²g is h₀h₂e₀ in our table, since h₀g = h₂e₀, and h₀h₂²g is h₁³h₄c₀. The classes Δh₂², Δh₁h₃, Δh₃², Δh₁d₀ and Δh₀²e₀ are called r, q, y, u and z in the older source, and T is t in both.</p>" +
@@ -560,7 +596,9 @@ page(EXT.motivic.path, {
       "the element θ₆ and one more. In every stem up to 90 where the atlas has the group, the order lies in this range. " +
       `Where both ends agree the order is known; <a href="${itemUrl("classical_stable_pi_91_lwx")}">stem 91</a>, <a href="${itemUrl("classical_stable_pi_92_lwx")}">stem 92</a>, ` +
       `<a href="${itemUrl("classical_stable_pi_93_lwx")}">stem 93</a>, <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a>, ` +
-      [95, 98].map((k) => `<a href="${itemUrl(`classical_stable_pi_${k}_two_primary_order`)}">stem ${k}</a>, `).join("") +
+      [95, 98]
+        .map((k) => `<a href="${itemUrl(`classical_stable_pi_${k}_two_primary_order`)}">stem ${k}</a>, `)
+        .join("") +
       `<a href="${itemUrl("classical_stable_pi_101_two_primary")}">stem 101</a>, ` +
       [96, 102, 105, 108].map((k) => `<a href="${itemUrl(`classical_stable_pi_${k}`)}">stem ${k}</a>, `).join("") +
       `<a href="${itemUrl("classical_stable_pi_109_two_primary_lwx")}">stem 109</a> and ` +

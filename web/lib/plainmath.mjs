@@ -38,10 +38,18 @@ function accentAt(name, src) {
   if (!accentCache.has(key)) {
     const [letter] = symbolsOf(src);
     const markup = katex.renderToString(`\\${name}{${src}}`);
-    const at = /<span style="top:(-?[\d.]+)em;?"><span class="pstrut" style="height:([\d.]+)em;?"><\/span><span class="accent-body" style="left:(-?[\d.]+)em;?">/.exec(markup);
+    const at =
+      /<span style="top:(-?[\d.]+)em;?"><span class="pstrut" style="height:([\d.]+)em;?"><\/span><span class="accent-body" style="left:(-?[\d.]+)em;?">/.exec(
+        markup,
+      );
     accentCache.set(
       key,
-      at && letter ? { left: +(Number(at[3]) - (letter.width + letter.italic) / 2).toFixed(4), top: +(Number(at[1]) + Number(at[2])).toFixed(4) } : null,
+      at && letter
+        ? {
+            left: +(Number(at[3]) - (letter.width + letter.italic) / 2).toFixed(4),
+            top: +(Number(at[1]) + Number(at[2])).toFixed(4),
+          }
+        : null,
     );
   }
   return accentCache.get(key);
@@ -306,7 +314,12 @@ function parse(toks, macros) {
     if (name === "pmod") {
       if (inScripts) no();
       const inner = atom(); // a group or one character
-      return { cls: "close", html: `<span class="s8"></span>(mod<span class="s6"></span>${inner.html})`, shape: `n:(${fontShape("mod", "n")}${inner.shape}n:)`, wrap: true };
+      return {
+        cls: "close",
+        html: `<span class="s8"></span>(mod<span class="s6"></span>${inner.html})`,
+        shape: `n:(${fontShape("mod", "n")}${inner.shape}n:)`,
+        wrap: true,
+      };
     }
     if (name === "bmod") {
       if (inScripts) no();
@@ -389,7 +402,10 @@ function parse(toks, macros) {
       if (last) {
         const sp = TABLE[ORDER.indexOf(last.cls)][ORDER.indexOf(a.cls)];
         if (sp > 0 || (sp < 0 && !script)) html += `<span class="${SPACER[Math.abs(sp)]}"></span>`;
-        if (top && (a.wrap || (["rel", "bin", "punct"].includes(last.cls) && !["rel", "bin", "close", "punct"].includes(a.cls)))) {
+        if (
+          top &&
+          (a.wrap || (["rel", "bin", "punct"].includes(last.cls) && !["rel", "bin", "close", "punct"].includes(a.cls)))
+        ) {
           segs.push(html);
           html = "";
         }

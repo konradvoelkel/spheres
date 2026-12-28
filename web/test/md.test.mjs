@@ -91,7 +91,10 @@ test("a simple formula is plain HTML that carries its source; the same formula i
 });
 
 test("a negated relation is one character in the text of the page", () => {
-  for (const [src, sign, bare] of [["\\sqrt{x}\\neq0", "≠", "="], ["\\sqrt{x}\\not\\equiv0", "≢", "≡"]]) {
+  for (const [src, sign, bare] of [
+    ["\\sqrt{x}\\neq0", "≠", "="],
+    ["\\sqrt{x}\\not\\equiv0", "≢", "≡"],
+  ]) {
     const html = tex(src).replace(/<span class="katex-mathml">[\s\S]*?<\/math><\/span>/, "");
     assert.ok(html.includes(sign), src);
     assert.ok(!html.includes("\uE020") && !html.includes(`>${bare}<`), src);
