@@ -150,6 +150,11 @@ over finite fields until after v1.0.
 
 - [ ] Reading list over all areas (`research/literature/reading-list-2026-12-23.md`, local): what to read further, to read for the first time and to obtain, each with what it would give. Next over ℝ: Ext over $A(2)$ with
   tables to compare (Emming, arXiv 2509.11266), beside our own computation. Its top says what has been read since.
+- [ ] Read the MathSciNet reviews (Konrad, 2026-12-28) of all papers we have read and of all we decided to maybe read, also those of
+  probably low interest: a review of one or two pages is cheaper than the paper and sometimes says more than the abstract. The papers are
+  in the local lists `research/literature/papers-A-to-H*.md`; note for each what the abstract did not tell us, and move a paper up the
+  reading list where its review shows something for the atlas. To settle first: how we get the reviews (MathSciNet needs a subscription;
+  check whether its terms allow a program to fetch or read them).
 - [ ] Motivic nilpotence (`research/motivic-nilpotence.md`): the question off the line $s=2w$ over fields other than $\mathbb{C}$.
 - [ ] The groups acting on spheres, what is left (SPEC §13.34). In: $\operatorname{SO}(n)$ to degree 29 at 2 (Yang et al.; integrally to 25),
   SU(3) to degree 27 integrally and to 36 at 2, SU(4) and Sp(2) to 36 integrally. Open: (1) at 2, $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq14$, and $\pi_{28}(\operatorname{SO}(11))$ (one of two groups, entry `yang_2026_so_28_n11`); the odd parts are in.
