@@ -452,9 +452,35 @@ leaves $\tau^3g_2^2$, $\tau h_1x_{87,7}$ or their sum in (88, 8, 45), or a $d_{1
 **Two rows of Table 10 where a differential crosses.** Their proof is a Massey product on $E_2$, and on $E_2$ condition 3 is false, by differentials that are in IWX themselves:
 
 - (75, 42), $\langle\Delta h_0^2d_0e_0,h_1,h_1^3h_4\rangle$. The product $h_1\cdot\Delta h_0^2d_0e_0$ lies in (56, 15, 31), and $d_4(\tau^3e_0g^2)=\tau d_0^4$ goes from (57, 12, 31) to filtration 16. *Used in* Lemma 5.45, $d_4(\Delta^2h_1h_3g)$. The engine finds a $d_4$ on this class without the bracket.
-- (82, 45), $\langle\Delta e_1+C_0,h_1^3,h_1h_4\rangle$. The product by $h_1^3$ lies in (65, 11, 36), and $h_2C'$ in (66, 8, 36) supports a $d_4$ to filtration 12 (IWX: $d_4(C')=Mh_2d_0$). *Used in* Lemma 7.127, a hidden ν extension. We have not looked for another proof of it.
+- (82, 45), $\langle\Delta e_1+C_0,h_1^3,h_1h_4\rangle$. The product by $h_1^3$ lies in (65, 11, 36), and $h_2C'$ in (66, 8, 36) supports a $d_4$ to filtration 12 (IWX: $d_4(C')=Mh_2d_0$). *Used in* Lemma 7.127, a hidden ν extension. For another proof see below.
 
-This does not say that the two brackets are wrong, only that Theorem 2.16 does not give them as it is stated. They may follow otherwise, for instance if $\alpha\beta=0$ has a null homotopy of high filtration. *A question for the authors or for someone who knows the subject; nothing is entered anywhere.*
+This does not say that the two brackets are wrong, only that Theorem 2.16 does not give them as it is stated.
+
+### A second reader for the two rows
+
+*2026-12-28. A fresh instance of Claude (claude-opus-5-6) got the sources and the question, with two rows that hold as controls, and was not told our verdict or that there is one. Neither reading is refereed.*
+
+**Its verdict**, in its words: "(75,42), $E_2$: hypotheses fail (also on $E_3$); on $E_4$ they hold, but do not give the printed statement", the same for (82,45), and "'Fail' means the cited theorem does not apply. I have not shown that either bracket is false."
+The controls (32,17) and (72,38): "hypotheses hold". It finds that Moss's (1.3), Definition 2.14 of IWX and Definition 2.4 of Belmont and Kong name the same degrees, tests them on IWX's Examples 2.23 and 2.24, and finds the two crossings that §13 has: $d_4(\tau^3e_0g^2)=\tau d_0^4$, which is τ times a row of Table 7, and
+$d_4(h_2C')=Mh_0^2g$, which is $h_2$ times one.
+
+It adds: on $E_4$ the Massey products lie in filtration 16 and 10, where there is nothing, so Moss's theorem gives only that the Toda bracket contains an element of filtration at least 17 or 11, "0 or a class detected by" the printed one. No lemma or remark of the paper treats the two rows apart. We read Table 10 (p. 118), Table 7 (p. 113) and Definition 2.14 (p. 18) once more on the page.
+
+**Versions.** Read: arXiv v3 (19 January 2023), the last one on the arXiv. We have neither v1 and v2 nor the published text (Publ. Math. IHÉS 137, 2023, accepted in April 2023), which could not be read as a web page. So we do not know whether the two rows changed there. The page of the journal shows no erratum.
+
+**(75, 42): the differential holds without the bracket.** Lemma 5.45 needs it only to see that $\tau\Delta h_2^2d_0^2e_0$ is hit. The engine finds $d_4(\Delta^2h_1h_3g)=\tau\Delta h_2^2d_0^2e_0$ in the names of IWX's charts. In the run with our own tables (`a96`) the fact has 187 facts behind it. The value comes from $C\tau$, by the projection to the top cell from (77, 13, 40);
+the rest are products, the cofibres of 2 and η, and degrees where nothing can be hit. No Toda bracket, no published differential and no use of the full Leibniz rule is among them. No fact lies in the degree of the bracket. The classical table of Lin, Wang and Xu has a $d_4$ there too. The bracket itself stays without a proof here.
+
+**(82, 45): a possible proof, with one step open.** Let α be detected by $\Delta e_1+C_0$, and choose $\eta_4$ with $\eta^3\eta_4=0$. *Ours, not refereed.*
+
+1. Moss's theorem does apply to $\langle\nu\alpha,\eta^3,\eta_4\rangle$ on $E_2$: for $\langle\tau Mh_0g,h_1^3,h_1h_4\rangle$ the program says *holds* in both runs. The Massey product is $\tau Mh_0g^2$ (IWX, proof of Lemma 7.127), without indeterminacy, as Ext is zero in (20, 4, 12) and (69, 13, 38). So the bracket contains some δ detected by $\tau Mh_0g^2$.
+2. On $E_4$ the theorem applies to $\langle\alpha,\eta^3,\eta_4\rangle$ and gives an element β of filtration at least 11. There only $(\Delta e_1+C_0)g$ survives in (82, ·, 45), by the charts.
+3. $\nu\beta$ lies in $\langle\nu\alpha,\eta^3,\eta_4\rangle$, up to sign. So $\nu\beta$ is δ up to $\nu\alpha\cdot\pi_{20,12}$, which has filtration at least 16, and $\pi_{69,38}\cdot\eta_4$.
+4. If $\pi_{69,38}\cdot\eta_4$ has no element detected by $\tau Mh_0g^2$, then $\nu\beta\neq0$, so $\beta\neq0$, and *both* the row and Lemma 7.127 follow. In $\pi_{69,38}$ there are two classes: $h_1^6h_6$ detects $\eta^5\eta_6$, and $\eta^5\eta_6\eta_4=0$. **Open is an element detected by $h_0h_2G_0$, times $\eta_4$.** IWX say "by inspection of indeterminacies" at this place.
+
+Other ways do not decide it. In the cofibre of ν the extension cannot be seen, because $\tau Mh_0g^2=h_2\cdot\tau Me_0g$ is zero there already in Ext. Classically neither class is left, as both are killed by $\tau^2$ on $E_\infty$, so the tables of Lin, Wang and Xu say nothing. Our groups of $C\tau$ with their products end at stem 83.
+
+**In the atlas** nothing rests on the two rows: no entry, note or generator cites them or Lemma 7.127. The groups in the stems 75 and 76 depend on the $d_4$ of Lemma 5.45, for which see above. A draft for Corrections is `isaksen_wang_xu_2023_table_10_crossing` in `data/atlas.yaml`.
 
 ### Counts
 

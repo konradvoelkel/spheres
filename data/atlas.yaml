@@ -79188,6 +79188,42 @@ errata:
       note: >-
         All places read in arXiv v3 as rendered, and once more in a second reading by Claude. The published version was not compared.
     added: '2026-12-26'
+  - id: isaksen_wang_xu_2023_table_10_crossing
+    kind: gap
+    title: 'Isaksen–Wang–Xu 2023, Table 10, rows (75,42) and (82,45): the Moss Convergence Theorem as stated does not give the two brackets'
+    statement: >-
+      Table 10 gives a Massey product as the proof of the brackets $\langle\tau\eta\kappa\bar\kappa^2,\eta,\eta^2\eta_4\rangle$ and
+      $\langle\{\Delta e_1+C_0\},\eta^3,\eta_4\rangle$. By the proof of Theorem 6.3 this means the Moss Convergence Theorem 2.16. The theorem requires that no differential
+      crosses the two products. For both rows one does, by differentials of the paper itself.
+
+
+      In the first row the product $h_1\cdot\Delta h_0^2d_0e_0=0$ lies in $(56,15,31)$. Table 7 has $d_4(\tau^2e_0g^2)=d_0^4$, so $d_4(\tau^3e_0g^2)=\tau d_0^4$ ends in
+      $(56,16,31)$. In the second row the product $h_1^3(\Delta e_1+C_0)=0$ lies in $(65,11,36)$. Table 7 has $d_4(C')=Mh_2d_0$, so $d_4(h_2C')=Mh_0^2g$ ends in $(65,12,36)$.
+      Both are crossing differentials by Definition 2.14, on the $E_2$-page, where the Massey products are formed.
+
+
+      So the theorem as stated does not give the two brackets. We do not say that a bracket is wrong, nor Lemma 5.45 or Lemma 7.127, which use them.
+    sources:
+      - {ref: IsaksenWangXu2023, locator: 'Table 10, rows (75,42) and (82,45) (v3, p. 118)', says: 'the two brackets, proved by $\langle\Delta h_0^2d_0e_0,h_1,h_1^3h_4\rangle$ and $\langle\Delta e_1+C_0,h_1^3,h_1h_4\rangle$, used in Lemmas 5.45 and 7.127'}
+      - {ref: IsaksenWangXu2023, locator: 'Definition 2.14 (v3, p. 18); Theorem 2.16 (p. 19)', says: 'what a crossing differential is; the theorem asks that there is none for the two products'}
+      - {ref: IsaksenWangXu2023, locator: 'Theorem 6.3 and its proof (v3, p. 57)', says: 'a row whose proof is a Massey product follows from Theorem 2.16'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 7 (v3, p. 113)', says: '$d_4(\tau^2e_0g^2)=d_0^4$ and $d_4(C'')=Mh_2d_0$'}
+    about:
+      - {atlas: classical_stable, source: {k: 75}}
+      - {atlas: classical_stable, source: {k: 82}}
+    resolution:
+      state: open
+      text: >-
+        The differential of Lemma 5.45, $d_4(\Delta^2h_1h_3g)=\tau\Delta h_2^2d_0^2e_0$, also comes out of our own computation, which does not use the bracket and which nobody has refereed. Open: another proof of the two brackets, and of the
+        hidden $\nu$ extension of Lemma 7.127. For that extension we have an argument with one missing step. The authors have not been asked.
+    atlas_choice: 'No value of the atlas rests on the two brackets or on Lemma 7.127.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: >-
+        Read in arXiv v3: Table 10, Table 7 and Definition 2.14 on the page image, the theorems and lemmas in the text layer. The published version was not compared. That the differentials cross is our reading. A program found it, and a second reading by Claude, which was not told of it, came to the same result. The multiples by $\tau$ and $h_2$ agree with the authors' charts.
+    added: '2026-12-28'
   - id: davies_2026_corollary_4_4_gap
     kind: gap
     title: 'Davies 2026, Proposition 4.3 and Corollary 4.4: two steps fail in the proofs; Theorem C fails at stem 129, by our own computation'
