@@ -5,6 +5,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **The unstable groups in the stems 33 to 50 from our own differentials.** Our scripts now start from the classes and differentials of our own program; Baer's data serve as a comparison. No group and no order changes. 37 of the 439 groups rest on arguments by hand and further programs that were not run again; there our page is the same as his.
+  Still external: the stable differentials of Lin, Wang and Xu ([the comparison](https://github.com/konradvoelkel/spheres/blob/main/research/unstable-groups-plan.md), §23) (2026-12-28).
 - **The first unstable homotopy sheaf of $\operatorname{Spin}_n$ is now a sheaf and not an extension**: the stable Grothendieck–Witt sheaf is a direct summand in all weights, over fields of characteristic $0$ that contain an algebraically closed subfield; over every perfect field of characteristic $\neq2$ in some high weights
   ([the proof](https://github.com/konradvoelkel/spheres/blob/main/research/motivic-groups-spin.md), §7; ours, not refereed) (2026-12-28).
 - **The second unstable homotopy sheaf of $\operatorname{Spin}_n$** for all $n\geq10$ and in all weights, over fields of characteristic $0$ that contain an algebraically closed subfield: 39 entries; here too the stable sheaf is a direct summand
