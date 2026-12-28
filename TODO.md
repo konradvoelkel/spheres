@@ -188,7 +188,6 @@ over finite fields until after v1.0.
 
 ### Lean
 
-- [ ] Conditional theorems (`research/conditional-stems.md` §26): remove the hypotheses of `UnstableStems.lean` that follow from others (`two_nu'`, `P₃₂`) or should follow from `HopfSplitting.lean` (`ν_span`, `ν_free`), and find a source for $[\iota_5,\iota_5]\neq0$ that does not use $\pi_{10}(S^6)=0$.
 - [ ] Conditional theorems, later and only if wanted: the unstable groups in the stems 33 to 50, with inputs written by a program (§26), and one general rule for extensions at 3 (`research/conditional-stems-plan.md`, package G).
 - [ ] The items without a statement, the open proofs and the open points of single files: `research/lean-plan.md` §3.
 - [ ] Statements, packages 4 to 11 of `research/lean-missing-statements.md` (Konrad says when to go on). With them: the punctured plane as $S^{3,2}$ (`PiZigzag`), a first step to `eval_msl_2_iso` and `eval_msp_2_iso`; and that a map of motivic spaces induces the same map on the sheaves of groups and of sets (`motivicPiGrpMap`, `motivicPiSetMap`).

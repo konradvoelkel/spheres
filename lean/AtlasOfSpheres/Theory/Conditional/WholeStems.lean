@@ -1,3 +1,4 @@
+import AtlasOfSpheres.Theory.Classical.StableStemTorsion
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary102
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary86
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary93
@@ -13,15 +14,17 @@ The conclusion of each is, word for word, the statement of an atlas entry
 so nothing here proves an entry.
 
 The odd part is not deduced: it is a hypothesis (`HasOddPart`), as it stands in the tables of
-Ravenel. What Lean adds is only that a finite abelian group is the sum of the two parts.
+Ravenel. What Lean adds is that the stem is the sum of the two parts. For this it is enough that its
+elements have finite order, and that is a theorem (`addOrderOf_stableStem_ne_zero`); that the stem
+is finite is no hypothesis.
 
-* `nonempty_addEquiv_prod_oddPart`: *a finite abelian group is the sum of its 2-primary part and of
-  its odd part.*
+* `nonempty_addEquiv_prod_oddPart`: *an abelian group whose elements have finite order is the sum of
+  its 2-primary part and of its odd part.*
 * `stableStem_86`, `stableStem_93`, `stableStem_94`, `stableStem_96`, `stableStem_102`.
 
 ## Generality
 
-The splitting is for any finite abelian group.
+The splitting is for any abelian group whose elements have finite order.
 
 ## References
 
@@ -49,15 +52,15 @@ def oddPart (G : Type*) [AddCommGroup G] : AddSubgroup G where
     rintro x ⟨k, hk, hx⟩
     exact ⟨k, hk, by rw [smul_neg, hx, neg_zero]⟩
 
-/-- *A finite group with a given odd part.* -/
+/-- *A group with a given odd part.* -/
 structure HasOddPart (G : Type*) [AddCommGroup G] (O : Type*) [AddCommGroup O] : Prop where
-  /-- The group is finite (Serre). -/
-  finite : Finite G
   /-- The odd part is $`O`. -/
   odd : Nonempty (oddPart G ≃+ O)
 
-/-- *A finite abelian group is the sum of its 2-primary part and of its odd part.* -/
-theorem nonempty_addEquiv_prod_oddPart {G : Type*} [AddCommGroup G] [Finite G] :
+/-- *An abelian group whose elements have finite order is the sum of its 2-primary part and of its
+odd part.* -/
+theorem nonempty_addEquiv_prod_oddPart {G : Type*} [AddCommGroup G]
+    (ht : ∀ x : G, addOrderOf x ≠ 0) :
     Nonempty (G ≃+ AddCommGroup.primaryComponent G 2 × oddPart G) := by
   let f : AddCommGroup.primaryComponent G 2 × oddPart G →+ G :=
     (AddSubgroup.subtype _).coprod (AddSubgroup.subtype _)
@@ -74,7 +77,7 @@ theorem nonempty_addEquiv_prod_oddPart {G : Type*} [AddCommGroup G] [Finite G] :
     subst ha0
     rw [zero_add] at hab
     exact Prod.ext rfl (Subtype.ext hab)
-  · have hn : addOrderOf x ≠ 0 := (addOrderOf_pos x).ne'
+  · have hn : addOrderOf x ≠ 0 := ht x
     obtain ⟨a, n, h2, ho⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn 2 (by decide)
     have hodd : Odd n := Nat.not_even_iff_odd.1 fun h ↦ h2 (even_iff_two_dvd.1 h)
     have h0 : (2 ^ a * n) • x = 0 := ho ▸ addOrderOf_nsmul_eq_zero x
@@ -87,11 +90,11 @@ theorem nonempty_addEquiv_prod_oddPart {G : Type*} [AddCommGroup G] [Finite G] :
       rw [← add_smul, add_comm, huv, one_smul]
 
 /-- The stem from its two parts. -/
-theorem HasOddPart.nonempty_addEquiv {G O T : Type*} [AddCommGroup G] [AddCommGroup O]
-    [AddCommGroup T] (h : HasOddPart G O)
-    (h2 : Nonempty (AddCommGroup.primaryComponent G 2 ≃+ T)) : Nonempty (G ≃+ T × O) := by
-  have := h.finite
-  obtain ⟨e⟩ := nonempty_addEquiv_prod_oddPart (G := G)
+theorem HasOddPart.nonempty_addEquiv {k : ℤ} {O T : Type*} [AddCommGroup O] [AddCommGroup T]
+    (h : HasOddPart (StableStem k) O)
+    (h2 : Nonempty (AddCommGroup.primaryComponent (StableStem k) 2 ≃+ T))
+    (hk : 0 < k := by norm_num) : Nonempty (StableStem k ≃+ T × O) := by
+  obtain ⟨e⟩ := nonempty_addEquiv_prod_oddPart (addOrderOf_stableStem_ne_zero hk)
   obtain ⟨f⟩ := h.odd
   obtain ⟨g⟩ := h2
   exact ⟨e.trans (g.prodCongr f)⟩

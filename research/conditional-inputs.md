@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 274 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 273 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 246 confirmed, 28 partly.
+State: 247 confirmed, 26 partly.
 
 ## `rows-110`
 
@@ -388,27 +388,6 @@ structure TmfDetection (C : ConvergesTo E 110 G) where
 <details><summary>The comment in Lean</summary>
 
 *Detection in $`\mathit{tmf}`* (print): a map from the stem to a group killed by $`4` that is not zero on some element of filtration at least $`22`. Source: $`\pi_{110}(\mathit{tmf})` is $`\mathbb{Z}/4` at $`2`, and the image of $`\bar\kappa\{w\}^2` is twice a generator (Bruner–Rognes, Proposition 11.83 and Table 9.4, row 110). The classes of $`\bar\kappa` and $`\{w\}` have the filtrations $`4` and $`9`, so the product has filtration at least $`4 + 9 + 9 = 22`; this step is ours.
-
-</details>
-
-## `finite`
-
-The stable stem 110 is finite; the same for 105, 108 and 109.
-
-- Kind: standard
-- Used in: `stableStem_110`, `stableStem_110_of_map`, `stableStem_109`, `stableStem_108`, `stableStem_105`
-- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.8 (Serre, p. 3)
-- Read again on 2026-12-26 by a fresh agent (claude-opus-5-6): **confirmed**. Stated for unstable groups of spheres; the stable stem 110 is one of them by Freudenthal's theorem. *Since then:* The stem 105 was added on 2026-12-27; the reader of the cards for 105 confirms it.
-
-In Lean (`Stem110.lean`, `OnlyTwoAndThree.finite`, fingerprint `0320926eb8d0`):
-
-```lean
-  finite : Finite G
-```
-
-<details><summary>The comment in Lean</summary>
-
-The group is finite.
 
 </details>
 
@@ -3946,14 +3925,12 @@ The odd parts of five stable stems: Z/3 + Z/5 in the stem 86, Z/9 + Z/5 + Z/7 in
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel, in dimensions up to 3pq - 6), p. 5
 - Source: Ravenel, Complex cobordism, 2nd ed., Table A3.4 (p. 369), stems 86, 93, 94, 96 and 102; Table A3.5 (p. 370)
 - Source: Isaksen, Wang, Xu, Stable homotopy groups of spheres (PNAS 2020), arXiv v1, Theorem 2.1 and Table 1, row 86 (p. 5)
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. All five odd parts agree with what the Lean theorems assume. At 3, Table A3.4 says all elements have order 3 unless otherwise indicated, and it excludes im J. Stem 86 has only beta_{6/2}, so Z/3. Stem 93 has only x93 = <alpha1, alpha1, beta_{6/2}> with 3 x93 = alpha1 beta6, so the group of order 9 is cyclic, Z/9. Stem 94 has alpha1 beta1 gamma2 and beta1^2 beta5, both of order 3, so (Z/3)^2. Stem 96 has no row. Stem 102 has beta1^2 beta_{6/3} and beta1 x92, so (Z/3)^2. At 5, Table A3.5 has beta2 in stem 86 and alpha1 beta2 in stem 93, and nothing in stems 94, 96 or 102. Theorem 1.1.14 gives both order 5, and its range 3pq-6 = 114 covers all five stems. At 7 (q = 12, range up to 246) the classes are in stems 82, 93 (alpha1 beta1), 164 and higher, so only stem 93 gets Z/7. For p from 11 on, the first class of coker J is beta1 in stem pq-2, which is at least 218, and the range 3pq-6 covers 102. By Theorem 1.1.13, im J has odd torsion only in stems 4k-1, and none of 86, 93, 94, 96, 102 has this form. So the totals are Z/3 x Z/5, Z/9 x Z/5 x Z/7, Z/3 x Z/3, nothing, and Z/3 x Z/3. Row 86 of Isaksen-Wang-Xu independently prints 3.5 at odd primes and 0 in the v1-periodic column. Their table stops at stem 90, so for stems 93 to 102 the 3-part rests on Ravenel's table alone. Theorem 1.1.14 at p = 3 only reaches stem 30, so it does not help there. I did not check the proofs or computations behind the tables.
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. All five odd parts agree with what the Lean theorems assume. At 3, Table A3.4 says all elements have order 3 unless otherwise indicated, and it excludes im J. Stem 86 has only beta_{6/2}, so Z/3. Stem 93 has only x93 = <alpha1, alpha1, beta_{6/2}> with 3 x93 = alpha1 beta6, so the group of order 9 is cyclic, Z/9. Stem 94 has alpha1 beta1 gamma2 and beta1^2 beta5, both of order 3, so (Z/3)^2. Stem 96 has no row. Stem 102 has beta1^2 beta_{6/3} and beta1 x92, so (Z/3)^2. At 5, Table A3.5 has beta2 in stem 86 and alpha1 beta2 in stem 93, and nothing in stems 94, 96 or 102. Theorem 1.1.14 gives both order 5, and its range 3pq-6 = 114 covers all five stems. At 7 (q = 12, range up to 246) the classes are in stems 82, 93 (alpha1 beta1), 164 and higher, so only stem 93 gets Z/7. For p from 11 on, the first class of coker J is beta1 in stem pq-2, which is at least 218, and the range 3pq-6 covers 102. By Theorem 1.1.13, im J has odd torsion only in stems 4k-1, and none of 86, 93, 94, 96, 102 has this form. So the totals are Z/3 x Z/5, Z/9 x Z/5 x Z/7, Z/3 x Z/3, nothing, and Z/3 x Z/3. Row 86 of Isaksen-Wang-Xu independently prints 3.5 at odd primes and 0 in the v1-periodic column. Their table stops at stem 90, so for stems 93 to 102 the 3-part rests on Ravenel's table alone. Theorem 1.1.14 at p = 3 only reaches stem 30, so it does not help there. I did not check the proofs or computations behind the tables. *Since then:* On 2026-12-28 the field that the stem is finite was removed from the structure; what is needed of it is a theorem now. The rest of the statement is unchanged.
 
-In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `c2001dfdd52c`):
 
 ```lean
   odd : Nonempty (oddPart G ≃+ O)
-
-  finite : Finite G
 ```
 
 <details><summary>The comment in Lean</summary>
@@ -4234,14 +4211,12 @@ The odd part of the stable stem 101 is (Z/3)^2, with nothing at 5 and at the lar
 - Used in: `stableStem_101`
 - Source: Nakamura, Some differentials in the mod 3 Adams spectral sequence (1975), Table B, p. 18, stem 101
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 and Theorem 1.1.14, p. 5; Table A3.5; Table A3.4 with Theorem 7.5.3, which leaves one of two elements out
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Stem 101 has Z/3 + Z/3 in both tables. The element that Theorem 7.5.3 leaves out is beta_1^2 gamma_2; its list has alpha_1 beta_1^2 gamma_2 in the stem 104, so this looks like an oversight. The group is not Z/9, as both generators are multiples of beta_1, of order 3. The finiteness (Serre) has no source on the card.
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Stem 101 has Z/3 + Z/3 in both tables. The element that Theorem 7.5.3 leaves out is beta_1^2 gamma_2; its list has alpha_1 beta_1^2 gamma_2 in the stem 104, so this looks like an oversight. The group is not Z/9, as both generators are multiples of beta_1, of order 3. The finiteness (Serre) has no source on the card. *Since then:* On 2026-12-28 the field that the stem is finite was removed from the structure; what is needed of it is a theorem now. The rest of the statement is unchanged.
 
-In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `c2001dfdd52c`):
 
 ```lean
   odd : Nonempty (oddPart G ≃+ O)
-
-  finite : Finite G
 ```
 
 <details><summary>The comment in Lean</summary>
@@ -4526,14 +4501,12 @@ The odd parts of six stable stems: nothing in the stem 70, Z/3 + Z/7 in the stem
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel, in dimensions up to 3pq - 6), p. 5
 - Source: Ravenel, Complex cobordism, 2nd ed., Table A3.4 (p. 369) and Table A3.5 (p. 370), the stems 70, 82, 90, 91, 92 and 97
 - Source: Isaksen, Wang, Xu, Stable homotopy groups of spheres (PNAS 2020), arXiv v1, Theorem 2.1 and Table 1, rows 70, 82 and 90 (pp. 4-5)
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. At 3, Table A3.4 has nothing in 70 and 97, beta_{6/3} in 82, beta_6 in 90, beta_1 gamma_2 and beta_1 x_81 in 91, beta_1 beta_{6/3} and x_92 in 92, all of order 3. At 5, Table A3.5 has nothing in the six stems (the nearest are 76, 83, 86, 93). At 7, beta_1 is in 82 and alpha_1 beta_1 in 93, by Theorem 1.1.14. For p at least 11 the first class of the cokernel is in the stem pq - 2, at least 218. The image of J has an odd part only in stems 4k - 1, so among the six only in 91: k = 23, and p - 1 divides 46 only for 3 and 47, with one factor each. So 91 has (Z/3)^3 + Z/47, and no other odd prime occurs. The rows 70, 82 and 90 of the PNAS table say 0, 3·7 and 3. A remark on the range: for p = 3 the bound 3pq - 6 of Theorem 1.1.14 is only 30, so at 3 the card rests on Table A3.4 alone; at 5 the bound is 114.
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. At 3, Table A3.4 has nothing in 70 and 97, beta_{6/3} in 82, beta_6 in 90, beta_1 gamma_2 and beta_1 x_81 in 91, beta_1 beta_{6/3} and x_92 in 92, all of order 3. At 5, Table A3.5 has nothing in the six stems (the nearest are 76, 83, 86, 93). At 7, beta_1 is in 82 and alpha_1 beta_1 in 93, by Theorem 1.1.14. For p at least 11 the first class of the cokernel is in the stem pq - 2, at least 218. The image of J has an odd part only in stems 4k - 1, so among the six only in 91: k = 23, and p - 1 divides 46 only for 3 and 47, with one factor each. So 91 has (Z/3)^3 + Z/47, and no other odd prime occurs. The rows 70, 82 and 90 of the PNAS table say 0, 3·7 and 3. A remark on the range: for p = 3 the bound 3pq - 6 of Theorem 1.1.14 is only 30, so at 3 the card rests on Table A3.4 alone; at 5 the bound is 114. *Since then:* On 2026-12-28 the field that the stem is finite was removed from the structure; what is needed of it is a theorem now. The rest of the statement is unchanged.
 
-In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `c2001dfdd52c`):
 
 ```lean
   odd : Nonempty (oddPart G ≃+ O)
-
-  finite : Finite G
 ```
 
 <details><summary>The comment in Lean</summary>
@@ -4939,14 +4912,12 @@ The odd parts of three stable stems: Z/3 in the stem 51; Z/5 + Z/9 + Z/49 + Z/43
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel, in dimensions up to 3pq - 6), p. 5
 - Source: Ravenel, Complex cobordism, 2nd ed., Table A3.4 (p. 369) and Table A3.5 (p. 370), the stems 51, 83 and 87
 - Source: Isaksen, Wang, Xu, Stable homotopy groups of spheres (PNAS 2020), arXiv v1, Theorem 2.1 and Table 1, rows 51, 83 and 87 (pp. 4-5)
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. 51: Z/3; 83: 9*49*43 from im J and Z/5 from alpha_1 beta_1^2; 87: 3*5*23. Tables A3.4 and A3.5 have nothing else in these stems. For p = 7 the first classes outside im J are in 82 and 93, for p >= 11 beyond 87.
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. 51: Z/3; 83: 9*49*43 from im J and Z/5 from alpha_1 beta_1^2; 87: 3*5*23. Tables A3.4 and A3.5 have nothing else in these stems. For p = 7 the first classes outside im J are in 82 and 93, for p >= 11 beyond 87. *Since then:* On 2026-12-28 the field that the stem is finite was removed from the structure; what is needed of it is a theorem now. The rest of the statement is unchanged.
 
-In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `c2001dfdd52c`):
 
 ```lean
   odd : Nonempty (oddPart G ≃+ O)
-
-  finite : Finite G
 ```
 
 <details><summary>The comment in Lean</summary>
@@ -5567,14 +5538,12 @@ The odd parts of three stable stems: Z/3 + Z/9 + Z/5 + Z/7 + Z/13 in the stem 23
 - Used in: `stableStem_23`, `stableStem_45`, `stableStem_79`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel), p. 5; Tables A3.4 (p. 369) and A3.5 (p. 370), the stems 23, 45 and 79
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, rows 23, 45 and 79
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Stem 23: the image of J has order 65520 = 16*9*5*7*13, and alpha_1 beta_1^2 gives Z/3. Stem 45: no image of J; x_45 with 3 x_45 = alpha_1 beta_3 gives Z/9, and alpha_1 beta_1 at 5 gives Z/5. Stem 79: the odd primes with p - 1 dividing 40 are 3, 5, 11 and 41, and the orders are 3, 25, 11 and 41; neither table has a line for 79. For the primes from 7 on the first class outside the image of J is beta_1 in the stem 82, so nothing is missing. All agrees with Table 1 of Isaksen, Wang, Xu. For the stem 23 the card could say that Z/3 is outside the image of J and the rest inside.
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Stem 23: the image of J has order 65520 = 16*9*5*7*13, and alpha_1 beta_1^2 gives Z/3. Stem 45: no image of J; x_45 with 3 x_45 = alpha_1 beta_3 gives Z/9, and alpha_1 beta_1 at 5 gives Z/5. Stem 79: the odd primes with p - 1 dividing 40 are 3, 5, 11 and 41, and the orders are 3, 25, 11 and 41; neither table has a line for 79. For the primes from 7 on the first class outside the image of J is beta_1 in the stem 82, so nothing is missing. All agrees with Table 1 of Isaksen, Wang, Xu. For the stem 23 the card could say that Z/3 is outside the image of J and the rest inside. *Since then:* On 2026-12-28 the field that the stem is finite was removed from the structure; what is needed of it is a theorem now. The rest of the statement is unchanged.
 
-In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `c2001dfdd52c`):
 
 ```lean
   odd : Nonempty (oddPart G ≃+ O)
-
-  finite : Finite G
 ```
 
 <details><summary>The comment in Lean</summary>
@@ -5766,14 +5735,12 @@ The odd part of the stem 71: Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37, all in the i
 - Used in: `stableStem_71`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel), p. 5; Tables A3.4 (p. 369) and A3.5 (p. 370), the stem 71
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, row 71
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The odd primes with p - 1 dividing 36 are 3, 5, 7, 13, 19 and 37; the orders are 27, 5, 7, 13, 19 and 37. Neither table has a line for the stem 71, and for the primes from 7 on the first class outside the image of J is in the stem 82. Table 1 has 16*27*5*7*13*19*37.
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The odd primes with p - 1 dividing 36 are 3, 5, 7, 13, 19 and 37; the orders are 27, 5, 7, 13, 19 and 37. Neither table has a line for the stem 71, and for the primes from 7 on the first class outside the image of J is in the stem 82. Table 1 has 16*27*5*7*13*19*37. *Since then:* On 2026-12-28 the field that the stem is finite was removed from the structure; what is needed of it is a theorem now. The rest of the statement is unchanged.
 
-In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `c2001dfdd52c`):
 
 ```lean
   odd : Nonempty (oddPart G ≃+ O)
-
-  finite : Finite G
 ```
 
 <details><summary>The comment in Lean</summary>
@@ -6122,14 +6089,12 @@ The odd parts of the stems 1 to 62 (without 23, 45, 47 and 51), 64, 65, 75, 76, 
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorem 1.1.13 (image of J) and Theorem 1.1.14 (cokernel), p. 5; Tables A3.4 (p. 369) and A3.5 (p. 370); Theorem 1.1.14 covers the cokernel at 3 up to the stem 30, Table A3.4 the stems after it
 - Source: Toda, Composition methods in homotopy groups of spheres, table of the stable stems up to 19
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, from the stem 20
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. All 60 odd parts in the statements are right. By script: the image of J from Theorem 1.1.13 for every odd prime, plus Tables A3.4 and A3.5, gives exactly the Lean groups, including the 33 with Unit, and Table 1 of Isaksen-Wang-Xu agrees in every stem. The Z/9 in the stem 75 is the element x_75 with 3 x_75 not zero, not the image of J, which is Z/3 there. The conclusions of all 60 whole-stem theorems agree with the product of the two parts. What is wrong is a citation: Table A3.3 is the table at the prime 2 and says nothing on odd parts; take it out here. Theorem 1.1.14 covers the cokernel at 3 only up to the stem 30, so from 31 on the source at 3 is Table A3.4; for 5 and larger primes it covers all these stems (at 7 the first class is in the stem 82). *Since then:* The places are corrected.
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. All 60 odd parts in the statements are right. By script: the image of J from Theorem 1.1.13 for every odd prime, plus Tables A3.4 and A3.5, gives exactly the Lean groups, including the 33 with Unit, and Table 1 of Isaksen-Wang-Xu agrees in every stem. The Z/9 in the stem 75 is the element x_75 with 3 x_75 not zero, not the image of J, which is Z/3 there. The conclusions of all 60 whole-stem theorems agree with the product of the two parts. What is wrong is a citation: Table A3.3 is the table at the prime 2 and says nothing on odd parts; take it out here. Theorem 1.1.14 covers the cokernel at 3 only up to the stem 30, so from 31 on the source at 3 is Table A3.4; for 5 and larger primes it covers all these stems (at 7 the first class is in the stem 82). *Since then:* The places are corrected. On 2026-12-28 the field that the stem is finite was removed from the structure; what is needed of it is a theorem now. The rest of the statement is unchanged.
 
-In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `c2001dfdd52c`):
 
 ```lean
   odd : Nonempty (oddPart G ≃+ O)
-
-  finite : Finite G
 ```
 
 <details><summary>The comment in Lean</summary>
@@ -6200,14 +6165,12 @@ The odd parts of the stems 68 and 84: Z/3, and Z/3 + Z/3.
 - Used in: `stableStem_68`, `stableStem_84`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorems 1.1.13 and 1.1.14; Tables A3.4 and A3.5
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, rows 68 and 84
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Table A3.4 has x_68 in stem 68, and alpha_1 gamma_2 and beta_1 beta_5 in stem 84, all of order 3. Table A3.5 has nothing at 5 in these stems. The image of J has no odd part there, because the stems are divisible by 4. IWX say 3 and 3^2, and nothing v_1-periodic. Theorem 1.1.14 reaches at the prime 3 only to stem 30, so it does not carry these two stems; at primes from 5 on it does reach them.
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Table A3.4 has x_68 in stem 68, and alpha_1 gamma_2 and beta_1 beta_5 in stem 84, all of order 3. Table A3.5 has nothing at 5 in these stems. The image of J has no odd part there, because the stems are divisible by 4. IWX say 3 and 3^2, and nothing v_1-periodic. Theorem 1.1.14 reaches at the prime 3 only to stem 30, so it does not carry these two stems; at primes from 5 on it does reach them. *Since then:* On 2026-12-28 the field that the stem is finite was removed from the structure; what is needed of it is a theorem now. The rest of the statement is unchanged.
 
-In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `c2001dfdd52c`):
 
 ```lean
   odd : Nonempty (oddPart G ≃+ O)
-
-  finite : Finite G
 ```
 
 <details><summary>The comment in Lean</summary>
@@ -6336,14 +6299,12 @@ The odd parts of the stems 47: Z/3 + Z/9 + Z/5 + Z/7 + Z/13; 63: Z/3 + Z/5 + Z/1
 - Used in: `stableStem_47`, `stableStem_63`, `stableStem_66`, `stableStem_67`, `stableStem_69`, `stableStem_72`, `stableStem_73`, `stableStem_77`, `stableStem_80`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorems 1.1.13 and 1.1.14; Tables A3.4 and A3.5
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, these rows
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The image of J by Theorem 1.1.13: 47 has 9, 5, 7 and 13; 63 has 3, 5 and 17; 67 has 3; the other six stems are not of the form 4k-1 and have no odd part in the image of J. Beside it Table A3.4 has one class of order 3 in 47 and one in 72, and nothing in 63, 66, 67, 69, 73, 77 and 80. Table A3.5 has nothing at 5 in any of the nine stems. IWX Table 1 agrees in all nine rows. In 47 the extra Z/3 splits off from Z/9 because the image of J is a direct summand, as Ravenel says after 1.1.13. The nine Lean hypotheses have these groups, with the trivial group Unit for "none". Theorem 1.1.14 does not reach these stems at 3 (only to 30); at 5 it reaches to 114 and at larger primes further, so there it does carry the claim.
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The image of J by Theorem 1.1.13: 47 has 9, 5, 7 and 13; 63 has 3, 5 and 17; 67 has 3; the other six stems are not of the form 4k-1 and have no odd part in the image of J. Beside it Table A3.4 has one class of order 3 in 47 and one in 72, and nothing in 63, 66, 67, 69, 73, 77 and 80. Table A3.5 has nothing at 5 in any of the nine stems. IWX Table 1 agrees in all nine rows. In 47 the extra Z/3 splits off from Z/9 because the image of J is a direct summand, as Ravenel says after 1.1.13. The nine Lean hypotheses have these groups, with the trivial group Unit for "none". Theorem 1.1.14 does not reach these stems at 3 (only to 30); at 5 it reaches to 114 and at larger primes further, so there it does carry the claim. *Since then:* On 2026-12-28 the field that the stem is finite was removed from the structure; what is needed of it is a theorem now. The rest of the statement is unchanged.
 
-In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `c2001dfdd52c`):
 
 ```lean
   odd : Nonempty (oddPart G ≃+ O)
-
-  finite : Finite G
 ```
 
 <details><summary>The comment in Lean</summary>
@@ -6360,14 +6321,12 @@ The odd part of the stem 85: Z/3 + Z/3.
 - Used in: `stableStem_85`
 - Source: Ravenel, Complex cobordism, 2nd ed., Theorems 1.1.13 and 1.1.14; Tables A3.4 and A3.5
 - Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1, row 85
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. 85 = 1 mod 4, so im J has no odd torsion. p = 3: Table A3.4 has exactly two elements in stem 85, <a1,a1,b2^3> = b1 mu and a1 b6/3, and its footnote says that all elements have order 3 unless otherwise indicated, so Z/3 + Z/3. p = 5: Table A3.5 has the stems 83 and 86, nothing in 85. p = 7: only b1 (82) and a1 b1 (93) near 85, by Thm 1.1.14 (range 246); p >= 11 starts far above. IWX Table 1 has 3^2 in the column of odd torsion, which by the caption is (Z/3)^2 (a cyclic group would be printed 9, as in stem 75), and no v1-periodic part. Open: the 3-primary table itself was not recomputed, and IWX probably take it from the same source, so these are not two independent witnesses.
+- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. 85 = 1 mod 4, so im J has no odd torsion. p = 3: Table A3.4 has exactly two elements in stem 85, <a1,a1,b2^3> = b1 mu and a1 b6/3, and its footnote says that all elements have order 3 unless otherwise indicated, so Z/3 + Z/3. p = 5: Table A3.5 has the stems 83 and 86, nothing in 85. p = 7: only b1 (82) and a1 b1 (93) near 85, by Thm 1.1.14 (range 246); p >= 11 starts far above. IWX Table 1 has 3^2 in the column of odd torsion, which by the caption is (Z/3)^2 (a cyclic group would be printed 9, as in stem 75), and no v1-periodic part. Open: the 3-primary table itself was not recomputed, and IWX probably take it from the same source, so these are not two independent witnesses. *Since then:* On 2026-12-28 the field that the stem is finite was removed from the structure; what is needed of it is a theorem now. The rest of the statement is unchanged.
 
-In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `18d3f8b34653`):
+In Lean (`WholeStems.lean`, `HasOddPart.odd`, fingerprint `c2001dfdd52c`):
 
 ```lean
   odd : Nonempty (oddPart G ≃+ O)
-
-  finite : Finite G
 ```
 
 <details><summary>The comment in Lean</summary>
@@ -7168,13 +7127,13 @@ def OrderInputs (E : StemSpectralSequence) (T : List (ℤ × ℕ × ℕ × ℕ))
 
 ## `ehp-pieces`
 
-James's EHP sequence at the prime 2, pi_{i+2}(S^{2n+1}) -> pi_i(S^n) -> pi_{i+1}(S^{n+1}) -> pi_{i+1}(S^{2n+1}), is exact on 2-primary parts at three places: pi_5(S^2) -> pi_6(S^3), pi_6(S^2) -> pi_7(S^3) and pi_8(S^4) -> pi_9(S^5). X k j stands for pi_{k+j+2}(S^{j+2}). All groups there are finite but pi_9(S^9), the last one in the third place; there H = 0, as pi_9(S^5) is finite. P and H are in Lean any maps that make the piece exact.
+James's EHP sequence at the prime 2, pi_{i+2}(S^{2n+1}) -> pi_i(S^n) -> pi_{i+1}(S^{n+1}) -> pi_{i+1}(S^{2n+1}), is exact on 2-primary parts at three places: pi_5(S^2) -> pi_6(S^3), pi_6(S^2) -> pi_7(S^3) and pi_8(S^4) -> pi_9(S^5). X k j stands for pi_{k+j+2}(S^{j+2}). All groups there are finite but pi_9(S^9), the last one in the third place; there H = 0, as pi_9(S^5) is finite. P and H are in Lean any maps that make the pieces exact.
 
 - Kind: print
 - Used in: `unstable_stems_three_four`
 - Source: James, On the suspension sequence (1957), Theorem 1.2, with the sequence before it (p. 74); all three n are even
-- Source: Toda, Composition methods (1962), the sequence (4.4) (p. 36), used at these places on pp. 42-43
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. All indices were checked by hand. For even n Theorem 1.2 gives a kernel of odd order and an image of odd index, so the sequence is exact on 2-primary torsion at these places. The groups of Toda in (4.4) are not literally the torsion parts: his group for pi_9(S^9) is Z. *Since then:* The reason for the third place is corrected (H = 0 is enough), and the locators.
+- Source: Toda, Composition methods (1962), Proposition 4.2, the sequence (4.4) (p. 35), used at these places on pp. 42-43
+- Read again on 2026-12-28 by a fresh agent (claude-opus-5-6): **confirmed**. The indices are right at the three places, and one pair of maps, those of James, serves them. James does not state exactness on 2-primary parts; it follows from Theorem 1.2 and finiteness. Toda states it. *Since then:* The place in Toda is corrected. A fourth statement, exactness at pi_7(S^5), was in the card when it was read; the reader saw that it follows from the others, and it was removed.
 
 In Lean (`UnstableStems.lean`, `EHPAt`, fingerprint `59c8d0e1623f`):
 
@@ -7204,23 +7163,21 @@ structure EHPAt (k j a b : ℕ) where
 
 ## `ehp-edge`
 
-The kernel of E: pi_{2n-1}(S^n) -> pi_{2n}(S^{n+1}) is generated by the Whitehead square [iota_n, iota_n], integrally. Lean says only that the kernel is generated by the element named. It is used for n = 4, where up to sign the square is 2 nu_4 - E(x) with x in pi_6(S^3) of 2-primary part +-nu', and for n = 5.
+The kernel of E: pi_{2n-1}(S^n) -> pi_{2n}(S^{n+1}) is generated by the Whitehead square [iota_n, iota_n], integrally. Lean says only that the kernel is generated by the element named. It is used for n = 4, where up to sign the square is 2 nu - E(x). Here nu is the class of a Hopf map that Lean takes (nu_4 in Lean): it generates an infinite cyclic complement of the suspensions in pi_7(S^4), which is proved, so it is +-(the Hopf map of Toda) + E(y); and x is an element of pi_6(S^3) whose 2-primary part generates. For another choice of nu the element x changes by 2y and perhaps its sign.
 
 - Kind: print
 - Used in: `unstable_stems_three_four`
 - Source: Hatcher, Algebraic Topology, section 4.J, the text after Corollary 4J.3 (pp. 473-474)
-- Source: Toda, Composition methods (1962), (5.8) (p. 43), for n = 4 at the prime 2
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. Hatcher says it for every n, integrally: the kernel is generated by the attaching map of the 2n-cell of J(S^n), the Whitehead product. The square of iota_4 has Hopf invariant +-2, so it is +-(2 nu - E x); for another choice of nu the element x changes by 2y. *Since then:* The locator in Hatcher is corrected, and the claim says that Lean assumes less.
+- Source: Toda, Composition methods (1962), (5.8) (p. 43), with Lemma 5.4 (p. 41), for n = 4; his group contains the whole kernel
+- Read again on 2026-12-28 by a fresh agent (claude-opus-5-6): **confirmed**. True for every nu that generates a complement: if nu = +-nu_4 + E(y), then x becomes 2y +- x. (5.8) of Toda is already the integral statement, since his group contains the whole kernel. Hatcher takes the coordinates of the square from the table value of pi_8(S^5), which is a conclusion here; for them Toda is the source. *Since then:* The claim names the sign, and the place in Toda says that it is integral.
 
-In Lean (`UnstableStems.lean`, `Edge`, fingerprint `7dbf1a0f9b9e`):
+In Lean (`UnstableStems.lean`, `Edge`, fingerprint `fb2620d4b91f`):
 
 ```lean
 def Edge (j : ℕ) (w : X (j + 1) j) : Prop :=
   ∀ y, E (j + 1) j y = 0 ↔ y ∈ AddSubgroup.zmultiples w
 
   edge₄ : Edge X E 2 (2 • ν - E 3 1 ν')
-
-  edge₅ : Edge X E 3 w₅
 ```
 
 <details><summary>The comment in Lean</summary>
@@ -7229,46 +7186,19 @@ def Edge (j : ℕ) (w : X (j + 1) j) : Prop :=
 
 </details>
 
-## `nu-prime`
-
-On pi_7(S^5) at 2, P to pi_5(S^2) is zero. H: pi_6(S^3) -> pi_6(S^5) is onto, by H(nu') = eta_5. An element x of the 2-primary part of pi_6(S^3) with H(x) not zero has 2x not zero, as 2 nu' = eta_3^3 is not zero.
-
-- Kind: print
-- Used in: `unstable_stems_three_four`
-- Source: Toda, Composition methods (1962), (5.3) (p. 40); Proposition 5.6 and its proof (p. 42)
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. The elements with H not zero are +-nu', so the last statement is true for all of them. With the count it is exactly the choice of Z/4 over (Z/2)^2. Two of the hypotheses follow from others: P = 0 from H(nu' eta_6) = eta_5^2, and 2 nu' not zero from the count and the order of nu'.
-
-In Lean (`UnstableStems.lean`, `Inputs.P₃₂`, fingerprint `65797b265812`):
-
-```lean
-  P₃₂ : ehp₃₂.P = 0
-
-  H₃₂ : Function.Surjective ehp₃₂.H
-
-  two_nu' : ∀ x, ehp₃₂.H x ≠ 0 → 2 • x ≠ 0
-```
-
-<details><summary>The comment in Lean</summary>
-
-$`P = 0` on $`\pi_7(S^5)`: $`[\iota_2, \iota_2] = 2\eta_2`, and $`2\eta_2 \circ \eta_3^2 = 0`.
-
-</details>
-
 ## `pi-7-3`
 
-On 2-primary parts P: pi_8(S^5) -> pi_6(S^2) is onto, by P(nu_5) = +-(eta_2 nu'), and H: pi_7(S^3) -> pi_7(S^5) is onto, by H(nu' eta_6) = eta_5^2.
+On 2-primary parts P: pi_8(S^5) -> pi_6(S^2) is onto, by P(nu_5) = +-(eta_2 nu').
 
 - Kind: print
 - Used in: `unstable_stems_three_four`
-- Source: Toda, Composition methods (1962), Lemma 5.7 and (5.7) (p. 43)
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. P from Z/8 to Z/4 and H to Z/2 are onto, both on that page. With the order 4 of pi_6(S^2) at 2 this gives the order of pi_7(S^3) at once; the value of pi_8(S^5) is not assumed.
+- Source: Toda, Composition methods (1962), Lemma 5.7 with its proof (p. 43)
+- Read again on 2026-12-28 by a fresh agent (claude-opus-5-6): **confirmed**. The proof of Lemma 5.7 says that the 2-primary part of pi_6(S^2) is the image of his Delta. Given exactness the statement says that E is zero there, so it does not depend on the choice of P. *Since then:* The place was given as (5.7), which is another formula; it is corrected.
 
-In Lean (`UnstableStems.lean`, `Inputs.P₄₂`, fingerprint `56b320fe4447`):
+In Lean (`UnstableStems.lean`, `Inputs.P₄₂`, fingerprint `f7635bad2854`):
 
 ```lean
   P₄₂ : Function.Surjective ehp₄₂.P
-
-  H₄₂ : Function.Surjective ehp₄₂.H
 ```
 
 <details><summary>The comment in Lean</summary>
@@ -7298,55 +7228,77 @@ $`P(\eta_9) = [\iota_4, \iota_4] \circ \eta_7 = E\nu' \circ \eta_7 \neq 0`.
 
 </details>
 
-## `nu-4`
+## `nu-prime`
 
-pi_7(S^4) is the direct sum of the suspensions from pi_6(S^3) and an infinite cyclic group generated by the Hopf map nu_4. The element x of the card ehp-edge has an order divisible by 4. pi_6(S^3) is finite (Serre).
+The element x of pi_6(S^3) in the card ehp-edge has an order divisible by 4: its 2-primary part is a generator, +-nu' for Toda, and 2 nu' = eta_3^3 is not zero.
 
 - Kind: print
 - Used in: `unstable_stems_three_four`
-- Source: Toda, Composition methods (1962), p. 37, the text before Proposition 4.4, the splitting of the whole groups; Lemma 5.4 (p. 41); Proposition 5.6 (p. 42), the order of nu'; (4.2) (p. 34), finiteness, after Serre
-- Source: this atlas, HopfSplitting.lean, bijective_coprod: the splitting is proved in Lean, but not in this form
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. True, but the source named then, (5.6), is about the 2-primary groups, and the statement is about the whole pi_7(S^4). The integral statement is on p. 37, before Proposition 4.4. The splitting should follow from bijective_coprod in Lean, so this hypothesis looks removable; no proof was written. *Since then:* The card now cites p. 37, which we read on the page image, and (4.2) for the finiteness.
+- Source: Toda, Composition methods (1962), (5.3) (p. 40); Proposition 5.6 and its proof (p. 42), the order of nu'; (5.8) (p. 43)
+- Read again on 2026-12-28 by a fresh agent (claude-opus-5-6): **confirmed**. True for every allowed nu: the 2-primary part of the element is an odd multiple of nu', of order 4, and the odd part may vary. Lean assumes only the divisibility; the rest of the claim is explanation.
 
-In Lean (`UnstableStems.lean`, `Inputs.ν_span`, fingerprint `cf2d430ed96c`):
+In Lean (`UnstableStems.lean`, `Inputs.order_ν'`, fingerprint `b74d0b056f00`):
 
 ```lean
-  ν_span : ∀ y, ∃ x, ∃ m : ℤ, y = E 3 1 x + m • ν
-
-  ν_free : ∀ m : ℤ, m • ν ∈ (E 3 1).range → m = 0
-
   order_ν' : 4 ∣ addOrderOf ν'
-
-  finite₃ : Finite (X 3 1)
 ```
 
 <details><summary>The comment in Lean</summary>
 
-It generates a complement of the suspensions in $`\pi_7(S^4)`.
+Its order is divisible by $`4`, as $`2\nu' = \eta_3^3 \neq 0`.
 
 </details>
 
-## `whitehead-5`
+## `ehp-five`
 
-The Whitehead square of iota_5 in pi_9(S^5) is not zero and has order 2; it is nu_5 eta_8. pi_9(S^5) is finite (Serre). Toda gets this value from pi_10(S^6) = 0, which is shown there by nu_6 eta_9 = 0. Given the other hypotheses, that the square is not zero is equivalent to pi_10(S^6) = 0 at 2, so for this group the theorem is no test.
+For n odd the EHP sequence is exact on the whole groups. It is used for n = 5 at two places: pi_11(S^6) -> pi_11(S^11) -> pi_9(S^5) -> pi_10(S^6), with the maps H, P and E. X k j stands for pi_{k+j+2}(S^{j+2}).
 
 - Kind: print
 - Used in: `unstable_stems_three_four`
-- Source: Toda, Composition methods (1962), (5.9) and (5.10) (p. 44); Proposition 5.8 (p. 43), the order; (4.2) (p. 34), finiteness, after Serre
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **partly**. True and in the source, but given the other hypotheses it is equivalent to pi_10(S^6) = 0 at 2, and Toda argues in the other direction. An independent source would be that there is no map from S^11 to S^6 of Hopf invariant one, as 6 is not a power of 2 (Adem; Hatcher, Theorem 4L.9); the step from the Whitehead square to such a map is standard and was not looked up. *Since then:* The claim now says "equivalent" in place of "close to the conclusion".
+- Source: James, On the suspension sequence (1957), Theorem 1.1 (p. 74) and the exact sequence (1.10) (p. 77), where P is called Q
+- Source: Toda, Composition methods (1962), (2.11) (p. 22), where P is called Delta
+- Read again on 2026-12-28 by a fresh agent (claude-opus-5-6): **confirmed**. The indices are right, n = 5 is odd, and the groups are whole.
 
-In Lean (`UnstableStems.lean`, `Inputs.w₅_ne`, fingerprint `77ab66348ad4`):
+In Lean (`UnstableStems.lean`, `EdgeSequence`, fingerprint `2a3b5976f279`):
 
 ```lean
-  w₅_ne : w₅ ≠ 0
+structure EdgeSequence (j : ℕ) where
+  /-- The Hopf invariant $`H`. -/
+  H : X (j + 2) (j + 1) →+ X 0 (2 * j + 3)
+  /-- The map $`P`; it takes a generator to $`\pm[\iota_n, \iota_n]`. -/
+  P : X 0 (2 * j + 3) →+ X (j + 1) j
+  /-- Exactness at $`S^{2n+1}`. -/
+  exact_P : ∀ x, P x = 0 ↔ x ∈ H.range
+  /-- Exactness at $`S^n`. -/
+  exact_E : ∀ y, E (j + 1) j y = 0 ↔ y ∈ P.range
 
-  two_w₅ : 2 • w₅ = 0
-
-  finite₅ : Finite (X 4 3)
+  seq₅ : EdgeSequence X E 3
 ```
 
 <details><summary>The comment in Lean</summary>
 
-It is not zero. With `edge₅` and the group $`\pi_9(S^5)` this is equivalent to $`\pi_{10}(S^6) = 0` at $`2`.
+*The sequence at the edge of the stable range, for* $`n` *odd*: $$`\pi_{2n+1}(S^{n+1}) \xrightarrow{H} \pi_{2n+1}(S^{2n+1}) \xrightarrow{P} \pi_{2n-1}(S^n) \xrightarrow{E} \pi_{2n}(S^{n+1})` with $`n = j + 2`. For $`n` odd it is exact on the whole groups.
+
+</details>
+
+## `hopf-six`
+
+The image of H: pi_11(S^6) -> pi_11(S^11) = Z consists of the even numbers. The value 2 is the one of [iota_6, iota_6], up to sign; the value 1 does not occur, as 6 is not a power of 2 (Adem). With the card ehp-five it follows in Lean that the Whitehead square of iota_5, which is P of a generator up to sign, is not zero and has order 2. Nothing about pi_10(S^6) is used for this.
+
+- Kind: print
+- Used in: `unstable_stems_three_four`
+- Source: James, On the suspension sequence (1957), p. 97, before Theorem 7.5, for the value 1 (after Adem); p. 98, the proof of Lemma 7.6, for the value 2; H is the Hopf invariant, before (1.9)
+- Source: Hatcher, Algebraic Topology, p. 428, before Proposition 4B.1, and p. 474, the value 2; the proof of Theorem 4L.9 (p. 497) shows the value 1 to be impossible, applied to the cofibre of the map
+- Read again on 2026-12-28 by a fresh agent (claude-opus-5-6): **confirmed**. The image is exactly the even numbers. Theorem 4L.9 excludes every odd value: mod 2 the cofibre would have a truncated polynomial algebra on a class of degree 6. James only quotes Adem; Hatcher proves it. This holds for any H and P that make the sequence exact. No circle: none of these places uses pi_10(S^6). Toda, (5.10), would be one, and the card does not cite it.
+
+In Lean (`UnstableStems.lean`, `Inputs.even₆`, fingerprint `86a244f1bbb6`):
+
+```lean
+  even₆ : ∀ x, x ∈ seq₅.H.range ↔ ∃ y, x = 2 • y
+```
+
+<details><summary>The comment in Lean</summary>
+
+The Hopf invariants of the maps $`S^{11} \to S^6` are the even numbers: $`2` is the one of $`[\iota_6, \iota_6]`, and $`1` does not occur (Adem).
 
 </details>

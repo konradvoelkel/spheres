@@ -289,6 +289,7 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `LoopPowers.lean` | For `n` even: the powers of the class of degree `n` on `ΩSⁿ⁺¹` detect its homology over a field of characteristic zero, since `ρ^*(xʲ) = 1 × xʲ + j (s × xʲ⁻¹)` |
 | `RationalOddSpheres.lean` | Serre: for `n ≥ 3` odd and `k > n` the group `πₖ(Sⁿ)` is torsion, and every `K(ℤ, n)` has the rational homology of `Sⁿ` |
 | `RationalSpheres.lean` | Serre: `πᵢ(Sⁿ)`, `i ≥ 2`, is torsion unless `i = n`, or `n` is even and `i = 2n - 1`, where `πᵢ(Sⁿ) ⊗ ℚ ≅ ℚ`; the stable stems of positive degree are torsion |
+| `StableStemTorsion.lean` | Every element of a stable stem of positive degree has finite order, from `RationalSpheres.lean` |
 | `SphereReflection.lean` | A linear isometry of determinant `-1` fixing the base point acts on `π_n(Sⁿ)` by inversion: the case `det = -1` of `ForTauCeti/AlgebraicTopology/Sphere/ReflectionMap.lean`; needed by E4b |
 
 ### `Theory/Equivariant/`: $C_2$-equivariant homotopy
@@ -730,7 +731,7 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `ImagesAndLayers.lean` | A lower bound for the order of an image from rows of a table and their reading (`Reading`: a row, and separately that its target is not hit), and groups with two layers: `|G| = p^(n+2k)`, `p²G = 0`, `|pG| = p^k` give `(ℤ/p)^n × (ℤ/p²)^k` |
 | `Rows.lean` | A table of an Adams spectral sequence as a list of rows: filtration, and whether the class is permanent, hit by a `d_r` or supports one (`HasRows`); the orders on all pages and of the limit |
 | `TwoPrimary110.lean` | *Conditional:* the 2-primary part of the stem 110 is `(ℤ/2)⁸ × (ℤ/4)²`, if the 73 rows of Lin, Wang and Xu, two multiplications by 2, ten rows for `S/2` and a detection in tmf hold (`twoPrimary_stableStem_110`) |
-| `Stem110.lean` | *Conditional:* the statement of the atlas entry on the whole stem 110 from the hypotheses at 2 and at 3, finiteness, and that no prime `p ≥ 5` occurs (`stableStem_110`) |
+| `Stem110.lean` | *Conditional:* the statement of the atlas entry on the whole stem 110 from the hypotheses at 2 and at 3, and that no prime `p ≥ 5` occurs (`stableStem_110`) |
 | `ModelPieces.lean` | Small spectral sequences to build models from: one group, one isomorphism `d_r`, sums |
 | `RowsModel.lean` | Every table of rows has a model (`exists_hasRows`): Lean never notices a wrong row |
 | `TwoPrimary110Model.lean` | The hypotheses of `TwoPrimary110.lean` do not contradict each other (`exists_model_twoPrimary_110`), and without the detection in tmf they allow an element of order 8 (`exists_model_order_eight`) |
@@ -773,7 +774,7 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `TwoPrimary96Model.lean` | The hypotheses at 2 for the stem 96 do not contradict each other |
 | `TwoPrimary102.lean` | *Conditional:* the 2-primary part of the stem 102 is `ℤ/4 × (ℤ/2)⁷` |
 | `TwoPrimary102Model.lean` | The hypotheses at 2 for the stem 102 do not contradict each other |
-| `WholeStems.lean` | *Conditional:* a finite abelian group from its 2-primary part and its odd part (`HasOddPart`, a hypothesis), and the whole stems 86, 93, 94, 96 and 102 |
+| `WholeStems.lean` | *Conditional:* a stable stem from its 2-primary part and its odd part (`HasOddPart`, a hypothesis), and the whole stems 86, 93, 94, 96 and 102 |
 | `TwoPrimaryOrders.lean` | *Conditional:* bounds for the orders of the 2-primary stems 91 to 127, from four counts for each stem, in four versions, and four pairs of neighbouring orders that determine each other, with models |
 | `TwoPrimary124.lean` | *Conditional:* the 2-primary part of the stem 124 is one of five groups, and with one more hypothesis one of three, with a model of each |
 | `TwoPrimary123.lean` | *Conditional:* the 2-primary part of the stem 123 is one of three groups, with a model of each |
@@ -798,7 +799,7 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `TwoPrimaryTwoTowers.lean` | *Conditional:* two groups are left at 2 in the stems 74, 78 and 81; the 2-primary part of the stem 85 is `(ℤ/2)⁵ × (ℤ/4)²`, with a map to the cofibre of τ |
 | `WholeStemsLow.lean` | *Conditional:* the odd parts added to the 65 stems of `CompleteStems.lean` whose group is found there |
 | `WholeStemsTo85.lean` | *Conditional:* the whole stems 47, 63, 66, 67, 69, 72, 73, 77, 80 and 85 |
-| `TwoPart.lean` | 2-primary parts of maps, products and finite groups, and counting along an exact sequence |
+| `TwoPart.lean` | 2-primary parts of maps and products, and counting along an exact sequence |
 | `UnstableStems.lean` | *Conditional:* six known unstable groups at 2, from `π₆(S³)` to `π₁₀(S⁶)`, by the EHP sequence; what Lean knows about spheres is used and proved (`known_spheres`) |
 | `UnstableStemsModel.lean` | These hypotheses do not contradict each other |
 

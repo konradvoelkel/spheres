@@ -635,7 +635,8 @@ other prime occurs. None of them is proved in Lean. -/
 theorem stableStem_105 (h₀ : OnlyTwoAndThree (StableStem 105))
     (h₃ : NoThree105) (H : Stem105Two (TwoPrimaryStem 105)) :
     Nonempty (StableStem 105 ≃+ (Fin 6 → ZMod 2)) := by
-  obtain ⟨e⟩ := nonempty_addEquiv_prod_primaryComponent h₀
+  obtain ⟨e⟩ := nonempty_addEquiv_prod_primaryComponent
+    (addOrderOf_stableStem_ne_zero (by norm_num)) h₀
   obtain ⟨e₂⟩ := twoPrimary_stableStem_105 H
   have h : Subsingleton (ThreePrimaryStem 105) := by
     refine ⟨fun a b ↦ ?_⟩

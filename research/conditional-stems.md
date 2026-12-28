@@ -250,7 +250,7 @@ wrong row can be noticed by a contradiction. Sixteen wrong inputs, run once on c
 
 A row that is not permanent does not matter for the count, as the lines "without the row" show; that is as it should be, since only the permanent ones carry the group.
 
-*The whole stem* (`stableStem_110` in `Stem110.lean`): the conclusion is word for word the statement of the entry `classical_stable_pi_110`. Its hypotheses are the seven above, those of §3 for 110, that the group is finite (Serre), and that no element has
+*The whole stem* (`stableStem_110` in `Stem110.lean`): the conclusion is word for word the statement of the entry `classical_stable_pi_110`. Its hypotheses are the seven above, those of §3 for 110, and that no element has
 prime order $p\ge5$ (Ravenel, Theorems 1.1.13 and 1.1.14; the second reaches to the dimension $3pq-6$, which is 114 for $p=5$).
 
 ## 11. The reader: all stems with complete rows
@@ -362,7 +362,7 @@ The last field is not needed by a proof. It forbids entering a row of jump 0 und
 | 7 | its four rows of jump 0, in the filtrations 8, 9, 10, 10 (`lifts109`) | table, **and computed again** | LWX, `cofseq_S0__C2__S0.csv`; `scripts/conditional_map.py` |
 | 8 | one multiplication by 2, from filtration 13 to 15 (`tower`) | table, about homotopy | the same file |
 
-The whole stem needs also the hypotheses of §3 for 109 at 3, finiteness, and that no prime $p\ge5$ occurs.
+The whole stem needs also the hypotheses of §3 for 109 at 3, and that no prime $p\ge5$ occurs.
 
 **The deduction of $d_5(D_{11})\ne0$.**
 
@@ -458,7 +458,7 @@ It also solved for all $d_5$ of the range at once, from five printed ones, and f
 | 6 | how $h_0a$ and $d_2(a)$ are read in the tower (`DoublingStep.reads`, `DoublingStep.lifts`) | **ours**, from standard facts | the proof in `stems-push.md` §12 |
 | 7 | one class of $S/2$ in $(108,8)$, with $d_5\ne0$ (`card_moore`, `diff_moore`) | table, one machine proof | LWX, `C2_AdamsE2_ss.csv`, level 9995 |
 
-At 3: the hypotheses of §3, and that $d_9$ from $(108,4)$ to $(107,13)$ is zero, since the class is the product $\beta_2\beta_{6/3}$ (`D9Zero`). For the whole stem also finiteness and nothing at $p\ge5$.
+At 3: the hypotheses of §3, and that $d_9$ from $(108,4)$ to $(107,13)$ is zero, since the class is the product $\beta_2\beta_{6/3}$ (`D9Zero`). For the whole stem also nothing at $p\ge5$.
 
 **What Lean deduces.**
 
@@ -522,7 +522,7 @@ Each has its own file `TwoPrimary‹n›.lean` with the hypotheses, a model in `
 | 96 | $\mathbb Z/8\oplus(\mathbb Z/4)^2\oplus(\mathbb Z/2)^3$ | $\lvert2G\rvert=2^4$ and $4G=\{0,4\delta\}$ | $\Delta_1g_2$ and $ph_6$ permanent; $4\delta\ne0$, from computed tables over $\mathbb C$ (ours) |
 | 102 | $\mathbb Z/4\oplus(\mathbb Z/2)^7$ | an element of filtration 13 has order 2, by its product with $\nu$; all doubles are multiples of $2\sigma\beta$ | $\Delta_1g_2$ permanent; what happens to $x_{103,7}$ (ours) |
 
-*A tool:* a finite abelian $p$-group is known from the orders of its multiples $p^jG$ (`GroupInvariants.lean`). *The odd parts* are hypotheses, as they stand in Ravenel (`HasOddPart`); Lean adds that a finite abelian group is the sum of the two parts.
+*A tool:* a finite abelian $p$-group is known from the orders of its multiples $p^jG$ (`GroupInvariants.lean`). *The odd parts* are hypotheses, as they stand in Ravenel (`HasOddPart`); Lean adds that the stem is the sum of the two parts. That the stem is finite is no hypothesis: the sum needs only that every element has finite order, which is a theorem (Serre; `addOrderOf_stableStem_ne_zero`).
 
 ## 19. The rows for the top cell of $S/2$
 
@@ -709,11 +709,34 @@ The stems without a theorem on the group, and 104, 123 and 124, with the range o
 | $\pi_9(S^5)$ | $\mathbb Z/2$ | the count, with $P(\eta_9)\neq0$ |
 | $\pi_{10}(S^6)$ | 0 | $[\iota_5,\iota_5]\neq0$ generates the kernel of $E$ |
 
-- **More is real here than in the stable theorems.** The groups and the suspension are those of the spheres. $\pi_{n+1}(S^n)$ and $\pi_{n+2}(S^n)$, Freudenthal's theorem and the splittings of $S^2$ and $S^4$ are theorems, collected in `known_spheres`. $H$ and $P$ do not exist in Lean, so the pieces of the sequence are hypotheses.
+- **More is real here than in the stable theorems.** The groups and the suspension are those of the spheres. $\pi_{n+1}(S^n)$ and $\pi_{n+2}(S^n)$, Freudenthal's theorem, the splittings of $S^2$ and $S^4$, a Hopf class $\nu\in\pi_7(S^4)$ that generates a complement of the suspensions, and that $\pi_6(S^3)$ is torsion (Serre) are theorems, collected in `known_spheres`. $H$ and $P$ do not exist in Lean, so the pieces of the sequence are hypotheses.
 - **The count** (`EHPAt.card`) is one line: $|\pi_{i+1}(S^{n+1})|\cdot|\operatorname{im}P|=|\pi_i(S^n)|\cdot|\operatorname{im}H|$. It gives orders; for groups each place needs its own input.
-- **A trap.** Taking 2-primary parts is not exact on sequences with an infinite group. The sequence cannot be assumed everywhere in this form: before $\pi_{10}(S^6)$ comes $\pi_{11}(S^{11})=\mathbb Z$, with 2-primary part 0, and the group would come out as $\mathbb Z/2$. At two places the kernel of $E$ is therefore a hypothesis about whole groups (`Edge`).
-- **No test for $\pi_{10}(S^6)$.** Given the other hypotheses, $[\iota_5,\iota_5]\neq0$ is equivalent to $\pi_{10}(S^6)=0$ at 2, and Toda reads it off from that group. The reader of the cards names an independent way: if the square were 0, there would be a map $S^{11}\to S^6$ of Hopf invariant one, which Adem excludes. We have not looked up all its steps.
-- **More hypotheses than needed.** By the same reader: $2\nu'\neq0$ follows from the count and the order of $\nu'$, $P=0$ on $\pi_7(S^5)$ from $H(\nu'\eta_6)=\eta_5^2$, and the splitting of $\pi_7(S^4)$ should follow from what is proved in `HopfSplitting.lean`. Open: to remove them.
+- **A trap.** Taking 2-primary parts is not exact on sequences with an infinite group. The sequence cannot be assumed everywhere in this form: before $\pi_{10}(S^6)$ comes $\pi_{11}(S^{11})=\mathbb Z$, with 2-primary part 0, and the group would come out as $\mathbb Z/2$. At two places the hypothesis is therefore about whole groups: the kernel of $E$ for $n=4$ (`Edge`), and the sequence itself for $n=5$ (`EdgeSequence`), which James has on the whole groups for $n$ odd.
+- **$[\iota_5,\iota_5]\neq0$ from the Hopf invariant.** Toda reads it off from $\pi_{10}(S^6)=0$, which would be a circle here. James (1957, pp. 97–98) has another way: $P$ takes a generator of $\pi_{11}(S^{11})$ to the square, its kernel is the image of $H$ on $\pi_{11}(S^6)$, and this image is the even numbers, as there is no map $S^{11}\to S^6$ of Hopf invariant one (Adem; 6 is not a power of 2). So the square is not zero, has order 2, and $\pi_{10}(S^6)=0$ at 2 is a conclusion.
 - There is a model of all hypotheses, with the groups of the table.
+
+**What was removed on 2026-12-28.**
+
+| Hypothesis | Why it is not needed |
+|---|---|
+| $P=0$ on $\pi_7(S^5)$, $H$ onto $\pi_6(S^5)$, $2x\neq0$ if $H(x)\neq0$ | $\pi_6(S^3)$ has an element of order 4; then the count leaves one possibility |
+| $H$ onto $\pi_7(S^5)$ | if not, the counts would leave nothing of $\pi_9(S^5)$ at 2, but $[\iota_5,\iota_5]\neq0$ is there. So $\pi_7(S^3)$ rests on the Hopf invariant too |
+| $\nu$ generates a complement of the suspensions in $\pi_7(S^4)$ (two hypotheses) | a theorem, from `HopfSplitting.bijective_coprod` |
+| $\pi_6(S^3)$ and $\pi_9(S^5)$ are finite | the first is torsion, by our proof of Serre's theorem, and that is enough; the second is not used |
+| $[\iota_5,\iota_5]$ is not zero, has order 2 and generates the kernel of $E$ | the sequence for $n=5$ and the Hopf invariants on $\pi_{11}(S^6)$, both assumed now |
+| every whole stem is finite (`HasOddPart`, `OnlyTwoAndThree`; not only here) | the stems of positive degree are torsion, by the same theorem |
+
+**What stays, and why.**
+
+| Hypothesis | Why |
+|---|---|
+| the pieces of the sequence | $H$ and $P$ would have to be built in Lean |
+| $P$ onto $\pi_6(S^2)$ (`P₄₂`) | the count allows other orders of $\pi_7(S^3)$; the reason is a composition, $P(\nu_5)=\pm\eta_2\nu'$ |
+| $P$ injective on $\pi_{10}(S^9)$ (`P₄₄`) | equivalent to the order 2 of $\pi_9(S^5)$ at 2, given the rest; the reason is a composition too |
+| the order of $\nu'$ (`order_ν'`) | it decides $\mathbb Z/4$ against $(\mathbb Z/2)^2$ |
+| $[\iota_4,\iota_4]=\pm(2\nu_4-E\nu')$ (`edge₄`) | it decides $\pi_8(S^5)$; Whitehead products do not exist in our Lean files |
+| the Hopf invariants on $\pi_{11}(S^6)$ (`even₆`) | needs Steenrod squares on the cohomology of spaces |
+
+**The other cards.** We went through the claims and the fields of all of them for the same question. Besides finiteness one is a conclusion of another conditional theorem: that 4 kills the 2-primary stem 102 (`exponent-102`, used for the stem 95). It stays, since the hypotheses of `twoPrimary_stableStem_102` in its place would be more. The rows of the tables, the products and the lifts are data for one place each; none was found to follow from the others. This was a reading, not a proof that none does.
 
 **What it says about the stems 33 to 50.** The count carries over as it stands. The work is in the input: for each place the images of $P$ and $H$, which come from Baer's data and arguments of ours. For a table of hundreds of places they would have to be written by a program, as in §11, with the open places named. Not built.

@@ -112,7 +112,7 @@ Step 4 is not done in Lean; the blind test of the ledger to the stem 108 was don
 | Hypothesis | Could it be proved? | What it needs |
 |---|---|---|
 | exactness for $S/2$ | in reach, I think | the long exact sequence of a cofibre for the stable stems of the atlas; not looked into |
-| $\pi_{110}$ finite | known theorem | Serre's theorem in Lean; does not exist as far as we know |
+| $\pi_{110}$ finite | done 2026-12-28: not needed | it is enough that the stems are torsion, which is proved (`StableStemTorsion.lean`) |
 | nothing at $p\ge5$ | no | the same machinery as at 3 |
 | $E_2$ from Ext | not at this range | Ext is proved for $t\le30$; the stem 110 needs $t$ up to 164. The compiled checker is thought plausible to 100 (`verified-programs.md`) |
 | convergence | no, for now | the Adams spectral sequence in Lean; part of the roadmaps of Tau Ceti |

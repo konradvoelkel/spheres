@@ -3,18 +3,16 @@ import AtlasOfSpheres.Theory.Conditional.WholeStems
 /-!
 # The 2-primary part of an abelian group
 
-What the theorems on unstable groups need: the 2-primary part of a map, of a product, and of a
-finite group whose order is known.
+What the theorems on unstable groups need: the 2-primary part of a map and of a product, and orders.
 
 * `twoMap`: a homomorphism on the 2-primary parts.
 * `twoEquiv`, `twoProd`: isomorphic groups, and products.
-* `card_two`: the order of the 2-primary part is the 2-part of the order.
 * `card_mul_card`: *counting along an exact sequence.*
 * `nonempty_addEquiv_zmod`: a group of order $`n` with an element of order $`n`.
 
 ## Generality
 
-Any abelian groups; the prime is $`2`, since `oddPart` is written for it.
+Any abelian groups; the prime is $`2`.
 -/
 
 namespace AtlasOfSpheres.Conditional
@@ -68,39 +66,6 @@ lemma card_two_of_zmod (h : Nonempty (A ≃+ ZMod 2)) : Nat.card (Two A) = 2 := 
   obtain ⟨e⟩ := h
   obtain ⟨f⟩ := nonempty_two_of_zmod e
   rw [Nat.card_congr f.toEquiv, Nat.card_zmod]
-
-/-- *The order of the 2-primary part*: the 2-part of the order. -/
-theorem card_two {k m : ℕ} (h : Nat.card A = 2 ^ k * m) (hm : Odd m) :
-    Nat.card (Two A) = 2 ^ k := by
-  have : Finite A := Nat.finite_of_card_ne_zero (by rw [h]; positivity [hm.pos])
-  have : Finite (oddPart A) := inferInstance
-  obtain ⟨e⟩ := nonempty_addEquiv_prod_oddPart (G := A)
-  have h1 : Nat.card (Two A) * Nat.card (oddPart A) = 2 ^ k * m := by
-    rw [← Nat.card_prod, ← Nat.card_congr e.toEquiv, h]
-  have h2 : IsAddPGroup 2 (Two A) := fun x ↦ by
-    obtain ⟨n, hn⟩ := mem_two.1 x.2
-    exact ⟨n, Subtype.ext hn⟩
-  obtain ⟨l, hl⟩ := h2.exists_card_eq
-  have h3 : Odd (Nat.card (oddPart A)) := by
-    rw [← Nat.not_even_iff_odd, even_iff_two_dvd]
-    intro h4
-    obtain ⟨x, hx⟩ := exists_prime_addOrderOf_dvd_card' 2 h4
-    obtain ⟨n, hn, hx'⟩ := x.2
-    have h5 : addOrderOf x ∣ n := addOrderOf_dvd_of_nsmul_eq_zero (Subtype.ext hx')
-    exact Nat.not_even_iff_odd.2 hn (even_iff_two_dvd.2 (hx ▸ h5))
-  rw [hl] at h1 ⊢
-  have h4 : 2 ^ l ∣ 2 ^ k :=
-    (Nat.Coprime.pow_left l (Nat.coprime_two_left.2 hm)).dvd_of_dvd_mul_right (Dvd.intro _ h1)
-  have h5 : 2 ^ k ∣ 2 ^ l :=
-    (Nat.Coprime.pow_left k (Nat.coprime_two_left.2 h3)).dvd_of_dvd_mul_right (Dvd.intro _ h1.symm)
-  exact Nat.dvd_antisymm h4 h5
-
-/-- The order of a finite group and of its 2-primary part. -/
-theorem exists_card_eq_two_mul [Finite A] : ∃ m, Odd m ∧ Nat.card A = Nat.card (Two A) * m := by
-  obtain ⟨k, m, h2, h⟩ := Nat.exists_eq_pow_mul_and_not_dvd (Nat.card_pos (α := A)).ne' 2
-    (by decide)
-  have hm : Odd m := Nat.not_even_iff_odd.1 fun h ↦ h2 (even_iff_two_dvd.1 h)
-  exact ⟨m, hm, by rw [card_two h hm, h]⟩
 
 /-- *Counting along an exact sequence* $`A \to B \to C \to D`: the order of $`C` times that of the
 image of $`A` is the order of $`B` times that of the image in $`D`. -/

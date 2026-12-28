@@ -274,7 +274,8 @@ theorem stableStem_109 (h₀ : OnlyTwoAndThree (StableStem 109))
     (C₃ : ConvergesTo E₃ 109 (ThreePrimaryStem 109)) (hx : Lifts109 C₃) :
     Nonempty (StableStem 109 ≃+
       (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 3 × ZMod 3 × ZMod 3)) := by
-  obtain ⟨e⟩ := nonempty_addEquiv_prod_primaryComponent h₀
+  obtain ⟨e⟩ := nonempty_addEquiv_prod_primaryComponent
+    (addOrderOf_stableStem_ne_zero (by norm_num)) h₀
   obtain ⟨e₂⟩ := twoPrimary_stableStem_109 H
   obtain ⟨e₃⟩ := threePrimary_stableStem_109 h₃ C₃ hx
   obtain ⟨f⟩ := nonempty_addEquiv_of_card (p := 2) (n := 4)
