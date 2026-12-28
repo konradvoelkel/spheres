@@ -10963,6 +10963,7 @@ rules:
       date: '2026-12-24'
       note: >-
         Read in the versions named, in the text layer.  Our step: complex points with conjugation.
+    lean_weaker: 'It leaves out the cells with $a=b$, where Lean has only a pointed set.'
     added: '2026-12-24'
   - id: c2spin_8_splitting
     atlas: c2_spin
@@ -10983,6 +10984,7 @@ rules:
       date: '2026-12-24'
       note: >-
         Read in the versions named, in the text layer.  Our step: complex points with conjugation.
+    lean_weaker: 'It leaves out the cells with $a=b$, where Lean has only a pointed set.'
     added: '2026-12-24'
   - id: c2exc_g2_weight_0
     atlas: c2_exceptional
@@ -14166,6 +14168,7 @@ map_rules:
       date: '2026-12-24'
       note: >-
         Read in the versions named, in the text layer. 
+    lean_weaker: 'It says only that an isomorphism of the groups with involution exists, not which one.'
     added: '2026-12-24'
   - id: c2sp_in_c2spin_iso
     title: '$\operatorname{Sp}(1)=\operatorname{Spin}(3)$, $\operatorname{Sp}(2)=\operatorname{Spin}(5)$, with involution'
@@ -14184,6 +14187,7 @@ map_rules:
       date: '2026-12-24'
       note: >-
         Read in the versions named, in the text layer. 
+    lean_weaker: 'It says only that an isomorphism of the groups with involution exists, not which one.'
     added: '2026-12-24'
   - id: complex_mexc_g2_iso
     title: Complex realization of $G_2$
@@ -24010,6 +24014,7 @@ families:
         Theorems A and B and the standing assumption read on the page images of pp. 1–3 of arXiv 2612.28733v1; the proofs
         (Sections 2–5) not read. A single-author preprint of 2026-12-17, not refereed; the paper says ChatGPT was used for
         arguments and drafting.
+    lean_weaker: 'It has the abelianization and the nilpotence class, not the description of the commutator subgroup $\gamma_2$.'
     added: '2026-12-22'
   - id: pi1_s1_gm_odd
     atlas: motivic_unstable
@@ -24051,6 +24056,7 @@ families:
         Theorems A and B and the standing assumption read on the page images of pp. 1–3 of arXiv 2612.28733v1; the proofs
         (Sections 2–5) not read. A single-author preprint of 2026-12-17, not refereed; the paper says ChatGPT was used for
         arguments and drafting.
+    lean_weaker: 'It has the abelianization and the nilpotence class, not the description of the commutator subgroups $\gamma_2$ and $\gamma_3$.'
     added: '2026-12-22'
   - id: abh_first_stem_punctured
     atlas: motivic_unstable
@@ -31105,6 +31111,7 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. The source gives no extension class.
+    lean_weaker: 'In Lean $\mathbf{T}_{n+1}$ is a cokernel of a map of homotopy sheaves; it does not say that this is the fibre product.'
     added: '2026-12-24'
   - id: msl_first_unstable_odd
     atlas: motivic_sl
@@ -31132,6 +31139,7 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. For $n>3$ no source read gives the extension class.
+    lean_weaker: 'In Lean $\mathbf{S}_{n+1}$ is a cokernel of a map of homotopy sheaves; it does not say that this is a quotient of $\KM_{n+1}/n!$, nor that the sequence does not split for $n=3$.'
     added: '2026-12-24'
   - id: msl_first_unstable_even_contracted
     atlas: motivic_sl
@@ -31158,6 +31166,7 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. 
+    lean_weaker: 'In Lean $\mathbf{T}_{n+1}$ is a cokernel of a map of homotopy sheaves; it does not say that this is the fibre product.'
     added: '2026-12-24'
   - id: msl_first_unstable_odd_contracted
     atlas: motivic_sl
@@ -31184,6 +31193,7 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. 
+    lean_weaker: 'In Lean $\mathbf{S}_{n+1}$ is a cokernel of a map of homotopy sheaves; it does not say that this is a quotient of $\KM_{n+1}/n!$.'
     added: '2026-12-24'
   - id: msl_first_unstable_odd_milnor
     atlas: motivic_sl
@@ -31845,6 +31855,7 @@ families:
       date: '2026-12-25'
       note: >-
         Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact. For $m$ even the source is corrected (2026-12-26): the map from the next Stiefel variety is multiplication by $\eta$, not $0$; the argument is ours, with Lemma 3.5 of Asok–Fasel (1204.4538v3, p. 14).
+    lean_weaker: 'In Lean $\mathbf{D}_m$ is a cokernel of a map of homotopy sheaves; it does not say which sheaf this is a quotient of.'
     added: '2026-12-25'
   - id: mspin_first_unstable_contracted
     atlas: motivic_spin
@@ -31877,6 +31888,7 @@ families:
       date: '2026-12-25'
       note: >-
         Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact. For $m$ even the source is corrected (2026-12-26): the map from the next Stiefel variety is multiplication by $\eta$, not $0$; the argument is ours, with Lemma 3.5 of Asok–Fasel (1204.4538v3, p. 14).
+    lean_weaker: 'In Lean $\mathbf{D}_m$ is a cokernel of a map of homotopy sheaves; it does not say which sheaf this is a quotient of.'
     added: '2026-12-25'
   - id: mspin_first_unstable_even
     atlas: motivic_spin
@@ -31910,6 +31922,7 @@ families:
       date: '2026-12-25'
       note: >-
         The source treats odd rank only; the case of even rank and the section are our own argument, given in the sketch, and no source was found for them. Two cases agree with what is known: for $m=3$, $\operatorname{Spin}_6=\operatorname{SL}_4$, the group $\pi_2=\mathbf{K}^{\mathrm{Q}}_3$ is an extension of $\mathbf{K}^{\mathrm{ind}}_3$ by $\KM_3$, a quotient of $\KMW_3$; for $m=4$, $\operatorname{Spin}_8\cong\operatorname{Spin}_7\times Q_7$ has $\KMW_4$ as a summand of $\pi_3$.
+    lean_weaker: 'In Lean $\mathbf{D}''_m$ is a cokernel of a map of homotopy sheaves; it does not say which sheaf this is a quotient of.'
     added: '2026-12-25'
   - id: mspin_first_unstable_even_contracted
     atlas: motivic_spin
@@ -31940,6 +31953,7 @@ families:
       date: '2026-12-25'
       note: >-
         The source treats odd rank only; the case of even rank and the section are our own argument, given in the sketch, and no source was found for them. Two cases agree with what is known: for $m=3$, $\operatorname{Spin}_6=\operatorname{SL}_4$, the group $\pi_2=\mathbf{K}^{\mathrm{Q}}_3$ is an extension of $\mathbf{K}^{\mathrm{ind}}_3$ by $\KM_3$, a quotient of $\KMW_3$; for $m=4$, $\operatorname{Spin}_8\cong\operatorname{Spin}_7\times Q_7$ has $\KMW_4$ as a summand of $\pi_3$.
+    lean_weaker: 'In Lean $\mathbf{D}''_m$ is a cokernel of a map of homotopy sheaves; it does not say which sheaf this is a quotient of.'
     added: '2026-12-25'
   - id: mspin_first_unstable_witt
     atlas: motivic_spin
@@ -32165,6 +32179,7 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the versions named, in the text layer.  Our step: $S^{i+b\sigma}$ has fixed cells up to dimension $i$ and free cells in the dimensions $i+1$ to $i+b$, which gives long exact sequences $\pi_{i+b}(G)\to\pi_{i+b\sigma}\to\pi_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$.
+    lean_weaker: 'It has finite $n$ only, not the stable group.'
     added: '2026-12-24'
   - id: c2sp_pi1
     atlas: c2_sp
@@ -32339,6 +32354,7 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the versions named, in the text layer.  Our step: $S^{i+b\sigma}$ has fixed cells up to dimension $i$ and free cells in the dimensions $i+1$ to $i+b$, which gives long exact sequences $\pi_{i+b}(G)\to\pi_{i+b\sigma}\to\pi_{i+(b-1)\sigma}\to\pi_{i+b-1}(G)$.
+    lean_weaker: 'It has finite $n$ only, not the stable group.'
     added: '2026-12-24'
   - id: c2sp_connected
     atlas: c2_sp
