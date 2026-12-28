@@ -33,8 +33,11 @@ How sure each statement is: **theorem** (proved in print, with the place), **our
 | the same, Example 8.12, p. 40 | $-\operatorname{Tr}\langle\delta\rangle$ | $+\operatorname{Tr}\langle-\delta\rangle$ | the same reason |
 | Isaksen 2020, after Corollary 1.2, p. 184 in print | the examples $h_0$ and $h_0^2$ | not in the domain of $M$, since $h_0^3x\neq0$ | certain. The hypothesis $h_1^3x=0$, which we first took for a misprint, is meant so |
 | the same, proof of Theorem 6.1, p. 189 | $h_1e_0v_3^3$ | $h_1e_0v_3^2$ | certain, by Theorem 1.1 |
+| Kylling, Röndigs, Østvær, last line of Theorem 5.1, p. 575 | $\mathbf{KQ}_{8k+2,2}$, $\mathbf{KQ}_{8k+3,2}$ | $8k+10$, $8k+11$ | that the print is wrong: certain ($\mathbb{Q}$, $k=0$ gives 4 for $\zeta(-3)$). The corrected index: from Table 9 |
+| the same, p. 508 | unknown when $\rho^2\neq0$ over imaginary quadratic fields | exactly when 2 splits | certain |
+| Levine, Raksit, pp. 1848–1849 | $\sqrt{-a_1}$; $\sqrt d$ | $\sqrt{-a_1/a_0}$; $\sqrt{\delta(z_i)}$ | certain |
 
-The published versions of the three papers were compared on 2026-12-28; all these places stand in print.
+The published versions of the three papers were compared on 2026-12-28; all these places stand in print, and all are entered. A second instance that had not seen our claims found the first six rows again, and the last three.
 
 Hornbostel and Naumann (math/0508466, Remark 11, p. 16) say that the $f$-invariant of $\beta_1$ in a paper of Laures lacks its second summand. That summand is $-\frac1p\bigl(\frac{E_{p-1}-1}{p}\bigr)^p$. Laures's paper is not compared.
 

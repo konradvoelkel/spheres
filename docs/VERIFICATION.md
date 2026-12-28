@@ -1319,3 +1319,8 @@ A second instance of Claude got the list of the products and the sources, with t
 
 - **`CarrickDavies2025`** (arXiv 2506.20507v3, 7 December 2026): pp. 1–7 and 22–26 read, Table 1 (p. 3) on the page image, the rest in the text layer; the proofs of §4 not read again. Table 1 has the same stems, orders and $J_0(3)$ column as v2. Used by `cd_192_periodic_order_8`, `_4` and `_2`, whose locators now name v3.
 - **Changed**: v2 counted 125 families. Remark 1.4 of v3 (p. 5) gives the count up, because some of the families may coincide. The counts are gone from our text; no stem and no order changes.
+## Log, 2026-12-28 (Claude, Opus 5.6): a blind reading of three papers
+
+- A second instance (Sonnet) read passages of the published versions of Kylling–Röndigs–Østvær 2020 (pp. 508–509, 574–575), Levine–Raksit 2020 (pp. 1847–1849) and Isaksen 2020 (pp. 184–185, 187–189). It was told neither our claims nor that there were any. It found all five entered corrections, with the same corrected text.
+- It found more. Three are entered, after we read the places and computed them again: `kro_2020_zeta_index`, `kro_2020_rho_squared`, `levine_raksit_2020_square_roots`. Not entered, as nothing hangs on them: Kylling–Röndigs–Østvær p. 508, "$d_q=0$ occurs only if $q$ is even" fails for $q=1$ and $F=\mathbb{Q}$; slips of wording on the same page and in Isaksen, p. 188.
+- Isaksen's Corollary 1.2 does not name the hypothesis $h_0^3x=0$; it is contained in the definition of $M$.
