@@ -60,8 +60,6 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 ### Faults
 
-- [ ] Security: apply the two prepared commits of the server repo (role `spheres`): first Trusted Types as report only, HSTS `includeSubDomains` and `/.well-known/`,
-  then, if the browser test against the live site is clean, the enforcing header.
 - [ ] Server repo: a redirect for `//about/` (answers 200).
 
 ### Accessibility (Google's Modern Web Guidance at `64a6d70`, read 2026-12-21; the quick fixes are in)
