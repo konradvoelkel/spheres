@@ -615,8 +615,8 @@ def test_the_split_groups_are_stated_on_their_motivic_spaces() -> None:
 
 
 def test_the_groups_with_an_involution_are_stated_on_their_c2_spaces() -> None:
-    """SU(n) and Sp(n) (EquivariantGroups.lean); like the spheres, a cell is a group for a - b ≥ 1, and a zero is one
-    point. Spin(n) and the exceptional groups have no C₂-space in Lean yet."""
+    """SU(n) and Sp(n) (EquivariantGroups.lean), Spin(n) (EquivariantSpin.lean) and the exceptional groups
+    (EquivariantExceptional.lean); like the spheres, a cell is a group for a - b ≥ 1, and a zero is one point."""
     blocks, skipped = L.inventory(DOM, PLAIN)
     by = {b.key: b for b in blocks}
     assert (
@@ -629,10 +629,35 @@ def test_the_groups_with_an_involution_are_stated_on_their_c2_spaces() -> None:
         == "Subsingleton (C2SUPi n.toNat b.toNat b.toNat)"
     )
     assert "NeZero" not in by["c2su_connected"].binders
-    left = {s.reason for s in skipped if s.category == "c2_group"}
-    assert left == {
-        "this compact group with an involution has no Lean definition"
-    }
+    assert (
+        by["c2exc_connected"].statement
+        == "Subsingleton (C2ExcPi n.toNat b.toNat b.toNat)"
+    )
+    assert (
+        "Additive (C2SpinPi 7 a.toNat b.toNat)"
+        in by["c2spin_8_splitting"].statement
+    )
+    # an exceptional isomorphism is not constructed: that there is one is a part of the statement
+    assert by["c2su_in_c2spin_iso"].statement == (
+        "∃ e : C2GroupIso (suInvolution n.toNat) (spinInvolution (3 * n.toNat / 2)), "
+        "Function.Bijective (e.onPi a.toNat b.toNat)"
+    )
+    assert by["stab_c2spin_iso"].statement == (
+        "Function.Bijective (stabC2Spin n.toNat a.toNat b.toNat)"
+    )
+    assert not [s for s in skipped if s.atlas.startswith("c2_s")]
+
+
+def test_an_item_about_the_stable_row_is_stated_on_the_stable_group() -> None:
+    """`n >= 1000` is the row n = ∞ (SPEC §13.36), not every large n, at which the item would be false."""
+    by = {b.key: b for b in L.inventory(DOM, PLAIN)[0]}
+    rule = by["c2spin_stable_weight_0"]
+    assert "1000" not in rule.binders + rule.statement
+    assert "(n " not in rule.binders
+    assert "Additive (C2SpinStableGroup a.toNat b.toNat)" in rule.statement
+    assert rule.statement.count("Additive (SOStablePi a.toNat)") == 2
+    left = [b for b in by.values() if "≥ 1000" in b.binders]
+    assert not left
 
 
 def test_a_requirement_without_a_rendering_leaves_no_statement() -> None:

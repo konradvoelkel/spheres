@@ -263,6 +263,8 @@ def _own_statement(
     """The statement for a map whose Lean function takes the indices themselves and not the two cells."""
     if map_id in C2_GROUP_MAPS:
         f = _c2_group_map(mr, map_id, t, s, ctx)
+    elif map_id in C2_GROUP_ISOS:
+        return _c2_group_iso(mr, map_id, t, s, ctx)
     elif map_id in STABLE_SPLIT_GROUPS | SPLIT_INCLUSIONS:
         f = _split_group_map(mr, map_id, t, s, ctx)
     elif map_id in SPLIT_EVALUATIONS:
@@ -540,7 +542,31 @@ C2_GROUP_MAPS = {
     "eval_c2sp": "c2EvalSp",
     "stab_c2su": "stabC2SU",
     "stab_c2sp": "stabC2Sp",
+    "stab_c2spin": "stabC2Spin",
 }
+# the exceptional isomorphisms onto Spin(m): the Lean involutions of the two groups, m as in kinds.RANKS. A rule says
+# that there is an isomorphism of topological groups with involution, bijective on the cells (`C2GroupIso.onPi`)
+C2_GROUP_ISOS = {
+    "c2su_in_c2spin": ("suInvolution", "3 * {n} / 2"),
+    "c2sp_in_c2spin": ("spInvolution", "2 * {n} + 1"),
+}
+
+
+def _c2_group_iso(
+    mr: MapRule, map_id: str, t: dict[str, Ix], s: dict[str, Ix], ctx: Ctx
+) -> str:
+    """`∃ e : C2GroupIso (suInvolution n) (spinInvolution (3 * n / 2)), Function.Bijective (e.onPi a b)`: no
+    isomorphism is constructed, so that there is one is a part of the statement (EquivariantSpin.lean)."""
+    if mr.property != "iso":
+        raise Unexpressible(
+            f"property {mr.property} of an exceptional isomorphism", "map"
+        )
+    n, a, b = (nexpr(i, ctx) for i in (t["n"], s["a"], s["b"]))
+    involution, rank = C2_GROUP_ISOS[map_id]
+    return (
+        f"∃ e : C2GroupIso ({involution} {n}) (spinInvolution ({rank.format(n=n)})), "
+        f"Function.Bijective (e.onPi {a} {b})"
+    )
 
 
 def _c2_group_map(
@@ -552,7 +578,7 @@ def _c2_group_map(
 ) -> str:
     """A map out of `π^{C₂}_{a,b}` of SU(n) or Sp(n), a function because the cell is only a pointed set for a = b:
     `c2SUFixed n a b` into `SOPi n (a - b)`, `c2SpFixed n a b` into `SUPi n (a - b)`, `c2EvalSU n p a b` and
-    `c2EvalSp n p q a b` into `C2Pi p q a b`, `stabC2SU n a b` and `stabC2Sp n a b` into the stable groups."""
+    `c2EvalSp n p q a b` into `C2Pi p q a b`, `stabC2SU n a b`, `stabC2Sp n a b` and `stabC2Spin n a b` into the stable groups."""
     if mr.property not in C2_PROPERTIES:
         raise Unexpressible(
             f"property {mr.property} of a map out of a pointed set", "map"
@@ -561,7 +587,7 @@ def _c2_group_map(
     f = C2_GROUP_MAPS[map_id]
     kind = "c2_sp" if f == "c2EvalSp" else "c2_su"
     target = _integers(affine("evaluation", kind, "c2_unstable")[0])
-    if f in ("c2SUFixed", "c2SpFixed", "stabC2SU", "stabC2Sp"):
+    if f in ("c2SUFixed", "c2SpFixed", "stabC2SU", "stabC2Sp", "stabC2Spin"):
         return f"{f} {n} {a} {b}"
     p, q = (nexpr(target[i], ctx) for i in "pq")
     if f == "c2EvalSU":

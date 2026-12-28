@@ -520,11 +520,21 @@ def paren_arg(s: str) -> str:
     return s if re.fullmatch(r"[\w.']+", s) or _enclosed(s) else f"({s})"
 
 
+# the size of the group in an item about the stable row alone, which the atlas writes `n >= 1000` (SPEC §13.36)
+STABLE_ROW = "∞"
+STABLE_ONLY = re.compile(r"\bn >= 1000 and ")
+
+
 def ix_of(i: T.Index, ctx: Ctx) -> Ix:
     """A term's index (integer or template source) as an index of the statement."""
     if isinstance(i, int):
         return i
-    return Z(lean_expr(i, ctx.env))
+    if ctx.env.get(i) == STABLE_ROW:
+        return INFTY
+    e = lean_expr(i, ctx.env)
+    if STABLE_ROW in e:
+        raise Unexpressible(f"the index {i} of a stable group", "index")
+    return Z(e)
 
 
 def indices(d: Mapping[str, T.Index], ctx: Ctx) -> dict[str, Ix]:
@@ -721,14 +731,6 @@ def _no_spectrum(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     raise Unexpressible("this spectrum has no Lean definition", "spectrum")
 
 
-def _no_c2_group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
-    """π^{C₂}_{i+bσ} of Spin(n) or an exceptional group with its involution, which is no C₂-space in Lean yet."""
-    raise Unexpressible(
-        "this compact group with an involution has no Lean definition",
-        "c2_group",
-    )
-
-
 def _motivic_stable(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     k = need_field(ctx, "the motivic atlas")
     if ctx.sphere:
@@ -836,17 +838,26 @@ def _c2_unstable(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return f"Additive ({c2_set(t, s, ctx)})", False
 
 
+# the stable group with its involution: the colimit over n in groups (EquivariantGroupsStable.lean)
+C2_STABLE_GROUP = {"C2SpinPi": "C2SpinStableGroup"}
+
+
 def _c2_group(name: str) -> Cell:
-    """π^{C₂}_{a,b} of SU(n) or Sp(n) with the split involution (`EquivariantGroups.lean`), like `_c2_unstable`."""
+    """π^{C₂}_{a,b} of SU(n), Sp(n), Spin(n) or the exceptional group of rank n with the split involution
+    (`EquivariantGroups.lean`, `EquivariantSpin.lean`, `EquivariantExceptional.lean`), like `_c2_unstable`."""
 
     def group(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
         if t["n"] == INFTY:
-            raise Unexpressible(
-                "the stable group with an involution has no Lean definition",
-                "index",
-            )
+            if name not in C2_STABLE_GROUP:
+                raise Unexpressible(
+                    "this stable group with an involution has no Lean definition",
+                    "index",
+                )
+            head = C2_STABLE_GROUP[name]
+        else:
+            head = f"{name} {nexpr(t['n'], ctx)}"
         a, b = s["a"], s["b"]
-        lhs = f"Additive ({name} {nexpr(t['n'], ctx)} {nexpr(a, ctx)} {nexpr(b, ctx)})"
+        lhs = f"Additive ({head} {nexpr(a, ctx)} {nexpr(b, ctx)})"
         if isinstance(a, int) and isinstance(b, int):
             if a - b < 1:
                 raise Unexpressible(
@@ -886,8 +897,8 @@ GROUP_CELLS: dict[str, Cell] = {
     "exceptional": _exceptional,
     "c2_su": _c2_group("C2SUPi"),
     "c2_sp": _c2_group("C2SpPi"),
-    "c2_spin": _no_c2_group,
-    "c2_exceptional": _no_c2_group,
+    "c2_spin": _c2_group("C2SpinPi"),
+    "c2_exceptional": _c2_group("C2ExcPi"),
     "classical_spectra": _no_spectrum,
 }
 
@@ -901,15 +912,24 @@ def c2_set(t: Indices, s: Indices, ctx: Ctx) -> str:
     )
 
 
-C2_GROUP = re.compile(r"Additive \((C2(?:|SU|Sp)Pi .+)\)")
+C2_GROUP = re.compile(r"Additive \((C2(?:|SU|Sp|Spin|Exc)Pi .+)\)")
 
 
 def quantify(
     kind: str, where: str, ctx: Ctx
 ) -> tuple[list[str], dict[str, Ix], dict[str, Ix]]:
     """A statement about every cell of a kind with `where`: the index names, which become variables over ℤ, and
-    the target and source they make. The conditions go to the hypotheses."""
+    the target and source they make. The conditions go to the hypotheses. An item about the row n = ∞ alone is about
+    the stable group, and has no variable n: at a finite n ≥ 1000 it would be false in high degrees."""
     k = KINDS[kind]
+    if k.target == ("n",) and STABLE_ONLY.search(where):
+        v = {n: n for n in k.source}
+        ctx.env = {**v, "n": STABLE_ROW}
+        ctx.hyp(lean_expr(STABLE_ONLY.sub("", where), ctx.env))
+        for h in VALID[kind](ctx.env):
+            if STABLE_ROW not in h:
+                ctx.hyp(h)
+        return [*k.source], {"n": INFTY}, {n: Z(n) for n in k.source}
     names = [*k.target, *k.source]
     v = {n: n for n in names}
     ctx.env = {**v, **COORDS[kind](v)} if kind in COORDS else v

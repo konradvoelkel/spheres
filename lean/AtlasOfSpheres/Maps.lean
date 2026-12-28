@@ -849,4 +849,44 @@ theorem stab_c2su_iso (n a b : ℤ) (h : a - b ≤ n - 2 ∧ a ≤ (2 * n) - 1) 
   sorry
 -- ATLAS-STUB-END: stab_c2su_iso
 
+-- ATLAS-STUB-BEGIN: c2sp_in_c2spin_iso  sha256:eb48f7d45ff37872
+/-- Atlas map rule `c2sp_in_c2spin_iso`: $`\operatorname{Sp}(1)=\operatorname{Spin}(3)`, $`\operatorname{Sp}(2)=\operatorname{Spin}(5)`, with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem c2sp_in_c2spin_iso (n a b : ℤ) (h : n = 1 ∨ n = 2) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    ∃ e : C2GroupIso (spInvolution n.toNat) (spinInvolution (2 * n.toNat + 1)), Function.Bijective (e.onPi a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2sp_in_c2spin_iso
+
+-- ATLAS-STUB-BEGIN: c2su_in_c2spin_iso  sha256:67041692c83df4e9
+/-- Atlas map rule `c2su_in_c2spin_iso`: $`\operatorname{SU}(2)=\operatorname{Spin}(3)`, $`\operatorname{SU}(4)=\operatorname{Spin}(6)`, with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem c2su_in_c2spin_iso (n a b : ℤ) (h : n = 2 ∨ n = 4) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    ∃ e : C2GroupIso (suInvolution n.toNat) (spinInvolution (3 * n.toNat / 2)), Function.Bijective (e.onPi a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2su_in_c2spin_iso
+
+-- ATLAS-STUB-BEGIN: stab_c2spin_edge  sha256:f325aa48d130f54c
+/-- Atlas map rule `stab_c2spin_edge`: Edge of the stable range of $`\operatorname{Spin}(n)` with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_c2spin_edge (n a b : ℤ) (h : a - b ≤ (n / 2) - 1 ∧ a ≤ n - 1 ∧ (a - b = (n / 2) - 1 ∨ a = n - 1)) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Surjective (stabC2Spin n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_c2spin_edge
+
+-- ATLAS-STUB-BEGIN: stab_c2spin_iso  sha256:8b5f6415da2bf0ec
+/-- Atlas map rule `stab_c2spin_iso`: Stable range of $`\operatorname{Spin}(n)` with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_c2spin_iso (n a b : ℤ) (h : a - b ≤ (n / 2) - 2 ∧ a ≤ n - 2) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Bijective (stabC2Spin n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_c2spin_iso
+
 end AtlasOfSpheres.Maps

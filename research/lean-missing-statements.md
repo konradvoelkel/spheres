@@ -55,12 +55,15 @@ Built on 2026-12-28; SPEC §5.1.9 has the maps. The generator now counts 8046 st
 - **The kernel:** five items say that it is uniquely divisible, and so do their statements (`UniquelyDivisible`).
 - **Not proved:** that $G(\mathbb{C})$ has the homotopy type of the compact group, except for $SL_n$ (TauCeti); that the map of $SL_2$ agrees with the realization of $S^{3,2}$.
 
-### 5. Groups with an involution (27)
+### 5. Groups with an involution (27, done)
 
-- **Items:** the 21 of `c2_spin` and `c2_exceptional`, `stab_c2su_*` and `stab_c2sp_*` (4), `c2su_in_c2spin_iso`, `c2sp_in_c2spin_iso`.
-- **Missing:** the involution of the split form on the compact $\operatorname{Spin}(n)$, $G_2$, $F_4$, $E_6$, $E_7$, $E_8$, and the stable groups as colimits. The compact groups and `GroupInvolution` exist. The stable $SU$ and $Sp$ are the easy start.
-- **How to see that it is right:** for $\operatorname{Spin}(n)$ it lies over conjugation by a diagonal matrix with $\lfloor n/2\rfloor$ signs $-1$; for the others the dimension of the fixed Lie algebra is 6, 24, 36, 63, 120, which alone picks out the split form.
-- **Risk:** for $E_6$ to $E_8$ that count is a calculation in large matrices.
+Built on 2026-12-28; SPEC §5.1.3 has the definitions. The generator now counts 8073 statements and 444 items without one, 4 of these with an open value.
+
+- **$\operatorname{Spin}(n)$:** the involution lies over the conjugation by a diagonal matrix with $\lfloor n/2\rfloor$ signs $-1$ (`EquivariantSpin.lean`).
+- **$G_2$ to $E_8$:** one antilinear map of the complex octonions, whose fixed points are the split octonions, gives all five involutions (`EquivariantExceptional.lean`). The dimensions of the fixed Lie algebras are 6, 24, 36, 63, 120 (`lean/numerics/split_involutions.py`), which alone picks out the split form.
+- **The stable groups** are colimits (`EquivariantGroupsStable.lean`). `c2spin_stable_weight_0`, whose region is the row $n=\infty$, is stated on the stable group.
+- **Existence only:** `c2su_in_c2spin_iso` and `c2sp_in_c2spin_iso` say that an isomorphism of groups with involution exists; none is constructed.
+- **Not proved:** what the fixed groups of $\operatorname{Spin}(n)$ and of $G_2$ to $E_8$ are, and that the compact groups with involution are the complex points of the split groups.
 
 ### 6. Cokernel sheaves of the first unstable groups (14)
 

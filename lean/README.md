@@ -75,7 +75,7 @@ then as a term of the generator, with the statement and the tests.
 **The programs.** `AxiomAudit.lean`, run by `scripts/sync_lean_stubs.py --status-from-lean`, prints the axioms of every statement and companion as `#print axioms` would, in one
 walk with one cache (`AtlasOfSpheres/AxiomWalk.lean`): under a minute, where one `#print axioms` per statement takes about 45 since Lean `v4.38.0-rc1`.
 `ArgumentExport.lean`, run by `scripts/argument_page.py`, follows a proof through our declarations and writes what the page of its argument is made from. `scripts/lean_debt.py` lists what
-the files on those paths still owe to the style; the areas in its `CLEAN` must owe nothing. `numerics/yokota_check.py` tests formulas of the exceptional groups numerically; no check runs
+the files on those paths still owe to the style; the areas in its `CLEAN` must owe nothing. `numerics/yokota_check.py` and `numerics/split_involutions.py` test formulas and involutions of the exceptional groups numerically; no check runs
 it.
 
 ## Raising the pin
@@ -206,7 +206,7 @@ Commit it all with the changelog entry and run `LEAN=1 ./check.sh`. Without `LAN
 In `AtlasOfSpheres/`. The titles are those of the files. `tests/test_lean_readme.py` fails when a file is missing here or stands under the wrong folder.
 
 **Modules.** Part of the library consists of Lean `module`s with TauCeti's header (`module`, `public import`, `@[expose] public section`): all of `ForMathlib/` and `ForTauCeti/`;
-`TauCeti.lean`; of `Theory/`: `Equivariant/` except `EquivariantGroups`, `EquivariantGroupsValues` and `EquivariantGroupsMaps`; `Classical/{SphereReflection, ProjectivePlane, Freudenthal, LoopCup, FirstStem,
+`TauCeti.lean`; of `Theory/`: `Equivariant/` except `EquivariantGroups`, `EquivariantGroupsValues`, `EquivariantGroupsMaps`, `EquivariantGroupsStable`, `EquivariantSpin` and `EquivariantExceptional`; `Classical/{SphereReflection, ProjectivePlane, Freudenthal, LoopCup, FirstStem,
 AdamsFiltration}`; `Foundations/{FlipFirst, CubeCompression, CubeExtension, CubeLifting, FibreHomology, SimplyConnectedCW, ConnectedMapHomology}`; `Simplicial/{MappingPath, SingularPath}`. That
 is 55 files besides the 55 in `ForMathlib/` and `ForTauCeti/` (2026-12-26; `grep -rlx module AtlasOfSpheres`). The other files, the generated ones among them, are to follow from
 the bottom up. A changed proof in a module does not rebuild the modules that import it. Two rules follow:
@@ -325,6 +325,8 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 | `EquivariantFixedPoints.lean` | The fixed-point map of the `C₂`-equivariant stable stems |
 | `EquivariantGroups.lean` | `SU(n)` with complex conjugation and `Sp(n)` with conjugation by `i` as `C₂`-spaces, which matrices are fixed, and their homotopy groups `C2SUPi`, `C2SpPi` |
 | `EquivariantGroupsStable.lean` | The stable `SU` and `Sp` with an involution: the homotopy sets as colimits along the block embeddings, and the maps `stabC2SU`, `stabC2Sp` into them |
+| `EquivariantSpin.lean` | `Spin(n)` with the involution of the split form, which changes the sign of every second coordinate, its homotopy groups `C2SpinPi`, the stable group, and isomorphisms of groups with involution (`C2GroupIso`) |
+| `EquivariantExceptional.lean` | `G₂`, `F₄`, `E₆`, `E₇`, `E₈` with the involution of the split form, the conjugation by the antilinear map of the complex octonions that fixes the split octonions, and their homotopy groups `C2ExcPi n` |
 | `EquivariantGroupsValues.lean` | The fixed groups are `SO(n)` and `U(n)`; the groups $\pi^{C_2}_{b,b}$ ($b \le 2$) and $\pi^{C_2}_{1+b,b}$ ($b \le 1$) of `SU(n)` and `Sp(n)`; $\pi_1(\operatorname{SO}(n)) \cong \mathbb{Z}/2$ and $\pi_1(\operatorname{U}(n)) \cong \mathbb{Z}$ |
 | `EquivariantGroupsMaps.lean` | The maps out of $\pi^{C_2}_{a,b}$ of `SU(n)` and `Sp(n)`: the fixed points into $\pi_{a-b}(\operatorname{SO}(n))$ (`c2SUFixed`), bijective for $b = 0$ or $a \le 2$ and onto for $a \le 3$, and into $\pi_{a-b}(\operatorname{SU}(n))$ (`c2SpFixed`), bijective for $b = 0$ and $a \ge 2$; the first column into $\pi^{C_2}_{a,b}$ of a representation sphere (`c2EvalSU`, `c2EvalSp`), bijective for `SU(2)` and `Sp(1)` |
 | `EquivariantHomotopy.lean` | Homotopy classes, the group law and the underlying map of `π^{C₂}_{a,b}(S^{p,q})` |
