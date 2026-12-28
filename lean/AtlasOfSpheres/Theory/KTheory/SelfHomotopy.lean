@@ -24,7 +24,7 @@ is `g(c, w)`, where `a` runs from `0` to `1` on `[1/3, 2/3]` and `m` rises from 
 * `SelfHomotopy.pi_mul`: a homomorphism on `π_{m+1}` for `m ≥ 1`.
 * `SelfHomotopy.pi_refl`: the constant homotopy gives the trivial class.
 
-Not here: the same for `π₁`, and the class of a concatenation of two homotopies.
+Not here: additivity on `π₁`, and the class of a concatenation of two homotopies.
 -/
 
 open scoped unitInterval Topology Topology.Homotopy
