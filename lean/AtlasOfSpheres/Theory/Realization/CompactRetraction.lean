@@ -51,7 +51,7 @@ lemma polarRetraction_one (n : ℕ) :
 /-- *The retraction `SLₙ(ℂ) → SU(n)`* onto the unitary factor of the polar decomposition. -/
 def slTarget (n : ℕ) : GroupTarget (slFunctor (Fin n)) (SU n) 1 where
   ι := Fin n
-  ρ _ A := A.1
+  ρ _ A := A.val
   ρ_map _ _ := rfl
   r := SpecialLinearGroup.polarRetraction (Fin n) ℂ
   r_one := polarRetraction_one n
@@ -138,8 +138,8 @@ lemma quaternionMatrix_mul {M N : Matrix (l ⊕ l) (l ⊕ l) ℂ} (hM : M ∈ un
 lemma quaternionMatrix_star {M : Matrix (l ⊕ l) (l ⊕ l) ℂ} (hM : M ∈ unitarySymplectic l) :
     quaternionMatrix (star M) = star (quaternionMatrix M) := by
   refine Matrix.ext fun i j ↦ Quaternion.toComplexMatrix_injective ?_
-  rw [toComplexMatrix_quaternionMatrix (star_mem_unitarySymplectic hM), star_apply (quaternionMatrix M), map_star,
-    toComplexMatrix_quaternionMatrix hM]
+  rw [toComplexMatrix_quaternionMatrix (star_mem_unitarySymplectic hM),
+    star_apply (quaternionMatrix M), map_star, toComplexMatrix_quaternionMatrix hM]
   ext a b
   fin_cases a <;> fin_cases b <;> simp [star_apply]
 
@@ -159,12 +159,12 @@ abbrev spToGL (A : symplecticGroup l ℂ) : GL (l ⊕ l) ℂ := SpecialLinearGro
 /-- The unitary factor of a symplectic matrix is symplectic. -/
 lemma polarUnitary_spToGL_mem (A : symplecticGroup l ℂ) :
     ((spToGL A).polarUnitary : Matrix (l ⊕ l) (l ⊕ l) ℂ) ∈ unitarySymplectic l :=
-  ⟨(spToGL A).polarUnitary.2, SymplecticGroup.polarUnitary_mem (A := spToGL A) A.2⟩
+  ⟨(spToGL A).polarUnitary.property, SymplecticGroup.polarUnitary_mem (A := spToGL A) A.property⟩
 
 /-- The unitary factor of a unitary symplectic matrix is the matrix itself. -/
 lemma polarUnitary_spToGL_of_unitary (A : symplecticGroup l ℂ)
-    (hA : A.1 ∈ unitary (Matrix (l ⊕ l) (l ⊕ l) ℂ)) : ((spToGL A).polarUnitary).1 = A.1 :=
-  congrArg Subtype.val (Units.polarUnitary_eq_of_mul_eq (spToGL A) zero_le_one (v := ⟨A.1, hA⟩)
+    (hA : A.val ∈ unitary (Matrix (l ⊕ l) (l ⊕ l) ℂ)) : ((spToGL A).polarUnitary).val = A.val :=
+  congrArg Subtype.val (Units.polarUnitary_eq_of_mul_eq (spToGL A) zero_le_one (v := ⟨A.val, hA⟩)
     (one_mul _))
 
 attribute [local instance] Matrix.l2OpNormedAlgebraReal in
@@ -208,7 +208,7 @@ end Symplectic
 quaternionic matrix. -/
 def spTarget (n : ℕ) : GroupTarget (spFunctor (Fin n)) (CompactSp n) 1 where
   ι := Fin n ⊕ Fin n
-  ρ _ A := A.1
+  ρ _ A := A.val
   ρ_map _ _ := rfl
   r := spRetraction
   r_one := Subtype.ext ((congrArg quaternionMatrix
@@ -217,8 +217,8 @@ def spTarget (n : ℕ) : GroupTarget (spFunctor (Fin n)) (CompactSp n) 1 where
 
 /-- On a unitary symplectic matrix the retraction only reads it as a quaternionic matrix. -/
 lemma spTarget_r_of_unitary (n : ℕ) (A : symplecticGroup (Fin n) ℂ)
-    (hA : A.1 ∈ unitary (Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)) :
-    ((spTarget n).r A).1 = quaternionMatrix A.1 :=
+    (hA : A.val ∈ unitary (Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)) :
+    ((spTarget n).r A).val = quaternionMatrix A.val :=
   congrArg quaternionMatrix (polarUnitary_spToGL_of_unitary A hA)
 
 end AtlasOfSpheres

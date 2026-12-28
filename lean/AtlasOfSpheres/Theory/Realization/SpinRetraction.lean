@@ -23,10 +23,10 @@ complex point of `Spinₙ` gives a matrix of `SO_n(ℂ)`, and its unitary factor
 
 ## What is and is not proved
 
-`det_vectorMatrix`: the matrix of a complex point of `Spinₙ` has determinant `1`; over `ℂ` the atlas's
-`Spinₙ` is Mathlib's (`mem_spinGroup_of_mem_splitSpin`). Not proved: that `Spinₙ(ℂ) → SO(n)` is,
-up to homotopy, the universal covering for `n ≥ 3`, so that it induces isomorphisms on `π_i` for
-`i ≥ 2`.
+`det_vectorMatrix`: the matrix of a complex point of `Spinₙ` has determinant `1`; over `ℂ` the
+atlas's `Spinₙ` is Mathlib's (`mem_spinGroup_of_mem_splitSpin`). Not proved: that
+`Spinₙ(ℂ) → SO(n)` is, up to homotopy, the universal covering for `n ≥ 3`, so that it induces
+isomorphisms on `π_i` for `i ≥ 2`.
 
 ## References
 
@@ -134,16 +134,16 @@ lemma mem_spinGroup_of_mem_splitSpin (hn : 1 ≤ n) (u : splitSpin ℂ n) :
       simp [splitForm_apply, h]
   have hs : star ((u : (SplitClifford ℂ n)ˣ) : SplitClifford ℂ n) =
       reverse ((u : (SplitClifford ℂ n)ˣ) : SplitClifford ℂ n) := by
-    rw [star_def, involute_eq_of_mem_even u.2.1]
+    rw [star_def, involute_eq_of_mem_even u.property.left]
   have hr : reverse ((u : (SplitClifford ℂ n)ˣ) : SplitClifford ℂ n) =
       ((u : (SplitClifford ℂ n)ˣ)⁻¹ : (SplitClifford ℂ n)ˣ) :=
-    (Units.inv_eq_of_mul_eq_one_right u.2.2.2.2).symm
+    (Units.inv_eq_of_mul_eq_one_right u.property.right.right.right).symm
   refine (mem_spinGroup_iff_unitary_and_mem_even_and_conj_mem _ (splitForm_nondegenerate n) hv).2
     ⟨Unitary.mem_iff.2 ⟨?_, ?_⟩, ?_, ?_⟩
   · rw [hs, hr, Units.inv_mul]
   · rw [hs, hr, Units.mul_inv]
   · rw [← Subalgebra.mem_toSubmodule, even_toSubmodule]
-    exact u.2.1
+    exact u.property.left
   · rintro _ ⟨v, rfl⟩
     refine ⟨spinVector u v, ?_⟩
     rw [mul_ι_spinVector, hs, hr, mul_assoc, Units.mul_inv, mul_one]
@@ -156,12 +156,12 @@ lemma det_spinVectorLin (u : splitSpin ℂ n) : LinearMap.det (spinVectorLin u) 
     rw [Subsingleton.elim (spinVectorLin u) LinearMap.id, LinearMap.det_id]
   have : Invertible (2 : ℂ) := invertibleOfNonzero two_ne_zero
   set x : spinGroup (splitForm ℂ n) := ⟨_, mem_spinGroup_of_mem_splitSpin hn u⟩
-  have h : spinVectorLin u = (spinToSpecialOrthogonal (splitForm ℂ n) x).1.toLinearMap := by
+  have h : spinVectorLin u = (spinToSpecialOrthogonal (splitForm ℂ n) x).val.toLinearMap := by
     refine LinearMap.ext fun v ↦ ?_
     refine Eq.trans ?_ (coe_spinToSpecialOrthogonal_apply _ x v).symm
     refine (eq_spinVector ?_).symm
     rw [ι_spinVectorAction_apply, mul_assoc]
-    exact (congrArg _ (spinGroup.star_mul_self_of_mem x.2)
+    exact (congrArg _ (spinGroup.star_mul_self_of_mem x.property)
       |>.trans (mul_one _)).symm
   rw [h, ← LinearEquiv.coe_det]
   exact congrArg Units.val (QuadraticMap.det_coe_specialOrthogonalGroup _)

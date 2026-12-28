@@ -539,17 +539,44 @@ def test_exceptional_groups_with_a_definition_are_stated() -> None:
             b for b in blocks if b.atlas == "exceptional" and f".n{n}_" in b.key
         ]
         assert cells and all(name in b.statement for b in cells)
-    # the only ones left: the two maps from the split G₂ to the compact one
-    assert {s.key for s in skipped if s.category == "exceptional"} == {
-        "g2_unstable_betti_divisible",
-        "complex_mexc_g2_iso",
-    }
+    assert not {s.key for s in skipped if s.category == "exceptional"}
     # π₁ at a prime is a tensor product: π₁ of a topological group is commutative
     by = {b.key: b for b in blocks}
     assert (
         "TensorProduct ℤ (Additive (E6Pi 1)) ℤ_[2]"
         in by["kachi_1968_e678_two_primary.n6_i1"].statement
     )
+
+
+def test_complex_realization_of_the_split_groups() -> None:
+    """The maps to the compact groups: on the sheaf of groups where a - b may be 1, the rank n / 2 for Sp, no rank for
+    G₂; and the kernel wherever the text of a split surjection calls it uniquely divisible."""
+    by = {b.key: b.statement for b in L.inventory(DOM, PLAIN)[0]}
+    assert (
+        by["complex_msp_iso"]
+        == "Function.Bijective (motivicComplexSp n.toNat a.toNat b.toNat (by omega))"
+    )
+    assert (
+        by["complex_mexc_g2_iso"]
+        == "Function.Bijective (motivicComplexG2Grp a.toNat b.toNat (by omega))"
+    )
+    sl = by["sl_unstable_betti_divisible"]
+    assert (
+        "→+ (UnstablePiGrp ℂ (MotSL ℂ n.toNat) a.toNat b.toNat).sections" in sl
+    )
+    assert (
+        "Additive (CompactSpPi (n.toNat / 2) a.toNat)"
+        in (by["sp_unstable_betti_divisible"])
+    )
+    rules = [
+        r
+        for r in PLAIN["map_rules"]
+        if r["property"] == "split_surjective"
+        and "uniquely divisible kernel" in r["statement"]
+    ]
+    assert {r["id"] for r in rules} == LM.DIVISIBLE_KERNEL
+    for key in LM.DIVISIBLE_KERNEL:
+        assert by[key].endswith(".ker") and "∧ UniquelyDivisible (" in by[key]
 
 
 def test_the_split_exceptional_groups_are_stated_by_type() -> None:

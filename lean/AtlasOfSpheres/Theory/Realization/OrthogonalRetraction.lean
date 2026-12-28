@@ -60,7 +60,7 @@ lemma map_realFactor :
     (realFactor A h).map Complex.ofReal = (orthogonalUnit A h).polarUnitary := by
   set U := (orthogonalUnit A h).polarUnitary with hU
   have h₁ : (U : Matrix ι ι ℂ)ᵀ = star (U : Matrix ι ι ℂ) :=
-    left_inv_eq_right_inv (transpose_polarUnitary_mul h) (Unitary.mul_star_self_of_mem U.2)
+    left_inv_eq_right_inv (transpose_polarUnitary_mul h) (Unitary.mul_star_self_of_mem U.property)
   ext i j
   exact Complex.conj_eq_iff_re.1 (congrFun (congrFun h₁ j) i).symm
 

@@ -212,7 +212,7 @@ def zornCoord : Octonion R ≃ₗ[R] (OctIndex → R) where
 
 /-- The matrix of an automorphism of the split octonions, in the entries of the vector matrices. -/
 def zornMatrix (g : OctonionAut R) : Matrix OctIndex OctIndex R :=
-  fun i j ↦ zornCoord R (g.1 ((zornCoord R).symm (Pi.single j 1))) i
+  fun i j ↦ zornCoord R (g.val ((zornCoord R).symm (Pi.single j 1))) i
 
 /-- The matrix is natural in the ring. -/
 lemma zornMatrix_map {A : Type u} [CommRing A] (f : R →+* A) (g : OctonionAut R) :
@@ -236,7 +236,7 @@ lemma zornMatrix_map {A : Type u} [CommRing A] (f : R →+* A) (g : OctonionAut 
 
 /-- The matrix describes the automorphism. -/
 lemma mulVecLin_zornMatrix (g : OctonionAut R) :
-    (zornMatrix g).mulVecLin = (zornCoord R).conj g.1.toLinearMap := by
+    (zornMatrix g).mulVecLin = (zornCoord R).conj g.val.toLinearMap := by
   refine LinearMap.pi_ext' fun j ↦ LinearMap.ext_ring (funext fun i ↦ ?_)
   simp [zornMatrix, LinearEquiv.conj_apply]
 
@@ -261,16 +261,16 @@ def octonionMatrix (g : OctonionAut ℂ) : Matrix OctIndex OctIndex ℂ := toOrt
 
 /-- The matrix describes the automorphism. -/
 lemma octonionMatrix_mulVec (g : OctonionAut ℂ) (x : Octonion ℂ) :
-    octonionMatrix g *ᵥ octonionCoord x = octonionCoord (g.1 x) := by
-  have h : zornMatrix g *ᵥ zornCoord ℂ x = zornCoord ℂ (g.1 x) := by
+    octonionMatrix g *ᵥ octonionCoord x = octonionCoord (g.val x) := by
+  have h : zornMatrix g *ᵥ zornCoord ℂ x = zornCoord ℂ (g.val x) := by
     have := LinearMap.congr_fun (mulVecLin_zornMatrix g) (zornCoord ℂ x)
     simpa [LinearEquiv.conj_apply] using this
   have h₁ : LinearMap.toMatrix' octonionChange.symm.toLinearMap *ᵥ octonionCoord x =
       zornCoord ℂ x := by
     rw [LinearMap.toMatrix'_mulVec]
     simp [octonionChange]
-  have h₂ : LinearMap.toMatrix' octonionChange.toLinearMap *ᵥ zornCoord ℂ (g.1 x) =
-      octonionCoord (g.1 x) := by
+  have h₂ : LinearMap.toMatrix' octonionChange.toLinearMap *ᵥ zornCoord ℂ (g.val x) =
+      octonionCoord (g.val x) := by
     rw [LinearMap.toMatrix'_mulVec]
     simp [octonionChange]
   rw [octonionMatrix, toOrthonormal, ← mulVec_mulVec, h₁, ← mulVec_mulVec, h, h₂]
@@ -282,7 +282,7 @@ lemma isOctonionMul_octonionMatrix (g : OctonionAut ℂ) : IsOctonionMul (octoni
   obtain ⟨y, rfl⟩ := octonionCoord.surjective y
   rw [octonionMatrix_mulVec, octonionMatrix_mulVec, octMul, octonionMatrix_mulVec, octMul]
   simp only [LinearEquiv.symm_apply_apply]
-  exact congrArg _ (mem_automorphismGroup_iff_map_mul.1 g.2 x y)
+  exact congrArg _ (mem_automorphismGroup_iff_map_mul.1 g.property x y)
 
 /-- The matrix of an automorphism is orthogonal, since automorphisms preserve the norm. -/
 lemma transpose_octonionMatrix_mul (g : OctonionAut ℂ) :
@@ -290,7 +290,7 @@ lemma transpose_octonionMatrix_mul (g : OctonionAut ℂ) :
   refine transpose_mul_eq_one_of_sum_sq fun c ↦ ?_
   obtain ⟨x, rfl⟩ := octonionCoord.surjective c
   rw [octonionMatrix_mulVec, sum_octonionCoord_sq, sum_octonionCoord_sq,
-    Octonion.norm_map_of_mem_automorphismGroup g.2]
+    Octonion.norm_map_of_mem_automorphismGroup g.property]
 
 /-- *The unitary factor of an automorphism respects the product.* For the matrix `A` of the
 automorphism, `Aᵀ = A⁻¹` and its conjugate respect the product, hence `A A*`, hence its positive
@@ -404,13 +404,13 @@ def g2OfMatrix (B : Matrix OctIndex OctIndex ℝ) (h : Bᵀ * B = 1)
 /-- The coordinates of the values of `g2OfMatrix`. -/
 lemma realOctCoord_g2OfMatrix {B : Matrix OctIndex OctIndex ℝ} (h : Bᵀ * B = 1)
     (hB : IsOctonionMul (B.map Complex.ofReal)) (x : DivisionOctonionReal) :
-    realOctCoord ((g2OfMatrix B h hB).1 x) = B *ᵥ realOctCoord x :=
+    realOctCoord ((g2OfMatrix B h hB).val x) = B *ᵥ realOctCoord x :=
   realOctCoord.apply_symm_apply (B *ᵥ realOctCoord x)
 
 /-- The coordinates of the values of the inverse of `g2OfMatrix`. -/
 lemma realOctCoord_g2OfMatrix_symm {B : Matrix OctIndex OctIndex ℝ} (h : Bᵀ * B = 1)
     (hB : IsOctonionMul (B.map Complex.ofReal)) (x : DivisionOctonionReal) :
-    realOctCoord ((g2OfMatrix B h hB).1.symm x) = Bᵀ *ᵥ realOctCoord x :=
+    realOctCoord ((g2OfMatrix B h hB).val.symm x) = Bᵀ *ᵥ realOctCoord x :=
   realOctCoord.apply_symm_apply (Bᵀ *ᵥ realOctCoord x)
 
 /-- *The retraction `Aut(𝕆_ℂ) → G₂`*: the unitary factor of the matrix of an automorphism. -/
@@ -421,9 +421,9 @@ def g2Retraction (g : OctonionAut ℂ) : G2 :=
 /-- *The retraction is the identity on `G₂`*: if an automorphism `g` over `ℂ` extends an
 automorphism `h` of the division octonions, it goes to `h`. -/
 lemma g2Retraction_eq {g : OctonionAut ℂ} {h : G2}
-    (H : ∀ x, g.1 (complexOctonion x) = complexOctonion (h.1 x)) : g2Retraction g = h := by
-  set B : Matrix OctIndex OctIndex ℝ := LinearMap.toMatrix' (realOctCoord.conj h.1.toLinearMap)
-  have hB (x : DivisionOctonionReal) : B *ᵥ realOctCoord x = realOctCoord (h.1 x) := by
+    (H : ∀ x, g.val (complexOctonion x) = complexOctonion (h.val x)) : g2Retraction g = h := by
+  set B : Matrix OctIndex OctIndex ℝ := LinearMap.toMatrix' (realOctCoord.conj h.val.toLinearMap)
+  have hB (x : DivisionOctonionReal) : B *ᵥ realOctCoord x = realOctCoord (h.val x) := by
     rw [LinearMap.toMatrix'_mulVec]
     simp [LinearEquiv.conj_apply]
   have hM : octonionMatrix g = B.map Complex.ofReal := by

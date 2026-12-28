@@ -727,16 +727,20 @@ The maps are in `Interface/Maps.lean`, the constructions in `Theory/Realization/
 | Map | Source | Target |
 |---|---|---|
 | `motivicComplex` | $\pi_{a,b}(S^{p,q})(\mathbb{C})$, $a\geq b+2$ | $\pi_a(S^p)$ |
+| `motivicComplexGrp` | the same, $a\geq b+1$ | $\pi_a(S^p)$ |
 | `motivicComplexSet` | the same, $a\geq b$, a function | $\pi_a(S^p)$ |
+| `motivicComplexSL`, `motivicComplexSp`, `motivicComplexSpin`, `motivicComplexG2` and their `…Grp` | $\pi_{a,b}$ of $\operatorname{SL}_n$, $\operatorname{Sp}_n$, $\operatorname{Spin}_n$, $G_2$ over $\mathbb{C}$, $a\geq b+2$ and $a\geq b+1$ | $\pi_a$ of $\operatorname{SU}(n)$, $\operatorname{Sp}(n/2)$, $\operatorname{SO}(n)$, $G_2$ |
 | `motivicReal`, `motivicRealGrp` | over $\mathbb{R}$, $a\geq b+2$ and $a\geq b+1$ | $\pi_{a-b}(S^{p-q})$ |
 | `motivicComplexStable` | $\pi_{s,w}(\mathbb{1})(\mathbb{C})$ | $\pi^s_s$ |
 | `motivicC2Stable` | $\pi_{s,w}(\mathbb{1})(\mathbb{R})$ | $\pi^{C_2}_{s,w}$ |
 
 - **Construction**: the presheaf of equivariant maps from the complex points to a pointed space is motivically fibrant (proved, `MappingPresheaf.lean`), and the sphere maps to the one of its realization. The real map is the
   $C_2$-equivariant one followed by the fixed points. On the stems the maps come from the terms of the colimit.
+- **Split groups**: a section of $G$ has a value in $G(\mathbb{C})$ at each complex point, which goes to the compact group by the unitary factor of the polar decomposition (`GroupTarget`, `GroupRealization.lean`). For $\operatorname{Spin}_n$ and $G_2$ this is the
+  factor of a complex orthogonal matrix, which is real (`OrthogonalRetraction.lean`); for $G_2$ it is again an automorphism of the octonions (`isOctonionMul_polar`). The coordinates are a choice; another one changes the map by an automorphism of the target.
 - **Proved**: over a field the sections of the sheaf are those of the presheaf (`BaseSections.lean`); the suspensions by $S^1$ and $\mathbb{G}_m$ go to the topological ones, for $C_2$ to the trivial and the sign suspension
   (`c2Val_circle`, `c2Val_sign`), which the stable maps need.
-- **Not proved**: that the maps are induced by a realization functor on the unstable or stable homotopy categories, with the signs that the order of the loop coordinates brings; their naturality; that they commute with the stabilizations; that `motivicComplexSet` is `motivicComplex` on the underlying sets. No
+- **Not proved**: that the maps are induced by a realization functor on the unstable or stable homotopy categories, with the signs that the order of the loop coordinates brings; their naturality; that they commute with the stabilizations; that `motivicComplexSet` is `motivicComplex` on the underlying sets; that $\operatorname{Sp}_{2n}(\mathbb{C})$ and $G_2(\mathbb{C})$ have the homotopy type of their compact groups, and $\operatorname{Spin}_n(\mathbb{C})$ that of the covering of $\operatorname{SO}(n)$; that the maps of $\operatorname{SL}_2$ and $S^{3,2}$ agree. No
   statement about them is proved. A first step to a functor $\operatorname{SH}(\mathbb{R})\to\operatorname{SH}(C_2)$ is in `BettiRealization.lean`, on presheaves only (decision 38 (a) of `research/lean-plan.md`).
 
 #### 5.1.10 Hypotheses on the base field
@@ -843,7 +847,7 @@ The list with what a faithful statement needs: `research/lean-weaker-statements.
 - A base becomes hypotheses on $k$; $\mathbb{F}_q$ carries `ringChar k ≠ 2` ($q$ is odd). A requirement without a Lean rendering leaves the item without a statement (category `requirement`) instead of being dropped.
 - Families and rules are quantified over their parameters, with `where` as a hypothesis. `adams_m`, `two_part`, `factorial`, `gcd24` are `adamsM`, `twoPart`, `factorialZ`, `gcd24`; another function has no statement (category `expression`).
 - A vanishing rule states the value $0$ on its region; an isomorphism rule the isomorphism of two cells. **Exponent** and **direct-sum rules**: §2.4.1, §2.4.2; at the level of sheaves a direct-sum rule has no statement, and an exponent rule only with an unnamed bound.
-- **Map rules** state one property of the map: bijective, injective, surjective, split surjective, non-zero, image contained in $nB$, or a completion (the map induces $A\otimes\mathbb{Z}_\ell\cong B$). A map out of a cell that may be only a set (`motivicStabSet`, `motivicComplexSet`, `c2Stab`, the maps out of the split groups) is a function and is stated only as bijective, injective or surjective. A rule with a qualifier, or with a
+- **Map rules** state one property of the map: bijective, injective, surjective, split surjective (with a uniquely divisible kernel, `UniquelyDivisible`, where the text says so: `lean_maps.DIVISIBLE_KERNEL`), non-zero, image contained in $nB$, or a completion (the map induces $A\otimes\mathbb{Z}_\ell\cong B$). A map out of a cell that may be only a set (`motivicStabSet`, `motivicComplexSet`, `c2Stab`, the maps between split groups) is a function and is stated only as bijective, injective or surjective. A rule with a qualifier, or with a
   map that has no Lean definition between its cells, has no statement (categories `qualifier`, `map`).
 
 **Localized values** (§13.11, §13.20, §13.41).

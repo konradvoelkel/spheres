@@ -7,6 +7,9 @@ import AtlasOfSpheres.Theory.Realization.RealizationMaps
 import AtlasOfSpheres.Theory.Realization.ComplexRealizationSet
 import AtlasOfSpheres.Theory.Realization.StableRealization
 import AtlasOfSpheres.Theory.Realization.StableC2Realization
+import AtlasOfSpheres.Theory.Realization.CompactRetraction
+import AtlasOfSpheres.Theory.Realization.SpinRetraction
+import AtlasOfSpheres.Theory.Realization.G2Retraction
 
 /-!
 # The maps between the atlases
@@ -23,6 +26,14 @@ of the stable maps along their sequence. The unstable maps order the coordinates
 this order the compatibility with the suspensions is not proved. The identifications are choices,
 so an agreement with a map of the literature may hold only up to a sign that depends on the
 degrees.
+
+The maps out of the split groups (`motivicComplexSL`, `motivicComplexSp`, `motivicComplexSpin`,
+`motivicComplexG2`) go to the compact groups: a section over a scheme has a value in `G(ℂ)` at each
+complex point, and this value goes to the compact group by the polar decomposition of matrices.
+Classes are read on the cube as for the spheres. That `G(ℂ)` has the homotopy type of the compact
+group is not used and, except for `SLₙ`, not proved. For `Spinₙ` and `G₂` the map depends on a
+choice of orthonormal coordinates; another choice changes it by an automorphism of the target. That
+the maps of `SL₂` and `S^{3,2}` agree is not proved.
 
 On the first term of its sequence `motivicComplexStable` is `complexPiHom`, the map on the
 homotopy presheaves from which `motivicComplex` is defined, followed by the stabilization
@@ -50,6 +61,64 @@ identifications are those of `motivicComplex`. A real definition since 2026-12-2
 noncomputable def motivicComplexSet (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) [NeZero a] :
     (UnstablePiSet ℂ (MotSphere ℂ p q) a b).sections → Additive (SpherePi p a) :=
   Additive.ofMul ∘ complexUnstableSet p q a b hq hb
+
+/-- `motivicComplex` on the sheaves of groups, for `a ≥ b + 1`: `complexUnstableGrp`
+(`AtlasOfSpheres/Theory/Realization/GroupRealization.lean`), from the same homomorphism on the
+presheaf of homotopy groups. -/
+noncomputable def motivicComplexGrp (p q a b : ℕ) (hq : q ≤ p) (hb : b + 1 ≤ a) [NeZero a] :
+    (UnstablePiGrp ℂ (MotSphere ℂ p q) a b).sections →+ Additive (SpherePi p a) :=
+  complexUnstableGrp p q a b hq hb
+
+/-- *Complex realization* `π_{a,b}(SLₙ)(ℂ) → πₐ(SU(n))`, the atlas map `complex_msl`, for
+`a ≥ b + 2` (the abelian level). A matrix goes to its unitary factor in the polar decomposition
+(`slTarget`, `AtlasOfSpheres/Theory/Realization/CompactRetraction.lean`). -/
+noncomputable def motivicComplexSL (n a b : ℕ) (hb : b + 2 ≤ a) [NeZero a] :
+    (UnstablePi ℂ (MotSL ℂ n) a b).sections →+ Additive (SUPi n a) :=
+  (slTarget n).realizationAb a b hb
+
+/-- `motivicComplexSL` on the sheaves of groups, for `a ≥ b + 1`. -/
+noncomputable def motivicComplexSLGrp (n a b : ℕ) (hb : b + 1 ≤ a) [NeZero a] :
+    (UnstablePiGrp ℂ (MotSL ℂ n) a b).sections →+ Additive (SUPi n a) :=
+  (slTarget n).realization a b hb
+
+/-- *Complex realization* `π_{a,b}(Sp_n)(ℂ) → πₐ(Sp(n/2))`, the atlas map `complex_msp`, for
+`a ≥ b + 2` (the abelian level). The matrices have the even size `n`. A matrix goes to
+its unitary factor in the polar decomposition, read as a matrix of quaternions (`spTarget`,
+`AtlasOfSpheres/Theory/Realization/CompactRetraction.lean`). -/
+noncomputable def motivicComplexSp (n a b : ℕ) (hb : b + 2 ≤ a) [NeZero a] :
+    (UnstablePi ℂ (MotSp ℂ n) a b).sections →+ Additive (CompactSpPi (n / 2) a) :=
+  (spTarget (n / 2)).realizationAb a b hb
+
+/-- `motivicComplexSp` on the sheaves of groups, for `a ≥ b + 1`. -/
+noncomputable def motivicComplexSpGrp (n a b : ℕ) (hb : b + 1 ≤ a) [NeZero a] :
+    (UnstablePiGrp ℂ (MotSp ℂ n) a b).sections →+ Additive (CompactSpPi (n / 2) a) :=
+  (spTarget (n / 2)).realization a b hb
+
+/-- *Complex realization* `π_{a,b}(Spinₙ)(ℂ) → πₐ(SO(n))`, the atlas map `complex_mspin`, for
+`a ≥ b + 2` (the abelian level). An element acts on the quadratic space by a complex
+orthogonal matrix, whose unitary factor is real (`spinTarget`,
+`AtlasOfSpheres/Theory/Realization/SpinRetraction.lean`). -/
+noncomputable def motivicComplexSpin (n a b : ℕ) (hb : b + 2 ≤ a) [NeZero a] :
+    (UnstablePi ℂ (MotSpin ℂ n) a b).sections →+ Additive (SOPi n a) :=
+  (spinTarget n).realizationAb a b hb
+
+/-- `motivicComplexSpin` on the sheaves of groups, for `a ≥ b + 1`. -/
+noncomputable def motivicComplexSpinGrp (n a b : ℕ) (hb : b + 1 ≤ a) [NeZero a] :
+    (UnstablePiGrp ℂ (MotSpin ℂ n) a b).sections →+ Additive (SOPi n a) :=
+  (spinTarget n).realization a b hb
+
+/-- *Complex realization* `π_{a,b}(G₂)(ℂ) → πₐ(G₂)`, the atlas map `complex_mexc`, for
+`a ≥ b + 2` (the abelian level). An automorphism of the split octonions over `ℂ` has
+a unitary factor, which is an automorphism of the division octonions (`g2Target`,
+`AtlasOfSpheres/Theory/Realization/G2Retraction.lean`). -/
+noncomputable def motivicComplexG2 (a b : ℕ) (hb : b + 2 ≤ a) [NeZero a] :
+    (UnstablePi ℂ (MotG2 ℂ) a b).sections →+ Additive (G2Pi a) :=
+  g2Target.realizationAb a b hb
+
+/-- `motivicComplexG2` on the sheaves of groups, for `a ≥ b + 1`. -/
+noncomputable def motivicComplexG2Grp (a b : ℕ) (hb : b + 1 ≤ a) [NeZero a] :
+    (UnstablePiGrp ℂ (MotG2 ℂ) a b).sections →+ Additive (G2Pi a) :=
+  g2Target.realization a b hb
 
 /-- *Real realization* `π_{a,b}(S^{p,q})(ℝ) → πᵢ(Sᵐ)` for `m = p - q` and `i = a - b`, the atlas
 map `real_unstable`, for `a ≥ b + 2` (the abelian level): `realUnstable`

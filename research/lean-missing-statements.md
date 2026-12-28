@@ -12,7 +12,7 @@ Package 2 needs even less theory than package 1. It comes second because almost 
 | 1 | Split $F_4$, $E_6$, $E_7$, $E_8$ | 64 | none: TauCeti has the Chevalley groups | done | |
 | 2 | Known orders, and other renderings | 182 | none | done | |
 | 3 | Maps between split groups | 10 | small | done | |
-| 4 | Complex realization of split groups | 8 | medium | medium | medium |
+| 4 | Complex realization of split groups | 8 | medium | done | |
 | 5 | Groups with an involution | 27 | medium | large | medium |
 | 6 | Cokernel sheaves of the first unstable groups | 14 | medium | medium | medium |
 | 7 | Motivic cohomology sheaves | 108 | large | very large | high |
@@ -47,12 +47,13 @@ Built on 2026-12-27. The generator now counts 7971 statements and 450 items with
 - **The spin groups:** `Theory/Motivic/SpinCoincidences.lean`, `SpinCoincidenceSix.lean` and `SplitG2Spin.lean` have $SL_2\cong\operatorname{Spin}_3$, $Sp_4\cong\operatorname{Spin}_5$, $SL_4\cong\operatorname{Spin}_6$ and $G_2\to\operatorname{Spin}_7$ over every ring; `MotivicSpinStable.lean` has the stable $\operatorname{Spin}$. So `msl_in_mspin_iso` and `msp_in_mspin_iso` are proved.
 - **Evaluations:** `MotivicEvaluation.lean`. The target is $\mathbb{A}^n\smallsetminus0$ or the quadric $q=1$, and the statement says that it can be identified with $S^{p,q}$. That these identifications exist is not proved. The next step is the punctured plane: glue $\mathbb{A}^1\times\mathbb{G}_m$ and $\mathbb{G}_m\times\mathbb{A}^1$ along $\mathbb{G}_m\times\mathbb{G}_m$.
 
-### 4. Complex realization of split groups (8)
+### 4. Complex realization of split groups (8): done
 
-- **Items:** `sl_unstable_betti_divisible`, `sp_unstable_betti_divisible`, `g2_unstable_betti_divisible`, `spin_7_8_unstable_betti_divisible`, `s_3_2_unstable_betti_divisible`, `complex_msl_iso`, `complex_msp_iso`, `complex_mexc_g2_iso`.
-- **Missing:** the realization of a homotopy class with values in $G(\mathbb{C})$, and the equivalence of $G(\mathbb{C})$ with the compact group.
-- **Risk:** that the compact group is a deformation retract is a theorem (the polar decomposition). For $SL_n$ and $Sp_{2n}$ it can be proved; for $\operatorname{Spin}$ and $G_2$ the statement should go to $G(\mathbb{C})$ itself, or carry the retraction as a named hypothesis.
-- **How to see that it is right:** on $SL_2$ it agrees with the realization of $S^{3,2}$, which exists.
+Built on 2026-12-28; SPEC §5.1.9 has the maps. The generator now counts 8046 statements and 471 items without one, 4 of these with an open value, on the data of v0.11.0.
+
+- **The maps:** `Theory/Realization/GroupRealization.lean` realizes a motivic space $U\mapsto G(\mathcal{O}(U))$ for a continuous map $G(\mathbb{C})\to K$. The maps to $\operatorname{SU}(n)$, $\operatorname{Sp}(n)$, $\operatorname{SO}(n)$ and the compact $G_2$ are the unitary factors of the polar decomposition (`CompactRetraction.lean`, `SpinRetraction.lean`, `G2Retraction.lean`). None of them is a hypothesis.
+- **The kernel:** five items say that it is uniquely divisible, and so do their statements (`UniquelyDivisible`).
+- **Not proved:** that $G(\mathbb{C})$ has the homotopy type of the compact group, except for $SL_n$ (TauCeti); that the map of $SL_2$ agrees with the realization of $S^{3,2}$.
 
 ### 5. Groups with an involution (27)
 

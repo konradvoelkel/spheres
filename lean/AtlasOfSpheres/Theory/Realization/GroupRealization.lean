@@ -20,13 +20,14 @@ example `SLₙ`. A section `g ∈ G(𝒪(U))` has at each complex point `x` of `
 * `GroupTarget G K`: a natural matrix representation of `G`, and a map `r : G(ℂ) → K` with
   `r 1 = 1` that is continuous in the entries of the matrices. The groups of the atlas have a
   closed embedding in matrices as `ρ`, or a covering of one, and as `r` the retraction onto the
-  maximal compact subgroup (`SplitGroupRealization.lean`).
+  maximal compact subgroup (`CompactRetraction.lean`, `SpinRetraction.lean`, `G2Retraction.lean`).
 * `GroupTarget.toSpace`: the map of motivic spaces `G ⟶ Map(T(-), K)`, which takes a section `g`
   over `U` to the map `x ↦ r (g(x))` on the complex points of `U`.
 * `complexPiAt`: the homomorphism `π_{n+1+w,w}(X)(ℂ) → π_{n+1+w}(K)` that a map of pointed motivic
   spaces `X ⟶ Map(T(-), K)` induces, for any pointed space `K`.
 * `GroupTarget.realization`: the homomorphism `π_{a,b}(G)(ℂ) → π_a(K)` for `a ≥ b + 1`, on the
-  sections of the sheaf of groups.
+  sections of the sheaf of groups; `GroupTarget.realizationAb`: the same for `a ≥ b + 2`, on the
+  sheaf of abelian groups.
 
 ## The identifications
 
@@ -36,9 +37,10 @@ that the realization of the motivic spheres is `complexPiAt` for the map
 
 ## What is and is not proved
 
-`continuous_groupValue`: the map on complex points is continuous. `complexPiAt_naturality`: the
-realization is natural in the target. Not formalized: the realization as a functor on the homotopy
-category, and that these homomorphisms are the ones it induces.
+`continuous_groupValue`: the map on complex points is continuous. Not formalized: the realization as
+a functor on the homotopy category, and that these homomorphisms are the ones it induces; a
+comparison of `realization` with `realizationAb`, which are defined from the same homomorphism on
+the presheaf.
 
 ## Generality
 
@@ -167,8 +169,8 @@ def cubeValAt (ε : Bool) (K : EqSpace.{0}) {n w i : ℕ} (cb : Fin (n + 1) ⊕ 
     HomotopyGroup (Fin (n + 1)) (EqSpace.loopsIter ε w K).Fix (EqSpace.loopsIter ε w K).fixPt →*
       HomotopyGroup (Fin (i + 1)) K.X K.pt :=
   (HomotopyGroup.congrMulEquiv cb).toMonoidHom.comp
-    (extProdHom ((EqSpace.sphereEval ε w K).comp ⟨fun x ↦ (x.1, x.2.1), by fun_prop⟩)
-      (fun p ↦ EqSpace.sphereEval_pt_left ε w K p.1) (m₀ := (EqSpace.loopsIter ε w K).fixPt)
+    (extProdHom ((EqSpace.sphereEval ε w K).comp ⟨fun x ↦ (x.fst, x.snd.val), by fun_prop⟩)
+      (fun p ↦ EqSpace.sphereEval_pt_left ε w K p.val) (m₀ := (EqSpace.loopsIter ε w K).fixPt)
       (fun y ↦ EqSpace.sphereEval_pt_right ε w K y) (repCube w) (repCube_boundary w))
 
 /-- For the representation spheres, `cubeVal` is `cubeValAt` followed by the homeomorphism
@@ -206,6 +208,18 @@ def GroupTarget.realization {G : CommRingCat.{0} ⥤ GrpCat.{0}} {K : Type} [Top
       (motivicPiGrp (grpSpace (Spec (.of ℂ)) G) (a - b - 1) b) →+
         Additive (HomotopyGroup (Fin a) K x₀) :=
   grpSectionsHom (.of ℂ) _
+    ((HomotopyGroup.castMulEquiv (show a - 1 + 1 = a by omega)).toMonoidHom.comp
+      (complexPiAt T.toSpace (a - b - 1) b (i := a - 1) (by omega)))
+
+/-- *The realization of a group-valued functor* `π_{a,b}(G)(ℂ) → π_a(K)` for `a ≥ b + 2`, on the
+sections of the sheaf of abelian groups. -/
+def GroupTarget.realizationAb {G : CommRingCat.{0} ⥤ GrpCat.{0}} {K : Type} [TopologicalSpace K]
+    {x₀ : K} (T : GroupTarget G K x₀) (a b : ℕ) (hb : b + 2 ≤ a) [NeZero a] :
+    (baseSections (.of ℂ) AddCommGrpCat.{0}).obj
+      (motivicPiAb (grpSpace (Spec (.of ℂ)) G) (a - b - 1) b) →+
+        Additive (HomotopyGroup (Fin a) K x₀) :=
+  abSectionsHom (.of ℂ) _
+    (fun x y ↦ have : Nontrivial (Fin a) := Fin.nontrivial_iff_two_le.2 (by omega); mul_comm x y)
     ((HomotopyGroup.castMulEquiv (show a - 1 + 1 = a by omega)).toMonoidHom.comp
       (complexPiAt T.toSpace (a - b - 1) b (i := a - 1) (by omega)))
 

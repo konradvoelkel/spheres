@@ -401,6 +401,11 @@ From motivic spaces to spaces and to `C₂`-spaces: complex points, singular com
 | `RealizationLoops.lean` | Loops in `𝔾ₘ` of the mapping presheaf of a realization functor |
 | `RealizationMaps.lean` | Complex, real and `C₂`-equivariant realization on homotopy groups of motivic spheres |
 | `ComplexRealizationSet.lean` | Complex realization `π_{a,b}(S^{p,q})(ℂ) → π_a(S^p)` out of the sheaf of sets, for every `a ≥ b`: in degree 0 through the derived `𝔾ₘ`-loops of `Map(T(-), S^p)` and `π_0` of a singular simplicial set as path components |
+| `GroupRealization.lean` | Complex realization of the motivic space of a group-valued functor `G`: the map `π_{a,b}(G)(ℂ) → π_a(K)` for a continuous map `G(ℂ) → K` |
+| `CompactRetraction.lean` | `SLₙ(ℂ) → SU(n)` and `Sp₂ₙ(ℂ) → Sp(n)`, the unitary factor of the polar decomposition |
+| `OrthogonalRetraction.lean` | The unitary factor of a complex orthogonal matrix is real |
+| `SpinRetraction.lean` | `Spinₙ(ℂ) → SO(n)`, through the complex orthogonal matrices |
+| `G2Retraction.lean` | The complex points of the split `G₂` go to the compact `G₂`: the unitary factor of an automorphism of the split octonions is an automorphism of the division octonions |
 | `RealizationPairing.lean` | Suspension pairings on the mapping presheaves of a realization functor |
 | `RealizationPi.lean` | The motivic homotopy presheaves under a realization functor |
 | `RealizationSuspension.lean` | The two motivic suspensions under a realization functor |
