@@ -505,11 +505,13 @@ def main() -> None:
     parser.add_argument("--blind", action="store_true")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
+    known: dict[Cell, Partition] = {
+        (n, s): tuple(g)
+        for n, s, g in json.loads(args.known.read_text())
+        if s <= TOP + 1
+    }
     pages = Pages(args.dir, args.chains) if args.chains else OwnPages(args.dir)
     last = Last(pages)
-    known: dict[Cell, Partition] = {
-        (n, s): tuple(g) for n, s, g in json.loads(args.known.read_text())
-    }
     fixed = {
         c: g for c, g in known.items() if not args.blind or c[0] == c[1] + 2
     }

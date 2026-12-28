@@ -114,7 +114,7 @@ class OwnPages(Pages):
         self._ambiguous_images()
         self._stable_spheres()
         self.unsure = self.kernels | self.images | self.perhaps_hit
-        self.open: set[tuple[int, int]] = set()
+        self.open = {x[:2] for x in self.perhaps_hit}
         for (x, _), targets in self.sources.items():
             self.unsure |= {x, *targets}
             self.open |= {x[:2], *(y[:2] for y in targets)}

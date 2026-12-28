@@ -1,4 +1,4 @@
-"""Groups that Baer's last pages leave between two, settled by a comparison.
+"""Groups that the last pages leave between two, settled by a comparison.
 
 research/unstable-groups-plan.md §8. `scripts/stems/unstable_groups.py` lists
 the groups that the last page of one sphere allows. Here a cell is compared with

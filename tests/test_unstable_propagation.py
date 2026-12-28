@@ -1,10 +1,10 @@
-"""The groups of `unstable_groups_stems_33_50` that follow from Baer's last
-pages by the rules of scripts/stems/unstable_propagation.py.
+"""The groups of `unstable_groups_stems_33_50` that follow from the
+last pages of our own programs by the rules of scripts/stems/unstable_propagation.py.
 
 The fixture has the pages, the matrices and the steps that the program needed.
 The steps are done again in their order, from the pages and the groups of the
 atlas alone; so none can rest on itself. Not in the certificates, and only
-named here: that the pages are Baer's, that they are the last ones (the program
+named here: that the pages are right, that they are the last ones (the program
 excludes longer differentials, see there), and the groups in OTHERWISE.
 """
 
@@ -54,9 +54,7 @@ OTHERWISE: dict[up.Cell, str] = {
     (22, 43): "section 17; two programs",
     (23, 43): "section 17; two programs",
     (24, 43): "section 17; two programs",
-    (30, 46): "section 17; two programs",
     (31, 49): "section 17; two programs",
-    (20, 34): "section 17; two programs, from the exact order",
     (12, 37): "section 17; two programs, from the exact order",
     (24, 41): "section 17; two programs, from the exact order",
     (28, 42): "section 17; two programs, from the exact order",
@@ -64,9 +62,7 @@ OTHERWISE: dict[up.Cell, str] = {
     (32, 48): "section 17; two programs, from the exact order",
     (32, 49): "section 17; two programs, from the exact order",
     (36, 50): "section 17; two programs, from the exact order",
-    (5, 49): "section 17; a program, and by hand",
     (11, 46): "section 17; a program, and by hand",
-    (21, 35): "section 17; a program, and by hand",
 }
 
 
@@ -236,7 +232,7 @@ def test_page_and_certificate_leave_one_group() -> None:
 
 def test_the_atlas_has_these_groups() -> None:
     expected = groups("groups")
-    assert len(expected) == 464
+    assert len(expected) == 468
     assert expected.items() <= up.atlas_groups(tables(), derived=True).items()
     table = next(t for t in tables() if t["id"] == TABLE)
     there = {c for c, _ in up.two_primary(table)}

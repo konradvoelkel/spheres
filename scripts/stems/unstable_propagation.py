@@ -1,9 +1,9 @@
-"""The 2-primary groups π_{n+s}(S^n), 33 ≤ s ≤ 50, that Baer's last pages
+"""The 2-primary groups π_{n+s}(S^n), 33 ≤ s ≤ 50, that the last pages
 determine with the maps E, H, P, the compositions and the known groups.
 
 Notation: (n, s) is the 2-primary part G of π_{n+s}(S^n), F^f its Adams
-filtration, E^f = F^f / F^{f+1} the last page (Baer 2026, E8; a longer
-differential is excluded below, or the cell is left out). For j ≥ 1 let
+filtration, E^f = F^f / F^{f+1} the page after d8 (a longer differential is
+excluded below, or the cell is left out). For j ≥ 1 let
 
     K(j, f, g) ⊂ E^f   the classes with a representative x, 2^j x ∈ F^g,
     D(j, f, h) ⊂ E^f   the classes that detect some 2^j x with x ∈ F^h
@@ -24,7 +24,7 @@ bounds, a lower and an upper one. The rules:
 3. Maps. E, H, P, y∘- and -∘z, z a suspension, are homomorphisms on homotopy
    groups and raise the filtration by 0, -1, 2, |y|, |z|. So they take K to K
    and D to D; a lower bound goes forward by the image, an upper bound comes
-   back by the preimage. On the page they are the published matrices.
+   back by the preimage. On the page they are the computed matrices.
    Composites through a cell that is left out are used as one map.
 4. Splittings. π(S^2) = π(S^3) with the stem down by 1, and (4, s), (8, s) are
    (3, s) ⊕ (7, s-3) and (7, s) ⊕ (15, s-7).
@@ -43,7 +43,11 @@ or if there is no source. What remains is left out, with its target.
 
     uv run python scripts/stems/unstable_propagation.py DIR [FIXTURE]
 
-DIR is the unpacked archive adams-ehp-v1.0.0 (doi 10.5281/zenodo.22820890).
+DIR holds the tables of our own programs (`unstable_own`), to stem + filtration
+84, so that every target from the stems up to 51 is in the range; to compare,
+it can be Baer's unpacked archive adams-ehp-v1.0.0 (doi 10.5281/zenodo.22820890,
+the charts E8). DECIDED, OPEN_TOO, KERNELS, DOUBTFUL and EITHER are for his
+data, the constants OWN_... for ours; the rest is for both.
 Prints the groups; writes for tests/test_unstable_propagation.py, for those in
 the atlas, the pages, the matrices that are used, and the steps in their order,
 without the superfluous ones. About a minute.
@@ -742,6 +746,8 @@ class Own(Archive):
                 loose.add(t)
         if decided:
             for t, (u, r) in OWN_HITS.items():
+                if u not in p.perhaps_hit:  # decided on larger tables
+                    continue
                 (v,) = {
                     v
                     for c in p.classes[t].values()
