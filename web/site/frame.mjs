@@ -328,7 +328,8 @@ function modulesOf(file, seen = new Set()) {
     if (!seen.has(imported)) modulesOf(imported, seen.add(imported));
   return seen;
 }
-const modulePreload = (url) => `<link rel="modulepreload" href="${esc(url)}">`;
+const modulePreload = (url, media) =>
+  `<link rel="modulepreload" href="${esc(url)}"${media ? ` media="${media}"` : ""}>`;
 const preloads = (files) => files.map((file) => modulePreload(`${SITE_DIR}/${file}`)).join("");
 const PRELOAD = preloads([...modulesOf("download.js")]); // on every page
 const APP_PRELOAD = preloads([...modulesOf("app.js").difference(modulesOf("download.js"))]);
@@ -339,7 +340,7 @@ function head(path, name, { title, description, canonical, noindex }, { content,
   const meta = (key, value) => `<meta name="${key}" content="${value}">`;
   const og = (key, value) => `<meta property="og:${key}" content="${value}">`;
   const image = ogImage(path);
-  const gridData = /<table id="grid"[^>]* data-src="([^"]+)"/.exec(content)?.[1];
+  const [, gridData, gridNext] = /<table id="grid"[^>]* data-src="([^"]+)"(?: data-next="([^"]+)")?/.exec(content) ?? [];
   // the page's own JSON in the head too, so a program or agent that reads the HTML finds it without guessing
   const json = path === "/404/" ? null : dataHref(path);
   const lines = [
@@ -376,6 +377,8 @@ function head(path, name, { title, description, canonical, noindex }, { content,
     `<script src="${SITE_DIR}/theme.js"></script>`,
     PRELOAD,
     script && APP_PRELOAD + (gridData ? modulePreload(`/assets/data/${gridData}`) : ""),
+    // drawn at once where it is not a phone (explorer.js)
+    script && gridNext && modulePreload(`/assets/data/${gridNext}`, "(min-width: 48.01rem)"),
     `${TEXT_PRELOAD}${KATEX_PRELOAD(content)}<link rel="stylesheet" href="${FONT_DIR}/katex/katex.min.css">`,
     `<link rel="stylesheet" href="${SITE_DIR}/style.css">`,
     content.includes(" data-js") && `<noscript><link rel="stylesheet" href="${SITE_DIR}/nojs.css"></noscript>`,

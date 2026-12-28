@@ -474,7 +474,7 @@ test(
       expect(r.ok(), p).toBeTruthy();
       expect((await r.body()).length, p).toBeLessThan(2 * 1024 * 1024);
     }
-    // with JavaScript: the grid's data is one module per atlas, its name hashed; / and its atlas share it
+    // with JavaScript: the first view loads the grid's first steps, their names hashed; / and its atlas share them
     const ctx = await browser.newContext({ baseURL });
     const page = await ctx.newPage();
     const w = watch(page, baseURL);
@@ -487,9 +487,12 @@ test(
       await expect(page.locator("html[data-grid=ready]")).toHaveCount(1);
       await expect(page.locator("#grid button.cell").first()).toBeVisible();
     }
-    const grids = [...new Set(modules)];
-    expect(grids).toHaveLength(1);
-    expect(grids[0]).toMatch(/^\/assets\/data\/classical-unstable\.[0-9a-f]{12}\.js$/);
+    const grids = [...new Set(modules)].sort();
+    expect(grids).toHaveLength(2);
+    expect(grids[0]).toMatch(/^\/assets\/data\/classical-unstable-more\.[0-9a-f]{12}\.js$/);
+    expect(grids[1]).toMatch(/^\/assets\/data\/classical-unstable\.[0-9a-f]{12}\.js$/);
+    for (const [i, limit] of [2_500_000, 600_000].entries())
+      expect((await (await request.get(grids[i])).body()).length, grids[i]).toBeLessThan(limit);
     // simple values are plain HTML in KaTeX's fonts, no KaTeX markup
     const cell = page.locator("#grid button.cell .katex").first();
     await expect(cell).toHaveClass(/ktx/);

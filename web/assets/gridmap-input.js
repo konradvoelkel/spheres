@@ -110,7 +110,7 @@ export function listenToKeys(map) {
     "=": () => map.zoomIn(),
     "-": () => map.zoomIn(-1),
     _: () => map.zoomIn(-1),
-    0: () => map.flyTo(map.whole()),
+    0: () => map.showWhole(),
   };
   const onTheMap = {
     ArrowLeft: () => map.panBy(KEY_PAN, 0),

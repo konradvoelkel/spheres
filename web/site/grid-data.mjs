@@ -1,6 +1,7 @@
-// The data module of a grid: its cells with their values, links, guesses and notes, for the explorer in the browser.
-// Formulas are typeset once and named by their index in `html`.
-import { orderText } from "../assets/grid-core.js";
+// The data of a grid for the explorer in the browser, in two kinds of pieces (SPEC §13.23): the grid itself, with only what
+// a cell shows, and the details that the drawer adds (links, guesses, notes, the source of each value). Formulas are typeset
+// once per piece and named by their index in its `html`.
+import { counts, orderText, parseState } from "../assets/grid-core.js";
 import { absorbed, combinedBound } from "../lib/groups.mjs";
 import { leanAnchor } from "../lib/lean.mjs";
 import { strongest } from "../lib/map-props.mjs";
@@ -191,18 +192,33 @@ function ordersElsewhere(a, c) {
   return out;
 }
 
-/** Collects the data of one page's grid, and which items, notes and errata its drawer needs. */
-class GridData {
+/** Collects one file of details, and which items, notes and errata the drawer needs (`needs`, shared by all files of a grid). */
+class Details {
   html = [];
   why = [];
   texts = [];
-  used = new Set();
-  notes = new Set();
-  errata = new Set();
+  cells = {};
+  size = 0;
   #index = { html: new Map(), why: new Map(), texts: new Map() };
 
-  constructor(atlas) {
-    this.a = atlas;
+  constructor(atlas, needs) {
+    Object.assign(this, needs, { a: atlas });
+  }
+
+  /** Adds a cell and returns it. `size` counts the characters that the file gets by it, roughly. */
+  add(c) {
+    const lengths = () => ["html", "why", "texts"].map((list) => this[list].length);
+    const before = lengths();
+    const cell = this.cell(c);
+    this.cells[cell.id] = cell;
+    const added = ["html", "why", "texts"].map((list, i) => this[list].slice(before[i]));
+    this.size += JSON.stringify([cell, added]).length;
+    return cell;
+  }
+
+  get file() {
+    const { html, why, texts, cells } = this;
+    return { html, why, texts, cells };
   }
 
   /** The index of x in one of the three lists, added when it is new. */
@@ -241,7 +257,6 @@ class GridData {
       id,
       t: c.target,
       s: c.source,
-      xy: c.xy,
       title: this.formula(c.group_tex, "title"),
       tt: c.group_tex,
       v: values,
@@ -377,37 +392,110 @@ function suspensionNotes(c, own) {
   return [...new Set(ids)].filter((id) => !own.includes(id));
 }
 
+// What the grid shows of a value (cells.js, grid-core.js, coef.js): its other values are there too, since the coefficients
+// view may show one of them. The drawer takes the whole value from the details.
+const SHOWN = ["pl", "cpl", "st", "vf", "o", "ow", "lz", "fg", "rq", "tp", "tc"];
+/** The grid's cells with only what they show, and their formulas in the order in which they first appear. */
+class Shown {
+  html = [];
+  #index = new Map();
+
+  #formula(html) {
+    if (!this.#index.has(html)) this.#index.set(html, this.html.push(html) - 1);
+    return this.#index.get(html);
+  }
+
+  /** `cell`: from the details, whose formulas are `html`; `file`: the number of that file. */
+  cell(cell, xy, html, file) {
+    const value = (v) => ({
+      h: this.#formula(html[v.h]),
+      ...(v.ch === undefined ? {} : { ch: this.#formula(html[v.ch]) }),
+      ...Object.fromEntries(SHOWN.filter((k) => v[k] !== undefined && !(Array.isArray(v[k]) && !v[k].length)).map((k) => [k, v[k]])),
+      ...(v.lq ? { lq: 1 } : {}),
+      ...(v.al ? { al: v.al.map(value) } : {}),
+    });
+    return {
+      id: cell.id,
+      xy,
+      coords: cell.coords,
+      v: Object.fromEntries(Object.entries(cell.v).map(([view, v]) => [view, value(v)])),
+      f: file,
+      ...(cell.links.length ? { lk: 1 } : {}),
+    };
+  }
+}
+
 /** The cell the grid starts at (UX review 2026-12-07, Konrad: "starting focus should show us π₁(S¹) or π_{1,1}(S^{1,1})"):
  *  an unstable atlas's π_n(S^n) of the smallest sphere on the page (the source equal to the target, π_{p,q}(S^{p,q}) on a
  *  sphere page), a stable atlas's stem 0 (every source index 0). */
 function startCell(a, cells) {
   const isStart = (c) =>
     a.target_keys.length
-      ? a.source_keys.every((k, j) => c.s[k] === c.t[a.target_keys[j]])
-      : Object.values(c.s).every((x) => x === 0);
+      ? a.source_keys.every((k, j) => c.source[k] === c.target[a.target_keys[j]])
+      : Object.values(c.source).every((x) => x === 0);
   const smaller = (x, y) => {
-    const k = a.target_keys.find((key) => x.t[key] !== y.t[key]);
-    return k === undefined ? 0 : x.t[k] - y.t[k];
+    const k = a.target_keys.find((key) => x.target[key] !== y.target[key]);
+    return k === undefined ? 0 : x.target[k] - y.target[k];
   };
-  return cells.filter(isStart).sort(smaller)[0]?.id ?? null;
+  const first = cells.filter(isStart).sort(smaller)[0];
+  return first ? cellId(first.target, first.source, a) : null;
 }
 
-// The part of a large grid that is drawn first, [last x, last y]: the explorer adds the rest when the reader gets there
-// (explorer.js, grow); the table without JavaScript ends there (explorer.mjs), as a page may have 2 MB.
-const FIRST_PART = { classical_unstable: [73, 35] };
+// The corners of a large grid that are drawn first, each [last x, last y]: a phone starts with the first one, a wide screen with
+// the last. The explorer adds the rest when the reader gets there (explorer.js, grow), and each step has a file of its own.
+// The table without JavaScript ends at the last corner (explorer.mjs), as a page may have 2 MB.
+const CORNERS = {
+  classical_unstable: [
+    [24, 20],
+    [73, 35],
+  ],
+};
 
-/** The data module D of a page's grid, with the ids of the items, notes and errata the page must carry for it. */
+// A file of details ends with the cell that brings it to this many characters: opening a cell loads one file.
+const DETAILS_SIZE = 200_000;
+
+/** The counter's numbers for each level and base with no filter set: the explorer has not all cells at the start. */
+function countsByView(D, cells) {
+  const st = parseState("", D);
+  return Object.fromEntries(
+    D.levels.flatMap((level) =>
+      D.bases.map((base) => [`${level}|${base}`, counts(cells, {}, { ...st, level, base }, D.chars).shown]),
+    ),
+  );
+}
+
+/** The data of a page's grid: D, with all its cells, for the build; the pieces for the browser, `steps` (the cells of each corner
+ *  and the rest, with the formulas new in them) and `details`; and the ids of the items, notes and errata that the page must
+ *  carry for it. */
 export function gridData(a, pg) {
-  const data = new GridData(a);
-  const cells = pg.cells.map((c) => data.cell(c));
+  const corners = CORNERS[a.id] ?? [];
+  if (corners.length && Object.keys(a.modes).length > 1) throw new Error(`grid-data: ${a.id} has corners and two pairs of axes`);
+  const needs = { used: new Set(), notes: new Set(), errata: new Set() };
+  const details = [];
+  const cells = pg.cells.map((c) => {
+    if (!details.length || details.at(-1).size > DETAILS_SIZE) details.push(new Details(a, needs));
+    return { cell: details.at(-1).add(c), xy: c.xy, file: details.length - 1 };
+  });
+  const [mode] = Object.keys(a.modes);
+  const within = ({ xy }, [lastX, lastY]) => xy[mode][0] <= lastX && xy[mode][1] <= lastY;
+  const stepOf = (c) => corners.findIndex((corner) => within(c, corner));
+  const shown = new Shown();
+  const steps = [...corners.keys(), -1].map((step) => {
+    const from = shown.html.length;
+    const its = cells.filter((c) => stepOf(c) === step);
+    return {
+      cells: its.map(({ cell, xy, file }) => shown.cell(cell, xy, details[file].html, file)),
+      html: shown.html.slice(from),
+    };
+  });
   const D = {
     atlas: a.id,
     openPath: openPath(a.id),
     // the open cells of the larger spheres are on a second page: [first n of it, its path]
     ...(OPEN_SPLIT[a.id] ? { openRest: [OPEN_SPLIT[a.id], openPath(a.id, { n: OPEN_SPLIT[a.id] })] } : {}),
-    html: data.html,
-    cells,
-    items: allItems,
+    html: shown.html,
+    cells: steps.flatMap((step) => step.cells),
+    itemCount: Object.keys(allItems).length,
     bases: a.bases,
     defaultBase: defaultBase(a),
     // the bases of every atlas, for the links into it (cell-links.js linkUrl)
@@ -415,13 +503,11 @@ export function gridData(a, pg) {
     levels: a.levels,
     modes: a.modes,
     ranges: pg.ranges || a.ranges,
-    start: startCell(a, cells),
-    ...(FIRST_PART[a.id] ? { first: FIRST_PART[a.id] } : {}),
+    start: startCell(a, pg.cells),
+    corners,
     modeLabels: a.mode_labels,
     ...(a.row_names ? { rowNames: a.row_names } : {}),
     techniques: Object.keys(techniques),
-    why: data.why,
-    texts: data.texts,
     req: REQ,
     baseLabels: Object.fromEntries(a.bases.map((b) => [b, plainLabel(bases[b].label)])),
     // the coefficients view (SPEC §13.15): the primes offered, and the characteristic each base fixes ([exact, at least])
@@ -433,10 +519,13 @@ export function gridData(a, pg) {
     // the page of the cell's sphere or stem, for the drawer (group pages, SEO audit 2026-12-07)
     ...(groupPages(a) ? { gp: groupPages(a) } : {}),
   };
+  D.counts = countsByView(D, D.cells);
   return {
     D,
-    items: [...data.used].filter((id) => allItems[id]).sort(),
-    notes: [...data.notes].sort(),
-    errata: [...data.errata].sort(),
+    steps,
+    details: details.map((d) => d.file),
+    items: [...needs.used].filter((id) => allItems[id]).sort(),
+    notes: [...needs.notes].sort(),
+    errata: [...needs.errata].sort(),
   };
 }

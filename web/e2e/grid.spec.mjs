@@ -669,6 +669,66 @@ test("on a phone a large grid starts with a corner and grows in two steps", asyn
   await ctx.close();
 });
 
+test("on a phone the home page loads one small file of the grid; a cell, a filter and the whole grid load what they need", async ({
+  browser,
+  baseURL,
+}) => {
+  const ctx = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true });
+  const page = await ctx.newPage();
+  const w = watch(page, baseURL);
+  let files = [];
+  page.on("request", (r) => {
+    const name = /\/assets\/data\/([\w-]+)\.[0-9a-f]{12}\.js$/.exec(r.url())?.[1];
+    if (name) files.push(name);
+  });
+  const counter = page.locator("#counter");
+  const open = async (query = "") => {
+    await page.goto("about:blank");
+    files = [];
+    await page.goto(`/${query}`);
+    await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  };
+  await open();
+  await expect(counter).toContainText("cells shown here");
+  const all = Number.parseInt(await counter.innerText(), 10); // the build's count: not all cells are here
+  expect(all).toBeGreaterThan(3000);
+  expect(files).toEqual(["classical-unstable"]);
+  // a cell: its details, the names of the results, and the cards
+  await page.locator('#grid button.cell[aria-label^="i = 6, n = 3:"]').dispatchEvent("click");
+  await expect(page.locator("#drawer")).toContainText("Z/12");
+  await expect(page.locator("#cards")).toBeAttached();
+  expect(files.slice(1).sort()).toEqual(["classical-unstable-cards", "classical-unstable-cells", "items"]);
+  // a filter counts all cells of the grid, not only those drawn
+  await open("?status=proved,announced,conditional,conjecture");
+  await expect(counter).toContainText("cells shown here");
+  const settled = Number.parseInt(await counter.innerText(), 10);
+  expect(files).toEqual(["classical-unstable", "classical-unstable-more", "classical-unstable-more"]);
+  expect(settled).toBeGreaterThan(1000);
+  expect(settled).toBeLessThan(all);
+  await expect(page.locator("#grid tbody tr")).toHaveCount(20);
+  expect(w.errors).toEqual([]);
+  await ctx.close();
+});
+
+test("a piece of the grid's data that does not load is named, and the page goes on", async ({ page }) => {
+  await page.route(/-cells\.[0-9a-f]{12}\.js$/, (route) => route.abort());
+  await page.goto("/classical-unstable/#cell=3_6");
+  const drawer = page.locator("#drawer");
+  await expect(drawer).toContainText("The details of this cell could not be loaded.");
+  await expect(drawer.locator(".drawer-title")).toHaveText("i = 6, n = 3");
+  await drawer.getByRole("button", { name: "Close" }).click();
+  await expect(drawer).toBeHidden();
+  // the last step of the grid: the part that stands stays, and a cell in the missing one is not called unknown
+  const next = await page.locator("#grid").getAttribute("data-next");
+  await page.route(/-more\.[0-9a-f]{12}\.js$/, (route) =>
+    route.request().url().endsWith(next) ? route.continue() : route.abort(),
+  );
+  await page.goto("about:blank");
+  await page.goto("/classical-unstable/#cell=60_119");
+  await expect(page.locator(".no-cell")).toHaveText("The rest of the grid could not be loaded. Reloading the page may help.");
+  await expect(page.locator("#grid tbody tr")).toHaveCount(35);
+});
+
 // The signs of the atlases, the rails and the board (SPEC §13.30).
 test("the board: atlases where the maps put them, at every width, and rails that say stable or unstable", async ({
   page,
@@ -853,7 +913,7 @@ test("the panel of a cell: no word of the program, and every link leads somewher
     // the statements, notes and corrections come with the first cell that is opened
     await page.locator("#grid button.cell").first().dispatchEvent("click");
     await expect(page.locator("#cards")).toBeAttached();
-    const { opened, wrong, hrefs } = await page.evaluate(() => {
+    const { opened, wrong, hrefs } = await page.evaluate(async () => {
       const all = [...document.querySelectorAll("#grid button.cell")];
       const step = Math.max(1, Math.floor(all.length / 60));
       const some = all.filter((_, i) => i % step === 0);
@@ -861,6 +921,8 @@ test("the panel of a cell: no word of the program, and every link leads somewher
       const [wrong, hrefs] = [[], new Set()];
       for (const cell of some) {
         cell.click();
+        // each file of details comes with the first of its cells
+        while (drawer.hasAttribute("aria-busy")) await new Promise((done) => setTimeout(done, 5));
         const text = drawer.cloneNode(true);
         for (const x of text.querySelectorAll("annotation, code, pre")) x.remove();
         if (drawer.hidden || /undefined|NaN|\[object|@\{/.test(text.textContent))
