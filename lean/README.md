@@ -670,6 +670,8 @@ use Morel's axioms (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltratio
 | `HermitianR.lean` | The hermitian `R•`-construction |
 | `KRing.lean` | Quillen's K-groups of a ring |
 | `KTheorySheaf.lean` | The Nisnevich sheaves `𝐊^Q_n`, `n ≥ 1`, of Quillen K-theory on the smooth schemes over any base, from based free modules; the comparison with the K-theory of schemes is not proved |
+| `SelfHomotopy.lean` | A homotopy from the identity of a space to itself, fixing the base point, gives an operation `π_{m+1} → π_{m+2}`: natural, compatible with paths of fixed points, a homomorphism for `m ≥ 1`, trivial for the constant homotopy |
+| `UnitSymbols.lean` | The product `K_n(R) → K_{n+1}(R)` with a unit, the symbols `{a₁, …, a_n}`, natural in `R`, and the Nisnevich sheaf `𝐊^ind_n` of K-theory modulo the symbols; the Steinberg relation is neither used nor proved |
 | `QuillenK.lean` | Quillen's K-groups of an exact category |
 | `SimplicialCategoryPi.lean` | Homotopy groups of the realization of a simplicial category |
 | `StrictFormFunctors.lean` | Equalities of form functors |

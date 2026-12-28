@@ -15778,6 +15778,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It says only that the extensions exist, not that they do not split.'
     added: '2026-12-27'
 
   - id: msl_second_unstable_w0_5_mod_8
@@ -15973,6 +15974,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It says only that the extensions exist, not that they do not split.'
     added: '2026-12-27'
 
   - id: msl_second_unstable_wm1_3_mod_12
@@ -16364,6 +16366,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It says only that the extensions exist, not that they do not split.'
     added: '2026-12-27'
 
   - id: msl_second_unstable_low_5_mod_8
@@ -16430,6 +16433,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It says only that the extensions exist, not that they do not split.'
     added: '2026-12-27'
 
   - id: msl_second_unstable_low_3_mod_12
@@ -34650,6 +34654,7 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. The source allows every infinite field of characteristic $\neq2$; the base is perfect. The stable group is the union.
+    lean_weaker: 'It is about $\operatorname{Spin}_n$ for finite $n$, not about the stable group.'
     added: '2026-12-24'
   - id: mspin_stable
     atlas: motivic_spin
@@ -70781,6 +70786,7 @@ entries:
       note: >-
         Read in the arXiv version named, in the text layer. The source allows every infinite field of characteristic $\neq2$; the base is perfect.
     lean: {status: none}
+    lean_weaker: 'It has $\mathbf{S}_4$ only as a cokernel of a map of homotopy sheaves and leaves out the epimorphism $\KM_4/3\to\mathbf{S}_4/3$.'
     added: '2026-12-24'
   - id: mexc_g2_pi2_rondigs
     atlas: motivic_exceptional

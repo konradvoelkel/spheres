@@ -25,7 +25,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Errata | 220 (resolved 214, open 6) |
 | Efforts | 125 (formalization 101, tool 24; 2 partly unconfirmed) |
 | Formalization targets | 19 |
-| Lean statements | 8128 generated; 441 items without a statement (spectrum 260, symbol 147, localized 29, map 3, qualifier 2); 4 open values, counted as open |
+| Lean statements | 8155 generated; 414 items without a statement (spectrum 260, symbol 120, localized 29, map 3, qualifier 2); 4 open values, counted as open |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 

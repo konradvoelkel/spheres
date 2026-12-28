@@ -47,9 +47,10 @@ the list: there the text often names generators too, but the statement gives the
 | `c2_fixed_points_split_below_target` | the map and its section are in Lean; the kernel and the formula for $b=1$ are not |
 | `mspin_4_splitting`, `mspin_8_splitting` | an isomorphism of schemes; Lean has isomorphisms of the homotopy sheaves, for each $(a,b)$ by itself, like every direct-sum rule |
 | `eval_mspin_split` | a section of the map of spaces; Lean has, for each $(a,b)$ by itself, that the map is onto and for $a>b$ a homomorphism that is a section |
+| `mexc_g2_pi2` | the epimorphism $K^M_4/3\to\mathbf{S}_4/3$, an isomorphism after two contractions; $\mathbf{S}_4$ is in Lean only as a cokernel |
 | `stab_mspin_iso`, `stab_mspin_pi2`, `eval_msl_2_iso`, `eval_msp_2_iso`, `msl_in_mspin_iso`, `msp_in_mspin_iso`, `mg2_in_mspin_iso` | an isomorphism of sheaves; Lean says bijective on the sections over the base field, as for `stab_msl_iso`. For `msl_in_mspin_iso` and `msp_in_mspin_iso` the sheaves are proved isomorphic too (`isPiEquivalence_motSLInSpinMap`, `isPiEquivalence_motSpFourSpin`) |
 
-**The text says that an extension does not split, Lean says only that the group is an extension**, as the value in the data does: `mexc_e6_pi5_low`, `mexc_f4_pi4_low`, `s_p_2_first_stem_low` (found on 2026-12-27
+**The text says that an extension does not split, Lean says only that the group is an extension**, as the value in the data does: `mexc_e6_pi5_low`, `mexc_f4_pi4_low`, `s_p_2_first_stem_low`, `msl_second_unstable_{wm2,low}_{even_not_8,5_mod_8}` (the first three found on 2026-12-27
 when they got their statements; the other extensions of the atlas were not gone through). A faithful statement needs "no exact sequence with these ends and this middle has a section".
 
 **The statement is a bound, and the text has more** (two or more alternatives for the $2$-primary part): `classical_stable_pi_{70,71,82,83,84,85,86,87,90}_iwx`, and, with the order in Lean, `classical_stable_pi_{95,98,101}_two_primary_order`
