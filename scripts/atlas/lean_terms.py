@@ -137,6 +137,11 @@ SYMBOL_SHEAF_LEAN = {
     "KMWmod12h": "KMWMod12h {k} #0",
     # the cokernel of K^M_n → K^Q_n: Quillen K-theory modulo the products of n units
     "Kind": "KIndSheaf {k} #0",
+    # motivic cohomology by Grayson's complexes (GraysonComplex.lean)
+    "Hsheaf": "HSheaf {k} #0 #1",
+    "Hsheaf3": "HModSheaf {k} 3 #0 #1",
+    "Hsheaf5": "HModSheaf {k} 5 #0 #1",
+    "Hsheaf7": "HModSheaf {k} 7 #0 #1",
     # the cokernels of π(G) → π(G/H) for the first unstable groups, and their contractions
     # (Interface/MotivicGroups.lean); `AsokFaselS` is 𝐒_n for even n and `AsokFaselT` is 𝐓_n for odd n,
     # the only indices in the data
