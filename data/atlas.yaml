@@ -31111,7 +31111,7 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. The source gives no extension class.
-    lean_weaker: 'In Lean $\mathbf{T}_{n+1}$ is a cokernel of a map of homotopy sheaves; it does not say that this is the fibre product.'
+    lean_weaker: 'It has $\mathbf{T}_{n+1}$ only as a cokernel of a map of homotopy sheaves and does not say that this is the fibre product.'
     added: '2026-12-24'
   - id: msl_first_unstable_odd
     atlas: motivic_sl
@@ -31139,7 +31139,7 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. For $n>3$ no source read gives the extension class.
-    lean_weaker: 'In Lean $\mathbf{S}_{n+1}$ is a cokernel of a map of homotopy sheaves; it does not say that this is a quotient of $\KM_{n+1}/n!$, nor that the sequence does not split for $n=3$.'
+    lean_weaker: 'It has $\mathbf{S}_{n+1}$ only as a cokernel of a map of homotopy sheaves and does not say that this is a quotient of $\KM_{n+1}/n!$, nor that the sequence does not split for $n=3$.'
     added: '2026-12-24'
   - id: msl_first_unstable_even_contracted
     atlas: motivic_sl
@@ -31166,7 +31166,7 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. 
-    lean_weaker: 'In Lean $\mathbf{T}_{n+1}$ is a cokernel of a map of homotopy sheaves; it does not say that this is the fibre product.'
+    lean_weaker: 'It has $\mathbf{T}_{n+1}$ only as a cokernel of a map of homotopy sheaves and does not say that this is the fibre product.'
     added: '2026-12-24'
   - id: msl_first_unstable_odd_contracted
     atlas: motivic_sl
@@ -31193,7 +31193,7 @@ families:
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. 
-    lean_weaker: 'In Lean $\mathbf{S}_{n+1}$ is a cokernel of a map of homotopy sheaves; it does not say that this is a quotient of $\KM_{n+1}/n!$.'
+    lean_weaker: 'It has $\mathbf{S}_{n+1}$ only as a cokernel of a map of homotopy sheaves and does not say that this is a quotient of $\KM_{n+1}/n!$.'
     added: '2026-12-24'
   - id: msl_first_unstable_odd_milnor
     atlas: motivic_sl
@@ -31855,7 +31855,7 @@ families:
       date: '2026-12-25'
       note: >-
         Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact. For $m$ even the source is corrected (2026-12-26): the map from the next Stiefel variety is multiplication by $\eta$, not $0$; the argument is ours, with Lemma 3.5 of Asok–Fasel (1204.4538v3, p. 14).
-    lean_weaker: 'In Lean $\mathbf{D}_m$ is a cokernel of a map of homotopy sheaves; it does not say which sheaf this is a quotient of.'
+    lean_weaker: 'It has $\mathbf{D}_m$ only as a cokernel of a map of homotopy sheaves and does not say which sheaf this is a quotient of.'
     added: '2026-12-25'
   - id: mspin_first_unstable_contracted
     atlas: motivic_spin
@@ -31888,7 +31888,7 @@ families:
       date: '2026-12-25'
       note: >-
         Read on the page images of arXiv 1810.04228v1, pp. 25–26, and in the text layer, pp. 15–16. The source states it for the split $\operatorname{SO}(2m-1)$; our steps: $\operatorname{Spin}_n\to\operatorname{SO}(n)$ is an isomorphism on $\pi_i$ for $i\geq2$, and contraction is exact. For $m$ even the source is corrected (2026-12-26): the map from the next Stiefel variety is multiplication by $\eta$, not $0$; the argument is ours, with Lemma 3.5 of Asok–Fasel (1204.4538v3, p. 14).
-    lean_weaker: 'In Lean $\mathbf{D}_m$ is a cokernel of a map of homotopy sheaves; it does not say which sheaf this is a quotient of.'
+    lean_weaker: 'It has $\mathbf{D}_m$ only as a cokernel of a map of homotopy sheaves and does not say which sheaf this is a quotient of.'
     added: '2026-12-25'
   - id: mspin_first_unstable_even
     atlas: motivic_spin
@@ -31922,7 +31922,7 @@ families:
       date: '2026-12-25'
       note: >-
         The source treats odd rank only; the case of even rank and the section are our own argument, given in the sketch, and no source was found for them. Two cases agree with what is known: for $m=3$, $\operatorname{Spin}_6=\operatorname{SL}_4$, the group $\pi_2=\mathbf{K}^{\mathrm{Q}}_3$ is an extension of $\mathbf{K}^{\mathrm{ind}}_3$ by $\KM_3$, a quotient of $\KMW_3$; for $m=4$, $\operatorname{Spin}_8\cong\operatorname{Spin}_7\times Q_7$ has $\KMW_4$ as a summand of $\pi_3$.
-    lean_weaker: 'In Lean $\mathbf{D}''_m$ is a cokernel of a map of homotopy sheaves; it does not say which sheaf this is a quotient of.'
+    lean_weaker: 'It has $\mathbf{D}''_m$ only as a cokernel of a map of homotopy sheaves and does not say which sheaf this is a quotient of.'
     added: '2026-12-25'
   - id: mspin_first_unstable_even_contracted
     atlas: motivic_spin
@@ -31953,7 +31953,7 @@ families:
       date: '2026-12-25'
       note: >-
         The source treats odd rank only; the case of even rank and the section are our own argument, given in the sketch, and no source was found for them. Two cases agree with what is known: for $m=3$, $\operatorname{Spin}_6=\operatorname{SL}_4$, the group $\pi_2=\mathbf{K}^{\mathrm{Q}}_3$ is an extension of $\mathbf{K}^{\mathrm{ind}}_3$ by $\KM_3$, a quotient of $\KMW_3$; for $m=4$, $\operatorname{Spin}_8\cong\operatorname{Spin}_7\times Q_7$ has $\KMW_4$ as a summand of $\pi_3$.
-    lean_weaker: 'In Lean $\mathbf{D}''_m$ is a cokernel of a map of homotopy sheaves; it does not say which sheaf this is a quotient of.'
+    lean_weaker: 'It has $\mathbf{D}''_m$ only as a cokernel of a map of homotopy sheaves and does not say which sheaf this is a quotient of.'
     added: '2026-12-25'
   - id: mspin_first_unstable_witt
     atlas: motivic_spin
