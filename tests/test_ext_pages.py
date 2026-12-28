@@ -104,3 +104,25 @@ def test_the_ledger_page_of_rule_c_is_not_the_classical_one(
         "31,8,H,d_3(x) = 30.11.0,dies\n"
     )
     assert ep.Ledger(path).found == {((31, 8), 3)}
+
+
+def test_the_largest_subspace_without_a_vector() -> None:
+    assert ep.largest_without(3, set()) == 3
+    assert ep.largest_without(2, {1}) == 1
+    # x and y die, x + y is open: the sum may be permanent
+    assert ep.largest_without(2, {1, 2}) == 1
+    assert ep.largest_without(2, {1, 2, 3}) == 0
+    # the vectors outside a plane
+    assert ep.largest_without(3, {4, 5, 6, 7}) == 2
+
+
+def test_only_the_least_weight_of_the_stem_counts(tmp_path: Path) -> None:
+    path = tmp_path / "classes.csv"
+    path.write_text(
+        "stem,filtration,weight,vector,status\n"
+        "10,2,4,1,survives\n"  # x in the weight where Ext is classical
+        "10,2,5,1,dies\n"  # a higher weight: a target there may be tau-torsion
+        "10,3,4,1,dies\n10,3,4,2,dies\n10,3,4,3,open\n"
+        "10,4,5,1,dies\n"  # only tau-torsion lives here
+    )
+    assert ep.stopped(path) == {(10, 2): (1, 0), (10, 3): (2, 1)}

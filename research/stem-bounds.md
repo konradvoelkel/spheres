@@ -334,3 +334,29 @@ A route without $C\tau$ was tried and leaves the question **open**: whether $x_{
 
 In
 $\pi_{98,52}(C\tau)=(\mathbb Z/2)^5$, detected in the filtrations 6, 8, 12, 18 and 52, ν times $h_2g_3$, plus anything of higher filtration, lies in the span of those in 12, 18 and 52.
+
+## 7. Smaller bounds with the engine's verdicts (2026-12-28; a report, nothing of it is in the atlas)
+
+`scripts/tables/ext_pages.py` with tmf, the engine's ledger and `--classes`, the engine's verdict on every vector (`stems-procedure.md` §11), to stem 112, without `--classical`. In the least weight of a stem $\tau$ is an isomorphism on Ext in the stems $n-1$, $n$, $n+1$ from there on, so a vector that supports a differential there is no
+classical permanent cycle. The permanent cycles are a subspace that has no such vector; the program takes its largest possible dimension.
+
+$b$ is the exponent on the site (`bound_with_tmf`); A: the engine without the rule `product`; B: with it and 78 factors. **No value may rest on B**: the rule is ours and has had no second reading. The entry is the exponent, or its range, in `data/ext/stem-ranges-lwx-2.json`.
+
+| Stem | 91 | 92 | 93 | 94 | 95 | 96 | 97 | 98 | 99 | 100 | 101 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| $b$ | 10 | 12 | 15 | 15 | 27 | 21 | 17 | 15 | 23 | 19 | 13 |
+| A | 8 | 10 | 11 | 7 | 17 | 11 | 7 | 8 | 17 | 12 | 7 |
+| B | 8 | 10 | 11 | 7 | 16 | 10 | 7 | 8 | 16 | 11 | 7 |
+| entry | 5 | 5 | 8 | 7 | 16 | 10 | 7 | 6 | 9–12 | 6–9 | 7 |
+
+| Stem | 102 | 103 | 104 | 105 | 106 | 107 | 108 | 109 | 110 | 111 | 112 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| $b$ | 16 | 18 | 17 | 16 | 15 | 17 | 9 | 10 | 20 | 28 | 22 |
+| A | 10 | 11 | 9 | 9 | 9 | 11 | 4 | 6 | 14 | 20 | 15 |
+| B | 10 | 10 | 8 | 9 | 9 | 11 | 4 | 6 | 14 | 20 | 15 |
+| entry | 9 | 8–9 | 6–7 | 6 | 4–6 | 7–9 | 3 | 6 | 12 | 14–16 | 7–9 |
+
+- **No contradiction.** No bound is below the lower end of an entry. Bidegree by bidegree and page by page, the engine agrees with the data set of Lin, Wang and Xu together with our own statements (`PERMANENT`, `SETTLED`, `HIT`) in all 1917 bidegrees to stem 112 that both have, with A and with B. To stem 90 no bound is below the published $E_\infty$.
+- **Four orders are met from above, by A: 94, 97, 101 and 109.** This does not read the differentials of the sphere of Lin, Wang and Xu, but only their tmf and its unit map. With B also 95 and 96. For 101 that is one half of $2^7$ only: that $x_{101,7}$ is permanent (`stems-push.md` §14) is the other half.
+- No range gets narrower. The published $d_r$ with $r\ge3$ are not needed: with `--seed 0` all 44 numbers are the same.
+- *What they depend on:* the published $d_2$ and products (D1), our table over $\mathbb C$ (D4), `algnov` (D3′), and the engine's run, whose facts to stem 112 were not replayed (those to stem 96 were).

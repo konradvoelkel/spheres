@@ -1,6 +1,6 @@
 """The pages after E_4 of the classical Adams spectral sequence at 2, by the Leibniz rule, and the bounds that follow.
 
-    uv run python scripts/tables/ext_pages.py --reference DIR --algnov FILE [--seed 90] [--lwx S0_AdamsE2_ss.csv] [--out FILE]
+    uv run python scripts/tables/ext_pages.py --reference DIR --algnov FILE [--seed 90] [--ledger FILE] [--classes FILE] [--lwx S0_AdamsE2_ss.csv] [--out FILE]
 
 `scripts/tables/ext_bounds.py` finds d_3 to stem 153 from weights, the cofibre of tau and the Leibniz rule. This goes on page by
 page. E_(r+1) is computed in each bidegree where the d_r out of it and into it are known; elsewhere it is *unknown*, and no
@@ -13,6 +13,10 @@ equation uses it. On each page the entries of d_r are unknowns over F_2, with th
    published d_r of the sphere with r > 2 is used.
 3. --tmf: naturality under the unit map of tmf (`tmf_map.py`), with the published differentials of tmf.
 4. d_r(ab) = d_r(a)b + a d_r(b) for every generator a of the page and every basis class b.
+
+--classes: `classes.csv` of the engine (`spectra_tables.py`), its verdict on every vector and not on the basis alone. In the least weight of a stem
+Ext over C is the classical one there and in the stems beside it, so a vector that supports a differential there is no classical permanent
+cycle. The permanent cycles are a subspace without such vectors; what its largest dimension leaves is a third bound for the loss in a bidegree.
 
 The rank of d_r on the classes where all solutions agree is a lower bound for its rank, as in `ext_bounds.py`, so the upper
 bounds for the stems fall. --lwx compares with the table of Lin, Wang and Xu (Zenodo 14272279). No value of that table is used; it only
@@ -103,6 +107,45 @@ class Ledger:
             t = k[0] - 1, k[1] + r
             if q == r and (k, 0, 0) in var and page[k].d == page[t].d == 1:
                 equation(1 << var[k, 0, 0] | one)
+
+
+def largest_without(n: int, bad: set[int]) -> int:
+    """The largest dimension of a subspace of F_2^n that has no vector of `bad`."""
+    best = 0
+
+    def grow(span: frozenset[int], start: int, dim: int) -> None:
+        nonlocal best
+        best = max(best, dim)
+        for v in range(start, 1 << n):
+            if best == n - bool(bad):
+                return
+            new = {v ^ x for x in span}
+            if v not in span and not new & bad:
+                grow(span | new, v + 1, dim + 1)
+
+    grow(frozenset({0}), 1, 0)
+    return best
+
+
+def stopped(path: Path) -> dict[Bideg, tuple[int, int]]:
+    """From `classes.csv` of the engine: the dimension of a bidegree, and how much of it the permanent cycles leave at least."""
+    found: dict[Bideg, dict[int, dict[int, str]]] = defaultdict(
+        lambda: defaultdict(dict)
+    )
+    least: dict[int, int] = {}
+    with path.open() as fh:
+        for r in csv.DictReader(fh):
+            n, w = int(r["stem"]), int(r["weight"])
+            found[n, int(r["filtration"])][w][int(r["vector"], 0)] = r["status"]
+            least[n] = min(w, least.get(n, w))
+    out = {}
+    for k, by_weight in found.items():
+        verdict = by_weight.get(least[k[0]])
+        if verdict:
+            d = (len(verdict) + 1).bit_length() - 1
+            bad = {x for x, status in verdict.items() if status == "dies"}
+            out[k] = d, d - largest_without(d, bad)
+    return out
 
 
 class ThirdPage:
@@ -510,6 +553,9 @@ def main() -> None:
     ap.add_argument("--lwx", type=Path)
     ap.add_argument("--ledger", type=Path)
     ap.add_argument(
+        "--classes", type=Path, help="`classes.csv` of `spectra_tables.py`"
+    )
+    ap.add_argument(
         "--tmf", type=Path, help="folder with the files of the data set"
     )
     ap.add_argument("--out", type=Path)
@@ -523,6 +569,10 @@ def main() -> None:
         tmf_map.Tmf(a.tmf, eb.LAST) if a.tmf else None,
     )
     b = eb.Bounds(a.reference, a.seed, a.algnov, extra=extra)
+    if a.classes:
+        for k, (d, lost) in stopped(a.classes).items():
+            if k[0] > 0 and b.dim.get(k) == d:
+                b.s[k] = max(b.s.get(k, 0), lost)
     chart = Chart(a.reference / "6987157/Adams-classical-E3.csv")
     bounds, report = run(b, chart, a.seed, a.lwx, extra)
     gone = report.pop("gone")
