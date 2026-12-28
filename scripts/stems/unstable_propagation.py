@@ -54,7 +54,7 @@ import json
 import re
 import sys
 from collections import defaultdict
-from collections.abc import Iterable, Iterator, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence, Set
 from functools import cache
 from itertools import pairwise
 from pathlib import Path
@@ -554,6 +554,9 @@ class Archive:
 
     doubtful = DOUBTFUL
     either: Tri | None = EITHER
+    # may support a differential whose target is hit in any case, and so is
+    # not on the last page
+    loose: Set[Tri] = frozenset()
 
     def __init__(self, root: Path, decided: Mapping[str, str]) -> None:
         self.root = root
@@ -684,6 +687,7 @@ class Own(Archive):
         self._coordinates = {}
         self.doubtful = p.kernels | p.images
         wanted = set(decided)
+        loose = set()
         for (t, i), targets in sorted(p.sources.items(), reverse=True):
             if t in wanted:
                 values = {(u, v) for u, vs in targets.items() for v in vs}
@@ -692,8 +696,15 @@ class Own(Archive):
                 del p.last[t][i]
             else:
                 length = min(u[2] for u in targets) - t[2]
+                if any(
+                    p.coordinates(u, v) == 0
+                    for u, vs in targets.items()
+                    for v in vs
+                ):
+                    loose.add(t)
                 self.open[t] = min(length, self.open.get(t, length))
         self.reps = defaultdict(list, p.last)
+        self.loose = loose
 
     def table(self, x: str) -> Table2:
         out: Table2 = defaultdict(dict)
@@ -1012,7 +1023,7 @@ class Late:
             for t, v in archive.reps.items()
             if v and 2 <= t[0] <= t[1] + 2 and 1 <= t[1] <= LAST + 1
         }
-        self.open = archive.open
+        self.open, self.loose = archive.open, archive.loose
         self.doubtful = archive.doubtful - {archive.either}
         self._stable_unknown = archive.doubtful
         self.maps = [m for m in maps.maps if archive.usable(m)]
@@ -1142,7 +1153,8 @@ class Late:
                     kept = self.hit[a] & preimage(m.matrix, self.hit[b])
                     todo |= self._set(a, self.cycles[a], kept)
             left = list(self.possible())
-            sources, targets = {a for a, _ in left}, {b for _, b in left}
+            sources = {a for a, _ in left} | self.loose
+            targets = {b for _, b in left}
             for t in self.dims:
                 todo |= self._set(
                     t,
@@ -1246,6 +1258,11 @@ class Late:
 
     def unsure(self) -> set[Cell]:
         out = {cell(t) for pair in self.possible() for t in pair}
+        out |= {
+            cell(t)
+            for t in self.loose
+            if t in self.dims and self.cycles[t] != self._full(t)
+        }
         return out | {cell(t) for t in self.doubtful}
 
 

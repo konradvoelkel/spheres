@@ -247,6 +247,7 @@ class OwnPages(Pages):
                     "doubtful": "x" * (x in self.kernels | self.images),
                     "nulldif": ";".join(
                         self.names(y, self.coordinates(y, w) or 0)
+                        or "_".join(map(str, y))  # hit in any case
                         for y, values in self.sources.get((x, i), {}).items()
                         for w in values
                     ),
