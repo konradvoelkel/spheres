@@ -81,10 +81,10 @@ Built on 2026-12-28; SPEC §5.1 and §5.7 have the definitions. The generator no
 Built on 2026-12-28; SPEC §5.1.3 has the definition, [motivic-cohomology-sheaves.md](motivic-cohomology-sheaves.md) the reasons for it. The generator now counts 8267 statements and 306 items without one, 4 of these with an open value.
 
 - **The definition:** Grayson's complexes of projective modules with commuting automorphisms, not the finite correspondences of the sources (Konrad's decision). Suslin's theorem connects the two; it is named, not proved and not assumed.
-- **Items:** those with `Hsheaf`, `Hsheaf3`, `Hsheaf5` and the two with `Hmot`, the group over the base field.
+- **Items:** those with `Hsheaf`, `Hsheaf3`, `Hsheaf5`, `Hsheaf7` and the two with `Hmot`, the group over the base field.
 - **Proved:** $\mathbf{H}^{s,w}=0$ for $s>w$; over $R[\Delta^1]$ a class with the ends $[R;ab]$ and $[R;a]+[R;b]$.
 - **Not proved:** $\mathbf{H}^{0,0}=\mathbb{Z}$, $\mathbf{H}^{1,1}=\mathbb{G}_m$, $\mathbf{H}^{w,w}=\mathbf{K}^M_w$, and that contraction lowers both degrees by one.
-- **Weaker than the entry:** 43 entries and families, listed by kind in [lean-weaker-statements.md](lean-weaker-statements.md).
+- **Weaker than the entry:** 43 entries and families and one table, listed by kind in [lean-weaker-statements.md](lean-weaker-statements.md).
 
 ### 8. $K^{\mathrm{ind}}$ and its relatives (31, 27 done)
 

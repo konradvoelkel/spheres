@@ -10,7 +10,7 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti, no `sorry`, no axioms beyond the standard three.
 
 The Nisnevich sheaves `𝐇^{s,w}` of motivic cohomology `H^s(-; ℤ(w))`, defined by commuting
-automorphisms of projective modules. **This is not the definition of the atlas's sources**, who use
+automorphisms of projective modules. *This is not the definition of the atlas's sources*, who use
 Suslin–Voevodsky's complexes of finite correspondences. That the two agree is a theorem of Suslin
 (2003), quoted as Theorem 7.1 in Garkusha–Panin: `ℤ^Gr(w) ⟶ ℤ(w)` is a quasi-isomorphism of
 complexes of Nisnevich sheaves on the smooth schemes over a field. It is neither proved nor assumed

@@ -218,7 +218,7 @@ KQ_SYMBOLS = frozenset({"pi_kq", "pi_f0KQ"})
 # symbols that are a group defined for every commutative ring, with no sheaf behind them: the naive Milnor–Witt
 # K-theory of the base ring is the degree-n part of Morel's presentation over it (MilnorWitt.lean)
 RING_GROUP_LEAN = {
-    # the motivic cohomology of the base field (Interface/MotivicGroups.lean)
+    # the motivic cohomology of the base field (Interface/MotivicCohomology.lean)
     "Hmot": "MotivicCohomologyGroup {k} #0 #1",
     "KMW_naive": "↥(MilnorWittK.degree {k} #0)",
 }

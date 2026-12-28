@@ -1,6 +1,6 @@
 # Which definition for the motivic cohomology sheaves in Lean?
 
-108 items name the Nisnevich sheaves $\mathbf{H}^{s,w}$ of motivic cohomology, with coefficients $\mathbb{Z}$, $\mathbb{Z}/3$ or $\mathbb{Z}/5$, and four more need them for
+112 items name the Nisnevich sheaves $\mathbf{H}^{s,w}$ of motivic cohomology, with coefficients $\mathbb{Z}$, $\mathbb{Z}/3$, $\mathbb{Z}/5$ or $\mathbb{Z}/7$, or the group over the base field, and four more need them for
 $\mathbf{K}^{\mathrm{low}}_n$ (`lean-missing-statements.md`, packages 7 and 8). This note compares three definitions. **Decided on 2026-12-28: C, Grayson's complexes** (Konrad); built in `lean/AtlasOfSpheres/Theory/Motivic/GraysonComplex.lean`.
 "MVW" is Mazza–Voevodsky–Weibel, *Lecture notes on motivic cohomology*; "GP" is Garkusha–Panin, *On the motivic spectral sequence* (arXiv:1210.2242v2). Both were read at the places named.
 Grayson's paper was not read, and of Suslin's only the abstract.
@@ -42,4 +42,4 @@ C is the only one that gives sheaves on all smooth schemes at a cost we can carr
 That theorem has to be named in the header of the file, in SPEC and in `lean-weaker-statements.md`; it is not assumed in Lean, and a statement `GraysonIsSuslinVoevodsky` can be written only when A exists.
 B needs two theorems of the same kind, says less, and costs more. A is the definition one would want in the end. If TauCeti gets finite correspondences, the sheaves can be replaced behind the same name.
 
-One argument against C: the plan excludes definitions that hide a theorem (slices, homotopy of a spectrum, étale cohomology). By that rule in its strict form B and C are both out, and the 112 items wait for A.
+One argument against C: the plan excludes definitions that hide a theorem (slices, homotopy of a spectrum, étale cohomology). By that rule in its strict form B and C would both be out, and the items would wait for A.
