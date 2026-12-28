@@ -20150,6 +20150,7 @@ families:
     added: '2026-12-27'
 
 
+
   - id: mspin_second_unstable_odd_rank_0_mod_4_low
     atlas: motivic_spin
     title: '$\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})$, $m\equiv0\pmod4$, $m\geq8$, $0\leq b\leq m-2$'
@@ -20787,7 +20788,7 @@ families:
     conclusion: atlas
     value:
       latex: '((\KM_{3}/2\mathbin{.}(\KM_{2}/8\mathbin{.}\KM_{1}/2))\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{@{1-m}}_{1}'
-      plain: '((K^M_3/2 . K^M_2/8 . K^M_1/2) + Z/2) . GW^@{1-m}_1'
+      plain: '(K^M_3/2 . K^M_2/8 . K^M_1/2 + Z/2) . GW^@{1-m}_1'
     statement: 'For $m\equiv3\pmod4$, $m\geq7$: $\pi_{2m-2,m-1}(\operatorname{Spin}_{2m-1})$ is $((\KM_{3}/2\mathbin{.}(\KM_{2}/8\mathbin{.}\KM_{1}/2))\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{1-m}_{1}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. For $m\equiv1\pmod4$, $m\geq9$, outside the table, it is $(\KM_{3}/2\oplus(\KM_{2}/8\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{1-m}_{1}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
     techniques:
@@ -20855,7 +20856,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{2}/2\mathbin{.}\KM_{1}/8)\oplus\mathbb{Z}/2'
-      plain: '(K^M_2/2 . K^M_1/8) + Z/2'
+      plain: 'K^M_2/2 . K^M_1/8 + Z/2'
     statement: 'For $m\equiv3\pmod4$, $m\geq7$: $\pi_{2m-1,m}(\operatorname{Spin}_{2m-1})$ is $(\KM_{2}/2\mathbin{.}\KM_{1}/8)\oplus\mathbb{Z}/2$; a dot has the subsheaf on its left and the quotient on its right. The extensions between sheaves of finite exponent do not split. For $m\equiv1\pmod4$, $m\geq9$, outside the table, it is $\KM_{2}/2\oplus\KM_{1}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
     techniques:
@@ -21267,7 +21268,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{@{m+3-b}}/2\oplus(\KM_{@{m+2-b}}/24\mathbin{.}(\KM_{@{m+1-b}}/2\mathbin{.}\KM_{@{m-b}}/2))\oplus(\KM_{@{m+2-b}}/8\mathbin{.}(\KM_{@{m+1-b}}/2\mathbin{.}\KM_{@{m-b}}/2))\oplus\mathbf{H}^{@{m-1-b},@{m-b}})\mathbin{.}\GWsh^{@{-b}}_{@{m+1-b}}'
-      plain: '(K^M_@{m+3-b}/2 + (K^M_@{m+2-b}/24 . K^M_@{m+1-b}/2 . K^M_@{m-b}/2) + (K^M_@{m+2-b}/8 . K^M_@{m+1-b}/2 . K^M_@{m-b}/2) + Hsh^{@{m-1-b},@{m-b}}) . GW^@{-b}_@{m+1-b}'
+      plain: '(K^M_@{m+3-b}/2 + K^M_@{m+2-b}/24 . K^M_@{m+1-b}/2 . K^M_@{m-b}/2 + K^M_@{m+2-b}/8 . K^M_@{m+1-b}/2 . K^M_@{m-b}/2 + Hsh^{@{m-1-b},@{m-b}}) . GW^@{-b}_@{m+1-b}'
     statement: 'For $m\equiv0\pmod4$, $m\geq8$ and $0\leq b\leq m-2$: $\pi_{m+b,b}(\operatorname{Spin}_{2m})$ is $(\KM_{m+3-b}/2\oplus(\KM_{m+2-b}/24\mathbin{.}(\KM_{m+1-b}/2\mathbin{.}\KM_{m-b}/2))\oplus(\KM_{m+2-b}/8\mathbin{.}(\KM_{m+1-b}/2\mathbin{.}\KM_{m-b}/2))\oplus\mathbf{H}^{m-1-b,m-b})\mathbin{.}\GWsh^{-b}_{m+1-b}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. For $b=0$ this is the sheaf $\pi_{m}(\operatorname{Spin}_{2m})$ itself. $\mathbf{H}^{s,w}$ is the sheaf of integral motivic cohomology; it belongs to the Euler class. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
     techniques:
@@ -21335,7 +21336,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{4}/2\oplus(\KM_{3}/24\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2))\oplus(\KM_{3}/8\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2)))\mathbin{.}\GWsh^{@{1-m}}_{2}'
-      plain: '(K^M_4/2 + (K^M_3/24 . K^M_2/2 . K^M_1/2) + (K^M_3/8 . K^M_2/2 . K^M_1/2)) . GW^@{1-m}_2'
+      plain: '(K^M_4/2 + K^M_3/24 . K^M_2/2 . K^M_1/2 + K^M_3/8 . K^M_2/2 . K^M_1/2) . GW^@{1-m}_2'
     statement: 'For $m\equiv0\pmod4$, $m\geq8$: $\pi_{2m-1,m-1}(\operatorname{Spin}_{2m})$ is $(\KM_{4}/2\oplus(\KM_{3}/24\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2))\oplus(\KM_{3}/8\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2)))\mathbin{.}\GWsh^{1-m}_{2}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
     techniques:
@@ -21403,7 +21404,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{3}/2\oplus(\KM_{2}/24\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2\oplus(\KM_{2}/8\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{@{-m}}_{1}'
-      plain: '(K^M_3/2 + (K^M_2/24 . K^M_1/2) + Z/2 + (K^M_2/8 . K^M_1/2) + Z/2) . GW^@{-m}_1'
+      plain: '(K^M_3/2 + K^M_2/24 . K^M_1/2 + Z/2 + K^M_2/8 . K^M_1/2 + Z/2) . GW^@{-m}_1'
     statement: 'For $m\equiv0\pmod4$, $m\geq8$: $\pi_{2m,m}(\operatorname{Spin}_{2m})$ is $(\KM_{3}/2\oplus(\KM_{2}/24\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2\oplus(\KM_{2}/8\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{-m}_{1}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
     techniques:
@@ -21949,7 +21950,7 @@ families:
     conclusion: atlas
     value:
       latex: '((\KM_{@{m+3-b}}/2\mathbin{.}\KM_{@{m+2-b}}/24)\oplus(\KM_{@{m+1-b}}/2\mathbin{.}\KM_{@{m-b}}/2)\oplus(\KM_{@{m+2-b}}/4\mathbin{.}(\KM_{@{m+1-b}}/2\mathbin{.}\KM_{@{m-b}}/2))\oplus\mathbf{H}^{@{m-1-b},@{m-b}})\mathbin{.}\GWsh^{@{-b}}_{@{m+1-b}}'
-      plain: '((K^M_@{m+3-b}/2 . K^M_@{m+2-b}/24) + (K^M_@{m+1-b}/2 . K^M_@{m-b}/2) + (K^M_@{m+2-b}/4 . K^M_@{m+1-b}/2 . K^M_@{m-b}/2) + Hsh^{@{m-1-b},@{m-b}}) . GW^@{-b}_@{m+1-b}'
+      plain: '(K^M_@{m+3-b}/2 . K^M_@{m+2-b}/24 + K^M_@{m+1-b}/2 . K^M_@{m-b}/2 + K^M_@{m+2-b}/4 . K^M_@{m+1-b}/2 . K^M_@{m-b}/2 + Hsh^{@{m-1-b},@{m-b}}) . GW^@{-b}_@{m+1-b}'
     statement: 'For $m=6$ and $0\leq b\leq m-2$: $\pi_{m+b,b}(\operatorname{Spin}_{2m})$ is $((\KM_{m+3-b}/2\mathbin{.}\KM_{m+2-b}/24)\oplus(\KM_{m+1-b}/2\mathbin{.}\KM_{m-b}/2)\oplus(\KM_{m+2-b}/4\mathbin{.}(\KM_{m+1-b}/2\mathbin{.}\KM_{m-b}/2))\oplus\mathbf{H}^{m-1-b,m-b})\mathbin{.}\GWsh^{-b}_{m+1-b}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. For $b=0$ this is the sheaf $\pi_{m}(\operatorname{Spin}_{2m})$ itself. $\mathbf{H}^{s,w}$ is the sheaf of integral motivic cohomology; it belongs to the Euler class. It is smaller than for the other $m\equiv2\pmod4$, as the generator of $\pi_{15}(\operatorname{SO})$ does not lift to $\operatorname{SO}(12)$. For $m\equiv2\pmod4$, $m\geq10$, outside the table, it is $((\KM_{m+3-b}/2\mathbin{.}(\KM_{m+2-b}/48\mathbin{.}(\KM_{m+1-b}/2\mathbin{.}\KM_{m-b}/2)))\oplus(\KM_{m+2-b}/4\mathbin{.}(\KM_{m+1-b}/2\mathbin{.}\KM_{m-b}/2))\oplus\mathbf{H}^{m-1-b,m-b})\mathbin{.}\GWsh^{-b}_{m+1-b}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
     techniques:
@@ -22020,7 +22021,7 @@ families:
     conclusion: atlas
     value:
       latex: '((\KM_{4}/2\mathbin{.}\KM_{3}/24)\oplus(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus(\KM_{3}/4\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2)))\mathbin{.}\GWsh^{@{1-m}}_{2}'
-      plain: '((K^M_4/2 . K^M_3/24) + (K^M_2/2 . K^M_1/2) + (K^M_3/4 . K^M_2/2 . K^M_1/2)) . GW^@{1-m}_2'
+      plain: '(K^M_4/2 . K^M_3/24 + K^M_2/2 . K^M_1/2 + K^M_3/4 . K^M_2/2 . K^M_1/2) . GW^@{1-m}_2'
     statement: 'For $m=6$: $\pi_{2m-1,m-1}(\operatorname{Spin}_{2m})$ is $((\KM_{4}/2\mathbin{.}\KM_{3}/24)\oplus(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus(\KM_{3}/4\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2)))\mathbin{.}\GWsh^{1-m}_{2}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. It is smaller than for the other $m\equiv2\pmod4$, as the generator of $\pi_{15}(\operatorname{SO})$ does not lift to $\operatorname{SO}(12)$. For $m\equiv2\pmod4$, $m\geq10$, outside the table, it is $((\KM_{4}/2\mathbin{.}(\KM_{3}/48\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2)))\oplus(\KM_{3}/4\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2)))\mathbin{.}\GWsh^{1-m}_{2}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
     techniques:
@@ -22091,7 +22092,7 @@ families:
     conclusion: atlas
     value:
       latex: '((\KM_{3}/2\mathbin{.}\KM_{2}/24)\oplus\KM_{1}/2\oplus\mathbb{Z}/2\oplus(\KM_{2}/4\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{@{-m}}_{1}'
-      plain: '((K^M_3/2 . K^M_2/24) + K^M_1/2 + Z/2 + (K^M_2/4 . K^M_1/2) + Z/2) . GW^@{-m}_1'
+      plain: '(K^M_3/2 . K^M_2/24 + K^M_1/2 + Z/2 + K^M_2/4 . K^M_1/2 + Z/2) . GW^@{-m}_1'
     statement: 'For $m=6$: $\pi_{2m,m}(\operatorname{Spin}_{2m})$ is $((\KM_{3}/2\mathbin{.}\KM_{2}/24)\oplus\KM_{1}/2\oplus\mathbb{Z}/2\oplus(\KM_{2}/4\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{-m}_{1}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. It is smaller than for the other $m\equiv2\pmod4$, as the generator of $\pi_{15}(\operatorname{SO})$ does not lift to $\operatorname{SO}(12)$. For $m\equiv2\pmod4$, $m\geq10$, outside the table, it is $((\KM_{3}/2\mathbin{.}(\KM_{2}/48\mathbin{.}\KM_{1}/2))\oplus\mathbb{Z}/2\oplus(\KM_{2}/4\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{-m}_{1}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
     techniques:
@@ -22162,7 +22163,7 @@ families:
     conclusion: atlas
     value:
       latex: '(\KM_{2}/2\mathbin{.}\KM_{1}/24)\oplus\mathbb{Z}/2\oplus\KM_{1}/4\oplus\mathbb{Z}/2'
-      plain: '(K^M_2/2 . K^M_1/24) + Z/2 + K^M_1/4 + Z/2'
+      plain: 'K^M_2/2 . K^M_1/24 + Z/2 + K^M_1/4 + Z/2'
     statement: 'For $m=6$: $\pi_{2m+1,m+1}(\operatorname{Spin}_{2m})$ is $(\KM_{2}/2\mathbin{.}\KM_{1}/24)\oplus\mathbb{Z}/2\oplus\KM_{1}/4\oplus\mathbb{Z}/2$; a dot has the subsheaf on its left and the quotient on its right. The extensions between sheaves of finite exponent do not split. It is smaller than for the other $m\equiv2\pmod4$, as the generator of $\pi_{15}(\operatorname{SO})$ does not lift to $\operatorname{SO}(12)$. For $m\equiv2\pmod4$, $m\geq10$, outside the table, it is $(\KM_{2}/2\mathbin{.}\KM_{1}/48)\oplus\mathbb{Z}/2\oplus\KM_{1}/4\oplus\mathbb{Z}/2$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
     sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
     techniques:
