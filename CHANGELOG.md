@@ -5,6 +5,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **The first unstable homotopy sheaf of $\operatorname{Spin}_n$ is now a sheaf and not an extension**: the stable Grothendieck–Witt sheaf is a direct summand in all weights, over fields of characteristic $0$ that contain an algebraically closed subfield; over every perfect field of characteristic $\neq2$ in some high weights
+  ([the proof](https://github.com/konradvoelkel/spheres/blob/main/research/motivic-groups-spin.md), §7; ours, not refereed) (2026-12-28).
 - **The second unstable homotopy sheaf of $\operatorname{Spin}_n$** for all $n\geq10$ and in all weights, over fields of characteristic $0$ that contain an algebraically closed subfield: 39 entries, up to the extension by the stable sheaf in low weights
   ([the proof](https://github.com/konradvoelkel/spheres/blob/main/research/motivic-groups-spin-second.md); ours, not refereed). The table of $\operatorname{Spin}_n$ now goes to $n=16$ (2026-12-28).
 - **The conditional Lean theorems assume less.** That a stable stem is finite is no hypothesis any more: Lean proves what is needed of it. Of the hypotheses for the six unstable groups eleven are gone and two general ones came in; $[\iota_5,\iota_5]\neq0$ now follows from Adem's theorem on the Hopf invariant (2026-12-28).
