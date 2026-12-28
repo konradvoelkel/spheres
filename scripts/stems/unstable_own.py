@@ -6,12 +6,14 @@ folder holds dimensions.csv, E.csv, H.csv, P.csv, compositions.csv and
 pages.csv, computed to stem + filtration TOP (programs/unstable-ext/README.md).
 TOP = 84 contains each d_2 to d_8 out of the stems up to 51, with its target.
 
-A place (n, s, f) can be undecided in three ways:
+A place (n, s, f) can be undecided in four ways:
 
 - `sources`: a class there may support a differential, and the rank is not
   known. The basis of the last page keeps such classes, after the others;
 - `kernels`: the rank is known and not the kernel; one kernel is chosen;
-- `images`: a class there is hit, and which one is not known; one is chosen.
+- `images`: a class there is hit, and which one is not known; one is chosen;
+- `perhaps_hit`: a class of the stem above dies, and it is not known by which
+  differential. The basis of the last page keeps what each of them may hit.
 """
 
 import csv
@@ -106,11 +108,12 @@ class OwnPages(Pages):
         self.sources: dict[Basis, dict[Tri, list[int]]] = {}
         self.kernels: set[Tri] = set()
         self.images: set[Tri] = set()
+        self.perhaps_hit: set[Tri] = set()
         for x, classes in self.classes.items():
             self._place(x, classes)
         self._ambiguous_images()
         self._stable_spheres()
-        self.unsure = self.kernels | self.images
+        self.unsure = self.kernels | self.images | self.perhaps_hit
         self.open: set[tuple[int, int]] = set()
         for (x, _), targets in self.sources.items():
             self.unsure |= {x, *targets}
@@ -133,8 +136,8 @@ class OwnPages(Pages):
         fixed = len(rref(sure))
         if one_rank(classes):
             fixed = len(basis)
-            if span(maybe) != maybe:
-                self.kernels.add(x)
+        if span(maybe) != maybe:
+            self.kernels.add(x)
         keep: list[int] = []
         for i, v in enumerate(basis):
             if v in span([*hit, *keep]):
@@ -158,7 +161,15 @@ class OwnPages(Pages):
         value is known to be hit, one is."""
         for (n, s, f), classes in self.classes.items():
             for c in classes.values():
-                if c.end > LAST or c.life != c.end:
+                if c.end > LAST:
+                    continue
+                if c.life != c.end:
+                    self.perhaps_hit |= {
+                        y
+                        for r, values in c.values.items()
+                        if (y := (n, s - 1, f + r)) in self.boundaries
+                        and any(reduce(v, self.boundaries[y]) for v in values)
+                    }
                     continue
                 values = [v for v in c.values.get(c.end, ()) if v]
                 y = n, s - 1, f + c.end
@@ -171,6 +182,25 @@ class OwnPages(Pages):
                 self.images.add(y)
                 self.kill(y, values[0])
 
+    def choose_kernel(self, x: Tri, name: str, zero: bool) -> None:
+        """Of the classes that may span the kernel at x beside those that are
+        known to survive, the one whose image under the map `name` is 0, or is
+        not 0. There has to be exactly one."""
+        classes, hit = self.classes[x], self.boundaries[x]
+        sure = rref([v for v, c in classes.items() if c.life >= LAST] + hit)
+        ((i, _),) = [
+            (i, v) for i, v in enumerate(self.last[x]) if reduce(v, sure)
+        ]
+        found = {
+            reduce(v, sure)
+            for v, c in classes.items()
+            if c.end == NEVER
+            and reduce(v, sure)
+            and (self.coordinates(*self.apply(name, x, v)) == 0) == zero
+        }
+        (self.last[x][i],) = found
+        self.kernels.discard(x)
+
     def _stable_spheres(self) -> None:
         """The spheres after S^TOP, as right factors: copies of S^TOP."""
         self.top = max(n for n, _, _ in self.last)
@@ -180,7 +210,7 @@ class OwnPages(Pages):
                 self.first[y] = self.first[x]
                 self.last[y] = self.last[x]
                 self.boundaries[y] = self.boundaries[x]
-                for kind in (self.kernels, self.images):
+                for kind in (self.kernels, self.images, self.perhaps_hit):
                     kind |= {y} & {(n, *z[1:]) for z in kind if z == x}
 
     def kill(self, y: Tri, v: int) -> None:
@@ -235,6 +265,7 @@ class OwnPages(Pages):
     def chart(self) -> Iterator[dict[str, str]]:
         """The rows of a chart of the last page: those columns of Baer's charts
         that our scripts read. '?': not known."""
+        unclear = self.kernels | self.images | self.perhaps_hit
         for x, basis in sorted(self.last.items()):
             two = (x[0] + x[1], 0, 1)
             for i, v in enumerate(basis):
@@ -244,7 +275,7 @@ class OwnPages(Pages):
                     "stem": str(x[1]),
                     "Adams filtration": str(x[2]),
                     # rank known, but not on which class
-                    "doubtful": "x" * (x in self.kernels | self.images),
+                    "doubtful": "x" * (x in unclear),
                     "nulldif": ";".join(
                         self.names(y, self.coordinates(y, w) or 0)
                         or "_".join(map(str, y))  # hit in any case
@@ -283,6 +314,7 @@ def main() -> None:
     show("sources", (x for x, _ in p.sources))
     show("kernels", p.kernels)
     show("images", p.images)
+    show("perhaps hit", p.perhaps_hit)
 
 
 if __name__ == "__main__":

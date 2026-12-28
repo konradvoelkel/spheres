@@ -61,6 +61,7 @@ from pathlib import Path
 from typing import Any, NamedTuple
 
 from unstable_own import OwnPages
+from unstable_pages import reduce
 
 type Table = Mapping[str, Any]  # of the atlas
 type Fixture = dict[str, list[Any] | dict[str, Any]]
@@ -517,6 +518,27 @@ ORDER_IN_J: dict[Cell, int] = {
 }
 
 
+# The same for our own pages. The orders decide (`check_decided`), so two of
+# the d3 that Baer decided by hand are not needed as input: source, target.
+OWN_DECIDED: dict[Tri, Tri] = {
+    **{(n, 30, 5): (n, 29, 9) for n in (13, 14, 15, 16)},
+    (8, 37, 6): (8, 36, 10),
+    (14, 42, 7): (14, 41, 10),
+    (10, 38, 10): (10, 37, 13),
+    (10, 46, 14): (10, 45, 17),
+}
+# A class that dies by d3 or by d4: source, target, r. (10, 46) has two classes
+# too many. One is that of filtration 14, which is no cycle by the line above;
+# so d4 of (10, 47, 10) cannot hit it, and d3 is not 0.
+OWN_HITS: dict[Tri, tuple[Tri, int]] = {(10, 47, 10): ((10, 46, 13), 3)}
+# The arguments above for the classes 5 of (10, 24), ... and for KERNELS: the
+# kernel is what H takes to 0, or what E does not take to 0.
+OWN_KERNELS: dict[Tri, tuple[str, bool]] = {
+    **{(n, n + 14, 5): ("H", True) for n in (10, 18, 26, 34)},
+    (20, 49, 8): ("E", False),
+}
+
+
 def tri(name: str) -> tuple[Tri, int]:
     n, s, f, *i = (int(x) for x in name.split("_"))
     return (n, s, f), (i[0] if i else 0)
@@ -557,6 +579,8 @@ class Archive:
     # may support a differential whose target is hit in any case, and so is
     # not on the last page
     loose: Set[Tri] = frozenset()
+    # may be hit from a class that is not on the last page
+    perhaps_hit: Set[Tri] = frozenset()
 
     def __init__(self, root: Path, decided: Mapping[str, str]) -> None:
         self.root = root
@@ -680,31 +704,53 @@ class Own(Archive):
 
     either = None
 
-    def __init__(self, folder: Path, decided: Iterable[Tri]) -> None:
+    def __init__(self, folder: Path, decided: bool) -> None:
         self.pages = p = OwnPages(folder, TOP_STEM + 3)
         self.zero = p.boundaries
         self.open = {}
         self._coordinates = {}
+        for x, (name, zero) in OWN_KERNELS.items():
+            if x in p.kernels:
+                p.choose_kernel(x, name, zero)
         self.doubtful = p.kernels | p.images
-        wanted = set(decided)
-        loose = set()
+        loose, died = set(), set[Tri]()
         for (t, i), targets in sorted(p.sources.items(), reverse=True):
-            if t in wanted:
-                values = {(u, v) for u, vs in targets.items() for v in vs}
-                ((u, v),) = values
-                p.kill(u, v)
+            if decided and t in OWN_DECIDED:
+                u = OWN_DECIDED[t]
+                # 0 if the target is hit in any case
+                values = {reduce(v, p.boundaries[u]) for v in targets[u]}
+                if values != {0}:
+                    (v,) = values - {0}
+                    p.kill(u, v)
+                if t in died:  # the rank is 1, and the kernel not known
+                    self.doubtful.add(t)
+                    continue
+                died.add(t)
                 del p.last[t][i]
-            else:
-                length = min(u[2] for u in targets) - t[2]
-                if any(
-                    p.coordinates(u, v) == 0
-                    for u, vs in targets.items()
-                    for v in vs
-                ):
-                    loose.add(t)
-                self.open[t] = min(length, self.open.get(t, length))
+                continue
+            length = min(u[2] for u in targets) - t[2]
+            self.open[t] = min(length, self.open.get(t, length))
+            if any(
+                p.coordinates(u, v) == 0
+                for u, vs in targets.items()
+                for v in vs
+            ):
+                loose.add(t)
+        if decided:
+            for t, (u, r) in OWN_HITS.items():
+                (v,) = {
+                    v
+                    for c in p.classes[t].values()
+                    if c.end == r + 1
+                    for v in c.values[r]
+                    if v
+                }
+                p.kill(u, v)
+                p.perhaps_hit -= {
+                    (t[0], t[1] - 1, t[2] + q) for q in (r, r + 1)
+                }
         self.reps = defaultdict(list, p.last)
-        self.loose = loose
+        self.loose, self.perhaps_hit = loose, p.perhaps_hit
 
     def table(self, x: str) -> Table2:
         out: Table2 = defaultdict(dict)
@@ -1024,6 +1070,7 @@ class Late:
             if v and 2 <= t[0] <= t[1] + 2 and 1 <= t[1] <= LAST + 1
         }
         self.open, self.loose = archive.open, archive.loose
+        self.perhaps_hit = archive.perhaps_hit
         self.doubtful = archive.doubtful - {archive.either}
         self._stable_unknown = archive.doubtful
         self.maps = [m for m in maps.maps if archive.usable(m)]
@@ -1154,7 +1201,7 @@ class Late:
                     todo |= self._set(a, self.cycles[a], kept)
             left = list(self.possible())
             sources = {a for a, _ in left} | self.loose
-            targets = {b for _, b in left}
+            targets = {b for _, b in left} | self.perhaps_hit
             for t in self.dims:
                 todo |= self._set(
                     t,
@@ -1262,6 +1309,11 @@ class Late:
             cell(t)
             for t in self.loose
             if t in self.dims and self.cycles[t] != self._full(t)
+        }
+        out |= {
+            cell(t)
+            for t in self.perhaps_hit
+            if t in self.dims and self.hit[t] != 1
         }
         return out | {cell(t) for t in self.doubtful}
 
@@ -1626,15 +1678,11 @@ def hidden_doubles(chart: Mapping[str, Any]) -> dict[Cell, tuple[int, int]]:
     }
 
 
-# The same for our own pages, which leave less open
-OWN_DECIDED: tuple[Tri, ...] = ()
-
-
 def read_pages(root: Path, decided: bool = True) -> Archive:
     """Baer's archive, or the folder with the tables of our own programs."""
     if (root / CHART.format(8)).exists():
         return Archive(root, DECIDED if decided else {})
-    return Own(root, OWN_DECIDED if decided else ())
+    return Own(root, decided)
 
 
 def run(
@@ -1666,14 +1714,23 @@ def run(
 
 
 def check_decided(root: Path, given: Mapping[Cell, Partition]) -> None:
-    """Without the differentials DECIDED the page of each of their targets is
-    too large by one class for the exact sequences."""
+    """Without the differentials decided by hand the page of each of their
+    targets is too large for the exact sequences, by what they take away."""
     archive = read_pages(root, decided=False)
     late = Late(archive, Maps(archive), given)
-    for name in DECIDED.values():
-        c = cell(tri(name)[0])
-        size = sum(len(v) for t, v in archive.reps.items() if cell(t) == c)
-        assert late.orders[c].high == size - 1, c
+    after = read_pages(root)
+
+    def size(a: Archive, c: Cell) -> int:
+        return sum(len(v) for t, v in a.reps.items() if cell(t) == c)
+
+    own = isinstance(archive, Own)
+    targets = (
+        {*OWN_DECIDED.values(), *OWN_DECIDED, *OWN_HITS}
+        if own
+        else {tri(name)[0] for name in DECIDED.values()}
+    )
+    for c in {cell(t) for t in targets}:
+        assert size(archive, c) >= late.orders[c].high == size(after, c), c
 
 
 def fixture(
