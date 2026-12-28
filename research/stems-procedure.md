@@ -34,7 +34,7 @@ Counted by reading the "proof" column of IWX's tables and, where it names a lemm
 | 2 | Linearity over τ | 30 | 58 | 1 | rule for differentials (tau, H); not yet for extensions |
 | 3 | $\langle\alpha,2,\theta_j\rangle$ | – | – | 18 | rule since this note: F |
 | 4 | Products (Leibniz), multiples of a known extension | 47 | 9 | 5 | in part: L, P, only factors that are permanent cycles, and F |
-| 5 | Comparison with tmf or mmf | 55 | 17 | – | in part: rule C, tmf classically; mmf over $\mathbb C$ not |
+| 5 | Comparison with tmf or mmf | 55 | 17 | – | in part: rule C, tmf classically; φ over $\mathbb C$ and tmf in the engine (§14); differentials that only mmf has are missing |
 | 6 | Counting, exactness, "the only possible source" | 3 | – | – | in part: D, K, E |
 | 7 | Moss's higher Leibniz rule for Massey products | 5 | – | – | in part: F, if one entry is $h_0,h_1,h_2$ |
 | 8 | Moss's convergence theorem | 8 | 2 | 8 | no |
@@ -88,7 +88,7 @@ targets; the last ones are done by hand with the two theorems (§7 there). The c
 | M (cofibres of 2, η, ν) | their Ext, differentials mod τ | $d_r$ on classes killed by $h$ | yes | the lift is known only up to a coset | have it |
 | **F** (pairing of the cofibres) | M's input, products | $d_r(ya)$, both factors arbitrary | yes, for 30 factors $y$ | §5 | **new** |
 | C (tmf) | published classical data | deaths | yes | it is not our computation | have it, classically |
-| mmf | Ext over motivic $A(2)$, the map φ, differentials of mmf | deaths | yes | names of classes under φ | not; φ is missing |
+| mmf | Ext over motivic $A(2)$, the map φ, differentials of mmf | deaths | yes | names of classes under φ | have φ, and tmf as a table (§14); differentials of mmf on τ-torsion classes are missing |
 | E, hidden extensions through $C\tau$ | $\pi(C\tau)$ with 2, η, ν | extensions; deaths | yes, to stem 83 | crossing; the target is known up to higher filtration | have it for generators, not for τ-multiples as sources |
 | Exactness for τ | $E_\infty$ of $S$ and $C\tau$ | hidden τ extensions, orders | yes, if few classes are open in the stem | one open class spoils the count in its degree | have it (`tau-extensions.md`), not for orders |
 | Transfer of extensions across τ | the last line, extensions | extensions | yes | crossing in both filtrations | have it (`tau-extensions.md`) |
@@ -98,7 +98,7 @@ targets; the last ones are done by hand with the two theorems (§7 there). The c
 | Squares | $\mathrm{Sq}^k$ on Ext | differentials | yes | the formula has cases | not; $\mathrm{Sq}^k$ on Ext is missing |
 
 **Cost.** The whole ledger takes about two and a half minutes on one core with rule F, everything read from tables. None of the rules marked "not" needs a longer resolution, except extensions beyond stem 83 (`algnov groups` with more than 64
-bits) and mmf beyond $t=140$.
+bits) and mmf beyond stem 96.
 
 **One principle behind all of them.** A wrong step came nearly always from one of three confusions: *unknown* read as *zero*; *zero on $E_r$* read as *zero in Ext*; *an element* read as *its class*. So every table needs a sign for
 "unknown", every rule two spaces (what is proved to be hit, what may be hit), and every statement about homotopy must hold for all elements that the class detects.
@@ -266,7 +266,7 @@ An estimate, not a measurement: with the rules of §7, up to 98 % of the differe
 | 2 | *Done, but not for orders of stems:* exactness for τ, then extensions across τ | hoped for up to 41 of the 103 missing to stem 80; it brought 18 | medium; needs stems where little is open |
 | 3 | *Done, §11 and §12:* full Leibniz rule for one class of degree at most 60; all classical $d_2$ as a table; products by permanent classes on the cofibres | hoped for up to 8 of 23 differentials; §11 has what it brought | done |
 | 4 | Differentials from hidden extensions in $C\tau$, for τ-multiples too | 4 of 23 differentials, 15 of the missing extensions | medium |
-| 5 | mmf over $\mathbb C$ | 1 of 23 differentials, 15 extensions | large: φ, Ext over the motivic $A(2)$ beyond 140 |
+| 5 | mmf over $\mathbb C$: *φ and Ext over the motivic $A(2)$ are done, §14* | still open: 1 of 23 differentials, which needs $\mathrm{mmf}/\tau$; the extensions, which need those of tmf as an input | medium |
 | 6 | Generalized Leibniz rule with the test for crossings; Moss's theorem: *the test of its hypotheses is built, §13* | brackets as facts, the basis for shuffles | large: here a general engine pays |
 
 One small improvement of rule F is left: a lift that may die on a class that is already hit in the sphere need not count.
@@ -500,6 +500,67 @@ Every *fails* and every *open* is a crossing, by the way the triples are chosen.
 ```bash
 uv run python scripts/stems/moss.py --tables DIR --cofibre DIR --products DIR --more-products DIR --max-stem 96 --facts OUT/facts.csv --triple "h3 * h3, h0, h1"     # 6 seconds; --count: one minute
 uv run python scripts/stems/moss_blind_test.py (the same) --reference DIR     # 35 seconds
+```
+
+## 14. mmf over ℂ: Ext over $A(2)$ and the map from the sphere
+
+*What this section says is computed by us, unless a line names a source. The arguments are not refereed.*
+
+**The answer.** Isaksen, Wang and Xu give tmf or mmf as a reason in 90 rows of their Tables 4 to 8, 14, 15, 18 and 21: 74 rows on differentials and 16 on hidden extensions. With Ext over the motivic $A(2)$, our map φ from Ext of the sphere, and the published differentials of tmf as an input,
+the engine finds 73 of the 74 on the page in print. For 13 of the 16 hidden extensions φ shows source and target, and nothing else can be the target, so the extension follows from the one in tmf, which is not among our data.
+
+**Ext over $A(2)$.** `ext_motivic.py` stopped at $t=140$ for a small reason: its table of exponents ended at $\xi_6$, and $\xi_7$ begins in degree 127. It now goes on; to $t=140$ there are 15,583 classes, 4,500 of them τ-free, in a minute and a half. Three comparisons:
+
+- *with ℝ:* multiplication by ρ gives a long exact sequence of Ext over ℝ and ℂ, so the generators over $\mathbb F_2[\rho]$ of `motivic-r-A2-2` predict every dimension over ℂ. They agree in all 6,533 degrees to stem + filtration 56, where that table is complete;
+- *with tmf:* the ring in the data set of Lin, Wang and Xu (13 generators, 72 relations) maps to ours at τ = 1. All 72 relations hold and the monomials give a basis in all 2,490 degrees to stem 96. The images of the generators are forced: only in the degree of $\delta$ are there two classes, and the second violates $h_0^2\delta=0$;
+- *with Isaksen's ring:* $d^2=Pg+h_1^3\cdot\Delta h_1$ (arXiv 0903.5217v1, p. 16), with the term that τ kills.
+
+**The map φ.** `unit_map_mmf.cpp` lifts the identity of $\mathbb F_2[\tau]$ to a chain map from the resolution over $A(2)$ into the one over $A$, which `cmot` has stored. No name and no choice enters. The program stops if a lift does not exist or needs a negative power of τ; neither happens. To stem 96 and $t=140$ φ is known on 9,854 classes, and 8,329 of
+them do not go to zero. $\varphi(h_ix)=h_i\varphi(x)$ holds for $i=0,1,2$, in 8,403 cases with a value that is not zero. The same program lifts the generators of Ext over $A(2)$ and gives the products with them.
+
+**In the engine** mmf is one more spectrum (`scripts/stems/mmf.py`, `spectra_tables.py --mmf DIR [--tmf DIR]`) with the map `unit` from the sphere, products by τ, $h_0,h_1,h_2,c_0,d_0$, and the map `invert tau` to tmf, a table that is the same in all weights. All of them are maps of spectral sequences, so no rule is new. The ledger marks what rests
+on φ with the input `mmf` and what rests on the published tmf with `tmf`. Without `--tmf` nothing published enters.
+
+| Rows of IWX by reason | in print | found without mmf | with φ alone | with φ and tmf |
+|---|---|---|---|---|
+| $d_2$, tmf | 20 | 9 | 9 | 20 |
+| $d_2$, mmf | 1 | 1 | 1 | 1 |
+| $d_3$, tmf | 9 | 4 | 5 | 9 |
+| $d_3$, mmf | 14 | 10 | 10 | 14 |
+| $d_4$, tmf | 27 | 27 | 27 | 27 |
+| $d_4$, mmf | 3 | 2 | 2 | 2 |
+
+One of the $d_2$ is the statement $d_2=0$, at (71,12,37); there the engine proves that all classes are permanent. "Found" means: some class of that degree supports a differential of exactly this length, the values are compared only by the blind test below. For φ and tmf in 71 rows the image in mmf supports one too; at (84,15,44) φ is zero on the source, and $C\tau$ decides. All columns are from runs to stem 95 without the cofibres of 2, η and ν and without the published classical $d_2$.
+
+*The one that is missing* is $d_4(\Delta^2h_0g^2)=\tau\Delta h_1d_0^2e_0^2$ at (88,17,48), the only one that §6 expects from mmf. φ maps the source to a class that $\tau^2$ kills, so tmf does not see it, and in mmf it is open from $E_4$ on. It needs a differential of mmf itself. The natural source is $\mathrm{mmf}/\tau$, whose Adams spectral sequence is the algebraic Novikov spectral
+sequence of tmf: the rules for $C\tau$ would apply to mmf word for word. We have no such table.
+
+**Hidden extensions.** Let $a\in\pi_*$ be detected by $x$, and let $\alpha$ be 2, η or ν. If $\varphi(x)\neq0$ in $E_\infty$ of mmf and $\alpha$ times every element detected by $\varphi(x)$ is detected by $\varphi(y)$, then $\alpha a$ is not zero, and its filtration is at most that of $y$. If no class of a filtration between can live to $E_\infty$, then $\alpha a$ is
+detected in the filtration of $y$, by a class with the image $\varphi(y)$.
+
+| | rows |
+|---|---|
+| φ sees source and target, nothing lies between | 13 |
+| φ is zero on the source, though the unit map is not: (32,6,17) and (57,10,30), two rows of IWX's Table 2 of hidden values | 2 |
+| φ sees both, but the source is still open in the engine: (70,14,37) | 1 |
+
+What is missing for the 13 is only the input: a table of the hidden extensions by 2, η and ν in tmf (Bruner and Rognes have them), and for these weights the step from tmf to mmf.
+
+**IWX's Table 2** lists 30 values of the unit map that are hidden, that is, of higher filtration than φ says. In 28 rows this fits: φ is zero on a class that lives, and mmf has a class that lives in the filtration of the value. Two rows have a misprinted degree. $\tau^3h_1e_0^2$ lies in (35,9,18), not (35,8,18): $e_0^2$ is in filtration 8. And
+$Ph_2h_5j$ lies in (68,13,36), not (68,13,37), as their own Table 21 has it. With the corrected degrees both rows fit. (Read in arXiv 2001.04511v3, p. 98. Not in the atlas's list of corrections yet.)
+
+**Beyond the published rows.** The full engine (with the cofibres of 2, η, ν and the classical $d_2$, as in §12) leaves 289 of 16,181 basis elements open to stem 96; with mmf and tmf it leaves 263. Seven more classes are permanent cycles:
+62.8.1, 62.8.3, 63.9.1, 69.9.3, 76.8.0, 86.12.4 and 96.15.2 (stem, filtration, number in the table of `cmot`). Of two more only multiples are: $\tau^2$ times 88.9.0 and τ times 91.12.3; the classes themselves stay open. One supports a $d_3$: 94.38.8, the row $P^6i^2$ of IWX, (94,38,48). For 155 more vectors fewer pages are left. So most of what mmf gives was known to the engine by other rules; the gain in the
+table above is mainly a second, independent reason. No group of the atlas changes.
+
+**Checks.** No contradiction in any run. The blind test against the charts of IWX to stem 90 (4,971 degrees compared) has no violation, neither for the full engine nor for the run without the cofibres; with mmf 4,834 degrees are decided, 4,819 without. For the run without the cofibres all 294,799 facts to stem 95 follow from their premises alone; for the full run
+(1,267,659 facts) this was not repeated. `tests/test_ext_mmf.py` makes the map anew to $t=36$ from a resolution of our own, and compares ℂ with ℝ.
+
+**Not done.** The Adams differentials of mmf on τ-torsion classes; hidden extensions in tmf as an input; stems beyond 96, for which the resolution over $A(2)$ in Python becomes the slow part (92 seconds to $t=140$).
+
+```bash
+uv run python scripts/tables/ext_mmf.py CMOT_SAVE_FILE --top 140 --stem 96 --out DIR     # about four minutes, nearly all in Python
+uv run python scripts/stems/spectra_tables.py ... --mmf DIR --tmf LWX --max-stem 95 --out OUT     # LWX: the files tmf_AdamsE2_* of Zenodo 14272279
 ```
 
 ## Appendix: how the lemmas of IWX were sorted
