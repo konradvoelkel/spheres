@@ -1866,14 +1866,14 @@ def test_the_cards_of_the_hypotheses_are_up_to_date() -> None:
 
 # Fields of the structures for the stems 86 to 106 that need no card: spectral sequences, groups,
 # maps and elements that the other fields speak about, and the general facts of the cards
-# `convergence` and `finite` (finite filtrations and pages, one spectral sequence for two stems).
+# `convergence` (finite filtrations and pages, one spectral sequence for two stems).
 DATA_FIELDS = set(
     re.findall(
         r"\S+",
         """A B C D E K M M' N P R S S' T c e g h i i' j q u y σ ν nuTilde lift double equiv
         E_eq EM_eq raises finite_A finite_B finite_C finite_M finite_M' finite_S finite_S'
         finite_T finite_two finite_106 finite_107 finite_M_106 L U W f p r t x η η' raises_L
-        groupT Y φ toW ν' w₅ H exact_E exact_H finite_L finite_N finite_T_94 finite_92 finite_93 finite_95
+        groupT Y φ toW ν' H exact_E exact_H exact_P finite_L finite_N finite_T_94 finite_92 finite_93 finite_95
         P Q R θ θ' w x' z bracket β ν finite_105 δ d v a α ε theta b""",
     )
 )
@@ -1973,7 +1973,7 @@ def test_every_hypothesis_of_the_theorems_has_a_card() -> None:
         ("TwoPrimary86.lean", ["Stem86Two"]),
         ("TwoPrimary101.lean", ["Stem101Two"]),
         ("TwoPrimary101Whole.lean", ["ToW", "Stem101TwoWhole"]),
-        ("UnstableStems.lean", ["EHPAt", "Inputs"]),
+        ("UnstableStems.lean", ["EHPAt", "EdgeSequence", "Inputs"]),
         ("TwoPrimary23.lean", ["Stem23Two"]),
         ("TwoPrimary45.lean", ["Stem45Two"]),
         ("TwoPrimary71.lean", ["Stem71Two"]),

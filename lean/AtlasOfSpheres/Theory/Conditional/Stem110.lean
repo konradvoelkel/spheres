@@ -1,3 +1,4 @@
+import AtlasOfSpheres.Theory.Classical.StableStemTorsion
 import AtlasOfSpheres.Theory.Conditional.ThreePrimary
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary110
 
@@ -8,12 +9,11 @@ import AtlasOfSpheres.Theory.Conditional.TwoPrimary110
 of `stableStem_110` is, word for word, the statement of the atlas entry `classical_stable_pi_110`;
 but the theorem has hypotheses that are not proved in Lean, so it does not prove the entry.
 
-*The hypotheses*: those of the two files, and two more (`OnlyTwoAndThree`).
-
-* The stem is finite (Serre).
-* It has no elements of prime order $`p \geq 5` (Ravenel, _Complex cobordism and stable homotopy
-  groups of spheres_, 2nd ed., Theorems 1.1.13 and 1.1.14: the second lists the cokernel of $`J` up
-  to the dimension $`3pq - 6 \geq 114`, and nothing of it is in the stem 110).
+*The hypotheses*: those of the two files, and one more (`OnlyTwoAndThree`): the stem has no elements
+of prime order $`p \geq 5` (Ravenel, _Complex cobordism and stable homotopy groups of spheres_, 2nd
+ed., Theorems 1.1.13 and 1.1.14: the second lists the cokernel of $`J` up to the dimension
+$`3pq - 6 \geq 114`, and nothing of it is in the stem 110). That all elements have finite order is a
+theorem (`addOrderOf_stableStem_ne_zero`).
 
 ## Generality
 
@@ -25,18 +25,15 @@ namespace AtlasOfSpheres.Conditional
 
 open TauCeti
 
-/-- Every element has finite order, and no element has prime order $`p \geq 5`. -/
+/-- No element has prime order $`p \geq 5`. -/
 structure OnlyTwoAndThree (G : Type*) [AddCommGroup G] : Prop where
-  /-- The group is finite. -/
-  finite : Finite G
   /-- There is nothing at the primes from $`5` on. -/
   no_order : ∀ p, p.Prime → 5 ≤ p → ∀ x : G, addOrderOf x ≠ p
 
-/-- *A group with only $`2` and $`3` is the sum of its 2-primary and its 3-primary part.* -/
+/-- *A torsion group with only $`2` and $`3` is the sum of its 2-primary and its 3-primary part.* -/
 theorem nonempty_addEquiv_prod_primaryComponent {G : Type*} [AddCommGroup G]
-    (h : OnlyTwoAndThree G) :
+    (ht : ∀ x : G, addOrderOf x ≠ 0) (h : OnlyTwoAndThree G) :
     Nonempty (G ≃+ AddCommGroup.primaryComponent G 2 × AddCommGroup.primaryComponent G 3) := by
-  have := h.finite
   let f : AddCommGroup.primaryComponent G 2 × AddCommGroup.primaryComponent G 3 →+ G :=
     (AddSubgroup.subtype _).coprod (AddSubgroup.subtype _)
   refine ⟨(AddEquiv.ofBijective f ⟨?_, fun x ↦ ?_⟩).symm⟩
@@ -52,7 +49,7 @@ theorem nonempty_addEquiv_prod_primaryComponent {G : Type*} [AddCommGroup G]
     subst ha0
     rw [zero_add] at hab
     exact Prod.ext rfl (Subtype.ext hab)
-  · have hn : addOrderOf x ≠ 0 := (addOrderOf_pos x).ne'
+  · have hn : addOrderOf x ≠ 0 := ht x
     obtain ⟨a, n, h2, hn2⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn 2 (by decide)
     have hn0 : n ≠ 0 := fun h0 ↦ hn (by rw [hn2, h0, mul_zero])
     obtain ⟨b, k, h3, hk⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn0 3 (by decide)
@@ -94,7 +91,8 @@ theorem stableStem_110_of_parts (h₀ : OnlyTwoAndThree (StableStem 110))
     Nonempty (StableStem 110 ≃+
       (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) ×
         (ZMod 4 × ZMod 4) × (ZMod 3 × ZMod 3)) := by
-  obtain ⟨e⟩ := nonempty_addEquiv_prod_primaryComponent h₀
+  obtain ⟨e⟩ := nonempty_addEquiv_prod_primaryComponent
+    (addOrderOf_stableStem_ne_zero (by norm_num)) h₀
   obtain ⟨e₂⟩ := h₂
   obtain ⟨e₃⟩ := h₃
   obtain ⟨f⟩ := nonempty_addEquiv_of_card (p := 2) (n := 8)

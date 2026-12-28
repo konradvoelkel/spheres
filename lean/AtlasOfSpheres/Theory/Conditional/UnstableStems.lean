@@ -1,4 +1,5 @@
 import AtlasOfSpheres.Theory.Classical.HopfSplitting
+import AtlasOfSpheres.Theory.Classical.RationalOddSpheres
 import AtlasOfSpheres.Theory.Classical.SecondStemValue
 import AtlasOfSpheres.Theory.Conditional.TwoPart
 
@@ -22,8 +23,13 @@ What is proved in Lean about spheres is used and is no hypothesis: `Known` colle
 * `EHPAt`: one piece of the sequence, on 2-primary parts.
 * `EHPAt.card`: *the count.*
 * `Edge`: the kernel of $`E` at the edge of the stable range.
+* `EdgeSequence`: the sequence at the edge for $`n` odd, on the whole groups.
 * `Inputs`: the hypotheses.
+* `Inputs.P₃₂_eq_zero`, `Inputs.surjective_H₃₂`, `Inputs.surjective_H₄₂`, `Inputs.two_nu'`,
+  `Inputs.w₅_ne`, `Inputs.two_w₅`: facts about $`P`, $`H` and the elements that need no hypothesis
+  of their own, because the others imply them.
 * `Inputs.pi_six_three` and the others: the six groups.
+* `exists_hopf_four`: the splitting of $`\pi_7(S^4)` by a Hopf map, a theorem.
 * `unstable_stems_three_four`: the statement for the spheres.
 
 ## Generality
@@ -31,7 +37,7 @@ What is proved in Lean about spheres is used and is no hypothesis: `Known` colle
 `EHPAt` is for places where the three groups before the last are finite: taking 2-primary parts is
 not exact on sequences with infinite groups. The last one is $`\pi_9(S^9)` in one case, and there
 $`H = 0`, as $`\pi_9(S^5)` is finite. Where an infinite group comes before the wanted one,
-`Edge` takes the place of `EHPAt`.
+`Edge` or `EdgeSequence` takes the place of `EHPAt`.
 
 ## References
 
@@ -74,6 +80,20 @@ $`w = [\iota_n, \iota_n]`; here $`n = j + 2`. -/
 def Edge (j : ℕ) (w : X (j + 1) j) : Prop :=
   ∀ y, E (j + 1) j y = 0 ↔ y ∈ AddSubgroup.zmultiples w
 
+/-- *The sequence at the edge of the stable range, for* $`n` *odd*:
+$$`\pi_{2n+1}(S^{n+1}) \xrightarrow{H} \pi_{2n+1}(S^{2n+1}) \xrightarrow{P} \pi_{2n-1}(S^n)
+\xrightarrow{E} \pi_{2n}(S^{n+1})`
+with $`n = j + 2`. For $`n` odd it is exact on the whole groups. -/
+structure EdgeSequence (j : ℕ) where
+  /-- The Hopf invariant $`H`. -/
+  H : X (j + 2) (j + 1) →+ X 0 (2 * j + 3)
+  /-- The map $`P`; it takes a generator to $`\pm[\iota_n, \iota_n]`. -/
+  P : X 0 (2 * j + 3) →+ X (j + 1) j
+  /-- Exactness at $`S^{2n+1}`. -/
+  exact_P : ∀ x, P x = 0 ↔ x ∈ H.range
+  /-- Exactness at $`S^n`. -/
+  exact_E : ∀ y, E (j + 1) j y = 0 ↔ y ∈ P.range
+
 variable {X E}
 
 /-- *The count*: the order of the group of $`S^{n+1}` times that of the image of $`P` is the order
@@ -90,8 +110,10 @@ end
 section
 
 variable (X : ℕ → ℕ → Type) [∀ k j, AddCommGroup (X k j)] (E : ∀ k j, X k j →+ X k (j + 1))
+  (ν : X 3 2)
 
-/-- *What Lean knows about the spheres*, proved in `known_spheres`. -/
+/-- *What Lean knows about the spheres*, proved in `known_spheres`. The element `ν` of
+$`\pi_7(S^4)` is the class of a Hopf map. -/
 structure Known : Prop where
   /-- $`\pi_5(S^2)`. -/
   pi_5_2 : Nonempty (X 3 0 ≃+ ZMod 2)
@@ -105,101 +127,161 @@ structure Known : Prop where
   pi_10_9 : Nonempty (X 1 7 ≃+ ZMod 2)
   /-- $`\pi_9(S^9)`. -/
   pi_9_9 : Nonempty (X 0 7 ≃+ ℤ)
+  /-- $`\pi_{11}(S^{11})`. -/
+  pi_11_11 : Nonempty (X 0 9 ≃+ ℤ)
   /-- $`\pi_6(S^2) \cong \pi_6(S^3)`, by the Hopf map. -/
   hopf_2 : Nonempty (X 4 0 ≃+ X 3 1)
   /-- $`\pi_8(S^4) \cong \pi_7(S^3) \oplus \pi_8(S^7)`, by the Hopf map. -/
   hopf_4 : Nonempty (X 4 2 ≃+ X 4 1 × X 1 5)
   /-- $`E \colon \pi_6(S^3) \to \pi_7(S^4)` is injective. -/
   injective_3 : Function.Injective (E 3 1)
+  /-- $`\pi_6(S^3)` is torsion (Serre). -/
+  torsion_3 : ∀ x : X 3 1, addOrderOf x ≠ 0
+  /-- `ν` generates a complement of the suspensions in $`\pi_7(S^4)`. -/
+  ν_span : ∀ y, ∃ x, ∃ m : ℤ, y = E 3 1 x + m • ν
+  /-- The complement is infinite cyclic and meets the suspensions in zero. -/
+  ν_free : ∀ m : ℤ, m • ν ∈ (E 3 1).range → m = 0
   /-- $`E \colon \pi_7(S^4) \to \pi_8(S^5)` is onto (Freudenthal). -/
   surjective_4 : Function.Surjective (E 3 2)
   /-- $`E \colon \pi_9(S^5) \to \pi_{10}(S^6)` is onto (Freudenthal). -/
   surjective_5 : Function.Surjective (E 4 3)
 
-/-- *The hypotheses for the stems $`3` and $`4`.* -/
+/-- *The hypotheses for the stems $`3` and $`4`.* They speak about the class `ν` of a Hopf map. If
+they hold for one generator of a complement of the suspensions, they hold for every other one,
+with another `ν'`. -/
 structure Inputs where
   /-- The sequence for $`\pi_5(S^2) \to \pi_6(S^3)` (James). -/
   ehp₃₂ : EHPAt X E 3 0 2 1
-  /-- $`P = 0` on $`\pi_7(S^5)`: $`[\iota_2, \iota_2] = 2\eta_2`, and
-  $`2\eta_2 \circ \eta_3^2 = 0`. -/
-  P₃₂ : ehp₃₂.P = 0
-  /-- $`H` is onto $`\pi_6(S^5)`: the element $`\nu'` has $`H(\nu') = \eta_5`. -/
-  H₃₂ : Function.Surjective ehp₃₂.H
-  /-- *The extension*: an element with $`H \neq 0` does not have order $`2`, as
-  $`2\nu' = \eta_3^3 \neq 0`. -/
-  two_nu' : ∀ x, ehp₃₂.H x ≠ 0 → 2 • x ≠ 0
   /-- The sequence for $`\pi_6(S^2) \to \pi_7(S^3)` (James). -/
   ehp₄₂ : EHPAt X E 4 0 3 2
+  /-- The two are parts of one sequence, exact at $`\pi_7(S^5)` too (James):
+  $`\pi_7(S^3) \xrightarrow{H} \pi_7(S^5) \xrightarrow{P} \pi_5(S^2)`. -/
+  exact₇ : ∀ x, ehp₃₂.P x = 0 ↔ x ∈ ehp₄₂.H.range
   /-- $`P` maps $`\pi_8(S^5)` onto $`\pi_6(S^2)`: $`P(\nu_5) = \pm\eta_2 \circ \nu'`. -/
   P₄₂ : Function.Surjective ehp₄₂.P
-  /-- $`H` is onto $`\pi_7(S^5)`: $`H(\nu' \circ \eta_6) = \eta_5^2`. -/
-  H₄₂ : Function.Surjective ehp₄₂.H
   /-- The sequence for $`\pi_8(S^4) \to \pi_9(S^5)` (James). -/
   ehp₄₄ : EHPAt X E 4 2 1 0
   /-- $`P(\eta_9) = [\iota_4, \iota_4] \circ \eta_7 = E\nu' \circ \eta_7 \neq 0`. -/
   P₄₄ : Function.Injective ehp₄₄.P
-  /-- The Hopf map $`\nu_4 \in \pi_7(S^4)`. -/
-  ν : X 3 2
-  /-- It generates a complement of the suspensions in $`\pi_7(S^4)`. -/
-  ν_span : ∀ y, ∃ x, ∃ m : ℤ, y = E 3 1 x + m • ν
-  /-- The complement is infinite cyclic and meets the suspensions in zero. -/
-  ν_free : ∀ m : ℤ, m • ν ∈ (E 3 1).range → m = 0
-  /-- An element of $`\pi_6(S^3)` with the 2-primary part $`\pm\nu'`. -/
+  /-- An element of $`\pi_6(S^3)`; its 2-primary part is a generator, $`\pm\nu'` for Toda. -/
   ν' : X 3 1
-  /-- Its order is divisible by $`4`. -/
+  /-- Its order is divisible by $`4`, as $`2\nu' = \eta_3^3 \neq 0`. -/
   order_ν' : 4 ∣ addOrderOf ν'
-  /-- $`\pi_6(S^3)` is finite (Serre). -/
-  finite₃ : Finite (X 3 1)
   /-- $`[\iota_4, \iota_4] = \pm(2\nu_4 - E\nu')`, and it generates the kernel of $`E`. -/
   edge₄ : Edge X E 2 (2 • ν - E 3 1 ν')
-  /-- $`[\iota_5, \iota_5] = \nu_5 \circ \eta_8 \in \pi_9(S^5)`. -/
-  w₅ : X 4 3
-  /-- It is not zero. With `edge₅` and the group $`\pi_9(S^5)` this is equivalent to
-  $`\pi_{10}(S^6) = 0` at $`2`. -/
-  w₅_ne : w₅ ≠ 0
-  /-- Its order is $`2`. -/
-  two_w₅ : 2 • w₅ = 0
-  /-- $`\pi_9(S^5)` is finite (Serre). -/
-  finite₅ : Finite (X 4 3)
-  /-- $`[\iota_5, \iota_5]` generates the kernel of $`E`. -/
-  edge₅ : Edge X E 3 w₅
+  /-- The sequence for $`\pi_9(S^5) \to \pi_{10}(S^6)` (James). -/
+  seq₅ : EdgeSequence X E 3
+  /-- The Hopf invariants of the maps $`S^{11} \to S^6` are the even numbers: $`2` is the one of
+  $`[\iota_6, \iota_6]`, and $`1` does not occur (Adem). -/
+  even₆ : ∀ x, x ∈ seq₅.H.range ↔ ∃ y, x = 2 • y
 
 end
 
 /-! ## The six groups -/
 
+/-- The 2-primary part of a group is at most twice that of a subgroup of index $`2`. -/
+lemma card_two_dvd_of_index {A B : Type*} [AddCommGroup A] [AddCommGroup B] {f : A →+ B}
+    (hf : Function.Injective f) (hi : f.range.index = 2) :
+    Nat.card (Two B) ∣ Nat.card (Two A) * 2 := by
+  have h2f : Function.Injective (twoMap f) := fun x y h ↦
+    Subtype.ext (hf (congrArg Subtype.val h))
+  -- the 2-primary part modulo the image embeds in the cokernel
+  have hr : ((QuotientAddGroup.mk' f.range).comp (AddCommGroup.primaryComponent B 2).subtype).ker =
+      (twoMap f).range := by
+    ext y
+    rw [AddMonoidHom.mem_ker, AddMonoidHom.comp_apply, QuotientAddGroup.mk'_apply,
+      QuotientAddGroup.eq_zero_iff]
+    refine ⟨fun ⟨x, hx⟩ ↦ ?_, fun ⟨x, hx⟩ ↦ ⟨x.1, congrArg Subtype.val hx⟩⟩
+    obtain ⟨n, hn⟩ := mem_two.1 y.2
+    have h0 : 2 ^ n • x = 0 := hf (by rw [map_nsmul, map_zero, hx]; exact hn)
+    exact ⟨⟨x, mem_two.2 ⟨n, h0⟩⟩, Subtype.ext hx⟩
+  have h1 : (twoMap f).range.index ∣ 2 := by
+    rw [← hr, AddSubgroup.index_ker]
+    exact (AddSubgroup.card_addSubgroup_dvd_card _).trans hi.dvd
+  have h2 : Nat.card (Two A) = Nat.card (twoMap f).range :=
+    Nat.card_congr (AddMonoidHom.ofInjective h2f).toEquiv
+  rw [← AddSubgroup.card_mul_index (twoMap f).range, h2]
+  exact Nat.mul_dvd_mul_left _ h1
+
 namespace Inputs
 
 variable {X : ℕ → ℕ → Type} [∀ k j, AddCommGroup (X k j)] {E : ∀ k j, X k j →+ X k (j + 1)}
-  (K : Known X E) (I : Inputs X E)
+  {ν : X 3 2} (K : Known X E ν) (I : Inputs X E ν)
 include K I
 
-lemma card_pi_six_three : Nat.card (Two (X 3 1)) = 4 := by
+omit K I in
+/-- Orders with $`4a \cdot p = 2h`, where $`h` divides $`2`. -/
+lemma eq_of_count {g p h : ℕ} (hg : 4 ∣ g) (hh : h ∣ 2) (e : g * p = 2 * h) :
+    g = 4 ∧ p = 1 ∧ h = 2 := by
+  obtain ⟨a, rfl⟩ := hg
+  rw [mul_assoc] at e
+  rcases (Nat.dvd_prime Nat.prime_two).1 hh with rfl | rfl
+  · lia
+  · obtain ⟨rfl, rfl⟩ := mul_eq_one.1 (show a * p = 1 by lia)
+    exact ⟨rfl, rfl, rfl⟩
+
+/-- The 2-primary part of $`\pi_6(S^3)` has an element of order $`4`, a multiple of `ν'`. -/
+lemma exists_order_four : ∃ z : Two (X 3 1), addOrderOf z = 4 := by
+  obtain ⟨s, hs⟩ := I.order_ν'
+  have hs0 : s ≠ 0 := by
+    rintro rfl
+    exact K.torsion_3 I.ν' hs
+  have h : addOrderOf (s • I.ν') = 4 := by
+    rw [addOrderOf_nsmul_of_dvd hs0 (hs ▸ Dvd.intro_left _ rfl), hs,
+      Nat.mul_div_cancel _ (Nat.pos_of_ne_zero hs0)]
+  have h' : 2 ^ 2 • (s • I.ν') = 0 := addOrderOf_dvd_iff_nsmul_eq_zero.1 h.dvd
+  exact ⟨⟨s • I.ν', mem_two.2 ⟨2, h'⟩⟩, (AddSubgroup.addOrderOf_coe _).symm.trans h⟩
+
+/-- The count and an element of order $`4` leave one possibility for the orders of
+$`\pi_6(S^3)` at $`2` and of the images of $`P` and $`H`. -/
+lemma cards : Nat.card (Two (X 3 1)) = 4 ∧ Nat.card I.ehp₃₂.P.range = 1 ∧
+    Nat.card I.ehp₃₂.H.range = 2 := by
   have h := I.ehp₃₂.card
-  rw [I.P₃₂, AddMonoidHom.range_eq_top.2 I.H₃₂, AddMonoidHom.range_zero, AddSubgroup.card_bot,
-    mul_one, AddSubgroup.card_top, card_two_of_zmod K.pi_5_2] at h
-  exact h.trans (congrArg (2 * ·) (card_two_of_zmod K.pi_6_5))
+  have h2 : Nat.card (Two (X 1 3)) = 2 := card_two_of_zmod K.pi_6_5
+  have h3 : Nat.card I.ehp₃₂.H.range ∣ Nat.card (Two (X 1 3)) := AddSubgroup.card_addSubgroup_dvd_card (I.ehp₃₂.H.range)
+  obtain ⟨z, hz⟩ := exists_order_four K I
+  have h4 : 4 ∣ Nat.card (Two (X 3 1)) := hz ▸ addOrderOf_dvd_natCard z
+  rw [card_two_of_zmod K.pi_5_2] at h
+  exact eq_of_count h4 (h3.trans h2.dvd) h
+
+/-- $`P = 0` on $`\pi_7(S^5)`. -/
+theorem P₃₂_eq_zero : I.ehp₃₂.P = 0 :=
+  AddMonoidHom.range_eq_bot_iff.1 (AddSubgroup.card_eq_one.1 (cards K I).2.1)
+
+/-- $`H` maps $`\pi_6(S^3)` onto $`\pi_6(S^5)`. -/
+theorem surjective_H₃₂ : Function.Surjective I.ehp₃₂.H := by
+  have h2 : Nat.card (Two (X 1 3)) = 2 := card_two_of_zmod K.pi_6_5
+  have : Finite (Two (X 1 3)) := Nat.finite_of_card_ne_zero (by rw [h2]; decide)
+  exact AddMonoidHom.range_eq_top.1 (AddSubgroup.eq_top_of_card_eq _ ((cards K I).2.2.trans h2.symm))
+
+/-- $`H` maps $`\pi_7(S^3)` onto $`\pi_7(S^5)`. -/
+theorem surjective_H₄₂ : Function.Surjective I.ehp₄₂.H := fun x ↦
+  (I.exact₇ x).1 (by rw [P₃₂_eq_zero K I, zero_apply])
+
+lemma card_pi_six_three : Nat.card (Two (X 3 1)) = 4 := (cards K I).1
 
 /-- *At $`2`, $`\pi_6(S^3)` is $`\mathbb{Z}/4`.* -/
 theorem pi_six_three : Nonempty (Two (X 3 1) ≃+ ZMod 4) := by
-  have h4 := card_pi_six_three K I
-  have : Finite (Two (X 1 3)) :=
-    Nat.finite_of_card_ne_zero (by rw [card_two_of_zmod K.pi_6_5]; decide)
-  have : Nontrivial (Two (X 1 3)) := Finite.one_lt_card_iff_nontrivial.1
-    (by rw [card_two_of_zmod K.pi_6_5]; decide)
-  obtain ⟨y, hy⟩ := exists_ne (0 : Two (X 1 3))
-  obtain ⟨x, rfl⟩ := I.H₃₂ y
-  refine nonempty_addEquiv_zmod (by decide) h4 (x := x) ?_
-  refine addOrderOf_eq_prime_pow (p := 2) (n := 1) (by simpa using I.two_nu' x hy) ?_
-  have h5 := addOrderOf_dvd_natCard x
-  rw [h4] at h5
-  exact addOrderOf_dvd_iff_nsmul_eq_zero.1 h5
+  obtain ⟨z, hz⟩ := exists_order_four K I
+  exact nonempty_addEquiv_zmod (by decide) (card_pi_six_three K I) hz
+
+/-- *The extension*: an element with $`H \neq 0` does not have order $`2`. -/
+theorem two_nu' (x : Two (X 3 1)) (hx : I.ehp₃₂.H x ≠ 0) : 2 • x ≠ 0 := fun h ↦ hx <| by
+  obtain ⟨e⟩ := pi_six_three K I
+  obtain ⟨y, hy⟩ : ∃ y, x = 2 • y := by
+    obtain ⟨y, hy⟩ := (by decide : ∀ a : ZMod 4, 2 • a = 0 → ∃ b, a = 2 • b) (e x)
+      (by rw [← map_nsmul, h, map_zero])
+    exact ⟨e.symm y, e.injective (by rw [hy, map_nsmul, e.apply_symm_apply])⟩
+  obtain ⟨f⟩ := nonempty_two_of_zmod K.pi_6_5.some
+  refine f.injective ?_
+  rw [hy, map_nsmul, map_nsmul, map_zero]
+  exact (by decide : ∀ a : ZMod 2, 2 • a = 0) _
 
 /-- *At $`2`, $`\pi_7(S^3)` is $`\mathbb{Z}/2`.* -/
 theorem pi_seven_three : Nonempty (Two (X 4 1) ≃+ ZMod 2) := by
   obtain ⟨e⟩ := K.hopf_2
   have h := I.ehp₄₂.card
-  rw [AddMonoidHom.range_eq_top.2 I.P₄₂, AddMonoidHom.range_eq_top.2 I.H₄₂, AddSubgroup.card_top,
+  rw [AddMonoidHom.range_eq_top.2 I.P₄₂, AddMonoidHom.range_eq_top.2 (surjective_H₄₂ K I), AddSubgroup.card_top,
     AddSubgroup.card_top, Nat.card_congr (twoEquiv e).toEquiv, card_pi_six_three K I,
     mul_comm] at h
   have h2 : Nat.card (Two (X 4 1)) = 2 :=
@@ -216,9 +298,8 @@ theorem pi_eight_four : Nonempty (Two (X 4 2) ≃+ ZMod 2 × ZMod 2) := by
 
 /-- *At $`2`, $`\pi_8(S^5)` is $`\mathbb{Z}/8`*, the stable stem $`3`. -/
 theorem pi_eight_five : Nonempty (Two (X 3 3) ≃+ ZMod 8) := by
-  have := I.finite₃
   let f : X 3 1 →+ X 3 3 := (E 3 2).comp (E 3 1)
-  let v : X 3 3 := E 3 2 I.ν
+  let v : X 3 3 := E 3 2 ν
   have hv : 2 • v = f I.ν' := by
     have h := (I.edge₄ _).2 (AddSubgroup.mem_zmultiples _)
     rw [map_sub, sub_eq_zero, map_nsmul] at h
@@ -228,31 +309,31 @@ theorem pi_eight_five : Nonempty (Two (X 3 3) ≃+ ZMod 8) := by
     rw [injective_iff_map_eq_zero]
     intro x hx
     obtain ⟨m, hm⟩ := AddSubgroup.mem_zmultiples_iff.1 ((I.edge₄ (E 3 1 x)).1 hx)
-    have h1 : (2 * m) • I.ν = E 3 1 (x + m • I.ν') := by
+    have h1 : (2 * m) • ν = E 3 1 (x + m • I.ν') := by
       rw [map_add, map_zsmul, ← hm]
       module
     have h2 : m = 0 := by
-      have := I.ν_free _ ⟨_, h1.symm⟩
+      have := K.ν_free _ ⟨_, h1.symm⟩
       lia
     refine K.injective_3 ?_
     rw [← hm, h2, zero_smul, map_zero]
   have hv' : v ∉ f.range := by
     rintro ⟨x, hx⟩
-    have h0 : E 3 2 (I.ν - E 3 1 x) = 0 := by rw [map_sub, sub_eq_zero]; exact hx.symm
+    have h0 : E 3 2 (ν - E 3 1 x) = 0 := by rw [map_sub, sub_eq_zero]; exact hx.symm
     obtain ⟨m, hm⟩ := AddSubgroup.mem_zmultiples_iff.1 ((I.edge₄ _).1 h0)
-    have h1 : (1 - 2 * m) • I.ν = E 3 1 (x - m • I.ν') := by
+    have h1 : (1 - 2 * m) • ν = E 3 1 (x - m • I.ν') := by
       rw [map_sub, map_zsmul, sub_smul, one_smul, ← sub_eq_zero]
       rw [← sub_eq_zero] at hm
       rw [← neg_eq_zero, ← hm]
       module
-    have := I.ν_free _ ⟨_, h1.symm⟩
+    have := K.ν_free _ ⟨_, h1.symm⟩
     lia
   -- they have index two
   have hi : f.range.index = 2 := by
     refine AddSubgroup.index_eq_two_iff.2 ⟨v, fun y ↦ ?_⟩
     obtain ⟨y, rfl⟩ := K.surjective_4 y
-    obtain ⟨x, m, rfl⟩ := I.ν_span y
-    have h1 : E 3 2 (E 3 1 x + m • I.ν) = f x + m • v := by rw [map_add, map_zsmul]; rfl
+    obtain ⟨x, m, rfl⟩ := K.ν_span y
+    have h1 : E 3 2 (E 3 1 x + m • ν) = f x + m • v := by rw [map_add, map_zsmul]; rfl
     rw [h1]
     obtain ⟨l, rfl | rfl⟩ := Int.even_or_odd' m
     · have h2 : f x + (2 * l) • v = f (x + l • I.ν') := by
@@ -263,20 +344,21 @@ theorem pi_eight_five : Nonempty (Two (X 3 3) ≃+ ZMod 8) := by
         rw [map_add, map_zsmul, ← hv]; module
       refine Or.inl ⟨h2 ▸ ⟨_, rfl⟩, fun h ↦ hv' ?_⟩
       exact (AddSubgroup.add_mem_cancel_left _ h).1 (h2 ▸ ⟨_, rfl⟩)
-  obtain ⟨m, hm, hc⟩ := exists_card_eq_two_mul (A := X 3 1)
-  rw [card_pi_six_three K I] at hc
-  have hQ : Nat.card (X 3 3) = 2 ^ 3 * m := by
-    rw [← AddSubgroup.card_mul_index f.range, hi,
-      ← Nat.card_congr (AddMonoidHom.ofInjective hf).toEquiv, hc]
-    ring
-  have : Finite (X 3 3) := Nat.finite_of_card_ne_zero (by rw [hQ]; positivity [hm.pos])
+  have hd : Nat.card (Two (X 3 3)) ∣ 8 := by
+    have h1 := card_two_dvd_of_index hf hi
+    rwa [card_pi_six_three K I] at h1
+  have h0 : addOrderOf v ≠ 0 := fun h ↦ by
+    have h0 : addOrderOf (2 • v) = 0 := by
+      rw [addOrderOf_nsmul' v two_ne_zero, h, Nat.zero_div]
+    rw [hv, addOrderOf_injective f hf] at h0
+    exact K.torsion_3 _ h0
   -- the order of `v` is divisible by eight
   have h4 : 4 ∣ addOrderOf (2 • v) := by
     rw [hv, addOrderOf_injective f hf]
     exact I.order_ν'
   have h8 : 8 ∣ addOrderOf v := by
     have h0 : addOrderOf (2 • v) = addOrderOf v / Nat.gcd (addOrderOf v) 2 :=
-      addOrderOf_nsmul v
+      addOrderOf_nsmul' v two_ne_zero
     rcases (Nat.dvd_prime Nat.prime_two).1 (Nat.gcd_dvd_right (addOrderOf v) 2) with h | h
     · rw [h, Nat.div_one] at h0
       have h1 := Nat.dvd_gcd ((by decide : 2 ∣ 4).trans (h0 ▸ h4)) dvd_rfl
@@ -288,13 +370,15 @@ theorem pi_eight_five : Nonempty (Two (X 3 3) ≃+ ZMod 8) := by
   obtain ⟨t, ht⟩ := h8
   have ht0 : t ≠ 0 := by
     rintro rfl
-    exact (addOrderOf_pos v).ne' ht
+    exact h0 ht
   have hu : addOrderOf (t • v) = 8 := by
     rw [addOrderOf_nsmul_of_dvd ht0 (ht ▸ Dvd.intro_left _ rfl), ht,
       Nat.mul_div_cancel _ (Nat.pos_of_ne_zero ht0)]
   have hu' : 2 ^ 3 • (t • v) = 0 := addOrderOf_dvd_iff_nsmul_eq_zero.1 hu.dvd
-  refine nonempty_addEquiv_zmod (by decide) (card_two hQ hm) (x := ⟨t • v, mem_two.2 ⟨3, hu'⟩⟩) ?_
-  exact (AddSubgroup.addOrderOf_coe _).symm.trans hu
+  have hz : addOrderOf (⟨t • v, mem_two.2 ⟨3, hu'⟩⟩ : Two (X 3 3)) = 8 :=
+    (AddSubgroup.addOrderOf_coe _).symm.trans hu
+  exact nonempty_addEquiv_zmod (by decide)
+    (Nat.dvd_antisymm hd (hz ▸ addOrderOf_dvd_natCard _)) hz
 
 /-- *At $`2`, $`\pi_9(S^5)` is $`\mathbb{Z}/2`.* -/
 theorem pi_nine_five : Nonempty (Two (X 4 3) ≃+ ZMod 2) := by
@@ -316,21 +400,46 @@ theorem pi_nine_five : Nonempty (Two (X 4 3) ≃+ ZMod 2) := by
   rw [card_two_of_zmod K.pi_10_9] at h
   exact nonempty_addEquiv_of_card_two (Nat.eq_of_mul_eq_mul_right two_pos h)
 
+omit K in
+/-- Twice an element of the image of $`P` in $`\pi_9(S^5)` is zero, so $`2[\iota_5, \iota_5] = 0`. -/
+theorem two_w₅ (x : X 0 9) : 2 • I.seq₅.P x = 0 := by
+  rw [← map_nsmul]
+  exact (I.seq₅.exact_P _).2 ((I.even₆ _).2 ⟨x, rfl⟩)
+
+/-- $`P` is not zero, so $`[\iota_5, \iota_5] \neq 0`. -/
+theorem w₅_ne : ∃ x, I.seq₅.P x ≠ 0 := by
+  obtain ⟨z⟩ := K.pi_11_11
+  refine ⟨z.symm 1, fun h ↦ ?_⟩
+  obtain ⟨y, hy⟩ := (I.even₆ _).1 ((I.seq₅.exact_P _).1 h)
+  have h1 : (1 : ℤ) = 2 • z y := by rw [← map_nsmul, ← hy, z.apply_symm_apply]
+  rw [nsmul_eq_mul] at h1
+  lia
+
 /-- *At $`2`, $`\pi_{10}(S^6)` is zero*, the stable stem $`4`. -/
 theorem pi_ten_six : Subsingleton (Two (X 4 4)) := by
-  have := I.finite₅
   obtain ⟨e⟩ := pi_nine_five K I
-  obtain ⟨m, hm, hc⟩ := exists_card_eq_two_mul (A := X 4 3)
-  rw [Nat.card_congr e.toEquiv, Nat.card_zmod] at hc
-  have hk : (E 4 3).ker = AddSubgroup.zmultiples I.w₅ := AddSubgroup.ext I.edge₅
-  have hw : addOrderOf I.w₅ = 2 := addOrderOf_eq_prime I.two_w₅ I.w₅_ne
-  have h := StemSpectralSequence.card_ker_mul_card_range (E 4 3)
-  rw [hk, Nat.card_zmultiples, hw, AddMonoidHom.range_eq_top.2 K.surjective_5,
-    AddSubgroup.card_top, hc] at h
-  have h1 : Nat.card (X 4 4) = 2 ^ 0 * m := by
-    rw [pow_zero, one_mul]
-    exact Nat.eq_of_mul_eq_mul_left (by decide) h
-  exact (Nat.card_eq_one_iff_unique.1 (card_two h1 hm)).1
+  obtain ⟨g, hg⟩ := w₅_ne K I
+  have h2 := two_w₅ I
+  suffices h : ∀ y : Two (X 4 4), y = 0 from ⟨fun x y ↦ (h x).trans (h y).symm⟩
+  intro y
+  obtain ⟨n, hn⟩ := mem_two.1 y.2
+  obtain ⟨x, hx⟩ := K.surjective_5 y.1
+  obtain ⟨k, hk⟩ := (I.seq₅.exact_E (2 ^ n • x)).1 (by rw [map_nsmul]; exact (congrArg _ hx).trans hn)
+  have hx' : 2 ^ (n + 1) • x = 0 := by rw [pow_succ, mul_nsmul, ← hk, h2]
+  -- the 2-primary part of $`\pi_9(S^5)` has two elements, and both are in the kernel
+  let x' : Two (X 4 3) := ⟨x, mem_two.2 ⟨n + 1, hx'⟩⟩
+  let w : Two (X 4 3) := ⟨I.seq₅.P g, mem_two.2 ⟨1, by rw [pow_one, h2]⟩⟩
+  have hw : w ≠ 0 := fun h ↦ hg (congrArg Subtype.val h)
+  have h3 : x' = 0 ∨ x' = w := by
+    have h4 := (by decide : ∀ a b : ZMod 2, b ≠ 0 → a = 0 ∨ a = b) (e x') (e w)
+      (fun h ↦ hw (e.injective (h.trans (map_zero e).symm)))
+    exact h4.imp (fun h ↦ e.injective (h.trans (map_zero e).symm)) fun h ↦ e.injective h
+  refine Subtype.ext (hx.symm.trans ?_)
+  refine (I.seq₅.exact_E x).2 ?_
+  rcases h3 with h3 | h3
+  · rw [show x = 0 from congrArg Subtype.val h3]
+    exact zero_mem _
+  · exact ⟨g, (congrArg Subtype.val h3).symm⟩
 
 end Inputs
 
@@ -343,8 +452,58 @@ abbrev Pi (k j : ℕ) : Type := Additive (SpherePi (j + 2) (k + j + 2))
 def susp (k j : ℕ) : Pi k j →+ Pi k (j + 1) :=
   (sphereSuspensionHom (j + 2) (k + j + 1)).toAdditive
 
+/-- A generator of a direct factor $`\mathbb{Z}`, for a product of groups inside a group. -/
+lemma exists_generator_of_bijective_coprod {A C G : Type*} [Group A] [Group C] [CommGroup G]
+    {s : A →* G} {j : C →* G} (h : Function.Bijective (s.coprod j)) (e : Additive C ≃+ ℤ) :
+    ∃ ν : G, (∀ y, ∃ x, ∃ m : ℤ, y = s x * ν ^ m) ∧ ∀ m : ℤ, ν ^ m ∈ s.range → m = 0 := by
+  let c : C := (e.symm 1).toMul
+  have hc (m : ℤ) : e (Additive.ofMul (c ^ m)) = m := by
+    rw [ofMul_zpow, map_zsmul]
+    exact (congrArg (m • ·) (e.apply_symm_apply 1)).trans (by simp)
+  refine ⟨j c, fun y ↦ ?_, fun m ⟨x, hx⟩ ↦ ?_⟩
+  · obtain ⟨⟨x, d⟩, rfl⟩ := h.2 y
+    refine ⟨x, e (Additive.ofMul d), ?_⟩
+    rw [← map_zpow, MonoidHom.coprod_apply]
+    exact congrArg (fun a ↦ s x * j a) (Additive.ofMul.injective (e.injective (hc _).symm))
+  · have h1 : s.coprod j (x, 1) = s.coprod j (1, c ^ m) := by
+      simp [MonoidHom.coprod_apply, hx]
+    have h2 : (1 : C) = c ^ m := congrArg Prod.snd (h.1 h1)
+    rw [← hc m, ← h2]
+    exact map_zero e
+
+/-- *A Hopf map splits* $`\pi_7(S^4)`, in the multiplicative notation of `SpherePi`. -/
+lemma exists_hopf_four_mul : ∃ ν : SpherePi 4 7,
+    (∀ y, ∃ x, ∃ m : ℤ, y = sphereSuspensionHom 3 5 x * ν ^ m) ∧
+    ∀ m : ℤ, ν ^ m ∈ (sphereSuspensionHom 3 5).range → m = 0 := by
+  have hV : Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 1 + 3 := by simp
+  obtain ⟨p, hp, e, h, he⟩ := HopfSplitting.exists_fibration HopfSplitting.quaternionMul hV
+  have hE := HopfSplitting.subsingleton_total hV e.val
+  have hb := HopfSplitting.bijective_coprod hp e h he hE 5
+  have h7 := HopfSplitting.finrank_total hV (d := 7) rfl
+  obtain ⟨g, hg⟩ := HopfSplitting.exists_sphereHomeomorph h7 e.val
+  obtain ⟨z⟩ := spherePi_self 5
+  let g' : HomotopyGroup.Pi 7 (NormedMul.Total (EuclideanSpace ℝ (Fin 4))) e.val ≃* SpherePi 7 7 :=
+    HomotopyGroup.homeomorphMulEquivOfEq g hg
+  exact exists_generator_of_bijective_coprod hb (g'.toAdditive.trans z)
+
+/-- *A Hopf map splits* $`\pi_7(S^4)`: its class generates an infinite cyclic complement of the
+suspensions from $`\pi_6(S^3)`. The proof is `HopfSplitting.bijective_coprod` for the Hopf
+fibration of the quaternions, whose total space is $`S^7`. -/
+theorem exists_hopf_four : ∃ ν : Pi 3 2, (∀ y, ∃ x, ∃ m : ℤ, y = susp 3 1 x + m • ν) ∧
+    ∀ m : ℤ, m • ν ∈ (susp 3 1).range → m = 0 := by
+  obtain ⟨ν, h1, h2⟩ := exists_hopf_four_mul
+  refine ⟨Additive.ofMul ν, fun y ↦ ?_, fun m hm ↦ ?_⟩
+  · obtain ⟨x, m, h⟩ := h1 y.toMul
+    exact ⟨Additive.ofMul x, m, congrArg Additive.ofMul h⟩
+  · obtain ⟨x, hx⟩ := hm
+    exact h2 m ⟨x.toMul, congrArg Additive.toMul hx⟩
+
+/-- The class $`\nu_4 \in \pi_7(S^4)` of a Hopf map. It is chosen by `exists_hopf_four`; another
+choice is $`\pm\nu_4 + Ex`. -/
+def ν₄ : Pi 3 2 := exists_hopf_four.choose
+
 /-- *What is known holds*: all of it is proved in Lean. -/
-theorem known_spheres : Known Pi susp where
+theorem known_spheres : Known Pi susp ν₄ where
   pi_5_2 := (spherePi_two_addEquiv_three (by norm_num)).map2 AddEquiv.trans
     (SecondStem.spherePi_add_two (by norm_num) rfl)
   pi_6_5 := FirstStem.spherePi_succ' (by norm_num) rfl
@@ -352,16 +511,21 @@ theorem known_spheres : Known Pi susp where
   pi_8_7 := FirstStem.spherePi_succ' (by norm_num) rfl
   pi_10_9 := FirstStem.spherePi_succ' (by norm_num) rfl
   pi_9_9 := spherePi_self 7
+  pi_11_11 := spherePi_self 9
   hopf_2 := spherePi_two_addEquiv_three (by norm_num)
   hopf_4 := HopfSplitting.nonempty_splitting_four' (by norm_num)
   injective_3 := HopfSplitting.injective_suspension_three 5
+  torsion_3 := fun x ↦ (addOrderOf_pos_iff.2 (isOfFinAddOrder_ofMul_iff.2
+    (LoopPowers.isMulTorsion_spherePi_odd 0 4 (by norm_num) x.toMul))).ne'
+  ν_span := exists_hopf_four.choose_spec.1
+  ν_free := exists_hopf_four.choose_spec.2
   surjective_4 := Freudenthal.surjective_sphereSuspensionHom (by norm_num)
   surjective_5 := Freudenthal.surjective_sphereSuspensionHom (by norm_num)
 
 /-- *Conditional: the 2-primary parts of six groups of the stems $`3` and $`4`*, if the hypotheses
 hold: $`\pi_6(S^3)`, $`\pi_8(S^5)`, $`\pi_7(S^3)`, $`\pi_8(S^4)`, $`\pi_9(S^5)` and
 $`\pi_{10}(S^6)`. -/
-theorem unstable_stems_three_four (I : Inputs Pi susp) :
+theorem unstable_stems_three_four (I : Inputs Pi susp ν₄) :
     Nonempty (Two (Additive (SpherePi 3 6)) ≃+ ZMod 4) ∧
     Nonempty (Two (Additive (SpherePi 5 8)) ≃+ ZMod 8) ∧
     Nonempty (Two (Additive (SpherePi 3 7)) ≃+ ZMod 2) ∧

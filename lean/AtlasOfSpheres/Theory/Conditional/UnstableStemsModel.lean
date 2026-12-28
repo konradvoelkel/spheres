@@ -21,6 +21,8 @@ def group : ℕ → ℕ → AddCommGrpCat.{0}
   | 1, 5 => .of (ZMod 2)
   | 1, 7 => .of (ZMod 2)
   | 0, 7 => .of ℤ
+  | 0, 9 => .of ℤ
+  | 5, 4 => .of ℤ
   | 4, 0 => .of (ZMod 4)
   | 3, 1 => .of (ZMod 4)
   | 4, 1 => .of (ZMod 2)
@@ -72,10 +74,6 @@ lemma span_model (y : ZMod 4 × ℤ) :
     ∃ x, ∃ m : ℤ, y = AddMonoidHom.inl (ZMod 4) ℤ x + m • ((0 : ZMod 4), (1 : ℤ)) :=
   ⟨y.1, y.2, by ext <;> simp⟩
 
-lemma mem_zmultiples_one (y : ZMod 2) : y ∈ AddSubgroup.zmultiples (1 : ZMod 2) :=
-  AddSubgroup.mem_zmultiples_iff.2 ⟨(y.val : ℤ), by
-    rw [natCast_zsmul, nsmul_one, ZMod.natCast_zmod_val]⟩
-
 lemma edge_model (y : ZMod 4 × ℤ) : double₄.coprod (Int.castAddHom (ZMod 8)) y = 0 ↔
     y ∈ AddSubgroup.zmultiples
       (2 • ((0 : ZMod 4), (1 : ℤ)) - AddMonoidHom.inl (ZMod 4) ℤ 1) := by
@@ -106,24 +104,44 @@ lemma edge_model (y : ZMod 4 × ℤ) : double₄.coprod (Int.castAddHom (ZMod 8)
     push_cast
     exact h4
 
-theorem known_model : Known (fun k j ↦ group k j) suspension where
+/-- The Hopf map $`\nu_4` of the model. -/
+def nu : group 3 2 := ((0 : ZMod 4), (1 : ℤ))
+
+theorem known_model : Known (fun k j ↦ group k j) suspension nu where
   pi_5_2 := ⟨AddEquiv.refl (ZMod 2)⟩
   pi_6_5 := ⟨AddEquiv.refl (ZMod 2)⟩
   pi_7_5 := ⟨AddEquiv.refl (ZMod 2)⟩
   pi_8_7 := ⟨AddEquiv.refl (ZMod 2)⟩
   pi_10_9 := ⟨AddEquiv.refl (ZMod 2)⟩
   pi_9_9 := ⟨AddEquiv.refl ℤ⟩
+  pi_11_11 := ⟨AddEquiv.refl ℤ⟩
   hopf_2 := ⟨AddEquiv.refl (ZMod 4)⟩
   hopf_4 := ⟨AddEquiv.refl (ZMod 2 × ZMod 2)⟩
   injective_3 := fun _ _ h ↦ congrArg Prod.fst h
+  torsion_3 := fun x ↦ (addOrderOf_pos (G := ZMod 4) x).ne'
+  ν_span := span_model
+  ν_free := by
+    rintro m ⟨x, hx⟩
+    have h : (0 : ℤ) = m • (1 : ℤ) := congrArg (fun y : ZMod 4 × ℤ ↦ y.2) hx
+    simpa using h.symm
   surjective_4 := surjective_model
   surjective_5 := fun _ ↦ ⟨0, rfl⟩
+
+/-- Twice, on $`\mathbb{Z}`: the Hopf invariant on $`\pi_{11}(S^6)` in the model. -/
+def twice : ℤ →+ ℤ := AddMonoidHom.mulLeft 2
+
+lemma mem_range_twice (x : ℤ) : x ∈ twice.range ↔ 2 ∣ x :=
+  ⟨fun ⟨y, hy⟩ ↦ ⟨y, hy.symm⟩, fun ⟨y, hy⟩ ↦ ⟨y, hy.symm⟩⟩
+
+lemma even_twice (x : ℤ) : x ∈ twice.range ↔ ∃ y, x = 2 • y := by
+  rw [mem_range_twice]
+  exact exists_congr fun y ↦ by rw [two_nsmul, two_mul]
 
 /-- $`P` from $`\pi_8(S^5)` onto $`\pi_6(S^2)` in the model. -/
 def residue₈ : ZMod 8 →+ ZMod 4 := AddMonoidHom.mk' (fun x ↦ (x.val : ZMod 4)) (by decide)
 
 /-- *The hypotheses do not contradict each other.* -/
-theorem exists_model_inputs : Nonempty (Inputs (fun k j ↦ group k j) suspension) := ⟨{
+theorem exists_model_inputs : Nonempty (Inputs (fun k j ↦ group k j) suspension nu) := ⟨{
   ehp₃₂ :=
     { P := twoMap (0 : ZMod 2 →+ ZMod 2)
       H := twoMap residue
@@ -131,10 +149,6 @@ theorem exists_model_inputs : Nonempty (Inputs (fun k j ↦ group k j) suspensio
         (by decide)
       exact_H := exact_twoMap (A := ZMod 2) (B := ZMod 4) (C := ZMod 2) (n := 1) (by decide)
         (by decide) }
-  P₃₂ := rfl
-  H₃₂ := surjective_twoMap (A := ZMod 4) (B := ZMod 2) (n := 2) (by decide) (by decide)
-  two_nu' := fun x hx h ↦ hx (Subtype.ext
-    ((by decide : ∀ x : ZMod 4, 2 • x = 0 → residue x = 0) x.1 (congrArg Subtype.val h)))
   ehp₄₂ :=
     { P := twoMap residue₈
       H := twoMap (AddMonoidHom.id (ZMod 2))
@@ -143,7 +157,7 @@ theorem exists_model_inputs : Nonempty (Inputs (fun k j ↦ group k j) suspensio
       exact_H := exact_twoMap (A := ZMod 4) (B := ZMod 2) (C := ZMod 2) (n := 2) (by decide)
         (f := 0) (by decide) }
   P₄₂ := surjective_twoMap (A := ZMod 8) (B := ZMod 4) (n := 3) (by decide) (by decide)
-  H₄₂ := Function.surjective_id
+  exact₇ := fun x ↦ ⟨fun _ ↦ ⟨x, rfl⟩, fun _ ↦ rfl⟩
   ehp₄₄ :=
     { P := twoMap (AddMonoidHom.inl (ZMod 2) (ZMod 2))
       H := twoMap (0 : ZMod 2 →+ ℤ)
@@ -152,20 +166,15 @@ theorem exists_model_inputs : Nonempty (Inputs (fun k j ↦ group k j) suspensio
       exact_H := exact_twoMap (A := ZMod 2 × ZMod 2) (B := ZMod 2) (C := ℤ) (n := 1)
         (by decide) (f := AddMonoidHom.snd (ZMod 2) (ZMod 2)) (by decide) }
   P₄₄ := fun _ _ h ↦ Subtype.ext (congrArg (fun x ↦ (x.1 : ZMod 2 × ZMod 2).1) h)
-  ν := ((0 : ZMod 4), (1 : ℤ))
-  ν_span := span_model
-  ν_free := by
-    rintro m ⟨x, hx⟩
-    have h : (0 : ℤ) = m • (1 : ℤ) := congrArg (fun y : ZMod 4 × ℤ ↦ y.2) hx
-    simpa using h.symm
   ν' := (1 : ZMod 4)
   order_ν' := (ZMod.addOrderOf_one 4).symm.dvd
-  finite₃ := inferInstanceAs (Finite (ZMod 4))
   edge₄ := edge_model
-  w₅ := (1 : ZMod 2)
-  w₅_ne := (by decide : (1 : ZMod 2) ≠ 0)
-  two_w₅ := (by decide : 2 • (1 : ZMod 2) = 0)
-  finite₅ := inferInstanceAs (Finite (ZMod 2))
-  edge₅ := fun y ↦ ⟨fun _ ↦ mem_zmultiples_one y, fun _ ↦ rfl⟩ }⟩
+  seq₅ :=
+    { H := twice
+      P := Int.castAddHom (ZMod 2)
+      exact_P := fun x ↦ (ZMod.intCast_zmod_eq_zero_iff_dvd x 2).trans (mem_range_twice x).symm
+      exact_E := fun y ↦ ⟨fun _ ↦ ⟨(ZMod.val (n := 2) y : ℤ),
+        (Int.cast_natCast _).trans (ZMod.natCast_zmod_val (n := 2) y)⟩, fun _ ↦ rfl⟩ }
+  even₆ := even_twice }⟩
 
 end AtlasOfSpheres.Conditional.Unstable

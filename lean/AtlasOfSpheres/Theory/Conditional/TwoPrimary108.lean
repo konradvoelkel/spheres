@@ -341,7 +341,8 @@ theorem stableStem_108 (h₀ : OnlyTwoAndThree (StableStem 108))
     {E₃ : StemSpectralSequence} (h₃ : PageInputs E₃) (h9 : D9Zero E₃)
     (C₃ : ConvergesTo E₃ 108 (ThreePrimaryStem 108)) :
     Nonempty (StableStem 108 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
-  obtain ⟨e⟩ := nonempty_addEquiv_prod_primaryComponent h₀
+  obtain ⟨e⟩ := nonempty_addEquiv_prod_primaryComponent
+    (addOrderOf_stableStem_ne_zero (by norm_num)) h₀
   obtain ⟨e₂⟩ := twoPrimary_stableStem_108 H
   obtain ⟨e₃⟩ := threePrimary_stableStem_108 h₃ h9 C₃
   obtain ⟨f⟩ := nonempty_addEquiv_of_card (p := 2) (n := 3) (G := ZMod 2 × ZMod 2 × ZMod 2)
