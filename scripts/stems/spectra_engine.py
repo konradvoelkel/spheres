@@ -756,12 +756,12 @@ class Engine:
                 if out != old:
                     self.set_cell(sp, deg, x, r, out)
 
-    def push(self, f: Map, deg: Deg, x: int) -> None:
+    def push(self, f: Map, deg: Deg, x: int) -> None:  # noqa: C901
         """What x, in the source of f, says about f x."""
         sp, up = f.to, plus(deg, f.shift)
         assert isinstance(sp, Spectrum)
         table = f.table(deg)
-        if table is None:
+        if table is None or f.about(deg, x) != [0]:
             return
         y = table[x]
         self.begin("push", f.name, deg, x)
@@ -801,7 +801,8 @@ class Engine:
                     out |= moved(out, row)
             else:
                 for v in members(f.source.cell(deg, x, r)):
-                    out |= 1 << there[v]
+                    for u in f.about(to, v):
+                        out |= 1 << (there[v] ^ u)
             if not y:
                 if out.bit_count() == 1 and out != 1:
                     self.set_hit(sp, top, out.bit_length() - 1, r)
