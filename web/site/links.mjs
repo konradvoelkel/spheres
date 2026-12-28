@@ -51,7 +51,11 @@ export const atlasWords = (aid) =>
 
 /** What a paged atlas has a page for: a sphere, a group, or a spectrum; with `n`, the word for so many. */
 export const pageWord = (aid, n = 1) =>
-  isSpectra(aid) ? (n === 1 ? "spectrum" : "spectra") : `${isGroupAtlas(aid) ? "group" : "sphere"}${n === 1 ? "" : "s"}`;
+  isSpectra(aid)
+    ? n === 1
+      ? "spectrum"
+      : "spectra"
+    : `${isGroupAtlas(aid) ? "group" : "sphere"}${n === 1 ? "" : "s"}`;
 
 /** "classical stable homotopy groups of spheres"; "homotopy groups of the special unitary groups". */
 export const homotopyGroups = (aid, n = 2) => {

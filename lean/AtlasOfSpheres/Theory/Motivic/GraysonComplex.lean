@@ -12,9 +12,10 @@ TauCeti, no `sorry`, no axioms beyond the standard three.
 The Nisnevich sheaves `𝐇^{s,w}` of motivic cohomology `H^s(-; ℤ(w))`, defined by commuting
 automorphisms of projective modules. *This is not the definition of the atlas's sources*, who use
 Suslin–Voevodsky's complexes of finite correspondences. That the two agree is a theorem of Suslin
-(2003), quoted as Theorem 7.1 in Garkusha–Panin: `ℤ^Gr(w) ⟶ ℤ(w)` is a quasi-isomorphism of
-complexes of Nisnevich sheaves on the smooth schemes over a field. It is neither proved nor assumed
-here. The choice is explained in `research/motivic-cohomology-sheaves.md`.
+(Theorem 6.1): over any field, for every weight `w ≥ 0`, the map `ℤ^Gr(w) ⟶ ℤ(w)` is a
+quasi-isomorphism of complexes of Nisnevich sheaves on the smooth separated schemes of finite type.
+It is neither proved nor assumed here.
+The choice is explained in `research/motivic-cohomology-sheaves.md`.
 
 * `CommAut w R`: a finitely generated projective `R`-module with `w` commuting automorphisms,
   written with matrices: the module is the image of an idempotent matrix. Base change applies a
@@ -27,6 +28,15 @@ here. The choice is explained in `research/motivic-cohomology-sheaves.md`.
   the associated Nisnevich sheaf on the smooth `S`-schemes.
 * `graysonComplexMod ℓ w`, `motivicCohomologyModSheaf S ℓ s w`: with coefficients `ℤ/ℓ`, by the
   cone of the multiplication by `ℓ`.
+
+## The sources of the definition
+
+The complex is Grayson's: `d ↦ K₀^⊕(R𝔸^d, 𝔾ₘ^{∧t})` in his (2.4) and Theorem 10.6, with the
+direct-sum `K₀`, the quotient by the classes with some `θᵢ = 1` (his section 2) and the simplicial ring `R𝔸^•`
+with `Tⱼ ↦ ∑_{φ(i) = j} Tᵢ`. His `H^m(X, ℤ(t)) = π_{2t-m}(W^t/W^{t+1})` is its homology in degree
+`t - m`. He proves, for a regular noetherian ring `R`, that these are the quotients of a filtration
+of the space `K(R)`; he does not compare them with motivic cohomology, and leaves open how the Adams
+operations act. The sheaves, over a field, are Suslin's (his section 3).
 
 ## What is proved
 
@@ -41,7 +51,10 @@ Suslin's theorem; `𝐇^{0,0} = ℤ`, `𝐇^{1,1} = 𝔾ₘ`, `𝐇^{w,w} = 𝐊
 
 ## References
 
-* A. Suslin, _On the Grayson spectral sequence_ (2003); only its abstract was read.
+* D. Grayson, _Weight filtrations via commuting automorphisms_, K-Theory 9 (1995); read in the
+  preprint, K-theory archive 0003.
+* A. Suslin, _On the Grayson spectral sequence_, Proc. Steklov Inst. Math. 241 (2003); read in the
+  preprint, K-theory archive 0588.
 * G. Garkusha and I. Panin, _On the motivic spectral sequence_, arXiv:1210.2242v2.
 * C. Mazza, V. Voevodsky and C. Weibel, _Lecture notes on motivic cohomology_.
 -/

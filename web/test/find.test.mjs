@@ -25,7 +25,16 @@ test("a group of a sphere", () => {
 });
 
 test("a stable stem", () => {
-  leads("/classical-stable/stem/20/", "20-stem", "stem 20", "the 20th stable stem", "pi_20^s", "π₂₀ˢ", "\\pi^s_{20}", "pi_20(S)");
+  leads(
+    "/classical-stable/stem/20/",
+    "20-stem",
+    "stem 20",
+    "the 20th stable stem",
+    "pi_20^s",
+    "π₂₀ˢ",
+    "\\pi^s_{20}",
+    "pi_20(S)",
+  );
   leads("/classical-stable/stem/0/", "pi_0^s", "0-stem");
   leads("/classical-stable/stem/100/", "pi_300(S^200)"); // the table ends before it, the group is stable
 });

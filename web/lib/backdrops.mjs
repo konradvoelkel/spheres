@@ -316,7 +316,15 @@ function cassini(c, n) {
     const d = mul([mul(u, u)[0] - 1, mul(u, u)[1]], [u[0], -u[1]]);
     return { u, s, normal: [d[0] / hypot(...d), d[1] / hypot(...d)] };
   };
-  if (c < 1) return [1, -1].map((g) => range(n, 0, TAU).map((s) => withNormal(at(s).map((x) => g * x), s)));
+  if (c < 1)
+    return [1, -1].map((g) =>
+      range(n, 0, TAU).map((s) =>
+        withNormal(
+          at(s).map((x) => g * x),
+          s,
+        ),
+      ),
+    );
   let last = null;
   return [
     range(2 * n, 0, 2 * TAU).map((s) => {
@@ -331,7 +339,12 @@ function techniquesDrawing() {
   const k = pen();
   const P = (u) => [860 + 330 * u[0], 450 - 330 * u[1]];
   for (let j = -9; j <= 15; j++)
-    if (j) for (const l of cassini(exp(0.19 * j), 120)) k.line(l.map((x) => P(x.u)), j % 3 ? FINE : PLAIN);
+    if (j)
+      for (const l of cassini(exp(0.19 * j), 120))
+        k.line(
+          l.map((x) => P(x.u)),
+          j % 3 ? FINE : PLAIN,
+        );
   for (const g of [1, -1]) {
     const branch = (c, s) => P(root([1 + c * cos(s), c * sin(s)]).map((x) => g * x));
     k.line(
@@ -366,8 +379,14 @@ function notesDrawing() {
       const [a, b, c] = belt(s, h);
       return [P([...u, 0]), P([u[0] + 0.42 * (a * n[0] - c * n[1]), u[1] + 0.42 * (a * n[1] + c * n[0]), 0.42 * b])];
     });
-    k.line(band.map((x) => x[0]), HEAVY);
-    k.line(band.map((x) => x[1]), PLAIN);
+    k.line(
+      band.map((x) => x[0]),
+      HEAVY,
+    );
+    k.line(
+      band.map((x) => x[1]),
+      PLAIN,
+    );
     for (const x of band) k.line(x, FINE);
   }
   return k.svg("A framed circle at three moments, until its frame is at rest");
@@ -448,7 +467,10 @@ export function gasket(most) {
       const three = four.filter((_, j) => j !== i);
       const c = 2 * three.reduce((s, x) => s + x[0], 0) - four[i][0];
       if (c > most || c <= 0) continue;
-      const next = [c, ...[1, 2].map((a) => (2 * three.reduce((s, x) => s + x[0] * x[a], 0) - four[i][0] * four[i][a]) / c)];
+      const next = [
+        c,
+        ...[1, 2].map((a) => (2 * three.reduce((s, x) => s + x[0] * x[a], 0) - four[i][0] * four[i][a]) / c),
+      ];
       if (add(next)) go([...three, next]);
     }
   };

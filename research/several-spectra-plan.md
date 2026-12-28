@@ -55,7 +55,7 @@ Each ends with a test, and the work can stop there with something useful.
 | 2 | *Done, §9:* the engine for $S$, $C\tau$ and the cofibres of 2, η, ν | gives at least everything of the ledger to stem 90, no contradiction, blind against print (passed) | existing tables |
 | 3 | *Done, §10:* the Leibniz rule and the Mahowald trick with crossings | LWX Example 6.8 (false without the condition) is refused; blind gain counted (passed) | existing tables |
 | 4 | *Begun, §12: $C\sigma$ settles one class to stem 90, left out for now.* More complexes: two and three cells from 2, η, ν, σ | gain per complex to stem 90; keep only those that give something | **new Ext runs, to be asked for** |
-| 5 | mmf, or tmf classically | IWX Tables 7 to 9, rows with the reason "mmf" | the map to Ext over $A(2)$, partly new runs |
+| 5 | *Done, `stems-procedure.md` §14, but for differentials that only mmf has:* mmf over ℂ, with tmf as a table | IWX Tables 4 to 8, rows with the reason tmf or mmf: 73 of 74 | $\mathrm{mmf}/\tau$, that is the algebraic Novikov spectral sequence of tmf |
 | 6 | Brackets from a fixed list of entries, with indeterminacy | the 7 missed differentials whose reason is a shuffle | stage 3 |
 
 Stages 0 and 1 are worth doing by themselves. Stage 2 is the point of decision: if the new engine is not clearly simpler than the ledger with its rules, stop there.

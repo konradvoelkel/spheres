@@ -242,7 +242,9 @@ function cellsShown(f, a) {
       `<tr><td><a href="${pageUrl(f.atlas, pk)}">` +
       (a.paged ? tex(a.pages.find((p) => p.key === pk)?.sphere_tex || "", false, f.id) : inline(a.label, f.id)) +
       "</a></td><td>" +
-      cs.map((c) => `<a href="${cellUrl(f.atlas, pk, c.target, c.source)}">${tex(c.latex, false, f.id)}</a>`).join(", ") +
+      cs
+        .map((c) => `<a href="${cellUrl(f.atlas, pk, c.target, c.source)}">${tex(c.latex, false, f.id)}</a>`)
+        .join(", ") +
       "</td></tr>",
   );
   return `${head}<div class="tablewrap"><table><tbody>${rows.join("")}</tbody></table></div>`;
@@ -252,12 +254,23 @@ function cellRanges(f, a) {
   const one = new Set(f.cells.map((c) => c.latex)).size === 1;
   const link = (c) => `<a href="${cellUrl(f.atlas, c.page, c.target, c.source)}">${c.source[key]}</a>`;
   const run = ([x, y, step, n]) =>
-    (n === 1 ? link(x) : step === 1 ? `${link(x)} to ${link(y)}` : `${link(x)}, ${x.source[key] + step}, …, ${link(y)}`) +
-    (one ? "" : `: ${tex(x.latex, false, f.id)}`);
-  const rows = [...Map.groupBy(f.cells, (c) => a.target_keys.map((k) => `${k} = ${c.target[k]}`).join(", "))].map(([name, cs]) => {
-    const sorted = cs.toSorted((x, y) => x.source[key] - y.source[key]);
-    return `<tr><th scope="row">${name}</th><td>${runs(sorted, (c) => c.source[key], (c) => c.latex).map(run).join(one ? ", " : "; ")}</td></tr>`;
-  });
+    (n === 1
+      ? link(x)
+      : step === 1
+        ? `${link(x)} to ${link(y)}`
+        : `${link(x)}, ${x.source[key] + step}, …, ${link(y)}`) + (one ? "" : `: ${tex(x.latex, false, f.id)}`);
+  const rows = [...Map.groupBy(f.cells, (c) => a.target_keys.map((k) => `${k} = ${c.target[k]}`).join(", "))].map(
+    ([name, cs]) => {
+      const sorted = cs.toSorted((x, y) => x.source[key] - y.source[key]);
+      return `<tr><th scope="row">${name}</th><td>${runs(
+        sorted,
+        (c) => c.source[key],
+        (c) => c.latex,
+      )
+        .map(run)
+        .join(one ? ", " : "; ")}</td></tr>`;
+    },
+  );
   return (
     `<p>The cells as ranges of ${key}${one ? `; ${f.cells[0].latex.trim() === "?" ? "the group is open" : `the value is ${tex(f.cells[0].latex, false, f.id)}`} in each` : ""}. ` +
     "A number leads to its cell in the grid; the raw data at the end of the page list every cell.</p>" +
@@ -283,7 +296,9 @@ for (const f of B.families) {
     `<dt>Base</dt><dd>${baseFacts(f)}</dd>` +
     (f.value.bounds
       ? `<dt>Known on each cell</dt><dd>${boundsHtml(f.value.bounds, f.id, true)}` +
-        ([...(f.value.bounds.contains || []), ...(f.value.bounds.surjects_onto || [])].some((x) => templateTex(x) === null)
+        ([...(f.value.bounds.contains || []), ...(f.value.bounds.surjects_onto || [])].some(
+          (x) => templateTex(x) === null,
+        )
           ? ' <span class="legend">(@{…} is evaluated per cell; the drawer shows the result)</span>'
           : "") +
         "</dd>"

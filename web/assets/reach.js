@@ -1,8 +1,7 @@
 // What a mouse has for free, for the keyboard, a finger and a screen reader (every page through download.js; the drawer
 // through explorer.js): a box that scrolls sideways can be focused, and a verification badge says what was checked, and when.
 
-const BOXES =
-  ".tablewrap, pre, .katex-display, .value, .display, .concept-map-wrap, #drawer dd, #drawer .drawer-title";
+const BOXES = ".tablewrap, pre, .katex-display, .value, .display, .concept-map-wrap, #drawer dd, #drawer .drawer-title";
 const NAMES = [
   [".tablewrap", "Table"],
   ["pre", "Code"],

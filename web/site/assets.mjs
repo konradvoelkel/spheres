@@ -24,7 +24,10 @@ function folder(stem, entries) {
 
 // KaTeX's stylesheet with font-display: swap instead of block (SEO audit 2026-12-07: with block, formulas stay
 // invisible until their font is loaded); check.mjs fails if a `block` is left.
-const katexCss = readFileSync(join(KATEX, "dist/katex.min.css"), "utf8").replace(/font-display:\s*block/g, "font-display:swap");
+const katexCss = readFileSync(join(KATEX, "dist/katex.min.css"), "utf8").replace(
+  /font-display:\s*block/g,
+  "font-display:swap",
+);
 const fonts = folder("fonts", [
   // the text fonts with their licence; subset.sh, which cuts them, stays here
   ...filesOf(FONTS, (f) => !f.endsWith(".sh")).map((f) => [f, join(FONTS, f)]),
@@ -53,6 +56,14 @@ export function writeAssets(out) {
     }
   // the pages of the submission service (service/httputil.py) do not know the hash
   writeFileSync(join(out, "assets/style.css"), css);
-  for (const f of ["favicon.svg", "favicon.ico", "logo.svg", "logo-mark.svg", "apple-touch-icon.png", "icon-512.png", "logo-1024.png"])
+  for (const f of [
+    "favicon.svg",
+    "favicon.ico",
+    "logo.svg",
+    "logo-mark.svg",
+    "apple-touch-icon.png",
+    "icon-512.png",
+    "logo-1024.png",
+  ])
     cpSync(join(ASSETS, f), join(out, "assets", f));
 }

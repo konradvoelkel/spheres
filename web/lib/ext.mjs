@@ -134,7 +134,8 @@ function label(cs) {
         if (v.exact || !offBy(c).length) reach(v, new Map([[c.i, 0]]));
         else
           for (const i of [0, 1, 2])
-            if (offBy(c).every((y) => product([[y.i, 0]], i)?.size === 0)) reach(times(v, i, true), product([[c.i, 0]], i));
+            if (offBy(c).every((y) => product([[y.i, 0]], i)?.size === 0))
+              reach(times(v, i, true), product([[c.i, 0]], i));
       } else if (v.sum) v.exact = !offBy(c).length;
     }
     for (const [way, sum] of byFiltration[f] ?? []) {
@@ -186,7 +187,13 @@ export function classesOverC(csv, names, last) {
     const r = line.split(",");
     const [stem, f] = [+r[at.stem], +r[at.filtration]];
     const kill = r[at.tau_torsion] === "" ? null : +r[at.tau_torsion];
-    all.set(key(stem, f, r[at.index]), { stem, f, w: +r[at.weight], kill, h: [0, 1, 2].map((i) => r[at[`h${i}`]] || "") });
+    all.set(key(stem, f, r[at.index]), {
+      stem,
+      f,
+      w: +r[at.weight],
+      kill,
+      h: [0, 1, 2].map((i) => r[at[`h${i}`]] || ""),
+    });
   }
   const terms = (c, i) =>
     c.h[i]
@@ -220,7 +227,8 @@ export function classesOverC(csv, names, last) {
       cs.push({ ...c, key: k, i: cs.length, ways, tower: c.kill === 1 && c.stem > 0 && survives(k) ? 1 : 0 });
     }
   for (const c of cs) c.open = c.h.map((x) => x.includes("?")); // products the table does not have
-  for (const c of cs) c.h = [0, 1, 2].map((i) => terms(c, i).flatMap(([t, p]) => (index.has(t) ? [[index.get(t), p]] : [])));
+  for (const c of cs)
+    c.h = [0, 1, 2].map((i) => terms(c, i).flatMap(([t, p]) => (index.has(t) ? [[index.get(t), p]] : [])));
   for (const c of cs) if (c.tower) for (const [t] of c.h[1]) if (cs[t].tower) cs[t].tower = 2;
   return anchors(label(cs));
 }
@@ -296,7 +304,15 @@ function withDifferentials({ rows }, cells) {
 export function classesSmall(data, modTau) {
   const [n, w] = data.top_cell;
   // the h₀-towers: over both units, but modulo 2 there are none
-  const cs = withDifferentials(data, n === 1 ? [] : [[0, 0], [n, w]]);
+  const cs = withDifferentials(
+    data,
+    n === 1
+      ? []
+      : [
+          [0, 0],
+          [n, w],
+        ],
+  );
   data.rows.forEach(([, , , name], i) => {
     const c = cs[i];
     c.from = name.split("+").map((t) => ({
@@ -310,7 +326,12 @@ export function classesSmall(data, modTau) {
         }),
     }));
     c.open = c.from.some((x) => x.top);
-    c.label = c.from.map((x) => `${bracket(x.sum.map((t) => multiplied(t) ?? power(t.k) + (t.k && t.c.from.length > 1 ? `(${t.c.label})` : t.c.label)))}[${x.top ? n : 0}]`).join(" + ");
+    c.label = c.from
+      .map(
+        (x) =>
+          `${bracket(x.sum.map((t) => multiplied(t) ?? power(t.k) + (t.k && t.c.from.length > 1 ? `(${t.c.label})` : t.c.label)))}[${x.top ? n : 0}]`,
+      )
+      .join(" + ");
   });
   return anchors(cs);
 }
@@ -404,7 +425,8 @@ export function extChart(cs, from, to, ux = UX, edge = null) {
     const x = (stem) => r1(mid(stem) - ux / 2);
     const fs = Array.from({ length: top }, (_, i) => i + 1).filter((f) => edge(f) >= from && edge(f) <= to);
     const steps = fs.map((f) => `H${x(edge(f))}V${Y(f) - UY / 2}`);
-    if (fs.length) out.push(`<path class="edge" d="M${from ? LEFT : x(edge(fs[0]))} ${Y(fs[0]) + UY / 2}${steps.join("")}"/>`);
+    if (fs.length)
+      out.push(`<path class="edge" d="M${from ? LEFT : x(edge(fs[0]))} ${Y(fs[0]) + UY / 2}${steps.join("")}"/>`);
   }
   for (const i of [2, 1, 0]) {
     const plain = [];
@@ -416,7 +438,11 @@ export function extChart(cs, from, to, ux = UX, edge = null) {
     if (plain.length) out.push(`<path class="h${i}" d="${plain.join("")}"/>`);
     if (tau.length) out.push(`<path class="h${i} tau" d="${tau.join("")}"/>`);
   }
-  for (const [r, cls] of [[2, "d2"], [3, "d3"], [4, "d4"]]) {
+  for (const [r, cls] of [
+    [2, "d2"],
+    [3, "d3"],
+    [4, "d4"],
+  ]) {
     const lines = shown
       .filter((c) => c.d && Math.min(c.d[0], 4) === r && X.has(c.d[1]) && (inside(c) || inside(cs[c.d[1]])))
       .map((c) => `M${r1(X.get(c.i))} ${Y(c.f)}L${r1(X.get(c.d[1]))} ${Y(cs[c.d[1]].f)}`);
@@ -424,7 +450,9 @@ export function extChart(cs, from, to, ux = UX, edge = null) {
   }
   for (const s of new Set(shown.filter((c) => inside(c) && endless(c)).map((c) => c.stem)))
     out.push(`<path class="h0" d="M${mid(s)} ${Y(top - 1)}V${Y(top) - 4}m-4 6l4 -6l4 6"/>`);
-  const arrows = shown.filter((c) => c.tower && inside(c)).map((c) => `M${r1(X.get(c.i))} ${Y(c.f)}l16 -11m-7 -0.5l7 0.5l-3 6`);
+  const arrows = shown
+    .filter((c) => c.tower && inside(c))
+    .map((c) => `M${r1(X.get(c.i))} ${Y(c.f)}l16 -11m-7 -0.5l7 0.5l-3 6`);
   if (arrows.length) out.push(`<path class="h1" d="${arrows.join("")}"/>`);
   for (const c of shown.filter(inside))
     out.push(

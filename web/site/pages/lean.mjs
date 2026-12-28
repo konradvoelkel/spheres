@@ -139,13 +139,15 @@ const fewLine = (aid) => {
     );
   const open = OPEN_VALUES.filter((s) => s.atlas === aid).length;
   const statedWords = stated.map(
-    (row) => `<a href="${leanHref(row.item)}">${titleHtml(kindOf(row.item)[1])}</a> (${row.statements.length === 1 ? esc(proofLabel(row.statements[0])) : proofSummary(row.statements)})`,
+    (row) =>
+      `<a href="${leanHref(row.item)}">${titleHtml(kindOf(row.item)[1])}</a> (${row.statements.length === 1 ? esc(proofLabel(row.statements[0])) : proofSummary(row.statements)})`,
   );
   return (
     `<li id="atlas-${aid}"><a href="${atlasPath(aid)}">${atlasTag(aid)}</a>: ` +
     [
       statedWords.length ? `a statement for ${statedWords.join(", and for ")}` : "no statement",
-      reasons.length && `<a href="#skipped">${plural(missing.length, "value or rule", "values or rules")} without one</a>, ${reasons.join(", ")}`,
+      reasons.length &&
+        `<a href="#skipped">${plural(missing.length, "value or rule", "values or rules")} without one</a>, ${reasons.join(", ")}`,
       open && `<a href="#open-values">${plural(open, "open value")}</a>`,
     ]
       .filter(Boolean)
@@ -429,7 +431,9 @@ page(LEAN_PAGES.statements, {
       ? `<li><a href="${LEAN_PAGES.maps}">Map rules</a> <span class="legend">${plural(mapRuleStmts.length, "statement")}</span></li>`
       : "") +
     "</ul>\n" +
-    (withoutPage.length ? `<h3 id="few">Atlases with few statements or none</h3>\n<ul>${withoutPage.map(fewLine).join("")}</ul>\n` : "") +
+    (withoutPage.length
+      ? `<h3 id="few">Atlases with few statements or none</h3>\n<ul>${withoutPage.map(fewLine).join("")}</ul>\n`
+      : "") +
     '<h2 id="skipped">Without a statement</h2>\n' +
     "<p>An item gets no statement where its value has no faithful Lean rendering yet. Nothing is dropped silently: " +
     "each case is listed with the reason the generator gave.</p>\n" +
@@ -476,7 +480,8 @@ for (const aid of leanAtlases) {
     // its address stays (SPEC §13.50); the page comes back when a second item has a statement
     page(leanAtlasPath(aid), {
       title: `Lean statements: ${name}`,
-      description: "Apart from map rules, this atlas has at most one item with a Lean 4 statement; the page forwards to its line in the list of all atlases.",
+      description:
+        "Apart from map rules, this atlas has at most one item with a Lean 4 statement; the page forwards to its line in the list of all atlases.",
       canonical: LEAN_PAGES.statements,
       noindex: "follow",
       body:

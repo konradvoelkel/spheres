@@ -14,7 +14,8 @@ export const closedBraid = (n, word, label) => {
   const gap = (d) => `<path class="gap" d="${d}"/>`;
   word.forEach((letter, k) => {
     const i = Math.abs(letter) - 1;
-    const step = (from, to) => `M${X(k)} ${Y(from)}C${X(k) + DX / 2} ${Y(from)} ${X(k) + DX / 2} ${Y(to)} ${X(k + 1)} ${Y(to)}`;
+    const step = (from, to) =>
+      `M${X(k)} ${Y(from)}C${X(k) + DX / 2} ${Y(from)} ${X(k) + DX / 2} ${Y(to)} ${X(k + 1)} ${Y(to)}`;
     at.forEach((s, place) => {
       if (place !== i && place !== i + 1) out.push(line(s, step(place, place)));
     });

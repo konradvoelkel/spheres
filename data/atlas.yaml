@@ -6564,12 +6564,13 @@ references:
     notation: >-
       Everything is 2-complete ($\pi_d\mathbf{S}_2$). A $v_2^{32}$-periodic family is a sequence
       $(v^t(x))_{t\ge0}$ with $x_0=x$ (Definition 2.1), so a family generated in degree $d$ has elements in the
-      stems $d+192t$, $t\ge0$; "nonzero" means every element is nonzero. The rows of Table 1 count families "in
-      a maximal sense" (§1.2): families with equal generators share a subfamily (Theorem 2.2) but need not
-      agree.
+      stems $d+192t$, $t\ge0$; "nonzero" means every element is nonzero. Families made from equal generators share
+      a subfamily (Theorem 2.2, Corollary 2.3); whether they agree is not known in general. Version 2 counted 125
+      families; version 3 gives up the count (Remark 1.4).
     read: >-
-      Read as arXiv v2 (5 Sep 2025, dated 8 September 2025 on p. 1), pp. 1–8 and 19–27; page numbers are those
-      of that version.
+      Read as arXiv v2 (5 Sep 2025, dated 8 September 2025 on p. 1), pp. 1–8 and 19–27, and v3 (7 December 2026),
+      pp. 1–7 and 22–26. The entries follow v3; page numbers say which version. Stems, orders and the $J_0(3)$ column of Table 1 are the
+      same in both.
   - id: BarthelBeaudry2019
     type: preprint
     authors: [Tobias Barthel, Agnès Beaudry]
@@ -18541,10 +18542,10 @@ families:
     status: proved
     conclusion: atlas
     value:
-      latex: '(\KM_{@{7-b}}/2\mathbin{.}\KM_{@{6-b}}/2)\mathbin{.}\mathbf{H}^{@{5-b},@{6-b}}'
-      plain: '(K^M_@{7-b}/2 . K^M_@{6-b}/2) . Hsh^{@{5-b},@{6-b}}'
-    statement: 'For $b=1$, $2$ the sheaf $\pi_{6+b,b}(E_7)$ is the first stem of $\mathrm{kq}$ in weight $6-b$: an extension of $\mathbf{H}^{5-b,6-b}$ by $\KMW_{6-b}/(2,\eta^2)$, which has the layers $\KM_{7-b}/2$ and $\KM_{6-b}/2$. How $\mathbf{H}^{5-b,6-b}$ is attached is not decided. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'In the sequence of $E_7\to E_8\to E_8/E_7$ the sheaf $\pi_7(E_8/E_7)$ is the first stable stem on $S^{12,6}$, and $\pi_7(E_8)$ hits exactly the multiples of $\nu$, since $\pi_{14}(E_7)=0$ over $\mathbb{C}$. The proof: `research/motivic-groups-grassmannian.md`, §7.'
+      latex: '(\KM_{@{7-b}}/2\mathbin{.}\KM_{@{6-b}}/2)\oplus\mathbf{H}^{@{5-b},@{6-b}}'
+      plain: 'K^M_@{7-b}/2 . K^M_@{6-b}/2 + Hsh^{@{5-b},@{6-b}}'
+    statement: 'For $b=1$, $2$ the sheaf $\pi_{6+b,b}(E_7)$ is the first stem of $\mathrm{kq}$ in weight $6-b$: the direct sum of $\mathbf{H}^{5-b,6-b}$ and $\KMW_{6-b}/(2,\eta^2)$, which has the layers $\KM_{7-b}/2$ and $\KM_{6-b}/2$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'In the sequence of $E_7\to E_8\to E_8/E_7$ the sheaf $\pi_7(E_8/E_7)$ is the first stable stem on $S^{12,6}$, and $\pi_7(E_8)$ hits exactly the multiples of $\nu$, since $\pi_{14}(E_7)=0$ over $\mathbb{C}$. The proof: `research/motivic-groups-grassmannian.md`, §7. The layer $\mathbf{H}^{5-b,6-b}$ is divisible, and the rest has bounded exponent and no constants in weight $4$, so it splits off.'
     techniques:
       - id: affine_grassmannians
         role: primary
@@ -18568,9 +18569,9 @@ families:
     verification:
       level: citation_checked
       by: claude-opus-5-6
-      date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
-    lean_weaker: 'It does not say that the sheaf is the first stem of $\mathrm{kq}$, nor that the subsheaf is $\KMW_{6-b}/(2,\eta^2)$.'
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`. That the divisible layer splits off: `research/motivic-groups-e6-f4-next.md`, §3 (2026-12-28).'
+    lean_weaker: 'It does not say that the sheaf is the first stem of $\mathrm{kq}$, nor that the other summand is $\KMW_{6-b}/(2,\eta^2)$.'
     added: '2026-12-27'
   - id: mexc_e7_pi6_contracted
     atlas: motivic_exceptional
@@ -18670,6 +18671,660 @@ families:
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
     added: '2026-12-27'
+  - id: mexc_e6_pi6_low
+    atlas: motivic_exceptional
+    title: '$\pi_{6+b,b}(E_6)$, $1\leq b\leq3$'
+    params:
+      - b
+    where: b >= 1 and b <= 3
+    target:
+      n: 6
+    source:
+      a: 6 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{@{6-b}}/12\oplus\mathbf{H}^{@{5-b},@{6-b}}\oplus\mathbf{H}^{@{3-b},@{5-b}}'
+      plain: 'K^M_@{6-b}/12 + Hsh^{@{5-b},@{6-b}} + Hsh^{@{3-b},@{5-b}}'
+    statement: 'For $1\leq b\leq3$: $\pi_{6+b,b}(E_6)\cong\KM_{6-b}/12\oplus\mathbf{H}^{5-b,6-b}\oplus\mathbf{H}^{3-b,5-b}$, where $\mathbf{H}^{s,w}$ is the sheaf of integral motivic cohomology. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$. Up to degree $8$ the quotient $E_7/E_6$ is $S^{10,5}$, so $\pi_7(E_7/E_6)$ is the second stable stem. $\pi_7(E_7)$ hits the multiples of $\eta$ and of $\nu^2$. The kernel of $\eta$ on $\pi_6(E_7)$ is $\mathbf{H}^{5-b,6-b}$. The proof: `research/motivic-groups-e6-f4-next.md`, §4.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_e6_pi6_weight_4
+    atlas: motivic_exceptional
+    title: '$\pi_{10,4}(E_6)$'
+    params:
+      - b
+    where: b == 4
+    target:
+      n: 6
+    source:
+      a: 6 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{2}/12\oplus\mathbf{H}^{1,2}'
+      plain: 'K^M_2/12 + Hsh^{1,2}'
+    statement: '$\pi_{10,4}(E_6)\cong\KM_2/12\oplus\mathbf{H}^{1,2}$, and $\mathbf{H}^{1,2}=\mathbf{K}^{\mathrm{ind}}_3$. It is divisible over an algebraically closed field, in accordance with $\pi_{10}(E_6)=0$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$. Up to degree $8$ the quotient $E_7/E_6$ is $S^{10,5}$, so $\pi_7(E_7/E_6)$ is the second stable stem. $\pi_7(E_7)$ hits the multiples of $\eta$ and of $\nu^2$. The kernel of $\eta$ on $\pi_6(E_7)$ is $\mathbf{H}^{5-b,6-b}$. The proof: `research/motivic-groups-e6-f4-next.md`, §4.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    lean_weaker: 'It does not say that $\mathbf{H}^{1,2}$ is $\mathbf{K}^{\mathrm{ind}}_3$, nor that it is divisible over an algebraically closed field.'
+    added: '2026-12-28'
+
+  - id: mexc_e6_pi6_weight_5
+    atlas: motivic_exceptional
+    title: '$\pi_{11,5}(E_6)$'
+    params:
+      - b
+    where: b == 5
+    target:
+      n: 6
+    source:
+      a: 6 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{1}/12'
+      plain: 'K^M_1/12'
+    statement: '$\pi_{11,5}(E_6)\cong\KM_1/12$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$. Up to degree $8$ the quotient $E_7/E_6$ is $S^{10,5}$, so $\pi_7(E_7/E_6)$ is the second stable stem. $\pi_7(E_7)$ hits the multiples of $\eta$ and of $\nu^2$. The kernel of $\eta$ on $\pi_6(E_7)$ is $\mathbf{H}^{5-b,6-b}$. The proof: `research/motivic-groups-e6-f4-next.md`, §4.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_e6_pi6_weight_6
+    atlas: motivic_exceptional
+    title: '$\pi_{12,6}(E_6)=\mathbb{Z}/12$'
+    params:
+      - b
+    where: b == 6
+    target:
+      n: 6
+    source:
+      a: 6 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/12'
+      plain: 'Z/12'
+    statement: '$\pi_{12,6}(E_6)\cong\mathbb{Z}/12$. Over $\mathbb{C}$ this is $\pi_{12}(E_6)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$. Up to degree $8$ the quotient $E_7/E_6$ is $S^{10,5}$, so $\pi_7(E_7/E_6)$ is the second stable stem. $\pi_7(E_7)$ hits the multiples of $\eta$ and of $\nu^2$. The kernel of $\eta$ on $\pi_6(E_7)$ is $\mathbf{H}^{5-b,6-b}$. The proof: `research/motivic-groups-e6-f4-next.md`, §4.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_e6_pi6_high
+    atlas: motivic_exceptional
+    title: '$\pi_{6+b,b}(E_6)=0$, $b\geq7$'
+    params:
+      - b
+    where: b >= 7
+    target:
+      n: 6
+    source:
+      a: 6 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '0'
+      plain: '0'
+    statement: 'For $b\geq7$: $\pi_{6+b,b}(E_6)=0$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$. Up to degree $8$ the quotient $E_7/E_6$ is $S^{10,5}$, so $\pi_7(E_7/E_6)$ is the second stable stem. $\pi_7(E_7)$ hits the multiples of $\eta$ and of $\nu^2$. The kernel of $\eta$ on $\pi_6(E_7)$ is $\mathbf{H}^{5-b,6-b}$. The proof: `research/motivic-groups-e6-f4-next.md`, §4.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_f4_pi5_low
+    atlas: motivic_exceptional
+    title: '$\pi_{5+b,b}(F_4)$, $b=1$, $2$'
+    params:
+      - b
+    where: b >= 1 and b <= 2
+    target:
+      n: 4
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{@{9-b}}/2\oplus\KM_{@{6-b}}/2\oplus(\KM_{@{6-b}}\mathbin{.}(\KM_{@{4-b}}/2\mathbin{.}\KM_{@{3-b}}/2))'
+      plain: 'K^M_@{9-b}/2 + K^M_@{6-b}/2 + K^M_@{6-b} . K^M_@{4-b}/2 . K^M_@{3-b}/2'
+    statement: 'For $b=1$, $2$: $\pi_{5+b,b}(F_4)\cong\KM_{9-b}/2\oplus\KM_{6-b}/2\oplus(\KM_{6-b}\mathbin{.}(\KM_{4-b}/2\mathbin{.}\KM_{3-b}/2))$; a dot has the subsheaf on its left and the quotient on its right, and these extensions do not split. The generator of $\KM_{6-b}$ is $\lambda$ in weight $6$, that of the top layer is $\kappa$ in weight $3$, and $\eta\lambda=0$, $2\kappa=0$, $\eta^2\kappa=\{-1\}\lambda$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $F_4\to E_6\to E_6/F_4$, where $S^{9,5}\to E_6/F_4$ is an isomorphism on $\pi_i$ for $i\leq6$. The generator of $\pi_{9,5}(E_6)$ has degree $2$ there, so the image of $\pi_6(E_6)$ is twice the second stable stem, and the kernel on $\pi_5(E_6)$ is $2\KM_{6-b}\oplus\KM_{3-b}/2$. The complex points decide how the parts are joined. The proof: `research/motivic-groups-e6-f4-next.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_f4_pi5_weight_3
+    atlas: motivic_exceptional
+    title: '$\pi_{8,3}(F_4)$'
+    params:
+      - b
+    where: b == 3
+    target:
+      n: 4
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{6}/2\oplus\KM_{3}/2\oplus(\KM_{3}\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2'
+      plain: 'K^M_6/2 + K^M_3/2 + K^M_3 . K^M_1/2 + Z/2'
+    statement: '$\pi_{8,3}(F_4)\cong\KM_6/2\oplus\KM_3/2\oplus(\KM_3\mathbin{.}\KM_1/2)\oplus\mathbb{Z}/2$, with a non-split extension of $\KM_1/2$ by $\KM_3$. Over $\mathbb{C}$ the constant $\mathbb{Z}/2$ is $\pi_8(F_4)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $F_4\to E_6\to E_6/F_4$, where $S^{9,5}\to E_6/F_4$ is an isomorphism on $\pi_i$ for $i\leq6$. The generator of $\pi_{9,5}(E_6)$ has degree $2$ there, so the image of $\pi_6(E_6)$ is twice the second stable stem, and the kernel on $\pi_5(E_6)$ is $2\KM_{6-b}\oplus\KM_{3-b}/2$. The complex points decide how the parts are joined. The proof: `research/motivic-groups-e6-f4-next.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_f4_pi5_weight_4
+    atlas: motivic_exceptional
+    title: '$\pi_{9,4}(F_4)$'
+    params:
+      - b
+    where: b == 4
+    target:
+      n: 4
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{5}/2\oplus\KM_{2}/2\oplus\KM_{2}\oplus\mathbb{Z}/2'
+      plain: 'K^M_5/2 + K^M_2/2 + K^M_2 + Z/2'
+    statement: '$\pi_{9,4}(F_4)\cong\KM_5/2\oplus\KM_2/2\oplus\KM_2\oplus\mathbb{Z}/2$. Over $\mathbb{C}$ the constant $\mathbb{Z}/2$ is $\pi_9(F_4)$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $F_4\to E_6\to E_6/F_4$, where $S^{9,5}\to E_6/F_4$ is an isomorphism on $\pi_i$ for $i\leq6$. The generator of $\pi_{9,5}(E_6)$ has degree $2$ there, so the image of $\pi_6(E_6)$ is twice the second stable stem, and the kernel on $\pi_5(E_6)$ is $2\KM_{6-b}\oplus\KM_{3-b}/2$. The complex points decide how the parts are joined. The proof: `research/motivic-groups-e6-f4-next.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_f4_pi5_weight_5
+    atlas: motivic_exceptional
+    title: '$\pi_{10,5}(F_4)$'
+    params:
+      - b
+    where: b == 5
+    target:
+      n: 4
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{4}/2\oplus\KM_{1}/2\oplus\KM_{1}'
+      plain: 'K^M_4/2 + K^M_1/2 + K^M_1'
+    statement: '$\pi_{10,5}(F_4)\cong\KM_4/2\oplus\KM_1/2\oplus\KM_1$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $F_4\to E_6\to E_6/F_4$, where $S^{9,5}\to E_6/F_4$ is an isomorphism on $\pi_i$ for $i\leq6$. The generator of $\pi_{9,5}(E_6)$ has degree $2$ there, so the image of $\pi_6(E_6)$ is twice the second stable stem, and the kernel on $\pi_5(E_6)$ is $2\KM_{6-b}\oplus\KM_{3-b}/2$. The complex points decide how the parts are joined. The proof: `research/motivic-groups-e6-f4-next.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_f4_pi5_weight_6
+    atlas: motivic_exceptional
+    title: '$\pi_{11,6}(F_4)$'
+    params:
+      - b
+    where: b == 6
+    target:
+      n: 4
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{3}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}'
+      plain: 'K^M_3/2 + Z/2 + Z'
+    statement: '$\pi_{11,6}(F_4)\cong\KM_3/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}$. Over $\mathbb{C}$ this is $\pi_{11}(F_4)=\mathbb{Z}\oplus\mathbb{Z}/2$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $F_4\to E_6\to E_6/F_4$, where $S^{9,5}\to E_6/F_4$ is an isomorphism on $\pi_i$ for $i\leq6$. The generator of $\pi_{9,5}(E_6)$ has degree $2$ there, so the image of $\pi_6(E_6)$ is twice the second stable stem, and the kernel on $\pi_5(E_6)$ is $2\KM_{6-b}\oplus\KM_{3-b}/2$. The complex points decide how the parts are joined. The proof: `research/motivic-groups-e6-f4-next.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
+  - id: mexc_f4_pi5_high
+    atlas: motivic_exceptional
+    title: '$\pi_{5+b,b}(F_4)$, $b\geq7$'
+    params:
+      - b
+    where: b >= 7 and b <= 9
+    target:
+      n: 4
+    source:
+      a: 5 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{@{9-b}}/2'
+      plain: 'K^M_@{9-b}/2'
+    statement: 'For $7\leq b\leq9$: $\pi_{5+b,b}(F_4)\cong\KM_{9-b}/2$, so $\mathbb{Z}/2$ for $b=9$, which over $\mathbb{C}$ is $\pi_{14}(F_4)$. It is $0$ for $b\geq10$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $F_4\to E_6\to E_6/F_4$, where $S^{9,5}\to E_6/F_4$ is an isomorphism on $\pi_i$ for $i\leq6$. The generator of $\pi_{9,5}(E_6)$ has degree $2$ there, so the image of $\pi_6(E_6)$ is twice the second stable stem, and the kernel on $\pi_5(E_6)$ is $2\KM_{6-b}\oplus\KM_{3-b}/2$. The complex points decide how the parts are joined. The proof: `research/motivic-groups-e6-f4-next.md`, §5.'
+    techniques:
+      - id: unstable_connectivity
+        role: primary
+      - id: affine_grassmannians
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Bachmann2019AffineGrassmannians
+        locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
+        note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3), Theorems 1.2, 2.38 and 5.8 (v1)'
+        note: 'the first and the second stable stem'
+      - ref: Levine2014
+        locator: Theorem 7.1 (v4)
+        note: effective torsion spectra over an algebraically closed field of characteristic 0
+      - ref: Mimura1967
+        locator: '§1, the table (p. 132)'
+        note: 'π_i(G_2) and π_i(F_4)'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    added: '2026-12-28'
+
   - id: mexc_e6_pi5_lowest
     atlas: motivic_exceptional
     title: '$\pi_{5+b,b}(E_6)$, $1\leq b\leq3$'
@@ -18691,10 +19346,10 @@ families:
     status: proved
     conclusion: atlas
     value:
-      latex: '(\KM_{@{7-b}}/12\mathbin{.}\KM_{@{6-b}})\mathbin{.}\mathbf{H}^{@{4-b},@{5-b}}'
-      plain: '(K^M_@{7-b}/12 . K^M_@{6-b}) . Hsh^{@{4-b},@{5-b}}'
-    statement: 'For $1\leq b\leq3$ the sheaf $\pi_{5+b,b}(E_6)$ is an extension of $\mathbf{H}^{4-b,5-b}$ by a sheaf of the same form as in `mexc_e6_pi5_low`, a non-split extension of $\KM_{6-b}$ by $\KM_{7-b}/12$. How $\mathbf{H}^{4-b,5-b}$ is attached is not decided; for $b=3$ it is $\mathbf{K}^{\mathrm{ind}}_3$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$: $\pi_5(E_7)\to\pi_5(E_7/E_6)$ is $\eta$ up to a unit, with kernel $2\KM_{6-b}$, and $\pi_6(E_7/E_6)$ is the first stable stem on $S^{10,5}$, modulo $\eta$. The proof: `research/motivic-groups-grassmannian.md`, §7.'
+      latex: '(\KM_{@{7-b}}/12\mathbin{.}\KM_{@{6-b}})\oplus\mathbf{H}^{@{4-b},@{5-b}}'
+      plain: 'K^M_@{7-b}/12 . K^M_@{6-b} + Hsh^{@{4-b},@{5-b}}'
+    statement: 'For $1\leq b\leq3$ the sheaf $\pi_{5+b,b}(E_6)$ is the direct sum of $\mathbf{H}^{4-b,5-b}$ and a sheaf of the same form as in `mexc_e6_pi5_low`, a non-split extension of $\KM_{6-b}$ by $\KM_{7-b}/12$. For $b=3$ the first summand is $\mathbf{K}^{\mathrm{ind}}_3$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'By the sequence of $E_6\to E_7\to E_7/E_6$: $\pi_5(E_7)\to\pi_5(E_7/E_6)$ is $\eta$ up to a unit, with kernel $2\KM_{6-b}$, and $\pi_6(E_7/E_6)$ is the first stable stem on $S^{10,5}$, modulo $\eta$. The proof: `research/motivic-groups-grassmannian.md`, §7. The layer $\mathbf{H}^{4-b,5-b}$ is divisible, and the rest has bounded exponent and no constants in weight $3$, so it splits off.'
     techniques:
       - id: affine_grassmannians
         role: primary
@@ -18718,8 +19373,8 @@ families:
     verification:
       level: citation_checked
       by: claude-opus-5-6
-      date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`. That the divisible layer splits off: `research/motivic-groups-e6-f4-next.md`, §3 (2026-12-28).'
     lean_weaker: 'It does not say that the extension of $\KM_{6-b}$ by $\KM_{7-b}/12$ does not split, nor that $\mathbf{H}^{1,2}$ is $\mathbf{K}^{\mathrm{ind}}_3$.'
     added: '2026-12-27'
   - id: mexc_e6_pi5_low
@@ -31366,12 +32021,12 @@ families:
     statement: >-
       For $m\in\{23,71,170\}$ and every $j\geq0$, $\pi^s_{m+192j}$ contains an element of order $8$ with trivial image
       in $\pi_*\mathrm{TMF}$: the $j$-th member of a nonzero $v_2^{32}$-periodic family generated by $\nu\bar\kappa$
-      (row 23a of Table 1), $[\nu\bar\kappa\Delta^2]$ (row 71a) and $\bar\kappa[\nu^2\Delta^6]$ (row 170a; two
-      families). The same stems carry further families of order 4 (row 170b) and 2 (rows 23b, 71b, 170c), which are not
+      (row 23a of Table 1), $[\nu\bar\kappa\Delta^2]$ (row 71a) and $\bar\kappa[\nu^2\Delta^6]$ (row 170a).
+      The same stems carry further families of order 4 (row 170b) and 2 (rows 23b, 71b, 170c), which are not
       claimed to be independent of these. The groups themselves are not determined.
     sketch: >-
       Each generator lifts uniquely to BP-synthetic $\mathrm{TMF}$, and a nonzero $\tau$-power multiple of the lift is in
-      the synthetic Hurewicz image (Equation (4.2), as used in the proof of Theorem 5.4). In $\mathrm{TMF}$ the classes are hit by Adams–Novikov differentials; that these do
+      the synthetic Hurewicz image (Theorem 4.2, as used in the proof of Theorem 5.4). In $\mathrm{TMF}$ the classes are hit by Adams–Novikov differentials; that these do
       not lift to the sphere is shown by mapping to $J_0(3)$, the equalizer of $\mathrm{TMF}\to\mathrm{TMF}_0(3)$ and
       its twist by the Atkin–Lehner involution, where the generators have nonzero image (Theorem 5.2), or for
       $\bar\kappa[\nu^2\Delta^6]$ by a filtration argument: the differentials that could kill it would have
@@ -31380,10 +32035,10 @@ families:
     techniques:
       - {id: adams_novikov_spectral_sequence, role: contributory}
     citations:
-      - {ref: CarrickDavies2025, locator: 'Theorem A and Table 1, rows 23a, 71a, 170a (v2, pp. 2–3)'}
-      - {ref: CarrickDavies2025, locator: 'Definition 2.1 (v2, p. 7)', note: 'families (v^t(x))_{t≥0} start at the generator, so in the stem of the Degree column'}
-      - {ref: CarrickDavies2025, locator: 'Theorem 5.4 = Theorem A and its proof, rows 23a, 71a, 170a (v2, pp. 23–26)'}
-      - {ref: CarrickDavies2025, locator: 'proof of Theorem 5.2 (v2, p. 22)', note: 'νκ̄ has order 8'}
+      - {ref: CarrickDavies2025, locator: 'Theorem A and Table 1, rows 23a, 71a, 170a (v3, pp. 2–3)'}
+      - {ref: CarrickDavies2025, locator: 'Definition 2.1 (v3, p. 7)', note: 'families (v^t(x))_{t≥0} start at the generator, so in the stem of the Degree column'}
+      - {ref: CarrickDavies2025, locator: 'Theorem 5.4 = Theorem A and its proof, rows 23a, 71a, 170a (v3, p. 24), with Theorems 5.1 and 5.2 (pp. 22–24)'}
+      - {ref: CarrickDavies2025, locator: 'proof of Theorem 5.2 (v3, p. 23)', note: 'νκ̄ has order 8'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -31394,7 +32049,7 @@ families:
         The step from $\pi_d\mathbf{S}_2$ to $\pi^s_d$ is the atlas's: the stems are finite for $d>0$, so an element of
         order 8 in the 2-completion is one in $\pi^s_d$. Checked against the atlas: the 2-primary $\pi^s_{23}$
         ($\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$) contains $\mathbb{Z}/8$; $\pi^s_{71}$ is open there. The
-        open status of the groups is the atlas's.
+        open status of the groups is the atlas's. Table 1 of v3 (p. 3) read the same way on 2026-12-28: the same stems and orders.
     lean_weaker: 'It says only that the groups contain an element of this order; which one, and that these elements form a periodic family, is missing.'
     added: '2026-12-05'
   - id: cd_192_periodic_order_4
@@ -31417,20 +32072,20 @@ families:
     statement: >-
       For $m\in\{47,74,119\}$ and every $j\geq0$, $\pi^s_{m+192j}$ contains an element of order $4$ with trivial image
       in $\pi_*\mathrm{TMF}$: the $j$-th member of a nonzero $v_2^{32}$-periodic family generated by $[2\nu\bar\kappa\Delta]$
-      (row 47a of Table 1), $\nu[\nu\bar\kappa\Delta^2]$ (row 74a; three families) and $\nu[2\bar\kappa\Delta^4]$ (row
+      (row 47a of Table 1), $\nu[\nu\bar\kappa\Delta^2]$ (row 74a) and $\nu[2\bar\kappa\Delta^4]$ (row
       119a). The same stems carry further families of order 2 (rows 47b, 74b, 119b). The groups themselves are not
       determined. (Stem $170+192j$ also has families of order 4, row 170b; it is in the family of order 8.)
     sketch: >-
       As for the families of order 8: lifts to BP-synthetic $\mathrm{TMF}$ and the synthetic Hurewicz image
-      (Equation (4.2)), and nonvanishing by the image in
+      (Theorem 4.2), and nonvanishing by the image in
       $J_0(3)$ (Theorem 5.2; rows 47a, 119a) or by the filtration argument of Theorem 5.1 (row 74a, no check mark in the
       $J_0(3)$ column).
     techniques:
       - {id: adams_novikov_spectral_sequence, role: contributory}
     citations:
-      - {ref: CarrickDavies2025, locator: 'Theorem A and Table 1, rows 47a, 74a, 119a (v2, pp. 2–3)'}
-      - {ref: CarrickDavies2025, locator: 'Definition 2.1 (v2, p. 7)', note: 'families (v^t(x))_{t≥0} start at the generator, so in the stem of the Degree column'}
-      - {ref: CarrickDavies2025, locator: 'Theorem 5.4 = Theorem A and its proof, rows 47a, 74a, 119a (v2, pp. 23–25)'}
+      - {ref: CarrickDavies2025, locator: 'Theorem A and Table 1, rows 47a, 74a, 119a (v3, pp. 2–3)'}
+      - {ref: CarrickDavies2025, locator: 'Definition 2.1 (v3, p. 7)', note: 'families (v^t(x))_{t≥0} start at the generator, so in the stem of the Degree column'}
+      - {ref: CarrickDavies2025, locator: 'Theorem 5.4 = Theorem A and its proof, rows 47a, 74a, 119a (v3, p. 24), with Theorems 5.1 and 5.2 (pp. 22–24)'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -31440,7 +32095,7 @@ families:
         Start at $j=0$ and the step from the 2-completion to $\pi^s_d$ as for `cd_192_periodic_order_8`. Checked
         against the atlas: the 2-primary $\pi^s_{47}$ ($\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$) and
         $\pi^s_{74}$ ($(\mathbb{Z}/4)^3\oplus\mathbb{Z}/2$ in the IWX table) contain $\mathbb{Z}/4$; $\pi^s_{119}$ is
-        open there.
+        open there. Table 1 of v3 (p. 3) read the same way on 2026-12-28: the same stems and orders.
     lean_weaker: 'It says only that the groups contain an element of this order; which one, and that these elements form a periodic family, is missing.'
     added: '2026-12-05'
   - id: cd_192_periodic_order_2
@@ -31465,25 +32120,25 @@ families:
     statement: >-
       For $m\in\{26,48,72,73,95,120,122,143,144,145,167,168,169\}$ and every $j\geq0$, $\pi^s_{m+192j}$ contains an
       element of order $2$ with trivial image in $\pi_*\mathrm{TMF}$, the $j$-th member of a nonzero
-      $v_2^{32}$-periodic family (Table 1; between 1 and 14 families per stem, 125 in all with the families of order 4
-      and 8). The classes 23, 47, 71, 74, 119, 170 mod 192 also carry families of order 2 and are in the families of
+      $v_2^{32}$-periodic family (Table 1). The authors do not say how many different families there are: some
+      may coincide (Remark 1.4). The classes 23, 47, 71, 74, 119, 170 mod 192 also carry families of order 2 and are in the families of
       order 8 and 4. The groups themselves are not determined. The classes of rows 48 and 120 appear in
       Behrens–Hill–Hopkins–Mahowald; Bhattacharya–Bobkova–Quigley (the atlas's `bbq_192_periodic_not_tmf_detected`)
       and Bobkova–Quigley have families in some of the same classes, and the authors expect each to share a subfamily
-      with one of theirs, without a proof (Remarks 1.4, 1.5).
+      with one of theirs, without a proof (Remarks 1.6, 1.7).
     sketch: >-
       Generators are listed in Table 2; each lifts to BP-synthetic $\mathrm{TMF}$ and the synthetic Hurewicz image
-      (Equation (4.2)), and the resulting classes of the sphere are nonzero by their
+      (Theorem 4.2), and the resulting classes of the sphere are nonzero by their
       image in $J_0(3)$ (Theorem 5.2, the rows with a check mark in the $J_0(3)$ column) or by the filtration argument of
       Theorem 5.1 (rows 26 and 122 among these). The periodicity of each family comes from a $v_2^{32}$-periodic factor of its generator
-      (Behrens–Mahowald–Quigley and Equations (4.10), (4.17), (4.23)).
+      (Behrens–Mahowald–Quigley and Propositions 4.10, 4.17, 4.23).
     techniques:
       - {id: adams_novikov_spectral_sequence, role: contributory}
     citations:
-      - {ref: CarrickDavies2025, locator: 'Theorem A and Table 1 (v2, pp. 2–3)'}
-      - {ref: CarrickDavies2025, locator: 'Definition 2.1 (v2, p. 7)', note: 'families (v^t(x))_{t≥0} start at the generator, so in the stem of the Degree column'}
-      - {ref: CarrickDavies2025, locator: 'Theorem 5.4 = Theorem A and its proof (v2, pp. 23–27)'}
-      - {ref: CarrickDavies2025, locator: 'Remarks 1.3–1.5 (v2, pp. 5–6)', note: 'which rows recover families of Hopkins–Mahowald, Behrens–Hill–Hopkins–Mahowald and Bhattacharya–Bobkova–Quigley'}
+      - {ref: CarrickDavies2025, locator: 'Theorem A and Table 1 (v3, pp. 2–3)'}
+      - {ref: CarrickDavies2025, locator: 'Definition 2.1 (v3, p. 7)', note: 'families (v^t(x))_{t≥0} start at the generator, so in the stem of the Degree column'}
+      - {ref: CarrickDavies2025, locator: 'Theorem 5.4 = Theorem A and its proof (v3, p. 24), with Theorems 5.1 and 5.2 (pp. 22–24)'}
+      - {ref: CarrickDavies2025, locator: 'Remarks 1.4–1.7 (v3, pp. 5–6)', note: '1.4: the count of families is given up; 1.5–1.7: which rows recover families of Hopkins–Mahowald, Behrens–Hill–Hopkins–Mahowald and Bhattacharya–Bobkova–Quigley'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -31492,7 +32147,7 @@ families:
         Table 1 read on the page image of arXiv v2, p. 3 (Group column $\mathbf{Z}/2$ in the thirteen rows). Start at
         $j=0$ as for `cd_192_periodic_order_8`. Checked against the atlas: the 2-primary groups in stems 26, 48, 72, 73
         are nonzero; stems 95, 120, 122 are open there (at 120 and 122 the 2-primary cokernel of J contains
-        $(\mathbb{Z}/2)^2$ and $\mathbb{Z}/2$).
+        $(\mathbb{Z}/2)^2$ and $\mathbb{Z}/2$). Table 1 of v3 (p. 3) read the same way on 2026-12-28: the same stems and orders.
     lean_weaker: 'It says only that the groups contain an element of this order; which one, and that these elements form a periodic family, is missing.'
     added: '2026-12-05'
   - id: bq_192_periodic_simple_eta_torsion
@@ -67287,7 +67942,7 @@ entries:
     value:
       latex: (\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/3)^{2}
       plain: (Z/2)^5 + (Z/3)^2
-    statement: "$\\pi^s_{84}\\cong(\\mathbb{Z}/2)^{5}\\oplus(\\mathbb{Z}/3)^{2}$. The 2023 table of Isaksen, Wang and Xu gives $(\\mathbb{Z}/2)^6$ or $(\\mathbb{Z}/2)^5$ at the prime 2; the choice depends on the one Adams differential $d_9$ from filtration 6 in stem 85 to $M\\Delta h_1d_0$, which their Table 9 marks with a question mark. In the dataset of Lin, Wang and Xu this $d_9$ is non-zero, five classes survive in stem 84 and 2 is zero on all of them. The differentials are machine-proved and published as a dataset; the atlas read the tables and did not rerun the computation. No text read here states the group: the reading is the atlas's. Supersedes the open entry from the survey."
+    statement: "$\\pi^s_{84}\\cong(\\mathbb{Z}/2)^{5}\\oplus(\\mathbb{Z}/3)^{2}$. The 2023 table of Isaksen, Wang and Xu gives $(\\mathbb{Z}/2)^6$ or $(\\mathbb{Z}/2)^5$ at the prime 2; the choice depends on whether $M\\Delta h_1d_0$ is hit from stem 85, by one of two differentials that their Table 9 marks with a question mark, $d_{10}(h_1f_2)$ and a $d_9$ from filtration 6. In the dataset of Lin, Wang and Xu this $d_9$ is non-zero and five classes survive in stem 84. All five lift to $S/2$, so the kernel of 2 has order $2^5$ and is the whole 2-primary part; this also excludes $(\\mathbb{Z}/2)^4\\oplus\\mathbb{Z}/4$, the third alternative of their survey. The differentials are machine-proved and published as a dataset; the atlas read the tables and did not rerun the computation. No text read here states the group: the reading is the atlas's. Supersedes the open entry from the survey."
     techniques:
       - id: adams_spectral_sequence
         role: primary
@@ -67300,7 +67955,7 @@ entries:
         note: the undecided differentials d_10(h_1f_2) and d_9(τx_{85,6} + h_0^3c_3), both with target a multiple of MΔh_1d_0
       - ref: LinWangXu2024Dataset
         locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 84
-        note: five surviving classes, in filtrations 4, 6, 9, 10, 14; the class (84,15) is hit by d_9 of the class (85,6); multiplication by 2 is zero on all five
+        note: five surviving classes, in filtrations 4, 6, 9, 10, 14; the class (84,15) is hit by d_9 of the class (85,6); all five are images of classes of S/2 in stem 85 (rows iC = 2)
       - ref: LinWangXu2024Dataset
         locator: Table of Proofs, rows 2670051 and 2670052
         note: 'd_9 on (85,6) is not zero: the assumption that the class is a permanent cycle is refuted over the Moore spectrum'
@@ -67315,7 +67970,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: the 2023 rows read on the page images of v3 on 2026-12-15; the dataset read by a script. The value is the atlas’s own conclusion from the two, the odd-primary part is that of both tables
+      note: the 2023 rows read on the page images of v3 on 2026-12-15; the dataset read by a script. The value is the atlas’s own conclusion from the two, the odd-primary part is that of both tables. A second instance of Claude read the group from the sources on 2026-12-28, before this entry, and found the same
     lean:
       status: none
     added: '2026-12-15'
@@ -67634,7 +68289,7 @@ entries:
     value:
       latex: (\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3
       plain: (Z/2)^3 + Z/8 + Z/3
-    statement: "$\\pi^s_{90}\\cong(\\mathbb{Z}/2)^{3}\\oplus\\mathbb{Z}/8\\oplus\\mathbb{Z}/3$: the 2-primary $v_1$-torsion $(\\mathbb{Z}/2)^2\\oplus\\mathbb{Z}/8$, the $v_1$-periodic $\\mathbb{Z}/2$ and the odd-primary $\\mathbb{Z}/3$. Isaksen, Wang and Xu give $(\\mathbb{Z}/2)^3\\oplus\\mathbb{Z}/8$ or $(\\mathbb{Z}/2)^2\\oplus\\mathbb{Z}/8$ for the first part; the choice depends on the differential $d_9(h_4^2D_3)$ from stem 91, which their Table 9 marks with a question mark. In the dataset of Lin, Wang and Xu it is non-zero. Five $v_1$-torsion classes survive, with the 2-extensions $14\\to15\\to16$ (filtrations); the dataset leaves open only whether 2 is zero on the class of filtration 12, $M^2$, and Isaksen–Wang–Xu's Lemma 7.51 says that it is. The differentials are machine-proved and published as a dataset; the atlas read the tables and did not rerun the computation. No text read here states the group: the reading is the atlas's. Supersedes the open entry from the survey."
+    statement: "$\\pi^s_{90}\\cong(\\mathbb{Z}/2)^{3}\\oplus\\mathbb{Z}/8\\oplus\\mathbb{Z}/3$: the 2-primary $v_1$-torsion $(\\mathbb{Z}/2)^2\\oplus\\mathbb{Z}/8$, the $v_1$-periodic $\\mathbb{Z}/2$ and the odd-primary $\\mathbb{Z}/3$. Isaksen, Wang and Xu give $(\\mathbb{Z}/2)^3\\oplus\\mathbb{Z}/8$ or $(\\mathbb{Z}/2)^2\\oplus\\mathbb{Z}/8$ for the first part; the choice depends on the differential $d_9(h_4^2D_3)$ from stem 91, which their Table 9 marks with a question mark. In the dataset of Lin, Wang and Xu it is non-zero. Five $v_1$-torsion classes survive, with the 2-extensions $14\\to15\\to16$ (filtrations); the dataset leaves open only whether 2 is zero on the class of filtration 12, $M^2$, and Isaksen–Wang–Xu's Lemma 7.51 says that it is: $M^2$ detects $\\theta_{4.5}^2$, and $\\theta_{4.5}$ has odd degree. Without the lemma the 2-primary part could be $(\\mathbb{Z}/2)^2\\oplus\\mathbb{Z}/16$. The differentials are machine-proved and published as a dataset; the atlas read the tables and did not rerun the computation. No text read here states the group: the reading is the atlas's. Supersedes the open entry from the survey."
     techniques:
       - id: adams_spectral_sequence
         role: primary
@@ -67643,8 +68298,8 @@ entries:
         locator: Table 1, row 90 (v3, p. 7)
         note: two alternatives at the prime 2
       - ref: IsaksenWangXu2023
-        locator: Table 9, row (91, 6, 48) (v3, p. 115); Lemma 7.51 (v3, p. 75)
-        note: the undecided d_9(h_4^2D_3); no hidden 2 extension on M^2
+        locator: Table 9, row (91, 6, 48) (v3, p. 115); Lemma 7.51 (v3, p. 75); Lemma 7.144 (v3, p. 90)
+        note: the undecided d_9(h_4^2D_3); no hidden 2 extension on M^2, which detects θ_{4.5}^2
       - ref: LinWangXu2024Dataset
         locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 90
         note: 'surviving: filtrations 12, 14, 15, 16, 18 and the $v_1$-periodic 46; the class (90,15) is hit by d_9 of the class (91,6); 2-extensions 14 → 15 → 16; multiplication by 2 on filtration 12 undetermined'
@@ -67662,7 +68317,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-15'
-      note: the 2023 rows and Lemma 7.51 read on 2026-12-15 in v3; the dataset read by a script. The value is the atlas’s own conclusion from the two
+      note: the 2023 rows and Lemma 7.51 read on 2026-12-15 in v3; the dataset read by a script. The value is the atlas’s own conclusion from the two. A second instance of Claude read the group from the sources on 2026-12-28, before this entry, and found the same
     lean:
       status: none
     added: '2026-12-15'
@@ -67681,7 +68336,7 @@ entries:
     value:
       latex: (\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{3}\oplus\mathbb{Z}/47
       plain: (Z/2)^2 + Z/8 + (Z/3)^3 + Z/47
-    statement: '$\pi^s_{91}\cong(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{3}\oplus\mathbb{Z}/47$, of order 40608. No text read here states this group: it is the atlas''s conclusion from published tables and one lemma. At the prime 2, the dataset of Lin, Wang and Xu leaves six classes, in filtrations 9, 12, 13, 45, 46 and 47, and one differential open, $d_5(g_3)$ from stem 92 into filtration 9. Lemma 5.65 of Isaksen, Wang and Xu says $d_5(g_3)=h_6d_0^2$, which removes the class in filtration 9, so the order is $2^5$. The classes in filtrations 45, 46 and 47 form the $\mathbb{Z}/8$ of the image of J, a direct summand. In the same dataset the classes in filtrations 12 and 13 ($M^2h_1$) have nonzero image in the homotopy of $S/2$, so no element detected by them is divisible by 2; the 2-primary part has three cyclic summands. At odd primes: $(\mathbb{Z}/3)^3$ (Ravenel), of which one $\mathbb{Z}/3$ is in the image of J, nothing at 5, and the $\mathbb{Z}/47$ of the image of J. The differentials of the dataset are machine-proved; the atlas read the tables and did not rerun the computation.'
+    statement: '$\pi^s_{91}\cong(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{3}\oplus\mathbb{Z}/47$, of order 40608. No text read here states this group: it is the atlas''s conclusion from published tables and one lemma. At the prime 2, the dataset of Lin, Wang and Xu leaves six classes, in filtrations 9, 12, 13, 45, 46 and 47, and one differential open, $d_5(g_3)$ from stem 92 into filtration 9. Lemma 5.65 of Isaksen, Wang and Xu says $d_5(g_3)=h_6d_0^2$, which removes the class in filtration 9, so the order is $2^5$; the dataset does not decide this differential, and if $g_3$ were a permanent cycle, the 2-primary part would be $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/8$. The classes in filtrations 45, 46 and 47 form the $\mathbb{Z}/8$ of the image of J, a direct summand. In the same dataset the classes in filtrations 12 and 13 ($M^2h_1$) have nonzero image in the homotopy of $S/2$, so no element detected by them is divisible by 2; the 2-primary part has three cyclic summands. At odd primes: $(\mathbb{Z}/3)^3$ (Ravenel), of which one $\mathbb{Z}/3$ is in the image of J, nothing at 5, and the $\mathbb{Z}/47$ of the image of J. The differentials of the dataset are machine-proved; the atlas read the tables and did not rerun the computation.'
     techniques:
       - id: adams_spectral_sequence
         role: primary
@@ -67708,7 +68363,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-23'
-      note: The dataset was read by a script from the archive logged on 2026-12-15, and the lemma in the text of v3 (its proof was not checked step by step). The value is the atlas’s own conclusion, with no second reader. The same reading of the two tables gives the atlas's group in every stem up to 90 with a value, except in ten stems where the dataset leaves something open
+      note: The dataset was read by a script from the archive logged on 2026-12-15, and the lemma in the text of v3 (its proof was followed on 2026-12-28; not checked is one computer input, that the bracket ⟨θ₄, 2, θ₅⟩ in the cofibre of τ is detected by h_0^3h_4^2h_6). The value is the atlas’s own conclusion. A second instance of Claude read the group from the sources on 2026-12-28, before this entry, and found the same. The same reading of the two tables gives the atlas's group in every stem up to 90 with a value, except in ten stems where the dataset leaves something open
     lean:
       status: none
     added: '2026-12-23'
@@ -67727,7 +68382,7 @@ entries:
     value:
       latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{2}'
       plain: '(Z/2)^3 + Z/4 + (Z/3)^2'
-    statement: '$\pi^s_{92}\cong(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{2}$, of order 288. No text read here states this group: it is the atlas''s conclusion from published tables and one lemma. At the prime 2, the dataset of Lin, Wang and Xu has five classes that survive, in filtrations 5, 6, 7, 10 and 12, and one differential open, $d_5(g_3)$ on filtration 4. Lemma 5.65 of Isaksen, Wang and Xu says $d_5(g_3)=h_6d_0^2$, so $g_3$ does not survive and the order is $2^5$. In the dataset multiplication by 2 is decided on all five classes: it takes the class of filtration 5 to that of filtration 6, and the other four detect elements killed by 2. So the kernel of 2 has order $2^4$, there are four cyclic summands, and the group is $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$. At odd primes: $(\mathbb{Z}/3)^2$ (Ravenel), and nothing for $p\ge5$. The differentials and extensions of the dataset are machine-proved; the atlas read the tables and did not rerun the computation.'
+    statement: '$\pi^s_{92}\cong(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/3)^{2}$, of order 288. No text read here states this group: it is the atlas''s conclusion from published tables and one lemma. At the prime 2, the dataset of Lin, Wang and Xu has five classes that survive, in filtrations 5, 6, 7, 10 and 12, and one differential open, $d_5(g_3)$ on filtration 4. Lemma 5.65 of Isaksen, Wang and Xu says $d_5(g_3)=h_6d_0^2$, so $g_3$ does not survive and the order is $2^5$; the dataset does not decide this differential, and if $g_3$ were a permanent cycle, the 2-primary part would be $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/8$. In the dataset multiplication by 2 is decided on all five classes: it takes the class of filtration 5 to that of filtration 6, and the other four detect elements killed by 2. So the kernel of 2 has order $2^4$, there are four cyclic summands, and the group is $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$. At odd primes: $(\mathbb{Z}/3)^2$ (Ravenel), and nothing for $p\ge5$. The differentials and extensions of the dataset are machine-proved; the atlas read the tables and did not rerun the computation.'
     techniques:
       - id: adams_spectral_sequence
         role: primary
@@ -67754,7 +68409,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-23'
-      note: 'The dataset was read by a script from the archive logged on 2026-12-15. The value is the atlas’s own conclusion, with no second reader. The same reading (order and number of cyclic summands, with the open entries as ranges) agrees with the atlas’s 2-primary group in all 88 stems up to 90 that have one. The proof of the lemma was not checked step by step'
+      note: 'The dataset was read by a script from the archive logged on 2026-12-15. The value is the atlas’s own conclusion, read a second time from the sources on 2026-12-28 by another instance of Claude, before this entry, with the same result. The same reading (order and number of cyclic summands, with the open entries as ranges) agrees with the atlas’s 2-primary group in all 88 stems up to 90 that have one. The proof of the lemma was followed on 2026-12-28, except for one computer input (see the entry of stem 91)'
     lean:
       status: none
     added: '2026-12-23'
@@ -68101,7 +68756,7 @@ entries:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-23'
-      note: 'The dataset was read by a script from the archive logged on 2026-12-15. The value is the atlas’s own conclusion, with no second reader. The same reading (order and number of cyclic summands, with the open entries as ranges) agrees with the atlas’s 2-primary group in all 88 stems up to 90 that have one'
+      note: 'The dataset was read by a script from the archive logged on 2026-12-15. The value is the atlas’s own conclusion, read a second time from the sources on 2026-12-28 by another instance of Claude, before this entry, with the same result. The same reading (order and number of cyclic summands, with the open entries as ranges) agrees with the atlas’s 2-primary group in all 88 stems up to 90 that have one'
     lean:
       status: none
     added: '2026-12-23'
@@ -76435,7 +77090,7 @@ errata:
         - {ref: KyllingRondigsOstvaer2020, locator: 'p. 509 (arXiv v1, p. 3)'}
       basis: atlas
     atlas_choice: 'The atlas uses the formula nowhere.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 3 of arXiv v1 read; the same in the published version, read 2026-12-28'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 3 of arXiv v1 read; the same in the published version, read 2026-12-28; found again on 2026-12-28 by a second instance that had not seen our claim'}
     added: '2026-12-27'
   - id: kro_2020_zeta_factor
     kind: misprint
@@ -76458,8 +77113,52 @@ errata:
         - {ref: KyllingRondigsOstvaer2020, locator: 'pp. 508–509 and 574–575 (arXiv v1, pp. 3 and 44)'}
       basis: source
     atlas_choice: 'The atlas uses the formula nowhere.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 3 and 44 of arXiv v1 read; the same in the published version, read 2026-12-28; the paper of Kolster quoted there was not read'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 3 and 44 of arXiv v1 read; the same in the published version, read 2026-12-28; the paper of Kolster quoted there was not read; found again on 2026-12-28 by a second instance that had not seen our claim'}
     added: '2026-12-27'
+  - id: kro_2020_zeta_index
+    kind: misprint
+    title: 'Kylling–Röndigs–Østvær 2020: an index one step too low in Theorem 5.1'
+    statement: >-
+      The last formula of Theorem 5.1 gives $\zeta_F(-3-4k)$, up to odd multiples, by the groups $\mathbf{KQ}_{8k+2,2}$ and $\mathbf{KQ}_{8k+3,2}$. These belong to $\zeta_F(1-4k)$.
+    correction:
+      ref: KyllingRondigsOstvaer2020
+      place: 'Cambridge J. Math. 8, p. 575, last line of Theorem 5.1; arXiv v1, p. 44'
+      printed: '$\mathbf{KQ}_{8k+2,2}$ and $\mathbf{KQ}_{8k+3,2}$'
+      correct: '$\mathbf{KQ}_{8k+10,2}$ and $\mathbf{KQ}_{8k+11,2}$'
+    sources:
+      - {ref: KyllingRondigsOstvaer2020, locator: 'Table 9, p. 573', says: 'the 2-adic groups $\mathbf{KQ}_{8k+2,4k''+2}$ and $\mathbf{KQ}_{8k+3,4k''+2}$ are made of cohomology in the weights $4k$ and $4k+1$'}
+    resolution:
+      state: resolved
+      text: >-
+        Take $F=\mathbb{Q}$ and $k=0$. Then $\mathbf{KQ}_{2,2}$ is the Witt group $W(\mathbb{Z}[\frac12])$, with torsion of order 2, and $\mathbf{KQ}_{3,2}=0$. The orders of $h^{2,3}$ and $h^{1,1}$ are 2 and 4. So the right side is $4\cdot\frac24\cdot2=4$, but $\zeta(-3)=\frac1{120}$. The value $\zeta_F(-3-4k)$ needs the weight $4k+4$, which Table 9 has one period higher.
+      by:
+        - {ref: KyllingRondigsOstvaer2020, locator: 'Table 9, p. 573, and Theorem 5.1, pp. 574–575'}
+      basis: atlas
+    atlas_choice: 'The atlas uses the formula nowhere.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'published version read on the page images; found by a second instance and computed again by us for the rational numbers; the corrected formula was not proved for other fields'}
+    added: '2026-12-28'
+  - id: kro_2020_rho_squared
+    kind: error
+    title: 'Kylling–Röndigs–Østvær 2020: when ρ² is zero over imaginary quadratic fields'
+    statement: >-
+      The introduction says it is unknown when $\rho^2\neq0$ over totally imaginary quadratic number fields. It is known: exactly when 2 splits in the field.
+    correction:
+      ref: KyllingRondigsOstvaer2020
+      place: 'Cambridge J. Math. 8, p. 508, first paragraph; arXiv v1, p. 2'
+      printed: 'it is unknown when $\rho^2\neq0$ over totally imaginary quadratic number fields'
+      correct: 'for $\mathbb{Q}(\sqrt{-d})$ with $d>0$ squarefree, $\rho^2\neq0$ exactly when $d\equiv7$ modulo 8'
+    sources:
+      - {ref: KyllingRondigsOstvaer2020, locator: 'p. 508 (arXiv v1, p. 2)', says: '$\rho^n\neq0$ for all $n\geq1$ if the field has a real embedding'}
+    resolution:
+      state: resolved
+      text: >-
+        $\rho^2$ is the class of the quaternion algebra $(-1,-1)$ in the Brauer group. Over $\mathbb{Q}$ this algebra is ramified at 2 and at the real place only. An extension of $\mathbb{Q}_2$ of degree 2 splits it. So over an imaginary quadratic field it stays nonzero exactly when the field has a place over 2 of degree 1, that is, when 2 splits.
+      by:
+        - {ref: KyllingRondigsOstvaer2020, locator: 'p. 508'}
+      basis: atlas
+    atlas_choice: 'The atlas does not use the remark.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'published version read on the page image; found by a second instance and argued again by us'}
+    added: '2026-12-28'
   - id: levine_raksit_2020_rank
     kind: error
     title: 'Levine–Raksit 2020: Euler characteristics of surfaces with the wrong rank'
@@ -76480,8 +77179,30 @@ errata:
         - {ref: LevineRaksit2020, locator: 'pp. 1848–1849 (arXiv v3, pp. 39–40)'}
       basis: atlas
     atlas_choice: 'The atlas uses the examples nowhere.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 39–40 of arXiv v3 read; ranks and real signatures compared by us; the same in the published version, read 2026-12-28'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'pp. 39–40 of arXiv v3 read; ranks and real signatures compared by us; the same in the published version, read 2026-12-28; found again on 2026-12-28 by a second instance that had not seen our claim'}
     added: '2026-12-27'
+  - id: levine_raksit_2020_square_roots
+    kind: misprint
+    title: 'Levine–Raksit 2020: two square roots in the examples of surfaces'
+    statement: >-
+      In Example 8.11 (1) a factor of the quadric has $\sqrt{-a_1}$, and in Example 8.12 the vectors $v_i$ have the factor $\sqrt d$. Neither gives the next formula of the example.
+    correction:
+      ref: LevineRaksit2020
+      place: 'Algebra Number Theory 14, Example 8.11 (1), p. 1848, and Example 8.12, p. 1849; arXiv v3, pp. 39–40'
+      printed: '$X_0-\sqrt{-a_1}X_1$ (also in the equations of $\ell_1$ and $\ell_2$); $v_i=\sqrt d(\ell_{z_i}-\ell''_{z_i})$'
+      correct: '$X_0-\sqrt{-a_1/a_0}X_1$; $v_i=\sqrt{\delta(z_i)}(\ell_{z_i}-\ell''_{z_i})$'
+    sources:
+      - {ref: LevineRaksit2020, locator: 'p. 1849', says: 'the intersection form on the $v_i$ is diagonal with the entries $-4\delta(z_i)$; $d$ is the degree of a closed point $c_0$'}
+    resolution:
+      state: resolved
+      text: >-
+        The product of the two factors must be $X_0^2+\frac{a_1}{a_0}X_1^2$. The two lines of a singular fibre have self-intersection $-1$ and meet once, so $(\ell_{z_i}-\ell'_{z_i})^2=-4$, and the entry $-4\delta(z_i)$ needs the factor $\sqrt{\delta(z_i)}$.
+      by:
+        - {ref: LevineRaksit2020, locator: 'pp. 1848–1849'}
+      basis: atlas
+    atlas_choice: 'The atlas uses the examples nowhere.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'published version read on the page images; found by a second instance and computed again by us'}
+    added: '2026-12-28'
   - id: isaksen_2020_corollary_1_2_examples
     kind: error
     title: 'Isaksen 2020: two examples on which the Mahowald operator is not defined'
@@ -76502,7 +77223,7 @@ errata:
         - {ref: Isaksen2020MahowaldOperator, locator: 'pp. 184 and 187; arXiv v1, p. 2'}
       basis: atlas
     atlas_choice: 'The atlas does not use the corollary.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'both versions read on the page images; that the other examples satisfy the second hypothesis, on the image in Ext over A(2), was not checked'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'both versions read on the page images; that the other examples satisfy the second hypothesis, on the image in Ext over A(2), was not checked; found again on 2026-12-28 by a second instance that had not seen our claim'}
     added: '2026-12-28'
   - id: isaksen_2020_theorem_6_1_exponent
     kind: misprint
@@ -76524,7 +77245,7 @@ errata:
         - {ref: Isaksen2020MahowaldOperator, locator: 'Theorem 1.1, p. 184'}
       basis: source
     atlas_choice: 'The atlas does not use the theorem.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'pp. 184 and 189 read on the page images'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'pp. 184 and 189 read on the page images; found again on 2026-12-28 by a second instance that had not seen our claim'}
     added: '2026-12-28'
   - id: guth_2013_torsion_elements
     kind: misprint

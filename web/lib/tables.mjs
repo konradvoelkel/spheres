@@ -250,31 +250,39 @@ export function columnWidths(table, budget, matrix = false) {
 const LONG = 40; // rows
 /** Give every table in a `.tablewrap` its column widths. `budget`: the width of the page's text in rem. */
 export function fitTables(html, budget = 69) {
-  return html.replace(/(<div class="tablewrap(?: [^"]*)?">\s*)(<table\b[^>]*>)([\s\S]*?<\/table>)/g, (m, wrap, tag, rest) => {
-    const w = columnWidths(rest, budget, /values-matrix/.test(tag));
-    // the first row with a cell of its own in every column; under a head with cells over several columns a row of the body
-    const rows = [...rest.matchAll(ROW)];
-    const row = rows.find(([, cells]) => !/colspan=/.test(cells) && [...cells.matchAll(CELL)].length === w.length);
-    if (!row) return m;
-    let i = 0;
-    const fitted = row[0].replace(
-      CELL,
-      (c, t, attrs) => `<${t}${attrs} style="--cw:${w[i++]}">${c.slice(t.length + attrs.length + 2)}`,
-    );
-    const sum = w.reduce((s, x) => s + x, 0);
-    // pin: the first column stays in view where the table scrolls (not under a head of two rows: the second begins with
-    // another column); wide: set smaller on paper
-    const cls = [w[0] <= 9 && w.length > 2 && row === rows[0] && "pin", sum > 44 && "wide"].filter(Boolean).join(" ");
-    const open = !cls
-      ? tag
-      : /class="/.test(tag)
-        ? tag.replace(/class="([^"]*)"/, `class="$1 ${cls}"`)
-        : tag.replace(/^<table/, `<table class="${cls}"`);
-    // a long one is laid out only when it comes near the screen (04-tables.css); --rows: its height until then
-    const long = rows.length > LONG;
-    const box = !long ? wrap : wrap.replace(/class="tablewrap( [^"]*)?"/, (_, more = "") => `class="tablewrap long${more}" style="--rows:${rows.length}"`);
-    return box + open + rest.slice(0, row.index) + fitted + rest.slice(row.index + row[0].length);
-  });
+  return html.replace(
+    /(<div class="tablewrap(?: [^"]*)?">\s*)(<table\b[^>]*>)([\s\S]*?<\/table>)/g,
+    (m, wrap, tag, rest) => {
+      const w = columnWidths(rest, budget, /values-matrix/.test(tag));
+      // the first row with a cell of its own in every column; under a head with cells over several columns a row of the body
+      const rows = [...rest.matchAll(ROW)];
+      const row = rows.find(([, cells]) => !/colspan=/.test(cells) && [...cells.matchAll(CELL)].length === w.length);
+      if (!row) return m;
+      let i = 0;
+      const fitted = row[0].replace(
+        CELL,
+        (c, t, attrs) => `<${t}${attrs} style="--cw:${w[i++]}">${c.slice(t.length + attrs.length + 2)}`,
+      );
+      const sum = w.reduce((s, x) => s + x, 0);
+      // pin: the first column stays in view where the table scrolls (not under a head of two rows: the second begins with
+      // another column); wide: set smaller on paper
+      const cls = [w[0] <= 9 && w.length > 2 && row === rows[0] && "pin", sum > 44 && "wide"].filter(Boolean).join(" ");
+      const open = !cls
+        ? tag
+        : /class="/.test(tag)
+          ? tag.replace(/class="([^"]*)"/, `class="$1 ${cls}"`)
+          : tag.replace(/^<table/, `<table class="${cls}"`);
+      // a long one is laid out only when it comes near the screen (04-tables.css); --rows: its height until then
+      const long = rows.length > LONG;
+      const box = !long
+        ? wrap
+        : wrap.replace(
+            /class="tablewrap( [^"]*)?"/,
+            (_, more = "") => `class="tablewrap long${more}" style="--rows:${rows.length}"`,
+          );
+      return box + open + rest.slice(0, row.index) + fitted + rest.slice(row.index + row[0].length);
+    },
+  );
 }
 
 /** Give every table without a caption or a name the heading above it as its name (accessibility §Tables): a screen reader

@@ -147,7 +147,9 @@ function otherTheoriesHtml(k) {
   }
   if (!rows.length) return "";
   const value = (x) =>
-    !x ? '<td class="legend">not in the atlas</td>' : `<td>${x.html.includes("<a ") ? x.html : `<a href="${x.url}">${x.html}</a>`}</td>`;
+    !x
+      ? '<td class="legend">not in the atlas</td>'
+      : `<td>${x.html.includes("<a ") ? x.html : `<a href="${x.url}">${x.html}</a>`}</td>`;
   return (
     `<h2 id="other-theories">Stem ${k} in other theories</h2><p>There a sphere has a weight beside its dimension: over a field it counts the ` +
     "circles G<sub>m</sub>, with an action of C<sub>2</sub> the coordinates that change their sign. " +
@@ -161,7 +163,10 @@ function otherTheoriesHtml(k) {
     THEORIES.map(([aid, , head]) => `<th scope="col"><a href="${atlasPath(aid)}">${head}</a></th>`).join("") +
     "</tr></thead><tbody>" +
     rows
-      .map((x) => `<tr><th scope="row">${x.from === x.to ? x.from : `${x.from} to ${x.to}`}</th>${x.cells.map(value).join("")}</tr>`)
+      .map(
+        (x) =>
+          `<tr><th scope="row">${x.from === x.to ? x.from : `${x.from} to ${x.to}`}</th>${x.cells.map(value).join("")}</tr>`,
+      )
       .join("") +
     "</tbody></table></div>\n"
   );
@@ -193,8 +198,13 @@ function periodicHtml(k) {
   const target = `<a href="${atlasPath("classical_spectra")}">K(1)-local sphere</a>`;
   const text = parts.length
     ? `${parts
-        .map(({ p, v, url }) => `<a href="${url}">${groupValueHtml(v, "stem page v₁")}</a> at ${p} (<a href="${itemUrl(`unit_k1_${p}_onto`)}">why</a>)`)
-        .join(", ")}. This is a direct summand of ${P}, which the unit map sends isomorphically to the homotopy of the ${target}: ` +
+        .map(
+          ({ p, v, url }) =>
+            `<a href="${url}">${groupValueHtml(v, "stem page v₁")}</a> at ${p} (<a href="${itemUrl(`unit_k1_${p}_onto`)}">why</a>)`,
+        )
+        .join(
+          ", ",
+        )}. This is a direct summand of ${P}, which the unit map sends isomorphically to the homotopy of the ${target}: ` +
       `${k % 8 === 2 ? `the element ημ<sub>${k - 1}</sub>` : `the image of J${k % 8 === 1 ? ` and the element μ<sub>${k}</sub>` : ""}`}. ` +
       `${parts.length < 4 ? "At the others of the primes 2, 3, 5 and 7 it is 0. " : ""}`
     : `At the primes 2, 3, 5 and 7 it is 0: the unit map to the ${target} sends all of ${P} to 0. `;
@@ -208,7 +218,7 @@ const isNormal = (v, it) =>
   it?.verification?.level === "citation_checked" &&
   byModel(it.verification);
 const NORMAL_NOTE =
-  '<p>✓ means: the value is proved in the literature, and Claude, an AI model, has read the cited statement. Every other status is ' +
+  "<p>✓ means: the value is proved in the literature, and Claude, an AI model, has read the cited statement. Every other status is " +
   "written out. No expert has checked the values.</p>\n";
 /** Status, verification (as the item has it, so that its date and checker show), proved in Lean for this very value.
  *  `short`: the normal case as ✓. */
@@ -489,7 +499,9 @@ function adamsHtml(k, proved) {
   else if (k > LAST_STEM || cs.length > LISTED)
     return (
       `<h2 id="adams">On the Adams E₂ page</h2><p>Stem ${k} has ${large.e2 === 1 ? "one class" : `${large.e2} classes`}` +
-      (large.e3 < large.e2 ? `, and ${large.e3 === 1 ? "one is" : `${large.e3} are`} left after the differentials d₂` : "") +
+      (large.e3 < large.e2
+        ? `, and ${large.e3 === 1 ? "one is" : `${large.e3} are`} left after the differentials d₂`
+        : "") +
       (large.bound < large.e3
         ? `. With the longer differentials that the published data force, the 2-primary part of ${P} has at most ` +
           `${powerOf2(large.bound)} elements: <a href="${LARGE.path}#bounds">concluded here</a>`
@@ -662,7 +674,10 @@ for (const [k, c] of STEM_CELLS) {
       '<th scope="col">Source</th></tr></thead><tbody>\n' +
       `${table}\n` +
       "</tbody></table></div>\n" +
-      `${elementsHtml(k)}${whyHtml(a.id, c.source)}${stemEntriesHtml(k)}\n${adamsHtml(k, vals.some((v) => leanOf(a, c, v.cand).lq))}` +
+      `${elementsHtml(k)}${whyHtml(a.id, c.source)}${stemEntriesHtml(k)}\n${adamsHtml(
+        k,
+        vals.some((v) => leanOf(a, c, v.cand).lq),
+      )}` +
       periodicHtml(k) +
       otherTheoriesHtml(k) +
       (uRows

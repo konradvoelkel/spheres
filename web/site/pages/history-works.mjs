@@ -17,12 +17,7 @@ const description =
 const surnames = (r) => r.authors.map((a) => a.split(" ").at(-1)).join(", ");
 const READING = { "not read": "not read", "no copy": "no copy found", "not recorded": "reading not recorded" };
 const remarks = (r) =>
-  [
-    r.original && "original source",
-    r.secondHand && "cited at second hand",
-    READING[r.reading],
-    r.told && "in the text",
-  ]
+  [r.original && "original source", r.secondHand && "cited at second hand", READING[r.reading], r.told && "in the text"]
     .filter(Boolean)
     .join(", ");
 const table = (rows) =>

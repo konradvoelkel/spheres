@@ -12,7 +12,9 @@ import { citeList } from "../sources.mjs";
 const PATH = "/real-forms/";
 const WHERE = "real forms";
 const LAST = 23;
-const [EXCEPTIONAL, CLASSICAL] = ["exceptional_real_forms", "classical_real_forms"].map((id) => B.real_forms.find((t) => t.id === id));
+const [EXCEPTIONAL, CLASSICAL] = ["exceptional_real_forms", "classical_real_forms"].map((id) =>
+  B.real_forms.find((t) => t.id === id),
+);
 const T = (s) => tex(s, false, WHERE);
 
 // ---- the values: cells of the compact atlases, integral and at 2 and 3
@@ -33,7 +35,8 @@ function groupsOf({ atlas, n }, i) {
   }
   return out;
 }
-const homotopy = (form, i) => (i === 1 ? { integral: fundamentalGroup(form) } : knownSum(form.factors.map((f) => groupsOf(f, i))));
+const homotopy = (form, i) =>
+  i === 1 ? { integral: fundamentalGroup(form) } : knownSum(form.factors.map((f) => groupsOf(f, i)));
 
 function valueHtml(v) {
   if (v.integral) return T(groupTex(v.integral));
@@ -48,13 +51,16 @@ for (const form of EXCEPTIONAL.forms.filter((f) => f.split)) {
     const there = c.view.sections.C2;
     const here = homotopy(form, c.source.a).integral;
     if (there?.fg && there.status === "proved" && here && !sameGroup(there.fg, here))
-      throw new Error(`real forms: π_${c.source.a} of ${form.name} is ${groupTex(here)}, in c2_exceptional ${there.latex}`);
+      throw new Error(
+        `real forms: π_${c.source.a} of ${form.name} is ${groupTex(here)}, in c2_exceptional ${there.latex}`,
+      );
   }
 }
 
 // ---- the tables
 const head = (cols) => `<thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead>`;
-const table = (cols, rows) => `<div class="tablewrap"><table>${head(cols)}<tbody>${rows.join("")}</tbody></table></div>\n`;
+const table = (cols, rows) =>
+  `<div class="tablewrap"><table>${head(cols)}<tbody>${rows.join("")}</tbody></table></div>\n`;
 const compactName = (n) => `${{ 2: "G", 4: "F" }[n] ?? "E"}_{${n}}`;
 const kind = (f) => (f.compactForm ? "compact" : f.split ? "split" : f.circles ? "Hermitian" : "");
 const TYPES = [2, 4, 6, 7, 8].map((n) => ({
@@ -90,12 +96,16 @@ const SO8 = [
   { name: "\\operatorname{SO}(8)", factors: [{ atlas: "classical_so", n: 8 }] },
   ...[1, 2, 3, 4].map((q) => ({
     name: `\\operatorname{SO}_0(${8 - q},${q})`,
-    factors: [{ atlas: "classical_so", n: 8 - q }, { atlas: "classical_so", n: q }],
+    factors: [
+      { atlas: "classical_so", n: 8 - q },
+      { atlas: "classical_so", n: q },
+    ],
   })),
   { name: "\\operatorname{SO}^*(8)", factors: [{ atlas: "classical_su", n: 4 }], circles: 1 },
 ];
 // degree 1 is a cell of the atlas here, since SO(p) is not simply connected and SO(2) is a circle; the circle of U(4) adds a ℤ
-const so8Value = (f, i) => knownSum([...f.factors.map((x) => groupsOf(x, i)), ...(f.circles && i === 1 ? [{ integral: [f.circles, []] }] : [])]);
+const so8Value = (f, i) =>
+  knownSum([...f.factors.map((x) => groupsOf(x, i)), ...(f.circles && i === 1 ? [{ integral: [f.circles, []] }] : [])]);
 const so8Table = table(
   [T("i"), ...SO8.map((f) => T(f.name))],
   Array.from({ length: LAST }, (_, k) => k + 1).map(
@@ -113,7 +123,15 @@ page(PATH, {
   sided: true,
   title: TITLE,
   description: DESCRIPTION,
-  ld: pageGraph({ path: PATH, title: TITLE, description: DESCRIPTION, trail: [["Atlases", "/"], ["Real forms", null]] }),
+  ld: pageGraph({
+    path: PATH,
+    title: TITLE,
+    description: DESCRIPTION,
+    trail: [
+      ["Atlases", "/"],
+      ["Real forms", null],
+    ],
+  }),
   body:
     `${crumbsNav('<a href="/">Atlases</a>', "Real forms")}\n<h1>Real forms of the simple groups</h1>\n` +
     `<p class="lede">One complex group can have several groups of real points: ${T("\\operatorname{SL}_n(\\mathbb{R})")} and ${T("\\operatorname{SU}(n)")} are both real forms of ` +
@@ -122,7 +140,10 @@ page(PATH, {
     `<h2 id="exceptional">The exceptional groups</h2><p>There are 17 real forms, 12 of them not compact. All are the real points of a simply connected complex group, and all are connected. ` +
     `The number in the name is ${T("d-\\dim K")}, where the group is homeomorphic to ${T("K\\times\\mathbb{R}^d")}. ` +
     `“Hermitian” means that ${T("K")} contains a circle in its centre. ${T("\\mathbb{Z}_n")} is a cyclic subgroup of the centre.</p>` +
-    table(["Type", "Real form", `Maximal compact subgroup ${T("K")}`, T("d"), "Real rank", "Kind"], TYPES.flatMap((t) => t.forms.map(listRow(t)))) +
+    table(
+      ["Type", "Real form", `Maximal compact subgroup ${T("K")}`, T("d"), "Real rank", "Kind"],
+      TYPES.flatMap((t) => t.forms.map(listRow(t))),
+    ) +
     sources(EXCEPTIONAL) +
     `<h2 id="homotopy">Their homotopy groups</h2><p>The groups ${T("\\pi_i")} for ${T(`1\\leq i\\leq${LAST}`)}. In degrees ${T("i\\geq2")} they are the direct sum over the simple factors of ` +
     `${T("K")}. In degree 1 they follow from the finite quotient; this step is ours. Where a factor is not known integrally, the parts at the primes 2 and 3 are given as far as the atlas has them ` +

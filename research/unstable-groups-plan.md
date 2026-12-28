@@ -454,7 +454,7 @@ Equal ranks do not prove that there is one isomorphism of all pages that respect
 - *The Leibniz rule* $d_r(x\circ Ey)=d_r(x)\circ y+x\circ d_r(Ey)$ for $x$ on $S^n$ in stem $s$ and $y$ on $S^{n+s-1}$: Proposition `prop:leibniz` of Baer 2026, which cites Bousfield and Kan (1973) and Ivanov, Mikhailov and Wu (2018). We have not read the proofs there. We use it only if $x$ and $y$ live to $E_r$. The other Leibniz rule, that of `research/stems-procedure.md` §11, is not used.
 - *That the map to $S/2$ is one of spectral sequences* (Mahowald; Theorem `thm:mah` there). Our algebraic map is computed from the resolutions; to 76 it is 0 on double suspensions (26,421 classes) and, where $H$ is not 0 stably (1,288 classes), its top cell is $H$.
 
-**The map to $S/2$ against Baer's.** The ranks agree with his `C2.csv` in all but nine places. In six of them our map is not 0 on the class of Hopf invariant one in stem $2^k-1$, whose image has filtration 0; his file leaves these out. The other three are $(5,52,8)$, $(7,54,8)$ and $(15,62,8)$, all with image in stem 49, filtration 7 of $S/2$. There his file has no row, so his map is read as 0. But by his own `H.csv` and `E.csv` a class in each has a Hopf invariant that is not 0 stably, and the top cell of the map is the stable $H$. So rows seem to be missing in his file; whether his results change by that we have not examined. From $(5,52,8)$ every differential whose rank both decide has rank 0 in both; at the other two places both leave the ranks open.
+**The map to $S/2$ against Baer's.** The ranks agree with his `C2.csv` in all but nine places. In six of them our map is not 0 on the class of Hopf invariant one in stem $2^k-1$, whose image has filtration 0; his file leaves these out. The other three are $(5,52,8)$, $(7,54,8)$ and $(15,62,8)$, all with image in stem 49, filtration 7 of $S/2$. There his file has no row, so his map is read as 0. But by his own `H.csv` and `E.csv` a class in each has a Hopf invariant that is not 0 stably, and the top cell of the map is the stable $H$. So rows seem to be missing in his file. His proof chains use the 0 in three places: for $d_2$ and $d_5$ on $(5,52,8)$ and for $d_2$ on $(7,54,8)$. No result of ours depends on it (§23).
 
 **Time.** On 16 threads: $E_2$ with all maps, compositions and the map to $S/2$ in 83 seconds and 2.7 GB, the differentials then in 64 seconds on one thread with 1.4 GB. No rule contradicts another one.
 
@@ -462,18 +462,62 @@ Equal ranks do not prove that there is one isomorphism of all pages that respect
 
 | | $d_2$ | $d_3$ | $d_4$ | $d_5$ | $d_6$ | $d_7$ | $d_8$ |
 |---|---|---|---|---|---|---|---|
-| equal and not 0 | 7,888 | 2,086 | 1,412 | 0 | 0 | 0 | 0 |
-| equal and 0 | 14,357 | 7,025 | 4,154 | 2,602 | 2,097 | 1,784 | 1,451 |
-| only we decide | 235 | 1,239 | 1,880 | 1,558 | 1,222 | 1,162 | 905 |
-| only Baer decides | 2 | 15 | 6 | 3 | 4 | 2 | 3 |
-| both open | 307 | 575 | 620 | 617 | 491 | 441 | 352 |
+| equal and not 0 | 7,888 | 2,095 | 1,416 | 0 | 0 | 0 | 0 |
+| equal and 0 | 14,357 | 7,025 | 4,156 | 2,604 | 2,099 | 1,786 | 1,454 |
+| only we decide | 410 | 1,463 | 2,043 | 1,752 | 1,322 | 1,267 | 1,015 |
+| only Baer decides | 2 | 6 | 0 | 1 | 2 | 0 | 0 |
+| both open | 132 | 351 | 457 | 423 | 391 | 336 | 242 |
+
+These are the numbers with our tables to stem + filtration 84, compared to 76. With tables to 76 only Baer decides in 13 places. One rule was added after the first count, which had 35: if $x$ survives to $E_r$ and not beyond, then $d_r(x)\ne0$.
 
 A rank of his counts as decided only if no open differential of an earlier page touches the place. Most places that only we decide lie near the end of his range, above stem + filtration 60. The test is not independent in everything: the rules are the same, and so may be the stable input.
 
-**What he decided by hand.** Of his 17 $d_3$ by contradiction (`python/stable/Contradiction3.txt`) our rules find 11, with the same rank: $(5,47,10)$, $(6,37,10)$, $(6,43,10)$, $(6,45,14)$, $(6,48,7)$, $(7,47,16)$, $(10,41,10)$, $(10,49,14)$, $(11,51,10)$, $(13,51,9)$ and $(14,47,11)$, as (sphere, stem, filtration). The other six stay open here: $(6,34,10)$, $(6,42,14)$, $(10,38,10)$, $(10,46,14)$, $(10,47,10)$ and $(14,36,7)$. Several more of the 35 places that only he decides rest on these, by his proof chains: $(6,48,14)$, $(6,56,18)$, $(10,52,14)$, $(14,50,11)$ and $(14,58,15)$, all $d_3$. His second list by hand, of $d_4$ (`Spurious4.txt`), was not compared line by line.
+**What he decided by hand.** Of his 17 $d_3$ by contradiction (`python/stable/Contradiction3.txt`) our rules find 14, with the same rank. The other three stay open here: $(10,38,10)$, $(10,46,14)$ and $(14,36,7)$, as (sphere, stem, filtration). §23 has an argument for each. The eleven places that only he decides are these three, $(10,52,14)$, $(14,50,11)$ and $(14,58,15)$, all $d_3$; $d_2$ on $(8,60,7)$ and $(8,61,5)$; $d_5$ and $d_6$ on $(24,41,3)$; $d_6$ on $(16,33,3)$. His second list by hand, of $d_4$ (`Spurious4.txt`), was not compared line by line.
 
 **A second test, against Toda's method.** For the 574 finite groups in the stems 1 to 32 that Toda, Mimura, Mori, Oda, Miyauchi and Mukai give, the classes that may survive to $E_9$ bound the order from above. In 563 the bound is the order, in 11 it is twice the order, and in none it is smaller.
 
-**Without the Leibniz rule** (`--naturality-only`) no rank is different either, but 3,734 places that Baer decides stay open instead of 35, and 547 of the 574 orders come out.
+**Without the Leibniz rule** (`--naturality-only`) no rank is different either, but 3,734 places that Baer decides stay open (with tables to 76, before the rule added later), and 547 of the 574 orders come out.
 
-**What stays open.** Differentials from $d_9$ on; the places in the table; the names of the classes, so the scripts `scripts/stems/unstable_*.py` still start from Baer's pages. No value of the atlas rests on this section.
+**What stays open.** Differentials from $d_9$ on, and the places in the table.
+
+## 23. The groups of the atlas from our own pages (2026-12-28)
+
+The scripts of §§7 to 14 start from the classes and differentials of `programs/unstable-ext`. `scripts/stems/unstable_own.py` reads them; Baer's archive can be given in their place, for comparison. The tables go to stem + filtration 84, because in high filtration the targets from the stems 46 to 51 lie beyond 76. That takes 19 minutes for $E_2$ and the compositions and 5 for the differentials.
+
+**Result.** Every group and every order in the tables that rest on these scripts comes out as before, or is untouched; none is contradicted. `scripts/tables/unstable_compare_sources.py` compares the dimensions, the ranks of $h_0$, $E$, $H$, $P$ and the bounds for the orders in each cell.
+
+| Table | Cells | |
+|---|---|---|
+| `unstable_groups_stems_33_50` | 439 | 402 derived again by `unstable_propagation.py`; 37 rest on §§14 to 17 |
+| `unstable_last_page_groups_stems_36_45` | 25 | all derived again |
+| `unstable_compared_groups_stems_34_49` | 32 | all derived again, with the same output line by line |
+| `baer_order_two_stems_36_48` | 12 | same page, same order |
+| `exact_orders_stems_34_50` | 44 | 22 follow from the exact sequences alone; for 22 the bounds are those that Baer's page gives, and the inputs of §17 are needed as before |
+| `baer_orders_stems_33_50` | 121 | his printed ranges, a citation; ours agree, in 64 cells they are narrower |
+
+The 37 groups are those that the test names in `OTHERWISE`. For each of them the page, the maps and the bounds are the same from both sources, so the arguments of §§14 to 17 read the same on our page. They have not been carried out again.
+
+**Places that our rules leave open and the groups need.**
+
+- The orders of the groups decide $d_4$ on $(13,30,5)$ to $(16,30,5)$, $(8,37,6)$ and $(14,42,7)$, as before, and also $d_3$ on $(10,38,10)$ and $(10,46,14)$, which Baer entered by hand. The program checks this: without these differentials the page of the target is too large for the exact sequences.
+- $d_3$ on $(14,36,7)$, entered by hand too: the target $(14,35,10)$ detects $[\iota_{14},\eta^2\bar\kappa]=[\iota_{14},\eta^2]\circ\bar\kappa$, and $[\iota_n,\eta^2]=0$ for $n\equiv2\pmod 4$ (Hilton and Whitehead; Golasiński and Mukai (2.2)). So the target is hit, and one differential only can do it.
+- In $(10,24,5)$, $(18,32,5)$, $(26,40,5)$ and $(34,48,5)$ the rank is known and the kernel not. It is the class with $H=0$, by the argument in the program.
+- $(24,41)$: $d_5$ and $d_6$ from filtration 3 stay open. The atlas has this group from §17, not from the page alone. $(14,50,11)$ touches only orders for which the atlas has a range.
+
+**What stays external.** The stable differentials of the sphere and of $S/2$ by Lin, Wang and Xu; two stable extensions by 2 by Isaksen, Wang and Xu; the known groups of the literature; the arguments by hand in `unstable_propagation.py` (`PERMANENT`, `NOT_HIT`, `ORDER_IN_J`, `KERNEL_CASE`) and in §§14 to 17. None of Baer's decisions by hand is an input.
+
+**The neighbour program** (`unstable_neighbours.py`) with the same known groups: no known group is excluded from either source, and no cell with one group left has another one from the other source. One group is left in 853 cells from our pages, in 821 from Baer's. In $(10,37)$, $(11,37)$ and $(14,35)$ only his page settles it, because this program does not use the decisions about $(10,38,10)$ and $(14,36,7)$ above.
+
+**The three rows** that seem to be missing in Baer's map to $S/2$, $(5,52,8)$, $(7,54,8)$ and $(15,62,8)$: `unstable-pages` was run to 76 with these rows taken out of our map as well. The output is the same line by line. So no differential of ours depends on them, in either direction.
+
+**Not in the atlas.** Our pages decide more than Baer's near the stem 49, and the propagation then gives seven groups that the atlas does not have:
+
+| $(n,s)$ | $\pi_{n+s}(S^n)$ at 2 |
+|---|---|
+| $(10,43)$ | $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^5$ |
+| $(7,49)$, $(9,49)$ | $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^4$ |
+| $(8,49)$ | $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$ |
+| $(7,50)$, $(9,50)$ | $\mathbb{Z}/8\oplus\mathbb{Z}/2$ |
+| $(8,50)$ | $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^2$ |
+
+`unstable_neighbours.py`, which does not use the propagation, finds the five in the rows of $S^7$, $S^9$ and $(8,50)$ too; for $(8,49)$ it leaves four groups, this one among them, and leaves out $(10,43)$. Both programs start from the same differentials, which nobody else has. So these are candidates, not values. The propagation also gives $(21,45)$, from both sources: $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^7$.

@@ -28,7 +28,7 @@
 | 2000 | Higher Chow groups and étale cohomology | – | Voevodsky, Vladimir et al., Cycles, transfers, and motivic homology theories. Princeton, NJ: Princeton University Press. Ann. Math. Stud. 143, 239-254 (2000). | – | read, P |
 | 2000 | Relative cycles and Chow sheaves | Voevodsky | Voevodsky, Vladimir et al., Cycles, transfers, and motivic homology theories. Princeton, NJ: Princeton University Press. Ann. Math. Stud. 143, 10-86 (2000). | – | introduction read |
 | 2002 | The spectral sequence relating algebraic $K$-theory to motivic cohomology | Friedlander | Ann. Sci. Éc. Norm. Supér. (4) 35, No. 6, 773-875 (2002). | [doi](https://doi.org/10.1016/S0012-9593(02)01109-6) | partly read |
-| 2003 | On the Grayson spectral sequence | – | Proc. Steklov Inst. Math. 241, 202-237 (2003); translation from Tr. Mat. Inst. Im. V. A. Steklova 241, 218-253 (2003). | – | partly read |
+| 2003 | On the Grayson spectral sequence | – | Proc. Steklov Inst. Math. 241, 202-237 (2003); translation from Tr. Mat. Inst. Im. V. A. Steklova 241, 218-253 (2003). | – | partly read; P: §3 and Theorem 6.1 (preprint) |
 | 2006 | Norm varieties | Joukhovitski | J. Pure Appl. Algebra 206, No. 1-2, 245-276 (2006). | [doi](https://doi.org/10.1016/j.jpaa.2005.12.012) | introduction read |
 
 ## 2. Not obtained: 76 entries

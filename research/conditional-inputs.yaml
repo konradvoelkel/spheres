@@ -4192,7 +4192,7 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, all lines of the stems 91 to 128; map_S0_to_tmf.csv'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
-      - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Theorem 1.1: theta_6 exists'}
+      - {ref: 'Lin, Wang, Xu, arXiv 2412.10879v2', locator: 'Theorem 1.4: h_6^2 survives, so theta_6 exists'}
       - {ref: 'Behrens, Hill, Hopkins, Mahowald, arXiv 1708.06854v4', locator: 'p. 46: eta_7 exists (after Mahowald); Proposition 12.1'}
       - {ref: 'this atlas', locator: 'research/stems-push.md §22 (the five differentials, and the stems 126 and 127), §18 (the weights), §§11 to 14; scripts/tables/ext_published_ranges.py, SETTLED, PERMANENT, BY_WEIGHT, HIT and NOT_HIT'}
     checked:

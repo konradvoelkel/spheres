@@ -14,7 +14,12 @@ const bundle = {
     { id: "b", citations: [{ ref: "New2020" }, { ref: "New2020" }] },
   ],
   errata: [
-    { id: "e", correction: { ref: "Old1950" }, sources: [{ ref: "Old1950" }], resolution: { by: [{ ref: "New2020" }] } },
+    {
+      id: "e",
+      correction: { ref: "Old1950" },
+      sources: [{ ref: "Old1950" }],
+      resolution: { by: [{ ref: "New2020" }] },
+    },
   ],
 };
 

@@ -37,6 +37,7 @@ authors, DOI and licence.
 | `katex` | 0.19.1 | MIT |
 | `playwright` | 1.65.1 | Apache-2.0 |
 | `playwright-core` | 1.65.1 | Apache-2.0 |
+| `prettier` | 3.10.3 | MIT |
 
 ### Python (`uv.lock`)
 

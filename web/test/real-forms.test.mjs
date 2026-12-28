@@ -1,11 +1,27 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fundamentalGroup, groupTex, invariantFactors, knownSum, partAt, sameGroup, sumGroups } from "../lib/real-forms.mjs";
+import {
+  fundamentalGroup,
+  groupTex,
+  invariantFactors,
+  knownSum,
+  partAt,
+  sameGroup,
+  sumGroups,
+} from "../lib/real-forms.mjs";
 
 test("a direct sum is written with its invariant factors", () => {
   assert.deepEqual(invariantFactors([2, 3, 4, 2]), [12, 2, 2]);
   assert.deepEqual(invariantFactors([289, 17, 4]), [1156, 17]);
-  assert.equal(groupTex(sumGroups([[1, [2]], [0, [3, 4]]])), "\\mathbb{Z}\\oplus \\mathbb{Z}/12\\oplus \\mathbb{Z}/2");
+  assert.equal(
+    groupTex(
+      sumGroups([
+        [1, [2]],
+        [0, [3, 4]],
+      ]),
+    ),
+    "\\mathbb{Z}\\oplus \\mathbb{Z}/12\\oplus \\mathbb{Z}/2",
+  );
   assert.equal(groupTex([2, []]), "\\mathbb{Z}^{2}");
   assert.equal(groupTex([0, [3, 4, 3, 4]]), "(\\mathbb{Z}/12)^{2}");
   assert.equal(groupTex([0, []]), "0");

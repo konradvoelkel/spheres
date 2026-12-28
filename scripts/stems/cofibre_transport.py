@@ -98,7 +98,15 @@ TOGETHER = {
     "O": ("complexes", "products", "orders"),
     "P": ("products",),
 }
-LATER_INPUTS = ("complexes", "products", "groups", "orders", "d2")
+LATER_INPUTS = (
+    "complexes",
+    "products",
+    "groups",
+    "orders",
+    "d2",
+    "mmf",
+    "tmf",
+)
 for size in range(1, len(TOGETHER) + 1):
     for names in combinations(sorted(TOGETHER), size):
         used_by = {x for name in names for x in TOGETHER[name]}

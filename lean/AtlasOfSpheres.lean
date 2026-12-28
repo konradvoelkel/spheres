@@ -197,6 +197,7 @@ import AtlasOfSpheres.Theory.Presheaf.SPshPointed
 import AtlasOfSpheres.Theory.Presheaf.SPshMaps
 import AtlasOfSpheres.Theory.Presheaf.SPshHomotopy
 import AtlasOfSpheres.Theory.Presheaf.SPshCylinder
+import AtlasOfSpheres.Theory.Presheaf.SPshPlus
 import AtlasOfSpheres.Theory.Presheaf.SPshStableFrame
 import AtlasOfSpheres.Theory.Motivic.MotivicFibrant
 import AtlasOfSpheres.Theory.Simplicial.PointedPaths
@@ -247,6 +248,7 @@ import AtlasOfSpheres.Theory.Motivic.AffinePoints
 import AtlasOfSpheres.Theory.Motivic.MotivicMayerVietoris
 import AtlasOfSpheres.Theory.Motivic.SteinbergRelation
 import AtlasOfSpheres.Theory.Motivic.MotivicSteinberg
+import AtlasOfSpheres.Theory.Motivic.MotivicSteinbergNull
 import AtlasOfSpheres.Theory.Motivic.ComponentsPresheaf
 import AtlasOfSpheres.Theory.Motivic.SphereContraction
 import AtlasOfSpheres.Theory.Motivic.GmSmashContraction

@@ -53,13 +53,13 @@ It starts knowing nothing but the stable differentials in STABLE and that the id
 
 What is not known is a set that is too large, never a zero. These rules shorten the sets until nothing changes:
 
-- on one sphere: the differentials are linear, defined modulo earlier boundaries, and their values are permanent cycles;
+- on one sphere: the differentials are linear, defined modulo earlier boundaries, and their values are permanent cycles; if $x$ survives to $E_r$ and not beyond, then $d_r(x)\ne0$;
 - naturality for $E$, $H$, $P$ and the map to $S/2$, in both directions;
 - the Leibniz rule $d_r(x\circ Ey)=d_r(x)\circ y+x\circ d_r(Ey)$ for $x$ on $S^n$ in stem $s$ and $y$ on $S^{n+s-1}$, both alive on $E_r$, in both directions. It is Proposition `prop:leibniz` of Baer 2026, which cites Bousfield and Kan and Ivanov, Mikhailov and Wu; we have not read the proofs there.
 
 `--naturality-only` leaves out the last rule. If two rules contradict each other, the program says so and ends with status 1. A place of dimension above 8 is left out, and what goes there counts as unknown (to 76 there is one).
 
-STABLE is written by `scripts/stems/unstable_input.py` from the published data of Lin, Wang and Xu. OUT has a line for each class: sphere (0 is $S/2$), stem, filtration, the class (bits over the basis), `life`, `end`, `hit`, and the sets of the pages that are not decided. Nothing is said about $d_9$ and later ones.
+STABLE is written by `scripts/stems/unstable_input.py` from the published data of Lin, Wang and Xu. OUT has a line for each class: sphere (0 is $S/2$), stem, filtration, the class (bits over the basis), `life`, `end`, `hit`, and the sets of the pages that are not decided. Nothing is said about $d_9$ and later ones. `scripts/stems/unstable_own.py` reads this file, and the scripts for the groups in the stems 33 to 50 start from it; they need TOP = 84.
 
 ## Compared with other programs
 

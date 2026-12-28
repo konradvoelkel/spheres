@@ -11,6 +11,7 @@ import { SPHERE_NS, sphereUrl, STEM_PAGE } from "./group-index.mjs";
 import { OG, OG_DIR, page } from "./frame.mjs";
 import { PROVED_JSON } from "./lean-report.mjs";
 import { EXT_FILES, LARGE, LAST_STEM } from "./ext.mjs";
+import { securityTxt } from "../lib/security-txt.mjs";
 
 page("/404/", {
   title: "Not found",
@@ -51,7 +52,23 @@ cpSync(DATA_DIR, join(OUT, "data"), { recursive: true });
 for (const f of ["cells.schema.json", "page.schema.json"]) cpSync(join(ROOT, "schema", f), join(OUT, "data", f));
 // the Ext tables, as the repository has them (SPEC §13.38)
 mkdirSync(join(OUT, "data/ext"), { recursive: true });
-for (const f of [...new Set(Object.values(EXT_FILES)), LARGE.table, "stem-bounds-2.json", "stem-ranges-lwx-2.json", "cmot-timing.json", "algnov-timing.json", "classical-2.json", "motivic-c-2.json", "motivic-r-2.json", "motivic-r-adams-2.json", "c2-guillou-isaksen.json", "c2-adams-2.json", "motivic-c-adams-2.json", "low-stems-2.json"]) cpSync(join(ROOT, "data/ext", f), join(OUT, "data/ext", f));
+for (const f of [
+  ...new Set(Object.values(EXT_FILES)),
+  LARGE.table,
+  "stem-bounds-2.json",
+  "stem-ranges-lwx-2.json",
+  "cmot-timing.json",
+  "algnov-timing.json",
+  "classical-2.json",
+  "motivic-c-2.json",
+  "motivic-r-2.json",
+  "motivic-r-adams-2.json",
+  "c2-guillou-isaksen.json",
+  "c2-adams-2.json",
+  "motivic-c-adams-2.json",
+  "low-stems-2.json",
+])
+  cpSync(join(ROOT, "data/ext", f), join(OUT, "data/ext", f));
 // /favicon.ico at the root, where browsers and crawlers look for it without asking the page
 cpSync(join(ROOT, "web/assets/favicon.ico"), join(OUT, "favicon.ico"));
 // The write path's endpoints and the moderation are no pages for search engines.
@@ -62,6 +79,9 @@ writeFileSync(
     : "User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\nDisallow: /api/\nDisallow: " +
         `/mod/\nSitemap: ${ORIGIN}/sitemap.xml\n`,
 );
+// The server answers 404 on every other path that begins with a dot (role spheres of the server repository).
+mkdirSync(join(OUT, ".well-known"), { recursive: true });
+writeFileSync(join(OUT, ".well-known/security.txt"), securityTxt(ORIGIN, REPO));
 // /llms.txt (llmstxt.org): where programs and agents find the data, rather than scraping the pages
 // (SPEC §13.26). It promises /stem/<k>/ for every k of a range: the stems are that range, without a
 // gap (checked below).

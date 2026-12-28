@@ -92,9 +92,9 @@ export const statusBadge = (s, own = false) =>
   s === "proved" && own
     ? OWN_BADGE
     : s === "proved"
-    ? '<span class="badge proved" title="The cited source proves it. Whether Lean proves it is a separate badge, ' +
-      '&quot;proved in Lean&quot;.">proved in the literature</span>'
-    : `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
+      ? '<span class="badge proved" title="The cited source proves it. Whether Lean proves it is a separate badge, ' +
+        '&quot;proved in Lean&quot;.">proved in the literature</span>'
+      : `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
 
 /** What an open item settles all the same (SPEC §2.3.3): "order", "order bounds" or "bound"; "" for none. */
 export function settledNoun(it) {

@@ -3,7 +3,8 @@ Claude unless --real-claude is given (that one costs money: ask Konrad first).
 
     uv run python -m service.dev [--port 8796] [--dist dist] [--state build/dev-state] [--repo .]
 
-No basic auth here: /mod/ is open on 127.0.0.1 for local testing only.
+No basic auth here: /mod/ is open on 127.0.0.1 for local testing only. Every answer carries the
+Content-Security-Policy of the live site, so the browser tests run under it.
 """
 
 from __future__ import annotations
@@ -24,6 +25,15 @@ from service.mod import Mod, secret_of
 from service.store import Ledger, Store
 from service.web import App
 
+# As the web server sends it (role spheres of the server repository): change both together, here first.
+# The last two directives are the Trusted Types (SPEC §6.5): only web/assets/html.js writes HTML.
+CSP = (
+    "default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; "
+    "style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; "
+    "form-action 'self'; frame-ancestors 'none'; "
+    "require-trusted-types-for 'script'; trusted-types spheres"
+)
+
 
 def make_handler(
     app: App, mod: Mod, dist: Path
@@ -33,6 +43,10 @@ def make_handler(
 
         def log_message(self, *args: Any) -> None:
             pass
+
+        def end_headers(self) -> None:
+            self.send_header("Content-Security-Policy", CSP)
+            super().end_headers()
 
         def do_GET(self) -> None:
             path = urllib.parse.urlsplit(self.path).path

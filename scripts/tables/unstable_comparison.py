@@ -1,4 +1,4 @@
-"""Groups that Baer's last pages leave between two, settled by a comparison.
+"""Groups that the last pages leave between two, settled by a comparison.
 
 research/unstable-groups-plan.md §8. `scripts/stems/unstable_groups.py` lists
 the groups that the last page of one sphere allows. Here a cell is compared with
@@ -9,9 +9,10 @@ such a homomorphism exists. On S^3 no element has order 8 (James 1957).
 
     uv run python scripts/tables/unstable_comparison.py DIR [--write FILE]
 
-DIR is the unpacked archive adams-ehp-v1.0.0 (doi 10.5281/zenodo.22820890).
+DIR holds the tables of our own programs (`unstable_own`); to compare, it can
+be Baer's unpacked archive adams-ehp-v1.0.0 (doi 10.5281/zenodo.22820890).
 Prints for each cell the groups before and after, and for each differential
-longer than Baer's last, d_8, that the degrees allow, what excludes it: a map
+longer than d_8 that the degrees allow, what excludes it: a map
 under which its target stays nonzero, or a reason why its sources are cycles.
 --write saves the pages the test uses.
 """
@@ -26,6 +27,7 @@ from pathlib import Path
 from typing import TypedDict
 
 import unstable_groups as ug
+from unstable_own import last_page
 
 type Cell = tuple[int, int]
 type Row = dict[str, str]
@@ -212,15 +214,14 @@ def compare(
 
 
 class Data:
-    """Baer's last page with the maps on it."""
+    """The last page with the maps on it."""
 
-    def __init__(self, chart: Path) -> None:
+    def __init__(self, chart: Iterable[Row]) -> None:
         self.row: dict[str, Row] = {}
         self.cells: dict[Cell, list[str]] = defaultdict(list)
-        with chart.open() as file:
-            for r in csv.DictReader(file):
-                self.row[r["name"]] = r
-                self.cells[int(r["n"]), int(r["stem"])].append(r["name"])
+        for r in chart:
+            self.row[r["name"]] = r
+            self.cells[int(r["n"]), int(r["stem"])].append(r["name"])
 
     def degree(self, x: str) -> tuple[int, int, int]:
         r = self.row[x]
@@ -320,16 +321,17 @@ class Data:
         for cell, log in UNSTABLE.items():
             assert len(self.cells[cell]) == log, cell
 
-    def check_products(self, table: Path) -> None:
-        """The products of PRODUCTS are in the published table, and their
-        factors lie on last pages without a longer differential."""
-        want = {(*factors, x) for x, factors in PRODUCTS.items()}
-        with table.open() as file:
-            want -= {
-                (r["factor1"], r["factor2"], r["result"])
-                for r in csv.DictReader(file)
-            }
-        assert not want
+    def check_products(self, folder: Path) -> None:
+        """The products of PRODUCTS are in the table of compositions (the
+        places have dimension 1 on E_2), and their factors lie on last pages
+        without a longer differential."""
+        his = folder / "data" / "compositions.csv"
+        for x, (a, b) in PRODUCTS.items():
+            y, z = a.split("_"), b.split("_")
+            want = (a, b, x) if his.exists() else (*y, "0", *z[1:], "0", "0")
+            path = his if his.exists() else folder / "compositions.csv"
+            with path.open() as file:
+                assert any(tuple(r) == want for r in csv.reader(file)), x
         for a, b in PRODUCTS.values():
             n, s, _ = self.degree(a)
             m, t, _ = self.degree(b)
@@ -343,9 +345,9 @@ def main() -> None:
     parser.add_argument("dir", type=Path)
     parser.add_argument("--write", type=Path)
     args = parser.parse_args()
-    data = Data(args.dir / "charts" / "data" / "E8_76.csv")
+    data = Data(last_page(args.dir))
     data.check_orders()
-    data.check_products(args.dir / "data" / "compositions.csv")
+    data.check_products(args.dir)
     cases = {cell: data.case(cell) for cell in sorted(CELLS)}
     for cell, case in cases.items():
         before, after = compare(cell, case)

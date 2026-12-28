@@ -281,7 +281,10 @@ function sectionNav(title, body, jumps) {
     let id = /\bid="([^"]+)"/.exec(attrs)?.[1];
     const given = Boolean(id);
     if (!given) {
-      const words = untilStable(untilStable(label, /<annotation[\s\S]*?<\/annotation>/g), /<[^>]+>/g).replace(/&[^;]+;/g, "");
+      const words = untilStable(untilStable(label, /<annotation[\s\S]*?<\/annotation>/g), /<[^>]+>/g).replace(
+        /&[^;]+;/g,
+        "",
+      );
       id = words
         .normalize("NFKD")
         .toLowerCase()
@@ -340,7 +343,8 @@ function head(path, name, { title, description, canonical, noindex }, { content,
   const meta = (key, value) => `<meta name="${key}" content="${value}">`;
   const og = (key, value) => `<meta property="og:${key}" content="${value}">`;
   const image = ogImage(path);
-  const [, gridData, gridNext] = /<table id="grid"[^>]* data-src="([^"]+)"(?: data-next="([^"]+)")?/.exec(content) ?? [];
+  const [, gridData, gridNext] =
+    /<table id="grid"[^>]* data-src="([^"]+)"(?: data-next="([^"]+)")?/.exec(content) ?? [];
   // the page's own JSON in the head too, so a program or agent that reads the HTML finds it without guessing
   const json = path === "/404/" ? null : dataHref(path);
   const lines = [

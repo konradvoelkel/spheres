@@ -8,7 +8,18 @@ test("the orders of the image of J are those of the table (Ravenel 2003, Theorem
 
 test("a_n is twice the denominator of B_2n / 2n", () => {
   // B_2 … B_20 as [numerator, denominator]
-  const B = [[1, 6], [-1, 30], [1, 42], [-1, 30], [5, 66], [-691, 2730], [7, 6], [-3617, 510], [43867, 798], [-174611, 330]];
+  const B = [
+    [1, 6],
+    [-1, 30],
+    [1, 42],
+    [-1, 30],
+    [5, 66],
+    [-691, 2730],
+    [7, 6],
+    [-3617, 510],
+    [43867, 798],
+    [-174611, 330],
+  ];
   const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
   B.forEach(([p, q], i) => {
     const n = i + 1;
@@ -17,7 +28,11 @@ test("a_n is twice the denominator of B_2n / 2n", () => {
 });
 
 test("the factors: 264 = 8 · 3 · 11, and 27 in stem 35", () => {
-  assert.deepEqual(factorsOfJ(5), [[2, 3], [3, 1], [11, 1]]);
+  assert.deepEqual(factorsOfJ(5), [
+    [2, 3],
+    [3, 1],
+    [11, 1],
+  ]);
   assert.equal(exponentInJ(3, 9), 3);
   assert.equal(exponentInJ(5, 3), 0);
 });

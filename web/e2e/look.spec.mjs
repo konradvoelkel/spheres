@@ -134,7 +134,18 @@ test("tables: no column of short words is squeezed, at desktop and phone width",
 });
 
 // Long lists as lines that open, with the sections beside them (SPEC §13.31).
-for (const area of ["ext", "open", "lean", "tools", "techniques", "notes", "corrections", "refs", "contribute", "about"])
+for (const area of [
+  "ext",
+  "open",
+  "lean",
+  "tools",
+  "techniques",
+  "notes",
+  "corrections",
+  "refs",
+  "contribute",
+  "about",
+])
   test(`backdrop of /${area}/: beside the introduction, never under it, not on a phone or on paper`, async ({
     page,
     baseURL,
@@ -153,7 +164,11 @@ for (const area of ["ext", "open", "lean", "tools", "techniques", "notes", "corr
       // every paragraph between the heading and the first section that begins beside the drawing
       const end = await page.evaluate(() => {
         const intro = [];
-        for (let e = document.querySelector("main h1").nextElementSibling; e && !e.matches("h2, section"); e = e.nextElementSibling)
+        for (
+          let e = document.querySelector("main h1").nextElementSibling;
+          e && !e.matches("h2, section");
+          e = e.nextElementSibling
+        )
           intro.push(...(e.matches("p") ? [e] : e.querySelectorAll("p")));
         const bottom = document.querySelector(".backdrop").getBoundingClientRect().bottom;
         const boxes = intro.map((p) => p.getBoundingClientRect()).filter((p) => p.top < bottom);

@@ -103,7 +103,16 @@ const list = (c) =>
     .filter((x) => x.coweight === c)
     .map((x) => {
       const r = x.length;
-      const parts = r === null ? "x/ρ, x/ρ², … (end not computed)" : r === 1 ? "—" : r === 2 ? "x/ρ" : r === 3 ? "x/ρ, x/ρ²" : `x/ρ, …, x/${power("ρ", r - 1)}`;
+      const parts =
+        r === null
+          ? "x/ρ, x/ρ², … (end not computed)"
+          : r === 1
+            ? "—"
+            : r === 2
+              ? "x/ρ"
+              : r === 3
+                ? "x/ρ, x/ρ²"
+                : `x/ρ, …, x/${power("ρ", r - 1)}`;
       return (
         `<tr id="${x.id}"><th scope="row">${esc(label(x))}</th><td>(${x.stem}, ${x.f}, ${minus(x.w)})</td><td>${parts}</td>` +
         `<td>${r === null ? "" : `d<sub>${r}</sub>(x/${power("ρ", r)}) = ${esc(x.target)}`}</td><td>${product(x, 0)}</td><td>${product(x, 1)}</td></tr>`
@@ -144,7 +153,8 @@ for (const cell of A.pages.flatMap((p) => p.cells)) {
     if (!["proved", "announced"].includes(v.x.status) || (v.key !== "Z" && v.key !== "completion:2")) continue;
     const n = groupLength(v.x.plain);
     if (n === null) continue;
-    if (n > bound[0] + bound[1]) throw new Error(`ext: the C₂-equivariant group in (${s}, ${w}) is larger than Ext allows`);
+    if (n > bound[0] + bound[1])
+      throw new Error(`ext: the C₂-equivariant group in (${s}, ${w}) is larger than Ext allows`);
     lengths.set(`${s},${s - w}`, n);
     // a lower bound from elsewhere (status open_unknown) is not where the value comes from
     const from = cell.cands
@@ -175,7 +185,10 @@ const countTable = (cs) =>
   '<div class="tablewrap"><table><thead><tr><th scope="col">Stem</th>' +
   cs.map((c) => `<th scope="col"><abbr title="coweight ${minus(c)}">${minus(c)}</abbr></th>`).join("") +
   "</tr></thead><tbody>" +
-  Array.from({ length: LAST + 1 }, (_, s) => `<tr><th scope="row">${s}</th>${cs.map((c) => count(s, c)).join("")}</tr>`).join("") +
+  Array.from(
+    { length: LAST + 1 },
+    (_, s) => `<tr><th scope="row">${s}</th>${cs.map((c) => count(s, c)).join("")}</tr>`,
+  ).join("") +
   "</tbody></table></div>\n";
 
 // ---------- the Adams spectral sequence and the groups ----------
@@ -217,7 +230,8 @@ for (const cell of A.pages.flatMap((p) => p.cells)) {
     const known = exponents(v.x.plain);
     const possible = field(r, "possible");
     if (!known || !possible) continue;
-    if (!possible.some((g) => g.join() === known.join())) throw new Error(`ext: the last page over C₂ excludes the group of the atlas in (${s}, ${w})`);
+    if (!possible.some((g) => g.join() === known.join()))
+      throw new Error(`ext: the last page over C₂ excludes the group of the atlas in (${s}, ${w})`);
     if (cell.cands.some((x) => [ENTERED, ON_CELLS].includes(x.root ?? x.origin_id))) continue;
     tested[possible.length === 1 ? "forced" : "among"] += 1;
     break;
@@ -231,8 +245,13 @@ const groupCell = (s, c) => {
   const free = field(r, "rank") ? "ℤ₂" : "";
   const sum = (g) => (free ? (g.length ? `${free} ⊕ ${groupText(g)}` : free) : groupText(g));
   const possible = field(r, "possible");
-  const text = possible.length > SHOWN ? `${possible.length} groups of order 2${supNum(field(r, "log2_order"))}` : possible.map(sum).join(" or ");
-  return inAtlas.has(`${s},${c}`) ? `<td><a href="${cellUrl("c2_stable", null, {}, { s, w: s - c })}">${text}</a></td>` : `<td>${text}</td>`;
+  const text =
+    possible.length > SHOWN
+      ? `${possible.length} groups of order 2${supNum(field(r, "log2_order"))}`
+      : possible.map(sum).join(" or ");
+  return inAtlas.has(`${s},${c}`)
+    ? `<td><a href="${cellUrl("c2_stable", null, {}, { s, w: s - c })}">${text}</a></td>`
+    : `<td>${text}</td>`;
 };
 const GROUP_STEMS = [...new Set(ADAMS.rows.map((r) => field(r, "stem")))].sort((a, b) => a - b);
 const groupTable = (cs) =>
@@ -263,15 +282,22 @@ const lastPage = (c) =>
   ADAMS.rows
     .filter((r) => field(r, "coweight") === c && field(r, "classes").length)
     .map((r) => {
-      const classes = [...Map.groupBy(field(r, "classes"), ([f]) => f)].map(([f, xs]) => `<b>${f}:</b> ${xs.map(([, x]) => esc(anyText(x))).join(", ")}`).join("; ");
+      const classes = [...Map.groupBy(field(r, "classes"), ([f]) => f)]
+        .map(([f, xs]) => `<b>${f}:</b> ${xs.map(([, x]) => esc(anyText(x))).join(", ")}`)
+        .join("; ");
       return `<tr><th scope="row">${field(r, "stem")}</th><td>${classes}</td><td>2<sup>${field(r, "log2_order")}</sup></td></tr>`;
     })
     .join("") +
   "</tbody></table></div></details>\n";
 const open = ADAMS.decided
-  .map(([page_, c, s, f, x, y]) => `<li>d<sub>${page_}</sub> of ${esc(anyText(x))} in ${degree(c, s, f)} has no term ${esc(anyText(y))}</li>`)
+  .map(
+    ([page_, c, s, f, x, y]) =>
+      `<li>d<sub>${page_}</sub> of ${esc(anyText(x))} in ${degree(c, s, f)} has no term ${esc(anyText(y))}</li>`,
+  )
   .join("");
-const note = REPO ? `<a href="${REPO}/blob/${B.version.commit}/research/ext-c2-groups.md">a note</a>` : "the note <code>research/ext-c2-groups.md</code>";
+const note = REPO
+  ? `<a href="${REPO}/blob/${B.version.commit}/research/ext-c2-groups.md">a note</a>`
+  : "the note <code>research/ext-c2-groups.md</code>";
 const adamsPart =
   `<h2 id="adams">The Adams spectral sequence</h2><p class="computed-line">${COMPUTED_BADGE} Computed by us in coweights −1 to 8 and stems 1 to 25, with values and theorems from two papers. Nobody has refereed it.</p>` +
   "<p>A differential d<sub>r</sub> is one linear map on both parts together. It commutes with ρ, with the map to the classical spectral sequence and with the transfer back from it, and it satisfies the Leibniz rule for products with Ext over ℝ, where " +
@@ -314,7 +340,9 @@ const printed = (t) => {
   const misprint = MISPRINTS[t.table];
   return (
     `<h3 id="table-${t.table}">${t.title}</h3><p>${read(t.locator)}. ${FOUND[t.table]}` +
-    (misprint ? ` The row ${misprint[0]} is shown as printed; it has <a href="${idUrl(misprint[1])}">a misprint</a>, and the target should be ${m(misprint[2])}.` : "") +
+    (misprint
+      ? ` The row ${misprint[0]} is shown as printed; it has <a href="${idUrl(misprint[1])}">a misprint</a>, and the target should be ${m(misprint[2])}.`
+      : "") +
     '</p><div class="tablewrap"><table class="ext-stems"><thead><tr><th scope="col">Stem, filtration, coweight</th><th scope="col">Class</th>' +
     `${page_ ? '<th scope="col">Page</th>' : ""}<th scope="col">${t.kind === "extension" ? `Times ${FACTOR[t.table]}` : "Differential"}</th></tr></thead><tbody>` +
     t.rows
@@ -377,7 +405,8 @@ page(PATH, {
     `<h3 id="counts-positive">Coweights 2 to ${COUNT_COWEIGHTS.at(-1)}</h3>${countTable(COUNT_COWEIGHTS.filter((c) => c >= 2))}` +
     `<h2 id="chart">Charts</h2><p>${COWEIGHTS.map((c) => `<a href="#coweight-${c}">Coweight ${minus(c)}</a>`).join(", ")}.</p>\n` +
     COWEIGHTS.map(
-      (c) => `<h3 id="coweight-${c}">Coweight ${minus(c)}</h3>${extChart(drawn(c), 0, T.stems_to)}<details><summary>The classes of coweight ${minus(c)}</summary>${list(c)}</details>`,
+      (c) =>
+        `<h3 id="coweight-${c}">Coweight ${minus(c)}</h3>${extChart(drawn(c), 0, T.stems_to)}<details><summary>The classes of coweight ${minus(c)}</summary>${list(c)}</details>`,
     ).join("\n") +
     `\n${adamsPart}<h2 id="printed">The printed tables</h2><p>The tables of Guillou and Isaksen that we compared with, typed from their paper, are on <a href="${TABLES_PATH}">a page of their own</a>:</p>` +
     // the anchors of the tables stay here, for links from outside
@@ -395,7 +424,8 @@ page(PATH, {
     '<p>Download: our table, <a href="/data/ext/c2-2.json" download>c2-2.json</a>; the Adams spectral sequence and the groups, <a href="/data/ext/c2-adams-2.json" download>c2-adams-2.json</a>; the printed ones, <a href="/data/ext/c2-guillou-isaksen.json" download>c2-guillou-isaksen.json</a>.</p>',
 });
 const tablesTitle = "C₂-equivariant Ext: the printed tables of Guillou and Isaksen";
-const tablesDescription = "Bockstein and Adams differentials and hidden extensions in the negative cone of C₂-equivariant Ext at 2, typed from Guillou–Isaksen 2024.";
+const tablesDescription =
+  "Bockstein and Adams differentials and hidden extensions in the negative cone of C₂-equivariant Ext at 2, typed from Guillou–Isaksen 2024.";
 page(TABLES_PATH, {
   sided: true,
   above: SUB(TABLES_PATH),

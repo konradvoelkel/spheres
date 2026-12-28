@@ -69,7 +69,10 @@ const list = (c) => {
     cs
       .map(
         (x) =>
-          `<tr id="${x.id}"><th scope="row">${esc(label(x))}</th><td>(${x.stem}, ${x.f}, ${x.w})</td>`.replaceAll("-", (m, i, s) => (/\(\d+, \d+, $/.test(s.slice(0, i)) ? "−" : m)) +
+          `<tr id="${x.id}"><th scope="row">${esc(label(x))}</th><td>(${x.stem}, ${x.f}, ${x.w})</td>`.replaceAll(
+            "-",
+            (m, i, s) => (/\(\d+, \d+, $/.test(s.slice(0, i)) ? "−" : m),
+          ) +
           `<td>${x.killed === null ? "no power of ρ" : power("ρ", x.killed)}</td><td>${product(x, 0)}</td><td>${product(x, 1)}</td></tr>`,
       )
       .join("") +
@@ -115,7 +118,8 @@ page(PATH, {
     `(${cite("DuggerIsaksen2017MW", "Theorem 4.1")}).</p>\n` +
     `<h2 id="chart">Charts</h2><p>${COWEIGHTS.map((c) => `<a href="#coweight-${c}">Coweight ${c}</a>`).join(", ")}.</p>\n` +
     COWEIGHTS.map(
-      (c) => `<h3 id="coweight-${c}">Coweight ${c}</h3>${extChart(drawn(c), 0, T.stems_to)}<details><summary>The classes of coweight ${c}</summary>${list(c)}</details>`,
+      (c) =>
+        `<h3 id="coweight-${c}">Coweight ${c}</h3>${extChart(drawn(c), 0, T.stems_to)}<details><summary>The classes of coweight ${c}</summary>${list(c)}</details>`,
     ).join("\n") +
     `\n<h2 id="checks">Checks</h2><p>Modulo ρ the resolution has the generators of our table over ℂ. All printed Bockstein differentials and hidden extensions of ${cite("BelmontIsaksen2022", "Tables 4, 5, 7 and 8")} occur in their degrees. ` +
     "In coweights 4, 5 and 8 to 12 the order of Ext equals the order of the C₂-equivariant group of Araki and Iriye in every stem from 1 to 13 where realization is an isomorphism and we know it. None of this is proved in Lean.</p>\n" +

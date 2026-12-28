@@ -43,9 +43,7 @@ export const nProofsGroups = LN.statements.filter(
 ).length;
 // proved in this project: EquivariantRange.lean
 export const nProofsC2 = LN.statements.filter((s) => s.proof === "edited" && s.atlas.startsWith("c2_")).length;
-export const nProofsMotivic = LN.statements.filter(
-  (s) => s.proof === "edited" && /^motivic_/.test(s.atlas),
-).length;
+export const nProofsMotivic = LN.statements.filter((s) => s.proof === "edited" && /^motivic_/.test(s.atlas)).length;
 // a proof in an atlas that no sentence of the page counts must not land in another count (G₂ once stood as motivic)
 if (nProofsClassical + nProofsGroups + nProofsC2 + nProofsMotivic !== nProofs)
   throw new Error("lean-report: a Lean proof belongs to none of the groups that /lean/ counts");

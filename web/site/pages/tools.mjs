@@ -313,14 +313,14 @@ const UNSTABLE =
   '<h3 id="unstable-differentials">The differentials</h3><p><code>unstable-pages</code> takes the stable Adams differentials of the sphere and of the mod 2 Moore spectrum that ' +
   '<a href="https://doi.org/10.5281/zenodo.14875701">Lin, Wang and Xu</a> published, and finds from them d₂ to d₈ on all spheres up to stem + filtration 76. It uses two rules: differentials commute with ' +
   "E, H, P and a map to the Moore spectrum, and the Leibniz rule holds for compositions. For each class it keeps the set of all values that its differential can still have, and the rules make these sets " +
-  "smaller until nothing changes. What the rules do not decide stays open; longer differentials are not studied. The method is Baer’s. No group in the atlas rests on this program yet.</p>" +
+  "smaller until nothing changes. What the rules do not decide stays open; longer differentials are not studied. The method is Baer’s. Of the 439 groups in the stems 33 to 50 that the atlas concluded from Baer’s data, 402 also follow from ours.</p>" +
   '<h3 id="unstable-checks">What was checked</h3><p>Jake Baer published the same data up to stem + filtration 76 in 2026 ' +
   `(${arxiv("2609.23984")}, <a href="https://doi.org/10.5281/zenodo.22820890">Zenodo 22820890</a>), computed with the lambda algebra. The two programs choose different bases, so only what does not depend on a ` +
   "basis was compared:</p><ul>" +
   "<li>The dimensions, and the ranks of E, of its iterates, of H, of P and of HP, agree on S² to S⁷⁶ in all stems above 0, except in 600 places. These lie in the infinite h₀-towers of " +
   "the even spheres, from filtration 28 on, where his files stop.</li>" +
   "<li>The ranks of the compositions agree in all 423,837 pairs of places that his table has. Ours has 238,425 more, all products within the infinite h₀-towers.</li>" +
-  "<li>The differentials: wherever both programs decide the rank of a d<sub>r</sub>, the ranks are equal, more than 11,000 times not 0. Baer decides 35 ranks that ours leaves open, some of them by hand. " +
+  "<li>The differentials: wherever both programs decide the rank of a d<sub>r</sub>, the ranks are equal, more than 11,000 times not 0. Baer decides 13 ranks that ours leaves open, some of them by hand; with our tables to stem + filtration 84 it is 11. " +
   "His differentials were not an input; the rules are the same.</li></ul>" +
   "<p>Equal ranks do not show that one isomorphism matches all the maps and compositions at once; we have not checked that. Further tests: the EHP sequence is exact up to stem + filtration 26, and up to 22 " +
   "the compositions are associative and compatible with E, H and P. None of this is a proof in Lean, and no expert has reviewed the program.</p>" +

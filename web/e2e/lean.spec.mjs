@@ -44,7 +44,9 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   await page.goto("/lean/statements/classical-spectra/");
   await expect(page).toHaveURL(/\/lean\/statements\/#atlas-classical_spectra$/);
   await expect(page.locator("#atlas-classical_spectra")).toBeInViewport();
-  await expect(page.locator("#atlas-classical_spectra")).toContainText(/no statement; \d+ values or rules without one, \d+ because the spectra/);
+  await expect(page.locator("#atlas-classical_spectra")).toContainText(
+    /no statement; \d+ values or rules without one, \d+ because the spectra/,
+  );
   await page.goto("/lean/statements/");
   // an open value without a bound has nothing to state: listed apart, not among the missing statements (Konrad, 2026-12-18)
   await expect(page.locator("#open-values")).toHaveText("Open values");
@@ -270,7 +272,9 @@ test("Lean boilerplate: the names once on /lean/definitions/, item pages link th
   await expect(page.locator("#lean-toda_unstable_table-n2_i3 .lean-proof")).toContainText("✓ proved in Lean");
 });
 
-test("a stem's page says which Ext classes Lean has checked, and that this proves no group (SPEC §13.46)", async ({ page }) => {
+test("a stem's page says which Ext classes Lean has checked, and that this proves no group (SPEC §13.46)", async ({
+  page,
+}) => {
   const line = page.locator("#adams ~ p", { hasText: "Lean has checked" });
   await page.goto("/classical-stable/stem/3/");
   await expect(line).toContainText("exactly 3 classes with stem + filtration ≤ 30");

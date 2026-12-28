@@ -15,7 +15,7 @@ Package 2 needs even less theory than package 1. It comes second because almost 
 | 4 | Complex realization of split groups | 8 | medium | done | |
 | 5 | Groups with an involution | 27 | medium | done | |
 | 6 | Cokernel sheaves of the first unstable groups | 13 | medium | done | |
-| 7 | Motivic cohomology sheaves | 112 | large | done | |
+| 7 | Motivic cohomology sheaves | 114 | large | done | |
 | 8 | $K^{\mathrm{ind}}$ and its relatives | 31 | medium | done but for the four `Klow` items | |
 | 9 | $KO$, $KU$ and the $K(1)$-local sphere | 35 | large | large | medium |
 | 10 | Maps after completion, and the stable $J$ | 16 | medium | large | high |
@@ -76,15 +76,15 @@ Built on 2026-12-28; SPEC §5.1 and §5.7 have the definitions. The generator no
 - **Weaker than the entry:** `pi1_s1_gm_even` and `pi1_s1_gm_odd` do not describe $\gamma_2$ and $\gamma_3$ by Milnor–Witt K-theory, nor say that $\gamma_2$ has exponent $2$ (even $n$) or that some commutators have infinite order (odd $n$). The items with $\mathbf{T}_n$ do not say that it is the fibre product of $\mathbf{I}^n$ and $\mathbf{S}_n$, those with $\mathbf{S}_n$ not that it is a quotient of $K^M_n/(n-1)!$, and those with $\mathbf{D}_m$ and $\mathbf{D}'_m$ not which K-theory sheaves they are quotients of. `msl_first_unstable_odd` does not say that the sequence does not split for $n=3$. As for every extension in the atlas, the statement is that a short exact sequence exists, not that its maps are the stabilization maps.
 - **Moved to package 8:** `mexc_g2_pi2`, whose value also has $K^{\mathrm{ind}}_3$.
 
-### 7. Motivic cohomology sheaves (112, done)
+### 7. Motivic cohomology sheaves (114, done)
 
-Built on 2026-12-28; SPEC §5.1.3 has the definition, [motivic-cohomology-sheaves.md](motivic-cohomology-sheaves.md) the reasons for it. The generator now counts 8267 statements and 306 items without one, 4 of these with an open value.
+Built on 2026-12-28; SPEC §5.1.3 has the definition, [motivic-cohomology-sheaves.md](motivic-cohomology-sheaves.md) the reasons for it. The generator now counts 8278 statements and 306 items without one, 4 of these with an open value.
 
 - **The definition:** Grayson's complexes of projective modules with commuting automorphisms, not the finite correspondences of the sources (Konrad's decision). Suslin's theorem connects the two; it is named, not proved and not assumed.
 - **Items:** those with `Hsheaf`, `Hsheaf3`, `Hsheaf5`, `Hsheaf7` and the two with `Hmot`, the group over the base field.
 - **Proved:** $\mathbf{H}^{s,w}=0$ for $s>w$; over $R[\Delta^1]$ a class with the ends $[R;ab]$ and $[R;a]+[R;b]$.
 - **Not proved:** $\mathbf{H}^{0,0}=\mathbb{Z}$, $\mathbf{H}^{1,1}=\mathbb{G}_m$, $\mathbf{H}^{w,w}=\mathbf{K}^M_w$, and that contraction lowers both degrees by one.
-- **Weaker than the entry:** 43 entries and families and one table, listed by kind in [lean-weaker-statements.md](lean-weaker-statements.md).
+- **Weaker than the entry:** 44 entries and families and one table, listed by kind in [lean-weaker-statements.md](lean-weaker-statements.md).
 
 ### 8. $K^{\mathrm{ind}}$ and its relatives (31, 27 done)
 

@@ -140,7 +140,7 @@ export function consoleBar(a) {
     '<div class="lc-row" data-js><span class="lc-cap">Show</span>' +
     `<div class="lc-btns" role="group" aria-label="Show">${ls}</div></div>\n` +
     '<div class="lc-foot"><p class="lc-legend"><a href="/conventions/#legend-of-the-grid">What the marks in the ' +
-    'cells mean</a></p></div>\n' +
+    "cells mean</a></p></div>\n" +
     "</nav>"
   );
 }
@@ -316,9 +316,11 @@ export const ATLAS_TECHS = new Map(
     a.id,
     new Set(
       a.pages.flatMap((pg) =>
-        pg.cells.flatMap((c) => (c.cands || [])
-          .filter((x) => x.status !== "open_unknown")
-          .flatMap((x) => (x.techniques || []).map((t) => t.id))),
+        pg.cells.flatMap((c) =>
+          (c.cands || [])
+            .filter((x) => x.status !== "open_unknown")
+            .flatMap((x) => (x.techniques || []).map((t) => t.id)),
+        ),
       ),
     ),
   ]),

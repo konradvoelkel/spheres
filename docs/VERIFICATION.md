@@ -1293,3 +1293,43 @@ The extensions by the stable sheaf in `mspin_second_unstable_*` are now direct s
 - **From standard facts**: the character of the half-spin representation, computed by hand by both sessions.
 - **Not read**: the proofs in the sources, as in the log above.
 - **Test**: `tests/test_spin_first_sheaf.py` now compares the finite constants of this sheaf too, as groups.
+
+## Log, 2026-12-28 (Claude, Opus 5.6): the stable stems 84, 90, 91, 92 and 97 a second time
+
+A second instance of Claude got the five groups and the sources, not our entries, with the task to refute them. It wrote down its verdict before it opened the entries. **All five groups hold.** Nobody has refereed them.
+
+- **Read for it.** The data set of Lin, Wang and Xu (Zenodo 14272279 and 14875701): the tables of the sphere and `cofseq_S0__C2__S0.csv` are the same row for row in both, so they are one witness; the Table of Proofs, the rows of the decisive differentials. Lin–Wang–Xu, arXiv 2412.10876v2, §§3 and 4 (text layer). Isaksen–Wang–Xu, arXiv 2001.04511v3 (text layer): Tables 1, 8, 9, 15 to 17 and 24, Example 3.1, Lemmas 5.31, 5.32, 5.65, 5.83, 6.7, 7.51, 7.144; their survey, arXiv 2001.04247v1, Table 1 and Section 7 (text layer). Ravenel, 2nd edition, Theorems 1.1.13 and 1.1.14 (p. 5), Tables A3.4 and A3.5 (pp. 369, 370), rendered pages.
+- **The groups at 2.** In 84 and 97 nothing is undetermined, and all surviving classes lift to $S/2$: the kernel of 2 is the whole group. In 90 the data set leaves $2\cdot M^2$ open; only Lemma 7.51 excludes $(\mathbb Z/2)^2\oplus\mathbb Z/16$. In 91 and 92 only Lemma 5.65, $d_5(g_3)=h_6d_0^2$, decides: if $g_3$ were permanent, both 2-primary parts would be $(\mathbb Z/2)^3\oplus\mathbb Z/8$. The data set has $d_5(g_3)$ open in every spectrum where $g_3$ occurs.
+- **Lemma 5.65.** Its proof was followed, with our table of the cofibre of $\tau$ for the possible lifts. *Not checked:* that the bracket $\langle\theta_4,2,\theta_5\rangle$ in the cofibre of $\tau$ is detected by $h_0^3h_4^2h_6$; the paper gives a computer result (Example 3.1) that it does not contain zero. The lemma lies beyond stem 90, to which the paper claims to be complete.
+- **At odd primes**: nothing of order 9 in the five stems, nothing at $p\geq5$ but the $\mathbb Z/47$ of the image of J in stem 91, whose order 1128 was computed from $B_{46}$.
+- **Corrected in the entries.** 84: two differentials of Table 9 could hit $M\Delta h_1d_0$, not one, and that 2 is zero on the classes does not exclude $\mathbb Z/4$; the count of the lifts to $S/2$ does. 90: what Lemma 7.51 excludes, and why. 91 and 92: what hangs on Lemma 5.65.
+- **The method alone is not safe.** On the stems 1 to 90 the same reading of the tables agrees with Table 1 of Isaksen–Wang–Xu in 76 and differs in 14: 13 of these are next to a row that the data set leaves open. In stem 45 nothing is marked open, and the 2-extensions of the table suggest $\mathbb Z/8\oplus\mathbb Z/4\oplus(\mathbb Z/2)^2$ in place of $\mathbb Z/16\oplus(\mathbb Z/2)^3$. In the five stems order, rank and exponent leave one group.
+- **Not done**: the machine proofs were not run again; Adams 1966, cited for stem 97, was not opened.
+
+## Log, 2026-12-28 (Claude, Opus 5.6): the 24 products in the stems 134 to 173 a second time
+
+A second instance of Claude got the list of the products and the sources, with the task to refute it (`research/stem-bounds.md` §6). **All 24 hold, and no range changes.** Nobody has refereed this.
+
+- **Read for it.** The data set of Lin, Wang and Xu: the files of the sphere and of tmf are the same bytes in Zenodo 14272279 and 14875701. Lin–Wang–Xu, arXiv 2412.10876v2, Notations 2.1 to 2.3 and 3.5; arXiv 2412.10879v2, Theorem 1.4 (p. 2) and the proof of Corollary 1.5 (p. 3); Behrens–Hill–Hopkins–Mahowald, arXiv 1708.06854v4, pp. 46 and 49 (all text layer). *Not opened*: Mahowald's paper on $\eta_7$, which both cite.
+- **Computed before our text was read**: the products from the generators and relations of the data set, with 13,270 tests of the Leibniz rule for $d_2$ and 2,249 of associativity. Each product is one row of the list and new; no row of the data set contradicts one. To stem 173 there are exactly 24, and two more in stem 174.
+- **Computed after it**: the ranges, with a program of its own and our other inputs (differentials, permanent cycles, classes not hit) taken over unchecked: the same in all 83 stems.
+- **Corrected.** That $\theta_6$ exists was cited from the wrong paper of the same authors: it is Theorem 1.4 of arXiv 2412.10879v2 (`research/stem-bounds.md`, the program, its data file, one card of `research/conditional-inputs.yaml`). New in the note: 17 of the products are not hit; stem 166 rests on a count with no margin.
+- **Not done**: the names of the classes were not compared with a second table, and the machine proofs were not run again.
+## Log, 2026-12-28 (Claude, Opus 5.6): version 3 of Carrick–Davies on periodic families
+
+- **`CarrickDavies2025`** (arXiv 2506.20507v3, 7 December 2026): pp. 1–7 and 22–26 read, Table 1 (p. 3) on the page image, the rest in the text layer; the proofs of §4 not read again. Table 1 has the same stems, orders and $J_0(3)$ column as v2. Used by `cd_192_periodic_order_8`, `_4` and `_2`, whose locators now name v3.
+- **Changed**: v2 counted 125 families. Remark 1.4 of v3 (p. 5) gives the count up, because some of the families may coincide. The counts are gone from our text; no stem and no order changes.
+## Log, 2026-12-28 (Claude, Opus 5.6): a blind reading of three papers
+
+- A second instance (Sonnet) read passages of the published versions of Kylling–Röndigs–Østvær 2020 (pp. 508–509, 574–575), Levine–Raksit 2020 (pp. 1847–1849) and Isaksen 2020 (pp. 184–185, 187–189). It was told neither our claims nor that there were any. It found all five entered corrections, with the same corrected text.
+- It found more. Three are entered, after we read the places and computed them again: `kro_2020_zeta_index`, `kro_2020_rho_squared`, `levine_raksit_2020_square_roots`. Not entered, as nothing hangs on them: Kylling–Röndigs–Østvær p. 508, "$d_q=0$ occurs only if $q$ is even" fails for $q=1$ and $F=\mathbb{Q}$; slips of wording on the same page and in Isaksen, p. 188.
+- Isaksen's Corollary 1.2 does not name the hypothesis $h_0^3x=0$; it is contained in the definition of $M$.
+## Log, 2026-12-28 (Claude, Opus 5.6): $\pi_6(E_6)$ and $\pi_5(F_4)$
+
+11 families `mexc_e6_pi6_*` and `mexc_f4_pi5_*`; in `mexc_e6_pi5_lowest` and `mexc_e7_pi6_low` the divisible layer is now a direct summand. The proof is ours: `research/motivic-groups-e6-f4-next.md`. Nobody has refereed it.
+
+- **Second reader** (a new instance of Claude, asked to break the argument): derived all values again, no wrong value. One formula in the proof was wrong with a right conclusion, one reference to our own notes was wrong, and the argument that the matrices of the cells are invertible over $\operatorname{GW}$ had a gap; it is replaced by a simpler one. It took the theorems of our older notes as given, and it read the note, not the entries.
+- **Computed**: the Chevalley matrices of the orbits in the 56-dimensional representation of $E_7$ and the adjoint representation of $E_8$, by two independent programs.
+- **Sources**: no source was opened anew by the first session; the citations are those of the older entries, at the same locators. The reader opened Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.1, 1.2, 2.32, 2.38 and 5.8, and Asok–Bachmann–Hopkins (2306.04631v3), Theorem 6.3.3. The classical groups are those of the atlas.
+- **Not read**: the proofs in the sources.
+- **Test** (`tests/test_exceptional_next_sheaves.py`): the finite constants against the classical groups. It does not see the sheaves $\KM_j$, $j\geq1$, nor $\mathbf{H}^{s,w}$. The $C_2$ atlas has no value in these degrees; over $\mathbb{R}$ the entries say nothing.

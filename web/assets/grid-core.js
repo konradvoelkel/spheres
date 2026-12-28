@@ -120,7 +120,11 @@ export function leanShown(v) {
 /** Whether no source read states the value shown and the atlas concludes it from those it cites (`ow`, SPEC §13.43); not so
  *  where another source of the cell states the same value. */
 export function concludedHere(v) {
-  return !!v.ow && v.st === "proved" && !(v.al || []).some((x) => !x.ow && x.st === "proved" && !x.lz === !v.lz && x.pl === v.pl);
+  return (
+    !!v.ow &&
+    v.st === "proved" &&
+    !(v.al || []).some((x) => !x.ow && x.st === "proved" && !x.lz === !v.lz && x.pl === v.pl)
+  );
 }
 
 /** The value a cell shows in a coefficients view is the one the filter asks about: {x, computed}. A value the atlas
@@ -132,7 +136,14 @@ export function shownIn(variant, st, chars) {
 
 export function visible(variant, st, computed = false) {
   if (!variant) return false;
-  const kind = variant.st !== "proved" ? variant.st : leanShown(variant) && !computed ? "lean" : concludedHere(variant) ? "own" : "literature";
+  const kind =
+    variant.st !== "proved"
+      ? variant.st
+      : leanShown(variant) && !computed
+        ? "lean"
+        : concludedHere(variant)
+          ? "own"
+          : "literature";
   if (!st.statuses.has(kind)) return false;
   if (st.verif === "checked" && variant.vf === "unverified") return false;
   return true;

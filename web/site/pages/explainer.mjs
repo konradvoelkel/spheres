@@ -12,9 +12,12 @@ import { SUB, crumbs } from "./ext.mjs";
 
 const cite = (id, locator) => `<a href="/refs/#ref-${id}">${esc(shortRef(refs[id]))}</a>, ${locator}`;
 const zenodo = (n, name) => `<a href="https://zenodo.org/records/${n}">${esc(name)}</a>`;
-const arxiv = (id, name, locator) => `<a href="https://arxiv.org/abs/${id}">${name}, arXiv ${id}</a>${locator ? `, ${locator}` : ""}`;
+const arxiv = (id, name, locator) =>
+  `<a href="https://arxiv.org/abs/${id}">${name}, arXiv ${id}</a>${locator ? `, ${locator}` : ""}`;
 const leanFile = (file, text) =>
-  REPO ? `<a href="${REPO}/blob/main/lean/AtlasOfSpheres/Theory/Steenrod/${file}">${text}</a>` : `<code>${esc(file)}</code>, ${text}`;
+  REPO
+    ? `<a href="${REPO}/blob/main/lean/AtlasOfSpheres/Theory/Steenrod/${file}">${text}</a>`
+    : `<code>${esc(file)}</code>, ${text}`;
 const pi = (k) => `π<sub>${k}</sub><sup>s</sup>`;
 
 // The stem the page works through: the Kervaire stem, open, with a bound of the atlas. Its numbers are the table's.
@@ -22,7 +25,8 @@ const K = 126;
 const kervaire = LARGE.stems.get(K);
 if (!kervaire || kervaire.bound >= kervaire.e3) throw new Error(`explainer: stem ${K} has no sharper bound`);
 if (stemLength(K) !== null) throw new Error(`explainer: stem ${K} now has a value; rewrite the worked example`);
-if (!(RANGES.get(K)?.[1] < kervaire.bound)) throw new Error(`explainer: the dataset says no more on stem ${K} than the bound`);
+if (!(RANGES.get(K)?.[1] < kervaire.bound))
+  throw new Error(`explainer: the dataset says no more on stem ${K} than the bound`);
 
 const TITLE = "What a spectral sequence is, in plain words";
 const DESCRIPTION =
@@ -134,14 +138,14 @@ page("/ext/explainer/", {
     "<p>Three kinds of claim stand beside each other on this site, and they are not worth the same.</p>\n" +
     '<div class="tablewrap"><table><thead><tr><th scope="col">Kind</th><th scope="col">What it is good for</th>' +
     '<th scope="col">What it does not settle</th></tr></thead><tbody>' +
-    "<tr><th scope=\"row\">A published value with a locator</th><td>The state of the mathematics. The atlas marks it " +
-    '<em>citation checked</em> once the cited statement was read at the stated theorem number ' +
+    '<tr><th scope="row">A published value with a locator</th><td>The state of the mathematics. The atlas marks it ' +
+    "<em>citation checked</em> once the cited statement was read at the stated theorem number " +
     '(<a href="/about/#how-the-content-is-made-and-checked">how that is done</a>)</td><td>Whether the published proof ' +
     "is right; the atlas reads statements, not proofs</td></tr>" +
     '<tr><th scope="row">A table from the atlas\'s own programs</th><td>Numbers nobody has published: Ext over ℂ up to ' +
     `stem + filtration ${LARGE.tmax}, and the differentials of Cτ to stem 180. Both agree with every published table ` +
     "on the whole common range, which is checked in each run</td><td>Nothing on its own. No person has refereed either " +
-    "program. On the pages such a table is labelled <a href=\"/ext/#labels\">computation by the atlas</a>, and <em>Lean-verified</em> in the range that Lean has checked. A value that rests only on them may enter the atlas, marked as computed here and not found in the literature: " +
+    'program. On the pages such a table is labelled <a href="/ext/#labels">computation by the atlas</a>, and <em>Lean-verified</em> in the range that Lean has checked. A value that rests only on them may enter the atlas, marked as computed here and not found in the literature: ' +
     "weaker than a preprint, better than nothing. So far there is none; what the programs gave appears as bounds that name what they rest on</td></tr>" +
     '<tr><th scope="row">A Lean proof</th><td>The top of the ladder: a statement checked by the kernel against mathlib ' +
     'and TauCeti, with no <code>sorry</code> (<a href="/lean/">the roadmap</a>)</td><td>Everything not stated. Of the ' +

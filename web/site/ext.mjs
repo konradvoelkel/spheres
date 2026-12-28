@@ -19,10 +19,14 @@ export const LAST_STEM = NAMES.last_stem;
 const overC = classesOverC(CSV, NAMES.rows, LAST_STEM);
 const classical = atTauOne(overC);
 for (const c of classical) c.over.under = c;
-if (LAST_STEM > Math.min(...Object.values(L.complete_to_stem))) throw new Error("ext: the charts go beyond the complete stems");
+if (LAST_STEM > Math.min(...Object.values(L.complete_to_stem)))
+  throw new Error("ext: the charts go beyond the complete stems");
 
 /** The odd primes (scripts/tables/odd_prime_tables.py): the Adams–Novikov E₂ term for s ≥ 2. */
-export const ODD = [3, 5, 7, 11, 13, 17, 19, 23].map((p) => ({ ...load(`adams-novikov-${p}`), path: `/ext/odd/${p}/` }));
+export const ODD = [3, 5, 7, 11, 13, 17, 19, 23].map((p) => ({
+  ...load(`adams-novikov-${p}`),
+  path: `/ext/odd/${p}/`,
+}));
 /** The printed tables over ℝ (Belmont–Isaksen). */
 export const REAL = load("motivic-r-belmont-isaksen");
 /** The rho-Bockstein differentials by degree, computed by scripts/tables/ext_motivic_r.py. */
@@ -38,10 +42,22 @@ export const C2_ADAMS = load("c2-adams-2");
 /** The printed differentials and hidden extensions over ℂ to its `last_stem`, and what follows (scripts/tables/ext_motivic_c_adams.py). */
 export const C_ADAMS = load("motivic-c-adams-2");
 /** The files under /data/ext/, by the page they belong to. */
-export const EXT_FILES = { "/ext/classical/": "names-c-2.json", "/ext/motivic-c/": "names-c-2.json", "/ext/large/": "large-2.json", "/ext/motivic-r/": "motivic-r-belmont-isaksen.json", "/ext/motivic-r/classes/": "motivic-r-generators-2.json", "/ext/c2/": "c2-2.json", "/ext/c2/tables/": "c2-guillou-isaksen.json", ...Object.fromEntries(ODD.map((t) => [t.path, `adams-novikov-${t.prime}.json`])), ...Object.fromEntries(
-    [["", "2"], ["2/", "cofibre-2"], ["eta/", "cofibre-eta"], ["nu/", "cofibre-nu"]].flatMap(([p, f]) =>
-      ["", "higher/"].map((h) => [`/ext/mod-tau/${p}${h}`, `mod-tau-${f}.json`]),
-    ),
+export const EXT_FILES = {
+  "/ext/classical/": "names-c-2.json",
+  "/ext/motivic-c/": "names-c-2.json",
+  "/ext/large/": "large-2.json",
+  "/ext/motivic-r/": "motivic-r-belmont-isaksen.json",
+  "/ext/motivic-r/classes/": "motivic-r-generators-2.json",
+  "/ext/c2/": "c2-2.json",
+  "/ext/c2/tables/": "c2-guillou-isaksen.json",
+  ...Object.fromEntries(ODD.map((t) => [t.path, `adams-novikov-${t.prime}.json`])),
+  ...Object.fromEntries(
+    [
+      ["", "2"],
+      ["2/", "cofibre-2"],
+      ["eta/", "cofibre-eta"],
+      ["nu/", "cofibre-nu"],
+    ].flatMap(([p, f]) => ["", "higher/"].map((h) => [`/ext/mod-tau/${p}${h}`, `mod-tau-${f}.json`])),
   ),
 };
 /** Bounds from differentials of every length (scripts/tables/ext_bounds.py, research/stem-bounds.md): the atlas's conclusion. */
@@ -52,7 +68,8 @@ export const BOUND_WITHOUT_TMF = new Map(BOUNDS.rows.map(([stem, , bound]) => [s
 export const BOUND_STEMS = [BOUNDS.rows[0][0], BOUNDS.rows.at(-1)[0]];
 /** Ranges for the order from the data set of Lin, Wang and Xu (scripts/tables/ext_published_ranges.py): stem -> exponents [at least, at most]. */
 export const RANGES = new Map(load("stem-ranges-lwx-2").rows.map(([stem, low, high]) => [stem, [low, high]]));
-for (const [stem, [low, high]] of RANGES) if (low > high || high > sharper.get(stem)) throw new Error(`ext: the range of stem ${stem}`);
+for (const [stem, [low, high]] of RANGES)
+  if (low > high || high > sharper.get(stem)) throw new Error(`ext: the range of stem ${stem}`);
 /** "exactly 2⁵ elements", "between 2⁶ and 2⁷ elements" or "at most 2⁸ elements" for a stem of RANGES. */
 export function rangeText(stem) {
   const [low, high] = RANGES.get(stem);
@@ -73,7 +90,12 @@ const T = load("mod-tau-2");
 if (T.last_stem !== LAST_STEM + 1) throw new Error("ext: the table modulo τ does not end one stem after the names");
 /** With that stem, where the classes over ℂ have no published names. */
 const oneMore = classesOverC(CSV, NAMES.rows, T.last_stem).filter((c) => c.stem > LAST_STEM);
-export const MOD_TAU = { ...T, path: "/ext/mod-tau/", last: T.last_stem - 1, classes: classesModTau(T, [...overC, ...oneMore]) };
+export const MOD_TAU = {
+  ...T,
+  path: "/ext/mod-tau/",
+  last: T.last_stem - 1,
+  classes: classesModTau(T, [...overC, ...oneMore]),
+};
 /** The cofibres of 2, η and ν modulo τ, on the same stems. */
 export const SMALL = [
   ["2", "2"],
@@ -87,7 +109,9 @@ export const SMALL = [
 export const LARGE = {
   ...L,
   path: "/ext/large/",
-  stems: new Map(L.rows.map(([stem, e2, e3, torsion]) => [stem, { stem, e2, e3, torsion, bound: sharper.get(stem) ?? e3 }])),
+  stems: new Map(
+    L.rows.map(([stem, e2, e3, torsion]) => [stem, { stem, e2, e3, torsion, bound: sharper.get(stem) ?? e3 }]),
+  ),
 };
 /** Its classical classes (the free part at τ = 1) in the complete stems, with the products h₀, h₁, h₂, for the chart. */
 export function largeClassical() {
@@ -137,7 +161,8 @@ export function stemGroup(k) {
   const cell = STEM_CELLS.get(k);
   if (!cell) return null;
   for (const v of cellValues(cell, GS.bases, BASE_LOC))
-    if (v.x.status === "proved" && (v.key === "Z" || v.key === "completion:2") && twoLength(v.x.plain) !== null) return v.x.plain;
+    if (v.x.status === "proved" && (v.key === "Z" || v.key === "completion:2") && twoLength(v.x.plain) !== null)
+      return v.x.plain;
   return null;
 }
 /** The length of its 2-primary part. */

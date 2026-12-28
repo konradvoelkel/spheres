@@ -253,9 +253,7 @@ for (const [groupId, group, , ids] of GROUPS)
     // two atlases of spheres share the words "homotopy groups of spheres"
     const from = isSphereAtlas(m.from) && isSphereAtlas(m.to) ? atlasWords(m.from) : homotopyGroups(m.from);
     const title =
-      m.from === m.to
-        ? `${label}: ${atlasWords(m.from)}`
-        : `${label}: ${atlasWords(m.from)} to ${atlasWords(m.to)}`;
+      m.from === m.to ? `${label}: ${atlasWords(m.from)}` : `${label}: ${atlasWords(m.from)} to ${atlasWords(m.to)}`;
     const to =
       !isSphereAtlas(m.from) && !isSphereAtlas(m.to)
         ? `those of the ${atlasWords(m.to)}`
@@ -269,7 +267,15 @@ for (const [groupId, group, , ids] of GROUPS)
       lastmod: dataDate([m, ...found]),
       narrow: true,
       script: WRITE,
-      ld: pageGraph({ path, title, description, trail: [["Maps", "/maps/"], [title, null]] }),
+      ld: pageGraph({
+        path,
+        title,
+        description,
+        trail: [
+          ["Maps", "/maps/"],
+          [title, null],
+        ],
+      }),
       body:
         crumbsNav('<a href="/maps/">Maps</a>', `<a href="/maps/#maps-${groupId}">${group}</a>`, inline(m.label, m.id)) +
         `\n<h1>${inline(m.label, m.id)}</h1>\n` +
