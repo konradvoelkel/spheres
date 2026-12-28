@@ -520,4 +520,35 @@ The 37 groups are those that the test names in `OTHERWISE`. For each of them the
 | $(7,50)$, $(9,50)$ | $\mathbb{Z}/8\oplus\mathbb{Z}/2$ |
 | $(8,50)$ | $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^2$ |
 
+Six of the seven need the Leibniz rule and classes beyond stem + filtration 76 (§24, a second reading).
+
 `unstable_neighbours.py`, which does not use the propagation, finds the five in the rows of $S^7$, $S^9$ and $(8,50)$ too; for $(8,49)$ it leaves four groups, this one among them, and leaves out $(10,43)$. Both programs start from the same differentials, which nobody else has. So these are candidates, not values. The propagation also gives $(21,45)$, from both sources: $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^7$.
+
+## 24. A second reading of the seven groups of §23 (2026-12-28)
+
+By another instance of Claude than the one that wrote §23, with a helper that got the seven groups and the sources before §23 and the scripts, and was asked to refute them. **All seven hold, given the inputs below. Six of them were not reached independently.** Nothing of this is in the atlas, and nobody has refereed it. Places are (sphere, stem, Adams filtration).
+
+| $(n,s)$ | Verdict | Weakest step |
+|---|---|---|
+| $(10,43)$ | holds | the extensions, which take $(9,43)$ from our own table |
+| $(7,49)$, $(8,49)$, $(7,50)$, $(8,50)$, $(9,50)$ | hold | $d_3\neq0$ on $(7,50,6)$, below |
+| $(9,49)$ | holds | the same, and $d_3=0$ on $(9,49,7)$ |
+
+**$(10,43)$ rests on naturality alone.** Baer's page determines a $d_4$ on $(9,44,9)$; its image under $E$ kills the one open class, in $(10,43,13)$. No rule for compositions and nothing beyond stem + filtration 76 is used. The differential on $(9,44,9)$ itself was not derived again.
+
+**The other six rest on two places that Baer leaves open.** Each of their pages differs from his by one class. Let $x$ be the class of $(7,50,6)$ and $p$ the one of $(9,49,7)$. `unstable-pages --naturality-only` leaves $d_3x$ and $d_3p$ open (values $0$ or not). With the Leibniz rule for compositions of §22 (Baer's Proposition `prop:leibniz`, not the generalised rule of `stems-procedure.md`) both are decided, through the permanent class $\bar\kappa$:
+
+- **$d_3x\neq0$.** (1) The stable $d_3$ on the class of $(67,9)$ is not $0$ (Lin, Wang and Xu). (2) By naturality the $d_3$ of the class $w$ of $(8,67,9)$ over it is one of two classes of $(8,66,12)$. (3) $d_3(\nu_5\circ w)$ is then the same for both. (4) On $E_2$, $E^2(\nu_5\circ w)=x\circ\bar\kappa$, and its $d_3$ is $b\circ\bar\kappa\neq0$ for a class $b$ of $(7,49,9)$. (5) As $d_3(x\circ\bar\kappa)=d_3x\circ\bar\kappa$, $d_3x\neq0$.
+- **$d_3p=0$.** $p\circ\bar\kappa$ survives to $E_7$ by naturality alone. So $d_3p\circ\bar\kappa=0$, while the one other value $m$ of $d_3p$ has $m\circ\bar\kappa\neq0$ in $(9,68,14)$.
+
+With these two facts the orders and the extensions follow from the page. Where $d_3x=0$, the group in $(7,50)$ would be $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$; where $d_3p\neq0$, the group in $(9,49)$ would be $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$.
+
+**The inputs.** For all seven: $E_2$ with $E$, $H$ and compositions, and the differentials (our programs; Baer's ranks agree to 76). For the six besides: **products and $E$ beyond stem + filtration 76, which one program only has computed**; the stable $d_3$ on $(67,9)$; the Leibniz rule, whose proof we have not read. $(8,49)$ and $(8,50)$ are $(7,s)$ plus $(15,s-7)$ by the Hopf fibration; $(15,42)$ and $(15,43)$ are groups of the atlas, and no open place touches them.
+
+**Later differentials.** By the degrees, $d_9$ or longer could act on most of the seven. For each of them the lower bound of the order from the exact sequences and known groups (`Late` in `unstable_propagation.py`) is the size of the page, so none can make the group smaller. Baer's printed lower bounds are these orders too, except for $(9,49)$, where he has $2^6$ and the sequences give $2^7$.
+
+**Also tried.** The page tables were computed again from the stored $E_2$ data and are the same byte for byte. The seven groups come out unchanged when the inputs by hand of `unstable_propagation.py` are left out, one kind at a time, except that $(8,49)$ then needs `ORDER_IN_J` (for $(15,42)$). No arbitrary choice of a kernel or an image touches the seven.
+
+**Not read:** $(21,45)$ and the narrower order ranges of §23.
+
+**Before the six enter the atlas:** a second computation of the two products with $\bar\kappa$ on $E_2$ would remove the dependence on one program.

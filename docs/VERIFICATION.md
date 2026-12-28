@@ -1333,3 +1333,8 @@ A second instance of Claude got the list of the products and the sources, with t
 - **Sources**: no source was opened anew by the first session; the citations are those of the older entries, at the same locators. The reader opened Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.1, 1.2, 2.32, 2.38 and 5.8, and Asok–Bachmann–Hopkins (2306.04631v3), Theorem 6.3.3. The classical groups are those of the atlas.
 - **Not read**: the proofs in the sources.
 - **Test** (`tests/test_exceptional_next_sheaves.py`): the finite constants against the classical groups. It does not see the sheaves $\KM_j$, $j\geq1$, nor $\mathbf{H}^{s,w}$. The $C_2$ atlas has no value in these degrees; over $\mathbb{R}$ the entries say nothing.
+
+## Log, 2026-12-28 (Claude, Opus 5.6): the seven candidate unstable groups a second time
+
+The seven groups of `research/unstable-groups-plan.md` §23 were read by another instance than their author (§24 there). All hold, given the inputs named there; six of them rest on the Leibniz rule for compositions and on products beyond stem + filtration 76 that one program only has computed. Read for it: Baer's data set (Zenodo 10.5281/zenodo.22820890, v1.0.0), pages, maps and the rows of the differentials; the stable differentials of Lin, Wang and Xu as our program reads them. No paper was read anew. Nothing was entered into the atlas.
+
