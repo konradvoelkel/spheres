@@ -135,6 +135,8 @@ SHEAF_OVER_RING_LEAN = {
 # symbols of sheaves with a Lean definition that the vocabulary (`lean`) does not name
 SYMBOL_SHEAF_LEAN = {
     "KMWmod12h": "KMWMod12h {k} #0",
+    # the cokernel of K^M_n → K^Q_n: Quillen K-theory modulo the products of n units
+    "Kind": "KIndSheaf {k} #0",
     # the cokernels of π(G) → π(G/H) for the first unstable groups, and their contractions
     # (Interface/MotivicGroups.lean); `AsokFaselS` is 𝐒_n for even n and `AsokFaselT` is 𝐓_n for odd n,
     # the only indices in the data
