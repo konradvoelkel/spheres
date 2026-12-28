@@ -809,4 +809,44 @@ theorem spin_7_8_unstable_betti_divisible (n a b : ℤ) (h : (n = 7 ∨ n = 8) �
   sorry
 -- ATLAS-STUB-END: spin_7_8_unstable_betti_divisible
 
+-- ATLAS-STUB-BEGIN: stab_c2sp_edge  sha256:c97dc33928d1449e
+/-- Atlas map rule `stab_c2sp_edge`: Edge of the stable range of $`\operatorname{Sp}(n)` with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_c2sp_edge (n a b : ℤ) (h : a - b ≤ 2 * n ∧ a ≤ (4 * n) + 2 ∧ (a - b = 2 * n ∨ a = (4 * n) + 2)) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Surjective (stabC2Sp n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_c2sp_edge
+
+-- ATLAS-STUB-BEGIN: stab_c2sp_iso  sha256:fcf0fb9da69eb0ea
+/-- Atlas map rule `stab_c2sp_iso`: Stable range of $`\operatorname{Sp}(n)` with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_c2sp_iso (n a b : ℤ) (h : a - b ≤ (2 * n) - 1 ∧ a ≤ (4 * n) + 1) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Bijective (stabC2Sp n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_c2sp_iso
+
+-- ATLAS-STUB-BEGIN: stab_c2su_edge  sha256:ed46679472e47ac6
+/-- Atlas map rule `stab_c2su_edge`: Edge of the stable range of $`\operatorname{SU}(n)` with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_c2su_edge (n a b : ℤ) (h : a - b ≤ n - 1 ∧ a ≤ 2 * n ∧ (a - b = n - 1 ∨ a = 2 * n)) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Surjective (stabC2SU n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_c2su_edge
+
+-- ATLAS-STUB-BEGIN: stab_c2su_iso  sha256:52dc2752dd300b93
+/-- Atlas map rule `stab_c2su_iso`: Stable range of $`\operatorname{SU}(n)` with involution.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stab_c2su_iso (n a b : ℤ) (h : a - b ≤ n - 2 ∧ a ≤ (2 * n) - 1) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+    Function.Bijective (stabC2SU n.toNat a.toNat b.toNat) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stab_c2su_iso
+
 end AtlasOfSpheres.Maps

@@ -11,7 +11,7 @@ homotopy groups `EtalePi` of the Bousfield–Kan completion (`BousfieldKan.lean`
 out of the sheaf of sets, the function `motivicComplexSet` (`ComplexRealizationSet.lean`);
 a map out of an unstable C₂ cell is a function, stated only as bijective, injective or surjective, and so are
 `fixed_points_c2su`, `fixed_points_c2sp`, `eval_c2su` and `eval_c2sp` (`c2SUFixed`, `c2SpFixed`, `c2EvalSU`, `c2EvalSp`,
-`EquivariantGroupsMaps.lean`) out of the groups with an involution, and the maps out of the split groups
+`EquivariantGroupsMaps.lean`), `stab_c2su` and `stab_c2sp` (`stabC2SU`, `stabC2Sp`, `EquivariantGroupsStable.lean`) out of the groups with an involution, and the maps out of the split groups
 (`Interface/MotivicGroups.lean`): `stab_msl`, `stab_msp`, `stab_mspin` into the stable groups, `msl_in_mspin`,
 `msp_in_mspin`, `mg2_in_mspin` into the spin groups, and `eval_msl`, `eval_msp`, `eval_mspin` onto a punctured affine
 space or a quadric, which the statement identifies with the motivic sphere; `complex_msl`, `complex_msp`,
@@ -538,6 +538,8 @@ C2_GROUP_MAPS = {
     "fixed_points_c2sp": "c2SpFixed",
     "eval_c2su": "c2EvalSU",
     "eval_c2sp": "c2EvalSp",
+    "stab_c2su": "stabC2SU",
+    "stab_c2sp": "stabC2Sp",
 }
 
 
@@ -550,7 +552,7 @@ def _c2_group_map(
 ) -> str:
     """A map out of `π^{C₂}_{a,b}` of SU(n) or Sp(n), a function because the cell is only a pointed set for a = b:
     `c2SUFixed n a b` into `SOPi n (a - b)`, `c2SpFixed n a b` into `SUPi n (a - b)`, `c2EvalSU n p a b` and
-    `c2EvalSp n p q a b` into `C2Pi p q a b`."""
+    `c2EvalSp n p q a b` into `C2Pi p q a b`, `stabC2SU n a b` and `stabC2Sp n a b` into the stable groups."""
     if mr.property not in C2_PROPERTIES:
         raise Unexpressible(
             f"property {mr.property} of a map out of a pointed set", "map"
@@ -559,7 +561,7 @@ def _c2_group_map(
     f = C2_GROUP_MAPS[map_id]
     kind = "c2_sp" if f == "c2EvalSp" else "c2_su"
     target = _integers(affine("evaluation", kind, "c2_unstable")[0])
-    if f in ("c2SUFixed", "c2SpFixed"):
+    if f in ("c2SUFixed", "c2SpFixed", "stabC2SU", "stabC2Sp"):
         return f"{f} {n} {a} {b}"
     p, q = (nexpr(target[i], ctx) for i in "pq")
     if f == "c2EvalSU":
