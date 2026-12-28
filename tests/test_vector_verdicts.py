@@ -325,3 +325,19 @@ def test_the_second_row_may_be_a_longer_differential(tmp_path: Path) -> None:
     assert [printed.rank((10, 2, 4), r) for r in (2, 3, 4)] == [
         *((0, 0), (0, 0), (1, 1))
     ]
+
+
+def test_the_last_file_has_the_longer_differentials_too(
+    tmp_path: Path,
+) -> None:
+    """d_10 in the file of the page E_6, and `p`: only possible, as h1 f2 in the charts."""
+    rows: list[list[object]] = [
+        ["x", 10, 2, 5, 0, "", "a"],
+        ["y", 20, 2, 5, 0, "p t", "b"],
+        ["a", 9, 12, 5, 0, "", ""],
+        ["b", 19, 12, 6, 0, "", ""],
+    ]
+    printed = sbt.ByPage(chart(tmp_path, {"E6": rows}), 20)
+    assert [printed.rank((10, 2, 5), r) for r in (9, 10)] == [(0, 0), (1, 1)]
+    assert [printed.rank((20, 2, 5), r) for r in (9, 10)] == [(0, 0), (0, 1)]
+    assert bt.power_of_tau("p t") == 1

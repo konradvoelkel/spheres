@@ -475,3 +475,25 @@ Let $W$ be LWX's complex CW_2_eta_nu_sigma, with cells in dimensions 0, 1, 3, 7 
 
 *Weak points.* (a) The order (§14). (b) The rows of LWX for $W$, above all $d_5(x_{95,7}\langle0\rangle)$ and the $d_2$ on (94,13)[0] and (94,14)[1]; $h_3$ times these two classes is not 0. (c) No known differential tests a step like 3.
 *What would refute it:* a differential onto $h_2x_{98,14}\langle0\rangle$ in $C2$.
+
+## 24. The open classes once more, with the engine (2026-12-28; computed)
+
+**Nothing in 95, 98, 104, 106 or 123 is settled.** What was tried, so that nobody repeats it:
+
+1. *The engine alone* (`stems-procedure.md` §§11, 12), to stem 112, with the 78 factors: it decides none of the differentials in the table below. The run with the full Leibniz rule, which has had no second reading, does not either.
+2. *Assume and refute.* Start from all facts of the engine to stem 112 with the classical data of Lin, Wang and Xu; add the table of the classical $d_2$, the products on the cofibres of 2, η and ν and the 78 factors; then assume one fate of one open class, draw all conclusions, and look for a contradiction. 55 fates of ten classes, each in one weight, about a minute each: 52 came to an end without a contradiction, three on $(112,8)$ ran out of time.
+
+| Class | What stays possible besides permanent |
+|---|---|
+| $h_0h_3x_{97,7}$ (104,9) | $d_6$ |
+| $h_0h_4g_3$ (107,6) | $d_6$, $d_9$ |
+| $x_{107,7}$ (107,7) | $d_5$, $d_8$ |
+| $\Delta h_6g$ (107,9) | $d_6$ |
+
+The $d_{20}$ and $d_{43}$ that the engine leaves on (104,9) go into the image of $J$ and are excluded otherwise (§6).
+
+- *What this means.* One wrong assumption at a time does not collide with anything that naturality, the products and the three cofibres know. These questions need another complex or an argument in homotopy.
+- **98.** The three differentials of §21 are in the complex CW_sigma_nu_eta, which the engine does not have. Its own classes say as much as before: $M_1h_2$ (99,7) has $d_7$ or $d_8$ left, and $h_3x_{93,8}$ (100,9) may support the $d_9$ of §21.
+- **95.** Orders are not in question, only $4c$ and $2D$ (§21). These are extensions, and the engine knows differentials only.
+- **123.** $d_{12}$ lies beyond our tables for the cofibre of τ, which end at stem 112.
+- **108, a cross-check.** With the new tables the engine finds by itself that $h_0x_{108,6}$ (108,7) supports a $d_4$, the step of §12. It uses facts of Lin, Wang and Xu, so this is not independent of their data; the chain of facts was not kept and not replayed.

@@ -1249,3 +1249,49 @@ def test_the_lives_are_among_the_premises() -> None:
         assert made
         assert all(lives <= set(f.premises) for f in made)
         assert cell(s, up, 1, 3) == {2 if long == YY else 1}
+
+
+@pytest.mark.parametrize("loose", [False, True])
+def test_a_loose_map_pushes_no_more_than_it_knows(loose: bool) -> None:
+    """x -> a, d_2(x) = v; the image of v is b, or b up to c."""
+    en = Engine()
+    s = spectrum(en, "S", {at(5, 0): 1, at(4, 2): 1})
+    t = spectrum(en, "T", {at(5, 0): 1, at(4, 2): 2})
+    space = Space()
+    space.add(0b10)
+    f = Map(
+        "f",
+        s,
+        t,
+        (0, 0, 0),
+        matrix({at(5, 0): [1], at(4, 2): [0b01]}),
+        loose=lambda deg: (1, space) if loose and deg[1] == 2 else (0, Space()),
+    )
+    en.add(f)
+    en.begin("axiom")
+    en.set_cell(s, at(5, 0), 1, 2, 1 << 1)
+    en.push(f, at(5, 0), 1)
+    assert t.cell(at(5, 0), 1, 2) == (
+        1 << 0b01 | 1 << 0b11 if loose else 1 << 0b01
+    )
+
+
+def test_a_loose_image_is_not_pushed() -> None:
+    en = Engine()
+    s = spectrum(en, "S", {at(5, 0): 1})
+    t = spectrum(en, "T", {at(5, 0): 2})
+    space = Space()
+    space.add(0b10)
+    f = Map(
+        "f",
+        s,
+        t,
+        (0, 0, 0),
+        matrix({at(5, 0): [1]}),
+        loose=lambda _: (1, space),
+    )
+    en.add(f)
+    en.begin("axiom")
+    en.set_life(s, at(5, 0), 1, INF)
+    en.push(f, at(5, 0), 1)
+    assert t.life(at(5, 0), 1) == 2

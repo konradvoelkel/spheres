@@ -41,6 +41,7 @@ from spectra_engine import (
     Spectrum,
     Table,
     Triangle,
+    added,
     image,
     plus,
 )
@@ -48,7 +49,7 @@ from spectra_engine import (
 type Columns = Callable[[Deg], Sequence[int] | None]
 
 
-def tried(function: Callable[[Deg], Sequence[int]]) -> Columns:
+def tried(function: Columns) -> Columns:
     """None where the tables do not say."""
 
     def columns(deg: Deg) -> Sequence[int] | None:
@@ -202,6 +203,30 @@ class Cone:
                 columns.append(found[0])
         which = (1 << len(columns)) - (1 << (n + tau_many))
         return columns, which if len(more) else 0, more
+
+    def times(self, f: Map, deg: Deg) -> Sequence[int] | None:
+        """The product by a class y of the sphere, f being the product by y there: j(a) goes to j(y a), and a lift of e to the lift of y e."""
+        up = plus(deg, f.shift)
+        on_bottom, on_top = f.table(deg), f.table(plus(deg, self.shift))
+        if on_bottom is None or on_top is None:
+            return None
+        j, (n, _, _) = self.bottom(up)[1], self.bottom(up)
+        out = [image(j, on_bottom[b]) for b in self.bottom(deg)[2]]
+        lifts = self.kernel(plus(up, self.shift))[0]
+        for e in self.kernel(plus(deg, self.shift))[0]:
+            found = solve(lifts, on_top[e])
+            if not found:
+                raise ArithmeticError(f"{f.name} leaves the kernel at {deg}")
+            out.append(found[0] << n)
+        return out
+
+    def times_loose(self, f: Map, deg: Deg) -> tuple[int, Space]:
+        """On a lift the product is known up to the image of the sphere only: no table has Ext(M) as a module."""
+        space = Space()
+        for b in range(self.bottom(plus(deg, f.shift))[0]):
+            space.add(1 << b)
+        n, d = self.bottom(deg)[0], self.dim(deg) or 0
+        return ((1 << d) - (1 << n) if len(space) else 0), space
 
     def loose(self, deg: Deg) -> tuple[int, Space]:
         try:
@@ -397,6 +422,9 @@ class Data:
         if args.complexes:
             for name in COMPLEXES:
                 self.read_complex(name, listed)
+        if args.classical_d2:
+            self.classical_d2 = self.read_d2(args.classical_d2)
+            en.outside.append(self.tell_d2)
         self.gone = ct.read_gone(args.classical) if args.classical else {}
         self.orders = self.read_orders() if args.duality == "orders" else {}
         en.given = self.given
@@ -474,6 +502,11 @@ class Data:
                 if 0 < d[0] + d[1] <= self.args.product and words.span(d)
             ]
 
+    def permanent_products(self) -> list[Map]:
+        """tau and the factors, as maps of the sphere. Where the class of a factor is open the map says nothing (`Engine.holds`)."""
+        s = self.s
+        return [f for f in self.engine.maps if f.source is s and f.to is s]
+
     def ask_homotopy(self) -> None:
         """Rule E of the old ledger: a product that is not zero in the homotopy of Ctau, and that no class can detect."""
         en, sp, view = self.engine, self.s, View(self)
@@ -493,6 +526,47 @@ class Data:
             deg = d.elt[0][0], d.elt[0][1], self.ext.weight[d.elt[0]] - d.elt[1]
             en.reads = set(d.premises)
             en.dispute(sp, deg, 1 << self.index(d.elt, deg), d.text)
+
+    def read_d2(self, path: Path) -> dict[Deg, list[int]]:
+        """The table of `ext_d2_classical.py`: for each basis element the set of possible values of d_2, by the least weight of the stem.
+
+        There tau is an isomorphism on Ext in this stem and in those beside it, so d_2 over C is the classical one.
+        """
+        found: dict[tuple[int, int], dict[int, str]] = defaultdict(dict)
+        with path.open() as fh:
+            for r in csv.DictReader(fh):
+                if int(r["stem"]) <= self.last:
+                    place = int(r["stem"]), int(r["filtration"])
+                    found[place][int(r["index"])] = r["d2"]
+        out = {}
+        for (n, f), values in found.items():
+            deg = n, f, self.no_torsion(n)
+            to = n - 1, f + 2, deg[2]
+            there = {e[0][2]: b for b, e in enumerate(self.sphere.basis(to))}
+            sets = []
+            for e in self.sphere.basis(deg):
+                cell = values.get(e[0][2])
+                if cell is None:  # every value is possible
+                    sets.append(self.s.full(to))
+                    continue
+                one = 0
+                for v in cell.split("|"):
+                    terms = v.split("+") if v != "-" else []
+                    one |= 1 << sum(1 << there[int(k)] for k in terms)
+                sets.append(one)
+            out[deg] = sets
+        return out
+
+    def tell_d2(self) -> None:
+        for deg, sets in self.classical_d2.items():
+            for x in range(1, 1 << len(sets)):
+                out = 1
+                for b in ct.bits(x):
+                    out = added(out, sets[b])
+                old = self.s.cell(deg, x, 2)
+                self.engine.begin("outside", "classical d2", deg, x)
+                if old & ~out:
+                    self.engine.set_cell(self.s, deg, x, 2, out)
 
     def index(self, e: ct.Elt, deg: Deg) -> int:
         self.sphere.basis(deg)
@@ -537,6 +611,18 @@ class Data:
             en.cofibres += Triangle(en.factors[f"h{t.h}"][0], j, q).turned()
         if self.args.duality:
             en.pairings.append(Pairing(j, q))
+        for f in self.permanent_products() if self.args.modules else ():
+            en.add(
+                Map(
+                    f"{f.name} on {name}",
+                    m,
+                    m,
+                    f.shift,
+                    tried(partial(cone.times, f)),
+                    f.by,
+                    partial(cone.times_loose, f),
+                )
+            )
         both = {d for x in listed for d in (x, plus(x, cone.shift, -1))}
         for d in sorted(both):
             self.lines[name, d[0], d[2]].append(d)
@@ -720,7 +806,9 @@ def own_inputs(f: Fact) -> frozenset[str]:
             if name in ("i", "p", "tau")
             else {"complexes", "products"}
         )
-    if f.rule == "outside":
+    if f.rule == "outside" and name == "classical d2":
+        out.add("d2")
+    elif f.rule == "outside":
         out |= {"algnov", "maps", "groups"}
     if f.rule == "axiom":
         out.add("classical" if f.spectrum == "S" else "orders")
@@ -797,6 +885,16 @@ def arguments() -> argparse.ArgumentParser:
         default=0,
         metavar="T",
         help="the rule `product`, with the classes y of stem + filtration <= T; 0: without it",
+    )
+    ap.add_argument(
+        "--classical-d2",
+        type=Path,
+        help="the published classical d_2 in our basis, written by `ext_d2_classical.py`",
+    )
+    ap.add_argument(
+        "--modules",
+        action="store_true",
+        help="products by tau and the permanent factors on the cofibres of 2, eta and nu too",
     )
     return ap
 
