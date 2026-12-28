@@ -321,4 +321,274 @@ theorem msl_away_from_6_char_p.n3_a4_b1 (k : Type*) [Field k] [PerfectField k] (
   sorry
 -- ATLAS-STUB-END: msl_away_from_6_char_p.n3_a4_b1
 
+-- ATLAS-STUB-BEGIN: msl_away_from_2_char0.n3_a4_b1  sha256:5d33c976a5aeb29e
+/-- Atlas table cell `msl_away_from_2_char0.n3_a4_b1`: $`\pi_3(\operatorname{SL}_3)` away from 2, characteristic 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_5/3 . K^M_4/3 . Hsh_3^{2,3} . K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_2_char0/). -/
+theorem msl_away_from_2_char0.n3_a4_b1 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (HModSheaf k 3 2 3) (Localization.Away (2 : ℤ))) X1 (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (2 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 3) (Localization.Away (2 : ℤ))) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 5) 3) (Localization.Away (2 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 3) 4 1) (Localization.Away (2 : ℤ))) (X2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_2_char0.n3_a4_b1
+
+-- ATLAS-STUB-BEGIN: msl_away_from_2_char0.n3_a5_b2  sha256:6830d4388fb0cd89
+/-- Atlas table cell `msl_away_from_2_char0.n3_a5_b2`: $`\pi_3(\operatorname{SL}_3)` away from 2, characteristic 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_4/3 . K^M_3/3 . Hsh_3^{1,2}`; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_2_char0/). -/
+theorem msl_away_from_2_char0.n3_a5_b2 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 3) 3) (Localization.Away (2 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 3 1 2) (Localization.Away (2 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 3) (Localization.Away (2 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 3) 5 2) (Localization.Away (2 : ℤ))) (X1) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_2_char0.n3_a5_b2
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n3_a10_b4  sha256:bd0237ddf3f59720
+/-- Atlas table cell `msl_away_from_6_char0.n3_a10_b4`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_4/7 . Hsh_5^{2,3} . Hsh_5^{0,2}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n3_a10_b4 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (HModSheaf k 5 2 3) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 5 0 2) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 7) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 3) 10 4) (Localization.Away (6 : ℤ))) (X1) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n3_a10_b4
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n3_a10_b5  sha256:595e5b087f536d2b
+/-- Atlas table cell `msl_away_from_6_char0.n3_a10_b5`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_2/5 . Hsh_5^{0,1}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n3_a10_b5 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 2) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 3) 10 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (HModSheaf k 5 0 1) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n3_a10_b5
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n3_a11_b5  sha256:4d0ee26a0bb5414b
+/-- Atlas table cell `msl_away_from_6_char0.n3_a11_b5`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_3/7 . Hsh_5^{1,2}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n3_a11_b5 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 3) 7) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 3) 11 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (HModSheaf k 5 1 2) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n3_a11_b5
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n3_a12_b6  sha256:0af69a8a6a45693d
+/-- Atlas table cell `msl_away_from_6_char0.n3_a12_b6`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_2/7 . Hsh_5^{0,1}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n3_a12_b6 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 2) 7) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 3) 12 6) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (HModSheaf k 5 0 1) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n3_a12_b6
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n3_a7_b2  sha256:354872769688174d
+/-- Atlas table cell `msl_away_from_6_char0.n3_a7_b2`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_5/5 . Hsh_5^{3,4}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n3_a7_b2 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 5) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 3) 7 2) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (HModSheaf k 5 3 4) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n3_a7_b2
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n3_a8_b2  sha256:cacdcadd663f6553
+/-- Atlas table cell `msl_away_from_6_char0.n3_a8_b2`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_6/7 . Hsh_5^{4,5} . Hsh_5^{2,4}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n3_a8_b2 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (HModSheaf k 5 4 5) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 5 2 4) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 6) 7) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 3) 8 2) (Localization.Away (6 : ℤ))) (X1) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n3_a8_b2
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n3_a8_b3  sha256:38d05729ad340c8d
+/-- Atlas table cell `msl_away_from_6_char0.n3_a8_b3`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_4/5 . Hsh_5^{2,3}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n3_a8_b3 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 3) 8 3) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (HModSheaf k 5 2 3) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n3_a8_b3
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n3_a9_b3  sha256:46e5933df30519f5
+/-- Atlas table cell `msl_away_from_6_char0.n3_a9_b3`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_5/7 . Hsh_5^{3,4} . Hsh_5^{1,3}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n3_a9_b3 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (HModSheaf k 5 3 4) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 5 1 3) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 5) 7) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 3) 9 3) (Localization.Away (6 : ℤ))) (X1) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n3_a9_b3
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n3_a9_b4  sha256:9b453d7dd0f9389e
+/-- Atlas table cell `msl_away_from_6_char0.n3_a9_b4`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_3/5 . Hsh_5^{1,2}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n3_a9_b4 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 3) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 3) 9 4) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (HModSheaf k 5 1 2) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n3_a9_b4
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n4_a10_b4  sha256:8394bd5ee753e2cc
+/-- Atlas table cell `msl_away_from_6_char0.n4_a10_b4`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `W + K^M_4/5 . K^M_4/7 . Hsh_5^{2,3} . Hsh_5^{0,2}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n4_a10_b4 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (HModSheaf k 5 2 3) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 5 0 2) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 7) (Localization.Away (6 : ℤ))) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 5) (Localization.Away (6 : ℤ))) X3 (X2) ∧ AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSL k 4) 10 4) (Localization.Away (6 : ℤ))) (AbSheaf.sum (AbSheaf.tensor (WittSheafSm k) (Localization.Away (6 : ℤ))) (X3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n4_a10_b4
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n4_a10_b5  sha256:18a764e1593265dd
+/-- Atlas table cell `msl_away_from_6_char0.n4_a10_b5`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_2/5 . Hsh_5^{0,1}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n4_a10_b5 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 2) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 4) 10 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (HModSheaf k 5 0 1) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n4_a10_b5
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n4_a11_b5  sha256:2c632442b12630ca
+/-- Atlas table cell `msl_away_from_6_char0.n4_a11_b5`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `W + K^M_3/5 . K^M_3/7 . Hsh_5^{1,2}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n4_a11_b5 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 3) 7) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 5 1 2) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 3) 5) (Localization.Away (6 : ℤ))) X2 (X1) ∧ AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSL k 4) 11 5) (Localization.Away (6 : ℤ))) (AbSheaf.sum (AbSheaf.tensor (WittSheafSm k) (Localization.Away (6 : ℤ))) (X2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n4_a11_b5
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n4_a12_b6  sha256:fc617a86e0fbc02e
+/-- Atlas table cell `msl_away_from_6_char0.n4_a12_b6`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `W + K^M_2/5 . K^M_2/7 . Hsh_5^{0,1}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n4_a12_b6 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 2) 7) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 5 0 1) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 2) 5) (Localization.Away (6 : ℤ))) X2 (X1) ∧ AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSL k 4) 12 6) (Localization.Away (6 : ℤ))) (AbSheaf.sum (AbSheaf.tensor (WittSheafSm k) (Localization.Away (6 : ℤ))) (X2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n4_a12_b6
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n4_a8_b3  sha256:add59a13d8a8b392
+/-- Atlas table cell `msl_away_from_6_char0.n4_a8_b3`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_4/5 . Hsh_5^{2,3}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n4_a8_b3 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 4) 8 3) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (HModSheaf k 5 2 3) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n4_a8_b3
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n4_a9_b3  sha256:0cfd9389e1eade13
+/-- Atlas table cell `msl_away_from_6_char0.n4_a9_b3`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `W + K^M_5/5 . K^M_5/7 . Hsh_5^{3,4} . Hsh_5^{1,3}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n4_a9_b3 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (HModSheaf k 5 3 4) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 5 1 3) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 5) 7) (Localization.Away (6 : ℤ))) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 5) 5) (Localization.Away (6 : ℤ))) X3 (X2) ∧ AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSL k 4) 9 3) (Localization.Away (6 : ℤ))) (AbSheaf.sum (AbSheaf.tensor (WittSheafSm k) (Localization.Away (6 : ℤ))) (X3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n4_a9_b3
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n4_a9_b4  sha256:15f6501af73df752
+/-- Atlas table cell `msl_away_from_6_char0.n4_a9_b4`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_3/5 . Hsh_5^{1,2}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n4_a9_b4 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 3) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 4) 9 4) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (HModSheaf k 5 1 2) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n4_a9_b4
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n5_a10_b4  sha256:283f2fa24a9eb588
+/-- Atlas table cell `msl_away_from_6_char0.n5_a10_b4`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_4/5 . K^M_4/7 . Hsh_5^{2,3} . Hsh_5^{0,2}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n5_a10_b4 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (HModSheaf k 5 2 3) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 5 0 2) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 7) (Localization.Away (6 : ℤ))) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 5) 10 4) (Localization.Away (6 : ℤ))) (X2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n5_a10_b4
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n5_a10_b5  sha256:eb7e313ece13f615
+/-- Atlas table cell `msl_away_from_6_char0.n5_a10_b5`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_2/5 . Hsh_5^{0,1}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n5_a10_b5 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 2) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 5) 10 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (HModSheaf k 5 0 1) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n5_a10_b5
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n5_a11_b5  sha256:a22e5db28479093f
+/-- Atlas table cell `msl_away_from_6_char0.n5_a11_b5`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_3/5 . K^M_3/7 . Hsh_5^{1,2}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n5_a11_b5 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 3) 7) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 5 1 2) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 3) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 5) 11 5) (Localization.Away (6 : ℤ))) (X1) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n5_a11_b5
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n5_a12_b6  sha256:b593bb00c610afaa
+/-- Atlas table cell `msl_away_from_6_char0.n5_a12_b6`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_2/5 . K^M_2/7 . Hsh_5^{0,1}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n5_a12_b6 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 2) 7) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 5 0 1) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 2) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 5) 12 6) (Localization.Away (6 : ℤ))) (X1) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n5_a12_b6
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n5_a8_b3  sha256:e47d135567351195
+/-- Atlas table cell `msl_away_from_6_char0.n5_a8_b3`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_4/5 . Hsh_5^{2,3} . K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n5_a8_b3 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (HModSheaf k 5 2 3) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 5) 8 3) (Localization.Away (6 : ℤ))) (X1) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n5_a8_b3
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n5_a9_b4  sha256:9431c749dcd5c484
+/-- Atlas table cell `msl_away_from_6_char0.n5_a9_b4`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_3/5 . Hsh_5^{1,2}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n5_a9_b4 (k : Type*) [Field k] [CharZero k] :
+    AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 3) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 5) 9 4) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (HModSheaf k 5 1 2) (Localization.Away (6 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n5_a9_b4
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n6_a10_b4  sha256:8b67de40f11b9b35
+/-- Atlas table cell `msl_away_from_6_char0.n6_a10_b4`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_4/5 . K^M_4/7 . Hsh_5^{2,3} . K^ind_3`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n6_a10_b4 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (HModSheaf k 5 2 3) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (KIndSheaf k 3) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 7) (Localization.Away (6 : ℤ))) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 6) 10 4) (Localization.Away (6 : ℤ))) (X2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n6_a10_b4
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n6_a11_b5  sha256:c73a433d49758dec
+/-- Atlas table cell `msl_away_from_6_char0.n6_a11_b5`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_3/5 . K^M_3/7 . Hsh_5^{1,2}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n6_a11_b5 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 3) 7) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 5 1 2) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 3) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 6) 11 5) (Localization.Away (6 : ℤ))) (X1) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n6_a11_b5
+
+-- ATLAS-STUB-BEGIN: msl_away_from_6_char0.n6_a12_b6  sha256:154f4e3855bd39f5
+/-- Atlas table cell `msl_away_from_6_char0.n6_a12_b6`: $`\operatorname{SL}_n` beyond the first unstable sheaf, away from 6, char. 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^M_2/5 . K^M_2/7 . Hsh_5^{0,1}`; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/t/msl_away_from_6_char0/). -/
+theorem msl_away_from_6_char0.n6_a12_b6 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 2) 7) (Localization.Away (6 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 5 0 1) (Localization.Away (6 : ℤ))) ∧ AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 2) 5) (Localization.Away (6 : ℤ))) (AbSheaf.tensor (UnstablePi k (MotSL k 6) 12 6) (Localization.Away (6 : ℤ))) (X1) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_away_from_6_char0.n6_a12_b6
+
 end AtlasOfSpheres.MotivicSL

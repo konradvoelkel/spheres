@@ -279,8 +279,10 @@ def diag (a b : Rˣ) : (Matrix (Fin 2) (Fin 2) R)ˣ where
 def turn (t : R) : (Matrix (Fin 2) (Fin 2) R)ˣ where
   val := !![1 - t * t, t + t - t * t * t; -t, 1 - t * t]
   inv := !![1 - t * t, t * t * t - (t + t); t, 1 - t * t]
-  val_inv := by simp [Matrix.one_fin_two]; constructor <;> [constructor; constructor] <;> ring
-  inv_val := by simp [Matrix.one_fin_two]; constructor <;> [constructor; constructor] <;> ring
+  val_inv := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  inv_val := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 /-- `[R²; diag(a, b)] = [R; a] + [R; b]`. -/
 theorem mk_diag (a b : Rˣ) :
@@ -344,15 +346,16 @@ theorem unit_mul_homotopy (a b : Rˣ) :
         mk (.ofUnits fun _ ↦ Units.map (AlgSimplex.C R 0).toMonoidHom a) +
           mk (.ofUnits fun _ ↦ Units.map (AlgSimplex.C R 0).toMonoidHom b) := by
   have hC (θ : Fin 1 → Fin 2) (c : Rˣ) : Units.map (AlgSimplex.map (RingHom.id R) θ).toMonoidHom
-      (Units.map (AlgSimplex.C R 1).toMonoidHom c) = Units.map (AlgSimplex.C R 0).toMonoidHom c := by
+      (Units.map (AlgSimplex.C R 1).toMonoidHom c) =
+        Units.map (AlgSimplex.C R 0).toMonoidHom c := by
     ext
     simp
   have h0 : AlgSimplex.map (RingHom.id R) (fun _ : Fin 1 ↦ (0 : Fin 2)) (AlgSimplex.t R 1) = 0 := by
     simp
   have h1 : AlgSimplex.map (RingHom.id R) (fun _ : Fin 1 ↦ (1 : Fin 2)) (AlgSimplex.t R 1) = 1 := by
     simpa using AlgSimplex.sum_t (R := R) (p := 0)
-  refine ⟨mk (.ofGL (path (Units.map (AlgSimplex.C R 1).toMonoidHom a) (Units.map (AlgSimplex.C R 1).toMonoidHom b)
-    (AlgSimplex.t R 1))), ?_, ?_⟩
+  refine ⟨mk (.ofGL (path (Units.map (AlgSimplex.C R 1).toMonoidHom a)
+    (Units.map (AlgSimplex.C R 1).toMonoidHom b) (AlgSimplex.t R 1))), ?_, ?_⟩
   · rw [map_ofGL, map_path, hC, hC, h0, path_zero, mk_diag, mk_ofUnits_one, add_zero, map_mul]
   · rw [map_ofGL, map_path, hC, hC, h1, path_one, mk_diag]
 

@@ -209,4 +209,26 @@ theorem pi_4_s_3_2_weight_6 (k : Type*) [Field k] [CharZero k] (hac : ContainsAl
   sorry
 -- ATLAS-STUB-END: pi_4_s_3_2_weight_6
 
+-- ATLAS-STUB-BEGIN: pi_3_s_3_2_weight_0  sha256:a5596ff81611da0d
+/-- Atlas `pi_3_s_3_2_weight_0`: $`\pi_{3,0}(S^{3,2})`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_6/3 + K^M_5/2 . K^M_4/2 . K^M_3/12 . K^M_2/2 . K^M_1/2 + Hsh^{0,2}`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_3_s_3_2_weight_0/). -/
+theorem pi_3_s_3_2_weight_0 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 12) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) 2) X3 (X2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 5) 2) X4 (X3) ∧ AbSheaf.Iso (UnstablePi k (MotSphere k 3 2) 3 0) (AbSheaf.sum (AbSheaf.modN (KMSm k 6) 3) (AbSheaf.sum (X4) (HSheaf k 0 2))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_3_s_3_2_weight_0
+
+-- ATLAS-STUB-BEGIN: pi_4_s_3_2_weight_0  sha256:3864a08e2a9c9a9d
+/-- Atlas `pi_4_s_3_2_weight_0`: $`\pi_4(S^{3,2})`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `I^7 + K^M_6/15 + K^M_5/3 + K^M_4/2 . K^M_3/2 . K^M_2/12 . K^M_1/2 + Z/2 + Hsh^{-1,2}`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_4_s_3_2_weight_0/). -/
+theorem pi_4_s_3_2_weight_0 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 12) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) 2) X3 (X2) ∧ AbSheaf.Iso (UnstablePi k (MotSphere k 3 2) 4 0) (AbSheaf.sum (FundamentalIdealPow k 7) (AbSheaf.sum (AbSheaf.modN (KMSm k 6) 15) (AbSheaf.sum (AbSheaf.modN (KMSm k 5) 3) (AbSheaf.sum (X3) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (HSheaf k (-1) 2)))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_4_s_3_2_weight_0
+
 end AtlasOfSpheres.Unstable

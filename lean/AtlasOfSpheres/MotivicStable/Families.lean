@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Interface.Motivic
+import AtlasOfSpheres.Interface.MotivicCohomology
 
 /-!
 # Atlas statements: families of the `motivic_stable` atlas
@@ -490,5 +490,15 @@ theorem ormsby_padic_hz_quotient (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] 
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: ormsby_padic_hz_quotient
+
+-- ATLAS-STUB-BEGIN: rso_second_stem_kernel  sha256:b1ccc68c133026c3
+/-- Atlas family `rso_second_stem_kernel`: The second Milnor–Witt stem in weight $`\leq0`, up to its image in $`\mathbf{kq}`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `(H^{@{1-w},@{2-w}}/24 + K^M_@{4-w}/2) . ?`. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/rso_second_stem_kernel/). -/
+theorem rso_second_stem_kernel (k : Type*) [Field k] [CharZero k] (w : ℤ) (h : w ≤ 0) :
+    ∃ f : ModN (MotivicCohomologyGroup k (1 - w) (2 - w)) 24 × ModN ((KM k (4 - w)).sections) 2 →+ (StablePi k (w + 2) w).sections, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rso_second_stem_kernel
 
 end AtlasOfSpheres.MotivicStable

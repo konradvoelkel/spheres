@@ -1,7 +1,7 @@
 # Which definition for the motivic cohomology sheaves in Lean?
 
 108 items name the Nisnevich sheaves $\mathbf{H}^{s,w}$ of motivic cohomology, with coefficients $\mathbb{Z}$, $\mathbb{Z}/3$ or $\mathbb{Z}/5$, and four more need them for
-$\mathbf{K}^{\mathrm{low}}_n$ (`lean-missing-statements.md`, packages 7 and 8). This note compares three definitions, for Konrad to decide. Nothing is built yet.
+$\mathbf{K}^{\mathrm{low}}_n$ (`lean-missing-statements.md`, packages 7 and 8). This note compares three definitions. **Decided on 2026-12-28: C, Grayson's complexes** (Konrad); built in `lean/AtlasOfSpheres/Theory/Motivic/GraysonComplex.lean`.
 "MVW" is Mazza–Voevodsky–Weibel, *Lecture notes on motivic cohomology*; "GP" is Garkusha–Panin, *On the motivic spectral sequence* (arXiv:1210.2242v2). Both were read at the places named.
 Grayson's paper was not read, and of Suslin's only the abstract.
 
@@ -30,20 +30,16 @@ These are the finite correspondences of A with a module on $U\times\mathbb{G}_m^
 
 ## What can be checked for C in Lean
 
-- $\mathbf{H}^{s,w}=0$ for $s>w$: immediate, the complex is zero there. (B does not give this for free.)
+- $\mathbf{H}^{s,w}=0$ for $s>w$: immediate, the complex is zero there (done, `motivicCohomologyFunctor_isZero`). (B does not give this for free.)
 - $\mathbf{H}^{s,0}$: $G_0=K_0$, so the claim $\mathbf{H}^{0,0}=\mathbb{Z}$ needs only $K_0(R[\Delta^n])$ for regular local $R$.
-- A map $\mathbb{G}_m\to\mathbf{H}^{1,1}$, $a\mapsto[R;a]$, and symbols $\mathbb{G}_m^{\times w}\to\mathbf{H}^{w,w}$. That $[R;ab]=[R;a]+[R;b]$ holds in the homotopy is one explicit matrix over $R[\Delta^1]$, a good first lemma. That
+- A map $\mathbb{G}_m\to\mathbf{H}^{1,1}$, $a\mapsto[R;a]$ (done: the homotopy behind its additivity, `unit_mul_homotopy`), and symbols $\mathbb{G}_m^{\times w}\to\mathbf{H}^{w,w}$. That $[R;ab]=[R;a]+[R;b]$ holds in the homotopy is one explicit matrix over $R[\Delta^1]$, a good first lemma. That
   $\mathbf{H}^{1,1}=\mathbb{G}_m$ needs more.
-- Finite coefficients: tensor the complex with $\mathbb{Z}/\ell$; $G_w$ may have torsion, so either derived, or by the cone of $\ell$.
+- Finite coefficients: tensor the complex with $\mathbb{Z}/\ell$; $G_w$ may have torsion, so either derived, or by the cone of $\ell$. (Done by the cone.)
 
-## Recommendation: C
+## Why C
 
 C is the only one that gives sheaves on all smooth schemes at a cost we can carry, and it is a definition from the literature, not one of ours. The price is that every statement then means the entry only through Suslin's theorem.
 That theorem has to be named in the header of the file, in SPEC and in `lean-weaker-statements.md`; it is not assumed in Lean, and a statement `GraysonIsSuslinVoevodsky` can be written only when A exists.
 B needs two theorems of the same kind, says less, and costs more. A is the definition one would want in the end. If TauCeti gets finite correspondences, the sheaves can be replaced behind the same name.
 
 One argument against C: the plan excludes definitions that hide a theorem (slices, homotopy of a spectrum, étale cohomology). By that rule in its strict form B and C are both out, and the 112 items wait for A.
-
-## The question
-
-Shall the atlas define $\mathbf{H}^{s,w}$ by Grayson's complexes (C), with Suslin's theorem named as what connects them to the sources, or wait for finite correspondences (A)?

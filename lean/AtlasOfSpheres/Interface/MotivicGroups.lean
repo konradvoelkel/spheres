@@ -1,7 +1,6 @@
-import AtlasOfSpheres.Interface.Motivic
+import AtlasOfSpheres.Interface.MotivicCohomology
 import AtlasOfSpheres.Theory.KTheory.FirstUnstableSheaves
 import AtlasOfSpheres.Theory.Motivic.Contraction
-import AtlasOfSpheres.Theory.Motivic.GraysonComplex
 import AtlasOfSpheres.Theory.Motivic.MotivicEvaluation
 import AtlasOfSpheres.Theory.Motivic.MotivicExceptional
 import AtlasOfSpheres.Theory.Motivic.MotivicGroups
@@ -43,8 +42,6 @@ motivic space, `UnstablePiSet`, `UnstablePiGrp` and `UnstablePi` (`Interface/Mot
   `IsUnitCokernelFour`: to be the cokernel of the unit map `𝐊^{MW}_4 ⟶ 𝐆𝐖^4_4`.
 * `KQSheaf k n`: Quillen K-theory `𝐊^Q_n`, the stable values of `SLₙ`.
 * `KIndSheaf k n`: `𝐊^ind_n`, the cokernel of `𝐊^M_n ⟶ 𝐊^Q_n`, that is `𝐊^Q_n` modulo the symbols.
-* `HSheaf k s w`, `HModSheaf k ℓ s w`: the sheaves of motivic cohomology, with coefficients `ℤ` and
-  `ℤ/ℓ`, by Grayson's complexes; `MotivicCohomologyGroup k s w`: the group `H^{s,w}(k)`.
 -/
 
 universe u
@@ -108,24 +105,6 @@ def KQSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
 (`Theory/KTheory/UnitSymbols.lean`), and `0` for `n ≤ 0`, where the map is an isomorphism. -/
 def KIndSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
   if n ≤ 0 then ZeroSheaf k else kIndSheaf (Spec (.of k)) n.toNat
-
-/-- *The Nisnevich sheaf `𝐇^{s,w}` of motivic cohomology `H^s(-; ℤ(w))`* over `k`, by Grayson's
-complex (`Theory/Motivic/GraysonComplex.lean`). That this is the sheaf of Suslin–Voevodsky's motivic
-cohomology is a theorem of Suslin, not proved here. -/
-def HSheaf (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k :=
-  motivicCohomologySheaf (Spec (.of k)) s w
-
-/-- *The Nisnevich sheaf `𝐇^{s,w}_{ℤ/ℓ}` of motivic cohomology `H^s(-; ℤ/ℓ(w))`* over `k`, by the
-cone of `ℓ` on Grayson's complex. -/
-def HModSheaf (k : Type u) [CommRing k] (ℓ : ℕ) (s w : ℤ) : AbSheaf k :=
-  motivicCohomologyModSheaf (Spec (.of k)) ℓ s w
-
-/-- *The motivic cohomology group `H^{s,w}(k)`* of a field, by Grayson's complex of `k`. -/
-def MotivicCohomologyGroup (k : Type u) [Field k] (s w : ℤ) : Type u :=
-  (motivicCohomologyFunctor s w).obj (.of k)
-
-instance (k : Type u) [Field k] (s w : ℤ) : AddCommGroup (MotivicCohomologyGroup k s w) :=
-  inferInstanceAs (AddCommGroup ((motivicCohomologyFunctor s w).obj (.of k)))
 
 /-- The `j`-fold contraction `F₋ⱼ` of a sheaf over `k`: `contractionIter`
 (`Theory/Motivic/Contraction.lean`). -/

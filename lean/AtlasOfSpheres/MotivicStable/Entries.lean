@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Interface.Motivic
+import AtlasOfSpheres.Interface.MotivicCohomology
 
 /-!
 # Atlas statements: entries of the `motivic_stable` atlas

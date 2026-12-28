@@ -121,4 +121,26 @@ theorem pi_5_s_6_3_weight_7 (k : Type*) [Field k] [CharZero k] (hac : ContainsAl
   sorry
 -- ATLAS-STUB-END: pi_5_s_6_3_weight_7
 
+-- ATLAS-STUB-BEGIN: pi_5_s_6_3_weight_0  sha256:7a879a1facf86004
+/-- Atlas `pi_5_s_6_3_weight_0`: $`\pi_5((\mathbb{P}^1)^{\wedge3})`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_7/2 + K^M_4/3 + K^M_6 . K^M_4/8 . K^M_3/2 . K^M_2/2 + Hsh^{1,3}`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_5_s_6_3_weight_0/). -/
+theorem pi_5_s_6_3_weight_0 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X1 (AbSheaf.modN (KMSm k 2) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) 8) X2 (X1) ∧ AbSheaf.IsExtension (KMSm k 6) X3 (X2) ∧ AbSheaf.Iso (UnstablePi k (MotSphere k 6 3) 5 0) (AbSheaf.sum (AbSheaf.modN (KMSm k 7) 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 4) 3) (AbSheaf.sum (X3) (HSheaf k 1 3)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_5_s_6_3_weight_0
+
+-- ATLAS-STUB-BEGIN: pi_5_s_6_3_weight_1  sha256:96912ff7b3ec1f83
+/-- Atlas `pi_5_s_6_3_weight_1`: $`\pi_{6,1}(S^{6,3})`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_6/2 + K^M_3/3 + K^M_5 . K^M_3/8 . K^M_2/2 . K^M_1/2 + Hsh^{0,2}`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/e/pi_5_s_6_3_weight_1/). -/
+theorem pi_5_s_6_3_weight_1 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 8) X2 (X1) ∧ AbSheaf.IsExtension (KMSm k 5) X3 (X2) ∧ AbSheaf.Iso (UnstablePi k (MotSphere k 6 3) 6 1) (AbSheaf.sum (AbSheaf.modN (KMSm k 6) 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 3) (AbSheaf.sum (X3) (HSheaf k 0 2)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_5_s_6_3_weight_1
+
 end AtlasOfSpheres.Unstable

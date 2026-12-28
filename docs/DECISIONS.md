@@ -117,6 +117,7 @@ The decisions about single definitions, proofs and TauCeti are in [`research/lea
 | 2026-12-15 | The motivic spaces are on separated schemes, so that complex points are Hausdorff | Konrad |
 | 2026-12-07 | Companions prove motivic values on TauCeti's definitions; they never change the status of an item (SPEC §5.6) | Konrad |
 | 2026-12-27 | The site mentions the conditional Lean proofs (`/lean/#conditional`): they show what would be gained by closing the gap. They count nowhere as proved | Konrad; the place and the wording: implementation |
+| 2026-12-28 | The sheaves of motivic cohomology in Lean are defined by Grayson's complexes; that they are Suslin–Voevodsky's is a theorem of Suslin, which is named and not proved (`research/motivic-cohomology-sheaves.md`, SPEC §5.1.3) | Konrad |
 | 2026-12-07 | On the motivic side, small definitions that say honestly what a notion is are better than placeholders. Since 2026-12-16 no placeholder is left | Konrad |
 
 ## Postponed

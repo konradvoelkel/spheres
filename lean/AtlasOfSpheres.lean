@@ -442,6 +442,7 @@ import AtlasOfSpheres.MotivicSL.Entries
 import AtlasOfSpheres.MotivicSL.Families
 import AtlasOfSpheres.MotivicSL.Rules
 import AtlasOfSpheres.MotivicSL.Tables
+import AtlasOfSpheres.MotivicSp.Entries
 import AtlasOfSpheres.MotivicSp.Families
 import AtlasOfSpheres.MotivicSp.Rules
 import AtlasOfSpheres.MotivicSp.Tables
