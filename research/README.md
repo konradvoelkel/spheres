@@ -43,7 +43,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`conditional-stems-plan.md`](conditional-stems-plan.md) | packages for more of it; A to F and I are built, the rest is proposed |
 | [`conditional-three-primary.csv`](conditional-three-primary.csv) | the differentials at 3 in the stems 108 to 159 that the conditional theorem uses, each with a reason and a source; read by `scripts/conditional_three.py` |
 | [`conditional-inputs.md`](conditional-inputs.md) | the hypotheses of these theorems as cards, with sources and the result of a reading by a fresh agent; written by a script from `conditional-inputs.yaml` |
-| [`steinberg-relation.md`](steinberg-relation.md) | the Steinberg relation in motivic homotopy (Hu–Kriz, Hoyois): a proof from Zariski gluing and $\mathbb A^1$-invariance, in Lean for all pointed fibrant spaces over a quasi-compact separated base; open: the translation to the suspended map, the symbols, and the comparison of the fibrant spaces with the literature |
+| [`steinberg-relation.md`](steinberg-relation.md) | the Steinberg relation in motivic homotopy (Hu–Kriz, Hoyois): a proof from Zariski gluing and $\mathbb A^1$-invariance, in Lean for all pointed fibrant spaces over a quasi-compact separated base; with it the suspended map is null and $[a][1-a]=0$; open: the comparison of the fibrant spaces with the literature |
 | [`lean-upstream.md`](lean-upstream.md) | files prepared for mathlib and TauCeti, and how TauCeti takes work |
 | [`lean-weaker-statements.md`](lean-weaker-statements.md) | statements that say less than their item; §3 is a proposal |
 | [`lean-k-theory-sheaves.md`](lean-k-theory-sheaves.md) | why the K-theory sheaves are defined as they are |
