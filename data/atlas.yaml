@@ -174,7 +174,7 @@ atlases:
       over $\mathbb{Z}$ and pulled back to the base; $\pi_{a,b}$ is the $b$-fold contraction of the sheaf $\pi_{a-b}$. For $a-b\geq2$ they are
       those of the split $\operatorname{SO}_n$. The page $n=\infty$ is the stable group.
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z]
-    display: {n_min: 3, n_max: 13, i_min: 0, i_max: 7, b_min: 0, b_max: 9}
+    display: {n_min: 3, n_max: 16, i_min: 0, i_max: 8, b_min: 0, b_max: 11}
     default_target: {n: 7}
   - id: motivic_exceptional
     label: Split exceptional groups
@@ -20148,6 +20148,2687 @@ families:
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin.md`.'
     added: '2026-12-27'
+
+
+  - id: mspin_second_unstable_odd_rank_0_mod_4_low
+    atlas: motivic_spin
+    title: '$\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})$, $m\equiv0\pmod4$, $m\geq8$, $0\leq b\leq m-2$'
+    params:
+      - m
+      - b
+    where: m >= 8 and m < 1000 and m % 4 == 0 and b >= 0 and b <= m - 2
+    target:
+      n: 2*m - 1
+    source:
+      a: m - 1 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\mathbf{I}^{@{m+1-b}}\oplus\KM_{@{m-1-b}}/2)\mathbin{.}\GWsh^{@{-b}}_{@{m-b}}'
+      plain: '(I^@{m+1-b} + K^M_@{m-1-b}/2) . GW^@{-b}_@{m-b}'
+    statement: 'For $m\equiv0\pmod4$, $m\geq8$ and $0\leq b\leq m-2$: $\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})$ is $(\mathbf{I}^{m+1-b}\oplus\KM_{m-1-b}/2)\mathbin{.}\GWsh^{-b}_{m-b}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, splits for $b\geq m-3$; for smaller $b$ we do not know. For $b=0$ this is the sheaf $\pi_{m-1}(\operatorname{Spin}_{2m-1})$ itself. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_0_mod_4_wm1
+    atlas: motivic_spin
+    title: '$\pi_{2m-2,m-1}(\operatorname{Spin}_{2m-1})$, $m\equiv0\pmod4$, $m\geq8$'
+    params:
+      - m
+    where: m >= 8 and m < 1000 and m % 4 == 0
+    target:
+      n: 2*m - 1
+    source:
+      a: 2*m - 2
+      b: m - 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbf{I}^{2}\oplus\mathbb{Z}/2\oplus\GWsh^{@{1-m}}_{1}'
+      plain: 'I^2 + Z/2 + GW^@{1-m}_1'
+    statement: 'For $m\equiv0\pmod4$, $m\geq8$: $\pi_{2m-2,m-1}(\operatorname{Spin}_{2m-1})\cong\mathbf{I}^{2}\oplus\mathbb{Z}/2\oplus\GWsh^{1-m}_{1}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_0_mod_4_w0
+    atlas: motivic_spin
+    title: '$\pi_{2m-1,m}(\operatorname{Spin}_{2m-1})$, $m\equiv0\pmod4$, $m\geq8$'
+    params:
+      - m
+    where: m >= 8 and m < 1000 and m % 4 == 0
+    target:
+      n: 2*m - 1
+    source:
+      a: 2*m - 1
+      b: m
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbf{I}^{1}\oplus\GWsh'
+      plain: 'I^1 + GW'
+    statement: 'For $m\equiv0\pmod4$, $m\geq8$: $\pi_{2m-1,m}(\operatorname{Spin}_{2m-1})\cong\mathbf{I}^{1}\oplus\GWsh$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_2_mod_4_low
+    atlas: motivic_spin
+    title: '$\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})$, $m\equiv2\pmod4$, $m\geq6$, $0\leq b\leq m-2$'
+    params:
+      - m
+      - b
+    where: m >= 6 and m < 1000 and m % 4 == 2 and b >= 0 and b <= m - 2
+    target:
+      n: 2*m - 1
+    source:
+      a: m - 1 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{@{m+2-b}}/2\oplus\mathbf{I}^{@{m+1-b}}\oplus\KM_{@{m-1-b}}/2)\mathbin{.}\GWsh^{@{-b}}_{@{m-b}}'
+      plain: '(K^M_@{m+2-b}/2 + I^@{m+1-b} + K^M_@{m-1-b}/2) . GW^@{-b}_@{m-b}'
+    statement: 'For $m\equiv2\pmod4$, $m\geq6$ and $0\leq b\leq m-2$: $\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})$ is $(\KM_{m+2-b}/2\oplus\mathbf{I}^{m+1-b}\oplus\KM_{m-1-b}/2)\mathbin{.}\GWsh^{-b}_{m-b}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. For $b=0$ this is the sheaf $\pi_{m-1}(\operatorname{Spin}_{2m-1})$ itself. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_2_mod_4_wm1
+    atlas: motivic_spin
+    title: '$\pi_{2m-2,m-1}(\operatorname{Spin}_{2m-1})$, $m\equiv2\pmod4$, $m\geq6$'
+    params:
+      - m
+    where: m >= 6 and m < 1000 and m % 4 == 2
+    target:
+      n: 2*m - 1
+    source:
+      a: 2*m - 2
+      b: m - 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{3}/2\oplus\mathbf{I}^{2}\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{@{1-m}}_{1}'
+      plain: '(K^M_3/2 + I^2 + Z/2) . GW^@{1-m}_1'
+    statement: 'For $m\equiv2\pmod4$, $m\geq6$: $\pi_{2m-2,m-1}(\operatorname{Spin}_{2m-1})$ is $(\KM_{3}/2\oplus\mathbf{I}^{2}\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{1-m}_{1}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_2_mod_4_w0
+    atlas: motivic_spin
+    title: '$\pi_{2m-1,m}(\operatorname{Spin}_{2m-1})$, $m\equiv2\pmod4$, $m\geq6$'
+    params:
+      - m
+    where: m >= 6 and m < 1000 and m % 4 == 2
+    target:
+      n: 2*m - 1
+    source:
+      a: 2*m - 1
+      b: m
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{2}/2\oplus\mathbf{I}^{1}\oplus\mathbb{Z}'
+      plain: 'K^M_2/2 + I^1 + Z'
+    statement: 'For $m\equiv2\pmod4$, $m\geq6$: $\pi_{2m-1,m}(\operatorname{Spin}_{2m-1})\cong\KM_{2}/2\oplus\mathbf{I}^{1}\oplus\mathbb{Z}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_2_mod_4_w1
+    atlas: motivic_spin
+    title: '$\pi_{2m,m+1}(\operatorname{Spin}_{2m-1})$, $m\equiv2\pmod4$, $m\geq6$'
+    params:
+      - m
+    where: m >= 6 and m < 1000 and m % 4 == 2
+    target:
+      n: 2*m - 1
+    source:
+      a: 2*m
+      b: m + 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{1}/2\oplus\W'
+      plain: 'K^M_1/2 + W'
+    statement: 'For $m\equiv2\pmod4$, $m\geq6$: $\pi_{2m,m+1}(\operatorname{Spin}_{2m-1})\cong\KM_{1}/2\oplus\W$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_2_mod_4_w2
+    atlas: motivic_spin
+    title: '$\pi_{2m+1,m+2}(\operatorname{Spin}_{2m-1})$, $m\equiv2\pmod4$, $m\geq6$'
+    params:
+      - m
+    where: m >= 6 and m < 1000 and m % 4 == 2
+    target:
+      n: 2*m - 1
+    source:
+      a: 2*m + 1
+      b: m + 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/2\oplus\W'
+      plain: 'Z/2 + W'
+    statement: 'For $m\equiv2\pmod4$, $m\geq6$: $\pi_{2m+1,m+2}(\operatorname{Spin}_{2m-1})\cong\mathbb{Z}/2\oplus\W$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_3_mod_4_low
+    atlas: motivic_spin
+    title: '$\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})$, $m\equiv3\pmod4$, $m\geq7$, $0\leq b\leq m-2$'
+    params:
+      - m
+      - b
+    where: m >= 7 and m < 1000 and m % 4 == 3 and b >= 0 and b <= m - 2
+    target:
+      n: 2*m - 1
+    source:
+      a: m - 1 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{@{m+2-b}}/2\mathbin{.}(\KM_{@{m+1-b}}/8\mathbin{.}(\KM_{@{m-b}}/2\mathbin{.}\KM_{@{m-1-b}}/2)))\mathbin{.}\GWsh^{@{-b}}_{@{m-b}}'
+      plain: '(K^M_@{m+2-b}/2 . K^M_@{m+1-b}/8 . K^M_@{m-b}/2 . K^M_@{m-1-b}/2) . GW^@{-b}_@{m-b}'
+    statement: 'For $m\equiv3\pmod4$, $m\geq7$ and $0\leq b\leq m-2$: $\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})$ is $(\KM_{m+2-b}/2\mathbin{.}(\KM_{m+1-b}/8\mathbin{.}(\KM_{m-b}/2\mathbin{.}\KM_{m-1-b}/2)))\mathbin{.}\GWsh^{-b}_{m-b}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. For $b=0$ this is the sheaf $\pi_{m-1}(\operatorname{Spin}_{2m-1})$ itself. For $m\equiv1\pmod4$, $m\geq9$, outside the table, it is $(\KM_{m+2-b}/2\oplus(\KM_{m+1-b}/8\mathbin{.}(\KM_{m-b}/2\mathbin{.}\KM_{m-1-b}/2)))\mathbin{.}\GWsh^{-b}_{m-b}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_3_mod_4_wm1
+    atlas: motivic_spin
+    title: '$\pi_{2m-2,m-1}(\operatorname{Spin}_{2m-1})$, $m\equiv3\pmod4$, $m\geq7$'
+    params:
+      - m
+    where: m >= 7 and m < 1000 and m % 4 == 3
+    target:
+      n: 2*m - 1
+    source:
+      a: 2*m - 2
+      b: m - 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '((\KM_{3}/2\mathbin{.}(\KM_{2}/8\mathbin{.}\KM_{1}/2))\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{@{1-m}}_{1}'
+      plain: '((K^M_3/2 . K^M_2/8 . K^M_1/2) + Z/2) . GW^@{1-m}_1'
+    statement: 'For $m\equiv3\pmod4$, $m\geq7$: $\pi_{2m-2,m-1}(\operatorname{Spin}_{2m-1})$ is $((\KM_{3}/2\mathbin{.}(\KM_{2}/8\mathbin{.}\KM_{1}/2))\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{1-m}_{1}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. For $m\equiv1\pmod4$, $m\geq9$, outside the table, it is $(\KM_{3}/2\oplus(\KM_{2}/8\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{1-m}_{1}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_3_mod_4_w0
+    atlas: motivic_spin
+    title: '$\pi_{2m-1,m}(\operatorname{Spin}_{2m-1})$, $m\equiv3\pmod4$, $m\geq7$'
+    params:
+      - m
+    where: m >= 7 and m < 1000 and m % 4 == 3
+    target:
+      n: 2*m - 1
+    source:
+      a: 2*m - 1
+      b: m
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{2}/2\mathbin{.}\KM_{1}/8)\oplus\mathbb{Z}/2'
+      plain: '(K^M_2/2 . K^M_1/8) + Z/2'
+    statement: 'For $m\equiv3\pmod4$, $m\geq7$: $\pi_{2m-1,m}(\operatorname{Spin}_{2m-1})$ is $(\KM_{2}/2\mathbin{.}\KM_{1}/8)\oplus\mathbb{Z}/2$; a dot has the subsheaf on its left and the quotient on its right. The extensions between sheaves of finite exponent do not split. For $m\equiv1\pmod4$, $m\geq9$, outside the table, it is $\KM_{2}/2\oplus\KM_{1}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_3_mod_4_w1
+    atlas: motivic_spin
+    title: '$\pi_{2m,m+1}(\operatorname{Spin}_{2m-1})$, $m\equiv3\pmod4$, $m\geq7$'
+    params:
+      - m
+    where: m >= 7 and m < 1000 and m % 4 == 3
+    target:
+      n: 2*m - 1
+    source:
+      a: 2*m
+      b: m + 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{1}/2\oplus\mathbb{Z}/8'
+      plain: 'K^M_1/2 + Z/8'
+    statement: 'For $m\equiv3\pmod4$, $m\geq7$: $\pi_{2m,m+1}(\operatorname{Spin}_{2m-1})\cong\KM_{1}/2\oplus\mathbb{Z}/8$. For $m\equiv1\pmod4$, $m\geq9$, outside the table, it is $\KM_{1}/2\oplus\mathbb{Z}/8$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_0_mod_4_high
+    atlas: motivic_spin
+    title: '$\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})$, $m\equiv0\pmod4$, $m\geq8$, $b\geq m+1$'
+    params:
+      - m
+      - b
+    where: m >= 8 and m < 1000 and m % 4 == 0 and b >= m + 1
+    target:
+      n: 2*m - 1
+    source:
+      a: m - 1 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\W\oplus\W'
+      plain: 'W + W'
+    statement: 'For $m\equiv0\pmod4$, $m\geq8$ and $b\geq m+1$: $\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})\cong\W\oplus\W$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_2_mod_4_high
+    atlas: motivic_spin
+    title: '$\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})$, $m\equiv2\pmod4$, $m\geq6$, $b\geq m+3$'
+    params:
+      - m
+      - b
+    where: m >= 6 and m < 1000 and m % 4 == 2 and b >= m + 3
+    target:
+      n: 2*m - 1
+    source:
+      a: m - 1 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\W'
+      plain: 'W'
+    statement: 'For $m\equiv2\pmod4$, $m\geq6$ and $b\geq m+3$: $\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})\cong\W$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_odd_m_w2
+    atlas: motivic_spin
+    title: '$\pi_{2m+1,m+2}(\operatorname{Spin}_{2m-1})$, $m\geq7$ odd'
+    params:
+      - m
+    where: m >= 7 and m < 1000 and m % 2 == 1
+    target:
+      n: 2*m - 1
+    source:
+      a: 2*m + 1
+      b: m + 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/2'
+      plain: 'Z/2'
+    statement: 'For $m\geq7$ odd: $\pi_{2m+1,m+2}(\operatorname{Spin}_{2m-1})\cong\mathbb{Z}/2$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_odd_rank_odd_m_high
+    atlas: motivic_spin
+    title: '$\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})$, $m\geq7$ odd, $b\geq m+3$'
+    params:
+      - m
+      - b
+    where: m >= 7 and m < 1000 and m % 2 == 1 and b >= m + 3
+    target:
+      n: 2*m - 1
+    source:
+      a: m - 1 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '0'
+      plain: '0'
+    statement: 'For $m\geq7$ odd and $b\geq m+3$: $\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})\cong0$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$: the quadrics $Q_{2m-1},Q_{2m},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stem on the lowest cell modulo $h$, $\eta$ and $\nu$, and the kernel of the attaching maps on the next two cells, give the subsheaf. The stable sheaf $\GWsh^0_{m+1}$ goes to $0$, by its slices and the orders of the constants over $\mathbb{C}$. The proof: `research/motivic-groups-spin-second.md`, §3, §4.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_0_mod_4_low
+    atlas: motivic_spin
+    title: '$\pi_{m+b,b}(\operatorname{Spin}_{2m})$, $m\equiv0\pmod4$, $m\geq8$, $0\leq b\leq m-2$'
+    params:
+      - m
+      - b
+    where: m >= 8 and m < 1000 and m % 4 == 0 and b >= 0 and b <= m - 2
+    target:
+      n: 2*m
+    source:
+      a: m + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{@{m+3-b}}/2\oplus(\KM_{@{m+2-b}}/24\mathbin{.}(\KM_{@{m+1-b}}/2\mathbin{.}\KM_{@{m-b}}/2))\oplus(\KM_{@{m+2-b}}/8\mathbin{.}(\KM_{@{m+1-b}}/2\mathbin{.}\KM_{@{m-b}}/2))\oplus\mathbf{H}^{@{m-1-b},@{m-b}})\mathbin{.}\GWsh^{@{-b}}_{@{m+1-b}}'
+      plain: '(K^M_@{m+3-b}/2 + (K^M_@{m+2-b}/24 . K^M_@{m+1-b}/2 . K^M_@{m-b}/2) + (K^M_@{m+2-b}/8 . K^M_@{m+1-b}/2 . K^M_@{m-b}/2) + Hsh^{@{m-1-b},@{m-b}}) . GW^@{-b}_@{m+1-b}'
+    statement: 'For $m\equiv0\pmod4$, $m\geq8$ and $0\leq b\leq m-2$: $\pi_{m+b,b}(\operatorname{Spin}_{2m})$ is $(\KM_{m+3-b}/2\oplus(\KM_{m+2-b}/24\mathbin{.}(\KM_{m+1-b}/2\mathbin{.}\KM_{m-b}/2))\oplus(\KM_{m+2-b}/8\mathbin{.}(\KM_{m+1-b}/2\mathbin{.}\KM_{m-b}/2))\oplus\mathbf{H}^{m-1-b,m-b})\mathbin{.}\GWsh^{-b}_{m+1-b}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. For $b=0$ this is the sheaf $\pi_{m}(\operatorname{Spin}_{2m})$ itself. $\mathbf{H}^{s,w}$ is the sheaf of integral motivic cohomology; it belongs to the Euler class. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_0_mod_4_wm1
+    atlas: motivic_spin
+    title: '$\pi_{2m-1,m-1}(\operatorname{Spin}_{2m})$, $m\equiv0\pmod4$, $m\geq8$'
+    params:
+      - m
+    where: m >= 8 and m < 1000 and m % 4 == 0
+    target:
+      n: 2*m
+    source:
+      a: 2*m - 1
+      b: m - 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{4}/2\oplus(\KM_{3}/24\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2))\oplus(\KM_{3}/8\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2)))\mathbin{.}\GWsh^{@{1-m}}_{2}'
+      plain: '(K^M_4/2 + (K^M_3/24 . K^M_2/2 . K^M_1/2) + (K^M_3/8 . K^M_2/2 . K^M_1/2)) . GW^@{1-m}_2'
+    statement: 'For $m\equiv0\pmod4$, $m\geq8$: $\pi_{2m-1,m-1}(\operatorname{Spin}_{2m})$ is $(\KM_{4}/2\oplus(\KM_{3}/24\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2))\oplus(\KM_{3}/8\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2)))\mathbin{.}\GWsh^{1-m}_{2}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_0_mod_4_w0
+    atlas: motivic_spin
+    title: '$\pi_{2m,m}(\operatorname{Spin}_{2m})$, $m\equiv0\pmod4$, $m\geq8$'
+    params:
+      - m
+    where: m >= 8 and m < 1000 and m % 4 == 0
+    target:
+      n: 2*m
+    source:
+      a: 2*m
+      b: m
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{3}/2\oplus(\KM_{2}/24\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2\oplus(\KM_{2}/8\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{@{-m}}_{1}'
+      plain: '(K^M_3/2 + (K^M_2/24 . K^M_1/2) + Z/2 + (K^M_2/8 . K^M_1/2) + Z/2) . GW^@{-m}_1'
+    statement: 'For $m\equiv0\pmod4$, $m\geq8$: $\pi_{2m,m}(\operatorname{Spin}_{2m})$ is $(\KM_{3}/2\oplus(\KM_{2}/24\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2\oplus(\KM_{2}/8\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{-m}_{1}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_0_mod_4_w1
+    atlas: motivic_spin
+    title: '$\pi_{2m+1,m+1}(\operatorname{Spin}_{2m})$, $m\equiv0\pmod4$, $m\geq8$'
+    params:
+      - m
+    where: m >= 8 and m < 1000 and m % 4 == 0
+    target:
+      n: 2*m
+    source:
+      a: 2*m + 1
+      b: m + 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{2}/2\oplus\KM_{1}/24\oplus\mathbb{Z}/2\oplus\KM_{1}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2'
+      plain: 'K^M_2/2 + K^M_1/24 + Z/2 + K^M_1/8 + Z/2 + Z/2'
+    statement: 'For $m\equiv0\pmod4$, $m\geq8$: $\pi_{2m+1,m+1}(\operatorname{Spin}_{2m})\cong\KM_{2}/2\oplus\KM_{1}/24\oplus\mathbb{Z}/2\oplus\KM_{1}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_0_mod_4_w2
+    atlas: motivic_spin
+    title: '$\pi_{2m+2,m+2}(\operatorname{Spin}_{2m})$, $m\equiv0\pmod4$, $m\geq8$'
+    params:
+      - m
+    where: m >= 8 and m < 1000 and m % 4 == 0
+    target:
+      n: 2*m
+    source:
+      a: 2*m + 2
+      b: m + 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{1}/2\oplus\mathbb{Z}/24\oplus\mathbb{Z}/8'
+      plain: 'K^M_1/2 + Z/24 + Z/8'
+    statement: 'For $m\equiv0\pmod4$, $m\geq8$: $\pi_{2m+2,m+2}(\operatorname{Spin}_{2m})\cong\KM_{1}/2\oplus\mathbb{Z}/24\oplus\mathbb{Z}/8$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_1_mod_4_low
+    atlas: motivic_spin
+    title: '$\pi_{m+b,b}(\operatorname{Spin}_{2m})$, $m\equiv1\pmod4$, $m\geq5$, $0\leq b\leq m-2$'
+    params:
+      - m
+      - b
+    where: m >= 5 and m < 1000 and m % 4 == 1 and b >= 0 and b <= m - 2
+    target:
+      n: 2*m
+    source:
+      a: m + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{@{m+3-b}}/2\oplus\KM_{@{m+2-b}}/12\oplus\KM_{@{m-b}}/4\oplus\mathbf{H}^{@{m-1-b},@{m-b}})\mathbin{.}\GWsh^{@{-b}}_{@{m+1-b}}'
+      plain: '(K^M_@{m+3-b}/2 + K^M_@{m+2-b}/12 + K^M_@{m-b}/4 + Hsh^{@{m-1-b},@{m-b}}) . GW^@{-b}_@{m+1-b}'
+    statement: 'For $m\equiv1\pmod4$, $m\geq5$ and $0\leq b\leq m-2$: $\pi_{m+b,b}(\operatorname{Spin}_{2m})$ is $(\KM_{m+3-b}/2\oplus\KM_{m+2-b}/12\oplus\KM_{m-b}/4\oplus\mathbf{H}^{m-1-b,m-b})\mathbin{.}\GWsh^{-b}_{m+1-b}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. For $b=0$ this is the sheaf $\pi_{m}(\operatorname{Spin}_{2m})$ itself. $\mathbf{H}^{s,w}$ is the sheaf of integral motivic cohomology; it belongs to the Euler class. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_1_mod_4_wm1
+    atlas: motivic_spin
+    title: '$\pi_{2m-1,m-1}(\operatorname{Spin}_{2m})$, $m\equiv1\pmod4$, $m\geq5$'
+    params:
+      - m
+    where: m >= 5 and m < 1000 and m % 4 == 1
+    target:
+      n: 2*m
+    source:
+      a: 2*m - 1
+      b: m - 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{4}/2\oplus\KM_{3}/12\oplus\KM_{1}/4)\mathbin{.}\GWsh^{@{1-m}}_{2}'
+      plain: '(K^M_4/2 + K^M_3/12 + K^M_1/4) . GW^@{1-m}_2'
+    statement: 'For $m\equiv1\pmod4$, $m\geq5$: $\pi_{2m-1,m-1}(\operatorname{Spin}_{2m})$ is $(\KM_{4}/2\oplus\KM_{3}/12\oplus\KM_{1}/4)\mathbin{.}\GWsh^{1-m}_{2}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_1_mod_4_w0
+    atlas: motivic_spin
+    title: '$\pi_{2m,m}(\operatorname{Spin}_{2m})$, $m\equiv1\pmod4$, $m\geq5$'
+    params:
+      - m
+    where: m >= 5 and m < 1000 and m % 4 == 1
+    target:
+      n: 2*m
+    source:
+      a: 2*m
+      b: m
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{3}/2\oplus\KM_{2}/12\oplus\mathbb{Z}/4)\mathbin{.}\GWsh^{@{-m}}_{1}'
+      plain: '(K^M_3/2 + K^M_2/12 + Z/4) . GW^@{-m}_1'
+    statement: 'For $m\equiv1\pmod4$, $m\geq5$: $\pi_{2m,m}(\operatorname{Spin}_{2m})$ is $(\KM_{3}/2\oplus\KM_{2}/12\oplus\mathbb{Z}/4)\mathbin{.}\GWsh^{-m}_{1}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_1_mod_4_w1
+    atlas: motivic_spin
+    title: '$\pi_{2m+1,m+1}(\operatorname{Spin}_{2m})$, $m\equiv1\pmod4$, $m\geq5$'
+    params:
+      - m
+    where: m >= 5 and m < 1000 and m % 4 == 1
+    target:
+      n: 2*m
+    source:
+      a: 2*m + 1
+      b: m + 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{2}/2\oplus\KM_{1}/12\oplus\mathbb{Z}'
+      plain: 'K^M_2/2 + K^M_1/12 + Z'
+    statement: 'For $m\equiv1\pmod4$, $m\geq5$: $\pi_{2m+1,m+1}(\operatorname{Spin}_{2m})\cong\KM_{2}/2\oplus\KM_{1}/12\oplus\mathbb{Z}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_1_mod_4_w2
+    atlas: motivic_spin
+    title: '$\pi_{2m+2,m+2}(\operatorname{Spin}_{2m})$, $m\equiv1\pmod4$, $m\geq5$'
+    params:
+      - m
+    where: m >= 5 and m < 1000 and m % 4 == 1
+    target:
+      n: 2*m
+    source:
+      a: 2*m + 2
+      b: m + 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{1}/2\oplus\mathbb{Z}/12'
+      plain: 'K^M_1/2 + Z/12'
+    statement: 'For $m\equiv1\pmod4$, $m\geq5$: $\pi_{2m+2,m+2}(\operatorname{Spin}_{2m})\cong\KM_{1}/2\oplus\mathbb{Z}/12$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_6_low
+    atlas: motivic_spin
+    title: '$\pi_{m+b,b}(\operatorname{Spin}_{2m})$, $m=6$, $0\leq b\leq m-2$'
+    params:
+      - m
+      - b
+    where: m == 6 and b >= 0 and b <= m - 2
+    target:
+      n: 2*m
+    source:
+      a: m + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '((\KM_{@{m+3-b}}/2\mathbin{.}\KM_{@{m+2-b}}/24)\oplus(\KM_{@{m+1-b}}/2\mathbin{.}\KM_{@{m-b}}/2)\oplus(\KM_{@{m+2-b}}/4\mathbin{.}(\KM_{@{m+1-b}}/2\mathbin{.}\KM_{@{m-b}}/2))\oplus\mathbf{H}^{@{m-1-b},@{m-b}})\mathbin{.}\GWsh^{@{-b}}_{@{m+1-b}}'
+      plain: '((K^M_@{m+3-b}/2 . K^M_@{m+2-b}/24) + (K^M_@{m+1-b}/2 . K^M_@{m-b}/2) + (K^M_@{m+2-b}/4 . K^M_@{m+1-b}/2 . K^M_@{m-b}/2) + Hsh^{@{m-1-b},@{m-b}}) . GW^@{-b}_@{m+1-b}'
+    statement: 'For $m=6$ and $0\leq b\leq m-2$: $\pi_{m+b,b}(\operatorname{Spin}_{2m})$ is $((\KM_{m+3-b}/2\mathbin{.}\KM_{m+2-b}/24)\oplus(\KM_{m+1-b}/2\mathbin{.}\KM_{m-b}/2)\oplus(\KM_{m+2-b}/4\mathbin{.}(\KM_{m+1-b}/2\mathbin{.}\KM_{m-b}/2))\oplus\mathbf{H}^{m-1-b,m-b})\mathbin{.}\GWsh^{-b}_{m+1-b}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. For $b=0$ this is the sheaf $\pi_{m}(\operatorname{Spin}_{2m})$ itself. $\mathbf{H}^{s,w}$ is the sheaf of integral motivic cohomology; it belongs to the Euler class. It is smaller than for the other $m\equiv2\pmod4$, as the generator of $\pi_{15}(\operatorname{SO})$ does not lift to $\operatorname{SO}(12)$. For $m\equiv2\pmod4$, $m\geq10$, outside the table, it is $((\KM_{m+3-b}/2\mathbin{.}(\KM_{m+2-b}/48\mathbin{.}(\KM_{m+1-b}/2\mathbin{.}\KM_{m-b}/2)))\oplus(\KM_{m+2-b}/4\mathbin{.}(\KM_{m+1-b}/2\mathbin{.}\KM_{m-b}/2))\oplus\mathbf{H}^{m-1-b,m-b})\mathbin{.}\GWsh^{-b}_{m+1-b}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+      - ref: Mahowald1968On
+        locator: 'Theorem 2 (p. 639)'
+        note: 'π_i(SO) is a summand of π_i(SO(n)) for n ≥ 13 and i < 2(n − 1); used for the other m ≡ 2 mod 4'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_6_wm1
+    atlas: motivic_spin
+    title: '$\pi_{2m-1,m-1}(\operatorname{Spin}_{2m})$, $m=6$'
+    params:
+      - m
+    where: m == 6
+    target:
+      n: 2*m
+    source:
+      a: 2*m - 1
+      b: m - 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '((\KM_{4}/2\mathbin{.}\KM_{3}/24)\oplus(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus(\KM_{3}/4\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2)))\mathbin{.}\GWsh^{@{1-m}}_{2}'
+      plain: '((K^M_4/2 . K^M_3/24) + (K^M_2/2 . K^M_1/2) + (K^M_3/4 . K^M_2/2 . K^M_1/2)) . GW^@{1-m}_2'
+    statement: 'For $m=6$: $\pi_{2m-1,m-1}(\operatorname{Spin}_{2m})$ is $((\KM_{4}/2\mathbin{.}\KM_{3}/24)\oplus(\KM_{2}/2\mathbin{.}\KM_{1}/2)\oplus(\KM_{3}/4\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2)))\mathbin{.}\GWsh^{1-m}_{2}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. It is smaller than for the other $m\equiv2\pmod4$, as the generator of $\pi_{15}(\operatorname{SO})$ does not lift to $\operatorname{SO}(12)$. For $m\equiv2\pmod4$, $m\geq10$, outside the table, it is $((\KM_{4}/2\mathbin{.}(\KM_{3}/48\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2)))\oplus(\KM_{3}/4\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2)))\mathbin{.}\GWsh^{1-m}_{2}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+      - ref: Mahowald1968On
+        locator: 'Theorem 2 (p. 639)'
+        note: 'π_i(SO) is a summand of π_i(SO(n)) for n ≥ 13 and i < 2(n − 1); used for the other m ≡ 2 mod 4'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_6_w0
+    atlas: motivic_spin
+    title: '$\pi_{2m,m}(\operatorname{Spin}_{2m})$, $m=6$'
+    params:
+      - m
+    where: m == 6
+    target:
+      n: 2*m
+    source:
+      a: 2*m
+      b: m
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '((\KM_{3}/2\mathbin{.}\KM_{2}/24)\oplus\KM_{1}/2\oplus\mathbb{Z}/2\oplus(\KM_{2}/4\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{@{-m}}_{1}'
+      plain: '((K^M_3/2 . K^M_2/24) + K^M_1/2 + Z/2 + (K^M_2/4 . K^M_1/2) + Z/2) . GW^@{-m}_1'
+    statement: 'For $m=6$: $\pi_{2m,m}(\operatorname{Spin}_{2m})$ is $((\KM_{3}/2\mathbin{.}\KM_{2}/24)\oplus\KM_{1}/2\oplus\mathbb{Z}/2\oplus(\KM_{2}/4\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{-m}_{1}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, may split; we do not know. The extensions between sheaves of finite exponent before it do not split. It is smaller than for the other $m\equiv2\pmod4$, as the generator of $\pi_{15}(\operatorname{SO})$ does not lift to $\operatorname{SO}(12)$. For $m\equiv2\pmod4$, $m\geq10$, outside the table, it is $((\KM_{3}/2\mathbin{.}(\KM_{2}/48\mathbin{.}\KM_{1}/2))\oplus\mathbb{Z}/2\oplus(\KM_{2}/4\mathbin{.}\KM_{1}/2)\oplus\mathbb{Z}/2)\mathbin{.}\GWsh^{-m}_{1}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+      - ref: Mahowald1968On
+        locator: 'Theorem 2 (p. 639)'
+        note: 'π_i(SO) is a summand of π_i(SO(n)) for n ≥ 13 and i < 2(n − 1); used for the other m ≡ 2 mod 4'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_6_w1
+    atlas: motivic_spin
+    title: '$\pi_{2m+1,m+1}(\operatorname{Spin}_{2m})$, $m=6$'
+    params:
+      - m
+    where: m == 6
+    target:
+      n: 2*m
+    source:
+      a: 2*m + 1
+      b: m + 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{2}/2\mathbin{.}\KM_{1}/24)\oplus\mathbb{Z}/2\oplus\KM_{1}/4\oplus\mathbb{Z}/2'
+      plain: '(K^M_2/2 . K^M_1/24) + Z/2 + K^M_1/4 + Z/2'
+    statement: 'For $m=6$: $\pi_{2m+1,m+1}(\operatorname{Spin}_{2m})$ is $(\KM_{2}/2\mathbin{.}\KM_{1}/24)\oplus\mathbb{Z}/2\oplus\KM_{1}/4\oplus\mathbb{Z}/2$; a dot has the subsheaf on its left and the quotient on its right. The extensions between sheaves of finite exponent do not split. It is smaller than for the other $m\equiv2\pmod4$, as the generator of $\pi_{15}(\operatorname{SO})$ does not lift to $\operatorname{SO}(12)$. For $m\equiv2\pmod4$, $m\geq10$, outside the table, it is $(\KM_{2}/2\mathbin{.}\KM_{1}/48)\oplus\mathbb{Z}/2\oplus\KM_{1}/4\oplus\mathbb{Z}/2$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+      - ref: Mahowald1968On
+        locator: 'Theorem 2 (p. 639)'
+        note: 'π_i(SO) is a summand of π_i(SO(n)) for n ≥ 13 and i < 2(n − 1); used for the other m ≡ 2 mod 4'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_6_w2
+    atlas: motivic_spin
+    title: '$\pi_{2m+2,m+2}(\operatorname{Spin}_{2m})$, $m=6$'
+    params:
+      - m
+    where: m == 6
+    target:
+      n: 2*m
+    source:
+      a: 2*m + 2
+      b: m + 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{1}/2\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4'
+      plain: 'K^M_1/2 + Z/24 + Z/4'
+    statement: 'For $m=6$: $\pi_{2m+2,m+2}(\operatorname{Spin}_{2m})\cong\KM_{1}/2\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4$. It is smaller than for the other $m\equiv2\pmod4$, as the generator of $\pi_{15}(\operatorname{SO})$ does not lift to $\operatorname{SO}(12)$. For $m\equiv2\pmod4$, $m\geq10$, outside the table, it is $\KM_{1}/2\oplus\mathbb{Z}/48\oplus\mathbb{Z}/4$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+      - ref: Mahowald1968On
+        locator: 'Theorem 2 (p. 639)'
+        note: 'π_i(SO) is a summand of π_i(SO(n)) for n ≥ 13 and i < 2(n − 1); used for the other m ≡ 2 mod 4'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_3_mod_4_low
+    atlas: motivic_spin
+    title: '$\pi_{m+b,b}(\operatorname{Spin}_{2m})$, $m\equiv3\pmod4$, $m\geq7$, $0\leq b\leq m-2$'
+    params:
+      - m
+      - b
+    where: m >= 7 and m < 1000 and m % 4 == 3 and b >= 0 and b <= m - 2
+    target:
+      n: 2*m
+    source:
+      a: m + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '(\KM_{@{m+2-b}}/12\oplus\KM_{@{m-b}}/4\oplus\mathbf{H}^{@{m-1-b},@{m-b}})\mathbin{.}\GWsh^{@{-b}}_{@{m+1-b}}'
+      plain: '(K^M_@{m+2-b}/12 + K^M_@{m-b}/4 + Hsh^{@{m-1-b},@{m-b}}) . GW^@{-b}_@{m+1-b}'
+    statement: 'For $m\equiv3\pmod4$, $m\geq7$ and $0\leq b\leq m-2$: $\pi_{m+b,b}(\operatorname{Spin}_{2m})$ is $(\KM_{m+2-b}/12\oplus\KM_{m-b}/4\oplus\mathbf{H}^{m-1-b,m-b})\mathbin{.}\GWsh^{-b}_{m+1-b}$; a dot has the subsheaf on its left and the quotient on its right. The last extension, by the stable sheaf, splits for $b\geq m-2$; for smaller $b$ we do not know. For $b=0$ this is the sheaf $\pi_{m}(\operatorname{Spin}_{2m})$ itself. $\mathbf{H}^{s,w}$ is the sheaf of integral motivic cohomology; it belongs to the Euler class. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_3_mod_4_wm1
+    atlas: motivic_spin
+    title: '$\pi_{2m-1,m-1}(\operatorname{Spin}_{2m})$, $m\equiv3\pmod4$, $m\geq7$'
+    params:
+      - m
+    where: m >= 7 and m < 1000 and m % 4 == 3
+    target:
+      n: 2*m
+    source:
+      a: 2*m - 1
+      b: m - 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{3}/12\oplus\KM_{1}/4\oplus\GWsh^{@{1-m}}_{2}'
+      plain: 'K^M_3/12 + K^M_1/4 + GW^@{1-m}_2'
+    statement: 'For $m\equiv3\pmod4$, $m\geq7$: $\pi_{2m-1,m-1}(\operatorname{Spin}_{2m})\cong\KM_{3}/12\oplus\KM_{1}/4\oplus\GWsh^{1-m}_{2}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_3_mod_4_w0
+    atlas: motivic_spin
+    title: '$\pi_{2m,m}(\operatorname{Spin}_{2m})$, $m\equiv3\pmod4$, $m\geq7$'
+    params:
+      - m
+    where: m >= 7 and m < 1000 and m % 4 == 3
+    target:
+      n: 2*m
+    source:
+      a: 2*m
+      b: m
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{2}/12\oplus\mathbb{Z}/4\oplus\GWsh^{@{-m}}_{1}'
+      plain: 'K^M_2/12 + Z/4 + GW^@{-m}_1'
+    statement: 'For $m\equiv3\pmod4$, $m\geq7$: $\pi_{2m,m}(\operatorname{Spin}_{2m})\cong\KM_{2}/12\oplus\mathbb{Z}/4\oplus\GWsh^{-m}_{1}$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_3_mod_4_w1
+    atlas: motivic_spin
+    title: '$\pi_{2m+1,m+1}(\operatorname{Spin}_{2m})$, $m\equiv3\pmod4$, $m\geq7$'
+    params:
+      - m
+    where: m >= 7 and m < 1000 and m % 4 == 3
+    target:
+      n: 2*m
+    source:
+      a: 2*m + 1
+      b: m + 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{1}/12\oplus\GWsh'
+      plain: 'K^M_1/12 + GW'
+    statement: 'For $m\equiv3\pmod4$, $m\geq7$: $\pi_{2m+1,m+1}(\operatorname{Spin}_{2m})\cong\KM_{1}/12\oplus\GWsh$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_3_mod_4_w2
+    atlas: motivic_spin
+    title: '$\pi_{2m+2,m+2}(\operatorname{Spin}_{2m})$, $m\equiv3\pmod4$, $m\geq7$'
+    params:
+      - m
+    where: m >= 7 and m < 1000 and m % 4 == 3
+    target:
+      n: 2*m
+    source:
+      a: 2*m + 2
+      b: m + 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/12\oplus\W'
+      plain: 'Z/12 + W'
+    statement: 'For $m\equiv3\pmod4$, $m\geq7$: $\pi_{2m+2,m+2}(\operatorname{Spin}_{2m})\cong\mathbb{Z}/12\oplus\W$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_3_mod_4_high
+    atlas: motivic_spin
+    title: '$\pi_{m+b,b}(\operatorname{Spin}_{2m})$, $m\equiv3\pmod4$, $m\geq7$, $b\geq m+3$'
+    params:
+      - m
+      - b
+    where: m >= 7 and m < 1000 and m % 4 == 3 and b >= m + 3
+    target:
+      n: 2*m
+    source:
+      a: m + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\W'
+      plain: 'W'
+    statement: 'For $m\equiv3\pmod4$, $m\geq7$ and $b\geq m+3$: $\pi_{m+b,b}(\operatorname{Spin}_{2m})\cong\W$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_not_3_mod_4_w3
+    atlas: motivic_spin
+    title: '$\pi_{2m+3,m+3}(\operatorname{Spin}_{2m})$, $m\geq5$, $m\not\equiv3\pmod4$'
+    params:
+      - m
+    where: m >= 5 and m < 1000 and m % 4 != 3
+    target:
+      n: 2*m
+    source:
+      a: 2*m + 3
+      b: m + 3
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\mathbb{Z}/2'
+      plain: 'Z/2'
+    statement: 'For $m\geq5$, $m\not\equiv3\pmod4$: $\pi_{2m+3,m+3}(\operatorname{Spin}_{2m})\cong\mathbb{Z}/2$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
+  - id: mspin_second_unstable_even_rank_not_3_mod_4_high
+    atlas: motivic_spin
+    title: '$\pi_{m+b,b}(\operatorname{Spin}_{2m})$, $m\geq5$, $m\not\equiv3\pmod4$, $b\geq m+4$'
+    params:
+      - m
+      - b
+    where: m >= 5 and m < 1000 and m % 4 != 3 and b >= m + 4
+    target:
+      n: 2*m
+    source:
+      a: m + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '0'
+      plain: '0'
+    statement: 'For $m\geq5$, $m\not\equiv3\pmod4$ and $b\geq m+4$: $\pi_{m+b,b}(\operatorname{Spin}_{2m})\cong0$. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'Cells of $\operatorname{Spin}/\operatorname{Spin}_{2m}$: the quadrics $Q_{2m},Q_{2m+1},\dots$, attached by $h$, $\eta$ and multiples of $\nu$ that binomial coefficients give. The first stems on the two lowest cells and the kernel of the attaching maps on the next two give the subsheaf. The stable sheaf $\GWsh^0_{m+2}$ goes to $0$, except for $m=6$, where it kills $12\nu$. The proof: `research/motivic-groups-spin-second.md`, §3, §5.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+      - id: complex_realization
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Propositions 3.3 and A.3 (v1, pp. 13, 25–26)'
+        note: 'the degree 2 or h, and the exact sequence for odd rank'
+      - ref: AsokFasel2014Spheres
+        locator: 'Lemma 3.5 (v3, p. 14)'
+        note: 'the attaching maps η and 0'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 7.2.1 (v3)'
+        note: 'the first stem of a motivic sphere over a field of characteristic 0; a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: Kervaire1960
+        locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'
+        note: 'the groups π_(n+r)(SO(n)) that show which constants are not 0'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-28'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`.'
+    added: '2026-12-28'
   - id: mexc_g2_pi4_high
     atlas: motivic_exceptional
     title: $\pi_4(G_2)[1/3]=0$ in weights $\geq8$
