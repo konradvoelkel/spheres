@@ -32,11 +32,11 @@ The choice is explained in `research/motivic-cohomology-sheaves.md`.
 ## The sources of the definition
 
 The complex is Grayson's: `d ↦ K₀^⊕(R𝔸^d, 𝔾ₘ^{∧t})` in his (2.4) and Theorem 10.6, with the
-direct-sum `K₀`, the quotient by the classes with some `θᵢ = 1` (his section 2) and the simplicial ring `R𝔸^•`
-with `Tⱼ ↦ ∑_{φ(i) = j} Tᵢ`. His `H^m(X, ℤ(t)) = π_{2t-m}(W^t/W^{t+1})` is its homology in degree
-`t - m`. He proves, for a regular noetherian ring `R`, that these are the quotients of a filtration
-of the space `K(R)`; he does not compare them with motivic cohomology, and leaves open how the Adams
-operations act. The sheaves, over a field, are Suslin's (his section 3).
+direct-sum `K₀`, the quotient by the classes with some `θᵢ = 1` (his section 2) and the simplicial
+ring `R𝔸^•` with `Tⱼ ↦ ∑_{φ(i) = j} Tᵢ`. His `H^m(X, ℤ(t)) = π_{2t-m}(W^t/W^{t+1})` is its homology
+in degree `t - m`. He proves, for a regular noetherian ring `R`, that these are the quotients of a
+filtration of the space `K(R)`; he does not compare them with motivic cohomology, and leaves open
+how the Adams operations act. The sheaves, over a field, are Suslin's (his section 3).
 
 ## What is proved
 
