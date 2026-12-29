@@ -1,4 +1,4 @@
-// /refs/: the literature, one line per work, and the works not yet seen; /refs/<id>/: a work (SPEC §13.50). Citations all over the
+// /refs/: the literature, one line per work, and the works not yet seen; /refs/<id>/: a work (SPEC §9.15). Citations all over the
 // site link the line (/refs/#ref-<id>), where the work and its link are; the line links the page.
 import { esc, inline } from "../../lib/md.mjs";
 import { WRITE } from "../config.mjs";
@@ -95,7 +95,7 @@ const citing = (r) => [...(citedBy[r.id] || [])].sort().filter(citingUrl);
 const unchecked = (r) =>
   `<span class="badge">${r.type === "article" ? "" : "recent preprint, "}proofs not checked here</span>`;
 
-/** What we say of a work: what it contains, how its notation translates, what was read (SPEC §13.49). */
+/** What we say of a work: what it contains, how its notation translates, what was read (SPEC §3.9). */
 const refNotes = (r) =>
   [
     ["Contains", r.contains],

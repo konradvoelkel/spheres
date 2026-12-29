@@ -1,6 +1,6 @@
 """Which 2-primary groups π_{n+s}(S^n) their neighbours force.
 
-research/unstable-groups-plan.md, stage 3. Every structure that the last page
+proofs/unstable-groups.md, stage 3. Every structure that the last page
 allows (`unstable_structures`) is held against the neighbouring cells: the
 suspension E, the Hopf invariant H, the Whitehead map P and all compositions
 are homomorphisms that raise the filtration by a fixed number and have the

@@ -1,18 +1,18 @@
-"""How the atlas's notation reads in Lean 4 (SPEC §5, §15.5): bases, index expressions, cells and values.
+"""How the atlas's notation reads in Lean 4 (SPEC §8, §8.4): bases, index expressions, cells and values.
 
 Groups: `Z` is `ℤ`, `Z/n` is `ZMod n`, `+` is `×`, `0` is `Unit`, `A/n` is `ModN A n`, and an
 extension `A . B` is `IsExtension A G B`, as an existential where it is not the whole value. The
 ℓ-adic completion `(A)^_l` is `TensorProduct ℤ A ℤ_[ℓ]` and `Z_l` is `ℤ_[ℓ]`; ℓ is bound only by
 the base `l_adic` (and by a map into it), so a completion over any other base has no statement. An
 item of a classical atlas or of the stable C₂ atlas completed at p (rationalized) states its cell as
-`TensorProduct ℤ G ℤ_[p]` (`TensorProduct ℤ G ℚ`), its value read in the same localization (SPEC §5.7). An
+`TensorProduct ℤ G ℤ_[p]` (`TensorProduct ℤ G ℚ`), its value read in the same localization (SPEC §8.3). An
 item of a motivic atlas with the characteristic inverted, with fixed primes inverted (N their product), or
 rationalized, tensors the cell and the value with `Localization.Away (ringExpChar k : ℤ)`, `Localization.Away (N : ℤ)`
 or `ℚ`: `TensorProduct ℤ G A` on the level of sections,
 `AbSheaf.tensor F A` (`LocalizedSheaves.lean`) on the level of sheaves, and `Unit` or the zero sheaf for the
 value 0 (`TENSOR_KINDS`). An item of the motivic unstable atlas completed at a prime p is read narrowly
 (`TORSION_PART_KINDS`, decision 32 (a) of `research/lean-plan.md`, Konrad, 2026-12-19): cell and value tensored with `ℤ_[p]`, and only for
-a value that is a finite p-group. What else a localized item states, and what has no statement: SPEC §5.7. An open value with bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a
+a value that is a finite p-group. What else a localized item states, and what has no statement: SPEC §8.3. An open value with bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a
 surjection G → A; `nonzero`: `Nontrivial G`), and a value known up to one end of an extension that end (`A . ?`
 as `contains A`, `? . B` as `surjects_onto B`). At sheaf level the same with `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ...,
 real definitions on the Nisnevich site of smooth schemes since 2026-12-10 (`SmoothNisnevich.lean`).
@@ -176,11 +176,11 @@ REAL_KINDS = frozenset({"classical_unstable", "classical_stable", *GROUP_PI})
 # generated groups: Serre for the spheres and the compact Lie groups (simply connected finite complexes, or with
 # such a covering), the exceptional ones included, Segal 1971 (Proposition 5 and the sentence after it) for the
 # stable maps {S^V; S^W}_G of a finite group G, so for every stable C₂ cell. The motivic groups are not known to be
-LOCALIZED_KINDS = REAL_KINDS | {"c2_stable", "exceptional"}
+LOCALIZED_KINDS = REAL_KINDS | {"c2_stable", "classical_exceptional"}
 # bases in which 2 is not invertible. The Lean spectrum `KQ` is meant for 2 invertible (HermitianKSpectrum.lean)
 # the motivic atlases: an item with the characteristic inverted, or rationalized, tensors cell and value with
 # ℤ[1/e] (e the exponential characteristic of the base field) or with ℚ. Their groups are not finitely
-# generated, so a completion at a prime is not a tensor product and stays unstated (SPEC §13.29)
+# generated, so a completion at a prime is not a tensor product and stays unstated (SPEC §4.13)
 TENSOR_KINDS = frozenset(
     {
         "motivic_stable",
@@ -201,13 +201,13 @@ TENSOR_KINDS = frozenset(
 TORSION_PART_KINDS = frozenset({"motivic_unstable"})
 # the atlases whose items completed at a prime are stated on a completion of the sphere spectrum, an object of
 # SH with the universal property (`SphereCompletion`, MotivicCompletion.lean): the statement holds for every
-# completion, and that one exists is not proved (SPEC §13.29)
+# completion, and that one exists is not proved (SPEC §4.13)
 SPHERE_KINDS = frozenset({"motivic_stable"})
 TWO_NOT_INVERTIBLE = frozenset({"Spec_Z", "char2_field"})
 # Morel's F^{𝔸¹}(1), the free strongly 𝔸¹-invariant sheaf of groups on 𝔾ₘ: in Lean a structure with the universal
 # property (`FA1Gm`, Interface/Motivic.lean), not a sheaf with a name. A cell whose value is this symbol states
 # that there is such a structure with the cell as its sheaf of groups, so that one exists is a part of the
-# statement and no hypothesis of it (SPEC §5)
+# statement and no hypothesis of it (SPEC §8)
 FREE_A1 = "FA1"
 # Du's 𝐏_n = 𝐅^{𝔸¹}(n), n ≥ 3, by the universal property on 𝔾ₘ^{∧ n} (`FA1GmSmash`, Interface/MotivicFree.lean); the
 # statement also says that the abelianization is 𝐊^MW_n and that the class is 2 or 3; not what γ₂ and γ₃ are
@@ -245,7 +245,7 @@ FOLDER = {
     "classical_su": "ClassicalSU",
     "classical_so": "ClassicalSO",
     "classical_sp": "ClassicalSp",
-    "exceptional": "Exceptional",
+    "classical_exceptional": "Exceptional",
     "classical_spectra": "ClassicalSpectra",
     "motivic_spectra": "MotivicSpectra",
     "motivic_sl": "MotivicSL",
@@ -321,7 +321,7 @@ def _split_group_coords(v: Names) -> dict[str, str]:
     return {"i": f"({v['a']} - {v['b']})"}
 
 
-# kind -> coordinate name -> Lean ℤ expression over the index variables (SPEC §1.3); the other kinds have only those
+# kind -> coordinate name -> Lean ℤ expression over the index variables (SPEC §2.3); the other kinds have only those
 COORDS: dict[str, Callable[[Names], dict[str, str]]] = {
     "motivic_unstable": _bigraded_coords,
     "c2_unstable": _bigraded_coords,
@@ -354,7 +354,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "open": "the value is open",
     "bound": "a bound of the open value is not a term",
     "free_text": "the value is free text, not a term (W067)",
-    "localized": "the value or the map rule is localized: completed at a prime, rationalized or with the characteristic inverted (SPEC §13.11, §13.19)",
+    "localized": "the value or the map rule is localized: completed at a prime, rationalized or with the characteristic inverted (SPEC §4.9, §4.10)",
     "completed": "a completed value outside an ℓ-adic statement",
     "symbol": "a symbol of the value has no Lean rendering",
     "base": "the placeholders know no ring for the base",
@@ -401,7 +401,7 @@ class Ctx:
     # whether 2 is invertible in the base (`TWO_NOT_INVERTIBLE`)
     half: bool = True
     # the item's localization: ("completion", p), ("rationalization", 0), ("inversion", 0) (the characteristic) or
-    # ("inversion", N) (the primes of N, SPEC §13.41); values are read in it (`localize`)
+    # ("inversion", N) (the primes of N, SPEC §2.6); values are read in it (`localize`)
     loc: tuple[str, int] | None = None
     # the localization tensors the cell and the value, read integrally, with a ring (`TENSOR_KINDS`)
     tensor: bool = False
@@ -561,7 +561,7 @@ def paren_arg(s: str) -> str:
     return s if re.fullmatch(r"[\w.']+", s) or _enclosed(s) else f"({s})"
 
 
-# the size of the group in an item about the stable row alone, which the atlas writes `n >= 1000` (SPEC §13.36)
+# the size of the group in an item about the stable row alone, which the atlas writes `n >= 1000` (SPEC §2.11)
 STABLE_ROW = "∞"
 STABLE_ONLY = re.compile(r"\bn >= 1000 and ")
 
@@ -822,7 +822,7 @@ def _classical_spectra(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
 
 
 def _no_spectrum(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
-    """π_{s,w} of kq or kgl, which has no Lean definition yet (SPEC §13.62)."""
+    """π_{s,w} of kq or kgl, which has no Lean definition yet (SPEC §2.9)."""
     raise Unexpressible("this spectrum has no Lean definition", "spectrum")
 
 
@@ -867,7 +867,7 @@ def _classical_unstable(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return f"Additive (SpherePi {n} {i})", comm
 
 
-# the stable group of each: the colimit over n (ClassicalStableGroups.lean), the row n = ∞ (SPEC §13.36)
+# the stable group of each: the colimit over n (ClassicalStableGroups.lean), the row n = ∞ (SPEC §2.11)
 STABLE_GROUP_PI = {
     "SUPi": "SUStablePi",
     "SOPi": "SOStablePi",
@@ -989,7 +989,7 @@ GROUP_CELLS: dict[str, Cell] = {
     "c2_stable": _c2_stable,
     "etale": _etale,
     **{kind: _classical_group(name) for kind, name in GROUP_PI.items()},
-    "exceptional": _exceptional,
+    "classical_exceptional": _exceptional,
     "c2_su": _c2_group("C2SUPi"),
     "c2_sp": _c2_group("C2SpPi"),
     "c2_spin": _c2_group("C2SpinPi"),
@@ -1100,7 +1100,7 @@ def _local_ring(ctx: Ctx) -> str:
     """ℤ_[p] for an item completed at p, ℚ for a rationalized one, ℤ[1/e] for one with the characteristic
     inverted: e is the exponential characteristic of the base field (1 in characteristic 0, so that
     nothing is inverted there); ℤ[1/N] for one with fixed primes inverted, N their product (`ctx.loc` is
-    ("inversion", N), SPEC §13.41)."""
+    ("inversion", N), SPEC §2.6)."""
     assert ctx.loc is not None
     kind, p = ctx.loc
     if kind == "inversion" and p:
@@ -1157,7 +1157,7 @@ def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
     kind = dom.atlases[it.atlas].kind
     primes = T.inverted_primes(loc)
     if primes is not None:
-        # the cell tensored with ℤ[1/N], in the atlases of finitely generated groups (SPEC §13.41)
+        # the cell tensored with ℤ[1/N], in the atlases of finitely generated groups (SPEC §2.6)
         # and in the motivic ones, where F ⊗ ℤ[1/N] is F[1/N] for every sheaf F of abelian groups
         if kind not in LOCALIZED_KINDS | TENSOR_KINDS:
             raise Unexpressible(
@@ -1179,7 +1179,7 @@ def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
                 )
             return ("completion", p)
     if (
-        # not G ⊗ ℤ_ℓ of an integral group; a completion at η only of the sphere spectrum (SPEC §13.29)
+        # not G ⊗ ℤ_ℓ of an integral group; a completion at η only of the sphere spectrum (SPEC §4.13)
         (loc.get("eta") and kind not in SPHERE_KINDS)
         or loc["kind"] == "inversion"
         or kind not in LOCALIZED_KINDS | SPHERE_KINDS
@@ -1243,7 +1243,7 @@ def localize(
         unstable = (
             kind == "classical_unstable"
             or kind in GROUP_PI
-            or kind == "exceptional"
+            or kind == "classical_exceptional"
         )
         if not unstable or i is None or isinstance(i, int):
             raise Unexpressible(
@@ -1378,7 +1378,7 @@ def _is_finite_cell(cell: str) -> bool:
 def _order_statement(
     lhs: str, order: tuple[int, int, int | None], level: str, ctx: Ctx
 ) -> str:
-    """The order of the p-primary part of a finite cell (SPEC §2.3.2), for an item completed at p: `G ⊗ ℤ_p` has
+    """The order of the p-primary part of a finite cell (SPEC §3.5), for an item completed at p: `G ⊗ ℤ_p` has
     2^e elements, e in the range. `Nat.card` of an infinite type is 0, so this says that `G ⊗ ℤ_p` is finite."""
     p, low, high = order
     tensor = re.fullmatch(r"TensorProduct ℤ \((.+)\) ℤ_\[(\d+)\]", lhs)
@@ -1455,7 +1455,7 @@ def _rational_bound(
 @deal.post(lambda r: r and _balanced(r) and "?" not in r)
 def bounds_statement(lhs: str, value: Value, level: str, ctx: Ctx) -> str:
     """An open value's bounds: `contains A` as an injection A → G, `surjects_onto A` as a surjection
-    G → A, `nonzero` as `Nontrivial G` (SPEC §2.3.1), `order` as the number of elements (§2.3.2). An extension
+    G → A, `nonzero` as `Nontrivial G` (SPEC §3.4), `order` as the number of elements (§2.3.2). An extension
     with one unknown end states the other (`known_end`); an extension inside that end is a group or sheaf that the
     statement binds, one inside another bound is refused. Without a bound the value is open and has no statement."""
     read = sheaf if level == "sheaf" else group

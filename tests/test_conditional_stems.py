@@ -2153,7 +2153,7 @@ def test_the_bounds_for_the_orders_contain_those_of_the_atlas() -> None:
             assert high <= capped[n][1] <= settled[n][1] <= table[n][1], n
             if capped[n] != (low, high):
                 better[n] = (capped[n], (low, high))
-    # the five differentials of research/stems-push.md §22 are hypotheses of the fourth theorem only
+    # the five differentials of proofs/stems-push.md §22 are hypotheses of the fourth theorem only
     assert better == {
         113: ((7, 10), (7, 8)),
         114: ((6, 11), (6, 8)),

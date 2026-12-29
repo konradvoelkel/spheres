@@ -7,7 +7,7 @@ differential hits; a level 10000 - r with an empty `diff` is a class whose d_r a
 2412.10876v2, sections 2.1, 3.1 and 4) names no last stem: each row has a machine proof, the table goes to stem + filtration
 261. That is all of the E_2-page up to stem 174 (the stems 175 and 176 have classes in filtration 88 and 87), and the range of a stem needs the stem after it: so 173 is the last.
 
-The argument, with the locators, is in research/stem-bounds.md, section 6. In short:
+The argument, with the locators, is in proofs/stem-bounds.md, section 6. In short:
 
 Upper end: the classes of level 9000 and the undetermined ones of the stem, less the undetermined ones that must die: a
 class recorded as hit without a source is hit by an undetermined class of the next stem.
@@ -41,7 +41,7 @@ FIRST, LAST = 91, 173
 Place = tuple[int, int]  # stem, filtration
 Node = str | tuple[str, Place, int]
 # Classes of which the one differential d_r that is not zero is known, with its r: Lemma 5.65 for d_5(g_3); for d_5(D_11) the entry
-# `classical_stable_pi_109_two_primary_lwx`; for d_8(M_1 h_2) and d_4(h_0 x_{108,6}) research/stems-push.md, sections 11 and 12, ours; for
+# `classical_stable_pi_109_two_primary_lwx`; for d_8(M_1 h_2) and d_4(h_0 x_{108,6}) proofs/stems-push.md, sections 11 and 12, ours; for
 # d_6(x_{113,10}), which contains x_{112,16}, and d_4(d_0 x_{107,12}), which contains x_{120,20}, section 18 there, ours.
 SETTLED = {
     (92, 4): 5,
@@ -52,7 +52,7 @@ SETTLED = {
     (108, 7): 4,
     (113, 10): 6,
     (121, 16): 4,
-    # research/stems-push.md, section 22
+    # proofs/stems-push.md, section 22
     (114, 6): 5,
     (114, 12): 5,
     (115, 6): 4,
@@ -60,7 +60,7 @@ SETTLED = {
     (126, 21): 4,
 }
 # Undetermined in the data set, but permanent cycles; (stem, filtration, number in the basis of the data set).
-# research/stem-bounds.md, section 6.
+# proofs/stem-bounds.md, section 6.
 PERMANENT = {
     # by comparison with C-motivic homotopy, an argument of ours: h_2 g_3, h_1 x_{94,8}, x_{103,7}
     (95, 5, "1"),
@@ -69,9 +69,9 @@ PERMANENT = {
     # by lifts to the cofibres of 2 and of sigma, arguments of ours: p h_6, C_1
     (96, 5, "0"),
     (106, 6, "0"),
-    # research/stems-push.md, section 14, ours: x_{101,7}
+    # proofs/stems-push.md, section 14, ours: x_{101,7}
     (101, 7, "0"),
-    # research/stems-push.md, section 13, ours: Delta_1 g_2, and so its product with h_3
+    # proofs/stems-push.md, section 13, ours: Delta_1 g_2, and so its product with h_3
     (96, 8, "0"),
     (103, 9, "0"),
     # theta_6 exists (Lin, Wang and Xu, arXiv 2412.10879v2, Theorem 1.4): h_6^2, and times h_1, h_3, h_1 h_3, c_0
@@ -83,7 +83,7 @@ PERMANENT = {
     # eta_7 exists (Mahowald, after Behrens, Hill, Hopkins and Mahowald, arXiv 1708.06854v4, p. 46): h_1 h_7
     (128, 2, "0"),
 }
-# Permanent cycles by the weights over C, research/stems-push.md, section 18, ours: h_4 x_{105,15} + h_3^2 x_{106,14}, [H_1] x_{66,7},
+# Permanent cycles by the weights over C, proofs/stems-push.md, section 18, ours: h_4 x_{105,15} + h_3^2 x_{106,14}, [H_1] x_{66,7},
 # x_{128,12}, h_0 x_{128,10,2}, h_5 x_{97,10}; section 22: h_2 x_{124,7}. Apart from PERMANENT, because
 # scripts/stems/weight_rule.py starts from that set and finds these six itself.
 BY_WEIGHT = {
@@ -124,7 +124,7 @@ PRODUCTS = {
     (173, 7, "1"),
 }
 # Classes that no undetermined differential of the next stem hits: (stem, filtration), one dimension in each.
-# research/stems-push.md, section 18, ours; (120, 24) is g^6, by kappabar^6 != 0 (Behrens, Hill, Hopkins and Mahowald, Proposition 12.1).
+# proofs/stems-push.md, section 18, ours; (120, 24) is g^6, by kappabar^6 != 0 (Behrens, Hill, Hopkins and Mahowald, Proposition 12.1).
 # The ranges use them for the count in their own stem and in the stem above, whose classes lose a target.
 NOT_HIT = {
     (116, 20),
@@ -571,7 +571,7 @@ def main() -> None:
                 "zenodo:14272279",
                 "arxiv:2001.04511v3, Lemma 5.65",
                 "zenodo:6987227, d_5(DD11)",
-                "research/stem-bounds.md, section 6, and research/stems-push.md, sections 11 to 14, 18 and 22 (38 permanent cycles, nine differentials and twelve classes that are not hit; unrefereed)",
+                "proofs/stem-bounds.md, section 6, and proofs/stems-push.md, sections 11 to 14, 18 and 22 (38 permanent cycles, nine differentials and twelve classes that are not hit; unrefereed)",
                 "Bruner-Rognes, Table 9.4 and Theorem 11.89",
                 "arxiv:2011.08956v4, Theorem 1.2",
                 "arxiv:2105.02601v3, Remarks 1.3 and 1.4",

@@ -8,7 +8,7 @@ import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.RootLattice
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three. For the atlas `motivic_exceptional`
-(SPEC §13.54, `Interface/MotivicGroups.lean`).
+(SPEC §2.13, `Interface/MotivicGroups.lean`).
 
 TauCeti has, for every valid Dynkin type `t`, the simply connected Chevalley group scheme over `ℤ`
 (`DynkinType.chevalleyGroupScheme`): the smallest closed subgroup scheme of `GLₙ` that contains the

@@ -1,4 +1,4 @@
-"""Comparing the values of two cells (SPEC §15.2, §13.11): as they stand, or after localizing."""
+"""Comparing the values of two cells (SPEC §3.7, §4.9): as they stand, or after localizing."""
 
 from __future__ import annotations
 
@@ -70,7 +70,7 @@ def compare_values(
     ra: T.Resolver | None = None,
     rb: T.Resolver | None = None,
 ) -> str:
-    """'equal', 'different', 'incomparable' or 'open' (SPEC §15.2); free text compares as text."""
+    """'equal', 'different', 'incomparable' or 'open' (SPEC §3.7); free text compares as text."""
     if ta is None or tb is None:
         same = pa.replace(" ", "") == pb.replace(" ", "")
         return "equal" if same else "different"
@@ -85,7 +85,7 @@ def compare_values(
 def localized_differs(A: Atlas, ca: Candidate, cb: Candidate) -> bool:
     """W068: two candidates of one cell with different localizations differ after localizing.
     A completion is compared once; an inverted characteristic on every base the two share that
-    fixes its characteristic (SPEC §13.15), so `Z/24` over a field of characteristic 2 differs
+    fixes its characteristic (SPEC §9.9), so `Z/24` over a field of characteristic 2 differs
     from an inverted `Z/24`, and agrees with an inverted `Z/3`."""
     loc = ca.localization or cb.localization
     if not (
@@ -121,7 +121,7 @@ def compare_localized(
     ra: T.Resolver | None = None,
     rb: T.Resolver | None = None,
 ) -> str:
-    """Two candidates of one cell, one of them (or both) localized (SPEC §13.11): the same
+    """Two candidates of one cell, one of them (or both) localized (SPEC §4.9): the same
     localization compares directly; an integral value is completed at p before it is compared
     with a value completed at p. 'skip' where nothing can be said (different localizations, an
     inverted characteristic, free text, opaque summands)."""
@@ -152,9 +152,9 @@ def compare_loc_terms(
     at: dict[str, Any] | None = None,
 ) -> str:
     """As compare_localized; `char` is the characteristic of the base the two values meet on,
-    for a value with the characteristic inverted (SPEC §13.15); without it that is skipped.
+    for a value with the characteristic inverted (SPEC §9.9); without it that is skipped.
     With `at`, both values are first brought to that localization (a map rule that holds after
-    completion, SPEC §13.19); without it, the integral one to the other's."""
+    completion, SPEC §4.10); without it, the integral one to the other's."""
     if at is None:
         if same_localization(la, lb):
             return compare_values(A, ta, pa, tb, pb, ra, rb)

@@ -1,4 +1,4 @@
-// /ext/motivic-r/: differentials and hidden extensions over ℝ, as Belmont and Isaksen print them (SPEC §13.58).
+// /ext/motivic-r/: differentials and hidden extensions over ℝ, as Belmont and Isaksen print them (SPEC §6.2).
 import { esc, tex } from "../../lib/md.mjs";
 import { B, refs, tables } from "../bundle.mjs";
 import { REPO } from "../config.mjs";
@@ -132,7 +132,7 @@ const following =
   differentialTable(3) +
   '<h2 id="groups">Which groups follow</h2><p><strong>The step from the last page to the groups is our own argument.</strong> Claude has read it twice with the task to refute it; nobody has refereed it. The last page gives the order of each group. For its structure we use 2 = h + ρη, ' +
   `where h is detected by h₀. We read Table 14 as the complete list of hidden extensions by ρ, as the paper states, and use single rows of Tables 15 and 16. This bounds the subgroups 2ⁿM and M[2ⁿ] of each group M. In ${ADAMS.rows.length - undecided.length} of ${ADAMS.rows.length} places one group is left, in ${undecided.length} two. ` +
-  `The numbered proofs are in ${REPO ? `<a href="${REPO}/blob/${B.version.commit}/research/ext-r-groups.md">a note</a>` : "the note <code>research/ext-r-groups.md</code>"}.</p>` +
+  `The numbered proofs are in ${REPO ? `<a href="${REPO}/blob/${B.version.commit}/proofs/ext-r-groups.md">a note</a>` : "the note <code>proofs/ext-r-groups.md</code>"}.</p>` +
   "<p>As a test we compared the result with the 95 groups in coweights 4 to 11 that the atlas has in another way, from the C₂-equivariant stems. None is excluded, and 92 are the only group left. These groups do not test every rule. A second test uses none of the rules: multiplication by ρ ties the groups over ℝ to those over ℂ in a long exact sequence, and all our groups fit it. " +
   `The ${tables.r_stems_adams_8_11.cells.length} groups in coweights 8 to 11 from stem 14 on have no other source: they entered the atlas from here, as <a href="${itemUrl("r_stems_adams_8_11")}">an item of its own</a>.</p>` +
   "<p>The groups are completed at 2. Each leads to its place in the atlas, whose value counts where two groups are left here; an empty place was not computed.</p>" +

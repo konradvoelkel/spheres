@@ -1,4 +1,4 @@
-"""The coefficients view (SPEC §13.15): structured values in the bundle, the characteristic of a
+"""The coefficients view (SPEC §9.9): structured values in the bundle, the characteristic of a
 base, the inverted characteristic in W068, and the cases shared with web/assets/coef.js."""
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ def test_fg_form() -> None:
     assert fg_form(nf("?")) is None
     assert fg_form(nf("(Z/12)^_l")) is None  # ℓ-adic: not an integral group
     assert fg_form(nf("Z . Z/2")) is None  # an extension that need not split
-    assert fg_form(nf("Q + Q")) == [2, []]  # a rationalized value (SPEC §13.20)
+    assert fg_form(nf("Q + Q")) == [2, []]  # a rationalized value (SPEC §4.11)
     assert fg_form(nf("Q + Z/2")) is None  # not a rationalized value (E037)
     voc = T.Vocabulary({"GW": T.make_symbol("GW", "GW", r"\GW")})
     assert fg_form(nf("GW + Z", voc)) is None

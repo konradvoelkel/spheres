@@ -262,7 +262,7 @@ A proposal is `unverified` by construction. A session with a strong model, or Ko
 `needs_konrad` papers are listed by `lit.py status`; their findings files say why. Despite the name they go to a
 verifier, not to Konrad (2026-12-07): the verifier reads the flagged statement on the rendered page, which settles most
 of them (a garbled text layer, a comparison not made). What stays unclear after that needs a real expert and is recorded
-in the atlas itself, as a Dissent entry of kind `unclear` ("Didn't understand", SPEC §13.14): what is unclear, the
+in the atlas itself, as a Dissent entry of kind `unclear` ("Didn't understand", SPEC §5.8): what is unclear, the
 possible readings, what the atlas enters meanwhile. Then the paper is closed with `lit.py merged`.
 
 ## Pausing, resuming, models

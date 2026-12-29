@@ -26,12 +26,12 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   await cards.nth(0).locator("h2 > a").click();
   await expect(page).toHaveURL(/#proved$/);
   await expect(page.locator("#proved")).toHaveText("Proved in Lean");
-  // the catalogue on pages of its own (SPEC §13.50); an old address of each kind still arrives
+  // the catalogue on pages of its own (SPEC §9.15); an old address of each kind still arrives
   for (const [anchor, path] of [
     ["effort-arend_lib_homotopy", "/lean/elsewhere/"],
     ["glossary", "/lean/definitions/"],
     ["lean-def-StableStem", "/lean/definitions/"],
-    ["atlas-classical_su", "/lean/statements/su/"],
+    ["atlas-classical_su", "/lean/statements/classical-su/"],
     ["atlas-etale", "/lean/statements/"], // one item with a statement: a line, no page (2026-12-28)
     ["skipped", "/lean/statements/"],
   ]) {
@@ -174,7 +174,7 @@ test("proved in Lean per cell, an honest Completeness line, targets that are sti
   );
   expect(parts.reduce((a, b) => a + b, 0)).toBe(total);
   // /lean/: a proved target is not in the targets table; the JSON marks it
-  const tj = await (await request.get("/lean/targets.json")).json();
+  const tj = await (await request.get("/data/lean-targets.json")).json();
   for (const t of tj.targets) expect(t.lean_proved).toBe(t.lean.length > 0 && t.lean.every((s) => s.lean_proved));
   const proved = tj.targets.filter((t) => t.lean_proved);
   expect(proved.length).toBeGreaterThan(0);
@@ -207,7 +207,7 @@ test("Lean sources: a statement links its file at the built commit and its line;
   expect(href).toMatch(new RegExp(`^${REPO_URL}/blob/[0-9a-f]{7,40}/lean/AtlasOfSpheres/.+\\.lean#L\\d+$`));
   // the commit in the link is the one the footer names, and the footer's commit links to the files at that commit
   // (to the repository for a build with local changes); "Source code" links to the repository
-  const built = (await (await request.get("/atlas.json")).json()).commit;
+  const built = (await (await request.get("/data/atlas.json")).json()).commit;
   const commit = built.replace("+dirty", "");
   expect(href).toContain(`/blob/${commit}/`);
   const footerCommit = page.locator("footer a.commit");
@@ -272,7 +272,7 @@ test("Lean boilerplate: the names once on /lean/definitions/, item pages link th
   await expect(page.locator("#lean-toda_unstable_table-n2_i3 .lean-proof")).toContainText("✓ proved in Lean");
 });
 
-test("a stem's page says which Ext classes Lean has checked, and that this proves no group (SPEC §13.46)", async ({
+test("a stem's page says which Ext classes Lean has checked, and that this proves no group (SPEC §5.6)", async ({
   page,
 }) => {
   const line = page.locator("#adams ~ p", { hasText: "Lean has checked" });

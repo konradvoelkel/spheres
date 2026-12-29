@@ -1,4 +1,4 @@
-// /notes/, a line per note, and a page per note, /notes/<id>/ (SPEC §13.50).
+// /notes/, a line per note, and a page per note, /notes/<id>/ (SPEC §9.15).
 import { esc, inline } from "../../lib/md.mjs";
 import { atlases, GU, NOTES, NOTES_BY_ID } from "../bundle.mjs";
 import { dataDate } from "../dates.mjs";

@@ -10,7 +10,7 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 no `sorry`, no axioms beyond the standard three.
 
 An open value of the atlas may say only what the order of the `p`-primary part of a homotopy group
-is (SPEC §2.3.2). The statement is that the group `G ⊗ ℤ_[p]` has `p ^ e` elements. This file proves
+is (SPEC §3.5). The statement is that the group `G ⊗ ℤ_[p]` has `p ^ e` elements. This file proves
 that the statement means what it should.
 
 ## Main results

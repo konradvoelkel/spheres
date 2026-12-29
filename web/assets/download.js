@@ -31,7 +31,7 @@ function anchor() {
 }
 
 // A page whose sections moved to pages of their own names the old anchors by their beginning (<template id="moved">), so an old
-// link still arrives where its text is now (SPEC §13.50).
+// link still arrives where its text is now (SPEC §9.15).
 function moved() {
   const { moved: list, page } = document.getElementById("moved")?.dataset ?? {};
   const go = (to) => location.replace(to.includes("#") ? to : to + location.hash);

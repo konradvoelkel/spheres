@@ -96,7 +96,7 @@ The order at 2 and a short list of groups: 95 ($2^{16}$), 98 ($2^6$), §§11, 13
   *Stem 85.* Let $x=x_{85,6}+h_0^3c_3$. In the notation above, a $d_6(T)=h_1x_{84,10}[0]$, with $h_1x_{84,10}=Ph_1x_{76,6}$, would not decide on which class $2\{h_1f_2\}$ is, like $d_9(T)=gMg[0]$: $h_2h_4Q_3=h_0x$ is zero in $\mathrm{Ext}(C2)$, and $x$ lives
   until its $d_9$. Modulo filtration 15 there would be an element $y$ on $Ph_1x_{76,6}$ with $2\{h_1f_2\}=y$ up to higher filtration, or $2\{h_1f_2\}=2X+y$, with $X$ a lift of $x$ and so on $h_2h_4Q_3$. The group is known without this, by the steps 5 and 6 above.
   The question came from a reader (submissions 5 and 6), who found the same product with Wang's MinimalResolution and reports that the program of LWX deduces $d_6(T)$ from it; we have not repeated that run.
-- **The step $4\{h_1f_2\}=0$:** an element of order 8 is excluded by IWX, Table 1, and by an argument of ours in `conditional-inputs.md`, card `x-85`.
+- **The step $4\{h_1f_2\}=0$:** an element of order 8 is excluded by IWX, Table 1, and by an argument of ours in `research/conditional-inputs.md`, card `x-85`.
 
 ## 5. Stem 86: what was tried first
 The group is argued in §10; what stands here is the way to it, and how to read the data.
@@ -193,7 +193,7 @@ derivation by a hidden τ-extension. Long differentials into the image of J in 1
 ## 8. What failed
 Toda brackets by search (0 of 7 known cases found); a new complex for one class (LWX have all 2- to 4-cell complexes); tmf decides no open
 differential (it excludes 17 targets); the assume-and-refute layer on the engine (works, blind test clean; settles a few motivic classes
-below 90, nothing in 91 to 96); the cofibre of σ (§12 of `several-spectra-plan.md`).
+below 90, nothing in 91 to 96); the cofibre of σ (§12 of `research/several-spectra-plan.md`).
 
 ## 9. Fetched (2026-12-26)
 LWX's full record (Zenodo API, record 14875701 = latest version of 14272279; `kervaire_csv.rar`, `proofs_csv.rar`, `instructions.pdf`, md5
@@ -487,7 +487,7 @@ Let $W$ be LWX's complex CW_2_eta_nu_sigma, with cells in dimensions 0, 1, 3, 7 
 
 **Nothing in 95, 98, 104, 106 or 123 is settled.** What was tried, so that nobody repeats it:
 
-1. *The engine alone* (`stems-procedure.md` §§11, 12), to stem 112, with the 78 factors: it decides none of the differentials in the table below. The run with the full Leibniz rule, which has had no second reading, does not either.
+1. *The engine alone* (`research/stems-procedure.md` §§11, 12), to stem 112, with the 78 factors: it decides none of the differentials in the table below. The run with the full Leibniz rule, which has had no second reading, does not either.
 2. *Assume and refute.* Start from all facts of the engine to stem 112 with the classical data of Lin, Wang and Xu; add the table of the classical $d_2$, the products on the cofibres of 2, η and ν and the 78 factors; then assume one fate of one open class, draw all conclusions, and look for a contradiction. 55 fates of ten classes, each in one weight, about a minute each: 52 came to an end without a contradiction, three on $(112,8)$ ran out of time.
 
 | Class | What stays possible besides permanent |

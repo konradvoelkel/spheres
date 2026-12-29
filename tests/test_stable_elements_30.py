@@ -1,5 +1,5 @@
 """The generators of the stable stems 30 to 92 (`stable_elements_30_to_60`, `stable_elements_62_to_92`) against the published E_infinity page
-(`data/ext/iwx-classical-einfty-2.json`) and the atlas's groups (SPEC §13.52)."""
+(`data/ext/iwx-classical-einfty-2.json`) and the atlas's groups (SPEC §6.4)."""
 
 from __future__ import annotations
 

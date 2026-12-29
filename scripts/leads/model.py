@@ -2,7 +2,7 @@
 format (research/leads-pipeline.md §3).
 
 Pure functions on frozen dataclasses. Invariants are checked in `__post_init__` and raised as
-`deal.InvContractError`; pre- and postconditions are `deal` contracts (SPEC §15.4, the EiPy notes). A
+`deal.InvContractError`; pre- and postconditions are `deal` contracts (SPEC §7.7, the EiPy notes). A
 violation is a bug in this repository, never a problem of the input: bad input is rejected at the
 boundary (`sources.py`, `daily.py`) as a domain error before it reaches these types.
 """

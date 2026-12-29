@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile data/atlas.yaml into build/atlas-bundle.json for the static site (SPEC §4, §13).
+"""Compile data/atlas.yaml into build/atlas-bundle.json for the static site (SPEC §10.1, §1.2).
 
     uv run python scripts/build_browser_data.py data/atlas.yaml build/atlas-bundle.json [--lean-audit build/lean-audit.json]
     (the marks "proved in Lean" come from lean/proved.txt; an audit given here is only compared with it)
@@ -166,7 +166,7 @@ def sphere_links(A: Atlas) -> list[dict[str, Any]]:
     {map, from, from_key, to, to_key}; `to_key` is the key of the sphere page in the target atlas, None for the
     sphere spectrum (a stable target has no sphere page: the link is to the atlas). A target with spheres but no
     sphere pages (the étale atlas) gives no link. The probe is the sphere's identity cell, a valid cell. The pages of the
-    split groups (SPEC §13.54) count as sphere pages."""
+    split groups (SPEC §2.13) count as sphere pages."""
     spheres: dict[str, dict[str, dict[str, Any]]] = {}
     for aid in A.atlases:
         kind = A.kind(aid)
@@ -211,7 +211,10 @@ def sphere_links(A: Atlas) -> list[dict[str, Any]]:
 
 
 def sphere_key(kind: str, t: Idx) -> str:
-    """The key of a sphere in its atlas: its target indices joined ("7", "7-4"), also where the grid is one page."""
+    """The key of a sphere in its atlas: its target indices joined ("7", "7-4"), also where the grid is one page; or
+    the name of the group or spectrum ("g2", "kq")."""
+    if names := KINDS[kind].page_names:
+        return names[t[KINDS[kind].target[0]]]
     return "-".join(str(shown_index(t[k])) for k in KINDS[kind].target)
 
 
@@ -320,7 +323,7 @@ def display_form(
 def fg_of(
     A: Atlas, cand: Candidate, plain: str, resolve: T.Resolver | None
 ) -> list[Any] | None:
-    """The structured form of a shown value for the coefficients view (SPEC §13.15): an explicit
+    """The structured form of a shown value for the coefficients view (SPEC §9.9): an explicit
     finitely generated group, cell symbols resolved to integral values (`pi^s_3` to Z/24), or None.
     A localized value is read as written: its cell symbols would name localized groups."""
     try:
@@ -358,7 +361,7 @@ def with_others(
     table: Table | None = None,
 ) -> dict[str, Any] | None:
     """The value a cell shows on a base (the first slot's pick), with every other value known
-    there under `others`, best first (SPEC §13.11: no value is dropped, ranking only orders them).
+    there under `others`, best first (SPEC §4.9: no value is dropped, ranking only orders them).
     `slots` are (offset into cands, resolver slot); the sections slot comes before the sheaf slot.
     Each value is in display form (`display_form`; cell symbols resolved through `table` on groups
     only), with the base's extra hypotheses the item needs and the base lacks under `requires`."""
@@ -410,7 +413,7 @@ def exponent_text(
 
 
 def constraints(A: Atlas, table: Table) -> Constraints:
-    """Per cell, what exponent rules (SPEC §2.4.1) and, where the group is not known, exact sequences (§13.33) say
+    """Per cell, what exponent rules (SPEC §4.2) and, where the group is not known, exact sequences (§3.12) say
     about it: shown in the drawer."""
     out: Constraints = {}
     for atlas, key, said in A.exact_sequences().says(table):
@@ -445,7 +448,7 @@ def constraints(A: Atlas, table: Table) -> Constraints:
 
 
 def sequence_tex(A: Atlas, q: dict[str, Any]) -> str:
-    """An exact sequence as TeX over its parameters (SPEC §13.33), up to the group where it starts again."""
+    """An exact sequence as TeX over its parameters (SPEC §3.12), up to the group where it starts again."""
 
     def group(t: dict[str, Any], env: dict[str, str]) -> str:
         def idx(d: dict[str, Any] | None) -> dict[str, str]:
@@ -464,7 +467,7 @@ def sequence_tex(A: Atlas, q: dict[str, Any]) -> str:
 
 
 def sum_tex(A: Atlas, r: dict[str, Any]) -> str:
-    """A direct-sum rule as TeX over the kind's index names (SPEC §2.4.2), e.g.
+    """A direct-sum rule as TeX over the kind's index names (SPEC §4.3), e.g.
     `π_i(S^n) ≅ π_{i-1}(S^{n-1}) ⊕ π_i(S^{2n-1})`; `*` is dropped from the expressions."""
     K = KINDS[A.kind(r["atlas"])]
     tex: Any = (
@@ -781,7 +784,7 @@ def rule_record(
     if r.get("summands"):
         out["sum_tex"] = sum_tex(A, r)
     if r.get("kind") == "base_change":
-        # a base rule's page lists the cells it filled, in the order of the window (SPEC §13.29)
+        # a base rule's page lists the cells it filled, in the order of the window (SPEC §4.13)
         carried: dict[Key, Candidate] = {}
         for c in cands:
             if c.origin == "transport":
@@ -938,7 +941,7 @@ FIT_MAX = 120
 
 def open_columns(e: Expanded, atlas_id: str, coord: str) -> dict[int, bool]:
     """Column -> whether it has a cell with no candidate at all, for one atlas. A rationalized value does not
-    count (SPEC §13.20): Serre's rational groups fill every column of the classical atlases."""
+    count (SPEC §4.11): Serre's rational groups fill every column of the classical atlases."""
     if atlas_id not in e.atlas.atlases:
         return {}
     kind = e.atlas.kind(atlas_id)
@@ -1057,7 +1060,7 @@ def write_data_files(
     goals: list[dict[str, Any]],
     lean: dict[str, Any],
 ) -> None:
-    """The cells as data (/data/, SPEC §13.26): every atlas in one file and one file per atlas; and
+    """The cells as data (/data/, SPEC §10.2): every atlas in one file and one file per atlas; and
     each page's raw data, /data/<page path>.json (scripts/export_pages.py). Old files go first."""
     out.mkdir(parents=True, exist_ok=True)
     for old in [*out.rglob("*.json"), out / export_cells.CSV_NAME]:
@@ -1201,7 +1204,7 @@ def main(argv: list[str] | None = None) -> int:
         + "\n",
         encoding="utf-8",
     )
-    # What the site serves as /lean-audit.json (web/site/write.mjs): the `#print axioms` audit where it agrees with
+    # What the site serves as /data/lean-audit.json (web/site/write.mjs): the `#print axioms` audit where it agrees with
     # lean/proved.txt (it has the exact axioms), else the one recorded in lean/proved.txt.
     agrees = audit is not None and not lean_report.audit_disagreements(
         audit, used
@@ -1240,7 +1243,7 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     # A fifth of the time. The tests check the contracts on the same data, and the validator, in a process of its own,
-    # keeps them (SPEC §15.4).
+    # keeps them (SPEC §7.7).
     deal.disable()
     # A tenth of the time: the atlas is built once and kept to the end, so there is next to nothing to collect (4 MB of 470).
     gc.disable()

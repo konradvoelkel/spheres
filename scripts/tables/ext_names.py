@@ -1,4 +1,4 @@
-"""Names for the classes of the large Ext table over C (SPEC §13.38), from the published chart data of Isaksen, Wang and Xu.
+"""Names for the classes of the large Ext table over C (SPEC §6.1), from the published chart data of Isaksen, Wang and Xu.
 
     uv run python scripts/tables/ext_names.py --reference DIR [--last 96]
 

@@ -1,4 +1,4 @@
-"""Element tables and relations (SPEC §13.39): the checks E098 to E102 on the minimal fixture."""
+"""Element tables and relations (SPEC §3.13): the checks E098 to E102 on the minimal fixture."""
 
 from __future__ import annotations
 
@@ -188,7 +188,7 @@ def test_a_hidden_extension_by_two(validate_codes: ValidateCodes) -> None:
 
 
 def test_a_cell_left_out_has_no_elements(validate_codes: ValidateCodes) -> None:
-    """`left_out` says that the group or its generators are not known (SPEC §13.53)."""
+    """`left_out` says that the group or its generators are not known (SPEC §6.5)."""
     d = element_table(minimal())
     table = d["element_tables"][0]
     n, i = (

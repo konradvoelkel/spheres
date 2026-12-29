@@ -1,6 +1,6 @@
 # The split groups as motivic spaces: reasons and what is open
 
-The atlases of $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$, $\operatorname{Spin}_n$ and the split $G_2$ to $E_8$ are built (SPEC §13.54, §13.56), and so are the groups with an involution (§13.57) and the page of the real forms (§13.59). The values with their
+The atlases of $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$, $\operatorname{Spin}_n$ and the split $G_2$ to $E_8$ are built (SPEC §2.13, §2.14), and so are the groups with an involution (§2.15) and the page of the real forms (§3.17). The values with their
 sources are in `data/atlas.yaml`. This note keeps the reasons that are written nowhere else, and what is open. "Read" means read at the locator given, "from memory" means it must not be entered.
 
 ## 1. Which groups, and why
@@ -31,8 +31,8 @@ The same holds for number rings and every other base that is not a field.
 ## 3. Open: values
 
 - **Extensions.** The first unstable sheaves of $\operatorname{SL}_n$ (even $n$) and $\operatorname{Sp}_{2n}$ are extensions with a term $\mathbf{T}$ or $\mathbf{T}'$ that is only bounded: a quotient of a known sheaf, and an isomorphism after enough contractions. The extension for $\operatorname{SL}_n$ splits after inverting 2
-  (`motivic-groups-odd-primes.md` §5); its class at 2 is not in the data.
-- **What stays open after our own values:** `motivic-groups-proofs.md` §15 and `motivic-groups-odd-primes.md` §8. The largest gaps are $\pi_i(\operatorname{SL}_n)$ and $\pi_i(\operatorname{Spin}_n)$ in low weights, one or more degrees past the stable range.
+  (`proofs/motivic-groups-odd-primes.md` §5); its class at 2 is not in the data.
+- **What stays open after our own values:** `proofs/motivic-groups-proofs.md` §15 and `proofs/motivic-groups-odd-primes.md` §8. The largest gaps are $\pi_i(\operatorname{SL}_n)$ and $\pi_i(\operatorname{Spin}_n)$ in low weights, one or more degrees past the stable range.
 - **Splittings** after inverting primes have no form in the data: a direct-sum rule with localized summands is compared without the localization and shown as integral. So $\operatorname{Spin}_7\simeq G_2\times(\mathbb{A}^4\smallsetminus0)$ away from 3 and the products at primes $p\geq h$ stand only in the note (§7 there).
 - **Real points.** The maps exist, but there is no comparison theorem to enter: the maps $\pi_{i,j}(\operatorname{GL}_n)(\mathbb{R})\to\pi_i(\operatorname{O}(n))$ are in general neither injective nor surjective (Asok–Fasel, arXiv 1204.4538v3, §5, read). What is known is $\pi_1$ of $G(\mathbb{R})$ (Morel–Sawant,
   Remark 16, read).

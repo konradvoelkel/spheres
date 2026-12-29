@@ -1,4 +1,4 @@
-// /ext/: how the groups are computed. The E₂ pages of the Adams spectral sequence at 2, classical and over ℂ (SPEC §13.38).
+// /ext/: how the groups are computed. The E₂ pages of the Adams spectral sequence at 2, classical and over ℂ (SPEC §6.1).
 import {
   classText,
   dotChart,
@@ -45,7 +45,7 @@ import { page, subnav } from "../frame.mjs";
 export const cite = (id, locator) => `<a href="/refs/#ref-${id}">${esc(shortRef(refs[id]))}</a>, ${locator}`;
 export const arxiv = (id, name, locator) =>
   `<a href="https://arxiv.org/abs/${id}">${name}, arXiv ${id}</a>, ${locator}`;
-/** The differentials of the cofibre of τ from `algnov` alone behind a bound beyond stem 117 (research/stem-bounds.md §5). */
+/** The differentials of the cofibre of τ from `algnov` alone behind a bound beyond stem 117 (proofs/stem-bounds.md §5). */
 const ALGNOV_ALONE = [
   ["121", "120, 121", "7 (62): d₄"],
   ["131", "130, 131", "9 (68): d₃"],
@@ -76,7 +76,7 @@ const ALGNOV_ALONE = [
 export const zenodo = (n, name) => `<a href="https://zenodo.org/records/${n}">${name}</a>`;
 const leanFile = (file, text) =>
   REPO ? `<a href="${REPO}/blob/${B.version.commit}/lean/AtlasOfSpheres/Theory/Steenrod/${file}">${text}</a>` : text;
-/** The line under the heading: what our programs computed, and what of it Lean has checked (SPEC §13.46). */
+/** The line under the heading: what our programs computed, and what of it Lean has checked (SPEC §5.6). */
 export const computedLine = (text) => `<p class="computed-line">${COMPUTED_BADGE} ${text}</p>\n`;
 export const LEAN_MARK = '<span class="lean-mark">Lean</span>';
 /** The second line: `theorem` says what the theorem gives, `not` what it leaves out. */
@@ -582,7 +582,7 @@ page(EXT.motivic.path, {
       ).join("") +
       "</tbody></table></div><p>" +
       (REPO
-        ? `<a href="${REPO}/blob/${B.version.commit}/research/stem-bounds.md">The argument</a> · ` +
+        ? `<a href="${REPO}/blob/${B.version.commit}/proofs/stem-bounds.md">The argument</a> · ` +
           `<a href="${REPO}/blob/${B.version.commit}/scripts/tables/ext_bounds.py">the program</a> · `
         : "") +
       '<a href="/data/ext/stem-bounds-2.json" download>the bounds [JSON]</a></p>\n' +

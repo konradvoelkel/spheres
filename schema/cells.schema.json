@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://spheres.konradvoelkel.com/data/cells.schema.json",
   "title": "Atlas of Spheres: cells (format 1)",
-  "description": "The cells of the Atlas of Spheres with their values, as /data/cells.json (every atlas) and /data/<atlas path>-cells.json (one atlas) give them. Written by scripts/export_cells.py from the same build as the site. The items the values rest on (entries, families, tables, rules, map rules, references) are in /atlas.json, under the ids used here. A cell that is not listed has no value in the atlas. Data CC BY 4.0.",
+  "description": "The cells of the Atlas of Spheres with their values, as /data/cells.json (every atlas) and /data/<atlas path>-cells.json (one atlas) give them. Written by scripts/export_cells.py from the same build as the site. The items the values rest on (entries, families, tables, rules, map rules, references) are in /data/atlas.json, under the ids used here. A cell that is not listed has no value in the atlas. Data CC BY 4.0.",
   "type": "object",
   "required": [
     "release",
@@ -111,7 +111,7 @@
     "items": {
       "type": "string",
       "format": "uri",
-      "description": "The items and references the ids in this file name: /atlas.json."
+      "description": "The items and references the ids in this file name: /data/atlas.json."
     },
     "atlases": {
       "type": "array",
@@ -199,7 +199,7 @@
           "items": {
             "type": "string"
           },
-          "description": "The bases the atlas shows, the default first; ids of vocabularies.bases in /atlas.json."
+          "description": "The bases the atlas shows, the default first; ids of vocabularies.bases in /data/atlas.json."
         },
         "levels": {
           "type": "array",
@@ -235,7 +235,7 @@
       "properties": {
         "ref": {
           "type": "string",
-          "description": "Id of a reference in /atlas.json."
+          "description": "Id of a reference in /data/atlas.json."
         },
         "locator": {
           "type": "string",
@@ -392,7 +392,7 @@
             "id"
           ],
           "additionalProperties": false,
-          "description": "The item the value comes from (id in /atlas.json): an entry, a family, a table, a rule, or for a transported value the map rule or base rule (SPEC §13.29) that carried it.",
+          "description": "The item the value comes from (id in /data/atlas.json): an entry, a family, a table, a rule, or for a transported value the map rule or base rule (SPEC §4.13) that carried it.",
           "properties": {
             "kind": {
               "enum": [
@@ -430,14 +430,14 @@
           "items": {
             "type": "string"
           },
-          "description": "transport: the maps and base rules (SPEC §13.29) it went along, in order."
+          "description": "transport: the maps and base rules (SPEC §4.13) it went along, in order."
         },
         "hypotheses": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "description": "What the value needs of the base (ids of vocabularies.requirements in /atlas.json)."
+          "description": "What the value needs of the base (ids of vocabularies.requirements in /data/atlas.json)."
         },
         "zero": {
           "type": "boolean"
@@ -674,7 +674,7 @@
         "object",
         "null"
       ],
-      "description": "null for an integral value; else what the value is of: kind completion (at a prime; with eta true, completed at the prime and at η, SPEC §13.29, which is not the completion at the prime alone), inversion (at the characteristic or at a list of primes) or rationalization.",
+      "description": "null for an integral value; else what the value is of: kind completion (at a prime; with eta true, completed at the prime and at η, SPEC §4.13, which is not the completion at the prime alone), inversion (at the characteristic or at a list of primes) or rationalization.",
       "required": [
         "kind"
       ],
@@ -695,7 +695,7 @@
           "items": {
             "type": "integer"
           },
-          "description": "A prime (completion), `char` (the characteristic inverted) or a list of primes in increasing order (those primes inverted, SPEC §13.41: [2, 3] is the group tensored with Z[1/6])."
+          "description": "A prime (completion), `char` (the characteristic inverted) or a list of primes in increasing order (those primes inverted, SPEC §2.6: [2, 3] is the group tensored with Z[1/6])."
         },
         "eta": {
           "const": true,

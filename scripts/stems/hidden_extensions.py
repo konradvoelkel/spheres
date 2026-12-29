@@ -4,7 +4,7 @@
 
 G.csv is written by `algnov groups` and its `groups_basis.py`: the homotopy groups of the cofibre with their filtration and
 the multiplications. DIR has maps.csv (the maps i and p on Ext) and differentials.csv of the cofibre, LEDGER.csv is that of
-`cofibre_transport.py`. Statements and proofs: `research/hidden-extensions.md`. No published extension is an input.
+`cofibre_transport.py`. Statements and proofs: `proofs/hidden-extensions.md`. No published extension is an input.
 
 `Homotopy` is the same as rule E of `complex_transport.py --groups G.csv --groups-cofibre DIR`: classes that are not permanent cycles, and
 classes that are because they detect a product.

@@ -1,7 +1,7 @@
 # A general engine for several spectra
 
 > 2026-12-24, begun the same day: Konrad wanted to go on with it, so the condition of §2 no longer holds it back. **Stages 0 to 3 are done** (§7 to §10). **The engine is the reference** since 2026-12-25 (Konrad), and the old ledger is a test of it (§9). The state of the other stages is in §4.
-> Option 1, the ledger extended, is in `stems-procedure.md` and `tau-extensions.md`; it was the reference until then.
+> Option 1, the ledger extended, is in `stems-procedure.md` and `proofs/tau-extensions.md`; it was the reference until then.
 > LWX below is arXiv 2412.10879v2, and "the machine paper" is its companion arXiv 2412.10876v2 (Lin, Wang, Xu, *Machine proofs for Adams differentials and extension problems among CW spectra*).
 
 ## 1. What it would be for
@@ -18,7 +18,7 @@ What it would *not* give: the choice of the bracket, the choice of the complex, 
 
 ## 2. When to begin
 
-Not before the cheap gains are used up: rows 3 and 4 of `stems-procedure.md` §7, and extensions as facts that rule E reads (`tau-extensions.md` §7). Begin when one of these holds:
+Not before the cheap gains are used up: rows 3 and 4 of `stems-procedure.md` §7, and extensions as facts that rule E reads (`proofs/tau-extensions.md` §7). Begin when one of these holds:
 
 - most of what stays open to stem 112 needs a differential in a complex that itself depends on the sphere; or
 - there is a stem from 94 on where one named complex would settle the open factor 2; or
@@ -38,7 +38,7 @@ map, such as $M\wedge DM\to S$.
 | `extension` | along a map $f$: $x$ goes to $y$, for some or for every element |
 | `no_crossing` | for a differential or an extension, in a stated range of filtrations |
 
-Vectors matter: the trap of `tau-extensions.md` §4 (a sum lives longer than its summands) and the 8 permanent cycles that are known only up to a sum both come from verdicts on basis elements.
+Vectors matter: the trap of `proofs/tau-extensions.md` §4 (a sum lives longer than its summands) and the 8 permanent cycles that are known only up to a sum both come from verdicts on basis elements.
 
 **Rules**, few and general: naturality, linearity, Leibniz for a pairing, exactness of a triangle, the two theorems of LWX. The special rules of today should come out as cases, and that is the first test: B, T from naturality for $C\tau$; M from the triangle of 2, η, ν; F from the pairing.
 
@@ -198,7 +198,7 @@ One core each, with other programs running. Python is enough for these four spec
 **Simpler or stronger?** *Stronger, clearly.* *Simpler in its rules, not in size:* the rules are 1,140 lines that name no spectrum, and a new spectrum is data; the data take 590 more, and the readers of the tables and rule E are still those of the old programs. The old programs together have 6,400 lines, of which
 these readers and the hidden extensions are a part that stays. A single proof is longer (median 112 facts for the 159).
 
-**Not checked, or not done.** The proofs that the rules hold are not written out in one place: for the triangle in `tau-multiples.md` §1, for the pairing in `stems-procedure.md` §5, for the rest they are the usual naturality and linearity. The replay checks the program against itself, not the rules or the tables. The new verdicts are not compared one by one with the literature. Between stem 90 and 112 nothing was blind-tested.
+**Not checked, or not done.** The proofs that the rules hold are not written out in one place: for the triangle in `proofs/tau-multiples.md` §1, for the pairing in `stems-procedure.md` §5, for the rest they are the usual naturality and linearity. The replay checks the program against itself, not the rules or the tables. The new verdicts are not compared one by one with the literature. Between stem 90 and 112 nothing was blind-tested.
 Of 31 changes to the code that take a condition out, the tests find 29; the other two change no result.
 
 **The engine is the reference** (Konrad, 2026-12-25). New rules go into the engine only. The old ledger is kept as it is, as a test: `scripts/stems/ledger_in_engine.py` ends with an error if a class that the ledger decides is missing, open or different in the engine, if a named

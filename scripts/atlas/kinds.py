@@ -1,10 +1,10 @@
-"""Kinds of atlases (SPEC §13.1): index names, coordinates, validity, grid axes, notation.
+"""Kinds of atlases (SPEC §1.3): index names, coordinates, validity, grid axes, notation.
 
 An atlas in the YAML names its kind; the kind fixes how a cell is indexed. A cell is
 (target, source) with integer indices. The target is a sphere, the size of a classical group (SU(n), SO(n),
-Sp(n): the groups that act on spheres, SPEC §13.34; the split SL_n, Sp_n and Spin_n, §13.54, §13.56; SU(n), Spin(n), Sp(n)
-with an involution, §13.57) or the rank of an exceptional
-group (SPEC §13.37), or the number of a spectrum (SPEC §13.40); stable kinds have no target (the sphere spectrum).
+Sp(n): the groups that act on spheres, SPEC §2.10; the split SL_n, Sp_n and Spin_n, §2.13, §2.14; SU(n), Spin(n), Sp(n)
+with an involution, §2.15) or the rank of an exceptional
+group (SPEC §2.12), or the number of a spectrum (SPEC §2.8); stable kinds have no target (the sphere spectrum).
 Maps between atlases (realizations, stabilization, fixed points, completion) transform indices by
 `transform(map_kind, from_kind, to_kind, target, source)`.
 """
@@ -19,7 +19,7 @@ import deal
 
 Idx = dict[str, int]
 
-# The size n of the stable groups SU = SU(∞), SO(∞), Sp(∞) (SPEC §13.36): an integer above every window, so that a
+# The size n of the stable groups SU = SU(∞), SO(∞), Sp(∞) (SPEC §2.11): an integer above every window, so that a
 # region such as `i < n - 1` holds there as it should. Outside this package it is written "inf" (`shown_index`).
 INFTY = 10**6
 
@@ -53,6 +53,8 @@ class Kind:
     ]  # names usable in `where` of rules for this kind
     # headings of the rows that are not headed by their number
     row_names: dict[int, str] = field(default_factory=dict)
+    # the pages whose address has a name and not the number of the target
+    page_names: dict[int, str] = field(default_factory=dict)
 
 
 def _mot_coords(t: Idx, s: Idx) -> Idx:
@@ -147,6 +149,8 @@ def _group_kind(name: str) -> Kind:
 
 # the compact, simply connected exceptional groups by rank, which determines the group: G_2, F_4, E_6, E_7, E_8
 EXCEPTIONAL = {2: "G", 4: "F", 6: "E", 7: "E", 8: "E"}
+# their pages: /motivic-exceptional/s/g2/
+EXCEPTIONAL_PAGES = {n: f"{x.lower()}{n}" for n, x in EXCEPTIONAL.items()}
 _EXCEPTIONAL_ROW = {n: row for row, n in enumerate(EXCEPTIONAL, start=1)}
 
 
@@ -154,7 +158,7 @@ def _exceptional_tex(t: Idx) -> str:
     return f"{EXCEPTIONAL.get(t['n'], 'X')}_{{{t['n']}}}"
 
 
-# the split groups as motivic spaces (SPEC §13.54): kind -> (name in LaTeX, whether the size must be even). The target
+# the split groups as motivic spaces (SPEC §2.13): kind -> (name in LaTeX, whether the size must be even). The target
 # of SL and Sp is the size of the matrices, so Sp₄ has n = 4; that of Spin is the rank of the quadratic form; that of the
 # exceptional groups is the rank
 MOTIVIC_GROUPS: dict[str, tuple[str, bool]] = {
@@ -162,7 +166,7 @@ MOTIVIC_GROUPS: dict[str, tuple[str, bool]] = {
     "motivic_sp": (r"\operatorname{Sp}", True),
     "motivic_spin": (r"\operatorname{Spin}", False),
 }
-# the compact groups with the involution of the split form (SPEC §13.57); n counts as for the compact groups, so the
+# the compact groups with the involution of the split form (SPEC §2.15); n counts as for the compact groups, so the
 # complex points of the split Sp₄ are Sp(2)
 C2_GROUPS: dict[str, str] = {
     "c2_su": r"\operatorname{SU}",
@@ -173,7 +177,7 @@ C2_GROUPS: dict[str, str] = {
 WITH_STABLE_ROW = frozenset({*GROUPS, *MOTIVIC_GROUPS, *C2_GROUPS})
 
 
-# the spectra of the atlas `classical_spectra` (SPEC §13.40): number -> (name in LaTeX, heading of the row). The numbers
+# the spectra of the atlas `classical_spectra` (SPEC §2.8): number -> (name in LaTeX, heading of the row). The numbers
 # are part of the addresses and stay as they are; the K(1)-local sphere at the prime p has the number 100 + p
 K1_LOCAL = 100
 SPECTRA: dict[int, tuple[str, str]] = {
@@ -194,15 +198,15 @@ def _spectrum_tex(t: Idx) -> str:
 
 def complete_at(kind: str, t: Idx) -> int | None:
     """The prime at which the target of a cell is complete by its definition: the K(1)-local sphere at p. Its groups are
-    ℤ_p-modules, and no value of them is a localized one (SPEC §13.40)."""
+    ℤ_p-modules, and no value of them is a localized one (SPEC §2.8)."""
     e = t.get("e")
     if kind != "classical_spectra" or not isinstance(e, int):
         return None
     return e - K1_LOCAL if e in SPECTRA and e > K1_LOCAL else None
 
 
-# the spectra of the atlas `motivic_spectra` (SPEC §13.62), one page for each: number -> its name in LaTeX. The numbers
-# are part of the addresses; complex realization keeps them: kq goes to ko (1), kgl to ku (2)
+# the spectra of the atlas `motivic_spectra` (SPEC §2.9), one page for each: number -> its name in LaTeX. The numbers
+# name the cells; complex realization keeps them: kq goes to ko (1), kgl to ku (2)
 MOTIVIC_SPECTRA: dict[int, str] = {1: r"\mathbf{kq}", 2: r"\mathbf{kgl}"}
 
 
@@ -269,8 +273,9 @@ KINDS: dict[str, Kind] = {
     "motivic_spin": _motivic_group_kind(
         _matrix_group(MOTIVIC_GROUPS["motivic_spin"][0]), lambda n: n >= 3
     ),
-    "motivic_exceptional": _motivic_group_kind(
-        _exceptional_tex, lambda n: n in EXCEPTIONAL
+    "motivic_exceptional": replace(
+        _motivic_group_kind(_exceptional_tex, lambda n: n in EXCEPTIONAL),
+        page_names=EXCEPTIONAL_PAGES,
     ),
     "c2_su": _c2_group_kind(
         _compact_group(C2_GROUPS["c2_su"]), lambda n: n >= 1
@@ -281,10 +286,11 @@ KINDS: dict[str, Kind] = {
     "c2_sp": _c2_group_kind(
         _compact_group(C2_GROUPS["c2_sp"]), lambda n: n >= 1
     ),
-    "c2_exceptional": _c2_group_kind(
-        _exceptional_tex, lambda n: n in EXCEPTIONAL
+    "c2_exceptional": replace(
+        _c2_group_kind(_exceptional_tex, lambda n: n in EXCEPTIONAL),
+        page_names=EXCEPTIONAL_PAGES,
     ),
-    "exceptional": Kind(
+    "classical_exceptional": Kind(
         target=("n",),
         source=("i",),
         coords=lambda t, s: {
@@ -363,6 +369,7 @@ KINDS: dict[str, Kind] = {
             f"\\pi_{{{s['s']},{s['w']}}}({_motivic_spectrum_tex(t)})"
         ),
         vanishing_names=frozenset({"e", "s", "w", "m"}),
+        page_names={1: "kq", 2: "kgl"},
     ),
     "classical_unstable": Kind(
         target=("n",),
@@ -474,14 +481,14 @@ def _between(
 
 
 # the maps that exist for single groups only, (map kind, from kind) -> the index of the source -> that of the target:
-# Spin(3) = Sp(1), Spin(5) = Sp(2), Spin(6) = SU(4); SU(3) → G₂ → S⁶, G₂ → Spin(7), Spin(9) → F₄ (SPEC §13.37)
+# Spin(3) = Sp(1), Spin(5) = Sp(2), Spin(6) = SU(4); SU(3) → G₂ → S⁶, G₂ → Spin(7), Spin(9) → F₄ (SPEC §2.12)
 RANKS: dict[tuple[str, str], dict[int, int]] = {
     ("covering", "classical_sp"): {1: 3, 2: 5},
     ("covering", "classical_su"): {4: 6},
-    ("evaluation", "exceptional"): {2: 6},
+    ("evaluation", "classical_exceptional"): {2: 6},
     ("inclusion", "classical_su"): {3: 2},
     ("inclusion", "classical_so"): {9: 4},
-    ("inclusion", "exceptional"): {2: 7},
+    ("inclusion", "classical_exceptional"): {2: 7},
     # SL₂ = Spin₃, SL₄ = Spin₆, Sp₄ = Spin₅, G₂ → Spin₇
     ("inclusion", "motivic_sl"): {2: 3, 4: 6},
     ("inclusion", "motivic_sp"): {4: 5},
@@ -491,7 +498,7 @@ RANKS: dict[tuple[str, str], dict[int, int]] = {
 }
 
 # the unit maps from the sphere spectrum, map kind -> the number of the spectrum; and the maps between two spectra,
-# map kind -> their numbers (SPEC §13.40)
+# map kind -> their numbers (SPEC §2.8)
 UNITS: dict[str, int] = {
     "unit_ko": 1,
     "unit_ku": 2,
@@ -595,7 +602,7 @@ MAPS: dict[
             ("c2_su", "classical_su"),
             ("c2_spin", "classical_so"),
             ("c2_sp", "classical_sp"),
-            ("c2_exceptional", "exceptional"),
+            ("c2_exceptional", "classical_exceptional"),
         )
     },
     ("fixed_points", "c2_su"): (
@@ -623,7 +630,7 @@ MAPS: dict[
         for kind in ("c2_su", "c2_sp")
     },
     ("complex_betti", "motivic_exceptional"): (
-        "exceptional",
+        "classical_exceptional",
         lambda t, s: (dict(t), {"i": s["a"]}),
     ),
     **{
@@ -634,7 +641,7 @@ MAPS: dict[
         (kind, "classical_spectra"): ("classical_spectra", _ring_map(e, f))
         for kind, (e, f) in RING_MAPS.items()
     },
-    # the very effective K-theories (SPEC §13.62)
+    # the very effective K-theories (SPEC §2.9)
     ("unit_kq", "motivic_stable"): ("motivic_spectra", _unit(1)),
     ("forgetful", "motivic_spectra"): ("motivic_spectra", _ring_map(1, 2)),
     ("complex_betti", "motivic_spectra"): (
@@ -653,21 +660,21 @@ MAPS: dict[
         "classical_so",
         _between(RANKS["covering", "classical_su"]),
     ),
-    ("evaluation", "exceptional"): (
+    ("evaluation", "classical_exceptional"): (
         "classical_unstable",
-        _between(RANKS["evaluation", "exceptional"]),
+        _between(RANKS["evaluation", "classical_exceptional"]),
     ),
     ("inclusion", "classical_su"): (
-        "exceptional",
+        "classical_exceptional",
         _between(RANKS["inclusion", "classical_su"]),
     ),
     ("inclusion", "classical_so"): (
-        "exceptional",
+        "classical_exceptional",
         _between(RANKS["inclusion", "classical_so"]),
     ),
-    ("inclusion", "exceptional"): (
+    ("inclusion", "classical_exceptional"): (
         "classical_so",
-        _between(RANKS["inclusion", "exceptional"]),
+        _between(RANKS["inclusion", "classical_exceptional"]),
     ),
     ("complex_betti", "motivic_unstable"): (
         "classical_unstable",

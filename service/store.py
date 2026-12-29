@@ -1,4 +1,4 @@
-"""SQLite state shared by the web, moderation and publisher processes (SPEC §14.5): `Store` (spheres.db:
+"""SQLite state shared by the web, moderation and publisher processes (SPEC §11.5): `Store` (spheres.db:
 submissions) and `Ledger` (ledger.db: the cost of Claude calls, also booked by the leads pipeline).
 
 Nothing personal is stored beyond what a submitter types in on purpose (name, e-mail: optional,

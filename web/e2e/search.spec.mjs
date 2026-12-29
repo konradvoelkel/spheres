@@ -65,7 +65,7 @@ test('superseded entries: the newer value under the heading, "Superseded:" in ti
   request,
 }) => {
   const xml = readFileSync("dist/sitemap.xml", "utf8");
-  const atlas = JSON.parse(readFileSync("dist/atlas.json", "utf8"));
+  const atlas = JSON.parse(readFileSync("dist/data/atlas.json", "utf8"));
   const pairs = atlas.entries.filter((e) => e.supersedes).map((e) => [e.supersedes, e]);
   expect(pairs.length).toBeGreaterThanOrEqual(6);
   for (const [old, newer] of pairs) {
@@ -325,7 +325,7 @@ test("titles and descriptions: the value first, the searched words, no echo of t
   );
   const toda = metaOf(await (await request.get("/classical-unstable/t/toda_1962_unstable_tables/")).text()).description;
   expect(toda).toMatch(/^[\d,]+ classical unstable homotopy groups of spheres, for n from /);
-  expect(metaOf(await (await request.get("/su/")).text()).title).toContain("SU(n)");
+  expect(metaOf(await (await request.get("/classical-su/")).text()).title).toContain("SU(n)");
   expect(metaOf(await (await request.get("/notes/")).text()).title).toMatch(/homotopy groups of spheres/);
   for (const t of readdirSync("dist/techniques").filter((d) => !d.includes("."))) {
     const { title, description } = metaOf(readFileSync(`dist/techniques/${t}/index.html`, "utf8"));
@@ -425,10 +425,10 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   );
   // the benchmark paragraph (research/llm-benchmark.md)
   await expect(page.locator("main")).toContainText("the idea is Max Völkel's");
-  await expect(page.locator('main a[href="/lean/targets.json"]')).toHaveCount(1);
+  await expect(page.locator('main a[href="/data/lean-targets.json"]')).toHaveCount(1);
   await expect(page.locator("main")).toContainText("All of them are stated on definitions");
   // atlas.json starts with release, commit and the build's date, the commit date the footer shows
-  const data = await (await request.get("/atlas.json")).json();
+  const data = await (await request.get("/data/atlas.json")).json();
   expect(Object.keys(data).slice(0, 3)).toEqual(["release", "commit", "built"]);
   const footer = await page.locator("footer").textContent();
   expect(footer).toContain(`commit ${data.commit}`);
@@ -444,7 +444,7 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
       ? `all ${checks.length} citation checks were made by Claude`
       : `${claudes} of the ${checks.length} citation checks were made by Claude`,
   );
-  // /data/ (SPEC §13.26): the cells of the same build, one file for all atlases and one per atlas
+  // /data/ (SPEC §10.2): the cells of the same build, one file for all atlases and one per atlas
   await expect(page.locator('nav[aria-label="Pages: About"] a[href="/data/"]')).toHaveText("Data");
   const cells = await (await request.get("/data/cells.json")).json();
   expect(cells.commit).toBe(data.commit);
@@ -500,7 +500,7 @@ test("robots.txt lets robots in and names the sitemap; /llms.txt points at the d
   expect(llms.ok()).toBe(true);
   const t = await llms.text();
   expect(t).toMatch(/^# Atlas of Spheres\n/);
-  for (const f of ["/data/cells.json", "/data/classical-stable-cells.json", "/atlas.json"]) expect(t).toContain(f);
+  for (const f of ["/data/cells.json", "/data/classical-stable-cells.json", "/data/atlas.json"]) expect(t).toContain(f);
   expect(t).not.toContain("$");
   // every data file it names exists
   for (const m of t.matchAll(/\]\(https?:\/\/[^/]+(\/(?:data\/[^)]*\.json|atlas\.json))\)/g))

@@ -1,6 +1,6 @@
 """Unstable $C_2$-equivariant groups pi_{a,b}(S^{p,q}) with a >= 2p - 1.
 
-Proofs: `research/c2-unstable-splitting.md`, §§16 to 22; the numbers stand at each case. S^{3,q} is the group S^3 with
+Proofs: `proofs/c2-unstable-splitting.md`, §§16 to 22; the numbers stand at each case. S^{3,q} is the group S^3 with
 an automorphism (q even) or an antiautomorphism (q odd); this moves one sign coordinate between source and target and
 gives the targets up to S^3, S^{4,2} and S^{4,4}. `FAR` holds single cells for the other targets with 4 <= p <= 6.
 

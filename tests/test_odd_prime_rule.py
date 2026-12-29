@@ -57,7 +57,7 @@ def test_table_is_the_output_of_the_rule(tid: str) -> None:
 
 def _order_of_nu(n: int, q: int, p: int, e: int = 12) -> int:
     """The order of the class of nu in Hom(A*, Z)/(q^(n+3) - psi^q), localized at p; A* has the basis x^n, x^(n+1), x^(n+2)
-    and psi^q(x^j) = q((1+x)^q - 1)^j (research/motivic-groups-proofs.md §6, step 5)."""
+    and psi^q(x^j) = q((1+x)^q - 1)^j (proofs/motivic-groups-proofs.md §6, step 5)."""
     m = p**e
 
     def val(x: int) -> int:

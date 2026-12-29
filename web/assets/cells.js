@@ -48,7 +48,7 @@ function addGlyph(D, btn, v, mayBeLean = true) {
 }
 
 /** Every cell in the window can be opened, so there is always a place to add what is known. `full`: a value the grid does
- *  not show here (a rationalized one outside the ℚ view, SPEC §13.20); the drawer lists it. */
+ *  not show here (a rationalized one outside the ℚ view, SPEC §4.11); the drawer lists it. */
 export function emptyButton(view, c, full) {
   const btn = newCell();
   const linked = !!c.lk;
@@ -76,11 +76,11 @@ export function cellButton(view, c, v, s) {
   if (tc) btn.classList.add(tc);
   const shown = shownIn(v, s, D.chars);
   if (!visible(shown.x, s, shown.computed)) btn.classList.add("filtered");
-  // Another coefficient than ℤ (SPEC §13.15): a proved value for it, else one the atlas computes, else the integral one.
+  // Another coefficient than ℤ (SPEC §9.9): a proved value for it, else one the atlas computes, else the integral one.
   const cv = coefView(v, s.coef, s.p, D.chars?.[s.base]);
   if (cv) return coefButton(view, btn, c, s, cv);
   setHtml(btn, cellHtml(D, v));
-  // A localized value beside the integral one (SPEC §13.11): a small second line with its mark.
+  // A localized value beside the integral one (SPEC §4.9): a small second line with its mark.
   const sv = secondValue(v);
   if (sv) {
     btn.classList.add("two");
@@ -104,7 +104,7 @@ function coefButton(view, btn, c, s, cv) {
   const { D } = view;
   const { x, kind } = cv;
   if (!x) {
-    // nothing for this view: no integral value to compute from, and none proved for it (SPEC §13.15)
+    // nothing for this view: no integral value to compute from, and none proved for it (SPEC §9.9)
     btn.classList.add("nothing");
     btn.dataset.coef = "none";
     return finish(view, btn, c, `nothing in this view: ${cv.why}`);
@@ -130,7 +130,7 @@ function coefButton(view, btn, c, s, cv) {
   return finish(view, btn, c, `${text}${warning}; ${statusWords(x)}${lean}${hyp}`);
 }
 
-/** A cell of a completed base with no value of its own, filled with the completion of the integral value (SPEC §13.21):
+/** A cell of a completed base with no value of its own, filled with the completion of the integral value (SPEC §4.12):
  *  drawn as a computed value of the ∧ₚ view. */
 export function filledButton(view, c, filled, s) {
   const { x, g, p } = filled;

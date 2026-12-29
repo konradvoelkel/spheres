@@ -1,4 +1,4 @@
-"""Everything the validator checks beyond the schema (SPEC §3.1 and §13). Each check yields its findings in the order of
+"""Everything the validator checks beyond the schema (SPEC §7.1 and §1.2). Each check yields its findings in the order of
 the data; `checks_names`, `checks_items`, `checks_cells` and `checks_maps` hold them by subject."""
 
 from __future__ import annotations
@@ -83,6 +83,6 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
         *check_ext_bound(A, plain),
     ]
     if not any(f.severity == "error" for f in found):
-        # SPEC §15.3: building raises if the validator missed something
+        # SPEC §7.6: building raises if the validator missed something
         found += check_lean_statements(domain.build(plain), plain)
     return found

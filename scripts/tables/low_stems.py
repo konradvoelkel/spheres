@@ -1,4 +1,4 @@
-"""The 2-primary stable stems 1 to 29 from the atlas's own tables, no source read (SPEC §13.52).
+"""The 2-primary stable stems 1 to 29 from the atlas's own tables, no source read (SPEC §6.4).
 
     uv run python scripts/tables/low_stems.py [--check]
 
@@ -33,7 +33,7 @@ from typing import Any
 EXT = Path(__file__).resolve().parents[2] / "data" / "ext"
 OUT = EXT / "low-stems-2.json"
 LAST = 29
-# What these tables do not see, with the ledger that does (`cofibre_transport.py`, rule C; research/tau-multiples.md): d_3 at (30, 6) is not
+# What these tables do not see, with the ledger that does (`cofibre_transport.py`, rule C; proofs/tau-multiples.md): d_3 at (30, 6) is not
 # zero, and (29, 9) is the only class it can hit, by a multiple of tau. The verdict rests on published classical d_2 too.
 LEDGER = {(30, 6, 0): (3, (29, 9, 0))}
 # h0 times that class: d_2 is linear over h0 and zero on it, so it does not hit (29, 9) either

@@ -1,134 +1,145 @@
 # Decisions
 
-What was decided, when, by whom, and why, as far as it still holds. A decision that another one replaced is not here; git has it. The rules that follow from the decisions are in [`SPEC.md`](../SPEC.md), the open tasks in [`TODO.md`](../TODO.md).
-"Konrad" is Konrad Völkel, who is responsible for the site. A new decision gets a line in its section; one that replaces an older one takes its place.
+What was chosen, and why. All of it was decided in 2026, before `v1.0.0`; git has the dates and what was replaced. A new decision goes where it belongs by subject, and takes the place of the one it replaces.
 
-## What the atlas is
+[`SPEC.md`](../SPEC.md) says which rules hold. This page says why, what was refused, and what is decided about the project but is no rule for data or code. The open tasks are in [`TODO.md`](../TODO.md).
 
-| Date | Decision | By |
-|---|---|---|
-| 2026-12-04 | A family of atlases (motivic, classical, equivariant, étale; unstable and stable), joined by maps; two roadmaps, for formalization and for open problems | Konrad |
-| 2026-12-17 | The groups stand under a heading of their own, "Groups acting on spheres"; values known only at 2 are entered and marked as completed (SPEC §13.34) | Konrad |
-| 2026-12-21 | Ext, named elements and other spectra are layers beside the groups (`research/ext-and-spectra-plan.md` §4 has the single decisions). Ext over ℝ comes before $BP_*BP$ | Konrad |
-| 2026-12-26 | Our own results on the split groups, with their proofs as notes in `research/`, go into the atlas, marked "concluded here"; no mathematician has read the proofs (SPEC §13.60) | Konrad |
-| 2026-12-24 | The split groups as motivic spaces are atlases of their own, with $\operatorname{Spin}_n$ and not $\operatorname{SO}_n$, which is not $\mathbb A^1$-connected (SPEC §13.54, §13.56) | Konrad |
-| 2026-12-25 | The real forms are a page, not an atlas: they bring no new homotopy | Konrad |
-| 2026-12-05 | The name is "Atlas of Spheres", short "spheres" | Konrad |
-| 2026-12-04 | English only | default, SPEC §11 |
-| 2026-12-06 | Order of work: the site and the repository, the submissions, then as much data work as possible, then a release with a DOI, so that the project can pause after it | Konrad |
-| 2026-12-06 | Releases are tags `vMAJOR.MINOR.PATCH`. `v1.0.0` is the first that is no preview: with the write path and the DOI. Until then `/news/` says that addresses may change | Konrad |
+Konrad Völkel, who is responsible for the atlas, decided what is here, except where a line ends in *(implementation)*: that was chosen while building, or proposed and then kept, without an explicit word from Konrad.
 
-## Data and sources
+## 1. What the atlas is
 
-| Date | Decision | By |
-|---|---|---|
-| 2026-12-27 | The goal for the final form of the atlas: it does not depend on external data sources. What is taken from published data sets is in the end reproduced by programs of our own; for Baer's data on the unstable groups this is a task in `TODO.md` | Konrad |
-| 2026-12-04 | A cited statement is read at its locator before an item becomes `citation_checked` | Konrad |
-| 2026-12-07 | There is no expert review. The step after `citation_checked` is a Lean proof without `sorry` on mathlib and TauCeti ("proved in Lean") | Konrad |
-| 2026-12-04 | The first cells are the degree, the Hopf map, $\pi_1(\mathbb{P}^1)$, $[\mathbb{P}^1,\mathbb{P}^1]$ and Morel's line; none on $S^{2,2}=\mathbb{G}_m^{\wedge2}$, which is not connected in the $\mathbb A^1$ sense | Konrad |
-| 2026-12-04 | Tables: use the original sources too, or at least record the original attribution. Several sources per table or cell are fine: older ones give the attribution, newer ones are easier to get or explain better (SPEC §13.10) | Konrad |
-| 2026-12-04 | Localized and integral values of a cell are both shown, and marked | Konrad |
-| 2026-12-06 | Rationalized values are shown in the ℚ view only; a 2-primary base is filled from the integral values | Konrad |
-| 2026-12-07 | What needs an expert is recorded in the atlas as `unclear`, not kept as a question for Konrad | Konrad |
-| 2026-12-22 | A recent preprint whose author answers for the proofs keeps `status: proved`, with `proofs_unchecked`; the unsigned Lean release of December 2026 does not (SPEC §13.27, §13.42) | Konrad |
-| 2026-12-27 | Results of the collection `openai/math`: with a Lean proof they count as true, as far as the Lean statement goes; without one they are treated like a very recent preprint (SPEC §13.42) | Konrad |
-| 2026-12-23 | Our own conclusions have a mark of their own, "concluded here"; a table from our programs is a "computation by the atlas" (SPEC §13.43, §13.46) | Konrad |
-| 2026-12-06 | An open value ranks after every candidate with a value, so that a bound does not hide a group derived elsewhere (SPEC §2.4) | Konrad |
-| 2026-12-07 | `nonzero: true` as a bound, for groups known to be nonzero without a named subgroup or quotient | Konrad |
-| 2026-12-23 | An open value may state the order of the $p$-primary torsion (SPEC §2.3.2) | Konrad |
-| 2026-12-04 | A sphere with $p<q$ is an error, unless the entry has `regime: stable`: it does not exist as a space | implementation |
-| 2026-12-04 | No level for sections over field extensions: they say nothing the sheaf does not say | implementation |
-| 2026-12-07 | A pull request may not raise a verification level; `scripts/check_levels.py` refuses it in CI | Konrad |
+### Name, scope, goal
 
-## The site
+- **The name** is "Atlas of Spheres", short "spheres". It is in English only *(implementation)*.
+- **A family of atlases** (motivic, classical, equivariant, étale; unstable and stable), joined by maps, with two roadmaps: one for formalization and one for open problems.
+- **Borrowed ideas.** No interactive, citeable database of homotopy groups of spheres was found before the start. From others come: the reference required for every submission (π-Base), dated problem statuses (erdosproblems.com), a review state shown per item (LMFDB).
+- **The goal: computed here.** Everything in the atlas is to be computed here too, by programs of our own, to make sure that it is true, or at least to verify the data of others independently. In its final form the atlas does not depend on external data sources. This is a goal beyond `v1.0.0`, not a condition for it. So "not a computation engine" and "not a reproduction of published charts" are no longer non-goals (SPEC §1.1).
+- **The goal: checked by Lean.** First every statement of the atlas in Lean on formalized notions, in the end the whole atlas checked by Lean.
+- **Order of work**: the site and the repository, the submissions, then as much data work as possible, then a release with a DOI, so that the project can pause after it.
 
-| Date | Decision | By |
-|---|---|---|
-| 2026-12-04 | Static, without a framework; formulas are rendered at build time with KaTeX; plain JavaScript modules in the browser; no request to another server | Konrad |
-| 2026-12-04 | The brand hue is 195° (petrol), shared with konradvoelkel.com | Konrad |
-| 2026-12-04 | The explorer has rows of buttons (atlas, base, show); hovering previews, a click keeps; the home page opens on the classical unstable atlas. A selected cell stays selected, and a change of atlas selects the corresponding cell, by recorded links only (SPEC §13.8) | Konrad |
-| 2026-12-06 | Simple values are plain HTML in KaTeX's font; the data of a grid are one JSON per atlas; zoom and pan draw only the cells in view; the plain table gets its own page `/<atlas>/table/` (the last two are not built, `TODO.md`) | Konrad |
-| 2026-12-04 | The boundary of the known stays visible: a window whose last column is full is widened (SPEC §11a) | Konrad |
-| 2026-12-16 | A wild guess, in the drawer only, never contradicts what the atlas knows of the same group; the build stops if one does | Konrad |
-| 2026-12-07 | The data are static files in `/data/`: no REST service, no MCP server, and no write path for programs beside the form (SPEC §13.26) | Konrad |
-| 2026-12-07 | "Download PDF" is the browser's print dialog; no PDF files on the server | Konrad |
-| 2026-12-16 | "Rails and board" for the signs of the atlases (SPEC §13.30). Long lists are folded; since 2026-12-23 long pages are split, because folding shortens the look and not the loading | Konrad |
-| 2026-12-17 | The console previews no other atlas while hovering: more distracting than useful | Konrad |
-| 2026-12-23 | "Dissent" is called "Corrections"; the atlas says "we" | Konrad |
-| 2026-12-26 | The ranges from the weight rule for the stems 116, 119, 120, 127 and 128 enter, with $2^4$ to $2^7$ in 120; at least $2^8$ in stem 128 waits (`research/stems-push.md` §18) | Konrad |
-| 2026-12-27 | Enter as concluded here: the group in stem 105, a $\mathbb{Z}/4$ in 106, short lists for 95, 98 and 101, and narrower ranges in 112, 113, 121, 127 ($2^{16}$) and 128 ($2^9$) (`research/stems-push.md` §§18 to 21) | Konrad |
-| 2026-12-26 | A correction that our own argument settles is marked as concluded by the atlas, not as open: in the end Lean shows what is true | Konrad |
-| 2026-12-27 | $\pi_{74}(E_8)$ at the primes from 7 on is entered as concluded here, though it rests only on two computations of ours | Konrad |
-| 2026-12-27 | The upper bounds of the 3-primary stable stems are shown as cells, to the end of the grid | Konrad |
-| 2026-12-27 | $\mathbf{kq}$ and $\mathbf{kgl}$ over fields are built, with open cells where a source is missing (SPEC §13.62) | Konrad |
-| 2026-12-27 | The page of a stable stem names its $v_1$-periodic part (SPEC §13.40) | Konrad |
-| 2026-12-27 | A page says when its Lean statement is weaker than its text (SPEC §5.7) | Konrad |
-| 2026-12-27 | No measured error rate of the atlas | Konrad |
-| 2026-12-27 | Long computations may run, one at a time | Konrad |
-| 2026-12-27 | The page of new results opens with a large caveat: not refereed, no claim of originality, only an indicator for researchers of what to look at more closely (SPEC §13.61) | Konrad |
-| 2026-12-27 | "New results" stands in the row of buttons under About | Konrad |
-| 2026-12-29 | The statement on AI, `/about/ai/`, is signed by Konrad and says "I"; About, New results and the Impressum link to it, no menu does. Claude reads no paper that says language models should not read it | Konrad |
-| 2026-12-23 | One faint drawing for each area of the site, no marks beside headings (SPEC §13.51) | Konrad |
-| 2026-12-07 | The site is public and indexed. Robots of every kind are allowed, except on `/api/` and `/mod/`; `robots.txt` says yes to search, AI input and AI training; sphere pages with nothing beyond the vanishing range are `noindex` | Konrad |
-| 2026-12-04 | The contact address is `mail@spheres.konradvoelkel.com`; its name needs an MX pair of its own in the DNS | Konrad |
+### Which groups, and where they stand
 
-## Readers' contributions
+- **The groups acting on spheres** stand under a heading of their own (SPEC §2.10).
+- **The split groups as motivic spaces** are atlases of their own, with $\operatorname{Spin}_n$ and not $\operatorname{SO}_n$, which is not $\mathbb A^1$-connected (SPEC §2.13, §2.14).
+- **The real forms** are a page, not an atlas: they bring no new homotopy.
+- **Ext, named elements and other spectra** are layers beside the groups; the single decisions are in `research/ext-and-spectra-plan.md` §4. Ext over ℝ comes before $BP_*BP$.
+- **$\mathbf{kq}$ and $\mathbf{kgl}$ over fields** are built, with open cells where a source is missing (SPEC §2.9).
+- **A sphere with $p<q$** is an error, unless the entry has `regime: stable`: it does not exist as a space *(implementation)*. No cells on $S^{2,2}=\mathbb{G}_m^{\wedge2}$ among the first ones, as it is not connected in the $\mathbb A^1$ sense.
+- **No level for sections over field extensions**: they say nothing the sheaf does not say *(implementation)*.
 
-| Date | Decision | By |
-|---|---|---|
-| 2026-12-04 | An accepted suggestion is committed, and the site rebuilt, by the server. Pending ones are public with their metadata only. No CAPTCHA (SPEC §14) | Konrad |
-| 2026-12-04 | Senders are at least 18 and give what they write to the public domain under CC0 1.0 | Konrad |
-| 2026-12-04 | The publisher is the only writer of the site's folder on the server; a deploy only asks it to build, so that no deploy can undo an accepted suggestion | implementation |
-| 2026-12-04 | "Draft with Claude" in the moderation costs at most $5 a day; the model is `claude-opus-5-5` | Konrad; implementation |
-| 2026-12-21 | The Claude draft gets an excerpt of the dataset (150,000 tokens): the whole outgrew the model's context | implementation |
-| 2026-12-27 | A submission can end as "noted, no change", beside accepted and rejected: useful, but no entry changes | Konrad |
-| 2026-12-07 | Konrad is the only moderator for now; a separate Anthropic key when the project grows | Konrad |
-| 2026-12-07 | Pull requests are a second door beside the form, with the same rules and no contributor agreement | no explicit word of Konrad's found; in force with `CONTRIBUTING.md` |
-| 2026-12-23 | No votes. One link "Report a mistake" beside "Add information"; what the votes had stored is deleted (SPEC §14.3) | Konrad |
-| 2026-12-27 | The moderator gets a mail when submissions wait, looked for every six hours; it quotes the reference, which is public at once, and nothing private (SPEC §14.6) | Konrad |
+## 2. What may be claimed
 
-## Repository, licences, code
+### Sources
 
-| Date | Decision | By |
-|---|---|---|
-| 2026-12-08 | The repository is public, with its whole history. The early commits contain notes on the server and paths of one computer; nothing in them is secret (a scan with gitleaks over all refs found nothing) | Konrad |
-| 2026-12-16 | Code is under the Apache License 2.0, the licence of mathlib and TauCeti, so that Lean files can move in both directions. Everything up to `v0.5.0` also stays available under MIT | Konrad |
-| 2026-12-23 | Data, texts and pictures are under CC BY 4.0; what a pull request adds to them is given under CC0 1.0 | Konrad |
-| 2026-12-06 | `CITATION.cff` names Konrad alone; Claude is in the README's acknowledgements | Konrad |
-| 2026-12-07 | Pull requests from forks are checked only on GitHub's own runners, never on ours and never with `pull_request_target`: a fork's code would run with our rights | proposed in an audit; in force |
-| 2026-12-23 | The CI is cut into parallel jobs, Lean is built only when its inputs changed, and every night everything is built from scratch; no more work on its speed (`research/fast-ci.md`) | Konrad |
-| 2026-12-16 | Python 3.14 here and in CI; 3.13 stays supported, because the server builds the site with it. Node 22 or newer. Exact versions and lockfiles | Konrad; default, SPEC §11 |
-| 2026-12-04 | Python: ruff (line length 80) and mypy `strict`, in `check.sh` and CI | Konrad |
-| 2026-12-04 | `deal` is the one contract library; `deal.has()` and `deal.pure` are not used, since they swap stdout and the socket for the whole process. The site build switches the contracts off in the process that makes the bundle | implementation |
-| 2026-12-04 | Values are terms, the pure core has contracts (`deal`), every item of every atlas has a Lean statement (SPEC §15) | Konrad |
+- **Read first.** A cited statement is read at its locator before an item becomes `citation_checked`.
+- **No expert review.** The step after `citation_checked` is a Lean proof without `sorry` on mathlib and TauCeti ("proved in Lean").
+- **A pull request may not raise a verification level**; `scripts/check_levels.py` refuses it in CI.
+- **Tables** use the original sources too, or at least record the original attribution. Several sources per table or cell are fine: older ones give the attribution, newer ones are easier to get or explain better (SPEC §3.10).
+- **What needs an expert** is recorded in the atlas as `unclear`, not kept as a question for Konrad.
+- **No measured error rate** of the atlas.
+- **A paper that says language models should not read it** is not read by Claude. The statement on AI promises this.
 
-## Lean
+### Recent preprints and machine proofs
+
+- **A recent preprint whose author answers for the proofs** keeps `status: proved`, with `proofs_unchecked` (SPEC §5.3).
+- **Machine proofs that no person signs for**, such as `openai/math` and the unsigned Lean project on resolution of singularities: what has a Lean proof counts as true, as far as the Lean statement goes; what has none is treated like a very recent preprint. One rule for all, without waiting for an audit (SPEC §5.4, §5.3).
+
+### Our own results
+
+- **Marks.** Our own conclusions have a mark of their own, "concluded here"; a table from our programs is a "computation by the atlas" (SPEC §5.5, §5.6).
+- **Our own computations** are worth more than a preprint (SPEC §5.6).
+- **The split groups.** Our results on them, with their proofs in `proofs/`, go into the atlas as concluded here; no mathematician has read the proofs (SPEC §5.7).
+- **$\pi_{74}(E_8)$ at the primes from 7 on** is entered as concluded here, though it rests only on two computations of ours.
+- **The stable stems after 90** (`proofs/stems-push.md` §§18 to 21). Entered as concluded here: the group in stem 105, a $\mathbb{Z}/4$ in 106, short lists for 95, 98 and 101; and as ranges those from the weight rule for the stems 116, 119, 120 ($2^4$ to $2^7$), 127 and 128, with narrower ones in 112, 113, 121, 127 (from $2^{16}$) and 128 (from $2^9$).
+- **Corrections.** One that our own argument settles is marked as concluded by the atlas, not as open: in the end Lean shows what is true.
+- **The page of new results** opens with a large caveat: not refereed, no claim of originality, only an indicator for researchers of what to look at more closely (SPEC §9.18).
+- **Long computations** may run, one at a time.
+
+## 3. How values are recorded and shown
+
+- **Values are terms**, so that they can be compared and rendered in Lean (SPEC §3.7).
+- **Localized values.** Values known only at 2 are entered and marked as completed. Where a cell has an integral and a localized value, both are shown. Rationalized values are shown in the ℚ view only; a 2-primary base is filled from the integral values.
+- **An open value ranks after every candidate with a value**, so that a bound does not hide a group derived elsewhere (SPEC §4.1).
+- **Bounds.** `nonzero: true` is for groups known to be nonzero without a named subgroup or quotient. An open value may state the order of the $p$-primary torsion (SPEC §3.5).
+- **The upper bounds of the 3-primary stable stems** are shown as cells, to the end of the grid.
+- **The page of a stable stem** names its $v_1$-periodic part (SPEC §2.8).
+
+## 4. Lean
 
 The decisions about single definitions, proofs and TauCeti are in [`research/lean-plan.md`](../research/lean-plan.md), with the numbers that code cites.
 
-| Date | Decision | By |
-|---|---|---|
-| 2026-12-07 | Lean builds on mathlib and TauCeti. Axiom's formalized Stacks project is no dependency; it may be read for statements and routes, never copied | Konrad |
-| 2026-12-06 | PaperLib is named as an effort by others; a single definition may be rebuilt after reading; no dependency | Konrad |
-| 2026-12-07 | First goal: every statement of the atlas in Lean on formalized notions. End goal: the whole atlas checked by Lean | Konrad |
-| 2026-12-07 | TauCeti is pinned to a nightly tag, because its toolchain tags lag far behind its homotopy theory | Konrad |
-| 2026-12-07 | TauCeti is built from source; its own fetcher runs remote code without a pin (SPEC §5.4) | recommended; in force |
-| 2026-12-11 | `KM` is Morel's unramified sheaf, not the sheaf of symbols; `GW` and `WittSheaf` are `KMW` in degrees 0 and −1 (`research/lean-k-theory-sheaves.md`) | Konrad |
-| 2026-12-14 | A placeholder becomes a definition, never an axiom | Konrad |
-| 2026-12-15 | The motivic spaces are on separated schemes, so that complex points are Hausdorff | Konrad |
-| 2026-12-07 | Companions prove motivic values on TauCeti's definitions; they never change the status of an item (SPEC §5.6) | Konrad |
-| 2026-12-27 | The site mentions the conditional Lean proofs (`/lean/#conditional`): they show what would be gained by closing the gap. They count nowhere as proved | Konrad; the place and the wording: implementation |
-| 2026-12-28 | The sheaves of motivic cohomology in Lean are defined by Grayson's complexes; that they are Suslin–Voevodsky's is a theorem of Suslin, which is named and not proved (`research/motivic-cohomology-sheaves.md`, SPEC §5.1.3) | Konrad |
-| 2026-12-29 | The Betti realization on spectra is built now, so that the maps after completion can be stated; it is built as the right adjoint and not as a functor on the stable homotopy categories (SPEC §5.1.9) | Konrad; the route: implementation |
-| 2026-12-07 | On the motivic side, small definitions that say honestly what a notion is are better than placeholders. Since 2026-12-16 no placeholder is left | Konrad |
+### What it builds on
 
-## Postponed
+- **mathlib and TauCeti.** Axiom's formalized Stacks project is no dependency; it may be read for statements and routes, never copied. PaperLib is named as an effort by others; a single definition may be rebuilt after reading.
+- **TauCeti is pinned to a nightly tag**, because its toolchain tags lag far behind its homotopy theory. It is built from source, since its own fetcher runs remote code without a pin *(implementation; SPEC §8.8)*.
 
-| Date | Decision | By |
-|---|---|---|
-| 2026-12-21 | Until Konrad brings them up again: mails to authors about open entries under Corrections; Zenodo and the DOI (and with it `v1.0.0`) | Konrad |
-| 2026-12-28 | Until Konrad brings them up again: a command that deletes one submission; the rehearsal of "Go back" on the live site | Konrad |
+### Definitions
 
-## Releases
+- **A placeholder becomes a definition, never an axiom.** On the motivic side, small definitions that say honestly what a notion is are better than placeholders; none is left.
+- **`KM` is Morel's unramified sheaf**, not the sheaf of symbols; `GW` and `WittSheaf` are `KMW` in degrees 0 and −1 (`research/lean-k-theory-sheaves.md`).
+- **The motivic spaces are on separated schemes**, so that complex points are Hausdorff.
+- **Motivic cohomology** is defined by Grayson's complexes; that they are Suslin–Voevodsky's is a theorem of Suslin, which is named and not proved (`research/motivic-cohomology-sheaves.md`, `lean/DEFINITIONS.md` §3).
+- **The Betti realization on spectra** is built now, so that the maps after completion can be stated; as the right adjoint and not as a functor on the stable homotopy categories *(the route: implementation; `lean/DEFINITIONS.md` §9)*.
 
-All are previews, announced on `/news/`: `v0.1.0` (2026-12-06), `v0.2.0` (2026-12-07), `v0.3.0` (2026-12-10), `v0.4.0` (2026-12-11), `v0.5.0` (2026-12-16), `v0.6.0` (2026-12-17), `v0.7.0` (2026-12-18), `v0.8.0` (2026-12-20), `v0.9.0` (2026-12-22), `v0.10.0` (2026-12-23), `v0.11.0` (2026-12-27).
+### What the site says about Lean
+
+- **Companions** prove motivic values on TauCeti's definitions; they never change the status of an item (SPEC §8.7).
+- **Weaker statements.** A page says when its Lean statement is weaker than its text (SPEC §8.3).
+- **Conditional proofs** are mentioned (`/lean/#conditional`): they show what would be gained by closing the gap. They count nowhere as proved. The place and the wording *(implementation)*.
+
+## 5. The site
+
+### Technique
+
+- **Static, without a framework**; formulas are rendered at build time with KaTeX, simple values as plain HTML in KaTeX's font; plain JavaScript modules in the browser; no request to another server.
+- **The data are static files** in `/data/`: no REST service, no MCP server, and no write path for programs beside the form (SPEC §10.2).
+- **The data of a grid** are one JSON per atlas; zoom and pan draw only the cells in view; the plain table gets its own page `/<atlas>/table/` (the last two are not built, `TODO.md`).
+- **"Download PDF"** is the browser's print dialog; no PDF files on the server.
+
+### The explorer
+
+- **The home page** opens on the classical unstable atlas.
+- **Rows of buttons** (atlas, base, show): hovering previews, a click keeps. Other atlases are not previewed: more distracting than useful.
+- **A selected cell** stays selected, and a change of atlas selects the corresponding cell, by recorded links only (SPEC §9.7).
+- **The boundary of the known** stays visible: a window whose last column is full is widened (SPEC §3.11).
+- **A wild guess** stands in the drawer only and never contradicts what the atlas knows of the same group; the build stops if one does.
+
+### Pages, words, look
+
+- **Long lists are folded, long pages split**, because folding shortens the look and not the loading.
+- **"New results"** stands in the row of buttons under About.
+- **The statement on AI**, `/about/ai/`, is signed by Konrad and says "I". About, New results and the Impressum link to it, no menu does.
+- **Words.** The atlas says "we". "Dissent" is called "Corrections".
+- **Look.** The brand hue is 195° (petrol), shared with konradvoelkel.com. The atlases have the signs "rails and board" (SPEC §9.19). One faint drawing for each area of the site, no marks beside headings (SPEC §9.21).
+
+### Public
+
+- **Indexed.** Robots of every kind are allowed, except on `/api/` and `/mod/`; `robots.txt` says yes to search, AI input and AI training; sphere pages with nothing beyond the vanishing range are `noindex`.
+- **The contact address** is `mail@spheres.konradvoelkel.com`; its name needs an MX pair of its own in the DNS.
+
+## 6. Contributions by readers
+
+- **The way of a suggestion.** An accepted one is committed, and the site rebuilt, by the server. Pending ones are public with their metadata only. A submission can also end as "noted, no change": useful, but no entry changes (SPEC §11).
+- **No CAPTCHA, no votes.** One link "Report a mistake" beside "Add information"; what the votes had stored is deleted (SPEC §11.3).
+- **Senders** are at least 18 and give what they write to the public domain under CC0 1.0.
+- **Pull requests** are a second door beside the form, with the same rules and no contributor agreement *(implementation; `CONTRIBUTING.md`)*.
+- **The moderator** is Konrad alone for now, and gets a mail when submissions wait, looked for every six hours; it quotes the reference, which is public at once, and nothing private (SPEC §11.6).
+- **"Draft with Claude"** costs at most $5 a day. The model is `claude-opus-5-5`; it gets an excerpt of the dataset (150,000 tokens), since the whole outgrew its context *(implementation)*. A separate Anthropic key comes when the project grows.
+- **The publisher is the only writer** of the site's folder on the server; a deploy only asks it to build, so that no deploy can undo an accepted suggestion *(implementation)*.
+
+## 7. Repository and code
+
+- **Public, with its whole history.** The early commits contain notes on the server and paths of one computer; nothing in them is secret (a scan with gitleaks over all refs found nothing).
+- **Licences.** Code is under the Apache License 2.0, the licence of mathlib and TauCeti, so that Lean files can move in both directions; everything up to `v0.5.0` also stays available under MIT. Data, texts and pictures are under CC BY 4.0; what a pull request adds to them is given under CC0 1.0.
+- **Credit.** `CITATION.cff` names Konrad alone; Claude is in the README's acknowledgements.
+- **`SPEC.md`** becomes a consolidated document for `v1.0.0`: twelve chapters by subject, rewritten one at a time. What the Lean definitions say is in `lean/DEFINITIONS.md`. It does not say who decided a rule or when.
+- **CI** is cut into parallel jobs, Lean is built only when its inputs changed, and every night everything is built from scratch; no more work on its speed (`research/fast-ci.md`).
+- **Pull requests from forks** are checked only on GitHub's own runners, never on ours and never with `pull_request_target`: a fork's code would run with our rights *(implementation)*.
+- **Versions.** Python 3.14 here and in CI; 3.13 stays supported, because the server builds the site with it. Node 22 or newer. Exact versions and lockfiles *(partly implementation)*.
+- **Python style**: ruff (line length 80) and mypy `strict`, in `check.sh` and CI.
+- **Contracts.** The pure core has contracts, with `deal` as the one library. `deal.has()` and `deal.pure` are not used, since they swap stdout and the socket for the whole process; the site build switches the contracts off in the process that makes the bundle *(implementation)*.
+
+## 8. Releases, and what is postponed
+
+- **Releases** are tags `vMAJOR.MINOR.PATCH`, announced on `/news/`. `v1.0.0` is the first that is no preview: with the write path, and in one step with the DOI from Zenodo. Until then `/news/` says that addresses may change.
+- **Postponed until Konrad brings them up again**: mails to authors about open entries under Corrections; a command that deletes one submission; the rehearsal of "Go back" on the live site.

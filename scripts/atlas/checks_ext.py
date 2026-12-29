@@ -1,4 +1,4 @@
-"""The bound the Ext tables put on the stable stems (SPEC §13.38): in a stem s > 0 the 2-primary part of a stable group has
+"""The bound the Ext tables put on the stable stems (SPEC §6.1): in a stem s > 0 the 2-primary part of a stable group has
 at most 2^n elements, n the number of classes of the E_2 page there. Differentials only make it smaller, extensions do not
 change the order. Convergence: to the 2-completed stems, classically as stated by
 Guillou-Isaksen, arXiv 1501.02872v1, p. 1; over C Dugger-Isaksen, arXiv 0901.1632, Corollary 7.15."""

@@ -1,4 +1,4 @@
-"""The derivations as data that Lean checks (scripts/derivation_certificates.py, SPEC §15.6)."""
+"""The derivations as data that Lean checks (scripts/derivation_certificates.py, SPEC §8.5)."""
 
 from __future__ import annotations
 

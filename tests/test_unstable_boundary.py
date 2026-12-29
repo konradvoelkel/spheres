@@ -1,5 +1,5 @@
 """The boundary map Delta of the EHP sequence and the composites of `unstable_elements_stems_1_to_7` (Toda 1962, Ch. V), against the
-suspensions of the same tables: the sequence is exact at every group of stems 1 to 7 (SPEC §13.53)."""
+suspensions of the same tables: the sequence is exact at every group of stems 1 to 7 (SPEC §6.5)."""
 
 from __future__ import annotations
 

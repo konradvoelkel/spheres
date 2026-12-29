@@ -1,4 +1,4 @@
-"""The bundle's windows end with a column that still has an open cell (SPEC §11a)."""
+"""The bundle's windows end with a column that still has an open cell (SPEC §3.11)."""
 
 from __future__ import annotations
 

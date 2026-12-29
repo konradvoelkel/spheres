@@ -373,7 +373,7 @@ AWAY_FROM_6 = {"kind": "inversion", "at": [2, 3]}
 
 
 def away_from_6(d: dict[str, Any], plain: str, latex: str) -> None:
-    """A base `p_geq_5` (2 and 3 inverted, SPEC §13.41) on the classical atlas, with a table at the cell of the integral
+    """A base `p_geq_5` (2 and 3 inverted, SPEC §2.6) on the classical atlas, with a table at the cell of the integral
     Z/2 of π_5(S^4)."""
     d["vocabularies"]["bases"].append(
         {
@@ -574,7 +574,7 @@ def m_e091(d: dict[str, Any]) -> None:
 
 
 def m_e093(d: dict[str, Any]) -> None:
-    # a value resting on an unaudited machine proof, marked citation_checked (SPEC §13.27)
+    # a value resting on a machine proof that is only announced, marked citation_checked (SPEC §5.4)
     d["efforts"] = [
         {
             "id": "unaudited_release",
@@ -592,7 +592,7 @@ def m_e093(d: dict[str, Any]) -> None:
 
 
 def m_e094(d: dict[str, Any]) -> None:
-    # an open value bounded nonzero inside a vanishing region (SPEC §2.3.1)
+    # an open value bounded nonzero inside a vanishing region (SPEC §3.4)
     add_entry(
         d,
         level="sheaf",
@@ -603,7 +603,7 @@ def m_e094(d: dict[str, Any]) -> None:
 
 
 def m_e104(d: dict[str, Any]) -> None:
-    # an order bounded from below above its upper bound (SPEC §2.3.2; the rest in test_order_bounds.py)
+    # an order bounded from below above its upper bound (SPEC §3.5; the rest in test_order_bounds.py)
     order = {"p": 2, "log_min": 3, "log_max": 2}
     add_entry(
         d,
@@ -618,7 +618,7 @@ def m_e104(d: dict[str, Any]) -> None:
 
 
 def m_e103(d: dict[str, Any]) -> None:
-    # stem 1 has one class on the Adams E_2 page, h1, so its 2-primary part has at most two elements (SPEC §13.38)
+    # stem 1 has one class on the Adams E_2 page, h1, so its 2-primary part has at most two elements (SPEC §6.1)
     add_entry(
         d,
         atlas="cls",

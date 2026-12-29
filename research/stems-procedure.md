@@ -1,7 +1,7 @@
 # From Ext to the stems: which arguments are rules, and one procedure for them
 
 > 2026-12-23. **Built and tested blind:** rule F, products in the cofibres of 2, η and ν (§5; `scripts/stems/duality_transport.py`, option `--duality`). It is ours and nobody has refereed it. A second instance of Claude has read §5 on 2026-12-26 and found no fault; $2\theta_4=0$ has a source over $\mathbb C$ since then.
-> **Decided** (Konrad, 2026-12-24, §8): the ledger is extended now, a general engine is planned for later (`several-spectra-plan.md`). **Built since:** proof trees and hidden extensions across τ (`tau-extensions.md`, with the newer numbers).
+> **Decided** (Konrad, 2026-12-24, §8): the ledger is extended now, a general engine is planned for later (`several-spectra-plan.md`). **Built since:** proof trees and hidden extensions across τ (`proofs/tau-extensions.md`, with the newer numbers).
 > **Built 2026-12-27:** the full Leibniz rule, in the engine (§11). **Proposed:** the rest of §4 and of §7. No value of the atlas
 > changes through this note, and none of our programs' values beyond stem 90 is entered anywhere.
 
@@ -26,7 +26,7 @@ The *ledger* is the output of `scripts/stems/complex_transport.py`: one verdict 
 Counted by reading the "proof" column of IWX's tables and, where it names a lemma, the lemma. The assignment is ours (list in the appendix); an argument that uses two methods is counted under the one that decides.
 *Differentials* are Tables 6 to 9 ($d_3$ and higher, 250 rows, 53 of which say "zero"), *extensions* Tables 15, 18, 21 (by 2, η, ν, 179 rows), *cycles* Table 5 (37 rows).
 
-*The column "Here" and the numbers of this note are those of 2026-12-23, before `tau-extensions.md`.*
+*The column "Here" and the numbers of this note are those of 2026-12-23, before `proofs/tau-extensions.md`.*
 
 | | Kind of argument | differentials | extensions | cycles | Here |
 |---|---|---|---|---|---|
@@ -50,7 +50,7 @@ memory: Baues, Nassau, Chua). The miscellaneous extensions (Table 24, 25 rows): 
 
 1. **$C\tau$.** $i:S\to C\tau$ and $p:C\tau\to S^{1,-1}$ commute with differentials, and the Adams spectral sequence of $C\tau$ is the algebraic Novikov spectral sequence (Gheorghe–Wang–Xu). *Example:* $d_2(D_2')=\tau^2Mh_0^2g$,
    Table 4. The harder form reads a hidden extension in $C\tau$: if $h_0^3x_{78,10}$ were permanent, its hidden ν extension in $C\tau$ would have to come from the sphere, and it cannot (Lemma 5.15).
-2. **τ.** $d_r(\tau x)=\tau d_r(x)$; if $\tau d_r(x)=0$, then $\tau x$ has a longer differential, and the cofibre of τ says which. *Example:* $d_2(e_0g)=h_1^2e_0^2$ gives $d_3(\tau e_0g)=c_0d_0^2$ (`tau-multiples.md` §1).
+2. **τ.** $d_r(\tau x)=\tau d_r(x)$; if $\tau d_r(x)=0$, then $\tau x$ has a longer differential, and the cofibre of τ says which. *Example:* $d_2(e_0g)=h_1^2e_0^2$ gives $d_3(\tau e_0g)=c_0d_0^2$ (`proofs/tau-multiples.md` §1).
 3. **θ.** Because $d_2(h_6)=h_0h_5^2$, the class $h_6a$ with $h_0a=0$ detects $\langle\alpha,2,\theta_5\rangle$. *Example:* $h_1h_6$ detects $\langle\eta,2,\theta_5\rangle$. Generalized in §5.
 4. **Products.** $d_r(xy)=d_r(x)y+x\,d_r(y)$. *Example:* $d_0A'=0$ on $E_5$ and $d_5(A')=\tau Mh_1d_0$, so $\tau Mh_1d_0^2$ is hit before, by $d_4(\Delta h_0^2h_3g_2)$ (Lemma 5.44). The step backwards, from a
    product to a factor, is as frequent as the step forwards.
@@ -90,8 +90,8 @@ targets; the last ones are done by hand with the two theorems (§7 there). The c
 | C (tmf) | published classical data | deaths | yes | it is not our computation | have it, classically |
 | mmf | Ext over motivic $A(2)$, the map φ, differentials of mmf | deaths | yes | names of classes under φ | have φ, and tmf as a table (§14); differentials of mmf on τ-torsion classes are missing |
 | E, hidden extensions through $C\tau$ | $\pi(C\tau)$ with 2, η, ν | extensions; deaths | yes, to stem 83 | crossing; the target is known up to higher filtration | have it for generators, not for τ-multiples as sources |
-| Exactness for τ | $E_\infty$ of $S$ and $C\tau$ | hidden τ extensions, orders | yes, if few classes are open in the stem | one open class spoils the count in its degree | have it (`tau-extensions.md`), not for orders |
-| Transfer of extensions across τ | the last line, extensions | extensions | yes | crossing in both filtrations | have it (`tau-extensions.md`) |
+| Exactness for τ | $E_\infty$ of $S$ and $C\tau$ | hidden τ extensions, orders | yes, if few classes are open in the stem | one open class spoils the count in its degree | have it (`proofs/tau-extensions.md`), not for orders |
+| Transfer of extensions across τ | the last line, extensions | extensions | yes | crossing in both filtrations | have it (`proofs/tau-extensions.md`) |
 | Moss convergence | Massey products, differentials | a class detects a bracket | yes for $h$'s, else too many triples | crossing; which α is meant | the hypotheses on differentials are decided by program (§13); `cmot_products` has the Massey products |
 | Generalized Leibniz, Mahowald trick | Ext and differentials of several spectra, maps | differentials, extensions | yes, if the spectra are chosen | crossing | not; M and F are special cases without the condition |
 | Shuffles | a table of brackets with indeterminacy | relations | no: the search has no natural end | indeterminacy; choice of elements | not |
@@ -156,7 +156,7 @@ the verdict is only "some $d_r$ is not zero". That can lose a conclusion, never 
 ### What a Lean checker would need
 
 Not the search, only the tree. (a) A structure "multiplicative spectral sequence over $\mathbb F_2$ with a map to, and a boundary from, a second one", with the Leibniz rule and naturality as fields. (b) Each rule as a theorem about this structure;
-D, K, L, P, tau and the naturality rules B, T are short, M and F need the pairing of a second and third spectral sequence, H needs the synthetic argument of `tau-multiples.md` §1 and is the hard one. (c) The tables as hypotheses, or, for
+D, K, L, P, tau and the naturality rules B, T are short, M and F need the pairing of a second and third spectral sequence, H needs the synthetic argument of `proofs/tau-multiples.md` §1 and is the hard one. (c) The tables as hypotheses, or, for
 $t\le30$, as the theorems we have (`verified-programs.md`). (d) A checker that goes through the facts in order and does finite linear algebra over $\mathbb F_2$; its soundness is one theorem. The result would read: *if* the tables are right and the
 Adams spectral sequence has these properties, *then* this class is a permanent cycle. That the Adams spectral sequence of the sphere exists and converges would still be an assumption. The negative premises make up most of the size.
 
@@ -287,7 +287,7 @@ Shall the ledger be extended as in §4, premises first (row 1, then row 2 of §7
 The ledger; the engine with the rule of §11 is at the end of §11.
 
 ```bash
-# the ledger with rule F: the options of research/tau-multiples.md and research/hidden-extensions.md, and
+# the ledger with rule F: the options of proofs/tau-multiples.md and proofs/hidden-extensions.md, and
 uv run python scripts/stems/complex_transport.py ... --complexes DIR --products DIR --duality orders --out DIR     # about two and a half minutes
 uv run python scripts/stems/cofibre_blind_test.py --cofibre DIR --reference DIR --ledger LEDGER.csv
 uv run pytest tests/test_duality_transport.py
@@ -336,7 +336,7 @@ Of the 48 new factors the permanent ones are used as in rule P too, for instance
 - **Of the 23 differentials of §6** 5 are found now: $h_2^2G_0$, $\Delta^2h_1h_3g$, $\Delta^3h_1h_3$, $\tau gQ_2$ and $\tau Q_3$. The first four the engine had before, though only with classical data for some; **only $\tau Q_3$ is new**. The other 18 stay, two of them ($D_2'$, $h_0x_{76,6}$) because a name in print is a sum for us.
   The hope for 8 was too high: most of the others wait for one fact from a shuffle or from elsewhere, for instance $\Delta h_0^2h_3g_2$ for $d_5(A')$, which IWX cite.
 - **The real gain is another one:** our own tables now reach what needed the published classical data before.
-- **Classically**, beyond what Lin, Wang and Xu have, two classes of stem 95 are permanent: one in (95,5), one in (95,9). These are $h_2g_3$ and $h_1x_{94,8}$, which `stem-bounds.md` §6 gives by other arguments. So this confirms them and is no new value.
+- **Classically**, beyond what Lin, Wang and Xu have, two classes of stem 95 are permanent: one in (95,5), one in (95,9). These are $h_2g_3$ and $h_1x_{94,8}$, which `proofs/stem-bounds.md` §6 gives by other arguments. So this confirms them and is no new value.
 - **To stem 112**, without classical data: 721 basis elements in all weights are open, before it was 1,761 (the rule with 30 factors: 1,669). Of the 906 that the old ledger left open *with* classical data, the engine decided 390 before and decides 652 now; 254 stay, 183 of them in the stems 91 to 112.
   The blind test to stem 90 passes again (1,966 deaths, 16 named differentials not found), and so does the comparison with Lin–Wang–Xu in 1,917 bidegrees to stem 112. *Not blind-tested over ℂ:* the τ-multiples and torsion classes beyond stem 90, as nothing in print has them.
 - **No group changes**, and no bound that we know of (`ext_pages.py` was not run with the new ledger). Beyond stem 90 everything classical that is new here is in the data of Lin, Wang and Xu already, but for the two classes in stem 95. The open factors 2 in the stems 104 and 123 are not touched.
@@ -390,7 +390,7 @@ The engine to stem 96 without the rule of §11, with 30 factors, basis elements 
 - **Replay:** all 1,104,184 facts of the run with the products follow from their premises alone, and all 1,135,465 of the run with both.
 - **The reading of the charts was wrong in one place.** Their last file has the page $E_6$ and every longer differential, and `p` marks one that is only possible. The test took all of these for certain $d_6$, so it reported a violation at $h_1^2f_2$ (86,6,46), for which the paper leaves a $d_{10}$ open, as the engine does.
   The program now takes the length from the filtrations and counts `p` as possible only (`tests/test_vector_verdicts.py`). The rank in print is therefore 2,041 and not 2,047 as in §11. The runs of §11 to the stems 96 and 112 were tested again: no violation.
-- **A bound without the rule of §11:** with these verdicts `ext_pages.py` gives at most $2^{16}$ in stem 95, which is our order; see `stem-bounds.md` §7.
+- **A bound without the rule of §11:** with these verdicts `ext_pages.py` gives at most $2^{16}$ in stem 95, which is our order; see `proofs/stem-bounds.md` §7.
 - **No group changes.**
 
 ```bash
@@ -448,7 +448,7 @@ No disagreement. The run with our own tables and 78 factors, without the $d_2$, 
 
 **Other places.** Print and program agree on Moss's Example (i) (*holds*) and Example (ii) (*fails*), IWX Example 2.23 (*holds* on $E_4$) and 2.24 (*fails*), and Lemma 7.83 (*holds*; there the lemma concludes that $\eta\alpha\ne0$). For $\langle\kappa,2,\theta_5\rangle$ the program says *fails* on $E_3$, because
 $h_0d_0\neq0$ there, and *holds* on $E_4$ with $\theta_5$; that is why IWX need Lemma 6.24 for it. *Open*: Lemmas 5.42, 7.92, 5.38, 5.64 and 5.78, in the last three because it is open here that $a$ supports a differential, which is what these lemmas prove.
-For Lemma 5.78 the crossing condition, which its proof does not discuss (`stems-push.md`), fails only if a $d_{10}$ or $d_{13}$
+For Lemma 5.78 the crossing condition, which its proof does not discuss (`proofs/stems-push.md`), fails only if a $d_{10}$ or $d_{13}$
 leaves $\tau^3g_2^2$, $\tau h_1x_{87,7}$ or their sum in (88, 8, 45), or a $d_{12}$ leaves $\tau^3h_0g_2^2$ in (88, 9, 45); the engine does not exclude them, the charts of IWX show none there. Lemma 5.57 is the last row of Table 10. Lemma 5.69 uses a row that holds and brackets that Moss's theorem does not give; Remark 5.82 has no bracket.
 
 **Two rows of Table 10 where a differential crosses.** Their proof is a Massey product on $E_2$, and on $E_2$ condition 3 is false, by differentials that are in IWX themselves:

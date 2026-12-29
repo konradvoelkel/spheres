@@ -1,4 +1,4 @@
-"""Elements and the relations between them (SPEC §13.39): element tables name the elements of a cell, relations say
+"""Elements and the relations between them (SPEC §3.13): element tables name the elements of a cell, relations say
 how they compose. The checks here use the cells' values and the Ext tables in `data/ext/`, never the other way round:
 an element table adds no value to a cell."""
 
@@ -368,7 +368,7 @@ def _tau_multiples(
     A: Atlas, d: dict[str, Any], tb: dict[str, Any], el: dict[str, Any]
 ) -> list[dict[str, Any]]:
     """The cells of the window below a basis element x in which tau^k x belongs to the basis too: all of them if x
-    realizes to a basis element, none if it realizes to a multiple of one or to 0 (SPEC §13.39). An element that realizes
+    realizes to a basis element, none if it realizes to a multiple of one or to 0 (SPEC §3.13). An element that realizes
     to 0 may have a few such multiples, those by tau^k with k < `tau_torsion`."""
     if (tb.get("base") or {}).get("id") == "R":  # no tau in pi_{0,-1}
         return []

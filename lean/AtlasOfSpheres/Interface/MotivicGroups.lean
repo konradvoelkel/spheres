@@ -18,7 +18,7 @@ import AtlasOfSpheres.Theory.KTheory.UnitSymbols
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. The motivic
 spaces in which the statements of the atlases `motivic_sl`, `motivic_sp`, `motivic_spin` and
-`motivic_exceptional` are written (SPEC §13.54, §13.56). Their homotopy sheaves are those of every
+`motivic_exceptional` are written (SPEC §2.13, §2.14). Their homotopy sheaves are those of every
 motivic space, `UnstablePiSet`, `UnstablePiGrp` and `UnstablePi` (`Interface/Motivic.lean`).
 
 * `MotSL k n`, `MotSp k n`: the space of `SLₙ`, and of the symplectic group of matrices of size `n`.

@@ -1,4 +1,4 @@
-// /ext/motivic-r/classes/: Ext over ℝ, computed by scripts/tables/ext_motivic_r.py, as charts by coweight and a list of classes (SPEC §13.58).
+// /ext/motivic-r/classes/: Ext over ℝ, computed by scripts/tables/ext_motivic_r.py, as charts by coweight and a list of classes (SPEC §6.2).
 import { classText, extChart } from "../../lib/ext.mjs";
 import { supNum } from "../../lib/groups.mjs";
 import { esc } from "../../lib/md.mjs";

@@ -1,4 +1,4 @@
-// /orders-of-stable-stems/: the number of elements of each stable stem, for people who come with a number (SPEC §13.45).
+// /orders-of-stable-stems/: the number of elements of each stable stem, for people who come with a number (SPEC §6.6).
 import { cellValues } from "../../lib/groups.mjs";
 import { esc, tex } from "../../lib/md.mjs";
 import { GS } from "../bundle.mjs";

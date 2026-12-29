@@ -58,7 +58,7 @@ export function groupIndex(a) {
       '<a href="/orders-of-stable-stems/">The orders of the stable stems, as a list</a></p>'
     );
   }
-  if (/^(?:classical_(?:su|so|sp)|exceptional|c2_(?:su|spin|sp|exceptional))$/.test(a.id))
+  if (/^(?:classical_(?:su|so|sp|exceptional)|c2_(?:su|spin|sp|exceptional))$/.test(a.id))
     return (
       '<h2 id="real-forms">Real forms</h2><p>The other real forms of these groups, such as SL<sub>n</sub>(ℝ), SO(p, q) and E<sub>8(8)</sub>, have the homotopy groups of ' +
       'their maximal compact subgroups: <a href="/real-forms/">table of the real forms</a>.</p>'
@@ -84,7 +84,7 @@ const GROUP_NAMES = {
   classical_su: "SU(n)",
   classical_so: "SO(n)",
   classical_sp: "Sp(n)",
-  exceptional: "G₂, F₄, E₆, E₇, E₈",
+  classical_exceptional: "G₂, F₄, E₆, E₇, E₈",
   c2_su: "SU(n)",
   c2_spin: "Spin(n)",
   c2_sp: "Sp(n)",

@@ -11,6600 +11,6600 @@ namespace AtlasOfSpheres.Exceptional
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: f4_degree_23.n4_i23  sha256:20d522f3ce589cdb
+-- ATLAS-STUB-BEGIN: f4_degree_23.n4_i23  sha256:58f80a11d9050bc5
 /-- Atlas table cell `f4_degree_23.n4_i23`: $`\pi_{23}(F_4)`, from Mimura and the extension for $`G_2`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/4. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/f4_degree_23/). -/
+Value: Z + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/f4_degree_23/). -/
 theorem f4_degree_23.n4_i23 :
     Nonempty (Additive (F4Pi 23) ≃+ ℤ × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: f4_degree_23.n4_i23
 
--- ATLAS-STUB-BEGIN: g2_degree_23.n2_i23  sha256:df8d4c9b7a1d67d2
+-- ATLAS-STUB-BEGIN: g2_degree_23.n2_i23  sha256:35d9b0415245ea38
 /-- Atlas table cell `g2_degree_23.n2_i23`: $`\pi_{23}(G_2)` (Miyauchi–Mukai–Ohara 2018).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/g2_degree_23/). -/
+Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/g2_degree_23/). -/
 theorem g2_degree_23.n2_i23 :
     Nonempty (Additive (G2Pi 23) ≃+ ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: g2_degree_23.n2_i23
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_f4_22.n4_i22  sha256:6e59637689739cef
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_f4_22.n4_i22  sha256:71f94a422a231263
 /-- Atlas table cell `kachi_mimura_1999_f4_22.n4_i22`: $`\pi_{22}(F_4)` (Kachi–Mimura 1999 with Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/27. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_f4_22/). -/
+Value: Z/27. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_f4_22/). -/
 theorem kachi_mimura_1999_f4_22.n4_i22 :
     Nonempty (Additive (F4Pi 22) ≃+ ZMod 27) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_f4_22.n4_i22
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i10  sha256:190f8fc3f5460853
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i10  sha256:0a8af17e7858a576
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i10`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i10 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 10)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i10
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i11  sha256:0d825aa65d625b03
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i11  sha256:990d620fd94210f2
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i11`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i11 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 11)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i11
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i12  sha256:660e6d077a2d7f09
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i12  sha256:2634eced212a3440
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i12`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i12 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 12)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i12
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i13  sha256:269abea15d6cf72f
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i13  sha256:7a9e269c44200144
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i13`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i13 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 13)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i13
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i14  sha256:f0957e091d1c9058
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i14  sha256:0264e9c35072a179
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i14`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i14 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 14)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i14
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i15  sha256:229b9840788f5fc5
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i15  sha256:1be7a6fefcd3c5f1
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i15`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i15 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 15)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i15
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i16  sha256:2c5d8870425691a1
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i16  sha256:876caf40314e7768
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i16`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i16 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 16)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i16
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i17  sha256:bb660b056a6b50fc
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i17  sha256:06779c5db7450611
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i17`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i17 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 17)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i17
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i18  sha256:26e8e7ecec2f8612
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i18  sha256:34689de219d1043e
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i18`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i18 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 18)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i18
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i19  sha256:d1cf24b766002d20
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i19  sha256:900c094e61c1ebb3
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i19`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i19 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 19)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i19
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i20  sha256:5a90d3f1ae10cde3
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i20  sha256:cbde15615e2eb21f
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i20`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i20 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 20)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i20
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i21  sha256:921f2c03efdcda03
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i21  sha256:383e1e9d09bbf7c3
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i21`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i21 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 21)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i21
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i22  sha256:b44fc3522825daac
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i22  sha256:3062a519471a266b
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i22`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/9; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/9; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i22 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 22)) ℤ_[3] ≃+ ZMod 9) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i22
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i23  sha256:79f0cdd6c006182e
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i23  sha256:69cbdda02e46e513
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i23`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i23 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 23)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i23
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i24  sha256:50d278d9f77fdae2
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i24  sha256:3defa17d9b0afb25
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i24`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i24 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 24)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i24
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i25  sha256:f64f8df596082543
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i25  sha256:8d9be5e0f04da24d
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i25`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i25 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 25)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i25
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i26  sha256:ced22eb9b266e648
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i26  sha256:ee14a2f66178371a
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i26`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i26 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 26)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i26
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i27  sha256:6eb877904d14c10a
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i27  sha256:6f871531c4cabf84
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i27`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i27 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 27)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i27
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i28  sha256:d1325e68642b0cc4
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i28  sha256:c67760e6f739fb7c
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i28`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i28 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 28)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i28
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i29  sha256:e319328cbeaaae01
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i29  sha256:13c18051e59fdb6f
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i29`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i29 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 29)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i29
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i3  sha256:a0706d37c539431c
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i3  sha256:27a8464db0e50580
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i3`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i3 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 3)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact nonempty_tensor_padic_of_int 3 g2Pi_three
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i3
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i30  sha256:baa715c1bca4acf0
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i30  sha256:f0d704b9d14d7ce3
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i30`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i30 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 30)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i30
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i31  sha256:9f113160812a4511
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i31  sha256:a74f59aebd63806b
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i31`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i31 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 31)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i31
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i32  sha256:61ac074ea6d98a06
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i32  sha256:23ac70cddb305ae3
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i32`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i32 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 32)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i32
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i33  sha256:1269a5e5ceb10bc8
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i33  sha256:6249f8e2e3c1ba78
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i33`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i33 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 33)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i33
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i34  sha256:d4e83aa4cd227df2
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i34  sha256:ed08b00547376808
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i34`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/9 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/9 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i34 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 34)) ℤ_[3] ≃+ ZMod 9 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i34
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i35  sha256:d155f291b551be44
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i35  sha256:aed5e4a59db484c3
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i35`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i35 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 35)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i35
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i36  sha256:cc05959cf0ebbf32
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i36  sha256:90a48ebf30bb918c
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i36`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i36 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 36)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i36
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i4  sha256:9fe5a64c615020f4
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i4  sha256:ae3c4e813bae1054
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i4`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i4 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 4)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact nonempty_tensor_padic_of_unit 3 g2Pi_four
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i4
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i5  sha256:35d306ac106a7dad
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i5  sha256:e77ee57f5bd95043
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i5`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i5 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 5)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact nonempty_tensor_padic_of_unit 3 g2Pi_five
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i5
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i6  sha256:acb2cfbc4747e954
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i6  sha256:90d2b32a6d7f237f
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i6`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i6 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 6)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i6
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i7  sha256:68796d50769e3e28
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i7  sha256:87200c3aa4b15371
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i7`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i7 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 7)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i7
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i8  sha256:5b65064be3631766
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i8  sha256:f05f74d3678f7977
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i8`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i8 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 8)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i8
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i9  sha256:c8ef245f12918725
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n2_i9  sha256:edd2a6204deae4e0
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n2_i9`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n2_i9 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 9)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n2_i9
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i10  sha256:66acb296347f05fc
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i10  sha256:18a194eb7fe8a31b
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i10`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i10 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 10)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i10
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i11  sha256:bad2afa6047d8c24
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i11  sha256:9117e573b486ce89
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i11`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i11 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 11)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i11
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i12  sha256:8c9e68b0350b1ee2
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i12  sha256:4383cd8f9191d89e
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i12`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i12 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 12)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i12
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i13  sha256:e15e0c702886c9d2
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i13  sha256:7e7485482a506cf0
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i13`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i13 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 13)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i13
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i14  sha256:801d082cb6fe1b6d
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i14  sha256:48ca413c377c6be3
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i14`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i14 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 14)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i14
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i15  sha256:4af9919a187d52fa
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i15  sha256:3f441124e2f2320e
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i15`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i15 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 15)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i15
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i16  sha256:a95ef965f14f6027
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i16  sha256:2e73ef6cb9368533
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i16`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i16 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 16)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i16
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i17  sha256:2430031fb147c7a0
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i17  sha256:1431ab05dbff4082
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i17`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i17 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 17)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i17
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i18  sha256:c9cb253b7618d8db
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i18  sha256:512154aad34efada
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i18`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/9 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/9 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i18 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 18)) ℤ_[3] ≃+ ZMod 9 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i18
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i19  sha256:2dcbbb50d557c0c3
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i19  sha256:a861bee3d45187be
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i19`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i19 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 19)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i19
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i20  sha256:244c428ed20adbb4
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i20  sha256:f0335d6ae3189085
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i20`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i20 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 20)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i20
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i21  sha256:81cd4b875e584019
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i21  sha256:ec781803dde3ab7a
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i21`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i21 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 21)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i21
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i22  sha256:0dfb7e9d896db618
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i22  sha256:5c565eb4899cf844
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i22`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/27; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/27; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i22 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 22)) ℤ_[3] ≃+ ZMod 27) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i22
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i23  sha256:4c5e224ed3dcfcad
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i23  sha256:89ff42c0fa3ae1b3
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i23`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i23 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 23)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i23
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i24  sha256:b1603e92e1a3a4ef
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i24  sha256:0ae7ace7d46167be
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i24`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i24 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 24)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i24
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i25  sha256:23a9e80b7f83a14a
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i25  sha256:6e120c7f7235c120
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i25`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i25 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 25)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i25
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i26  sha256:b92c49c296b6ddbc
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i26  sha256:6551d2ad7cb0fbe4
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i26`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/27 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/27 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i26 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 26)) ℤ_[3] ≃+ ZMod 27 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i26
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i27  sha256:951deb3932ca55d5
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i27  sha256:66724e4defe55a37
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i27`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i27 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 27)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i27
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i28  sha256:628f3e7ecaa78da4
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i28  sha256:6ea957e0a841eb06
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i28`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i28 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 28)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i28
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i29  sha256:a41587efc522b1bb
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i29  sha256:809114ae84959c7a
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i29`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i29 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 29)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i29
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i3  sha256:6590fae8ef990152
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i3  sha256:bef6f21cb7baaf40
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i3`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i3 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 3)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact nonempty_tensor_padic_of_int 3 f4Pi_three
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i3
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i30  sha256:fe9a4aac888afc8c
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i30  sha256:f2f820e546aad2b3
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i30`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/9 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/9 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i30 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 30)) ℤ_[3] ≃+ ZMod 9 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i30
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i31  sha256:3dbad260055905b7
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i31  sha256:095e1eacb91d4c63
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i31`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i31 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 31)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i31
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i32  sha256:eb12cbf68a9185c6
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i32  sha256:dc7b693ec2657981
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i32`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i32 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 32)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i32
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i33  sha256:a579b9cf4e7aa95c
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i33  sha256:4522e03188de1f97
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i33`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i33 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 33)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i33
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i34  sha256:4dcc7364dcc08a1d
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i34  sha256:ed59596e239b468b
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i34`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/27 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/27 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i34 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 34)) ℤ_[3] ≃+ ZMod 27 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i34
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i4  sha256:ab435dd865e14ec0
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i4  sha256:fb58c8b77d3f18a4
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i4`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i4 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 4)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact nonempty_tensor_padic_of_unit 3 f4Pi_four
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i4
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i5  sha256:5273824c8e6d6c6d
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i5  sha256:7287e5cd9370f544
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i5`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i5 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 5)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact nonempty_tensor_padic_of_unit 3 f4Pi_five
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i5
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i6  sha256:747565253f1ed8ac
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i6  sha256:c306d70acd23e55b
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i6`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i6 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 6)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i6
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i7  sha256:f66cf7b1f67e77b7
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i7  sha256:e3d05b9599b3dc14
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i7`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i7 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 7)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i7
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i8  sha256:e12eeddc37bb246c
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i8  sha256:cfda4346b41e869d
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i8`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i8 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 8)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i8
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i9  sha256:5753a711d45c8a62
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n4_i9  sha256:63cb9af68872d9c0
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n4_i9`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n4_i9 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 9)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n4_i9
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i1  sha256:e0bdd067c7527d2f
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i1  sha256:44f978aa7b495460
 /-- Atlas table cell `mimura_1967_exceptional.n2_i1`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i1 :
     Nonempty (Additive (G2Pi 1) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact g2Pi_one
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i1
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i10  sha256:cfc4258301a246c9
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i10  sha256:1eecdf4a628bcefb
 /-- Atlas table cell `mimura_1967_exceptional.n2_i10`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i10 :
     Nonempty (Additive (G2Pi 10) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i10
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i11  sha256:f0002bcd4c200399
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i11  sha256:40d2ba7ebd434c23
 /-- Atlas table cell `mimura_1967_exceptional.n2_i11`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i11 :
     Nonempty (Additive (G2Pi 11) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i11
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i12  sha256:b60bd9501028f0d8
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i12  sha256:988ce53901f07ca6
 /-- Atlas table cell `mimura_1967_exceptional.n2_i12`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i12 :
     Nonempty (Additive (G2Pi 12) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i12
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i13  sha256:760533a7205ab31e
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i13  sha256:7269fc4faa1d0b52
 /-- Atlas table cell `mimura_1967_exceptional.n2_i13`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i13 :
     Nonempty (Additive (G2Pi 13) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i13
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i14  sha256:f8656d1933f29d6c
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i14  sha256:ea594efa916e4d0b
 /-- Atlas table cell `mimura_1967_exceptional.n2_i14`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/168 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/168 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i14 :
     Nonempty (Additive (G2Pi 14) ≃+ ZMod 168 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i14
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i15  sha256:a998f45a7ec191f5
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i15  sha256:3112827219acb8b1
 /-- Atlas table cell `mimura_1967_exceptional.n2_i15`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i15 :
     Nonempty (Additive (G2Pi 15) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i15
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i16  sha256:2afb4cb23cbbbd18
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i16  sha256:6a6df417996799e6
 /-- Atlas table cell `mimura_1967_exceptional.n2_i16`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i16 :
     Nonempty (Additive (G2Pi 16) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i16
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i17  sha256:37a3042b2970e32c
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i17  sha256:4d8aada8b726815f
 /-- Atlas table cell `mimura_1967_exceptional.n2_i17`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i17 :
     Nonempty (Additive (G2Pi 17) ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i17
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i18  sha256:d8d98837b8f65c1e
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i18  sha256:073e6db0d5d0d7c7
 /-- Atlas table cell `mimura_1967_exceptional.n2_i18`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/240. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/240. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i18 :
     Nonempty (Additive (G2Pi 18) ≃+ ZMod 240) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i18
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i19  sha256:7b38753b21dcadb9
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i19  sha256:a0bd7c16f6808e24
 /-- Atlas table cell `mimura_1967_exceptional.n2_i19`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i19 :
     Nonempty (Additive (G2Pi 19) ≃+ ZMod 6) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i19
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i2  sha256:9d3f6e935b1d2b83
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i2  sha256:5f64461c1fcf99f3
 /-- Atlas table cell `mimura_1967_exceptional.n2_i2`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i2 :
     Nonempty (Additive (G2Pi 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact g2Pi_two
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i2
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i20  sha256:941828f6b80a089f
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i20  sha256:7b1bc43c28924b7d
 /-- Atlas table cell `mimura_1967_exceptional.n2_i20`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i20 :
     Nonempty (Additive (G2Pi 20) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i20
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i21  sha256:df6e75bb75274702
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i21  sha256:97ecb248df9114b8
 /-- Atlas table cell `mimura_1967_exceptional.n2_i21`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i21 :
     Nonempty (Additive (G2Pi 21) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i21
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i22  sha256:cbcde7716d6c2267
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i22  sha256:2b4c3080f971e3be
 /-- Atlas table cell `mimura_1967_exceptional.n2_i22`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/1386 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/1386 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i22 :
     Nonempty (Additive (G2Pi 22) ≃+ ZMod 1386 × ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i22
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i3  sha256:30017a42632ae57c
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i3  sha256:d1410e9d271f5870
 /-- Atlas table cell `mimura_1967_exceptional.n2_i3`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i3 :
     Nonempty (Additive (G2Pi 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact g2Pi_three
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i3
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i4  sha256:bf75f28c90577b1a
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i4  sha256:87500012afee2e72
 /-- Atlas table cell `mimura_1967_exceptional.n2_i4`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i4 :
     Nonempty (Additive (G2Pi 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact g2Pi_four
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i4
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i5  sha256:c759b0c951eddafc
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i5  sha256:55b37745fe29699e
 /-- Atlas table cell `mimura_1967_exceptional.n2_i5`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i5 :
     Nonempty (Additive (G2Pi 5) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact g2Pi_five
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i5
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i6  sha256:e36fb02c6f72f96a
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i6  sha256:ff475806c64f24bf
 /-- Atlas table cell `mimura_1967_exceptional.n2_i6`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i6 :
     Nonempty (Additive (G2Pi 6) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i6
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i7  sha256:85e93ab12a86ad32
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i7  sha256:98cbf016a7636064
 /-- Atlas table cell `mimura_1967_exceptional.n2_i7`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i7 :
     Nonempty (Additive (G2Pi 7) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i7
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i8  sha256:fb42ba452ae695e6
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i8  sha256:9f104d95f268ba51
 /-- Atlas table cell `mimura_1967_exceptional.n2_i8`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i8 :
     Nonempty (Additive (G2Pi 8) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i8
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i9  sha256:4e63d650f0e70d9c
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n2_i9  sha256:02e82378e502f672
 /-- Atlas table cell `mimura_1967_exceptional.n2_i9`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n2_i9 :
     Nonempty (Additive (G2Pi 9) ≃+ ZMod 6) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n2_i9
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i1  sha256:2b1991fbe62a2afe
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i1  sha256:7893e26259018eae
 /-- Atlas table cell `mimura_1967_exceptional.n4_i1`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i1 :
     Nonempty (Additive (F4Pi 1) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact f4Pi_one
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i1
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i10  sha256:4bce64028e50e792
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i10  sha256:40ce36250cf7499a
 /-- Atlas table cell `mimura_1967_exceptional.n4_i10`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i10 :
     Nonempty (Additive (F4Pi 10) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i10
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i11  sha256:f2a2eb0afb391400
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i11  sha256:e806f0381e5af76b
 /-- Atlas table cell `mimura_1967_exceptional.n4_i11`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i11 :
     Nonempty (Additive (F4Pi 11) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i11
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i12  sha256:9bdbab833203357f
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i12  sha256:c36c02dd5e290ee6
 /-- Atlas table cell `mimura_1967_exceptional.n4_i12`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i12 :
     Nonempty (Additive (F4Pi 12) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i12
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i13  sha256:0f79c5efd11fb117
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i13  sha256:19e51ef0e1f93074
 /-- Atlas table cell `mimura_1967_exceptional.n4_i13`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i13 :
     Nonempty (Additive (F4Pi 13) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i13
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i14  sha256:9ebd0a57904940c4
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i14  sha256:20d93b9c43d0f8f8
 /-- Atlas table cell `mimura_1967_exceptional.n4_i14`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i14 :
     Nonempty (Additive (F4Pi 14) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i14
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i15  sha256:6bb237f188f3832e
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i15  sha256:6e7f7e612b53e37e
 /-- Atlas table cell `mimura_1967_exceptional.n4_i15`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i15 :
     Nonempty (Additive (F4Pi 15) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i15
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i16  sha256:a7f13e0f4d40a16b
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i16  sha256:f7186e55888c6773
 /-- Atlas table cell `mimura_1967_exceptional.n4_i16`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i16 :
     Nonempty (Additive (F4Pi 16) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i16
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i17  sha256:b36699fb380c10d2
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i17  sha256:9b427989bfd07b15
 /-- Atlas table cell `mimura_1967_exceptional.n4_i17`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i17 :
     Nonempty (Additive (F4Pi 17) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i17
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i18  sha256:a722268b419e9b4b
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i18  sha256:d9a7fabe91fca29f
 /-- Atlas table cell `mimura_1967_exceptional.n4_i18`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/720 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/720 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i18 :
     Nonempty (Additive (F4Pi 18) ≃+ ZMod 720 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i18
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i19  sha256:caf2915e709e91eb
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i19  sha256:88952bc69162cec1
 /-- Atlas table cell `mimura_1967_exceptional.n4_i19`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i19 :
     Nonempty (Additive (F4Pi 19) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i19
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i2  sha256:7c2e21c5b4a07328
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i2  sha256:c9a6454225e4e8ee
 /-- Atlas table cell `mimura_1967_exceptional.n4_i2`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i2 :
     Nonempty (Additive (F4Pi 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact f4Pi_two
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i2
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i20  sha256:feceb7f8bf79b282
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i20  sha256:d3dfab96aac019d3
 /-- Atlas table cell `mimura_1967_exceptional.n4_i20`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i20 :
     Nonempty (Additive (F4Pi 20) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i20
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i21  sha256:a29e122bce827af2
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i21  sha256:73dc4248048f3048
 /-- Atlas table cell `mimura_1967_exceptional.n4_i21`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i21 :
     Nonempty (Additive (F4Pi 21) ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i21
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i3  sha256:6c0e7333aff0cc71
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i3  sha256:7a8cf017a71dfe47
 /-- Atlas table cell `mimura_1967_exceptional.n4_i3`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i3 :
     Nonempty (Additive (F4Pi 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact f4Pi_three
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i3
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i4  sha256:471f0e5e22506d5a
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i4  sha256:ead3c95e0fe2c2aa
 /-- Atlas table cell `mimura_1967_exceptional.n4_i4`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i4 :
     Nonempty (Additive (F4Pi 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact f4Pi_four
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i4
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i5  sha256:f497221c5bc31665
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i5  sha256:c2bf8f38e10cfbe6
 /-- Atlas table cell `mimura_1967_exceptional.n4_i5`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i5 :
     Nonempty (Additive (F4Pi 5) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact f4Pi_five
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i5
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i6  sha256:43fe4213890f9148
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i6  sha256:2f489d80560ea88b
 /-- Atlas table cell `mimura_1967_exceptional.n4_i6`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i6 :
     Nonempty (Additive (F4Pi 6) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i6
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i7  sha256:f6e5dcd75dcc1e6c
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i7  sha256:9bb50c5f90dd2deb
 /-- Atlas table cell `mimura_1967_exceptional.n4_i7`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i7 :
     Nonempty (Additive (F4Pi 7) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i7
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i8  sha256:70a909009da70bcc
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i8  sha256:5ad13d0be012022d
 /-- Atlas table cell `mimura_1967_exceptional.n4_i8`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i8 :
     Nonempty (Additive (F4Pi 8) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i8
 
--- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i9  sha256:2f410c27c2bf70b2
+-- ATLAS-STUB-BEGIN: mimura_1967_exceptional.n4_i9  sha256:32b8c51719887004
 /-- Atlas table cell `mimura_1967_exceptional.n4_i9`: $`\pi_i(G_2)` for $`i\leq22` and $`\pi_i(F_4)` for $`i\leq21` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_exceptional/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_exceptional/). -/
 theorem mimura_1967_exceptional.n4_i9 :
     Nonempty (Additive (F4Pi 9) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_exceptional.n4_i9
 
--- ATLAS-STUB-BEGIN: mimura_1967_f4_22.n4_i22  sha256:66df1b9df4facfa9
+-- ATLAS-STUB-BEGIN: mimura_1967_f4_22.n4_i22  sha256:ecb158ee408f8ad0
 /-- Atlas table cell `mimura_1967_f4_22.n4_i22`: $`\pi_{22}(F_4)` is $`\mathbb{Z}/9` or $`\mathbb{Z}/27` (Mimura 1967).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_1967_f4_22/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_1967_f4_22/). -/
 theorem mimura_1967_f4_22.n4_i22 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 22)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_f4_22.n4_i22
 
--- ATLAS-STUB-BEGIN: yang_2026_g2.n2_i25  sha256:8e739d4981d4a87b
+-- ATLAS-STUB-BEGIN: yang_2026_g2.n2_i25  sha256:ba48985849474a17
 /-- Atlas table cell `yang_2026_g2.n2_i25`: 2-primary components of $`\pi_i(G_2)` for $`i=25,26,28` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/32 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/yang_2026_g2/). -/
+Value: Z/32 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/yang_2026_g2/). -/
 theorem yang_2026_g2.n2_i25 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 25)) ℤ_[2] ≃+ ZMod 32 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_g2.n2_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_g2.n2_i26  sha256:a30b020b8a5ae4d8
+-- ATLAS-STUB-BEGIN: yang_2026_g2.n2_i26  sha256:b0d012267bfb0825
 /-- Atlas table cell `yang_2026_g2.n2_i26`: 2-primary components of $`\pi_i(G_2)` for $`i=25,26,28` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/32 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/yang_2026_g2/). -/
+Value: Z/32 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/yang_2026_g2/). -/
 theorem yang_2026_g2.n2_i26 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 26)) ℤ_[2] ≃+ ZMod 32 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_g2.n2_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_g2.n2_i28  sha256:fe827e30053963a9
+-- ATLAS-STUB-BEGIN: yang_2026_g2.n2_i28  sha256:73fc7c098a15fc54
 /-- Atlas table cell `yang_2026_g2.n2_i28`: 2-primary components of $`\pi_i(G_2)` for $`i=25,26,28` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/yang_2026_g2/). -/
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/yang_2026_g2/). -/
 theorem yang_2026_g2.n2_i28 :
     Nonempty (TensorProduct ℤ (Additive (G2Pi 28)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_g2.n2_i28
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i1  sha256:d1aa8f5216502420
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i1  sha256:e9696d5979b4007a
 /-- Atlas table cell `bott_samelson_e678_low.n6_i1`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n6_i1 :
     Nonempty (Additive (E6Pi 1) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n6_i1
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i2  sha256:133cf2668bb9c660
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i2  sha256:bff896d003399297
 /-- Atlas table cell `bott_samelson_e678_low.n6_i2`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n6_i2 :
     Nonempty (Additive (E6Pi 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n6_i2
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i3  sha256:b151a83c19e9aa7b
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i3  sha256:0c63cfd02f22440a
 /-- Atlas table cell `bott_samelson_e678_low.n6_i3`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n6_i3 :
     Nonempty (Additive (E6Pi 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n6_i3
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i4  sha256:c01e4d1875b54226
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i4  sha256:2b44101da83e466c
 /-- Atlas table cell `bott_samelson_e678_low.n6_i4`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n6_i4 :
     Nonempty (Additive (E6Pi 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n6_i4
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i5  sha256:24331aa077fe7c83
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i5  sha256:4c5aefa4b07f750c
 /-- Atlas table cell `bott_samelson_e678_low.n6_i5`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n6_i5 :
     Nonempty (Additive (E6Pi 5) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n6_i5
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i6  sha256:f894980c70ddfcf1
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i6  sha256:15cc5a94a0ffe89c
 /-- Atlas table cell `bott_samelson_e678_low.n6_i6`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n6_i6 :
     Nonempty (Additive (E6Pi 6) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n6_i6
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i7  sha256:fdb839285c1eedb2
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i7  sha256:095113c7983210d1
 /-- Atlas table cell `bott_samelson_e678_low.n6_i7`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n6_i7 :
     Nonempty (Additive (E6Pi 7) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n6_i7
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i8  sha256:a01ac3aa262a70cf
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i8  sha256:a46a22a3a576840f
 /-- Atlas table cell `bott_samelson_e678_low.n6_i8`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n6_i8 :
     Nonempty (Additive (E6Pi 8) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n6_i8
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i9  sha256:413c7358658ff713
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n6_i9  sha256:b2ec4d4e78362af7
 /-- Atlas table cell `bott_samelson_e678_low.n6_i9`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n6_i9 :
     Nonempty (Additive (E6Pi 9) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n6_i9
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i10  sha256:8f2f87fa96228864
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i10  sha256:3612e7ef500d8cc4
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i10`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i10 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 10)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i10
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i11  sha256:447df87f61b1c094
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i11  sha256:29258473062e3ada
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i11`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i11 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 11)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i11
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i12  sha256:5fe100308bcd73fd
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i12  sha256:e328db0d9edfb8b3
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i12`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i12 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 12)) ℤ_[2] ≃+ ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i12
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i13  sha256:7fbbeec92d104e39
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i13  sha256:c90201b80a4dd668
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i13`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i13 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 13)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i13
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i14  sha256:140df5bb983dbe5c
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i14  sha256:e2756e006934406e
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i14`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i14 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 14)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i14
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i15  sha256:2d577876f2a7bdf0
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i15  sha256:b48055954b3f9765
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i15`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i15 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 15)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i15
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i16  sha256:0e9dc0bccfa1fff2
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i16  sha256:cad525f127a6b615
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i16`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i16 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 16)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i16
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i17  sha256:5f9631fef2f42063
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i17  sha256:dfae2c4349cd6df1
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i17`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i17 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 17)) ℤ_[2] ≃+ ℤ_[2] × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i17
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i18  sha256:5c8f9be93f6d411c
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i18  sha256:379b5794eb188b36
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i18`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/16 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/16 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i18 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 18)) ℤ_[2] ≃+ ZMod 16 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i18
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i19  sha256:0765cc9a120d3baf
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i19  sha256:d71fb6d7bc8c3c3d
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i19`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i19 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 19)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i19
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i2  sha256:da1aca64e045a5ea
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i2  sha256:2783d42f8afac843
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i2`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i2 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 2)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i2
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i20  sha256:52cd774a76f57ece
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i20  sha256:517d831d4ac32c11
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i20`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i20 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 20)) ℤ_[2] ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i20
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i21  sha256:fafc010693806ad6
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i21  sha256:e9410c4dbbb85d24
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i21`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i21 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 21)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i21
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i22  sha256:bbdb444d9599cd54
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i22  sha256:adecce95246a4191
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i22`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i22 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 22)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i22
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i3  sha256:99f9f6a7712b279e
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i3  sha256:2ae8321ce6dc1861
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i3`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i3 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 3)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i3
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i4  sha256:4952a0b9bc7830cb
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i4  sha256:8341777ec4777d6c
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i4`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i4 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 4)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i4
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i5  sha256:94807ba9eff0bdfa
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i5  sha256:ad2fe6c30631ce02
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i5`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i5 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 5)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i5
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i6  sha256:af11f2a81ea40ee1
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i6  sha256:c1b3c354c2ff8e1b
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i6`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i6 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 6)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i6
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i7  sha256:8297aae1c8c5866e
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i7  sha256:3bf569a73e8341c8
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i7`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i7 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 7)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i7
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i8  sha256:edd7449214135245
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i8  sha256:9a3e7f82b7699120
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i8`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i8 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 8)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i8
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i9  sha256:4d349d030f9f1f12
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i9  sha256:c4940ea66671762f
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i9`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i9 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 9)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i9
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i10  sha256:188073ce38265226
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i10  sha256:af64489d642a922c
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i10`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i10 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 10)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i10
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i11  sha256:880c704c35247208
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i11  sha256:8229d0f34a51f3c7
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i11`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i11 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 11)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i11
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i12  sha256:4f7b77cfffc1aa4c
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i12  sha256:d3f0dd238817260f
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i12`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i12 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 12)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i12
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i13  sha256:246faface70ead90
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i13  sha256:366ee29348faed9c
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i13`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i13 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 13)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i13
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i14  sha256:53b3b1ee6ecd968a
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i14  sha256:c7a9fd25be1da4d9
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i14`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i14 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 14)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i14
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i15  sha256:1040c2471ce814a8
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i15  sha256:d1b4baa73905ed4c
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i15`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i15 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 15)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i15
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i16  sha256:ad93b426d499d07e
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i16  sha256:75485fee2af22672
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i16`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i16 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 16)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i16
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i17  sha256:2707328b3c86ca51
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i17  sha256:e572d33d96ad78cc
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i17`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i17 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 17)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i17
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i18  sha256:1656e650d5aeac38
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i18  sha256:3e3f2a7ac957653b
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i18`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/9 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/9 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i18 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 18)) ℤ_[3] ≃+ ZMod 9 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i18
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i19  sha256:7cd5fd8fac732459
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i19  sha256:4464b8e0af0e2354
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i19`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i19 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 19)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i19
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i20  sha256:ee936da619fe882e
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i20  sha256:07d6c7a8358c6334
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i20`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/27; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/27; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i20 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 20)) ℤ_[3] ≃+ ZMod 27) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i20
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i21  sha256:30792d8a0f127c87
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i21  sha256:ec2872958c9b36e2
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i21`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i21 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 21)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i21
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i22  sha256:b883d051ef789e52
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i22  sha256:e836974b85a4c66b
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i22`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/27 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/27 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i22 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 22)) ℤ_[3] ≃+ ZMod 27 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i22
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i23  sha256:b213be3b5cb2d01c
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i23  sha256:988962ba89f3cb23
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i23`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i23 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 23)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i23
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i24  sha256:845c3c2014804023
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i24  sha256:f26a9db2b662336e
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i24`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/9; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/9; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i24 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 24)) ℤ_[3] ≃+ ZMod 9) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i24
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i25  sha256:ffd5e893af27b91e
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i25  sha256:04fc2edb25f9f05a
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i25`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i25 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 25)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i25
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i26  sha256:cba6c27520b5a763
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i26  sha256:d2f82b977563777a
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i26`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/27 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/27 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i26 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 26)) ℤ_[3] ≃+ ZMod 27 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i26
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i27  sha256:95c390506a71c24c
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i27  sha256:7bfd5e44f2033816
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i27`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i27 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 27)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i27
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i28  sha256:33a5e73f407afa6c
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i28  sha256:26c3696e1f8b24fd
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i28`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/27 + (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/27 + (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i28 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 28)) ℤ_[3] ≃+ ZMod 27 × (ZMod 3 × ZMod 3)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i28
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i29  sha256:52d38e15c0cc0120
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i29  sha256:d989864bfdfe484a
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i29`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i29 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 29)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i29
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i3  sha256:77e46744e475512e
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i3  sha256:3b2403e68c66d3e9
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i3`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i3 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 3)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i3
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i30  sha256:15b19087c6ff212c
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i30  sha256:cafa72ace1473c86
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i30`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/9 + (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/9 + (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i30 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 30)) ℤ_[3] ≃+ ZMod 9 × (ZMod 3 × ZMod 3)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i30
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i31  sha256:77b6a7d5cf2b3d26
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i31  sha256:da95453059828e5b
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i31`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/9 + (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/9 + (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i31 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 31)) ℤ_[3] ≃+ ZMod 9 × (ZMod 3 × ZMod 3)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i31
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i32  sha256:969792b9287ee042
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i32  sha256:0e3eb6d21619693d
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i32`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/27 + (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/27 + (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i32 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 32)) ℤ_[3] ≃+ ZMod 27 × (ZMod 3 × ZMod 3)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i32
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i33  sha256:eecc35d41e9326ba
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i33  sha256:9ca2e9e0e2f18bd4
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i33`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i33 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 33)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i33
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i34  sha256:c28a8279cd5ec209
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i34  sha256:e01066e3d0e0cd33
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i34`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/27 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/27 + Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i34 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 34)) ℤ_[3] ≃+ ZMod 27 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i34
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i4  sha256:0fe74df1e488fa19
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i4  sha256:e99f9feeb3c2addd
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i4`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i4 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 4)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i4
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i5  sha256:fc4268f70136501c
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i5  sha256:0fa26d15fd62b371
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i5`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i5 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 5)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i5
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i6  sha256:f53b304ae318ccad
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i6  sha256:2cb61aed4094e779
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i6`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i6 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 6)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i6
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i7  sha256:a71e8bfbe1813701
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i7  sha256:6f736b399e3dafe2
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i7`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i7 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 7)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i7
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i8  sha256:15249ba7fcf80e3a
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i8  sha256:befe9bfb58dee4c0
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i8`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i8 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 8)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i8
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i9  sha256:10d532d5445f6081
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n6_i9  sha256:77e06be8ff00f780
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n6_i9`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n6_i9 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 9)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n6_i9
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i1  sha256:3842fa36067cbbb8
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i1  sha256:54ba0fcf963f9422
 /-- Atlas table cell `bott_samelson_e678_low.n7_i1`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n7_i1 :
     Nonempty (Additive (E7Pi 1) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n7_i1
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i10  sha256:99b4a7607457fe1c
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i10  sha256:be023934bf0780f7
 /-- Atlas table cell `bott_samelson_e678_low.n7_i10`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n7_i10 :
     Nonempty (Additive (E7Pi 10) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n7_i10
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i11  sha256:b1a804b0a9908946
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i11  sha256:50f7d5379cc768b2
 /-- Atlas table cell `bott_samelson_e678_low.n7_i11`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n7_i11 :
     Nonempty (Additive (E7Pi 11) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n7_i11
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i2  sha256:e89600506e1ca434
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i2  sha256:44d3d9c418f98b17
 /-- Atlas table cell `bott_samelson_e678_low.n7_i2`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n7_i2 :
     Nonempty (Additive (E7Pi 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n7_i2
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i3  sha256:a6711a4605ccadae
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i3  sha256:333786dc469c5342
 /-- Atlas table cell `bott_samelson_e678_low.n7_i3`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n7_i3 :
     Nonempty (Additive (E7Pi 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n7_i3
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i4  sha256:dd23aea625d5f23f
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i4  sha256:c31645907479f31d
 /-- Atlas table cell `bott_samelson_e678_low.n7_i4`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n7_i4 :
     Nonempty (Additive (E7Pi 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n7_i4
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i5  sha256:87a5a6a1e74ae7d0
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i5  sha256:abfdc69cce594340
 /-- Atlas table cell `bott_samelson_e678_low.n7_i5`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n7_i5 :
     Nonempty (Additive (E7Pi 5) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n7_i5
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i6  sha256:1c470685eb503c32
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i6  sha256:56bc770f98549482
 /-- Atlas table cell `bott_samelson_e678_low.n7_i6`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n7_i6 :
     Nonempty (Additive (E7Pi 6) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n7_i6
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i7  sha256:caedb2da2ecdb4b0
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i7  sha256:6fe28c199e7fd033
 /-- Atlas table cell `bott_samelson_e678_low.n7_i7`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n7_i7 :
     Nonempty (Additive (E7Pi 7) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n7_i7
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i8  sha256:5e192d65f6337c2d
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i8  sha256:879d7470a9b6fdda
 /-- Atlas table cell `bott_samelson_e678_low.n7_i8`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n7_i8 :
     Nonempty (Additive (E7Pi 8) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n7_i8
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i9  sha256:24ce17a9cd78c3d5
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n7_i9  sha256:4e9d0127b9b4247c
 /-- Atlas table cell `bott_samelson_e678_low.n7_i9`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n7_i9 :
     Nonempty (Additive (E7Pi 9) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n7_i9
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i10  sha256:06864196bfdf1ea9
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i10  sha256:a9a260fdd4dcb9e7
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i10`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i10 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 10)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i10
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i11  sha256:c78d8552a91adffd
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i11  sha256:142a0762c5c5b284
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i11`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i11 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 11)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i11
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i12  sha256:0c205b7b1cb98210
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i12  sha256:35df8002f3b33419
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i12`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i12 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 12)) ℤ_[2] ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i12
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i13  sha256:8a80d13464ab7def
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i13  sha256:76ea921c099fc09f
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i13`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i13 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 13)) ℤ_[2] ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i13
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i14  sha256:f9d7e6529467d8d7
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i14  sha256:67a712e197aeade9
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i14`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i14 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 14)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i14
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i15  sha256:918addf2a8bf5b76
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i15  sha256:9c840e3c9f54619d
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i15`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i15 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 15)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i15
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i16  sha256:8ea020cb95a89bb1
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i16  sha256:a844110cc7d0172f
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i16`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i16 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 16)) ℤ_[2] ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i16
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i17  sha256:d707b82d8e5444d7
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i17  sha256:ae27df0fc0f36e9a
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i17`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i17 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 17)) ℤ_[2] ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i17
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i18  sha256:629bda11bb643043
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i18  sha256:f5d7596fd2e801f4
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i18`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i18 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 18)) ℤ_[2] ≃+ ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i18
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i19  sha256:9173c3a83680b6fc
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i19  sha256:37cec691de414cc8
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i19`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i19 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 19)) ℤ_[2] ≃+ ℤ_[2] × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i19
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i2  sha256:94ca9b3b3a3cadab
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i2  sha256:09cf30002c1020db
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i2`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i2 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 2)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i2
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i20  sha256:c96a38ba703db078
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i20  sha256:ec32d7de91600ac1
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i20`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i20 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 20)) ℤ_[2] ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i20
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i21  sha256:d6108180ba5904cc
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i21  sha256:f508242e1ed2505a
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i21`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i21 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 21)) ℤ_[2] ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i21
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i22  sha256:08598dd79fbcecd1
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i22  sha256:29a90ea93dd2b2c8
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i22`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i22 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 22)) ℤ_[2] ≃+ ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i22
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i24  sha256:c9175fe87807a5b0
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i24  sha256:f1579021776cc5a8
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i24`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i24 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 24)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i24
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i25  sha256:5ea27c77bf95f54a
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i25  sha256:1d6ec258d4d3d233
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i25`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i25 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 25)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i25
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i3  sha256:2d871b43d98c7b37
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i3  sha256:c3b43f6db1a7a8cb
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i3`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i3 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 3)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i3
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i4  sha256:7125fc395b3b154c
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i4  sha256:09d2d155325754cb
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i4`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i4 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 4)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i4
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i5  sha256:04e2d4f341c97faa
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i5  sha256:1406d4fd2a7b34b4
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i5`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i5 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 5)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i5
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i6  sha256:c126c281be92356c
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i6  sha256:b18600ac092ddd1e
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i6`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i6 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 6)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i6
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i7  sha256:56e395638b573d43
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i7  sha256:a555d2d846475e89
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i7`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i7 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 7)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i7
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i8  sha256:f22f36f8033eeea6
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i8  sha256:cd080b707b0c4596
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i8`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i8 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 8)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i8
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i9  sha256:fcca66fd86952f50
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i9  sha256:bd7ed2fa2cc0dc7c
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i9`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i9 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 9)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i9
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i10  sha256:c80fbc0312a39618
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i10  sha256:490b567cc851bc13
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i10`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i10 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 10)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i10
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i11  sha256:c9259d19f1c2182d
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i11  sha256:c64273efd56cfe40
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i11`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i11 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 11)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i11
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i12  sha256:fb7645727bcdcf54
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i12  sha256:e251c56769121182
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i12`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i12 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 12)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i12
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i13  sha256:3b70e82553f41571
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i13  sha256:1ce9ba459b17ef8b
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i13`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i13 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 13)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i13
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i14  sha256:440b21aed3ebd500
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i14  sha256:dad799ff3a84bae5
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i14`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i14 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 14)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i14
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i15  sha256:72bba80d9d9f1fe6
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i15  sha256:3d9e1e03be89dbb3
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i15`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i15 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 15)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i15
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i16  sha256:bda128ca60545ad6
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i16  sha256:dcf8c441e50d48ca
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i16`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i16 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 16)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i16
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i17  sha256:dd62c0cc4232c642
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i17  sha256:1d5035530d3229fd
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i17`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i17 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 17)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i17
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i18  sha256:8e1515e287508a65
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i18  sha256:0c5fa694130157b5
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i18`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i18 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 18)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i18
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i19  sha256:409f90b27f1cea57
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i19  sha256:15ff1da4e197a99e
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i19`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i19 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 19)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i19
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i20  sha256:4b9287790d8c93d8
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i20  sha256:ba6a980f0052d09c
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i20`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i20 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 20)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i20
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i21  sha256:0c39331622d402da
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i21  sha256:ec6a7ae63bd0281e
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i21`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i21 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 21)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i21
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i22  sha256:c9e6bf4c69d4f349
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i22  sha256:42ce0558234b95b6
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i22`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/27; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/27; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i22 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 22)) ℤ_[3] ≃+ ZMod 27) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i22
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i23  sha256:2ae69e57e9990065
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i23  sha256:716b7105e21d77ef
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i23`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i23 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 23)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i23
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i24  sha256:b26694e9d7ef9101
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i24  sha256:f69aacee17dad7a6
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i24`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i24 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 24)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i24
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i25  sha256:215571ae301a6eaf
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i25  sha256:29c961bc4455a866
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i25`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i25 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 25)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i25
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i27  sha256:bc3ec890ca66e5db
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i27  sha256:102faae9485c0445
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i27`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i27 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 27)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i27
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i28  sha256:9c58ee4822e28298
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i28  sha256:e1cbcb61764ae2e5
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i28`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i28 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 28)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i28
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i29  sha256:df0a8283a1927705
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i29  sha256:a58fff09172ab12e
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i29`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i29 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 29)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i29
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i3  sha256:89e8739f9371c375
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i3  sha256:c212955720755d5f
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i3`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i3 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 3)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i3
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i30  sha256:3957955ed3762e32
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i30  sha256:88a9a3bd1c266b18
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i30`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/27 + Z/9; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/27 + Z/9; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i30 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 30)) ℤ_[3] ≃+ ZMod 27 × ZMod 9) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i30
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i31  sha256:72bc540d4396a720
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i31  sha256:7b52c52c4cfea402
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i31`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i31 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 31)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i31
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i32  sha256:e4d90ecfd7f3b2e8
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i32  sha256:79998933cef5d711
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i32`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i32 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 32)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i32
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i33  sha256:1c5c25803783f4f9
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i33  sha256:5c2f4bef009378d5
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i33`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: (Z/3)^2; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i33 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 33)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i33
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i4  sha256:db927e623d4db0f9
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i4  sha256:f58b14adead77dc0
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i4`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i4 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 4)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i4
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i5  sha256:79a29845d9a38859
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i5  sha256:9229f49ee45c7dad
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i5`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i5 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 5)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i5
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i6  sha256:1d32d092887a3017
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i6  sha256:a1cb9725316a419c
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i6`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i6 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 6)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i6
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i7  sha256:c9a2e6a5fb2acd81
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i7  sha256:ae01ed0928bcade3
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i7`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i7 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 7)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i7
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i8  sha256:dc54f2a04b23ede8
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i8  sha256:7821f543991a9885
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i8`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i8 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 8)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i8
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i9  sha256:f280ddeb4c92e0bf
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n7_i9  sha256:d3c776c446cdba4f
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n7_i9`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n7_i9 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 9)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n7_i9
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i1  sha256:abb87468825b963f
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n6_i1  sha256:d3f441f43cfb1d68
 /-- Atlas table cell `kachi_1968_e678_two_primary.n6_i1`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n6_i1 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 1)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n6_i1
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i1  sha256:41fe08bc8f053e0a
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i1  sha256:bf36ae2818d012a5
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i1`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i1 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 1)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i1
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i1  sha256:ba080ed460bfca99
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i1  sha256:8d69a8b17c3ccb29
 /-- Atlas table cell `bott_samelson_e678_low.n8_i1`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i1 :
     Nonempty (Additive (E8Pi 1) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i1
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i10  sha256:93fef364cda9aefa
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i10  sha256:e4525f2a0e710c6a
 /-- Atlas table cell `bott_samelson_e678_low.n8_i10`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i10 :
     Nonempty (Additive (E8Pi 10) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i10
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i11  sha256:8dba2bb52e60044c
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i11  sha256:11c444bb5b5438cb
 /-- Atlas table cell `bott_samelson_e678_low.n8_i11`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i11 :
     Nonempty (Additive (E8Pi 11) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i11
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i12  sha256:29ef307feb7e1485
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i12  sha256:7c405412f99353ba
 /-- Atlas table cell `bott_samelson_e678_low.n8_i12`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i12 :
     Nonempty (Additive (E8Pi 12) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i12
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i13  sha256:939536df24c000d0
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i13  sha256:9ca3c461f16e45da
 /-- Atlas table cell `bott_samelson_e678_low.n8_i13`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i13 :
     Nonempty (Additive (E8Pi 13) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i13
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i14  sha256:360266df49cc1b94
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i14  sha256:4cf36fbc0acd4fe8
 /-- Atlas table cell `bott_samelson_e678_low.n8_i14`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i14 :
     Nonempty (Additive (E8Pi 14) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i14
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i15  sha256:ea65beed455b3720
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i15  sha256:1a99f3e386fbb66b
 /-- Atlas table cell `bott_samelson_e678_low.n8_i15`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i15 :
     Nonempty (Additive (E8Pi 15) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i15
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i2  sha256:0221c6c967a6d9be
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i2  sha256:b483bc957f2ee3c6
 /-- Atlas table cell `bott_samelson_e678_low.n8_i2`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i2 :
     Nonempty (Additive (E8Pi 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i2
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i3  sha256:9034e072c48f2da6
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i3  sha256:1f00259cd34d7efc
 /-- Atlas table cell `bott_samelson_e678_low.n8_i3`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i3 :
     Nonempty (Additive (E8Pi 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i3
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i4  sha256:a1dd6d7b36748e80
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i4  sha256:ca0912a5825f030c
 /-- Atlas table cell `bott_samelson_e678_low.n8_i4`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i4 :
     Nonempty (Additive (E8Pi 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i4
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i5  sha256:c9dc03a485f91e9e
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i5  sha256:3ee99d551f23c174
 /-- Atlas table cell `bott_samelson_e678_low.n8_i5`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i5 :
     Nonempty (Additive (E8Pi 5) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i5
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i6  sha256:2e6b29c31f9968ff
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i6  sha256:fab902d43fa0b235
 /-- Atlas table cell `bott_samelson_e678_low.n8_i6`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i6 :
     Nonempty (Additive (E8Pi 6) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i6
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i7  sha256:035494691c2730f1
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i7  sha256:3b6bc96708ff2972
 /-- Atlas table cell `bott_samelson_e678_low.n8_i7`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i7 :
     Nonempty (Additive (E8Pi 7) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i7
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i8  sha256:4197dcd0f5aaf283
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i8  sha256:1a7169dbe829c0ed
 /-- Atlas table cell `bott_samelson_e678_low.n8_i8`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i8 :
     Nonempty (Additive (E8Pi 8) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i8
 
--- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i9  sha256:1a67ff2ac18de5fd
+-- ATLAS-STUB-BEGIN: bott_samelson_e678_low.n8_i9  sha256:04bfee654a4e8061
 /-- Atlas table cell `bott_samelson_e678_low.n8_i9`: The first homotopy groups of $`E_6`, $`E_7`, $`E_8` (Bott–Samelson).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/bott_samelson_e678_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/bott_samelson_e678_low/). -/
 theorem bott_samelson_e678_low.n8_i9 :
     Nonempty (Additive (E8Pi 9) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bott_samelson_e678_low.n8_i9
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i1  sha256:6c75330227f72fe6
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i1  sha256:cc7b65e46ea880e4
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i1`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i1 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 1)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i1
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i10  sha256:2cc0ebb3ed0a7c70
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i10  sha256:bb7fde2173ab4020
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i10`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i10 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 10)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i10
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i11  sha256:c9ca8bb4a15d067b
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i11  sha256:3a2880cabea598f8
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i11`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i11 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 11)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i11
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i12  sha256:336ed115b1294933
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i12  sha256:9476fd29046915b1
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i12`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i12 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 12)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i12
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i13  sha256:ddadd0f248350f14
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i13  sha256:807837e3c48cc101
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i13`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i13 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 13)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i13
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i14  sha256:3db3f8c69e78a964
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i14  sha256:71af522e7959645e
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i14`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i14 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 14)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i14
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i15  sha256:2478b7b934a89238
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i15  sha256:2ca214033ce7c8c5
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i15`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i15 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 15)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i15
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i16  sha256:a493e5e9ef61c15e
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i16  sha256:b580b8c70d1e6cfe
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i16`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i16 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 16)) ℤ_[2] ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i16
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i17  sha256:a4194244358171a6
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i17  sha256:d12d032652b07b76
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i17`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i17 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 17)) ℤ_[2] ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i17
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i18  sha256:a5c9098b52b7eb23
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i18  sha256:f5e197a82d679204
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i18`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i18 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 18)) ℤ_[2] ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i18
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i19  sha256:85fe0fb1b611cdc5
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i19  sha256:f6ad22c187c2e70f
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i19`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i19 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 19)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i19
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i2  sha256:37abbac71d7bc610
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i2  sha256:d036902a3df0739b
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i2`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i2 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 2)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i2
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i20  sha256:9169db777f589583
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i20  sha256:7ba9f27e7dff9a74
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i20`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i20 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 20)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i20
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i21  sha256:2eb44187d677fdee
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i21  sha256:342602ce2b83dfc1
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i21`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i21 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 21)) ℤ_[2] ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i21
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i22  sha256:f28057463c16647a
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i22  sha256:be881d4d5651fb10
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i22`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i22 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 22)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i22
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i23  sha256:cee5816563bf8e00
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i23  sha256:96681ec40441a3f7
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i23`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i23 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 23)) ℤ_[2] ≃+ ℤ_[2] × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i23
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i24  sha256:2bd3d45d37100015
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i24  sha256:c3eacad937f814a2
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i24`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i24 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 24)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i24
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i25  sha256:aed7ebfa0fe8c466
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i25  sha256:269b47a3827279a8
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i25`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i25 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 25)) ℤ_[2] ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i25
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i26  sha256:5e0bc0fc62d561d1
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i26  sha256:dbd1086e41228eaf
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i26`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i26 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 26)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i26
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i27  sha256:f56e39bc39e6ed69
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i27  sha256:2d7274a371215eb3
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i27`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i27 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 27)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i27
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i28  sha256:41058ef46a17b94c
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i28  sha256:0f6ac3d1c52db5c5
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i28`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i28 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 28)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i28
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i3  sha256:16353329d48f08b0
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i3  sha256:6139f5130ff2bd19
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i3`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i3 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 3)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i3
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i4  sha256:cfe260a0f5eff7a4
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i4  sha256:ee6a1b65900df13b
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i4`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i4 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 4)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i4
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i5  sha256:0ce9c2bd842b8ae5
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i5  sha256:80235620d776cfce
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i5`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i5 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 5)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i5
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i6  sha256:f9fa886a7b3b75be
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i6  sha256:06ab07cefc2fdd17
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i6`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i6 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 6)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i6
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i7  sha256:a17b0197a22fae99
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i7  sha256:fe7958e7ca52000c
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i7`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i7 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 7)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i7
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i8  sha256:6ec2ab81c1d1109e
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i8  sha256:5b3656ed4b40ae12
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i8`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i8 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 8)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i8
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i9  sha256:94285c00f160452b
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n8_i9  sha256:736c116600e0d8f5
 /-- Atlas table cell `kachi_1968_e678_two_primary.n8_i9`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n8_i9 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 9)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n8_i9
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i10  sha256:e5f08ad8d0f831c4
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i10  sha256:a41e79617c2bbcb5
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i10`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i10 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 10)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i10
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i11  sha256:144831ccdb18b136
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i11  sha256:a12a4ddc6b262a4c
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i11`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i11 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 11)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i11
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i12  sha256:756fa24c8507c94f
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i12  sha256:d23da916dd6bba27
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i12`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i12 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 12)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i12
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i13  sha256:bc27746652838259
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i13  sha256:c73d847ec8a64dc0
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i13`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i13 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 13)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i13
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i14  sha256:687d76921253e50b
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i14  sha256:c5c5dc3dec69ce5c
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i14`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i14 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 14)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i14
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i15  sha256:bd699dd5142228eb
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i15  sha256:4bb8a79a30956453
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i15`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i15 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 15)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i15
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i16  sha256:fa5498056bc0848f
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i16  sha256:cfcf04a57a58aa83
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i16`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i16 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 16)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i16
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i17  sha256:0b8b04e2020dab01
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i17  sha256:5c8e84630a48a8fd
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i17`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i17 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 17)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i17
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i18  sha256:00238ab744cd1243
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i18  sha256:31f511453032da34
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i18`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i18 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 18)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i18
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i19  sha256:c98a8a03a36cf840
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i19  sha256:a580fe69a461c9c2
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i19`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i19 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 19)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i19
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i20  sha256:fac5dee9892dcb0f
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i20  sha256:66af310121291248
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i20`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i20 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 20)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i20
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i21  sha256:d7a8ba6d8cbf64c3
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i21  sha256:79a597d3805a8560
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i21`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i21 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 21)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i21
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i22  sha256:fa67a640d7b371bc
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i22  sha256:509a2f9cdfcd643e
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i22`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i22 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 22)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i22
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i23  sha256:55ff455164fa3831
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i23  sha256:ae100cb3a53cd23b
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i23`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i23 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 23)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i23
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i24  sha256:cdd0186d9a83b6e8
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i24  sha256:5ccf934eaf1eb45e
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i24`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i24 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 24)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i24
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i25  sha256:e3bbe4ee2ac70350
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i25  sha256:01c723edc5cfef8e
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i25`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i25 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 25)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i25
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i26  sha256:40d9a8a91a47b8a3
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i26  sha256:c1ebc5502e98cb7d
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i26`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i26 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 26)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i26
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i27  sha256:96b41fbd951a7d2e
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i27  sha256:a70409215376df4e
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i27`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i27 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 27)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i27
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i28  sha256:a7d9caa8fc899e68
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i28  sha256:202987a99b06fbcd
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i28`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i28 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 28)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i28
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i29  sha256:a15a6fe2ed71e0c0
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i29  sha256:b12670946dfe237f
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i29`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i29 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 29)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i29
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i3  sha256:f3cdc48b4ddcfdc7
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i3  sha256:a136dea1db22c2e0
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i3`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i3 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 3)) ℤ_[3] ≃+ ℤ_[3]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i3
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i30  sha256:63233297d5e0ea63
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i30  sha256:2b1c360cb4cc638f
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i30`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/27; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/27; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i30 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 30)) ℤ_[3] ≃+ ZMod 27) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i30
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i31  sha256:c3ba8e412da443f3
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i31  sha256:eee3d37b4fc835be
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i31`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i31 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 31)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i31
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i32  sha256:67585e3007108b54
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i32  sha256:3733bc0881cc89d6
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i32`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i32 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 32)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i32
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i33  sha256:dacf2da0c9e989cb
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i33  sha256:6ec3a8bb61b98023
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i33`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: Z/3; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i33 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 33)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i33
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i34  sha256:bc9d05825b514a0e
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i34  sha256:d23faf1a20729749
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i34`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i34 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 34)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i34
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i35  sha256:df35fd21e3c80d96
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i35  sha256:9c996eb623018d04
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i35`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: `Z_3 + Z/3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: `Z_3 + Z/3`; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i35 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 35)) ℤ_[3] ≃+ ℤ_[3] × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i35
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i36  sha256:d281307630f924b7
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i36  sha256:f834063ed7e8b9a2
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i36`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i36 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 36)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i36
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i4  sha256:0f2c9c2a08243b36
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i4  sha256:26cc32a6c795e6a1
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i4`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i4 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 4)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i4
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i5  sha256:997ec6c7362820c2
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i5  sha256:f8f50cb3dba4b8ef
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i5`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i5 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 5)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i5
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i6  sha256:2b8a586cd06b8e78
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i6  sha256:6000ea7dc43d65a8
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i6`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i6 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 6)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i6
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i7  sha256:b19b8e59b3c53a59
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i7  sha256:533073944491b794
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i7`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i7 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 7)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i7
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i8  sha256:43d2e5f6e058ff22
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i8  sha256:c1deb7b9a893b732
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i8`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i8 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 8)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i8
 
--- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i9  sha256:933ef279abbca2d7
+-- ATLAS-STUB-BEGIN: kachi_mimura_1999_three_primary.n8_i9  sha256:f42708b990c856dc
 /-- Atlas table cell `kachi_mimura_1999_three_primary.n8_i9`: 3-primary parts of $`G_2` to $`E_8` (Kachi–Mimura 1999).
 Status `proved`; verification `citation_checked`; base 3-primary part (3-completed) (requires: none).
-Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_mimura_1999_three_primary/). -/
+Value: 0; completed at 3: the cell is `G ⊗ ℤ_[3]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_mimura_1999_three_primary/). -/
 theorem kachi_mimura_1999_three_primary.n8_i9 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 9)) ℤ_[3] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mimura_1999_three_primary.n8_i9
 
--- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i23  sha256:30d67ff86a500cf7
+-- ATLAS-STUB-BEGIN: kachi_1968_e678_two_primary.n7_i23  sha256:209291534db9cab0
 /-- Atlas table cell `kachi_1968_e678_two_primary.n7_i23`: 2-primary parts of $`\pi_i(E_6)`, $`\pi_i(E_7)`, $`\pi_i(E_8)` (Kachi 1968).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + (Z/2)^2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/kachi_1968_e678_two_primary/). -/
+Value: `Z_2 + (Z/2)^2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/kachi_1968_e678_two_primary/). -/
 theorem kachi_1968_e678_two_primary.n7_i23 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 23)) ℤ_[2] ≃+ ℤ_[2] × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_1968_e678_two_primary.n7_i23
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i10  sha256:7e1d1bd19a5d0781
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i10  sha256:d7d4bb8bffa86e1f
 /-- Atlas table cell `e6_integral_from_primary_parts.n6_i10`: $`E_6` in degrees 10 to 22, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e6_integral_from_primary_parts/). -/
 theorem e6_integral_from_primary_parts.n6_i10 :
     Nonempty (Additive (E6Pi 10) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i10
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i11  sha256:cd04a14f65234111
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i11  sha256:d74e9ac8d160ce86
 /-- Atlas table cell `e6_integral_from_primary_parts.n6_i11`: $`E_6` in degrees 10 to 22, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e6_integral_from_primary_parts/). -/
 theorem e6_integral_from_primary_parts.n6_i11 :
     Nonempty (Additive (E6Pi 11) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i11
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i12  sha256:2349d1530447d714
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i12  sha256:95b0e48177735a07
 /-- Atlas table cell `e6_integral_from_primary_parts.n6_i12`: $`E_6` in degrees 10 to 22, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/). -/
+Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e6_integral_from_primary_parts/). -/
 theorem e6_integral_from_primary_parts.n6_i12 :
     Nonempty (Additive (E6Pi 12) ≃+ ZMod 12) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i12
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i13  sha256:b7157fba249f8576
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i13  sha256:09e8ef1a360c10b0
 /-- Atlas table cell `e6_integral_from_primary_parts.n6_i13`: $`E_6` in degrees 10 to 22, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e6_integral_from_primary_parts/). -/
 theorem e6_integral_from_primary_parts.n6_i13 :
     Nonempty (Additive (E6Pi 13) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i13
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i14  sha256:d4801d312a24e216
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i14  sha256:3b687326999cf05c
 /-- Atlas table cell `e6_integral_from_primary_parts.n6_i14`: $`E_6` in degrees 10 to 22, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e6_integral_from_primary_parts/). -/
 theorem e6_integral_from_primary_parts.n6_i14 :
     Nonempty (Additive (E6Pi 14) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i14
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i15  sha256:1954df1df9e4910c
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i15  sha256:05dd7fdd98993ddd
 /-- Atlas table cell `e6_integral_from_primary_parts.n6_i15`: $`E_6` in degrees 10 to 22, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e6_integral_from_primary_parts/). -/
 theorem e6_integral_from_primary_parts.n6_i15 :
     Nonempty (Additive (E6Pi 15) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i15
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i16  sha256:bcb4563c8ee9d917
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i16  sha256:125251c1588a9278
 /-- Atlas table cell `e6_integral_from_primary_parts.n6_i16`: $`E_6` in degrees 10 to 22, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e6_integral_from_primary_parts/). -/
 theorem e6_integral_from_primary_parts.n6_i16 :
     Nonempty (Additive (E6Pi 16) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i16
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i17  sha256:f6a22ccf1b99f279
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i17  sha256:be4b04f461d12eed
 /-- Atlas table cell `e6_integral_from_primary_parts.n6_i17`: $`E_6` in degrees 10 to 22, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e6_integral_from_primary_parts/). -/
 theorem e6_integral_from_primary_parts.n6_i17 :
     Nonempty (Additive (E6Pi 17) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i17
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i18  sha256:ce09796d6174f456
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i18  sha256:2c34ed9aa1f62251
 /-- Atlas table cell `e6_integral_from_primary_parts.n6_i18`: $`E_6` in degrees 10 to 22, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/720 + Z/6. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/). -/
+Value: Z/720 + Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e6_integral_from_primary_parts/). -/
 theorem e6_integral_from_primary_parts.n6_i18 :
     Nonempty (Additive (E6Pi 18) ≃+ ZMod 720 × ZMod 6) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i18
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i19  sha256:855e861acee2accc
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i19  sha256:90a7eb67c5b3a89c
 /-- Atlas table cell `e6_integral_from_primary_parts.n6_i19`: $`E_6` in degrees 10 to 22, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/). -/
+Value: Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e6_integral_from_primary_parts/). -/
 theorem e6_integral_from_primary_parts.n6_i19 :
     Nonempty (Additive (E6Pi 19) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i19
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i20  sha256:4083066e6ad44778
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i20  sha256:2e6698afcb3cdfc6
 /-- Atlas table cell `e6_integral_from_primary_parts.n6_i20`: $`E_6` in degrees 10 to 22, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/1512. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/). -/
+Value: Z/1512. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e6_integral_from_primary_parts/). -/
 theorem e6_integral_from_primary_parts.n6_i20 :
     Nonempty (Additive (E6Pi 20) ≃+ ZMod 1512) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i20
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i21  sha256:972b28128e58786b
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i21  sha256:be34ac840c351870
 /-- Atlas table cell `e6_integral_from_primary_parts.n6_i21`: $`E_6` in degrees 10 to 22, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/). -/
+Value: (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e6_integral_from_primary_parts/). -/
 theorem e6_integral_from_primary_parts.n6_i21 :
     Nonempty (Additive (E6Pi 21) ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i21
 
--- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i22  sha256:a56e1c1f3d6249f9
+-- ATLAS-STUB-BEGIN: e6_integral_from_primary_parts.n6_i22  sha256:59084b0455555a86
 /-- Atlas table cell `e6_integral_from_primary_parts.n6_i22`: $`E_6` in degrees 10 to 22, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/27 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e6_integral_from_primary_parts/). -/
+Value: Z/27 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e6_integral_from_primary_parts/). -/
 theorem e6_integral_from_primary_parts.n6_i22 :
     Nonempty (Additive (E6Pi 22) ≃+ ZMod 27 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e6_integral_from_primary_parts.n6_i22
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i10  sha256:0a2cd5a4d2d8531f
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i10  sha256:fda2856ac147e32e
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i10`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i10 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 10)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i10
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i11  sha256:0afc4e55de8788a6
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i11  sha256:26e0f43b5bd5ef5e
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i11`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i11 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 11)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i11
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i12  sha256:09efa13ceb93014f
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i12  sha256:d06fdeef58679721
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i12`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i12 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 12)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i12
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i13  sha256:b667082d8f6b8625
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i13  sha256:9710173c7d795fa0
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i13`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i13 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 13)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i13
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i14  sha256:336b43c8ada5c279
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i14  sha256:9a25f6159aee1ed1
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i14`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i14 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 14)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i14
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i15  sha256:815e6c81352f6ad6
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i15  sha256:ffe0a411e1c62b15
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i15`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i15 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 15)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i15
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i16  sha256:2c7f537233f631dd
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i16  sha256:08c19b05bd1d9ab6
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i16`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i16 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 16)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i16
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i17  sha256:1b08e6a9aaa169e0
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i17  sha256:acf74efbe8a4d001
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i17`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i17 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 17)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i17
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i18  sha256:f4e2d6e521be4d1e
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i18  sha256:e4fdf28db2d4930e
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i18`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z/5; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z/5; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i18 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 18)) (Localization.Away (6 : ℤ)) ≃+ ZMod 5) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i18
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i19  sha256:d2f2a2a8e7de7086
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i19  sha256:5b6c03f87e821783
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i19`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i19 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 19)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i19
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i20  sha256:91d8b7a7848b0fb5
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i20  sha256:449ab1e8096bde22
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i20`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i20 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 20)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i20
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i21  sha256:163e360629968f97
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i21  sha256:ec2936c69fcb66d4
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i21`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i21 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 21)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i21
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i22  sha256:f604b496f356c36d
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i22  sha256:602c5937d1aef292
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i22`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i22 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 22)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i22
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i23  sha256:56efb9642ffaa520
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i23  sha256:aafff8b971465acc
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i23`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i23 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 23)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i23
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i24  sha256:94faced81dc30681
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i24  sha256:e930ca6be80ef6ce
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i24`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i24 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 24)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i24
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i25  sha256:7931e7cb0ea65631
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i25  sha256:33dd1319029033b5
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i25`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i25 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 25)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i25
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i26  sha256:2c7686b1ffbe7bd0
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i26  sha256:a1fb9b4da23739b1
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i26`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z/5 + Z/7 + Z/13; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z/5 + Z/7 + Z/13; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i26 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 26)) (Localization.Away (6 : ℤ)) ≃+ ZMod 5 × ZMod 7 × ZMod 13) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i26
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i27  sha256:61beb8c4245642be
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i27  sha256:298e7344ec722101
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i27`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i27 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 27)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i27
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i28  sha256:8d9e99dbf872da34
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i28  sha256:7c2afb478c0742c8
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i28`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i28 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 28)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i28
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i29  sha256:3a3f55f08ca710c4
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i29  sha256:10e0063a12d05e57
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i29`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i29 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 29)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i29
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i3  sha256:9a3b0f8242806ed3
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i3  sha256:4f7789dcd5842579
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i3`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i3 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 3)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact nonempty_tensor_of_int _ f4Pi_three
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i3
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i30  sha256:d3119294dcae1550
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i30  sha256:278b76321ac8fa12
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i30`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z/25 + Z/11; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z/25 + Z/11; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i30 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 30)) (Localization.Away (6 : ℤ)) ≃+ ZMod 25 × ZMod 11) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i30
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i31  sha256:25125b2c0107ab8b
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i31  sha256:9c43bf06d45581c2
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i31`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i31 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 31)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i31
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i32  sha256:0555c1fa321c122a
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i32  sha256:1f178a6db2deac63
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i32`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i32 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 32)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i32
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i33  sha256:fa0d31565c0dd4c5
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i33  sha256:f17a493bc8fcbf58
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i33`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i33 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 33)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i33
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i4  sha256:bc4a917b8b6f9ea6
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i4  sha256:0bbc27e97532d515
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i4`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i4 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 4)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact nonempty_tensor_of_unit _ f4Pi_four
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i4
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i5  sha256:a3affa98661d2edc
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i5  sha256:582d49afd8c69fff
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i5`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i5 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 5)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact nonempty_tensor_of_unit _ f4Pi_five
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i5
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i6  sha256:a3cdc3b5283818a7
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i6  sha256:bb2ccc4a8049635a
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i6`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i6 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 6)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i6
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i7  sha256:b315c2909a3f026e
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i7  sha256:080c12bb5b4fe49f
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i7`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i7 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 7)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i7
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i8  sha256:a06308bfac65868e
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i8  sha256:cda8c366207b64d7
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i8`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i8 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 8)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i8
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i9  sha256:0e1f3f38e54447b7
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n4_i9  sha256:3d6f2b4b0389ed57
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n4_i9`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n4_i9 :
     Nonempty (TensorProduct ℤ (Additive (F4Pi 9)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n4_i9
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i10  sha256:2dc438a7c2f5fcfc
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i10  sha256:b7fe8da9aed00351
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i10`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i10 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 10)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i10
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i11  sha256:1ead76378581e549
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i11  sha256:597dba8fa784dc74
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i11`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i11 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 11)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i11
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i12  sha256:5bdd34b5fc2f4dbb
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i12  sha256:514890f734d2ea81
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i12`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i12 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 12)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i12
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i13  sha256:1e1d882ed55e4e4c
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i13  sha256:52780daccfd95ef8
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i13`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i13 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 13)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i13
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i14  sha256:f868183fece98d84
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i14  sha256:4ad348f9af19e9b4
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i14`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i14 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 14)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i14
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i15  sha256:362761f0ea0f4a23
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i15  sha256:d76afbe314ea97f9
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i15`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i15 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 15)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i15
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i16  sha256:79770b30a0f81cba
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i16  sha256:152114d195d827dc
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i16`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i16 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 16)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i16
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i17  sha256:48c3e03e71511056
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i17  sha256:644fb4266f66e62f
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i17`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i17 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 17)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i17
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i18  sha256:443a0a1bc76b9edf
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i18  sha256:386158740c1ca185
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i18`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z/5; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z/5; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i18 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 18)) (Localization.Away (6 : ℤ)) ≃+ ZMod 5) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i18
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i19  sha256:210c05bcd7cf0ab8
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i19  sha256:dd5ce57401ecb451
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i19`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i19 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 19)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i19
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i20  sha256:4271482750c5d332
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i20  sha256:7260cba4cf265b0e
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i20`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z/7; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z/7; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i20 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 20)) (Localization.Away (6 : ℤ)) ≃+ ZMod 7) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i20
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i21  sha256:17821b244d924d4d
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i21  sha256:741724e26dadff70
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i21`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i21 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 21)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i21
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i22  sha256:678d601f7ad75430
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i22  sha256:5c42a32633559062
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i22`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i22 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 22)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i22
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i23  sha256:05b8b503144ae624
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i23  sha256:a7cf2db9c4fb5d6a
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i23`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i23 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 23)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i23
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i24  sha256:35b898f3cc1d5f1f
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i24  sha256:b47db2ac1d7790e8
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i24`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z/25; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z/25; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i24 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 24)) (Localization.Away (6 : ℤ)) ≃+ ZMod 25) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i24
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i25  sha256:703899d5e1696c81
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i25  sha256:260f0a78185f7b61
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i25`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i25 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 25)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i25
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i26  sha256:319849d9bfa51531
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i26  sha256:7e25a21d1e8bbff4
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i26`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z/5 + Z/7 + Z/13; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z/5 + Z/7 + Z/13; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i26 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 26)) (Localization.Away (6 : ℤ)) ≃+ ZMod 5 × ZMod 7 × ZMod 13) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i26
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i27  sha256:2a6f4cab6ece471d
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i27  sha256:10654aff4a9e1567
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i27`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i27 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 27)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i27
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i28  sha256:47d213aa5f9be751
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i28  sha256:0a22fb92478b8269
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i28`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z/7 + Z/11; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z/7 + Z/11; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i28 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 28)) (Localization.Away (6 : ℤ)) ≃+ ZMod 7 × ZMod 11) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i28
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i29  sha256:e2e970a398d11d26
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i29  sha256:8cf051d81343432b
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i29`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i29 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 29)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i29
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i3  sha256:0de29cbcab71f7b5
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i3  sha256:26e70be3c548b701
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i3`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i3 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 3)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i3
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i30  sha256:94a4aa7f0279bc70
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i30  sha256:b452da7556d537ed
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i30`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z/25 + Z/11; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z/25 + Z/11; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i30 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 30)) (Localization.Away (6 : ℤ)) ≃+ ZMod 25 × ZMod 11) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i30
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i31  sha256:17e000582960a65b
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i31  sha256:c4f9191584f4ea57
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i31`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i31 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 31)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i31
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i4  sha256:805a4b57ed3f335c
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i4  sha256:a035bb489343e255
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i4`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i4 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 4)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i4
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i5  sha256:5a3815737af9eedc
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i5  sha256:dea7281f0df3b521
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i5`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i5 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 5)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i5
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i6  sha256:62802f0713b663ce
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i6  sha256:58677389fd598df4
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i6`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i6 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 6)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i6
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i7  sha256:0ed2bd0576936b0d
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i7  sha256:82f3e465d593aee0
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i7`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i7 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 7)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i7
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i8  sha256:31f33fc795369f01
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i8  sha256:f0273c1528839902
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i8`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i8 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 8)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i8
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i9  sha256:6a86e4bac171d88d
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_5.n6_i9  sha256:d6ae9285318194e5
 /-- Atlas table cell `mimura_toda_1970_p_geq_5.n6_i9`: Components at the primes $`p\geq5` of $`F_4` and $`E_6` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_5/). -/
 theorem mimura_toda_1970_p_geq_5.n6_i9 :
     Nonempty (TensorProduct ℤ (Additive (E6Pi 9)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_5.n6_i9
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i10  sha256:9ae2a49d918637ef
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i10  sha256:efa4e03bb379ff76
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i10`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i10 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 10)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i10
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i11  sha256:fd39006faa75de95
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i11  sha256:136bb77f806f2197
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i11`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i11 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 11)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i11
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i12  sha256:ff123b9a76e52a87
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i12  sha256:679844e88a9b87b2
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i12`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i12 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 12)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i12
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i13  sha256:0d846879fb4dfef0
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i13  sha256:679600cc3f491415
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i13`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i13 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 13)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i13
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i14  sha256:2ef8a84200b2885b
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i14  sha256:4024048253cb214a
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i14`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i14 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 14)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i14
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i15  sha256:759140699d4ef3e5
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i15  sha256:380883bc20a4b10c
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i15`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i15 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 15)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i15
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i16  sha256:305b20990aee3f32
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i16  sha256:d9aedd56d1ba3a99
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i16`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i16 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 16)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i16
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i17  sha256:1119fea28cf2ac74
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i17  sha256:082255eed19c6c30
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i17`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i17 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 17)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i17
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i18  sha256:6279a340954c52ee
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i18  sha256:3ae9fce4f07996b1
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i18`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i18 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 18)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i18
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i19  sha256:f7fb927cf8bf2349
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i19  sha256:439980e3fa337777
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i19`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i19 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 19)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i19
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i20  sha256:226d579ab28e8118
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i20  sha256:dd1380d6e86a58c5
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i20`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i20 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 20)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i20
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i21  sha256:f0af903e2cb495b7
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i21  sha256:fcbe2684c88fea38
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i21`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i21 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 21)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i21
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i22  sha256:260d9ab3bfe908d6
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i22  sha256:bed664889b9edac1
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i22`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i22 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 22)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i22
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i23  sha256:c35afb644615b446
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i23  sha256:4aa3e6668e46545e
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i23`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i23 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 23)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i23
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i24  sha256:57642ddee78dcead
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i24  sha256:cddd3d90461df273
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i24`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i24 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 24)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i24
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i25  sha256:b4842228e910a013
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i25  sha256:5f34684ff61578bd
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i25`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i25 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 25)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i25
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i26  sha256:b9bf8f95842d59f3
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i26  sha256:b1b02fa581815954
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i26`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i26 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 26)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i26
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i27  sha256:20e8f729da0e7b22
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i27  sha256:c9048cc9f995241f
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i27`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i27 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 27)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i27
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i28  sha256:b1b92d24092420f7
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i28  sha256:d246b9547ddceb93
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i28`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i28 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 28)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i28
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i29  sha256:d4c51d8215bb0d90
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i29  sha256:5476b2b95217afaf
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i29`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i29 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 29)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i29
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i3  sha256:31e0e622f95c9504
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i3  sha256:1e7f8f4bc886b01d
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i3`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i3 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 3)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i3
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i30  sha256:f9f9bb7200a2d562
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i30  sha256:69cc64fb249b9e1b
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i30`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z/11; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z/11; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i30 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 30)) (Localization.Away (210 : ℤ)) ≃+ ZMod 11) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i30
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i31  sha256:aa5c57cf81bf98df
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i31  sha256:d99c8fdaf3a99360
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i31`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i31 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 31)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i31
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i32  sha256:f98474c8d492405c
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i32  sha256:b467352ccb0ce05b
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i32`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i32 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 32)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i32
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i33  sha256:b5702c085a1db9cd
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i33  sha256:ab011392cb5e5589
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i33`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i33 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 33)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i33
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i34  sha256:0e4ba2b28bd178c8
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i34  sha256:e1f9e6673b52b610
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i34`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i34 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 34)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i34
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i35  sha256:e9cc49826a56ef2a
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i35  sha256:b46d4fdff0b9b57b
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i35`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i35 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 35)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i35
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i36  sha256:cac65c85fcb09569
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i36  sha256:457608a3e107c83f
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i36`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i36 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 36)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i36
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i37  sha256:39fbb1c1f4cecb2b
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i37  sha256:02009480c05f1ba4
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i37`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i37 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 37)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i37
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i38  sha256:692d44811bd3fb13
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i38  sha256:3c58790574da140d
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i38`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z/11 + Z/13 + Z/19; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z/11 + Z/13 + Z/19; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i38 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 38)) (Localization.Away (210 : ℤ)) ≃+ ZMod 11 × ZMod 13 × ZMod 19) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i38
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i39  sha256:80a2674032ccd9a7
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i39  sha256:0b41e0c3966858e0
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i39`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i39 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 39)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i39
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i4  sha256:69642dbc14b9b9b1
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i4  sha256:16594b590c8f0f1b
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i4`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i4 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 4)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i4
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i40  sha256:dedc3b925daf03d2
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i40  sha256:062aa856b8de7256
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i40`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i40 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 40)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i40
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i41  sha256:efd9356c49d7cba6
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i41  sha256:80c4966eb7b2b7b6
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i41`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i41 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 41)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i41
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i5  sha256:4d80f6605e803f0f
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i5  sha256:99239f09b950ac0f
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i5`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i5 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 5)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i5
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i6  sha256:2253ff62c6d24f7f
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i6  sha256:14be4d511b328980
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i6`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i6 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 6)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i6
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i7  sha256:275a8e1ba9a47701
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i7  sha256:db24ebb608f85ea6
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i7`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i7 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 7)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i7
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i8  sha256:b01e0ba1627b5bb2
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i8  sha256:fdf5bf4e896339c2
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i8`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i8 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 8)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i8
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i9  sha256:3817e55b39172155
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n7_i9  sha256:b480ae042c1c4723
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n7_i9`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n7_i9 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 9)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n7_i9
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i10  sha256:3f999d8d1a403863
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i10  sha256:9fabc906b659f6fa
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i10`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i10 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 10)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i10
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i11  sha256:9cc56b43ccd9caae
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i11  sha256:4f11a5801f20e41b
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i11`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i11 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 11)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i11
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i12  sha256:a3ac9174bf243920
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i12  sha256:d20af0226c3ea4b6
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i12`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i12 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 12)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i12
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i13  sha256:be81b90dad938ef8
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i13  sha256:e3cbf93fdfe45646
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i13`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i13 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 13)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i13
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i14  sha256:22ae92f2b2b1f11b
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i14  sha256:769a594f470603c5
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i14`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i14 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 14)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i14
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i15  sha256:358c30227e1e2538
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i15  sha256:11f930ba3f09906d
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i15`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i15 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 15)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i15
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i16  sha256:89f29fb528b3319c
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i16  sha256:9bf849e051a85e07
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i16`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i16 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 16)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i16
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i17  sha256:60848d592c54ba34
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i17  sha256:11ce099a6a36abad
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i17`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i17 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 17)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i17
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i18  sha256:9413c8aca3024140
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i18  sha256:55ed80c1b3336d64
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i18`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i18 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 18)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i18
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i19  sha256:83e308d49cd93ba7
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i19  sha256:f8c9898f97b52c18
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i19`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i19 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 19)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i19
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i20  sha256:706eb5144a286939
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i20  sha256:8a6968a8722e885c
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i20`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i20 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 20)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i20
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i21  sha256:7fa1ee306f92b508
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i21  sha256:2809ce5b6f4883bf
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i21`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i21 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 21)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i21
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i22  sha256:0ead2fc900d662dc
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i22  sha256:83b565ee93d93855
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i22`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i22 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 22)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i22
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i23  sha256:5ca0b1045dd4e4b2
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i23  sha256:b074066369df104d
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i23`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i23 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 23)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i23
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i24  sha256:927ebbd15a3dee18
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i24  sha256:95d0b4051a6110b2
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i24`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i24 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 24)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i24
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i25  sha256:e67a11d3117fc276
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i25  sha256:cbd72f9c5025916c
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i25`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i25 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 25)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i25
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i26  sha256:4c2ae5ace82eea6a
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i26  sha256:5f99da9dcde96db1
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i26`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i26 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 26)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i26
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i27  sha256:336105b6042e709b
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i27  sha256:1f9bb8fe180bff88
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i27`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i27 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 27)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i27
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i28  sha256:a36387180f147431
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i28  sha256:d10c09b994a8c97e
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i28`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i28 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 28)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i28
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i29  sha256:9d6848f33e9450a3
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i29  sha256:1731c484004e2a42
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i29`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i29 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 29)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i29
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i3  sha256:91baeb22dd4a9274
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i3  sha256:c4655bd568a5d1ad
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i3`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i3 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 3)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i3
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i30  sha256:d7a9863756ee7449
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i30  sha256:2c4e591300f0a673
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i30`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i30 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 30)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i30
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i31  sha256:75dd08790350a694
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i31  sha256:2789b275fa46810d
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i31`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i31 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 31)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i31
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i32  sha256:f2ecca8bb2e38fb9
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i32  sha256:4c43f8fcd1e889b9
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i32`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i32 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 32)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i32
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i33  sha256:db54dcdc44cd0a89
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i33  sha256:eec33fd554e58da9
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i33`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i33 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 33)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i33
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i34  sha256:f124bb0bfc23c911
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i34  sha256:b14e89a6c9237ae4
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i34`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i34 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 34)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i34
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i35  sha256:c3783586ee9b8e05
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i35  sha256:6543edb828896970
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i35`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i35 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 35)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i35
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i36  sha256:eda364800ee5db72
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i36  sha256:9fda238c784ac0ef
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i36`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i36 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 36)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i36
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i37  sha256:b626d224db3c1f01
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i37  sha256:67658c4cae477a54
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i37`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i37 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 37)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i37
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i38  sha256:af0a6f45c030be42
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i38  sha256:897fb9054f165cf0
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i38`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i38 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 38)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i38
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i39  sha256:b6bb8f4a8af0c7cb
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i39  sha256:20d550419fe162c7
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i39`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i39 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 39)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i39
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i4  sha256:a6d2c2abeb1d6c51
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i4  sha256:1827f22fc23e938b
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i4`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i4 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 4)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i4
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i40  sha256:c69602e615867f6f
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i40  sha256:01829b92af3a9206
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i40`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i40 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 40)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i40
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i41  sha256:bbe0f2cd48c7a994
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i41  sha256:0300124e1f2fbf09
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i41`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i41 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 41)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i41
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i42  sha256:870cd05be1677e3f
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i42  sha256:6c9da31409814416
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i42`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z/11; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z/11; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i42 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 42)) (Localization.Away (210 : ℤ)) ≃+ ZMod 11) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i42
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i43  sha256:a890f4d787a6b98a
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i43  sha256:f26a35530346258d
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i43`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i43 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 43)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i43
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i44  sha256:a66f95508743f951
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i44  sha256:26ccebe64ba03822
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i44`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i44 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 44)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i44
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i45  sha256:6046d121eb7d6964
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i45  sha256:e268c0bc61c96336
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i45`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i45 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 45)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i45
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i46  sha256:77daa30636384eeb
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i46  sha256:98297ba34f243bf7
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i46`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i46 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 46)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i46
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i47  sha256:055164934ba942d6
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i47  sha256:1c5db372cec5280c
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i47`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i47 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 47)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i47
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i48  sha256:4a216ae3dd04e4d8
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i48  sha256:fa09e78ac0d47057
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i48`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i48 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 48)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i48
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i49  sha256:f91b472327f652b2
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i49  sha256:5f8241b20ca8831c
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i49`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i49 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 49)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i49
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i5  sha256:71e978f9f629c743
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i5  sha256:5601e3e80e3dc861
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i5`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i5 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 5)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i5
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i50  sha256:dcb14667579e7d17
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i50  sha256:4d3b7526c228ef72
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i50`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z/13 + Z/19; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z/13 + Z/19; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i50 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 50)) (Localization.Away (210 : ℤ)) ≃+ ZMod 13 × ZMod 19) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i50
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i51  sha256:5ea1331360b5a67a
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i51  sha256:3bf2631d77ca4208
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i51`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i51 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 51)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i51
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i52  sha256:be928afb7061fcdb
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i52  sha256:201168f486d82da7
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i52`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i52 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 52)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i52
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i53  sha256:cb4c7cfadb1738d9
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i53  sha256:74f87fe15f968370
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i53`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i53 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 53)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i53
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i54  sha256:7a2822ffd72e0052
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i54  sha256:5fba4b029645a056
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i54`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z/121 + Z/17; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z/121 + Z/17; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i54 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 54)) (Localization.Away (210 : ℤ)) ≃+ ZMod 121 × ZMod 17) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i54
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i55  sha256:c5441743c2594cab
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i55  sha256:8891401076f26898
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i55`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i55 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 55)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i55
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i56  sha256:a4843ce647fe6877
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i56  sha256:854f844b3436003d
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i56`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i56 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 56)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i56
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i57  sha256:e313bae6808f02ae
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i57  sha256:2fdc18cfd1985da3
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i57`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i57 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 57)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i57
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i58  sha256:e4f216322a57c8f6
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i58  sha256:767de9daea0ef472
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i58`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i58 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 58)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i58
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i59  sha256:11c9dcc6b438fa34
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i59  sha256:9ec5e76a25c90d57
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i59`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i59 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 59)) (Localization.Away (210 : ℤ)) ≃+ (Localization.Away (210 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i59
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i6  sha256:f56627f77ee576f0
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i6  sha256:907d160f06bc39c2
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i6`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i6 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 6)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i6
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i60  sha256:70b21068ecfbb884
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i60  sha256:0113a8eec3710108
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i60`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i60 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 60)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i60
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i61  sha256:e06a1abe89852a32
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i61  sha256:0ef569402b1870d8
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i61`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i61 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 61)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i61
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i62  sha256:517eb241be02df0a
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i62  sha256:f0db5ee6f7de1840
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i62`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z/11 + Z/169 + Z/19 + Z/31; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z/11 + Z/169 + Z/19 + Z/31; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i62 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 62)) (Localization.Away (210 : ℤ)) ≃+ ZMod 11 × ZMod 169 × ZMod 19 × ZMod 31) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i62
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i63  sha256:4b5cb1888c2249a7
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i63  sha256:cfd2514b9fa1fa50
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i63`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i63 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 63)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i63
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i64  sha256:d50466544bfb4a9d
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i64  sha256:4684b6058b412776
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i64`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i64 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 64)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i64
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i65  sha256:10ae364c227006df
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i65  sha256:de137b4a171dc7cc
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i65`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i65 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 65)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i65
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i66  sha256:c1b156d33e4ad8b7
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i66  sha256:ffb180576e2df43b
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i66`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z/121 + Z/17 + Z/23; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z/121 + Z/17 + Z/23; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i66 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 66)) (Localization.Away (210 : ℤ)) ≃+ ZMod 121 × ZMod 17 × ZMod 23) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i66
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i67  sha256:572fb5e666849031
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i67  sha256:f74669e827fa750f
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i67`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i67 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 67)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i67
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i68  sha256:57952944a013081e
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i68  sha256:85ca92873201cbe9
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i68`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i68 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 68)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i68
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i69  sha256:cfe0a737e351f6e2
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i69  sha256:7cbae9a2737462ce
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i69`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i69 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 69)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i69
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i7  sha256:6dbdb6e7c3748270
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i7  sha256:db4c07f8def8521c
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i7`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i7 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 7)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i7
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i70  sha256:0ababd15ffc6588b
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i70  sha256:c77ab5167e9a5049
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i70`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z/169 + Z/17 + Z/19 + Z/23 + Z/29; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z/169 + Z/17 + Z/19 + Z/23 + Z/29; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i70 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 70)) (Localization.Away (210 : ℤ)) ≃+ ZMod 169 × ZMod 17 × ZMod 19 × ZMod 23 × ZMod 29) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i70
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i71  sha256:81070a05abb23308
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i71  sha256:98f3b9428924f18f
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i71`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i71 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 71)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i71
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i72  sha256:a97829cb139cdc32
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i72  sha256:1b3045b4ddaa8f6d
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i72`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i72 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 72)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i72
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i73  sha256:97759027b6af3038
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i73  sha256:bcba56ffa722b5e3
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i73`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i73 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 73)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i73
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i75  sha256:78b758f8ed707dc3
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i75  sha256:feecb917b03c9f31
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i75`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i75 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 75)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i75
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i76  sha256:f99a60725f5d7d2a
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i76  sha256:05afc65ae0699ae3
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i76`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i76 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 76)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i76
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i77  sha256:ef16bf86ca3ac79e
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i77  sha256:824ba7aa1349ce56
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i77`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i77 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 77)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i77
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i78  sha256:7fba5c3a27543298
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i78  sha256:7b5f1ab2bd1219e6
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i78`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: Z/121 + Z/289 + Z/23 + Z/29; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: Z/121 + Z/289 + Z/23 + Z/29; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i78 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 78)) (Localization.Away (210 : ℤ)) ≃+ ZMod 121 × ZMod 289 × ZMod 23 × ZMod 29) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i78
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i79  sha256:f16ace4e4bc43f21
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i79  sha256:6d838613d41f5d2e
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i79`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i79 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 79)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i79
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i8  sha256:76716c3fe9ccffd3
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i8  sha256:3e7a62fe16a7fc9a
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i8`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i8 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 8)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i8
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i80  sha256:ea6465db928f9175
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i80  sha256:e79b62853e8a54a2
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i80`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i80 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 80)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i80
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i81  sha256:d40ed65e92edaec5
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i81  sha256:487354d26ebd2a91
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i81`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i81 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 81)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i81
 
--- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i9  sha256:f6750cf3a5f80bb9
+-- ATLAS-STUB-BEGIN: mimura_toda_1970_p_geq_11.n8_i9  sha256:b942bfac4d0273c5
 /-- Atlas table cell `mimura_toda_1970_p_geq_11.n8_i9`: Components at the primes $`p\geq11` of $`E_7` and $`E_8` (Mimura–Toda 1970).
 Status `proved`; verification `citation_checked`; base primes ≥ 11 together (2, 3, 5 and 7 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1970_p_geq_11/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/210]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1970_p_geq_11/). -/
 theorem mimura_toda_1970_p_geq_11.n8_i9 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 9)) (Localization.Away (210 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1970_p_geq_11.n8_i9
 
--- ATLAS-STUB-BEGIN: g2_degree_25.n2_i25  sha256:54b9b0e8acfcbc95
+-- ATLAS-STUB-BEGIN: g2_degree_25.n2_i25  sha256:3801ec52269b115c
 /-- Atlas table cell `g2_degree_25.n2_i25`: $`\pi_{25}(G_2)`, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/224 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/g2_degree_25/). -/
+Value: Z/224 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/g2_degree_25/). -/
 theorem g2_degree_25.n2_i25 :
     Nonempty (Additive (G2Pi 25) ≃+ ZMod 224 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: g2_degree_25.n2_i25
 
--- ATLAS-STUB-BEGIN: g2_degrees_26_28_integral.n2_i26  sha256:257ff7d0a95f16a2
+-- ATLAS-STUB-BEGIN: g2_degrees_26_28_integral.n2_i26  sha256:6863586f5c95cd81
 /-- Atlas table cell `g2_degrees_26_28_integral.n2_i26`: $`\pi_{26}(G_2)` and $`\pi_{28}(G_2)`, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/43680 + Z/6. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/g2_degrees_26_28_integral/). -/
+Value: Z/43680 + Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/g2_degrees_26_28_integral/). -/
 theorem g2_degrees_26_28_integral.n2_i26 :
     Nonempty (Additive (G2Pi 26) ≃+ ZMod 43680 × ZMod 6) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: g2_degrees_26_28_integral.n2_i26
 
--- ATLAS-STUB-BEGIN: g2_degrees_26_28_integral.n2_i28  sha256:86ef0e4c4b6e97b0
+-- ATLAS-STUB-BEGIN: g2_degrees_26_28_integral.n2_i28  sha256:485483e58f52c64e
 /-- Atlas table cell `g2_degrees_26_28_integral.n2_i28`: $`\pi_{26}(G_2)` and $`\pi_{28}(G_2)`, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/g2_degrees_26_28_integral/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/g2_degrees_26_28_integral/). -/
 theorem g2_degrees_26_28_integral.n2_i28 :
     Nonempty (Additive (G2Pi 28) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: g2_degrees_26_28_integral.n2_i28
 
--- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n7_i12  sha256:1ae69633fa4d6a25
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n7_i12  sha256:e2c46d0ddf8c4c35
 /-- Atlas table cell `mimura_toda_1991_e7_e8_low.n7_i12`: $`E_7` in degrees 12–15 and $`E_8` in degrees 16–22 (Mimura–Toda 1991).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1991_e7_e8_low/). -/
 theorem mimura_toda_1991_e7_e8_low.n7_i12 :
     Nonempty (Additive (E7Pi 12) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n7_i12
 
--- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n7_i13  sha256:7da574511f58e8a4
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n7_i13  sha256:407e03400b542c12
 /-- Atlas table cell `mimura_toda_1991_e7_e8_low.n7_i13`: $`E_7` in degrees 12–15 and $`E_8` in degrees 16–22 (Mimura–Toda 1991).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1991_e7_e8_low/). -/
 theorem mimura_toda_1991_e7_e8_low.n7_i13 :
     Nonempty (Additive (E7Pi 13) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n7_i13
 
--- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n7_i14  sha256:42d219d1dd6be30d
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n7_i14  sha256:5858dd4f0be1ca44
 /-- Atlas table cell `mimura_toda_1991_e7_e8_low.n7_i14`: $`E_7` in degrees 12–15 and $`E_8` in degrees 16–22 (Mimura–Toda 1991).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1991_e7_e8_low/). -/
 theorem mimura_toda_1991_e7_e8_low.n7_i14 :
     Nonempty (Additive (E7Pi 14) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n7_i14
 
--- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n7_i15  sha256:d1414fd03312ccc0
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n7_i15  sha256:02583cdbafff7ace
 /-- Atlas table cell `mimura_toda_1991_e7_e8_low.n7_i15`: $`E_7` in degrees 12–15 and $`E_8` in degrees 16–22 (Mimura–Toda 1991).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1991_e7_e8_low/). -/
 theorem mimura_toda_1991_e7_e8_low.n7_i15 :
     Nonempty (Additive (E7Pi 15) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n7_i15
 
--- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i16  sha256:fb080ca80d0c19a9
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i16  sha256:8477946691c0f2e4
 /-- Atlas table cell `mimura_toda_1991_e7_e8_low.n8_i16`: $`E_7` in degrees 12–15 and $`E_8` in degrees 16–22 (Mimura–Toda 1991).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1991_e7_e8_low/). -/
 theorem mimura_toda_1991_e7_e8_low.n8_i16 :
     Nonempty (Additive (E8Pi 16) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n8_i16
 
--- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i17  sha256:9f184051cbd33980
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i17  sha256:1274335f87457ef7
 /-- Atlas table cell `mimura_toda_1991_e7_e8_low.n8_i17`: $`E_7` in degrees 12–15 and $`E_8` in degrees 16–22 (Mimura–Toda 1991).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1991_e7_e8_low/). -/
 theorem mimura_toda_1991_e7_e8_low.n8_i17 :
     Nonempty (Additive (E8Pi 17) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n8_i17
 
--- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i18  sha256:6615638b278b608c
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i18  sha256:376a3242d7fbe487
 /-- Atlas table cell `mimura_toda_1991_e7_e8_low.n8_i18`: $`E_7` in degrees 12–15 and $`E_8` in degrees 16–22 (Mimura–Toda 1991).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1991_e7_e8_low/). -/
 theorem mimura_toda_1991_e7_e8_low.n8_i18 :
     Nonempty (Additive (E8Pi 18) ≃+ ZMod 24) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n8_i18
 
--- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i19  sha256:98bd4b1ec8a98f5f
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i19  sha256:6b174c91d4192c0a
 /-- Atlas table cell `mimura_toda_1991_e7_e8_low.n8_i19`: $`E_7` in degrees 12–15 and $`E_8` in degrees 16–22 (Mimura–Toda 1991).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1991_e7_e8_low/). -/
 theorem mimura_toda_1991_e7_e8_low.n8_i19 :
     Nonempty (Additive (E8Pi 19) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n8_i19
 
--- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i20  sha256:1ae30108fb99960d
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i20  sha256:81ff6cfb68bb6965
 /-- Atlas table cell `mimura_toda_1991_e7_e8_low.n8_i20`: $`E_7` in degrees 12–15 and $`E_8` in degrees 16–22 (Mimura–Toda 1991).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1991_e7_e8_low/). -/
 theorem mimura_toda_1991_e7_e8_low.n8_i20 :
     Nonempty (Additive (E8Pi 20) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n8_i20
 
--- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i21  sha256:cfe3adf46c031d76
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i21  sha256:d5e0eedb581344cc
 /-- Atlas table cell `mimura_toda_1991_e7_e8_low.n8_i21`: $`E_7` in degrees 12–15 and $`E_8` in degrees 16–22 (Mimura–Toda 1991).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1991_e7_e8_low/). -/
 theorem mimura_toda_1991_e7_e8_low.n8_i21 :
     Nonempty (Additive (E8Pi 21) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n8_i21
 
--- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i22  sha256:9ede4cfe363e9337
+-- ATLAS-STUB-BEGIN: mimura_toda_1991_e7_e8_low.n8_i22  sha256:e72f86ac41c0fd30
 /-- Atlas table cell `mimura_toda_1991_e7_e8_low.n8_i22`: $`E_7` in degrees 12–15 and $`E_8` in degrees 16–22 (Mimura–Toda 1991).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_toda_1991_e7_e8_low/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_toda_1991_e7_e8_low/). -/
 theorem mimura_toda_1991_e7_e8_low.n8_i22 :
     Nonempty (Additive (E8Pi 22) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1991_e7_e8_low.n8_i22
 
--- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i16  sha256:1199cec814b33378
+-- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i16  sha256:850fcbe8d2fc5fbd
 /-- Atlas table cell `e7_integral_from_primary_parts.n7_i16`: $`E_7` in degrees 16 to 25, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e7_integral_from_primary_parts/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e7_integral_from_primary_parts/). -/
 theorem e7_integral_from_primary_parts.n7_i16 :
     Nonempty (Additive (E7Pi 16) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e7_integral_from_primary_parts.n7_i16
 
--- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i17  sha256:ad5b76e8c8d07ee6
+-- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i17  sha256:0a7ed259a2cbdf55
 /-- Atlas table cell `e7_integral_from_primary_parts.n7_i17`: $`E_7` in degrees 16 to 25, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e7_integral_from_primary_parts/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e7_integral_from_primary_parts/). -/
 theorem e7_integral_from_primary_parts.n7_i17 :
     Nonempty (Additive (E7Pi 17) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e7_integral_from_primary_parts.n7_i17
 
--- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i18  sha256:692e2df399cd9a78
+-- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i18  sha256:7429c1061a41c1ae
 /-- Atlas table cell `e7_integral_from_primary_parts.n7_i18`: $`E_7` in degrees 16 to 25, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e7_integral_from_primary_parts/). -/
+Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e7_integral_from_primary_parts/). -/
 theorem e7_integral_from_primary_parts.n7_i18 :
     Nonempty (Additive (E7Pi 18) ≃+ ZMod 12) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e7_integral_from_primary_parts.n7_i18
 
--- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i19  sha256:216ccea9dee8fd0f
+-- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i19  sha256:5f89aede079b180b
 /-- Atlas table cell `e7_integral_from_primary_parts.n7_i19`: $`E_7` in degrees 16 to 25, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e7_integral_from_primary_parts/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e7_integral_from_primary_parts/). -/
 theorem e7_integral_from_primary_parts.n7_i19 :
     Nonempty (Additive (E7Pi 19) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e7_integral_from_primary_parts.n7_i19
 
--- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i20  sha256:dee7ecd9eed0a482
+-- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i20  sha256:8cb5a0a4c0b0a73f
 /-- Atlas table cell `e7_integral_from_primary_parts.n7_i20`: $`E_7` in degrees 16 to 25, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e7_integral_from_primary_parts/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e7_integral_from_primary_parts/). -/
 theorem e7_integral_from_primary_parts.n7_i20 :
     Nonempty (Additive (E7Pi 20) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e7_integral_from_primary_parts.n7_i20
 
--- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i21  sha256:3021fcfe86541019
+-- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i21  sha256:d7891c385df170e2
 /-- Atlas table cell `e7_integral_from_primary_parts.n7_i21`: $`E_7` in degrees 16 to 25, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e7_integral_from_primary_parts/). -/
+Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e7_integral_from_primary_parts/). -/
 theorem e7_integral_from_primary_parts.n7_i21 :
     Nonempty (Additive (E7Pi 21) ≃+ ZMod 6) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e7_integral_from_primary_parts.n7_i21
 
--- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i22  sha256:97438739217ac933
+-- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i22  sha256:1630670be6f14ad3
 /-- Atlas table cell `e7_integral_from_primary_parts.n7_i22`: $`E_7` in degrees 16 to 25, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/108. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e7_integral_from_primary_parts/). -/
+Value: Z/108. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e7_integral_from_primary_parts/). -/
 theorem e7_integral_from_primary_parts.n7_i22 :
     Nonempty (Additive (E7Pi 22) ≃+ ZMod 108) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e7_integral_from_primary_parts.n7_i22
 
--- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i23  sha256:0b452e2fa02dbae8
+-- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i23  sha256:ba62eadb43205cb2
 /-- Atlas table cell `e7_integral_from_primary_parts.n7_i23`: $`E_7` in degrees 16 to 25, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e7_integral_from_primary_parts/). -/
+Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e7_integral_from_primary_parts/). -/
 theorem e7_integral_from_primary_parts.n7_i23 :
     Nonempty (Additive (E7Pi 23) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e7_integral_from_primary_parts.n7_i23
 
--- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i24  sha256:834318401044141f
+-- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i24  sha256:c65c12b28b11aae8
 /-- Atlas table cell `e7_integral_from_primary_parts.n7_i24`: $`E_7` in degrees 16 to 25, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e7_integral_from_primary_parts/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e7_integral_from_primary_parts/). -/
 theorem e7_integral_from_primary_parts.n7_i24 :
     Nonempty (Additive (E7Pi 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e7_integral_from_primary_parts.n7_i24
 
--- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i25  sha256:1a8c852118c7de4d
+-- ATLAS-STUB-BEGIN: e7_integral_from_primary_parts.n7_i25  sha256:a96d3dd1307e89e6
 /-- Atlas table cell `e7_integral_from_primary_parts.n7_i25`: $`E_7` in degrees 16 to 25, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e7_integral_from_primary_parts/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e7_integral_from_primary_parts/). -/
 theorem e7_integral_from_primary_parts.n7_i25 :
     Nonempty (Additive (E7Pi 25) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e7_integral_from_primary_parts.n7_i25
 
--- ATLAS-STUB-BEGIN: e8_integral_from_primary_parts.n8_i23  sha256:20ce56290fa4fa73
+-- ATLAS-STUB-BEGIN: e8_integral_from_primary_parts.n8_i23  sha256:d97678609fddd28f
 /-- Atlas table cell `e8_integral_from_primary_parts.n8_i23`: $`E_8` in degrees 23 to 28, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e8_integral_from_primary_parts/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e8_integral_from_primary_parts/). -/
 theorem e8_integral_from_primary_parts.n8_i23 :
     Nonempty (Additive (E8Pi 23) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e8_integral_from_primary_parts.n8_i23
 
--- ATLAS-STUB-BEGIN: e8_integral_from_primary_parts.n8_i24  sha256:f5e9006d49cb3b19
+-- ATLAS-STUB-BEGIN: e8_integral_from_primary_parts.n8_i24  sha256:54254852588b259b
 /-- Atlas table cell `e8_integral_from_primary_parts.n8_i24`: $`E_8` in degrees 23 to 28, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e8_integral_from_primary_parts/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e8_integral_from_primary_parts/). -/
 theorem e8_integral_from_primary_parts.n8_i24 :
     Nonempty (Additive (E8Pi 24) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e8_integral_from_primary_parts.n8_i24
 
--- ATLAS-STUB-BEGIN: e8_integral_from_primary_parts.n8_i25  sha256:fd84aacbaf1d7cc2
+-- ATLAS-STUB-BEGIN: e8_integral_from_primary_parts.n8_i25  sha256:8334b7e30c3dfa7b
 /-- Atlas table cell `e8_integral_from_primary_parts.n8_i25`: $`E_8` in degrees 23 to 28, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e8_integral_from_primary_parts/). -/
+Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e8_integral_from_primary_parts/). -/
 theorem e8_integral_from_primary_parts.n8_i25 :
     Nonempty (Additive (E8Pi 25) ≃+ ZMod 6) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e8_integral_from_primary_parts.n8_i25
 
--- ATLAS-STUB-BEGIN: e8_integral_from_primary_parts.n8_i26  sha256:643ba7a1cbd9633f
+-- ATLAS-STUB-BEGIN: e8_integral_from_primary_parts.n8_i26  sha256:365f5afc63709584
 /-- Atlas table cell `e8_integral_from_primary_parts.n8_i26`: $`E_8` in degrees 23 to 28, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e8_integral_from_primary_parts/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e8_integral_from_primary_parts/). -/
 theorem e8_integral_from_primary_parts.n8_i26 :
     Nonempty (Additive (E8Pi 26) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e8_integral_from_primary_parts.n8_i26
 
--- ATLAS-STUB-BEGIN: e8_integral_from_primary_parts.n8_i27  sha256:9187b01f390bfdb4
+-- ATLAS-STUB-BEGIN: e8_integral_from_primary_parts.n8_i27  sha256:a0dc005439963e28
 /-- Atlas table cell `e8_integral_from_primary_parts.n8_i27`: $`E_8` in degrees 23 to 28, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e8_integral_from_primary_parts/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e8_integral_from_primary_parts/). -/
 theorem e8_integral_from_primary_parts.n8_i27 :
     Nonempty (Additive (E8Pi 27) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e8_integral_from_primary_parts.n8_i27
 
--- ATLAS-STUB-BEGIN: e8_integral_from_primary_parts.n8_i28  sha256:9c94318c59b4c182
+-- ATLAS-STUB-BEGIN: e8_integral_from_primary_parts.n8_i28  sha256:8fd79e70af3ff17a
 /-- Atlas table cell `e8_integral_from_primary_parts.n8_i28`: $`E_8` in degrees 23 to 28, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/e8_integral_from_primary_parts/). -/
+Value: Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/e8_integral_from_primary_parts/). -/
 theorem e8_integral_from_primary_parts.n8_i28 :
     Nonempty (Additive (E8Pi 28) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: e8_integral_from_primary_parts.n8_i28
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i10  sha256:93f9e50976725375
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i10  sha256:4c7f548ecac2fc01
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i10`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i10 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 10)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i10
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i11  sha256:d683f310a53eea57
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i11  sha256:538959983497b430
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i11`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i11 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 11)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i11
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i12  sha256:bf3afae1c6d7f372
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i12  sha256:7fa5568a9d3892a7
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i12`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i12 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 12)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i12
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i13  sha256:30723d98441a7377
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i13  sha256:cb8bd81de7ca8aa4
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i13`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i13 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 13)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i13
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i14  sha256:74402972e021e08e
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i14  sha256:e73d105c51ef86c8
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i14`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i14 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 14)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i14
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i15  sha256:1c7306e7c1f43655
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i15  sha256:9ff44228e3d90ae5
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i15`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i15 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 15)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i15
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i16  sha256:518c332c6eb58b9c
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i16  sha256:9a3f99b5cb373125
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i16`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i16 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 16)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i16
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i17  sha256:4f33f037974fbf8a
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i17  sha256:a5191179f8a46983
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i17`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i17 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 17)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i17
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i18  sha256:632422ed2f029fdd
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i18  sha256:b4b10f928a3454be
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i18`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i18 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 18)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i18
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i19  sha256:a6f7a12f1894919d
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i19  sha256:c1b6504cdc8f2ae7
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i19`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i19 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 19)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i19
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i20  sha256:74e175616cbe06db
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i20  sha256:525d1179cc80d71e
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i20`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i20 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 20)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i20
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i21  sha256:42acc6e4a6cf3846
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i21  sha256:e9c1261954d94bbf
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i21`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i21 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 21)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i21
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i22  sha256:226296e2be9ff47b
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i22  sha256:0d28fbd152edb1c3
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i22`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i22 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 22)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i22
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i23  sha256:3bbc2a2719cffa89
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i23  sha256:d042679aa8ae48ca
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i23`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i23 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 23)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i23
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i24  sha256:a6e077f900b71e58
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i24  sha256:c19e81a104e5892b
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i24`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i24 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 24)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i24
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i25  sha256:29cc6b9cb80b6408
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i25  sha256:acb94275b7c043d3
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i25`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i25 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 25)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i25
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i26  sha256:9237c1e4fcbf1b21
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i26  sha256:7cb6cd3980e8c20b
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i26`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i26 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 26)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i26
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i27  sha256:b0172e9cdae86a37
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i27  sha256:987a16608b0992dc
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i27`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i27 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 27)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i27
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i28  sha256:d2f8838e5b895285
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i28  sha256:e334ad4b32e17171
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i28`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i28 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 28)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i28
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i29  sha256:b1ee207b51d7b6b8
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i29  sha256:71e9b3637c0e3159
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i29`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i29 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 29)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i29
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i3  sha256:2794e114b60cd084
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i3  sha256:6d70473bf4605303
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i3`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i3 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 3)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i3
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i30  sha256:c924c7a6d8d2cdd2
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i30  sha256:3b5082c70a08e063
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i30`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z/25 + Z/7 + Z/11; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: Z/25 + Z/7 + Z/11; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i30 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 30)) (Localization.Away (6 : ℤ)) ≃+ ZMod 25 × ZMod 7 × ZMod 11) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i30
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i31  sha256:e3d6d6bd70ee82a7
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i31  sha256:742339d87e58d057
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i31`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i31 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 31)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i31
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i32  sha256:875a993121c95370
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i32  sha256:c27678b2094ed6fd
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i32`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i32 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 32)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i32
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i33  sha256:fb04573c26105ad2
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i33  sha256:c81d3b5481b598df
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i33`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i33 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 33)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i33
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i34  sha256:08760c44d4f4875b
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i34  sha256:21a1e0995f0cc465
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i34`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i34 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 34)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i34
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i35  sha256:f0e47059e3f8da01
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i35  sha256:1d0645de75b8fb86
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i35`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i35 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 35)) (Localization.Away (6 : ℤ)) ≃+ (Localization.Away (6 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i35
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i36  sha256:77a2d0392ef3f747
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i36  sha256:8b292c99642891b3
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i36`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i36 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 36)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i36
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i37  sha256:6fab0ccca910530f
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i37  sha256:36f23e98a9b5420c
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i37`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i37 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 37)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i37
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i38  sha256:a68a7dc7f3d4a0da
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i38  sha256:d5d8bbb67cb6f0ad
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i38`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: Z/25 + Z/49 + Z/11 + Z/13 + Z/19; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: Z/25 + Z/49 + Z/11 + Z/13 + Z/19; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i38 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 38)) (Localization.Away (6 : ℤ)) ≃+ ZMod 25 × ZMod 49 × ZMod 11 × ZMod 13 × ZMod 19) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i38
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i39  sha256:447fd225edfe2ff1
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i39  sha256:e1e531a20e24a16e
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i39`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i39 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 39)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i39
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i4  sha256:9d29f14221a420aa
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i4  sha256:24c02001e7fccfcd
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i4`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i4 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 4)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i4
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i40  sha256:761201a7637a99b4
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i40  sha256:dd2fb6dc74f506b8
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i40`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i40 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 40)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i40
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i41  sha256:b827f9eb0d84c130
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i41  sha256:388fee67975ece0b
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i41`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i41 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 41)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i41
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i5  sha256:9037770b11880444
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i5  sha256:b2e485d7338b207a
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i5`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i5 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 5)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i5
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i6  sha256:0e67b39739eaeec8
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i6  sha256:7a14dd12648f5a0e
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i6`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i6 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 6)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i6
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i7  sha256:ce8777887e57221b
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i7  sha256:459597485eb3c200
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i7`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i7 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 7)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i7
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i8  sha256:433ba10d4d614956
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i8  sha256:236cc5e36678238f
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i8`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i8 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 8)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i8
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i9  sha256:ca7844a7f2ca1689
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e7_p_geq_5.n7_i9  sha256:b87350abc6836b31
 /-- Atlas table cell `mimura_nishida_toda_1977_e7_p_geq_5.n7_i9`: Components at the primes $`p\geq5` of $`E_7`.
 Status `proved`; verification `citation_checked`; base primes ≥ 5 together (2 and 3 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/6]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e7_p_geq_5/). -/
 theorem mimura_nishida_toda_1977_e7_p_geq_5.n7_i9 :
     Nonempty (TensorProduct ℤ (Additive (E7Pi 9)) (Localization.Away (6 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e7_p_geq_5.n7_i9
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i10  sha256:1c71246680e441a7
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i10  sha256:694057d60abdd654
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i10`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i10 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 10)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i10
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i11  sha256:cb238225d7e3a130
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i11  sha256:adc6a62ec2a4a32a
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i11`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i11 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 11)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i11
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i12  sha256:9a39985104165752
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i12  sha256:eb3dedb24e668fee
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i12`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i12 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 12)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i12
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i13  sha256:cd6ad023780f022b
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i13  sha256:082fb2af60796ff2
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i13`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i13 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 13)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i13
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i14  sha256:b31539b151622330
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i14  sha256:dd156909db6b040c
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i14`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i14 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 14)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i14
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i15  sha256:7f89bdcbf154b5a6
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i15  sha256:cf4b3dc19358aca6
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i15`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i15 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 15)) (Localization.Away (30 : ℤ)) ≃+ (Localization.Away (30 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i15
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i16  sha256:c062f8491346eded
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i16  sha256:a00ea466baafa0a2
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i16`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i16 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 16)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i16
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i17  sha256:4970696b82bbcf47
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i17  sha256:8975619bc9dc8a2e
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i17`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i17 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 17)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i17
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i18  sha256:a8e5169f26bbd8a6
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i18  sha256:4f9abf2a7c5e8dbb
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i18`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i18 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 18)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i18
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i19  sha256:89e3363b06c9ae72
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i19  sha256:54483321732fece9
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i19`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i19 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 19)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i19
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i20  sha256:5ad909cc5e54f048
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i20  sha256:0057200925e19706
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i20`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i20 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 20)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i20
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i21  sha256:c203bc86bff9dfca
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i21  sha256:2f976c0b8987eefb
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i21`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i21 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 21)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i21
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i22  sha256:431383fe245451ee
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i22  sha256:cac3507689893896
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i22`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i22 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 22)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i22
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i23  sha256:2496c09c5a0c6c1f
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i23  sha256:21266395d9784ca1
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i23`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i23 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 23)) (Localization.Away (30 : ℤ)) ≃+ (Localization.Away (30 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i23
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i24  sha256:f7456663925dad6d
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i24  sha256:2e24a2039f91c7e1
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i24`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i24 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 24)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i24
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i25  sha256:a203d8f7997cef4e
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i25  sha256:cf928d5c6d271c6a
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i25`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i25 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 25)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i25
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i26  sha256:10706e796503633f
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i26  sha256:209f513663e71f2b
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i26`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i26 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 26)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i26
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i27  sha256:ee27b98561478022
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i27  sha256:b7f8a126a736757e
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i27`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i27 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 27)) (Localization.Away (30 : ℤ)) ≃+ (Localization.Away (30 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i27
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i28  sha256:43d2dc801a94c92c
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i28  sha256:6ee01944cafaece1
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i28`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i28 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 28)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i28
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i29  sha256:4028540663b56038
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i29  sha256:18d4409f03a84cdf
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i29`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i29 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 29)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i29
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i3  sha256:92278cd1b35ba663
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i3  sha256:bb52cc36186318d1
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i3`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i3 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 3)) (Localization.Away (30 : ℤ)) ≃+ (Localization.Away (30 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i3
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i30  sha256:c2c14f67f1fe3dfa
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i30  sha256:6c6692d0803e51c2
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i30`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i30 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 30)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i30
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i31  sha256:26abd6a289bf5699
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i31  sha256:45093ba8948aeec5
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i31`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i31 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 31)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i31
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i32  sha256:3e7a4afbb85295a2
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i32  sha256:d8f11c0342a79fd0
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i32`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i32 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 32)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i32
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i33  sha256:bf8448349e94ac78
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i33  sha256:0927d102547f505f
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i33`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i33 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 33)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i33
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i34  sha256:448e4ed97f9c61af
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i34  sha256:919c9f3e50a0ad3b
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i34`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i34 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 34)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i34
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i35  sha256:91dfb3ddd589eac9
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i35  sha256:fd7bbbd46b8ca868
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i35`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i35 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 35)) (Localization.Away (30 : ℤ)) ≃+ (Localization.Away (30 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i35
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i36  sha256:fd5917686ac1a086
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i36  sha256:e90a5177245ea9d3
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i36`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i36 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 36)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i36
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i37  sha256:dbe65e76037e7254
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i37  sha256:dfdec37c8354a96c
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i37`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i37 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 37)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i37
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i38  sha256:4c8c92eea25a61ac
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i38  sha256:be8e22cb8542fb8d
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i38`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i38 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 38)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i38
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i39  sha256:dd7ea2d4ca0b0d0c
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i39  sha256:356f5cdb3ee4cc3d
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i39`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i39 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 39)) (Localization.Away (30 : ℤ)) ≃+ (Localization.Away (30 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i39
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i4  sha256:95b226618a7152e0
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i4  sha256:e60545fcccef40b8
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i4`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i4 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 4)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i4
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i40  sha256:ff004b04da57d474
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i40  sha256:666ba2fdc80024ad
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i40`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i40 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 40)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i40
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i41  sha256:bf6d44de8fe6dd20
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i41  sha256:60dc88c6d994f1c7
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i41`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i41 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 41)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i41
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i42  sha256:a2bb2dd179ca6f7a
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i42  sha256:f9b37170716463f9
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i42`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z/11; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z/11; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i42 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 42)) (Localization.Away (30 : ℤ)) ≃+ ZMod 11) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i42
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i43  sha256:d339141a7653d7e1
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i43  sha256:f5692e70126e4ce1
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i43`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i43 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 43)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i43
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i44  sha256:a9a2f5d9fab617a9
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i44  sha256:d5e06ccfeb21d820
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i44`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i44 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 44)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i44
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i45  sha256:c43d344a55f2de51
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i45  sha256:016809a9af623504
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i45`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i45 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 45)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i45
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i46  sha256:959955f8fb8583ed
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i46  sha256:fabfb4f02f35af1d
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i46`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i46 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 46)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i46
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i47  sha256:654762138c6f3cba
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i47  sha256:409ff5b48a7c061e
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i47`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i47 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 47)) (Localization.Away (30 : ℤ)) ≃+ (Localization.Away (30 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i47
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i48  sha256:6718b9c39614ea9f
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i48  sha256:41a378e99b1dfa7c
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i48`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i48 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 48)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i48
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i49  sha256:178a8ccb4ad7d177
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i49  sha256:42dce721b4f56aaf
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i49`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i49 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 49)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i49
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i5  sha256:f422861a0ead021e
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i5  sha256:7714ffcffd939ce9
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i5`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i5 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 5)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i5
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i50  sha256:7d51b2eee90c8b87
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i50  sha256:28003c3b32f810e2
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i50`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z/343 + Z/13 + Z/19; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z/343 + Z/13 + Z/19; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i50 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 50)) (Localization.Away (30 : ℤ)) ≃+ ZMod 343 × ZMod 13 × ZMod 19) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i50
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i51  sha256:5cbcbdf82f457a59
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i51  sha256:2242daa33a75a70a
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i51`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i51 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 51)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i51
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i52  sha256:c613e9810b719efa
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i52  sha256:34022182be9da1f5
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i52`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i52 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 52)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i52
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i53  sha256:d3d0f76d5c9f9867
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i53  sha256:9551dec8b00704db
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i53`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i53 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 53)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i53
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i54  sha256:13c47e88f588743e
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i54  sha256:fa21752734b35437
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i54`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z/121 + Z/17; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z/121 + Z/17; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i54 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 54)) (Localization.Away (30 : ℤ)) ≃+ ZMod 121 × ZMod 17) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i54
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i55  sha256:f2d4fe22869c9c6d
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i55  sha256:48be000fdd6159af
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i55`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i55 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 55)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i55
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i56  sha256:b472aaeedf688f3d
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i56  sha256:819b2bbd2d0dad93
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i56`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i56 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 56)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i56
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i57  sha256:a127a96f5db4cbe8
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i57  sha256:5317d3fb16143917
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i57`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i57 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 57)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i57
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i58  sha256:35a07533d8d3b1e2
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i58  sha256:eddea7eaa479db4d
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i58`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i58 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 58)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i58
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i59  sha256:6a4b308a5a09d3cc
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i59  sha256:ef0541b4b0767b70
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i59`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i59 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 59)) (Localization.Away (30 : ℤ)) ≃+ (Localization.Away (30 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i59
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i6  sha256:bd9a0642711ffa79
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i6  sha256:bf7d8b7249ddfdb8
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i6`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i6 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 6)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i6
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i60  sha256:03c18343e81dbbb0
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i60  sha256:16626a3514527ee1
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i60`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i60 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 60)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i60
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i61  sha256:13b14214803d6580
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i61  sha256:aed59549c8f14dbe
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i61`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i61 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 61)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i61
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i62  sha256:6c9b09a96f40a225
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i62  sha256:4391dbf3141f8759
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i62`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z/343 + Z/11 + Z/169 + Z/19 + Z/31; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z/343 + Z/11 + Z/169 + Z/19 + Z/31; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i62 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 62)) (Localization.Away (30 : ℤ)) ≃+ ZMod 343 × ZMod 11 × ZMod 169 × ZMod 19 × ZMod 31) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i62
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i63  sha256:bfa16589a654a876
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i63  sha256:263f7afeaf0abc2e
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i63`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i63 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 63)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i63
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i64  sha256:e5c0eea400334a48
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i64  sha256:be6fea2dad434b8e
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i64`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i64 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 64)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i64
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i65  sha256:bf74e21096f97593
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i65  sha256:8d1ff7cf2381ea56
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i65`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i65 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 65)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i65
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i66  sha256:6905ee2d9e45fb06
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i66  sha256:18addbbbfa989d30
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i66`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z/121 + Z/17 + Z/23; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z/121 + Z/17 + Z/23; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i66 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 66)) (Localization.Away (30 : ℤ)) ≃+ ZMod 121 × ZMod 17 × ZMod 23) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i66
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i67  sha256:c05bad655a0ae9a1
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i67  sha256:2078f64d19682b83
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i67`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i67 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 67)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i67
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i68  sha256:31fa918be222775a
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i68  sha256:acc1679d80958bba
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i68`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i68 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 68)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i68
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i69  sha256:a04175c90e26492c
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i69  sha256:cf89ff46fc448f2b
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i69`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i69 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 69)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i69
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i7  sha256:9c365e6de37470ea
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i7  sha256:f0025d65dee17807
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i7`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i7 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 7)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i7
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i70  sha256:aa66d2c774bd7f1a
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i70  sha256:e4bf4deb18b20954
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i70`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z/2401 + Z/169 + Z/17 + Z/19 + Z/23 + Z/29; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z/2401 + Z/169 + Z/17 + Z/19 + Z/23 + Z/29; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i70 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 70)) (Localization.Away (30 : ℤ)) ≃+ ZMod 2401 × ZMod 169 × ZMod 17 × ZMod 19 × ZMod 23 × ZMod 29) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i70
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i71  sha256:97f68d96adf3ada0
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i71  sha256:f6d99c4f7aef8e31
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i71`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i71 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 71)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i71
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i72  sha256:7321a09c29811ec5
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i72  sha256:67c9e37b3715e902
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i72`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i72 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 72)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i72
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i73  sha256:bce6b7bc9fd5b6b6
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i73  sha256:08c00df9d54bf610
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i73`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i73 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 73)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i73
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i75  sha256:fcad098acc69715d
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i75  sha256:4a1f287d6b73f734
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i75`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i75 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 75)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i75
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i76  sha256:f8e81ea89607603e
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i76  sha256:2e00e29e352726b9
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i76`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i76 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 76)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i76
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i77  sha256:6539106f99290a7e
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i77  sha256:7786ccc4f0f1598e
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i77`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i77 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 77)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i77
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i78  sha256:343363ed4903c5bd
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i78  sha256:f11f06bc814e1c5e
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i78`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z/121 + Z/289 + Z/23 + Z/29; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z/121 + Z/289 + Z/23 + Z/29; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i78 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 78)) (Localization.Away (30 : ℤ)) ≃+ ZMod 121 × ZMod 289 × ZMod 23 × ZMod 29) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i78
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i79  sha256:5943e7503121d16a
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i79  sha256:b2b831a7c8bfe1ce
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i79`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i79 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 79)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i79
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i8  sha256:956963988fbc35cd
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i8  sha256:ed9f5150a439eb99
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i8`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i8 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 8)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i8
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i80  sha256:6200b7b264325665
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i80  sha256:9f2d471faa534695
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i80`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i80 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 80)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i80
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i81  sha256:57e364aebf8a399e
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i81  sha256:7a1cab7e4a093a5d
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i81`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i81 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 81)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i81
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i9  sha256:6023b7240185f52c
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i9  sha256:8a6de040084f8434
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i9`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i9 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 9)) (Localization.Away (30 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i9
 
--- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i74  sha256:3eda97f0da2ef353
+-- ATLAS-STUB-BEGIN: mimura_nishida_toda_1977_e8_p_geq_7.n8_i74  sha256:337ee69e7112e5cb
 /-- Atlas table cell `mimura_nishida_toda_1977_e8_p_geq_7.n8_i74`: Components at the primes $`p\geq7` of $`E_8`.
 Status `proved`; verification `citation_checked`; base primes ≥ 7 together (2, 3 and 5 inverted) (requires: none).
-Value: Z/343 + Z/121 + Z/13 + Z/19 + Z/31 + Z/37; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
+Value: Z/343 + Z/121 + Z/13 + Z/19 + Z/31 + Z/37; primes inverted: cell and value are tensored with `ℤ[1/30]`. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/mimura_nishida_toda_1977_e8_p_geq_7/). -/
 theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i74 :
     Nonempty (TensorProduct ℤ (Additive (E8Pi 74)) (Localization.Away (30 : ℤ)) ≃+ ZMod 343 × ZMod 121 × ZMod 13 × ZMod 19 × ZMod 31 × ZMod 37) := by
 -- ATLAS-PROOF (human-owned below this line)

@@ -1,5 +1,5 @@
 // /maps/: the maps between the atlases, a line each, and the exact sequences; /maps/<id>/: a map with its example, its rules
-// and its sources (SPEC §13.50).
+// and its sources (SPEC §9.15).
 import { esc, inline } from "../../lib/md.mjs";
 import { leanAnchor, proofShort } from "../../lib/lean.mjs";
 import { WRITE } from "../config.mjs";
@@ -163,7 +163,7 @@ const carriedSection = () =>
   "completed or rationalized value: across a 2-complete isomorphism ℤ/24 arrives as ℤ/8, marked ∧₂. An isomorphism under a " +
   "condition in words, such as “after completion at 2 and η”, is shown and copies nothing. An ℓ-completion copies forward " +
   "only: a group A becomes A ⊗ ℤ<sub>ℓ</sub>.</p>\n";
-// Exact sequences (SPEC §13.33): three groups that follow one another, then again with the parameters shifted.
+// Exact sequences (SPEC §3.12): three groups that follow one another, then again with the parameters shifted.
 const sequencesSection = () =>
   '\n<h2 id="sequences">Exact sequences</h2><p>Three maps in a row, each with the image of the one before it as its ' +
   "kernel. The build checks every place whose three groups are known: rank, order, exponent and number of generators " +

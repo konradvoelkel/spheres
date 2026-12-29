@@ -28,7 +28,7 @@ test("the split groups: a page for each group, its picker, a cell and the compac
   await page.getByRole("button", { name: "Whole grid" }).click();
   await cell.click();
   await expect(page.locator("#drawer")).toContainText("Theorem 7.5");
-  await expect(page.locator('#drawer a[href^="/sp/#cell=2_10"]').first()).toBeVisible();
+  await expect(page.locator('#drawer a[href^="/classical-sp/#cell=2_10"]').first()).toBeVisible();
   await page.goto("/motivic-sp/");
   await page.locator(".sphere-pick summary").click();
   await page.locator('.sphere-pick a[href="/motivic-sp/s/inf/"]').click();
@@ -40,13 +40,13 @@ test("the split groups: a page for each group, its picker, a cell and the compac
     ["motivic_sl", "classical_su"],
     ["motivic_spin", "classical_so"],
     ["motivic_sp", "classical_sp"],
-    ["motivic_exceptional", "exceptional"],
+    ["motivic_exceptional", "classical_exceptional"],
   ]) {
     const [a, b] = [await box(split), await box(compact)];
     expect(Math.abs(a.x - b.x)).toBeLessThan(1);
     expect(a.y + a.height).toBeLessThanOrEqual(b.y);
   }
-  await page.goto("/motivic-exceptional/s/8/");
+  await page.goto("/motivic-exceptional/s/e8/");
   await expect(page.locator("h1")).toContainText("split exceptional groups");
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
@@ -93,7 +93,7 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await grid.locator('button.cell[aria-label^="i = 58, n = 2:"]').click(); // π₅₈(S²): open / unknown
   await expect(drawer).toBeVisible();
   await expect(drawer.locator("dt", { hasText: /^Status$/ }).locator("xpath=following-sibling::dd[1]")).toHaveText(
-    "open / unknown; the bound under “Known” is proved in the literature", // SPEC §2.3.3
+    "open / unknown; the bound under “Known” is proved in the literature", // SPEC §5.2
   );
   // after "All values here" and "Known", then the link to /open/ last
   expect((await dt.allTextContents()).slice(-4)).toEqual(["All values here", "Known", "Wild guess", "Open problems"]);
@@ -119,13 +119,13 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await expect(openRow).toBeInViewport();
   await expect(openRow.locator(".open-guess")).toContainText("⚂");
   // /maps/: "proved" is the literature's, and the Lean link says how far Lean is (Konrad, 2026-12-07)
-  await page.goto("/maps/#rule-heller_ormsby_iso"); // the address until 2026-12-23: forwarded to its map's page (SPEC §13.50)
+  await page.goto("/maps/#rule-heller_ormsby_iso"); // the address until 2026-12-23: forwarded to its map's page (SPEC §9.15)
   await expect(page).toHaveURL(/\/maps\/c2_stable_realization\/#rule-heller_ormsby_iso$/);
   const ho = page.locator('.row:has(> [id="rule-heller_ormsby_iso"])');
   await expect(ho.locator(".badge.proved")).toHaveText("proved in the literature");
   await expect(ho).toContainText("Lean statement (proof not yet formalized)");
   // a link to a collapsed statement on /lean/ opens it; its summary is text, not a link
-  await page.goto("/lean/#lean-heller_ormsby_iso"); // the address until 2026-12-23: forwarded (SPEC §13.50)
+  await page.goto("/lean/#lean-heller_ormsby_iso"); // the address until 2026-12-23: forwarded (SPEC §9.15)
   await expect(page).toHaveURL(/\/lean\/statements\/maps\/#lean-heller_ormsby_iso$/);
   const st = page.locator("details#lean-heller_ormsby_iso");
   await expect(st).toHaveJSProperty("open", true);
@@ -186,7 +186,7 @@ test("a copied value says in words where it comes from; a map shows its stronges
 });
 
 test("the stable groups: the row ∞, a cell's address, the stable J and the inclusions", async ({ page, baseURL }) => {
-  await page.goto(`${baseURL}/so/#cell=inf_3`);
+  await page.goto(`${baseURL}/classical-so/#cell=inf_3`);
   const drawer = page.locator("#drawer");
   await expect(drawer).toContainText("n = ∞");
   await expect(drawer.locator("section.links h3")).toHaveText(["In other atlases", "In this atlas"]);
@@ -231,7 +231,7 @@ test("the corrections page lists an erratum, and the drawer of a cell it is abou
   await d.locator(".erratum-line a").first().click();
   await expect(page).toHaveURL(/\/corrections\/aww_conjecture_5_2_10_subscript\/$/);
   await expect(page.locator("main")).toContainText("What the sources say");
-  // the addresses until 2026-12-23: the page's name was Dissent, and an entry was an anchor on it (SPEC §13.50)
+  // the addresses until 2026-12-23: the page's name was Dissent, and an entry was an anchor on it (SPEC §9.15)
   await page.goto("/dissent/");
   await expect(page).toHaveURL(/\/corrections\/$/);
   await page.goto("/dissent/#aww_conjecture_5_2_10_subscript");
@@ -491,7 +491,7 @@ test("coefficients: the console switches ℤ, ℚ and ∧ₚ, the URL keeps it, 
   await expect(lc.locator("select[data-prime]")).toBeDisabled();
   await lc.locator('button[data-coef="Q"]').click();
   await expect(page).toHaveURL(/\?coef=Q$/);
-  // Serre's rational groups are in the atlas: under ⊗ℚ the cell shows a proved value (SPEC §13.20)
+  // Serre's rational groups are in the atlas: under ⊗ℚ the cell shows a proved value (SPEC §4.11)
   await expect(stem3).toHaveAttribute("data-coef", "proved");
   await expect(stem3).toHaveAttribute("aria-label", /^k = 3: 0, proved for this localization/);
   await lc.locator('button[data-coef="comp"]').click();
@@ -733,7 +733,7 @@ test("a piece of the grid's data that does not load is named, and the page goes 
   await expect(page.locator("#grid tbody tr")).toHaveCount(35);
 });
 
-// The signs of the atlases, the rails and the board (SPEC §13.30).
+// The signs of the atlases, the rails and the board (SPEC §9.19).
 test("the board: atlases where the maps put them, at every width, and rails that say stable or unstable", async ({
   page,
 }) => {
@@ -867,8 +867,8 @@ test("the home page leads to a group as people type it, and says why where there
   // one address of every kind opens its cell or page
   for (const [typed, url] of [
     ["20-stem", /\/classical-stable\/stem\/20\/$/],
-    ["pi_7(SU(3))", /\/su\/#cell=3_7$/],
-    ["pi_6(G_2)", /\/exceptional\/#cell=2_6$/],
+    ["pi_7(SU(3))", /\/classical-su\/#cell=3_7$/],
+    ["pi_6(G_2)", /\/classical-exceptional\/#cell=2_6$/],
     ["pi_{3,2}(S^{2,1})", /\/motivic-unstable\/s\/2-1\/#cell=2\.1_3\.2$/],
     ["pi^{C_2}_{1,0}", /\/c2-stable\/#cell=_\.1\.0$/],
   ]) {
@@ -909,7 +909,7 @@ test("the panel of a cell: no word of the program, and every link leads somewher
   test.setTimeout(300_000); // WebKit; Chromium takes half a minute
   const w = watch(page, baseURL);
   const links = new Set();
-  const atlases = JSON.parse(readFileSync("dist/atlas.json", "utf8")).atlases.map((a) => `/${a.path}/`);
+  const atlases = JSON.parse(readFileSync("dist/data/atlas.json", "utf8")).atlases.map((a) => `/${a.path}/`);
   expect(atlases.length).toBeGreaterThan(10);
   for (const path of atlases) {
     await page.goto(path);
@@ -954,7 +954,7 @@ test("the panel of a cell: no word of the program, and every link leads somewher
   expect(w.errors).toEqual([]);
 });
 
-test("a swipe moves the grid, and at its edge the page; so does the wheel (SPEC §13.28)", async ({
+test("a swipe moves the grid, and at its edge the page; so does the wheel (SPEC §9.10)", async ({
   browser,
   baseURL,
   browserName,

@@ -8,7 +8,7 @@ A push to `main`, a deploy and a release need the word of the person responsible
 
 - **This repository** holds the data, the programs, the site's source and the Lean files. GitHub runs the checks (`.github/workflows/ci.yml`).
 - **The server** holds a clone of the repository and builds the site from `origin/main` itself. Three services belong to the atlas: `spheres-web` (the form, `/api/`), `spheres-mod` (the moderation, `/mod/`) and `spheres-publish` (commits accepted
-  suggestions, builds, and is the only one that writes the site's folder). A fourth, `spheres-leads`, looks for new papers once a day; a fifth, `spheres-notify`, looks every six hours and mails the moderator when a submission waits (`SPEC.md` §14.6), once its app password is in the server repository's vault (`spheres_notify_password`).
+  suggestions, builds, and is the only one that writes the site's folder). A fourth, `spheres-leads`, looks for new papers once a day; a fifth, `spheres-notify`, looks every six hours and mails the moderator when a submission waits (`SPEC.md` §11.6), once its app password is in the server repository's vault (`spheres_notify_password`).
 - **The server's own configuration** (web server, certificate, users, units, secrets, backup) is in a separate private repository, the *server repository*. Its role `spheres` has a README with every unit and every step. Nothing here changes the server's configuration.
 
 ## A normal change
@@ -66,7 +66,7 @@ Then push and run `site/deploy.sh` as above (and `site/deploy-app.sh`, if the co
 A release is a tag `vMAJOR.MINOR.PATCH`; the site names the last tag in its footer.
 
 1. Set the version in `pyproject.toml` (then `uv lock`), `package.json` (then `npm install --package-lock-only`), `lean/lakefile.toml`, and `CITATION.cff` (with `date-released`).
-2. Write an entry in `web/content/news.md` in readers' terms, one in `CHANGELOG.md`, and a line in [`docs/DECISIONS.md`](DECISIONS.md).
+2. Write an entry in `web/content/news.md` in readers' terms and one in `CHANGELOG.md`.
 3. Build the site. If `node web/og.mjs --check` complains, redraw the preview images with `node web/og.mjs`.
 4. `LEAN=1 ./check.sh`, commit, push.
 5. `git tag -a vX.Y.Z -m "..."`, `git push origin vX.Y.Z`, deploy.

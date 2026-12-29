@@ -1,5 +1,5 @@
 """Ext over the Steenrod algebra for the stunted projective spectra P_n, by a minimal resolution, and what it says about two entries of Mahowald's
-table of 1967 (`research/ext-r-groups.md`, section 8). It uses neither R nor C2."""
+table of 1967 (`proofs/ext-r-groups.md`, section 8). It uses neither R nor C2."""
 
 from __future__ import annotations
 
@@ -271,7 +271,7 @@ def test_an_extension_at_k_21(
 
 
 def test_the_stems_3_to_5_of_p_1() -> None:
-    """What `research/ext-c2-groups.md`, section 8, takes from Ext of P_1: pi_5 = 0; h_1 is 0 on the class i of stem 3, filtration 0, and stem 4 has nothing
+    """What `proofs/ext-c2-groups.md`, section 8, takes from Ext of P_1: pi_5 = 0; h_1 is 0 on the class i of stem 3, filtration 0, and stem 4 has nothing
     above filtration 1; h_0^2 i is h_1^2 times the bottom cell, and there is nothing above."""
     gens = resolution(1, 8, 10)
     at = {

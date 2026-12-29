@@ -125,7 +125,7 @@ export function factsOf(cell, base, primeAt) {
     }
     if (lz?.kind === "rationalization") f.rank ??= fg[0];
     else if (lz?.kind === "inversion" && Array.isArray(lz.at))
-      continue; // fixed primes inverted (SPEC §13.41): no guess rests on it yet
+      continue; // fixed primes inverted (SPEC §2.6): no guess rests on it yet
     else if (lz?.kind === "inversion")
       f.inverted = fg; // equal away from one prime, the characteristic
     else if (p || lz?.at) {

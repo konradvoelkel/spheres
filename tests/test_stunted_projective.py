@@ -1,5 +1,5 @@
 """The groups of `scripts/tables/stunted_projective.py`, on which `so_metastable_stunted_projective`, `mahowald_1967_so_metastable` and the
-$C_2$-equivariant stems `c2_stable_pi_15_12`, `_16_12` and `_17_12` rest, against everything they can be compared with. The argument: `research/stunted-projective-groups.md`; the steps named here are its steps."""
+$C_2$-equivariant stems `c2_stable_pi_15_12`, `_16_12` and `_17_12` rest, against everything they can be compared with. The argument: `proofs/stunted-projective-groups.md`; the steps named here are its steps."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""The unstable C_2-groups concluded from classical ones (`scripts/tables/c2_unstable.py`, `research/c2-unstable-splitting.md`):
+"""The unstable C_2-groups concluded from classical ones (`scripts/tables/c2_unstable.py`, `proofs/c2-unstable-splitting.md`):
 the tables against the formulas, the formulas against every value that comes from elsewhere, and two independent tests."""
 
 from __future__ import annotations

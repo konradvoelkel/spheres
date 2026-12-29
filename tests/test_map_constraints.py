@@ -1,4 +1,4 @@
-"""Map rules `nonzero` and `image_in` (SPEC §13.12): checks, edges and Lean."""
+"""Map rules `nonzero` and `image_in` (SPEC §4.8): checks, edges and Lean."""
 
 from __future__ import annotations
 

@@ -106,7 +106,7 @@ $\KMW_n$ is unramified Milnor–Witt K-theory, $\KM_n$ Milnor K-theory, $\GW=\KM
 | proved | a published or posted proof exists (cited with a locator) |
 | concluded here | no source we read states it: we conclude it from the proved results cited, and the page of the result gives the argument. Nobody else has checked that argument. A routine step, such as evaluating a stated formula, does not count as a conclusion |
 | announced | stated by its authors without a proof (an announcement, e.g. a note in the Proc. Japan Acad.), cited with a locator; where a proof exists for the same value, that one is shown |
-| conditional | proved assuming the linked entries, or resting on an unaudited formalization (a machine effort, then never above "unverified") |
+| conditional | proved assuming the linked entries, or resting on a formalization that is announced or not finished (a machine effort, then never above "unverified") |
 | conjecture | stated as a conjecture in the cited source |
 | open / unknown | no determination is known to the curators; partial information is given as bounds |
 | bound only | an open item whose bounds hold, while the groups it is about take their value from other sources (the image of J as a summand of a known stem); not listed among the open problems |
@@ -191,6 +191,6 @@ A cell has an address of its own: the page of its atlas with `#cell=` and the ce
 | $\pi^s_{19}$ | `/classical-stable/#cell=_.19` |
 | $\pi_{6,4}(S^{3,2})$ | `/motivic-unstable/#cell=3.2_6.4` |
 | $\pi_{6,4}(\mathbb{1})$, stem $6$ and weight $4$ | `/motivic-stable/#cell=_.6.4` |
-| $\pi_{1}(\operatorname{SO}(2))$ | `/so/#cell=2_1` |
+| $\pi_{1}(\operatorname{SO}(2))$ | `/classical-so/#cell=2_1` |
 
 A base other than the one the atlas opens on goes before the `#`, as `?base=` with the base's identifier, for instance `/motivic-stable/?base=R#cell=_.0.0`. "Cite this cell" in the drawer gives the full address.

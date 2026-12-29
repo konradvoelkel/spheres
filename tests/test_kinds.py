@@ -1,7 +1,7 @@
 """The index rules of every atlas kind (scripts/atlas/kinds.py) against cells worked out by hand.
 
 Each kind has one cell whose indices are all different, so that an exchanged or wrongly signed index shows; the numbers
-come from the definitions in SPEC §1.1-1.3 and §13, not from the code."""
+come from the definitions in SPEC §2.1-2.3 and §1.3, not from the code."""
 
 from __future__ import annotations
 
@@ -98,7 +98,7 @@ CELLS: dict[str, tuple[Any, dict[str, int], dict[str, Any], str, str]] = {
         r"\mathbf{kq}",
         r"\pi_{9,4}(\mathbf{kq})",
     ),
-    "exceptional": (
+    "classical_exceptional": (
         CL,
         {"n": 4, "i": 7, "group": 2},  # F₄ is in the second row
         {"rank": (7, 2)},
@@ -164,7 +164,7 @@ def test_a_cell_of_each_kind(kind: str) -> None:
     assert k.paged == (len(t) + len(s) > 2 and bool(t))
 
 
-# S^{p,q} needs p >= q >= 0 and a circle, the source a >= b >= 0 (SPEC §1.1); S^n and G(n) need n >= 1, pi_i needs i >= 0
+# S^{p,q} needs p >= q >= 0 and a circle, the source a >= b >= 0 (SPEC §2.1); S^n and G(n) need n >= 1, pi_i needs i >= 0
 EDGES: dict[tuple[str, ...], tuple[list[Any], list[Any]]] = {
     ("p", "q", "a", "b"): (
         [(1, 0, 0, 0), (1, 1, 0, 0), (2, 1, 1, 1)],
@@ -179,7 +179,7 @@ EDGES: dict[tuple[str, ...], tuple[list[Any], list[Any]]] = {
     ),
     ("n", "i"): ([(1, 0), (1, 1), (2, 0)], [(0, 1), (0, 0), (1, -1)]),
     # by rank: G₂, F₄, E₆, E₇, E₈
-    ("exceptional",): (
+    ("classical_exceptional",): (
         [(2, 0), (4, 3), (6, 1), (7, 1), (8, 1)],
         [(1, 3), (3, 3), (5, 3), (9, 3), (2, -1)],
     ),
@@ -278,8 +278,8 @@ IMAGES: dict[tuple[str, str], Any] = {
     ("j_homomorphism", "classical_so"): ({"n": 4}, {"i": 11}),
     ("covering", "classical_su"): ({"n": 6}, {"i": 7}),
     ("covering", "classical_sp"): None,  # Spin(m) = Sp(n) for n <= 2 only
-    ("evaluation", "exceptional"): None,  # G₂ only
-    ("inclusion", "exceptional"): None,  # G₂ only
+    ("evaluation", "classical_exceptional"): None,  # G₂ only
+    ("inclusion", "classical_exceptional"): None,  # G₂ only
     ("inclusion", "classical_su"): None,  # SU(3) only
     ("inclusion", "classical_so"): None,  # Spin(9) only
     ("stable_j_homomorphism", "classical_so"): None,  # from n = ∞ only
@@ -346,8 +346,18 @@ MORE: list[tuple[str, str, Any, Any]] = [
     ("covering", "classical_su", ({"n": 3}, {"i": 7}), None),
     # SU(3) → G₂ → S⁶, G₂ → Spin(7), Spin(9) → F₄
     ("inclusion", "classical_su", ({"n": 3}, {"i": 7}), ({"n": 2}, {"i": 7})),
-    ("evaluation", "exceptional", ({"n": 2}, {"i": 7}), ({"n": 6}, {"i": 7})),
-    ("inclusion", "exceptional", ({"n": 2}, {"i": 7}), ({"n": 7}, {"i": 7})),
+    (
+        "evaluation",
+        "classical_exceptional",
+        ({"n": 2}, {"i": 7}),
+        ({"n": 6}, {"i": 7}),
+    ),
+    (
+        "inclusion",
+        "classical_exceptional",
+        ({"n": 2}, {"i": 7}),
+        ({"n": 7}, {"i": 7}),
+    ),
     ("inclusion", "classical_so", ({"n": 9}, {"i": 7}), ({"n": 4}, {"i": 7})),
     ("stable_j_homomorphism", "classical_so", SO_INF, ({}, {"k": 7})),
     ("j_homomorphism", "classical_so", SO_INF, None),

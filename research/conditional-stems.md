@@ -2,7 +2,7 @@
 
 > 2026-12-26. An exploration with a working example. **Built:** the 3-primary parts of the stems 109 and 110, the 2-primary part of 110 and with them the whole stem 110 follow, checked by Lean's kernel, from
 > lists of named hypotheses (`lean/AtlasOfSpheres/Theory/Conditional/`), with proofs that the hypotheses at 2 and at 3 do not contradict each other; since then also the whole stems 109 (§13) and 108 (§16), and theorems on every stem up to 98 and on 101, 102, 104, 105, 106, 123 and 124 (§17 to §22). No `sorry`, no axiom of ours. **Not built, a proposal:** §6 (how to show it), §7 (what next; in detail in `conditional-stems-plan.md`). Nothing of the Lean part is in
-> the atlas, and no stem is proved here. The stems 85, 93, 108, 109 and 110 are in the atlas as conclusions of ours, by their arguments. The arguments for the stems are ours and unrefereed; they are in [`stems-push.md`](stems-push.md).
+> the atlas, and no stem is proved here. The stems 85, 93, 108, 109 and 110 are in the atlas as conclusions of ours, by their arguments. The arguments for the stems are ours and unrefereed; they are in [`stems-push.md`](../proofs/stems-push.md).
 
 ## 1. The answer in short
 
@@ -149,7 +149,7 @@ if a rule separates two things: a row is entered as its literal content, and the
 *Would a test on known stems have shown it?* Probably not. We looked at all 382 rows of the file with a known 2-extension up to stem 94: no target has a row that says "$i_*\ne0$", of jump 0 or any other. In stems where the file is
 complete the wrong reading never gives a wrong answer. It does so only where a row is open, and there we have nothing to compare with.
 
-*The present argument for 86* rests on a row of jump 1 at $(86,14)$. In this form its input is "that class survives in $S/2$", and `stems-push.md` §5 says which two differentials it needs. A conditional proof would state these and add little.
+*The present argument for 86* rests on a row of jump 1 at $(86,14)$. In this form its input is "that class survives in $S/2$", and `proofs/stems-push.md` §5 says which two differentials it needs. A conditional proof would state these and add little.
 
 ## 6. Showing it in the atlas (a proposal, nothing changed)
 
@@ -181,7 +181,7 @@ Judged from this example, the Lean part is small once the inputs are written as 
 | 4 | $2\langle\theta_4,2,\theta_5\rangle=\langle2,\theta_4,2\rangle\theta_5$ | the shuffle in the proof of IWX Prop. 7.16 | read |
 | 5 | $\tau\eta\theta_4\in\langle2,\theta_4,2\rangle$ | IWX Cor. 6.2 | read |
 | 6 | $\theta_4\theta_5=2w$ | IWX Lemma 5.83, which needs $\theta_5\in\langle2,\theta_4,\theta_4,2\rangle$ | read |
-| 7 | $2\theta_5=0$ for *the same* $\theta_5$ | Burklund–Xu, arXiv 2302.11869, citing Wang–Xu 2017, Cor. 1.10 | read since ([`stems-push.md`](stems-push.md) §2) |
+| 7 | $2\theta_5=0$ for *the same* $\theta_5$ | Burklund–Xu, arXiv 2302.11869, citing Wang–Xu 2017, Cor. 1.10 | read since ([`stems-push.md`](../proofs/stems-push.md) §2) |
 | 8 | an element of the bracket is detected by $h_1g_3$ | IWX Lemma 5.65, the indeterminacy in the cofibre of τ, and our motivic table | the repair of the indeterminacy is ours |
 
 From 4 to 7 the kernel would check $2y=\tau\eta\theta_4\theta_5=\tau\eta\cdot2w=0$: two lines. From 1 to 3 and 8 it would check a filtered group with one $\mathbb Z/16$: nothing new, a variant of `FilteredGroups.lean`. Two remarks:
@@ -402,7 +402,7 @@ a map of spectra gives a map of the Adams sequences; it is immediate from the co
 ## 15. The 3-primary stems 109 to 158
 
 `threePrimary_stem` in `ThreePrimaryRange.lean`: for each stem $n$ from 109 to 158 the 3-primary part of $\pi^s_n$ is $\mathbb Z/3^k\oplus(\mathbb Z/3)^m$, with $k$ and $m$ from one list (`plans3`), if the hypotheses below hold. The values are those of the ledger in
-[`stems-push.md`](stems-push.md) §7. No whole stem follows beyond 110, since the 2-primary parts are not known there; the primes from 5 on are not treated.
+[`stems-push.md`](../proofs/stems-push.md) §7. No whole stem follows beyond 110, since the 2-primary parts are not known there; the primes from 5 on are not treated.
 
 **The hypotheses.**
 
@@ -426,7 +426,7 @@ page (`Holds.card_page`), and the group (`Holds.nonempty_addEquiv`), at any prim
 - The 89 differentials are inputs. That most of them are products of six printed ones with permanent cycles is said in the file, not proved in Lean; it would need the multiplicative structure. So the long chain of consequences, for which this package was planned, is only half here: Lean does the counting, not the propagation.
 - The twelve lines of ours: six by division (the differential of a multiple is known), three by the product rule with $\beta_{3/3}$, three by a count of ranks. They are at (112,4), (122,2), (123,5), (129,3), (130,2), (130,6), (132,4), (133,3), (140,8), (143,5), (150,10) and (153,7).
 - Many products use classes other than $\alpha_1$ and $\beta_1$. They come from a longer run of `oddnov` that is not in the repository, so the reasons cannot be recomputed from the repository alone.
-- **Stem 129.** A published theorem implies more than our $\mathbb Z/3$ (`stems-push.md` §7). Lean does not decide this: it says that the hypotheses give $\mathbb Z/3$.
+- **Stem 129.** A published theorem implies more than our $\mathbb Z/3$ (`proofs/stems-push.md` §7). Lean does not decide this: it says that the hypotheses give $\mathbb Z/3$.
 
 **Checks.** *Model:* one spectral sequence has all the properties and converges in all 50 stems to the groups of the theorem, with 6 and 7 (`exists_model_range`); it is not the Adams–Novikov spectral sequence. *Control:* the same one converges to $\mathbb Z/9$ in the stems 110 and
 111 (`exists_model_range_zmod_nine`), so 6 and 7 are needed. *Wrong inputs:* without any one of the 89 or of the 22 differentials the table is not complete (a test tries each). *Against other tables:* the stems 108 to 111 agree with the list typed by hand for §3, and in no
@@ -442,7 +442,7 @@ It also solved for all $d_5$ of the range at once, from five printed ones, and f
 
 ## 16. The stem 108
 
-`stableStem_108` in `TwoPrimary108.lean`: $(\mathbb Z/2)^3\oplus\mathbb Z/3$, the statement of the atlas entry `classical_stable_pi_108`, if the hypotheses below hold. The argument is that of `stems-push.md` §12 and §15.
+`stableStem_108` in `TwoPrimary108.lean`: $(\mathbb Z/2)^3\oplus\mathbb Z/3$, the statement of the atlas entry `classical_stable_pi_108`, if the hypotheses below hold. The argument is that of `proofs/stems-push.md` §12 and §15.
 
 **What the table leaves open.** LWX have 53 lines in the stem 108. The class $h_0x_{108,6}$ in filtration 7 is open from $d_4$ on. And of the two classes in filtration 10, which the table calls permanent, the open $d_5$ on $D_{11}$ (§13) hits a combination.
 
@@ -455,7 +455,7 @@ It also solved for all $d_5$ of the range at once, from five printed ones, and f
 | 3 | the map $S/2\to S^1$, with its rows of jump 0 in the filtrations 6 and 13 (`map`, `lifts108`) | standard; table, **computed again** | LWX, `cofseq_S0__C2__S0.csv`; `scripts/conditional_map.py` |
 | 4 | both classes in filtration 10 come from $S/2$ (`ten`): one row of jump 0, computed again, and one with a jump | table; the jump is about homotopy | the same file |
 | 5 | two steps of the Adams tower with the multiplication by 2: squares and exactness (`DoublingStep`) | standard | Ravenel pp. 42–44, 51 for the tower; the multiplication by 2: below |
-| 6 | how $h_0a$ and $d_2(a)$ are read in the tower (`DoublingStep.reads`, `DoublingStep.lifts`) | **ours**, from standard facts | the proof in `stems-push.md` §12 |
+| 6 | how $h_0a$ and $d_2(a)$ are read in the tower (`DoublingStep.reads`, `DoublingStep.lifts`) | **ours**, from standard facts | the proof in `proofs/stems-push.md` §12 |
 | 7 | one class of $S/2$ in $(108,8)$, with $d_5\ne0$ (`card_moore`, `diff_moore`) | table, one machine proof | LWX, `C2_AdamsE2_ss.csv`, level 9995 |
 
 At 3: the hypotheses of §3, and that $d_9$ from $(108,4)$ to $(107,13)$ is zero, since the class is the product $\beta_2\beta_{6/3}$ (`D9Zero`). For the whole stem also nothing at $p\ge5$.
@@ -465,7 +465,7 @@ At 3: the hypotheses of §3, and that $d_9$ from $(108,4)$ to $(107,13)$ is zero
 1. *The differentials into the stem 108* are not hypotheses. They are those out of the stem 109 (`rows_agree`, `card_in`), and the open one there is not zero by `OverC.diff_ne_zero`. So one of two classes in filtration 10 is left; which one stays unknown.
 2. *$h_0x_{108,6}$ is not a permanent cycle* (`DoublingStep.eq_zero`). Let $y$ be the boundary of a lift of $a=x_{108,6}$ in the tower. If $h_0a$ detected an element, then $2y=0$; so $y$ would lift to $S/2$, and the class over $d_2(a)$ would be a permanent cycle, against 7. The computation $2y=0$ is in Lean;
 that the classes stand for these elements is 6.
-3. *The length of its differential is not needed* (`HasRowsExcept.exists_hasRows`). `stems-push.md` says $d_4$; the theorem does not use it.
+3. *The length of its differential is not needed* (`HasRowsExcept.exists_hasRows`). `proofs/stems-push.md` says $d_4$; the theorem does not use it.
 4. *The order* is $2^3$, from filtrations 6, 10 and 13. *The group:* the image of $S/2$ is what 2 kills, and it reaches every class that is left. In filtration 10 this holds because both classes lift (`FilledRows.classes_eq_top`), whichever combination is hit.
 
 **Models.** `exists_model_stem108Two`: the hypotheses at 2 do not contradict each other; one spectral sequence has the tables of both stems. In it no class at $(108,7)$ is a permanent cycle, so `reads` holds for a trivial reason and the model does not test it.
@@ -481,7 +481,7 @@ of cofibre sequences, and the squares of `DoublingStep` commute. Adding in front
 - **`lifts-108-two` is confirmed in part.** That nothing hits $(108,13)$ does not follow from the table of LWX, which would allow a $d_8$ on $D_{11}$. It needs $d_5(D_{11})\ne0$, a hypothesis of the same theorem; the card says so now.
 - **The places we had named in Ravenel for `tower-step`** did not support it. They are replaced, and the proof is above.
 - **`reads` needs that $h_0x_{108,6}$ is the only class but zero in $(108,7)$.** It is. For another stem this has to be checked.
-- **Two second reasons.** The class of $S/2$ in $(108,8)$ is no permanent cycle also because $h_2$ times it is the image of $x_{111,9,2}$, whose $d_5$ is not zero in the sphere (§12 of `stems-push.md` says the same). And $d_9=0$ at 3 also because its target is gone from page 6 on.
+- **Two second reasons.** The class of $S/2$ in $(108,8)$ is no permanent cycle also because $h_2$ times it is the image of $x_{111,9,2}$, whose $d_5$ is not zero in the sphere (§12 of `proofs/stems-push.md` says the same). And $d_9=0$ at 3 also because its target is gone from page 6 on.
 
 **The machine proof of $d_5(x_{111,9,2})=h_2x_{107,13}$, traced** (2026-12-27; Table of Proofs of LWX, by row number). It is short, but for one step:
 
@@ -562,7 +562,7 @@ Here the theorem says "one of these two groups", and there is a reason to doubt 
 - **74, 78, 81.** The table of Isaksen, Wang and Xu states the first group. We know no argument in print that excludes the second. That they list no further hidden extension is not enough: after their Definition 2.10 they say that hidden extensions do not determine the multiplication by 2, with an element of the stem 45 as the example.
 - **98.** The open differential, on $M_1h_2$, has two possible targets, and the theorem holds for both. That it is not zero is ours, from print and tables over $\mathbb C$. The element on $h_2x_{95,7}$ is not a product of $\nu$ with an element on $x_{95,7}$, because that class supports a $d_2$; so the doubles in the stem 95 say nothing here.
 - **101.** One permanent cycle, $x_{101,7}$, is ours. *With more hypotheses* (`TwoPrimary101Whole.lean`) the group at 2 is $(\mathbb Z/2)^7$, and `stableStem_101` adds $(\mathbb Z/3)^2$ after Nakamura; since 2026-12-27 this is the statement of the atlas entry `classical_stable_pi_101`.
-  In $S/2$ two open differentials, a $d_7$ and a $d_8$, could hit the image of $h_2x_{98,14}$. Lean proves both zero by a comparison with a complex $W$ of five cells. One fact about $W$ is ours and unrefereed (`stems-push.md` §23): a $d_3$ on (102,12), open in the table, is zero. That the $d_7$ on $h_3x_{95,7}$ is zero was ours too. The reader of the cards found a short reason: in $W$ the class is the product of $f_1$ in the stem 40 with the class in (62,4), and both are permanent cycles in the table.
+  In $S/2$ two open differentials, a $d_7$ and a $d_8$, could hit the image of $h_2x_{98,14}$. Lean proves both zero by a comparison with a complex $W$ of five cells. One fact about $W$ is ours and unrefereed (`proofs/stems-push.md` §23): a $d_3$ on (102,12), open in the table, is zero. That the $d_7$ on $h_3x_{95,7}$ is zero was ours too. The reader of the cards found a short reason: in $W$ the class is the product of $f_1$ in the stem 40 with the class in (62,4), and both are permanent cycles in the table.
   There is a model, in which $S/2$ and $W$ have no differentials; so it tests that the hypotheses agree with each other and not the comparison itself. The group with $\mathbb Z/4$ does not satisfy them.
 - *Models.* For 98 and 101 there is a model with each of the two groups, so the hypotheses really do not decide. For 74, 78 and 81 there is a model with the first group only.
 - *What we tried for 74, 78 and 81.* The method of the stem 85 below needs a map that sees the critical double. For 74 this double is hit in tmf. For 78 the tables of LWX for the cone on $2$ and $\eta$ leave the deciding row open. For 81 neither $\eta$ nor $\nu$ sees the element in filtration 12. In 78 and 81 the double is a multiple of $\tau$ in the weight concerned, so the cofibre of $\tau$ does not see it.
@@ -587,7 +587,7 @@ Here the theorem says "one of these two groups", and there is a reason to doubt 
 - If the class in (124,16) is not hit, it detects a double, and so does the class in (124,19). So there are two summands $\mathbb Z/4$ if neither differential hits anything, and at least one if only one of them does.
 - The row for (124,19) does not name its source. The first reader of the cards found it; before, the list had seven groups. The second reader found that it also follows from $S/2$, where the image of the class is hit.
 - There is a model with each of the five groups.
-- *With one more hypothesis* (`twoPrimary_stableStem_124_three`) three groups are left, $(\mathbb Z/2)^4\oplus\mathbb Z/4$, $(\mathbb Z/2)^2\oplus(\mathbb Z/4)^2$ and $(\mathbb Z/2)^3\oplus(\mathbb Z/4)^2$, with a model of each: the open class in (125,9), $h_5x_{94,8}$, hits nothing in the stem. This is an argument of ours (`stems-push.md` §22, step 4): $d_3(x_{126,6})$ is this class, up to one that is permanent.
+- *With one more hypothesis* (`twoPrimary_stableStem_124_three`) three groups are left, $(\mathbb Z/2)^4\oplus\mathbb Z/4$, $(\mathbb Z/2)^2\oplus(\mathbb Z/4)^2$ and $(\mathbb Z/2)^3\oplus(\mathbb Z/4)^2$, with a model of each: the open class in (125,9), $h_5x_{94,8}$, hits nothing in the stem. This is an argument of ours (`proofs/stems-push.md` §22, step 4): $d_3(x_{126,6})$ is this class, up to one that is permanent.
 
 **The stem 85** (`stableStem_85` in `WholeStemsTo85.lean`): $(\mathbb Z/2)^5\oplus(\mathbb Z/4)^2$ at 2, and the statement of the atlas entry. Writing it down found a gap: the entry gives the two doubles, $x$ in filtration $5\to7$ and $y$ in $13\to14$, and did not say why $4x=0$ (it does now). If $4x=2y$, the group is $(\mathbb Z/2)^6\oplus\mathbb Z/8$. A reader of the cards found an argument that closes it:
 
@@ -597,7 +597,7 @@ Here the theorem says "one of these two groups", and there is a reason to doubt 
 
 The double of $x$ is still a conclusion of ours that nobody outside has checked, and the order $2^9$ rests on a $d_9$ from the machine table.
 
-**The stem 95** (`TwoPrimary95.lean`). The atlas has a short list of four groups (`stems-push.md` §21), and Lean proves it from the hypotheses. Beside the image of $J$ there is a group $K$ of order $2^{10}$. Its elements of filtration at least 11 form a subgroup $V$ killed by 2.
+**The stem 95** (`TwoPrimary95.lean`). The atlas has a short list of four groups (`proofs/stems-push.md` §21), and Lean proves it from the hypotheses. Beside the image of $J$ there is a group $K$ of order $2^{10}$. Its elements of filtration at least 11 form a subgroup $V$ killed by 2.
 Modulo $V$, four elements generate $K$: $a$ on $d_1h_6$ with $2a=0$, $c$ on $h_2g_3$, $D$ on $\Delta h_1h_3h_6$ and $\beta$ on $h_1x_{94,8}$. So $2K$ is generated by $2c\notin V$ and by $4c$, $2D$ and $2\beta$ in $V$, and the orders of $2K$ and $4K$ give the group:
 
 | $4c$ | $\lvert2K\rvert$ | $K$ |
@@ -660,7 +660,7 @@ The readers are language models of the same kind as the author. This is no indep
 
 *A third theorem* also bounds how many of the open lines can support a differential, because each needs a target of its own in the stem below. In the stem 100, for example, the open classes of filtration 8 and 9 both need a target of filtration at least 18, and beside the image of $J$ only (99,18) is there; so three of the four differentials at most are not zero.
 
-*A fourth theorem* (`twoPrimary_stem_order_bounds_narrow`) has the five differentials of `stems-push.md` §22 as well, and goes on to the stem 127. All five are arguments of ours. The lower ends in 126 and 127 also need the weights over $\mathbb C$ from our own program, with our own table for the cofibre of $\tau$ (`stems-push.md` §18 and §22); this is the weakest input. Its hypotheses imply those of the third theorem (`OrderInputs.of_narrow`); the first three do not need them and stay as they are.
+*A fourth theorem* (`twoPrimary_stem_order_bounds_narrow`) has the five differentials of `proofs/stems-push.md` §22 as well, and goes on to the stem 127. All five are arguments of ours. The lower ends in 126 and 127 also need the weights over $\mathbb C$ from our own program, with our own table for the cofibre of $\tau$ (`proofs/stems-push.md` §18 and §22); this is the weakest input. Its hypotheses imply those of the third theorem (`OrderInputs.of_narrow`); the first three do not need them and stay as they are.
 
 *Linked orders.* If only the stem $n+1$ has open lines, the same number of differentials enters the orders of $n$ and of $n+1$, and each gives the other. `twoPrimary_stem_orders_linked`: with $2^{k_n}$ for the order, $k_{99}=k_{100}+3$, $k_{103}=k_{104}+2$, $k_{106}=k_{107}-3$ and $k_{111}=k_{112}+7$, under the hypothesis of the second theorem.
 
@@ -691,7 +691,7 @@ The stems without a theorem on the group, and 104, 123 and 124, with the range o
 | 126 | – | – | – | 5 to 8 |
 | 127 | – | – | – | 18 to 24 |
 
-- The last column is the range of the atlas (`data/ext/stem-ranges-lwx-2.json`) in all stems from 91 to 127. The third one differs from it only in 113, 114, 115 and 124, by the five differentials. In 100, 107, 117 and 121 the lower ends 6, 7, 5 and 7 were found here first; the sharper count of `stem-bounds.md` §6, made without knowledge of this one, gives the same.
+- The last column is the range of the atlas (`data/ext/stem-ranges-lwx-2.json`) in all stems from 91 to 127. The third one differs from it only in 113, 114, 115 and 124, by the five differentials. In 100, 107, 117 and 121 the lower ends 6, 7, 5 and 7 were found here first; the sharper count of `proofs/stem-bounds.md` §6, made without knowledge of this one, gives the same.
 - In the stems 91 to 98, 101, 102, 105 and 108 to 110 the second theorem gives the order exactly.
 - From 125 on most lower ends of the first list are empty, so the first three lists stop there.
 - The models have all open lines permanent, so their orders are the upper ends.

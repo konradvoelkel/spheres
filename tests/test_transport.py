@@ -1,4 +1,4 @@
-"""Transport along maps (SPEC §13.5): sheaf values along isomorphisms of homotopy sheaves, chains of
+"""Transport along maps (SPEC §4.7): sheaf values along isomorphisms of homotopy sheaves, chains of
 maps up to a fixed point with a cycle guard, and no placeholder carried into the cell it names."""
 
 from __future__ import annotations

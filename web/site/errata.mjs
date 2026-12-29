@@ -1,4 +1,4 @@
-// Errata (SPEC §13.14): mistakes in the literature, attached to cells.
+// Errata (SPEC §5.8): mistakes in the literature, attached to cells.
 import { esc, inline, tex } from "../lib/md.mjs";
 import { atlases, ERRATA, ERRATA_BY_ID, refs } from "./bundle.mjs";
 import { plainLabel } from "./text.mjs";

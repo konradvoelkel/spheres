@@ -1,4 +1,4 @@
-"""`metastable_groups_stems_51_89`, `metastable_groups_stems_69_87`, `metastable_groups_stems_51_89_wider` and `metastable_stabilization_iso`: the stable group plus K (research/unstable-groups-plan.md §9)."""
+"""`metastable_groups_stems_51_89`, `metastable_groups_stems_69_87`, `metastable_groups_stems_51_89_wider` and `metastable_stabilization_iso`: the stable group plus K (proofs/unstable-groups.md §9)."""
 
 import re
 import sys
@@ -76,7 +76,7 @@ def test_each_group_is_the_stable_one_plus_k() -> None:
 
 
 # s - n: {n: exponent of the order of K}, from Adams spectral sequences of P_n
-# computed outside this repository (research/unstable-groups-plan.md, section 16).
+# computed outside this repository (proofs/unstable-groups.md, section 16).
 WIDER_K: dict[int, dict[int, int]] = {
     13: {
         38: 2,

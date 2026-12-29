@@ -1,6 +1,6 @@
 # Security
 
-The site has no accounts and makes no request to other servers. Its write path (SPEC §14) adds a form for suggestions and
+The site has no accounts and makes no request to other servers. Its write path (SPEC §11) adds a form for suggestions and
 reports of mistakes, and a moderation page behind a login; the code is in `service/`.
 
 Report a problem privately: "Report a vulnerability" under the

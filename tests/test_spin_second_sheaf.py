@@ -1,6 +1,6 @@
 """The second unstable sheaf of Spin_n: constants from the cells, against π_i(SO(n)).
 
-`research/motivic-groups-spin-second.md`. The first part computes the constants of finite order from generators and
+`proofs/motivic-groups-spin-second.md`. The first part computes the constants of finite order from generators and
 relations, whose coefficients are binomial coefficients; the second evaluates the entries of the atlas over an
 algebraically closed field. Both are compared with the groups of SO(n), which come from other sources.
 """

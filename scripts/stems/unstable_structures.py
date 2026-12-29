@@ -1,5 +1,5 @@
 """Filtered abelian 2-groups on a given last page, and homomorphisms between
-them with given leading terms (research/unstable-groups-plan.md, stage 3).
+them with given leading terms (proofs/unstable-groups.md, stage 3).
 
 A structure on a page: the basis e_0, e_1, … of the page, highest filtration
 first, and for each e_i the element 2e_i, as in `unstable_groups.Group`.

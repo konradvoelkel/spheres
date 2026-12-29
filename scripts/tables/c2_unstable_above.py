@@ -1,6 +1,6 @@
 """Unstable $C_2$-equivariant groups pi_{a,b}(S^{p,q}) with more sign coordinates in the source than in the target.
 
-b = q + d with d >= 1. Proofs: `research/c2-unstable-splitting.md`, §§9 to 14; the numbers stand at each case.
+b = q + d with d >= 1. Proofs: `proofs/c2-unstable-splitting.md`, §§9 to 14; the numbers stand at each case.
 In the range of §9 the group is E + (A x_B G): A = pi_n(S^{p-q}), B the stable stem m = (a - b) - (p - q), G the
 homotopy of a finite spectrum (table `STABLE`), and E the cokernel of A' + G' -> B' one degree higher.
 

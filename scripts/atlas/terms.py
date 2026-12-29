@@ -1,4 +1,4 @@
-"""Values as terms (SPEC §15.2): parse the `plain` notation, render it, normalize, compare.
+"""Values as terms (SPEC §3.7): parse the `plain` notation, render it, normalize, compare.
 
 Grammar (whitespace around operators is free):
 
@@ -12,8 +12,8 @@ Grammar (whitespace around operators is free):
 `(A)^_l` is the l-adic completion A (x) Z_l of a finitely generated group A (the l of the base
 `l_adic`, a parameter that is never evaluated); `Z_l` is `(Z)^_l`, the l-adic integers. `Z_p` for a
 concrete prime (`Z_2`, `Z_3`) is the p-adic integers, the value of a cell of an item completed at
-p (SPEC §13.11); it is never an integral value. `Q` is the rational numbers, the value of a cell of a
-rationalized item (SPEC §13.20); it is never an integral value either.
+p (SPEC §4.9); it is never an integral value. `Q` is the rational numbers, the value of a cell of a
+rationalized item (SPEC §4.11); it is never an integral value either.
 
 Symbols come from the vocabulary: each has a plain pattern with numbered slots `#0`, `#1`, ...
 (`K^MW_#0`, `pi^s_#0`, `stable pi_{#0,#1}`) and a LaTeX pattern with the same slots. An index is
@@ -65,7 +65,7 @@ class Int:
 
 @dataclass(frozen=True)
 class Rat:
-    """The rational numbers Q (a value of a rationalized item, SPEC §13.20)."""
+    """The rational numbers Q (a value of a rationalized item, SPEC §4.11)."""
 
 
 @dataclass(frozen=True)
@@ -554,7 +554,7 @@ class NF:
     lrank: int = 0
     ltorsion: tuple[int, ...] = ()
     padic: tuple[int, ...] = ()  # one prime p per summand Z_p (sorted)
-    qrank: int = 0  # summands Q (a rationalized value, SPEC §13.20)
+    qrank: int = 0  # summands Q (a rationalized value, SPEC §4.11)
 
     @property
     def concrete(self) -> bool:
@@ -852,7 +852,7 @@ def nf_plain(nf: NF) -> str:
     return " + ".join(parts) if parts else "0"
 
 
-# ---- localization (SPEC §13.11) ------------------------------------------------------------
+# ---- localization (SPEC §4.9) ------------------------------------------------------------
 
 
 @deal.pre(lambda nf, p: is_prime(p))
@@ -874,7 +874,7 @@ def localize(nf: NF, p: int) -> NF | None:
 
 
 def inverted_primes(loc: object) -> tuple[int, ...] | None:
-    """The primes a localization `{kind: inversion, at: [2, 3]}` inverts (SPEC §13.41), or None: another
+    """The primes a localization `{kind: inversion, at: [2, 3]}` inverts (SPEC §2.6), or None: another
     localization, the inverted characteristic (`at: char`), or a list that is not of distinct primes in
     increasing order (E034)."""
     if not isinstance(loc, Mapping) or loc.get("kind") != "inversion":
@@ -896,7 +896,7 @@ def inverted_primes(loc: object) -> tuple[int, ...] | None:
 @deal.post(lambda r: r is None or nf_ok(r))
 @deal.safe
 def invert(nf: NF, primes: tuple[int, ...]) -> NF | None:
-    """A (x) Z[1/N] of a finitely generated group in normal form, N the product of the primes (SPEC §13.41):
+    """A (x) Z[1/N] of a finitely generated group in normal form, N the product of the primes (SPEC §2.6):
     the free rank stays (Z[1/N] is written Z in such a value, as for an inverted characteristic), torsion of
     order divisible by one of the primes vanishes, the rest stays. None for opaque, l-adic, p-adic or rational
     summands; unknown stays unknown."""
@@ -913,7 +913,7 @@ def invert(nf: NF, primes: tuple[int, ...]) -> NF | None:
 @deal.post(lambda r: r is None or nf_ok(r))
 @deal.safe
 def rationalize(nf: NF) -> NF | None:
-    """A (x) Q of a finitely generated group in normal form (SPEC §13.20): Z and Q become Q,
+    """A (x) Q of a finitely generated group in normal form (SPEC §4.11): Z and Q become Q,
     torsion vanishes. None for opaque, l-adic or p-adic summands (Z_p (x) Q is not a power of
     Q); unknown stays unknown."""
     if nf.unknown:
@@ -923,7 +923,7 @@ def rationalize(nf: NF) -> NF | None:
     return NF(qrank=nf.rank + nf.qrank)
 
 
-# ---- exponents (SPEC §2.4.1) ---------------------------------------------------------------
+# ---- exponents (SPEC §4.2) ---------------------------------------------------------------
 
 
 @deal.pre(lambda nf, p: is_prime(p))

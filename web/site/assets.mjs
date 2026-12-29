@@ -1,5 +1,5 @@
 // The files that a browser may keep for good: the scripts and the style sheet in one folder, the fonts and KaTeX's style
-// sheet in another, each with a hash of its content in its name (SPEC §13.23). They are below /assets/data/, as the grids'
+// sheet in another, each with a hash of its content in its name (SPEC §9.13). They are below /assets/data/, as the grids'
 // data are: the server lets a browser keep everything there without asking again. In one folder together, the scripts go on
 // importing each other by their plain names.
 import { createHash } from "node:crypto";

@@ -26,7 +26,7 @@ async function loadRows(box, url) {
   return null;
 }
 
-// ---------- contribute (SPEC §14.1) ----------
+// ---------- contribute (SPEC §11.1) ----------
 export function initContribute() {
   const form = document.getElementById("contribute");
   if (!form) return;
@@ -67,7 +67,7 @@ export function initContribute() {
   showKeys();
 }
 
-/** "Report a mistake" (SPEC §14.3): the same form in other words, with the reference optional. */
+/** "Report a mistake" (SPEC §11.3): the same form in other words, with the reference optional. */
 function reportMistake(field) {
   const say = (selector, text) => {
     document.querySelector(selector).textContent = text;
@@ -87,7 +87,7 @@ function reportMistake(field) {
   document.getElementById("to-mistake").hidden = true;
 }
 
-// ---------- submissions (SPEC §14.4) ----------
+// ---------- submissions (SPEC §11.4) ----------
 const SUBMISSION_STATUS = {
   pending: "pending",
   accepted: "accepted, being published",

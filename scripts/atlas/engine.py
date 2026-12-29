@@ -1,11 +1,11 @@
-"""The engine (SPEC §13): from the records of the atlas (`domain.py`) to the value of every cell.
+"""The engine (SPEC §1.2): from the records of the atlas (`domain.py`) to the value of every cell.
 
 A cell position is (atlas, cell key, level). Candidates come from entries and tables (explicit),
-families, isomorphism rules, vanishing rules, direct-sum rules (SPEC §2.4.2), and transport along a
+families, isomorphism rules, vanishing rules, direct-sum rules (SPEC §4.3), and transport along a
 proved isomorphism of a map. For every base the winning candidate is recorded (explicit on that base
 > explicit on a more general base > family > isomorphism rule > direct sum > transport > vanishing).
 A localized candidate (its item or its item's base completed at a prime, rationalized or with the
-characteristic inverted, SPEC §13.11) ranks below every integral one: it is shown only where no
+characteristic inverted, SPEC §4.9) ranks below every integral one: it is shown only where no
 integral value is known.
 
 `Engine` reads typed records only: a validated `Domain`, or `Records` while the validator is still at work. `model.Atlas` is
@@ -78,14 +78,14 @@ from .kinds import (
 from .sequences import Sequences
 from .values import BOUND_KEYS, MOTIVIC_KINDS, fill_template, levels_of
 
-# The requirement on a base under which the completion at ℓ and η is the ℓ-completion (SPEC §13.29;
+# The requirement on a base under which the completion at ℓ and η is the ℓ-completion (SPEC §4.13;
 # Hu–Kriz–Ormsby 2011, Theorem 1: characteristic 0 and cd₂(k[i]) < ∞ for ℓ = 2; characteristic 0,
 # cd_ℓ(k) < ∞ and -1 a sum of squares for ℓ odd). The model uses it in one place only: a base rule
 # at the (ℓ,η)-complete level reads the ℓ-complete values of its source base as (ℓ,η)-complete ones
 # where that base meets it. Elsewhere the two localizations are never identified.
 HKO_REQUIREMENT = {2: "hko_eta_2"}
 HKO_REQUIREMENT_ODD = "hko_eta_odd"
-# Where a base rule may carry integral values (SPEC §13.29), by atlas kind: the properties that the base it
+# Where a base rule may carry integral values (SPEC §4.13), by atlas kind: the properties that the base it
 # reads and every base it writes to must have, and the cells. Gant–Williams (arXiv 2510.10033v3): over an
 # algebraically closed field of characteristic 0 the comparison of π_{s,w}(1) with the product of its
 # p-completions is an isomorphism there (Corollary 3.2), and the completions do not depend on the field (p. 8).
@@ -102,7 +102,7 @@ MAX_PASSES = 16
 def fill_bounds(
     known: Known | None, env: dict[str, int]
 ) -> dict[str, Any] | None:
-    """What is known of an open value at one cell: every @{expr} evaluated (SPEC §2.3.1)."""
+    """What is known of an open value at one cell: every @{expr} evaluated (SPEC §3.4)."""
     if known is None:
         return None
     out: dict[str, Any] = {
@@ -150,7 +150,7 @@ def used(techniques: Iterable[TechniqueUse]) -> list[dict[str, Any]]:
 def proved_props(ed: dict[str, Any], prop: str) -> list[dict[str, Any]]:
     """The recorded properties `prop` of an edge that may carry a value: proved, unqualified;
     those without a localization first (a property after completion carries values completed,
-    SPEC §13.19)."""
+    SPEC §4.10)."""
     return sorted(
         (
             p
@@ -169,13 +169,13 @@ def _level(it: Item) -> str:
 
 
 def _rational(gv: dict[str, Any]) -> bool:
-    """Whether a picked group value is rationalized (SPEC §13.20)."""
+    """Whether a picked group value is rationalized (SPEC §4.11)."""
     return (gv["cand"].localization or {}).get("kind") == "rationalization"
 
 
 def _gives_more(gv: dict[str, Any], there: dict[str, Any] | None) -> bool:
     """Whether a value carried along an isomorphism says more than the one the cell holds: there is
-    none, or a rationalized one and this is not (SPEC §13.20), or a localized one and this is the
+    none, or a rationalized one and this is not (SPEC §4.11), or a localized one and this is the
     whole group (π_50(S^26) had only the 2-primary part of a table, although stem 24 is known)."""
     if there is None:
         return True
@@ -267,7 +267,7 @@ class Engine:
 
     def eta_is_plain(self, bid: str, ell: Any) -> bool:
         """Whether over the base `bid` the completion at ℓ and η is the ℓ-completion (Hu–Kriz–Ormsby,
-        through the requirement HKO_REQUIREMENT; SPEC §13.29)."""
+        through the requirement HKO_REQUIREMENT; SPEC §4.13)."""
         if not isinstance(ell, int):
             return False
         req = HKO_REQUIREMENT.get(ell, HKO_REQUIREMENT_ODD)
@@ -276,7 +276,7 @@ class Engine:
     def localization(
         self, item: Item | MapRule | ExactSequence
     ) -> dict[str, Any] | None:
-        """The item's own localization, else its base's (SPEC §13.11); None if integral."""
+        """The item's own localization, else its base's (SPEC §4.9); None if integral."""
         if item.localization:
             return dict(item.localization)
         b = self.dom.bases.get(item.base.id)
@@ -311,7 +311,7 @@ class Engine:
         char: Any = None,
     ) -> dict[str, Any] | None:
         """A value (`group_value`'s dict: cand, latex, plain, ...) brought to the localization `to`
-        (SPEC §13.19): itself where its candidate has that localization already; else its normal
+        (SPEC §4.10): itself where its candidate has that localization already; else its normal
         form localized (`localize_nf`) and rendered again. None for free text, opaque summands,
         `?`, or a value at another localization."""
         c = gv["cand"]
@@ -490,7 +490,7 @@ class Engine:
                     for i in span("i")
                     if KINDS[kind].valid({"n": n}, {"a": i + b, "b": b})
                 ]
-            case "exceptional":
+            case "classical_exceptional":
                 return [
                     ({"n": n}, {"i": i})
                     for n in span("n")
@@ -659,7 +659,7 @@ class Engine:
 
     def rule_where(self, r: Rule) -> Any:
         """A rule's `where` as a function of the cell's coordinates; a base rule without one holds
-        at every cell (SPEC §13.29)."""
+        at every cell (SPEC §4.13)."""
         kind = KINDS[self.kind(r.atlas)]
         if r.kind == "base_change" and not r.where:
             return lambda c: True
@@ -677,7 +677,7 @@ class Engine:
         self, r: Rule, t: Idx, s: Idx
     ) -> tuple[list[int] | str, int | None]:
         """An exponent rule at a cell: the primes it names (a list, or 'odd' / 'all') and e;
-        e is None for an unnamed bound (some N kills the group, SPEC §2.4.1)."""
+        e is None for an unnamed bound (some N kills the group, SPEC §4.2)."""
         kind = KINDS[self.kind(r.atlas)]
         ex = r.exponent or {}
         p = ex.get("prime", "all")
@@ -734,7 +734,7 @@ class Engine:
                 or not where(c.source)
             ):
                 continue
-            # a localized rule carries the value localized, never as written (SPEC §13.19)
+            # a localized rule carries the value localized, never as written (SPEC §4.10)
             lv = self.localized_value(
                 {"cand": c, "latex": c.latex, "plain": c.plain}, rloc
             )
@@ -812,7 +812,7 @@ class Engine:
     def resolve(
         cands: list[Candidate],
     ) -> Table:
-        """Per cell position and base, the winning candidate (SPEC §13: most specific first)."""
+        """Per cell position and base, the winning candidate (SPEC §1.2: most specific first)."""
         table: Table = {}
         for c in cands:
             table.setdefault(c.pos, {"cands": [], "pick": {}})["cands"].append(
@@ -852,7 +852,7 @@ class Engine:
     @staticmethod
     def _multiple(r: MapRule, kind: str, c: dict[str, int]) -> dict[str, int]:
         """{multiple: n} for a map rule `image_in` at a cell (the image lies in n · target, SPEC
-        §13.12), 0 where n cannot be evaluated (the validator reports it); {} for the others."""
+        §4.8), 0 where n cannot be evaluated (the validator reports it); {} for the others."""
         if r.multiple is None:
             return {}
         try:
@@ -1041,10 +1041,10 @@ class Engine:
     def candidates(self) -> list[Candidate]:
         """Base candidates plus values of direct-sum rules (one pass, from the base candidates),
         then, until nothing new comes, values transported along proved, unqualified isomorphisms
-        (along an isomorphism after localization, localized first, SPEC §13.19; along one of
+        (along an isomorphism after localization, localized first, SPEC §4.10; along one of
         homotopy sheaves, sheaf values too) and values completed along proved, unqualified
         ℓ-completions (forward only), and values carried from one base to another by base rules
-        (SPEC §13.29), and the values exact sequences force (SPEC §13.33). Each pass reads the values of the passes before it, so a
+        (SPEC §4.13), and the values exact sequences force (SPEC §3.12). Each pass reads the values of the passes before it, so a
         value goes along a chain of maps (motivic → classical → stable); it fills only a slot that
         holds no value, never one it already passed through, and at most MAX_PASSES maps far."""
         cands = self.base_candidates()
@@ -1088,7 +1088,7 @@ class Engine:
         return self._base_table
 
     def exact_sequences(self) -> Sequences:
-        """The exact sequences of the data (SPEC §13.33), laid out once."""
+        """The exact sequences of the data (SPEC §3.12), laid out once."""
         if self._seq is None:
             self._seq = Sequences(self)
         return self._seq
@@ -1099,7 +1099,7 @@ class Engine:
         edges: list[dict[str, Any]],
     ) -> list[Candidate]:
         """One pass of transport along proved, unqualified isomorphisms, both ways, into slots
-        that hold no value (or only a part of the group, `_gives_more`, SPEC §13.20). Groups always (a sheaf
+        that hold no value (or only a part of the group, `_gives_more`, SPEC §4.11). Groups always (a sheaf
         value only where its evaluation on the base is concrete, `group_value`); along an
         isomorphism of homotopy sheaves between motivic atlases (a map rule with `level: sheaf`,
         no localization) the sheaf values too, at sheaf level."""
@@ -1128,7 +1128,7 @@ class Engine:
                 for level, value, prop in levels:
                     src = value(table, ed["from"], k0, base)
                     dst = value(table, ed["to"], k1, tb)
-                    # a part of a group does not stand in the way of more of it (SPEC §13.20)
+                    # a part of a group does not stand in the way of more of it (SPEC §4.11)
                     if src and _gives_more(src, dst):
                         gv, fb, to, t, s, b = src, base, ed["to"], t1, s1, tb
                     elif dst and _gives_more(dst, src):
@@ -1150,7 +1150,7 @@ class Engine:
                     )
         return extra
 
-    # ---- base rules (SPEC §13.29) ---------------------------------------------------------
+    # ---- base rules (SPEC §4.13) ---------------------------------------------------------
     def base_rule_ok(self, r: Rule) -> bool:
         """A base rule the model can apply: a completion, or integral values where a source gives them
         (`integral_rule_faults`), sections level, a source base of its atlas other than its target base
@@ -1314,7 +1314,7 @@ class Engine:
         )
 
     def _base_changes(self, table: Table) -> list[Candidate]:
-        """One pass of the base rules (SPEC §13.29): at each cell of its region, the value its source
+        """One pass of the base rules (SPEC §4.13): at each cell of its region, the value its source
         base holds (`base_rule_source`) goes to every target base that holds no value at the rule's
         localization yet, at sections level: origin `transport`, the rule as `via`, status and
         verification the weaker of the value's and the rule's, the rule's localization, and the
@@ -1366,7 +1366,7 @@ class Engine:
                 out.append(c)
         return out
 
-    # ---- direct sums (SPEC §2.4.2) ------------------------------------------------------
+    # ---- direct sums (SPEC §4.3) ------------------------------------------------------
     def summand_cells(
         self, r: Rule, t: Idx, s: Idx
     ) -> list[tuple[str, Idx, Idx]]:
@@ -1464,7 +1464,7 @@ class Engine:
     def sum_candidates(self, r: Rule, table: Table) -> list[Candidate]:
         """A direct-sum rule's values on the cells of its region that hold no value over a base
         (`check_direct_sums` compares the others): one pass over the base table, never from
-        transported or derived values, no summand inferred by cancellation (SPEC §2.4.2)."""
+        transported or derived values, no summand inferred by cancellation (SPEC §4.3)."""
         app = self.applicable_bases(r.base, r.atlas)
         level = "sections"  # a sum of groups (group_value reads sections)
         out: list[Candidate] = []
@@ -1611,11 +1611,11 @@ class Engine:
             bases=bases,
             specificity=dict.fromkeys(bases, 0),
             techniques=list(c.techniques),
-            # a value a base rule carried keeps the hypotheses of the rule's target base (SPEC §13.29)
+            # a value a base rule carried keeps the hypotheses of the rule's target base (SPEC §4.13)
             hypotheses=list(c.hypotheses) if c.origin == "transport" else [],
             note=f"{how} from {root} along {', then '.join(chain)}",
             term=self.plain_term(str(gv["plain"])),
-            # along an isomorphism after completion the value arrives completed (SPEC §13.19)
+            # along an isomorphism after completion the value arrives completed (SPEC §4.10)
             localization=prop.get("localization") or c.localization,
             root=root,
             chain=chain,

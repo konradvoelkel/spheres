@@ -1,4 +1,4 @@
-"""The large Ext table over C (SPEC §13.38): from the output of the atlas's fork of sseq to `data/ext/`.
+"""The large Ext table over C (SPEC §6.1): from the output of the atlas's fork of sseq to `data/ext/`.
 
     uv run python scripts/tables/ext_large.py TABLE.csv --tmax 269 --commit bc1744f507 --reference DIR
 

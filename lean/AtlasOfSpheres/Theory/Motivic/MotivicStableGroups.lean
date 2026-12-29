@@ -6,7 +6,7 @@ import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three. For the maps `stab_msl` and
-`stab_msp` of the atlases of the split groups (SPEC §13.54).
+`stab_msp` of the atlases of the split groups (SPEC §2.13).
 
 * `slStableFunctor`, `spStableFunctor`: the functors
   $`R \mapsto \operatorname{SL}(R) = \bigcup_n \operatorname{SL}_n(R)` and

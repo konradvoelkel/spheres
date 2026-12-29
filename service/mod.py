@@ -1,4 +1,4 @@
-"""The moderation app under /mod/ (SPEC §14.2). Caddy puts basic_auth in front of it; this process
+"""The moderation app under /mod/ (SPEC §11.2). Caddy puts basic_auth in front of it; this process
 listens on 127.0.0.1 only. It is the only process with a way out (to api.anthropic.com).
 
     uv run python -m service.mod --state DIR --repo /srv/spheres/repo [--port 4325 | --socket PATH] [--anthropic-key-file F]

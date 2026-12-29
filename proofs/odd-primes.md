@@ -1,7 +1,7 @@
 # The odd primes 3 to 23: the same computation as at 2?
 
 > 2026-12-23. The question is Konrad's. §1 answers it, §2 is the program and its checks at 3 and 5, §3 says what these two primes give the atlas,
-> §6 is about all primes to 23. **Built** (Konrad, 2026-12-23): the tables and the pages `/ext/odd/` (SPEC §13.47). Nothing has entered
+> §6 is about all primes to 23. **Built** (Konrad, 2026-12-23): the tables and the pages `/ext/odd/` (SPEC §6.3). Nothing has entered
 > `data/atlas.yaml`; the program is [`oddnov`](https://github.com/konradvoelkel/oddnov), a small separate one, public since 2026-12-23. Open: §5.
 
 How sure each statement is: **read** = read at the locator; **measured** = computed on 2026-12-23; **ours** = an argument of this note, refereed by nobody.
@@ -107,7 +107,7 @@ Settled by this, as far as the inputs hold:
 1. **Tables** in `data/ext/`: `adams-novikov-P.json`, each with groups, products by $\alpha_1$ and $\beta_1$, the published differentials with their sources, and what is left.
    The $E_2$ term at 3 credits Belmont and Wang.
 2. **A page** `/ext/odd/`: one chart per prime. One statement at its top: why there is no motivic page at odd primes.
-3. **Bounds** for the 3-primary part in the stems 109 to 158, as for the 2-primary part, and the values of §3 with the mark of SPEC §13.46. This is the open item in `TODO.md`.
+3. **Bounds** for the 3-primary part in the stems 109 to 158, as for the 2-primary part, and the values of §3 with the mark of SPEC §5.6. This is the open item in `TODO.md`.
 4. **Table A3.5 to stem 1000** as entries from Ravenel, compared with the program first.
 5. **Two entries for `/corrections/`**, after a second reading: Table A3.4, stem 107, and Theorem 4.4.20 at $p=3$ in its last degree (§6).
 6. The program: published beside `algnov`, or a folder there.

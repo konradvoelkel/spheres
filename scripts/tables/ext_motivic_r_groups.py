@@ -1,6 +1,6 @@
 """What the last page of the Adams spectral sequence over R at the prime 2 (`ext_motivic_r_adams.py`) says about the groups. The argument is ours and
 unrefereed; Claude has read it twice with the task to refute it. The numbered proofs, the tests against other sources and fourteen groups worked out by hand
-are in `research/ext-r-groups.md`. It uses Belmont and Isaksen (arXiv 2001.03606v1): Table 14 as the complete list of the hidden extensions by rho to
+are in `proofs/ext-r-groups.md`. It uses Belmont and Isaksen (arXiv 2001.03606v1): Table 14 as the complete list of the hidden extensions by rho to
 coweight 11 (Proposition 9.1; its completeness is also tested here, by the orders over C), single rows of Tables 10, 11, 15 and 16, Remark 2.2 and
 Corollary 3.5. That Tables 15 and 16 are complete is not used. Table 16 leaves out a multiple by rho of a row; `Bounds.hidden` adds it.
 

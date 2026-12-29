@@ -40,9 +40,9 @@ test("a stable stem", () => {
 });
 
 test("groups that act on spheres", () => {
-  leads("/su/#cell=3_7", "pi_7(SU(3))", "π₇(SU(3))", "\\pi_7(\\operatorname{SU}(3))");
-  leads("/sp/#cell=2_10", "pi_10(Sp(2))");
-  leads("/exceptional/#cell=2_6", "pi_6(G_2)");
+  leads("/classical-su/#cell=3_7", "pi_7(SU(3))", "π₇(SU(3))", "\\pi_7(\\operatorname{SU}(3))");
+  leads("/classical-sp/#cell=2_10", "pi_10(Sp(2))");
+  leads("/classical-exceptional/#cell=2_6", "pi_6(G_2)");
 });
 
 test("two degrees: motivic, and equivariant with C_2", () => {

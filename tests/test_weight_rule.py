@@ -1,5 +1,5 @@
 """The weight rule on toy tables. The real tables of Lin, Wang and Xu are not in the repository; the results of the run on them, with
-the commands, are in research/stems-second-reading-116-128.md."""
+the commands, are in proofs/stems-second-reading-116-128.md."""
 
 from collections import defaultdict
 

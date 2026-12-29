@@ -282,7 +282,7 @@ def test_an_etale_value_against_its_completion_is_checked() -> None:
 def test_hopf_splitting_agrees_with_the_tables(atlas: Atlas) -> None:
     """The cells the note `hopf_fibration_splittings` checked by hand: each integral value of
     pi_i(S^4), 6 <= i <= 26, and pi_i(S^8), 26 <= i <= 30, is the sum of its two summands
-    (SPEC §2.4.2); the rule finds no conflict and fills only cells without a value."""
+    (SPEC §4.3); the rule finds no conflict and fills only cells without a value."""
     from atlas.checks_maps import check_direct_sums
     from atlas.compare import compare_values
 
@@ -309,7 +309,7 @@ def test_hopf_splitting_agrees_with_the_tables(atlas: Atlas) -> None:
     derived = [c for c in atlas.candidates() if c.origin_id == r["id"]]
 
     def free(c: Any) -> bool:
-        # no value there, or only a rationalized one (Serre's, SPEC §13.20), which does not block the rule
+        # no value there, or only a rationalized one (Serre's, SPEC §4.11), which does not block the rule
         gv = atlas.group_value(base, c.atlas, c.key, "integral")
         return (
             gv is None

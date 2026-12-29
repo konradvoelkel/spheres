@@ -1,6 +1,6 @@
 """The homotopy sheaves of the split groups away from small primes, read off from the degrees of the group.
 
-Theorem R of `research/motivic-groups-odd-primes.md` §1, evaluated: the output is the content of the tables
+Theorem R of `proofs/motivic-groups-odd-primes.md` §1, evaluated: the output is the content of the tables
 `*_away_from_*` of the motivic groups and of S^{3,2} in `data/atlas.yaml` (`tests/test_odd_prime_rule.py`). The groups are
 split, simple (or Spin_4) and simply connected. Values hold away from 6 for i <= 7, for E_8 away from 30 and i <= 9, and with
 `primes=(3, 5, 7)` away from 2 for i <= 3 (SL_n, Sp_2n, Spin_n, G_2).

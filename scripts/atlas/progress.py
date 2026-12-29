@@ -1,4 +1,4 @@
-"""How much of its goal each atlas fills: the numbers of /progress/ (SPEC §13.35).
+"""How much of its goal each atlas fills: the numbers of /progress/ (SPEC §9.16).
 
 A goal is a finite window of cells per atlas. The goals are larger than the windows the site shows, so the atlas is
 expanded here once more with a larger `display`: families, rules and maps then speak about the new cells too. Every

@@ -1,5 +1,5 @@
 """Unstable C_2-groups from the group structure of S^3 (`scripts/tables/c2_unstable_groups.py`,
-`research/c2-unstable-splitting.md`, §§16 to 23): the tables, every value from elsewhere, and five independent tests."""
+`proofs/c2-unstable-splitting.md`, §§16 to 23): the tables, every value from elsewhere, and five independent tests."""
 
 from __future__ import annotations
 

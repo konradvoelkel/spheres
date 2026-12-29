@@ -1,4 +1,4 @@
-/* The faint drawing beside the heading of an area (web/lib/backdrops.mjs, SPEC §13.51). It begins where the introduction ends
+/* The faint drawing beside the heading of an area (web/lib/backdrops.mjs, SPEC §9.21). It begins where the introduction ends
    (--text: the page's margin, its padding and the 48rem of .lede) and reaches to the edge of the window, so it is never
    under the text. A child of the body right after the header: `top: auto` puts it below the header, whose height varies. */
 .backdrop {

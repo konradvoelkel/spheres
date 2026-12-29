@@ -4,7 +4,7 @@
 
 The facts are those of `complex_transport.py --out DIR`. OUT gets exactness.csv (hidden values of tau, i and p), extensions.csv (hidden
 extensions) and conflicts.csv. The column `premises` has the numbers of the facts that were used. The proofs are ours and nobody has
-refereed them: `research/tau-extensions.md`. No published extension is an input.
+refereed them: `proofs/tau-extensions.md`. No published extension is an input.
 
 EXACTNESS. The sequence  S(n, w+1) -tau-> S(n, w) -i-> Ctau(n, w) -p-> S(n-1, w+1)  of homotopy groups is exact, and the three maps do not lower
 the Adams filtration (p raises it by one). So on E_infinity it is a complex, and what is left over in its homology,
@@ -534,7 +534,7 @@ class Extensions:
                 return False
         return True
 
-    # what the homotopy of the cofibre forces: research/hidden-extensions.md, section 1
+    # what the homotopy of the cofibre forces: proofs/hidden-extensions.md, section 1
 
     def from_cofibre(self, homotopy: Homotopy) -> None:
         sphere = homotopy.sphere

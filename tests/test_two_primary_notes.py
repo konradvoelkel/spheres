@@ -1,4 +1,4 @@
-"""The notes that say why the 2-primary summands from stem 30 on are there (SPEC §13.52): every number in them against the groups of the
+"""The notes that say why the 2-primary summands from stem 30 on are there (SPEC §6.4): every number in them against the groups of the
 atlas, every element against the table of generators, every image in tmf against the groups of tmf."""
 
 from __future__ import annotations

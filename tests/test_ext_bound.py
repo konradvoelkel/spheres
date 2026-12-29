@@ -1,4 +1,4 @@
-"""E103: the number of classes on the E_2 page bounds the 2-primary part of a stable stem (SPEC §13.38)."""
+"""E103: the number of classes on the E_2 page bounds the 2-primary part of a stable stem (SPEC §6.1)."""
 
 from __future__ import annotations
 

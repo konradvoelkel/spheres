@@ -1,4 +1,4 @@
-// Trusted Types and security.txt (SPEC §6.5). service/dev.py sends the live site's Content-Security-Policy with every answer, so
+// Trusted Types and security.txt (SPEC §12.3). service/dev.py sends the live site's Content-Security-Policy with every answer, so
 // the other tests run under it as well: a violation is an error in Chromium's console, and theirs must be empty. Here the
 // browser is asked itself, which also hears a policy that only reports: run it on the live site before the server enforces it.
 import { test, expect } from "@playwright/test";

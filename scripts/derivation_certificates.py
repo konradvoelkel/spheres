@@ -1,4 +1,4 @@
-"""The values the engine derives, as data that Lean checks (SPEC §15.6, research/derivation-certificates.md).
+"""The values the engine derives, as data that Lean checks (SPEC §8.5, research/derivation-certificates.md).
 
     uv run python scripts/derivation_certificates.py            # compares the certificate in lean/ with the data
     uv run python scripts/derivation_certificates.py --write    # writes it

@@ -1,4 +1,4 @@
-"""The names of the classes of the large Ext table (scripts/tables/ext_names.py, SPEC §13.38). That they respect the published products is
+"""The names of the classes of the large Ext table (scripts/tables/ext_names.py, SPEC §6.1). That they respect the published products is
 tested in web/test/ext.test.mjs."""
 
 from __future__ import annotations

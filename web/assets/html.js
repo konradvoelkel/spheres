@@ -1,4 +1,4 @@
-// The one place where a string becomes markup in the browser (Trusted Types, SPEC §6.5). The server's header
+// The one place where a string becomes markup in the browser (Trusted Types, SPEC §12.3). The server's header
 // `require-trusted-types-for 'script'; trusted-types spheres` lets no other code write HTML: an `innerHTML` elsewhere throws.
 // The policy changes nothing, so the callers answer for what they pass. It is safe because it is one of these:
 //   - a formula, text or card typeset by our own build, from a data module under /assets/data/ (D.html, D.texts, cards);

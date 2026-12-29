@@ -4,7 +4,7 @@ import { COEFS, NEEDS_PRIME, applyCoef, coefView } from "./coef.js";
 
 export const STATUSES = ["proved", "announced", "conditional", "conjecture", "open_unknown"];
 // What the status filter tells apart (Konrad, 2026-12-16): the statuses, with "proved" in three disjoint parts: proved in
-// Lean here, proved in the literature without a Lean proof here, and concluded here (SPEC §13.43). ?status=proved means all three.
+// Lean here, proved in the literature without a Lean proof here, and concluded here (SPEC §5.5). ?status=proved means all three.
 export const FILTERS = ["lean", "literature", "own", ...STATUSES.slice(1)];
 
 export function defaults(D) {
@@ -35,7 +35,7 @@ export function parseState(search, D) {
   };
   const pick = (k) => (allowed[k].includes(q.get(k)) ? q.get(k) : def[k]);
   const list = (k, ok) => (q.get(k) || "").split(",").filter((x) => ok.includes(x));
-  // the coefficients view (SPEC §13.15): ?coef=Q|loc|comp|inv, and ?p=<prime> for loc and comp
+  // the coefficients view (SPEC §9.9): ?coef=Q|loc|comp|inv, and ?p=<prime> for loc and comp
   const primes = (D.primes || [2]).map(String);
   const coef =
     COEFS.includes(q.get("coef")) && (q.get("coef") !== "inv" || Object.values(D.chars || {}).some(Boolean))
@@ -87,7 +87,7 @@ export function variantFor(cell, st) {
   return null;
 }
 
-/** A row's heading: its number, or its name ("∞" for the stable group, SPEC §13.36; "G₂" in the exceptional atlas, §13.37). */
+/** A row's heading: its number, or its name ("∞" for the stable group, SPEC §2.11; "G₂" in the exceptional atlas, §2.12). */
 export const rowName = (y, names) => names?.[y] ?? String(y);
 
 /** Columns and rows for a mode; rows run top-down from the largest y. The stable stems are one row (Konrad,
@@ -117,7 +117,7 @@ export function leanShown(v) {
   return !!(v && (v.lq || (!v.lz && (v.al || []).some((x) => x.lq && !x.lz && x.pl === v.pl))));
 }
 
-/** Whether no source read states the value shown and the atlas concludes it from those it cites (`ow`, SPEC §13.43); not so
+/** Whether no source read states the value shown and the atlas concludes it from those it cites (`ow`, SPEC §5.5); not so
  *  where another source of the cell states the same value. */
 export function concludedHere(v) {
   return (
@@ -211,13 +211,13 @@ export function correspond(cell, variant, st, to, last = null) {
 }
 
 /**
- * The localized value a cell shows on a second line under its main value (SPEC §13.11, Konrad 2026-12-04: "Why does
+ * The localized value a cell shows on a second line under its main value (SPEC §4.9, Konrad 2026-12-04: "Why does
  * anyone have to 'win'? Can we not have both?"): the best-ranked other value with a localization marker that the main
  * value does not carry, or null.
  */
 export function secondValue(variant) {
   if (!variant?.al) return null;
-  // a rationalized value is not a second line: it belongs to the ℚ view (SPEC §13.20). Nor is a localized zero: "∧₅ 0"
+  // a rationalized value is not a second line: it belongs to the ℚ view (SPEC §4.11). Nor is a localized zero: "∧₅ 0"
   // under an open "?" read as the answer (π^s₁₂₆, cross-check of 2026-12-06); that a p-part vanishes stays in the drawer
   return (
     variant.al.find((o) => o.lz && o.lz.k !== "rationalization" && o.lz.m !== variant.lz?.m && o.pl !== "0") || null
@@ -227,7 +227,7 @@ export function secondValue(variant) {
 export const isRational = (x) => x?.lz?.k === "rationalization";
 
 /**
- * What a grid cell shows for a state (SPEC §13.15, §13.20, §13.21). Returns {full, v, filled}:
+ * What a grid cell shows for a state (SPEC §9.9, §4.11, §4.12). Returns {full, v, filled}:
  *  - full: the cell's variant as variantFor gives it (the drawer lists all its values);
  *  - v: the value the grid shows, or null. Outside the ℚ view a rationalized value is not shown in the grid: the next
  *    value that is not rationalized takes its place, and with none the cell looks empty (the drawer still has it);
@@ -288,7 +288,7 @@ export function mergePrimes(props, title) {
   return out.map((e) => (e.group && e.group.primes.length > 1 ? e.group : { what: e.what, by: e.by }));
 }
 
-/** The order of the p-primary torsion that an open value states (SPEC §2.3.2), as text with TeX in $…$:
+/** The order of the p-primary torsion that an open value states (SPEC §3.5), as text with TeX in $…$:
  *  "2-primary torsion of order $2^{8}$", or "between $2^{6}$ and $2^{8}$" where only bounds are known. */
 export function orderText({ p, log_min: lo = 0, log_max: hi = null }) {
   const pow = (n) => `$${n === 0 ? 1 : n === 1 ? p : `${p}^{${n}}`}$`;
@@ -302,7 +302,7 @@ export function orderText({ p, log_min: lo = 0, log_max: hi = null }) {
 /** Whether such a text states the order itself, not a range for it. */
 export const exactOrder = (text) => !/ of order (at least|at most|between) /.test(text);
 
-/** What an open value's bounds say of the group (SPEC §2.3.3): its "order", "order bounds" where only a range is known, or a
+/** What an open value's bounds say of the group (SPEC §5.2): its "order", "order bounds" where only a range is known, or a
  *  "bound" (a subgroup, a quotient, ≠ 0); "" for bounds that are only a note. orders: the order texts (orderText). */
 export const boundNoun = (orders, others) =>
   others ? "bound" : !orders.length ? "" : orders.every(exactOrder) ? "order" : "order bounds";

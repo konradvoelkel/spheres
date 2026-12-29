@@ -11,7 +11,7 @@ For every F2-basis element of Ext over A_C the program decides, from those table
 forced not to be a permanent cycle of the C-motivic Adams spectral sequence, forced to be one, or open; for a forced
 one it records which differentials remain possible. The differentials of the sphere are never read.
 
-The rules are named in the output and stated in `research/tau-multiples.md` §9.
+The rules are named in the output and stated in `proofs/tau-multiples.md` §9.
 """
 
 from __future__ import annotations
@@ -448,7 +448,7 @@ def read_cofibre_tables(tables: Path, cofibre: Path, max_stem: int) -> Cofibre:
 
     Here a class is an index, not a monomial, and `permanent.csv` carries `zero_through`, so permanence is read
     off rather than proved from E_2. The two readers are independent: running both and diffing the ledgers is
-    the cross-check under "Checks" in `research/tau-multiples.md` §9.
+    the cross-check under "Checks" in `proofs/tau-multiples.md` §9.
     """
     co = Cofibre()
     for r in gz_rows(tables / "cofiber.csv.gz"):
@@ -882,7 +882,7 @@ class HiddenTau:
         d_(r+s-1)(tau x) = w,
 
     where tau x may have to be changed by a permanent cycle, which changes no differential. The proof is in
-    `research/tau-multiples.md`. Example: d_2(e0 g) = h1^2 e0^2 gives d_3(tau e0 g) = c0 d0^2, and that gives
+    `proofs/tau-multiples.md`. Example: d_2(e0 g) = h1^2 e0^2 gives d_3(tau e0 g) = c0 d0^2, and that gives
     d_4(tau^2 e0 g) = P d0^2.
 
     For tau^m y = 0 the rule is applied to tau^(m-1) x. The conclusion is a death only if w is not zero on its page,
@@ -1713,7 +1713,7 @@ def apply_top_cell_at_target(
 ) -> dict[str, int]:
     """Rules T1 and T3: the top cell at the target, through lifts that need not be permanent.
 
-    `research/tau-multiples.md` §9 has the statement and the proof. In short: delta is a
+    `proofs/tau-multiples.md` §9 has the statement and the proof. In short: delta is a
     map of spectral sequences (Ravenel 2.3.4(b)), so for x = delta(z) and R the first page on which z supports
     a differential, d_r(x) = 0 for every r < R (T1) and d_R(x) = delta(d_R z) (T3). The lift is quantified
     over, not chosen: delta(d_r z) does not depend on it but R does.

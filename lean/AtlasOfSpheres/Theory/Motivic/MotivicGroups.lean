@@ -7,7 +7,7 @@ import TauCeti.Algebra.Octonion.BaseChange
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three. For the atlases of the split groups
-(SPEC §13.54, `Interface/MotivicGroups.lean`).
+(SPEC §2.13, `Interface/MotivicGroups.lean`).
 
 An affine group scheme `G` over `ℤ` is a functor from commutative rings to groups, and the
 morphisms of any scheme `U` to `G` are `G(Γ(U, 𝒪_U))`, because `G` is affine. So the pointed

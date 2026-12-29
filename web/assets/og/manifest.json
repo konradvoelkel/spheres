@@ -63,20 +63,20 @@
   "path": "/c2-exceptional/",
   "inputs": "a93b7a98e6ac788c"
  },
- "atlas-su": {
-  "path": "/su/",
+ "atlas-classical-su": {
+  "path": "/classical-su/",
   "inputs": "f58afda50647a026"
  },
- "atlas-so": {
-  "path": "/so/",
+ "atlas-classical-so": {
+  "path": "/classical-so/",
   "inputs": "13ea07983791bd3b"
  },
- "atlas-sp": {
-  "path": "/sp/",
+ "atlas-classical-sp": {
+  "path": "/classical-sp/",
   "inputs": "348aeec91cd06125"
  },
- "atlas-exceptional": {
-  "path": "/exceptional/",
+ "atlas-classical-exceptional": {
+  "path": "/classical-exceptional/",
   "inputs": "d0466f65b3407e2e"
  },
  "atlas-classical-spectra": {

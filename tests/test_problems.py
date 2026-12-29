@@ -1,4 +1,4 @@
-"""Problems without a cell (SPEC §13.13): schema, checks, contributions, bundle."""
+"""Problems without a cell (SPEC §3.15): schema, checks, contributions, bundle."""
 
 from __future__ import annotations
 

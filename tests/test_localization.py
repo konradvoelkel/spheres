@@ -1,4 +1,4 @@
-"""Localized values (SPEC §13.11): completed at a prime or with the characteristic inverted."""
+"""Localized values (SPEC §4.9): completed at a prime or with the characteristic inverted."""
 
 from __future__ import annotations
 
@@ -195,7 +195,7 @@ def test_a_part_of_a_group_does_not_hide_the_whole_group() -> None:
 
 
 def test_lean_states_localized_classical_items() -> None:
-    # SPEC §13.11: the cell tensored with ℤ_[p] (classical groups are finitely generated)
+    # SPEC §4.9: the cell tensored with ℤ_[p] (classical groups are finitely generated)
     d = with_localized_table()
     blocks, _ = L.blocks(domain.build(d), d)
     tab2 = [b for b in blocks if b.key.startswith("tab2.")]
@@ -350,7 +350,7 @@ def test_bundle_keeps_the_localized_value_beside_the_integral_one() -> None:
     assert "others" not in cells[(3, 3)]["view"]["sections"]["integral"]
 
 
-# ---- the shared core: localize_nf (SPEC §13.11, §13.19, §13.20) ----------------------------
+# ---- the shared core: localize_nf (SPEC §4.9, §4.10, §4.11) ----------------------------
 
 RAT = {"kind": "rationalization"}
 
@@ -370,7 +370,7 @@ def test_localize_nf() -> None:
     assert localize_nf(nf("Z/8"), None, AT2) is None  # never back to integral
 
 
-# ---- rationalized values (SPEC §13.20) -----------------------------------------------------
+# ---- rationalized values (SPEC §4.11) -----------------------------------------------------
 
 
 def with_rational_table(plain: str) -> dict[str, Any]:
@@ -433,7 +433,7 @@ def test_rational_value_ranks_below_and_reaches_the_bundle() -> None:
     )
 
 
-# ---- map rules after localization (SPEC §13.19) --------------------------------------------
+# ---- map rules after localization (SPEC §4.10) --------------------------------------------
 
 
 def completed_suspension(*cells: tuple[int, int, str]) -> dict[str, Any]:
@@ -531,7 +531,7 @@ def test_a_localized_isomorphism_rule_localizes_what_it_carries() -> None:
     assert (c.target, c.plain, c.localization) == ({"n": 4}, "Z_2", AT2)
 
 
-# ---- fixed primes inverted (SPEC §13.41) -----------------------------------------------------
+# ---- fixed primes inverted (SPEC §2.6) -----------------------------------------------------
 
 AWAY_FROM_6 = {"kind": "inversion", "at": [2, 3]}
 
@@ -617,7 +617,7 @@ def test_p_geq_5_lean_torsion() -> None:
 def test_a_second_set_of_inverted_primes_is_one_base_entry(
     validate_codes: ValidateCodes,
 ) -> None:
-    """p_geq_11 (SPEC §13.41): a base with 2, 3, 5, 7 inverted needs no code of its own, in Lean either."""
+    """p_geq_11 (SPEC §2.6): a base with 2, 3, 5, 7 inverted needs no code of its own, in Lean either."""
     d = with_p_geq_5("Z/11", r"\mathbb{Z}/11")
     base = d["vocabularies"]["bases"][-1]
     base.update(

@@ -1,4 +1,4 @@
-In the tables of the groups [$\operatorname{SU}(n)$](/su/), [$\operatorname{SO}(n)$](/so/) and [$\operatorname{Sp}(n)$](/sp/) a large part repeats: with period 2 for $\operatorname{SU}$, with period 8 for $\operatorname{SO}$ and $\operatorname{Sp}$. This is Bott periodicity, and it holds as
+In the tables of the groups [$\operatorname{SU}(n)$](/classical-su/), [$\operatorname{SO}(n)$](/classical-so/) and [$\operatorname{Sp}(n)$](/classical-sp/) a large part repeats: with period 2 for $\operatorname{SU}$, with period 8 for $\operatorname{SO}$ and $\operatorname{Sp}$. This is Bott periodicity, and it holds as
 long as the degree is small compared with $n$. In algebraic geometry the periods become bidegrees: $(2,1)$ for algebraic K-theory $\mathrm{KGL}$ and $(8,4)$ for hermitian K-theory $\mathrm{KQ}$. The first number is the
 period of topology, the second is the [weight](/notes/what-a-weight-is/).
 
@@ -21,9 +21,9 @@ How far does the row of a finite $n$ agree with $n=\infty$? The step from $n$ to
 
 | Group | Quotient | Stable for | Next group | Its stable value |
 |---|---|---|---|---|
-| $\operatorname{SU}(n)$, $n\geq2$ | $S^{2n+1}$ | $i\leq2n-1$ | [$\pi_{2n}=\mathbb{Z}/n!$](/su/f/su_2n/) | $0$ |
+| $\operatorname{SU}(n)$, $n\geq2$ | $S^{2n+1}$ | $i\leq2n-1$ | [$\pi_{2n}=\mathbb{Z}/n!$](/classical-su/f/su_2n/) | $0$ |
 | $\operatorname{SO}(n)$ | $S^n$ | $i\leq n-2$ | $\pi_{n-1}$, for example $\mathbb{Z}\oplus\mathbb{Z}$ if $4\mid n$ | $\mathbb{Z}$ |
-| $\operatorname{Sp}(n)$ | $S^{4n+3}$ | $i\leq4n+1$ | $\pi_{4n+2}=\mathbb{Z}/(2n+1)!$ [for even $n$](/sp/f/sp_4n_plus_2_even/), $\mathbb{Z}/2(2n+1)!$ [for odd $n$](/sp/f/sp_4n_plus_2_odd/) | $0$ |
+| $\operatorname{Sp}(n)$ | $S^{4n+3}$ | $i\leq4n+1$ | $\pi_{4n+2}=\mathbb{Z}/(2n+1)!$ [for even $n$](/classical-sp/f/sp_4n_plus_2_even/), $\mathbb{Z}/2(2n+1)!$ [for odd $n$](/classical-sp/f/sp_4n_plus_2_odd/) | $0$ |
 
 For $\operatorname{SO}(n)$ with $n\geq3$, $\pi_{n-1}$ differs from the stable group except for $n=3$ and $7$, where both are $0$ [@MimuraToda1991, Ch. IV, Corollary 6.14 (1), p. 217].
 
@@ -62,7 +62,7 @@ James prints these numbers, after Sigrist, as $U(n+3,3)$; they depend only on $n
 | $U$ | 4 | 12 | 3 | 8 | 12 | 6 |
 | $\pi_{2n+4}(\operatorname{SU}(n))$ | $\mathbb{Z}/30$ | $\mathbb{Z}/60$ | $\mathbb{Z}/1680$ | $\mathbb{Z}/5040$ | $\mathbb{Z}/30240$ | $\mathbb{Z}/604800$ |
 
-The groups are those of our [table](/su/), whose rules [for even](/su/f/su_2n_plus_4_even/) and [for odd $n$](/su/f/su_2n_plus_4_odd/) come from other sources. All 24 numbers agree with them. For $n=2$ the formula fails, because $\pi_9(S^5)=\mathbb{Z}/2$ is not yet stable: it would give $0$ for $\pi_8(S^3)=\mathbb{Z}/2$.
+The groups are those of our [table](/classical-su/), whose rules [for even](/classical-su/f/su_2n_plus_4_even/) and [for odd $n$](/classical-su/f/su_2n_plus_4_odd/) come from other sources. All 24 numbers agree with them. For $n=2$ the formula fails, because $\pi_9(S^5)=\mathbb{Z}/2$ is not yet stable: it would give $0$ for $\pi_8(S^3)=\mathbb{Z}/2$.
 
 ## Loops with even cells
 

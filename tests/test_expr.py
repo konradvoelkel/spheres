@@ -1,4 +1,4 @@
-"""The expression language of families and rules (`atlas.expr`, SPEC §2.4): what it computes, what it refuses."""
+"""The expression language of families and rules (`atlas.expr`, SPEC §4.1): what it computes, what it refuses."""
 
 from __future__ import annotations
 

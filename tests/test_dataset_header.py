@@ -76,7 +76,7 @@ def test_atlas_json_starts_with_the_build_and_validates(tmp_path: Path) -> None:
         ("Konrad", "Völkel"),
         ("", "The Atlas of Spheres Contributors"),
     ]
-    # the published schema (dist/atlas.schema.json) accepts the published data
+    # the published schema (dist/data/atlas.schema.json) accepts the published data
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     errors = list(Draft202012Validator(schema).iter_errors(plain))
     assert errors == []

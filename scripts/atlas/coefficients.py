@@ -1,4 +1,4 @@
-"""The coefficients view (SPEC §13.15): what the explorer may compute from an integral value.
+"""The coefficients view (SPEC §9.9): what the explorer may compute from an integral value.
 
 The grid can show the groups with other coefficients: ⊗ℚ, ⊗ℤ_(p), ⊗ℤ_p (p-completion) and with the
 characteristic of the base inverted. The atlas computes such a value only from an integral value
@@ -9,8 +9,8 @@ Here, the Python half: the structured form of a value that the browser computes 
 (`fg_form`, shipped in the bundle), the characteristic a base fixes (`characteristic`), and the
 inversion of that characteristic (`invert_char`), which W068 uses for values with the
 characteristic inverted, and `localize_nf`, which brings an integral value to any localization of
-SPEC §13.11 (completion, inversion, rationalization): W068, transport along a map rule that holds
-after localization (§13.19) and direct sums (§2.4.2) share it. The display arithmetic for every view is `web/assets/coef.js`; both
+SPEC §4.9 (completion, inversion, rationalization): W068, transport along a map rule that holds
+after localization (§4.10) and direct sums (§2.4.2) share it. The display arithmetic for every view is `web/assets/coef.js`; both
 follow the cases in `tests/fixtures/coefficients.json`.
 """
 
@@ -77,7 +77,7 @@ def _prime_of(q: int) -> int:
 @deal.ensure(lambda nf, result: result is None or len(result) in (2, 3))
 def fg_form(nf: T.NF) -> FG | None:
     """[rank, torsion] (plus [primes of Z_p summands] if any) of an explicit finitely generated
-    group; [rank, []] of a rationalized value Q^rank (SPEC §13.20); None for anything else
+    group; [rank, []] of a rationalized value Q^rank (SPEC §4.11); None for anything else
     (opaque or unknown summands, ℓ-adic parts, Q beside Z, Z/n or Z_p)."""
     if not nf.concrete or nf.lrank or nf.ltorsion:
         return None
@@ -110,7 +110,7 @@ def invert_char(nf: T.NF, ch: Char) -> T.NF | None:
 
 
 def loc_key(loc: Mapping[str, Any] | None) -> tuple[Any, ...] | None:
-    """What makes two localizations the same: kind, place, and whether η is completed too (SPEC §13.29).
+    """What makes two localizations the same: kind, place, and whether η is completed too (SPEC §4.13).
     None for an integral value. The note does not count."""
     if not loc:
         return None
@@ -140,12 +140,12 @@ def localize_nf(
     char: Char | None = None,
 ) -> T.NF | None:
     """A value's normal form, written at the localization `frm` (None: integral), brought to the
-    localization `to` (SPEC §13.11): unchanged where the two agree; from an integral value,
+    localization `to` (SPEC §4.9): unchanged where the two agree; from an integral value,
     completed at p (`T.localize`), with the characteristic inverted (`invert_char`, given the
-    base's characteristic `char`), with fixed primes inverted (`T.invert`, SPEC §13.41) or rationalized (`T.rationalize`). None where that is not
+    base's characteristic `char`), with fixed primes inverted (`T.invert`, SPEC §2.6) or rationalized (`T.rationalize`). None where that is not
     determined: another localization to start from, opaque summands, an inversion without a
     characteristic, `to` integral, or `to` a completion at ℓ and η: the atlas does not compute the
-    (ℓ,η)-completion of an integral group (SPEC §13.29)."""
+    (ℓ,η)-completion of an integral group (SPEC §4.13)."""
     if _same(frm, to):
         return nf
     if frm or not to:

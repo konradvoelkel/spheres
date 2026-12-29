@@ -1,4 +1,4 @@
-"""The typed domain (SPEC §15.3): the atlas after a clean validation, as frozen dataclasses.
+"""The typed domain (SPEC §7.6): the atlas after a clean validation, as frozen dataclasses.
 
 `build(plain)` is called once the validator has found no error. Constructing the objects checks
 the invariants that the validator has already established (ids unique, references resolved,
@@ -97,7 +97,7 @@ def _loc_ok(loc: Mapping[str, Any] | None) -> bool:
     if "eta" in loc and (
         loc.get("kind") != "completion" or loc["eta"] is not True
     ):
-        return False  # completed at η as well: a completion only (SPEC §13.29)
+        return False  # completed at η as well: a completion only (SPEC §4.13)
     if loc.get("kind") == "completion":
         return isinstance(loc.get("at"), int) and T.is_prime(int(loc["at"]))
     if loc.get("kind") == "rationalization":
@@ -112,7 +112,7 @@ class Citation:
     ref: str
     locator: str | None = None
     note: str | None = None
-    # SPEC §13.10: transcribed_from | original | exposition | confirmation; None: not said
+    # SPEC §3.10: transcribed_from | original | exposition | confirmation; None: not said
     role: str | None = None
     second_hand: bool = False
 
@@ -141,7 +141,7 @@ class BaseUse:
 
 @dataclass(frozen=True)
 class Known:
-    """What is known of an open value, as written (SPEC §2.3.1, §2.3.2); a family's texts are templates."""
+    """What is known of an open value, as written (SPEC §3.4, §3.5); a family's texts are templates."""
 
     contains: tuple[str, ...] = ()
     surjects_onto: tuple[str, ...] = ()
@@ -160,10 +160,10 @@ class Value:
     term: T.Term | None
     sheaf: str | None = None
     index: int | str | None = None
-    # an open value's bounds (SPEC §2.3.1): (kind, LaTeX) with kind `contains` or `surjects_onto`, and
+    # an open value's bounds (SPEC §3.4): (kind, LaTeX) with kind `contains` or `surjects_onto`, and
     # ("nonzero", "") for `nonzero: true`
     bounds: tuple[tuple[str, str], ...] = ()
-    # the order of the p-primary torsion (SPEC §2.3.2) as (p, log_min, log_max); None: no upper bound
+    # the order of the p-primary torsion (SPEC §3.5) as (p, log_min, log_max); None: no upper bound
     order: tuple[int, int, int | None] | None = None
     # `bounds` and `order` as written, with the note
     known: Known | None = None
@@ -187,7 +187,7 @@ class Item:
     level: str | None
     group_kind: str | None
     # None (integral) or {kind: completion, at: p} / {kind: inversion, at: char} /
-    # {kind: inversion, at: [2, 3]} / {kind: rationalization} (SPEC §13.11, §13.20, §13.41)
+    # {kind: inversion, at: [2, 3]} / {kind: rationalization} (SPEC §4.9, §4.11, §2.6)
     localization: Mapping[str, Any] | None
 
     def __post_init__(self) -> None:
@@ -197,7 +197,7 @@ class Item:
 
 @dataclass(frozen=True)
 class Implication:
-    """What an entry says of a map at its cell (SPEC §2.2)."""
+    """What an entry says of a map at its cell (SPEC §3.2)."""
 
     via: str
     property: str
@@ -245,13 +245,13 @@ class Rule(Item):
     where: str
     between: tuple[Idx, ...]
     # kind exponent: {prime: p | odd | all, power: e} or {bound: unnamed, depends_on: [...]}
-    # (SPEC §2.4.1)
+    # (SPEC §4.2)
     exponent: Mapping[str, Any] | None = None
-    # kind direct_sum: the summed cells, (atlas, target, source) with templated indices (SPEC §2.4.2)
+    # kind direct_sum: the summed cells, (atlas, target, source) with templated indices (SPEC §4.3)
     summands: tuple[tuple[str, Template, Template], ...] = ()
-    # kind base_change: the base whose values the rule carries to `base` (SPEC §13.29)
+    # kind base_change: the base whose values the rule carries to `base` (SPEC §4.13)
     from_base: str | None = None
-    # kind base_change: the values are carried as integral ones, not completed (SPEC §13.29)
+    # kind base_change: the values are carried as integral ones, not completed (SPEC §4.13)
     # None: the rule does not say
     integral: bool | None = None
 
@@ -301,9 +301,9 @@ class MapRule:
     verification: Verification
     citations: tuple[Citation, ...]
     title: str = ""
-    # property image_in: the image lies in multiple · target (an int or an expression, SPEC §13.12)
+    # property image_in: the image lies in multiple · target (an int or an expression, SPEC §4.8)
     multiple: int | str | None = None
-    # the property holds after this completion or rationalization (SPEC §13.19)
+    # the property holds after this completion or rationalization (SPEC §4.10)
     localization: Mapping[str, Any] | None = None
     # sheaf: a map of homotopy sheaves, so it carries sheaf values
     level: str | None = None
@@ -338,7 +338,7 @@ class SequenceTerm:
 
 @dataclass(frozen=True)
 class ExactSequence:
-    """An item of `sequences` (SPEC §13.33)."""
+    """An item of `sequences` (SPEC §3.12)."""
 
     id: str
     params: tuple[str, ...]
@@ -364,7 +364,7 @@ class Note:
 
 @dataclass(frozen=True)
 class Erratum:
-    """A mistake in the literature (SPEC §13.14). `sources` and `by` are citations whose `note` holds what the
+    """A mistake in the literature (SPEC §5.8). `sources` and `by` are citations whose `note` holds what the
     source says there (`says` in the data)."""
 
     id: str

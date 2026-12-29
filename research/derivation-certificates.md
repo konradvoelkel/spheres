@@ -1,7 +1,7 @@
 # Certificates for derived values
 
 Most values of the atlas are not stated by a source at their cell: the engine (`scripts/atlas/engine.py`) derives them. This note says which kinds of derivation there are, what a certificate for each has to contain, what Lean needs to check it, and in which order to
-build them. **Built:** the engine on the typed domain, one kind end to end, the isomorphism rule for $S^2$ and $S^3$, and the first part of package 1. **Proposed:** the rest of §5. The rule is in [`SPEC.md`](../SPEC.md) §15.6.
+build them. **Built:** the engine on the typed domain, one kind end to end, the isomorphism rule for $S^2$ and $S^3$, and the first part of package 1. **Proposed:** the rest of §5. The rule is in [`SPEC.md`](../SPEC.md) §8.5.
 
 ## 1. What a certificate proves, and what it assumes
 
@@ -13,7 +13,7 @@ This has no `sorry`. It assumes, and does not prove:
 
 - **the cited claims.** They are hypotheses. A second theorem takes them from the statements of the atlas. Where such a statement has no proof, its `sorry` is inherited, and `#print axioms` shows it. Where it is proved, the derived value is proved too;
 - **that the Lean statement says what the source says.** That is the work of `citation_checked`, not of Lean;
-- **what is not mathematics about groups:** which of several values a cell shows (`resolve`), its status and its verification level. Tests cover these (SPEC §15.4).
+- **what is not mathematics about groups:** which of several values a cell shows (`resolve`), its status and its verification level. Tests cover these (SPEC §7.7).
 
 So a certificate finds mistakes of the engine: a wrong index, a region that is too large, a value changed on the way. It does not find a wrong citation. If a source is wrong, everything derived from it is wrong in the same way, with a valid certificate.
 

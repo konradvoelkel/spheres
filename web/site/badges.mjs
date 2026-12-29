@@ -61,7 +61,7 @@ export const PROP_LABEL = {
 /** A recorded property in words; an image_in on an edge names its multiple ("image in 16ℤ"), plain text. */
 export const propLabel = (p) =>
   p.property === "image_in" && p.multiple ? `image in ${p.multiple}ℤ` : PROP_LABEL[p.property];
-/** What a property holds after, plain text: its qualifier, or its localization (SPEC §13.19); "" for neither. */
+/** What a property holds after, plain text: its qualifier, or its localization (SPEC §4.10); "" for neither. */
 export const afterText = (p) =>
   p.qualifier
     ? p.qualifier
@@ -80,7 +80,7 @@ export const afterParen = (p) => (afterText(p) ? ` (${afterText(p)})` : "");
 // "proved" is the state of the mathematics (the cited source proves it), not of Lean: beside a Lean link that says
 // "not proved yet" a bare "proved" read as a contradiction (Konrad, 2026-12-07, on /maps/). The Lean side has its own
 // badge, "proved in Lean".
-// An item whose value no cited source states (`conclusion: atlas`, SPEC §13.43): the atlas concludes it from the results it
+// An item whose value no cited source states (`conclusion: atlas`, SPEC §5.5): the atlas concludes it from the results it
 // cites, so "proved in the literature" would claim too much (SEO audit 2026-12-22).
 /** What stands in a sentence for the status of a value: "proved", or that it is concluded here. */
 export const statusPhrase = (s, own) => (s === "proved" && own ? "concluded here" : STATUS_LABEL[s]);
@@ -96,7 +96,7 @@ export const statusBadge = (s, own = false) =>
         '&quot;proved in Lean&quot;.">proved in the literature</span>'
       : `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
 
-/** What an open item settles all the same (SPEC §2.3.3): "order", "order bounds" or "bound"; "" for none. */
+/** What an open item settles all the same (SPEC §5.2): "order", "order bounds" or "bound"; "" for none. */
 export function settledNoun(it) {
   if (it.status !== "open_unknown") return "";
   const bounds = [it.value, ...(it.cells || []).map((c) => c.value)].map((v) => v?.bounds).filter(Boolean);
@@ -119,7 +119,7 @@ export const groupBadges = (it, own = isOwn(it)) => {
   return `${GROUP_OPEN} <span class="badge ${own ? "own" : "bound"}" title="${title}">${words}</span>`;
 };
 
-// Tables that the atlas's own programs computed (Konrad, 2026-12-23; SPEC §13.46). Both lead to what they mean.
+// Tables that the atlas's own programs computed (Konrad, 2026-12-23; SPEC §5.6). Both lead to what they mean.
 export const COMPUTED_BADGE =
   '<a class="badge computed" href="/ext/#labels" title="One of our own programs computed this. No person has reviewed the ' +
   'program.">computation by the atlas</a>';

@@ -1,4 +1,4 @@
-"""The Lean statements about ko, ku and the K(1)-local sphere (SPEC §5.1.1, §13.40)."""
+"""The Lean statements about ko, ku and the K(1)-local sphere (`lean/DEFINITIONS.md` §1, SPEC §2.8)."""
 
 from __future__ import annotations
 

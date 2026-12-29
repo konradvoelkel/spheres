@@ -1,4 +1,4 @@
-"""A value for a cell of an atlas, where it comes from, and which of several is shown (SPEC §13.11)."""
+"""A value for a cell of an atlas, where it comes from, and which of several is shown (SPEC §4.9)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from . import terms as T
 from .coefficients import loc_key
 from .kinds import Idx, cell_key
 
-# announced: stated without proof (SPEC §2.2.1); weaker than proved, stronger than conditional
+# announced: stated without proof (SPEC §5.1); weaker than proved, stronger than conditional
 STATUS_ORDER = [
     "proved",
     "announced",
@@ -57,13 +57,13 @@ def localization_label(loc: dict[str, Any] | None) -> str | None:
 def same_localization(
     a: dict[str, Any] | None, b: dict[str, Any] | None
 ) -> bool:
-    """Equal kind and place, and η completed in both or in neither (SPEC §13.29; the note does
+    """Equal kind and place, and η completed in both or in neither (SPEC §4.13; the note does
     not count): a (2,η)-complete value is never silently a 2-complete one."""
     return loc_key(a) == loc_key(b)
 
 
 def loc_rank(loc: dict[str, Any] | None) -> int:
-    """0 integral, 1 localized, 2 completed at ℓ and η (SPEC §13.29: it says less than the
+    """0 integral, 1 localized, 2 completed at ℓ and η (SPEC §4.13: it says less than the
     ℓ-completion, so it ranks below it)."""
     if not loc:
         return 0
@@ -103,13 +103,13 @@ class Candidate:
     techniques: list[dict[str, Any]] = field(default_factory=list[Any])
     hypotheses: list[str] = field(default_factory=list)
     note: str | None = None
-    # the value as a concrete term (SPEC §15.2); None for a value kept as free text
+    # the value as a concrete term (SPEC §3.7); None for a value kept as free text
     term: T.Term | None = field(default=None, compare=False)
-    # None for an integral value; else {kind: completion|inversion, at: p|char} (SPEC §13.11)
+    # None for an integral value; else {kind: completion|inversion, at: p|char} (SPEC §4.9)
     localization: dict[str, Any] | None = None
-    # what is known of an open value (contains, surjects_onto, nonzero, order, note), templates filled (SPEC §2.3.1)
+    # what is known of an open value (contains, surjects_onto, nonzero, order, note), templates filled (SPEC §3.4)
     bounds: dict[str, Any] | None = None
-    # a table cell's own sources, where they differ from the table's (SPEC §13.10)
+    # a table cell's own sources, where they differ from the table's (SPEC §3.10)
     citations: list[dict[str, Any]] | None = None
     # a transported value: the item it was first carried from, the maps it went along, and the
     # (atlas, cell key, level, base) slots it passed through, its first one included (the cycle guard)
@@ -155,7 +155,7 @@ def valueless(c: Candidate) -> bool:
 
 
 def order_width(c: Candidate) -> float:
-    """How wide a range an open value gives for the order (SPEC §2.3.2): 0 where the order is known, infinite without one."""
+    """How wide a range an open value gives for the order (SPEC §3.5): 0 where the order is known, infinite without one."""
     order = (c.bounds or {}).get("order") or {}
     return float(order.get("log_max", math.inf) - order.get("log_min", 0))
 
@@ -168,8 +168,8 @@ def incomplete(c: Candidate) -> bool:
 def rank_on(c: Candidate, b: str) -> tuple[int, int, int, int, int]:
     """Integral before localized, then a complete value before one with an unknown part (π^s_n.? over
     char 0 hid the classical stem over ℂ and GW(k), UX review 2026-12-06) before a "?" (a bound does
-    not hide a value derived elsewhere, SPEC §13.11), then by origin, then a proved (or
-    conjectured...) value before an announced one of the same origin (SPEC §2.2.1), then the most
+    not hide a value derived elsewhere, SPEC §4.9), then by origin, then a proved (or
+    conjectured...) value before an announced one of the same origin (SPEC §5.1), then the most
     specific base first."""
     return (
         loc_rank(c.localization),
@@ -187,7 +187,7 @@ def rank_on(c: Candidate, b: str) -> tuple[int, int, int, int, int]:
 )
 def ranked(cands: list[Candidate], b: str) -> list[int]:
     """Indices of the candidates of one slot that hold on base b, best first (the resolver's
-    order, SPEC §13.11). The first is the pick; the others are shown beside it, never dropped."""
+    order, SPEC §4.9). The first is the pick; the others are shown beside it, never dropped."""
     return sorted(
         (i for i, c in enumerate(cands) if b in c.bases),
         key=lambda i: (rank_on(cands[i], b), i),
@@ -218,7 +218,7 @@ def resolved(cands: list[Candidate], table: Table) -> bool:
 def covers(c: Candidate, base: str, requires: Iterable[str]) -> bool:
     """Whether the candidate holds on `base` wherever a value under the hypotheses `requires` does:
     on a base more special than its own (whose `requires` that base meets), or on its own base
-    under no hypothesis beyond `requires` (SPEC §13.29: a value over algebraically closed fields of
+    under no hypothesis beyond `requires` (SPEC §4.13: a value over algebraically closed fields of
     characteristic 0 says nothing about those of characteristic p)."""
     if base not in c.bases:
         return False
@@ -249,7 +249,7 @@ def passed(c: Candidate) -> set[tuple[Any, ...]]:
 def unique(cands: list[Candidate]) -> list[Candidate]:
     """One candidate per cell position, set of bases, localization and hypotheses (the first one):
     a value carried after completion never hides an integral one carried along another map, nor a
-    value a base rule carries under one hypothesis one it carries under another (SPEC §13.29)."""
+    value a base rule carries under one hypothesis one it carries under another (SPEC §4.13)."""
     seen, out = set(), []
     for c in cands:
         k = (

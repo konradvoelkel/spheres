@@ -1,5 +1,5 @@
 """The unstable C_2-groups with more sign coordinates in the source than in the target (`scripts/tables/c2_unstable_above.py`,
-`research/c2-unstable-splitting.md`, §§9 to 15): the table, every value from elsewhere, and five independent tests."""
+`proofs/c2-unstable-splitting.md`, §§9 to 15): the table, every value from elsewhere, and five independent tests."""
 
 from __future__ import annotations
 

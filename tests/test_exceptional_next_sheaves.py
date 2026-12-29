@@ -1,5 +1,5 @@
 """π_6(E_6) and π_5(F_4) over an algebraically closed field: the finite constants against the torsion of the classical
-groups (`research/motivic-groups-e6-f4-next.md`)."""
+groups (`proofs/motivic-groups-e6-f4-next.md`)."""
 
 import re
 from pathlib import Path

@@ -1,6 +1,6 @@
 # Unstable groups from the unstable Adams spectral sequence
 
-> **State:** a plan (2026-12-26). Konrad asked for a prototype of the unstable Adams spectral sequence at 2 for every sphere. Reading showed that the first half of it exists in print, so the plan starts from there. Stages 1 and 2 are done (§7), and so are the cells with two candidates that a comparison with a known group settles (§8); these groups are in the atlas. All spheres at once, in two independent ways: §10 (in the atlas) and §11.
+> **State:** the argument behind the groups in the atlas, and what is still planned. Begun as a plan (2026-12-26): Konrad asked for a prototype of the unstable Adams spectral sequence at 2 for every sphere. Reading showed that the first half of it exists in print, so the plan starts from there. Stages 1 and 2 are done (§7), and so are the cells with two candidates that a comparison with a known group settles (§8); these groups are in the atlas. All spheres at once, in two independent ways: §10 (in the atlas) and §11.
 
 ## 1. What exists
 
@@ -8,7 +8,7 @@ Baer, *Automated proofs of unstable Adams differentials*, arXiv 2609.23984v1 (re
 
 - The $E_2$ page $H^{s,f}\Lambda(n)$ of all spheres for $s+f\le76$, with the algebraic maps $E$, $H$, $P$, all compositions, and a map to $\operatorname{Ext}$ of $S/2$. Dimensions alone to $s+f<90$, not in the released data.
 - Differentials $d_2$ to $d_8$, from the stable ones of the sphere and of $S/2$ by naturality and the unstable Leibniz rule, with proof chains.
-- From these, the **orders** of the 2-primary groups for stems $\le50$, exactly or between two bounds. The atlas has them (`baer_orders_stems_33_50`, SPEC §2.3.2).
+- From these, the **orders** of the 2-primary groups for stems $\le50$, exactly or between two bounds. The atlas has them (`baer_orders_stems_33_50`, SPEC §3.5).
 - Announced (§1.4 there): joint work with Balderrama, Belmont and Isaksen on all metastable groups whose stabilizations lie in the stems 0 to 66.
 
 So a program of our own for $E_2$ would repeat known work. What the paper does not give is the **groups**, and it leaves some orders open.
@@ -536,7 +536,7 @@ By another instance of Claude than the one that wrote §23, with a helper that g
 
 **$(10,43)$ rests on naturality alone.** Baer's page determines a $d_4$ on $(9,44,9)$; its image under $E$ kills the one open class, in $(10,43,13)$. No rule for compositions and nothing beyond stem + filtration 76 is used. The differential on $(9,44,9)$ itself was not derived again.
 
-**The other six rest on two places that Baer leaves open.** Each of their pages differs from his by one class. Let $x$ be the class of $(7,50,6)$ and $p$ the one of $(9,49,7)$. `unadams-pages --naturality-only` leaves $d_3x$ and $d_3p$ open (values $0$ or not). With the Leibniz rule for compositions of §22 (Baer's Proposition `prop:leibniz`, not the generalised rule of `stems-procedure.md`) both are decided, through the permanent class $\bar\kappa$:
+**The other six rest on two places that Baer leaves open.** Each of their pages differs from his by one class. Let $x$ be the class of $(7,50,6)$ and $p$ the one of $(9,49,7)$. `unadams-pages --naturality-only` leaves $d_3x$ and $d_3p$ open (values $0$ or not). With the Leibniz rule for compositions of §22 (Baer's Proposition `prop:leibniz`, not the generalised rule of `research/stems-procedure.md`) both are decided, through the permanent class $\bar\kappa$:
 
 - **$d_3x\neq0$.** (1) The stable $d_3$ on the class of $(67,9)$ is not $0$ (Lin, Wang and Xu). (2) By naturality the $d_3$ of the class $w$ of $(8,67,9)$ over it is one of two classes of $(8,66,12)$. (3) $\nu_7\circ E^2(d_3w)$ is then the same for both. (4) On $E_2$, $\nu_7\circ E^2w=x\circ\bar\kappa$, and its $d_3$ is $\nu_7\circ E^2(d_3w)=b\circ\bar\kappa\neq0$ for a class $b$ of $(7,49,9)$. (5) As $d_3(x\circ\bar\kappa)=d_3x\circ\bar\kappa$, $d_3x\neq0$.
 - **$d_3p=0$.** $p\circ\bar\kappa$ survives to $E_7$ by naturality alone. So $d_3p\circ\bar\kappa=0$, while the one other value $m$ of $d_3p$ has $m\circ\bar\kappa\neq0$ in $(9,68,14)$.

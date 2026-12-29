@@ -30,7 +30,7 @@ const NAV = [
   ...(WRITE || REPO ? [["/contribute/", "Contribute"]] : []),
   ["/about/", "About"],
 ];
-// Pages under an entry of the menu (Konrad, 2026-12-16; SPEC §13.32): a row of buttons names them on each of them, and the
+// Pages under an entry of the menu (Konrad, 2026-12-16; SPEC §9.20): a row of buttons names them on each of them, and the
 // menu marks the entry. The footer has only the version, the licences, Impressum and Privacy.
 const GROUPS = [
   // Techniques under Notes (Konrad, 2026-12-23): why a group is what it is, and how such groups are computed
@@ -78,7 +78,7 @@ const GROUPS = [
       ]
     : []),
 ];
-// The areas with a faint drawing beside the heading (web/lib/backdrops.mjs, SPEC §13.51), on these pages only. None on / and
+// The areas with a faint drawing beside the heading (web/lib/backdrops.mjs, SPEC §9.21), on these pages only. None on / and
 // /maps/, whose heads are full.
 export const BACKDROPS = {
   "/ext/": "ext",
@@ -120,7 +120,7 @@ const KATEX_PRELOAD = (body) =>
  * stems: the sections come with the parts of the chart and some stems of the long table (the Ext pages).
  */
 /**
- * The subnavigation of a long page (Konrad, 2026-12-06; SPEC §13.22): the console's look (nav.lcars) as rows of plain
+ * The subnavigation of a long page (Konrad, 2026-12-06; SPEC §9.12): the console's look (nav.lcars) as rows of plain
  * links to the page's own sections, right below the main menu. Links only, so it works without JavaScript and with the
  * keyboard; the rows wrap on a phone. rows: [caption, [[anchor, label html, second line html?, atlas id?], …], class?].
  */
@@ -147,7 +147,7 @@ export function subnav(label, rows) {
   );
 }
 /**
- * An item of a long list as one line that opens (Konrad, 2026-12-16; SPEC §13.31): its heading, with `tags` beside it, and
+ * An item of a long list as one line that opens (Konrad, 2026-12-16; SPEC §9.14): its heading, with `tags` beside it, and
  * the rest on demand. The id sits on the hidden part: a link to it opens the line in every browser without JavaScript
  * (an id in the <summary> would not). title and tags hold no links: a link in a <summary> navigates instead of opening.
  * Screen readers drop a heading inside a <summary>, so download.js turns the line into a heading with a button.
@@ -224,7 +224,7 @@ export function page(
   const group = groupOf(path);
   const top = path.split("/")[1];
   const atlas = atlasesByPath[top]?.id;
-  // sided: the page's own sections go beside it, other pages (and `above`) stay in the row on top (SPEC §13.31)
+  // sided: the page's own sections go beside it, other pages (and `above`) stay in the row on top (SPEC §9.14)
   if (sided && !sub) [body, sub] = sectionNav(title, body, stems ? stemJumps(body) : []);
   const row = sided ? above : sub;
   const side = sided ? sub.replace('class="lcars subnav"', 'class="lcars subnav side"') : "";
@@ -431,7 +431,7 @@ export const atlasesByPath = Object.fromEntries(B.atlases.map((a) => [a.path, a]
 function dataHref(path) {
   if (path === "/") return `/data/${atlases[ATLAS_ORDER[0]].path}-cells.json`;
   if (path === "/data/") return "/data/cells.json";
-  if (path === "/lean/") return "/lean/targets.json";
+  if (path === "/lean/") return "/data/lean-targets.json";
   if (EXT_FILES[path]) return `/data/ext/${EXT_FILES[path]}`;
   const a = atlasesByPath[path.split("/")[1]];
   if (a && path === `/${a.path}/`) return `/data/${a.path}-cells.json`;

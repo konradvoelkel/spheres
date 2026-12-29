@@ -2,7 +2,7 @@
 
 **Ours, and not refereed.** Written in one session of Claude on 2026-12-27 and gone through by a second one. It found one error (the extension in weight 4 of §2 splits), now corrected, and supplied the steps marked (*); the first has read these. No mathematician has read any of it.
 
-Programme 2 of [`homogeneous-spaces-plan.md`](homogeneous-spaces-plan.md), first step. The open point of [`motivic-groups-proofs.md`](motivic-groups-proofs.md) §12 (the middle layers of π_4(F_4) for b ≤ 3) and the part of π_3(G_2) at the prime 3.
+Programme 2 of [`homogeneous-spaces-plan.md`](../research/homogeneous-spaces-plan.md), first step. The open point of [`motivic-groups-proofs.md`](motivic-groups-proofs.md) §12 (the middle layers of π_4(F_4) for b ≤ 3) and the part of π_3(G_2) at the prime 3.
 
 **Notation** as there: K_j is Milnor K-theory, π_i(G)_{−b} = π_{i+b,b}(G), char k = 0. (Q̄) means that k contains an algebraically closed field; the groups and maps below are then defined over Q̄, where GW = Z. [A ǀ B] is a non-split extension of B by A. *Divisibility* is the lemma of [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md) §5: under (Q̄), H^{i,j}(F;Z) is divisible for i < j.
 

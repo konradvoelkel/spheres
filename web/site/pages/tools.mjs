@@ -1,4 +1,4 @@
-// /tools/: the atlas's own programs; /tools/speed/: what they cost and why cmot is fast (SPEC §13.50); /tools/others/: the
+// /tools/: the atlas's own programs; /tools/speed/: what they cost and why cmot is fast (SPEC §9.15); /tools/others/: the
 // computational tools of others.
 import { esc, inline } from "../../lib/md.mjs";
 import { REPO } from "../config.mjs";

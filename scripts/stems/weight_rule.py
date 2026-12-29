@@ -3,7 +3,7 @@
     uv run python scripts/stems/weight_rule.py LWX algnov-180.csv [--compare] [--test] [--open 116 129] [--ranges]
 
 LWX is the folder of CSV files of Lin, Wang and Xu (Zenodo 14875701); algnov-180.csv is described in data/ext/README.md. The rule and
-its proof, and what the results mean: research/stems-second-reading-116-128.md. Written for a second reading, without
+its proof, and what the results mean: proofs/stems-second-reading-116-128.md. Written for a second reading, without
 the code of the first.
 
 Vectors over F_2 are integers, bit i for basis element i of the place (stem, filtration) in the data set. F^v in the classical Ext is

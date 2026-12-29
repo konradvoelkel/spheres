@@ -1,6 +1,6 @@
 """The first two unstable sheaves of Spin_n over an algebraically closed field, against π_i(SO(n)): the groups, not only
-their orders, so that a wrong splitting is seen (`research/motivic-groups-spin.md`, §7, and
-`research/motivic-groups-spin-second.md`, §9)."""
+their orders, so that a wrong splitting is seen (`proofs/motivic-groups-spin.md`, §7, and
+`proofs/motivic-groups-spin-second.md`, §9)."""
 
 import re
 from typing import Any

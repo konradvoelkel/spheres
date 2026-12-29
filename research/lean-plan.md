@@ -2,7 +2,7 @@
 
 For somebody who programs in Lean and wants to continue the library in `lean/`. How to build it, prove a statement and raise the pin is in
 [`lean/README.md`](../lean/README.md); how files are written, in [`lean/STYLE.md`](../lean/STYLE.md); what each definition says and what about it is
-not proved, in `SPEC.md` §5.1; the current counts, in `STATUS.md`. Small open points of single files are in §3.8.
+not proved, in `SPEC.md` §8.1; the current counts, in `STATUS.md`. Small open points of single files are in §3.8.
 
 It replaces nine older notes (`lean-track-plan.md`, `lean-next-steps.md`, `lean-superstructure.md`, `lean-refactoring.md`, `tauceti-plan.md`,
 `interim-plan.md`, `lane-handovers.md`, `lean-wanted-lemmas.md`, `cloud-work-packages.md`) and `tauceti-prs/`; git has them, for example
@@ -103,7 +103,7 @@ Numbers used without a letter:
 | 35 (b) | A rule whose range contains cells of different kinds is cut in the data, one rule per range (2026-12-19) | the generator does not split ranges |
 | 36 | "Rationally 0" on a sheaf of groups: every section is locally of finite order; a cell of pointed sets stays without a statement (2026-12-19) | needs no localization; a real rationalization of sheaves comes later, with this as a lemma |
 | 37 (b) | One frame of presheaves (`Theory/Presheaf/`) with the motivic and the $C_2$-spaces as instances (taken with the code, 2026-12-19; Konrad can overturn it) | in the spirit of 34 |
-| 38 (a) | A Betti realization functor $SH(\mathbb{R})\to SH(C_2)$, then the map of completed spheres by the universal property (2026-12-20) | on groups, "π of the completion is $\pi\otimes\mathbb{Z}_p$" may not say what the sources say near weight 0 (Gheorghe–Isaksen warn). The statements are built by the right adjoint (2026-12-29, SPEC §5.1.9); the functor is paused |
+| 38 (a) | A Betti realization functor $SH(\mathbb{R})\to SH(C_2)$, then the map of completed spheres by the universal property (2026-12-20) | on groups, "π of the completion is $\pi\otimes\mathbb{Z}_p$" may not say what the sources say near weight 0 (Gheorghe–Isaksen warn). The statements are built by the right adjoint (2026-12-29, `lean/DEFINITIONS.md` §9); the functor is paused |
 
 Decisions without a number:
 
@@ -271,10 +271,10 @@ of the build before stating 1,864 and 5,100 classes.
 
 ### 3.8 Open points of single files
 
-Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what about it is not proved is in `SPEC.md` §5.1.
+Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what about it is not proved is in `SPEC.md` §8.1.
 
 - Unstable C₂ (`Equivariant.lean`, `RepSphereSmash.lean`, `EquivariantSmash.lean`, `EquivariantHomotopy.lean`,
-  `EquivariantSuspension.lean`, `EquivariantStable.lean`, `EquivariantFixedPoints.lean`, SPEC §5.1.2): that `C2StablePi` does not depend on the start of its sequence, and
+  `EquivariantSuspension.lean`, `EquivariantStable.lean`, `EquivariantFixedPoints.lean`, `lean/DEFINITIONS.md` §2): that `C2StablePi` does not depend on the start of its sequence, and
   that `c2Stab` is a homomorphism for `a > b` and does not depend on the term it goes through; the underlying map of the stable stems:
   both suspensions are compared with TauCeti's up to coordinate permutations (`EquivariantUnderlying.lean`), what is open is
   the sign suspension for `b = 0` (`S^{0σ} = S⁰`, smashing with the south pole), that the two permutations act by `±1`
@@ -291,12 +291,12 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
   - Casts along equal degrees exist several times: `SpherePi.castHom`, `castHom₂`, `SpherePi.cast` and `spherePiCast`; `C2Pi.cast` and
     `C2Pi.castHom`; `sphereCast` and `sphereCongr`. One multiplicative homomorphism each would do (definitions change).
   - `stablePiSequence` next to the sphere spectrum's `piSequence` (equal by `rfl`).
-- Motivic sheaves (`SmoothNisnevich.lean`, SPEC §5.1.4): that `Sm/k` of finite type gives the same sheaves.
+- Motivic sheaves (`SmoothNisnevich.lean`, `lean/DEFINITIONS.md` §4): that `Sm/k` of finite type gives the same sheaves.
 - Behind $\mathbf{KQ}$ (`HermitianKSpectrum.lean`): the four steps of its header that identify it with the spectrum of
   the literature. The first to try: the space of the contractible complexes is contractible.
 - Behind the effective cover (`EffectiveCover.lean`): that $E\to E^{lf}$ is a $\pi_{*,*}$-isomorphism, and that
   $f_0E\to E^{lf}$ is one on $\pi_{s,w}$ for $w\ge0$.
-- Behind `EtaPeriodicPi` (`EtaMotivic.lean`, SPEC §5.1.6): that `η` is the Hopf map (the map `η` on
+- Behind `EtaPeriodicPi` (`EtaMotivic.lean`, `lean/DEFINITIONS.md` §6): that `η` is the Hopf map (the map `η` on
   `StablePi` and the agreement of the two colimits are proved, `EtaPeriodicComparison.lean`).
 - "rationally 0" done properly (Konrad, 2026-12-19): for now a sheaf of groups is "rationally 0" when every section is locally of
   finite order (decision 36 of `research/lean-plan.md`), and the cells of sheaves of pointed sets have no statement. Later a real
@@ -304,7 +304,7 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
   reading as a lemma about it.
 - On hermitian K-theory: the comparisons `GW00EqGWSm` and `GW1Comparison` are Props, neither proved nor assumed; the comparison in negative degrees is later (`research/lean-k-theory-sheaves.md` §3).
 - Motivic homotopy theory (`MotivicHomotopy.lean`, `MotivicHomotopySet.lean`, `MotivicPoint.lean`, SPEC
-  §5.1): `π_{a,b}` is a definition at all three levels (`a ≥ b` sets, `a ≥ b + 1` groups, `a ≥ b + 2` abelian), and
+  §8.1): `π_{a,b}` is a definition at all three levels (`a ≥ b` sets, `a ≥ b + 1` groups, `a ≥ b + 2` abelian), and
   the set level is the underlying sheaf of sets of the group level.
   Open, in the order of what a statement needs first:
   the comparison of the abelian level with the other two (the presheaves of groups are commutative for `a ≥ b + 2`,
@@ -324,14 +324,14 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
   proved, `MotivicLoopsPi.lean`), that the maps over all of the site have the same injective objects as the
   small set of representatives, and that the sheaves on `SmFtSite` (finite type) and on all of `Sm/k` agree (cover
   density).
-- Behind the realizations (`RealizationMaps.lean`, `StableRealization.lean`, `StableC2Realization.lean`, SPEC §5.1.9): that they are the maps of a realization functor on the homotopy categories,
+- Behind the realizations (`RealizationMaps.lean`, `StableRealization.lean`, `StableC2Realization.lean`, `lean/DEFINITIONS.md` §9): that they are the maps of a realization functor on the homotopy categories,
   with the signs; their naturality; that the stable ones commute with the stabilizations (the complex one up to a sign).
 - Behind the `ℓ`-completed spheres (`BousfieldKan.lean`): that the completion is a Kan complex, and the
   cosimplicial identities of the resolution (the definition does not use them).
   For the real `stab_motivic` (`MotivicStabilization.lean`): that the simplicial and the `𝔾_m`-suspension commute,
   so that the stabilization does not depend on the sphere `S^{2M,M}` it goes through; a map out of the group level
   `a = b + 1`.
-- Behind the definition of the stable motivic homotopy sheaf `StablePi` (SPEC §5.1.6;
+- Behind the definition of the stable motivic homotopy sheaf `StablePi` (`lean/DEFINITIONS.md` §6;
   `MotivicStable.lean`, the colimit of `π_{s+2n, w+n}(S^{2n,n})` along the suspension maps). Not formalized: that
   the colimit does not depend on the start; for `SH(S)` (`MotivicSpectrum.lean`, the localization of the spectra at
   the `π_{*,*}`-isomorphisms): small hom-sets, its structure (triangulated, monoidal, `Σ^{s,w}`) and
@@ -354,7 +354,7 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
 - Upstream (Konrad, 2026-12-10): offer `Equivariant.lean`, `RepSphereSmash.lean`,
   `EquivariantSmash.lean`, `EquivariantHomotopy.lean`, `EquivariantSuspension.lean` and `EquivariantStable.lean` to TauCeti, later to mathlib; first their conventions (file layout, naming, `module`, docs) and whether the based
   equivariant mapping space belongs in `Topology/Homotopy/Equivariant`.
-- TauCeti (SPEC §5.4): move the nightly tag when TauCeti's
+- TauCeti (SPEC §8.8): move the nightly tag when TauCeti's
   HomotopySpheres roadmap lands the stems 1–6 (9.1–9.4) or the seventh stem (9A.1), and prove the matching cells. If it lands Freudenthal (3A.4), compare with `Freudenthal.lean` and keep one proof.
 - The formalized Stacks project: not a dependency; re-check when
   it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.

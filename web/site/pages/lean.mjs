@@ -1,4 +1,4 @@
-// /lean/: what is proved and what to prove next. The catalogue behind it has pages of its own (SPEC §13.50): /lean/statements/ with a
+// /lean/: what is proved and what to prove next. The catalogue behind it has pages of its own (SPEC §9.15): /lean/statements/ with a
 // page per atlas and one for the map rules, /lean/definitions/, /lean/elsewhere/.
 import {
   atlasSummary,
@@ -184,10 +184,10 @@ const PROVED_SECTION =
     ? (PROVED[0].statements.length
         ? provedResultsHtml(PROVED[0].statements, (id) => titleHtml(kindOf(id)[1]))
         : "<p>No statement is proved yet.</p>") +
-      '<p class="legend">The same list as a file: <a href="/lean-proved.json" download>' +
-      "<code>/lean-proved.json</code></a> (every proved statement with its item, page, declaration, file and " +
-      'axioms class); all statements with their axioms are in <a href="/lean-audit.json">' +
-      "<code>/lean-audit.json</code></a>.</p>"
+      '<p class="legend">The same list as a file: <a href="/data/lean-proved.json" download>' +
+      "<code>/data/lean-proved.json</code></a> (every proved statement with its item, page, declaration, file and " +
+      'axioms class); all statements with their axioms are in <a href="/data/lean-audit.json">' +
+      "<code>/data/lean-audit.json</code></a>.</p>"
     : "<p>This build has no audit of the Lean files, so it cannot say which proofs are complete (it has " +
       plural(LN.statements.filter((x) => x.proof === "edited").length, "statement") +
       " with an edited proof).</p>");
@@ -303,7 +303,7 @@ const TARGETS_SECTION =
   "<p>Statements for anyone, or any program, looking for something to prove. Each is one declaration in the repository " +
   "whose proof is <code>sorry</code>, with its source. None is a warm-up: what followed quickly from mathlib, TauCeti " +
   "and our own theorems is proved. The levels are our guesses. The same list as JSON, with the Lean " +
-  'statements and all sources: <a href="/lean/targets.json"><code>/lean/targets.json</code></a>.</p>\n' +
+  'statements and all sources: <a href="/data/lean-targets.json"><code>/data/lean-targets.json</code></a>.</p>\n' +
   (atlasTargets.length ? targetTable(atlasTargets) : "<p>None selected at the moment.</p>") +
   '\n<h3 id="prove-one">How to prove one</h3>\n<ol>' +
   `<li>Clone ${REPO ? `<a href="${esc(REPO)}">the repository</a>` : "the repository"}.</li>` +
@@ -379,7 +379,7 @@ page("/lean/", {
     `<div class="card"><h2><a href="#proved"><span class="num">${nProvedLean}</span> formally proved with Lean</a>` +
     "</h2><p>" +
     (LN.audited
-      ? 'every one listed below, and as a file: <a href="/lean-proved.json" download><code>lean-proved.json</code></a>'
+      ? 'every one listed below, and as a file: <a href="/data/lean-proved.json" download><code>lean-proved.json</code></a>'
       : "this build has no audit of the proofs") +
     "</p></div>\n" +
     `<div class="card"><h2><a href="${LEAN_PAGES.statements}"><span class="num">${LS.statements - nProvedLean}</span> formalized ` +
@@ -462,7 +462,7 @@ page(LEAN_PAGES.statements, {
         `<p>${cap(plural(OPEN_VALUES.length, "value"))} of the atlas ${OPEN_VALUES.length === 1 ? "is" : "are"} open, ` +
         "with no bound that has a Lean statement: nothing is known of the group, or only its order, which we do not state in " +
         "Lean yet. They are counted as open, not among the statements that are missing above.</p>\n<ul>" +
-        // one line per item: a table may state the orders of hundreds of groups (SPEC §2.3.2)
+        // one line per item: a table may state the orders of hundreds of groups (SPEC §3.5)
         Object.values(Object.groupBy(OPEN_VALUES, (s) => s.item))
           .map(
             ([s, ...more]) =>
@@ -477,7 +477,7 @@ page(LEAN_PAGES.statements, {
 for (const aid of leanAtlases) {
   const name = plainLabel(atlases[aid].label);
   if (!hasLeanPage(LN, aid)) {
-    // its address stays (SPEC §13.50); the page comes back when a second item has a statement
+    // its address stays (SPEC §9.15); the page comes back when a second item has a statement
     page(leanAtlasPath(aid), {
       title: `Lean statements: ${name}`,
       description:
@@ -582,7 +582,7 @@ page(LEAN_PAGES.definitions, {
         Object.entries(LS.audit)
           .map(([k, n]) => `${n} ${esc(k)}`)
           .join(", ") +
-        ' (each declaration with its axioms: <a href="/lean-audit.json"><code>/lean-audit.json</code></a>).'
+        ' (each declaration with its axioms: <a href="/data/lean-audit.json"><code>/data/lean-audit.json</code></a>).'
       : "This build has no audit; the proof states above are read from the files.") +
     "</dd></dl>\n",
 });
@@ -634,4 +634,4 @@ page(LEAN_PAGES.elsewhere, {
     `${effortTable(IN_OTHER, false, false)}\n` +
     `${effortsChecked(OTHER_SYSTEMS)}`,
 });
-writeLater.push(["lean/targets.json", JSON.stringify({ generated: B.version, targets: TARGETS_JSON }, null, 1)]);
+writeLater.push(["data/lean-targets.json", JSON.stringify({ generated: B.version, targets: TARGETS_JSON }, null, 1)]);

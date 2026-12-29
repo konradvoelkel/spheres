@@ -1,4 +1,4 @@
-"""The names of Miyauchi and Mukai in the stable stem 32 (SPEC §13.53): what the lambda algebra says about the elements that come
+"""The names of Miyauchi and Mukai in the stable stem 32 (SPEC §6.5): what the lambda algebra says about the elements that come
 from S^10 and from S^14. The argument is ours and stands in the notes of the two elements of `stable_elements_30_to_60`."""
 
 from __future__ import annotations

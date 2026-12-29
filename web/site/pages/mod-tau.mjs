@@ -1,5 +1,5 @@
 // /ext/mod-tau/ and below: the Adams spectral sequences of the cofibre of τ over ℂ, and of the cofibres of 2, η and ν modulo τ, with
-// their differentials (SPEC §13.38). One template; the pages differ in the names and the text.
+// their differentials (SPEC §6.1). One template; the pages differ in the names and the text.
 import { extChart, leanVerified, multiplied, placeOr, power, TOWER } from "../../lib/ext.mjs";
 import { subNum, supNum } from "../../lib/groups.mjs";
 import { esc } from "../../lib/md.mjs";

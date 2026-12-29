@@ -14,7 +14,7 @@ public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Sphere2
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data.
 The atlas's classical objects are real definitions here, taken from
 mathlib and from TauCeti (`github.com/TauCetiProject/TauCeti`, pinned in `lakefile.toml`; SPEC
-§5.4):
+§8.8):
 
 * `Sphere n`: the unit sphere `Sⁿ ⊆ ℝⁿ⁺¹`, based at TauCeti's north pole `e_last`;
 * `SpherePi n i`: mathlib's homotopy group `πᵢ(Sⁿ)` at that base point;

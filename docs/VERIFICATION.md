@@ -1,7 +1,7 @@
 # Verification
 
 `status` says what mathematics knows; `verification.level` says what this atlas has checked
-(SPEC §2.2). This file says how an item gets checked and keeps the log of what was read.
+(SPEC §3.2). This file says how an item gets checked and keeps the log of what was read.
 
 ## The bar
 
@@ -11,7 +11,7 @@
 | `citation_checked` | The cited statement was read **at the stated locator**, in the source version named below, and it says what the item says. A consequence the atlas draws itself is allowed only if the item says so in its `sketch` or `verification.note`. |
 
 There is no third level (Konrad, 2026-12-07): no expert review. The step after `citation_checked` is a Lean proof;
-the site marks an item *proved in Lean* when the proof audit (SPEC §5.3) finds every Lean statement of it proved on
+the site marks an item *proved in Lean* when the proof audit (SPEC §8.6) finds every Lean statement of it proved on
 mathlib and TauCeti, with the standard axioms only (no `sorry`, no placeholder).
 
 Rules:
@@ -80,7 +80,7 @@ To find what was read of a work, search all of it for the id of its reference: `
   the first map of its sequence open. Remark A.4 says that this map is $0$ over an algebraically closed field after $n$ contractions; for $n=4$ that is false (`wendt_2018_remark_a_4_rank_7`).
 - **Our own steps**: $\operatorname{Spin}$ for $\operatorname{SO}$ from degree 2 on, and the contractions (`mspin_first_unstable_contracted`).
 
-## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 20 to 22; SPEC §13.53)
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 20 to 22; SPEC §6.5)
 
 All on page images of the journal versions.
 
@@ -93,7 +93,7 @@ All on page images of the journal versions.
 - **Checked**: exactness of $E$, $H$, $\Delta$ on all spheres to stem 22, the orders against the atlas's tables, the stable groups against our Ext tables, $E(\alpha\beta)=E\alpha\,E\beta$ (`tests/test_unstable_elements.py`).
 - A second look at the maps of the groups with an involution: the fixed points of $\operatorname{Sp}(n)$ are $\operatorname{U}(n)$, whose $\pi_1$ is $\mathbb{Z}$; the map to the atlas of $\operatorname{SU}(n)$ now has no target in degree 1. No value depended on it.
 
-## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 23 and 24; SPEC §13.53)
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 23 and 24; SPEC §6.5)
 
 - Mimura–Mori–Oda 1975 (SHA-256 8d945a4a8d079da5), pp. 1–42 on page images: Theorem 1.1, §§2 to 6 completely.
 - Oda 1979 (5d9c4d6aaaf74b37), pp. 49–60, 107 and 108 on page images: Part I, (2.1) to (2.7), Propositions 3.1 to 3.5 with proofs; Part III, Propositions 2.1 and 2.2.
@@ -102,7 +102,7 @@ All on page images of the journal versions.
 - **A later improvement:** Mimura, Mori and Oda (4.39) have $\psi_{22}=0$ only up to $8\bar\rho_{22}$, $4\nu_{22}\bar\kappa_{25}$ and $\phi_{22}$. Yang et al. (v4, the lemma and remark on lifts of $\sigma_9^2$, read in the TeX source) prove $\psi_{22}=0$ and $\Delta(\nu_{43})=\psi_{21}$: $\psi_{10}$ is the J-image of an element that is torsion and goes to zero in $\pi_{23}(SO)$. The table follows them.
 - **Checked** as before to stem 24. In stem 23 the comparison with our Ext tables needs the hidden extension $4\nu\bar\kappa=\eta^3\bar\kappa\neq0$, which the classes do not show.
 
-## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 25 to 28; SPEC §13.53)
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 25 to 28; SPEC §6.5)
 
 - Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Parts I and II, pp. 49–103 on page images, completely; compared with the lists of generators B.5.1 to B.5.4 of Yang et al. (2610.28447v4, TeX source).
 - **One summand sharpened after the later source:** in $\pi_{32}(S^7)$ and $\pi_{32}(S^4)$ Oda writes two generators, among them $\phi'''$ and $E^2\phi''$, with the group $\mathbb{Z}/4\oplus\mathbb{Z}/8$ in one bracket, since $2\phi'''=\nu_7^2\bar\sigma_{13}$ only up to a multiple of $2E^2\phi''$. The table has the element $\phi'''-tE^2\phi''$ of order 4 of Yang et al.
@@ -110,21 +110,21 @@ All on page images of the journal versions.
 - Misprints of indices found on the way (they change no group): p. 66, Proposition 6.3 (11), $\eta_{35}^2\sigma_{38}$ for $\eta_{35}^2\sigma_{37}$; p. 70, (7.13), $\eta_7\bar\mu_8\sigma_{25}$ for $\eta_8\bar\mu_9\sigma_{26}$; p. 93, Proposition 4.5 (12), $\zeta_{39}$ for $\zeta_{37}$.
 - **Checked** as before to stem 28.
 
-## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 29 and 30; SPEC §13.53)
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 29 and 30; SPEC §6.5)
 
 - Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Part III, pp. 104–142 on page images, completely; compared with the lists of generators B.5.5 and B.5.6 of Yang et al. (2610.28447v4, TeX source): the same generators and orders. The element of $\pi_{35}(S^6)$ with $2\tilde\varepsilon'=\Delta(\tilde\varepsilon_{13})$ is written $\bar\varepsilon'$ there; the table writes it with the tilde of $\tilde\varepsilon_{13}$, to keep it apart from Toda's $\bar\varepsilon'$ in $\pi_{20}(S^3)$.
 - **Known only up to other elements**, as the notes of the elements say: in stem 29 the suspensions of $\nu_5\bar\kappa_8\nu_{28}^2$, $\nu_5^3\bar\kappa_{14}$ and $\tilde\varepsilon'$; in stem 30 those of $\phi_9\sigma_{32}$, of the second generator of $\pi_{42}(S^{12})$ and of $\omega_{16}\kappa_{32}$.
 - **Our conclusions**, not stated by Oda: $E(\sigma_8\sigma^{*\prime})$ is an odd multiple of $2\sigma_9\sigma^*_{16}$; $E(E\theta^V\pm2\theta^{IV})$ is an odd multiple of $4E\theta^{IV}$ (from (8.18)); $E(E^4\theta^{IV}+2x\theta''')$ is an odd multiple of $16E\theta'''$ (from (8.24)). The notes give the argument.
 - **Checked** as before to stem 30; the comparison with the stable stems we compute ends with that file, at stem 29.
 
-## Log, 2026-12-25 (Claude, generators of the unstable groups in stem 31; SPEC §13.53)
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stem 31; SPEC §6.5)
 
 - Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Part III, pp. 104–107 and 142–150 on page images; compared with the list B.5.7 of Yang et al. (2610.28447v4, TeX source): the same generators and orders.
 - **Two groups after the later source:** Oda leaves open one summand of $\pi_{40}(S^9)$ ((10.2), $\bar\nu_9\nu_{17}\bar\kappa_{20}$ is zero or not) and the extension in $\pi_{41}(S^{10})$ ((10.5), $2\kappa^*_{10}=x\delta_{10}\sigma_{34}$ with $x=0$ or $1$). Inoue and Mukai (1210.0995v1, Theorem 1.1) prove that the element is zero and that $x=1$.
 - **Known only up to other elements**, as the notes of the elements say: the suspensions of $\sigma_8\tilde\varepsilon_{15}$, $\sigma_8EG_1$, $E\alpha'''_3$, $\sigma_9\delta_{16}$, $\sigma_9\bar\sigma'_{16}$, $\alpha^V_3$ and $E^3\kappa^{*\prime}$.
 - **Checked** as before to stem 31. Oda's stems 32 and 33 follow in the next log.
 
-## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 32 and 33; SPEC §13.53)
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 32 and 33; SPEC §6.5)
 
 - Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Part III, pp. 119–120, 122, 125 and 142–146 on page images: Propositions 9.10 (stem 32) and 9.20 (stem 33), $n\leq8$, with the Hopf invariants of Proposition 4.4 and the values of Δ in Propositions 4.8 and 4.9.
 - Miyauchi and Mukai 2017 (SHA-256 46ebb68741842bbb): Theorem 1.1 (pp. 320–321) on page images; the values of $P$ (our Δ) in §5 and §6 (pp. 355–381) in the text layer. The proofs were not checked.
@@ -140,7 +140,7 @@ All on page images of the journal versions.
   $\delta\equiv\eta\phi$ modulo $\bar\mu\sigma$ (2.66), as $E\varepsilon'$ is $2\nu\sigma=0$ stably; so $\delta\equiv\eta\eta^*\sigma$. For $\bar\rho$, $\mu_3$ and $\zeta_3$ the orders and the bases leave no more than what `up_to` says.
 - **Misprints:** seven, in the erratum `mimura_mori_oda_1975_misprints`; no result is affected.
 
-## Log, 2026-12-25 (Claude, the printed tables over ℝ; SPEC §13.58)
+## Log, 2026-12-25 (Claude, the printed tables over ℝ; SPEC §6.2)
 
 - Belmont–Isaksen, arXiv 2001.03606v1 (SHA-256 787fa9a27c2d57ec), on page images: Tables 4 and 5 (pp. 26–27), 7 and 8 (pp. 29–30), 12 to 17 (pp. 34–36). In the text layer: Propositions 6.1 and 6.2, Theorem 6.11, Propositions 7.8 and 7.10, Theorems 8.6 and 8.13,
   Proposition 9.1, Theorems 9.3, 9.8 and 10.1, with their proofs as far as they say what the tables are complete for. The proofs of the rows were not checked. The journal version was not seen.
@@ -176,7 +176,7 @@ All on page images of the journal versions.
 - **Double suspensions that are 0:** those of stems 6, 14, 16, 17 ((13.14)) and 18 out of $S^3$. In stem 14 also our conclusion: $\pi_{16}(S^3)\to\pi_{18}(S^5)$ is an isomorphism, so $\pi_{19}(S^5)$ maps onto the relative group of order 3 next to it, and the image of $\pi_{17}(S^3)$ is 0.
 - **Not named by Toda**, left out: $\pi_{19}(S^5)$, $\pi_{21}(S^7)$, $\pi_{23}(S^5)$, $\pi_{25}(S^7)$, $\pi_{27}(S^9)$, each of order 3.
 
-## Log, 2026-12-25 (Claude, metastable groups of $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$; SPEC §13.34)
+## Log, 2026-12-25 (Claude, metastable groups of $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$; SPEC §2.10)
 
 - **Read:** Mimura, Homotopy theory of Lie groups, Handbook of Algebraic Topology (1995), Chapter 19, §3.2: the table on p. 970 and the formulas on p. 971, on the rendered pages; pp. 968, 969, 972, 973 in the text layer. The chapter gives no proofs
   and refers to Matsunaga (1961 to 1963), Mimura (1966) and Toda (1959), which we have not read.
@@ -188,7 +188,7 @@ All on page images of the journal versions.
 
 ## Log, 2026-12-25 (Claude, Ext over ℝ computed; Iriye's second table)
 
-- **Ext over ℝ** (`scripts/tables/ext_motivic_r.py`, SPEC §13.58). A minimal resolution over the ℝ-motivic Steenrod algebra, stem + filtration at most 45, coweight at most 13. The Adem relations were written from memory and are tested on the cohomology of three copies of
+- **Ext over ℝ** (`scripts/tables/ext_motivic_r.py`, SPEC §6.2). A minimal resolution over the ℝ-motivic Steenrod algebra, stem + filtration at most 45, coweight at most 13. The Adem relations were written from memory and are tested on the cohomology of three copies of
   $B\mu_2$, where they hold for $a+b\leq12$. Modulo ρ the resolution has the 488 generators of our table over ℂ, degree by degree. A separate program in C++ (not kept) gave the same table.
 - **Belmont–Isaksen against it:** the 62 differentials of Tables 4 and 5 occur, each in its degree and with its length. Of the 75 hidden extensions of Tables 7 and 8, 74 come out with exactly the printed power of ρ for every lift of the source; for $\tau^2f_0$ in Table 8
   it depends on the lift, because there is a second class in its degree. Compared are degrees, not names. Not tested: that there are no others.
@@ -226,99 +226,99 @@ All on page images of the journal versions.
   $p=3,\dots,13$: one solution each, the same. The $3$-component of $\pi_{26}(G_2)$ from the same sequences has the order Kachi and Mimura print. Not forced, and left open: the
   $3$-component in degree 29 below $\operatorname{SO}(15)$, and whether that of $\pi_{28}(\operatorname{SU}(3))$ (order 9) is cyclic.
 
-## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n and Sp_2m; SPEC §13.60)
+## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n and Sp_2m; SPEC §5.7)
 
-18 families, `msl_third_unstable_*`, `msp_third_unstable_*`, `msp_6_third_unstable_*`. The values are ours; the proof is `research/motivic-groups-metastable.md`, written in one session of Claude and gone through step by step in two others. They found one error in the draft (a direct sum for $n\equiv1\pmod4$ that is a non-split extension), corrected before the entry.
+18 families, `msl_third_unstable_*`, `msp_third_unstable_*`, `msp_6_third_unstable_*`. The values are ours; the proof is `proofs/motivic-groups-metastable.md`, written in one session of Claude and gone through step by step in two others. They found one error in the draft (a direct sum for $n\equiv1\pmod4$ that is a non-split extension), corrected before the entry.
 
 - **Read at the locators, in general not the proofs**, in the arXiv versions: Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.1 and 1.2 with the text after them, Theorem 2.38, Remark 5.10; Asok–Bachmann–Hopkins (2306.04631v3), Theorems 6.3.3 and 7.2.1, Lemma 3.1.19; Röndigs (2103.11831v3), Appendix B.
   The others as in the next log.
 - **Not opened**: Röndigs, *Remarks on motivic Moore spectra*, which Appendix B cites for $\langle\mathsf{h},\eta,\mathsf{h}\rangle$; Toda for $\langle\eta,\nu,\eta\rangle=\nu^2$.
 - **Tests**: the orders over $\mathbb{C}$ against $\pi_{2n+4}$, $\pi_{2n+5}$ of $\operatorname{SU}(n)$ and $\pi_{4m+5}$, $\pi_{4m+6}$ of $\operatorname{Sp}(m)$; the rule at odd primes for $\operatorname{SL}_4$, $\operatorname{SL}_5$, $\operatorname{SL}_6$, $\operatorname{Sp}_4$; each value contracted against the next weight.
 
-## Log, 2026-12-27 (Claude: the motivic groups against real points; the first stem of $S^{p,2}$; SPEC §13.60)
+## Log, 2026-12-27 (Claude: the motivic groups against real points; the first stem of $S^{p,2}$; SPEC §5.7)
 
 - **Read in the text layer:** Asok–Bachmann–Elmanto–Hopkins, arXiv 2501.15651v1, Lemmas 7.1 to 7.4, Theorems 7.14 and 7.15, Proposition 7.22; Asok–Bachmann–Hopkins, arXiv 2306.04631v3, Theorem 7.2.2 with its proof and Remark 7.2.3 (pp. 70–71), again; Du, arXiv 2612.28733v1, Lemma 7.2 with its proof (p. 30, not checked line by line); Wickelgren–Williams, arXiv 1411.5306v3, Theorem 1.3 and Corollary 1.4. Asok–Wickelgren–Williams, arXiv 1507.05152v2, Proposition 4.3.5 and Theorem 4.4.1 with its proof (pp. 37–39): the theorem assumes $p>1$, so for $S^{4,2}$ the proposition is cited. Röndigs–Spitzweck–Østvær, arXiv 2103.17116v1, Theorem 1.1. Toda 1962, Proposition 5.8, was read on page images on 2026-12-23.
-- **Ours, unrefereed:** the comparison of every value over formally real fields with the theorem on the Witt part (`research/motivic-groups-odd-primes.md` §4, `tests/test_real_points.py`): 129 rows, no difference. The theorem is ours as well. It sees the free part and the odd torsion on which $\langle-1\rangle$ acts as $-1$, nothing at 2, and no value that needs an algebraically closed subfield.
+- **Ours, unrefereed:** the comparison of every value over formally real fields with the theorem on the Witt part (`proofs/motivic-groups-odd-primes.md` §4, `tests/test_real_points.py`): 129 rows, no difference. The theorem is ours as well. It sees the free part and the odd torsion on which $\langle-1\rangle$ acts as $-1$, nothing at 2, and no value that needs an algebraically closed subfield.
 - **Correction** `abh_2023_thm_7_2_2_part_3_small_d`: the case $d=2$ rests on our own argument now, $\eta\nu\neq0$ in $\pi_{9,5}(S^{5,2})$, beside Fasel's e-mail. Two sessions of Claude found it independently.
-- **Third reading** of `research/motivic-groups-small-rank.md` §§7 and 8, by a session that had not seen the earlier ones: every row confirmed, two gaps filled. The first stem of $S^{p,2}$ (`s_p_2_first_stem_*`) now holds over every field of characteristic $0$; before, the field had to contain an algebraically closed subfield. It rests on Du's Theorem C, a preprint whose proof we have not checked. Not read again: §9, and the notes on $\operatorname{SL}_n$ and $\operatorname{Sp}_{2m}$ that §§7 and 8 use.
+- **Third reading** of `proofs/motivic-groups-small-rank.md` §§7 and 8, by a session that had not seen the earlier ones: every row confirmed, two gaps filled. The first stem of $S^{p,2}$ (`s_p_2_first_stem_*`) now holds over every field of characteristic $0$; before, the field had to contain an algebraically closed subfield. It rests on Du's Theorem C, a preprint whose proof we have not checked. Not read again: §9, and the notes on $\operatorname{SL}_n$ and $\operatorname{Sp}_{2m}$ that §§7 and 8 use.
 
-## Log, 2026-12-27 (Claude: E_8, E_7 and E_6 by the affine Grassmannian; SPEC §13.60)
+## Log, 2026-12-27 (Claude: E_8, E_7 and E_6 by the affine Grassmannian; SPEC §5.7)
 
-18 items (`research/motivic-groups-grassmannian.md`): the families `mexc_e_low_degrees`, `mexc_e_low_degrees_contracted`, `mexc_e7_pi5`, `mexc_e7_pi5_contracted`, `mexc_e7_pi5_weight_6`, `mexc_e7_pi5_high`, `mexc_e8_pi7_contracted`, `mexc_e8_pi7_weight_8`, `mexc_e7_pi6_low`, `mexc_e7_pi6_contracted`, `mexc_e7_pi6_high`, `mexc_e6_pi5_lowest`, `mexc_e6_pi5_low`, `mexc_e6_pi5_weight_6`, `mexc_e6_pi5_weight_7`, `mexc_e6_pi5_high`; `mexc_e6_pi4` now begins at weight 1, and `mexc_e6_pi4_weight_0` needs no algebraically closed subfield any more. The values are ours. Written in one session of Claude and gone through in another, which confirmed the values except the first draft of $\pi_5(E_6)$, where it found a missing layer in weights 1 to 3 and named the extension; it replaced the argument for $\pi_6(E_8/E_7)$, corrected one false sentence on $\pi_1$ and supplied missing steps. The first session has read these.
+18 items (`proofs/motivic-groups-grassmannian.md`): the families `mexc_e_low_degrees`, `mexc_e_low_degrees_contracted`, `mexc_e7_pi5`, `mexc_e7_pi5_contracted`, `mexc_e7_pi5_weight_6`, `mexc_e7_pi5_high`, `mexc_e8_pi7_contracted`, `mexc_e8_pi7_weight_8`, `mexc_e7_pi6_low`, `mexc_e7_pi6_contracted`, `mexc_e7_pi6_high`, `mexc_e6_pi5_lowest`, `mexc_e6_pi5_low`, `mexc_e6_pi5_weight_6`, `mexc_e6_pi5_weight_7`, `mexc_e6_pi5_high`; `mexc_e6_pi4` now begins at weight 1, and `mexc_e6_pi4_weight_0` needs no algebraically closed subfield any more. The values are ours. Written in one session of Claude and gone through in another, which confirmed the values except the first draft of $\pi_5(E_6)$, where it found a missing layer in weights 1 to 3 and named the extension; it replaced the argument for $\pi_6(E_8/E_7)$, corrected one false sentence on $\pi_1$ and supplied missing steps. The first session has read these.
 
 - **Read for this**: Bachmann, *Affine Grassmannians* (1801.08471v3), Theorem 20 with its proof; Asok–Bachmann–Hopkins (2306.04631v3), Example 3.3.8 and Remark 3.3.9, statements. Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.1 and 2.32 and Lemmas 2.30 and 2.31, and Theorem 6.3.3 of Asok–Bachmann–Hopkins again. For the extension in $\pi_5(E_6)$ also Theorem 2.1 there ($\mathrm{kq}\to\mathrm{kgl}\to\Sigma^{2,1}\mathrm{kq}$); the classical bracket $\langle\eta,2,\eta\rangle$ is computed in the essay on Toda brackets. The cells of the affine Grassmannian (Birkhoff strata) are standard and were argued, not read in a source.
 - **Tests**: the first groups after $\pi_3$ of the compact $E_6$, $E_7$, $E_8$, in degrees 9, 11 and 15, and $\pi_{12}$ to $\pi_{14}$ of $E_7$ and $\pi_{10}$ to $\pi_{12}$ of $E_6$; the signs over $\mathbb{R}$ from $\operatorname{SU}(8)$ and $\operatorname{Spin}(16)$; $\pi_3$ and $\pi_4$ agree with the earlier proofs over fields that contain an algebraically closed subfield.
 - **Lean**: no statement; the split groups $E_6$, $E_7$, $E_8$ have no Lean definition.
 
-## Log, 2026-12-27 (Claude: the first unstable sheaf of Spin_n, Sp_4 and Sp_6 in all lower weights; SPEC §13.60)
+## Log, 2026-12-27 (Claude: the first unstable sheaf of Spin_n, Sp_4 and Sp_6 in all lower weights; SPEC §5.7)
 
-21 items. $\operatorname{Spin}_n$ for all $n\geq10$ (`research/motivic-groups-spin.md`): the families `mspin_unstable_odd_rank_even_m`, `mspin_unstable_odd_rank_odd_m_weight_0`, `mspin_unstable_even_m_low`, `mspin_unstable_even_m_weight_m`, `mspin_unstable_even_m_2_mod_4_high`, `mspin_unstable_odd_m_low`, `mspin_unstable_odd_m_weight_m`. $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$ (`research/motivic-groups-lower-weights.md` §9): the entries `msp_4_pi5_weight_0`, `_1`, `msp_4_pi6_weight_0` to `_2`, `msp_6_pi7_weight_0` to `_3`, `msp_6_pi8_weight_0` to `_4`. The values are ours. Each part was written in one session of Claude and gone through in another. The readers confirmed every value; one rewrote the lemma on the sheaves $\GWsh^0_i$, the other corrected a sentence of the tests, and both supplied missing steps. The first session has read these.
+21 items. $\operatorname{Spin}_n$ for all $n\geq10$ (`proofs/motivic-groups-spin.md`): the families `mspin_unstable_odd_rank_even_m`, `mspin_unstable_odd_rank_odd_m_weight_0`, `mspin_unstable_even_m_low`, `mspin_unstable_even_m_weight_m`, `mspin_unstable_even_m_2_mod_4_high`, `mspin_unstable_odd_m_low`, `mspin_unstable_odd_m_weight_m`. $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$ (`proofs/motivic-groups-lower-weights.md` §9): the entries `msp_4_pi5_weight_0`, `_1`, `msp_4_pi6_weight_0` to `_2`, `msp_6_pi7_weight_0` to `_3`, `msp_6_pi8_weight_0` to `_4`. The values are ours. Each part was written in one session of Claude and gone through in another. The readers confirmed every value; one rewrote the lemma on the sheaves $\GWsh^0_i$, the other corrected a sentence of the tests, and both supplied missing steps. The first session has read these.
 
 - **Read for this**: nothing new; Wendt (1810.04228v1), Propositions 3.3 and A.3, Asok–Fasel (1204.4538v3), Lemma 3.5, and Röndigs–Østvær (1311.5833v2), Theorems 4.18 and 5.5, were opened again by the reader.
 - **Tests**: Kervaire's $\pi_{2m-1}$ and $\pi_{2m}$ of $\operatorname{SO}(2m)$ and $\pi_{2m-2}(\operatorname{SO}(2m-1))$ for $5\leq m\leq13$, up to extensions; of these only $\pi_{2m}(\operatorname{SO}(2m))=\mathbb{Z}/4$ for odd $m$ is an input. $\operatorname{Spin}_{10}$ by $E_6$ and $F_4$; the fibre sequence over $Q_{2m-1}$. For $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$: the constants of order 2 over $\mathbb{C}$, rational homotopy, the rule at the primes 5 and 7, each value contracted against the next weight. No test sees the extensions by $\GWsh$.
 - **Lean**: four of the families of $\operatorname{Spin}_n$ have a statement with `sorry`.
 
-## Log, 2026-12-27 (Claude: weight 0, the third sheaf of SL_n in all lower weights, Spin_10; SPEC §13.60)
+## Log, 2026-12-27 (Claude: weight 0, the third sheaf of SL_n in all lower weights, Spin_10; SPEC §5.7)
 
-19 items. Weight 0 of small rank (`research/motivic-groups-small-rank.md` §9): `pi_4_s_3_2_weight_0`, `pi_4_s_5_3_weight_0`, `pi_5_s_6_3_weight_0`, `pi_5_s_5_2_weight_0`, `msl_3_pi4_weight_0`; the rules `weight_3_second_stem_stable` and `weight_2_second_stem_stable` now hold in weight 0 too. Weight 0 of the exceptional groups (`research/motivic-groups-exceptional-lower.md` §6): `mexc_*_pi4_weight_0` for $G_2$, $F_4$, $E_6$ (for $E_7$ and $E_8$ now `mexc_e_low_degrees`), `mexc_g2_pi3_weight_0`, `mexc_f4_pi3_weight_0`, `mspin_7_9_pi3_weight_0`, `mspin_7_9_pi4_weight_0`. $\pi_4(\operatorname{Spin}_{10})$ (§7 there) is the case $m=5$ of the families in the log above. $\operatorname{SL}_n$, $n\geq4$ (`research/motivic-groups-lower-weights.md` §8): `msl_third_unstable_low_*`. The values are ours. Each part was written in one session of Claude and gone through in another. The readers confirmed every value; they corrected one sentence on $\eta$ in weight 0, one wrong citation (for $\GWsh^4_4$, now proved in the note) and one false sentence on the stems of low weight, and supplied missing steps. The first session has read these.
+19 items. Weight 0 of small rank (`proofs/motivic-groups-small-rank.md` §9): `pi_4_s_3_2_weight_0`, `pi_4_s_5_3_weight_0`, `pi_5_s_6_3_weight_0`, `pi_5_s_5_2_weight_0`, `msl_3_pi4_weight_0`; the rules `weight_3_second_stem_stable` and `weight_2_second_stem_stable` now hold in weight 0 too. Weight 0 of the exceptional groups (`proofs/motivic-groups-exceptional-lower.md` §6): `mexc_*_pi4_weight_0` for $G_2$, $F_4$, $E_6$ (for $E_7$ and $E_8$ now `mexc_e_low_degrees`), `mexc_g2_pi3_weight_0`, `mexc_f4_pi3_weight_0`, `mspin_7_9_pi3_weight_0`, `mspin_7_9_pi4_weight_0`. $\pi_4(\operatorname{Spin}_{10})$ (§7 there) is the case $m=5$ of the families in the log above. $\operatorname{SL}_n$, $n\geq4$ (`proofs/motivic-groups-lower-weights.md` §8): `msl_third_unstable_low_*`. The values are ours. Each part was written in one session of Claude and gone through in another. The readers confirmed every value; they corrected one sentence on $\eta$ in weight 0, one wrong citation (for $\GWsh^4_4$, now proved in the note) and one false sentence on the stems of low weight, and supplied missing steps. The first session has read these.
 
 - **Read for this**: Röndigs–Østvær, *Slices of hermitian K-theory and Milnor's conjecture on quadratic forms* (1311.5833v2), Theorems 4.18 and 5.5, statements only. The other locators as in the earlier logs.
 - **Tests**: rational homotopy from the degrees of the groups; each value contracted against weight 1; the sequences of $\operatorname{SL}_2\to\operatorname{SL}_3\to\mathbb{A}^3\smallsetminus0$ and $\operatorname{SL}_3\to G_2\to S^{6,3}$, layer by layer; the rule at the prime 5 for $\operatorname{SL}_2$, $\operatorname{SL}_3$, $\operatorname{SL}_4$; $\pi_8$, $\pi_9$, $\pi_{10}$ of $\operatorname{Spin}(10)$. No test sees the splittings.
 - **Lean**: only the families of $\operatorname{Spin}_7$ and $\operatorname{Spin}_9$ that have no motivic cohomology in their value have a statement, with `sorry`; the sheaves $\mathbf{H}^{i,j}$ and $\mathbf{K}^{\mathrm{low}}_j$ have no Lean term yet.
 
-## Log, 2026-12-27 (Claude: the third sheaf of SL_3 and of S^{3,2}; SPEC §13.60)
+## Log, 2026-12-27 (Claude: the third sheaf of SL_3 and of S^{3,2}; SPEC §5.7)
 
-44 items: `pi_5_s_6_3_weight_1` to `_7` and `weight_3_second_stem_stable` (§7), `pi_5_s_5_2_weight_1` to `_6`, `s_p_2_first_stem_low`, `s_p_2_first_stem_weight_3`, `s_p_2_first_stem_high` and `weight_2_second_stem_stable` (§8), `pi_4_s_5_3_weight_1` to `_7`, the rules `hopf_split_s_4_2` and `hopf_split_s_8_4`, `pi_4_s_3_2_weight_1` to `_6` (the last also states the value $\W/8$ in all higher weights), `mspin_7_9_pi4_low` and `mspin_7_9_pi4_weight_4` to `_6` (from §9 and §12 of `research/motivic-groups-proofs.md`, the values of $F_4$ and, at the prime 3, §5 of `research/motivic-groups-exceptional-lower.md`), `msl_3_pi4_weight_1` to `_7`, `msl_3_pi4_high`. The values are ours. The proof is `research/motivic-groups-small-rank.md`: the second stem of $S^{7,4}$ is stable, so the proofs for $n\geq4$ and $m\geq2$ hold for $n=3$ and $m=1$. Written in one session of Claude and gone through in another, which confirmed every value, corrected one false connectivity claim in the proof and supplied missing steps; the first has read these.
+44 items: `pi_5_s_6_3_weight_1` to `_7` and `weight_3_second_stem_stable` (§7), `pi_5_s_5_2_weight_1` to `_6`, `s_p_2_first_stem_low`, `s_p_2_first_stem_weight_3`, `s_p_2_first_stem_high` and `weight_2_second_stem_stable` (§8), `pi_4_s_5_3_weight_1` to `_7`, the rules `hopf_split_s_4_2` and `hopf_split_s_8_4`, `pi_4_s_3_2_weight_1` to `_6` (the last also states the value $\W/8$ in all higher weights), `mspin_7_9_pi4_low` and `mspin_7_9_pi4_weight_4` to `_6` (from §9 and §12 of `proofs/motivic-groups-proofs.md`, the values of $F_4$ and, at the prime 3, §5 of `proofs/motivic-groups-exceptional-lower.md`), `msl_3_pi4_weight_1` to `_7`, `msl_3_pi4_high`. The values are ours. The proof is `proofs/motivic-groups-small-rank.md`: the second stem of $S^{7,4}$ is stable, so the proofs for $n\geq4$ and $m\geq2$ hold for $n=3$ and $m=1$. Written in one session of Claude and gone through in another, which confirmed every value, corrected one false connectivity claim in the proof and supplied missing steps; the first has read these.
 
 - **Read for this**: Asok–Bachmann–Hopkins (2306.04631v3), Theorem 6.3.3; Asok–Hoyois–Wendt III (1807.03365v1), Theorem 2.13. The other locators as in the earlier logs.
 - **Tests**: $\pi_a(S^3)$ for $5\leq a\leq11$ and $\pi_a(\operatorname{SU}(3))$ for $6\leq a\leq11$ (one of these, $\pi_7(\operatorname{SU}(3))=0$, is an input that can be replaced); the rule at the prime $5$; the exact sequence of $\operatorname{SL}_2\to\operatorname{SL}_3\to\mathbb{A}^3\smallsetminus0$, layer by layer. No test sees the $\mathbf{I}^j$ or the splittings.
 
-## Log, 2026-12-27 (Claude: G_2, F_4 and E_6 in lower weights; SPEC §13.60)
+## Log, 2026-12-27 (Claude: G_2, F_4 and E_6 in lower weights; SPEC §5.7)
 
-17 items: `mexc_g2_pi4_integral_weight_1` to `_7` and `mexc_g2_pi4_integral_high` (§5), weight 1 of `mexc_e6_pi4`, `mexc_f4_pi4_low`, `mexc_g2_pi4_low`, `mexc_g2_pi3_low`, `mexc_g2_pi3_weight_3` to `_6`, `mexc_g2_pi3_high`; and a sentence in `mexc_f4_pi4_weight_4`, whose top extension splits over the fields named there. The values are ours. The proof is `research/motivic-groups-exceptional-lower.md`, written in one session of Claude and gone through in another, which found one error (that extension) and supplied missing steps; the first has read these. A third session went through the part on $\operatorname{Spin}_7$ and $\operatorname{Spin}_9$, confirmed it and supplied two steps.
+17 items: `mexc_g2_pi4_integral_weight_1` to `_7` and `mexc_g2_pi4_integral_high` (§5), weight 1 of `mexc_e6_pi4`, `mexc_f4_pi4_low`, `mexc_g2_pi4_low`, `mexc_g2_pi3_low`, `mexc_g2_pi3_weight_3` to `_6`, `mexc_g2_pi3_high`; and a sentence in `mexc_f4_pi4_weight_4`, whose top extension splits over the fields named there. The values are ours. The proof is `proofs/motivic-groups-exceptional-lower.md`, written in one session of Claude and gone through in another, which found one error (that extension) and supplied missing steps; the first has read these. A third session went through the part on $\operatorname{Spin}_7$ and $\operatorname{Spin}_9$, confirmed it and supplied two steps.
 
 - **Read for this**: Asok–Hoyois–Wendt, *Generically split octonion algebras* (1704.03657v1), Theorem 2.3.5; Asok–Bachmann–Hopkins (2306.04631v3), §4.3, where Morel's suspension theorem is quoted (his text was not opened). The other locators as in the earlier logs.
 - **Tests**: the groups over $\mathbb{C}$ against $\pi_a(G_2)$, $6\leq a\leq9$, and $\pi_a(F_4)$, $5\leq a\leq8$; only $b\leq4$ for $G_2$ is in the range of the comparison theorem, the rest is an observation. The rule at the prime $3$ gives the same layers for $\pi_3(G_2)$.
 
-## Log, 2026-12-27 (Claude: the second and third unstable sheaves of SL_n and Sp_2m in lower weights; SPEC §13.60)
+## Log, 2026-12-27 (Claude: the second and third unstable sheaves of SL_n and Sp_2m in lower weights; SPEC §5.7)
 
-45 items. 35 families: `msl_second_unstable_w0_*`, `_wm1_*`, `_wm2_*`, `msl_third_unstable_wm2_*`, `_wm3_*`, `msp_second_unstable_even_w1` to `_wm3`, `msp_second_unstable_odd_wm1` to `_wm3`, `msp_third_unstable_*_wm1` to `_wm3`; and `msl_second_unstable_w1_3_mod_4_not_3`, `_w2_3_mod_4_not_3`, which state for $3\nmid n$ what two older families prove. From §6 of the note: the families `msl_second_unstable_low_*` and `msp_second_unstable_*_wm4` and the entries `pi_3_s_3_2_weight_0` to `_3`. The classes of $n$ and $m$ that do not occur in the tables stand in the statements. The values are ours. The proof is `research/motivic-groups-lower-weights.md` §1 to §5, written in one session of Claude and gone through in two others, one for each group: they found no error in the values, corrected sentences of the proof and of its tests, and supplied missing steps. §6 was gone through by a third, who found no error in the values and showed that the extension by $\mathbf{K}^{\mathrm{ind}}_j$ splits. The first session has read all these.
+45 items. 35 families: `msl_second_unstable_w0_*`, `_wm1_*`, `_wm2_*`, `msl_third_unstable_wm2_*`, `_wm3_*`, `msp_second_unstable_even_w1` to `_wm3`, `msp_second_unstable_odd_wm1` to `_wm3`, `msp_third_unstable_*_wm1` to `_wm3`; and `msl_second_unstable_w1_3_mod_4_not_3`, `_w2_3_mod_4_not_3`, which state for $3\nmid n$ what two older families prove. From §6 of the note: the families `msl_second_unstable_low_*` and `msp_second_unstable_*_wm4` and the entries `pi_3_s_3_2_weight_0` to `_3`. The classes of $n$ and $m$ that do not occur in the tables stand in the statements. The values are ours. The proof is `proofs/motivic-groups-lower-weights.md` §1 to §5, written in one session of Claude and gone through in two others, one for each group: they found no error in the values, corrected sentences of the proof and of its tests, and supplied missing steps. §6 was gone through by a third, who found no error in the values and showed that the extension by $\mathbf{K}^{\mathrm{ind}}_j$ splits. The first session has read all these.
 
 - **Read for this**: Du (2612.28733v1), Proposition 7.12 (pp. 35–36), a preprint; Röndigs–Spitzweck–Østvær (2103.17116v1), Theorem 1.2 with the text after it (p. 4), Theorems 2.38 (p. 19) and 5.8 (p. 38); Weibel, *The K-book*, Chapter VI (2012), Theorem 4.1, 4.3.1 and 4.3.2. The other locators as in the logs of 2026-12-26.
 - **Tests**: each value contracted against the next weight; the congruences for $3\leq n<400$ and $2\leq m<400$; the orders of the torsion of $\pi_a(\operatorname{SU}(n))$ and $\pi_a(\operatorname{Sp}(m))$ in the range of the comparison; the rule at odd primes for $\operatorname{SL}_4$ and $\operatorname{SL}_5$. For §6: the exact sequences of $\operatorname{SL}_2\to\operatorname{SL}_3\to\mathbb{A}^3\smallsetminus0$ and $\operatorname{SL}_3\to\operatorname{SL}_4\to\mathbb{A}^4\smallsetminus0$, layer by layer, and $\pi_3(S^{3,2})\otimes\mathbb{Q}$ after Asok, Fasel and Hopkins. No test sees the $\mathbf{I}^j$, or whether $\KM_1/m$ splits off.
 - **Lean**: the values without $\mu_m$, $\mathbf{I}^j$, $\mathbf{K}^{\mathrm{ind}}$ and $\mathbf{H}^{0,2}$ have a statement with `sorry`.
 
-## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n; SPEC §13.60)
+## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n; SPEC §5.7)
 
-Four families, `msl_third_unstable_wm1_*` (the cases $n\equiv0,1,3\pmod8$ stand in the statements of the families for $n\equiv4,5,7$). The values are ours, and so is the lemma they use (over a field that contains $\overline{\mathbb{Q}}$, $H^{i,j}(F;\mathbb{Z})$ is divisible for $i<j$). The proof is `research/motivic-groups-next-weight.md` §5 and §6, gone through step by step in another session of Claude, which found no error in the values and supplied missing steps; the first session has gone through these.
+Four families, `msl_third_unstable_wm1_*` (the cases $n\equiv0,1,3\pmod8$ stand in the statements of the families for $n\equiv4,5,7$). The values are ours, and so is the lemma they use (over a field that contains $\overline{\mathbb{Q}}$, $H^{i,j}(F;\mathbb{Z})$ is divisible for $i<j$). The proof is `proofs/motivic-groups-next-weight.md` §5 and §6, gone through step by step in another session of Claude, which found no error in the values and supplied missing steps; the first session has gone through these.
 
 - **Read for this**: Jannsen, *Weights in arithmetic geometry* (1003.0927v1), §2 (pp. 3–4), a survey that cites Deligne, whose papers we did not open; Weibel, *The K-book*, Chapter VI (2012), 4.3.1 and 4.3.2; Röndigs–Spitzweck–Østvær (2103.17116v1), Lemma 3.19 (p. 29). The others as in the next log.
 - **Tests**: one contraction gives the values of weight $n+1$. Over $\mathbb{C}$ the torsion $\pi_{2n+1}(\operatorname{SU}(n))$ is an input. The congruences were checked for $4\leq n<400$. The four Lean statements (with `sorry`) compile in the full Lean build. Neither test sees the summand $\mathbb{Z}/2$, or whether $\KM_1/(n+1)!$ and $\KM_1/2$ split off.
 
-## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n+1; SPEC §13.60)
+## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n+1; SPEC §5.7)
 
-Four families, `msl_third_unstable_w0_*` (the cases $n\equiv1,3\pmod8$ stand in the statements of the families for $n\equiv5,7$). The values are ours; the proof is `research/motivic-groups-next-weight.md` §4, gone through step by step in another session of Claude, which found no error in the values and supplied missing steps; the first session has read these.
+Four families, `msl_third_unstable_w0_*` (the cases $n\equiv1,3\pmod8$ stand in the statements of the families for $n\equiv5,7$). The values are ours; the proof is `proofs/motivic-groups-next-weight.md` §4, gone through step by step in another session of Claude, which found no error in the values and supplied missing steps; the first session has read these.
 
 - **Read for this**: Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.1, 2.32, 2.38 and 5.8 and Remark 5.10 with the text on $\eta_{\mathrm{top}}^2/\eta$ (pp. 39–40). Levine 1989 as in the next log. The comparison with $\operatorname{SU}(n)$ is `sl_unstable_betti_divisible` of the atlas, which rests on preprints.
 - **Tests**: over $\mathbb{C}$ the orders are those of $\pi_{2n+2}(\operatorname{SU}(n))$; for even $n$ the group structure is an input. One contraction gives the values of weight $n+2$. The congruences were checked for $4\leq n<400$. No test sees the layers $\KM_j/m$ with $j\geq1$ or their extensions beyond what the contraction shows.
 
-## Log, 2026-12-26 (Claude: the third unstable sheaf of Sp_2m in weight 2m+2; SPEC §13.60)
+## Log, 2026-12-26 (Claude: the third unstable sheaf of Sp_2m in weight 2m+2; SPEC §5.7)
 
-Two families, `msp_third_unstable_even_w0` and `msp_third_unstable_odd_w0`. The values are ours; the proof is `research/motivic-groups-next-weight.md` §3, gone through step by step in another session of Claude. It found no error in the values, supplied missing steps, and settled the outer extension for even $m$ ($(\mathbb{Z}/2)^2$ splits off, $\KM_1/2$ does not); the first session redid that argument.
+Two families, `msp_third_unstable_even_w0` and `msp_third_unstable_odd_w0`. The values are ours; the proof is `proofs/motivic-groups-next-weight.md` §3, gone through step by step in another session of Claude. It found no error in the values, supplied missing steps, and settled the outer extension for even $m$ ($(\mathbb{Z}/2)^2$ splits off, $\KM_1/2$ does not); the first session redid that argument.
 
 - **Read for this**: Levine, *The indecomposable $K_3$ of fields* (Ann. Sci. ENS 22, 1989, the published version on Numdam), Theorems 4.12 and 4.13 and Corollaries 4.4, 4.6 and 4.14 with their proofs; Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.2, 2.38 and 5.8 with the proof of 5.8 (p. 38). The other sources are those of the two entries below.
 - **Tests**: over $\mathbb{C}$ the value for odd $m$ is $\pi_{4m+4}(\operatorname{Sp}(m))=\mathbb{Z}/2$; for even $m$ that group is an input. One contraction gives the values of weight $2m+3$. The congruences were checked for $2\leq m<400$. No test sees $\KM_4/2$, $\mathbf{I}^3$ or the splittings.
 
-## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n+2; SPEC §13.60)
+## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n+2; SPEC §5.7)
 
-Four families, `msl_third_unstable_w1_*` (the cases $n\equiv1,3\pmod8$ begin at $n=9$ and $11$, outside the table, and stand in the statements of the families for $n\equiv5,7$), and a sentence on the splitting in `msl_third_unstable_w2_*`. The values are ours; the proof is `research/motivic-groups-next-weight.md`, written in one session of Claude and gone through in another, which found one error (for $n\equiv7\pmod8$ an extension does not split), corrected before the entry.
+Four families, `msl_third_unstable_w1_*` (the cases $n\equiv1,3\pmod8$ begin at $n=9$ and $11$, outside the table, and stand in the statements of the families for $n\equiv5,7$), and a sentence on the splitting in `msl_third_unstable_w2_*`. The values are ours; the proof is `proofs/motivic-groups-next-weight.md`, written in one session of Claude and gone through in another, which found one error (for $n\equiv7\pmod8$ an extension does not split), corrected before the entry.
 
 - **Read for this**: Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.1, 1.2 and 5.8 and Remark 5.10 again, and Theorem 2.32 (p. 17: $\pi_1$ of $\mathbf{KQ}$ is generated by $\eta_{\mathrm{top}}$ in weights below 2, in their grading); Weibel, *The K-book*, Chapter VI in the author's file of 2012, Theorem 4.1 and Corollary 4.1.1 (p. 16), §5 up to 5.3.1 (pp. 23–24). The other sources are those of the entry on weights $\geq n+3$.
 - **Tests**: over $\mathbb{C}$ the orders are those of $\pi_{2n+3}(\operatorname{SU}(n))$; one contraction gives the values of weight $n+3$; the congruences for the attaching maps were checked for $4\leq n<400$.
 
-## Log, 2026-12-26 (Claude: our own values for the split groups; SPEC §13.60)
+## Log, 2026-12-26 (Claude: our own values for the split groups; SPEC §5.7)
 
-Statements read at the locators, in general not their proofs. arXiv versions; the published ones were not compared. The values are ours: written in one session, gone through step by step in another. The proofs: `research/motivic-groups-proofs.md`, `research/motivic-groups-odd-primes.md`.
+Statements read at the locators, in general not their proofs. arXiv versions; the published ones were not compared. The values are ours: written in one session, gone through step by step in another. The proofs: `proofs/motivic-groups-proofs.md`, `proofs/motivic-groups-odd-primes.md`.
 
 - **For $S_n$ and $G_2$**: Röndigs (2103.11831v3), Theorem 4.8 and Corollary 4.9 (pp. 20–23); Feng–Yang–Yin (preprint, version 2, the LaTeX source), §2, Corollaries 6.1, 6.3 and §7; Asok–Fasel–Williams (1804.05030v2), Theorem 2.3.8.
 - **For the integral values**: Asok–Bachmann–Hopkins (2306.04631v3), Theorems 2.2.30 and 7.2.1; Asok–Fasel (1204.4538v3), Theorem 2.2, Lemma 3.5, Corollary 3.11, Theorem 3.14; Asok–Fasel (1204.0770v5), Theorem 3.3, §4.1, Proposition 4.4; Asok–Fasel (1403.4588v2), Theorems 2 and 5; Asok–Hoyois–Wendt III
@@ -337,7 +337,7 @@ Statements read at the locators, in general not their proofs. arXiv versions; th
 - **Asok–Fasel** (arXiv 1204.4538v3): Lemma 3.5 (p. 14) with its proof.
 - **Our own steps**: that $\pi_n(V_{2,2n+3})$ is generated by $\operatorname{SL}_{n+1}/\operatorname{SL}_n$; the vanishing in weight $m$, by the argument of Adams and Atiyah with the Adams operations on $K_0$ (sketch in `mspin_first_unstable_weight_m_2_mod_4`). Tested on `kervaire_1960_so` for $n=6$ and $n=10$, and on $\pi_2(\operatorname{Spin}_7)$ for $n=4$.
 
-## Log, 2026-12-25 (Claude: the real forms of the groups; SPEC §13.59)
+## Log, 2026-12-25 (Claude: the real forms of the groups; SPEC §3.17)
 
 - **Yokota**, *Exceptional Lie groups* (arXiv 0902.0431v1): Theorems 1.13.1 (p. 23), 2.14.1 (p. 67), 3.15.1 (p. 105, on the page image), 4.15.1 (p. 156) and 5.13.1 (p. 199), the polar decompositions of the 12 non-compact exceptional groups, with the
   definitions before them; the others in the text layer. The proofs were not checked. His $Ss(16)$ is written $\operatorname{Spin}(16)/\mathbb{Z}_2$.
@@ -362,7 +362,7 @@ Statements read at the locators, in general not their proofs. arXiv versions; th
 - `sp2_degree_29_integral`, `su4_degree_29_integral`, `su3_degrees_28_to_36_integral`: Toda 2003, Theorem 2.4 (p. 10, on the page image): the sequence with $G(\xi)=\alpha_1(3)\circ E(\xi)$. The rest is no new reading: Oda's 2-primary components, Harris's splittings and the sphere groups. Putting
   them together is ours. The same sum gives the atlas's integral groups of $\operatorname{SU}(3)$ in degrees 24 to 27. The $3$-part of $\pi_{28}(\operatorname{SU}(3))$ is $\mathbb{Z}/9\oplus\mathbb{Z}/3$, so the order 9 in the log above was wrong. Still open: the $3$-component in degree 29 for $\operatorname{SO}(7)$ to $\operatorname{SO}(12)$.
 - `mspin_first_unstable_even` and `_contracted`: no source; the argument is ours and stands in the sketch. It agrees with $\operatorname{Spin}_6=\operatorname{SL}_4$ and $\operatorname{Spin}_8\cong\operatorname{Spin}_7\times Q_7$.
-- `data/ext/stem-bounds-2.json`, column `bound_with_tmf`: computed again from the published files; no contradiction with the published differentials to stem 90 with the $d_3$ known to stem 0, 60 and 90, none with Lin–Wang–Xu in the stems 91 to 127 (`research/stem-bounds.md` §3a).
+- `data/ext/stem-bounds-2.json`, column `bound_with_tmf`: computed again from the published files; no contradiction with the published differentials to stem 90 with the $d_3$ known to stem 0, 60 and 90, none with Lin–Wang–Xu in the stems 91 to 127 (`proofs/stem-bounds.md` §3a).
 - `pi1_s1_gm_far_contractions_odd`: Du 2026 (arXiv 2612.28733v1), Theorems 4.1 (p. 9) and 5.14 (p. 23) and the proof of Theorem 4.14 (p. 14), which has the same $\W/2$, on the page images; Corollary 4.8 (p. 12) in the text layer. Not entered: the finite quotients of his §6, which are no values of the
   atlas. Proofs not checked.
 - `Lin2026Kervaire` (arXiv 2612.33289v1): Theorem 1.1 and the paragraph before it, p. 2 on the page image. The Uniform Doomsday Conjecture is Conjecture 1.22 of Burklund–Xu (text layer). Proofs not checked.
@@ -410,7 +410,7 @@ Each argument went to a separate reader (Claude) with the statement, the data an
 - *Corrected there:* the completion over $C_2$ rested on an argument of ours; it is published (Heller–Ormsby, arXiv 1401.4728v3, Proposition 2.8 and Lemma 2.9, p. 9, checked again in the text layer). For 21 cells ($13\leq s-w\leq18$) the text pointed to a $C_2$ entry that does not exist; their source is Iriye's Table 2 with
   Araki–Iriye's Proposition 4.8, now said. The comparison with Ext over ℝ holds for Adams filtration at most 12.
 - *Not covered:* the printed version of Belmont–Guillou–Isaksen; Hu–Kriz, Hu–Kriz–Ormsby and Araki–Iriye in the original; Iriye's proofs (the stems 12 and 13 stay announced); the group extensions in the stems 14 to 18; the order at $(18,11)$ rests on Guillou–Isaksen alone.
-- **68 bounds for the stems 91 to 158** (`data/ext/stem-bounds-2.json`, `research/stem-bounds.md` §5, at the end): the outcome, what they depend on and what was not covered stand there. *Corrected:* a gap in the general statement of §3a that no class to stem 160 falls into; three sentences on the published
+- **68 bounds for the stems 91 to 158** (`data/ext/stem-bounds-2.json`, `proofs/stem-bounds.md` §5, at the end): the outcome, what they depend on and what was not covered stand there. *Corrected:* a gap in the general statement of §3a that no class to stem 160 falls into; three sentences on the published
   differentials from stem 111 and 128 on.
 
 ## Log, 2026-12-25 (Claude: Thomeier's near-stable groups to stem 89, Toda's 3-primary stems 58 to 79)
@@ -432,7 +432,7 @@ Each argument went to a separate reader (Claude) with the statement, the data an
   and the products by the $h_i$ commute with each other and with these maps wherever both sides are in range (about 4 million cases).
 - The first 188,721 classes, to stem + filtration 251, are those of an earlier table, with the same weights, torsion and products. Against the published table to 240 only products that were open there are new; no entry changed.
 - **The bounds** (`stem-bounds-2.json`). Blind, with the published $d_3$ only to stem 0, 30, 40, 60, 75 and 80: no $d_3$ to stem 90 is wrong, no bidegree has more differentials than published, and no bound lies below the published $E_\infty$. Against the differentials of Lin, Wang and Xu
-  (Zenodo 14272279), from stem 91 to stem + filtration 261: no contradiction; the one bidegree where a $d_3$ differs, (173,22), is explained in `research/stem-bounds.md` §4. No bound lies below the upper ends of `stem-ranges-lwx-2.json`.
+  (Zenodo 14272279), from stem 91 to stem + filtration 261: no contradiction; the one bidegree where a $d_3$ differs, (173,22), is explained in `proofs/stem-bounds.md` §4. No bound lies below the upper ends of `stem-ranges-lwx-2.json`.
 - *Not covered:* the second reading of the same day was of the 68 bounds to stem 158 from the table to 240. Nobody has read the new ones a second time; the argument is the same.
 
 ## Log, 2026-12-25 (Claude, eighteen essays)
@@ -490,7 +490,7 @@ All read on the page images; they were found by the readers of the essays and re
 
 - **Ranges for the stems 91 to 173.** Lin–Wang–Xu, arXiv 2412.10876v2 (text layer), §§2.1, 3.1, 4: the table of the sphere goes to $t=261$, every differential has a machine proof, an empty `diff` is undetermined; no last stem is named. Their number of classes is that of our own table in every bidegree of the stems 1 to 177 with
   $t\leq261$. No range lies above a bound of `stem-bounds-2.json`. The proofs were not rerun.
-- **Twelve bounds lowered by 1** with the full map to tmf (`research/stem-bounds.md` §3a), the twelve that the second reader of 2026-12-25 had predicted with a program of its own. The blind tests pass with $d_3$ known to stem 0, 60 and 90.
+- **Twelve bounds lowered by 1** with the full map to tmf (`proofs/stem-bounds.md` §3a), the twelve that the second reader of 2026-12-25 had predicted with a program of its own. The blind tests pass with $d_3$ known to stem 0, 60 and 90.
 - **Toda 2003**, pp. 51–55, 60, 61 on renderings of the scan (PDF 58–62, 67, 68): Theorems 5.2 and 5.3, (5.4.1) to (5.4.3), table 5.6. Entered: `unstable_elements_3_primary_stems_33_to_45`. The orders agree with every value of the atlas at 3 in these stems, the stable ones with `stable_elements_30_to_60`. At $(9,45)$ the element
   $P(\bar Q^5(\beta_2))$ is the one that table 5.6 leaves out (erratum `toda_2003_cell_9_45`).
 - **Names in the stems 30 to 32.** Barratt–Mahowald–Tangora 1970, Proposition 3.1.1 (p. 311, rendered): $\langle\nu,\sigma,\bar\kappa\rangle$ is detected by $n$, with zero indeterminacy. Miyauchi–Mukai 2017, Proposition 7.2 (p. 383, rendered): $\kappa^*$ is this bracket; (3.40) (p. 346, rendered): $\eta\rho_3=\sigma\mu_3$; p. 384 (text layer):
@@ -511,8 +511,8 @@ All read on the page images; they were found by the readers of the essays and re
   (Zenodo 6987227, to stem 120) are in it, the $h_1$-towers are those of Andrews and Miller, and the 1-line has the known orders to weight 90.
 - *Not compared:* the differentials beyond stem 120, for which we know no published table of the cofibre. Evidence for them is indirect, from the sphere, in the next point.
 - **The bounds** (`stem-bounds-2.json`). 20 of the 86 are smaller, all in the stems 152 to 176, none is larger. (The twelve bounds lowered with the full map to tmf the same day are others; the file has both.) Blind, with the published $d_3$ only to stem 0, 30, 40, 60, 75 and 80: as before, nothing wrong and nothing too many. Against Lin, Wang and Xu (Zenodo 14272279), from stem 91 to stem + filtration 261: no contradiction; the one bidegree
-  where a $d_3$ differs is still (173,22), `research/stem-bounds.md` §4.
-- Which differentials of `algnov` alone the bounds rest on was searched again: 38 places and two towers on the 1-line (`research/stem-bounds.md` §5). From 34 of the 38 Lin, Wang and Xu have a differential of the same length in the sphere.
+  where a $d_3$ differs is still (173,22), `proofs/stem-bounds.md` §4.
+- Which differentials of `algnov` alone the bounds rest on was searched again: 38 places and two towers on the 1-line (`proofs/stem-bounds.md` §5). From 34 of the 38 Lin, Wang and Xu have a differential of the same length in the sphere.
 - *Not covered:* nobody has read the new bounds a second time, and no person has reviewed `algnov`.
 
 ## Log, 2026-12-26 (Claude, the large Ext table to stem + filtration 269)
@@ -521,7 +521,7 @@ All read on the page images; they were found by the readers of the essays and re
   The checks of the tables of the sphere and of $C\tau$ against each other (exactness, the maps $i$ and $p$ with the products by the $h_i$) found nothing wrong.
 - *Not compared:* over ℂ there is no published table beyond stem + filtration 132 that we know.
 - **The bounds** (`stem-bounds-2.json`), computed again: 124, 125, 163 and 164 lower by 1, none higher, stem 177 new. Blind with the published $d_3$ to stem 0, 30, 40, 60, 75 and 80: nothing wrong, nothing too many. Against Lin, Wang and Xu: no contradiction, the one difference is still (173,22).
-  The search for what the bounds rest on gives the same places of `algnov` as with the table to 267 (`research/stem-bounds.md` §5).
+  The search for what the bounds rest on gives the same places of `algnov` as with the table to 267 (`proofs/stem-bounds.md` §5).
 - *Not covered:* nobody has read the bound for stem 177 or the four lower ones a second time.
 
 ## Log, 2026-12-26 (Claude, Opus 5.6): faults and additions found while writing the eighteen essays
@@ -531,7 +531,7 @@ Page images unless "text layer" is said. No proof was checked.
 - **Voevodsky's conjecture on the slices** (`voevodsky_slices_of_the_sphere`). Röndigs–Spitzweck–Østvær, arXiv 1604.00365v2: §2 (p. 4), Definition 2.1 and Remark 2.2 (p. 5), Theorem 2.12 (p. 10): the slices of the $\Lambda$-local sphere for every compatible pair $(S,\Lambda)$. Bachmann–Hopkins, arXiv 2611.02320v1, Theorems 7.2 and 7.3 (p. 57, text layer): $\mathrm{MGL}/(t_1,t_2,\dots)\simeq H\mathbb{Z}$ over every scheme.
   **Our step:** so $(\operatorname{Spec}F,\mathbb{Z})$ is compatible for every field $F$, and the conjecture holds integrally over fields of characteristic $p$; not refereed, and it rests on a preprint.
 - **Rule `abh_p1_freudenthal_iso`.** Asok–Bachmann–Hopkins, arXiv 2306.04631v3, Remark 6.3.2 and Theorem 6.3.3 (p. 67). The example $\mathbb{Z}\to\GW$ has $q=0$, $m=0$, outside the range $m\leq q-2$: it refutes the rule without this bound, not without $q\geq2$.
-- **Dimension 126.** `LinWangXu2024` has `proofs_unchecked` now (SPEC §13.42); arXiv lists it as a preprint, v2 of February 2025, without a journal (looked up today). Entries say so by themselves; the notes, problems, essays and the Ext page that name dimension 126 as settled say so in words. No status changed.
+- **Dimension 126.** `LinWangXu2024` has `proofs_unchecked` now (SPEC §5.3); arXiv lists it as a preprint, v2 of February 2025, without a journal (looked up today). Entries say so by themselves; the notes, problems, essays and the Ext page that name dimension 126 as settled say so in words. No status changed.
 - **Ravenel 2003**, p. 143 (author's PDF): Figure 4.4.46, the text after it and Theorem 4.4.47. Two locators in the techniques said p. 144.
 - **`research/spectra-reading.md`.** $\pi_{s,w}KQ=GW^{[-w]}_{s-2w}$, not $[w]$: with $[w]$, $\pi_{2,1}$ would be $GW^{[1]}_0=0$, against $\mu_2(F)$ (Ananyevskiy–Röndigs–Østvær, Proposition 4.4, as read before) and Bachmann's Table 1. The dimensions of Ravenel 1984, Theorem 8.15(c), are 0 and 1 there too.
 - **`afh_alpha1_squared_realization_splits`** (new rule). Asok–Fasel–Hopkins, arXiv 2008.03363v3, Lemma 2.2.10 with its proof (p. 17), Remark 2.1.8 (p. 9, text layer). **Our step:** the splitting at $(9,6)$. Not claimed at $(9,5)$.
@@ -572,9 +572,9 @@ Page images unless "text layer" is said. No proof was checked.
 - Ôguchi 1964, scan, rendered: (6.1) p. 94, Theorem (6.6) with footnote p. 96, Theorem (7.10)(3) and Proposition (7.11)(7) p. 103.
 - Yang et al. 2026, arXiv v4, Proposition 10.8.1 and its proof, p. 132: the odd parts of $\pi_{25}$ of $\operatorname{Sp}(3)$ and $\operatorname{Sp}(4)$.
 - **Our own steps**, unrefereed: `su_2n_plus_9_from_next`, `sp_4n_plus_13_integral`, `sp_4n_plus_15_integral`, and the general forms in the errata.
-- **§10 of `research/tau-multiples.md`**: read by another instance of Claude; no step refuted, four completed. The statement on décalage: Levine, arXiv 1311.4179v3, Proposition 6.3 (p. 34), and Antieau, arXiv 2411.09115v1, Theorem 1.1 (p. 2); the Tot tower as an Adams tower: Mathew–Naumann–Noel, arXiv 1507.06869v2, Proposition 2.14 (p. 10).
+- **§10 of `proofs/tau-multiples.md`**: read by another instance of Claude; no step refuted, four completed. The statement on décalage: Levine, arXiv 1311.4179v3, Proposition 6.3 (p. 34), and Antieau, arXiv 2411.09115v1, Theorem 1.1 (p. 2); the Tot tower as an Adams tower: Mathew–Naumann–Noel, arXiv 1507.06869v2, Proposition 2.14 (p. 10).
   The statements were read on the rendered page, not the proofs.
-- **Stem 105 at 2.** The multiplications by $\nu$ on the cofibre of $\tau$ in stem 95 agree with the published tables of Isaksen, Wang and Xu (Zenodo 6987227), made by another program with the same method. The step that excludes $x_{98,14}$ was computed a third time from the raw tables; Isaksen–Wang–Xu, arXiv 2001.04511v3, Lemma 5.35 (printed p. 42), read as rendered. It agrees with the condition found by another way in the work on `research/stems-push.md`.
+- **Stem 105 at 2.** The multiplications by $\nu$ on the cofibre of $\tau$ in stem 95 agree with the published tables of Isaksen, Wang and Xu (Zenodo 6987227), made by another program with the same method. The step that excludes $x_{98,14}$ was computed a third time from the raw tables; Isaksen–Wang–Xu, arXiv 2001.04511v3, Lemma 5.35 (printed p. 42), read as rendered. It agrees with the condition found by another way in the work on `proofs/stems-push.md`.
 - **Second readings, 2026-12-26.** The odd parts of the 12 groups in `su_2n_plus_9_from_next`, `sp_4n_plus_13_integral` and `sp_4n_plus_15_integral`, and the odd-primary formulas behind the errata `lundell_1992_su_k10_odd_part` and `lundell_1992_sp_k12_primes_5_7`, were found again from K-theory and Bott periodicity; the exact 2-groups rest on Lundell alone.
 - **`gant_williams_alg_closed_char0_from_c`.** Gant–Williams, arXiv 2510.10033v3, rendered: Theorem 1.1 and (1) (p. 2), the sentence after (7) and Proposition 3.1 (p. 8), Corollary 3.2 (p. 10), Corollary 3.3 (p. 11), Remarks 3.7 and 3.8 (p. 13). The rule puts Corollary 3.2 together with the independence
   of the completions from the field, which the paper quotes from Röndigs–Østvær; this step is ours, and Röndigs–Østvær's theorem was not read. The sentence of the log of 2026-12-25 that such integral groups are not entered no longer holds.
@@ -583,7 +583,7 @@ Page images unless "text layer" is said. No proof was checked.
 - **Copies whose hashes left the public notes** (first digits of SHA-256): `goodwillie_tower`, journal version `e8ce1b87b60a`; Andrews 2014, preprint `4ddb7b95bb165d55`; Hornbostel, arXiv 1511.07292v4 `4305a8487765e3d5`; Hatcher, online edition `bebb3032bf9021b9`; Toda 1962, scan of the reprint `5d45d036e7f12a82`;
   Kochman 1990, scan `c6082ba28107`.
 - **`c2_stable_pi_15_8`, `gi_bi_two_extension_stem_15_coweight_7`.** Balderrama, arXiv 2103.13895v3, Lemma 2.2.3 (p. 6), $E_{a,b}$ (p. 13), Table 1 (p. 22), rendered; Proposition 4.1.4 (p. 14). Guillou–Isaksen, arXiv 2404.14627v1, Figures 14.5 (p. 99) and 14.6 (p. 107), rendered,
-  two readers, each of whom knew the count of 14 classes beforehand. Belmont–Isaksen, arXiv 2001.03606v1, Table 1 (p. 3) and Table 9 (p. 31), text layer. **Our steps:** the whole argument in `research/c2-stem-15-8.md`; a second instance of Claude, asked to refute it, found no wrong step (2026-12-26).
+  two readers, each of whom knew the count of 14 classes beforehand. Belmont–Isaksen, arXiv 2001.03606v1, Table 1 (p. 3) and Table 9 (p. 31), text layer. **Our steps:** the whole argument in `proofs/c2-stem-15-8.md`; a second instance of Claude, asked to refute it, found no wrong step (2026-12-26).
 - **`r_stems_adams_8_11`.** Belmont–Isaksen, arXiv 2001.03606v1, Tables 10 to 16 (pp. 33–35), rendered; Theorems 8.6, 8.13, 9.3, 9.8, Proposition 9.1, Lemma 9.10, Remark 2.2 and Corollaries 3.5 and 3.8 for their statements; p. 2 and p. 22 for the completeness of Tables 14 to 16. The published version was not
   compared. The groups are conclusions of ours (`scripts/tables/ext_motivic_r_groups.py`), compared with 95 known groups; the arguments for single cells of degree 11 are not tested by that. A second instance of Claude read the rules with the task to refute them, ran the program again and found no wrong step; gaps in the text were closed.
   Belmont–Isaksen–Kong, arXiv 2204.05937v1, Figure 17 (p. 39), rendered: the orders of the $v_1$-periodic part in degree 11 agree in the stems 14 to 23.
@@ -597,8 +597,8 @@ Page images unless "text layer" is said. No proof was checked.
 - **Carrick–Davies**, arXiv 2410.02564v3, pp. 24, 25, 29, 30, with Miller–Ravenel–Wilson 1977, p. 477, rendered: one erratum.
 - **Names in stem 32**, second reading: Miyauchi–Mukai 2017, Theorem 1.1 (pp. 320–321), and Ravenel 2003, 3.3.1 to 3.3.7 (pp. 77–78), rendered; the lambda algebra computed again with independent code. The leading words of $d_1$ and $q$ agree with the Hopf invariants in the source. $\sigma\mu_3=\eta\rho_{31}$ holds exactly.
 - **$2\theta_4=0$ over $\mathbb{C}$**: Isaksen–Wang–Xu, arXiv 2001.04511v3, proof of Theorem 7.1 (p. 66).
-- **The rules from Ext to the stems** (`research/stems-procedure.md` §5, `research/tau-extensions.md` §4, `research/tau-multiples.md` §1, §6, §7, §9): read by a second instance of Claude. None was refuted; a hypothesis missing in the text of one (B1!) was in the program. The new §10 of `tau-multiples.md` has had no second reader.
-- **Stems 95, 96, 105, 106 at 2** (`research/stem-bounds.md` §6). Isaksen–Wang–Xu, Lemmas 5.35, 5.83 and the proof of Lemma 6.17; Lin–Wang–Xu's tables for the sphere and the cofibres of 2, η, ν and σ; arXiv 2412.10879v2, Fact 7.13 and Lemma 7.14, from the extracted text. The bounds are conclusions of ours.
+- **The rules from Ext to the stems** (`research/stems-procedure.md` §5, `proofs/tau-extensions.md` §4, `proofs/tau-multiples.md` §1, §6, §7, §9): read by a second instance of Claude. None was refuted; a hypothesis missing in the text of one (B1!) was in the program. The new §10 of `tau-multiples.md` has had no second reader.
+- **Stems 95, 96, 105, 106 at 2** (`proofs/stem-bounds.md` §6). Isaksen–Wang–Xu, Lemmas 5.35, 5.83 and the proof of Lemma 6.17; Lin–Wang–Xu's tables for the sphere and the cofibres of 2, η, ν and σ; arXiv 2412.10879v2, Fact 7.13 and Lemma 7.14, from the extracted text. The bounds are conclusions of ours.
   A second instance of Claude read the argument with readers of its own for the tables and found no fault; one multiplication by ν rests on our program alone.
 
 2026-12-26, the atlas `classical_spectra` (ko, ku, tmf, the $K(1)$-local sphere). Statements only; no proof was checked. All pages rendered:
@@ -634,10 +634,10 @@ Page images unless "text layer" is said. No proof was checked.
 - **Snaith 1979**, page images: Table 6.2 (p. 26), Theorems 9.1.1 and 9.1.2 (p. 79), Problem 3 (p. 142). **Gepner–Snaith** (arXiv 0712.2817v3), page images: p. 2, Corollary 3.10 (p. 16), Theorem 4.17 (p. 23); p. 1 in the text layer. No proof was checked. That no such description of KO or KQ is known to us rests on two short searches.
 - **Snaith 2005** (arXiv math/0203293v1), p. 2, page image: the definition of $w_{n+1}(\mathbb{Q})$. The proof in `why-24` is the standard one, written by us; a program compared $w_n$ with the denominator of $B_n/2n$ for all even $n\le30$ and found no $m$ between 25 and 3000 whose units all square to 1.
 
-## Log, 2026-12-26 (Claude, the stems 85, 93, 94, 109 and 110; the push for new stems, `research/stems-push.md`)
+## Log, 2026-12-26 (Claude, the stems 85, 93, 94, 109 and 110; the push for new stems, `proofs/stems-push.md`)
 
 Five new entries with `conclusion: atlas`: `classical_stable_pi_85`, `classical_stable_pi_93`, `classical_stable_pi_94`, `classical_stable_pi_109`, `classical_stable_pi_110`. No source states these
-groups; each is the atlas's own argument, unrefereed, written up in `research/stems-push.md` §2 to §4 and §6. Konrad decided on 2026-12-26 that such results enter as
+groups; each is the atlas's own argument, unrefereed, written up in `proofs/stems-push.md` §2 to §4 and §6. Konrad decided on 2026-12-26 that such results enter as
 "concluded here". The cited statements were read at their locators by the readers of the push (background workers of one session, each with its own scripts), and
 checked again by a second reader:
 
@@ -652,24 +652,24 @@ checked again by a second reader:
 - **Our own steps.** All five arguments (§2 to §4 and §6 of the note). The $E_2$ terms at 3 from the atlas's table `adams-novikov-3`, checked against Belmont–Wang's data. The
   motivic groups from `motivic-c-large`, the groups of the cofibre of τ from `algnov`.
 - **Stem 94.** Read for it: the proof of Lemma 6.26 of Isaksen–Wang–Xu (the shuffle), text layer; the dataset's rows for the sphere in the stems 92 to 95 and for the cofibre of η in 94 and 95.
-  That $\Delta^3h_2c_1$ is not hit is `research/stem-bounds.md` §6. The $d_3$ in the cofibre of η was followed in the proof table back to a $d_3$ of the sphere, not computed again.
+  That $\Delta^3h_2c_1$ is not hit is `proofs/stem-bounds.md` §6. The $d_3$ in the cofibre of η was followed in the proof table back to a $d_3$ of the sphere, not computed again.
 - **Not entered:** stem 86. Its argument needs that the class $\Delta^2t\cdot\bar h_1$ at (86, 15) survives in the Adams spectral sequence of the Moore spectrum; the full
   dataset leaves the differential $d_4$ on the generator at (87, 11) undetermined.
 
 ## Log, 2026-12-26 (Claude: Theorem C of Davies 2026 in stem 129)
 
 - `davies_2026_corollary_4_4_gap`: now says that Theorem C fails at stem 129, by our own computation; Konrad approved the wording on 2026-12-26. Read: Belmont–Shimomura (2109.01059v2), Table 1 (p. 7) and Lemma 3.4 with
-  its proof (p. 8), text layer. **Our own step**, unrefereed: nothing of filtration at least 4 survives in stem 129 at the prime 3 (`research/stems-push.md` §7). Weakest input: $\pi_{96}$ has no 3-primary part (Ravenel,
+  its proof (p. 8), text layer. **Our own step**, unrefereed: nothing of filtration at least 4 survives in stem 129 at the prime 3 (`proofs/stems-push.md` §7). Weakest input: $\pi_{96}$ has no 3-primary part (Ravenel,
   Table A3.4), through the proof of Lemma 3.4.
 
 ## Log, 2026-12-26 (Claude: stem 86, and the orders at 2 in the stems 95, 96, 98 and 108)
 
 Five new entries with `conclusion: atlas`: `classical_stable_pi_86`, which supersedes `classical_stable_pi_86_iwx`, and `classical_stable_pi_95_two_primary_order`, `..._96_...`, `..._98_...`, `..._108_...`. No source states
-these values. Each argument is ours and unrefereed, written by one instance of Claude and then read by a second one with programs of its own and the task to refute it; the text in `research/stems-push.md` §§10 to 13 is the version after that. Konrad decided on 2026-12-26 that they enter.
+these values. Each argument is ours and unrefereed, written by one instance of Claude and then read by a second one with programs of its own and the task to refute it; the text in `proofs/stems-push.md` §§10 to 13 is the version after that. Konrad decided on 2026-12-26 that they enter.
 
 - **Andrews–Miller** (arXiv 1710.08018v1), Theorem 8.1 (p. 15) and the start of its proof, text layer: the η-inverted homotopy of the ℂ-motivic sphere is $\mathbb F_2[\eta^{\pm1},\sigma,\mu_9]/(\sigma^2)$. Used in stem 98 for $\sigma\mu_9^{10}\ne0$ in stem 97, weight 54. The journal version was not compared.
 - **Isaksen–Wang–Xu** (arXiv 2001.04511v3), text layer: Lemma 5.31 (p. 42), Theorem 5.68 (p. 50), Lemmas 5.76 and 5.78 with their proofs (p. 52), Theorem 7.14 (p. 68), Lemma 7.47 (p. 74), Lemma 7.144 (p. 90). In the proof of Lemma 5.78 the condition of Moss's theorem on crossing differentials is not discussed.
-- **Lin–Wang–Xu**, arXiv 2412.10879v2, Theorem 6.1 with Remark 6.5 (pp. 31–32), text layer: the Generalized Leibniz Rule with its conditions on crossings. As printed it does not cover the row 2411536 of their Table of Proofs; `research/stems-push.md` §11 closes this.
+- **Lin–Wang–Xu**, arXiv 2412.10879v2, Theorem 6.1 with Remark 6.5 (pp. 31–32), text layer: the Generalized Leibniz Rule with its conditions on crossings. As printed it does not cover the row 2411536 of their Table of Proofs; `proofs/stems-push.md` §11 closes this.
 - **The dataset** (Zenodo 14875701) and the tables of the cofibre of τ (Zenodo 6987227): read by scripts, for the sphere, the cofibres of 2, η and ν, and the proof rows named in the entries. The multiplications by η on the cofibre of τ in stems 95 to 98 agree with `algnov groups 98 8 62`.
 - **Our own steps**: all of §§10 to 13. The weakest input of each is named there: Lemma 5.78 for 86, the row 2528046 for 95 and 96, the premises of the row 2411536 for 98, the row 2419585 for 108. The blind test for 95 and 96 is thin.
 - **Behrens–Hill–Hopkins–Mahowald**: the cells for 96, 98 and 108 of `bhhm_coker_j_two_primary_stems_96_122` moved into the new entries, as subgroups that are contained; read on 2026-12-05, not again.
@@ -678,9 +678,9 @@ these values. Each argument is ours and unrefereed, written by one instance of C
 
 ## Log, 2026-12-26 (Claude: the ranges in the stems 116, 119, 120, 127 and 128)
 
-`data/ext/stem-ranges-lwx-2.json`, no entry. Ours and unrefereed; the argument is `research/stems-push.md` §18. Konrad decided on 2026-12-26 that these ranges enter, in stem 120 with the lower end 4.
+`data/ext/stem-ranges-lwx-2.json`, no entry. Ours and unrefereed; the argument is `proofs/stems-push.md` §18. Konrad decided on 2026-12-26 that these ranges enter, in stem 120 with the lower end 4.
 
-- **Read by three instances of Claude**, the second and third with the task to refute and with programs of their own: the exclusions by weight, the two permanent classes in stem 128 and the one in 120, the $d_4$ on $d_0x_{107,12}$. The third reading is `research/stems-second-reading-116-128.md`. The lower end $2^4$ in stem 120, from $\bar\kappa^6\ne0$, had its first proof there (§6); one more instance has read it, without checking the table entries again.
+- **Read by three instances of Claude**, the second and third with the task to refute and with programs of their own: the exclusions by weight, the two permanent classes in stem 128 and the one in 120, the $d_4$ on $d_0x_{107,12}$. The third reading is `proofs/stems-second-reading-116-128.md`. The lower end $2^4$ in stem 120, from $\bar\kappa^6\ne0$, had its first proof there (§6); one more instance has read it, without checking the table entries again.
 - **Behrens, Hill, Hopkins and Mahowald** (arXiv 1708.06854v4), Proposition 12.1: read before for the table `bhhm_coker_j_two_primary_stems_96_122`, not again.
 - **The data set of Lin, Wang and Xu** (Zenodo 14875701) and, for stem 116, `algNovikov-machine.csv` of Isaksen, Wang and Xu (Zenodo 6987227): read by scripts.
 - **Not confirmed by a published table**: four entries of the atlas's table of the cofibre of τ, named there.
@@ -688,7 +688,7 @@ these values. Each argument is ours and unrefereed, written by one instance of C
 ## Log, 2026-12-26 (Claude: the stems 96, 102 and 108, and the order at 2 in stem 101)
 
 Four new entries with `conclusion: atlas`: `classical_stable_pi_96` and `classical_stable_pi_108`, which supersede the entries for the orders there, `classical_stable_pi_102`, and `classical_stable_pi_101_two_primary_order`. No source states these values. Each argument is ours and unrefereed, written by one instance of Claude
-and read by a second one with programs of its own and the task to refute it; `research/stems-push.md` §§14 to 17 is the version after that. Konrad decided on 2026-12-26 that they enter.
+and read by a second one with programs of its own and the task to refute it; `proofs/stems-push.md` §§14 to 17 is the version after that. Konrad decided on 2026-12-26 that they enter.
 
 - **Isaksen–Wang–Xu** (arXiv 2001.04511v3), Table 5, row (95,5,50) (p. 109), text layer: $h_6d_1$ detects $\langle\kappa_1,2,\theta_5\rangle$. Used in stem 96.
 - **Their data for the cofibre of τ** (Zenodo 6987227), `algNovikov-Einfty.csv`: in stem 96, weight 50, a hidden 2-extension from filtration 8 to 15, and one from 15 to 16. The atlas's `algnov` has the same. The $\mathbb{Z}/8$ in stem 96 rests on this value; without it three groups remain possible.
@@ -701,10 +701,10 @@ and read by a second one with programs of its own and the task to refute it; `re
 
 Each argument of our own named here was read by a second instance of Claude with the task to refute it; nobody has refereed any of them.
 
-- **`r_stems_adams_8_11`, second reading.** Belmont–Isaksen, arXiv 2001.03606v1, Tables 9 to 16 (pp. 32–35) rendered; §§3, 8, 9 in the text layer. Isaksen–Wang–Xu, arXiv 2001.04511v3, Definition 2.10 and Lemma 6.6, text layer. Two arguments repaired (rule 5, step b), no value changed. Our steps: all of `research/ext-r-groups.md`.
-- **`c_motivic_stems_23_to_30_high_weights`, `c_motivic_elements_21_to_30`** and four relations: the tables, theorems and lemmas of Isaksen (arXiv 1407.8418v2) and Isaksen–Wang–Xu (arXiv 2001.04511v3) that `research/c-motivic-stems-23-to-30.md` lists. Groups, orders, realizations and τ-multiples are ours. The second reader computed the 19 groups before opening the argument.
+- **`r_stems_adams_8_11`, second reading.** Belmont–Isaksen, arXiv 2001.03606v1, Tables 9 to 16 (pp. 32–35) rendered; §§3, 8, 9 in the text layer. Isaksen–Wang–Xu, arXiv 2001.04511v3, Definition 2.10 and Lemma 6.6, text layer. Two arguments repaired (rule 5, step b), no value changed. Our steps: all of `proofs/ext-r-groups.md`.
+- **`c_motivic_stems_23_to_30_high_weights`, `c_motivic_elements_21_to_30`** and four relations: the tables, theorems and lemmas of Isaksen (arXiv 1407.8418v2) and Isaksen–Wang–Xu (arXiv 2001.04511v3) that `proofs/c-motivic-stems-23-to-30.md` lists. Groups, orders, realizations and τ-multiples are ours. The second reader computed the 19 groups before opening the argument.
 - **Ext over $C_2$** (`data/ext/c2-2.json`): the splitting, Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, Proposition 2.2 (pp. 7–8), rendered; convergence, Hu–Kriz, Topology 40 (2001), Corollary 6.47 (p. 386), rendered. `guillou_isaksen_table_11_3_p_h1`: Guillou–Isaksen, arXiv 2404.14627v1, Table 11.3 (p. 48) and Table 8.3 (p. 30), rendered.
-- **Four families `kmxz_ko_image_…`**: arXiv 2612.32689v1, Theorem 1.1, Propositions 3.3 and 3.4 with Tables 4 and 5, rendered; compared with 54 groups over $C_2$ and 32 over ℝ, no contradiction. Not refereed; the lower bounds do not depend on it, by our proof in `research/c2-lower-bounds-ko.md`.
+- **Four families `kmxz_ko_image_…`**: arXiv 2612.32689v1, Theorem 1.1, Propositions 3.3 and 3.4 with Tables 4 and 5, rendered; compared with 54 groups over $C_2$ and 32 over ℝ, no contradiction. Not refereed; the lower bounds do not depend on it, by our proof in `proofs/c2-lower-bounds-ko.md`.
 - **Three families `quigley_v1_periodic_…`**: arXiv 1904.12996v2, Proposition 5.5, Definitions 5.6 and 5.7, Corollary 5.8 (pp. 23–24), rendered.
 - **`galaz_garcia_144_periodic_z3_s23`**: arXiv 2612.23477v1, Theorem 4.3 (p. 30) with §7, Corollary 8.1, Lemma 8.2, proof of Theorem A (pp. 51–54), Appendix B (pp. 67–69), rendered; §§5–6 and Appendices A, C, D not read in full; programs not run. Not refereed.
 - **Harris**, Ann. of Math. 74 (SHA-256 begins `c2ddf5c9a7549b23`), pp. 407–413, rendered, the proofs not checked: (1) to (3), and that $\pi_i(\operatorname{Sp}(m))$ is, away from 2, the part of $\pi_i(\operatorname{SU}(2m+1))$ fixed by complex conjugation (pp. 411, 413). Harris, Ann. of Math. 76 (`eb0e2e6dea632328`), Theorem 1, p. 295.
@@ -738,7 +738,7 @@ Each argument of our own named here was read by a second instance of Claude with
 ## Log, 2026-12-27 (Claude: SO(n) in degrees 30 to 36, by a computation)
 
 - Table `so_metastable_stunted_projective`, 18 cells, and erratum `mahowald_1967_table_4_1_extensions`. Read on the page images: Mahowald 1967, pp. 5 to 7 and 50 (Table 4.1, Propositions 4.1 and 7.5); Mahowald 1968, p. 639. Ravenel 2003, Theorems 1.5.15 and 1.5.16 (pp. 30–31), in the text layer; read on the page image before.
-- **Our own**, unrefereed: the 2-primary groups of $P_n$ (`research/stunted-projective-groups.md`), the odd parts as before. The $K$-theory of step 5 is derived there from the Thom isomorphism; Adams's paper on vector fields was not opened.
+- **Our own**, unrefereed: the 2-primary groups of $P_n$ (`proofs/stunted-projective-groups.md`), the odd parts as before. The $K$-theory of step 5 is derived there from the Thom isomorphism; Adams's paper on vector fields was not opened.
 - **Compared:** with Mahowald's rows 0 to 17, with three groups of the $C_2$-equivariant sphere from Guillou and Isaksen's charts, with an independent resolution for the dimensions of Ext (`tests/test_stunted_projective.py`).
 - **A value of the atlas changed:** $\pi_{31}(\operatorname{SO}(18))$ is $\mathbb{Z}\oplus(\mathbb{Z}/2)^3$; Mahowald's row 14, column 2 (p. 6, page image) has $2^2$. Proved twice (steps 15 and 17), part (c) of the erratum. In `gi_c2_stable_stems` the cell $(14,14)$ belongs to the same column and agrees with our order.
 - **Second reading** (Claude): Ext by another program (2926 dimensions, no difference), the six groups of degree 30 and the four arguments by hand anew (steps 17 to 19); pp. 5 to 7 of the memoir on the page images.
@@ -789,7 +789,7 @@ Each argument of our own named here was read by a second instance of Claude with
 ## Log, 2026-12-26 (Claude: stable stems over C₂ from ℝ)
 
 - `c2_stems_adams_8_11`. Read as rendered: Belmont–Guillou–Isaksen, arXiv 2001.02251v1, Theorem 1.1 (p. 2), Proposition 4.2 (p. 8); Heller–Ormsby, arXiv 1401.4728v3, Proposition 2.8 and Lemma 2.9 (p. 9). Our steps: that both completions are the 2-completion, and the groups over $\mathbb{R}$, which were not derived again. A second instance of Claude recomputed the 24 groups from the last page.
-- `mahowald_1967_table_4_1_three_entries`. Table 4.1, rows 13 to 24 in the columns 3 and 4, and the entries $(14,10)$, $(21,6)$, as rendered. Calculation in `tests/test_c2_stems_from_r.py`; a second argument for the two extensions in `research/ext-r-groups.md`, §8.
+- `mahowald_1967_table_4_1_three_entries`. Table 4.1, rows 13 to 24 in the columns 3 and 4, and the entries $(14,10)$, $(21,6)$, as rendered. Calculation in `tests/test_c2_stems_from_r.py`; a second argument for the two extensions in `proofs/ext-r-groups.md`, §8.
 
 ## Log, 2026-12-26 (Claude: reasons in the stems 81 to 92, p-adic fields, comparisons)
 
@@ -801,13 +801,13 @@ Each argument of our own named here was read by a second instance of Claude with
 
 ## Log, 2026-12-26 (Claude: unstable groups over C₂, and two papers)
 
-- `c2_unstable_split_groups`, `c2_unstable_projective_groups`, two rules and one family. Read as rendered: Bredon 1968, pp. 286–289 (p. 291 as text); Toda 1962, pp. 31, 39–50 (Propositions 5.1 to 5.15). **The splittings are our own argument**, unrefereed (`research/c2-unstable-splitting.md`). A second instance of Claude derived them again and recomputed all 284 cells with a program of its own.
+- `c2_unstable_split_groups`, `c2_unstable_projective_groups`, two rules and one family. Read as rendered: Bredon 1968, pp. 286–289 (p. 291 as text); Toda 1962, pp. 31, 39–50 (Propositions 5.1 to 5.15). **The splittings are our own argument**, unrefereed (`proofs/c2-unstable-splitting.md`). A second instance of Claude derived them again and recomputed all 284 cells with a program of its own.
 - Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, pp. 33–38, as rendered: `beyond_ko_c2_homotopy_ring`, `ghir_2020_remark_11_27_order`. Belmont–Isaksen–Kong, arXiv 2204.05937v1, pp. 4–5, as rendered: `c2_v1_periodic_stems`. Balderrama, arXiv 2103.13895v3, Table 1 (p. 22), as rendered. The published versions were not compared.
 
 ## Log, 2026-12-26 (Claude: the Adams spectral sequence over C₂)
 
 - `c2_stems_adams`, `data/ext/c2-adams-2.json`. Guillou–Isaksen, arXiv 2404.14627v1, read as rendered: Propositions 3.6, 3.7 (p. 10), 8.1 (p. 27), 11.4 (p. 45), Theorems 11.7 (p. 46), 11.10 (p. 49), 11.14 (p. 51), §12 (p. 52), 12.6 with Table 12.1 (pp. 54–55), 13.1 with Table 13.1 (pp. 57–58), 13.11 with Table 13.2 (p. 60), Figure 14.5 (pp. 91–98): statements, proofs only in part. Landweber 1969, Theorem 2.2 (pp. 125–126), from the earlier reading; Heller–Ormsby, arXiv 1401.4728v3, Lemma 2.9.
-- **The groups are our conclusion**, unrefereed. A second instance of Claude found all 15 right, with a second proof (`research/ext-c2-groups.md`, §7); $(20,15)$, $(21,15)$ and $(22,16)$ have a proof by elements on cells (§8 E there), without step (d) of `research/ext-r-groups.md`.
+- **The groups are our conclusion**, unrefereed. A second instance of Claude found all 15 right, with a second proof (`proofs/ext-c2-groups.md`, §7); $(20,15)$, $(21,15)$ and $(22,16)$ have a proof by elements on cells (§8 E there), without step (d) of `proofs/ext-r-groups.md`.
 - `guillou_isaksen_table_12_1_c_0`: Tables 12.1 (p. 55) and 13.2 (p. 60), as rendered.
 
 ## Log, 2026-12-26 (Claude: after works of Frederick R. Cohen)
@@ -845,10 +845,10 @@ The checksums are the first 16 digits of SHA-256. The notebooks are scans of han
 ## Log, 2026-12-27 (Claude: the stable stems 105 and 106, short lists for 95, 98 and 101)
 
 - **Read by scripts:** the rows of the data set of Lin, Wang and Xu named in the entries, for the sphere and the cofibres of 2, η, ν and σ. **Read in the text layer:** Ravenel 2003, Tables A3.4 and A3.5, pp. 369–370, for stem 105.
-- **Ours, unrefereed:** the group in 105, the $\mathbb{Z}/4$ in 106, the lists, and five ranges (`research/stems-push.md` §§18 to 21). A second instance of Claude built each argument again with a program of its own. For 105 it replaced the last step by a shorter one. The reduction of stem 98 to three differentials holds in one direction only and is used in that direction.
+- **Ours, unrefereed:** the group in 105, the $\mathbb{Z}/4$ in 106, the lists, and five ranges (`proofs/stems-push.md` §§18 to 21). A second instance of Claude built each argument again with a program of its own. For 105 it replaced the last step by a shorter one. The reduction of stem 98 to three differentials holds in one direction only and is used in that direction.
 ## Log, 2026-12-27 (Claude: motivic nilpotence)
 
-- `motivic_nishida_nilpotence`, `research/motivic-nilpotence.md`. Read as rendered: Hornbostel, arXiv version 4, pp. 5, 9; Balderrama, arXiv 2604.12679v1, pp. 11–12; Stahn, version 2, pp. 16–18; Bachmann–Hoyois, version 5, pp. 24 (Corollary 5.13), 95; Mattis–Tubach, arXiv 2511.09476v2, p. 12. Read as text only: Gepner–Heller, version 1, pp. 4, 37–38; Gheorghe, version 1, Proposition 1.2; Gheorghe–Wang–Xu, version 3, pp. 3–4.
+- `motivic_nishida_nilpotence`, `proofs/motivic-nilpotence.md`. Read as rendered: Hornbostel, arXiv version 4, pp. 5, 9; Balderrama, arXiv 2604.12679v1, pp. 11–12; Stahn, version 2, pp. 16–18; Bachmann–Hoyois, version 5, pp. 24 (Corollary 5.13), 95; Mattis–Tubach, arXiv 2511.09476v2, p. 12. Read as text only: Gepner–Heller, version 1, pp. 4, 37–38; Gheorghe, version 1, Proposition 1.2; Gheorghe–Wang–Xu, version 3, pp. 3–4.
 - **The three theorems of the note are ours**, unrefereed; a second instance of Claude found no gap. Krause's thesis (Bonn 2018), which may contain the counterexample, was not read.
 
 ## Log, 2026-12-27 (Claude: unstable groups over $C_2$, $b>q$)
@@ -976,7 +976,7 @@ The checksums are the first 16 digits of SHA-256.
 ## Log, 2026-12-27 (Claude: five $C_2$-stable groups by stunted projective spectra)
 
 - `c2_stems_on_cells`. Isaksen–Wang–Xu, arXiv 2001.04511v3: Table 10, rows $(3,2)$ and $(16,9)$ (p. 116), Table 15, row $(23,6,13)$ (p. 125), Table 18, row $(21,5,11)$ (p. 127); Guillou–Isaksen, arXiv 2404.14627v1, Table 12.1 (p. 55); Beaudry et al., arXiv 2212.07858v3, Lemma 11.6 (pp. 54–55); Mahowald 1967, Table 4.1, rows 18, 19, 21, 22, 23 (p. 7) and p. 12, which agrees in all five places. All as rendered; statements only, except Lemma 11.6. Table 1 of Isaksen–Wang–Xu (p. 5): the second reader had only its text.
-- **The groups are our conclusion**, unrefereed (`research/ext-c2-groups.md`, §8). A second instance of Claude derived all five before opening the argument and found no fault in its steps. The last page itself, which both use, is ours too.
+- **The groups are our conclusion**, unrefereed (`proofs/ext-c2-groups.md`, §8). A second instance of Claude derived all five before opening the argument and found no fault in its steps. The last page itself, which both use, is ours too.
 
 ## Log, 2026-12-27 (Claude: after works of Golasiński, Mukai, Theriault, Gray and Rezk)
 
@@ -1034,12 +1034,12 @@ The checksums are the first 16 digits of SHA-256. All cited pages were read on p
 
 ## Log, 2026-12-27 (Claude: a sharper count for the ranges of the stems 91 to 173)
 
-- **`data/ext/stem-ranges-lwx-2.json`**, no entry: 19 lower ends rise, no upper end moves. No source was read again; the inputs are those of the logs above. The rule is in `research/stem-bounds.md` §6, ours and unrefereed. Two programs, written apart by the same instance of Claude, give the same 83 ranges.
+- **`data/ext/stem-ranges-lwx-2.json`**, no entry: 19 lower ends rise, no upper end moves. No source was read again; the inputs are those of the logs above. The rule is in `proofs/stem-bounds.md` §6, ours and unrefereed. Two programs, written apart by the same instance of Claude, give the same 83 ranges.
 - **A test corrected.** The blind test described there withheld differentials only, and so did not test the lower end. It now also calls permanent classes undetermined: 2640 cases to stem 90, none wrong.
 
 ## Log, 2026-12-27 (Claude: five differentials, ranges in the stems 113 to 115 and 124 to 127)
 
-- **Read by scripts:** the rows of the data set of Lin, Wang and Xu named in `research/stems-push.md` §22, for the sphere, the cofibre of η and the complex CW_nu_eta_2 with its boundary map; the row of $D_{11}$ in the table of Isaksen, Wang and Xu for $C\tau$.
+- **Read by scripts:** the rows of the data set of Lin, Wang and Xu named in `proofs/stems-push.md` §22, for the sphere, the cofibre of η and the complex CW_nu_eta_2 with its boundary map; the row of $D_{11}$ in the table of Isaksen, Wang and Xu for $C\tau$.
 - **Ours, unrefereed:** the five differentials and the seven ranges. More than one instance of Claude read each differential; the exclusions by weights into stem 126 are from one program. Two programs, written apart, give the same ranges in all 83 stems.
 ## Log, 2026-12-27 (Claude: after works of Greenlees, Dugger and Hill)
 
@@ -1107,7 +1107,7 @@ The checksums are the first 16 digits of SHA-256. The cited pages were read on p
 ## Log, 2026-12-27 (Claude: the 2-primary group in stem 101)
 
 - **`classical_stable_pi_101_two_primary`**, `conclusion: atlas`; it supersedes the entry for the order. **Read by scripts:** the rows of the data set of Lin, Wang and Xu named there, for the sphere, the cofibre of 2 and the complex CW_2_eta_nu_sigma, and their files of the maps between them.
-- **Ours, unrefereed:** the argument, `research/stems-push.md` §23. Two instances of Claude read it with the task to refute it and found no gap in the last version; the products with $h_3$ and $h_0^2h_5^2$ and the images in the complex were computed three times.
+- **Ours, unrefereed:** the argument, `proofs/stems-push.md` §23. Two instances of Claude read it with the task to refute it and found no gap in the last version; the products with $h_3$ and $h_0^2h_5^2$ and the images in the complex were computed three times.
 - **Not claimed:** the 3-primary part. Ravenel's Table A3.4 and Theorem 7.5.3 differ in this stem.
 ## Log, 2026-12-27 (Claude: second reading of the motivic passages)
 
@@ -1134,7 +1134,7 @@ The main ones: that the semi-characteristic gives the Hopf invariant is proved i
 Three independent readers went through the 42 new errata, tried to defend each author, and recomputed the corrected statement; a fourth compared the 12 new open problems and the entries on $\eta$-periodic stems in characteristic 2 with their sources. One erratum was wrong and is deleted (`suslin_1987_transfer_bloch`: the hypothesis on the first line of the section had been overlooked; page image, p. 237). In `suslin_1999_two_formulas` only the index remains: the characteristic number is that of the normal bundle, as in Voevodsky's preprint of 1996 (before Definition 3.5), and its sign is right. Corrected in our own corrections: the values in the rows AII and DIII of `kaji_ohsita_theriault_2015_exponents` (pp. 17 and 28 on page images), the place in `baues_jibladze_2004_missing_differential` (p. 17), the group elements in `greenlees_quigley_2022_orientations`, a page of Toda. Added: a fifth formula in `goerss_2008_survey_adams_facts` (p. 44), and the place in Mahowald's memoir (Theorem C and Table 2, pp. 3–4), which had been known only second-hand. The other errata were confirmed on the page and by recomputation, except where the entry says what was not seen. Six open problems have more exact statements or attributions.
 ## Log, 2026-12-27 (Claude: groups that rested on Mahowald's table of 1967)
 
-- `c2_stable_pi_15_12`, `_16_12`, `_17_12`, `mahowald_1967_so_metastable`, `so_metastable_stunted_projective`. The basis is now our own computation of $\pi_{n+k}(P_n)$ (`research/stunted-projective-groups.md`, §§2, 3 and 6), unrefereed; Mahowald 1967, Table 4.1, is a confirmation. A second instance of Claude followed steps 20 to 25 (step 26 there), computed Ext again with the Λ-algebra in part of the range, and compared the differentials with 40 $C_2$-stems of the atlas. Not derived by hand: the differentials for $n=23$ to $37$. Guillou–Isaksen, Figure 14.5 (v1, pp. 95–97), as rendered.
+- `c2_stable_pi_15_12`, `_16_12`, `_17_12`, `mahowald_1967_so_metastable`, `so_metastable_stunted_projective`. The basis is now our own computation of $\pi_{n+k}(P_n)$ (`proofs/stunted-projective-groups.md`, §§2, 3 and 6), unrefereed; Mahowald 1967, Table 4.1, is a confirmation. A second instance of Claude followed steps 20 to 25 (step 26 there), computed Ext again with the Λ-algebra in part of the range, and compared the differentials with 40 $C_2$-stems of the atlas. Not derived by hand: the differentials for $n=23$ to $37$. Guillou–Isaksen, Figure 14.5 (v1, pp. 95–97), as rendered.
 - `mahowald_image_of_j_nonvanishing`: only the roles of the citations changed; nothing read anew.
 
 ## Log, 2026-12-27 (Claude: the last open groups at 3 of four classical groups)
@@ -1175,9 +1175,9 @@ Three independent readers went through the 42 new errata, tried to defend each a
 
 - `classical_stable_pi_85`: the group is unchanged. Added: a second argument through the cofibre of $\nu$, and why $4\{h_1f_2\}=0$. Read for it in Isaksen–Wang–Xu (2001.04511v3), text layer: Theorem 5.68, Table 9 with the row (91, 6, 48), Tables 1, 4 and 17, Lemmas 5.49, 7.45 and 7.46.
   The dataset of Lin, Wang and Xu by scripts: the rows of the sphere, of $C2$ and $C\nu$ in the stems 85, 86, 90 and 91, and the record 2653689 of the proofs ($d_9$ on $h_4^2D_3$). The proofs of the program and the proof of Theorem 5.68 were not checked.
-- **Both arguments are ours**, unrefereed, and share these sources. A second instance of Claude tried to refute the second one, with its own reader for the tables; it closed gaps in four steps (`research/stems-push.md` §4). That $2\{h_1f_2\}$ is on $h_2h_4Q_3$ rests on the first argument alone.
+- **Both arguments are ours**, unrefereed, and share these sources. A second instance of Claude tried to refute the second one, with its own reader for the tables; it closed gaps in four steps (`proofs/stems-push.md` §4). That $2\{h_1f_2\}$ is on $h_2h_4Q_3$ rests on the first argument alone.
 
-## Log, 2026-12-27 (Claude: kq and kgl over fields; SPEC §13.62)
+## Log, 2026-12-27 (Claude: kq and kgl over fields; SPEC §2.9)
 
 - **Belmont–Isaksen–Kong**, arXiv 2204.05937v1, Theorem 3.3 (p. 12), page image. The relation $h_1\cdot2v_1^2=0$ is missing there; Isaksen–Shkembi have it (`belmont_isaksen_kong_2024_theorem_3_3`).
 - **Isaksen–Shkembi**, arXiv 1002.2368v1: Theorem 4.10 (p. 14), page image; Proposition 4.1 (p. 12), text layer.
@@ -1188,7 +1188,7 @@ Three independent readers went through the 42 new errata, tried to defend each a
 ## Log, 2026-12-27 (Claude: Krause's thesis and motivic nilpotence)
 
 - **Krause**, *Periodicity in motivic homotopy theory and over $BP_*BP$*, thesis, Bonn 2018 (PDF, SHA-256 `9a9aaf9b0e77f227`): pp. 9, 124, 125 and 127 on page images; pp. 8, 10 and 126 in the text layer. Theorems 6.11 and 6.12 give a non-nilpotent element of the completed sphere over ℂ at every prime, on the line of our Theorem C. The proofs in Sections 3 and 4 were not read.
-- `motivic_nishida_nilpotence`, the page of new results and `research/motivic-nilpotence.md` now give Krause the credit. Misprint entered: `krause_2018_theorem_6_11`.
+- `motivic_nishida_nilpotence`, the page of new results and `proofs/motivic-nilpotence.md` now give Krause the credit. Misprint entered: `krause_2018_theorem_6_11`.
 
 ## Log, 2026-12-27 (Claude: odd parts of SU(6) to SU(10), degrees 31 to 36)
 
@@ -1206,14 +1206,14 @@ Three independent readers went through the 42 new errata, tried to defend each a
 
 ## Log, 2026-12-27 (Claude: the stems 31 to 40 over ℂ)
 
-- **`c_motivic_stems_31_to_33_high_weights`, `c_motivic_elements_31_to_40`**: Isaksen–Wang–Xu, arXiv 2001.04511v3, Tables 1, 2, 4, 6, 7, 14, 15, 18, 21 (pp. 97, 98, 101, 102, 110, 113, 123, 125, 127, 131), the rows with stem 31 to 42, on the rendered pages (Tables 1 and 2 in the text layer); Theorems 5.1, 5.7, 5.37, 5.58, 7.4 and 7.14. *Stable stems*, arXiv 1407.8418v2, Tables 8, 20, 21, 25, 27, 29, 31 (pp. 99, 115, 116, 120–123) in the text layer: the same rows to stem 41. The groups, orders and multiples by τ are ours: `research/c-motivic-stems-23-to-30.md`, steps 20 to 28. The program finds the same groups as the classical stems in every weight up to $\frac12s+1$, and orders that fit the homotopy of the cofibre of τ from another program. No second reader.
+- **`c_motivic_stems_31_to_33_high_weights`, `c_motivic_elements_31_to_40`**: Isaksen–Wang–Xu, arXiv 2001.04511v3, Tables 1, 2, 4, 6, 7, 14, 15, 18, 21 (pp. 97, 98, 101, 102, 110, 113, 123, 125, 127, 131), the rows with stem 31 to 42, on the rendered pages (Tables 1 and 2 in the text layer); Theorems 5.1, 5.7, 5.37, 5.58, 7.4 and 7.14. *Stable stems*, arXiv 1407.8418v2, Tables 8, 20, 21, 25, 27, 29, 31 (pp. 99, 115, 116, 120–123) in the text layer: the same rows to stem 41. The groups, orders and multiples by τ are ours: `proofs/c-motivic-stems-23-to-30.md`, steps 20 to 28. The program finds the same groups as the classical stems in every weight up to $\frac12s+1$, and orders that fit the homotopy of the cofibre of τ from another program. No second reader.
 
 ## Log, 2026-12-27 (Claude: generators over ℝ; products as lower bounds)
 
 - **`r_motivic_elements_mw_0_to_3`**: Dugger–Isaksen, arXiv 1502.01007v1, §8 (pp. 18–21) in the text layer, p. 21 and Figure 4 (p. 31) on the rendered page. The generators are theirs except in (7,4), (8,5) and (9,6), see erratum `dugger_isaksen_2017_order_rho_eta_sigma`; that argument and the realizations are ours, no second reader. The orders give the groups of the atlas in all 27 cells of the two tables from this source (`tests/test_r_motivic_elements.py`). The published version was not seen.
-- **Ranges of the stems 134 to 173**: 24 products of permanent cycles, computed in the ring of the data set of Lin, Wang and Xu (`research/stem-bounds.md` §6). No second reader.
+- **Ranges of the stems 134 to 173**: 24 products of permanent cycles, computed in the ring of the data set of Lin, Wang and Xu (`proofs/stem-bounds.md` §6). No second reader.
 - **`metastable_groups_by_splitting`**: ours, no second reader. Nothing new was read: Mahowald 1967, Theorem I, and Serre 1953 as in `metastable_groups_stems_51_89_wider`. $\pi^s_*(P_n)$ computed with the atlas's program (`tests/test_metastable_splitting.py`). The rule gives the known group in all 770 places where it can be compared.
-- **`c2_unstable_beyond_range_groups`**, six more cells: ours (`research/c2-unstable-splitting.md` §24), nothing new read. A second instance of Claude worked out all six again, by the same exact sequence, and derived the lemma of steps 1 and 2 again; no value was wrong, one reason in step 4 was. The tests for ranks, 3-primary orders and the exact sequence of one sign coordinate cover them.
+- **`c2_unstable_beyond_range_groups`**, six more cells: ours (`proofs/c2-unstable-splitting.md` §24), nothing new read. A second instance of Claude worked out all six again, by the same exact sequence, and derived the lemma of steps 1 and 2 again; no value was wrong, one reason in step 4 was. The tests for ranks, 3-primary orders and the exact sequence of one sign coordinate cover them.
 
 ## Log, 2026-12-27 (Claude, Opus 5.6): the Steinberg relation in `why-quadratic-forms`
 
@@ -1235,7 +1235,7 @@ Read 2026-12-27 as arXiv versions; no proof was checked. The published versions 
 
 ## Log, 2026-12-27 (Claude, Opus 5.6): one more weight of the unstable motivic groups; the first stem of S^{4,2}
 
-- **New families, no new argument**: `pi_4_s_3_2_weight_high` ($\W/8$), and with the value $0$ `pi_3_s_3_2_weight_high`, `pi_5_s_5_2_weight_high`, `pi_4_s_5_3_weight_high`, `pi_5_s_6_3_weight_high`. Until now they stood only in the text of the entries of the last weight. The rows "≥ 7" and "≥ 8" of the tables in `research/motivic-groups-small-rank.md` §§3, 5, 7, 8 were compared with them; a second session had confirmed these rows. The citations are those of the last weight; no source was opened again.
+- **New families, no new argument**: `pi_4_s_3_2_weight_high` ($\W/8$), and with the value $0$ `pi_3_s_3_2_weight_high`, `pi_5_s_5_2_weight_high`, `pi_4_s_5_3_weight_high`, `pi_5_s_6_3_weight_high`. Until now they stood only in the text of the entries of the last weight. The rows "≥ 7" and "≥ 8" of the tables in `proofs/motivic-groups-small-rank.md` §§3, 5, 7, 8 were compared with them; a second session had confirmed these rows. The citations are those of the last weight; no source was opened again.
 - **`fasel_first_stem_p1_wedge_2`** is `proved` instead of `announced` (Konrad, 2026-12-27): the case $a-b=3$ of `hopf_split_s_4_2`, whose proof is ours (the same note, §6), with Morel's $\pi_3(\mathbb{A}^4\smallsetminus0)\cong\KMW_4$. No mathematician has read our proof.
 ## Log, 2026-12-27 (Claude, Opus 5.6): Mahowald's Table 4.2 as a second source
 
@@ -1250,12 +1250,12 @@ Three instances of Claude got the claims and the sources, wrote down their own d
 - **`sp3_degree_29_two_part_order`**: order $2^5$ confirmed in three ways. The item now cites the pages that the reader read as rendered: Toda 1962, (10.23), Proposition 1.2 ii) and Lemma 10.7; Morisugi 1987, p. 372; Lundell 1992, pp. 253, 256, 257. The first instance looked again at Morisugi, pp. 372 and 379, and Lundell, pp. 253 and 256, and Toda, pp. 10, 107, 110 and 111.
   Not read: the proofs behind Lundell's $\pi_{28}(\operatorname{Sp}(3))$ and $\pi_{28}(\operatorname{Sp}(4))$.
 - **`sp_4n_plus_13_integral`, $\pi_{29}(\operatorname{Sp}(4))$**: the reader found $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2$ at 2 against Lundell's $(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^2$; a second program (`tests/test_sp4_degree_29.py`) agrees. Errata `lundell_1992_sp_k12_group_at_2` and `morisugi_1987_main_theorem`. Morisugi's corrections of 1989 were not seen.
-- **$\mathbf{kq}$ and $\mathbf{kgl}$** (SPEC §13.62): all values confirmed. The open cells of $\mathbf{kgl}$ in negative weights were wrong in saying that there is no source: Ananyevskiy, Röndigs and Østvær (arXiv 1712.01349v1, p. 8) have the degree $(-1,-1)$. The symplectic values over $\mathbb{F}_q$ now rest on Bachmann, arXiv 1610.01346v3, §5 (pp. 16–18). Read on the page images by the first instance: ARØ, p. 8, Proposition 2.11, Theorem 4.2, Lemma 2.4; Bachmann, p. 16.
+- **$\mathbf{kq}$ and $\mathbf{kgl}$** (SPEC §2.9): all values confirmed. The open cells of $\mathbf{kgl}$ in negative weights were wrong in saying that there is no source: Ananyevskiy, Röndigs and Østvær (arXiv 1712.01349v1, p. 8) have the degree $(-1,-1)$. The symplectic values over $\mathbb{F}_q$ now rest on Bachmann, arXiv 1610.01346v3, §5 (pp. 16–18). Read on the page images by the first instance: ARØ, p. 8, Proposition 2.11, Theorem 4.2, Lemma 2.4; Bachmann, p. 16.
 - **`c_motivic_elements_31_to_40`, `r_motivic_elements_mw_0_to_3`**: generators, orders and multiples by $\tau$ agree (182 degrees over ℂ, 47 cells over ℝ); wording only. The tables of Isaksen, Wang and Xu were taken as given.
 - **`toda_pi_65_s_9_three_primary`**: $(\mathbb{Z}/3)^3$ derived again.
 - **`f4_degree_23`**: a second instance went through the argument on 2026-12-27 and found no error.
 - **Emming, arXiv 2509.11266v2**: Tables 8 and 17 to 21 compared with our computation of Ext over $A(2)$ over ℝ (`data/ext/README.md`); pp. 35 and 49 read on the page images. Erratum `emming_2025_degree_tau_p_h0_squared_e`.
-- **`metastable_groups_by_splitting`, cell $\pi_{65}(S^{25})$** (new): ours. No source was read anew; it rests on the known group of $S^{21}$ and on step 27 of `research/stunted-projective-groups.md`, an argument with $KO$-theory and the $K(1)$-local sphere from standard facts, which a second instance of Claude checked sentence by sentence.
+- **`metastable_groups_by_splitting`, cell $\pi_{65}(S^{25})$** (new): ours. No source was read anew; it rests on the known group of $S^{21}$ and on step 27 of `proofs/stunted-projective-groups.md`, an argument with $KO$-theory and the $K(1)$-local sphere from standard facts, which a second instance of Claude checked sentence by sentence.
 ## Log, 2026-12-28 (Claude, Opus 5.6): the classical Hurewicz theorem
 
 - **Hurewicz 1935**, *Beiträge zur Topologie der Deformationen II* (Proc. Akad. Amsterdam 38, digital library of the Dutch academy): p. 522 on the page image (Theorem I, footnote 5), pp. 521 and 523–524 in the text layer. The sketch of the proof was not checked.
@@ -1265,28 +1265,28 @@ Three instances of Claude got the claims and the sources, wrote down their own d
 
 ## Log, 2026-12-28 (Claude, Opus 5.6): the second unstable sheaf of Spin_n
 
-39 families `mspin_second_unstable_*`; the proof is ours: `research/motivic-groups-spin-second.md`. Nobody has refereed it.
+39 families `mspin_second_unstable_*`; the proof is ours: `proofs/motivic-groups-spin-second.md`. Nobody has refereed it.
 
 - **Second reader** (another instance of Claude, which was asked to break the argument): all layers, orders and the extensions between Milnor K-sheaves confirmed. One error in the values: a constant sheaf $\mathbb{Z}/N$ on top of a chain is a direct summand. Three justifications were wrong with a right conclusion. After the corrections it read the changed text and the new §6, on the splitting of the stable sheaf in high weights, and found no error.
-- **Sources**: no source was opened anew. The cited statements are those read for `research/motivic-groups-spin.md` and `research/motivic-groups-lower-weights.md`, at the same locators. Barratt–Mahowald's splitting (Mahowald 1968, Theorem 2) and the groups of Kervaire and of Hirato, Kachi and Mukai were taken from the atlas.
-- **Not read**: the proof of the $\mathbb{P}^1$-Freudenthal theorem of Asok, Bachmann and Hopkins; whether $\operatorname{Spin}/\operatorname{Spin}_n$ satisfies its hypothesis was taken from `research/motivic-groups-proofs.md` §13.
+- **Sources**: no source was opened anew. The cited statements are those read for `proofs/motivic-groups-spin.md` and `proofs/motivic-groups-lower-weights.md`, at the same locators. Barratt–Mahowald's splitting (Mahowald 1968, Theorem 2) and the groups of Kervaire and of Hirato, Kachi and Mukai were taken from the atlas.
+- **Not read**: the proof of the $\mathbb{P}^1$-Freudenthal theorem of Asok, Bachmann and Hopkins; whether $\operatorname{Spin}/\operatorname{Spin}_n$ satisfies its hypothesis was taken from `proofs/motivic-groups-proofs.md` §13.
 - **Test** (`tests/test_spin_second_sheaf.py`): the constants of finite order against $\pi_i(\operatorname{SO}(n))$. $\pi_{22}(\operatorname{SO}(20))=\mathbb{Z}/48\oplus\mathbb{Z}/4$ was no input. The test does not see the layers $\KM_j$, $j\geq1$.
   `tests/test_real_points.py` skips these entries, as $\mathbb{R}$ contains no algebraically closed subfield; the number of copies of $\W$ in high weights agrees with the real points for $5\leq m\leq8$. The $C_2$ atlas has no value in these degrees to compare with.
 
 ## Log, 2026-12-28 (Claude, Opus 5.6): the first unstable sheaf of Spin_n splits
 
-The extensions by the stable sheaf in `mspin_unstable_*` are now direct sums in all weights; over every perfect field of characteristic $\neq2$ the same holds in some high weights (`mspin_first_unstable_contracted_odd_high`, `_contracted_odd_z`, `_witt_extension`, `_weight_m`, `_even_witt_0`, `_even_contracted_split`). The proof is ours: `research/motivic-groups-spin.md`, §7. Nobody has refereed it.
+The extensions by the stable sheaf in `mspin_unstable_*` are now direct sums in all weights; over every perfect field of characteristic $\neq2$ the same holds in some high weights (`mspin_first_unstable_contracted_odd_high`, `_contracted_odd_z`, `_witt_extension`, `_weight_m`, `_even_witt_0`, `_even_contracted_split`). The proof is ours: `proofs/motivic-groups-spin.md`, §7. Nobody has refereed it.
 
 - **Second reader** (another instance of Claude, asked to break the argument): every step confirmed. One general claim was false for $a=0$ and harmless; four steps were not said. It read all changed entries and compared the values with the tables of the note by a program of its own: no wrong value. Citations, dates and wording were corrected.
 - **The second sheaf**: the same reader compared the 39 entries of the log above with the note, 782 cells: no wrong value. In three weights an entry showed an extension that splits; since the log below all of them are direct sums. The same in `mspin_7_9_pi4_weight_5`.
 - **One step was found by the reader** and checked by the first session, by a shorter argument: the quotient $\mathbb{Z}/2$ splits off in characteristic $0$ (§7 (vi)).
 - **Sources**: no source was opened anew; the citations are those of the older entries, at the same locators.
-- **Not read**: the proofs in the sources, among them the $\mathbb{P}^1$-Freudenthal theorem of Asok, Bachmann and Hopkins; the form of $d_1$ in Röndigs–Østvær, Theorem 5.5 was taken from `research/motivic-groups-exceptional-lower.md`.
+- **Not read**: the proofs in the sources, among them the $\mathbb{P}^1$-Freudenthal theorem of Asok, Bachmann and Hopkins; the form of $d_1$ in Röndigs–Østvær, Theorem 5.5 was taken from `proofs/motivic-groups-exceptional-lower.md`.
 - **Test** (`tests/test_spin_first_sheaf.py`): the finite constants as groups against $\pi_i(\operatorname{SO}(n))$. It would have seen $\mathbb{Z}/4$ in place of $(\mathbb{Z}/2)^2$. It does not see the sheaves $\KM_j$, $j\geq1$.
 
 ## Log, 2026-12-28 (Claude, Opus 5.6): the second unstable sheaf of Spin_n splits
 
-The extensions by the stable sheaf in `mspin_second_unstable_*` are now direct sums in all weights, for $n\geq10$. For $\operatorname{Spin}_7$ and $\operatorname{Spin}_9$ the extension by $\KM_6/8$ alone does not split in weights $\leq4$ (`mspin_7_9_pi4_low`, `_weight_4`, `_weight_0`), though the whole sheaf has the stable sheaf as a summand. The proof is ours: `research/motivic-groups-spin-second.md`, §9. Nobody has refereed it.
+The extensions by the stable sheaf in `mspin_second_unstable_*` are now direct sums in all weights, for $n\geq10$. For $\operatorname{Spin}_7$ and $\operatorname{Spin}_9$ the extension by $\KM_6/8$ alone does not split in weights $\leq4$ (`mspin_7_9_pi4_low`, `_weight_4`, `_weight_0`), though the whole sheaf has the stable sheaf as a summand. The proof is ours: `proofs/motivic-groups-spin-second.md`, §9. Nobody has refereed it.
 
 - **Second reader** (the same as in the log above): the result and all steps confirmed, except one wrong reason with a right conclusion (odd rank, $m\equiv2$); several steps were not said. It read all 39 statements and compared 782 cells with the note: no wrong value. Taken over, with the missing citations. It then read the corrected text and the new citations, and found the short way to $KO_3$ of an algebraically closed field (Corollary 4.3.4).
 - **Read for this**, statements only: Asok–Fasel, KO-degree (1403.4588v2), Theorem 2 and Corollary 3, which is Corollary 4.3.4 (pp. 3, 32); Weibel, *The K-book*, Chapter VI (2012; `efca16d77ed59873`), Theorem 1.6 (pp. 4–5), 4.3.1 and 4.3.2; Riou (0907.2710v2), Definition 6.2.3.9. The published versions were not compared.
@@ -1308,12 +1308,12 @@ A second instance of Claude got the five groups and the sources, not our entries
 
 ## Log, 2026-12-28 (Claude, Opus 5.6): the 24 products in the stems 134 to 173 a second time
 
-A second instance of Claude got the list of the products and the sources, with the task to refute it (`research/stem-bounds.md` §6). **All 24 hold, and no range changes.** Nobody has refereed this.
+A second instance of Claude got the list of the products and the sources, with the task to refute it (`proofs/stem-bounds.md` §6). **All 24 hold, and no range changes.** Nobody has refereed this.
 
 - **Read for it.** The data set of Lin, Wang and Xu: the files of the sphere and of tmf are the same bytes in Zenodo 14272279 and 14875701. Lin–Wang–Xu, arXiv 2412.10876v2, Notations 2.1 to 2.3 and 3.5; arXiv 2412.10879v2, Theorem 1.4 (p. 2) and the proof of Corollary 1.5 (p. 3); Behrens–Hill–Hopkins–Mahowald, arXiv 1708.06854v4, pp. 46 and 49 (all text layer). *Not opened*: Mahowald's paper on $\eta_7$, which both cite.
 - **Computed before our text was read**: the products from the generators and relations of the data set, with 13,270 tests of the Leibniz rule for $d_2$ and 2,249 of associativity. Each product is one row of the list and new; no row of the data set contradicts one. To stem 173 there are exactly 24, and two more in stem 174.
 - **Computed after it**: the ranges, with a program of its own and our other inputs (differentials, permanent cycles, classes not hit) taken over unchecked: the same in all 83 stems.
-- **Corrected.** That $\theta_6$ exists was cited from the wrong paper of the same authors: it is Theorem 1.4 of arXiv 2412.10879v2 (`research/stem-bounds.md`, the program, its data file, one card of `research/conditional-inputs.yaml`). New in the note: 17 of the products are not hit; stem 166 rests on a count with no margin.
+- **Corrected.** That $\theta_6$ exists was cited from the wrong paper of the same authors: it is Theorem 1.4 of arXiv 2412.10879v2 (`proofs/stem-bounds.md`, the program, its data file, one card of `research/conditional-inputs.yaml`). New in the note: 17 of the products are not hit; stem 166 rests on a count with no margin.
 - **Not done**: the names of the classes were not compared with a second table, and the machine proofs were not run again.
 ## Log, 2026-12-28 (Claude, Opus 5.6): version 3 of Carrick–Davies on periodic families
 
@@ -1326,7 +1326,7 @@ A second instance of Claude got the list of the products and the sources, with t
 - Isaksen's Corollary 1.2 does not name the hypothesis $h_0^3x=0$; it is contained in the definition of $M$.
 ## Log, 2026-12-28 (Claude, Opus 5.6): $\pi_6(E_6)$ and $\pi_5(F_4)$
 
-11 families `mexc_e6_pi6_*` and `mexc_f4_pi5_*`; in `mexc_e6_pi5_lowest` and `mexc_e7_pi6_low` the divisible layer is now a direct summand. The proof is ours: `research/motivic-groups-e6-f4-next.md`. Nobody has refereed it.
+11 families `mexc_e6_pi6_*` and `mexc_f4_pi5_*`; in `mexc_e6_pi5_lowest` and `mexc_e7_pi6_low` the divisible layer is now a direct summand. The proof is ours: `proofs/motivic-groups-e6-f4-next.md`. Nobody has refereed it.
 
 - **Second reader** (a new instance of Claude, asked to break the argument): derived all values again, no wrong value. One formula in the proof was wrong with a right conclusion, one reference to our own notes was wrong, and the argument that the matrices of the cells are invertible over $\operatorname{GW}$ had a gap; it is replaced by a simpler one. It took the theorems of our older notes as given, and it read the note, not the entries.
 - **Computed**: the Chevalley matrices of the orbits in the 56-dimensional representation of $E_7$ and the adjoint representation of $E_8$, by two independent programs.
@@ -1340,11 +1340,11 @@ A second instance of Claude got the list of the products and the sources, with t
 
 ## Log, 2026-12-28 (Claude, Opus 5.6): the seven candidate unstable groups a second time
 
-The seven groups of `research/unstable-groups-plan.md` §23 were read by another instance than their author (§24 there). All hold, given the inputs named there; six of them rest on the Leibniz rule for compositions and on products beyond stem + filtration 76 that one program only has computed. Read for it: Baer's data set (Zenodo 10.5281/zenodo.22820890, v1.0.0), pages, maps and the rows of the differentials; the stable differentials of Lin, Wang and Xu as our program reads them. No paper was read anew. Nothing was entered into the atlas.
+The seven groups of `proofs/unstable-groups.md` §23 were read by another instance than their author (§24 there). All hold, given the inputs named there; six of them rest on the Leibniz rule for compositions and on products beyond stem + filtration 76 that one program only has computed. Read for it: Baer's data set (Zenodo 10.5281/zenodo.22820890, v1.0.0), pages, maps and the rows of the differentials; the stable differentials of Lin, Wang and Xu as our program reads them. No paper was read anew. Nothing was entered into the atlas.
 
 ## Log, 2026-12-29 (Claude, Opus 5.6): the Leibniz rule for unstable compositions
 
-Ivanov–Mikhailov–Wu, arXiv 1503.08314v3 (`dbcfc121b2549837`): all 15 pages, with the proofs of §§2 and 3; pp. 1, 9 and 10 on page images. Theorem 3.2 (p. 9), proof pp. 9–10, with Lemmas 2.5, 2.9 and 3.1; Example 3.3 (p. 10). Compared with our rule and its uses in `research/unstable-groups-plan.md` §25: the rule is covered; that the theorem's pairing is at 2 the composition that we compute, and convergence, are classical and were not read there. Not read: Bousfield–Kan 1973, the six authors of 1966, the published version. One misprint entered (`imw_2018_leibniz_proof_indices`). No level changed; `unstable_groups_s7_s8_s9_stems_49_50` cites the theorem.
+Ivanov–Mikhailov–Wu, arXiv 1503.08314v3 (`dbcfc121b2549837`): all 15 pages, with the proofs of §§2 and 3; pp. 1, 9 and 10 on page images. Theorem 3.2 (p. 9), proof pp. 9–10, with Lemmas 2.5, 2.9 and 3.1; Example 3.3 (p. 10). Compared with our rule and its uses in `proofs/unstable-groups.md` §25: the rule is covered; that the theorem's pairing is at 2 the composition that we compute, and convergence, are classical and were not read there. Not read: Bousfield–Kan 1973, the six authors of 1966, the published version. One misprint entered (`imw_2018_leibniz_proof_indices`). No level changed; `unstable_groups_s7_s8_s9_stems_49_50` cites the theorem.
 
 
 ## Log, 2026-12-29 (Claude, Opus 5.6): Mahowald 1967, Table 4.2, the cells that were left
@@ -1355,7 +1355,7 @@ Ivanov–Mikhailov–Wu, arXiv 1503.08314v3 (`dbcfc121b2549837`): all 15 pages, 
 
 ## Log, 2026-12-29 (Claude, Sonnet 5.6): $\pi_{2m+1}$ and $\pi_{2m+2}$ of $\operatorname{Sp}_{2m}$ in all lower weights
 
-11 entries `msp_8_pi9_*`, `msp_8_pi10_*` and 4 families `msp_{second,third}_unstable_{even,odd}_*`; the table of $\operatorname{Sp}_n$ now goes to $n=8$ and degree 10. The proof is ours: `research/motivic-groups-sp-all-weights.md`. Nobody has refereed it.
+11 entries `msp_8_pi9_*`, `msp_8_pi10_*` and 4 families `msp_{second,third}_unstable_{even,odd}_*`; the table of $\operatorname{Sp}_n$ now goes to $n=8$ and degree 10. The proof is ours: `proofs/motivic-groups-sp-all-weights.md`. Nobody has refereed it.
 
 - **Second reader** (a new instance of Claude, asked to derive the answer before reading ours and to break it): same two tables; six entries confirmed by hand. It found a false sentence about where no new pieces occur, a sign and a formula for the constants that were wrong with right conclusions, statements that claimed more non-splitting than is shown, and gaps in the lifting step; all are repaired.
 - **Read for this**: nothing new by the first session; the citations are those of the entries for $\operatorname{Sp}_6$, at the same locators. The reader redid the $E_2$ page from Röndigs–Østvær (1311.5833v2), Theorems 4.18 and 5.5.

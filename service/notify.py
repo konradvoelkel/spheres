@@ -1,4 +1,4 @@
-"""Tells the moderator by e-mail that a submission waits (SPEC §14.6). Run by a timer every six hours, one pass each:
+"""Tells the moderator by e-mail that a submission waits (SPEC §11.6). Run by a timer every six hours, one pass each:
 
     python -m service.notify --state DIR --config FILE [--api URL] [--dry-run | --test]
 

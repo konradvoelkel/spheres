@@ -1,4 +1,4 @@
-"""The Lean track as the site shows it (SPEC §5.5): statements, skips, placeholders, toolchain."""
+"""The Lean track as the site shows it (SPEC §8.9): statements, skips, placeholders, toolchain."""
 
 from __future__ import annotations
 
@@ -104,7 +104,7 @@ def test_needs_closes_over_signatures_and_instances() -> None:
     )  # a definition, not AbSheaf.IsExtension
 
 
-# the cells and entries that state the order of a group (`bounds.order`, SPEC §2.3.2), some with another bound
+# the cells and entries that state the order of a group (`bounds.order`, SPEC §3.5), some with another bound
 ORDER_CELLS = [
     (t["id"], c["value"]["bounds"])
     for t in PLAIN["tables"]
@@ -119,7 +119,7 @@ ONLY_ORDER = {i for i, b in ORDER_CELLS if set(b) <= {"order", "note"}}
 
 
 def test_every_order_is_stated() -> None:
-    """A cell that says only the order of its group has a statement, the number of elements of G ⊗ ℤ_p (SPEC §5.7)."""
+    """A cell that says only the order of its group has a statement, the number of elements of G ⊗ ℤ_p (SPEC §8.3)."""
     assert {
         "baer_orders_narrowed_stems_36_50",
         "exact_orders_stems_34_50",
@@ -181,7 +181,7 @@ def test_statements_name_their_item() -> None:
         assert ("cell" in s) == (s["kind"] == "table")
         assert ("doc" in s) != (s["kind"] == "table")
     # the classical atlases are stated on mathlib's and TauCeti's definitions only, the
-    # stabilization included (`stabClassical`, SPEC §5.1.1); maps into other atlases are not
+    # stabilization included (`stabClassical`, `lean/DEFINITIONS.md` §1); maps into other atlases are not
     cl = [
         s
         for s in REP["statements"]
@@ -308,7 +308,7 @@ def test_placeholders_are_ranked_with_their_items() -> None:
 def test_toolchain_is_read_from_the_pins() -> None:
     tc = REP["toolchain"]
     lakefile = (ROOT / "lean" / "lakefile.toml").read_text(encoding="utf-8")
-    # TauCeti is pinned to a nightly tag; mathlib comes through its manifest (SPEC §5.4)
+    # TauCeti is pinned to a nightly tag; mathlib comes through its manifest (SPEC §8.8)
     assert f'rev = "{tc["tauceti"]}"' in lakefile
     assert re.fullmatch(r"main-\d{4}-\d{2}-\d{2}", tc["tauceti"])
     assert "mathlib" not in re.findall(r'^name = "(\w+)"', lakefile, re.M)
@@ -417,7 +417,7 @@ def test_every_name_of_the_theta6_statement_has_its_definition() -> None:
 
 
 def test_companions_name_atlas_items_and_are_audited(tmp_path: Path) -> None:
-    """Companions.lean (SPEC §5.6): each theorem with a `Companion of:` line backs the items it names;
+    """Companions.lean (SPEC §8.7): each theorem with a `Companion of:` line backs the items it names;
     the line is cut from the text the page shows; helper definitions come along; an unknown id is
     listed, not linked, and the real data has none."""
     comps = {c["name"]: c for c in REP["companions"]}

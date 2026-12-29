@@ -1,6 +1,6 @@
 """The groups that the last pages allow for the 2-primary π_{n+s}(S^n).
 
-research/unstable-groups-plan.md, stage 2. From the page after d_8 one reads the quotients E^f = F^f / F^{f+1} of the Adams
+proofs/unstable-groups.md, stage 2. From the page after d_8 one reads the quotients E^f = F^f / F^{f+1} of the Adams
 filtration and h0: E^f → E^{f+1}, which is doubling, since composition with 2 on
 the right doubles. `possible` lists every abelian group with such a filtration.
 Every group that can occur is on the list; not every one on it has to occur.

@@ -1,5 +1,5 @@
 """Checks of names: ids are unique, and whatever an item names (a base, a reference, a cell, another item) exists
-and fits (SPEC §3.1 and §13). In all of them `A` is the atlas and `P` the path of the checked part in the data."""
+and fits (SPEC §7.1 and §1.2). In all of them `A` is the atlas and `P` the path of the checked part in the data."""
 
 from __future__ import annotations
 
@@ -203,7 +203,7 @@ def _all_citations(
 
 
 def check_citation_roles(d: dict[str, Any]) -> Findings:
-    """SPEC §13.10. E088: a citation marked both `transcribed_from` and `second_hand` (the source
+    """SPEC §3.10. E088: a citation marked both `transcribed_from` and `second_hand` (the source
     the values were read off has been read). E089: an item at `citation_checked` whose own
     citations are all second hand (an attribution taken at second hand never raises the level).
     E091: a citation of a reference marked `not_seen` (no version of it was read) that is not
@@ -444,8 +444,8 @@ def _sheaf(A: Atlas, sh: dict[str, Any], P: Path) -> Findings:
 
 # ---- what the items name
 
-# SPEC §13.27: an effort whose own claims nobody has audited yet; what rests on it stays unverified (E093).
-AUDITED_EFFORT = ("in_mathlib", "project_complete")
+# SPEC §5.4: what rests on any other effort (announced, in progress) stays unverified (E093).
+FINISHED_EFFORT = ("in_mathlib", "project_complete")
 
 
 def check_refs(A: Atlas, d: dict[str, Any]) -> Findings:
@@ -545,7 +545,7 @@ def _item(
 def _conditions(
     A: Atlas, it: dict[str, Any], efforts: dict[str, Any], P: Path
 ) -> Findings:
-    """E017, E093: an item is conditional on entries and efforts, on an unaudited effort only while unverified."""
+    """E017, E093: an item is conditional on entries and efforts, on an unfinished effort only while unverified."""
     level = (it.get("verification") or {}).get("level")
     for j, c in enumerate(it.get("conditional_on") or []):
         if c not in A.entries and c not in efforts:
@@ -556,18 +556,18 @@ def _conditions(
             )
         elif (
             c in efforts
-            and efforts[c] not in AUDITED_EFFORT
+            and efforts[c] not in FINISHED_EFFORT
             and level != "unverified"
         ):
             yield Finding(
                 "E093",
-                f"conditional on the unaudited effort {c!r} ({efforts[c]}) but not unverified",
+                f"conditional on the unfinished effort {c!r} ({efforts[c]}) but not unverified",
                 (*P, "verification", "level"),
             )
 
 
 def _integral_rule(A: Atlas, r: dict[str, Any], P: Path) -> Findings:
-    """E095 for a base rule with `integral` (SPEC §13.29)."""
+    """E095 for a base rule with `integral` (SPEC §4.13)."""
     try:
         faults = A.integral_rule_faults(r)
     except (ExprError, KeyError):
@@ -583,7 +583,7 @@ def _integral_rule(A: Atlas, r: dict[str, Any], P: Path) -> Findings:
 def _base_rule_shape(
     A: Atlas, r: dict[str, Any], atlas: str, P: Path
 ) -> Findings:
-    """E095 (SPEC §13.29): `from_base` on a rule of another kind, or a base rule without one, without
+    """E095 (SPEC §4.13): `from_base` on a rule of another kind, or a base rule without one, without
     a completion as its localization (or `integral` where no source gives integral values: outside the
     range, on a base of another kind, without a citation), not at sections level, or carrying a base to itself; E010 and
     E024 for its source base as for any base."""
@@ -667,7 +667,7 @@ def _date_key(d: Any) -> tuple[int, ...]:
 
 
 def _problem(A: Atlas, pr: dict[str, Any], P: Path) -> Findings:
-    """A problem (SPEC §13.13): known references (E014), atlases and cell keys of `about` (E023,
+    """A problem (SPEC §3.15): known references (E014), atlases and cell keys of `about` (E023,
     E025), verification (E045), a short statement with located steps (E046), steps in the order of
     time (W087)."""
     history = pr.get("history") or []
@@ -692,7 +692,7 @@ def _problem(A: Atlas, pr: dict[str, Any], P: Path) -> Findings:
 
 
 def _erratum(A: Atlas, er: dict[str, Any], P: Path) -> Findings:
-    """SPEC §13.14: references known (E014), cells valid and shown (E023, E025, E030, E032), short quotations (E046),
+    """SPEC §5.8: references known (E014), cells valid and shown (E023, E025, E030, E032), short quotations (E046),
     a disagreement between at least two sources, a resolution that names what settles it and on whose word, and a
     correction of one of the sources (E048)."""
     sources = er.get("sources") or []
@@ -759,7 +759,7 @@ def _erratum(A: Atlas, er: dict[str, Any], P: Path) -> Findings:
 
 
 def _efforts(A: Atlas, d: dict[str, Any]) -> Findings:
-    """SPEC §13.17: efforts and formalization targets name known items (E090) and references (E014); an effort id
+    """SPEC §3.16: efforts and formalization targets name known items (E090) and references (E014); an effort id
     is used once (E020)."""
     known = {
         str(it.get("id"))

@@ -39,7 +39,7 @@
 - The rest of Du's paper: $\pi_{2+m,m}(\mathrm{SL}_2)$ for every $m$ (Theorem C), and for $S^1\wedge\mathbb{G}_m^{\wedge i}$, $i\geq3$, the
   summands $\KM_{i+2-m}/3$, $\KM_{2i+2-m}/3$ of $\pi_{2+m,m}$ (Theorem 7.1) and the quotient of the contractions of $\pi_1$ in odd weight
   (Corollary 4.3) as bounds of open cells. Also $\pi_{25}(G_2)=\mathbb{Z}/224\oplus\mathbb{Z}/2$: its $5$-component is $0$ (Toda 1962).
-- Pages that cite Du's paper say under the answer that it is a recent preprint whose proofs were not checked here (SPEC §13.42).
+- Pages that cite Du's paper say under the answer that it is a recent preprint whose proofs were not checked here (SPEC §5.3).
 
 ## 2026-12-22 — Published sources instead of personal communications
 
@@ -51,7 +51,7 @@
 
 ## 2026-12-22 — Pages no longer claim more than the data says
 
-- Four false or misleading statements found by the SEO audit, corrected (SPEC §13.43). Sixteen items whose value no source states
+- Four false or misleading statements found by the SEO audit, corrected (SPEC §5.5). Sixteen items whose value no source states
   carry `conclusion: atlas` and the badge "the atlas's conclusion" instead of "proved in the literature". The counts of
   groups "with a value" are those with a whole integral value (`/classical-unstable/`: 1,200, not 2,625), with the ones known in
   part beside them. Open groups with a proved bound are described as "Partly known", not "Open". Tables are no longer all described
@@ -79,7 +79,7 @@
 
 ## 2026-12-21 — The bases `p_geq_5` and `p_geq_11`: Mimura–Toda's components of F₄, E₆, E₇, E₈ at the large primes
 
-- A localization `{kind: inversion, at: [2, 3]}` (SPEC §13.41): the groups tensored with $\mathbb{Z}[1/6]$, all primes $\geq5$ at once.
+- A localization `{kind: inversion, at: [2, 3]}` (SPEC §2.6): the groups tensored with $\mathbb{Z}[1/6]$, all primes $\geq5$ at once.
   It is carried through the schema, the comparison with integral values, the validator (E034, new E047), the site (mark $[1/6]$) and Lean
   (the cell tensored with `Localization.Away (6 : ℤ)`). The base `p_geq_5` of the exceptional atlas uses it.
 - New check W049: a value on a localized base (`two_primary`, `three_primary`, `p_geq_5`) is compared with the integral value of its cell,
@@ -104,7 +104,7 @@
 ## 2026-12-21 — The Claude draft fits again
 
 - The first real submission's draft (#1, 2026-12-17) failed: the prompt carried the whole dataset, 1 120 591 tokens against a
-  context of 1 000 000. The draft now sends an excerpt chosen for the submission (SPEC §14.2, `service/draft_context.py`): its
+  context of 1 000 000. The draft now sends an excerpt chosen for the submission (SPEC §11.2, `service/draft_context.py`): its
   item, the items naming the same source or that item, their references, the atlas's other items and every other id, within
   150 000 estimated tokens; a test builds the prompt for every item and fails over the budget. The moderation page says in a
   sentence why a draft failed and what the draft saw; a request the API refuses outright no longer keeps $1.50 booked.
@@ -170,15 +170,15 @@
   `EqSpace` go through two iterates of their own (`gmLoopsIter`, `EqSpace.loopsIter`), each proved equal to the iterate. None of the files
   that TauCeti seemed to duplicate states the same thing as ours, so none was dropped (`research/lean-upstream.md`). Under Lean 4.38 one
   `#print axioms` per statement made the axiom audit take about 45 minutes; `lean/AxiomAudit.lean` now walks all statements with
-  one cache, in 34 seconds, with the same result (SPEC §5.3).
+  one cache, in 34 seconds, with the same result (SPEC §8.6).
 - Konrad agrees with `research/tauceti-plan.md`: the preparation of our files, pull requests against TauCeti's existing roadmap targets, and
   new roadmaps, Milnor–Witt K-theory first. The rest of the library becomes modules, from the bottom up (decision 2 of the superstructure).
   Nothing goes outside the repository without his word, each time.
 
 ## 2026-12-21 — Widening to elements, spectra and Ext decided; the format of elements
 
-- Konrad agreed to `research/elements-spectra-ext-plan.md` (K1–K8) and with it to the Ext plan except D5. SPEC §13.38 (the steps of a
-  computation), §13.39 (element tables and relations), §13.40 (spectra under a heading of their own; the K(1)-local sphere as rows).
+- Konrad agreed to `research/elements-spectra-ext-plan.md` (K1–K8) and with it to the Ext plan except D5. SPEC §6.1 (the steps of a
+  computation), §3.13 (element tables and relations), §2.8 (spectra under a heading of their own; the K(1)-local sphere as rows).
 - Element tables name the elements of a cell with order, Adams filtration and detecting Ext class; relations are products, Toda brackets
   and hidden extensions. New checks E098–E102 (`scripts/atlas/checks_elements.py`). No data yet.
 - `research/spectra-reading.md`: what was read for ko, ku, tmf, the K(1)-local sphere, kgl and kq; tmf is in Bruner–Rognes as tables; the
@@ -627,14 +627,14 @@ No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a
 
 - `ExceptionalGroups.lean`: $G_2$ is the group of automorphisms of the real octonions and $F_4$ that of the compact Albert algebra $H_3(\mathbb{O})$
   (both algebras are TauCeti's), as topological groups. 116 new statements, 3,164 in all: every value of the exceptional atlas for $G_2$ and
-  $F_4$, integral, at 2 and at 3 (SPEC §13.37). $E_6$, $E_7$, $E_8$ and the maps of that atlas stay without a statement.
+  $F_4$, integral, at 2 and at 3 (SPEC §2.12). $E_6$, $E_7$, $E_8$ and the maps of that atlas stay without a statement.
 
 ## 2026-12-18 — Lean: statements with the characteristic inverted, and rationalized
 
 - 22 new statements, for 16 motivic items and six cells of a table: 3,048 statements instead of 3,026, and 67 motivic items have none, 16 fewer.
   An item with the characteristic inverted, or rationalized, tensors its cell and its value with $\mathbb{Z}[1/e]$ ($e$ the exponential
   characteristic) or with $\mathbb{Q}$: groups on the level of sections, and on the level of sheaves `AbSheaf.tensor`, the sheaf associated
-  to $U\mapsto F(U)\otimes A$ (`LocalizedSheaves.lean`, SPEC §5.7). New too: $W[1/2]\otimes\pi^s_m$ and the $N$-torsion of $W$ in the
+  to $U\mapsto F(U)\otimes A$ (`LocalizedSheaves.lean`, SPEC §8.3). New too: $W[1/2]\otimes\pi^s_m$ and the $N$-torsion of $W$ in the
   η-periodic values, and the two rational bounds of Asok–Wickelgren–Williams.
 - The base $\mathbb{F}_q$ carries `ringChar k ≠ 2` in Lean ($q$ is odd; no statement over it existed before). A requirement of a base that
   has no Lean rendering (`cd_le_2`) now leaves the item without a statement; the generator dropped such a requirement silently before, which
@@ -664,7 +664,7 @@ No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a
 ## 2026-12-17 — The stable groups SU, SO, Sp in Lean; the first two $C_2$ rows with a trivial target
 
 - $\pi_i(\operatorname{SU})$, $\pi_i(\operatorname{SO})$, $\pi_i(\operatorname{Sp})$ are colimits of $\pi_i(G(n))$ along the block embeddings
-  (`ClassicalStableGroups.lean`, SPEC §13.36); the six rules of the stable range of `stabilization` (Mimura–Toda IV (6.11), (6.12)) are stated and proved in Lean
+  (`ClassicalStableGroups.lean`, SPEC §2.11); the six rules of the stable range of `stabilization` (Mimura–Toda IV (6.11), (6.12)) are stated and proved in Lean
   from TauCeti's connectivity of the Stiefel fibrations. The generator renders a cell of the row $n=\infty$ as the stable group.
 - `c2_trivial_target_sign_row` and `c2_trivial_target_two_sign_row` (E4a) are proved: for a trivial action, $\mathrm{Map}_*(S^\sigma,X)^{C_2}$ is
   contractible, and the exact sequence of the equator restriction gives $\pi^{C_2}_{a,2}(S^{p,0})\cong\pi_a(S^p)$.
@@ -712,7 +712,7 @@ No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a
 
 - $\pi_i(\operatorname{SO}(n))$ in degree 23 integrally (the odd components added) and in degrees 24 and 25 integrally, degree 26 at the prime 2, from
   Yang et al. (2026), Theorems 9.1.1, 10.1.1, 11.1.1 and Propositions 8.6.1, 9.7.1, 10.8.1. The grid of $\operatorname{SO}$ now reaches $i=26$ and $n=27$
-  (SPEC §13.34). The odd components of degree 26 are not in the book and stay open; so do degrees 27 to 29.
+  (SPEC §2.10). The odd components of degree 26 are not in the book and stay open; so do degrees 27 to 29.
 ## 2026-12-17 — Property tests for exact sequences and Lean terms
 
 - `tests/test_sequences_exact.py`: sequences that are exact by construction (random finitely generated abelian groups, the groups of a long exact
@@ -749,7 +749,7 @@ No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a
 
 - The site build takes 1 minute instead of about 4 to 6, with the same pages to the byte: the cells are worked out three times but the bundle is made
   once, the search over a family's parameters stops as soon as its condition cannot hold, the validator and the count for `/progress/`
-  run beside the build, and the contracts are off in the process that builds (SPEC §15.4).
+  run beside the build, and the contracts are off in the process that builds (SPEC §7.7).
 - The compressed copies use brotli 9 and zstd 12 instead of 11 and 19: 10 % larger, 30 times faster.
 - `check.sh` without Lean takes under 3 minutes: the data are no longer checked three times over, a text of the atlas is parsed once
   per process, and the browser tests run in parallel.
@@ -757,7 +757,7 @@ No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a
 ## 2026-12-17 — An atlas of the exceptional groups, starting with G₂ and F₄
 
 - $\pi_i(G_2)$ to degree 23 and $\pi_i(F_4)$ to degree 21 and in degree 23, from Mimura (1967), with later 2-primary groups of $G_2$ from Yang et al.
-  (2026) (SPEC §13.37). They are tied to $\operatorname{SU}(3)$, $\operatorname{SO}(7)$, $\operatorname{SO}(9)$ and $S^6$ by maps and two exact sequences.
+  (2026) (SPEC §2.12). They are tied to $\operatorname{SU}(3)$, $\operatorname{SO}(7)$, $\operatorname{SO}(9)$ and $S^6$ by maps and two exact sequences.
 - Mimura left two extensions open in degree 23. $\pi_{23}(G_2)\cong\mathbb{Z}/4\oplus\mathbb{Z}/2$ is due to Miyauchi–Mukai–Ohara;
   $\pi_{23}(F_4)\cong\mathbb{Z}\oplus\mathbb{Z}/4$ is the atlas's own argument, found in no source at hand. Two misprints are recorded.
 - The table pages of $\operatorname{SU}(n)$, $\operatorname{SO}(n)$ and $\operatorname{Sp}(n)$ were captioned as tables of spheres; they now show group against degree.
@@ -778,7 +778,7 @@ No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a
 
 ## 2026-12-17 — The stable groups SU, SO and Sp
 
-- The atlases of the groups acting on spheres have a row $n=\infty$ (SPEC §13.36): the stable groups, with Bott's values.
+- The atlases of the groups acting on spheres have a row $n=\infty$ (SPEC §2.11): the stable groups, with Bott's values.
 - New maps: the inclusions $\pi_i(G(n))\to\pi_i(G)$, with their stable range, and the stable J-homomorphism
   $\pi_i(\operatorname{SO})\to\pi^s_i$ into the classical stable atlas, with Adams's theorems.
 - In the data files (`/data/`) the index $n$ of these rows is the string `"inf"`, also in a cell's address.
@@ -786,7 +786,7 @@ No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a
 ## 2026-12-17 — A page on the progress
 
 - `/progress/`, under About: each atlas has a goal (128 stems for the stable stems), and a bar shows how many of its groups are proved in Lean,
-  wholly known, partly known or open, and how far there is no gap. Every group is a square on demand. SPEC §13.35.
+  wholly known, partly known or open, and how far there is no gap. Every group is a square on demand. SPEC §9.16.
 - Today 89 of the 129 stable stems to 128 are wholly known, without a gap to 84; over all goals it is 2,591 of 10,098 groups.
 - The bar of the stable stems is on the home page, and "What's new" starts with a graph of the statements proved in Lean.
 - New data file `/data/progress.json`. After a new Lean proof, `scripts/lean_history.py` brings the graph up to date (a test asks for it).
@@ -802,7 +802,7 @@ No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a
 
 ## 2026-12-17 — Three atlases of the groups acting on spheres
 
-- $\pi_i(\operatorname{SU}(n))$, $\pi_i(\operatorname{SO}(n))$ and $\pi_i(\operatorname{Sp}(n))$ have atlases of their own (SPEC §13.34), under the
+- $\pi_i(\operatorname{SU}(n))$, $\pi_i(\operatorname{SO}(n))$ and $\pi_i(\operatorname{Sp}(n))$ have atlases of their own (SPEC §2.10), under the
   heading "Groups acting on spheres": Bott's stable groups, the evaluation maps to the spheres with their exact sequences, the
   J-homomorphism, the spin coverings, and $\operatorname{SO}(4)$ and $\operatorname{SO}(8)$ as products.
 - Their groups to degree 23, from the original papers: Bott, Kervaire (1960), Mimura–Toda (1964), Mimura (1967), and 2-primary components from
@@ -815,7 +815,7 @@ No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a
 
 ## 2026-12-17 — Exact sequences as data
 
-- A long exact sequence between cells is an item of its own (`sequences`, SPEC §13.33). The validator checks every place whose three groups
+- A long exact sequence between cells is an item of its own (`sequences`, SPEC §3.12). The validator checks every place whose three groups
   are known, the model fills a cell between zeros, and the drawer of an open cell says what its neighbours leave. Extensions are not chosen.
 - First data: James's EHP sequence, integrally for odd spheres and at 2 for all. The classical unstable table agrees with it at every place
   where it can be checked.
@@ -881,7 +881,7 @@ No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a
 
 - The notes that are done are in `research/archive/` (the Lean milestones that replaced the placeholders, the K-theory sheaves, the Stacks
   comparison, going public). The changelog before `v0.4.0` has a file of its own.
-- `lean/README.md` lists the Lean files; `STATUS.md` says in a table what each group of definitions rests on, instead of retelling SPEC §5.1.
+- `lean/README.md` lists the Lean files; `STATUS.md` says in a table what each group of definitions rests on, instead of retelling SPEC §8.1.
 - `TODO.md`: finished and outdated items out, the two search audits merged, a checklist for releases. `CLAUDE.md` describes the deploy as it is.
 - `SECURITY.md` names the repository's private vulnerability reporting, which is on.
 
@@ -899,7 +899,7 @@ No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a
 
 - Konrad, from a mock-up: an elbow with the site's name and a bar over every page, its counterpart at the foot, a result's key
   statement and facts on tinted panels with an edge in the colour of their theory, section headings with a cap and a line
-  (SPEC §13.32).
+  (SPEC §9.20).
 - The menu has eleven entries: source tables are under References, conventions, data and what's new under About, submissions and expert
   votes under Contribute, each with a row of buttons. The footer keeps the version, the licences, Impressum and Privacy.
 - "All data" beside "Download raw data"; the remaining square buttons (copy, close) are rounded like the others.
@@ -975,14 +975,14 @@ No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a
 
 ## 2026-12-16 — Long pages folded: one line per item
 
-- `/dissent/`, `/refs/`, `/notes/` and `/maps/` show one line per item, which opens on a click (Konrad; SPEC §13.31). At 1,280 px `/dissent/`
+- `/dissent/`, `/refs/`, `/notes/` and `/maps/` show one line per item, which opens on a click (Konrad; SPEC §9.14). At 1,280 px `/dissent/`
   is 5 screens long (formerly 59), `/refs/` 14 (50), `/notes/` 5 (34), `/maps/` 6 (30). All addresses stay and open their item, without
   JavaScript too; "Open all" opens a whole page, and printing does so by itself.
 - On a wide screen the sections of `/dissent/`, `/notes/` and `/maps/` stay in view beside the text. The map rules on `/maps/` are listed by map.
 
 ## 2026-12-16 — Every atlas has a sign: rails and board
 
-- Konrad chose "Rails + board" from the directions drawn for the layout review (SPEC §13.30). An atlas's sign has three bars for motivic, two for
+- Konrad chose "Rails + board" from the directions drawn for the layout review (SPEC §9.19). An atlas's sign has three bars for motivic, two for
   $C_2$, one for classical, dots for étale; unbroken for stable, in pieces for unstable, with one gap for η inverted. It stands beside the atlas's
   name across the site, and as rails around the heading of its explorer pages. The console's atlas buttons became a board: theories
   from left to right, unstable over stable, with the maps between neighbours as arrows.
@@ -994,7 +994,7 @@ No new proof: 130 as before. 3,446 statements (3,437 before), 35 items without a
 - A column of short words beside one of prose shrank to a few letters ("spaces (integral)" on four lines on `/open/classical-unstable/`,
   "Classical, unstable" on fourteen in a family's table): since 2026-12-06 cells may break anywhere, so the browser took one letter as a
   column's least width. The build now gives every column of a `.tablewrap` table a width from its own content
-  (`web/lib/tables.mjs`, SPEC §13.23): one line for short columns, the rest where it saves the most lines. Of 484 tables, 189 had
+  (`web/lib/tables.mjs`, SPEC §9.13): one line for short columns, the rest where it saves the most lines. Of 484 tables, 189 had
   a broken column at 1,280 px and 344 at 390 px; 10 and 34 are left (long URLs, Lean names, values of many summands).
 - On a phone the first column and the caption stay in view while a table scrolls, and seven table pages no longer scroll sideways as a
   whole; on paper wide tables are set smaller (`/tables/`: 8 sheets, formerly 40).

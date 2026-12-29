@@ -1,4 +1,4 @@
-"""The Lean rendering of conditions, indices and groups (`atlas.lean_terms`, SPEC §15.4, §15.5).
+"""The Lean rendering of conditions, indices and groups (`atlas.lean_terms`, SPEC §7.7, §8.4).
 
 The contracts on the functions (balanced parentheses, closed arguments, no Python in the Lean, no duplicates among the
 hypotheses) are fed random typed expressions here; and the rendering is read back by an evaluator that shares no code with

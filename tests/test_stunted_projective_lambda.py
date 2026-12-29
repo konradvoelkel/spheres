@@ -1,5 +1,5 @@
 """Ext of the stunted projective spectra P_n for 27 <= n <= 42 from the Lambda algebra, against `data/ext/stunted-projective-2.txt.gz`
-(step 26 of `research/stunted-projective-groups.md`). No resolution is used.
+(step 26 of `proofs/stunted-projective-groups.md`). No resolution is used.
 
 The complex is H_*(P_n) (x) Lambda with d e_m = sum over j > 0 of C(m-j, j) e_(m-j) l_(j-1); l_i l_j is admissible if j <= 2i."""
 

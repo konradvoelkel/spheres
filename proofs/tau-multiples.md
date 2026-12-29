@@ -201,13 +201,13 @@ $h_0,\dots,h_3$, $c_0$, $c_1$, $d_0$, $n$, $\tau g$, $h_2g$, $Ph_1$, $Ph_2$, $Pc
 
 1. mmf on the τ-torsion classes (§5). φ over $\mathbb C$ is computed to stem 96 and is in the engine (`research/stems-procedure.md` §14). What is missing are the Adams differentials of mmf on τ-torsion classes. The source looked at, arXiv 2302.09123v1, computes the
    motivic Adams–Novikov spectral sequence and proves two Adams differentials (Proposition 3.19); for the others it refers to Isaksen's *Stable stems*, not read for this.
-2. $d_3(Q_2)$: that $Q_2$ is not a permanent cycle follows from a hidden ν-extension (`research/hidden-extensions.md` §3; its §4 has two more rules, E and K, after which 1071 classes are open, and 906 after its §5; the 14 verdicts of the table in §7 that were taken back in §4 are proved there again); the length of its differential is open. It maps to a zero group of tmf. A small complex may decide it; that needs the differentials of the complex smashed with $C\tau$, so `algnov` for modules (§6 has it).
+2. $d_3(Q_2)$: that $Q_2$ is not a permanent cycle follows from a hidden ν-extension (`proofs/hidden-extensions.md` §3; its §4 has two more rules, E and K, after which 1071 classes are open, and 906 after its §5; the 14 verdicts of the table in §7 that were taken back in §4 are proved there again); the length of its differential is open. It maps to a zero group of tmf. A small complex may decide it; that needs the differentials of the complex smashed with $C\tau$, so `algnov` for modules (§6 has it).
 3. *Done in the engine:* factors that are not permanent cycles, by the full Leibniz rule (`research/stems-procedure.md` §11).
 4. A reading of §1, §6, §7, §9 and §10 by a person who knows the subject. Other instances of Claude have read all five (§10).
 
 ## 9. The rules of the transport from $C\tau$ to the sphere
 
-What `scripts/stems/cofibre_transport.py` uses, beside rules H, D and C above, M and P (§6, §7), E and K (`research/hidden-extensions.md`) and F (`research/stems-procedure.md`). The arguments are short and ours; nobody has refereed them. They use the
+What `scripts/stems/cofibre_transport.py` uses, beside rules H, D and C above, M and P (§6, §7), E and K (`proofs/hidden-extensions.md`) and F (`research/stems-procedure.md`). The arguments are short and ours; nobody has refereed them. They use the
 geometric boundary theorem over $\mathbb C$, see the caveat at the top of this note.
 
 **Degrees.** A class has (stem, Adams filtration, weight) $(n,f,w)$, and $d_r$ goes from $(n,f,w)$ to $(n-1,f+r,w)$. The bottom cell $i$ keeps $(n,f,w)$. The top cell induces the connecting map $\delta$ on Ext, from

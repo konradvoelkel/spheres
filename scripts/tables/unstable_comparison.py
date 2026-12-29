@@ -1,6 +1,6 @@
 """Groups that the last pages leave between two, settled by a comparison.
 
-research/unstable-groups-plan.md §8. `scripts/stems/unstable_groups.py` lists
+proofs/unstable-groups.md §8. `scripts/stems/unstable_groups.py` lists
 the groups that the last page of one sphere allows. Here a cell is compared with
 a group that is known: that of a later sphere, the stable one, or that of an
 earlier sphere. The suspension is a homomorphism that respects the filtration

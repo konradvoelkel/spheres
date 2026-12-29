@@ -71,7 +71,7 @@ when they got their statements; the other extensions of the atlas were not gone 
 | `gheorghe_isaksen_tau_local_betti`, `stahn_tau_local_betti_*` (3) | that multiplication by $\tau$ is an isomorphism on the region | $\tau$ as a class of $\pi_{0,-1}$ of the completed sphere, and its product with the homotopy groups |
 
 **The items with the sheaves $\mathbf{H}^{s,w}$ of motivic cohomology** (package 7 of `lean-missing-statements.md`, 2026-12-28). All 114 statements mean their item only through Suslin's theorem that Grayson's complexes are
-Suslin–Voevodsky's (SPEC §5.1.3); this is said here and in SPEC, not at each item. Besides, 44 entries and families and one table have texts that say more than Lean, and carry a note: that extensions do not split (as above); that $\mathbf{H}^{s,w}$, $s\le0$, is
+Suslin–Voevodsky's (`lean/DEFINITIONS.md` §3); this is said here and in SPEC, not at each item. Besides, 44 entries and families and one table have texts that say more than Lean, and carry a note: that extensions do not split (as above); that $\mathbf{H}^{s,w}$, $s\le0$, is
 uniquely divisible, or divisible; that a Whitehead square generates a layer (`pi_5_s_6_3_weight_{0,1}`); that a projection is the stabilization map (`mspin_second_unstable_even_rank_*_low`); that the isomorphisms come from one map
 (`mexc_e_low_degrees`); that the sheaf is the first stem of $\mathrm{kq}$ (`mexc_e7_pi6_low`); that the injection is the kernel of the unit map (`rso_second_stem_kernel`); what $H^{1,2}(\mathbb{F}_q)$ is (`ormsby_ostvaer_finite_field_first_stem`). Both can be said now: uniquely divisible as "multiplication by $n$ is an isomorphism" for all $n\ge1$, divisible as "is an epimorphism".
 
@@ -83,7 +83,7 @@ that the groups are nonzero or contain $\mathbb{Z}/n$).
 
 ## 3. The note on the page
 
-Built on 2026-12-27 on Konrad's word: the field `lean_weaker` (SPEC §5.7), set on all items of §2 and on those with the same shapes that were found with it, and `tests/test_lean_weaker.py`. None of the statements is proved today (`lean/proved.txt`).
+Built on 2026-12-27 on Konrad's word: the field `lean_weaker` (SPEC §8.3), set on all items of §2 and on those with the same shapes that were found with it, and `tests/test_lean_weaker.py`. None of the statements is proved today (`lean/proved.txt`).
 
 What is left, the faithful statements themselves, in this order: $\theta_5$ and the $2$-primary parts, which need no new notion; then the items about the image of $J$ (38 statements), for which
 `JSuspension.stableJHom` is there. `scripts/atlas/lean_maps.py` still refuses the map rules of `stable_j_homomorphism` with the reason "has no Lean

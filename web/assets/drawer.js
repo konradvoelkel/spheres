@@ -13,7 +13,7 @@ const sourceOf = (D, v) => `${ORIGIN[v.o]}: ${titleOf(D, v.i)}`;
 const verifiedBy = (D, v) => v.vf.replace("_", " ") + (D.items[v.i]?.vb ? " by Claude" : "");
 
 /** The drawer's content for the cell c, where the grid shows the value v, or `filled`, a completion computed from the
- *  integral value (SPEC §13.21), or nothing. */
+ *  integral value (SPEC §4.12), or nothing. */
 export function drawerBody(view, c, v, filled) {
   const { D, st } = view;
   const facts = new Facts();
@@ -29,7 +29,7 @@ export function drawerBody(view, c, v, filled) {
     if (order) facts.html("Known", order);
     facts.row("Notes", jump);
   }
-  // Constraints without a value, for the base shown: exponent rules (SPEC §2.4.1), exact sequences (§13.33).
+  // Constraints without a value, for the base shown: exponent rules (SPEC §4.2), exact sequences (§3.12).
   for (const [rule, text, status, bases] of c.x || [])
     if (bases.includes(st.base))
       facts.row(
@@ -97,7 +97,7 @@ function notesJump(notes) {
 }
 
 /** What another base says of the order of the torsion (c.od), on the default base, unless the whole group is shown there:
- *  the 2-primary orders after Baer stand on the 2-primary base (SPEC §2.3.2). With its sources, as HTML. */
+ *  the 2-primary orders after Baer stand on the 2-primary base (SPEC §3.5). With its sources, as HTML. */
 function orderElsewhere({ D, st }, c, v) {
   const orders = c.od?.[st.level] || [];
   if (!orders.length || st.base !== parseState("", D).base || (v && !v.lz && v.st !== "open_unknown")) return null;
@@ -195,7 +195,7 @@ function leanWords(D, v) {
   return [el("a", { href }, `${item.ln === 1 ? "the statement" : `the ${item.ln} statements`} in Lean 4`)];
 }
 
-/** The coefficients view in the drawer: what the cell shows there and why (SPEC §13.15). */
+/** The coefficients view in the drawer: what the cell shows there and why (SPEC §9.9). */
 function coefRows({ D, st }, facts, v) {
   const cv = coefView(v, st.coef, st.p, D.chars?.[st.base]);
   if (!cv) return;
@@ -287,7 +287,7 @@ function boundsText(D, [contains, onto, note, nonzero, order], combined = null) 
 }
 
 /** Every value known on the cell and base, best first: value, localization, status, verification, source. Ranking only
- *  decides the order (SPEC §13.11); the first is the one the grid shows. */
+ *  decides the order (SPEC §4.9); the first is the one the grid shows. */
 const allValues = (D, v) =>
   el("ol", "all-values", otherValue(D, v, v, true), ...v.al.map((x) => otherValue(D, v, x, false)));
 
@@ -364,7 +364,7 @@ function noteParts(c) {
   return parts.length ? [el("p", "legend notes-by", "Notes written by Claude from the cited passages."), ...parts] : [];
 }
 
-/** Corrections about this cell (SPEC §13.14, the errata collection): one line each, linked to its page under /corrections/. */
+/** Corrections about this cell (SPEC §5.8, the errata collection): one line each, linked to its page under /corrections/. */
 function correctionParts(c) {
   const errata = (c.er || []).map((id) => template(`erratum-${id}`)).filter(Boolean);
   return errata.length ? [el("h3", null, "Corrections"), ...errata.map(copyOf)] : [];

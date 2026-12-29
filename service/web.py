@@ -1,4 +1,4 @@
-"""The public write path: submissions, among them reports of mistakes (SPEC §14.1, §14.3, §14.4).
+"""The public write path: submissions, among them reports of mistakes (SPEC §11.1, §11.3, §11.4).
 
     uv run python -m service.web --state DIR [--port 4324] [--origin https://spheres.konradvoelkel.com]
 
@@ -62,7 +62,7 @@ STATUSES = {
 # what they write to the public domain under CC0 1.0. Version 1 ("yes") is no longer accepted.
 CONSENT = "2"
 LICENCE = "CC0-1.0"
-# "Report a mistake" (SPEC §14.3): the same form and queue, the reference optional.
+# "Report a mistake" (SPEC §11.3): the same form and queue, the reference optional.
 MISTAKE = "mistake"
 
 

@@ -7,7 +7,7 @@ import Mathlib.LinearAlgebra.CliffordAlgebra.Grading
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three. For the atlas `motivic_spin`
-(SPEC §13.56, `Interface/MotivicGroups.lean`).
+(SPEC §2.14, `Interface/MotivicGroups.lean`).
 
 * `splitForm R n`: the split quadratic form of rank `n` over a commutative ring `R`,
   `∑ xᵢ yᵢ` in `n / 2` hyperbolic planes, plus `z²` for `n` odd.

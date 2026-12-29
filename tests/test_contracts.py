@@ -1,4 +1,4 @@
-"""Property tests of the core's contracts (SPEC §15.4), on generated input.
+"""Property tests of the core's contracts (SPEC §7.7), on generated input.
 
 The contracts themselves sit on the functions (`deal`); these tests feed them terms, normal forms
 and expressions that Hypothesis generates over the atlas's own vocabulary.

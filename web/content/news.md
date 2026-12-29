@@ -16,7 +16,7 @@ What v1.0.0 will contain, counted on this build:
 - {{entries}} entries, {{families}} families, {{rules}} rules and {{tables}} source tables with {{table_cells}} cells, each with its sources at a theorem, table or page, its status in the literature and how far the atlas has checked it;
 - the [open problems](/open/), the [Lean statements](/lean/) of the proved results, the [notes](/notes/) on why the numbers are what they are, and the [corrections](/corrections/): misprints and disagreements in the literature, with what the atlas enters;
 - the first [proofs in Lean](/lean/), of classical, $C_2$-equivariant and motivic values and of values of the groups;
-- the whole dataset as [atlas.json](/atlas.json) and every cell as [data files](/data/), under CC BY 4.0.
+- the whole dataset as [atlas.json](/data/atlas.json) and every cell as [data files](/data/), under CC BY 4.0.
 
 ## v0.11.0 — 27 December 2026, a preview
 
@@ -24,7 +24,7 @@ What v1.0.0 will contain, counted on this build:
 
 **Stable stems.** The atlas now gives whole groups in eleven more stems from 85 to 110, for example $\pi_{85}^s$ and $\pi_{110}^s$. The first stem without a group is [95](/first-unknown-stable-stem/), where four groups remain possible.
 
-**Unstable groups.** Several hundred groups are new. At the prime 2 they lie in the stems 33 to 50; most of these rest on a preprint of Baer whose proofs we did not check. Between the stems 35 and 89 there are whole groups near the stable range, for example $\pi_{125}(S^{63})$. More [$C_2$-equivariant groups](/c2-unstable/) and more groups of [$\operatorname{SU}(n)$](/su/), [$\operatorname{SO}(n)$](/so/) and [$\operatorname{Sp}(n)$](/sp/) are in too.
+**Unstable groups.** Several hundred groups are new. At the prime 2 they lie in the stems 33 to 50; most of these rest on a preprint of Baer whose proofs we did not check. Between the stems 35 and 89 there are whole groups near the stable range, for example $\pi_{125}(S^{63})$. More [$C_2$-equivariant groups](/c2-unstable/) and more groups of [$\operatorname{SU}(n)$](/classical-su/), [$\operatorname{SO}(n)$](/classical-so/) and [$\operatorname{Sp}(n)$](/classical-sp/) are in too.
 
 **New atlases.** The split groups [$\operatorname{SL}_n$](/motivic-sl/), [$\operatorname{Sp}_{2n}$](/motivic-sp/), [$\operatorname{Spin}_n$](/motivic-spin/) and [$G_2$ to $E_8$](/motivic-exceptional/) as motivic spaces, the compact groups [with an involution](/c2-su/), and [spectra other than the sphere](/classical-spectra/): $ko$, $ku$ and $tmf$. Their motivic relatives [$\mathbf{kq}$ and $\mathbf{kgl}$](/motivic-spectra/), hermitian and algebraic $K$-theory, have cells left open where we found no source.
 
@@ -54,7 +54,7 @@ What v1.0.0 will contain, counted on this build:
 
 [How the groups are computed](/ext/): the atlas now shows the first step behind the stable groups at the prime 2, the $E_2$ page of the Adams spectral sequence, [classical](/ext/classical/) and [over $\mathbb{C}$](/ext/motivic-c/), with a chart, the name of nearly every class, and how large each stem can be at most. The pages of the [stable stems](/classical-stable/) up to 54 link to their classes. Differentials and extensions are still missing.
 
-New values: the [exceptional groups](/exceptional/) now have $E_6$ integrally in degrees 10 to 22, $\pi_{25}(G_2)\cong\mathbb{Z}/224\oplus\mathbb{Z}/2$, and $F_4$, $E_6$, $E_7$ and $E_8$ at the large primes, after Mimura and Toda; $\operatorname{SU}(3)$, $\operatorname{SU}(4)$ and $\operatorname{Sp}(2)$ have $\pi_{26}$. In the [motivic unstable atlas](/motivic-unstable/), two preprints of December 2026 settle Morel's question on the degree-one Hurewicz map, and a third describes $\pi_1(S^1\wedge\mathbb{G}_m^{\wedge i})$ for $i\geq3$ outside characteristic 2. Pages that cite the third say that its proofs were not checked here.
+New values: the [exceptional groups](/classical-exceptional/) now have $E_6$ integrally in degrees 10 to 22, $\pi_{25}(G_2)\cong\mathbb{Z}/224\oplus\mathbb{Z}/2$, and $F_4$, $E_6$, $E_7$ and $E_8$ at the large primes, after Mimura and Toda; $\operatorname{SU}(3)$, $\operatorname{SU}(4)$ and $\operatorname{Sp}(2)$ have $\pi_{26}$. In the [motivic unstable atlas](/motivic-unstable/), two preprints of December 2026 settle Morel's question on the degree-one Hurewicz map, and a third describes $\pi_1(S^1\wedge\mathbb{G}_m^{\wedge i})$ for $i\geq3$ outside characteristic 2. Pages that cite the third say that its proofs were not checked here.
 
 The site is more careful about what it claims. A value that no source states, but that the atlas concludes from several, now says so; groups known only in part are no longer counted as known; and the [open problems](/open/) were compared with the literature up to December 2026.
 
@@ -67,7 +67,7 @@ and the next steps towards mathlib are planned (now in `research/lean-plan.md` i
 
 ## v0.7.0 — 18 December 2026, a preview
 
-Four new atlases, for the groups acting on spheres: [$\operatorname{SU}(n)$](/su/), [$\operatorname{SO}(n)$](/so/), [$\operatorname{Sp}(n)$](/sp/) and the [exceptional groups](/exceptional/). The atlas now checks its tables against long exact sequences. In [Lean](/lean/), 130 statements are proved, among them Freudenthal's suspension theorem and the first stem.
+Four new atlases, for the groups acting on spheres: [$\operatorname{SU}(n)$](/classical-su/), [$\operatorname{SO}(n)$](/classical-so/), [$\operatorname{Sp}(n)$](/classical-sp/) and the [exceptional groups](/classical-exceptional/). The atlas now checks its tables against long exact sequences. In [Lean](/lean/), 130 statements are proved, among them Freudenthal's suspension theorem and the first stem.
 
 ## v0.6.0 — 17 December 2026, a preview
 

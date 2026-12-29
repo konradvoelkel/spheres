@@ -140,7 +140,7 @@ export function glossaryHtml() {
     `mathlib or TauCeti. Each statement on an item page links its names here.</p>${pres}`
   );
 }
-// A companion (SPEC §5.6): the value of a motivic statement on TauCeti's definitions, with the
+// A companion (SPEC §8.7): the value of a motivic statement on TauCeti's definitions, with the
 // helper definitions it uses from the same file.
 const companionBlock = (c) => {
   const names = c.uses.map((u) => u.name);

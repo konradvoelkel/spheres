@@ -1,4 +1,4 @@
-"""The bounds of `scripts/tables/ext_bounds.py` (research/stem-bounds.md) against the large table. The program itself needs published
+"""The bounds of `scripts/tables/ext_bounds.py` (proofs/stem-bounds.md) against the large table. The program itself needs published
 data that are not in the repository; its blind tests run with it."""
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ def test_the_bounds_leave_room_for_the_image_of_j() -> None:
 
 
 def test_what_single_differentials_carry() -> None:
-    """The page and research/stem-bounds.md §5 name the differentials behind these bounds: a change needs a change there."""
+    """The page and proofs/stem-bounds.md §5 name the differentials behind these bounds: a change needs a change there."""
     doc = json.loads((EXT / "stem-bounds-2.json").read_text(encoding="utf-8"))
     bound = {r[0]: r[2] for r in doc["rows"]}
     assert [bound[n] for n in (94, 95, 110, 111)] == [17, 29, 23, 31]
@@ -98,13 +98,13 @@ def test_the_published_ranges() -> None:
         91: 5, 92: 5, 93: 8, 94: 7, 95: 16, 96: 10, 97: 7, 98: 6, 101: 7, 102: 9, 105: 6, 108: 3, 109: 6, 110: 12,
     }  # fmt: skip
     ends = {n: (low, high) for n, low, high in doc["rows"]}
-    # narrower by research/stems-push.md, section 18
+    # narrower by proofs/stems-push.md, section 18
     assert {n: ends[n] for n in (112, 113, 116, 119, 120, 121, 127, 128)} == {
         112: (7, 9), 113: (7, 8), 116: (8, 9), 119: (8, 14), 120: (4, 7), 121: (7, 9), 127: (18, 24), 128: (10, 20),
     }  # fmt: skip
     # and by section 22
     assert {n: ends[n] for n in (114, 115, 124, 125, 126)} == {114: (6, 8), 115: (12, 13), 124: (6, 7), 125: (2, 4), 126: (5, 8)}  # fmt: skip
-    # lower ends that need the targets below the stem counted once (research/stem-bounds.md, section 6)
+    # lower ends that need the targets below the stem counted once (proofs/stem-bounds.md, section 6)
     assert {n: ends[n][0] for n in (100, 107, 117, 129, 130, 132, 134, 135, 140, 141, 146, 147, 149, 152, 154, 157)} == {
         100: 6, 107: 7, 117: 5, 129: 14, 130: 9, 132: 4, 134: 9, 135: 14, 140: 3, 141: 6, 146: 8, 147: 8, 149: 3, 152: 8,
         154: 3, 157: 2,
@@ -132,7 +132,7 @@ def test_the_published_ranges() -> None:
 
 
 def test_the_lower_ends_from_j_and_tmf() -> None:
-    """The order of the summand of Adams times the part of tmf below a stem never exceeds the known order (research/stem-bounds.md, section 6)."""
+    """The order of the summand of Adams times the part of tmf below a stem never exceeds the known order (proofs/stem-bounds.md, section 6)."""
     known = json.loads(
         (
             EXT.parent.parent / "tests/fixtures/two_primary_orders_1_90.json"
@@ -297,7 +297,7 @@ def test_the_count_against_all_maps() -> None:
 
 
 def test_the_groups_behind_stem_94() -> None:
-    """What research/stem-bounds.md, section 6, says about the places of weight 50 in stem 94 and of the weights 55 and 54 in stem 102."""
+    """What proofs/stem-bounds.md, section 6, says about the places of weight 50 in stem 94 and of the weights 55 and 54 in stem 102."""
     with gzip.open(EXT / "motivic-c-large.csv.gz", "rt") as f:
         table = [
             (
@@ -332,7 +332,7 @@ def test_the_groups_behind_stem_94() -> None:
 
 
 def test_the_weights_behind_stem_105() -> None:
-    """What research/stem-bounds.md, section 6, says about weight 50 in stem 95 and weight 52 in stem 98."""
+    """What proofs/stem-bounds.md, section 6, says about weight 50 in stem 95 and weight 52 in stem 98."""
     with gzip.open(EXT / "motivic-c-large.csv.gz", "rt") as f:
         table = [
             (

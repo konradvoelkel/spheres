@@ -4,7 +4,7 @@
     uv run python scripts/tables/ext_d2_compare.py --ledger OUT/ledger.csv --reference DIR [--last 112] [--fixture 40 FILE]
 
 DIR holds the unpacked files of Zenodo 8021736 (`rank.csv`, `products.csv`, `d2.csv`). The ledger rests on our Ext over C, on `algnov` and on
-the two maps of the cofibre of tau; it reads no published differential, so the two sides are independent (`research/tau-multiples.md`).
+the two maps of the cofibre of tau; it reads no published differential, so the two sides are independent (`proofs/tau-multiples.md`).
 
 Ours: a free class x of `motivic-c-large.csv.gz` is a classical class, and so is tau^j x. A verdict on any tau^j x says what d_2(x) is
 classically: the free summands of d_2(tau^j x); zero for a permanent cycle, for a first differential on a later page, and where d_2 is not among

@@ -1,4 +1,4 @@
-// /new-results/: what the atlas concludes itself, for homotopy theorists (Konrad, 2026-12-27, SPEC §13.61).
+// /new-results/: what the atlas concludes itself, for homotopy theorists (Konrad, 2026-12-27, SPEC §9.18).
 // The text is web/content/new-results.md. Every count, group and list in it comes from the data. Which items count as new
 // is sorted by hand in web/content/new-results.json; an item it does not place stops the build, and so does a stem that the
 // prose names and the data no longer have.

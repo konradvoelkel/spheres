@@ -1,4 +1,4 @@
-"""Exact sequences between cells (SPEC §13.33): what three neighbouring groups say about each other.
+"""Exact sequences between cells (SPEC §3.12): what three neighbouring groups say about each other.
 
 An item of `sequences` names three groups A → B → C that follow one another, each a cell of an atlas whose indices are
 expressions in the sequence's parameters; from C the sequence goes on to A with the parameters moved by `shift` (a

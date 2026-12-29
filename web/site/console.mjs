@@ -18,7 +18,7 @@ export const ATLAS_BUTTON = {
   classical_su: ["SU(n)", "unitary"],
   classical_so: ["SO(n)", "rotations"],
   classical_sp: ["Sp(n)", "symplectic"],
-  exceptional: ["G₂ to E₈", "exceptional"],
+  classical_exceptional: ["G₂ to E₈", "exceptional"],
   motivic_sl: ["SLₙ", "motivic"],
   motivic_sp: ["Spₙ", "motivic"],
   motivic_spin: ["Spinₙ", "motivic"],
@@ -45,7 +45,7 @@ const GROUP_PLACE = {
   classical_su: [1, 3],
   classical_so: [2, 3],
   classical_sp: [3, 3],
-  exceptional: [4, 3],
+  classical_exceptional: [4, 3],
 };
 
 const BASE_BUTTON = {
@@ -145,7 +145,7 @@ export function consoleBar(a) {
   );
 }
 
-// The coefficients toggle (SPEC §13.15; Konrad, 2026-12-04: "a toggle to rationalize, localize and complete the groups at
+// The coefficients toggle (SPEC §9.9; Konrad, 2026-12-04: "a toggle to rationalize, localize and complete the groups at
 // primes"): ℤ · ℚ · ℤ₍ₚ₎ · ∧ₚ · [1/char], with the prime p chosen beside them. The integral view is the default.
 // Each button says in words what it does (M10: "∧ₚ" alone was cryptic); the symbol stays on its first line.
 const COEF_BUTTONS = [
@@ -211,11 +211,11 @@ export const ATLAS_PRIMES = new Map(
 
 // What an atlas looks like in its default view: the console shows it while the pointer is on its button. One copy
 // of every atlas on every explorer page, values typeset once and shared (PH), a few kB compressed.
-// A localized value (SPEC §13.11): the short mark in the cell and the words for screen readers and the drawer.
+// A localized value (SPEC §4.9): the short mark in the cell and the words for screen readers and the drawer.
 const SUBDIGITS = "₀₁₂₃₄₅₆₇₈₉";
 export function locMark(loc) {
   if (!loc) return null;
-  // completed at ℓ and η (SPEC §13.29): its own mark, never read as the ℓ-completion
+  // completed at ℓ and η (SPEC §4.13): its own mark, never read as the ℓ-completion
   if (loc.kind === "completion" && loc.eta) {
     const p = String(loc.at);
     return {
@@ -239,7 +239,7 @@ export function locMark(loc) {
   }
   if (loc.kind === "rationalization")
     return { m: "ℚ", k: "rationalization", w: "rationalized value (⊗ ℚ), not the integral group" };
-  // fixed primes inverted (SPEC §13.41): [2, 3] is ⊗ ℤ[1/6], the components at the primes ≥ 5 together
+  // fixed primes inverted (SPEC §2.6): [2, 3] is ⊗ ℤ[1/6], the components at the primes ≥ 5 together
   if (Array.isArray(loc.at)) {
     const n = loc.at.reduce((x, y) => x * y, 1);
     const ps = loc.at.join(" and ");
@@ -260,7 +260,7 @@ export function locMark(loc) {
 // 2026-12-04: "cells shown" counted every cell of the window, linked or empty).
 // Only a whole, integral value counts as "a value"; a p-primary or otherwise localized one and one with an unknown part
 // are "known in part" (SEO audit 2026-12-22: /classical-unstable/ advertised its whole grid, 2,625 groups, where 1,200 have
-// one). Open groups and those known only rationally are counted apart (SPEC §13.43): "known in part" held every cell with
+// one). Open groups and those known only rationally are counted apart (SPEC §5.5): "known in part" held every cell with
 // anything at all.
 const views = (c) =>
   Object.values(c.view || {})

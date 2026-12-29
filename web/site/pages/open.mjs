@@ -67,7 +67,7 @@ const itemLi = (it) => {
 };
 // How many problems have one of the given statuses.
 const problemCount = (s) => PROBLEMS.filter((p) => s.includes(p.status)).length;
-// Beside each open cell, the wild guess the explorer's drawer shows for it (Konrad, 2026-12-06; SPEC §13.22):
+// Beside each open cell, the wild guess the explorer's drawer shows for it (Konrad, 2026-12-06; SPEC §9.12):
 // guessFor, the same rule and the same reason, per base; bases with the same guess share a line. A conjectured cell has a
 // value of its own, so it gets no guess, as in the explorer.
 function openGuess(c) {

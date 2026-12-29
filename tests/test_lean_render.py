@@ -1,4 +1,4 @@
-"""Rendering values, cells and conditions as Lean (SPEC §15.5)."""
+"""Rendering values, cells and conditions as Lean (SPEC §8.4)."""
 
 from __future__ import annotations
 
@@ -117,7 +117,7 @@ def test_open_and_free_text_values_have_no_statement() -> None:
 
 
 def test_bounds_become_injections_and_surjections() -> None:
-    # SPEC §2.3.1: `contains A` is an injection A → G, `surjects_onto A` a surjection G → A
+    # SPEC §3.4: `contains A` is an injection A → G, `surjects_onto A` a surjection G → A
     v = domain.Value(
         "?",
         "?",
@@ -533,7 +533,9 @@ def test_exceptional_groups_with_a_definition_are_stated() -> None:
     )
     for n, name in ((6, "E6Pi"), (7, "E7Pi"), (8, "E8Pi")):
         cells = [
-            b for b in blocks if b.atlas == "exceptional" and f".n{n}_" in b.key
+            b
+            for b in blocks
+            if b.atlas == "classical_exceptional" and f".n{n}_" in b.key
         ]
         assert cells and all(name in b.statement for b in cells)
     assert not {s.key for s in skipped if s.category == "exceptional"}
@@ -646,7 +648,7 @@ def test_the_groups_with_an_involution_are_stated_on_their_c2_spaces() -> None:
 
 
 def test_an_item_about_the_stable_row_is_stated_on_the_stable_group() -> None:
-    """`n >= 1000` is the row n = ∞ (SPEC §13.36), not every large n, at which the item would be false."""
+    """`n >= 1000` is the row n = ∞ (SPEC §2.11), not every large n, at which the item would be false."""
     by = {b.key: b for b in L.inventory(DOM, PLAIN)[0]}
     rule = by["c2spin_stable_weight_0"]
     assert "1000" not in rule.binders + rule.statement
@@ -773,7 +775,7 @@ def test_the_sheaves_of_motivic_cohomology() -> None:
 
 def test_rational_and_completed_values_that_are_symbols() -> None:
     """K-theory in one Adams weight is rational motivic cohomology by the vocabulary; ℚ needs no tensor product; the
-    completed value is lim A/2ⁿ, since a uniquely divisible part of A would survive in A ⊗ ℤ₂ (SPEC §13.40)."""
+    completed value is lim A/2ⁿ, since a uniquely divisible part of A would survive in A ⊗ ℤ₂ (SPEC §2.8)."""
     blocks, skipped = L.blocks(DOM, PLAIN)
     by = {b.key: b.statement for b in blocks}
     assert by["dfjk_rational_stems_fields"] == (
@@ -952,7 +954,7 @@ def test_every_bound_variable_has_its_own_name() -> None:
 
 
 def test_fixed_primes_inverted_on_a_motivic_atlas() -> None:
-    """F[1/N] is F ⊗ ℤ[1/N] for every sheaf of abelian groups (SPEC §5.7); an extension inside the value is a
+    """F[1/N] is F ⊗ ℤ[1/N] for every sheaf of abelian groups (SPEC §8.3); an extension inside the value is a
     sheaf between the localized ends."""
     by = {b.key: b for b in L.inventory(DOM, PLAIN)[0]}
     away = "(Localization.Away (3 : ℤ))"
@@ -970,7 +972,7 @@ def test_fixed_primes_inverted_on_a_motivic_atlas() -> None:
 
 
 def test_the_order_of_a_two_primary_group_is_stated() -> None:
-    """`bounds.order` (SPEC §2.3.2) on an item completed at 2: the number of elements of G ⊗ ℤ_[2]. Beside another
+    """`bounds.order` (SPEC §3.5) on an item completed at 2: the number of elements of G ⊗ ℤ_[2]. Beside another
     bound both are stated; an infinite cell, another prime and an integral item have no such statement."""
     by = {b.key: b.statement for b in L.inventory(DOM, PLAIN)[0]}
     assert by["classical_stable_pi_95_two_primary_order"] == (
@@ -1302,7 +1304,7 @@ def test_motivic_cells_below_the_abelian_level_compare_with_underlying_sheaves()
 
 
 def test_eta_periodization_after_completion_is_eta() -> None:
-    # §13.19: on a region closed under (s, w) ↦ (s + 1, w + 1) the periodization is an isomorphism exactly
+    # §4.10: on a region closed under (s, w) ↦ (s + 1, w + 1) the periodization is an isomorphism exactly
     # when η is; stated on every 2-completion of the sphere (`completedEta`, Interface/Motivic.lean)
     blocks, _ = L.inventory(DOM, PLAIN)
     eta = {b.key: b for b in blocks}["gheorghe_isaksen_eta_local"]

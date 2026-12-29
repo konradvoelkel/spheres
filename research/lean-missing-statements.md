@@ -33,7 +33,7 @@ Another 17 items about split exceptional groups also need a symbol or a map of t
 
 ### 2. Known orders, and other renderings (182): done
 
-Built on 2026-12-27. SPEC §5.7 has the rules. The generator now counts 7961 statements and 460 items without one, 4 of these with an open value.
+Built on 2026-12-27. SPEC §8.3 has the rules. The generator now counts 7961 statements and 460 items without one, 4 of these with an open value.
 
 - **Orders (171):** $G\otimes\mathbb{Z}_2$ has $2^e$ elements, $e$ known or in a range. The group stays open. The stems 96, 98 and 108 had a statement for another bound before, and it now has the order too. `Theory/Foundations/PadicTensor.lean` proves that for a finite group this number is the order of the 2-primary part.
 - **Direct sums of homotopy sheaves (4), bounds on sheaves of groups (2):** `Theory/Motivic/SheafProducts.lean`.
@@ -49,7 +49,7 @@ Built on 2026-12-27. The generator now counts 7971 statements and 450 items with
 
 ### 4. Complex realization of split groups (8): done
 
-Built on 2026-12-28; SPEC §5.1.9 has the maps. The generator now counts 8046 statements and 471 items without one, 4 of these with an open value, on the data of v0.11.0.
+Built on 2026-12-28; `lean/DEFINITIONS.md` §9 has the maps. The generator now counts 8046 statements and 471 items without one, 4 of these with an open value, on the data of v0.11.0.
 
 - **The maps:** `Theory/Realization/GroupRealization.lean` realizes a motivic space $U\mapsto G(\mathcal{O}(U))$ for a continuous map $G(\mathbb{C})\to K$. The maps to $\operatorname{SU}(n)$, $\operatorname{Sp}(n)$, $\operatorname{SO}(n)$ and the compact $G_2$ are the unitary factors of the polar decomposition (`CompactRetraction.lean`, `SpinRetraction.lean`, `G2Retraction.lean`). None of them is a hypothesis.
 - **The kernel:** five items say that it is uniquely divisible, and so do their statements (`UniquelyDivisible`).
@@ -57,7 +57,7 @@ Built on 2026-12-28; SPEC §5.1.9 has the maps. The generator now counts 8046 st
 
 ### 5. Groups with an involution (27, done)
 
-Built on 2026-12-28; SPEC §5.1.3 has the definitions. The generator now counts 8073 statements and 444 items without one, 4 of these with an open value.
+Built on 2026-12-28; `lean/DEFINITIONS.md` §3 has the definitions. The generator now counts 8073 statements and 444 items without one, 4 of these with an open value.
 
 - **$\operatorname{Spin}(n)$:** the involution lies over the conjugation by a diagonal matrix with $\lfloor n/2\rfloor$ signs $-1$ (`EquivariantSpin.lean`).
 - **$G_2$ to $E_8$:** one antilinear map of the complex octonions, whose fixed points are the split octonions, gives all five involutions (`EquivariantExceptional.lean`). The dimensions of the fixed Lie algebras are 6, 24, 36, 63, 120 (`lean/numerics/split_involutions.py`), which alone picks out the split form.
@@ -68,7 +68,7 @@ Built on 2026-12-28; SPEC §5.1.3 has the definitions. The generator now counts 
 
 ### 6. Cokernel sheaves of the first unstable groups (13, done)
 
-Built on 2026-12-28; SPEC §5.1 and §5.7 have the definitions. The generator now counts 8086 statements and 431 items without one, 4 of these with an open value.
+Built on 2026-12-28; SPEC §8.1 and §8.3 have the definitions. The generator now counts 8086 statements and 431 items without one, 4 of these with an open value.
 
 - **The cokernels:** $\mathbf{S}_n$, $\mathbf{T}_n$, $\mathbf{D}_m$ and $\mathbf{D}'_m$ are cokernels of $\pi_i(G)\to\pi_i(G/H)$, like $\mathbf{T}'_n$ (`FirstUnstableSheaves.lean`), so no Chern class or boundary map is needed. Contraction is a functor of sheaves (`Contraction.lean`).
 - **The unit $K^{MW}_4\to GW^4_4$** is not constructed. The statement asks for a homomorphism whose contraction is an isomorphism, which fixes the cokernel.
@@ -78,7 +78,7 @@ Built on 2026-12-28; SPEC §5.1 and §5.7 have the definitions. The generator no
 
 ### 7. Motivic cohomology sheaves (114, done)
 
-Built on 2026-12-28; SPEC §5.1.3 has the definition, [motivic-cohomology-sheaves.md](motivic-cohomology-sheaves.md) the reasons for it. The generator now counts 8278 statements and 306 items without one, 4 of these with an open value.
+Built on 2026-12-28; `lean/DEFINITIONS.md` §3 has the definition, [motivic-cohomology-sheaves.md](motivic-cohomology-sheaves.md) the reasons for it. The generator now counts 8278 statements and 306 items without one, 4 of these with an open value.
 
 - **The definition:** Grayson's complexes of projective modules with commuting automorphisms, not the finite correspondences of the sources (Konrad's decision). Suslin's theorem connects the two; it is named, not proved and not assumed.
 - **Items:** those with `Hsheaf`, `Hsheaf3`, `Hsheaf5`, `Hsheaf7` and the two with `Hmot`, the group over the base field.
@@ -88,7 +88,7 @@ Built on 2026-12-28; SPEC §5.1.3 has the definition, [motivic-cohomology-sheave
 
 ### 8. $K^{\mathrm{ind}}$ and its relatives (31, 27 done)
 
-Built on 2026-12-28; SPEC §5.1 has the definition. The generator now counts 8155 statements and 418 items without one, 4 of these with an open value.
+Built on 2026-12-28; SPEC §8.1 has the definition. The generator now counts 8155 statements and 418 items without one, 4 of these with an open value.
 
 - **The definition:** $\mathbf{K}^{\mathrm{ind}}_n$ is the cokernel of $\mathbf{K}^M_n\to\mathbf{K}^Q_n$. A cokernel depends only on the image, here the subgroup generated by the products of $n$ units (`UnitSymbols.lean`). So the Steinberg relation, which this plan had asked for, is not needed: with multilinearity it says that the products come from $\mathbf{K}^M_n$, not what they generate. It is neither proved nor assumed.
 - **The product with a unit** $a$ comes from the automorphism $a$ of the identity functor of the free modules, which gives a homotopy from the identity of $BQ$ to itself (`SelfHomotopy.lean`).
@@ -99,7 +99,7 @@ Built on 2026-12-28; SPEC §5.1 has the definition. The generator now counts 815
 
 ### 9. ko, ku and the $K(1)$-local sphere (35, done)
 
-Built on 2026-12-29; SPEC §5.1.1 has the definitions.
+Built on 2026-12-29; `lean/DEFINITIONS.md` §1 has the definitions.
 
 - **The definitions:** spectra, not the groups $\widetilde{KO}(S^k)$, because the unit maps need them. ko and ku by Segal's orthogonal lines with labels in a sphere; the $K(1)$-local sphere by its universal property. The fibre of $\psi^g-1$, which this plan had asked for, is not needed, and no theorem has to be assumed.
 - **Proved:** the sphere spectrum has the stable stems as homotopy groups; the groups of the $K(1)$-local sphere and the unit map do not depend on the localization chosen.
@@ -110,11 +110,11 @@ Built on 2026-12-29; SPEC §5.1.1 has the definitions.
 ### 10. Maps after completion (14), and the stable $J$ (2, done)
 
 - **Items:** `dugger_isaksen_*`, `heller_ormsby_p_complete_*`, `bgi_*`, `stahn_tau_local_betti_*`, `gheorghe_isaksen_tau_local_betti` (14); `j_so_injective`, `j_so_surjective`.
-- **Done (2026-12-29):** the 14 realization items are stated on completed spheres, through the right adjoint of realization (SPEC §5.1.9); `j_so_injective` and `j_so_surjective` with `JSuspension.stableJHom`. The four τ-local items say less than the entry: multiplication by $\tau$ is not stated.
+- **Done (2026-12-29):** the 14 realization items are stated on completed spheres, through the right adjoint of realization (`lean/DEFINITIONS.md` §9); `j_so_injective` and `j_so_surjective` with `JSuspension.stableJHom`. The four τ-local items say less than the entry: multiplication by $\tau$ is not stated.
 
 ### 11. Single symbols (6, 4 done)
 
-Built on 2026-12-29; SPEC §5.1 and §13.40 have the readings. No statement got a hypothesis.
+Built on 2026-12-29; SPEC §8.1 and §2.8 have the readings. No statement got a hypothesis.
 
 - **Done:** `rondigs_eta_periodic_char2`, by a Witt sheaf of symmetric bilinear forms that needs no assumption on $2$; `dfjk_rational_stems_fields`, since the vocabulary defines `KadamsQ` as rational motivic cohomology; `dfjk_rational_stems_spec_z`; `ormsby_padic_stem_minus_two`, with the motivic cohomology group completed $2$-adically.
 - **Left:** `rondigs_spec_z_first_stem`, `rondigs_char2_first_stem`. Their $\mathbf{kq}$ is built on homotopy symmetric forms (Calmès–Harpaz–Nardin), which Lean does not have. A named hypothesis does not help: it would have to say which spectrum is meant.

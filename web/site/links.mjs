@@ -91,7 +91,7 @@ export function kindOf(id) {
   if (sequences[id]) return ["sequence", sequences[id]];
   return [null, null];
 }
-/** A note and a map between atlases have a page each (SPEC §13.50); a map's rules are sections of its page. */
+/** A note and a map between atlases have a page each (SPEC §9.15); a map's rules are sections of its page. */
 export const noteUrl = (id) => `/notes/${id}/`;
 export const mapUrl = (id) => `/maps/${id}/`;
 export function itemUrl(id) {
@@ -123,7 +123,7 @@ export function itemLink(id) {
   const n = NOTES_BY_ID[id];
   const pb = !it && !n && PROBLEMS_BY_ID[id];
   if (pb) return `<a href="${problemUrl(id)}" title="${esc(id)}">${inline(pb.title, id)}</a>`;
-  // `conditional_on` may name a machine effort (SPEC §13.27): link its row.
+  // `conditional_on` may name a machine effort (SPEC §5.4): link its row.
   const ef = !it && !n && (B.efforts || []).find((x) => x.id === id);
   if (ef) return `<a href="${esc(effortUrl(ef))}" title="${esc(id)}">${inline(ef.title, id)}</a>`;
   if (!it && !n) return `<code>${esc(id)}</code>`;
@@ -132,7 +132,7 @@ export function itemLink(id) {
 
 // A settled problem has its history on a page of its own (Konrad, 2026-12-23); /open/ keeps its anchor, on a line that links there.
 export const SOLVED_PATH = "/open/solved/";
-// What is known about the groups that are not determined, a page of its own (SPEC §13.50); /open/ keeps the count per atlas.
+// What is known about the groups that are not determined, a page of its own (SPEC §9.15); /open/ keeps the count per atlas.
 export const GROUPS_PATH = "/open/groups/";
 export const isSettled = (p) => p.status === "proved" || p.status === "refuted";
 export const problemUrl = (id) => `${isSettled(PROBLEMS_BY_ID[id]) ? SOLVED_PATH : "/open/"}#problem-${id}`;

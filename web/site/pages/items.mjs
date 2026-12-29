@@ -464,7 +464,7 @@ for (const t of B.tables) {
   if (LEAN_PAGE.has(t.id)) tableLeanPage(t);
 }
 
-/** What a base rule does (SPEC §13.29), as HTML: from which base, at which localization, how the values arrive. */
+/** What a base rule does (SPEC §4.13), as HTML: from which base, at which localization, how the values arrive. */
 function baseRuleFacts(r) {
   if (r.integral)
     return (
@@ -491,7 +491,7 @@ function baseRuleFacts(r) {
     "Where that base has its own value at this localization, nothing is carried (the validator compares the two, W065)."
   );
 }
-/** Up to 12 of the cells a base rule filled, as links into the explorer, and how many more (SPEC §13.29). */
+/** Up to 12 of the cells a base rule filled, as links into the explorer, and how many more (SPEC §4.13). */
 function baseRuleCells(r) {
   const cs = r.cells_carried || [];
   if (!cs.length) return "";
@@ -506,7 +506,7 @@ function baseRuleCells(r) {
     .join(", ");
   return `: ${shown}${cs.length > 12 ? ` and ${cs.length - 12} more` : ""}`;
 }
-/** What an exponent rule says (SPEC §2.4.1), as HTML: "3^e kills the 3-primary part, e = n - 1". */
+/** What an exponent rule says (SPEC §4.2), as HTML: "3^e kills the 3-primary part, e = n - 1". */
 function exponentFacts(r) {
   const x = r.exponent;
   if (x.bound === "unnamed") {

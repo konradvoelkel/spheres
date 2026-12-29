@@ -138,7 +138,7 @@ PROPERTY = {
     "surjective": "Function.Surjective ({f})",
     "split_surjective": "∃ g : {b} →+ {a}, ({f}).comp g = AddMonoidHom.id _",
     "nonzero": "({f}) ≠ 0",
-    # the image lies in n · B (SPEC §13.12)
+    # the image lies in n · B (SPEC §4.8)
     "image_in": "∀ x : {a}, ∃ y : {b}, ({f}) x = ({n} : ℤ) • y",
     # the map induces A ⊗ ℤ_ℓ ≅ B
     "completion": (
@@ -381,7 +381,7 @@ def map_statement(
         raise Unexpressible(
             f"index {ctx.fld} clashes with the base field", "name"
         )
-    one = (fk == "exceptional" or m.id in ONE_GROUP) and re.fullmatch(
+    one = (fk == "classical_exceptional" or m.id in ONE_GROUP) and re.fullmatch(
         r"n == (\d+)(?: and (.+))?", mr.where
     )
     where, target = _one_row(mr, m.kind, fk)

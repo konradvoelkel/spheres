@@ -196,7 +196,7 @@ noncomputable def motivicStabSet (k : Type u) [CommRing k] (p q a b : ℕ) (s w 
     s w (by omega) hw
 
 /-- `π_m(𝟙_k[η⁻¹])`, the `m`-th homotopy sheaf of the η-periodic motivic sphere, for every integer
-`m`: with `η` inverted, `π_{s,w}` depends only on the Milnor–Witt stem `m = s - w` (SPEC §13.16).
+`m`: with `η` inverted, `π_{s,w}` depends only on the Milnor–Witt stem `m = s - w` (SPEC §2.7).
 `etaPeriodicPi` (`AtlasOfSpheres/Theory/Motivic/EtaMotivic.lean`): the colimit of sheaves `π_{a,b}(S^{2M,M})` with
 `a - b - M = m` along the `ℙ¹`-suspension followed by `η`, where `η` is
 `x ↦ μ^* x - p₁^* x - p₂^* x` on the `𝔾ₘ`-loops (`μ` the multiplication, `p₁`, `p₂` the projections
@@ -310,7 +310,7 @@ def ContainsQuadClosedSubfield (k : Type u) [Field k] : Prop :=
 
 /-- `k` contains an algebraically closed subfield. In characteristic `0` this says that `k` contains
 an algebraic closure of `ℚ`, the hypothesis of the atlas's own values of `SL_n` in weight `n + 2`
-(`research/motivic-groups-next-weight.md`). A real definition. -/
+(`proofs/motivic-groups-next-weight.md`). A real definition. -/
 def ContainsAlgClosedSubfield (k : Type u) [Field k] : Prop :=
   ∃ K : Subfield k, IsAlgClosed K
 

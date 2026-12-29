@@ -1,4 +1,4 @@
-"""The write path (SPEC §14): store, limits, public API, Claude drafting (fake client only),
+"""The write path (SPEC §11): store, limits, public API, Claude drafting (fake client only),
 moderation, publisher. No test talks to the network or to the Claude API."""
 
 from __future__ import annotations
@@ -312,7 +312,7 @@ def test_submit_rate_limit(api: tuple[str, Store, web.App]) -> None:
 
 
 def test_report_a_mistake(api: tuple[str, Store, web.App]) -> None:
-    """SPEC §14.3: the same form and queue; only here may the reference be missing."""
+    """SPEC §11.3: the same form and queue; only here may the reference be missing."""
     base, store, _ = api
     report = {
         "about": "mistake",
@@ -731,7 +731,7 @@ def test_publisher_commits_pushes_and_builds(
         and built.exists()
     )
     assert "test_pi_4_0_of_s_3_2" in git(origin, "show", "main:data/atlas.yaml")
-    # the new entry's Lean statement is in the same commit (SPEC §15.5)
+    # the new entry's Lean statement is in the same commit (SPEC §8.4)
     changed = git(origin, "show", "--name-only", "--format=", "main")
     assert "lean/AtlasOfSpheres/Unstable/S_3_2.lean" in changed, changed
     assert "theorem test_pi_4_0_of_s_3_2" in git(

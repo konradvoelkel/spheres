@@ -18,7 +18,7 @@ export const atlases = byId(B.atlases),
 export const tables = byId(B.tables),
   mapRules = byId(B.map_rules),
   sequences = byId(B.sequences);
-// An entry that a newer one `supersedes` (SPEC §13): out of the grids already (scripts/atlas/model.py active_entries);
+// An entry that a newer one `supersedes` (SPEC §1.2): out of the grids already (scripts/atlas/model.py active_entries);
 // its page stays, says so under its heading and stays out of search (SEO audit 2026-12-07: "π₈₂ˢ not determined" was
 // indexed with no pointer to the complete value).
 export const SUPERSEDED_BY = Object.fromEntries(B.entries.filter((e) => e.supersedes).map((e) => [e.supersedes, e.id]));
@@ -80,15 +80,15 @@ export const CELL_OF = new Map(
   ),
 );
 
-// ---------- notes (SPEC §13.9): numerology and interpretation, attached to cells ----------
+// ---------- notes (SPEC §9.6): numerology and interpretation, attached to cells ----------
 export const NOTES = B.notes || [];
 export const NOTES_BY_ID = byId(NOTES);
 
-// ---------- problems (SPEC §13.13): no cell of their own, a dated history; on /open/ and in the drawer ----------
+// ---------- problems (SPEC §3.15): no cell of their own, a dated history; on /open/ and in the drawer ----------
 export const PROBLEMS = B.problems || [];
 export const PROBLEMS_BY_ID = byId(PROBLEMS);
 
-// ---------- errata (SPEC §13.14): mistakes in the literature, attached to cells ----------
+// ---------- errata (SPEC §5.8): mistakes in the literature, attached to cells ----------
 export const ERRATA = B.errata || [];
 export const ERRATA_BY_ID = byId(ERRATA);
 
@@ -100,7 +100,7 @@ export const ERRATA_BY_ID = byId(ERRATA);
 export const GU = atlases.classical_unstable,
   GS = atlases.classical_stable;
 
-// ---------- efforts (SPEC §13.17): formalizations elsewhere and computational tools ----------
+// ---------- efforts (SPEC §3.16): formalizations elsewhere and computational tools ----------
 export const EFFORTS = B.efforts || [];
 
 // The literature campaign's leftovers as a download for helpers and their agents (Konrad, 2026-12-07: a data file,

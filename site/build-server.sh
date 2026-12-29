@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 docroot=${1:?usage: site/build-server.sh DOCROOT [LEAN_AUDIT]}
-audit=${2:-$docroot/lean-audit.json}
+audit=${2:-$docroot/data/lean-audit.json}
 mkdir -p build
 rm -f build/lean-audit.json
 if [ -f "$audit" ]; then cp "$audit" build/lean-audit.json; fi
@@ -24,7 +24,7 @@ fi
 # the imprint data (gitignored in the repository): the role spheres writes it outside the clone
 export SITE_LOCAL_ENV=${SITE_LOCAL_ENV:-/etc/spheres/site.local.env}
 site/build.sh
-for f in index.html atlas.json assets/style.css index.html.br; do
+for f in index.html data/atlas.json assets/style.css index.html.br; do
   [ -f "dist/$f" ] || { echo "build-server.sh: dist/$f missing" >&2; exit 1; }
 done
 # first the new scripts, styles and data, whose names carry a hash, then the pages that name them, last what is no longer used

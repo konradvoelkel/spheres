@@ -170,7 +170,7 @@ def documents(
             "title": f"{bundle['title']}: {title}",
             "license": bundle["license"],
             "citation": bundle["citation"],
-            "items": f"{origin}/atlas.json",
+            "items": f"{origin}/data/atlas.json",
             "page": f"{origin}{path}",
             "kind": kind,
         }

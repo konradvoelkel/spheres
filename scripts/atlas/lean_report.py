@@ -1,4 +1,4 @@
-"""What the Lean track holds, for the site's /lean/ page and the item pages (SPEC §5.5).
+"""What the Lean track holds, for the site's /lean/ page and the item pages (SPEC §8.9).
 
 Computed by the same code that writes the stubs (`lean.inventory`): every statement with its item,
 file and the placeholders it needs, every item without a statement with the reason (`skipped`; an
@@ -230,7 +230,7 @@ _COMPANION_OF = re.compile(
 
 
 def companions(text: str) -> list[dict[str, Any]]:
-    """The theorems of the non-generated `Companions.lean` (SPEC §5.6), in file order: each with the
+    """The theorems of the non-generated `Companions.lean` (SPEC §8.7), in file order: each with the
     atlas items its doc string's line "Companion of: `id`, `id`" names, its text without that line,
     and the file's other declarations it uses (as text, closed under their own code)."""
     decls = adapter_decls(text)
@@ -279,7 +279,7 @@ def toolchain(lean_dir: Path) -> dict[str, str]:
     return {
         "lean": tc.rpartition(":")[2],
         "lean_toolchain": tc,
-        # mathlib comes through TauCeti's manifest (SPEC §5.4): its rev there is a branch
+        # mathlib comes through TauCeti's manifest (SPEC §8.8): its rev there is a branch
         "mathlib": ml.get("inputRev") or "",
         "mathlib_commit": ml["rev"],
         "tauceti": tauceti.get("inputRev") or "",
@@ -339,7 +339,7 @@ def audit_from_proved(
     or with one older than the Lean files, drew another site (2026-12-19, Konrad: "for real"). `proved.txt` is tracked,
     and every Lean build checks it against `#print axioms` (`sync_lean_stubs.py --status-from-lean` fails on any
     difference), so it says the same as the audit. A proved declaration is listed with Lean's three standard axioms, an
-    upper bound of what it uses; `/lean-audit.json` has the exact lists where the audit ran."""
+    upper bound of what it uses; `/data/lean-audit.json` has the exact lists where the audit ran."""
     proved = set(read_proved(lean_dir))
     blocks, _ = L.inventory(dom, plain)
     return {
@@ -554,7 +554,7 @@ def report(
         "skipped": skips,
         # open values without a bound: nothing to state, so not among the skipped
         "open": open_rows,
-        # placeholder-free statements of the values, on TauCeti's definitions (SPEC §5.6)
+        # placeholder-free statements of the values, on TauCeti's definitions (SPEC §8.7)
         "companions": _companions(
             lean_dir,
             {b.item for b in blocks} | {s.item for s in skipped},

@@ -612,7 +612,7 @@ inputs:
     kind: print, linearity, table; twelve lines ours
     claim: 'These 89 differentials have an image of order 3 to the listed rank. 77 are products of six printed differentials with permanent cycles, or sums of such; six follow by division, three by the product rule with beta_{3/3}, three by a count of ranks.'
     sources:
-      - {ref: 'this atlas', locator: 'research/conditional-three-primary.csv, a reason and a source for each line; the ledger of research/stems-push.md §7'}
+      - {ref: 'this atlas', locator: 'research/conditional-three-primary.csv, a reason and a source for each line; the ledger of proofs/stems-push.md §7'}
       - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: '4.4.22; p. 280; Theorem 7.5.3, for eta_3'}
       - {ref: 'Belmont, Shimomura, arXiv 2109.01059v2', locator: 'Table 1 (p. 7), Lemma 3.4 (p. 8)'}
     checked:
@@ -630,7 +630,7 @@ inputs:
     kind: print, table
     claim: 'These 22 differentials are zero, because the whole group at the source consists of permanent cycles: image of J (9), beta_{9/8}, beta_{9/6}, x_153, beta_10 and products (9).'
     sources:
-      - {ref: 'this atlas', locator: 'research/conditional-three-primary.csv, a reason and a source for each line; the ledger of research/stems-push.md §7'}
+      - {ref: 'this atlas', locator: 'research/conditional-three-primary.csv, a reason and a source for each line; the ledger of proofs/stems-push.md §7'}
       - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 5.3.7(a) (p. 167); Table A3.4'}
       - {ref: 'Belmont, Shimomura, arXiv 2109.01059v2', locator: 'Theorem 5.1 (pp. 2 and 15), Lemma 4.3 (p. 13), Lemmas 3.3 and 3.4 (p. 8)'}
       - {ref: 'Wan, arXiv 2611.26621', locator: 'Theorem 1.1, for x_153; as the ledger cites it, no copy at hand'}
@@ -693,7 +693,7 @@ inputs:
     kind: ours, from print
     claim: 'In 15 stems every surviving class in the lower listed filtration is detected by an element killed by 3.'
     sources:
-      - {ref: 'this atlas', locator: 'research/conditional-three-primary.csv, a reason and a source for each line; the ledger of research/stems-push.md §7'}
+      - {ref: 'this atlas', locator: 'research/conditional-three-primary.csv, a reason and a source for each line; the ledger of proofs/stems-push.md §7'}
       - {ref: 'Belmont, Shimomura, arXiv 2109.01059v2', locator: 'Lemma 4.3 (p. 13), for beta_{9/j} from S/3; Lemma 5.6 (p. 17)'}
       - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 2.3.4(a) and (c) (p. 54); Table A3.4'}
       - {ref: 'Wan, arXiv 2611.26621', locator: 'Theorem 1.1, for x_153; as the ledger cites it, no copy at hand'}
@@ -790,7 +790,7 @@ inputs:
     kind: ours, from standard facts
     claim: 'Let the lift of a class a to the quotient of two steps of the tower be given. If h_0 a is not zero on page 2 and a permanent cycle, then twice the lift is, up to an element of the next filtration, the image of a homotopy element. For the stem 108: a = x_{108,6}, h_0 a is the one class of (108,7), and twice the lift stands for it.'
     sources:
-      - {ref: 'this atlas', locator: 'research/stems-push.md, section 12, the lemma and its proof'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md, section 12, the lemma and its proof'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_basis.csv and _relations.csv: h_0 x_{108,6} is the basis element of (108,7)'}
     checked:
       by: a fourth fresh agent (claude-opus-5-6)
@@ -805,7 +805,7 @@ inputs:
     kind: ours, from standard facts
     claim: 'The boundary y of the lift of a is detected by b = d_2(a). If 2y = 0, then y lifts to S/2 smash the tower, and the lift is detected by a permanent cycle of S/2 that goes to b on the top cell; it is not zero because b is not. For the stem 108: b = h_0 x_{107,7} in (107,8), and the class of S/2 is in (108,8), written (107,8) in Lean.'
     sources:
-      - {ref: 'this atlas', locator: 'research/stems-push.md, section 12, the lemma and its proof'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md, section 12, the lemma and its proof'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (108,6): d_2 of the class 0 is the class of (107,8)'}
     checked:
       by: a fourth fresh agent (claude-opus-5-6)
@@ -945,7 +945,7 @@ inputs:
     claim: 'h_2 g_3 in (95,5) is a permanent cycle. The table of Lin, Wang and Xu leaves one differential open, a d_11 to (94,16). Over C the class has a lift of weight 50, and Ext over C is zero in (94,16) in weight 50. So it is enough that the lift reaches this page in weight 50; the places with tau-torsion before are looked at one by one, with the table of the cofibre of tau.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (95,5), base 1: open, level 9989'}
-      - {ref: 'this atlas', locator: 'data/ext/motivic-c-large.csv.gz, stem 94; research/stems-push.md; the reasoning of a second reader of the stem 105'}
+      - {ref: 'this atlas', locator: 'data/ext/motivic-c-large.csv.gz, stem 94; proofs/stems-push.md; the reasoning of a second reader of the stem 105'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
@@ -1834,14 +1834,14 @@ inputs:
     kind: ours, from tables over C; table
     claim: 'x_{103,7} is a permanent cycle, by its weight and the table of the cofibre of tau; the other class of (103,7) is hit by a d_2.'
     sources:
-      - {ref: 'this atlas', locator: 'research/stem-bounds.md §6 (stem 103); data/ext/motivic-c-large.csv.gz'}
+      - {ref: 'this atlas', locator: 'proofs/stem-bounds.md §6 (stem 103); data/ext/motivic-c-large.csv.gz'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (103,7): base 0 of level 9995, base 1 of level 2'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
       statement: '424afa259db1'
       verdict: confirmed
-      read: 'research/stem-bounds.md section 6, paragraphs "Three more permanent cycles" and "Stem 103"; motivic-c-large.csv.gz at (103,7), (102,9) to (102,17), (101,14) to (101,19); algnov-180.csv, stems 101 to 103, weights 53 to 57; caches/novikov-prototype/out/ctau-stem112 (maps.csv, differentials.csv, permanent.csv) and stems-push/data/engine/e112/ledger.csv at the same places; S0_AdamsE2_ss.csv, stems 102 and 103'
+      read: 'proofs/stem-bounds.md section 6, paragraphs "Three more permanent cycles" and "Stem 103"; motivic-c-large.csv.gz at (103,7), (102,9) to (102,17), (101,14) to (101,19); algnov-180.csv, stems 101 to 103, weights 53 to 57; caches/novikov-prototype/out/ctau-stem112 (maps.csv, differentials.csv, permanent.csv) and stems-push/data/engine/e112/ledger.csv at the same places; S0_AdamsE2_ss.csv, stems 102 and 103'
       note: 'By an argument of the atlas; the cited files do not contain all of its input. The table leaves only d_5 to (102,12), d_6 to (102,13) and d_10 to (102,17); everything else in stem 102 is gone on the page in question. The lift has weight 55. d_5: a value with class 1 alone supports a d_2; class 2 is killed by tau, so it is zero classically; the sum 1+2 has in the cofibre of tau the image 1+2 (in the basis there), which is a permanent cycle and is not hit (only class 1 is hit), while the lift is permanent there. d_6: only tau^2 times class 0 has weight 55, and it supports a d_2 on (101,15) class 0, which is killed only by tau^3. d_10: in weight 54 there are tau times class 1 and class 2; the first supports a d_2 on tau times (101,19) class 4, which is not zero. The note does not name the sum of the two; it is excluded too, because class 2 is a cycle. The run e112 has the same result: for tau times the class nothing is open before page 11. Weakest input: the machine tables over C and of the cofibre of tau, and the map between them. The file mod-tau-2.json of the repository ends in stem 96, so the table that is needed for stem 103 is not in data/ext; the card should name algnov-180.csv or the tables to stem 112. In Lean the statement for the whole place is right, since base 1 is hit and so is a cycle. If this class were not permanent, one class of filtration 12, 13 or 17 would be hit, the order would be 2^8, and the theorem would be false.'
   - id: h3-delta1-g2
     lean: TwoPrimary102.lean#Stem102Two.nine
@@ -1849,14 +1849,14 @@ inputs:
     kind: ours, from tables over C and one machine row
     claim: 'h_3 Delta_1 g_2 is a permanent cycle, as a product of two: Delta_1 g_2 in (96,8) is one by an argument of ours.'
     sources:
-      - {ref: 'this atlas', locator: 'research/stems-push.md §13'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md §13'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (103,9): one class, level 9997'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
       statement: 'd16e190f462c'
       verdict: confirmed
-      read: 'research/stems-push.md section 13; S0_AdamsE2_ss.csv at (95,11) to (95,19), (96,8), (97,9), (98,9) to (98,13), (99,7) to (99,9), (103,9); Ceta_AdamsE2_ss.csv at (95,11), (98,11), (99,6) to (99,9); proofs rows 207627, 2467966, 2528046; motivic-c-large.csv.gz at the same places; caches/novikov-prototype/out/cofibres-stem115/Ceta and ctau-stem112; stems-push/work/w2-stem-93/g100s6-cmot.csv, lines (96,4), (97,5), (98,6); engine/q96 and e112 ledger.csv'
+      read: 'proofs/stems-push.md section 13; S0_AdamsE2_ss.csv at (95,11) to (95,19), (96,8), (97,9), (98,9) to (98,13), (99,7) to (99,9), (103,9); Ceta_AdamsE2_ss.csv at (95,11), (98,11), (99,6) to (99,9); proofs rows 207627, 2467966, 2528046; motivic-c-large.csv.gz at the same places; caches/novikov-prototype/out/cofibres-stem115/Ceta and ctau-stem112; stems-push/work/w2-stem-93/g100s6-cmot.csv, lines (96,4), (97,5), (98,6); engine/q96 and e112 ledger.csv'
       note: 'By an argument of the atlas, with one machine row that has no proof by hand. Base 0 of (96,8) is Delta_1 g_2 and the only class of (103,9) is h_3 times it, so one permanent cycle gives the other. Step 1: A and A+B are excluded because h_2 Delta_1 g_2 is h_0^2 times generator 203 of (99,7), that is base 1 of (99,9), a permanent cycle, while h_2 A is not zero on E_3 and h_2 B = 0. Step 2: h_1 times the lift of B is not zero over C but is hit by a d_2 modulo tau; the table of C eta modulo tau has the d_3 from (97,10) to (96,13) of weight 52 that gives eta i(b) in filtration 13. Steps 3 and 4: in the table of groups modulo tau the class of filtration 8 goes under eta to an element of filtration 9 that eta kills, up to filtration 52, and eta G has filtration 12, as claimed. Step 5: tau times 98.10.1 is itself hit by the d_3 from (99,7), so eta z has filtration at least 11, and tau times 98.11.1 is the only candidate. Step 6: in C eta the image is base 0 of (98,11), level 9000; it is not hit if the row 2528046 (d_4 = 0 on base 3 of (99,7)) is right. I read this row but did not prove it. The weakest inputs are this row and the permanence over C of the class 97.9.1, which the note takes from its engine; the ledger e112, a different run, leaves this class open, and I did not find the entry in the runs that I opened. If the card failed with a d_3 on B, then h_3 B would be hit, the order would be 2^8 and sigma beta would lose its order 4 by this argument, so the theorem would be false.'
   - id: moore-exact-102
     lean: TwoPrimary102.lean#Stem102Two.two_q
@@ -1894,14 +1894,14 @@ inputs:
     kind: ours, from table
     claim: 'Stem 95 has an element beta on h_1 x_{94,8} (95,9) whose double is detected by h_0 x_{95,10} (95,11). If beta has filtration s and 2 beta lies in F^k, some lift of b to Ext(S/2) survives to the page k - s, and there its differential is the image of the class of 2 beta, up to classes that are hit and to elements of lower filtration. The lift is (96,9), base 0. Its d_3 is not zero, so 2 beta is not in F^12; its d_2 is zero, which excludes h_2 x_{92,10} and the sum. The elements of lower filtration can be subtracted because Delta_1 g_2 is a permanent cycle (the card h3-delta1-g2).'
     sources:
-      - {ref: 'this atlas', locator: 'research/stems-push.md §16, step 1; the card h1x94-8 (the class is a permanent cycle)'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md §16, step 1; the card h1x94-8 (the class is a permanent cycle)'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'C2_AdamsE2_ss.csv, (96,9), base 0: level 9997, target base 0 of (95,12)'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
       statement: '0f3a72e563ff'
       verdict: confirmed
-      read: 'research/stems-push.md section 16, step 1; research/stem-bounds.md section 6, paragraph "Stem 94"; C2_AdamsE2_ss.csv and basis at (96,5) to (96,10) and (95,9) to (95,13); S0_AdamsE2_ss.csv and basis at stem 94, (93,11), (94,12), (95,9) to (95,13), (96,5) to (96,9); proofs rows 292357 to 292363; S0_AdamsE2_relations.csv in (102,11); engine/e112/ledger.csv at (95,9)'
+      read: 'proofs/stems-push.md section 16, step 1; proofs/stem-bounds.md section 6, paragraph "Stem 94"; C2_AdamsE2_ss.csv and basis at (96,5) to (96,10) and (95,9) to (95,13); S0_AdamsE2_ss.csv and basis at stem 94, (93,11), (94,12), (95,9) to (95,13), (96,5) to (96,9); proofs rows 292357 to 292363; S0_AdamsE2_relations.csv in (102,11); engine/e112/ledger.csv at (95,9)'
       note: 'The argument also needs Delta_1 g_2, which the card does not say, and the wording of the general step is misleading. The general step holds in this form: if beta has filtration s and 2 beta is in F^k, k > s, there is a class e in the homotopy of C2 modulo filtration k over beta; if its leading class is a lift of b in filtration s, this lift survives to E_{k-s} and d_{k-s} of it is the image in Ext(C2) of the class of 2 beta, up to classes that are hit. Here s = 9. Since (95,10) has nothing left, k = 11: d_2 of the lift is the image of the class of 2 beta. Both classes of (96,9) of C2 have d_2 = 0, the image of A = h_2 x_{92,10} is base 2 of (95,11) and is not zero, and the image of B is zero, so 2 beta is on B or in F^12; A and A+B are excluded. If 2 beta were in F^12 it would be in F^13, because (95,12) of the sphere is 0, and then a lift would have d_3 = 0. Every lift has d_3 not zero: base 0 goes to base 0 of (95,12), nothing hits this before, and the other class, base 1 = i(h_2 x_{93,8}), has a d_4 and so d_3 = 0. The d_3 can be seen by hand from d_3(x_{94,8}) = h_1 x_{92,10} in (93,11). So the d_3 is not "the image of the class of 2 beta", as the card can be read; it only excludes filtration 12 and more. Elements of lower filtration: a leading class in filtration 5 to 8 has image 0 on the top cell, so it comes from the bottom cell, and it can be subtracted if it lifts to the sphere modulo filtration 13. This holds for ph_6 (open only from d_11), (96,6) and base 1 of (96,8), but for Delta_1 g_2 it needs d_3 = 0, so it uses the card h3-delta1-g2. The Lean field survives even without this: if d_3(Delta_1 g_2) were B, then B would be hit and DetectsAt 11 B only says that 2 beta is in F^12, which is true; then h3_B would fail. The step holds for every beta on b, so also for some beta. It needs that h_1 x_{94,8} is a permanent cycle; the source leaves this open from d_7. The only possible target is (94,16), whose class that is not killed by tau has weight 49, below the weight 50 of the lift, and the argument of section 6 and the ledger e112 exclude it.'
       after: 'The general step is now worded with the indices, and the card names what it needs from h3-delta1-g2.'
   - id: h0h3x95-10
@@ -1957,15 +1957,15 @@ inputs:
     claim: 'An element of stem 102 of filtration exactly 17 has a product with nu of filtration exactly 18: h_2 times the class is h_0^2 P^2 j h_6, which is not hit. One line of the table that can reach this place is open, C_1 in (106,6) from d_12 on; C_1 is a permanent cycle by an argument of ours (the same as in the theorem for the stem 105).'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Cnu__S0.csv, iC = 2, (102,17), base 0: target base 1, level 9999; S0_AdamsE2_ss.csv, (102,17), base 0, and (105,18), base 1: level 9000; (102,17), base 1, supports a d_3; the open line is (106,6), base 0, level 9988'}
-      - {ref: 'this atlas', locator: 'research/stem-bounds.md §6 (C_1 is a permanent cycle)'}
+      - {ref: 'this atlas', locator: 'proofs/stem-bounds.md §6 (C_1 is a permanent cycle)'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: '(3.3) and (3.4) on p. 13, Notation 3.6 on p. 15'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
       statement: '030fecc10c07'
       verdict: partly
-      read: 'cofseq_S0__Cnu__S0.csv, iC = 2, (102,17); S0_AdamsE2_ss.csv at (102,17), (105,18) and stem 106; S0_AdamsE2_basis.csv at (102,17) and (105,18); Csigma_AdamsE2_ss.csv, stem 106; motivic-c-large.csv.gz at (106,6) and (105,18); research/stem-bounds.md section 6, the end of the argument on C_1'
-      note: 'True, but that the class of (105,18) is not hit does not follow from the cited rows. The quantifier is right. Base 1 of (102,17) and the sum support a d_3, so an element of filtration exactly 17 is on base 0, and nothing is left above, so there is only one such element. The row gives h_2 times base 0 = base 1 of (105,18), jump 1. But level 9000 of (105,18) means permanent, not "not hit". The table has one open line that reaches this place: C_1 in (106,6), base 0, level 9988, open from d_12, and d_12 lands in (105,18). If d_12(C_1) were base 1, the product would have filtration at least 19 and the Lean field would be false. The atlas says in research/stem-bounds.md section 6 that C_1 is a permanent cycle; I read this argument but did not check it. There is a second reason, less complete: C_1 has weight 56, and the only class of (105,18) of weight at least 56 that is not killed by tau has a nonzero product with h_1, while base 1 is a multiple of h_0; so a d_12 in this weight could only involve the other class, g^2 Mg. The card should name the open line and the source that closes it.'
+      read: 'cofseq_S0__Cnu__S0.csv, iC = 2, (102,17); S0_AdamsE2_ss.csv at (102,17), (105,18) and stem 106; S0_AdamsE2_basis.csv at (102,17) and (105,18); Csigma_AdamsE2_ss.csv, stem 106; motivic-c-large.csv.gz at (106,6) and (105,18); proofs/stem-bounds.md section 6, the end of the argument on C_1'
+      note: 'True, but that the class of (105,18) is not hit does not follow from the cited rows. The quantifier is right. Base 1 of (102,17) and the sum support a d_3, so an element of filtration exactly 17 is on base 0, and nothing is left above, so there is only one such element. The row gives h_2 times base 0 = base 1 of (105,18), jump 1. But level 9000 of (105,18) means permanent, not "not hit". The table has one open line that reaches this place: C_1 in (106,6), base 0, level 9988, open from d_12, and d_12 lands in (105,18). If d_12(C_1) were base 1, the product would have filtration at least 19 and the Lean field would be false. The atlas says in proofs/stem-bounds.md section 6 that C_1 is a permanent cycle; I read this argument but did not check it. There is a second reason, less complete: C_1 has weight 56, and the only class of (105,18) of weight at least 56 that is not killed by tau has a nonzero product with h_1, while base 1 is a multiple of h_0; so a d_12 in this weight could only involve the other class, g^2 Mg. The card should name the open line and the source that closes it.'
       after: 'The card now names the open line C_1 and the argument that closes it.'
   - id: rows-96
     lean: TwoPrimary96.lean#rows96
@@ -1989,14 +1989,14 @@ inputs:
     kind: ours, from tables
     claim: 'p h_6 in (96,5) is a permanent cycle.'
     sources:
-      - {ref: 'this atlas', locator: 'research/stem-bounds.md §6'}
+      - {ref: 'this atlas', locator: 'proofs/stem-bounds.md §6'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (96,5): one class, level 9989'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
       statement: '750617367ced'
       verdict: confirmed
-      read: 'research/stem-bounds.md section 6, paragraphs on the method and on p h_6; S0_AdamsE2_ss.csv stem 95; cofseq_S0__C2__S0.csv iC=2 stem 95; C2_AdamsE2_ss.csv and C2_AdamsE2_basis.csv (63, s<=3), (96,5), (97, s<=6); S0_AdamsE2_ss.csv (102,10); arXiv 2001.04511v3 Lemma 5.83 and the proof of Lemma 6.17'
+      read: 'proofs/stem-bounds.md section 6, paragraphs on the method and on p h_6; S0_AdamsE2_ss.csv stem 95; cofseq_S0__C2__S0.csv iC=2 stem 95; C2_AdamsE2_ss.csv and C2_AdamsE2_basis.csv (63, s<=3), (96,5), (97, s<=6); S0_AdamsE2_ss.csv (102,10); arXiv 2001.04511v3 Lemma 5.83 and the proof of Lemma 6.17'
       note: 'An unrefereed argument; I found no fault. The steps hold on the tables. Ext(C2) in stem 63 has only i(h_6) in filtration at most 2. Ext(C2) in stem 97 begins in filtration 6, so nothing hits i(p h_6), which is base 1 of (96,5) and has level 9000. In stem 95 nothing survives in 8 and 10; (95,9) is excluded by sigma, since h_1 h_3 x_{94,8} in (102,10) is permanent and not hit. The classes in 11 (two), 16 (two) and 19 (one) and the top class (95,48) all have level 0 in iC=2, so they are images from C2. The rest has order at most 2 in the image of J. So the correction y has filtration at least 11, and p h_6 is permanent. The inputs from print are that p detects nu theta_4 and that h_0^2 g_3 detects theta_4 theta_5; the weakest is the second one, with the rows of C2. If the card failed, p h_6 would support d_11 or d_14, the order would be 2^9 and the field five would be false; the theorem would then say nothing.'
   - id: delta1-g2-96
     lean: TwoPrimary96.lean#Stem96Two.eight
@@ -2004,14 +2004,14 @@ inputs:
     kind: ours, from tables over C and one machine row; table
     claim: 'Both classes of (96,8) are permanent cycles. For Delta_1 g_2 (base 0) this is an argument of ours that leaves no value for d_3, d_8 and d_11; for the other class (base 1) it is in the table.'
     sources:
-      - {ref: 'this atlas', locator: 'research/stems-push.md §13'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md §13'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (96,8): base 0 of level 9997, base 1 of level 9000'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
       statement: 'd3fa3d446fff'
       verdict: confirmed
-      read: 'research/stems-push.md section 13; S0_AdamsE2_ss.csv stems 95, 96, 98, 99; Ceta_AdamsE2_ss.csv stems 98, 99; cofseq_S0__Ceta__S0.csv iC=0 stem 98; proofs_csv rows 2528046, 207627, 2467966 (the rows only, not the diagrams behind them); algNovikov-machine.csv lines 3090-3092, 3194, 3294, 3302, 3409; large table (95,11), (96,8), (97,9), (98,8) to (98,12)'
+      read: 'proofs/stems-push.md section 13; S0_AdamsE2_ss.csv stems 95, 96, 98, 99; Ceta_AdamsE2_ss.csv stems 98, 99; cofseq_S0__Ceta__S0.csv iC=0 stem 98; proofs_csv rows 2528046, 207627, 2467966 (the rows only, not the diagrams behind them); algNovikov-machine.csv lines 3090-3092, 3194, 3294, 3302, 3409; large table (95,11), (96,8), (97,9), (98,8) to (98,12)'
       note: 'An unrefereed argument that rests on one machine row; not proved by hand here. Base 1 of (96,8) has level 9000. For base 0 I checked these steps. A and B are the two free classes of weight 51 in (95,11); h_2 kills B and not A. In the machine table eta is nonzero on both 3090 and 3092, with the same value in (96,13). eta^2 x-hat has no value in the table (3294 has an empty h1target), and eta G is 3409 in (98,12). The image of h_2 x_{95,10} in C-eta has jump 0 and level 9000. The lines (99,7) bases 2 and 3 of C-eta are open only from d_7, so the d_4 is excluded by the row 2528046, which is a naturality row. The possible summand tau times 98.10.1 in step 5 does no harm, because it is eta times an element on h_6 e_0^2 and can be subtracted before one maps to C-eta. Not checked: the diagrams behind the machine rows, the permanence of 97.9.1 over C beyond its survival in the cofibre of tau, and the claims of step 1 on the filtrations 16 to 19. The weakest input is the machine row. If the card failed, the order would be 2^9, no delta would exist, and the theorem would say nothing.'
   - id: moore-exact-96
     lean: TwoPrimary96.lean#Stem96Two.two_q
@@ -2067,14 +2067,14 @@ inputs:
     kind: ours, from computed tables over C
     claim: 'There is an element delta on Delta_1 g_2, and four times any element of the form delta + y, with y of filtration at least 9, is not zero and has filtration at most 16. In the cofibre of tau, stem 96 and weight 50, every element over the image of delta has a fourfold that is detected in filtration at most 16; in this weight the sphere has no class killed by a power of tau in the filtrations 9 to 16, so the statement goes over to the classical sphere.'
     sources:
-      - {ref: 'this atlas', locator: 'research/stems-push.md §17, step 1'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md §17, step 1'}
       - {ref: 'Isaksen, Wang, Xu, Zenodo 6987227', locator: 'algNovikov-machine.csv and algNovikov-Einfty.csv, stem 96, weight 50'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
       statement: 'f689a61dca87'
       verdict: confirmed
-      read: 'algNovikov-machine.csv lines 3191-3282 (stem 96, weight 50) and all lines of stem 96 with weight at most 49; algNovikov-Einfty.csv lines 993-1010; README-algNovikov.pdf (meaning of h0target and h0info); research/stems-push.md section 17 step 1; large table, stems 95 to 97; S0_AdamsE2_ss.csv stem 97'
+      read: 'algNovikov-machine.csv lines 3191-3282 (stem 96, weight 50) and all lines of stem 96 with weight at most 49; algNovikov-Einfty.csv lines 993-1010; README-algNovikov.pdf (meaning of h0target and h0info); proofs/stems-push.md section 17 step 1; large table, stems 95 to 97; S0_AdamsE2_ss.csv stem 97'
       note: 'Line 3194 (96,8) has h0target v2^10 v3[4-2] + a term in filtration 40; line 3222 (96,15) has h0target line 3225 (96,16). The table of the last page has the same: "x96,8" with a hidden 2-extension to D^2 M h2 in 15, then D^2 M h0 h2 in 16. The other classes of weight 50 (lines 3191, 3193, 3225, 3231) have no 2-extension, so every element over the image has a fourfold in filtration exactly 16. Transfer, for every y in F^9: in weight at most 49 the cofibre of tau has in stem 96 only P^11 c0, of weight 49. So delta + y minus an element j of the image of J, with 2j = 0, lifts to D of weight 50. On E_2 weight 50 has no class killed by a power of tau in the filtrations 9 to 16. The classes that are hit there have sources of weight at least 50 ((97,7), (97,8), (97,10), (97,11), (97,12), (97,13)), so they die in weight 50 already, and no tau-torsion arises later. D is therefore detected in (96,8) and maps to an element over x96,8. 4D has filtration at most 16, is not killed by a power of tau, and its class stays nonzero classically. As 4j = 0, four times (delta + y) is not in F^17. Elements y on 17 have weight 50 and are covered; the image of J is covered by j. The Lean statement is exactly this. The lift does not need the permanence of Delta_1 g_2 over C separately; the classical delta is enough. The value of 2 on the cofibre of tau is machine data; I did not compute it again.'
   - id: h1Dh1h3h6-96
     lean: TwoPrimary96.lean#Stem96Two.detects_f
@@ -2145,14 +2145,14 @@ inputs:
     kind: ours, from tables over C and print
     claim: 'The element x can be chosen so that 2x = eta alpha + (terms of filtration at least 12), where alpha in stem 95 lies in the bracket of kappa_1, 2 and theta_5 and is detected by h_6 d_1. Over C in weight 50 one chooses x with 2x = 0 in the cofibre of tau; then 2x is tau times an element of weight 51, where nothing is left in filtration 8.'
     sources:
-      - {ref: 'this atlas', locator: 'research/stems-push.md §17, step 4'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md §17, step 4'}
       - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Table 5, the entry h_6 d_1'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
       statement: '4c29ae0550e0'
       verdict: confirmed
-      read: 'arXiv 2001.04511v3 Table 5 (entry (95,5,50) h_6 d_1, bracket kappa_1, 2, theta_5) and Proposition 7.16 as extracted text; algNovikov-machine.csv lines 3191-3231; large table (95,5), (96,5) to (96,12); S0_AdamsE2_ss.csv (96,9); research/stems-push.md section 17 step 4'
+      read: 'arXiv 2001.04511v3 Table 5 (entry (95,5,50) h_6 d_1, bracket kappa_1, 2, theta_5) and Proposition 7.16 as extracted text; algNovikov-machine.csv lines 3191-3231; large table (95,5), (96,5) to (96,12); S0_AdamsE2_ss.csv (96,9); proofs/stems-push.md section 17 step 4'
       note: 'Lift x, up to the image of J, to X of weight 50. Line 3191 (p h_6) has no 2-extension. If i(X) contains the image of delta or the class in 15, subtract delta or 2 delta; this does not change the class of x. So 2i(X) = 0 and 2X = tau X'' with X'' of weight 51. In weight 51 the first class is h_1 h_6 d_1 in (96,6), and h_0 p h_6 is tau times it, so X'' is on it. Then X'' - eta alpha lies in filtration at least 7. In weight 51 Ext is zero in (96,7) and (96,8), since both classes of (96,8) have weight 50. So 2x - eta alpha is in F^9, which is F^12 classically. In weight 51 the class of (96,10) survives and is killed by tau; the card does not say so, but it does no harm. a = eta alpha has 2a = 0. The same x has filtration exactly 5 and 2x not in F^7, so all the fields for x hold for one x.'
   - id: eta-eta-alpha-96
     lean: TwoPrimary96.lean#Stem96Two.eta_a
@@ -2160,7 +2160,7 @@ inputs:
     kind: ours, from table and print
     claim: 'For this alpha, eta squared times alpha has filtration at least 14: eta alpha is the bracket of eta, kappa_1 and 2 times theta_5, so it lies in the stem 34 times theta_5, and eta times these products has filtration at least 14: the generators of the stem 34 on the classes of filtration 3, 4 and 6 can be chosen with eta-multiple 0. The bracket is defined only classically, because eta kappa_1 is not 0 over C.'
     sources:
-      - {ref: 'this atlas', locator: 'research/stems-push.md §17, step 4'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md §17, step 4'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Ctheta5__S0.csv, iC = 2, stems 34 and 35; cofseq_S0__Ceta__S0.csv, iC = 2, stem 34, filtrations 3, 4 and 6: level 0'}
     checked:
       by: a fresh agent (claude-opus-5-6)
@@ -2270,14 +2270,14 @@ inputs:
     kind: ours, from print and tables over C
     claim: 'There is an element of order 2 in stem 86 of filtration exactly 7, detected by h_1 x_{85,6} or by h_1 x_{85,6} + h_0 h_2 h_6 g. This is the extension that Isaksen, Wang and Xu leave open.'
     sources:
-      - {ref: 'this atlas', locator: 'research/stems-push.md §10'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md §10'}
       - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Table 17, the line (86,7,45), and Theorem 7.14'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
       statement: '2d83544b7704'
       verdict: partly
-      read: 'research/stems-push.md section 10; 2001.04511v3 Table 17 (pdf p. 133), Theorem 7.14, Theorem 5.68, Lemmas 5.76 and 5.78, Theorem 7.1, lines of Tables 12 to 15; algNovikov-machine.csv, stems 64, 66, 85, 86, 87 in the weights used; motivic-c-large.csv.gz, stems 63, 65, 66, 84, 85, 86 in the weights used; S0, C2 and Ceta _AdamsE2_ss.csv, cofseq_S0__C2__S0.csv and cofseq_S0__Ceta__S0.csv in the stems used'
+      read: 'proofs/stems-push.md section 10; 2001.04511v3 Table 17 (pdf p. 133), Theorem 7.14, Theorem 5.68, Lemmas 5.76 and 5.78, Theorem 7.1, lines of Tables 12 to 15; algNovikov-machine.csv, stems 64, 66, 85, 86, 87 in the weights used; motivic-c-large.csv.gz, stems 63, 65, 66, 84, 85, 86 in the weights used; S0, C2 and Ceta _AdamsE2_ss.csv, cofseq_S0__C2__S0.csv and cofseq_S0__Ceta__S0.csv in the stems used'
       note: 'No error found, but it is an unrefereed argument that rests on Lemma 5.78 and on inputs I checked only in part. The paper leaves this extension open, with two possible targets: h_1 Delta^2x (filtration 14) and Ph_1h_6d_0 (filtration 10). I went through the five steps and found no error. Step 1: in the machine table the classes of stem 86, weight 45, in the cofibre of tau that are left from filtration 7 on are h_1 times classes of stem 85, so the computed input holds for leading terms. The juggling is right up to sign. Step 2: my list of classes in stem 84 in the filtrations 11 to 17 is the same as in the text; for 18 and more I only saw that the classical classes die, and did not check the tau-torsion classes. The table of the cofibre of eta has a permanent class over the class of rho, which supports eta rho = 0. I did not check the products with nu that exclude two targets. Step 3: the two low classes survive in the cofibre of eta by the table; the filtration at least 9 needs a relation between products that I found plausible but did not compute. Step 4 needs that nothing is left in stem 86 from filtration 15 on, and exactly there Lemma 5.78 is used. Step 5 is right if h_1^2f_2 in weight 46 is either a product with eta or does not survive; this follows from the two cases of Theorem 5.68(1). The correction k delta has k even, so it lies in filtration 7 and changes the class only by h_0h_2h_6g. So the element has filtration exactly 7 and the Lean fields follow. A remark: in the table of S/2 the class over h_0h_2h_6g in (87,7) has a d_3 that is not zero, and the class over h_1x_{85,6} lives to page 9. If that table is right, an element of order 2 can lie only on h_1x_{85,6} itself and not on the sum. The same table gives a d_9 on the class over h_1x_{85,6} with value (h_1x_{84,15})[1] + jB_4, where jB_4 is the target of Lemma 5.78. The card needs this value to be zero on page 9. Lemma 5.78 kills one part; the other part must be hit too, and the candidate is the class (gx_{66,7})[1] in (87,11), whose differentials are open from page 4 on. So the tables fit the claim but do not prove it. The weakest input is Lemma 5.78.'
   - id: delta-86
     lean: TwoPrimary86.lean#Stem86Two.two_delta_not_mem
@@ -2365,14 +2365,14 @@ inputs:
     kind: ours, from tables
     claim: 'x_{101,7} in (101,7) is a permanent cycle: no d_r with r >= 9 leaves (101,7).'
     sources:
-      - {ref: 'this atlas', locator: 'research/stems-push.md §14'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md §14'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (101,7): bases 0, 1, 2 with levels 9991, 9998, 9000; the table leaves a d_9 open'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
       statement: 'de69973f6e4a'
       verdict: confirmed
-      read: 'research/stems-push.md sections 3 and 14; S0_AdamsE2_ss.csv, stems 100, 101, 108, 109; Csigma_AdamsE2_ss.csv, stems 108 and 109; cofseq_S0__Csigma__S0.csv, stems 101 and 109; proof rows 324575 to 324578, 2620366, 2655791 to 2655798, 2412585, 2073552, 2073582, 2419267; algNovikov-E2.csv to E5.csv of Zenodo 6987227, line DD11'
+      read: 'proofs/stems-push.md sections 3 and 14; S0_AdamsE2_ss.csv, stems 100, 101, 108, 109; Csigma_AdamsE2_ss.csv, stems 108 and 109; cofseq_S0__Csigma__S0.csv, stems 101 and 109; proof rows 324575 to 324578, 2620366, 2655791 to 2655798, 2412585, 2073552, 2073582, 2419267; algNovikov-E2.csv to E5.csv of Zenodo 6987227, line DD11'
       note: 'As our own argument; not proved in print, and it needs one input from tables of the cofibre of tau. The levels 9991, 9998 and 9000 are right, and the open targets are g Delta^2 d_1 in (100,16) and g^5 in (100,20). I could not break the argument. The table itself has D_11[0] in (109,5) of the cofibre of sigma at level 9000, so step 2 is a printed result of the table and not only ours; rows 2655791 to 2655798 give the d_11 and the d_15. Step 3 is right, because D_11 is the only class of the sphere in stem 109 of filtration at most 5. Step 4 is right too. The classes h_1xh_6, h_1^2x_{99,7}, g_2Q_2, g^2A and h_2x_{98,14} are images with jump 0 from the top cell of the cofibre of sigma. The class h_0x_{101,8} has a sigma extension with jump 1 to h_0h_3x_{101,8}, and this class is not hit if d_5(D_11) contains h_1 Delta h_6 g. The weakest input is this d_5: the sphere table leaves it open (level 9995), and it comes from the cofibre of tau, where the table of Isaksen-Wang-Xu has d_5 of DD11 onto D h_1h_6g. I did not check our own second table.'
   - id: moore-exact-101
     lean: TwoPrimary101.lean#Stem101Two.i_two
@@ -2468,13 +2468,13 @@ inputs:
     claim: 'In W the d_3 from (102,12) to (101,15) is zero. The table leaves it open, on base 0 of (102,12), the class h_6 v with v base 0 of (39,11).'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'CW_2_eta_nu_sigma_AdamsE2_ss.csv, (102,12), base 0, level 9997, target [NULL]; base 1, level 2; (39,11) to (39,13)'}
-      - {ref: 'this atlas', locator: 'research/stems-push.md §23, step 4'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md §23, step 4'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
       statement: '53de960475ee'
       verdict: confirmed
-      read: 'the table of W at (102,12) and (39,11); research/stems-push.md section 23, step 4'
+      read: 'the table of W at (102,12) and (39,11); proofs/stems-push.md section 23, step 4'
       note: 'Confirmed as an argument of ours; no table confirms the d_3. Computed again: (102,12), base 0, is h_6 v, h_0 v = 0, (39,12) to (39,14) are empty, and h_0^2 h_5^2 v = 0. That the boundary of h_6 is 2 theta_5 modulo tau has no citation there; it needs only d_2(h_6) = h_0 h_5^2 and that theta_5 exists. The text should say that v is taken modulo a power of tau.'
   - id: d7-w-101
     lean: TwoPrimary101Whole.lean#ToW.diff_W_seven
@@ -2483,13 +2483,13 @@ inputs:
     claim: 'In W the d_7 from (102,8) to (101,15) is zero, as all classes of (102,8) are permanent or hit. Base 0, h_3 x_{95,7}, is the product of f_1 in the stem 40 with the class of (62,4) of W, both permanent cycles. A second argument, of ours, is in synthetic spectra, from sigma nu = 0.'
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'CW_2_eta_nu_sigma_AdamsE2_ss.csv, (102,8), bases 0 and 2, level 9000, base 1, level 2, and (62,4), base 0, level 9000; CW_2_eta_nu_sigma_AdamsE2_relations.csv, the relation 37,1,29;3,1,191,1,0 in (102,8); S0_AdamsE2_ss.csv, (40,4), base 0'}
-      - {ref: 'this atlas', locator: 'research/stems-push.md §23, step 3, for the second argument'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md §23, step 3, for the second argument'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
       statement: '729695197f9d'
       verdict: confirmed
-      read: 'the table of W at (102,8), (95,7), (94,12) to (94,14) and (91,11); the relations file of W; research/stems-push.md section 23, step 3; the three proof tables, rows 706695 and 706044 to 706047'
+      read: 'the table of W at (102,8), (95,7), (94,12) to (94,14) and (91,11); the relations file of W; proofs/stems-push.md section 23, step 3; the three proof tables, rows 706695 and 706044 to 706047'
       note: 'Confirmed in two ways. The reader found the short one: h_3 x_{95,7} is f_1 times the class of (62,4), and both are permanent. That one is permanent rests on proof rows that exclude a d_4 and a d_7 by products with h_3 and d_0; the reader computed those products again. The synthetic argument was read line by line, without a gap found. Row 706695 gives only a degree reason, which cannot be the whole reason, as (101,15) has two classes that are not hit.'
       after: 'The claim and the sources now give the product; before, the card had only our own argument and the bare row. The product was computed a second time.'
   - id: source-d8-101
@@ -2704,7 +2704,7 @@ inputs:
     kind: ours, from print and tables over C
     claim: 'M_1 h_2 in (99,7) hits e_0 g A in (98,14) by a d_7, or h_0^3 h_3 x_{91,11} = M^2 c_0 in (98,15) by a d_8. The table for S/2 excludes the d_7 onto x_{98,14} and onto x_{98,14} + e_0 g A, but not the one onto e_0 g A: its image in S/2 is hit by a d_3 already.'
     sources:
-      - {ref: 'this atlas', locator: 'research/stems-push.md §11, steps 1 to 5; its step 6, which excludes the d_7, does not hold'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md §11, steps 1 to 5; its step 6, which excludes the d_7, does not hold'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701, Table of Proofs', locator: 'row 2052743 (d_7 in S/2, the class of base 1 in (98,14))'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'C2_AdamsE2_basis.csv, (98,14): base 1 is over x_{98,14}, base 2 over e_0 g A; C2_AdamsE2_ss.csv, (98,14): base 1 level 9000, base 2 level 3'}
       - {ref: 'Andrews, Miller, arXiv 1710.08018v1', locator: 'Theorem 8.1 (p. 15)'}
@@ -2714,7 +2714,7 @@ inputs:
       date: '2026-12-27'
       statement: '36ebc9758812'
       verdict: confirmed
-      read: 'S0_AdamsE2_ss.csv, C2_AdamsE2_ss.csv and basis files, (99,7), (98,14), (98,15), (98,50), (101,15), (102,8); S0_AdamsE2_relations.csv; proof rows 2052743, 2052744, 2419242; research/stems-push.md section 11; Andrews-Miller, arXiv 1710.08018v1, Theorem 8.1, p. 15; Isaksen-Wang-Xu, arXiv 2001.04511v3, Lemma 5.31 (page 49 of the pdf) and Lemma 7.144 (page 97 of the pdf)'
+      read: 'S0_AdamsE2_ss.csv, C2_AdamsE2_ss.csv and basis files, (99,7), (98,14), (98,15), (98,50), (101,15), (102,8); S0_AdamsE2_relations.csv; proof rows 2052743, 2052744, 2419242; proofs/stems-push.md section 11; Andrews-Miller, arXiv 1710.08018v1, Theorem 8.1, p. 15; Isaksen-Wang-Xu, arXiv 2001.04511v3, Lemma 5.31 (page 49 of the pdf) and Lemma 7.144 (page 97 of the pdf)'
       note: 'As our own argument; that a differential exists at all rests on steps 1 to 5 of section 11, whose machine tables I did not check. By filtration the open targets are the three nonzero classes of (98,14) for d_7, the class of (98,15) for d_8 and the class of (98,50) for d_43. The d_7 onto x_{98,14} and the one onto x_{98,14} + e_0gA are both excluded by row 2052743, because e_0gA goes to a class of S/2 that a d_3 has hit, so both have the same image on page 7. There is a second proof in the sphere: h_2M_1h_2 = h_1x_{101,7} in (102,8), base 1, is permanent (level 9000), but h_2 times either target is h_2x_{98,14}, which is not zero on page 7, since h_2e_0gA = 0. The class of (98,50) is on the edge of the table, in the place of P^12h_1^2, the class of eta mu_97; that element is seen by KO and is not zero, so nothing hits it. "No differential at all" is not excluded by the table. It is excluded only by section 11, steps 1 to 5: one of e_0gA and M^2c_0 must be hit, and M_1h_2 is the only open source. If those steps failed, the order would be 2^7 and both cases of the theorem would be false. Both classes cannot be hit, as there is one source. At the time of my reading section 11 still had the d_8 in its claim and the wrong step 6; the card says the right thing, the note does not.'
   - id: lifts-98
     lean: TopCell.lean#Lifts.lifts
@@ -2834,13 +2834,13 @@ inputs:
     sources:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, stems 95 and 96: (95,5), base 1, level 9989; (95,9), level 9993; (96,5), level 9989; (96,8), level 9997, all with target [NULL]'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
-      - {ref: 'this atlas', locator: 'research/stem-bounds.md §6 (h_2 g_3, h_1 x_{94,8}, p h_6) and research/stems-push.md §13 (Delta_1 g_2)'}
+      - {ref: 'this atlas', locator: 'proofs/stem-bounds.md §6 (h_2 g_3, h_1 x_{94,8}, p h_6) and proofs/stems-push.md §13 (Delta_1 g_2)'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
       statement: 'a37036b0303e'
       verdict: partly
-      read: 'S0_AdamsE2_ss.csv, stems 94 to 96 (95 compared by program); arXiv 2412.10876v2 Notation 3.5; arXiv 2001.04511v3 Table 5 rows of the stem 95 (page image, p. 109), Lemma 5.83 (text); research/stem-bounds.md section 6 (paragraphs on stem 94 and p h_6) and research/stems-push.md section 13'
+      read: 'S0_AdamsE2_ss.csv, stems 94 to 96 (95 compared by program); arXiv 2412.10876v2 Notation 3.5; arXiv 2001.04511v3 Table 5 rows of the stem 95 (page image, p. 109), Lemma 5.83 (text); proofs/stem-bounds.md section 6 (paragraphs on stem 94 and p h_6) and proofs/stems-push.md section 13'
       note: 'The table lines are right; the four additions are our own unrefereed arguments. The rows agree but for (95,5) base 1 and (95,9), and the levels are as cited. The notes do claim and argue all four: h_2 g_3 and h_1 x_{94,8} (only target (94,16), by d_11 and d_7; the file shows no other), p h_6 (d_11, d_14), Delta_1 g_2 (d_3, d_8, d_11). I found no gap by reading, but did not recompute the motivic tables; Delta_1 g_2 is the weakest (the notes name a machine row on d_4 of x_{99,7}[0] in C eta that they could not prove). `Splitting` has no field for `doubles`, and the theorem uses only `rows`, `lifts`, `start`, `length`. If a source of the stem 96 did hit something, the order would fall below 2^16.'
   - id: j-lifts
     lean: TopCell.lean#Lifts.lifts
@@ -3726,7 +3726,7 @@ inputs:
     kind: ours
     claim: 'Stem 85: twice an element x on h_1 f_2 in (85,5) is on h_2 h_4 Q_3 in (85,7), so it is not in filtration 8. The atlas concludes this by an argument that nobody outside has checked; print and the table leave it open.'
     sources:
-      - {ref: 'this atlas', locator: 'entry classical_stable_pi_85; research/stems-push.md, section 4'}
+      - {ref: 'this atlas', locator: 'entry classical_stable_pi_85; proofs/stems-push.md, section 4'}
       - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Table 17, the row (85,5,44): the possible extension'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__C2__S0.csv, iC = 2: (85,5), base 1, level 9998 with target [NULL]'}
     checked:
@@ -3734,7 +3734,7 @@ inputs:
       date: '2026-12-27'
       statement: '8d16002b5418'
       verdict: partly
-      read: 'the atlas entry classical_stable_pi_85; research/stems-push.md section 4; IWX Table 17 rows (85,5,45) and (85,5,44), Lemma 5.26, proof of Lemma 7.90, Table 1 row 85 (page image); cofseq lines of (85,5); products by h_1 reduced by script with S0_relations.csv; g95-cmot.csv, stem 85, weight 44 (this project''s groups of the cofibre of tau) and the README of algnov on it; the data files 6987157 and 6987227'
+      read: 'the atlas entry classical_stable_pi_85; proofs/stems-push.md section 4; IWX Table 17 rows (85,5,45) and (85,5,44), Lemma 5.26, proof of Lemma 7.90, Table 1 row 85 (page image); cofseq lines of (85,5); products by h_1 reduced by script with S0_relations.csv; g95-cmot.csv, stem 85, weight 44 (this project''s groups of the cofibre of tau) and the README of algnov on it; the data files 6987157 and 6987227'
       note: 'The double is ours: IWX put a question mark at it and the table leaves it open; I did not check that argument anew. The text of the entry has a true gap, because it does not say why 4x = 0. The gap can be closed in two ways, both mine and not refereed, so (Z/2)^6+Z/8 is excluded. FIRST WAY, without the double. Every class left in 85 has weight at least 44, and no class of weight 44 there is tau-torsion, so pi_{85,44} over C is the whole 2-primary stem 85. For the cofibre of tau pi_{85,44} is computed as (Z/2)^4+Z/4, so 4x goes to zero there, so 4x is a multiple of tau. By the lifts 4x is 0 or 2y. But 2y is on h_0 Delta^2 x, up to Mg^2 which is a multiple of tau, and h_0 Delta^2 x is not zero on the last page for the cofibre of tau, so 2y is not a multiple of tau. Hence 4x = 0. SECOND WAY, with the double. Take beta = nu_4 {tau Q_3 + tau n_1}, with eta beta = 0 (proof of Lemma 7.90) and 2 beta = 0 (card lifts-85). Write 2x = beta + a w + b eta z + c y + (filtration 14), with w on (85,9) and z on (84,10), 2w = 0. Multiply by eta; the left side is zero. The class h_1 w on (86,10) is permanent and not hit, so a = 0. The product eta^2 z has filtration at least 13 and weight 47, and no class of this weight lets it be on h_1 Delta^2 x, so its filtration is at least 15. The class h_1 Delta^2 x in (86,14), base 1, is permanent and not hit, so c = 0. So 4x = 0. Weights alone do not close the gap: over C it is not known that h_1 f_2 survives (possible d_10), so x may exist only in weight 44, the weight of Delta^2 x. IWX Table 1 lists only groups without an 8 for this stem, which agrees but is no proof. To fix: add the step 4x = 0 to the entry, and in Lean a hypothesis 4x = 0 (kind: ours) for the single group.'
       after: 'The step 4x = 0 is now a theorem in Lean, from the first of the two ways (card ctau-85), and the entry of the atlas has it. A second argument (stems-push.md, section 4) shows that 2x is not 0, but not that it is on h_2 h_4 Q_3; so the claim of this card still rests on the first argument.'
   - id: odd-parts-80
@@ -3801,7 +3801,7 @@ inputs:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, (95,5), base 0: level 9000, and stem 96 below filtration 5; S0_AdamsE2_ss.csv, stems 32 and 33; C2_AdamsE2_ss.csv, stems 33 and 63'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'cofseq_S0__Ceta__S0.csv, iC = 2, (32,4): target base 0, level 2; C2_AdamsE2_ss.csv, stem 33'}
       - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Tables 5 and 10: h_6 d_1 detects the bracket <kappa_1, 2, theta_5>'}
-      - {ref: 'this atlas', locator: 'research/stems-push.md §21, the item on 95 (it states that an element on d_1 h_6 has order 2, without the reason)'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md §21, the item on 95 (it states that an element on d_1 h_6 has order 2, without the reason)'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
@@ -3865,7 +3865,7 @@ inputs:
     kind: ours
     claim: 'The 2-primary stem 102 is killed by 4: it is (Z/2)^7 + Z/4 by the conditional theorem twoPrimary_stableStem_102. That theorem does not use the list of the stem 95, but it uses the element beta.'
     sources:
-      - {ref: 'this atlas', locator: 'TwoPrimary102.lean, twoPrimary_stableStem_102; research/stems-push.md §16; the atlas entry classical_stable_pi_102'}
+      - {ref: 'this atlas', locator: 'TwoPrimary102.lean, twoPrimary_stableStem_102; proofs/stems-push.md §16; the atlas entry classical_stable_pi_102'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
@@ -3931,7 +3931,7 @@ inputs:
       - {ref: 'Isaksen, Wang, Xu, arXiv 2001.04511v3', locator: 'Lemma 5.65: d_5(g_3) = h_6 d_0^2'}
       - {ref: 'Isaksen, Wang, Xu, Zenodo 6987227', locator: 'the tables for the cofibre of tau: D_11 in stem 109'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, the 16 open lines, and (101,34)'}
-      - {ref: 'this atlas', locator: 'research/stem-bounds.md §6; research/stems-push.md §§11 to 14 and 18; scripts/tables/ext_published_ranges.py, SETTLED, PERMANENT and BY_WEIGHT'}
+      - {ref: 'this atlas', locator: 'proofs/stem-bounds.md §6; proofs/stems-push.md §§11 to 14 and 18; scripts/tables/ext_published_ranges.py, SETTLED, PERMANENT and BY_WEIGHT'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
@@ -3950,13 +3950,13 @@ inputs:
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv, the open lines of the stems 100 to 125 and the lines of the stem below; map_S0_to_tmf.csv'}
       - {ref: 'Bruner, Rognes, arXiv 2105.02601v3', locator: 'Remarks 1.3 and 1.4: the filtrations of the image of J'}
       - {ref: 'Behrens, Hill, Hopkins, Mahowald, arXiv 1708.06854v4', locator: 'Proposition 12.1: the sixth power of kappa-bar is not zero, for (120,24)'}
-      - {ref: 'this atlas', locator: 'research/stems-push.md §18, the weights for (116,20), (116,21), (120,21); scripts/tables/ext_published_ranges.py, NOT_HIT and Seen'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md §18, the weights for (116,20), (116,21), (120,21); scripts/tables/ext_published_ranges.py, NOT_HIT and Seen'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'
       statement: '6ef09b8d5bd8'
       verdict: confirmed
-      read: 'S0_AdamsE2_ss.csv, stems 88 to 127, and S0_AdamsE2_basis.csv (names of the excluded targets), map_S0_to_tmf.csv (generator 622), tmf_AdamsE2_ss.csv (106,54); TwoPrimaryOrders.lean, settledCounts, cappedCounts, cappedBounds, CountedRows, OrderInputs; research/stems-push.md §18; research/stems-second-reading-116-128.md §2 (lemmas 1 and 2, the rule, "Exclusion"), §5, parts of §6, §9; scripts/tables/ext_published_ranges.py (NOT_HIT, image_of_j, seen_by_tmf, without_target, ranges); arXiv 2105.02601v3, Theorem 1.2, Remarks 1.3 and 1.4; arXiv 1708.06854v4, the statement of Proposition 12.1; data/ext/motivic-c-large.csv.gz, the weights at (116,20), (116,21), (120,21) and of the sources in 117 and 121.'
+      read: 'S0_AdamsE2_ss.csv, stems 88 to 127, and S0_AdamsE2_basis.csv (names of the excluded targets), map_S0_to_tmf.csv (generator 622), tmf_AdamsE2_ss.csv (106,54); TwoPrimaryOrders.lean, settledCounts, cappedCounts, cappedBounds, CountedRows, OrderInputs; proofs/stems-push.md §18; proofs/stems-second-reading-116-128.md §2 (lemmas 1 and 2, the rule, "Exclusion"), §5, parts of §6, §9; scripts/tables/ext_published_ranges.py (NOT_HIT, image_of_j, seen_by_tmf, without_target, ranges); arXiv 2105.02601v3, Theorem 1.2, Remarks 1.3 and 1.4; arXiv 1708.06854v4, the statement of Proposition 12.1; data/ext/motivic-c-large.csv.gz, the weights at (116,20), (116,21), (120,21) and of the sources in 117 and 121.'
       note: 'Counts: a program of mine finds the last number of cappedCounts in all 35 stems. The other three numbers are those of settledCounts. All 16 settled lines are open in the table. It computes the minimum over T of (open lines that reach only below T are allowed) + (targets in filtration at least T), which is the greatest matching. Upper bound: it holds for the rank, not only for single lines. An open line or a sum of lines has its new boundary in filtration at least s + r; the boundaries that no known differential gives lie in the span of the permanent and open lines modulo the hit ones, and this count bounds their dimension in every range of filtrations. Open lines of the stem below are counted as targets (stems 115, 119, 122). The case to fear is an open line that hits, by a shorter differential, a class that the table records as hit by a longer one; the recorded source is then free and could hit something else, even a target that was excluded only for the open lines. I searched all stems 91 to 125 for a place where this can begin: there is none. Even if there were one, the new target would lie higher than s + r of the open line, so the filtration count would stand. The only hit line without a source is (101,34); its source (102,30) is settled, and no cap uses it. Left-out targets, exactly: stem 100 (reach 9, 13, 18, 18) needs (99,49), (99,50), (99,51), image of J. Stem 107 (reach 12, 12, 15) needs (106,54). This is P^13 h_1^2. It is in Remark 1.3, but the function image_of_j does not list the stems 8k+2; in the script it is seen by tmf (its image is h_1^2 w_1^13, level 9000 in tmf). It is the only place where tmf is needed, and Remark 1.3 alone is enough. Stem 112 (reach 16, 16, 21) needs (111,52) to (111,56), image of J by Remark 1.4 with k = 14. Stem 117 (reach 17, 17) needs both (116,20) and (116,21), NOT_HIT; without one of them the cap is 2. Stem 121 (reach 20, 20, 20, 20, 21) has the targets (120,20) twice, (120,21), (120,24), (120,59). The cap 1 needs all four exclusions: one dimension of (120,20) is used by the settled d_4 of d_0 x_{107,12}; (120,21) by weight; (120,24) is g^6; (120,59) is P^14 c_0, Remark 1.3. Each one that fails raises the cap by 1. What is left is one dimension in (120,20). In the other stems the cap equals the number of open lines, and nothing need be left out. Sources: each exclusion has the source that the card names. g^6: the proposition says that the sixth power of kappa-bar is not zero; the step to "g^6 is not hit" is the one of §18 (above filtration 24 only (120,59) is left) and is right. The weights 60, 60, 62 are in our table. §18 states the exclusion for both open lines of 117 and the second reading for all six of 121, so the use here is covered. For (120,21) the argument also uses an entry of our own table of the cofibre of tau in weight 62 that nobody has published; the entries for 116 are published, according to the second reading. Wording: the script says that NOT_HIT is used only for the count in its own stem, "not to conclude that a source without a target is permanent". This card does draw a conclusion about the sources. It is allowed, because of the search above, but the card should say so. For the same reason the bounds are sharper at the lower end than data/ext/stem-ranges-lwx-2.json: 6 instead of 5 in stem 100, 7 instead of 6 in 107, 5 instead of 4 in 117, 7 instead of 3 in 121. They lie inside those ranges, so this is no contradiction, but it is a new claim of ours. The card could also name P^13 h_1^2, and the source of the d_4 in stem 121. Contradictions: none found with the table or with the cards that mention the open lines of these stems (found by a text search, not by reading all cards). Weakest point: stem 121, and there (120,21). Without it the cap is 2 and the lower end in 121 falls from 7 to 6 and in 120 from 4 to 3. Not checked: the weight rule was read, not computed again (the loss of weight of the lifts, the cofibre of tau, the published entries for 116); seen_by_tmf was not run, only the one class was checked; the proof of Proposition 12.1 and the theorem of Davis and Mahowald behind Remark 1.4 were not read; the d_4 in stem 121 was taken as given; no Lean was run.'
       after: 'The claim now says where the excluded targets are used for the sources, and names the settled differential of 121 and the class (106,54). The numbers are the same.'
   - id: tables-104
@@ -4172,7 +4172,7 @@ inputs:
     kind: ours, from the table
     claim: 'The open class in (125,9), base 3, h_5 x_{94,8}, hits nothing in stem 124. Reason: d_3 of x_{126,6} contains it. The product h_2 x_{126,6} is (129,7), base 0, and its d_3 is (128,10), base 3, which is h_2 h_5 x_{94,8} and not zero on page 3. So d_3(x_{126,6}) is h_5 x_{94,8} or its sum with (125,9), base 2, whose product with h_2 is hit by a d_2. Base 1 cannot occur, because it supports a d_3 itself. Base 2 is permanent; so on page 4 the class h_5 x_{94,8} is zero or equal to a permanent class, and all its later differentials are zero.'
     sources:
-      - {ref: 'this atlas', locator: 'research/stems-push.md, section 22, step 4 (ours, unrefereed)'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md, section 22, step 4 (ours, unrefereed)'}
       - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'S0_AdamsE2_ss.csv: (126,6), base 0, level 9997, target [NULL]; (129,7), base 0, to base 3, level 9997; (125,9), base 2, level 9000, and base 3, level 9993; (128,10), base 2, level 2; S0_AdamsE2_basis.csv and _relations.csv for the products with h_2'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
     checked:
@@ -4194,7 +4194,7 @@ inputs:
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10876v2', locator: 'Notation 3.5 (how a line is read)'}
       - {ref: 'Lin, Wang, Xu, arXiv 2412.10879v2', locator: 'Theorem 1.4: h_6^2 survives, so theta_6 exists'}
       - {ref: 'Behrens, Hill, Hopkins, Mahowald, arXiv 1708.06854v4', locator: 'p. 46: eta_7 exists (after Mahowald); Proposition 12.1'}
-      - {ref: 'this atlas', locator: 'research/stems-push.md §22 (the five differentials, and the stems 126 and 127), §18 (the weights), §§11 to 14; scripts/tables/ext_published_ranges.py, SETTLED, PERMANENT, BY_WEIGHT, HIT and NOT_HIT'}
+      - {ref: 'this atlas', locator: 'proofs/stems-push.md §22 (the five differentials, and the stems 126 and 127), §18 (the weights), §§11 to 14; scripts/tables/ext_published_ranges.py, SETTLED, PERMANENT, BY_WEIGHT, HIT and NOT_HIT'}
     checked:
       by: a fresh agent (claude-opus-5-6)
       date: '2026-12-27'

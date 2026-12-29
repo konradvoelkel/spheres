@@ -1,4 +1,4 @@
-"""The homotopy groups of ko, ku, tmf and the K(1)-local sphere (SPEC §13.40), against the theorems they are written out from.
+"""The homotopy groups of ko, ku, tmf and the K(1)-local sphere (SPEC §2.8), against the theorems they are written out from.
 
 tmf: the free parts at 2, at 3 and integrally against the dimensions of the spaces of modular forms; the torsion at 2 against
 the self-duality of its B-power torsion (Behrens-Mahowald-Quigley, Remark 1.3: centred in dimension 85); the integral

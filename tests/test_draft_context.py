@@ -1,4 +1,4 @@
-"""The Claude draft's prompt stays within a fixed budget for every submission (SPEC §14.2).
+"""The Claude draft's prompt stays within a fixed budget for every submission (SPEC §11.2).
 
 Submission #1 (2026-12-17) failed with "prompt is too long: 1120591 tokens > 1000000 maximum": the
 whole dataset went into the prompt. These tests build the prompt with the real dataset for a

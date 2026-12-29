@@ -8,7 +8,7 @@ import TauCeti.Topology.Grassmannian.SphereBundle.SpecialUnitary
 # The classical groups, their block embeddings and their homotopy groups
 
 `SU(n)`, `SO(n)` and the compact symplectic group `Sp(n)`, as mathlib's matrix groups with the
-topology of matrices, and their homotopy groups at the identity (SPEC §13.34): groups for `i ≥ 1`
+topology of matrices, and their homotopy groups at the identity (SPEC §2.10): groups for `i ≥ 1`
 by mathlib's instance.
 
 ## Main definitions

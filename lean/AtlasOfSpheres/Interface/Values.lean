@@ -21,7 +21,7 @@ import Mathlib.RingTheory.Localization.Away.Basic
 /-!
 # The groups and functions that values denote
 
-What every atlas uses to write a value (SPEC §15.5): `ℤ`, `ZMod n`, products and `Unit` are
+What every atlas uses to write a value (SPEC §8.4): `ℤ`, `ZMod n`, products and `Unit` are
 mathlib's; here are `ModN` (`A ⊗ ℤ/n` as `A/nA`), `IsExtension`, `UniquelyDivisible`, the integers
 localized at a prime (`IntLocalization`), the instances `Fact p.Prime` for the primes at which
 values are completed, and the functions of the data's expression language (`adamsM`, `twoPart`,
@@ -106,7 +106,7 @@ lemma UniquelyDivisible.eq_zero {A : Type*} [AddGroup A] (h : UniquelyDivisible 
 
 /-! ## Functions that values use
 
-The functions of the data's expression language (SPEC §2.4, `scripts/atlas/expr.py`) that a
+The functions of the data's expression language (SPEC §4.1, `scripts/atlas/expr.py`) that a
 statement needs. -/
 
 /-- Adams' `m(2s)` for the stem `k = 4s - 1`: the denominator of `B_{2s}/4s`, with mathlib's

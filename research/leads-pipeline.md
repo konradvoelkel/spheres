@@ -25,11 +25,11 @@ A runs without any AI and stands on its own: its files are useful to Konrad even
 - **Deterministic first.** A is plain Python: given the same HTTP responses, the same atlas and the same earlier
   lead files, it writes byte-identical output. Tests replay recorded responses; there is no network in `pytest`.
 - **Design by contract, as in the EiPy notes** (Konrad's *Einführung in Python*, chapter "Design by
-  Contract"; SPEC §15): `deal` contracts (pre, post, ensure, invariants raised as `deal.InvContractError` in
+  Contract"; SPEC §7.4): `deal` contracts (pre, post, ensure, invariants raised as `deal.InvContractError` in
   `__post_init__`) on the pure core (`scripts/leads/model.py`, `profile.py`, `match.py`); validation and
   *domain errors* at the boundary (HTTP, JSON, YAML, the API's answers), never contract violations there.
   A contract violation is a bug and fails hard; a source that is down is a domain error and is reported.
-  `deal` only, not mixed with icontract; no `deal.pure`/`deal.has` (SPEC §15.4). ruff and mypy `strict`.
+  `deal` only, not mixed with icontract; no `deal.pure`/`deal.has` (SPEC §7.7). ruff and mypy `strict`.
 - **The one rule about the mathematics holds unchanged** (CLAUDE.md): an item is `citation_checked` only
   if the cited statement was read at its locator, recorded in `docs/VERIFICATION.md`. Since 2026-12-07 a
   Claude-checked citation is a real step of the ladder (memory "No expert review; Lean is the top"), so the
@@ -84,7 +84,7 @@ A runs without any AI and stands on its own: its files are useful to Konrad even
            GitHub: CI (data-and-site, lean) + leads-gate (required) → auto-merge (squash)
                                                                │
                                                                ▼
-           the publisher rebuilds origin/main (DEPLOY_MODE=rebuild, SPEC §14.5)
+           the publisher rebuilds origin/main (DEPLOY_MODE=rebuild, SPEC §11.5)
 ```
 
 Code: `scripts/leads/` (package) with three CLIs, `scripts/find_leads.py` (A), `scripts/leads_pr.py` (B and
@@ -280,7 +280,7 @@ paraphrase (≤ 15 words quoted), item id.
 - `contrib.apply` per paper, each on the result of the previous ones (canonical position and format,
   validation); a paper whose contribution does not apply or leaves **any** validator finding (the
   `--strict` rule) is dropped and named in the PR body, so the result is strictly valid by construction.
-- Then `sync_lean_stubs.generate` (every item has its Lean statement, SPEC §15.5), `status_numbers` (the block
+- Then `sync_lean_stubs.generate` (every item has its Lean statement, SPEC §8.4), `status_numbers` (the block
   in `STATUS.md`), and the read-log rows of the items kept `citation_checked` appended to
   `docs/VERIFICATION.md` as a dated section.
 - The gate (§6) is run locally (without the label condition). Nothing is pushed if it fails.

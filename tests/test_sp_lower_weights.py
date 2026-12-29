@@ -1,5 +1,5 @@
 """π_{2m+1} and π_{2m+2} of Sp_{2m} in all lower weights: the closed formulas of
-`research/motivic-groups-sp-all-weights.md`, §1, written out, against every entry of the atlas in these weights,
+`proofs/motivic-groups-sp-all-weights.md`, §1, written out, against every entry of the atlas in these weights,
 among them those for m = 2, 3, which were derived weight by weight."""
 
 from math import factorial, gcd

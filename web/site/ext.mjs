@@ -1,4 +1,4 @@
-// The Ext tables (data/ext/, SPEC §13.38) as the pages use them: the classes, the classes of a stem, the group beside them.
+// The Ext tables (data/ext/, SPEC §6.1) as the pages use them: the classes, the classes of a stem, the group beside them.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
@@ -60,7 +60,7 @@ export const EXT_FILES = {
     ].flatMap(([p, f]) => ["", "higher/"].map((h) => [`/ext/mod-tau/${p}${h}`, `mod-tau-${f}.json`])),
   ),
 };
-/** Bounds from differentials of every length (scripts/tables/ext_bounds.py, research/stem-bounds.md): the atlas's conclusion. */
+/** Bounds from differentials of every length (scripts/tables/ext_bounds.py, proofs/stem-bounds.md): the atlas's conclusion. */
 const BOUNDS = load("stem-bounds-2");
 const sharper = new Map(BOUNDS.rows.map(([stem, , , bound]) => [stem, bound]));
 /** The same bounds before tmf is used: what the page says about single differentials is about these. */

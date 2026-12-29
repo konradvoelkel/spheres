@@ -38,7 +38,7 @@ The part of the negative cone in Ext over C₂ ([Over C₂](/ext/c2/)) is in [c2
 
 ## The results and the sources
 
-[atlas.json](/atlas.json) is the atlas as it is written: its entries, families, rules, source tables, map rules, references, notes and open problems, under the ids the cells files use for `origin`, `root` and `sources`. Its schema: [atlas.schema.json](/atlas.schema.json). The works cited are also in one BibTeX file, [spheres.bib](/data/spheres.bib). The Lean targets, with their statements: [/lean/targets.json](/lean/targets.json).
+[atlas.json](/data/atlas.json) is the atlas as it is written: its entries, families, rules, source tables, map rules, references, notes and open problems, under the ids the cells files use for `origin`, `root` and `sources`. Its schema: [atlas.schema.json](/data/atlas.schema.json). The works cited are also in one BibTeX file, [spheres.bib](/data/spheres.bib). The Lean targets, with their statements: [/data/lean-targets.json](/data/lean-targets.json).
 
 The grid's own data under `/assets/data/` is made for the pages; its names and layout change with every build. Use the files above.
 

@@ -196,7 +196,7 @@ const tableLead = (t) => {
         : `, ${LOC_WORD[loc.kind](loc)}`;
   // "43 homotopy groups of G₂ and F₄, in degree i from 1 to 22", without "the exceptional groups"
   const scope = tableScope(t);
-  const named = /^(?:classical_(?:su|so|sp)|exceptional)$/.test(t.atlas) && /^, for (.*?)(, in .*)$/.exec(scope);
+  const named = /^classical_(?:su|so|sp|exceptional)$/.test(t.atlas) && /^, for (.*?)(, in .*)$/.exec(scope);
   return named
     ? `${fmtN(n)} homotopy group${n === 1 ? "" : "s"} of ${named[1]}${part}${named[2]}`
     : `${fmtN(n)} ${homotopyGroups(t.atlas, n)}${part}${scope}`;

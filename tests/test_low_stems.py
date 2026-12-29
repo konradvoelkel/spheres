@@ -1,5 +1,5 @@
 """The stable stems to 29 from the atlas's own tables (`data/ext/low-stems-2.json`, scripts/tables/low_stems.py) against what
-the sources say: the groups, the orders of the named generators, and Toda's products (SPEC §13.52)."""
+the sources say: the groups, the orders of the named generators, and Toda's products (SPEC §6.4)."""
 
 from __future__ import annotations
 

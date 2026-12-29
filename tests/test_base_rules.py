@@ -1,4 +1,4 @@
-"""Completion at ℓ and η, and base rules (SPEC §13.29): a value completed at 2 and η is never a 2-complete one, except
+"""Completion at ℓ and η, and base rules (SPEC §4.13): a value completed at 2 and η is never a 2-complete one, except
 where a base rule reads a base on which Hu–Kriz–Ormsby make them one; a base rule carries completed values from one
 base of an atlas to others, marked `transport`, with the weaker status and verification and the rule's hypotheses. With
 `integral` it carries integral values, in the range and between the fields for which a source gives them, and E095
