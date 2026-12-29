@@ -599,6 +599,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `MilnorWitt.lean` | Milnor–Witt K-theory: the ring, its first identities, Serre's extension |
 | `MilnorWittComparison.lean` | The map of unramified sheaves from Milnor–Witt to Milnor K-theory |
 | `MilnorWittForms.lean` | Milnor–Witt K-theory in degrees `≤ 0`: the Grothendieck–Witt ring and the Witt ring |
+| `MilnorWittFundamentalIdeal.lean` | `K^{MW}_1(F)/h ≅ I(F)` for fields in which 2 is invertible |
 | `MilnorWittGrading.lean` | The grading of Milnor–Witt K-theory |
 | `MilnorWittResidue.lean` | The residue of Milnor–Witt K-theory at a discrete valuation |
 | `MilnorWittSheaf.lean` | `KMW`: unramified Milnor–Witt K-theory, on the smooth schemes with flat morphisms |
@@ -645,6 +646,7 @@ use Morel's axioms (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltratio
 | `SmKTheory.lean` | Milnor–Witt and Milnor K-theory on all morphisms of smooth schemes |
 | `SmKTheoryMaps.lean` | Maps of these sheaves; the powers `𝐈ⁿ` of the fundamental ideal and `K^{MW}_n/6h`, `K^{MW}_n/12h` |
 | `FundamentalIdealSections.lean` | The sections of `𝐈ⁿ` over the base field are the `n`-th power of the fundamental ideal of the Witt ring |
+| `FundamentalIdealOne.lean` | `K^{MW}_1/h ≅ 𝐈¹` as sheaves, over perfect fields in which 2 is invertible |
 
 ### `Theory/KTheory/`: Vector bundles, Quillen's K-theory, Grothendieck–Witt theory and $\mathbf{KQ}$
 

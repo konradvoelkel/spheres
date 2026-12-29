@@ -267,6 +267,7 @@ import AtlasOfSpheres.Theory.MilnorWitt.MilnorImproved
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorWitt
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittResidue
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittSheaf
+import AtlasOfSpheres.Theory.Morel.FundamentalIdealOne
 import AtlasOfSpheres.Theory.Morel.MorelDatum
 import AtlasOfSpheres.Theory.Morel.MorelDatumInstances
 import AtlasOfSpheres.Theory.Morel.MorelExactSequence
@@ -296,6 +297,7 @@ import AtlasOfSpheres.Theory.Morel.MorelTransversalModel
 import AtlasOfSpheres.Theory.Morel.SmKTheory
 import AtlasOfSpheres.Theory.Morel.MilnorWittB4
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittForms
+import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittFundamentalIdeal
 import AtlasOfSpheres.Theory.MilnorWitt.GWtilde
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittGrading
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittToMilnor

@@ -1,6 +1,7 @@
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittForms
 import AtlasOfSpheres.Theory.MilnorWitt.MilnorWittGrading
 import AtlasOfSpheres.Theory.Morel.FundamentalIdealSections
+import TauCeti.LinearAlgebra.QuadraticForm.Witt.Signature
 
 /-!
 # `I¹ = K₁ᴹᵂ/h` for fields
@@ -444,6 +445,19 @@ theorem coe_degreeOneModHypEquiv (x : degree F 1) :
       toWitt (x : MilnorWittK F) := rfl
 
 end Forms
+
+/-- The statements are not about zero groups: over an ordered field, such as $`\mathbb{Q}`, the
+image of $`[-1]` in the Witt ring is not zero, as its signature is $`-2`. -/
+theorem toWitt_sym_neg_one_ne_zero (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [Invertible (2 : K)] : toWitt (sym (-1 : Kˣ)) ≠ 0 := by
+  intro h
+  have h' := congrArg WittRing.signature h
+  have e : toWitt (sym (-1 : Kˣ)) = wittClass (line (-1)) - 1 := by
+    rw [← toWitt_form, form, map_add, map_one, map_mul, toWitt_eta, one_mul, add_sub_cancel_left]
+  have s : RegularFormClass.signature (line (-1 : Kˣ)) = -1 := by
+    rw [line, RegularFormClass.signature_mk_rankOne, ite_eq_right (by simp)]
+  rw [e, map_sub, map_one, map_zero, WittRing.signature_wittClass, s] at h'
+  omega
 
 end MilnorWittK
 

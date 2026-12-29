@@ -85,7 +85,7 @@ Choices made with the code on 2026-12-18:
 | C20 | The evaluation maps of the classical groups are the first column $A\mapsto Ae_0$ | its fibre is the block $\operatorname{diag}(1,B)$ along which the atlas stabilizes |
 | C21 | `StarNormSqClass K` ($\bar a a=\lVert a\rVert^2$) is a class of ours | decide before offering it |
 | C22 | A motivic group with fixed primes inverted is its tensor product with $\mathbb{Z}[1/N]$, as before for the characteristic (Konrad, 2026-12-27) | `TENSOR_KINDS` in `scripts/atlas/lean_terms.py` |
-| C23 | $\mathbf{I}^n$ is the image of $\eta^{n+1}\colon\mathbf{K}^{MW}_n\to\mathbf{W}$, and $\mu_n$ as a sheaf the $n$-torsion of $\mathbb{G}_m$ (Konrad, 2026-12-27) | that $\mathbf{I}^n\cong\mathbf{K}^{MW}_n/h$ for $n\geq1$ is not proved in Lean: a task in §3.2 |
+| C23 | $\mathbf{I}^n$ is the image of $\eta^{n+1}\colon\mathbf{K}^{MW}_n\to\mathbf{W}$, and $\mu_n$ as a sheaf the $n$-torsion of $\mathbb{G}_m$ (Konrad, 2026-12-27) | $\mathbf{I}^1\cong\mathbf{K}^{MW}_1/h$ is proved in Lean where 2 is invertible; characteristic 2 and $n\geq2$ are not (§3.2) |
 
 Numbers used without a letter:
 
@@ -145,15 +145,15 @@ spectra*, locator not checked), and the same for $C_2$; that `η` is the Hopf ma
 functor; that completions exist; `GW` in characteristic 2; `GW00EqGWSm` and `GW1Comparison` (they exist as Props). §3.8 has the details under "behind …".
 
 **The definitions of C23 are the ones the literature means** (task from Konrad, 2026-12-27). $\mathbf{I}^n$ is `FundamentalIdealPow` (`Theory/Morel/SmKTheoryMaps.lean`), the image of
-$\eta^{n+1}$. Proved: its sections over $\operatorname{Spec}k$ are the powers $I(k)^n$ (`FundamentalIdealPow.range_sections`). Open: $\mathbf{K}^{MW}_n/h\cong\mathbf{I}^n$ for $n\geq1$, that
-is, that the kernel of $\eta^{n+1}$ on $\mathbf{K}^{MW}_n$ is the image of $h$. One inclusion is $\eta h=0$. The other, on fields $F$:
-- **Characteristic $\neq2$**: Morel, *Sur les puissances de l'idéal fondamental de l'anneau de Witt* (Comment. Math. Helv. 79, 2004), Theorem 2.4 (p. 692) with Remark 5.2 (p. 701,
-  $K^{MW}_*(F)/h=K^W_*(F)$); said in this form in his manuscript, Remark 2.12 (p. 66), $[u]\mapsto\langle u\rangle-1$.
-- **$n=1$** needs no deep theorem and no condition on $F$: his manuscript, Corollary 2.47, $K^W_1(F)\cong I(F)$. Start here (M).
+$\eta^{n+1}$. Proved: its sections over $\operatorname{Spec}k$ are the powers $I(k)^n$ (`FundamentalIdealPow.range_sections`); and $\mathbf{K}^{MW}_1/h\cong\mathbf{I}^1$ over every perfect field in
+which 2 is invertible (`kmwModHypIsoFundamentalIdeal` in `Theory/Morel/FundamentalIdealOne.lean`; for fields `degreeOneModHypEquiv` in `Theory/MilnorWitt/MilnorWittFundamentalIdeal.lean`).
+Open, $\mathbf{K}^{MW}_n/h\cong\mathbf{I}^n$ in the other cases:
 - **$n\geq2$** rests on the Milnor conjecture (through Arason–Elman 2001, Theorem 3.1), so it is out of reach: in Lean only with the injectivity of $K^W_n(F)\to I^n(F)$ as a named hypothesis.
-- **Characteristic 2**: the manuscript says only that Kato's theorem extends the result; no proof is written out. Our definition allows every perfect field.
+- **Characteristic 2**: Morel's manuscript says only that Kato's theorem extends the result; no proof is written out. Our definition allows every perfect field.
 
-Then from fields to the sheaves, by unramifiedness (manuscript, Examples 2.33 and 2.34). The two locators in the manuscript and Remark 5.2 were read by two sessions, the rest by one (2026-12-27).
+Sources for fields: Morel, *Sur les puissances de l'idéal fondamental de l'anneau de Witt* (Comment. Math. Helv. 79, 2004), Theorem 2.4 (p. 692) with Remark 5.2 (p. 701); his manuscript,
+Corollary 2.47 for $n=1$ and Remark 2.12 (p. 66) for the form $[u]\mapsto\langle u\rangle-1$. The two locators in the manuscript and Remark 5.2 were read by two sessions, the rest by one (2026-12-27).
+The Lean proofs do not follow these sources line by line.
 
 ### 3.3 Less to rebase
 
