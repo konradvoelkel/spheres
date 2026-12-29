@@ -8,7 +8,6 @@ from typing import Any
 
 import pytest
 import yaml
-
 from atlas.terms import canon, instantiate, parse
 from conftest import real_atlas
 
