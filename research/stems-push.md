@@ -95,6 +95,7 @@ The order at 2 and a short list of groups: 95 ($2^{16}$), 98 ($2^6$), §§11, 13
   they reach the same class by $\eta_4$ from stem 63.
   *Stem 85.* Let $x=x_{85,6}+h_0^3c_3$. In the notation above, a $d_6(T)=h_1x_{84,10}[0]$, with $h_1x_{84,10}=Ph_1x_{76,6}$, would not decide on which class $2\{h_1f_2\}$ is, like $d_9(T)=gMg[0]$: $h_2h_4Q_3=h_0x$ is zero in $\mathrm{Ext}(C2)$, and $x$ lives
   until its $d_9$. Modulo filtration 15 there would be an element $y$ on $Ph_1x_{76,6}$ with $2\{h_1f_2\}=y$ up to higher filtration, or $2\{h_1f_2\}=2X+y$, with $X$ a lift of $x$ and so on $h_2h_4Q_3$. The group is known without this, by the steps 5 and 6 above.
+  The question came from a reader (submissions 5 and 6), who found the same product with Wang's MinimalResolution and reports that the program of LWX deduces $d_6(T)$ from it; we have not repeated that run.
 - **The step $4\{h_1f_2\}=0$:** an element of order 8 is excluded by IWX, Table 1, and by an argument of ours in `conditional-inputs.md`, card `x-85`.
 
 ## 5. Stem 86: what was tried first
