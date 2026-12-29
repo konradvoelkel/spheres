@@ -81,17 +81,16 @@ page(PATH, {
       "The group is the direct sum: $\\Theta_n\\cong bP_{n+1}\\oplus\\Theta_n/bP_{n+1}$ for every $n$ in the table. For $n=5,13,29,61,125$ this is so because $bP_{n+1}=0$, for the others it is a theorem of Brumfiel ([1970](/refs/#ref-Brumfiel1970), p. 217). " +
         "So no extension is left open, and the group is known wherever the stem is.",
       PATH,
-    )} <a href="${REPO}/blob/main/proofs/homotopy-spheres.md">The argument in full</a>. The essay on <a href="/notes/exotic-spheres/">exotic spheres</a> explains the ideas.</p>\n` +
+    )} ${REPO ? `<a href="${REPO}/blob/main/proofs/homotopy-spheres.md">The argument in full</a>. ` : ""}The essay on <a href="/notes/exotic-spheres/">exotic spheres</a> explains the ideas.</p>\n` +
     '<h2 id="table">Dimension by dimension</h2>\n' +
     `<p>${inline(
       `$\\Theta_n$ is the sum of the second and the third column. For $n$ = ${ranges(bounded.map((r) => r.n))} the stem is not known, and we give what follows: the group at some primes, and the order or bounds for it at the others. ` +
-        `At primes that are not named the third column is 0. * marks what rests on a conclusion of our own that nobody has refereed. The numbers $b_k$ with more than ${LONG} digits are [below](#bk).`,
+        `At primes that are not named the third column is 0. The stems 70, 71, 84 to 86 and those from 90 on use the data set of [Lin, Wang and Xu](/refs/#ref-LinWangXu2024Dataset). * marks what rests on a conclusion of our own that nobody has refereed. The numbers $b_k$ with more than ${LONG} digits are [below](#bk).`,
       PATH,
     )}</p>\n` +
     '<div class="tablewrap"><table class="groups"><thead><tr><th scope="col">n</th>' +
     `<th scope="col">${tex("bP_{n+1}", false, PATH)}</th><th scope="col">${tex("\\Theta_n/bP_{n+1}", false, PATH)}</th>` +
     `<th scope="col">Order of ${tex("\\Theta_n", false, PATH)}</th></tr></thead><tbody>\n${all.map(row).join("\n")}\n</tbody></table></div>\n` +
-    `<p>Download: <a href="/data/homotopy-spheres.json" download>homotopy-spheres.json</a>, with the exact orders.</p>\n` +
     '<h2 id="dimension-4">Dimension 4</h2>\n' +
     `<p>${inline(
       "$\\Theta_4=0$ says that every homotopy 4-sphere is h-cobordant to $S^4$ ([Kervaire–Milnor 1963](/refs/#ref-KervaireMilnor1963), p. 504). It does not say that $S^4$ has only one smooth structure: " +

@@ -235,6 +235,11 @@ def documents(
         "progress",
         {"letters": progress.MEANING, "list": goals},
     )
+    if bundle["homotopy_spheres"]:
+        lists["/groups-of-homotopy-spheres/"] = (
+            "homotopy_spheres",
+            {"list": bundle["homotopy_spheres"]},
+        )
     for path, (kind, content) in lists.items():
         doc = head(path, kind, kind)
         doc.update(content)

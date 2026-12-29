@@ -76,6 +76,9 @@ function whatHtml(e) {
   ].join("; ");
 }
 
+/** The spectra whose unit map sends the element to something that is not zero: "ko, tmf". */
+const seenBy = (e) => ["ko", "tmf"].filter((x) => e.unit_images?.[x]).join(", ");
+
 const generators = (k) =>
   TABLES.flatMap((t) => t.elements.filter((e) => e.source.k === k && e.basis).map((e) => ({ ...e, k, t })));
 
@@ -356,6 +359,7 @@ export function elementsHtml(k) {
   const mine = generators(k);
   if (!mine.length) return "";
   const two = mine.some((e) => e.detected_by);
+  const seen = mine.some(seenBy);
   const products = RELATIONS.filter((r) => r.kind === "product");
   const here = products.filter((r) => landing(r) === k);
   const [zero, some] = [here.filter((r) => r.equals === "0"), here.filter((r) => r.equals !== "0")];
@@ -382,11 +386,16 @@ export function elementsHtml(k) {
           "elements of higher filtration."
         : "") +
     "</p>\n" +
+    (seen
+      ? '<p id="seen-by">“Seen by” names the <a href="/classical-spectra/">spectra</a> ko and tmf where the unit map from the sphere sends the element to ' +
+        "something that is not zero; an empty place means that the image is zero or that we do not know.</p>\n"
+      : "") +
     '<div class="tablewrap"><table class="groups elements"><thead><tr><th scope="col">Element</th><th scope="col">Order</th>' +
+    `${seen ? '<th scope="col">Seen by</th>' : ""}` +
     `<th scope="col">Adams class</th><th scope="col">What it is</th></tr></thead><tbody>${mine
       .map(
         (e) =>
-          `<tr><th scope="row">${tex(e.name)}</th><td>${e.order === "infinite" ? "∞" : e.order}</td><td>${classHtml(e)}</td>` +
+          `<tr><th scope="row">${tex(e.name)}</th><td>${e.order === "infinite" ? "∞" : e.order}</td>${seen ? `<td>${seenBy(e)}</td>` : ""}<td>${classHtml(e)}</td>` +
           `<td>${whatHtml(e)}</td></tr>`,
       )
       .join("")}</tbody></table></div>\n` +

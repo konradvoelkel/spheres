@@ -1106,11 +1106,6 @@ def write_data_files(
     ):
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         (out / name).write_text(text, encoding="utf-8")
-    (out / "homotopy-spheres.json").write_text(
-        json.dumps({**header, "groups": bundle["homotopy_spheres"]}, indent=1)
-        + "\n",
-        encoding="utf-8",
-    )
     every = cells[export_cells.ALL_NAME][1]
     (out / export_cells.CSV_NAME).write_text(
         export_cells.table(every), encoding="utf-8"

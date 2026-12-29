@@ -1375,3 +1375,14 @@ The table on `/groups-of-homotopy-spheres/` (`proofs/homotopy-spheres.md`). It i
 - **Brumfiel**: *On the homotopy groups of BPL and PL/O* (`a863d5867ebdad2a`), pp. 291 (text layer) and 292; part II (`c46cd5d5e0622cce`), p. 305; part III (`f034769d91c8e817`), p. 217, on the page images. The statements only.
 - **OEIS A001676**, the list of terms, read on 2026-12-29.
 - **Not read**: the proofs in the sources; the published version of Isaksen–Wang–Xu.
+
+## Log, 2026-12-29 (Claude, Opus 5.6): what ko and tmf see of the stable stems
+
+The field `unit_images` of 69 generators (rows with `basis: true`) in the four tables `stable_elements_*`: the images under the unit maps to $\mathrm{ko}$ and $\mathrm{tmf}$ that are not zero, up to a unit; at 3 the source has $\varepsilon'\mapsto\pm\nu_1\beta$ and $\beta_{6/3}\mapsto\pm\beta H$.
+
+- **Bruner–Rognes** (the authors' version), on the page images: Theorem 11.40 (p. 432, the images of $\mu_{8k+1}$ and $\eta\mu_{8k+1}$ in $\mathrm{ko}$; the text before it says that the map is zero in all other positive degrees), Table 9.4 (pp. 338–339), Theorem 11.80 (p. 493), Propositions 11.83 to 11.87 (pp. 499–500), Theorem 11.89 with its proof (pp. 501–502), Theorem 13.32 (p. 595) and Proposition 13.29 (p. 594). The proofs of the statements they cite were not read.
+- **Concluded here**: that our names are the lifts of Table 9.4. For $\kappa^2=\varepsilon\bar\kappa$ and $\nu^3=\eta^2\sigma+\eta\varepsilon$ this is a relation of the atlas, with $\sigma\mapsto0$; $\kappa^3=\eta^2\bar\kappa^2$ follows from $\varepsilon\kappa=\eta^2\bar\kappa$. For $\{z\}$, $\{d_0l\}$, $\{e_0m\}$, $\{d_0u\}$, $\{\Delta h_1d_0g\}$, $\{\Delta h_1g^2\}$, $\{d_0e_0m\}$, $\{g^4\}$ and $\{gm^2\}$ the product named in the table is not zero, and no other surviving class of its filtration or higher lies outside the image of J and the $\mu$ family. The book writes the class of $\{\Delta^2h_1^2g\}$ as $m^2+\Delta^2h_1^2g$ (Proposition 11.87); one class survives in stem 70 and filtration 14.
+- **The choice of an element in $\{x\}$ does not matter for the mark**: the elements of higher filtration in the same stem go to zero, to $\eta B^k$ or $\eta^2B^k$, in stem 65 to $\eta_1\bar\kappa^2$, or in stem 54 to a multiple of $2\nu\nu_2$, and never to the negative of the image.
+- `tests/test_unit_images.py` compares the marks with Table 9.4 and with the generators of the atlas's groups of $\mathrm{tmf}$.
+- A second reading by a fresh agent, from the page images, found no wrong and no missing mark.
+- **Not marked**: the stems 85 and 86, for which the atlas has no generators, and the stems from 93 on.
