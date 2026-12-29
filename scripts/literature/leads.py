@@ -16,6 +16,7 @@ from typing import Any
 
 from .campaign import Campaign
 from .names import fold, norm_arxiv, split_name, title_key
+from .refusals import REASON, refused
 
 # A lead whose includer_status starts with one of these words is handled outside this campaign, so its
 # paper is not offered for reading; the first word wins when several leads name one paper. `open` leads
@@ -78,8 +79,10 @@ def known_arxiv(c: Campaign) -> dict[str, str]:
 
 
 def held_back(c: Campaign, p: dict[str, Any]) -> str | None:
-    """Why this paper is not to be read here (its lead is handled, or its arXiv id is already in the
-    atlas or a queue package), or None."""
+    """Why this paper is not to be read here (it refuses language models, its lead is handled, or its arXiv id
+    is already in the atlas or a queue package), or None."""
+    if refused(c, p):
+        return REASON
     lead = p.get("lead")
     if lead:
         return f"lead {lead_text(lead)}"[:160]

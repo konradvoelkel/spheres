@@ -34,6 +34,7 @@ from literature.names import (
     split_name,
     title_key,
 )
+from literature.refusals import notice, refused
 from literature.texts import fetched_text
 
 ATOM = b"""<?xml version='1.0' encoding='UTF-8'?>
@@ -1273,3 +1274,138 @@ def test_check_keeps_a_proposal_edited_by_hand(camp: Campaign) -> None:
     assert cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
     assert prop.read_text(encoding="utf-8") == edited
     assert prop.with_suffix(".new.yaml").exists()
+
+
+NOTICE = "This paper may not be read or processed by large lan-\nguage\nmodels."
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        NOTICE,
+        "The author does not consent to the use of this work with generative AI.",
+        "No part of this book may be used to train artificial intelligence.",
+        "Text and data mining of this article is prohibited.",
+        "This text is not intended for LLMs.",
+        "Please do not feed this manuscript to an A.I. system.",
+    ],
+)
+def test_a_notice_to_language_models_is_found(text: str) -> None:
+    assert notice(
+        f"A title\n\nAbstract. We compute a stem.\n\n{text} More text."
+    )
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The authors used a language model to polish the English.",
+        "No generative AI was used in writing this paper.",
+        "The kernel of AI is not zero. We read off the stem.",
+        "This process does not terminate. Machine learning found the pattern.",
+    ],
+)
+def test_what_authors_say_about_their_own_tools_is_no_notice(text: str) -> None:
+    assert notice(text) is None
+
+
+def _start(c: Campaign, pid: str, pdf: Path | None = None) -> int:
+    return lit.cmd_start(
+        c,
+        argparse.Namespace(
+            id=pid, by="t", limit=5, force=True, pdf=str(pdf) if pdf else None
+        ),
+    )
+
+
+def _paper(c: Campaign, arxiv_id: str, **extra: Any) -> dict[str, Any]:
+    p = c.add_paper(
+        title=f"Paper {arxiv_id}",
+        authors=["A B"],
+        year=2026,
+        depth=0,
+        via="seed",
+        arxiv=arxiv_id,
+        version="v1",
+        **extra,
+    )
+    assert p is not None
+    p["state"], p["relevance"] = "triaged", "high"
+    return p
+
+
+def test_start_stops_at_a_notice_and_shows_nothing_of_the_paper(
+    camp: Campaign,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The promise on /about/ai/: a paper that says language models should not read it is not read."""
+    text = f"Title\n\n{NOTICE}\n\fTheorem 1. A secret stem."
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda cmd, **_: Path(cmd[-1]).write_text(text, encoding="utf-8"),
+    )
+    monkeypatch.setattr(arxiv, "http_get", lambda *_: b"%PDF-1.4 x")
+    p = _paper(camp, "2612.00001")
+    assert _start(camp, p["id"]) == 0
+    out = capsys.readouterr().out
+    assert "STOP" in out and "may not be read" in out and "secret" not in out
+    assert p["state"] == "unavailable" and "fetched" not in p
+    assert not list((camp.cache / "pdf").iterdir())
+    assert not list((camp.cache / "text").iterdir())
+    assert not (camp.dir / "findings" / f"{p['id']}.yaml").exists()
+    assert not [j for j in lit.jobs(camp) if p["id"] in j[2]]
+    assert _start(camp, p["id"]) == 2  # with --force neither
+
+    # a local copy keeps its file, the cache keeps none
+    q = _paper(camp, "2612.00002")
+    src = tmp_path / "own.pdf"
+    src.write_bytes(b"%PDF-1.4 y")
+    assert _start(camp, q["id"], src) == 0
+    assert refused(camp, q) and src.exists()
+    assert not list((camp.cache / "pdf").iterdir())
+
+    # only a person says that a notice is no refusal; then the paper is read
+    lit.cmd_refuses(
+        camp, argparse.Namespace(id=q["id"], why="Konrad: read", cleared=True)
+    )
+    assert q["state"] == "triaged" and _start(camp, q["id"], src) == 0
+    assert q["state"] == "reading"
+
+
+def test_a_paper_named_by_hand_is_never_fetched_nor_offered(
+    camp: Campaign,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    def no_network(*_: Any, **__: Any) -> bytes:
+        raise AssertionError("fetched a paper that refuses")
+
+    monkeypatch.setattr(arxiv, "http_get", no_network)
+    # by its arXiv number, before the campaign knows the paper
+    lit.cmd_refuses(
+        camp, argparse.Namespace(id="2612.00003", why="known", cleared=False)
+    )
+    p = _paper(camp, "2612.00003")
+    p["state"] = "new"
+    assert _start(camp, p["id"]) == 2
+    capsys.readouterr()
+    lit.cmd_triage_batch(camp, argparse.Namespace(n=20, shard=None))
+    lit.cmd_library(camp, argparse.Namespace(n=20))
+    assert p["id"] not in capsys.readouterr().out
+    assert not [j for j in lit.jobs(camp) if j[1] in ("triage", "read")]
+
+    # the notice stands in the abstract: nothing is downloaded
+    q = _paper(camp, "2612.00004", abstract=NOTICE)
+    assert _start(camp, q["id"]) == 0 and refused(camp, q)
+
+    # met while reading: the cached text goes and is not shown again
+    r = started(camp)
+    lit.cmd_refuses(
+        camp, argparse.Namespace(id=r["id"], why="page 9", cleared=False)
+    )
+    assert r["state"] == "unavailable"
+    with pytest.raises(SystemExit, match="not read here"):
+        fetched_text(camp, r)
