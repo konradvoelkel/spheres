@@ -200,14 +200,19 @@ COMPLETED_REALIZATIONS = {
     "complex_stable": ("IsCompletedComplexStable", "ℂ"),
     "c2_stable_realization": ("IsCompletedC2Stable", "ℝ"),
 }
-COMPLETED_PROPERTY = {"iso": "Function.Bijective g", "injective": "Function.Injective g"}
+COMPLETED_PROPERTY = {
+    "iso": "Function.Bijective g",
+    "injective": "Function.Injective g",
+}
 # The one completion that is at η too. Over ℝ it is the completion `SphereCompletionAtPrimeEta`; on the C₂ side it is
 # the 2-completion: η is nilpotent on the underlying spectrum and acts by ±2 on the geometric fixed points, so a
 # spectrum on which η is invertible has 2 invertible, and a 2-complete C₂-spectrum is η-complete (our argument).
 AT_PRIME_ETA = "after completion at 2 and η"
 
 
-def _completed_at(mr: MapRule, qualifier: str | None) -> tuple[int, bool] | None:
+def _completed_at(
+    mr: MapRule, qualifier: str | None
+) -> tuple[int, bool] | None:
     """The prime of a completed realization, and whether the motivic side is completed at η too."""
     if mr.map == "c2_stable_realization" and qualifier == AT_PRIME_ETA:
         return 2, True
@@ -251,11 +256,14 @@ def completed_realization_statement(
         target = "(Z : CircleSpectrum true)\n      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z)"
         completion = f"CircleSpectrum.IsSphereCompletionAt {p} f"
     g = f"{predicate} C f {zexpr(s['s'])} {zexpr(s['w'])} g"
-    return (
+    statement = (
         f"∀ (C : {motivic}) {target},\n"
         f"      {completion} →\n"
         f"      (∃ g, {g}) ∧\n"
-        f"        ∀ g, {g} → {COMPLETED_PROPERTY[mr.property]}",
+        f"        ∀ g, {g} → {COMPLETED_PROPERTY[mr.property]}"
+    )
+    return (
+        statement,
         binder,
         names,
     )

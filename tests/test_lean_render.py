@@ -1367,3 +1367,24 @@ def test_a_uniform_bound_quantifies_the_base_after_the_number() -> None:
     assert b.statement.endswith(
         "(AbSheaf.tensor (StablePi k s w) (Localization.Away (ringExpChar k : ℤ))) = 0"
     )
+
+
+def test_realization_of_completed_spheres() -> None:
+    """A map rule of Betti realization "after completion at p" is stated on completions of both spheres: there is a
+    map that the completed motivic sphere induces, and each one has the property. At (2, η) the motivic side is
+    completed at η too; the C₂ side is the 2-completion."""
+    by = {b.key: b.statement for b in L.inventory(DOM, PLAIN)[0]}
+    iso = by["dugger_isaksen_iso"]
+    assert iso.startswith(
+        "∀ (C : SphereCompletion ℝ 2) (Z : CircleSpectrum true)"
+    )
+    assert "CircleSpectrum.IsSphereCompletionAt 2 f" in iso
+    assert "(∃ g, IsCompletedC2Stable C f s w g)" in iso
+    assert iso.endswith("Function.Bijective g")
+    assert by["bgi_inj"].startswith("∀ (C : SphereCompletionAtPrimeEta ℝ 2)")
+    assert by["bgi_inj"].endswith("Function.Injective g")
+    over_c = by["gheorghe_isaksen_tau_local_betti"]
+    assert over_c.startswith(
+        "∀ (C : SphereCompletion ℂ 2) (Y : ClassicalSpectrum)"
+    )
+    assert "IsCompletedComplexStable C f s w g" in over_c

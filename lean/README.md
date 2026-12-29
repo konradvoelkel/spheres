@@ -421,6 +421,9 @@ From motivic spaces to spaces and to `C₂`-spaces: complex points, singular com
 | `SphereValue.lean` | The class of a motivic sphere on the points, as a class of a sphere: the one map behind the unstable and the stable realization maps, for an order of the coordinates of the cube and of the sphere; the two suspensions without a sign |
 | `StableC2Realization.lean` | Stable `C₂`-equivariant realization |
 | `StableRealization.lean` | Stable complex realization |
+| `SpectrumRealization.lean` | The motivic spectrum of a spectrum of spaces: what Betti realization has as its right adjoint |
+| `TwoCircleHomotopy.lean` | Homotopy groups of spectra suspended by two circles, the C₂ sphere and its stems |
+| `CompletedRealization.lean` | Betti realization of the completed motivic sphere, over ℂ and over ℝ |
 | `EqLoopsEval.lean` | Iterated loops as maps on cubes and on representation spheres |
 | `EquivariantDescent.lean` | The double mapping cylinder with an involution |
 | `BettiPoints.lean` | The first step of the Betti realization `SH(ℝ) ⥤ SH(C₂)` (decision 38 (a)): a smooth real scheme `U` goes to its complex points with conjugation, a topological `C₂`-space, and to `Fix(Sing U(ℂ))`, the system of fixed points of its singular complex on the orbit category (`ForMathlib/CategoryTheory/Action/FixedPoints.lean`); its values at `C₂/e` and `C₂/C₂`; products and the point of the site (the fibre product over the base), which the Betti points and the generator preserve. The left Kan extension is in `BettiRealization.lean` |
