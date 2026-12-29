@@ -1362,6 +1362,15 @@ Ivanov–Mikhailov–Wu, arXiv 1503.08314v3 (`dbcfc121b2549837`): all 15 pages, 
 - **Not read**: the proofs in the sources.
 - **Test** (`tests/test_sp_lower_weights.py`): the closed formulas against every entry of the atlas in these weights, among them the 13 for $m=2,3$ that were derived weight by weight. It is no evidence for the pieces those entries do not contain.
 
+## Log, 2026-12-29 (Claude, Sonnet 5.6): the cells of $\mathbb{OP}^2$
+
+No item of the atlas changes; this is for [`proofs/motivic-op2-cells.md`](../proofs/motivic-op2-cells.md).
+
+- **Voelkel**, arXiv 1805.04338v1: the Conjecture of the introduction, Theorem 35, Examples 37 and 38 (text layer).
+- **Asok, Bachmann, Hopkins**, arXiv 2306.04631v3: Theorem 2.2.5, 2.2.27, Theorem 2.2.30, Proposition 2.3.12, Theorem 3.2.10 and the proof using Theorem 2.2.30 before it (text layer).
+- **Second reading**, a separate session asked to break the proof: it found one step not proved (that the complement is $\mathbb A^1$-connected), supplied the argument that is now in §4, and asked for smaller repairs.
+- **Not reopened:** Morel's book, Asok–Hoyois–Wendt, Asok–Doran (the reader read its Theorem 4.1, and the note no longer uses it).
+
 ## Erratum `behrens_2012_lemma_a_4_1` (2026-12-29)
 
 - **Behrens**, arXiv 1009.1125v2, Lemma A.4.1: the step on p. 84 where a lift of $y$ is concluded from $p_*(y')=0$ on the $E^\alpha$-page (text layer). **Ma**, arXiv 2309.14650v3: §1 (p. 1); all 13 pages read by a second agent, the proofs not checked step by step. Found through the note on Behrens in zbMATH Open. **Not seen:** the printed Memoir, Ma's journal version.
