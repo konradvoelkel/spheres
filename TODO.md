@@ -242,7 +242,7 @@ The Zenodo step is postponed indefinitely (last section).
 
 Done when the repository is linked to Zenodo, the tag is out and the release is announced.
 
-- [ ] `SPEC.md` as a consolidated document: rules on one subject together, each said once, no history, plans or single results.
+- [ ] `SPEC.md` as a consolidated document: rules on one subject together, each said once, no history, plans or single results. The proposal: `research/spec-reorganization.md`.
 - [ ] A copy anyone can keep (Konrad, 2026-12-06), so the atlas stays citable if the site goes away: per release a zip
   of the built site that any static server serves (relative links, so it works from a subfolder; footer "archived copy
   of vX.Y.Z, commit …"; canonicals to the original), one A4 PDF per page and each atlas grid as a PDF on a page size
