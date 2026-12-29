@@ -83,6 +83,12 @@ def test_the_orders_and_the_groups_fit_over_c(
     assert T.fits_over_c(groups)
 
 
+def test_what_is_beyond_the_bounds() -> None:
+    """A differential into the stems that are looked at with a target above `TOTAL` or `LAST` is found, one in the stem 0 does not count."""
+    near, far = [20, 3, 9, 5, 1], [20, 3, 9, 50, 1]
+    assert L.beyond([near, far, [0, 30, -5, 1, 1]], 12, 31) == [far]
+
+
 def test_the_groups_that_the_atlas_enters() -> None:
     """`r_stems_adams_further` has the further cells that the atlas did not have, each with its one group."""
     cells = T.atlas_groups(("r_stems_adams_further",))

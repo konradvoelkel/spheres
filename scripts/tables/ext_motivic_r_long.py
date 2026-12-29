@@ -97,10 +97,27 @@ def lost(bars: list[list[int]], coweight: int, stems: int) -> dict[Place, int]:
     }
 
 
+def beyond(bars: list[list[int]], coweight: int, stems: int) -> list[list[int]]:
+    """The differentials from a stem 1 to `stems` whose source has coweight 1 to `coweight` and whose target the computation does not keep: its stem +
+    filtration is above `TOTAL` or its filtration above `LAST`. `lost` looks at the resolution, which goes further than the classes that are computed."""
+    return [
+        [s, f, w, r, number]
+        for s, f, w, r, number in bars
+        if 1 <= s - w <= coweight
+        and 1 <= s <= stems
+        and (s + r - 1 + f + 1 > TOTAL or f + 1 > LAST)
+    ]
+
+
 def table(path: Path, bars: Path) -> dict[str, Any]:
     # the cells of a coweight c and the cells that a differential joins to them have their torsion from the coweights to c + 1
+    rows_of_bars = json.loads(bars.read_text("utf-8"))["rows"]
+    if far := beyond(rows_of_bars, max(STEMS) + 1, max(STEMS.values()) + 1):
+        raise ValueError(
+            f"differentials with a target that is not kept: {far[:10]}"
+        )
     missing = lost(
-        json.loads(bars.read_text("utf-8"))["rows"],
+        rows_of_bars,
         max(STEMS) + 1,
         max(STEMS.values()) + 1,
     )
