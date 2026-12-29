@@ -89,6 +89,7 @@ const DATES = {
   "/open/": () => dataDate(B.problems),
   "/open/solved/": () => dataDate(B.problems),
   "/open/groups/": () => all,
+  "/about/ai/": () => content("about-ai.md"),
   "/new-results/": () => newest(content("new-results.md"), content("new-results.json")),
   "/progress/": () => newest(content("progress.md"), all),
   "/real-forms/": () => code("real-forms"),

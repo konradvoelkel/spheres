@@ -227,3 +227,13 @@ for (const [slug, title, desc] of [
       : {}),
   });
 }
+// Konrad's statement, in the first person and signed; linked from About, New results and the Impressum, in no menu
+// (Konrad, 2026-12-29). Its words are changed only by them.
+page("/about/ai/", {
+  title: "On AI and the atlas",
+  description:
+    "A personal statement by Konrad Völkel, who maintains the Atlas of Spheres: why it exists, what Claude does in it, " +
+    "and what to think of AI in mathematics.",
+  body: blocks(readFileSync(join(ROOT, "web/content/about-ai.md"), "utf8"), "about-ai", textVars),
+  narrow: true,
+});

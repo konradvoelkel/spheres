@@ -1,6 +1,6 @@
 {{caveat}}
 
-This page collects what the atlas concludes itself, area by area: what was known before, what we add, how, and how far to trust it. A value stands here when we found no source that states it. A second instance of Claude has read most of the arguments. On the pages of the atlas such values are marked "concluded here", ∴ in the grids.
+This page collects what the atlas concludes itself, area by area: what was known before, what we add, how, and how far to trust it. A value stands here when we found no source that states it. A second instance of Claude has read most of the arguments. On the pages of the atlas such values are marked "concluded here", ∴ in the grids. What Konrad Völkel, who maintains the atlas, thinks about AI in mathematics is in [a statement](/about/ai/).
 
 ## In short
 

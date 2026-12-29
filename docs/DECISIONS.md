@@ -37,6 +37,7 @@ Konrad Völkel, who is responsible for the atlas, decided what is here, except w
 - **Tables** use the original sources too, or at least record the original attribution. Several sources per table or cell are fine: older ones give the attribution, newer ones are easier to get or explain better (SPEC §3.10).
 - **What needs an expert** is recorded in the atlas as `unclear`, not kept as a question for Konrad.
 - **No measured error rate** of the atlas.
+- **A paper that says language models should not read it** is not read by Claude. The statement on AI promises this.
 
 ### Recent preprints and machine proofs
 
@@ -107,6 +108,7 @@ The decisions about single definitions, proofs and TauCeti are in [`research/lea
 
 - **Long lists are folded, long pages split**, because folding shortens the look and not the loading.
 - **"New results"** stands in the row of buttons under About.
+- **The statement on AI**, `/about/ai/`, is signed by Konrad and says "I". About, New results and the Impressum link to it, no menu does.
 - **Words.** The atlas says "we". "Dissent" is called "Corrections".
 - **Look.** The brand hue is 195° (petrol), shared with konradvoelkel.com. The atlases have the signs "rails and board" (SPEC §9.19). One faint drawing for each area of the site, no marks beside headings (SPEC §9.21).
 
