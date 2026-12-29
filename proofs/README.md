@@ -36,6 +36,7 @@ How the tables of Ext were made, with commands: [`data/ext/README.md`](../data/e
 
 | Note | What it holds |
 |---|---|
+| [`motivic-op2-cells.md`](motivic-op2-cells.md) | the split Cayley plane F_4/Spin_9 has two cells unsuspended, over fields of characteristic 0: OP² ≃ cofib(S^{15,8} → S^{8,4}) |
 | [`motivic-groups-proofs.md`](motivic-groups-proofs.md) | the proofs of our values for the split groups as motivic spaces |
 | [`motivic-groups-odd-primes.md`](motivic-groups-odd-primes.md) | the same away from small primes: a rule that reads the values off the degrees of the group |
 | [`motivic-groups-metastable.md`](motivic-groups-metastable.md) | programme 1: one more sheaf of $\operatorname{Sp}_{2m}$ and $\operatorname{SL}_n$ in high weights |
