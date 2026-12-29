@@ -1,7 +1,7 @@
 # Certificates for derived values
 
 Most values of the atlas are not stated by a source at their cell: the engine (`scripts/atlas/engine.py`) derives them. This note says which kinds of derivation there are, what a certificate for each has to contain, what Lean needs to check it, and in which order to
-build them. **Built:** the engine on the typed domain, and one kind end to end, the isomorphism rule for $S^2$ and $S^3$. **Proposed:** the packages in §5. The rule is in [`SPEC.md`](../SPEC.md) §15.6.
+build them. **Built:** the engine on the typed domain, one kind end to end, the isomorphism rule for $S^2$ and $S^3$, and the first part of package 1. **Proposed:** the rest of §5. The rule is in [`SPEC.md`](../SPEC.md) §15.6.
 
 ## 1. What a certificate proves, and what it assumes
 
@@ -76,12 +76,16 @@ Two parts are common to several kinds:
 - **Refused**, in `tests/test_derivation_certificates.py`: a wrong derived group; a step from the wrong premise; and a wrong group in the cited claim *and* in what follows from it. The last one passes the check, as it must, and fails where the cited claim is compared with the
   statement of the atlas. The test runs Lean only with `LEAN=1`. Smaller refused examples are in `IsomorphismRule.lean` and are checked in every Lean build.
 
+**Lemmas for single values** (the start of package 1): `lean/AtlasOfSpheres/Derived/ClassicalValues.lean` has one lemma for each of 177 values of `serre_stem_1` (88) and `classical_vanishing` (89), up to $S^{90}$.
+On 161 of these cells no table or entry has a value. A lemma is the statement of the item at its numbers, so no list and no check function is needed; all 177 rest on the three standard axioms only. The module builds in 2.5 s with its imports loaded from the cache.
+The 90th cell of the vanishing rule is $\pi_0(S^1)$, which is not a group and has no statement.
+
 ## 5. The order of work
 
 Each package ends with a certificate, a test with wrong ones, and a new row for "built" above.
 
-1. **Families and vanishing regions, where the item is proved** (1,208 values). One theorem for each value, not one for all, so that Lean shows for each one whether it is proved. Uses `decide` for conditions and indices; tried on three instances only. First on the 355 + 90 classical values: measure the time of the
-   build, then the $C_2$ and the motivic ones.
+1. **Families and vanishing regions, where the item is proved** (1,208 values). One lemma for each value, not one for all, so that Lean shows for each one whether it is proved. 177 are built (§4). Next the other 267 classical ones
+   (`classical_degree`, `serre_stem_2`, `pi_i_s1_vanishing`), then the $C_2$ and the motivic ones, whose statements need their own `Claim`.
 2. **The other families and vanishing regions with a statement** (6,112 more integral values). The same program; these inherit the `sorry` of their item. Whether so many theorems are worth the build time is decided by the measurement in 1; the alternative is one list for each item, as in §4.
 3. **Transport along one proved map rule**, starting with `freudenthal_iso` (3,516 values, classical unstable to stable). `Claim` then has to speak of cells of several atlases.
 4. **Chains**: the conclusion of one step is a premise of the next. A list of steps in which each may use earlier ones replaces the two lists of §4.

@@ -91,7 +91,7 @@ matter:
 uv run python scripts/fmt_atlas.py data/atlas.yaml
 uv run python scripts/validate_atlas.py data/atlas.yaml schema/atlas.schema.json --strict
 uv run python scripts/sync_lean_stubs.py --generate   # the Lean statements of new or changed items
-uv run python scripts/derivation_certificates.py --write   # after a change to a group of S^2 or S^3
+uv run python scripts/derivation_certificates.py --write   # after a change to values that have certificates
 uv run python scripts/status_numbers.py               # the counts in STATUS.md, README.md and other texts
 uv run pytest -q -n auto
 ```

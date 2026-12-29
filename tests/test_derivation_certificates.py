@@ -99,6 +99,52 @@ def test_only_a_half_line_is_a_region() -> None:
             D.least(where)
 
 
+def test_a_lemma_for_every_value_of_the_batch(engine: Engine) -> None:
+    proved = set((D.ROOT / "lean/proved.txt").read_text("utf-8").split())
+    assert set(D.BATCH) <= proved, (
+        "a lemma on an unproved statement has `sorry`"
+    )
+    found = D.values(engine)
+    assert D.VALUES.read_text(encoding="utf-8") == D.render_values(found), (
+        "run scripts/derivation_certificates.py --write"
+    )
+    carried = {
+        (c.target["n"], c.source["i"])
+        for c in engine.base_candidates()
+        if c.origin_id in D.BATCH
+    }
+    # π_0 is not a group
+    assert {(f.claim.n, f.claim.i) for f in found} == {
+        at for at in carried if at[1]
+    }
+
+
+@pytest.mark.skipif(
+    os.environ.get("LEAN") != "1"
+    or not BUILT.exists()
+    or not shutil.which("lake"),
+    reason="needs the built Lean library; runs with LEAN=1",
+)
+def test_lean_refuses_wrong_values(engine: Engine, tmp_path: Path) -> None:
+    """A wrong group, and a right-looking lemma for a cell outside the region of the rule."""
+    found = D.values(engine)
+    first = next(f for f in found if f.item == "serre_stem_1")
+    zero = next(f for f in found if f.item == "classical_vanishing")
+    other = replace(first, claim=replace(first.claim, value=FOUR))
+    outside = D.Cited(
+        D.Claim(3, 3, T.Zero()),
+        zero.item,
+        "⟨inferInstance, by at_numbers classical_vanishing 3 3⟩",
+    )
+    for bad, at in (
+        (other, f"n{first.claim.n}_i{first.claim.i}"),
+        (outside, "n3_i3"),
+    ):
+        text = D.render_values((zero, bad))
+        code, out = run_lean(text, tmp_path / "v.lean")
+        assert code != 0 and places(text, out) == {at}, out
+
+
 # ---- Lean refuses a wrong certificate -----------------------------------------------------------
 
 FOUR = T.Quot(T.Int(), 4)

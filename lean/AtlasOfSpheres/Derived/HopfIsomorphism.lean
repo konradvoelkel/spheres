@@ -29,7 +29,7 @@ def rule : IsoRule := ⟨2, 3, 3⟩
 theorem holds_rule : rule.Holds :=
   fun i hi h ↦ @classical_hopf_iso i (Int.ofNat_le.2 h) hi
 
-/-- Prove a cited claim from a family of the atlas at given numbers: its hypotheses (the region, the
+/-- Prove a claim from a statement of the atlas at given numbers: its hypotheses (the region, the
 indices, and that the degree is not $`0`) are decided. -/
 local macro "at_numbers" t:term : tactic =>
   `(tactic| (apply +allowSynthFailures $t:term <;> first | decide | exact ⟨by decide⟩))

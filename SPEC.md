@@ -2337,7 +2337,9 @@ The cited claims are hypotheses of that theorem. A second theorem takes them fro
 - **Built**: the isomorphism rule `classical_hopf_iso` ($\pi_i(S^2)\cong\pi_i(S^3)$, $i\geq3$). `scripts/derivation_certificates.py --write` writes `lean/AtlasOfSpheres/Derived/HopfIsomorphism.lean`
   from the engine's candidates; without an option it compares. The check is in `Theory/Derivations/IsomorphismRule.lean`. `tests/test_derivation_certificates.py` compares the file with the
   engine, and with `LEAN=1` gives Lean certificates with one thing wrong, which it must refuse.
-- **Not built**: every other kind. `research/derivation-certificates.md` has the kinds, what each needs and the order; `--counts` counts them.
+- **Built**: one lemma for each value of the items in the program's `BATCH` (proved families and vanishing rules over the classical spheres), in `Derived/ClassicalValues.lean`: the statement of the item at its numbers, without `sorry`.
+  $\pi_0$ is not a group and has none.
+- **Not built**: the other values. `research/derivation-certificates.md` has the kinds, what each needs and the order; `--counts` counts them.
 - **What a certificate does not say**: that a cited claim is true; that the Lean statement says what the source says; that the site shows the right one of several values (`resolve`), or its
   status and verification level. These are not statements about homotopy groups, and tests cover them (§15.4). Open values with bounds have no certificate.
 
