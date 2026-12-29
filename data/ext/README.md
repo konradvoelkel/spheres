@@ -143,7 +143,7 @@ The pages that show them, and the rules for what a page may say: `SPEC.md`, in t
   The file lists the groups that stay possible; a group is entered if it is the only one (`r_stems_adams_8_11`, 46 cells). Three arguments apply to single cells of degree 11, one of them with $C_2$-equivariant K-theory. Blind test: of the 95 known groups in Milnor–Witt degrees 4 to 11 none is excluded, and 92 are
   the only possibility.
 - **Further stems over ℝ**: `scripts/tables/ext_motivic_r_long.py`, the same rules with classes to stem + filtration 65 and filtration 30, from the output of `programs/rmot` (read by `ext_motivic_r_read.py`), file `data/ext/motivic-r-adams-long-2.json`: the cells of the coweights 4 to 11 to the stem 30 that `motivic-r-adams-2.json` does not have.
-  Each has one group (two of the 82 cells were known; of the other 80, the 44 up to weight 18, where the window ends, are `r_stems_adams_further`). The input files are not kept: `rmot` makes them in about ten minutes with 2.5 GB.
+  Each has one group (`r_stems_adams_further`, 80 cells; two more cells were known). The input files are not kept: `rmot` makes them in about ten minutes with 2.5 GB.
 
 ### Ext over $C_2$ (SPEC §6.2)
 
