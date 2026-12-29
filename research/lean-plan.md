@@ -39,7 +39,7 @@ The roadmaps to watch, all pull requests of `TauCetiProject/TauCetiRoadmap`:
 | Bousfield localization, model structures | `ModelCategoryTheory` (merged 2026-12-11), #7260 |
 | Grothendieck–Witt and Witt rings, $K^{MW}$ | our draft `research/roadmaps/MilnorWittKTheory/`, `QuadraticFormInvariantsPartII` |
 
-**Paused until then**, not abandoned: the rest of the Betti realization functor; the completed $C_2$-sphere; the values $\pi_{b,b}$ of the smash powers of
+**Paused until then**, not abandoned: the Betti realization as a functor on the stable homotopy categories; the values $\pi_{b,b}$ of the smash powers of
 $\mathbb{G}_m$; stability (§3.6); model structures and base change for motivic spaces.
 **The pause ends** when #5273 and #7211 are merged and two questions are answered: who owns `GW` of symmetric bilinear forms, and where Morel's unstable theory
 goes. Then the statements move onto TauCeti's definitions, with §3.2 as the checklist.
@@ -103,7 +103,7 @@ Numbers used without a letter:
 | 35 (b) | A rule whose range contains cells of different kinds is cut in the data, one rule per range (2026-12-19) | the generator does not split ranges |
 | 36 | "Rationally 0" on a sheaf of groups: every section is locally of finite order; a cell of pointed sets stays without a statement (2026-12-19) | needs no localization; a real rationalization of sheaves comes later, with this as a lemma |
 | 37 (b) | One frame of presheaves (`Theory/Presheaf/`) with the motivic and the $C_2$-spaces as instances (taken with the code, 2026-12-19; Konrad can overturn it) | in the spirit of 34 |
-| 38 (a) | A Betti realization functor $SH(\mathbb{R})\to SH(C_2)$, then the map of completed spheres by the universal property (2026-12-20) | on groups, "π of the completion is $\pi\otimes\mathbb{Z}_p$" may not say what the sources say near weight 0 (Gheorghe–Isaksen warn). Paused |
+| 38 (a) | A Betti realization functor $SH(\mathbb{R})\to SH(C_2)$, then the map of completed spheres by the universal property (2026-12-20) | on groups, "π of the completion is $\pi\otimes\mathbb{Z}_p$" may not say what the sources say near weight 0 (Gheorghe–Isaksen warn). The statements are built by the right adjoint (2026-12-29, SPEC §5.1.9); the functor is paused |
 
 Decisions without a number:
 
@@ -131,7 +131,7 @@ The packages in their order, with the items, the missing definitions and what st
 
 Details that the packages rely on: `research/motivic-groups.md` §6 (groups with an involution, the stable split $\operatorname{Spin}$, the first unstable sheaves);
 the stable $J$ is built with the sign $+1$ (`JStableHom.lean`), its place in the generated statements waits for TauCeti's stable $SO$ (`HomotopySpheres` 4A.1), and the proofs
-rest on Adams' theorem (`JStable.lean`); for the maps after completion, check first whether they can be defined without stability, otherwise 38 (a).
+rest on Adams' theorem (`JStable.lean`).
 
 What can make a statement false or weaker: completion is not a tensor product in general; complete the sphere, not its homotopy sheaves; where the data
 say "not known to be onto", the statement must not say more. The source of `pi1_s1_gm_open` has an epimorphism onto $K^{MW}_i$ that the entry does not

@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Lean statements for the 14 theorems on Betti realization after completion**: Dugger–Isaksen, Heller–Ormsby, Belmont–Guillou–Isaksen, Stahn and Gheorghe–Isaksen. The completed motivic sphere is mapped to a completion of the classical or the $C_2$-equivariant sphere through the right adjoint of realization; the four statements over $\mathbb{C}$ do not mention multiplication by $\tau$. Proved: the $C_2$ stems are the homotopy groups of the $C_2$ sphere spectrum of spaces. None of the 14 statements is proved (2026-12-29).
 - **Lean statements for ko, ku and the $K(1)$-local sphere** (35 items) and for the stable $J$ (2). The spectra are defined: ko and ku after Segal, the $K(1)$-local sphere by its universal property, for which an explicit model of periodic $K$-theory is built. None of the statements is proved. That the localization exists is a theorem of Bousfield, named and not proved.
   Proved: the stable stems are the homotopy groups of the sphere spectrum of this library (2026-12-29).
 - **Lean statements for four single items**: the η-periodic stems in characteristic 2, with a new definition of the Witt sheaf of symmetric bilinear forms that needs no assumption on $2$; the rational stems over a field and over $\mathbb{Z}$; and the stems $-2$ over a $p$-adic field. None is proved (2026-12-29).

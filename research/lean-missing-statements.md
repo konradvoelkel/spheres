@@ -110,8 +110,7 @@ Built on 2026-12-29; SPEC §5.1.1 has the definitions.
 ### 10. Maps after completion (14), and the stable $J$ (2, done)
 
 - **Items:** `dugger_isaksen_*`, `heller_ormsby_p_complete_*`, `bgi_*`, `stahn_tau_local_betti_*`, `gheorghe_isaksen_tau_local_betti` (14); `j_so_injective`, `j_so_surjective`.
-- **Missing:** a map between completions that exist on both sides, and $\tau$ for the four τ-local ones. `j_so_injective` and `j_so_surjective` are stated with `JSuspension.stableJHom` (2026-12-29).
-- **Risk:** completion is not a tensor product in general. The sphere has to be completed, not its homotopy groups.
+- **Done (2026-12-29):** the 14 realization items are stated on completed spheres, through the right adjoint of realization (SPEC §5.1.9); `j_so_injective` and `j_so_surjective` with `JSuspension.stableJHom`. The four τ-local items say less than the entry: multiplication by $\tau$ is not stated.
 
 ### 11. Single symbols (6, 4 done)
 
