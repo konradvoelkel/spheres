@@ -122,7 +122,7 @@ e(k,n)=\varepsilon_{k-1}+\min_{n<j\leq k}\bigl(\nu(c_{k,j})-\varepsilon_{k-j}\bi
 c_{k,j}=\frac1j\sum_{i=0}^{j-1}(-1)^i\binom{2j}{i}(j-i)^{2k}.
 $$
 
-The periodic group is a direct summand of some homotopy group, not of the one in its own degree [@BenderskyDavisMahowald1995, p. 320]. Yet in the [table of $\operatorname{Sp}(n)$](/sp/) the cyclic group of exactly this order is a summand in all 20 places that we could compare (our comparison):
+The periodic group is a direct summand of some homotopy group, not of the one in its own degree [@BenderskyDavisMahowald1995, p. 320]. Yet in the [table of $\operatorname{Sp}(n)$](/classical-sp/) the cyclic group of exactly this order is a summand in all 20 places that we could compare (our comparison):
 
 | $2^{e(k,n)}$ in degree | 10 | 14 | 18 | 22 | 26 | 30 | 34 |
 |---|---|---|---|---|---|---|---|
@@ -136,7 +136,7 @@ The first number of each row is known from Bott periodicity: it is the 2-part of
 
 So the 2-exponent of $\operatorname{Sp}(n)$ is at least the largest $e(k,n)$. For $n=1,\dots,7$ this gives elements of order $2^2,2^5,2^7,2^{12},2^{13},2^{16},2^{20}$, and for every $n$ an element of order at least $2^{2n-1}$ [@BenderskyDavisMahowald1995, Corollary 5.4 and Theorem 5.5, p. 369].
 
-For $\operatorname{SU}(n)$ there is a formula of the same kind [@BenderskyDavis1992, Theorem 1.1, p. 466]. In the [table of $\operatorname{SU}(n)$](/su/) its cyclic group is a summand in all 74 places that we could compare. So $\operatorname{SU}(n)$ has an element of order $2^m$ in some degree, with $m=2,4,6,7,8,11,12$ for $n=3,\dots,9$. The paper prints 8 for $n=6$; see the [correction](/corrections/bendersky_davis_1992_exponents/).
+For $\operatorname{SU}(n)$ there is a formula of the same kind [@BenderskyDavis1992, Theorem 1.1, p. 466]. In the [table of $\operatorname{SU}(n)$](/classical-su/) its cyclic group is a summand in all 74 places that we could compare. So $\operatorname{SU}(n)$ has an element of order $2^m$ in some degree, with $m=2,4,6,7,8,11,12$ for $n=3,\dots,9$. The paper prints 8 for $n=6$; see the [correction](/corrections/bendersky_davis_1992_exponents/).
 
 ## The stable stems have no exponent
 

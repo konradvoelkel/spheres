@@ -8,7 +8,7 @@ import { plural } from "./text.mjs";
 
 const SUBJECTS = [
   ["Spheres", (a) => ["classical_unstable", "classical_stable"].includes(a)],
-  ["Groups acting on spheres", (a) => /^(classical_(su|so|sp)|exceptional)$/.test(a)],
+  ["Groups acting on spheres", (a) => /^classical_(su|so|sp|exceptional)$/.test(a)],
   ["C₂-equivariant", (a) => a.startsWith("c2_")],
   ["Motivic, over a perfect field", (a) => a.startsWith("motivic_")],
 ];

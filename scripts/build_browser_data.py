@@ -211,7 +211,10 @@ def sphere_links(A: Atlas) -> list[dict[str, Any]]:
 
 
 def sphere_key(kind: str, t: Idx) -> str:
-    """The key of a sphere in its atlas: its target indices joined ("7", "7-4"), also where the grid is one page."""
+    """The key of a sphere in its atlas: its target indices joined ("7", "7-4"), also where the grid is one page; or
+    the name of the group or spectrum ("g2", "kq")."""
+    if names := KINDS[kind].page_names:
+        return names[t[KINDS[kind].target[0]]]
     return "-".join(str(shown_index(t[k])) for k in KINDS[kind].target)
 
 
@@ -1201,7 +1204,7 @@ def main(argv: list[str] | None = None) -> int:
         + "\n",
         encoding="utf-8",
     )
-    # What the site serves as /lean-audit.json (web/site/write.mjs): the `#print axioms` audit where it agrees with
+    # What the site serves as /data/lean-audit.json (web/site/write.mjs): the `#print axioms` audit where it agrees with
     # lean/proved.txt (it has the exact axioms), else the one recorded in lean/proved.txt.
     agrees = audit is not None and not lean_report.audit_disagreements(
         audit, used

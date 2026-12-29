@@ -16,7 +16,7 @@ DIMENSION: dict[str, Callable[[int], int | None]] = {
     "classical_su": lambda n: n * n - 1,
     "classical_so": lambda n: n * (n - 1) // 2,
     "classical_sp": lambda n: n * (2 * n + 1),
-    "exceptional": EXCEPTIONAL.get,
+    "classical_exceptional": EXCEPTIONAL.get,
 }
 
 

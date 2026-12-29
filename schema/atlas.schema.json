@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://spheres.konradvoelkel.com/atlas.schema.json",
+  "$id": "https://spheres.konradvoelkel.com/data/atlas.schema.json",
   "title": "Atlas of Spheres",
   "description": "Structure of data/atlas.yaml (schema 2: a family of atlases, SPEC §1.2). Referential and mathematical checks live in scripts/validate_atlas.py.",
   "type": "object",
@@ -656,6 +656,7 @@
             "c2_stable",
             "c2_su",
             "c2_unstable",
+            "classical_exceptional",
             "classical_so",
             "classical_sp",
             "classical_spectra",
@@ -664,7 +665,6 @@
             "classical_unstable",
             "eta_periodic",
             "etale",
-            "exceptional",
             "motivic_exceptional",
             "motivic_sl",
             "motivic_sp",

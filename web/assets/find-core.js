@@ -77,7 +77,7 @@ function spherePlace(i, n, atlas) {
 
 function groupPlace(path, name, i, n, range) {
   if (inRange(i, range.i) && (path === "exceptional" || inRange(n, range.n)))
-    return { url: `/${path}/#cell=${n}_${i}` };
+    return { url: `/classical-${path}/#cell=${n}_${i}` };
   const sizes = path === "exceptional" ? "" : ` and n from ${range.n[0]} to ${range.n[1]}`;
   return { say: `π_${i}(${name}) lies outside the table, which has π_${range.i[0]} to π_${range.i[1]}${sizes}.` };
 }

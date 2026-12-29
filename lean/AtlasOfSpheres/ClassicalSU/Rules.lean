@@ -11,40 +11,40 @@ namespace AtlasOfSpheres.ClassicalSU
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: su_stable_zero  sha256:b7be63f54a27941e
+-- ATLAS-STUB-BEGIN: su_stable_zero  sha256:9e992afe72d77e48
 /-- Atlas vanishing rule `su_stable_zero`: Bott periodicity: $`\pi_i(\operatorname{SU}(n))=0` in the stable range.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/su/r/su_stable_zero/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-su/r/su_stable_zero/). -/
 theorem su_stable_zero (n i : ℤ) (h : i ≥ 1 ∧ i < 2 * n ∧ (i % 2 = 0 ∨ i = 1)) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_stable_zero
 
--- ATLAS-STUB-BEGIN: su_2n_plus_1_zero  sha256:228d598136712b3a
+-- ATLAS-STUB-BEGIN: su_2n_plus_1_zero  sha256:b3f97ef1e9ee5a80
 /-- Atlas vanishing rule `su_2n_plus_1_zero`: $`\pi_{2n+1}(\operatorname{SU}(n))=0` for odd $`n`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/su/r/su_2n_plus_1_zero/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-su/r/su_2n_plus_1_zero/). -/
 theorem su_2n_plus_1_zero (n i : ℤ) (h : n ≥ 3 ∧ n % 2 = 1 ∧ i = (2 * n) + 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n_plus_1_zero
 
--- ATLAS-STUB-BEGIN: su_2n_plus_3_zero  sha256:22218ecd27c6ce36
+-- ATLAS-STUB-BEGIN: su_2n_plus_3_zero  sha256:dd617fe71f36ef8f
 /-- Atlas vanishing rule `su_2n_plus_3_zero`: $`\pi_{2n+3}(\operatorname{SU}(n))=0` for $`n\equiv7,11\pmod{12}`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/su/r/su_2n_plus_3_zero/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-su/r/su_2n_plus_3_zero/). -/
 theorem su_2n_plus_3_zero (n i : ℤ) (h : n ≥ 3 ∧ n % 4 = 3 ∧ n % 3 ≠ 0 ∧ i = (2 * n) + 3) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n_plus_3_zero
 
--- ATLAS-STUB-BEGIN: su_2n_plus_5_zero  sha256:0885a18ffc8e2328
+-- ATLAS-STUB-BEGIN: su_2n_plus_5_zero  sha256:81784afb87589a14
 /-- Atlas vanishing rule `su_2n_plus_5_zero`: $`\pi_{2n+5}(\operatorname{SU}(n))=0` for $`n\equiv6,10\pmod{12}`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/su/r/su_2n_plus_5_zero/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-su/r/su_2n_plus_5_zero/). -/
 theorem su_2n_plus_5_zero (n i : ℤ) (h : n ≥ 4 ∧ n % 4 = 2 ∧ n % 3 ≠ 2 ∧ i = (2 * n) + 5) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)

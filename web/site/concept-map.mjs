@@ -94,7 +94,7 @@ const NODES = {
 const GROUP_BOXES = [
   ["Split groups", "motivic", MOT, ["motivic_sl", "motivic_spin", "motivic_sp", "motivic_exceptional"]],
   ["Groups with involution", "c2", C2, ["c2_su", "c2_spin", "c2_sp", "c2_exceptional"]],
-  ["Compact groups", "classical", CL, ["classical_su", "classical_so", "classical_sp", "exceptional"]],
+  ["Compact groups", "classical", CL, ["classical_su", "classical_so", "classical_sp", "classical_exceptional"]],
 ];
 const across = (y, a, b) => `M${a + BOX.w / 2},${y} L${b - BOX.w / 2 - 3},${y}`;
 const down = (x, a, b) => `M${x},${a + BOX.h / 2} L${x},${b - BOX.h / 2 - 3}`;
@@ -261,7 +261,7 @@ const PLACES = [SL, SO, EXC, SP, SPHERES, STABLE_SPHERES];
 const ON_FLOOR = [
   { motivic_sl: SL, motivic_spin: SO, motivic_exceptional: EXC, motivic_sp: SP, motivic_unstable: SPHERES, motivic_stable: STABLE_SPHERES, eta_periodic: PERIODIC, motivic_spectra: SPECTRA }, // prettier-ignore
   { c2_su: SL, c2_spin: SO, c2_exceptional: EXC, c2_sp: SP, c2_unstable: SPHERES, c2_stable: STABLE_SPHERES }, // prettier-ignore
-  { classical_su: SL, exceptional: EXC, classical_sp: SP, classical_so: SO, classical_unstable: SPHERES, classical_stable: STABLE_SPHERES, classical_spectra: SPECTRA }, // prettier-ignore
+  { classical_su: SL, classical_exceptional: EXC, classical_sp: SP, classical_so: SO, classical_unstable: SPHERES, classical_stable: STABLE_SPHERES, classical_spectra: SPECTRA }, // prettier-ignore
   { etale: SPHERES },
 ];
 const FLOOR_WORDS = {

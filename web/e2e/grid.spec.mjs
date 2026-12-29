@@ -28,7 +28,7 @@ test("the split groups: a page for each group, its picker, a cell and the compac
   await page.getByRole("button", { name: "Whole grid" }).click();
   await cell.click();
   await expect(page.locator("#drawer")).toContainText("Theorem 7.5");
-  await expect(page.locator('#drawer a[href^="/sp/#cell=2_10"]').first()).toBeVisible();
+  await expect(page.locator('#drawer a[href^="/classical-sp/#cell=2_10"]').first()).toBeVisible();
   await page.goto("/motivic-sp/");
   await page.locator(".sphere-pick summary").click();
   await page.locator('.sphere-pick a[href="/motivic-sp/s/inf/"]').click();
@@ -40,13 +40,13 @@ test("the split groups: a page for each group, its picker, a cell and the compac
     ["motivic_sl", "classical_su"],
     ["motivic_spin", "classical_so"],
     ["motivic_sp", "classical_sp"],
-    ["motivic_exceptional", "exceptional"],
+    ["motivic_exceptional", "classical_exceptional"],
   ]) {
     const [a, b] = [await box(split), await box(compact)];
     expect(Math.abs(a.x - b.x)).toBeLessThan(1);
     expect(a.y + a.height).toBeLessThanOrEqual(b.y);
   }
-  await page.goto("/motivic-exceptional/s/8/");
+  await page.goto("/motivic-exceptional/s/e8/");
   await expect(page.locator("h1")).toContainText("split exceptional groups");
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
@@ -186,7 +186,7 @@ test("a copied value says in words where it comes from; a map shows its stronges
 });
 
 test("the stable groups: the row ∞, a cell's address, the stable J and the inclusions", async ({ page, baseURL }) => {
-  await page.goto(`${baseURL}/so/#cell=inf_3`);
+  await page.goto(`${baseURL}/classical-so/#cell=inf_3`);
   const drawer = page.locator("#drawer");
   await expect(drawer).toContainText("n = ∞");
   await expect(drawer.locator("section.links h3")).toHaveText(["In other atlases", "In this atlas"]);
@@ -867,8 +867,8 @@ test("the home page leads to a group as people type it, and says why where there
   // one address of every kind opens its cell or page
   for (const [typed, url] of [
     ["20-stem", /\/classical-stable\/stem\/20\/$/],
-    ["pi_7(SU(3))", /\/su\/#cell=3_7$/],
-    ["pi_6(G_2)", /\/exceptional\/#cell=2_6$/],
+    ["pi_7(SU(3))", /\/classical-su\/#cell=3_7$/],
+    ["pi_6(G_2)", /\/classical-exceptional\/#cell=2_6$/],
     ["pi_{3,2}(S^{2,1})", /\/motivic-unstable\/s\/2-1\/#cell=2\.1_3\.2$/],
     ["pi^{C_2}_{1,0}", /\/c2-stable\/#cell=_\.1\.0$/],
   ]) {
@@ -909,7 +909,7 @@ test("the panel of a cell: no word of the program, and every link leads somewher
   test.setTimeout(300_000); // WebKit; Chromium takes half a minute
   const w = watch(page, baseURL);
   const links = new Set();
-  const atlases = JSON.parse(readFileSync("dist/atlas.json", "utf8")).atlases.map((a) => `/${a.path}/`);
+  const atlases = JSON.parse(readFileSync("dist/data/atlas.json", "utf8")).atlases.map((a) => `/${a.path}/`);
   expect(atlases.length).toBeGreaterThan(10);
   for (const path of atlases) {
     await page.goto(path);

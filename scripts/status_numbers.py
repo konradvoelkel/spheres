@@ -54,7 +54,12 @@ TABLE = re.compile(
 # How prose groups the atlases. Every atlas of the data is in exactly one group (a test checks it).
 GROUPS = {
     "classical": ("classical_unstable", "classical_stable", "etale"),
-    "groups": ("classical_su", "classical_so", "classical_sp", "exceptional"),
+    "groups": (
+        "classical_su",
+        "classical_so",
+        "classical_sp",
+        "classical_exceptional",
+    ),
     "c2": ("c2_unstable", "c2_stable"),
     "motivic": ("motivic_unstable", "motivic_stable", "eta_periodic"),
     "motivic_groups": (
@@ -73,7 +78,7 @@ ATLAS_ROWS = (
     ("classical_so", "`SO(n)`"),
     ("classical_su", "`SU(n)`"),
     ("classical_sp", "`Sp(n)`"),
-    ("exceptional", "exceptional groups"),
+    ("classical_exceptional", "exceptional groups"),
     ("c2_stable", "`C₂` stable"),
     ("c2_unstable", "`C₂` unstable"),
     ("motivic_stable", "motivic stable"),

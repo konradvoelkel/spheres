@@ -10,7 +10,7 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
   (`web/icons.mjs`). No diffusion model is installed here: a model download needs Konrad's approval.
 - [ ] Konrad: `web/assets/logo-1024.png` as the repository's avatar and social preview (GitHub settings).
 - [ ] Konrad, in Search Console: "Validate fix" for the Dataset error (357 pages without `description`); submit the sitemap again; "Request indexing" for
-  `/new-results/`, `/orders-of-stable-stems/`, `/exceptional/`, then the classical spheres S¹ to S⁵, the stems 1, 2, 7, 8, 10, and `/motivic-spin/`, `/c2-su/`, `/c2-spin/`,
+  `/new-results/`, `/orders-of-stable-stems/`, `/classical-exceptional/`, then the classical spheres S¹ to S⁵, the stems 1, 2, 7, 8, 10, and `/motivic-spin/`, `/c2-su/`, `/c2-spin/`,
   `/c2-sp/`, `/c2-exceptional/`, `/progress/`. Look at the numbers again in mid-January 2027. On 2026-12-27: 24,495 impressions and 19 clicks in 24 days, 40 of the 127
   stable stems in the index, 113 table pages shown 5,373 times without a click (new descriptions since then).
 - [ ] Konrad: links to the atlas: Wikidata; the nLab pages on stable and motivic homotopy groups of spheres,

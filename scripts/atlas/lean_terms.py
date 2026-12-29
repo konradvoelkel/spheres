@@ -176,7 +176,7 @@ REAL_KINDS = frozenset({"classical_unstable", "classical_stable", *GROUP_PI})
 # generated groups: Serre for the spheres and the compact Lie groups (simply connected finite complexes, or with
 # such a covering), the exceptional ones included, Segal 1971 (Proposition 5 and the sentence after it) for the
 # stable maps {S^V; S^W}_G of a finite group G, so for every stable C₂ cell. The motivic groups are not known to be
-LOCALIZED_KINDS = REAL_KINDS | {"c2_stable", "exceptional"}
+LOCALIZED_KINDS = REAL_KINDS | {"c2_stable", "classical_exceptional"}
 # bases in which 2 is not invertible. The Lean spectrum `KQ` is meant for 2 invertible (HermitianKSpectrum.lean)
 # the motivic atlases: an item with the characteristic inverted, or rationalized, tensors cell and value with
 # ℤ[1/e] (e the exponential characteristic of the base field) or with ℚ. Their groups are not finitely
@@ -245,7 +245,7 @@ FOLDER = {
     "classical_su": "ClassicalSU",
     "classical_so": "ClassicalSO",
     "classical_sp": "ClassicalSp",
-    "exceptional": "Exceptional",
+    "classical_exceptional": "Exceptional",
     "classical_spectra": "ClassicalSpectra",
     "motivic_spectra": "MotivicSpectra",
     "motivic_sl": "MotivicSL",
@@ -989,7 +989,7 @@ GROUP_CELLS: dict[str, Cell] = {
     "c2_stable": _c2_stable,
     "etale": _etale,
     **{kind: _classical_group(name) for kind, name in GROUP_PI.items()},
-    "exceptional": _exceptional,
+    "classical_exceptional": _exceptional,
     "c2_su": _c2_group("C2SUPi"),
     "c2_sp": _c2_group("C2SpPi"),
     "c2_spin": _c2_group("C2SpinPi"),
@@ -1243,7 +1243,7 @@ def localize(
         unstable = (
             kind == "classical_unstable"
             or kind in GROUP_PI
-            or kind == "exceptional"
+            or kind == "classical_exceptional"
         )
         if not unstable or i is None or isinstance(i, int):
             raise Unexpressible(

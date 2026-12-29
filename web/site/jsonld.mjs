@@ -59,8 +59,9 @@ export const datasetVersion = (modified = VDATE) => ({
 });
 /** A file of the site as a DataDownload with its name and size; null where there is no such file. */
 export function download(href, name) {
-  const file = href.startsWith("/data/") ? join(DATA_DIR, href.slice(6)) : join(dirname(BUNDLE), href.slice(1));
-  if (!existsSync(file)) return null;
+  // atlas.json lies beside the bundle until write.mjs copies it to /data/
+  const file = [DATA_DIR, dirname(BUNDLE)].map((d) => join(d, href.slice("/data/".length))).find((f) => existsSync(f));
+  if (!file) return null;
   return {
     "@type": "DataDownload",
     name: descText(name),

@@ -533,7 +533,9 @@ def test_exceptional_groups_with_a_definition_are_stated() -> None:
     )
     for n, name in ((6, "E6Pi"), (7, "E7Pi"), (8, "E8Pi")):
         cells = [
-            b for b in blocks if b.atlas == "exceptional" and f".n{n}_" in b.key
+            b
+            for b in blocks
+            if b.atlas == "classical_exceptional" and f".n{n}_" in b.key
         ]
         assert cells and all(name in b.statement for b in cells)
     assert not {s.key for s in skipped if s.category == "exceptional"}

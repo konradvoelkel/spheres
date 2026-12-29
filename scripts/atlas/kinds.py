@@ -53,6 +53,8 @@ class Kind:
     ]  # names usable in `where` of rules for this kind
     # headings of the rows that are not headed by their number
     row_names: dict[int, str] = field(default_factory=dict)
+    # the pages whose address has a name and not the number of the target
+    page_names: dict[int, str] = field(default_factory=dict)
 
 
 def _mot_coords(t: Idx, s: Idx) -> Idx:
@@ -147,6 +149,8 @@ def _group_kind(name: str) -> Kind:
 
 # the compact, simply connected exceptional groups by rank, which determines the group: G_2, F_4, E_6, E_7, E_8
 EXCEPTIONAL = {2: "G", 4: "F", 6: "E", 7: "E", 8: "E"}
+# their pages: /motivic-exceptional/s/g2/
+EXCEPTIONAL_PAGES = {n: f"{x.lower()}{n}" for n, x in EXCEPTIONAL.items()}
 _EXCEPTIONAL_ROW = {n: row for row, n in enumerate(EXCEPTIONAL, start=1)}
 
 
@@ -202,7 +206,7 @@ def complete_at(kind: str, t: Idx) -> int | None:
 
 
 # the spectra of the atlas `motivic_spectra` (SPEC §2.9), one page for each: number -> its name in LaTeX. The numbers
-# are part of the addresses; complex realization keeps them: kq goes to ko (1), kgl to ku (2)
+# name the cells; complex realization keeps them: kq goes to ko (1), kgl to ku (2)
 MOTIVIC_SPECTRA: dict[int, str] = {1: r"\mathbf{kq}", 2: r"\mathbf{kgl}"}
 
 
@@ -269,8 +273,9 @@ KINDS: dict[str, Kind] = {
     "motivic_spin": _motivic_group_kind(
         _matrix_group(MOTIVIC_GROUPS["motivic_spin"][0]), lambda n: n >= 3
     ),
-    "motivic_exceptional": _motivic_group_kind(
-        _exceptional_tex, lambda n: n in EXCEPTIONAL
+    "motivic_exceptional": replace(
+        _motivic_group_kind(_exceptional_tex, lambda n: n in EXCEPTIONAL),
+        page_names=EXCEPTIONAL_PAGES,
     ),
     "c2_su": _c2_group_kind(
         _compact_group(C2_GROUPS["c2_su"]), lambda n: n >= 1
@@ -281,10 +286,11 @@ KINDS: dict[str, Kind] = {
     "c2_sp": _c2_group_kind(
         _compact_group(C2_GROUPS["c2_sp"]), lambda n: n >= 1
     ),
-    "c2_exceptional": _c2_group_kind(
-        _exceptional_tex, lambda n: n in EXCEPTIONAL
+    "c2_exceptional": replace(
+        _c2_group_kind(_exceptional_tex, lambda n: n in EXCEPTIONAL),
+        page_names=EXCEPTIONAL_PAGES,
     ),
-    "exceptional": Kind(
+    "classical_exceptional": Kind(
         target=("n",),
         source=("i",),
         coords=lambda t, s: {
@@ -363,6 +369,7 @@ KINDS: dict[str, Kind] = {
             f"\\pi_{{{s['s']},{s['w']}}}({_motivic_spectrum_tex(t)})"
         ),
         vanishing_names=frozenset({"e", "s", "w", "m"}),
+        page_names={1: "kq", 2: "kgl"},
     ),
     "classical_unstable": Kind(
         target=("n",),
@@ -478,10 +485,10 @@ def _between(
 RANKS: dict[tuple[str, str], dict[int, int]] = {
     ("covering", "classical_sp"): {1: 3, 2: 5},
     ("covering", "classical_su"): {4: 6},
-    ("evaluation", "exceptional"): {2: 6},
+    ("evaluation", "classical_exceptional"): {2: 6},
     ("inclusion", "classical_su"): {3: 2},
     ("inclusion", "classical_so"): {9: 4},
-    ("inclusion", "exceptional"): {2: 7},
+    ("inclusion", "classical_exceptional"): {2: 7},
     # SL₂ = Spin₃, SL₄ = Spin₆, Sp₄ = Spin₅, G₂ → Spin₇
     ("inclusion", "motivic_sl"): {2: 3, 4: 6},
     ("inclusion", "motivic_sp"): {4: 5},
@@ -595,7 +602,7 @@ MAPS: dict[
             ("c2_su", "classical_su"),
             ("c2_spin", "classical_so"),
             ("c2_sp", "classical_sp"),
-            ("c2_exceptional", "exceptional"),
+            ("c2_exceptional", "classical_exceptional"),
         )
     },
     ("fixed_points", "c2_su"): (
@@ -623,7 +630,7 @@ MAPS: dict[
         for kind in ("c2_su", "c2_sp")
     },
     ("complex_betti", "motivic_exceptional"): (
-        "exceptional",
+        "classical_exceptional",
         lambda t, s: (dict(t), {"i": s["a"]}),
     ),
     **{
@@ -653,21 +660,21 @@ MAPS: dict[
         "classical_so",
         _between(RANKS["covering", "classical_su"]),
     ),
-    ("evaluation", "exceptional"): (
+    ("evaluation", "classical_exceptional"): (
         "classical_unstable",
-        _between(RANKS["evaluation", "exceptional"]),
+        _between(RANKS["evaluation", "classical_exceptional"]),
     ),
     ("inclusion", "classical_su"): (
-        "exceptional",
+        "classical_exceptional",
         _between(RANKS["inclusion", "classical_su"]),
     ),
     ("inclusion", "classical_so"): (
-        "exceptional",
+        "classical_exceptional",
         _between(RANKS["inclusion", "classical_so"]),
     ),
-    ("inclusion", "exceptional"): (
+    ("inclusion", "classical_exceptional"): (
         "classical_so",
-        _between(RANKS["inclusion", "exceptional"]),
+        _between(RANKS["inclusion", "classical_exceptional"]),
     ),
     ("complex_betti", "motivic_unstable"): (
         "classical_unstable",

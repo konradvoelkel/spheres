@@ -352,7 +352,7 @@ test("the real forms: 17 exceptional ones, with the homotopy groups of the maxim
           .innerText()
       ).replace(/\s/g, ""),
     ).toBe(tex);
-  await page.goto("/exceptional/");
+  await page.goto("/classical-exceptional/");
   await expect(page.locator('#real-forms ~ p a[href="/real-forms/"]').first()).toBeVisible();
   expect(w.errors).toEqual([]);
 });
@@ -1032,7 +1032,7 @@ test("a recent preprint whose proofs were not checked is named under the answer 
   const html = async (p) => (await request.get(p)).text();
   expect(await html("/motivic-unstable/f/pi1_s1_gm_odd/")).toContain(line);
   expect(await html("/motivic-unstable/e/pi_2_0_of_s_3_2/")).toContain(line);
-  expect(await html("/exceptional/t/g2_degree_25/")).not.toContain(line);
+  expect(await html("/classical-exceptional/t/g2_degree_25/")).not.toContain(line);
   expect(await html("/refs/")).toContain("recent preprint, proofs not checked here");
   // an article is not called a preprint
   const lundell = await html("/corrections/lundell_1992_sp_k12_group_at_2/");
@@ -1069,17 +1069,17 @@ test("the spectra: a row for each under a heading of their own, the unit map in 
 test("the exceptional groups: rows headed by the groups' names, tables laid out by group and degree", async ({
   page,
 }) => {
-  await page.goto("/exceptional/#cell=4_23");
+  await page.goto("/classical-exceptional/#cell=4_23");
   await page.waitForSelector("html[data-grid=ready]");
   await expect(page.locator("#grid")).toContainText("F₄");
   await expect(page.locator("#grid")).toContainText("G₂");
   const drawer = page.locator("#drawer");
   await expect(drawer).toContainText("i = 23, n = 4");
   await expect(drawer).not.toContainText("group = ");
-  await page.goto("/exceptional/t/mimura_1967_exceptional/");
+  await page.goto("/classical-exceptional/t/mimura_1967_exceptional/");
   const rows = page.locator("table.values-matrix tbody th[scope=row]");
   await expect(rows).toHaveText(["G₂", "F₄"]);
-  await page.goto("/so/t/kachi_mukai_2000_so/");
+  await page.goto("/classical-so/t/kachi_mukai_2000_so/");
   await expect(rows.first()).toHaveText("SO(10)");
 });
 
@@ -1115,7 +1115,7 @@ test("pages claim no more than the data (SPEC §5.5)", async ({ page }) => {
     `${whole} cells with an integral value`,
   );
   // no source states these values: concluded here, not "proved in the literature"
-  for (const path of ["/exceptional/t/f4_degree_23/", "/c2-stable/e/c2_stable_pi_15_8/"]) {
+  for (const path of ["/classical-exceptional/t/f4_degree_23/", "/c2-stable/e/c2_stable_pi_15_8/"]) {
     await page.goto(path);
     await expect(page.locator("main .badge.own").first()).toHaveText("concluded here");
     await expect(page.locator("main .badge.proved")).toHaveCount(0);

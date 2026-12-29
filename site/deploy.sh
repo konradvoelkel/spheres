@@ -57,7 +57,7 @@ fi
 [ "$DEPLOY_MODE" = files ] || { echo "deploy.sh: DEPLOY_MODE must be files or rebuild" >&2; exit 2; }
 
 # --delete against an empty or half-built tree would empty the docroot.
-for f in index.html robots.txt atlas.json assets/style.css index.html.br; do
+for f in index.html robots.txt data/atlas.json assets/style.css index.html.br; do
   if [ ! -f "$out/$f" ]; then
     echo "deploy.sh: $out/$f is missing; run site/build.sh first" >&2
     exit 1

@@ -402,7 +402,7 @@ def cells_head(
         "title": f"{bundle['title']}: {title}",
         "license": bundle["license"],
         "citation": bundle["citation"],
-        "items": f"{origin}/atlas.json",
+        "items": f"{origin}/data/atlas.json",
         "atlases": [atlas_header(a, origin) for a in atlases],
         "counts": {
             "cells": len(cells),

@@ -54,7 +54,9 @@ def test_dimensions() -> None:
         {"euclidean": 9},  # does not add up
         {"index": 3},  # not d - dim K
         {"factors": [{"atlas": "classical_sp", "n": 1}]},  # a factor is lost
-        {"compact": {"atlas": "exceptional", "n": 5}},  # no such group
+        {
+            "compact": {"atlas": "classical_exceptional", "n": 5}
+        },  # no such group
         {"name": "F_{4(4)}"},  # listed twice
     ],
 )

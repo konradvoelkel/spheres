@@ -46,7 +46,7 @@ forced, which are only constrained, and whether a conjecture is consistent with 
 | `etale` | $\pi_a(S^p)^\wedge_\ell$ | as classical | $\ell$-adic |
 | `eta_periodic` (§2.7) | $\pi_m(\mathbb{1}_k[\eta^{-1}])$ | Milnor–Witt stem $m$ | field, char $\neq2$ |
 | `classical_su`, `classical_so`, `classical_sp` (§2.10) | $\pi_i(\operatorname{SU}(n))$, $\pi_i(\operatorname{SO}(n))$, $\pi_i(\operatorname{Sp}(n))$ | size $n$ of the matrices, degree $i$ | integral, 2-primary |
-| `exceptional` (§2.12) | $\pi_i(G)$ for $G_2$, $F_4$, $E_6$, $E_7$, $E_8$ | rank $n$ of the group, degree $i$ | integral, 2-primary, 3-primary, primes $\ge5$, primes $\ge11$ |
+| `classical_exceptional` (§2.12) | $\pi_i(G)$ for $G_2$, $F_4$, $E_6$, $E_7$, $E_8$ | rank $n$ of the group, degree $i$ | integral, 2-primary, 3-primary, primes $\ge5$, primes $\ge11$ |
 | `motivic_sl`, `motivic_sp`, `motivic_spin`, `motivic_exceptional` (§2.13, §2.14) | $\pi_{a,b}(G)$ for the split groups | size $n$ of the matrices or rank, $(a,b)$ as for spheres | as `motivic_unstable` |
 | `c2_su`, `c2_spin`, `c2_sp`, `c2_exceptional` (§2.15) | $\pi^{C_2}_{i+b\sigma}(G)$ for the compact groups with the involution of the split form | size or rank $n$ of the compact group, $(a,b)$ as for spheres | $C_2$ |
 | `classical_spectra` (§2.8) | $\pi_k(E)$ for ko, ku, tmf and the $K(1)$-local sphere | number $e$ of the spectrum, degree $k$ | integral, 2-primary, 3-primary |
@@ -166,7 +166,7 @@ These bases hold all primes $p\geq5$ (or $\geq7$, $\geq11$) at once, so that the
   item; not on a map rule or implication (E081).
 - **Values.** Written as the localized group: a free summand $\mathbb{Z}[1/6]$ is `Z` (as $\mathbb{Z}[1/p]$ with the characteristic inverted), the torsion the sum of the printed rows, $\pi_{26}(E_6)\otimes\mathbb{Z}[1/6]=$ `Z/5 + Z/7 + Z/13`.
   **E047**: torsion of order divisible by an inverted prime; `Z_p` and `Q` are E035 and E036.
-- **Bases.** `p_geq_5` (label "primes ≥ 5 together (2 and 3 inverted)", button "p ≥ 5"), `p_geq_7` (`at: [2, 3, 5]`, ⊗ ℤ[1/30]) and `p_geq_11` (`at: [2, 3, 5, 7]`, ⊗ ℤ[1/210], button "p ≥ 11") in the atlas `exceptional`; like `three_primary` not specializations of `integral`, so no map
+- **Bases.** `p_geq_5` (label "primes ≥ 5 together (2 and 3 inverted)", button "p ≥ 5"), `p_geq_7` (`at: [2, 3, 5]`, ⊗ ℤ[1/30]) and `p_geq_11` (`at: [2, 3, 5, 7]`, ⊗ ℤ[1/210], button "p ≥ 11") in the atlas `classical_exceptional`; like `three_primary` not specializations of `integral`, so no map
   evaluates there and no rule carries a value to them. Another set of inverted primes is one more base and a button label in `web/site/console.mjs`.
 - **Comparison.** `localize_nf` brings an integral value to it (`terms.invert`: the rank stays, torsion at the inverted primes vanishes), for W068 on a shared base. Because a localized base shares no base with `integral`, **W049** compares each value on a localized
   base (`two_primary`, `three_primary`, `p_geq_5`, `p_geq_7`, `p_geq_11`) with the explicit integral values of the same cell, the integral one localized first: `Z/720 + Z/6` agrees with `Z/5`.
@@ -253,14 +253,14 @@ homotopy to that of the spheres. They stand under the heading "Groups acting on 
 The stable groups (the unions over $n$) are a row of the atlases of §2.10, not atlases of their own.
 
 - **Index.** $n=\infty$ is the integer `INFTY` ($10^6$) in `kinds.py`, above every window. So regions such as $i<n-1$ hold there without a case of their own, and an item whose region contains large $n$
-  must be true for the stable group too. Outside Python the index is the string `"inf"` (bundle, `/data/`, addresses: `/so/#cell=inf_3`).
+  must be true for the stable group too. Outside Python the index is the string `"inf"` (bundle, `/data/`, addresses: `/classical-so/#cell=inf_3`).
 - **Maps.** `stabilization` from $G(n)$ to the row $\infty$, an isomorphism for $i<d(n+1)-2$ and onto at $i=d(n+1)-2$; `stable_j_homomorphism` from $\pi_i(\operatorname{SO})$ to $\pi^s_i$, the only map from the
   row $\infty$ to another atlas. The drawer lists maps within the atlas under "In this atlas"; the pictures of §9.22 leave them out.
 - **Lean**: `lean/README.md`, "The groups in Lean".
 
 ### 2.12 The exceptional groups
 
-`exceptional` has a row for each compact, simply connected exceptional group. Only $G_2$ acts transitively on a sphere, $S^6$; $F_4$ is here because $\operatorname{Spin}(9)\to F_4$ ties it to $\operatorname{SO}(9)$.
+`classical_exceptional` has a row for each compact, simply connected exceptional group. Only $G_2$ acts transitively on a sphere, $S^6$; $F_4$ is here because $\operatorname{Spin}(9)\to F_4$ ties it to $\operatorname{SO}(9)$.
 
 - **Index.** The rank $n$: $2$ for $G_2$, $4$ for $F_4$, $6,7,8$ for $E_6,E_7,E_8$; another rank is no cell. The rows are numbered without gaps (`group`) and headed by name: a kind may give `row_names`.
 - **Maps.** `evaluation` $G_2\to S^6$; `inclusion` for $\operatorname{SU}(3)\to G_2$, $G_2\to\operatorname{Spin}(7)$ and $\operatorname{Spin}(9)\to F_4$, the last two read on $\operatorname{SO}$, which has the same groups for
@@ -279,7 +279,7 @@ The stable groups (the unions over $n$) are a row of the atlases of §2.10, not 
   Where the sources give the sheaf and the rules of contraction, but not the contracted sequence, the value is marked as our conclusion (§5.5).
 - **$\operatorname{SL}_2=\operatorname{Sp}_2$ has no values of its own.** The first column is an equivalence to $\mathbb{A}^2\smallsetminus0=S^{3,2}$, and its map rule (`level: sheaf`) carries the values of that page over. This is where the values are kept, not where they come from: $\pi_1$ is
   computed on the sphere (the group gives that it is abelian), $\pi_2$ on the group $\operatorname{Sp}_2$ (Asok–Fasel). The rules and the two results at $S^{3,2}$ say so.
-- **Maps.** `complex_betti` to `classical_su`, `classical_sp` (the size is halved) and `exceptional`; `evaluation` to `motivic_unstable`, for the exceptional groups $G_2\to G_2/\operatorname{SL}_3\simeq S^{6,3}$ only; `stabilization` onto the row $\infty$; `c2_betti` (§2.15). No real
+- **Maps.** `complex_betti` to `classical_su`, `classical_sp` (the size is halved) and `classical_exceptional`; `evaluation` to `motivic_unstable`, for the exceptional groups $G_2\to G_2/\operatorname{SL}_3\simeq S^{6,3}$ only; `stabilization` onto the row $\infty$; `c2_betti` (§2.15). No real
   realization: over $\mathbb{R}$ the points are the split real form, and we know no comparison theorem.
 - **Lean**: `lean/README.md`, "The groups in Lean".
 
@@ -713,7 +713,7 @@ The end goal is the whole atlas checked in Lean. The atlas records what exists e
   statement), what is `missing`, `why` it is within reach, what it `needs`, `difficulty` (`low`, `medium`, `high`), `note`. A target without `statement` needs mathlib only
   and stands in a list of its own. The build refuses an open target whose item has a proved companion and no `note`.
 - **Validation**: **E090** for an effort or target naming an unknown item, E014 for an unknown reference; the schema ties `kind` to `system` and `status`.
-- **Site**: `/lean/` has the targets, also as `/lean/targets.json` with the Lean statements and sources. `/lean/elsewhere/` has "In mathlib and on the way" (Lean 4
+- **Site**: `/lean/` has the targets, also as `/data/lean-targets.json` with the Lean statements and sources. `/lean/elsewhere/` has "In mathlib and on the way" (Lean 4
   efforts) and "Other proof systems" in three groups: HoTT, older Lean, other. `/tools/others/` lists the tools by task (`TASKS` in
   `web/site/efforts.mjs`). An item's Lean section links the efforts about it.
 - Every notion of a statement is a definition; `web/build.mjs` refuses to build when `lean.json` lists a placeholder. The generator and the audit still know the concept (§8.6).
@@ -888,7 +888,8 @@ status and verification along it, never silently as values stated by a source. T
   classical cell. A symbolic `\pi^s_k` is resolved against the classical stable atlas before comparing.
 - `default_base` is the base an atlas opens on, one of its `bases`; without it the first. The motivic stable atlas opens over ℂ. `?base=` names any base but the default.
 - Addresses: `/<atlas-path>/`, `/<atlas-path>/s/<p>-<q>/` for paged atlases, `/<atlas-path>/{e,f,t,r}/<id>/` for entries, families,
-  tables and rules; `/maps/`, `/open/`, `/lean/`. The path is the id with hyphens, except `/su/`, `/so/`, `/sp/`.
+  tables and rules; `/maps/`, `/open/`, `/lean/`. The path is the id with hyphens. The pages of the
+  exceptional groups and of the motivic spectra have names: `/motivic-exceptional/s/g2/`, `/motivic-spectra/s/kq/`; the ids of their cells keep the numbers.
 
 ### 4.8 Map rules that constrain without an isomorphism
 
@@ -1565,8 +1566,8 @@ be read without JavaScript, few pinned dependencies.
 | `/new-results/` | what the atlas concludes itself (§9.18) |
 | `/conventions/`, `/about/`, `/impressum/`, `/privacy/` | texts in `web/content/*.md`; `/conventions/` is §2 for readers |
 | `/contribute/`, `/submissions/` | the write path (§11.4); built with `SPHERES_WRITE=0` they say that it opens soon |
-| `/data/` and the files below it, `/atlas.json`, `/atlas.schema.json` | the data, their schemas and a page that explains them (§10.3, §10.2) |
-| `/lean-proved.json`, `/lean-audit.json`, `/llms.txt`, `/robots.txt`, `/sitemap.xml` | for programs; the audit only if the build had one |
+| `/data/` and the files below it, `/data/atlas.json`, `/data/atlas.schema.json` | the data, their schemas and a page that explains them (§10.3, §10.2) |
+| `/data/lean-proved.json`, `/data/lean-audit.json`, `/llms.txt`, `/robots.txt`, `/sitemap.xml` | for programs; the audit only if the build had one |
 
 ### 9.3 The atlas says "we"
 
@@ -1892,7 +1893,7 @@ A cell's value comes only after expansion, rules and transport. The build publis
   - A sphere's page: a cells file of that sphere. An item's page: the item as in `atlas.json` and the cells with values resting on it (from it, first carried from it, or carried by a rule from it), each with those values only
     and their `index` among the cell's values. A technique's page: the technique and the items using it.
   - The list pages: `/maps/`, `/open/` with the open cells, `/refs/`, `/notes/`, `/corrections/` (also at the old name `/dissent/`), `/techniques/`, `/tools/others/` (also `/tools/`), `/tables/`, `/progress/`.
-  - An atlas's page and `/` link the atlas's cells file, `/data/` all cells, `/lean/` `/lean/targets.json`, the Ext pages their files in `data/ext/`. The text pages (About, News, Conventions, Impressum, Privacy, Contribute, Submissions) have no JSON.
+  - An atlas's page and `/` link the atlas's cells file, `/data/` all cells, `/lean/` `/data/lean-targets.json`, the Ext pages their files in `data/ext/`. The text pages (About, News, Conventions, Impressum, Privacy, Contribute, Submissions) have no JSON.
 - **Buttons** at the end of `main` (`downloads()` in `web/site/frame.mjs`): "Download raw data [JSON]" and "Download PDF", which opens the print dialog (`assets/download.js`; hidden without JavaScript). There are no PDF files on the
   server. The print layout has only the content, a grid wider than the paper scaled to 680 CSS px, and a line with the address, release, commit and licence.
   The JSON file is also in the page's head, `<link rel="alternate" type="application/json">`.

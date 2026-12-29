@@ -11,10 +11,10 @@ namespace AtlasOfSpheres.ClassicalSO
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: so2_circle  sha256:32e79ff24f23724f
+-- ATLAS-STUB-BEGIN: so2_circle  sha256:97a2329de6f16b02
 /-- Atlas family `so2_circle`: $`\pi_1(\operatorname{SO}(2))\cong\mathbb{Z}`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/f/so2_circle/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/f/so2_circle/). -/
 theorem so2_circle (n i : ℤ) (h : n = 2 ∧ i = 1) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SOPi n.toNat i.toNat) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
@@ -24,20 +24,20 @@ theorem so2_circle (n i : ℤ) (h : n = 2 ∧ i = 1) (h1 : 0 ≤ n) (h2 : 0 ≤ 
   exact ⟨e.trans e'⟩
 -- ATLAS-STUB-END: so2_circle
 
--- ATLAS-STUB-BEGIN: so_stable_z  sha256:fc5cbf023dbc04b7
+-- ATLAS-STUB-BEGIN: so_stable_z  sha256:ecd5f92127323f51
 /-- Atlas family `so_stable_z`: Bott periodicity: $`\pi_i(\operatorname{SO}(n))\cong\mathbb{Z}` in the stable range.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/f/so_stable_z/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/f/so_stable_z/). -/
 theorem so_stable_z (n i : ℤ) (h : i ≥ 1 ∧ i < n - 1 ∧ i % 4 = 3) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SOPi n.toNat i.toNat) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_stable_z
 
--- ATLAS-STUB-BEGIN: so_stable_z2  sha256:348d9e441b38c7d2
+-- ATLAS-STUB-BEGIN: so_stable_z2  sha256:29c6dde4d5c4733c
 /-- Atlas family `so_stable_z2`: Bott periodicity: $`\pi_i(\operatorname{SO}(n))\cong\mathbb{Z}/2` in the stable range.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/f/so_stable_z2/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/f/so_stable_z2/). -/
 theorem so_stable_z2 (n i : ℤ) (h : i ≥ 1 ∧ i < n - 1 ∧ (i % 8 = 0 ∨ i % 8 = 1)) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SOPi n.toNat i.toNat) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)

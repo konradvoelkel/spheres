@@ -11,710 +11,710 @@ namespace AtlasOfSpheres.ClassicalSO
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n10_i10  sha256:513c9bc8f1b437df
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n10_i10  sha256:aee459b66873c2f8
 /-- Atlas table cell `kervaire_1960_so.n10_i10`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n10_i10 :
     Nonempty (Additive (SOPi 10 10) ≃+ ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n10_i10
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n10_i11  sha256:22e7dabe10b5d55a
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n10_i11  sha256:47af83eef276fadc
 /-- Atlas table cell `kervaire_1960_so.n10_i11`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n10_i11 :
     Nonempty (Additive (SOPi 10 11) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n10_i11
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n10_i12  sha256:b481f441e76acba1
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n10_i12  sha256:1c853b18482d038a
 /-- Atlas table cell `kervaire_1960_so.n10_i12`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n10_i12 :
     Nonempty (Additive (SOPi 10 12) ≃+ ZMod 12) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n10_i12
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n10_i13  sha256:5c9d54e3ce216db5
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n10_i13  sha256:5138f03daa643801
 /-- Atlas table cell `kervaire_1960_so.n10_i13`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n10_i13 :
     Nonempty (Additive (SOPi 10 13) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n10_i13
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n10_i9  sha256:918552291fc402b0
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n10_i9  sha256:bbfe34e2316226b5
 /-- Atlas table cell `kervaire_1960_so.n10_i9`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n10_i9 :
     Nonempty (Additive (SOPi 10 9) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n10_i9
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n11_i10  sha256:1d1a9e65bfd99f0f
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n11_i10  sha256:eea3a505a38127d3
 /-- Atlas table cell `kervaire_1960_so.n11_i10`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n11_i10 :
     Nonempty (Additive (SOPi 11 10) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n11_i10
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n11_i11  sha256:9eea6ba44f74e1d1
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n11_i11  sha256:927a35cc01cf10fc
 /-- Atlas table cell `kervaire_1960_so.n11_i11`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n11_i11 :
     Nonempty (Additive (SOPi 11 11) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n11_i11
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n11_i12  sha256:ee6a3cb9619fe424
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n11_i12  sha256:027c951b46fc9a98
 /-- Atlas table cell `kervaire_1960_so.n11_i12`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n11_i12 :
     Nonempty (Additive (SOPi 11 12) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n11_i12
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n11_i13  sha256:87b2fb0ec54940ce
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n11_i13  sha256:e935c08e7132c636
 /-- Atlas table cell `kervaire_1960_so.n11_i13`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n11_i13 :
     Nonempty (Additive (SOPi 11 13) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n11_i13
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n11_i15  sha256:e634c33140355e10
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n11_i15  sha256:a8c44aee4f916fbd
 /-- Atlas table cell `kervaire_1960_so.n11_i15`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n11_i15 :
     Nonempty (Additive (SOPi 11 15) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n11_i15
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n12_i11  sha256:7365f6bb607de337
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n12_i11  sha256:cc688f1ac803a90e
 /-- Atlas table cell `kervaire_1960_so.n12_i11`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n12_i11 :
     Nonempty (Additive (SOPi 12 11) ≃+ ℤ × ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n12_i11
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n12_i12  sha256:6b178eedb8ba141a
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n12_i12  sha256:aa550e6edb89ad94
 /-- Atlas table cell `kervaire_1960_so.n12_i12`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n12_i12 :
     Nonempty (Additive (SOPi 12 12) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n12_i12
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n12_i13  sha256:aed63221a2af2f03
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n12_i13  sha256:d0258e3faccc9c6f
 /-- Atlas table cell `kervaire_1960_so.n12_i13`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n12_i13 :
     Nonempty (Additive (SOPi 12 13) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n12_i13
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n12_i15  sha256:fa91bca195208e93
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n12_i15  sha256:265f0fe79d5fe17b
 /-- Atlas table cell `kervaire_1960_so.n12_i15`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n12_i15 :
     Nonempty (Additive (SOPi 12 15) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n12_i15
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n12_i16  sha256:b54e81864eefa651
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n12_i16  sha256:ce506bcb66f6e79e
 /-- Atlas table cell `kervaire_1960_so.n12_i16`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n12_i16 :
     Nonempty (Additive (SOPi 12 16) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n12_i16
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n13_i12  sha256:68f90d413b402c40
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n13_i12  sha256:9c97f2000a32c399
 /-- Atlas table cell `kervaire_1960_so.n13_i12`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n13_i12 :
     Nonempty (Additive (SOPi 13 12) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n13_i12
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n13_i13  sha256:125496b6aac41d87
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n13_i13  sha256:5c8f1ec24d069128
 /-- Atlas table cell `kervaire_1960_so.n13_i13`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n13_i13 :
     Nonempty (Additive (SOPi 13 13) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n13_i13
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n13_i14  sha256:93d1cb3550b8ef06
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n13_i14  sha256:f65eaed8f3d7eece
 /-- Atlas table cell `kervaire_1960_so.n13_i14`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n13_i14 :
     Nonempty (Additive (SOPi 13 14) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n13_i14
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n13_i15  sha256:2c2115de1f978b4a
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n13_i15  sha256:91cc9f95867c289f
 /-- Atlas table cell `kervaire_1960_so.n13_i15`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n13_i15 :
     Nonempty (Additive (SOPi 13 15) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n13_i15
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n13_i16  sha256:fa330b5dc54739f3
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n13_i16  sha256:00603bc44c1b3205
 /-- Atlas table cell `kervaire_1960_so.n13_i16`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n13_i16 :
     Nonempty (Additive (SOPi 13 16) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n13_i16
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n13_i17  sha256:89878f5f3db0cff1
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n13_i17  sha256:2e9760391324eba6
 /-- Atlas table cell `kervaire_1960_so.n13_i17`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n13_i17 :
     Nonempty (Additive (SOPi 13 17) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n13_i17
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n14_i13  sha256:11871ebadbc2b0a4
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n14_i13  sha256:fd43ba93f6df2cf5
 /-- Atlas table cell `kervaire_1960_so.n14_i13`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n14_i13 :
     Nonempty (Additive (SOPi 14 13) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n14_i13
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n14_i14  sha256:a19bb6ff0a686da9
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n14_i14  sha256:0ce7b3a2c46251d3
 /-- Atlas table cell `kervaire_1960_so.n14_i14`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n14_i14 :
     Nonempty (Additive (SOPi 14 14) ≃+ ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n14_i14
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n14_i15  sha256:3166a2ac9ba4f05e
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n14_i15  sha256:3dc6caf66e0cd910
 /-- Atlas table cell `kervaire_1960_so.n14_i15`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n14_i15 :
     Nonempty (Additive (SOPi 14 15) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n14_i15
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n14_i16  sha256:95ded0a87033b6c3
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n14_i16  sha256:69c5f31060bbbeb3
 /-- Atlas table cell `kervaire_1960_so.n14_i16`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n14_i16 :
     Nonempty (Additive (SOPi 14 16) ≃+ ZMod 12 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n14_i16
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n14_i17  sha256:9304302ff6eb5084
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n14_i17  sha256:9a65ef5140807010
 /-- Atlas table cell `kervaire_1960_so.n14_i17`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n14_i17 :
     Nonempty (Additive (SOPi 14 17) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n14_i17
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n14_i18  sha256:e603617b4ae905d3
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n14_i18  sha256:9bb7731a5f05ffaa
 /-- Atlas table cell `kervaire_1960_so.n14_i18`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n14_i18 :
     Nonempty (Additive (SOPi 14 18) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n14_i18
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n15_i14  sha256:70c4d984cfaef1bf
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n15_i14  sha256:c0397b28c546ac63
 /-- Atlas table cell `kervaire_1960_so.n15_i14`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n15_i14 :
     Nonempty (Additive (SOPi 15 14) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n15_i14
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n15_i15  sha256:87010c9c9ae25618
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n15_i15  sha256:2884d0e1dd4c88f1
 /-- Atlas table cell `kervaire_1960_so.n15_i15`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n15_i15 :
     Nonempty (Additive (SOPi 15 15) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n15_i15
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n15_i16  sha256:42ae4b53da478e72
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n15_i16  sha256:d42f9c595d06e5da
 /-- Atlas table cell `kervaire_1960_so.n15_i16`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n15_i16 :
     Nonempty (Additive (SOPi 15 16) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n15_i16
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n15_i17  sha256:0f75b7b0b76dbde8
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n15_i17  sha256:83195db6c5a755df
 /-- Atlas table cell `kervaire_1960_so.n15_i17`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n15_i17 :
     Nonempty (Additive (SOPi 15 17) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n15_i17
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n15_i18  sha256:108fcffa5dd1248c
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n15_i18  sha256:d86fb2dd7298ed75
 /-- Atlas table cell `kervaire_1960_so.n15_i18`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n15_i18 :
     Nonempty (Additive (SOPi 15 18) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n15_i18
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n15_i19  sha256:1db6b62bf7d7d87c
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n15_i19  sha256:1053ad36bc3d370c
 /-- Atlas table cell `kervaire_1960_so.n15_i19`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n15_i19 :
     Nonempty (Additive (SOPi 15 19) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n15_i19
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n16_i15  sha256:8ffee318ee6ce330
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n16_i15  sha256:d2d9b202e965d91b
 /-- Atlas table cell `kervaire_1960_so.n16_i15`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n16_i15 :
     Nonempty (Additive (SOPi 16 15) ≃+ ℤ × ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n16_i15
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n16_i16  sha256:3993afa18dffee0b
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n16_i16  sha256:0dee5b64fb1e20e0
 /-- Atlas table cell `kervaire_1960_so.n16_i16`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n16_i16 :
     Nonempty (Additive (SOPi 16 16) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n16_i16
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n16_i17  sha256:c883e1312d9067d6
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n16_i17  sha256:0584826704cac560
 /-- Atlas table cell `kervaire_1960_so.n16_i17`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n16_i17 :
     Nonempty (Additive (SOPi 16 17) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n16_i17
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n16_i18  sha256:8d282db551cfc5b5
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n16_i18  sha256:e35afc04e734fa03
 /-- Atlas table cell `kervaire_1960_so.n16_i18`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/24 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/24 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n16_i18 :
     Nonempty (Additive (SOPi 16 18) ≃+ ZMod 24 × ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n16_i18
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n16_i19  sha256:4446705e8f10e023
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n16_i19  sha256:8d98883ee9212eab
 /-- Atlas table cell `kervaire_1960_so.n16_i19`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n16_i19 :
     Nonempty (Additive (SOPi 16 19) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n16_i19
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n16_i20  sha256:d752fd54db4ef3a0
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n16_i20  sha256:078af33b8a3ad1d0
 /-- Atlas table cell `kervaire_1960_so.n16_i20`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n16_i20 :
     Nonempty (Additive (SOPi 16 20) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n16_i20
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n17_i16  sha256:bc0554fca66719db
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n17_i16  sha256:b36a49c1dd5f3b32
 /-- Atlas table cell `kervaire_1960_so.n17_i16`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n17_i16 :
     Nonempty (Additive (SOPi 17 16) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n17_i16
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n17_i17  sha256:23c3e37ba4a919f2
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n17_i17  sha256:dcad9b5eae466531
 /-- Atlas table cell `kervaire_1960_so.n17_i17`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n17_i17 :
     Nonempty (Additive (SOPi 17 17) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n17_i17
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n17_i18  sha256:1a15c4956b19cbbf
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n17_i18  sha256:82d3f072fee7800c
 /-- Atlas table cell `kervaire_1960_so.n17_i18`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n17_i18 :
     Nonempty (Additive (SOPi 17 18) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n17_i18
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n17_i19  sha256:044cb3d7a6ec0302
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n17_i19  sha256:972b4e111e4dc6df
 /-- Atlas table cell `kervaire_1960_so.n17_i19`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n17_i19 :
     Nonempty (Additive (SOPi 17 19) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n17_i19
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n17_i20  sha256:da775c1f83b79681
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n17_i20  sha256:4e21ec35bef8ec26
 /-- Atlas table cell `kervaire_1960_so.n17_i20`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n17_i20 :
     Nonempty (Additive (SOPi 17 20) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n17_i20
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n17_i21  sha256:f8030294d6a4c877
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n17_i21  sha256:6f6e082e7dfa5afd
 /-- Atlas table cell `kervaire_1960_so.n17_i21`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n17_i21 :
     Nonempty (Additive (SOPi 17 21) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n17_i21
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n18_i17  sha256:b2e79c066ed76c6f
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n18_i17  sha256:9b4bec4d199ebf17
 /-- Atlas table cell `kervaire_1960_so.n18_i17`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n18_i17 :
     Nonempty (Additive (SOPi 18 17) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n18_i17
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n18_i18  sha256:a255ab308cb165b4
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n18_i18  sha256:d55f300d9e00d2c4
 /-- Atlas table cell `kervaire_1960_so.n18_i18`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n18_i18 :
     Nonempty (Additive (SOPi 18 18) ≃+ ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n18_i18
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n18_i19  sha256:70330576aedaa687
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n18_i19  sha256:46cf830cab1c15dc
 /-- Atlas table cell `kervaire_1960_so.n18_i19`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n18_i19 :
     Nonempty (Additive (SOPi 18 19) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n18_i19
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n18_i20  sha256:cf99a3fb2a25a4db
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n18_i20  sha256:11dbb2f267528600
 /-- Atlas table cell `kervaire_1960_so.n18_i20`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n18_i20 :
     Nonempty (Additive (SOPi 18 20) ≃+ ZMod 12) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n18_i20
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n18_i21  sha256:c70369903c139a9f
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n18_i21  sha256:bf45c640e43325a7
 /-- Atlas table cell `kervaire_1960_so.n18_i21`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n18_i21 :
     Nonempty (Additive (SOPi 18 21) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n18_i21
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n19_i18  sha256:3020e889d2d64a30
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n19_i18  sha256:090e51910d7282fa
 /-- Atlas table cell `kervaire_1960_so.n19_i18`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n19_i18 :
     Nonempty (Additive (SOPi 19 18) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n19_i18
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n19_i19  sha256:e905628a478fee0b
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n19_i19  sha256:8897c1b75fa96244
 /-- Atlas table cell `kervaire_1960_so.n19_i19`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n19_i19 :
     Nonempty (Additive (SOPi 19 19) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n19_i19
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n19_i20  sha256:ca3b5eb61997c995
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n19_i20  sha256:b7813b653cf6db6d
 /-- Atlas table cell `kervaire_1960_so.n19_i20`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n19_i20 :
     Nonempty (Additive (SOPi 19 20) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n19_i20
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n19_i21  sha256:8a766034f9581113
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n19_i21  sha256:d3002dae57b0bd4e
 /-- Atlas table cell `kervaire_1960_so.n19_i21`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n19_i21 :
     Nonempty (Additive (SOPi 19 21) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n19_i21
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n19_i23  sha256:0f275f40c8b556e7
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n19_i23  sha256:c12f9f84b4f8d514
 /-- Atlas table cell `kervaire_1960_so.n19_i23`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n19_i23 :
     Nonempty (Additive (SOPi 19 23) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n19_i23
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n20_i19  sha256:b0d4d30b026fce11
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n20_i19  sha256:9215a0b6401acf3d
 /-- Atlas table cell `kervaire_1960_so.n20_i19`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n20_i19 :
     Nonempty (Additive (SOPi 20 19) ≃+ ℤ × ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n20_i19
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n20_i20  sha256:817105718a7997d8
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n20_i20  sha256:25e8b4a365837ea5
 /-- Atlas table cell `kervaire_1960_so.n20_i20`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n20_i20 :
     Nonempty (Additive (SOPi 20 20) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n20_i20
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n20_i21  sha256:1ade6ec25a8612f1
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n20_i21  sha256:98ca0726f809ea43
 /-- Atlas table cell `kervaire_1960_so.n20_i21`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n20_i21 :
     Nonempty (Additive (SOPi 20 21) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n20_i21
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n20_i23  sha256:9072b238ddd4f651
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n20_i23  sha256:4733972d481628d4
 /-- Atlas table cell `kervaire_1960_so.n20_i23`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n20_i23 :
     Nonempty (Additive (SOPi 20 23) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n20_i23
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n21_i20  sha256:5100ff0aaf0e9cfa
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n21_i20  sha256:1da4615a091d281c
 /-- Atlas table cell `kervaire_1960_so.n21_i20`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n21_i20 :
     Nonempty (Additive (SOPi 21 20) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n21_i20
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n21_i21  sha256:3f08ad4f821916b2
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n21_i21  sha256:337539473ad7de69
 /-- Atlas table cell `kervaire_1960_so.n21_i21`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n21_i21 :
     Nonempty (Additive (SOPi 21 21) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n21_i21
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n21_i22  sha256:de4da966f7e70c50
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n21_i22  sha256:e783ec70dca871b7
 /-- Atlas table cell `kervaire_1960_so.n21_i22`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n21_i22 :
     Nonempty (Additive (SOPi 21 22) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n21_i22
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n21_i23  sha256:a84946dea1cade16
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n21_i23  sha256:3d632538a40357a0
 /-- Atlas table cell `kervaire_1960_so.n21_i23`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n21_i23 :
     Nonempty (Additive (SOPi 21 23) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n21_i23
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n22_i21  sha256:2b4131dda4624ea2
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n22_i21  sha256:3184f2917f84b344
 /-- Atlas table cell `kervaire_1960_so.n22_i21`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n22_i21 :
     Nonempty (Additive (SOPi 22 21) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n22_i21
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n22_i22  sha256:88b6b82a0c86ff00
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n22_i22  sha256:154d6a57a357b129
 /-- Atlas table cell `kervaire_1960_so.n22_i22`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n22_i22 :
     Nonempty (Additive (SOPi 22 22) ≃+ ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n22_i22
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n22_i23  sha256:3f6211ce070398a7
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n22_i23  sha256:119333326c5d4c82
 /-- Atlas table cell `kervaire_1960_so.n22_i23`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n22_i23 :
     Nonempty (Additive (SOPi 22 23) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n22_i23
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n23_i22  sha256:18700083de7a7f0b
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n23_i22  sha256:b8588dba2bcd0f2c
 /-- Atlas table cell `kervaire_1960_so.n23_i22`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n23_i22 :
     Nonempty (Additive (SOPi 23 22) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n23_i22
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n23_i23  sha256:236c9749398005f5
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n23_i23  sha256:b1ed2c10e390cea5
 /-- Atlas table cell `kervaire_1960_so.n23_i23`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n23_i23 :
     Nonempty (Additive (SOPi 23 23) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n23_i23
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n24_i23  sha256:d596f0257bd858c5
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n24_i23  sha256:dc69670ede8db2f5
 /-- Atlas table cell `kervaire_1960_so.n24_i23`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n24_i23 :
     Nonempty (Additive (SOPi 24 23) ≃+ ℤ × ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n24_i23
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i2  sha256:b661355d9baaebbc
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i2  sha256:6d2631b571077273
 /-- Atlas table cell `kervaire_1960_so.n3_i2`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n3_i2 :
     Nonempty (Additive (SOPi 3 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact soPi_degree_two le_rfl
 -- ATLAS-STUB-END: kervaire_1960_so.n3_i2
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i3  sha256:ef60219ddc7a426d
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i3  sha256:c2195f9df88dec41
 /-- Atlas table cell `kervaire_1960_so.n3_i3`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n3_i3 :
     Nonempty (Additive (SOPi 3 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
@@ -723,10 +723,10 @@ theorem kervaire_1960_so.n3_i3 :
   exact ⟨e.trans e'⟩
 -- ATLAS-STUB-END: kervaire_1960_so.n3_i3
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i4  sha256:2fff7ffe9314c570
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i4  sha256:092309e97280050b
 /-- Atlas table cell `kervaire_1960_so.n3_i4`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n3_i4 :
     Nonempty (Additive (SOPi 3 4) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
@@ -735,40 +735,40 @@ theorem kervaire_1960_so.n3_i4 :
   exact ⟨e.trans e'⟩
 -- ATLAS-STUB-END: kervaire_1960_so.n3_i4
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i5  sha256:9756996c0dc3cb7d
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i5  sha256:0cef160f921235c4
 /-- Atlas table cell `kervaire_1960_so.n3_i5`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n3_i5 :
     Nonempty (Additive (SOPi 3 5) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact soPi_three_five_of CoverProducts.not_subsingleton_spherePi_three_five
 -- ATLAS-STUB-END: kervaire_1960_so.n3_i5
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i6  sha256:9ad1b428b0cae62d
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i6  sha256:86aa424b063b00eb
 /-- Atlas table cell `kervaire_1960_so.n3_i6`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n3_i6 :
     Nonempty (Additive (SOPi 3 6) ≃+ ZMod 12) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n3_i6
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i7  sha256:c15af203fe31dc04
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n3_i7  sha256:2cc3b17b963502dc
 /-- Atlas table cell `kervaire_1960_so.n3_i7`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n3_i7 :
     Nonempty (Additive (SOPi 3 7) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n3_i7
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i3  sha256:01e01b5cba0638e2
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i3  sha256:5f5db730977d753a
 /-- Atlas table cell `kervaire_1960_so.n4_i3`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n4_i3 :
     Nonempty (Additive (SOPi 4 3) ≃+ ℤ × ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
@@ -777,10 +777,10 @@ theorem kervaire_1960_so.n4_i3 :
   exact ⟨e.trans (e'.prodCongr e')⟩
 -- ATLAS-STUB-END: kervaire_1960_so.n4_i3
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i4  sha256:06b4eea3caf10882
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i4  sha256:9d9292494451f7ca
 /-- Atlas table cell `kervaire_1960_so.n4_i4`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n4_i4 :
     Nonempty (Additive (SOPi 4 4) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
@@ -789,50 +789,50 @@ theorem kervaire_1960_so.n4_i4 :
   exact ⟨e.trans (e'.prodCongr e')⟩
 -- ATLAS-STUB-END: kervaire_1960_so.n4_i4
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i5  sha256:a9e3a11391b8ff37
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i5  sha256:c9da807a4f37272f
 /-- Atlas table cell `kervaire_1960_so.n4_i5`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n4_i5 :
     Nonempty (Additive (SOPi 4 5) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact soPi_four_five_of CoverProducts.not_subsingleton_spherePi_three_five
 -- ATLAS-STUB-END: kervaire_1960_so.n4_i5
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i6  sha256:2b5dffc0aba7bd0d
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i6  sha256:4d41f5cbabc5d97c
 /-- Atlas table cell `kervaire_1960_so.n4_i6`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/12)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/12)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n4_i6 :
     Nonempty (Additive (SOPi 4 6) ≃+ ZMod 12 × ZMod 12) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n4_i6
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i7  sha256:fa04c94bc76b4287
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i7  sha256:e822f2eeeaf85e6c
 /-- Atlas table cell `kervaire_1960_so.n4_i7`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n4_i7 :
     Nonempty (Additive (SOPi 4 7) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n4_i7
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i8  sha256:2a8fd8a12e48621a
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n4_i8  sha256:86a415c0771080a7
 /-- Atlas table cell `kervaire_1960_so.n4_i8`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n4_i8 :
     Nonempty (Additive (SOPi 4 8) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n4_i8
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n5_i4  sha256:6c664b7936c4c0f0
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n5_i4  sha256:3fb4621bc51ce9d9
 /-- Atlas table cell `kervaire_1960_so.n5_i4`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n5_i4 :
     Nonempty (Additive (SOPi 5 4) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
@@ -841,5519 +841,5519 @@ theorem kervaire_1960_so.n5_i4 :
   exact ⟨e.trans e'⟩
 -- ATLAS-STUB-END: kervaire_1960_so.n5_i4
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n5_i5  sha256:e54723a5b74eb6a6
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n5_i5  sha256:5c85edda1164cb25
 /-- Atlas table cell `kervaire_1960_so.n5_i5`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n5_i5 :
     Nonempty (Additive (SOPi 5 5) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact soPi_five_five_of CoverProducts.not_subsingleton_spherePi_three_five
 -- ATLAS-STUB-END: kervaire_1960_so.n5_i5
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n5_i6  sha256:2146d1d823aba799
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n5_i6  sha256:0578e896ff874d8e
 /-- Atlas table cell `kervaire_1960_so.n5_i6`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n5_i6 :
     Nonempty (Additive (SOPi 5 6) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n5_i6
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n5_i7  sha256:9a454d21910346d7
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n5_i7  sha256:1b34369e1fff9090
 /-- Atlas table cell `kervaire_1960_so.n5_i7`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n5_i7 :
     Nonempty (Additive (SOPi 5 7) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n5_i7
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n5_i8  sha256:7d25c94a0a41ace7
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n5_i8  sha256:42893c176dced226
 /-- Atlas table cell `kervaire_1960_so.n5_i8`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n5_i8 :
     Nonempty (Additive (SOPi 5 8) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n5_i8
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n5_i9  sha256:b04afeeb621f5154
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n5_i9  sha256:6dba8c5aace64ed3
 /-- Atlas table cell `kervaire_1960_so.n5_i9`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n5_i9 :
     Nonempty (Additive (SOPi 5 9) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n5_i9
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n6_i10  sha256:93157813ffc5e6ff
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n6_i10  sha256:cbcd19fcfac3dac6
 /-- Atlas table cell `kervaire_1960_so.n6_i10`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/120 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/120 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n6_i10 :
     Nonempty (Additive (SOPi 6 10) ≃+ ZMod 120 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n6_i10
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n6_i5  sha256:1669d35315a51ee6
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n6_i5  sha256:771adc08e42a6899
 /-- Atlas table cell `kervaire_1960_so.n6_i5`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n6_i5 :
     Nonempty (Additive (SOPi 6 5) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact RealSix.nonempty_soPi_six_five
 -- ATLAS-STUB-END: kervaire_1960_so.n6_i5
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n6_i6  sha256:ff4b38665b95bbf8
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n6_i6  sha256:eb577a798d09a797
 /-- Atlas table cell `kervaire_1960_so.n6_i6`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n6_i6 :
     Nonempty (Additive (SOPi 6 6) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n6_i6
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n6_i7  sha256:c8403990f8d82c7e
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n6_i7  sha256:dd2c78ed1feb93b9
 /-- Atlas table cell `kervaire_1960_so.n6_i7`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n6_i7 :
     Nonempty (Additive (SOPi 6 7) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n6_i7
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n6_i8  sha256:f5243f4993072a8c
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n6_i8  sha256:aa18c6736400284f
 /-- Atlas table cell `kervaire_1960_so.n6_i8`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n6_i8 :
     Nonempty (Additive (SOPi 6 8) ≃+ ZMod 24) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n6_i8
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n6_i9  sha256:41c89b15755694f4
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n6_i9  sha256:efb124d58005b4c3
 /-- Atlas table cell `kervaire_1960_so.n6_i9`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n6_i9 :
     Nonempty (Additive (SOPi 6 9) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n6_i9
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n7_i10  sha256:96f3b69d9f304607
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n7_i10  sha256:337becd2d5503db3
 /-- Atlas table cell `kervaire_1960_so.n7_i10`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n7_i10 :
     Nonempty (Additive (SOPi 7 10) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n7_i10
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n7_i11  sha256:849884b1533d7f11
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n7_i11  sha256:cc47502c566b92c8
 /-- Atlas table cell `kervaire_1960_so.n7_i11`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n7_i11 :
     Nonempty (Additive (SOPi 7 11) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n7_i11
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n7_i6  sha256:fb27f427f01337b7
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n7_i6  sha256:feff4c6a89b98fc4
 /-- Atlas table cell `kervaire_1960_so.n7_i6`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n7_i6 :
     Nonempty (Additive (SOPi 7 6) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n7_i6
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n7_i7  sha256:2af99416c920abf6
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n7_i7  sha256:c9c4ab9cd2e6dad5
 /-- Atlas table cell `kervaire_1960_so.n7_i7`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n7_i7 :
     Nonempty (Additive (SOPi 7 7) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n7_i7
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n7_i8  sha256:b49a4253fff9bdd7
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n7_i8  sha256:b258e6d93c3f4fe8
 /-- Atlas table cell `kervaire_1960_so.n7_i8`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n7_i8 :
     Nonempty (Additive (SOPi 7 8) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n7_i8
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n7_i9  sha256:0c7b9815e577cfd8
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n7_i9  sha256:52f29d6b18af0fe5
 /-- Atlas table cell `kervaire_1960_so.n7_i9`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n7_i9 :
     Nonempty (Additive (SOPi 7 9) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n7_i9
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n8_i10  sha256:b681ae880244875a
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n8_i10  sha256:9783bb385599e975
 /-- Atlas table cell `kervaire_1960_so.n8_i10`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/24 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/24 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n8_i10 :
     Nonempty (Additive (SOPi 8 10) ≃+ ZMod 24 × ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n8_i10
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n8_i11  sha256:28030e6622ab6d8c
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n8_i11  sha256:620930de4395e462
 /-- Atlas table cell `kervaire_1960_so.n8_i11`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n8_i11 :
     Nonempty (Additive (SOPi 8 11) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n8_i11
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n8_i12  sha256:7849b4c0e667408e
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n8_i12  sha256:38a8254f0b5e7a36
 /-- Atlas table cell `kervaire_1960_so.n8_i12`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n8_i12 :
     Nonempty (Additive (SOPi 8 12) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n8_i12
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n8_i7  sha256:5af084a6f3aa3e80
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n8_i7  sha256:564b2d8bc557f9eb
 /-- Atlas table cell `kervaire_1960_so.n8_i7`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n8_i7 :
     Nonempty (Additive (SOPi 8 7) ≃+ ℤ × ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n8_i7
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n8_i8  sha256:311fc91a912b765f
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n8_i8  sha256:3ec2461fa0f02fba
 /-- Atlas table cell `kervaire_1960_so.n8_i8`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n8_i8 :
     Nonempty (Additive (SOPi 8 8) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n8_i8
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n8_i9  sha256:d108c8f04c508472
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n8_i9  sha256:6167e265a48fe67c
 /-- Atlas table cell `kervaire_1960_so.n8_i9`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n8_i9 :
     Nonempty (Additive (SOPi 8 9) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n8_i9
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n9_i10  sha256:8850c6c03ca7c8c5
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n9_i10  sha256:73ad44c0f3e8e14e
 /-- Atlas table cell `kervaire_1960_so.n9_i10`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n9_i10 :
     Nonempty (Additive (SOPi 9 10) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n9_i10
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n9_i11  sha256:7737cff4230784c3
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n9_i11  sha256:ea901870a3af160e
 /-- Atlas table cell `kervaire_1960_so.n9_i11`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n9_i11 :
     Nonempty (Additive (SOPi 9 11) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n9_i11
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n9_i12  sha256:48f03d922161e74f
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n9_i12  sha256:3f6d829ad8000d00
 /-- Atlas table cell `kervaire_1960_so.n9_i12`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n9_i12 :
     Nonempty (Additive (SOPi 9 12) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n9_i12
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n9_i13  sha256:4993c10b7e3ec2a5
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n9_i13  sha256:ca8e3e29d9210841
 /-- Atlas table cell `kervaire_1960_so.n9_i13`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n9_i13 :
     Nonempty (Additive (SOPi 9 13) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n9_i13
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n9_i8  sha256:190ead0f0402e979
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n9_i8  sha256:e9ea8174813e16a2
 /-- Atlas table cell `kervaire_1960_so.n9_i8`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n9_i8 :
     Nonempty (Additive (SOPi 9 8) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n9_i8
 
--- ATLAS-STUB-BEGIN: kervaire_1960_so.n9_i9  sha256:59893dca121c2a54
+-- ATLAS-STUB-BEGIN: kervaire_1960_so.n9_i9  sha256:33de89a5152357e7
 /-- Atlas table cell `kervaire_1960_so.n9_i9`: $`\pi_{n+r}(\operatorname{SO}(n))` for $`-1\leq r\leq4` (Kervaire 1960).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kervaire_1960_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kervaire_1960_so/). -/
 theorem kervaire_1960_so.n9_i9 :
     Nonempty (Additive (SOPi 9 9) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kervaire_1960_so.n9_i9
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i12  sha256:022a4b827e5e7a0a
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i12  sha256:71e03260586ef3a5
 /-- Atlas table cell `mimura_1967_so.n7_i12`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i12 :
     Nonempty (Additive (SOPi 7 12) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n7_i12
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i13  sha256:f7b5b19168015bcb
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i13  sha256:8a2fceabed93826f
 /-- Atlas table cell `mimura_1967_so.n7_i13`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i13 :
     Nonempty (Additive (SOPi 7 13) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n7_i13
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i14  sha256:b1a9a9ac93c0d980
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i14  sha256:428381565ffeb6e1
 /-- Atlas table cell `mimura_1967_so.n7_i14`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2520 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/2520 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i14 :
     Nonempty (Additive (SOPi 7 14) ≃+ ZMod 2520 × ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n7_i14
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i15  sha256:66a325fd2727fe56
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i15  sha256:88d83fade9df32bb
 /-- Atlas table cell `mimura_1967_so.n7_i15`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i15 :
     Nonempty (Additive (SOPi 7 15) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n7_i15
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i16  sha256:34df0e9686b77f81
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i16  sha256:8d36838400425a3f
 /-- Atlas table cell `mimura_1967_so.n7_i16`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: (Z/2)^7. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i16 :
     Nonempty (Additive (SOPi 7 16) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n7_i16
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i17  sha256:b21b70af39ae2d66
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i17  sha256:d25193e59f5dfd41
 /-- Atlas table cell `mimura_1967_so.n7_i17`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/8)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: (Z/8)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i17 :
     Nonempty (Additive (SOPi 7 17) ≃+ (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n7_i17
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i18  sha256:217588fd5bf5a298
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i18  sha256:2fd67dc876c87c48
 /-- Atlas table cell `mimura_1967_so.n7_i18`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/945 + Z/16 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/945 + Z/16 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i18 :
     Nonempty (Additive (SOPi 7 18) ≃+ ZMod 945 × ZMod 16 × ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n7_i18
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i19  sha256:ca62c9e2151646a2
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i19  sha256:144fa033f1082ad3
 /-- Atlas table cell `mimura_1967_so.n7_i19`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i19 :
     Nonempty (Additive (SOPi 7 19) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n7_i19
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i2  sha256:0dea2a43d8a4f16e
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i2  sha256:7f4c2bc48936aa9e
 /-- Atlas table cell `mimura_1967_so.n7_i2`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i2 :
     Nonempty (Additive (SOPi 7 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact soPi_degree_two (by omega)
 -- ATLAS-STUB-END: mimura_1967_so.n7_i2
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i20  sha256:3b318a0462495a36
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i20  sha256:900459bdc148086d
 /-- Atlas table cell `mimura_1967_so.n7_i20`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i20 :
     Nonempty (Additive (SOPi 7 20) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n7_i20
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i21  sha256:664f55d3f8651b36
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i21  sha256:24a52088a994c55f
 /-- Atlas table cell `mimura_1967_so.n7_i21`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/24 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/24 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i21 :
     Nonempty (Additive (SOPi 7 21) ≃+ ZMod 24 × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n7_i21
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i22  sha256:211fabfbf9ea298a
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i22  sha256:0c510cbc17d849ca
 /-- Atlas table cell `mimura_1967_so.n7_i22`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/10395 + (Z/8)^2 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/10395 + (Z/8)^2 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i22 :
     Nonempty (Additive (SOPi 7 22) ≃+ ZMod 10395 × (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n7_i22
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i23  sha256:7e13a1f01dcc41ec
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i23  sha256:6dfecbee64d8bec4
 /-- Atlas table cell `mimura_1967_so.n7_i23`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/4 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i23 :
     Nonempty (Additive (SOPi 7 23) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n7_i23
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i3  sha256:5716fb5dff9baad5
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i3  sha256:19b05d198148cde8
 /-- Atlas table cell `mimura_1967_so.n7_i3`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i3 :
     Nonempty (Additive (SOPi 7 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact soPi_degree_three (by omega)
 -- ATLAS-STUB-END: mimura_1967_so.n7_i3
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i4  sha256:9476e1d4d4808aec
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i4  sha256:978980192fc4a0a7
 /-- Atlas table cell `mimura_1967_so.n7_i4`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i4 :
     Nonempty (Additive (SOPi 7 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact soPi_degree_four (by omega)
 -- ATLAS-STUB-END: mimura_1967_so.n7_i4
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i5  sha256:c57afb2fe19a0c97
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n7_i5  sha256:6d8b391730f93bc6
 /-- Atlas table cell `mimura_1967_so.n7_i5`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n7_i5 :
     Nonempty (Additive (SOPi 7 5) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact soPi_degree_five (by omega)
 -- ATLAS-STUB-END: mimura_1967_so.n7_i5
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i14  sha256:26f4bce300eef03b
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i14  sha256:2975a30083acfc5c
 /-- Atlas table cell `mimura_1967_so.n9_i14`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i14 :
     Nonempty (Additive (SOPi 9 14) ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n9_i14
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i15  sha256:0374377622ff1710
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i15  sha256:8d2f9dfee4edf3a2
 /-- Atlas table cell `mimura_1967_so.n9_i15`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i15 :
     Nonempty (Additive (SOPi 9 15) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n9_i15
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i16  sha256:e31629ed48493955
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i16  sha256:bc6dba7bd47537bc
 /-- Atlas table cell `mimura_1967_so.n9_i16`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i16 :
     Nonempty (Additive (SOPi 9 16) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n9_i16
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i17  sha256:b8b24b361cc222e8
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i17  sha256:5587654c78a00485
 /-- Atlas table cell `mimura_1967_so.n9_i17`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i17 :
     Nonempty (Additive (SOPi 9 17) ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n9_i17
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i18  sha256:0a4c7b29339c59b6
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i18  sha256:f06db9ab9bdbbd48
 /-- Atlas table cell `mimura_1967_so.n9_i18`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2835 + Z/16 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/2835 + Z/16 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i18 :
     Nonempty (Additive (SOPi 9 18) ≃+ ZMod 2835 × ZMod 16 × ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n9_i18
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i19  sha256:e6791f98ee4ad6bb
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i19  sha256:c95980dc8a327ca3
 /-- Atlas table cell `mimura_1967_so.n9_i19`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i19 :
     Nonempty (Additive (SOPi 9 19) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n9_i19
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i2  sha256:5cbffe06624700e0
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i2  sha256:0214a1c944619004
 /-- Atlas table cell `mimura_1967_so.n9_i2`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i2 :
     Nonempty (Additive (SOPi 9 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact soPi_degree_two (by omega)
 -- ATLAS-STUB-END: mimura_1967_so.n9_i2
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i20  sha256:696d249ba330c9c6
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i20  sha256:e7f8f9c98cb25b98
 /-- Atlas table cell `mimura_1967_so.n9_i20`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i20 :
     Nonempty (Additive (SOPi 9 20) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n9_i20
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i21  sha256:cdf7152593f18e5c
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i21  sha256:50ca565f6fbffc55
 /-- Atlas table cell `mimura_1967_so.n9_i21`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i21 :
     Nonempty (Additive (SOPi 9 21) ≃+ ZMod 12) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n9_i21
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i22  sha256:0bae525d0e80f098
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i22  sha256:1635cc6b52369e71
 /-- Atlas table cell `mimura_1967_so.n9_i22`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2494800 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/2494800 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i22 :
     Nonempty (Additive (SOPi 9 22) ≃+ ZMod 2494800 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n9_i22
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i23  sha256:4955ba224340a52c
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i23  sha256:bab17fc33b67251f
 /-- Atlas table cell `mimura_1967_so.n9_i23`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i23 :
     Nonempty (Additive (SOPi 9 23) ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n9_i23
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i3  sha256:24b9d1b5c59b5b62
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i3  sha256:78ec5531b39401f5
 /-- Atlas table cell `mimura_1967_so.n9_i3`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i3 :
     Nonempty (Additive (SOPi 9 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact soPi_degree_three (by omega)
 -- ATLAS-STUB-END: mimura_1967_so.n9_i3
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i4  sha256:1ecb79efee822281
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i4  sha256:0c638e08a1458298
 /-- Atlas table cell `mimura_1967_so.n9_i4`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i4 :
     Nonempty (Additive (SOPi 9 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact soPi_degree_four (by omega)
 -- ATLAS-STUB-END: mimura_1967_so.n9_i4
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i5  sha256:179ebfade830125f
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i5  sha256:6ed4203a60a8e9da
 /-- Atlas table cell `mimura_1967_so.n9_i5`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i5 :
     Nonempty (Additive (SOPi 9 5) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact soPi_degree_five (by omega)
 -- ATLAS-STUB-END: mimura_1967_so.n9_i5
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i6  sha256:b7acfbf3b5952314
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i6  sha256:ee92665c5f0d651f
 /-- Atlas table cell `mimura_1967_so.n9_i6`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i6 :
     Nonempty (Additive (SOPi 9 6) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n9_i6
 
--- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i7  sha256:662bf7b49f161a39
+-- ATLAS-STUB-BEGIN: mimura_1967_so.n9_i7  sha256:dfb878012896c700
 /-- Atlas table cell `mimura_1967_so.n9_i7`: $`\operatorname{SO}(7)` and $`\operatorname{SO}(9)` up to degree 23 (Mimura 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mimura_1967_so/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mimura_1967_so/). -/
 theorem mimura_1967_so.n9_i7 :
     Nonempty (Additive (SOPi 9 7) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_1967_so.n9_i7
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n10_i23  sha256:267b0e583b22fab0
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n10_i23  sha256:20a57c01854b5b15
 /-- Atlas table cell `yang_2026_so_23.n10_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/32 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: Z/32 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n10_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 10 23)) ℤ_[2] ≃+ ZMod 32 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n10_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n11_i23  sha256:725dd9a21c9b1c64
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n11_i23  sha256:37865f3dae1af16c
 /-- Atlas table cell `yang_2026_so_23.n11_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n11_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 11 23)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n11_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n12_i23  sha256:b86857861b3b79d4
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n12_i23  sha256:37640563a6990c99
 /-- Atlas table cell `yang_2026_so_23.n12_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n12_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 12 23)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n12_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n13_i23  sha256:009bcec0957f5362
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n13_i23  sha256:c03f89b41026296a
 /-- Atlas table cell `yang_2026_so_23.n13_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n13_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 13 23)) ℤ_[2] ≃+ ℤ_[2] × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n13_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n14_i23  sha256:c11451d0a8159506
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n14_i23  sha256:e57b5a5026a97258
 /-- Atlas table cell `yang_2026_so_23.n14_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n14_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 14 23)) ℤ_[2] ≃+ ℤ_[2] × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n14_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n15_i23  sha256:05665982be8aac5c
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n15_i23  sha256:b8ec231cb87ce150
 /-- Atlas table cell `yang_2026_so_23.n15_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + (Z/2)^3`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: `Z_2 + (Z/2)^3`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n15_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 15 23)) ℤ_[2] ≃+ ℤ_[2] × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n15_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n16_i23  sha256:b8695f53628159c6
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n16_i23  sha256:29ec1fc2b437dbb4
 /-- Atlas table cell `yang_2026_so_23.n16_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + (Z/2)^5`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: `Z_2 + (Z/2)^5`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n16_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 16 23)) ℤ_[2] ≃+ ℤ_[2] × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n16_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n17_i23  sha256:b17534ebb903ccd2
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n17_i23  sha256:ebcf78931ca02141
 /-- Atlas table cell `yang_2026_so_23.n17_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + (Z/2)^3`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: `Z_2 + (Z/2)^3`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n17_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 17 23)) ℤ_[2] ≃+ ℤ_[2] × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n17_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n18_i23  sha256:f26a7b245746bb35
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n18_i23  sha256:1998f77f13cbb7d9
 /-- Atlas table cell `yang_2026_so_23.n18_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + (Z/2)^2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: `Z_2 + (Z/2)^2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n18_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 18 23)) ℤ_[2] ≃+ ℤ_[2] × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n18_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n19_i23  sha256:f49c0f15025a94ea
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n19_i23  sha256:b5b202cbcd384fdb
 /-- Atlas table cell `yang_2026_so_23.n19_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n19_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 19 23)) ℤ_[2] ≃+ ℤ_[2] × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n19_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n20_i23  sha256:ccdb8c41e15d2d33
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n20_i23  sha256:f9299cbdabea86a2
 /-- Atlas table cell `yang_2026_so_23.n20_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n20_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 20 23)) ℤ_[2] ≃+ ℤ_[2] × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n20_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n21_i23  sha256:48516eeac15e0ea8
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n21_i23  sha256:ad65b636cd7916ba
 /-- Atlas table cell `yang_2026_so_23.n21_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n21_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 21 23)) ℤ_[2] ≃+ ℤ_[2] × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n21_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n22_i23  sha256:f1182b6d4ba0e885
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n22_i23  sha256:70df28a49492bbfe
 /-- Atlas table cell `yang_2026_so_23.n22_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n22_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 22 23)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n22_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n23_i23  sha256:dd9934f5aae5065d
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n23_i23  sha256:90323a69452b9469
 /-- Atlas table cell `yang_2026_so_23.n23_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n23_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 23 23)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n23_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n24_i23  sha256:aeea704fbcc01549
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n24_i23  sha256:4ba9bad4addc40fb
 /-- Atlas table cell `yang_2026_so_23.n24_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: `Z_2 + Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n24_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 24 23)) ℤ_[2] ≃+ ℤ_[2] × ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n24_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n25_i23  sha256:7263b871038057dc
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n25_i23  sha256:1c14ae7036374064
 /-- Atlas table cell `yang_2026_so_23.n25_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n25_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 25 23)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n25_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n3_i23  sha256:c6af823672a752e9
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n3_i23  sha256:46f109f7b64be31c
 /-- Atlas table cell `yang_2026_so_23.n3_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n3_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 3 23)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n3_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n4_i23  sha256:d09732bc48ec1d76
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n4_i23  sha256:1e9786c161894be3
 /-- Atlas table cell `yang_2026_so_23.n4_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n4_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 4 23)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n4_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n5_i23  sha256:03e9aa04cdd91e28
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n5_i23  sha256:95384ae9c79d0d52
 /-- Atlas table cell `yang_2026_so_23.n5_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n5_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 5 23)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n5_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n6_i23  sha256:69e368efab497332
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n6_i23  sha256:7fd2bf3aae8020d7
 /-- Atlas table cell `yang_2026_so_23.n6_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8 + (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: Z/8 + (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n6_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 6 23)) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n6_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n7_i23  sha256:c77fe0ddb1fd6f90
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n7_i23  sha256:3f94d6df1135a8a5
 /-- Atlas table cell `yang_2026_so_23.n7_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^5 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: (Z/2)^5 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n7_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 7 23)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n7_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n8_i23  sha256:5779d9d8880c815c
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n8_i23  sha256:e5e4c0a17fc4895d
 /-- Atlas table cell `yang_2026_so_23.n8_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^9 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: (Z/2)^9 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n8_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 8 23)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n8_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23.n9_i23  sha256:9914cc8b9a819b8e
+-- ATLAS-STUB-BEGIN: yang_2026_so_23.n9_i23  sha256:e3025979f6fd93cd
 /-- Atlas table cell `yang_2026_so_23.n9_i23`: 2-primary components of $`\pi_{23}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23/). -/
+Value: (Z/2)^2 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23/). -/
 theorem yang_2026_so_23.n9_i23 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 9 23)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23.n9_i23
 
--- ATLAS-STUB-BEGIN: so_degree_14.n10_i14  sha256:8099f47925997621
+-- ATLAS-STUB-BEGIN: so_degree_14.n10_i14  sha256:13ad39497ee61fb9
 /-- Atlas table cell `so_degree_14.n10_i14`: $`\pi_{14}(\operatorname{SO}(n))` for $`n=10,11,12`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degree_14/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degree_14/). -/
 theorem so_degree_14.n10_i14 :
     Nonempty (Additive (SOPi 10 14) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degree_14.n10_i14
 
--- ATLAS-STUB-BEGIN: so_degree_14.n11_i14  sha256:453e6f3f0f82c912
+-- ATLAS-STUB-BEGIN: so_degree_14.n11_i14  sha256:529766b077040c2f
 /-- Atlas table cell `so_degree_14.n11_i14`: $`\pi_{14}(\operatorname{SO}(n))` for $`n=10,11,12`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degree_14/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degree_14/). -/
 theorem so_degree_14.n11_i14 :
     Nonempty (Additive (SOPi 11 14) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degree_14.n11_i14
 
--- ATLAS-STUB-BEGIN: so_degree_14.n12_i14  sha256:a6f136143323d672
+-- ATLAS-STUB-BEGIN: so_degree_14.n12_i14  sha256:a4831956dcf9d251
 /-- Atlas table cell `so_degree_14.n12_i14`: $`\pi_{14}(\operatorname{SO}(n))` for $`n=10,11,12`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + Z/24. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degree_14/). -/
+Value: Z/4 + Z/24. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degree_14/). -/
 theorem so_degree_14.n12_i14 :
     Nonempty (Additive (SOPi 12 14) ≃+ ZMod 4 × ZMod 24) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degree_14.n12_i14
 
--- ATLAS-STUB-BEGIN: so_degree_15.n10_i15  sha256:0905f6ded8a86002
+-- ATLAS-STUB-BEGIN: so_degree_15.n10_i15  sha256:605d1b1850963897
 /-- Atlas table cell `so_degree_15.n10_i15`: $`\pi_{15}(\operatorname{SO}(10))`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degree_15/). -/
+Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degree_15/). -/
 theorem so_degree_15.n10_i15 :
     Nonempty (Additive (SOPi 10 15) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degree_15.n10_i15
 
--- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n10_i19  sha256:ded0e034fb1c8208
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n10_i19  sha256:d6d9e93cd1e25af8
 /-- Atlas table cell `kachi_mukai_2000_so.n10_i19`: $`\pi_{19}` and $`\pi_{20}` of $`\operatorname{SO}(n)` (Kachi–Mukai 2000).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/). -/
+Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_2000_so/). -/
 theorem kachi_mukai_2000_so.n10_i19 :
     Nonempty (Additive (SOPi 10 19) ≃+ ZMod 12) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_2000_so.n10_i19
 
--- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n10_i20  sha256:571a1a5c9ad096be
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n10_i20  sha256:3c3fb6066d61367e
 /-- Atlas table cell `kachi_mukai_2000_so.n10_i20`: $`\pi_{19}` and $`\pi_{20}` of $`\operatorname{SO}(n)` (Kachi–Mukai 2000).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/504 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/). -/
+Value: Z/504 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_2000_so/). -/
 theorem kachi_mukai_2000_so.n10_i20 :
     Nonempty (Additive (SOPi 10 20) ≃+ ZMod 504 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_2000_so.n10_i20
 
--- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n11_i19  sha256:0134d51a05d0e48e
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n11_i19  sha256:3132cab939c1c4ee
 /-- Atlas table cell `kachi_mukai_2000_so.n11_i19`: $`\pi_{19}` and $`\pi_{20}` of $`\operatorname{SO}(n)` (Kachi–Mukai 2000).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/). -/
+Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_2000_so/). -/
 theorem kachi_mukai_2000_so.n11_i19 :
     Nonempty (Additive (SOPi 11 19) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_2000_so.n11_i19
 
--- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n11_i20  sha256:2f14f3117ebc9dd5
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n11_i20  sha256:b495486ac04ae0a0
 /-- Atlas table cell `kachi_mukai_2000_so.n11_i20`: $`\pi_{19}` and $`\pi_{20}` of $`\operatorname{SO}(n)` (Kachi–Mukai 2000).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_2000_so/). -/
 theorem kachi_mukai_2000_so.n11_i20 :
     Nonempty (Additive (SOPi 11 20) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_2000_so.n11_i20
 
--- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n12_i19  sha256:b346e1d1adf43b4b
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n12_i19  sha256:5fef84ce4aaa8ee9
 /-- Atlas table cell `kachi_mukai_2000_so.n12_i19`: $`\pi_{19}` and $`\pi_{20}` of $`\operatorname{SO}(n)` (Kachi–Mukai 2000).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/). -/
+Value: Z + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_2000_so/). -/
 theorem kachi_mukai_2000_so.n12_i19 :
     Nonempty (Additive (SOPi 12 19) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_2000_so.n12_i19
 
--- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n12_i20  sha256:ac4f1e497afef110
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n12_i20  sha256:b4ecc69852a446ba
 /-- Atlas table cell `kachi_mukai_2000_so.n12_i20`: $`\pi_{19}` and $`\pi_{20}` of $`\operatorname{SO}(n)` (Kachi–Mukai 2000).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/). -/
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_2000_so/). -/
 theorem kachi_mukai_2000_so.n12_i20 :
     Nonempty (Additive (SOPi 12 20) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_2000_so.n12_i20
 
--- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n13_i19  sha256:73e9deee3af51914
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n13_i19  sha256:406ccc6a7c8eceb0
 /-- Atlas table cell `kachi_mukai_2000_so.n13_i19`: $`\pi_{19}` and $`\pi_{20}` of $`\operatorname{SO}(n)` (Kachi–Mukai 2000).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/). -/
+Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_2000_so/). -/
 theorem kachi_mukai_2000_so.n13_i19 :
     Nonempty (Additive (SOPi 13 19) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_2000_so.n13_i19
 
--- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n13_i20  sha256:e0ca2c7abc267ee5
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n13_i20  sha256:9a490b6501c4016c
 /-- Atlas table cell `kachi_mukai_2000_so.n13_i20`: $`\pi_{19}` and $`\pi_{20}` of $`\operatorname{SO}(n)` (Kachi–Mukai 2000).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_2000_so/). -/
 theorem kachi_mukai_2000_so.n13_i20 :
     Nonempty (Additive (SOPi 13 20) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_2000_so.n13_i20
 
--- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n14_i19  sha256:5fe27bfa6ce93524
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n14_i19  sha256:2e65e51abb009ead
 /-- Atlas table cell `kachi_mukai_2000_so.n14_i19`: $`\pi_{19}` and $`\pi_{20}` of $`\operatorname{SO}(n)` (Kachi–Mukai 2000).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/). -/
+Value: Z + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_2000_so/). -/
 theorem kachi_mukai_2000_so.n14_i19 :
     Nonempty (Additive (SOPi 14 19) ≃+ ℤ × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_2000_so.n14_i19
 
--- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n14_i20  sha256:2316e07556ee0aa8
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n14_i20  sha256:9fef57085c5c7c73
 /-- Atlas table cell `kachi_mukai_2000_so.n14_i20`: $`\pi_{19}` and $`\pi_{20}` of $`\operatorname{SO}(n)` (Kachi–Mukai 2000).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/240. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/). -/
+Value: Z/240. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_2000_so/). -/
 theorem kachi_mukai_2000_so.n14_i20 :
     Nonempty (Additive (SOPi 14 20) ≃+ ZMod 240) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_2000_so.n14_i20
 
--- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n15_i20  sha256:2461b8af653bdc88
+-- ATLAS-STUB-BEGIN: kachi_mukai_2000_so.n15_i20  sha256:61d3bac592817915
 /-- Atlas table cell `kachi_mukai_2000_so.n15_i20`: $`\pi_{19}` and $`\pi_{20}` of $`\operatorname{SO}(n)` (Kachi–Mukai 2000).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_2000_so/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_2000_so/). -/
 theorem kachi_mukai_2000_so.n15_i20 :
     Nonempty (Additive (SOPi 15 20) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_2000_so.n15_i20
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n10_i21  sha256:f3c520405366d94f
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n10_i21  sha256:b6959e5b42aae4db
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n10_i21`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n10_i21 :
     Nonempty (Additive (SOPi 10 21) ≃+ ZMod 6) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n10_i21
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n10_i22  sha256:cd19056ff51972d0
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n10_i22  sha256:cb415898d1f63d18
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n10_i22`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2494800 + Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/2494800 + Z/24 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n10_i22 :
     Nonempty (Additive (SOPi 10 22) ≃+ ZMod 2494800 × ZMod 24 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n10_i22
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n11_i21  sha256:f13ec259ce234ba5
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n11_i21  sha256:9e7d303bd71050ef
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n11_i21`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n11_i21 :
     Nonempty (Additive (SOPi 11 21) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n11_i21
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n11_i22  sha256:b030a9630b59fa14
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n11_i22  sha256:fea0d959030f9f80
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n11_i22`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4989600 + Z/16. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/4989600 + Z/16. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n11_i22 :
     Nonempty (Additive (SOPi 11 22) ≃+ ZMod 4989600 × ZMod 16) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n11_i22
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n12_i21  sha256:93c49b656719f273
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n12_i21  sha256:61b14d999cb894a4
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n12_i21`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n12_i21 :
     Nonempty (Additive (SOPi 12 21) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n12_i21
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n12_i22  sha256:f36b88724f11b93c
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n12_i22  sha256:893233b898b9c725
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n12_i22`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4989600 + Z/2016 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/4989600 + Z/2016 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n12_i22 :
     Nonempty (Additive (SOPi 12 22) ≃+ ZMod 4989600 × ZMod 2016 × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n12_i22
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n13_i21  sha256:7a7a6f25d306534a
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n13_i21  sha256:e7f041d6c2c51936
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n13_i21`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n13_i21 :
     Nonempty (Additive (SOPi 13 21) ≃+ ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n13_i21
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n13_i22  sha256:fb1494f069feac30
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n13_i22  sha256:a455d8160cea3dca
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n13_i22`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/16. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/16. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n13_i22 :
     Nonempty (Additive (SOPi 13 22) ≃+ ZMod 16) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n13_i22
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n14_i21  sha256:ec0893e0edeaa6b1
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n14_i21  sha256:9fe07aa96cf78b2f
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n14_i21`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n14_i21 :
     Nonempty (Additive (SOPi 14 21) ≃+ ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n14_i21
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n14_i22  sha256:26b599a362f8567e
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n14_i22  sha256:d8402addf918329b
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n14_i22`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/16 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/16 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n14_i22 :
     Nonempty (Additive (SOPi 14 22) ≃+ ZMod 16 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n14_i22
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n15_i21  sha256:1dbd8eacf36de30c
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n15_i21  sha256:a96c9b4ea1ba31db
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n15_i21`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n15_i21 :
     Nonempty (Additive (SOPi 15 21) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n15_i21
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n15_i22  sha256:951194fe9d0d105a
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n15_i22  sha256:36a509f255a60b8f
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n15_i22`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/16 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/16 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n15_i22 :
     Nonempty (Additive (SOPi 15 22) ≃+ ZMod 16 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n15_i22
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n16_i21  sha256:576b642a80673533
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n16_i21  sha256:691b474b870b0ed5
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n16_i21`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n16_i21 :
     Nonempty (Additive (SOPi 16 21) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n16_i21
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n16_i22  sha256:55da6d2b3743aebb
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n16_i22  sha256:d039982fe8bfc052
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n16_i22`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/240 + Z/16 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/240 + Z/16 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n16_i22 :
     Nonempty (Additive (SOPi 16 22) ≃+ ZMod 240 × ZMod 16 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n16_i22
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n17_i22  sha256:0ec5b1946d7ce2c4
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n17_i22  sha256:74963de0221bdbbf
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n17_i22`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/16 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/16 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n17_i22 :
     Nonempty (Additive (SOPi 17 22) ≃+ ZMod 16 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n17_i22
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n18_i22  sha256:7851e32babc33258
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n18_i22  sha256:3bd9e69640618b6f
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n18_i22`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/16. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/16. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n18_i22 :
     Nonempty (Additive (SOPi 18 22) ≃+ ZMod 16) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n18_i22
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n19_i22  sha256:1f6dd526dd5db21d
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n19_i22  sha256:b69b6419035ad883
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n19_i22`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/16. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/16. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n19_i22 :
     Nonempty (Additive (SOPi 19 22) ≃+ ZMod 16) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n19_i22
 
--- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n20_i22  sha256:3e3c86cc3d9688a8
+-- ATLAS-STUB-BEGIN: hirato_kachi_mukai_2006_so.n20_i22  sha256:5835b014118316de
 /-- Atlas table cell `hirato_kachi_mukai_2006_so.n20_i22`: $`\pi_{21}` and $`\pi_{22}` of $`\operatorname{SO}(n)` (Hirato–Kachi–Mukai 2006).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/48 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/hirato_kachi_mukai_2006_so/). -/
+Value: Z/48 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/hirato_kachi_mukai_2006_so/). -/
 theorem hirato_kachi_mukai_2006_so.n20_i22 :
     Nonempty (Additive (SOPi 20 22) ≃+ ZMod 48 × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hirato_kachi_mukai_2006_so.n20_i22
 
--- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n10_i16  sha256:028dcb5226d8a42e
+-- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n10_i16  sha256:49cee3dc5bf725f9
 /-- Atlas table cell `kachi_mukai_1999_so.n10_i16`: $`\pi_{16}`, $`\pi_{17}` and $`\pi_{18}` of $`\operatorname{SO}(n)` (Kachi–Mukai 1999).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/240 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_1999_so/). -/
+Value: Z/240 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_1999_so/). -/
 theorem kachi_mukai_1999_so.n10_i16 :
     Nonempty (Additive (SOPi 10 16) ≃+ ZMod 240 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_1999_so.n10_i16
 
--- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n10_i17  sha256:66bd8fd403d9f32c
+-- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n10_i17  sha256:c26e799e516a9ef3
 /-- Atlas table cell `kachi_mukai_1999_so.n10_i17`: $`\pi_{16}`, $`\pi_{17}` and $`\pi_{18}` of $`\operatorname{SO}(n)` (Kachi–Mukai 1999).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_1999_so/). -/
+Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_1999_so/). -/
 theorem kachi_mukai_1999_so.n10_i17 :
     Nonempty (Additive (SOPi 10 17) ≃+ ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_1999_so.n10_i17
 
--- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n10_i18  sha256:a708a6e49c3ffc8f
+-- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n10_i18  sha256:7bbc63b325b7aab4
 /-- Atlas table cell `kachi_mukai_1999_so.n10_i18`: $`\pi_{16}`, $`\pi_{17}` and $`\pi_{18}` of $`\operatorname{SO}(n)` (Kachi–Mukai 1999).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/90720 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_1999_so/). -/
+Value: Z/90720 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_1999_so/). -/
 theorem kachi_mukai_1999_so.n10_i18 :
     Nonempty (Additive (SOPi 10 18) ≃+ ZMod 90720 × ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_1999_so.n10_i18
 
--- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n11_i16  sha256:05004c262fab3409
+-- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n11_i16  sha256:8bcc8b3f95717306
 /-- Atlas table cell `kachi_mukai_1999_so.n11_i16`: $`\pi_{16}`, $`\pi_{17}` and $`\pi_{18}` of $`\operatorname{SO}(n)` (Kachi–Mukai 1999).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_1999_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_1999_so/). -/
 theorem kachi_mukai_1999_so.n11_i16 :
     Nonempty (Additive (SOPi 11 16) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_1999_so.n11_i16
 
--- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n11_i17  sha256:6e92948342768b8d
+-- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n11_i17  sha256:023cedaeaf054b39
 /-- Atlas table cell `kachi_mukai_1999_so.n11_i17`: $`\pi_{16}`, $`\pi_{17}` and $`\pi_{18}` of $`\operatorname{SO}(n)` (Kachi–Mukai 1999).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_1999_so/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_1999_so/). -/
 theorem kachi_mukai_1999_so.n11_i17 :
     Nonempty (Additive (SOPi 11 17) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_1999_so.n11_i17
 
--- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n11_i18  sha256:e1b8b0e875680816
+-- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n11_i18  sha256:db1c1de5a31ae6cd
 /-- Atlas table cell `kachi_mukai_1999_so.n11_i18`: $`\pi_{16}`, $`\pi_{17}` and $`\pi_{18}` of $`\operatorname{SO}(n)` (Kachi–Mukai 1999).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_1999_so/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_1999_so/). -/
 theorem kachi_mukai_1999_so.n11_i18 :
     Nonempty (Additive (SOPi 11 18) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_1999_so.n11_i18
 
--- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n12_i17  sha256:cec418e261d1cb32
+-- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n12_i17  sha256:b50b85a46662c794
 /-- Atlas table cell `kachi_mukai_1999_so.n12_i17`: $`\pi_{16}`, $`\pi_{17}` and $`\pi_{18}` of $`\operatorname{SO}(n)` (Kachi–Mukai 1999).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_1999_so/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_1999_so/). -/
 theorem kachi_mukai_1999_so.n12_i17 :
     Nonempty (Additive (SOPi 12 17) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_1999_so.n12_i17
 
--- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n12_i18  sha256:50e3b13887d28c5d
+-- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n12_i18  sha256:627f44205251e3f1
 /-- Atlas table cell `kachi_mukai_1999_so.n12_i18`: $`\pi_{16}`, $`\pi_{17}` and $`\pi_{18}` of $`\operatorname{SO}(n)` (Kachi–Mukai 1999).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/240 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_1999_so/). -/
+Value: Z/240 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_1999_so/). -/
 theorem kachi_mukai_1999_so.n12_i18 :
     Nonempty (Additive (SOPi 12 18) ≃+ ZMod 240 × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_1999_so.n12_i18
 
--- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n13_i18  sha256:defbe65d912f7113
+-- ATLAS-STUB-BEGIN: kachi_mukai_1999_so.n13_i18  sha256:124b7e903911f781
 /-- Atlas table cell `kachi_mukai_1999_so.n13_i18`: $`\pi_{16}`, $`\pi_{17}` and $`\pi_{18}` of $`\operatorname{SO}(n)` (Kachi–Mukai 1999).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/kachi_mukai_1999_so/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/kachi_mukai_1999_so/). -/
 theorem kachi_mukai_1999_so.n13_i18 :
     Nonempty (Additive (SOPi 13 18) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: kachi_mukai_1999_so.n13_i18
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n10_i23  sha256:02c0ee1fee8a83fc
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n10_i23  sha256:3783687535d39034
 /-- Atlas table cell `yang_2026_so_23_integral.n10_i23`: $`\pi_{23}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/32 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/). -/
+Value: Z/32 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23_integral/). -/
 theorem yang_2026_so_23_integral.n10_i23 :
     Nonempty (Additive (SOPi 10 23) ≃+ ZMod 32 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23_integral.n10_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n11_i23  sha256:9be17488b20710d4
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n11_i23  sha256:080e5b7fd8fde4c2
 /-- Atlas table cell `yang_2026_so_23_integral.n11_i23`: $`\pi_{23}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23_integral/). -/
 theorem yang_2026_so_23_integral.n11_i23 :
     Nonempty (Additive (SOPi 11 23) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23_integral.n11_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n12_i23  sha256:08c4fd00b64b6006
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n12_i23  sha256:cc19846c56939202
 /-- Atlas table cell `yang_2026_so_23_integral.n12_i23`: $`\pi_{23}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23_integral/). -/
 theorem yang_2026_so_23_integral.n12_i23 :
     Nonempty (Additive (SOPi 12 23) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23_integral.n12_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n13_i23  sha256:440c4e4e7c9c7400
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n13_i23  sha256:957f76b81d23e7a9
 /-- Atlas table cell `yang_2026_so_23_integral.n13_i23`: $`\pi_{23}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23_integral/). -/
 theorem yang_2026_so_23_integral.n13_i23 :
     Nonempty (Additive (SOPi 13 23) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23_integral.n13_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n14_i23  sha256:97c87ccb4e73d61a
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n14_i23  sha256:a71dcd10c95efe6e
 /-- Atlas table cell `yang_2026_so_23_integral.n14_i23`: $`\pi_{23}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/6. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/). -/
+Value: Z + Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23_integral/). -/
 theorem yang_2026_so_23_integral.n14_i23 :
     Nonempty (Additive (SOPi 14 23) ≃+ ℤ × ZMod 6) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23_integral.n14_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n15_i23  sha256:1f9bc083ad259e8d
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n15_i23  sha256:deb8dfad9b27e0e7
 /-- Atlas table cell `yang_2026_so_23_integral.n15_i23`: $`\pi_{23}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/). -/
+Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23_integral/). -/
 theorem yang_2026_so_23_integral.n15_i23 :
     Nonempty (Additive (SOPi 15 23) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23_integral.n15_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n16_i23  sha256:85e82b9fc4e89a8a
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n16_i23  sha256:2db31bff3df6de26
 /-- Atlas table cell `yang_2026_so_23_integral.n16_i23`: $`\pi_{23}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/). -/
+Value: Z + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23_integral/). -/
 theorem yang_2026_so_23_integral.n16_i23 :
     Nonempty (Additive (SOPi 16 23) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23_integral.n16_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n17_i23  sha256:a02b5464f7e2346f
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n17_i23  sha256:553cfe3615df6a02
 /-- Atlas table cell `yang_2026_so_23_integral.n17_i23`: $`\pi_{23}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/). -/
+Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23_integral/). -/
 theorem yang_2026_so_23_integral.n17_i23 :
     Nonempty (Additive (SOPi 17 23) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23_integral.n17_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n18_i23  sha256:e10efa45486ca3ab
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n18_i23  sha256:efde44c887b581bb
 /-- Atlas table cell `yang_2026_so_23_integral.n18_i23`: $`\pi_{23}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/). -/
+Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23_integral/). -/
 theorem yang_2026_so_23_integral.n18_i23 :
     Nonempty (Additive (SOPi 18 23) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23_integral.n18_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n3_i23  sha256:a897614f170440f3
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n3_i23  sha256:ca463bfd102bb311
 /-- Atlas table cell `yang_2026_so_23_integral.n3_i23`: $`\pi_{23}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23_integral/). -/
 theorem yang_2026_so_23_integral.n3_i23 :
     Nonempty (Additive (SOPi 3 23) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23_integral.n3_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n5_i23  sha256:353a45752eb15516
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n5_i23  sha256:40117cbede95bd9b
 /-- Atlas table cell `yang_2026_so_23_integral.n5_i23`: $`\pi_{23}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23_integral/). -/
 theorem yang_2026_so_23_integral.n5_i23 :
     Nonempty (Additive (SOPi 5 23) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23_integral.n5_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n6_i23  sha256:49ace8aed2a028e8
+-- ATLAS-STUB-BEGIN: yang_2026_so_23_integral.n6_i23  sha256:68739128b7bcf88f
 /-- Atlas table cell `yang_2026_so_23_integral.n6_i23`: $`\pi_{23}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/24 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_23_integral/). -/
+Value: Z/24 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_23_integral/). -/
 theorem yang_2026_so_23_integral.n6_i23 :
     Nonempty (Additive (SOPi 6 23) ≃+ ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_23_integral.n6_i23
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n10_i24  sha256:032d7e490ffad749
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n10_i24  sha256:f27cbcc995698484
 /-- Atlas table cell `yang_2026_so_24.n10_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/240 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: Z/240 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n10_i24 :
     Nonempty (Additive (SOPi 10 24) ≃+ ZMod 240 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n10_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n11_i24  sha256:5b8da3a2f527c2ec
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n11_i24  sha256:294f8ef53603d932
 /-- Atlas table cell `yang_2026_so_24.n11_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n11_i24 :
     Nonempty (Additive (SOPi 11 24) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n11_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n12_i24  sha256:353519df91611ab1
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n12_i24  sha256:7577d2a3e98b05e9
 /-- Atlas table cell `yang_2026_so_24.n12_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: Z/6 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n12_i24 :
     Nonempty (Additive (SOPi 12 24) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n12_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n13_i24  sha256:f750665fd81caa69
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n13_i24  sha256:bdad21a6cbc1d997
 /-- Atlas table cell `yang_2026_so_24.n13_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n13_i24 :
     Nonempty (Additive (SOPi 13 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n13_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n14_i24  sha256:1aa9f91de682e0f3
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n14_i24  sha256:fb5c7f4b90bccd47
 /-- Atlas table cell `yang_2026_so_24.n14_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/504 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: Z/504 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n14_i24 :
     Nonempty (Additive (SOPi 14 24) ≃+ ZMod 504 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n14_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n15_i24  sha256:c5cc7673eb3fcf76
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n15_i24  sha256:7f04f8ce57f8ed2b
 /-- Atlas table cell `yang_2026_so_24.n15_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n15_i24 :
     Nonempty (Additive (SOPi 15 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n15_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n16_i24  sha256:8010d5f50d007fbb
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n16_i24  sha256:4230dfa045d6d151
 /-- Atlas table cell `yang_2026_so_24.n16_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^8. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: (Z/2)^8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n16_i24 :
     Nonempty (Additive (SOPi 16 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n16_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n17_i24  sha256:980d5d9000fb1c25
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n17_i24  sha256:e28446fdc5268204
 /-- Atlas table cell `yang_2026_so_24.n17_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n17_i24 :
     Nonempty (Additive (SOPi 17 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n17_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n18_i24  sha256:c2075e35dbf9f90c
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n18_i24  sha256:5c1417094dec6c5e
 /-- Atlas table cell `yang_2026_so_24.n18_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/240 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: Z/240 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n18_i24 :
     Nonempty (Additive (SOPi 18 24) ≃+ ZMod 240 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n18_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n19_i24  sha256:7d41c488fc17ab68
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n19_i24  sha256:dfa987c6790987dc
 /-- Atlas table cell `yang_2026_so_24.n19_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n19_i24 :
     Nonempty (Additive (SOPi 19 24) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n19_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n20_i24  sha256:21dc5ae84e06b43c
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n20_i24  sha256:46cca5a8317f0ee4
 /-- Atlas table cell `yang_2026_so_24.n20_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n20_i24 :
     Nonempty (Additive (SOPi 20 24) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n20_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n21_i24  sha256:026f7534d31e7368
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n21_i24  sha256:4381afc355128080
 /-- Atlas table cell `yang_2026_so_24.n21_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n21_i24 :
     Nonempty (Additive (SOPi 21 24) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n21_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n22_i24  sha256:a5bf115c9f8d0466
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n22_i24  sha256:793c87a131572828
 /-- Atlas table cell `yang_2026_so_24.n22_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n22_i24 :
     Nonempty (Additive (SOPi 22 24) ≃+ ZMod 12 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n22_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n23_i24  sha256:a1253bd24ccad445
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n23_i24  sha256:fe47beadefeb8206
 /-- Atlas table cell `yang_2026_so_24.n23_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n23_i24 :
     Nonempty (Additive (SOPi 23 24) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n23_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n24_i24  sha256:2eac50ba031cce4f
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n24_i24  sha256:9422b985f9925eeb
 /-- Atlas table cell `yang_2026_so_24.n24_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n24_i24 :
     Nonempty (Additive (SOPi 24 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n24_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n25_i24  sha256:c831705ff329ed0c
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n25_i24  sha256:61ec68ad012cfeb7
 /-- Atlas table cell `yang_2026_so_24.n25_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n25_i24 :
     Nonempty (Additive (SOPi 25 24) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n25_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n3_i24  sha256:aa43c34259b30e2b
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n3_i24  sha256:82cba95398741627
 /-- Atlas table cell `yang_2026_so_24.n3_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n3_i24 :
     Nonempty (Additive (SOPi 3 24) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n3_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n5_i24  sha256:9004405dd2502a81
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n5_i24  sha256:021659b920e28c32
 /-- Atlas table cell `yang_2026_so_24.n5_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n5_i24 :
     Nonempty (Additive (SOPi 5 24) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n5_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n6_i24  sha256:3b80c607e9829aa7
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n6_i24  sha256:4f3d3727ff2b91cd
 /-- Atlas table cell `yang_2026_so_24.n6_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/264 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: Z/264 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n6_i24 :
     Nonempty (Additive (SOPi 6 24) ≃+ ZMod 264 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n6_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n7_i24  sha256:9b55c97d0313e941
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n7_i24  sha256:2e6e65b356d6b6ea
 /-- Atlas table cell `yang_2026_so_24.n7_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: Z/6 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n7_i24 :
     Nonempty (Additive (SOPi 7 24) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n7_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_24.n9_i24  sha256:d7717c29a0eea2b6
+-- ATLAS-STUB-BEGIN: yang_2026_so_24.n9_i24  sha256:93de707c0570e857
 /-- Atlas table cell `yang_2026_so_24.n9_i24`: $`\pi_{24}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_24/). -/
+Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_24/). -/
 theorem yang_2026_so_24.n9_i24 :
     Nonempty (Additive (SOPi 9 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_24.n9_i24
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n10_i25  sha256:b1a1633fbcc0c512
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n10_i25  sha256:691417e67c582a1c
 /-- Atlas table cell `yang_2026_so_25.n10_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/96 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/96 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n10_i25 :
     Nonempty (Additive (SOPi 10 25) ≃+ ZMod 96 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n10_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n11_i25  sha256:66710d9c56fb1f49
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n11_i25  sha256:81ed5df2bb70450f
 /-- Atlas table cell `yang_2026_so_25.n11_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/4)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: (Z/4)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n11_i25 :
     Nonempty (Additive (SOPi 11 25) ≃+ (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n11_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n12_i25  sha256:d9ca0597c482bd31
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n12_i25  sha256:aeeb7bba09cb42cc
 /-- Atlas table cell `yang_2026_so_25.n12_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/16 + (Z/4)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/16 + (Z/4)^2 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n12_i25 :
     Nonempty (Additive (SOPi 12 25) ≃+ ZMod 16 × (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n12_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n13_i25  sha256:b27b11e9fbe1ea82
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n13_i25  sha256:d087140ecfc5d5e6
 /-- Atlas table cell `yang_2026_so_25.n13_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n13_i25 :
     Nonempty (Additive (SOPi 13 25) ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n13_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n14_i25  sha256:fbc87cf507caedf8
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n14_i25  sha256:0f292da5f15b3de6
 /-- Atlas table cell `yang_2026_so_25.n14_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n14_i25 :
     Nonempty (Additive (SOPi 14 25) ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n14_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n15_i25  sha256:325a2a18814c54a5
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n15_i25  sha256:d840cd2dd48cf279
 /-- Atlas table cell `yang_2026_so_25.n15_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n15_i25 :
     Nonempty (Additive (SOPi 15 25) ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n15_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n16_i25  sha256:d1f719848f364cfe
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n16_i25  sha256:3be9c22446cddef2
 /-- Atlas table cell `yang_2026_so_25.n16_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/24 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/24 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n16_i25 :
     Nonempty (Additive (SOPi 16 25) ≃+ ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n16_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n17_i25  sha256:532f6b373960b288
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n17_i25  sha256:de83b36447681928
 /-- Atlas table cell `yang_2026_so_25.n17_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n17_i25 :
     Nonempty (Additive (SOPi 17 25) ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n17_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n18_i25  sha256:e6f2fce570d2deef
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n18_i25  sha256:3e9d5ad05fb2a400
 /-- Atlas table cell `yang_2026_so_25.n18_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n18_i25 :
     Nonempty (Additive (SOPi 18 25) ≃+ ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n18_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n19_i25  sha256:30bd5520e25bec76
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n19_i25  sha256:df7f54778ad9e047
 /-- Atlas table cell `yang_2026_so_25.n19_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n19_i25 :
     Nonempty (Additive (SOPi 19 25) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n19_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n20_i25  sha256:fe12f88a53b6a9d7
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n20_i25  sha256:dbe15d323b6f5cef
 /-- Atlas table cell `yang_2026_so_25.n20_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n20_i25 :
     Nonempty (Additive (SOPi 20 25) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n20_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n21_i25  sha256:914e3d33ac65177c
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n21_i25  sha256:c011653f34689b11
 /-- Atlas table cell `yang_2026_so_25.n21_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n21_i25 :
     Nonempty (Additive (SOPi 21 25) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n21_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n22_i25  sha256:9a12a539cc9da7f1
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n22_i25  sha256:f8bd2161e5c97119
 /-- Atlas table cell `yang_2026_so_25.n22_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n22_i25 :
     Nonempty (Additive (SOPi 22 25) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n22_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n23_i25  sha256:d2a4a74d114a2bda
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n23_i25  sha256:926dede6144ab77c
 /-- Atlas table cell `yang_2026_so_25.n23_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n23_i25 :
     Nonempty (Additive (SOPi 23 25) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n23_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n24_i25  sha256:135f5c0ea78e4c9c
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n24_i25  sha256:c928cb17a6cfc40a
 /-- Atlas table cell `yang_2026_so_25.n24_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n24_i25 :
     Nonempty (Additive (SOPi 24 25) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n24_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n25_i25  sha256:d590fe8b51d5df15
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n25_i25  sha256:d927a59bf629fa30
 /-- Atlas table cell `yang_2026_so_25.n25_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n25_i25 :
     Nonempty (Additive (SOPi 25 25) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n25_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n26_i25  sha256:a6067de174de3371
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n26_i25  sha256:a117565031115a68
 /-- Atlas table cell `yang_2026_so_25.n26_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n26_i25 :
     Nonempty (Additive (SOPi 26 25) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n26_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n3_i25  sha256:9467877a5c111417
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n3_i25  sha256:94a81d4d19d4281c
 /-- Atlas table cell `yang_2026_so_25.n3_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/210. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/210. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n3_i25 :
     Nonempty (Additive (SOPi 3 25) ≃+ ZMod 210) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n3_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n5_i25  sha256:5017892d7a22d16e
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n5_i25  sha256:ff4a252433e68ab7
 /-- Atlas table cell `yang_2026_so_25.n5_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/840 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/840 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n5_i25 :
     Nonempty (Additive (SOPi 5 25) ≃+ ZMod 840 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n5_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n6_i25  sha256:732ebc607b054040
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n6_i25  sha256:1e8a2b7b9f53e98a
 /-- Atlas table cell `yang_2026_so_25.n6_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/840 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/840 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n6_i25 :
     Nonempty (Additive (SOPi 6 25) ≃+ ZMod 840 × ZMod 6 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n6_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n7_i25  sha256:9aec33914b324f5c
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n7_i25  sha256:3272c1b47de44bbd
 /-- Atlas table cell `yang_2026_so_25.n7_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/672 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/672 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n7_i25 :
     Nonempty (Additive (SOPi 7 25) ≃+ ZMod 672 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n7_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_25.n9_i25  sha256:c9f7e7f6f9936e39
+-- ATLAS-STUB-BEGIN: yang_2026_so_25.n9_i25  sha256:c8b862a07f018fc8
 /-- Atlas table cell `yang_2026_so_25.n9_i25`: $`\pi_{25}(\operatorname{SO}(n))`, the integral groups (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/96 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_25/). -/
+Value: Z/96 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_25/). -/
 theorem yang_2026_so_25.n9_i25 :
     Nonempty (Additive (SOPi 9 25) ≃+ ZMod 96 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_25.n9_i25
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n10_i26  sha256:ab6ecafc6e76e22c
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n10_i26  sha256:fcbe9b078414f688
 /-- Atlas table cell `yang_2026_so_26.n10_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/64 + Z/8 + Z/4 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/64 + Z/8 + Z/4 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n10_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 10 26)) ℤ_[2] ≃+ ZMod 64 × ZMod 8 × ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n10_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n11_i26  sha256:4c5f0da04c2ef549
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n11_i26  sha256:f401359b03d9c9bd
 /-- Atlas table cell `yang_2026_so_26.n11_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/64 + Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/64 + Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n11_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 11 26)) ℤ_[2] ≃+ ZMod 64 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n11_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n12_i26  sha256:cf4c7e091f1258ef
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n12_i26  sha256:89c37b1989ed59ba
 /-- Atlas table cell `yang_2026_so_26.n12_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/128 + Z/16 + Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/128 + Z/16 + Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n12_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 12 26)) ℤ_[2] ≃+ ZMod 128 × ZMod 16 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n12_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n13_i26  sha256:81525e1b66c5907b
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n13_i26  sha256:35b1a567de2daf72
 /-- Atlas table cell `yang_2026_so_26.n13_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/128 + Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/128 + Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n13_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 13 26)) ℤ_[2] ≃+ ZMod 128 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n13_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n14_i26  sha256:18de27af573e5786
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n14_i26  sha256:77332411d5881f8b
 /-- Atlas table cell `yang_2026_so_26.n14_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/256 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/256 + Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n14_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 14 26)) ℤ_[2] ≃+ ZMod 256 × ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n14_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n15_i26  sha256:247ba8f4ffe89272
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n15_i26  sha256:59f88a242ab3adbc
 /-- Atlas table cell `yang_2026_so_26.n15_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n15_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 15 26)) ℤ_[2] ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n15_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n16_i26  sha256:d88673c6cfa4b9d4
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n16_i26  sha256:cf068af966a1704c
 /-- Atlas table cell `yang_2026_so_26.n16_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n16_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 16 26)) ℤ_[2] ≃+ ZMod 8 × ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n16_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n17_i26  sha256:a4fbf3c9f4b39cba
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n17_i26  sha256:f95357be3b94ca3f
 /-- Atlas table cell `yang_2026_so_26.n17_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n17_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 17 26)) ℤ_[2] ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n17_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n18_i26  sha256:90d6b3df4d86563d
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n18_i26  sha256:69fd06be06786aa6
 /-- Atlas table cell `yang_2026_so_26.n18_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n18_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 18 26)) ℤ_[2] ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n18_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n19_i26  sha256:bac9b930632e80b1
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n19_i26  sha256:c380ebfe1237e5ea
 /-- Atlas table cell `yang_2026_so_26.n19_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n19_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 19 26)) ℤ_[2] ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n19_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n20_i26  sha256:42ca79d80a251fea
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n20_i26  sha256:55b9311b1619a2e8
 /-- Atlas table cell `yang_2026_so_26.n20_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/16 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/16 + Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n20_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 20 26)) ℤ_[2] ≃+ ZMod 16 × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n20_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n21_i26  sha256:5d7b3b199b611783
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n21_i26  sha256:1400360d46c7ccc3
 /-- Atlas table cell `yang_2026_so_26.n21_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n21_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 21 26)) ℤ_[2] ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n21_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n22_i26  sha256:7efe1c1e03e3078c
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n22_i26  sha256:1dbe279b35b02742
 /-- Atlas table cell `yang_2026_so_26.n22_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n22_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 22 26)) ℤ_[2] ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n22_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n23_i26  sha256:da0c345eb24c03aa
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n23_i26  sha256:5a8b1cd0a3b8f4cc
 /-- Atlas table cell `yang_2026_so_26.n23_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n23_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 23 26)) ℤ_[2] ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n23_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n24_i26  sha256:ffbae4a53254d648
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n24_i26  sha256:018acf39d8d2d935
 /-- Atlas table cell `yang_2026_so_26.n24_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n24_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 24 26)) ℤ_[2] ≃+ ZMod 8 × ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n24_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n25_i26  sha256:ee2a96490dcddb74
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n25_i26  sha256:1f9712323b46ca29
 /-- Atlas table cell `yang_2026_so_26.n25_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n25_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 25 26)) ℤ_[2] ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n25_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n26_i26  sha256:39f0be4aa16bb743
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n26_i26  sha256:95e63a737bd674ba
 /-- Atlas table cell `yang_2026_so_26.n26_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n26_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 26 26)) ℤ_[2] ≃+ ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n26_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n27_i26  sha256:508ca45e6b46a96d
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n27_i26  sha256:d1ee500137ae448c
 /-- Atlas table cell `yang_2026_so_26.n27_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n27_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 27 26)) ℤ_[2] ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n27_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n3_i26  sha256:8126caa5f9660b0e
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n3_i26  sha256:9703c20aed3bf10d
 /-- Atlas table cell `yang_2026_so_26.n3_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n3_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 3 26)) ℤ_[2] ≃+ ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n3_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n4_i26  sha256:01b2877a1f84f53b
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n4_i26  sha256:77bb9c6ab38f298d
 /-- Atlas table cell `yang_2026_so_26.n4_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/4)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: (Z/4)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n4_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 4 26)) ℤ_[2] ≃+ ZMod 4 × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n4_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n5_i26  sha256:9a792bc17df15050
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n5_i26  sha256:954c7de13841edae
 /-- Atlas table cell `yang_2026_so_26.n5_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n5_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 5 26)) ℤ_[2] ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n5_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n6_i26  sha256:9e64640e6ac277d1
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n6_i26  sha256:616658a7b908426e
 /-- Atlas table cell `yang_2026_so_26.n6_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n6_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 6 26)) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n6_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n7_i26  sha256:9cc74a56ef3e2a6d
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n7_i26  sha256:54f5ce9c82ab59b0
 /-- Atlas table cell `yang_2026_so_26.n7_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/32 + Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/32 + Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n7_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 7 26)) ℤ_[2] ≃+ ZMod 32 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n7_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n8_i26  sha256:b5b4b28073af352e
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n8_i26  sha256:12c9b7b91f2ea3c3
 /-- Atlas table cell `yang_2026_so_26.n8_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/32 + (Z/8)^2 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/32 + (Z/8)^2 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n8_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 8 26)) ℤ_[2] ≃+ ZMod 32 × (ZMod 8 × ZMod 8) × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n8_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_26.n9_i26  sha256:8c8db04c83537e67
+-- ATLAS-STUB-BEGIN: yang_2026_so_26.n9_i26  sha256:8d2e5a7b8d36beac
 /-- Atlas table cell `yang_2026_so_26.n9_i26`: 2-primary components of $`\pi_{26}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/32 + Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_26/). -/
+Value: Z/32 + Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_26/). -/
 theorem yang_2026_so_26.n9_i26 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 9 26)) ℤ_[2] ≃+ ZMod 32 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_26.n9_i26
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n10_i27  sha256:77746c7f7ffd60d4
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n10_i27  sha256:ab5746f3946d5a2d
 /-- Atlas table cell `yang_2026_so_27.n10_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n10_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 10 27)) ℤ_[2] ≃+ ZMod 8 × ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n10_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n11_i27  sha256:8222230104abf64d
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n11_i27  sha256:a9d16fe4345deb26
 /-- Atlas table cell `yang_2026_so_27.n11_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n11_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 11 27)) ℤ_[2] ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n11_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n12_i27  sha256:f38898b4bb64ec2b
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n12_i27  sha256:357dab62bd5f4891
 /-- Atlas table cell `yang_2026_so_27.n12_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: Z/4 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n12_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 12 27)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n12_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n13_i27  sha256:18fcff8a8d140178
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n13_i27  sha256:03f317ad2c40ea86
 /-- Atlas table cell `yang_2026_so_27.n13_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: Z/4 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n13_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 13 27)) ℤ_[2] ≃+ ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n13_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n14_i27  sha256:c4ca02a49f350171
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n14_i27  sha256:a6e47e917fbf9150
 /-- Atlas table cell `yang_2026_so_27.n14_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n14_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 14 27)) ℤ_[2] ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n14_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n15_i27  sha256:c4d13712b9e25f73
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n15_i27  sha256:3bda73598d47962d
 /-- Atlas table cell `yang_2026_so_27.n15_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n15_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 15 27)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n15_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n16_i27  sha256:abfbdae123e8718d
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n16_i27  sha256:a49c736119adce9c
 /-- Atlas table cell `yang_2026_so_27.n16_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n16_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 16 27)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n16_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n17_i27  sha256:ad93a49c8c321338
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n17_i27  sha256:b310df7d81744d21
 /-- Atlas table cell `yang_2026_so_27.n17_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n17_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 17 27)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n17_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n18_i27  sha256:2631ee37d695d20e
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n18_i27  sha256:d97d5a3c7d889784
 /-- Atlas table cell `yang_2026_so_27.n18_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n18_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 18 27)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n18_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n19_i27  sha256:1774e2f42334951a
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n19_i27  sha256:99caad75e463db55
 /-- Atlas table cell `yang_2026_so_27.n19_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + (Z/2)^2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: `Z_2 + (Z/2)^2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n19_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 19 27)) ℤ_[2] ≃+ ℤ_[2] × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n19_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n20_i27  sha256:8417786cdcff4d90
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n20_i27  sha256:40d41bd6e85a0123
 /-- Atlas table cell `yang_2026_so_27.n20_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + (Z/2)^4`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: `Z_2 + (Z/2)^4`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n20_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 20 27)) ℤ_[2] ≃+ ℤ_[2] × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n20_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n21_i27  sha256:152f795b6b8556f6
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n21_i27  sha256:bd9a705847e62e1a
 /-- Atlas table cell `yang_2026_so_27.n21_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + (Z/2)^2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: `Z_2 + (Z/2)^2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n21_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 21 27)) ℤ_[2] ≃+ ℤ_[2] × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n21_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n22_i27  sha256:fc0392909dd7e250
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n22_i27  sha256:56049e1d28c26976
 /-- Atlas table cell `yang_2026_so_27.n22_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + Z/4`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: `Z_2 + Z/4`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n22_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 22 27)) ℤ_[2] ≃+ ℤ_[2] × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n22_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n23_i27  sha256:39f34f6a7830469d
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n23_i27  sha256:256fbaa8f0659ef1
 /-- Atlas table cell `yang_2026_so_27.n23_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n23_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 23 27)) ℤ_[2] ≃+ ℤ_[2] × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n23_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n24_i27  sha256:faa5ec07187cabeb
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n24_i27  sha256:652bbdcb1bae74ca
 /-- Atlas table cell `yang_2026_so_27.n24_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n24_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 24 27)) ℤ_[2] ≃+ ℤ_[2] × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n24_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n25_i27  sha256:c23e535af73f4c53
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n25_i27  sha256:03e253f2431b41d1
 /-- Atlas table cell `yang_2026_so_27.n25_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: `Z_2 + Z/2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n25_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 25 27)) ℤ_[2] ≃+ ℤ_[2] × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n25_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n26_i27  sha256:a524a622f1cf3a31
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n26_i27  sha256:7f6c1983854d0e7c
 /-- Atlas table cell `yang_2026_so_27.n26_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n26_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 26 27)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n26_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n27_i27  sha256:d56c8143d3f11e47
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n27_i27  sha256:ad0985aec18612ed
 /-- Atlas table cell `yang_2026_so_27.n27_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: `Z_2`; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n27_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 27 27)) ℤ_[2] ≃+ ℤ_[2]) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n27_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n3_i27  sha256:8ac759dc79f72653
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n3_i27  sha256:c1fe757ad8252f42
 /-- Atlas table cell `yang_2026_so_27.n3_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n3_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 3 27)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n3_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n4_i27  sha256:999e1a975e9e1810
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n4_i27  sha256:b0d3c258e0e13c24
 /-- Atlas table cell `yang_2026_so_27.n4_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n4_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 4 27)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n4_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n5_i27  sha256:b4702b6bc3fddfe6
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n5_i27  sha256:57e9b871214f4862
 /-- Atlas table cell `yang_2026_so_27.n5_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n5_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 5 27)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n5_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n6_i27  sha256:fe456eb3b0065b47
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n6_i27  sha256:eb41e451638698f7
 /-- Atlas table cell `yang_2026_so_27.n6_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/4)^2 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: (Z/4)^2 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n6_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 6 27)) ℤ_[2] ≃+ (ZMod 4 × ZMod 4) × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n6_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n7_i27  sha256:02bdb221977d08bf
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n7_i27  sha256:e49b27edd767814c
 /-- Atlas table cell `yang_2026_so_27.n7_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n7_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 7 27)) ℤ_[2] ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n7_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n8_i27  sha256:07313aca7cc1cfcf
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n8_i27  sha256:5ef0e7660acfaf85
 /-- Atlas table cell `yang_2026_so_27.n8_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/8)^2 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: (Z/8)^2 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n8_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 8 27)) ℤ_[2] ≃+ (ZMod 8 × ZMod 8) × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n8_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_27.n9_i27  sha256:ee5a7a4b65f2f3c5
+-- ATLAS-STUB-BEGIN: yang_2026_so_27.n9_i27  sha256:19136c1868836e8d
 /-- Atlas table cell `yang_2026_so_27.n9_i27`: 2-primary components of $`\pi_{27}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_27/). -/
+Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_27/). -/
 theorem yang_2026_so_27.n9_i27 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 9 27)) ℤ_[2] ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_27.n9_i27
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n10_i28  sha256:b0480b34c5e4eaae
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n10_i28  sha256:6901333796cc0603
 /-- Atlas table cell `yang_2026_so_28.n10_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: Z/8 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n10_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 10 28)) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n10_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n12_i28  sha256:2d7ca0132a37a792
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n12_i28  sha256:e1e15ba1e42ef328
 /-- Atlas table cell `yang_2026_so_28.n12_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n12_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 12 28)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n12_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n13_i28  sha256:cc1d8ea8b905750b
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n13_i28  sha256:960e3de81ead2b2e
 /-- Atlas table cell `yang_2026_so_28.n13_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n13_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 13 28)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n13_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n14_i28  sha256:0014cd0fe0728d49
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n14_i28  sha256:4db11130afa59f13
 /-- Atlas table cell `yang_2026_so_28.n14_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/32; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: Z/32; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n14_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 14 28)) ℤ_[2] ≃+ ZMod 32) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n14_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n15_i28  sha256:92d2568297a3e411
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n15_i28  sha256:df7588d38bd4810d
 /-- Atlas table cell `yang_2026_so_28.n15_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n15_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 15 28)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n15_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n16_i28  sha256:ede1111e7f36db0b
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n16_i28  sha256:a4bdb6912c9df73e
 /-- Atlas table cell `yang_2026_so_28.n16_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n16_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 16 28)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n16_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n17_i28  sha256:1fb95ccbb5f6a233
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n17_i28  sha256:fa9e14d2d6d493f6
 /-- Atlas table cell `yang_2026_so_28.n17_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n17_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 17 28)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n17_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n18_i28  sha256:74da2cabcd3bdb28
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n18_i28  sha256:832d632e6b82c610
 /-- Atlas table cell `yang_2026_so_28.n18_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: Z/8; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n18_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 18 28)) ℤ_[2] ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n18_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n19_i28  sha256:fa58fbb78502fac3
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n19_i28  sha256:89158948c2dce1bf
 /-- Atlas table cell `yang_2026_so_28.n19_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n19_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 19 28)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n19_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n20_i28  sha256:a3213e33b5781449
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n20_i28  sha256:45a38e36f6e1a539
 /-- Atlas table cell `yang_2026_so_28.n20_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n20_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 20 28)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n20_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n21_i28  sha256:8f2e74f491f77be3
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n21_i28  sha256:320cb2bdabb17a32
 /-- Atlas table cell `yang_2026_so_28.n21_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n21_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 21 28)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n21_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n22_i28  sha256:b245346fd61b0c9e
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n22_i28  sha256:c42ce059ba7697a5
 /-- Atlas table cell `yang_2026_so_28.n22_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n22_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 22 28)) ℤ_[2] ≃+ ZMod 16) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n22_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n23_i28  sha256:b56afaa0a072d368
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n23_i28  sha256:bb92aa0bad6172cb
 /-- Atlas table cell `yang_2026_so_28.n23_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n23_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 23 28)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n23_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n24_i28  sha256:a1a9829b6a00b06d
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n24_i28  sha256:997db9f7539a2535
 /-- Atlas table cell `yang_2026_so_28.n24_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n24_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 24 28)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n24_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n25_i28  sha256:9135a9d6ab188a43
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n25_i28  sha256:3b10e9f9fba3fb8e
 /-- Atlas table cell `yang_2026_so_28.n25_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: 0; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n25_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 25 28)) ℤ_[2] ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n25_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n26_i28  sha256:da1d841cd885c64d
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n26_i28  sha256:e358623b26d2e4a0
 /-- Atlas table cell `yang_2026_so_28.n26_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: Z/4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n26_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 26 28)) ℤ_[2] ≃+ ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n26_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n27_i28  sha256:0346de86e4153d59
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n27_i28  sha256:69a4c5a76f65ac86
 /-- Atlas table cell `yang_2026_so_28.n27_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n27_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 27 28)) ℤ_[2] ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n27_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n3_i28  sha256:7edc1218b0b38bdf
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n3_i28  sha256:91f2c90694085d0b
 /-- Atlas table cell `yang_2026_so_28.n3_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n3_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 3 28)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n3_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n4_i28  sha256:6e5e7d1d288f36cb
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n4_i28  sha256:e3d13134b00c4055
 /-- Atlas table cell `yang_2026_so_28.n4_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/4)^2 + (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: (Z/4)^2 + (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n4_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 4 28)) ℤ_[2] ≃+ (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n4_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n5_i28  sha256:b1aa6c96bcc4281b
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n5_i28  sha256:03c2e770a70423ae
 /-- Atlas table cell `yang_2026_so_28.n5_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n5_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 5 28)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n5_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n6_i28  sha256:8c725f4d81d05aaa
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n6_i28  sha256:66ecbcadc47d441d
 /-- Atlas table cell `yang_2026_so_28.n6_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8 + Z/4 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: Z/8 + Z/4 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n6_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 6 28)) ℤ_[2] ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n6_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n7_i28  sha256:7d8af50c289b780d
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n7_i28  sha256:ccb33f20e4b66483
 /-- Atlas table cell `yang_2026_so_28.n7_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n7_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 7 28)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n7_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n8_i28  sha256:03498d06f0070cee
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n8_i28  sha256:70560b8d66e08811
 /-- Atlas table cell `yang_2026_so_28.n8_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^7; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: (Z/2)^7; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n8_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 8 28)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n8_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_28.n9_i28  sha256:1a0fe9ea55b04498
+-- ATLAS-STUB-BEGIN: yang_2026_so_28.n9_i28  sha256:92a8f456d37c02df
 /-- Atlas table cell `yang_2026_so_28.n9_i28`: 2-primary components of $`\pi_{28}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_28/). -/
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_28/). -/
 theorem yang_2026_so_28.n9_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 9 28)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_28.n9_i28
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n15_i29  sha256:f9c912f820fdf829
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n15_i29  sha256:a3358ec5d965d9a2
 /-- Atlas table cell `yang_2026_so_29.n15_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n15_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 15 29)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n15_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n16_i29  sha256:2ae5d4a31c9df6ac
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n16_i29  sha256:2b8dbade81704d5b
 /-- Atlas table cell `yang_2026_so_29.n16_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n16_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 16 29)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n16_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n17_i29  sha256:39e44c176d8fa96b
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n17_i29  sha256:2c5ca669840c67a5
 /-- Atlas table cell `yang_2026_so_29.n17_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: Z/4 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n17_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 17 29)) ℤ_[2] ≃+ ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n17_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n18_i29  sha256:2966731beda53056
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n18_i29  sha256:7a0dfb478b5adaf3
 /-- Atlas table cell `yang_2026_so_29.n18_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: Z/4 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n18_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 18 29)) ℤ_[2] ≃+ ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n18_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n19_i29  sha256:ad5459691fdafe23
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n19_i29  sha256:6b98499c772705d4
 /-- Atlas table cell `yang_2026_so_29.n19_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: Z/4 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n19_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 19 29)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n19_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n20_i29  sha256:6fbe11fdaf91dcc4
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n20_i29  sha256:1fa1165f6784dcd5
 /-- Atlas table cell `yang_2026_so_29.n20_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n20_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 20 29)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n20_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n21_i29  sha256:14fd4c219065a975
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n21_i29  sha256:9c02373d62de513d
 /-- Atlas table cell `yang_2026_so_29.n21_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/4)^2 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: (Z/4)^2 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n21_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 21 29)) ℤ_[2] ≃+ (ZMod 4 × ZMod 4) × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n21_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n22_i29  sha256:a901bbdcf02424fb
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n22_i29  sha256:6702e1b5e0ac3d78
 /-- Atlas table cell `yang_2026_so_29.n22_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/4)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: (Z/4)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n22_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 22 29)) ℤ_[2] ≃+ ZMod 4 × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n22_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n23_i29  sha256:7bdb38fde68f9e99
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n23_i29  sha256:47ac743b177c8109
 /-- Atlas table cell `yang_2026_so_29.n23_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n23_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 23 29)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n23_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n24_i29  sha256:44b9ed630ab4ec80
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n24_i29  sha256:a8e3b261788a4b3e
 /-- Atlas table cell `yang_2026_so_29.n24_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n24_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 24 29)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n24_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n25_i29  sha256:6652c4fcebf0e3f8
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n25_i29  sha256:171b1a865206bba1
 /-- Atlas table cell `yang_2026_so_29.n25_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n25_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 25 29)) ℤ_[2] ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n25_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n26_i29  sha256:7a242f71fded447d
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n26_i29  sha256:a2b927b4d37e4d0d
 /-- Atlas table cell `yang_2026_so_29.n26_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n26_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 26 29)) ℤ_[2] ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n26_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n27_i29  sha256:9cd5315104889e4f
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n27_i29  sha256:f523638f4c7f3f4d
 /-- Atlas table cell `yang_2026_so_29.n27_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n27_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 27 29)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n27_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n3_i29  sha256:41ea85a9eb4b48b9
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n3_i29  sha256:95d97bdd648ce9f2
 /-- Atlas table cell `yang_2026_so_29.n3_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n3_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 3 29)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n3_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n4_i29  sha256:6dea42c37682b07e
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n4_i29  sha256:cee8b9f351604312
 /-- Atlas table cell `yang_2026_so_29.n4_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/4)^2 + (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: (Z/4)^2 + (Z/2)^6; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n4_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 4 29)) ℤ_[2] ≃+ (ZMod 4 × ZMod 4) × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n4_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n5_i29  sha256:02e593ff8c92918f
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n5_i29  sha256:b09ffed8eb51c165
 /-- Atlas table cell `yang_2026_so_29.n5_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/16 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: Z/16 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n5_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 5 29)) ℤ_[2] ≃+ ZMod 16 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n5_i29
 
--- ATLAS-STUB-BEGIN: yang_2026_so_29.n6_i29  sha256:677e02d483d68749
+-- ATLAS-STUB-BEGIN: yang_2026_so_29.n6_i29  sha256:91a6f9a4ae12b84c
 /-- Atlas table cell `yang_2026_so_29.n6_i29`: 2-primary components of $`\pi_{29}(\operatorname{SO}(n))` (Yang et al. 2026).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/16 + (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/yang_2026_so_29/). -/
+Value: Z/16 + (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/yang_2026_so_29/). -/
 theorem yang_2026_so_29.n6_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 6 29)) ℤ_[2] ≃+ ZMod 16 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_2026_so_29.n6_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n10_i26  sha256:94910a09894ecaf5
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n10_i26  sha256:3f9fcd1ec74bf132
 /-- Atlas table cell `so_degrees_26_to_29_integral.n10_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/25945920 + Z/8 + Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/25945920 + Z/8 + Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n10_i26 :
     Nonempty (Additive (SOPi 10 26) ≃+ ZMod 25945920 × ZMod 8 × ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n10_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n10_i27  sha256:8e4c25ceb2f959b6
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n10_i27  sha256:482006d1245b5837
 /-- Atlas table cell `so_degrees_26_to_29_integral.n10_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/24 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/24 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n10_i27 :
     Nonempty (Additive (SOPi 10 27) ≃+ ZMod 24 × ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n10_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n10_i28  sha256:ea3d626989c57a72
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n10_i28  sha256:96597e4527f2f0fd
 /-- Atlas table cell `so_degrees_26_to_29_integral.n10_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/264 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/264 + Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n10_i28 :
     Nonempty (Additive (SOPi 10 28) ≃+ ZMod 264 × ZMod 6 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n10_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n11_i26  sha256:df22b3b9db17cf8d
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n11_i26  sha256:1ba7d2be91779960
 /-- Atlas table cell `so_degrees_26_to_29_integral.n11_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/129729600 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/129729600 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n11_i26 :
     Nonempty (Additive (SOPi 11 26) ≃+ ZMod 129729600 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n11_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n11_i27  sha256:3e618989f05bc5ff
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n11_i27  sha256:9eefc4bc2cf4e9fd
 /-- Atlas table cell `so_degrees_26_to_29_integral.n11_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n11_i27 :
     Nonempty (Additive (SOPi 11 27) ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n11_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n12_i26  sha256:034dc28db8db5f7e
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n12_i26  sha256:121e53796c39f5af
 /-- Atlas table cell `so_degrees_26_to_29_integral.n12_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/259459200 + Z/240 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/259459200 + Z/240 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n12_i26 :
     Nonempty (Additive (SOPi 12 26) ≃+ ZMod 259459200 × ZMod 240 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n12_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n12_i27  sha256:bc5f2a9e9f5d461f
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n12_i27  sha256:7e63b05105597333
 /-- Atlas table cell `so_degrees_26_to_29_integral.n12_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n12_i27 :
     Nonempty (Additive (SOPi 12 27) ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n12_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n12_i28  sha256:98fc3b4222809e73
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n12_i28  sha256:5611deb61ab4e85a
 /-- Atlas table cell `so_degrees_26_to_29_integral.n12_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n12_i28 :
     Nonempty (Additive (SOPi 12 28) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n12_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n13_i26  sha256:12c131c49ffb16e1
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n13_i26  sha256:9577094425c6eaf5
 /-- Atlas table cell `so_degrees_26_to_29_integral.n13_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/778377600 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/778377600 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n13_i26 :
     Nonempty (Additive (SOPi 13 26) ≃+ ZMod 778377600 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n13_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n13_i27  sha256:31b003afab2d1219
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n13_i27  sha256:4c5fd1a4a882fdfe
 /-- Atlas table cell `so_degrees_26_to_29_integral.n13_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n13_i27 :
     Nonempty (Additive (SOPi 13 27) ≃+ ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n13_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n13_i28  sha256:56ee1b2efe40801e
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n13_i28  sha256:e2b841cd03ccc346
 /-- Atlas table cell `so_degrees_26_to_29_integral.n13_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n13_i28 :
     Nonempty (Additive (SOPi 13 28) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n13_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n14_i26  sha256:119279ffe0e3d4b5
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n14_i26  sha256:b02c65ae3aea5b9b
 /-- Atlas table cell `so_degrees_26_to_29_integral.n14_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/1556755200 + Z/24. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/1556755200 + Z/24. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n14_i26 :
     Nonempty (Additive (SOPi 14 26) ≃+ ZMod 1556755200 × ZMod 24) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n14_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n14_i27  sha256:faafd2c218bc99f2
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n14_i27  sha256:c5eafaad3bfbf523
 /-- Atlas table cell `so_degrees_26_to_29_integral.n14_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n14_i27 :
     Nonempty (Additive (SOPi 14 27) ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n14_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n14_i28  sha256:240939456a4838c8
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n14_i28  sha256:4f45dc40d01fb778
 /-- Atlas table cell `so_degrees_26_to_29_integral.n14_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/480. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/480. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n14_i28 :
     Nonempty (Additive (SOPi 14 28) ≃+ ZMod 480) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n14_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n15_i26  sha256:f84b9714da6f9e89
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n15_i26  sha256:a46b3f7094e68818
 /-- Atlas table cell `so_degrees_26_to_29_integral.n15_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n15_i26 :
     Nonempty (Additive (SOPi 15 26) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n15_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n15_i27  sha256:02af211cca219caf
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n15_i27  sha256:1f862cf7d0d30d1a
 /-- Atlas table cell `so_degrees_26_to_29_integral.n15_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n15_i27 :
     Nonempty (Additive (SOPi 15 27) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n15_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n15_i28  sha256:98dc26d5c4da6ed5
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n15_i28  sha256:4945eac6ed08d649
 /-- Atlas table cell `so_degrees_26_to_29_integral.n15_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n15_i28 :
     Nonempty (Additive (SOPi 15 28) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n15_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n15_i29  sha256:5a7ef6f06a82f3ac
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n15_i29  sha256:c03f0ac2f38bcbee
 /-- Atlas table cell `so_degrees_26_to_29_integral.n15_i29`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n15_i29 :
     Nonempty (Additive (SOPi 15 29) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n15_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n16_i26  sha256:20e3d53cd032518b
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n16_i26  sha256:068c790bade07376
 /-- Atlas table cell `so_degrees_26_to_29_integral.n16_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/504 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/504 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n16_i26 :
     Nonempty (Additive (SOPi 16 26) ≃+ ZMod 504 × ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n16_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n16_i27  sha256:ca42f2efdbc3a0c5
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n16_i27  sha256:13a3a1a808fce07b
 /-- Atlas table cell `so_degrees_26_to_29_integral.n16_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n16_i27 :
     Nonempty (Additive (SOPi 16 27) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n16_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n16_i28  sha256:cb7ffe79a478e5b8
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n16_i28  sha256:147200852c2f2071
 /-- Atlas table cell `so_degrees_26_to_29_integral.n16_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n16_i28 :
     Nonempty (Additive (SOPi 16 28) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n16_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n16_i29  sha256:6d05f22e077b6fe6
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n16_i29  sha256:1ae0552e0ad31876
 /-- Atlas table cell `so_degrees_26_to_29_integral.n16_i29`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n16_i29 :
     Nonempty (Additive (SOPi 16 29) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n16_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n17_i26  sha256:c0583b2e816cba43
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n17_i26  sha256:6607f6fe6f504092
 /-- Atlas table cell `so_degrees_26_to_29_integral.n17_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n17_i26 :
     Nonempty (Additive (SOPi 17 26) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n17_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n17_i27  sha256:2c9a0c756dee52f5
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n17_i27  sha256:cc985ac38f740894
 /-- Atlas table cell `so_degrees_26_to_29_integral.n17_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n17_i27 :
     Nonempty (Additive (SOPi 17 27) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n17_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n17_i28  sha256:60c5432d18ca6f8b
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n17_i28  sha256:bdb61c1f4d33a3f1
 /-- Atlas table cell `so_degrees_26_to_29_integral.n17_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n17_i28 :
     Nonempty (Additive (SOPi 17 28) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n17_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n17_i29  sha256:dcb2c083ab5c383d
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n17_i29  sha256:db60a62eab8acc06
 /-- Atlas table cell `so_degrees_26_to_29_integral.n17_i29`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n17_i29 :
     Nonempty (Additive (SOPi 17 29) ≃+ ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n17_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n18_i26  sha256:69e40e543ff4262f
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n18_i26  sha256:88c16ccfeb2ac6ab
 /-- Atlas table cell `so_degrees_26_to_29_integral.n18_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n18_i26 :
     Nonempty (Additive (SOPi 18 26) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n18_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n18_i27  sha256:3e6c969ac0f77941
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n18_i27  sha256:1c2dad3cbef51e35
 /-- Atlas table cell `so_degrees_26_to_29_integral.n18_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/3. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n18_i27 :
     Nonempty (Additive (SOPi 18 27) ≃+ ℤ × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n18_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n18_i28  sha256:67d92f3eb65310b0
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n18_i28  sha256:4f220a04a1dd0926
 /-- Atlas table cell `so_degrees_26_to_29_integral.n18_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/504. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/504. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n18_i28 :
     Nonempty (Additive (SOPi 18 28) ≃+ ZMod 504) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n18_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n18_i29  sha256:6036fb7716cebd8c
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n18_i29  sha256:df5591de8829632f
 /-- Atlas table cell `so_degrees_26_to_29_integral.n18_i29`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n18_i29 :
     Nonempty (Additive (SOPi 18 29) ≃+ ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n18_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n19_i26  sha256:6620c041a7fb974a
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n19_i26  sha256:5d463d7664180650
 /-- Atlas table cell `so_degrees_26_to_29_integral.n19_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n19_i26 :
     Nonempty (Additive (SOPi 19 26) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n19_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n19_i27  sha256:b1e9e01673cf0c78
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n19_i27  sha256:014923be31b67027
 /-- Atlas table cell `so_degrees_26_to_29_integral.n19_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n19_i27 :
     Nonempty (Additive (SOPi 19 27) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n19_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n19_i28  sha256:d82d1350d6c69cba
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n19_i28  sha256:7bf2902d0c602d32
 /-- Atlas table cell `so_degrees_26_to_29_integral.n19_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n19_i28 :
     Nonempty (Additive (SOPi 19 28) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n19_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n19_i29  sha256:2a9af63b1d6763ef
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n19_i29  sha256:88c890db25f999be
 /-- Atlas table cell `so_degrees_26_to_29_integral.n19_i29`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n19_i29 :
     Nonempty (Additive (SOPi 19 29) ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n19_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n20_i26  sha256:ef589070173c60cb
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n20_i26  sha256:e286a3e2eb9ba333
 /-- Atlas table cell `so_degrees_26_to_29_integral.n20_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/240 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/240 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n20_i26 :
     Nonempty (Additive (SOPi 20 26) ≃+ ZMod 240 × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n20_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n20_i27  sha256:960c6005acc28026
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n20_i27  sha256:cb3188cb47df7831
 /-- Atlas table cell `so_degrees_26_to_29_integral.n20_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n20_i27 :
     Nonempty (Additive (SOPi 20 27) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n20_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n20_i28  sha256:2d35ba735072fc0e
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n20_i28  sha256:6365b84c6b3336e7
 /-- Atlas table cell `so_degrees_26_to_29_integral.n20_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n20_i28 :
     Nonempty (Additive (SOPi 20 28) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n20_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n20_i29  sha256:5be5e3571dd7111b
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n20_i29  sha256:c1b3d99d340acd58
 /-- Atlas table cell `so_degrees_26_to_29_integral.n20_i29`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/12 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n20_i29 :
     Nonempty (Additive (SOPi 20 29) ≃+ ZMod 12 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n20_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n21_i26  sha256:df7abbb90af1ed12
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n21_i26  sha256:3440a9901133efb6
 /-- Atlas table cell `so_degrees_26_to_29_integral.n21_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n21_i26 :
     Nonempty (Additive (SOPi 21 26) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n21_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n21_i27  sha256:e43be3743fab834e
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n21_i27  sha256:4af5ebd4604bd144
 /-- Atlas table cell `so_degrees_26_to_29_integral.n21_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n21_i27 :
     Nonempty (Additive (SOPi 21 27) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n21_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n21_i28  sha256:998b9da34b542ea5
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n21_i28  sha256:3f30d9639d8881f3
 /-- Atlas table cell `so_degrees_26_to_29_integral.n21_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n21_i28 :
     Nonempty (Additive (SOPi 21 28) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n21_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n21_i29  sha256:c5e53dfc7f84cd32
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n21_i29  sha256:8daf0f87cb3d8e89
 /-- Atlas table cell `so_degrees_26_to_29_integral.n21_i29`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/4)^2 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: (Z/4)^2 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n21_i29 :
     Nonempty (Additive (SOPi 21 29) ≃+ (ZMod 4 × ZMod 4) × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n21_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n22_i26  sha256:65d58a37dc5d21a2
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n22_i26  sha256:e07ef6b9adeacf90
 /-- Atlas table cell `so_degrees_26_to_29_integral.n22_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n22_i26 :
     Nonempty (Additive (SOPi 22 26) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n22_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n22_i27  sha256:648b9e9af31381b5
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n22_i27  sha256:1cc85486f1b8d67e
 /-- Atlas table cell `so_degrees_26_to_29_integral.n22_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n22_i27 :
     Nonempty (Additive (SOPi 22 27) ≃+ ℤ × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n22_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n22_i28  sha256:d3fe655ea8264aa5
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n22_i28  sha256:06a90fc2834eff1e
 /-- Atlas table cell `so_degrees_26_to_29_integral.n22_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/240. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/240. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n22_i28 :
     Nonempty (Additive (SOPi 22 28) ≃+ ZMod 240) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n22_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n22_i29  sha256:e7520a818be52a6a
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n22_i29  sha256:8b09e845c4bc9100
 /-- Atlas table cell `so_degrees_26_to_29_integral.n22_i29`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/4)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: (Z/4)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n22_i29 :
     Nonempty (Additive (SOPi 22 29) ≃+ ZMod 4 × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n22_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n23_i26  sha256:c1294795fa178f30
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n23_i26  sha256:a7d387a9ccba81ba
 /-- Atlas table cell `so_degrees_26_to_29_integral.n23_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n23_i26 :
     Nonempty (Additive (SOPi 23 26) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n23_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n23_i27  sha256:934fd1040b917458
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n23_i27  sha256:5ab1cca631ab2198
 /-- Atlas table cell `so_degrees_26_to_29_integral.n23_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n23_i27 :
     Nonempty (Additive (SOPi 23 27) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n23_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n23_i28  sha256:44bac19f5dce842b
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n23_i28  sha256:d1232de2d52ef1f8
 /-- Atlas table cell `so_degrees_26_to_29_integral.n23_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n23_i28 :
     Nonempty (Additive (SOPi 23 28) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n23_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n23_i29  sha256:6ce9359b491cb757
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n23_i29  sha256:4b22513099099113
 /-- Atlas table cell `so_degrees_26_to_29_integral.n23_i29`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n23_i29 :
     Nonempty (Additive (SOPi 23 29) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n23_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n24_i26  sha256:2e613fe97bd7abec
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n24_i26  sha256:c18ac7a1528d88c6
 /-- Atlas table cell `so_degrees_26_to_29_integral.n24_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/24 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/24 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n24_i26 :
     Nonempty (Additive (SOPi 24 26) ≃+ ZMod 24 × ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n24_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n24_i27  sha256:6881e97fec4e8090
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n24_i27  sha256:9adb77d67d33c965
 /-- Atlas table cell `so_degrees_26_to_29_integral.n24_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n24_i27 :
     Nonempty (Additive (SOPi 24 27) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n24_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n24_i28  sha256:62ae529b0d5688c7
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n24_i28  sha256:d82566ac7b67637f
 /-- Atlas table cell `so_degrees_26_to_29_integral.n24_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n24_i28 :
     Nonempty (Additive (SOPi 24 28) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n24_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n24_i29  sha256:3b79f43ac0876f0b
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n24_i29  sha256:cc631c8b451f0aaa
 /-- Atlas table cell `so_degrees_26_to_29_integral.n24_i29`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n24_i29 :
     Nonempty (Additive (SOPi 24 29) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n24_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n25_i26  sha256:a459feeb3fbe6477
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n25_i26  sha256:75bb17cdeb87ad4c
 /-- Atlas table cell `so_degrees_26_to_29_integral.n25_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n25_i26 :
     Nonempty (Additive (SOPi 25 26) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n25_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n25_i27  sha256:46075ef661da89c3
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n25_i27  sha256:b723872687471586
 /-- Atlas table cell `so_degrees_26_to_29_integral.n25_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n25_i27 :
     Nonempty (Additive (SOPi 25 27) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n25_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n25_i28  sha256:4858004776f50868
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n25_i28  sha256:3208895de8acf526
 /-- Atlas table cell `so_degrees_26_to_29_integral.n25_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n25_i28 :
     Nonempty (Additive (SOPi 25 28) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n25_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n25_i29  sha256:45174d2a5ec2b564
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n25_i29  sha256:9c471e13fda9130e
 /-- Atlas table cell `so_degrees_26_to_29_integral.n25_i29`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n25_i29 :
     Nonempty (Additive (SOPi 25 29) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n25_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n26_i26  sha256:6d5b317f7a5f3079
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n26_i26  sha256:9d930e3a4b6b36a1
 /-- Atlas table cell `so_degrees_26_to_29_integral.n26_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n26_i26 :
     Nonempty (Additive (SOPi 26 26) ≃+ ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n26_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n26_i27  sha256:d82b4bda13cbea54
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n26_i27  sha256:c1361b553a71b74d
 /-- Atlas table cell `so_degrees_26_to_29_integral.n26_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n26_i27 :
     Nonempty (Additive (SOPi 26 27) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n26_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n26_i28  sha256:94c14e05bdd4c12b
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n26_i28  sha256:19bef6cf622513ef
 /-- Atlas table cell `so_degrees_26_to_29_integral.n26_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n26_i28 :
     Nonempty (Additive (SOPi 26 28) ≃+ ZMod 12) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n26_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n26_i29  sha256:800a391b42ec9d3b
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n26_i29  sha256:1d80061b17e0e9e4
 /-- Atlas table cell `so_degrees_26_to_29_integral.n26_i29`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n26_i29 :
     Nonempty (Additive (SOPi 26 29) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n26_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n27_i26  sha256:34f1eb412674fb81
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n27_i26  sha256:f60af9470791de51
 /-- Atlas table cell `so_degrees_26_to_29_integral.n27_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n27_i26 :
     Nonempty (Additive (SOPi 27 26) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n27_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n27_i27  sha256:03bcd02a3075469c
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n27_i27  sha256:5fb7433a8e711fd5
 /-- Atlas table cell `so_degrees_26_to_29_integral.n27_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n27_i27 :
     Nonempty (Additive (SOPi 27 27) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n27_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n27_i28  sha256:18ad9a4415019ad4
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n27_i28  sha256:5dfa4ca9aee38003
 /-- Atlas table cell `so_degrees_26_to_29_integral.n27_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n27_i28 :
     Nonempty (Additive (SOPi 27 28) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n27_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n27_i29  sha256:f61aa9200de26c2f
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n27_i29  sha256:f094694981a4cb53
 /-- Atlas table cell `so_degrees_26_to_29_integral.n27_i29`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n27_i29 :
     Nonempty (Additive (SOPi 27 29) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n27_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n7_i26  sha256:f99b848b2e9891dd
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n7_i26  sha256:f85c2892b7293d41
 /-- Atlas table cell `so_degrees_26_to_29_integral.n7_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/1441440 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/1441440 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n7_i26 :
     Nonempty (Additive (SOPi 7 26) ≃+ ZMod 1441440 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n7_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n7_i27  sha256:6a76d358a4df2756
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n7_i27  sha256:e450088adf9a340c
 /-- Atlas table cell `so_degrees_26_to_29_integral.n7_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n7_i27 :
     Nonempty (Additive (SOPi 7 27) ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n7_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n7_i28  sha256:29d52d6c38409e3d
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n7_i28  sha256:cc6a9a8a5205cff6
 /-- Atlas table cell `so_degrees_26_to_29_integral.n7_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n7_i28 :
     Nonempty (Additive (SOPi 7 28) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n7_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n8_i26  sha256:ff74f91168bcb3e1
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n8_i26  sha256:c16256b54247687c
 /-- Atlas table cell `so_degrees_26_to_29_integral.n8_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/1441440 + Z/264 + Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/1441440 + Z/264 + Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n8_i26 :
     Nonempty (Additive (SOPi 8 26) ≃+ ZMod 1441440 × ZMod 264 × ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n8_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n8_i27  sha256:c18189480d58d759
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n8_i27  sha256:016275d279020af5
 /-- Atlas table cell `so_degrees_26_to_29_integral.n8_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/24 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/24 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n8_i27 :
     Nonempty (Additive (SOPi 8 27) ≃+ ZMod 24 × ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n8_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n8_i28  sha256:29ba270113d925ef
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n8_i28  sha256:416956b3efa8597d
 /-- Atlas table cell `so_degrees_26_to_29_integral.n8_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/6 + (Z/2)^6. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n8_i28 :
     Nonempty (Additive (SOPi 8 28) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n8_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n9_i26  sha256:7bba5421d45c2dbd
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n9_i26  sha256:54960e71c1f3e83e
 /-- Atlas table cell `so_degrees_26_to_29_integral.n9_i26`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12972960 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/12972960 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n9_i26 :
     Nonempty (Additive (SOPi 9 26) ≃+ ZMod 12972960 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n9_i26
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n9_i27  sha256:d3eddb60e337090b
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n9_i27  sha256:0ba2082267cf4f66
 /-- Atlas table cell `so_degrees_26_to_29_integral.n9_i27`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n9_i27 :
     Nonempty (Additive (SOPi 9 27) ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n9_i27
 
--- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n9_i28  sha256:a6656d079cb832e2
+-- ATLAS-STUB-BEGIN: so_degrees_26_to_29_integral.n9_i28  sha256:3f28db248ba4f26c
 /-- Atlas table cell `so_degrees_26_to_29_integral.n9_i28`: $`\pi_i(\operatorname{SO}(n))` in degrees 26 to 29, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_26_to_29_integral/). -/
+Value: Z/6 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_26_to_29_integral/). -/
 theorem so_degrees_26_to_29_integral.n9_i28 :
     Nonempty (Additive (SOPi 9 28) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_26_to_29_integral.n9_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n10_i29  sha256:b2229ccf0a54bf2c
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n10_i29  sha256:eeda8e33b5a7a3db
 /-- Atlas table cell `so_degrees_28_29_odd_part.n10_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/9 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+Value: Z/9 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_28_29_odd_part/). -/
 theorem so_degrees_28_29_odd_part.n10_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 10 29)) (Localization.Away (2 : ℤ)) ≃+ ZMod 9 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_28_29_odd_part.n10_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n11_i28  sha256:d36a61065ebb599b
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n11_i28  sha256:2e638d6f87a741b9
 /-- Atlas table cell `so_degrees_28_29_odd_part.n11_i28`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_28_29_odd_part/). -/
 theorem so_degrees_28_29_odd_part.n11_i28 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 11 28)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_28_29_odd_part.n11_i28
 
--- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n11_i29  sha256:e7d07ad676f87df5
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n11_i29  sha256:7630549cf74f4198
 /-- Atlas table cell `so_degrees_28_29_odd_part.n11_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_28_29_odd_part/). -/
 theorem so_degrees_28_29_odd_part.n11_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 11 29)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_28_29_odd_part.n11_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n12_i29  sha256:0fcdc0c23ae28c6b
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n12_i29  sha256:942d9d773a5d3211
 /-- Atlas table cell `so_degrees_28_29_odd_part.n12_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_28_29_odd_part/). -/
 theorem so_degrees_28_29_odd_part.n12_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 12 29)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_28_29_odd_part.n12_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n13_i29  sha256:ce9376a042e6412a
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n13_i29  sha256:7315df60d1b46d73
 /-- Atlas table cell `so_degrees_28_29_odd_part.n13_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_28_29_odd_part/). -/
 theorem so_degrees_28_29_odd_part.n13_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 13 29)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_28_29_odd_part.n13_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n14_i29  sha256:cb3d0d3ddd754c83
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n14_i29  sha256:3e8f6701f1959897
 /-- Atlas table cell `so_degrees_28_29_odd_part.n14_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_28_29_odd_part/). -/
 theorem so_degrees_28_29_odd_part.n14_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 14 29)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_28_29_odd_part.n14_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n7_i29  sha256:6de3146751c7f2b2
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n7_i29  sha256:5fae02cb253ec8ba
 /-- Atlas table cell `so_degrees_28_29_odd_part.n7_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/9; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+Value: Z/9; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_28_29_odd_part/). -/
 theorem so_degrees_28_29_odd_part.n7_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 7 29)) (Localization.Away (2 : ℤ)) ≃+ ZMod 9) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_28_29_odd_part.n7_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n8_i29  sha256:b3e92ccd4b90f2db
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n8_i29  sha256:310cfd1e3798c6ee
 /-- Atlas table cell `so_degrees_28_29_odd_part.n8_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/9)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+Value: (Z/9)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_28_29_odd_part/). -/
 theorem so_degrees_28_29_odd_part.n8_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 8 29)) (Localization.Away (2 : ℤ)) ≃+ ZMod 9 × ZMod 9) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_28_29_odd_part.n8_i29
 
--- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n9_i29  sha256:8765ef54bdc6bf5c
+-- ATLAS-STUB-BEGIN: so_degrees_28_29_odd_part.n9_i29  sha256:d0b33aad06c3c757
 /-- Atlas table cell `so_degrees_28_29_odd_part.n9_i29`: Odd parts of $`\pi_{29}(\operatorname{SO}(n))`, $`7\leq n\leq14`, and of $`\pi_{28}(\operatorname{SO}(11))`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/9; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_28_29_odd_part/). -/
+Value: Z/9; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_28_29_odd_part/). -/
 theorem so_degrees_28_29_odd_part.n9_i29 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 9 29)) (Localization.Away (2 : ℤ)) ≃+ ZMod 9) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_28_29_odd_part.n9_i29
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n18_i31  sha256:48dff3c53be58529
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n18_i31  sha256:4dda6b2f13edcf1d
 /-- Atlas table cell `mahowald_1967_so_metastable.n18_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n18_i31 :
     Nonempty (Additive (SOPi 18 31) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n18_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n19_i31  sha256:f5ea1eb4b0bbf1ac
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n19_i31  sha256:187906c24764328c
 /-- Atlas table cell `mahowald_1967_so_metastable.n19_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n19_i31 :
     Nonempty (Additive (SOPi 19 31) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n19_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n19_i32  sha256:bccadaa84393549e
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n19_i32  sha256:c664b72825b2a132
 /-- Atlas table cell `mahowald_1967_so_metastable.n19_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n19_i32 :
     Nonempty (Additive (SOPi 19 32) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n19_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n20_i31  sha256:69285cf2045d603b
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n20_i31  sha256:070bb2ddfbb247b6
 /-- Atlas table cell `mahowald_1967_so_metastable.n20_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n20_i31 :
     Nonempty (Additive (SOPi 20 31) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n20_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n20_i32  sha256:033a29fb10da8610
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n20_i32  sha256:47f77bdf36154a9a
 /-- Atlas table cell `mahowald_1967_so_metastable.n20_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n20_i32 :
     Nonempty (Additive (SOPi 20 32) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n20_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n20_i33  sha256:529553e0b6e568dc
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n20_i33  sha256:9a17abca6b3416bb
 /-- Atlas table cell `mahowald_1967_so_metastable.n20_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n20_i33 :
     Nonempty (Additive (SOPi 20 33) ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n20_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i31  sha256:b6847dc36e9ac142
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i31  sha256:194c9a869bd5cfd9
 /-- Atlas table cell `mahowald_1967_so_metastable.n21_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n21_i31 :
     Nonempty (Additive (SOPi 21 31) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n21_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i32  sha256:e09728bbfba3ebf7
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i32  sha256:efcf4b4a7d424e1a
 /-- Atlas table cell `mahowald_1967_so_metastable.n21_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n21_i32 :
     Nonempty (Additive (SOPi 21 32) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n21_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i33  sha256:c1b512192499f3f2
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i33  sha256:1e0bc3c3a48f4578
 /-- Atlas table cell `mahowald_1967_so_metastable.n21_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n21_i33 :
     Nonempty (Additive (SOPi 21 33) ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n21_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i34  sha256:bf04353615f81b03
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n21_i34  sha256:5a5c31259ecc4052
 /-- Atlas table cell `mahowald_1967_so_metastable.n21_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n21_i34 :
     Nonempty (Additive (SOPi 21 34) ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n21_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i31  sha256:90c33f7410bdd876
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i31  sha256:1a64aca8eff4d24a
 /-- Atlas table cell `mahowald_1967_so_metastable.n22_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/6. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n22_i31 :
     Nonempty (Additive (SOPi 22 31) ≃+ ℤ × ZMod 6) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n22_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i32  sha256:d86a5561abd0197c
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i32  sha256:4812d5b30ff37603
 /-- Atlas table cell `mahowald_1967_so_metastable.n22_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/504 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/504 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n22_i32 :
     Nonempty (Additive (SOPi 22 32) ≃+ ZMod 504 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n22_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i33  sha256:701c998845331fbe
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i33  sha256:eda39731f8685455
 /-- Atlas table cell `mahowald_1967_so_metastable.n22_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n22_i33 :
     Nonempty (Additive (SOPi 22 33) ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n22_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i34  sha256:f0f4d0f233939c59
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i34  sha256:776f3564b94adbf8
 /-- Atlas table cell `mahowald_1967_so_metastable.n22_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n22_i34 :
     Nonempty (Additive (SOPi 22 34) ≃+ ZMod 24) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n22_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i35  sha256:481a980d89ffa8b1
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n22_i35  sha256:a36587c15687dd9d
 /-- Atlas table cell `mahowald_1967_so_metastable.n22_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n22_i35 :
     Nonempty (Additive (SOPi 22 35) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n22_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i30  sha256:4cd1331926e9545e
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i30  sha256:955a1f0b2ff77599
 /-- Atlas table cell `mahowald_1967_so_metastable.n23_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/32 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/32 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n23_i30 :
     Nonempty (Additive (SOPi 23 30) ≃+ ZMod 32 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n23_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i31  sha256:a0401f2b1d0d0729
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i31  sha256:bbf31e58e78af980
 /-- Atlas table cell `mahowald_1967_so_metastable.n23_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n23_i31 :
     Nonempty (Additive (SOPi 23 31) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n23_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i32  sha256:7fae391c2d5126cf
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i32  sha256:c43c2fe841a46413
 /-- Atlas table cell `mahowald_1967_so_metastable.n23_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n23_i32 :
     Nonempty (Additive (SOPi 23 32) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n23_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i33  sha256:d0e2dfc0a14a9315
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i33  sha256:4be95ecf70f2a9a5
 /-- Atlas table cell `mahowald_1967_so_metastable.n23_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n23_i33 :
     Nonempty (Additive (SOPi 23 33) ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n23_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i34  sha256:fbf3098a1fa8e9b7
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i34  sha256:cb0b7e0d3afd2fe6
 /-- Atlas table cell `mahowald_1967_so_metastable.n23_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n23_i34 :
     Nonempty (Additive (SOPi 23 34) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n23_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i35  sha256:e11cce8e44370e4d
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i35  sha256:d881ebf32780d311
 /-- Atlas table cell `mahowald_1967_so_metastable.n23_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n23_i35 :
     Nonempty (Additive (SOPi 23 35) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n23_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i36  sha256:edbcc55d99fcef09
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n23_i36  sha256:19e8a580b95310d2
 /-- Atlas table cell `mahowald_1967_so_metastable.n23_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n23_i36 :
     Nonempty (Additive (SOPi 23 36) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n23_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i30  sha256:2fb02b544dd9c52a
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i30  sha256:0f1a51b35d18a2b0
 /-- Atlas table cell `mahowald_1967_so_metastable.n24_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/480 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/480 + Z/8 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n24_i30 :
     Nonempty (Additive (SOPi 24 30) ≃+ ZMod 480 × ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n24_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i31  sha256:fcd03ddd2c6e8781
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i31  sha256:9fff600b928431ad
 /-- Atlas table cell `mahowald_1967_so_metastable.n24_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n24_i31 :
     Nonempty (Additive (SOPi 24 31) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n24_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i32  sha256:cd58661c8f6c92e0
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i32  sha256:f1708c489b1c1378
 /-- Atlas table cell `mahowald_1967_so_metastable.n24_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n24_i32 :
     Nonempty (Additive (SOPi 24 32) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n24_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i33  sha256:7f2317b58823e91a
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i33  sha256:17a9c069ae6e21fb
 /-- Atlas table cell `mahowald_1967_so_metastable.n24_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/24 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/24 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n24_i33 :
     Nonempty (Additive (SOPi 24 33) ≃+ ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n24_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i34  sha256:3cff3b80a53acd60
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i34  sha256:d44e74aa72e667da
 /-- Atlas table cell `mahowald_1967_so_metastable.n24_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/504 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/504 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n24_i34 :
     Nonempty (Additive (SOPi 24 34) ≃+ ZMod 504 × ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n24_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i35  sha256:01fcbb331615aca5
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i35  sha256:c22fe8eac98393fa
 /-- Atlas table cell `mahowald_1967_so_metastable.n24_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n24_i35 :
     Nonempty (Additive (SOPi 24 35) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n24_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i36  sha256:92422cdd0bb0bf6e
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n24_i36  sha256:77283de02fe04b89
 /-- Atlas table cell `mahowald_1967_so_metastable.n24_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n24_i36 :
     Nonempty (Additive (SOPi 24 36) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n24_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i30  sha256:3d4fb8808977440a
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i30  sha256:5ed370d21b9a2b0d
 /-- Atlas table cell `mahowald_1967_so_metastable.n25_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/16 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/16 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n25_i30 :
     Nonempty (Additive (SOPi 25 30) ≃+ ZMod 16 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n25_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i31  sha256:f3dbcf1693d9d8b3
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i31  sha256:83b0f37e17d9ac90
 /-- Atlas table cell `mahowald_1967_so_metastable.n25_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n25_i31 :
     Nonempty (Additive (SOPi 25 31) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n25_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i32  sha256:a96d77b5240e703f
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i32  sha256:ed6c7aeb5dd8f354
 /-- Atlas table cell `mahowald_1967_so_metastable.n25_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n25_i32 :
     Nonempty (Additive (SOPi 25 32) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n25_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i33  sha256:16f60cd9fb7c225f
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i33  sha256:72b2cf2213929585
 /-- Atlas table cell `mahowald_1967_so_metastable.n25_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n25_i33 :
     Nonempty (Additive (SOPi 25 33) ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n25_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i34  sha256:0a7f4ecf9ad02d96
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i34  sha256:df4c5d76f32f1ae0
 /-- Atlas table cell `mahowald_1967_so_metastable.n25_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n25_i34 :
     Nonempty (Additive (SOPi 25 34) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n25_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i35  sha256:3b7618aa1dd2f69e
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i35  sha256:78f739a32f7948e6
 /-- Atlas table cell `mahowald_1967_so_metastable.n25_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n25_i35 :
     Nonempty (Additive (SOPi 25 35) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n25_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i36  sha256:f9bb2d2008079c51
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n25_i36  sha256:ea868a2ec5789a92
 /-- Atlas table cell `mahowald_1967_so_metastable.n25_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n25_i36 :
     Nonempty (Additive (SOPi 25 36) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n25_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i30  sha256:1f068d6858def414
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i30  sha256:f849cdb247578b9b
 /-- Atlas table cell `mahowald_1967_so_metastable.n26_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/16. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/16. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n26_i30 :
     Nonempty (Additive (SOPi 26 30) ≃+ ZMod 16) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n26_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i31  sha256:4024fa6f95511801
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i31  sha256:228f171862039db6
 /-- Atlas table cell `mahowald_1967_so_metastable.n26_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n26_i31 :
     Nonempty (Additive (SOPi 26 31) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n26_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i32  sha256:870c6b38621ce41b
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i32  sha256:e999f7b34487d5c9
 /-- Atlas table cell `mahowald_1967_so_metastable.n26_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/240 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/240 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n26_i32 :
     Nonempty (Additive (SOPi 26 32) ≃+ ZMod 240 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n26_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i33  sha256:9c1ca3b534796e14
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i33  sha256:2b9e278bba23aafc
 /-- Atlas table cell `mahowald_1967_so_metastable.n26_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n26_i33 :
     Nonempty (Additive (SOPi 26 33) ≃+ ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n26_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i34  sha256:fa02f6f14ec88419
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i34  sha256:1792d96cce3a4420
 /-- Atlas table cell `mahowald_1967_so_metastable.n26_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n26_i34 :
     Nonempty (Additive (SOPi 26 34) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n26_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i35  sha256:f318cff9d96d2194
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i35  sha256:b62d98b885312102
 /-- Atlas table cell `mahowald_1967_so_metastable.n26_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n26_i35 :
     Nonempty (Additive (SOPi 26 35) ≃+ ℤ × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n26_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i36  sha256:6e20ddc9227d127e
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n26_i36  sha256:09abe9e110902232
 /-- Atlas table cell `mahowald_1967_so_metastable.n26_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/504. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/504. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n26_i36 :
     Nonempty (Additive (SOPi 26 36) ≃+ ZMod 504) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n26_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i30  sha256:c7f62b6f9d9a4a0b
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i30  sha256:9cc49a91dcbb2907
 /-- Atlas table cell `mahowald_1967_so_metastable.n27_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/16. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/16. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n27_i30 :
     Nonempty (Additive (SOPi 27 30) ≃+ ZMod 16) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n27_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i31  sha256:9ed8517a46b309e2
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i31  sha256:7d69fc06988d0d2e
 /-- Atlas table cell `mahowald_1967_so_metastable.n27_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n27_i31 :
     Nonempty (Additive (SOPi 27 31) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n27_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i32  sha256:6152259a925f7a71
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i32  sha256:541f788a15893856
 /-- Atlas table cell `mahowald_1967_so_metastable.n27_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n27_i32 :
     Nonempty (Additive (SOPi 27 32) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n27_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i33  sha256:9198f98077ff0907
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i33  sha256:3a1de410a7dbe573
 /-- Atlas table cell `mahowald_1967_so_metastable.n27_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n27_i33 :
     Nonempty (Additive (SOPi 27 33) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n27_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i34  sha256:5222eb8910c138a7
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i34  sha256:0ec2f5fa6df6987b
 /-- Atlas table cell `mahowald_1967_so_metastable.n27_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n27_i34 :
     Nonempty (Additive (SOPi 27 34) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n27_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i35  sha256:815457549d751db4
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i35  sha256:8bad848d3f6f220d
 /-- Atlas table cell `mahowald_1967_so_metastable.n27_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n27_i35 :
     Nonempty (Additive (SOPi 27 35) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n27_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i36  sha256:32deaffcdf22730d
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n27_i36  sha256:0811986bf9999233
 /-- Atlas table cell `mahowald_1967_so_metastable.n27_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n27_i36 :
     Nonempty (Additive (SOPi 27 36) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n27_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i30  sha256:604a3c880f76ec18
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i30  sha256:30640175b37cf1eb
 /-- Atlas table cell `mahowald_1967_so_metastable.n28_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/48 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/48 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n28_i30 :
     Nonempty (Additive (SOPi 28 30) ≃+ ZMod 48 × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n28_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i31  sha256:38f78a83936bb4ce
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i31  sha256:a7148d28916326d1
 /-- Atlas table cell `mahowald_1967_so_metastable.n28_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n28_i31 :
     Nonempty (Additive (SOPi 28 31) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n28_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i32  sha256:4f10fe354faa6f28
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i32  sha256:14a871ae68fc5846
 /-- Atlas table cell `mahowald_1967_so_metastable.n28_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n28_i32 :
     Nonempty (Additive (SOPi 28 32) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n28_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i33  sha256:89e7c96bc9b4a192
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i33  sha256:476e3560b042c668
 /-- Atlas table cell `mahowald_1967_so_metastable.n28_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n28_i33 :
     Nonempty (Additive (SOPi 28 33) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n28_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i34  sha256:c1a7c87fbadaf958
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i34  sha256:afbe2c1cb18eccd1
 /-- Atlas table cell `mahowald_1967_so_metastable.n28_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/240 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/240 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n28_i34 :
     Nonempty (Additive (SOPi 28 34) ≃+ ZMod 240 × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n28_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i35  sha256:6fb6f64482b43fc3
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i35  sha256:675d29c05139fa8d
 /-- Atlas table cell `mahowald_1967_so_metastable.n28_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n28_i35 :
     Nonempty (Additive (SOPi 28 35) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n28_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i36  sha256:9ab2e406870b11db
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n28_i36  sha256:13b6e350ff760456
 /-- Atlas table cell `mahowald_1967_so_metastable.n28_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n28_i36 :
     Nonempty (Additive (SOPi 28 36) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n28_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i30  sha256:a346f9d6381f5039
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i30  sha256:2dd771da6904857a
 /-- Atlas table cell `mahowald_1967_so_metastable.n29_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n29_i30 :
     Nonempty (Additive (SOPi 29 30) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n29_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i31  sha256:5b34034cea193506
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i31  sha256:01b6724d6c838542
 /-- Atlas table cell `mahowald_1967_so_metastable.n29_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n29_i31 :
     Nonempty (Additive (SOPi 29 31) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n29_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i32  sha256:ee8d4559540f1d03
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i32  sha256:a4db8128ff80bd99
 /-- Atlas table cell `mahowald_1967_so_metastable.n29_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n29_i32 :
     Nonempty (Additive (SOPi 29 32) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n29_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i33  sha256:1c0e4d9ce9bb9ebf
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i33  sha256:6bbfe45597a14649
 /-- Atlas table cell `mahowald_1967_so_metastable.n29_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n29_i33 :
     Nonempty (Additive (SOPi 29 33) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n29_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i34  sha256:477f94809bdcafde
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i34  sha256:55438836ace9688b
 /-- Atlas table cell `mahowald_1967_so_metastable.n29_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n29_i34 :
     Nonempty (Additive (SOPi 29 34) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n29_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i35  sha256:3a69fe92fc691f5e
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i35  sha256:2b465abaa4af8ef1
 /-- Atlas table cell `mahowald_1967_so_metastable.n29_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n29_i35 :
     Nonempty (Additive (SOPi 29 35) ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n29_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i36  sha256:f6eb5880f6134ab7
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n29_i36  sha256:7610041b9ae9939c
 /-- Atlas table cell `mahowald_1967_so_metastable.n29_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n29_i36 :
     Nonempty (Additive (SOPi 29 36) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n29_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i30  sha256:d856eb43a4b1ce69
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i30  sha256:1069eb62c0f8d86f
 /-- Atlas table cell `mahowald_1967_so_metastable.n30_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n30_i30 :
     Nonempty (Additive (SOPi 30 30) ≃+ ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n30_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i31  sha256:5dbea97206f829c2
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i31  sha256:7e870f10852e4c21
 /-- Atlas table cell `mahowald_1967_so_metastable.n30_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n30_i31 :
     Nonempty (Additive (SOPi 30 31) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n30_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i32  sha256:039839582c1c50b1
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i32  sha256:b47a55f6585ca6cc
 /-- Atlas table cell `mahowald_1967_so_metastable.n30_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n30_i32 :
     Nonempty (Additive (SOPi 30 32) ≃+ ZMod 12 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n30_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i33  sha256:5985377685ee462b
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i33  sha256:0bdf46c3d703b050
 /-- Atlas table cell `mahowald_1967_so_metastable.n30_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n30_i33 :
     Nonempty (Additive (SOPi 30 33) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n30_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i34  sha256:3ca0a3cafa5a30a4
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i34  sha256:df49ef670994a938
 /-- Atlas table cell `mahowald_1967_so_metastable.n30_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n30_i34 :
     Nonempty (Additive (SOPi 30 34) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n30_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i35  sha256:1dce61dc17feb05a
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i35  sha256:c5232bc89a3159ee
 /-- Atlas table cell `mahowald_1967_so_metastable.n30_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n30_i35 :
     Nonempty (Additive (SOPi 30 35) ≃+ ℤ × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n30_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i36  sha256:fca7947d1cc087d3
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n30_i36  sha256:cb3800ef4bbe91c9
 /-- Atlas table cell `mahowald_1967_so_metastable.n30_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/240. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/240. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n30_i36 :
     Nonempty (Additive (SOPi 30 36) ≃+ ZMod 240) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n30_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i30  sha256:5d52eadde2ba183b
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i30  sha256:0549e2effc73ad36
 /-- Atlas table cell `mahowald_1967_so_metastable.n31_i30`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n31_i30 :
     Nonempty (Additive (SOPi 31 30) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n31_i30
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i31  sha256:fc94c12b0db27892
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i31  sha256:57ce194bfcb81f05
 /-- Atlas table cell `mahowald_1967_so_metastable.n31_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n31_i31 :
     Nonempty (Additive (SOPi 31 31) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n31_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i32  sha256:e171a22955f0a688
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i32  sha256:25c4db30fba604e6
 /-- Atlas table cell `mahowald_1967_so_metastable.n31_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n31_i32 :
     Nonempty (Additive (SOPi 31 32) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n31_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i33  sha256:01cf7c03153b85f4
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i33  sha256:3df82e906e4446d7
 /-- Atlas table cell `mahowald_1967_so_metastable.n31_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n31_i33 :
     Nonempty (Additive (SOPi 31 33) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n31_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i34  sha256:1aa8d039b3f47800
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i34  sha256:d00df8ef2e317646
 /-- Atlas table cell `mahowald_1967_so_metastable.n31_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n31_i34 :
     Nonempty (Additive (SOPi 31 34) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n31_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i35  sha256:49c192e47f57db79
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i35  sha256:e7292cde2271568f
 /-- Atlas table cell `mahowald_1967_so_metastable.n31_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n31_i35 :
     Nonempty (Additive (SOPi 31 35) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n31_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i36  sha256:e04312c498cf9354
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n31_i36  sha256:49515688b1fe6e42
 /-- Atlas table cell `mahowald_1967_so_metastable.n31_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n31_i36 :
     Nonempty (Additive (SOPi 31 36) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n31_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i31  sha256:c5936ee343a987b0
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i31  sha256:86a1bbee9fa8afa7
 /-- Atlas table cell `mahowald_1967_so_metastable.n32_i31`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n32_i31 :
     Nonempty (Additive (SOPi 32 31) ≃+ ℤ × ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n32_i31
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i32  sha256:bf80a49e54019ecb
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i32  sha256:274301910894c1bf
 /-- Atlas table cell `mahowald_1967_so_metastable.n32_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n32_i32 :
     Nonempty (Additive (SOPi 32 32) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n32_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i33  sha256:8391b0550ea0d0da
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i33  sha256:2bac6fd655a3e029
 /-- Atlas table cell `mahowald_1967_so_metastable.n32_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n32_i33 :
     Nonempty (Additive (SOPi 32 33) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n32_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i34  sha256:ba4e2f12bdf6d02f
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i34  sha256:3224c4fda9a2dab2
 /-- Atlas table cell `mahowald_1967_so_metastable.n32_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/24 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/24 + Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n32_i34 :
     Nonempty (Additive (SOPi 32 34) ≃+ ZMod 24 × ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n32_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i35  sha256:8db5bdb3f4370e98
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i35  sha256:5de978ae98cb84f2
 /-- Atlas table cell `mahowald_1967_so_metastable.n32_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n32_i35 :
     Nonempty (Additive (SOPi 32 35) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n32_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i36  sha256:5aa8becba735a449
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n32_i36  sha256:9c5255acff6b7b55
 /-- Atlas table cell `mahowald_1967_so_metastable.n32_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n32_i36 :
     Nonempty (Additive (SOPi 32 36) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n32_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i32  sha256:9d26d72eba7831d3
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i32  sha256:212bdf65ac5ed7cf
 /-- Atlas table cell `mahowald_1967_so_metastable.n33_i32`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n33_i32 :
     Nonempty (Additive (SOPi 33 32) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n33_i32
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i33  sha256:c8f8f3c99570eef9
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i33  sha256:5c051d9be2642f94
 /-- Atlas table cell `mahowald_1967_so_metastable.n33_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n33_i33 :
     Nonempty (Additive (SOPi 33 33) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n33_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i34  sha256:7f12af58d9208238
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i34  sha256:9306f5ca471ee475
 /-- Atlas table cell `mahowald_1967_so_metastable.n33_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n33_i34 :
     Nonempty (Additive (SOPi 33 34) ≃+ ZMod 8) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n33_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i35  sha256:4e389df9ccf2ccef
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i35  sha256:0bb532997539b853
 /-- Atlas table cell `mahowald_1967_so_metastable.n33_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n33_i35 :
     Nonempty (Additive (SOPi 33 35) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n33_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i36  sha256:5f8a02cce8c05c40
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n33_i36  sha256:732031d59d0a44af
 /-- Atlas table cell `mahowald_1967_so_metastable.n33_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n33_i36 :
     Nonempty (Additive (SOPi 33 36) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n33_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i33  sha256:0b781466f863088a
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i33  sha256:aa420080d786316f
 /-- Atlas table cell `mahowald_1967_so_metastable.n34_i33`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n34_i33 :
     Nonempty (Additive (SOPi 34 33) ≃+ ℤ × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n34_i33
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i34  sha256:054f76254765cfec
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i34  sha256:1e5678dfc1c21c9d
 /-- Atlas table cell `mahowald_1967_so_metastable.n34_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n34_i34 :
     Nonempty (Additive (SOPi 34 34) ≃+ ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n34_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i35  sha256:09bd0ab69cf0305f
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i35  sha256:943d932fc26af619
 /-- Atlas table cell `mahowald_1967_so_metastable.n34_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n34_i35 :
     Nonempty (Additive (SOPi 34 35) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n34_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i36  sha256:8323740c11d53630
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n34_i36  sha256:d1c2fc89aaa00ea5
 /-- Atlas table cell `mahowald_1967_so_metastable.n34_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/12. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n34_i36 :
     Nonempty (Additive (SOPi 34 36) ≃+ ZMod 12) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n34_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n35_i34  sha256:f87db9d094b39efc
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n35_i34  sha256:d45e5e441d480862
 /-- Atlas table cell `mahowald_1967_so_metastable.n35_i34`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n35_i34 :
     Nonempty (Additive (SOPi 35 34) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n35_i34
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n35_i35  sha256:063abea6534f286c
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n35_i35  sha256:1282896cb7fffe67
 /-- Atlas table cell `mahowald_1967_so_metastable.n35_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n35_i35 :
     Nonempty (Additive (SOPi 35 35) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n35_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n35_i36  sha256:0621e059fe3796b9
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n35_i36  sha256:1b46185a8286f216
 /-- Atlas table cell `mahowald_1967_so_metastable.n35_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n35_i36 :
     Nonempty (Additive (SOPi 35 36) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n35_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n36_i35  sha256:f81b82160f555357
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n36_i35  sha256:f935afb4a1c01d59
 /-- Atlas table cell `mahowald_1967_so_metastable.n36_i35`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z + Z. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n36_i35 :
     Nonempty (Additive (SOPi 36 35) ≃+ ℤ × ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n36_i35
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n36_i36  sha256:016f7cb51e2e56fd
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n36_i36  sha256:fe92bd21a1595418
 /-- Atlas table cell `mahowald_1967_so_metastable.n36_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n36_i36 :
     Nonempty (Additive (SOPi 36 36) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n36_i36
 
--- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n37_i36  sha256:02fcaf1aea34f198
+-- ATLAS-STUB-BEGIN: mahowald_1967_so_metastable.n37_i36  sha256:26a2b6b1cea3ab70
 /-- Atlas table cell `mahowald_1967_so_metastable.n37_i36`: $`\pi_i(\operatorname{SO}(n))` in degrees 30 to 36 (Mahowald 1967).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/mahowald_1967_so_metastable/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/mahowald_1967_so_metastable/). -/
 theorem mahowald_1967_so_metastable.n37_i36 :
     Nonempty (Additive (SOPi 37 36) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mahowald_1967_so_metastable.n37_i36
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n17_i30  sha256:34f78818889fdee0
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n17_i30  sha256:d52a29b12942b663
 /-- Atlas table cell `so_metastable_stunted_projective.n17_i30`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/64 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z/64 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n17_i30 :
     Nonempty (Additive (SOPi 17 30) ≃+ ZMod 64 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n17_i30
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n17_i31  sha256:06a57f8500776f5a
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n17_i31  sha256:de5bc3e3c0ec610b
 /-- Atlas table cell `so_metastable_stunted_projective.n17_i31`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n17_i31 :
     Nonempty (Additive (SOPi 17 31) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n17_i31
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n18_i30  sha256:caa60f9f3ea9927f
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n18_i30  sha256:f9aca068e86e40b8
 /-- Atlas table cell `so_metastable_stunted_projective.n18_i30`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/192. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z/192. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n18_i30 :
     Nonempty (Additive (SOPi 18 30) ≃+ ZMod 192) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n18_i30
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n18_i32  sha256:cb879d31d9f6e4e8
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n18_i32  sha256:90b8df28434516c5
 /-- Atlas table cell `so_metastable_stunted_projective.n18_i32`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/480 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z/480 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n18_i32 :
     Nonempty (Additive (SOPi 18 32) ≃+ ZMod 480 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n18_i32
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n18_i33  sha256:8afe5748643006ba
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n18_i33  sha256:171c4628c1a05083
 /-- Atlas table cell `so_metastable_stunted_projective.n18_i33`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z/8 + Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n18_i33 :
     Nonempty (Additive (SOPi 18 33) ≃+ ZMod 8 × ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n18_i33
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n19_i30  sha256:18de6464e85417a6
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n19_i30  sha256:d5156e41e3a36028
 /-- Atlas table cell `so_metastable_stunted_projective.n19_i30`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/64. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z/64. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n19_i30 :
     Nonempty (Additive (SOPi 19 30) ≃+ ZMod 64) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n19_i30
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n19_i33  sha256:ee4ec72d91cca75a
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n19_i33  sha256:ad837b49e41491ea
 /-- Atlas table cell `so_metastable_stunted_projective.n19_i33`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n19_i33 :
     Nonempty (Additive (SOPi 19 33) ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n19_i33
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n19_i34  sha256:77c61445bffed0c5
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n19_i34  sha256:617502bcb1961b8c
 /-- Atlas table cell `so_metastable_stunted_projective.n19_i34`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n19_i34 :
     Nonempty (Additive (SOPi 19 34) ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n19_i34
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n19_i35  sha256:56763719d7d9cbf4
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n19_i35  sha256:bc939accefb0b542
 /-- Atlas table cell `so_metastable_stunted_projective.n19_i35`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n19_i35 :
     Nonempty (Additive (SOPi 19 35) ≃+ ℤ × ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n19_i35
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n20_i30  sha256:f4c74fb20f7ab486
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n20_i30  sha256:57dab6c1e94ad300
 /-- Atlas table cell `so_metastable_stunted_projective.n20_i30`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8064 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z/8064 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n20_i30 :
     Nonempty (Additive (SOPi 20 30) ≃+ ZMod 8064 × ZMod 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n20_i30
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n20_i34  sha256:ac48717544bfc270
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n20_i34  sha256:98d181d15f3101d4
 /-- Atlas table cell `so_metastable_stunted_projective.n20_i34`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/960 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z/960 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n20_i34 :
     Nonempty (Additive (SOPi 20 34) ≃+ ZMod 960 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n20_i34
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n20_i35  sha256:4264679fe8178386
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n20_i35  sha256:943a586e09be1d7a
 /-- Atlas table cell `so_metastable_stunted_projective.n20_i35`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/4 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z + Z/4 + (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n20_i35 :
     Nonempty (Additive (SOPi 20 35) ≃+ ℤ × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n20_i35
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n20_i36  sha256:63ac97b2f598bb49
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n20_i36  sha256:81c413bfccc41641
 /-- Atlas table cell `so_metastable_stunted_projective.n20_i36`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^8. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: (Z/2)^8. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n20_i36 :
     Nonempty (Additive (SOPi 20 36) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n20_i36
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n21_i30  sha256:c62d7425027856c0
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n21_i30  sha256:5ca03da4f53be1bf
 /-- Atlas table cell `so_metastable_stunted_projective.n21_i30`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/64. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z/64. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n21_i30 :
     Nonempty (Additive (SOPi 21 30) ≃+ ZMod 64) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n21_i30
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n21_i35  sha256:e2ce6e7afc829b11
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n21_i35  sha256:613d0ad241850106
 /-- Atlas table cell `so_metastable_stunted_projective.n21_i35`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z + Z/4 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n21_i35 :
     Nonempty (Additive (SOPi 21 35) ≃+ ℤ × ZMod 4 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n21_i35
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n21_i36  sha256:58c1923e549ef132
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n21_i36  sha256:7c6bb9781a0ccde4
 /-- Atlas table cell `so_metastable_stunted_projective.n21_i36`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n21_i36 :
     Nonempty (Additive (SOPi 21 36) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n21_i36
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n22_i30  sha256:f9ea1669bd6a1b0d
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n22_i30  sha256:2435ec741259539c
 /-- Atlas table cell `so_metastable_stunted_projective.n22_i30`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/64 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z/64 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n22_i30 :
     Nonempty (Additive (SOPi 22 30) ≃+ ZMod 64 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n22_i30
 
--- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n22_i36  sha256:4eeafec5e4bfb1d9
+-- ATLAS-STUB-BEGIN: so_metastable_stunted_projective.n22_i36  sha256:303a4ebe48903223
 /-- Atlas table cell `so_metastable_stunted_projective.n22_i36`: $`\pi_i(\operatorname{SO}(n))`, $`30\leq i\leq36`: 18 more groups.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/480 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_metastable_stunted_projective/). -/
+Value: Z/480 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_metastable_stunted_projective/). -/
 theorem so_metastable_stunted_projective.n22_i36 :
     Nonempty (Additive (SOPi 22 36) ≃+ ZMod 480 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_metastable_stunted_projective.n22_i36
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n10_i30  sha256:cdd2ac856c3afaf0
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n10_i30  sha256:788957c331e1ae5f
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n10_i30`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2027025 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/2027025 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n10_i30 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 10 30)) (Localization.Away (2 : ℤ)) ≃+ ZMod 2027025 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n10_i30
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n10_i31  sha256:6e6e48187ed3245b
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n10_i31  sha256:8092425e2f71fc9b
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n10_i31`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/9 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/9 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n10_i31 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 10 31)) (Localization.Away (2 : ℤ)) ≃+ ZMod 9 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n10_i31
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n10_i32  sha256:41467d46164a6e1f
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n10_i32  sha256:4f08564621de8172
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n10_i32`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4095 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/4095 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n10_i32 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 10 32)) (Localization.Away (2 : ℤ)) ≃+ ZMod 4095 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n10_i32
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n10_i35  sha256:621935f3184b86bc
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n10_i35  sha256:595bcc8e0b838307
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n10_i35`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n10_i35 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 10 35)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n10_i35
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n10_i36  sha256:72db19bd17734623
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n10_i36  sha256:680f08a238cdb627
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n10_i36`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n10_i36 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 10 36)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n10_i36
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n11_i30  sha256:84528a6b64e9eb85
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n11_i30  sha256:18ed248c4a4a6793
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n11_i30`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/14189175; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/14189175; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n11_i30 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 11 30)) (Localization.Away (2 : ℤ)) ≃+ ZMod 14189175) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n11_i30
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n11_i31  sha256:4e510550219fe591
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n11_i31  sha256:27c9fff81ea2bd74
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n11_i31`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n11_i31 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 11 31)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n11_i31
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n11_i32  sha256:e7bb07e2b167de11
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n11_i32  sha256:a31239aaa6be9b45
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n11_i32`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n11_i32 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 11 32)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n11_i32
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n11_i33  sha256:105158d82a97fff1
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n11_i33  sha256:5749f1c50878c7ec
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n11_i33`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n11_i33 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 11 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n11_i33
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n11_i34  sha256:f0819b6c87ac1819
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n11_i34  sha256:778a04f933048fe6
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n11_i34`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/34459425; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/34459425; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n11_i34 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 11 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 34459425) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n11_i34
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n11_i35  sha256:0fb2da4c6b393b57
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n11_i35  sha256:c7e673fbcd0b78b5
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n11_i35`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n11_i35 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 11 35)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n11_i35
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n11_i36  sha256:018e1eb1bf06fca5
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n11_i36  sha256:718e7b7af6ba6328
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n11_i36`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n11_i36 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 11 36)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n11_i36
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n12_i30  sha256:921f04353c257008
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n12_i30  sha256:c192bf31ca744121
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n12_i30`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/14189175 + Z/33; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/14189175 + Z/33; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n12_i30 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 12 30)) (Localization.Away (2 : ℤ)) ≃+ ZMod 14189175 × ZMod 33) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n12_i30
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n12_i31  sha256:efb71b1a34ad4fb2
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n12_i31  sha256:0e09023713843183
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n12_i31`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n12_i31 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 12 31)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n12_i31
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n12_i32  sha256:da3a1079255e216b
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n12_i32  sha256:51151f3c6add1dbf
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n12_i32`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n12_i32 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 12 32)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n12_i32
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n12_i33  sha256:37fa65f3a1570a0a
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n12_i33  sha256:46e8be9f80b7b246
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n12_i33`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n12_i33 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 12 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n12_i33
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n12_i34  sha256:feae75669cfd4e47
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n12_i34  sha256:6abc4a42c6aa9f72
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n12_i34`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/34459425 + Z/4095 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/34459425 + Z/4095 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n12_i34 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 12 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 34459425 × ZMod 4095 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n12_i34
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n12_i35  sha256:ae72706ae1059eea
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n12_i35  sha256:cd00927c4fc1deff
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n12_i35`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n12_i35 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 12 35)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n12_i35
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n12_i36  sha256:f1dbc1dc01a443f0
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n12_i36  sha256:f126b71f8d1455aa
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n12_i36`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n12_i36 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 12 36)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n12_i36
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n13_i30  sha256:0a28b4ad693d46ee
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n13_i30  sha256:1816a9d36cd239cf
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n13_i30`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/212837625; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/212837625; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n13_i30 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 13 30)) (Localization.Away (2 : ℤ)) ≃+ ZMod 212837625) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n13_i30
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n13_i31  sha256:de2d601c28918177
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n13_i31  sha256:9f3e26e368173708
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n13_i31`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n13_i31 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 13 31)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n13_i31
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n13_i32  sha256:612399515b457b55
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n13_i32  sha256:d88e8ff7a44e0469
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n13_i32`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n13_i32 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 13 32)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n13_i32
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n13_i33  sha256:cd35f7006817588d
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n13_i33  sha256:7301074a00dfccf1
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n13_i33`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/9; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/9; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n13_i33 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 13 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 9) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n13_i33
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n13_i34  sha256:cecc48d904053666
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n13_i34  sha256:071738138b5803a1
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n13_i34`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2170943775; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/2170943775; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n13_i34 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 13 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 2170943775) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n13_i34
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n13_i35  sha256:ff54f432d99c169b
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n13_i35  sha256:f35bc90aed9e2140
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n13_i35`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n13_i35 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 13 35)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n13_i35
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n13_i36  sha256:b7114f3d0eb82bb3
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n13_i36  sha256:b966c75e6f701ab4
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n13_i36`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n13_i36 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 13 36)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n13_i36
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n14_i30  sha256:770fd316dd9b445c
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n14_i30  sha256:0012d79925dc30be
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n14_i30`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/212837625; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/212837625; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n14_i30 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 14 30)) (Localization.Away (2 : ℤ)) ≃+ ZMod 212837625) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n14_i30
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n14_i31  sha256:1a79ab4be6063228
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n14_i31  sha256:efb7e1a146d5d7fb
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n14_i31`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n14_i31 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 14 31)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n14_i31
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n14_i32  sha256:e3ce5d8dd5fb0111
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n14_i32  sha256:c7619160dfb08826
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n14_i32`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/33; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/33; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n14_i32 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 14 32)) (Localization.Away (2 : ℤ)) ≃+ ZMod 33) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n14_i32
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n14_i33  sha256:3470a336617f4f6a
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n14_i33  sha256:715b4f064dae3fa8
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n14_i33`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/9 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/9 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n14_i33 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 14 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 9 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n14_i33
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n14_i34  sha256:329af79ce01f5d91
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n14_i34  sha256:2f4dd47511a0e3b1
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n14_i34`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2170943775; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/2170943775; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n14_i34 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 14 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 2170943775) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n14_i34
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n14_i35  sha256:2a1bf5b6f7486d62
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n14_i35  sha256:7b90b589d9b64953
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n14_i35`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n14_i35 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 14 35)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n14_i35
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n14_i36  sha256:5d03f8f0080650dc
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n14_i36  sha256:8649ac8cb2836730
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n14_i36`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4095 + (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/4095 + (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n14_i36 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 14 36)) (Localization.Away (2 : ℤ)) ≃+ ZMod 4095 × (ZMod 3 × ZMod 3)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n14_i36
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n15_i30  sha256:56a71919849392e7
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n15_i30  sha256:38b611fdbb66dcbd
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n15_i30`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/638512875; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/638512875; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n15_i30 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 15 30)) (Localization.Away (2 : ℤ)) ≃+ ZMod 638512875) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n15_i30
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n15_i31  sha256:e1962cf2d362cd89
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n15_i31  sha256:20b065a556604535
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n15_i31`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n15_i31 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 15 31)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n15_i31
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n15_i32  sha256:f4e79ff31a44a582
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n15_i32  sha256:e9b75bb9952cebfd
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n15_i32`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n15_i32 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 15 32)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n15_i32
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n15_i33  sha256:bc47df1abd1d4e6b
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n15_i33  sha256:14faa286cf7bf35b
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n15_i33`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n15_i33 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 15 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n15_i33
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n15_i34  sha256:ce76fb2ba3a433b7
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n15_i34  sha256:1916c370de617193
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n15_i34`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/10854718875; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/10854718875; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n15_i34 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 15 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 10854718875) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n15_i34
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n15_i35  sha256:983732e8572835dc
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n15_i35  sha256:36f21a3512f95754
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n15_i35`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n15_i35 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 15 35)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n15_i35
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n15_i36  sha256:6155c27b3745464a
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n15_i36  sha256:fff6061587555630
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n15_i36`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n15_i36 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 15 36)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n15_i36
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n16_i30  sha256:209cad80e84b622d
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n16_i30  sha256:5f7aee5ac77f86b4
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n16_i30`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/638512875 + Z/15; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/638512875 + Z/15; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n16_i30 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 16 30)) (Localization.Away (2 : ℤ)) ≃+ ZMod 638512875 × ZMod 15) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n16_i30
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n16_i31  sha256:fc6e7140bb0ce138
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n16_i31  sha256:b9e87dc7b587e8f4
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n16_i31`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n16_i31 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 16 31)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n16_i31
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n16_i32  sha256:7bd8fa80747dddf0
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n16_i32  sha256:3bcaca2adb5d1f1e
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n16_i32`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n16_i32 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 16 32)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n16_i32
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n16_i33  sha256:e08c9c6158c9ca11
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n16_i33  sha256:bc45c5b2429d3e8e
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n16_i33`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n16_i33 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 16 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n16_i33
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n16_i34  sha256:f534ffa0584f9619
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n16_i34  sha256:faddf3093d5a0732
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n16_i34`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/10854718875 + Z/33; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/10854718875 + Z/33; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n16_i34 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 16 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 10854718875 × ZMod 33) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n16_i34
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n16_i35  sha256:38e045adcc4c9283
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n16_i35  sha256:55e22ae258cdf615
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n16_i35`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n16_i35 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 16 35)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n16_i35
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n16_i36  sha256:ccf159facb2d651c
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n16_i36  sha256:4e6f331999aa9b58
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n16_i36`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n16_i36 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 16 36)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n16_i36
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n17_i32  sha256:dbea4c96e8acac02
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n17_i32  sha256:316a74f05b92f27a
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n17_i32`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n17_i32 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 17 32)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n17_i32
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n17_i33  sha256:79f1d2c06cc652e3
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n17_i33  sha256:79e76de01dc0dd40
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n17_i33`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n17_i33 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 17 33)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n17_i33
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n17_i34  sha256:13c1638a1235558e
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n17_i34  sha256:4e306ac85a24d23a
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n17_i34`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/10854718875; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/10854718875; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n17_i34 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 17 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 10854718875) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n17_i34
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n17_i35  sha256:e2fc8e83b6fb3d13
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n17_i35  sha256:55a2752749c054b9
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n17_i35`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n17_i35 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 17 35)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n17_i35
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n17_i36  sha256:c3b7c662f0ba43de
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n17_i36  sha256:f8d82adfc1984bc1
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n17_i36`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n17_i36 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 17 36)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n17_i36
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n18_i34  sha256:4a0adfba1e321c9f
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n18_i34  sha256:a4817a90438b7ea1
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n18_i34`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/10854718875; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/10854718875; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n18_i34 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 18 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 10854718875) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n18_i34
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n18_i35  sha256:0591fb315b5495c5
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n18_i35  sha256:64451940016bee80
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n18_i35`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n18_i35 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 18 35)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n18_i35
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n18_i36  sha256:e0e1ea66a72cc240
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n18_i36  sha256:f9429571347872ae
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n18_i36`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/33; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/33; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n18_i36 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 18 36)) (Localization.Away (2 : ℤ)) ≃+ ZMod 33) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n18_i36
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n19_i36  sha256:d63dbda91a2ac996
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n19_i36  sha256:129541f30fb95421
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n19_i36`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n19_i36 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 19 36)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n19_i36
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n7_i30  sha256:18ffeac2eacd123a
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n7_i30  sha256:94e2a526e8904f9d
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n7_i30`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/135135; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/135135; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n7_i30 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 7 30)) (Localization.Away (2 : ℤ)) ≃+ ZMod 135135) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n7_i30
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n7_i31  sha256:3fb78ef4376c68f1
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n7_i31  sha256:2a1def72966e06ac
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n7_i31`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n7_i31 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 7 31)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n7_i31
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n7_i32  sha256:8adf4514d3e74545
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n7_i32  sha256:0b29ad0e5aa50764
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n7_i32`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n7_i32 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 7 32)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n7_i32
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n7_i35  sha256:90e5ed2b9e972c14
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n7_i35  sha256:68edd3bdd437a04d
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n7_i35`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n7_i35 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 7 35)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n7_i35
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n7_i36  sha256:2618457428d7e2d5
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n7_i36  sha256:41d5bdc046984a25
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n7_i36`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n7_i36 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 7 36)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n7_i36
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n8_i30  sha256:9e7ea0541ac6227b
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n8_i30  sha256:554fc7f3c720bab4
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n8_i30`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/135135 + Z/4095 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/135135 + Z/4095 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n8_i30 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 8 30)) (Localization.Away (2 : ℤ)) ≃+ ZMod 135135 × ZMod 4095 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n8_i30
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n8_i31  sha256:ae8a525adef61331
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n8_i31  sha256:7d6ac3955ca62e05
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n8_i31`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n8_i31 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 8 31)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n8_i31
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n8_i32  sha256:1e771891b120d921
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n8_i32  sha256:b076c95b38c7812a
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n8_i32`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n8_i32 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 8 32)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n8_i32
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n8_i35  sha256:a94a8c62f2d10706
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n8_i35  sha256:d2e2a85f5d9a67c0
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n8_i35`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n8_i35 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 8 35)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n8_i35
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n8_i36  sha256:345d0d0003df0bf1
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n8_i36  sha256:64469d01fac84bf1
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n8_i36`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n8_i36 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 8 36)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n8_i36
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n9_i30  sha256:3c443c081013f55c
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n9_i30  sha256:255a896015826eca
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n9_i30`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2027025; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/2027025; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n9_i30 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 9 30)) (Localization.Away (2 : ℤ)) ≃+ ZMod 2027025) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n9_i30
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n9_i31  sha256:d2dc8743a20d30bb
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n9_i31  sha256:de59ccdd38e0ca73
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n9_i31`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n9_i31 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 9 31)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n9_i31
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n9_i32  sha256:892f4bed6b8bfbb4
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n9_i32  sha256:230cb1ca98ef44f2
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n9_i32`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n9_i32 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 9 32)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n9_i32
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n9_i35  sha256:bf1bee7d3ae9ae70
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n9_i35  sha256:7d46ba36cb447bcd
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n9_i35`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n9_i35 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 9 35)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n9_i35
 
--- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n9_i36  sha256:45e9cc1d5b982e3b
+-- ATLAS-STUB-BEGIN: so_degrees_30_to_36_odd_part.n9_i36  sha256:00ff64a5098a970b
 /-- Atlas table cell `so_degrees_30_to_36_odd_part.n9_i36`: Odd parts of $`\operatorname{SO}(n)`, degrees 30 to 36.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_degrees_30_to_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_degrees_30_to_36_odd_part/). -/
 theorem so_degrees_30_to_36_odd_part.n9_i36 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 9 36)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_degrees_30_to_36_odd_part.n9_i36
 
--- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n10_i33  sha256:f68c0067e6b70051
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n10_i33  sha256:233287a541508997
 /-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n10_i33`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_7_to_10_degrees_33_34_odd_part/). -/
 theorem so_7_to_10_degrees_33_34_odd_part.n10_i33 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 10 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n10_i33
 
--- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n10_i34  sha256:9a9fbcfb51597554
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n10_i34  sha256:1282fe6de72b7327
 /-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n10_i34`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6891885; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+Value: Z/6891885; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_7_to_10_degrees_33_34_odd_part/). -/
 theorem so_7_to_10_degrees_33_34_odd_part.n10_i34 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 10 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 6891885) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n10_i34
 
--- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n7_i33  sha256:b7ef4cf91ad2fa12
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n7_i33  sha256:acaed518f2ab9d18
 /-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n7_i33`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_7_to_10_degrees_33_34_odd_part/). -/
 theorem so_7_to_10_degrees_33_34_odd_part.n7_i33 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 7 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n7_i33
 
--- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n7_i34  sha256:4de6d4dd01ce71dd
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n7_i34  sha256:845734ae49dd3e55
 /-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n7_i34`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/208845 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+Value: Z/208845 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_7_to_10_degrees_33_34_odd_part/). -/
 theorem so_7_to_10_degrees_33_34_odd_part.n7_i34 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 7 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 208845 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n7_i34
 
--- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n8_i33  sha256:41ec7c17ba501a06
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n8_i33  sha256:e4aa41142bb3a258
 /-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n8_i33`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/3)^3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+Value: (Z/3)^3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_7_to_10_degrees_33_34_odd_part/). -/
 theorem so_7_to_10_degrees_33_34_odd_part.n8_i33 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 8 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n8_i33
 
--- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n8_i34  sha256:be4a0ef112deabfd
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n8_i34  sha256:3afe89ef57436254
 /-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n8_i34`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/208845 + (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+Value: Z/208845 + (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_7_to_10_degrees_33_34_odd_part/). -/
 theorem so_7_to_10_degrees_33_34_odd_part.n8_i34 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 8 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 208845 × (ZMod 3 × ZMod 3)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n8_i34
 
--- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n9_i33  sha256:d5236323f9d58c48
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n9_i33  sha256:6609f12a81c2ab13
 /-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n9_i33`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_7_to_10_degrees_33_34_odd_part/). -/
 theorem so_7_to_10_degrees_33_34_odd_part.n9_i33 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 9 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: so_7_to_10_degrees_33_34_odd_part.n9_i33
 
--- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n9_i34  sha256:be2e6d978dd0d9f5
+-- ATLAS-STUB-BEGIN: so_7_to_10_degrees_33_34_odd_part.n9_i34  sha256:11ddb1aa0f0a968b
 /-- Atlas table cell `so_7_to_10_degrees_33_34_odd_part.n9_i34`: Odd parts of $`\operatorname{SO}(7)` to $`\operatorname{SO}(10)`, degrees 33 and 34.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6891885; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/so/t/so_7_to_10_degrees_33_34_odd_part/). -/
+Value: Z/6891885; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-so/t/so_7_to_10_degrees_33_34_odd_part/). -/
 theorem so_7_to_10_degrees_33_34_odd_part.n9_i34 :
     Nonempty (TensorProduct ℤ (Additive (SOPi 9 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 6891885) := by
 -- ATLAS-PROOF (human-owned below this line)

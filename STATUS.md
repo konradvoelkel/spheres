@@ -11,7 +11,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 <!-- status-numbers:begin -->
 | What | Count |
 |---|---|
-| Atlases | 22: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, exceptional, c2_su, c2_spin, c2_sp, c2_exceptional, motivic_sl, motivic_sp, motivic_spin, motivic_exceptional, classical_spectra, motivic_spectra |
+| Atlases | 22: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, classical_exceptional, c2_su, c2_spin, c2_sp, c2_exceptional, motivic_sl, motivic_sp, motivic_spin, motivic_exceptional, classical_spectra, motivic_spectra |
 | Entries | 223 (proved 193, open_unknown 30) |
 | Families | 505 |
 | Tables | 179, with 8045 values |

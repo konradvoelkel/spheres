@@ -9,7 +9,7 @@ const cu = (n, i, plain) => ["classical_unstable", { n }, { i }, "integral", pla
 const su = (n, i, plain) => ["classical_su", { n }, { i }, "integral", plain];
 const so = (n, i, plain) => ["classical_so", { n }, { i }, "integral", plain];
 const sp = (n, i, plain) => ["classical_sp", { n }, { i }, "integral", plain];
-const ex = (n, i, plain) => ["exceptional", { n }, { i }, "integral", plain];
+const ex = (n, i, plain) => ["classical_exceptional", { n }, { i }, "integral", plain];
 const mu = (p, q, a, b, base, plain) => ["motivic_unstable", { p, q }, { a, b }, base, plain];
 const ms = (base, plain) => ["motivic_stable", {}, { s: 0, w: 0 }, base, plain];
 const sl = (n, a, b, base, plain) => ["motivic_sl", { n }, { a, b }, base, plain];

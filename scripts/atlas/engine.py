@@ -490,7 +490,7 @@ class Engine:
                     for i in span("i")
                     if KINDS[kind].valid({"n": n}, {"a": i + b, "b": b})
                 ]
-            case "exceptional":
+            case "classical_exceptional":
                 return [
                     ({"n": n}, {"i": i})
                     for n in span("n")

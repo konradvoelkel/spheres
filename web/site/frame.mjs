@@ -431,7 +431,7 @@ export const atlasesByPath = Object.fromEntries(B.atlases.map((a) => [a.path, a]
 function dataHref(path) {
   if (path === "/") return `/data/${atlases[ATLAS_ORDER[0]].path}-cells.json`;
   if (path === "/data/") return "/data/cells.json";
-  if (path === "/lean/") return "/lean/targets.json";
+  if (path === "/lean/") return "/data/lean-targets.json";
   if (EXT_FILES[path]) return `/data/ext/${EXT_FILES[path]}`;
   const a = atlasesByPath[path.split("/")[1]];
   if (a && path === `/${a.path}/`) return `/data/${a.path}-cells.json`;

@@ -11,150 +11,150 @@ namespace AtlasOfSpheres.ClassicalSp
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i10  sha256:1a4b631cd7b3b024
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i10  sha256:3688636397c9b2a2
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i10`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/120. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: Z/120. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i10 :
     Nonempty (Additive (CompactSpPi 2 10) ≃+ ZMod 120) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i10
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i11  sha256:a98510584061b952
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i11  sha256:202f2342a56c7637
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i11`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i11 :
     Nonempty (Additive (CompactSpPi 2 11) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i11
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i12  sha256:783d8ea7ad9b1d06
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i12  sha256:318e9cc86c968a93
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i12`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i12 :
     Nonempty (Additive (CompactSpPi 2 12) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i12
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i13  sha256:c7520bf66df0e4d6
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i13  sha256:d4db5e08aa29af85
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i13`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i13 :
     Nonempty (Additive (CompactSpPi 2 13) ≃+ ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i13
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i14  sha256:22d6213d8bc2fb87
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i14  sha256:4903305a18be00a8
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i14`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/1680. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: Z/1680. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i14 :
     Nonempty (Additive (CompactSpPi 2 14) ≃+ ZMod 1680) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i14
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i15  sha256:b8701cd78a04a581
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i15  sha256:7ab3f9a051a47909
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i15`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i15 :
     Nonempty (Additive (CompactSpPi 2 15) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i15
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i16  sha256:1cac629b5414c635
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i16  sha256:39bb42e9f44842bb
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i16`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i16 :
     Nonempty (Additive (CompactSpPi 2 16) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i16
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i17  sha256:ed27b550ec2bed36
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i17  sha256:c33d503e7fac0392
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i17`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/40. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: Z/40. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i17 :
     Nonempty (Additive (CompactSpPi 2 17) ≃+ ZMod 40) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i17
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i18  sha256:0ae5ca9cb26083ff
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i18  sha256:0becdb326b69068d
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i18`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2520 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: Z/2520 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i18 :
     Nonempty (Additive (CompactSpPi 2 18) ≃+ ZMod 2520 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i18
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i19  sha256:2b7d8994917fd700
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i19  sha256:b382099bc61a92e7
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i19`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i19 :
     Nonempty (Additive (CompactSpPi 2 19) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i19
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i20  sha256:f2831efc7928fa73
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i20  sha256:85ebd0ac3144e432
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i20`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i20 :
     Nonempty (Additive (CompactSpPi 2 20) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i20
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i21  sha256:79dea12022d5f621
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i21  sha256:f4d909c0e8e7f462
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i21`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/32 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: Z/32 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i21 :
     Nonempty (Additive (CompactSpPi 2 21) ≃+ ZMod 32 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i21
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i22  sha256:c8ad5e26db8003fa
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i22  sha256:5316fbcd81863acc
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i22`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/5280 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: Z/5280 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i22 :
     Nonempty (Additive (CompactSpPi 2 22) ≃+ ZMod 5280 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i22
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i23  sha256:0e9368f70d03bcc4
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i23  sha256:8d7b37afc501b594
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i23`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i23 :
     Nonempty (Additive (CompactSpPi 2 23) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i23
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i3  sha256:f3dbf54d074f8b81
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i3  sha256:9d4c0ce2a4a97403
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i3`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i3 :
     Nonempty (Additive (CompactSpPi 2 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
@@ -163,10 +163,10 @@ theorem mimura_toda_1964_sp.n2_i3 :
   exact ⟨e.trans e'⟩
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i3
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i4  sha256:b850463b3b880279
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i4  sha256:2d2234c0a366580a
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i4`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i4 :
     Nonempty (Additive (CompactSpPi 2 4) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
@@ -175,840 +175,840 @@ theorem mimura_toda_1964_sp.n2_i4 :
   exact ⟨e.trans e'⟩
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i4
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i5  sha256:d4f3110383ddd8f0
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i5  sha256:740bef4ca745cc9a
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i5`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i5 :
     Nonempty (Additive (CompactSpPi 2 5) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   exact spPi_two_five_of CoverProducts.not_subsingleton_spherePi_three_five
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i5
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i6  sha256:8c21368b325ed5ae
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i6  sha256:2870ddcdf93beaf3
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i6`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i6 :
     Nonempty (Additive (CompactSpPi 2 6) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i6
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i7  sha256:3549a40c21e33ae3
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i7  sha256:4c3de30d4a605a80
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i7`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i7 :
     Nonempty (Additive (CompactSpPi 2 7) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i7
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i8  sha256:eb676573a45a4101
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i8  sha256:5489ff58dd03cd53
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i8`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i8 :
     Nonempty (Additive (CompactSpPi 2 8) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i8
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i9  sha256:f97330b3040af1d4
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp.n2_i9  sha256:090904bd259dbd16
 /-- Atlas table cell `mimura_toda_1964_sp.n2_i9`: $`\operatorname{Sp}(2)` up to degree 23 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp/). -/
 theorem mimura_toda_1964_sp.n2_i9 :
     Nonempty (Additive (CompactSpPi 2 9) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp.n2_i9
 
--- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i24  sha256:f6ac72679637d1c8
+-- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i24  sha256:4e2b06d014fcdec9
 /-- Atlas table cell `furukawa_1978_sp.n2_i24`: $`\operatorname{Sp}(2)` in degrees 24 to 27 (Furukawa 1978).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/furukawa_1978_sp/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/furukawa_1978_sp/). -/
 theorem furukawa_1978_sp.n2_i24 :
     Nonempty (Additive (CompactSpPi 2 24) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: furukawa_1978_sp.n2_i24
 
--- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i25  sha256:3526104ef451f40c
+-- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i25  sha256:0e4d61e62ed91967
 /-- Atlas table cell `furukawa_1978_sp.n2_i25`: $`\operatorname{Sp}(2)` in degrees 24 to 27 (Furukawa 1978).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/840 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/furukawa_1978_sp/). -/
+Value: Z/840 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/furukawa_1978_sp/). -/
 theorem furukawa_1978_sp.n2_i25 :
     Nonempty (Additive (CompactSpPi 2 25) ≃+ ZMod 840 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: furukawa_1978_sp.n2_i25
 
--- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i27  sha256:f408bc183ee34882
+-- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i27  sha256:3750495d8945cc18
 /-- Atlas table cell `furukawa_1978_sp.n2_i27`: $`\operatorname{Sp}(2)` in degrees 24 to 27 (Furukawa 1978).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/sp/t/furukawa_1978_sp/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/furukawa_1978_sp/). -/
 theorem furukawa_1978_sp.n2_i27 :
     Nonempty (Additive (CompactSpPi 2 27) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: furukawa_1978_sp.n2_i27
 
--- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i24  sha256:6b9523c89a250b3a
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i24  sha256:a7f2676b09c5faab
 /-- Atlas table cell `oda_1978_sp.n2_i24`: 2-primary components of $`\pi_i(\operatorname{Sp}(2))`, $`24\leq i\leq36` (Oda 1978).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/). -/
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/oda_1978_sp/). -/
 theorem oda_1978_sp.n2_i24 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 24)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: oda_1978_sp.n2_i24
 
--- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i25  sha256:72ad05c602e868bb
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i25  sha256:87de06a3a62afa7e
 /-- Atlas table cell `oda_1978_sp.n2_i25`: 2-primary components of $`\pi_i(\operatorname{Sp}(2))`, $`24\leq i\leq36` (Oda 1978).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/). -/
+Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/oda_1978_sp/). -/
 theorem oda_1978_sp.n2_i25 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 25)) ℤ_[2] ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: oda_1978_sp.n2_i25
 
--- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i26  sha256:93ae56cafb8158d1
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i26  sha256:b5b1fadd5d530a32
 /-- Atlas table cell `oda_1978_sp.n2_i26`: 2-primary components of $`\pi_i(\operatorname{Sp}(2))`, $`24\leq i\leq36` (Oda 1978).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/). -/
+Value: Z/8 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/oda_1978_sp/). -/
 theorem oda_1978_sp.n2_i26 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 26)) ℤ_[2] ≃+ ZMod 8 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: oda_1978_sp.n2_i26
 
--- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i27  sha256:737182b8b38dae43
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i27  sha256:3b404c2eb8c9d6ad
 /-- Atlas table cell `oda_1978_sp.n2_i27`: 2-primary components of $`\pi_i(\operatorname{Sp}(2))`, $`24\leq i\leq36` (Oda 1978).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/). -/
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/oda_1978_sp/). -/
 theorem oda_1978_sp.n2_i27 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 27)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: oda_1978_sp.n2_i27
 
--- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i28  sha256:6d4bd2e03fa09899
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i28  sha256:56b1398cee8e1bd9
 /-- Atlas table cell `oda_1978_sp.n2_i28`: 2-primary components of $`\pi_i(\operatorname{Sp}(2))`, $`24\leq i\leq36` (Oda 1978).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/). -/
+Value: Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/oda_1978_sp/). -/
 theorem oda_1978_sp.n2_i28 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 28)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: oda_1978_sp.n2_i28
 
--- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i29  sha256:5391612d4f4150eb
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i29  sha256:65dbd85c2aa01633
 /-- Atlas table cell `oda_1978_sp.n2_i29`: 2-primary components of $`\pi_i(\operatorname{Sp}(2))`, $`24\leq i\leq36` (Oda 1978).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/16 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/). -/
+Value: Z/16 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/oda_1978_sp/). -/
 theorem oda_1978_sp.n2_i29 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 29)) ℤ_[2] ≃+ ZMod 16 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: oda_1978_sp.n2_i29
 
--- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i30  sha256:58f5c5d793adf7a2
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i30  sha256:09a095f4900354a0
 /-- Atlas table cell `oda_1978_sp.n2_i30`: 2-primary components of $`\pi_i(\operatorname{Sp}(2))`, $`24\leq i\leq36` (Oda 1978).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/16 + Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/). -/
+Value: Z/16 + Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/oda_1978_sp/). -/
 theorem oda_1978_sp.n2_i30 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 30)) ℤ_[2] ≃+ ZMod 16 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: oda_1978_sp.n2_i30
 
--- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i31  sha256:05cc759d7f534cea
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i31  sha256:31013706aeb22e9f
 /-- Atlas table cell `oda_1978_sp.n2_i31`: 2-primary components of $`\pi_i(\operatorname{Sp}(2))`, $`24\leq i\leq36` (Oda 1978).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/). -/
+Value: (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/oda_1978_sp/). -/
 theorem oda_1978_sp.n2_i31 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 31)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: oda_1978_sp.n2_i31
 
--- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i32  sha256:75602e9f9c3146a1
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i32  sha256:e2eebcd5cc7929ff
 /-- Atlas table cell `oda_1978_sp.n2_i32`: 2-primary components of $`\pi_i(\operatorname{Sp}(2))`, $`24\leq i\leq36` (Oda 1978).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/). -/
+Value: Z/8 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/oda_1978_sp/). -/
 theorem oda_1978_sp.n2_i32 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 32)) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: oda_1978_sp.n2_i32
 
--- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i33  sha256:5b08ca071e6ea7d5
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i33  sha256:29f6985593bc7625
 /-- Atlas table cell `oda_1978_sp.n2_i33`: 2-primary components of $`\pi_i(\operatorname{Sp}(2))`, $`24\leq i\leq36` (Oda 1978).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8 + Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/). -/
+Value: Z/8 + Z/4 + (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/oda_1978_sp/). -/
 theorem oda_1978_sp.n2_i33 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 33)) ℤ_[2] ≃+ ZMod 8 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: oda_1978_sp.n2_i33
 
--- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i34  sha256:eec35789603f3ccd
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i34  sha256:22c965126c57b89b
 /-- Atlas table cell `oda_1978_sp.n2_i34`: 2-primary components of $`\pi_i(\operatorname{Sp}(2))`, $`24\leq i\leq36` (Oda 1978).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/8 + Z/4 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/). -/
+Value: Z/8 + Z/4 + Z/2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/oda_1978_sp/). -/
 theorem oda_1978_sp.n2_i34 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 34)) ℤ_[2] ≃+ ZMod 8 × ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: oda_1978_sp.n2_i34
 
--- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i35  sha256:3e5150970a137f4b
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i35  sha256:8c0619f18267dbb1
 /-- Atlas table cell `oda_1978_sp.n2_i35`: 2-primary components of $`\pi_i(\operatorname{Sp}(2))`, $`24\leq i\leq36` (Oda 1978).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/). -/
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/oda_1978_sp/). -/
 theorem oda_1978_sp.n2_i35 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 35)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: oda_1978_sp.n2_i35
 
--- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i36  sha256:85602eaf3e3e94c9
+-- ATLAS-STUB-BEGIN: oda_1978_sp.n2_i36  sha256:5a3f312a8c9f2274
 /-- Atlas table cell `oda_1978_sp.n2_i36`: 2-primary components of $`\pi_i(\operatorname{Sp}(2))`, $`24\leq i\leq36` (Oda 1978).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: Z/4 + (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/oda_1978_sp/). -/
+Value: Z/4 + (Z/2)^5; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/oda_1978_sp/). -/
 theorem oda_1978_sp.n2_i36 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 2 36)) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: oda_1978_sp.n2_i36
 
--- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i26  sha256:af093480cc9fca57
+-- ATLAS-STUB-BEGIN: furukawa_1978_sp.n2_i26  sha256:0431c89391cbb538
 /-- Atlas table cell `furukawa_1978_sp.n2_i26`: $`\operatorname{Sp}(2)` in degrees 24 to 27 (Furukawa 1978).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/120120 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/furukawa_1978_sp/). -/
+Value: Z/120120 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/furukawa_1978_sp/). -/
 theorem furukawa_1978_sp.n2_i26 :
     Nonempty (Additive (CompactSpPi 2 26) ≃+ ZMod 120120 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: furukawa_1978_sp.n2_i26
 
--- ATLAS-STUB-BEGIN: sp2_degree_28_integral.n2_i28  sha256:4ebaac4465952945
+-- ATLAS-STUB-BEGIN: sp2_degree_28_integral.n2_i28  sha256:4187096a49a2d164
 /-- Atlas table cell `sp2_degree_28_integral.n2_i28`: $`\pi_{28}(\operatorname{Sp}(2))`, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degree_28_integral/). -/
+Value: Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp2_degree_28_integral/). -/
 theorem sp2_degree_28_integral.n2_i28 :
     Nonempty (Additive (CompactSpPi 2 28) ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp2_degree_28_integral.n2_i28
 
--- ATLAS-STUB-BEGIN: sp2_degree_29_integral.n2_i29  sha256:f9f924688a4f1ae2
+-- ATLAS-STUB-BEGIN: sp2_degree_29_integral.n2_i29  sha256:177d98d686531a4e
 /-- Atlas table cell `sp2_degree_29_integral.n2_i29`: $`\pi_{29}(\operatorname{Sp}(2))`, from its primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/144 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degree_29_integral/). -/
+Value: Z/144 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp2_degree_29_integral/). -/
 theorem sp2_degree_29_integral.n2_i29 :
     Nonempty (Additive (CompactSpPi 2 29) ≃+ ZMod 144 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp2_degree_29_integral.n2_i29
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i24  sha256:9852ef126a5f176d
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i24  sha256:dfbc75fb0c837fb5
 /-- Atlas table cell `lundell_1992_sp.n3_i24`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n3_i24 :
     Nonempty (Additive (CompactSpPi 3 24) ≃+ ZMod 6 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n3_i24
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i26  sha256:dec7e9a890fcbc51
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n3_i26  sha256:e834bf71f23649f2
 /-- Atlas table cell `lundell_1992_sp.n3_i26`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/5765760 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: Z/5765760 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n3_i26 :
     Nonempty (Additive (CompactSpPi 3 26) ≃+ ZMod 5765760 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n3_i26
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i25  sha256:ca002fcc0d8d21c6
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i25  sha256:0d26ce4bb36de57c
 /-- Atlas table cell `lundell_1992_sp.n4_i25`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/48. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: Z/48. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n4_i25 :
     Nonempty (Additive (CompactSpPi 4 25) ≃+ ZMod 48) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n4_i25
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i26  sha256:2b97cc3b50786788
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i26  sha256:e42328a46f675c92
 /-- Atlas table cell `lundell_1992_sp.n4_i26`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/51891840 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: Z/51891840 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n4_i26 :
     Nonempty (Additive (CompactSpPi 4 26) ≃+ ZMod 51891840 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n4_i26
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i27  sha256:d0b1a2734d023341
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i27  sha256:cdf82677336394be
 /-- Atlas table cell `lundell_1992_sp.n4_i27`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n4_i27 :
     Nonempty (Additive (CompactSpPi 4 27) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n4_i27
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i28  sha256:58c72499ed0239d3
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i28  sha256:aea716f31010bf59
 /-- Atlas table cell `lundell_1992_sp.n4_i28`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n4_i28 :
     Nonempty (Additive (CompactSpPi 4 28) ≃+ ZMod 6 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n4_i28
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i30  sha256:44cbac60cdc7384b
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n4_i30  sha256:e5f7936ef9cdf586
 /-- Atlas table cell `lundell_1992_sp.n4_i30`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/518918400 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: Z/518918400 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n4_i30 :
     Nonempty (Additive (CompactSpPi 4 30) ≃+ ZMod 518918400 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n4_i30
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i29  sha256:cf01e0d5a6abfd91
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i29  sha256:4c172ee241e6a267
 /-- Atlas table cell `lundell_1992_sp.n5_i29`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/4)^2 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: (Z/4)^2 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n5_i29 :
     Nonempty (Additive (CompactSpPi 5 29) ≃+ (ZMod 4 × ZMod 4) × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n5_i29
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i30  sha256:6c78744af1aa1a42
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i30  sha256:9daf3ea13b64f39b
 /-- Atlas table cell `lundell_1992_sp.n5_i30`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/14529715200 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: Z/14529715200 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n5_i30 :
     Nonempty (Additive (CompactSpPi 5 30) ≃+ ZMod 14529715200 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n5_i30
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i31  sha256:45527e5772344daf
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i31  sha256:a7a61eece27390fa
 /-- Atlas table cell `lundell_1992_sp.n5_i31`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n5_i31 :
     Nonempty (Additive (CompactSpPi 5 31) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n5_i31
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i32  sha256:8105a1669b7a9b5a
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i32  sha256:6113e7691c90655e
 /-- Atlas table cell `lundell_1992_sp.n5_i32`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n5_i32 :
     Nonempty (Additive (CompactSpPi 5 32) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n5_i32
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i34  sha256:e2be79d8144c3317
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n5_i34  sha256:89d6bd4f5f8bd507
 /-- Atlas table cell `lundell_1992_sp.n5_i34`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8821612800 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: Z/8821612800 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n5_i34 :
     Nonempty (Additive (CompactSpPi 5 34) ≃+ ZMod 8821612800 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n5_i34
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i33  sha256:cf9c54844d025de6
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i33  sha256:ae68dac0c2f871e3
 /-- Atlas table cell `lundell_1992_sp.n6_i33`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/72. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: Z/72. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n6_i33 :
     Nonempty (Additive (CompactSpPi 6 33) ≃+ ZMod 72) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n6_i33
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i34  sha256:dac22cc1d63a438f
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i34  sha256:2ce3d94eaf1d79b6
 /-- Atlas table cell `lundell_1992_sp.n6_i34`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/4446092851200 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: Z/4446092851200 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n6_i34 :
     Nonempty (Additive (CompactSpPi 6 34) ≃+ ZMod 4446092851200 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n6_i34
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i35  sha256:e6c0dc79ca931400
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i35  sha256:da0ad69eff9a41a2
 /-- Atlas table cell `lundell_1992_sp.n6_i35`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n6_i35 :
     Nonempty (Additive (CompactSpPi 6 35) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n6_i35
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i36  sha256:0b4319315a554a37
+-- ATLAS-STUB-BEGIN: lundell_1992_sp.n6_i36  sha256:e947295f413d86ed
 /-- Atlas table cell `lundell_1992_sp.n6_i36`: $`\operatorname{Sp}(3)` to $`\operatorname{Sp}(6)`, degrees 24 to 36 (Lundell 1992).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp/). -/
+Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp/). -/
 theorem lundell_1992_sp.n6_i36 :
     Nonempty (Additive (CompactSpPi 6 36) ≃+ ZMod 6 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp.n6_i36
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp_two_primary.n4_i31  sha256:0ff7c78ec39d8e32
+-- ATLAS-STUB-BEGIN: lundell_1992_sp_two_primary.n4_i31  sha256:4ee4d409d108ca17
 /-- Atlas table cell `lundell_1992_sp_two_primary.n4_i31`: 2-primary parts for $`\operatorname{Sp}(4)` and $`\operatorname{Sp}(5)` (Lundell 1992).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp_two_primary/). -/
+Value: (Z/2)^3; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp_two_primary/). -/
 theorem lundell_1992_sp_two_primary.n4_i31 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 4 31)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp_two_primary.n4_i31
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp_two_primary.n4_i32  sha256:736d6141c72562b8
+-- ATLAS-STUB-BEGIN: lundell_1992_sp_two_primary.n4_i32  sha256:323064df3b24c94a
 /-- Atlas table cell `lundell_1992_sp_two_primary.n4_i32`: 2-primary parts for $`\operatorname{Sp}(4)` and $`\operatorname{Sp}(5)` (Lundell 1992).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp_two_primary/). -/
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp_two_primary/). -/
 theorem lundell_1992_sp_two_primary.n4_i32 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 4 32)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp_two_primary.n4_i32
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp_two_primary.n5_i35  sha256:9be569ca7b520e1a
+-- ATLAS-STUB-BEGIN: lundell_1992_sp_two_primary.n5_i35  sha256:35983b1120c0abf1
 /-- Atlas table cell `lundell_1992_sp_two_primary.n5_i35`: 2-primary parts for $`\operatorname{Sp}(4)` and $`\operatorname{Sp}(5)` (Lundell 1992).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp_two_primary/). -/
+Value: (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp_two_primary/). -/
 theorem lundell_1992_sp_two_primary.n5_i35 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 5 35)) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp_two_primary.n5_i35
 
--- ATLAS-STUB-BEGIN: lundell_1992_sp_two_primary.n5_i36  sha256:04febc004b9f79f7
+-- ATLAS-STUB-BEGIN: lundell_1992_sp_two_primary.n5_i36  sha256:9731dc5bf3f2694b
 /-- Atlas table cell `lundell_1992_sp_two_primary.n5_i36`: 2-primary parts for $`\operatorname{Sp}(4)` and $`\operatorname{Sp}(5)` (Lundell 1992).
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/lundell_1992_sp_two_primary/). -/
+Value: (Z/2)^4; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/lundell_1992_sp_two_primary/). -/
 theorem lundell_1992_sp_two_primary.n5_i36 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 5 36)) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: lundell_1992_sp_two_primary.n5_i36
 
--- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n3_i25  sha256:05a216a63f539263
+-- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n3_i25  sha256:fa4731b36f61b538
 /-- Atlas table cell `sp_4n_plus_13_integral.n3_i25`: Five groups of $`\operatorname{Sp}(3)`, $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2688. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_13_integral/). -/
+Value: Z/2688. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_4n_plus_13_integral/). -/
 theorem sp_4n_plus_13_integral.n3_i25 :
     Nonempty (Additive (CompactSpPi 3 25) ≃+ ZMod 2688) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_4n_plus_13_integral.n3_i25
 
--- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n3_i27  sha256:1dbec728e581087e
+-- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n3_i27  sha256:35c247f95db0b700
 /-- Atlas table cell `sp_4n_plus_13_integral.n3_i27`: Five groups of $`\operatorname{Sp}(3)`, $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_13_integral/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_4n_plus_13_integral/). -/
 theorem sp_4n_plus_13_integral.n3_i27 :
     Nonempty (Additive (CompactSpPi 3 27) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_4n_plus_13_integral.n3_i27
 
--- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n3_i28  sha256:24d92a8f3f3b6cf4
+-- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n3_i28  sha256:053d5d68b9482c49
 /-- Atlas table cell `sp_4n_plus_13_integral.n3_i28`: Five groups of $`\operatorname{Sp}(3)`, $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_13_integral/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_4n_plus_13_integral/). -/
 theorem sp_4n_plus_13_integral.n3_i28 :
     Nonempty (Additive (CompactSpPi 3 28) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_4n_plus_13_integral.n3_i28
 
--- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n4_i29  sha256:3ae0f31a8fdaf171
+-- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n4_i29  sha256:ccebcab8868115b2
 /-- Atlas table cell `sp_4n_plus_13_integral.n4_i29`: Five groups of $`\operatorname{Sp}(3)`, $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/72 + Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_13_integral/). -/
+Value: Z/72 + Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_4n_plus_13_integral/). -/
 theorem sp_4n_plus_13_integral.n4_i29 :
     Nonempty (Additive (CompactSpPi 4 29) ≃+ ZMod 72 × ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_4n_plus_13_integral.n4_i29
 
--- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n5_i33  sha256:421a6e76697f644a
+-- ATLAS-STUB-BEGIN: sp_4n_plus_13_integral.n5_i33  sha256:84ca78bc017f28bd
 /-- Atlas table cell `sp_4n_plus_13_integral.n5_i33`: Five groups of $`\operatorname{Sp}(3)`, $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_13_integral/). -/
+Value: Z/24. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_4n_plus_13_integral/). -/
 theorem sp_4n_plus_13_integral.n5_i33 :
     Nonempty (Additive (CompactSpPi 5 33) ≃+ ZMod 24) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_4n_plus_13_integral.n5_i33
 
--- ATLAS-STUB-BEGIN: sp_4n_plus_15_integral.n4_i31  sha256:16d273c79b600b66
+-- ATLAS-STUB-BEGIN: sp_4n_plus_15_integral.n4_i31  sha256:35d87af4bbf08be9
 /-- Atlas table cell `sp_4n_plus_15_integral.n4_i31`: $`\pi_{4n+15}`, $`\pi_{4n+16}` of $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_15_integral/). -/
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_4n_plus_15_integral/). -/
 theorem sp_4n_plus_15_integral.n4_i31 :
     Nonempty (Additive (CompactSpPi 4 31) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_4n_plus_15_integral.n4_i31
 
--- ATLAS-STUB-BEGIN: sp_4n_plus_15_integral.n4_i32  sha256:5eba96e2af68ab2d
+-- ATLAS-STUB-BEGIN: sp_4n_plus_15_integral.n4_i32  sha256:ff6f6ca6beb24b31
 /-- Atlas table cell `sp_4n_plus_15_integral.n4_i32`: $`\pi_{4n+15}`, $`\pi_{4n+16}` of $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_15_integral/). -/
+Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_4n_plus_15_integral/). -/
 theorem sp_4n_plus_15_integral.n4_i32 :
     Nonempty (Additive (CompactSpPi 4 32) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_4n_plus_15_integral.n4_i32
 
--- ATLAS-STUB-BEGIN: sp_4n_plus_15_integral.n5_i35  sha256:1e2f2b3f349bf5d1
+-- ATLAS-STUB-BEGIN: sp_4n_plus_15_integral.n5_i35  sha256:aa0bc772515cd375
 /-- Atlas table cell `sp_4n_plus_15_integral.n5_i35`: $`\pi_{4n+15}`, $`\pi_{4n+16}` of $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_15_integral/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_4n_plus_15_integral/). -/
 theorem sp_4n_plus_15_integral.n5_i35 :
     Nonempty (Additive (CompactSpPi 5 35) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_4n_plus_15_integral.n5_i35
 
--- ATLAS-STUB-BEGIN: sp_4n_plus_15_integral.n5_i36  sha256:6a26d59faa0e76eb
+-- ATLAS-STUB-BEGIN: sp_4n_plus_15_integral.n5_i36  sha256:57b94a199232f470
 /-- Atlas table cell `sp_4n_plus_15_integral.n5_i36`: $`\pi_{4n+15}`, $`\pi_{4n+16}` of $`\operatorname{Sp}(4)`, $`\operatorname{Sp}(5)`, from their parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_4n_plus_15_integral/). -/
+Value: (Z/2)^4. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_4n_plus_15_integral/). -/
 theorem sp_4n_plus_15_integral.n5_i36 :
     Nonempty (Additive (CompactSpPi 5 36) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_4n_plus_15_integral.n5_i36
 
--- ATLAS-STUB-BEGIN: sp3_degree_29_odd_part.n3_i29  sha256:5e9fa94318409163
+-- ATLAS-STUB-BEGIN: sp3_degree_29_odd_part.n3_i29  sha256:9522456409080d03
 /-- Atlas table cell `sp3_degree_29_odd_part.n3_i29`: The odd part of $`\pi_{29}(\operatorname{Sp}(3))`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/9; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp3_degree_29_odd_part/). -/
+Value: Z/9; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp3_degree_29_odd_part/). -/
 theorem sp3_degree_29_odd_part.n3_i29 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 29)) (Localization.Away (2 : ℤ)) ≃+ ZMod 9) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp3_degree_29_odd_part.n3_i29
 
--- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i30  sha256:b98b31ea3f2e5ee8
+-- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i30  sha256:7ff4afdc8ab95ec8
 /-- Atlas table cell `sp2_degrees_30_to_36_integral.n2_i30`: $`\pi_i(\operatorname{Sp}(2))` for $`30\leq i\leq36`, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/65520 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degrees_30_to_36_integral/). -/
+Value: Z/65520 + Z/8 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp2_degrees_30_to_36_integral/). -/
 theorem sp2_degrees_30_to_36_integral.n2_i30 :
     Nonempty (Additive (CompactSpPi 2 30) ≃+ ZMod 65520 × ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp2_degrees_30_to_36_integral.n2_i30
 
--- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i31  sha256:8758c5c472ceaeda
+-- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i31  sha256:01b55cfa992b6a16
 /-- Atlas table cell `sp2_degrees_30_to_36_integral.n2_i31`: $`\pi_i(\operatorname{Sp}(2))` for $`30\leq i\leq36`, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degrees_30_to_36_integral/). -/
+Value: (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp2_degrees_30_to_36_integral/). -/
 theorem sp2_degrees_30_to_36_integral.n2_i31 :
     Nonempty (Additive (CompactSpPi 2 31) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp2_degrees_30_to_36_integral.n2_i31
 
--- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i32  sha256:b0a1fe37937ba95d
+-- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i32  sha256:59b070276e15056e
 /-- Atlas table cell `sp2_degrees_30_to_36_integral.n2_i32`: $`\pi_i(\operatorname{Sp}(2))` for $`30\leq i\leq36`, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degrees_30_to_36_integral/). -/
+Value: Z/8 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp2_degrees_30_to_36_integral/). -/
 theorem sp2_degrees_30_to_36_integral.n2_i32 :
     Nonempty (Additive (CompactSpPi 2 32) ≃+ ZMod 8 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp2_degrees_30_to_36_integral.n2_i32
 
--- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i33  sha256:391c4d653f0033e4
+-- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i33  sha256:6480795e4e52d3b6
 /-- Atlas table cell `sp2_degrees_30_to_36_integral.n2_i33`: $`\pi_i(\operatorname{Sp}(2))` for $`30\leq i\leq36`, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/120 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degrees_30_to_36_integral/). -/
+Value: Z/120 + Z/4 + (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp2_degrees_30_to_36_integral/). -/
 theorem sp2_degrees_30_to_36_integral.n2_i33 :
     Nonempty (Additive (CompactSpPi 2 33) ≃+ ZMod 120 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp2_degrees_30_to_36_integral.n2_i33
 
--- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i34  sha256:b58c8f60c0eaa0b3
+-- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i34  sha256:10dfc159b6755a93
 /-- Atlas table cell `sp2_degrees_30_to_36_integral.n2_i34`: $`\pi_i(\operatorname{Sp}(2))` for $`30\leq i\leq36`, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2040 + Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degrees_30_to_36_integral/). -/
+Value: Z/2040 + Z/4 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp2_degrees_30_to_36_integral/). -/
 theorem sp2_degrees_30_to_36_integral.n2_i34 :
     Nonempty (Additive (CompactSpPi 2 34) ≃+ ZMod 2040 × ZMod 4 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp2_degrees_30_to_36_integral.n2_i34
 
--- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i35  sha256:5d79103727092aa4
+-- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i35  sha256:4c0a0e45987bb774
 /-- Atlas table cell `sp2_degrees_30_to_36_integral.n2_i35`: $`\pi_i(\operatorname{Sp}(2))` for $`30\leq i\leq36`, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degrees_30_to_36_integral/). -/
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp2_degrees_30_to_36_integral/). -/
 theorem sp2_degrees_30_to_36_integral.n2_i35 :
     Nonempty (Additive (CompactSpPi 2 35) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp2_degrees_30_to_36_integral.n2_i35
 
--- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i36  sha256:5eec15164c5ba4cf
+-- ATLAS-STUB-BEGIN: sp2_degrees_30_to_36_integral.n2_i36  sha256:7508b7c25c51a7a4
 /-- Atlas table cell `sp2_degrees_30_to_36_integral.n2_i36`: $`\pi_i(\operatorname{Sp}(2))` for $`30\leq i\leq36`, from the primary parts.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp2_degrees_30_to_36_integral/). -/
+Value: Z/12 + (Z/2)^5. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp2_degrees_30_to_36_integral/). -/
 theorem sp2_degrees_30_to_36_integral.n2_i36 :
     Nonempty (Additive (CompactSpPi 2 36) ≃+ ZMod 12 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp2_degrees_30_to_36_integral.n2_i36
 
--- ATLAS-STUB-BEGIN: sp3_degrees_30_to_35_odd_part.n3_i30  sha256:44c2c3a5829efa4f
+-- ATLAS-STUB-BEGIN: sp3_degrees_30_to_35_odd_part.n3_i30  sha256:ad0a3aa3e285fa14
 /-- Atlas table cell `sp3_degrees_30_to_35_odd_part.n3_i30`: The odd parts of $`\pi_i(\operatorname{Sp}(3))`, $`i=30,31,32,35`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/135135; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp3_degrees_30_to_35_odd_part/). -/
+Value: Z/135135; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp3_degrees_30_to_35_odd_part/). -/
 theorem sp3_degrees_30_to_35_odd_part.n3_i30 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 30)) (Localization.Away (2 : ℤ)) ≃+ ZMod 135135) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp3_degrees_30_to_35_odd_part.n3_i30
 
--- ATLAS-STUB-BEGIN: sp3_degrees_30_to_35_odd_part.n3_i31  sha256:e9c2d7941de66eb1
+-- ATLAS-STUB-BEGIN: sp3_degrees_30_to_35_odd_part.n3_i31  sha256:dea27a83b6b94dc1
 /-- Atlas table cell `sp3_degrees_30_to_35_odd_part.n3_i31`: The odd parts of $`\pi_i(\operatorname{Sp}(3))`, $`i=30,31,32,35`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp3_degrees_30_to_35_odd_part/). -/
+Value: Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp3_degrees_30_to_35_odd_part/). -/
 theorem sp3_degrees_30_to_35_odd_part.n3_i31 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 31)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp3_degrees_30_to_35_odd_part.n3_i31
 
--- ATLAS-STUB-BEGIN: sp3_degrees_30_to_35_odd_part.n3_i32  sha256:202dba8bfdd03072
+-- ATLAS-STUB-BEGIN: sp3_degrees_30_to_35_odd_part.n3_i32  sha256:658291fa3845d949
 /-- Atlas table cell `sp3_degrees_30_to_35_odd_part.n3_i32`: The odd parts of $`\pi_i(\operatorname{Sp}(3))`, $`i=30,31,32,35`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp3_degrees_30_to_35_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp3_degrees_30_to_35_odd_part/). -/
 theorem sp3_degrees_30_to_35_odd_part.n3_i32 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 32)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp3_degrees_30_to_35_odd_part.n3_i32
 
--- ATLAS-STUB-BEGIN: sp3_degrees_30_to_35_odd_part.n3_i35  sha256:89f40ca0e1e24998
+-- ATLAS-STUB-BEGIN: sp3_degrees_30_to_35_odd_part.n3_i35  sha256:bc5bc0ca882346da
 /-- Atlas table cell `sp3_degrees_30_to_35_odd_part.n3_i35`: The odd parts of $`\pi_i(\operatorname{Sp}(3))`, $`i=30,31,32,35`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp3_degrees_30_to_35_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp3_degrees_30_to_35_odd_part/). -/
 theorem sp3_degrees_30_to_35_odd_part.n3_i35 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 35)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp3_degrees_30_to_35_odd_part.n3_i35
 
--- ATLAS-STUB-BEGIN: sp_3_4_degrees_35_36_odd_part.n3_i36  sha256:bb1214e8ad74483e
+-- ATLAS-STUB-BEGIN: sp_3_4_degrees_35_36_odd_part.n3_i36  sha256:df6cd0c3a5d11399
 /-- Atlas table cell `sp_3_4_degrees_35_36_odd_part.n3_i36`: No odd torsion in $`\pi_{35}(\operatorname{Sp}(4))`, $`\pi_{36}(\operatorname{Sp}(3))`, $`\pi_{36}(\operatorname{Sp}(4))`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_3_4_degrees_35_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_3_4_degrees_35_36_odd_part/). -/
 theorem sp_3_4_degrees_35_36_odd_part.n3_i36 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 36)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_3_4_degrees_35_36_odd_part.n3_i36
 
--- ATLAS-STUB-BEGIN: sp_3_4_degrees_35_36_odd_part.n4_i35  sha256:c50d11ea0053b930
+-- ATLAS-STUB-BEGIN: sp_3_4_degrees_35_36_odd_part.n4_i35  sha256:146367b1746f5582
 /-- Atlas table cell `sp_3_4_degrees_35_36_odd_part.n4_i35`: No odd torsion in $`\pi_{35}(\operatorname{Sp}(4))`, $`\pi_{36}(\operatorname{Sp}(3))`, $`\pi_{36}(\operatorname{Sp}(4))`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_3_4_degrees_35_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_3_4_degrees_35_36_odd_part/). -/
 theorem sp_3_4_degrees_35_36_odd_part.n4_i35 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 4 35)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_3_4_degrees_35_36_odd_part.n4_i35
 
--- ATLAS-STUB-BEGIN: sp_3_4_degrees_35_36_odd_part.n4_i36  sha256:5ca2df2c3e77c2a8
+-- ATLAS-STUB-BEGIN: sp_3_4_degrees_35_36_odd_part.n4_i36  sha256:d72d4a5fea6e49a2
 /-- Atlas table cell `sp_3_4_degrees_35_36_odd_part.n4_i36`: No odd torsion in $`\pi_{35}(\operatorname{Sp}(4))`, $`\pi_{36}(\operatorname{Sp}(3))`, $`\pi_{36}(\operatorname{Sp}(4))`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_3_4_degrees_35_36_odd_part/). -/
+Value: 0; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_3_4_degrees_35_36_odd_part/). -/
 theorem sp_3_4_degrees_35_36_odd_part.n4_i36 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 4 36)) (Localization.Away (2 : ℤ)) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_3_4_degrees_35_36_odd_part.n4_i36
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i17  sha256:9a020fc6cf83918c
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i17  sha256:7aa11b83ad523be2
 /-- Atlas table cell `mimura_toda_1964_sp_3_4.n3_i17`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp_3_4/). -/
 theorem mimura_toda_1964_sp_3_4.n3_i17 :
     Nonempty (Additive (CompactSpPi 3 17) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n3_i17
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i18  sha256:67a9f2d03140bf15
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i18  sha256:ac6815c44446c67b
 /-- Atlas table cell `mimura_toda_1964_sp_3_4.n3_i18`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/15120. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+Value: Z/15120. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp_3_4/). -/
 theorem mimura_toda_1964_sp_3_4.n3_i18 :
     Nonempty (Additive (CompactSpPi 3 18) ≃+ ZMod 15120) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n3_i18
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i19  sha256:ed08cf583d2f8ef1
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i19  sha256:8ababbd1f92f1c74
 /-- Atlas table cell `mimura_toda_1964_sp_3_4.n3_i19`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp_3_4/). -/
 theorem mimura_toda_1964_sp_3_4.n3_i19 :
     Nonempty (Additive (CompactSpPi 3 19) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n3_i19
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i20  sha256:b0c38d6018bd3b57
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i20  sha256:ccdbb730cad48ed0
 /-- Atlas table cell `mimura_toda_1964_sp_3_4.n3_i20`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp_3_4/). -/
 theorem mimura_toda_1964_sp_3_4.n3_i20 :
     Nonempty (Additive (CompactSpPi 3 20) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n3_i20
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i21  sha256:747cd086f7f66ebb
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i21  sha256:13db28acc7768153
 /-- Atlas table cell `mimura_toda_1964_sp_3_4.n3_i21`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+Value: Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp_3_4/). -/
 theorem mimura_toda_1964_sp_3_4.n3_i21 :
     Nonempty (Additive (CompactSpPi 3 21) ≃+ ZMod 12 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n3_i21
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i22  sha256:4866e352175d258a
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i22  sha256:12be5dfb7e9a6c30
 /-- Atlas table cell `mimura_toda_1964_sp_3_4.n3_i22`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/332640 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+Value: Z/332640 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp_3_4/). -/
 theorem mimura_toda_1964_sp_3_4.n3_i22 :
     Nonempty (Additive (CompactSpPi 3 22) ≃+ ZMod 332640 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n3_i22
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i23  sha256:b84a7228e5b6cf82
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n3_i23  sha256:5d53bd94b2e3d98c
 /-- Atlas table cell `mimura_toda_1964_sp_3_4.n3_i23`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp_3_4/). -/
 theorem mimura_toda_1964_sp_3_4.n3_i23 :
     Nonempty (Additive (CompactSpPi 3 23) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n3_i23
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n4_i21  sha256:604e155810da510d
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n4_i21  sha256:bc197465c0350287
 /-- Atlas table cell `mimura_toda_1964_sp_3_4.n4_i21`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+Value: Z/6 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp_3_4/). -/
 theorem mimura_toda_1964_sp_3_4.n4_i21 :
     Nonempty (Additive (CompactSpPi 4 21) ≃+ ZMod 6 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n4_i21
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n4_i22  sha256:233c38a4aff59e8a
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n4_i22  sha256:705aa96e77e6ac47
 /-- Atlas table cell `mimura_toda_1964_sp_3_4.n4_i22`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/19958400. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+Value: Z/19958400. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp_3_4/). -/
 theorem mimura_toda_1964_sp_3_4.n4_i22 :
     Nonempty (Additive (CompactSpPi 4 22) ≃+ ZMod 19958400) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n4_i22
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n4_i23  sha256:1ba561f40ad5de2f
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n4_i23  sha256:fa917d332117ff68
 /-- Atlas table cell `mimura_toda_1964_sp_3_4.n4_i23`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp_3_4/). -/
 theorem mimura_toda_1964_sp_3_4.n4_i23 :
     Nonempty (Additive (CompactSpPi 4 23) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n4_i23
 
--- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n4_i24  sha256:f0abece5aad12571
+-- ATLAS-STUB-BEGIN: mimura_toda_1964_sp_3_4.n4_i24  sha256:a3718a84e21ac753
 /-- Atlas table cell `mimura_toda_1964_sp_3_4.n4_i24`: $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 17 to 24 (Mimura–Toda 1964).
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/sp/t/mimura_toda_1964_sp_3_4/). -/
+Value: (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/mimura_toda_1964_sp_3_4/). -/
 theorem mimura_toda_1964_sp_3_4.n4_i24 :
     Nonempty (Additive (CompactSpPi 4 24) ≃+ ZMod 2 × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mimura_toda_1964_sp_3_4.n4_i24
 
--- ATLAS-STUB-BEGIN: sp_3_4_degrees_33_34_odd_part.n3_i33  sha256:cb4380897407bba3
+-- ATLAS-STUB-BEGIN: sp_3_4_degrees_33_34_odd_part.n3_i33  sha256:ba487e8dc6d30070
 /-- Atlas table cell `sp_3_4_degrees_33_34_odd_part.n3_i33`: Odd parts of $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 33 and 34.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_3_4_degrees_33_34_odd_part/). -/
+Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_3_4_degrees_33_34_odd_part/). -/
 theorem sp_3_4_degrees_33_34_odd_part.n3_i33 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_3_4_degrees_33_34_odd_part.n3_i33
 
--- ATLAS-STUB-BEGIN: sp_3_4_degrees_33_34_odd_part.n3_i34  sha256:df50f2469b956b0d
+-- ATLAS-STUB-BEGIN: sp_3_4_degrees_33_34_odd_part.n3_i34  sha256:3257458c7bf8cbfd
 /-- Atlas table cell `sp_3_4_degrees_33_34_odd_part.n3_i34`: Odd parts of $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 33 and 34.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/208845 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_3_4_degrees_33_34_odd_part/). -/
+Value: Z/208845 + Z/3; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_3_4_degrees_33_34_odd_part/). -/
 theorem sp_3_4_degrees_33_34_odd_part.n3_i34 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 208845 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_3_4_degrees_33_34_odd_part.n3_i34
 
--- ATLAS-STUB-BEGIN: sp_3_4_degrees_33_34_odd_part.n4_i33  sha256:f7bb5b75636d8ffc
+-- ATLAS-STUB-BEGIN: sp_3_4_degrees_33_34_odd_part.n4_i33  sha256:a9caa04ff9aa78b8
 /-- Atlas table cell `sp_3_4_degrees_33_34_odd_part.n4_i33`: Odd parts of $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 33 and 34.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_3_4_degrees_33_34_odd_part/). -/
+Value: (Z/3)^2; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_3_4_degrees_33_34_odd_part/). -/
 theorem sp_3_4_degrees_33_34_odd_part.n4_i33 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 4 33)) (Localization.Away (2 : ℤ)) ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_3_4_degrees_33_34_odd_part.n4_i33
 
--- ATLAS-STUB-BEGIN: sp_3_4_degrees_33_34_odd_part.n4_i34  sha256:f5fdf8642466b2b0
+-- ATLAS-STUB-BEGIN: sp_3_4_degrees_33_34_odd_part.n4_i34  sha256:6ad595e4188f19e1
 /-- Atlas table cell `sp_3_4_degrees_33_34_odd_part.n4_i34`: Odd parts of $`\operatorname{Sp}(3)` and $`\operatorname{Sp}(4)`, degrees 33 and 34.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/6891885; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp_3_4_degrees_33_34_odd_part/). -/
+Value: Z/6891885; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp_3_4_degrees_33_34_odd_part/). -/
 theorem sp_3_4_degrees_33_34_odd_part.n4_i34 :
     Nonempty (TensorProduct ℤ (Additive (CompactSpPi 4 34)) (Localization.Away (2 : ℤ)) ≃+ ZMod 6891885) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_3_4_degrees_33_34_odd_part.n4_i34
 
--- ATLAS-STUB-BEGIN: sp3_degree_29_two_part_order.n3_i29  sha256:845cdc9b21b4eb8f
+-- ATLAS-STUB-BEGIN: sp3_degree_29_two_part_order.n3_i29  sha256:2bdbdeca91e3094b
 /-- Atlas table cell `sp3_degree_29_two_part_order.n3_i29`: The order of $`\pi_{29}(\operatorname{Sp}(3))` at the prime 2.
 Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: ? (2-primary torsion of order 2^5); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/sp/t/sp3_degree_29_two_part_order/). -/
+Value: ? (2-primary torsion of order 2^5); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp3_degree_29_two_part_order/). -/
 theorem sp3_degree_29_two_part_order.n3_i29 :
     Nat.card (TensorProduct ℤ (Additive (CompactSpPi 3 29)) ℤ_[2]) = 2 ^ 5 := by
 -- ATLAS-PROOF (human-owned below this line)

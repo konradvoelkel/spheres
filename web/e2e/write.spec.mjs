@@ -22,7 +22,7 @@ test("corrections: an open entry has a button to the form, prefilled with the en
   // no TeX left raw, in the locators of the sources either
   expect(await page.locator("main").evaluate((m) => m.innerText.includes("$"))).toBe(false);
   // every entry's page: an open one has the button (none is open since 2026-12-22, and the page says so), a settled one the link
-  const { errata } = await (await request.get("/atlas.json")).json();
+  const { errata } = await (await request.get("/data/atlas.json")).json();
   const open = errata.filter((e) => e.resolution.state === "open").length;
   if (!open) await expect(page.locator("main")).toContainText("No entry is open at the moment.");
   for (const e of errata) {
@@ -202,7 +202,7 @@ test("a submission that names no item, but a word JavaScript knows, hides no oth
 test("the form accepts the stable column it was opened from (n=inf), and still refuses what is no index", async ({
   page,
 }) => {
-  await page.goto("/su/#cell=inf_3");
+  await page.goto("/classical-su/#cell=inf_3");
   await page.locator("#drawer a", { hasText: "Add information" }).click();
   await expect(page).toHaveURL(/\/contribute\/\?/);
   const target = page.locator("#f-target");
@@ -225,7 +225,7 @@ test("an accepted submission links what it became: an effort, a tool, a problem,
   page,
   request,
 }) => {
-  const atlas = await (await request.get("/atlas.json")).json();
+  const atlas = await (await request.get("/data/atlas.json")).json();
   const effort = atlas.efforts.find((ef) => ef.kind !== "tool");
   const tool = atlas.efforts.find((ef) => ef.kind === "tool");
   const settled = (p) => ["proved", "refuted"].includes(p.status);

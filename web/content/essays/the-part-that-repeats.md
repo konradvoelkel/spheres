@@ -73,7 +73,7 @@ $$
 
 The sum counts the maps from a set of $k$ elements onto a set of $j$ elements. For $k=n$ it is $n!$, and we find the old result that $\pi_{2n}(\operatorname{SU}(n))\cong\mathbb{Z}/n!$, here at the prime $p$.
 
-This is a strong test of our [table of $\operatorname{SU}(n)$](/su/), as the formula knows nothing of how the table was made. For $p=3,5,7$ and $2\leq n\leq12$ the cyclic group $\mathbb{Z}/p^e$ is a summand of $\pi_{2k}(\operatorname{SU}(n))$ in every case that the table has. In the first degrees the two agree. The first further summands at the prime 3 come, for example, with $\pi_{16}(\operatorname{SU}(2))$ and $\pi_{16}(\operatorname{SU}(3))$.
+This is a strong test of our [table of $\operatorname{SU}(n)$](/classical-su/), as the formula knows nothing of how the table was made. For $p=3,5,7$ and $2\leq n\leq12$ the cyclic group $\mathbb{Z}/p^e$ is a summand of $\pi_{2k}(\operatorname{SU}(n))$ in every case that the table has. In the first degrees the two agree. The first further summands at the prime 3 come, for example, with $\pi_{16}(\operatorname{SU}(2))$ and $\pi_{16}(\operatorname{SU}(3))$.
 
 And the formula goes on for ever. It shows elements of high order that no table will reach. Davis and Sun derived from it that some homotopy group of $\operatorname{SU}(n)$ has an element of order [@DavisSun2007, Theorem 1.1, p. 2]
 

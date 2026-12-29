@@ -191,6 +191,6 @@ A cell has an address of its own: the page of its atlas with `#cell=` and the ce
 | $\pi^s_{19}$ | `/classical-stable/#cell=_.19` |
 | $\pi_{6,4}(S^{3,2})$ | `/motivic-unstable/#cell=3.2_6.4` |
 | $\pi_{6,4}(\mathbb{1})$, stem $6$ and weight $4$ | `/motivic-stable/#cell=_.6.4` |
-| $\pi_{1}(\operatorname{SO}(2))$ | `/so/#cell=2_1` |
+| $\pi_{1}(\operatorname{SO}(2))$ | `/classical-so/#cell=2_1` |
 
 A base other than the one the atlas opens on goes before the `#`, as `?base=` with the base's identifier, for instance `/motivic-stable/?base=R#cell=_.0.0`. "Cite this cell" in the drawer gives the full address.

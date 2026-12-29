@@ -33,7 +33,7 @@ const FIND_GROUP =
       su: groupRange("classical_su"),
       so: groupRange("classical_so"),
       sp: groupRange("classical_sp"),
-      exceptional: { i: ranges("exceptional").x },
+      exceptional: { i: ranges("classical_exceptional").x },
       spheres: { motivic: pagesOf("motivic_unstable"), c2: pagesOf("c2_unstable") },
     }),
   ) +
@@ -122,7 +122,7 @@ page("/", {
           "algebraic topology",
         ],
         distribution: [
-          download("/atlas.json", "The whole atlas: entries, families, rules, maps, references, techniques"),
+          download("/data/atlas.json", "The whole atlas: entries, families, rules, maps, references, techniques"),
           download("/data/cells.json", "Every cell of every atlas with its values and sources"),
         ],
       },

@@ -19,7 +19,7 @@ const T = (s) => tex(s, false, WHERE);
 
 // ---- the values: cells of the compact atlases, integral and at 2 and 3
 const CELLS = new Map();
-for (const aid of ["classical_su", "classical_so", "classical_sp", "exceptional"])
+for (const aid of ["classical_su", "classical_so", "classical_sp", "classical_exceptional"])
   for (const pg of atlases[aid].pages) for (const c of pg.cells) CELLS.set(`${aid} ${c.target.n} ${c.source.i}`, c);
 
 /** π_i of a compact group for i ≥ 2, as knownSum wants it; only proved values count. */
@@ -46,7 +46,7 @@ function valueHtml(v) {
 
 // The split forms are on the C₂ floor as well: weight 0 there is the homotopy of K. The two must agree.
 for (const form of EXCEPTIONAL.forms.filter((f) => f.split)) {
-  const pg = atlases.c2_exceptional.pages.find((p) => p.key === String(form.compact.n));
+  const pg = atlases.c2_exceptional.pages.find((p) => p.target.n === form.compact.n);
   for (const c of pg.cells.filter((x) => x.source.b === 0 && x.source.a >= 1)) {
     const there = c.view.sections.C2;
     const here = homotopy(form, c.source.a).integral;
@@ -67,7 +67,12 @@ const TYPES = [2, 4, 6, 7, 8].map((n) => ({
   n,
   tex: compactName(n),
   forms: [
-    { name: compactName(n), subgroup: compactName(n), factors: [{ atlas: "exceptional", n }], compactForm: true },
+    {
+      name: compactName(n),
+      subgroup: compactName(n),
+      factors: [{ atlas: "classical_exceptional", n }],
+      compactForm: true,
+    },
     ...EXCEPTIONAL.forms.filter((f) => f.compact.n === n),
   ],
 }));

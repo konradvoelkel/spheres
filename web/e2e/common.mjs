@@ -59,7 +59,7 @@ export const LIVE = !!process.env.SMOKE_BASE_URL;
 // The marks "proved in Lean" come from the axiom audit (build/lean-audit.json, written by the Lean build; the build copies
 // it into dist/). CI's site job has no Lean build, so its tree has no audit and the tests of those marks skip there;
 // check.sh and the live site have it.
-export const NO_AUDIT = !LIVE && !existsSync("dist/lean-audit.json");
+export const NO_AUDIT = !LIVE && !existsSync("dist/data/lean-audit.json");
 
 export const NO_AUDIT_WHY = "no Lean audit in this build (build/lean-audit.json comes from the Lean build)";
 

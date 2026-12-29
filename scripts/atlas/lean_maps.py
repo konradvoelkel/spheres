@@ -381,7 +381,7 @@ def map_statement(
         raise Unexpressible(
             f"index {ctx.fld} clashes with the base field", "name"
         )
-    one = (fk == "exceptional" or m.id in ONE_GROUP) and re.fullmatch(
+    one = (fk == "classical_exceptional" or m.id in ONE_GROUP) and re.fullmatch(
         r"n == (\d+)(?: and (.+))?", mr.where
     )
     where, target = _one_row(mr, m.kind, fk)

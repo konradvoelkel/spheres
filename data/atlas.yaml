@@ -74,7 +74,7 @@ atlases:
   - id: classical_su
     label: Special unitary groups
     kind: classical_su
-    path: su
+    path: classical-su
     description: >-
       Homotopy groups $\pi_i(\operatorname{SU}(n))$ of the special unitary groups at the identity; for $i\geq2$ they are those of
       $\operatorname{U}(n)$. The row $n=\infty$ is the stable group $\operatorname{SU}=\bigcup_n\operatorname{SU}(n)$.
@@ -83,7 +83,7 @@ atlases:
   - id: classical_so
     label: Rotation groups
     kind: classical_so
-    path: so
+    path: classical-so
     description: >-
       Homotopy groups $\pi_i(\operatorname{SO}(n))$ of the rotation groups at the identity; for $i\geq2$ they are those of
       $\operatorname{Spin}(n)$. The row $n=\infty$ is the stable group $\operatorname{SO}=\bigcup_n\operatorname{SO}(n)$.
@@ -92,16 +92,16 @@ atlases:
   - id: classical_sp
     label: Symplectic groups
     kind: classical_sp
-    path: sp
+    path: classical-sp
     description: >-
       Homotopy groups $\pi_i(\operatorname{Sp}(n))$ of the compact symplectic groups at the identity. The row $n=\infty$ is the stable
       group $\operatorname{Sp}=\bigcup_n\operatorname{Sp}(n)$.
     bases: [integral, two_primary]
     display: {n_min: 1, n_max: 6, i_min: 1, i_max: 36}
-  - id: exceptional
+  - id: classical_exceptional
     label: Exceptional groups
-    kind: exceptional
-    path: exceptional
+    kind: classical_exceptional
+    path: classical-exceptional
     description: >-
       Homotopy groups $\pi_i(G)$ of the compact, simply connected exceptional groups $G_2$, $F_4$, $E_6$, $E_7$, $E_8$; one row per group, named by its
       rank.
@@ -1821,7 +1821,7 @@ vocabularies:
     - id: eval_g2
       label: Evaluation at a vector
       kind: evaluation
-      from: exceptional
+      from: classical_exceptional
       to: classical_unstable
       requires_property: null
       to_base: integral
@@ -1833,7 +1833,7 @@ vocabularies:
       label: Inclusion
       kind: inclusion
       from: classical_su
-      to: exceptional
+      to: classical_exceptional
       requires_property: null
       to_base: integral
       description: >-
@@ -1843,7 +1843,7 @@ vocabularies:
     - id: g2_in_spin7
       label: Inclusion
       kind: inclusion
-      from: exceptional
+      from: classical_exceptional
       to: classical_so
       requires_property: null
       to_base: integral
@@ -1855,7 +1855,7 @@ vocabularies:
       label: Inclusion
       kind: inclusion
       from: classical_so
-      to: exceptional
+      to: classical_exceptional
       requires_property: null
       to_base: integral
       description: >-
@@ -1888,7 +1888,7 @@ vocabularies:
       label: Complex realization
       kind: complex_betti
       from: motivic_exceptional
-      to: exceptional
+      to: classical_exceptional
       requires_property: complex_embedding
       to_base: integral
       description: >-
@@ -2064,7 +2064,7 @@ vocabularies:
       label: Underlying
       kind: underlying
       from: c2_exceptional
-      to: exceptional
+      to: classical_exceptional
       requires_property: null
       to_base: integral
       description: >-
@@ -14804,7 +14804,7 @@ sequences:
     where: i >= 1
     terms:
       - {atlas: classical_su, target: {n: 3}, source: {i: i}, map: i_*}
-      - {atlas: exceptional, target: {n: 2}, source: {i: i}, map: p_*}
+      - {atlas: classical_exceptional, target: {n: 2}, source: {i: i}, map: p_*}
       - {atlas: classical_unstable, target: {n: 6}, source: {i: i}, map: \Delta}
     shift: {i: -1}
     base: {id: integral}
@@ -14826,7 +14826,7 @@ sequences:
     params: [i]
     where: i >= 2
     terms:
-      - {atlas: exceptional, target: {n: 2}, source: {i: i}, map: i_*}
+      - {atlas: classical_exceptional, target: {n: 2}, source: {i: i}, map: i_*}
       - {atlas: classical_so, target: {n: 7}, source: {i: i}, map: p_*}
       - {atlas: classical_unstable, target: {n: 7}, source: {i: i}, map: \Delta}
     shift: {i: -1}
@@ -49021,7 +49021,7 @@ tables:
       - {target: {n: 4}, source: {i: 22}, value: {latex: '\mathbb{Z}/2640\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/2640 + Z/4 + (Z/2)^2'}}
       - {target: {n: 4}, source: {i: 23}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/24 + (Z/2)^4'}}
   - id: mimura_1967_exceptional
-    atlas: exceptional
+    atlas: classical_exceptional
     title: '$\pi_i(G_2)$ for $i\leq22$ and $\pi_i(F_4)$ for $i\leq21$ (Mimura 1967)'
     base: {id: integral}
     level: sections
@@ -49088,7 +49088,7 @@ tables:
       - {target: {n: 4}, source: {i: 20}, value: {latex: '0', plain: '0'}}
       - {target: {n: 4}, source: {i: 21}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
   - id: g2_degree_23
-    atlas: exceptional
+    atlas: classical_exceptional
     title: '$\pi_{23}(G_2)$ (Miyauchi–Mukai–Ohara 2018)'
     base: {id: integral}
     level: sections
@@ -49112,7 +49112,7 @@ tables:
     cells:
       - {target: {n: 2}, source: {i: 23}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
   - id: g2_degree_25
-    atlas: exceptional
+    atlas: classical_exceptional
     title: '$\pi_{25}(G_2)$, from its primary parts'
     base: {id: integral}
     level: sections
@@ -49148,7 +49148,7 @@ tables:
     cells:
       - {target: {n: 2}, source: {i: 25}, value: {latex: '\mathbb{Z}/224\oplus\mathbb{Z}/2', plain: 'Z/224 + Z/2'}}
   - id: g2_degrees_26_28_integral
-    atlas: exceptional
+    atlas: classical_exceptional
     title: '$\pi_{26}(G_2)$ and $\pi_{28}(G_2)$, from the primary parts'
     base: {id: integral}
     level: sections
@@ -49176,7 +49176,7 @@ tables:
       - {target: {n: 2}, source: {i: 26}, value: {latex: '\mathbb{Z}/43680\oplus\mathbb{Z}/6', plain: 'Z/43680 + Z/6'}}
       - {target: {n: 2}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
   - id: f4_degree_23
-    atlas: exceptional
+    atlas: classical_exceptional
     title: '$\pi_{23}(F_4)$, from Mimura and the extension for $G_2$'
     base: {id: integral}
     level: sections
@@ -49206,7 +49206,7 @@ tables:
     cells:
       - {target: {n: 4}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/4', plain: 'Z + Z/4'}}
   - id: mimura_1967_f4_22
-    atlas: exceptional
+    atlas: classical_exceptional
     title: '$\pi_{22}(F_4)$ is $\mathbb{Z}/9$ or $\mathbb{Z}/27$ (Mimura 1967)'
     base: {id: two_primary}
     level: sections
@@ -49229,7 +49229,7 @@ tables:
     cells:
       - {target: {n: 4}, source: {i: 22}, value: {latex: '0', plain: '0'}}
   - id: e6_integral_from_primary_parts
-    atlas: exceptional
+    atlas: classical_exceptional
     title: '$E_6$ in degrees 10 to 22, from its primary parts'
     base: {id: integral}
     level: sections
@@ -49275,7 +49275,7 @@ tables:
       - {target: {n: 6}, source: {i: 21}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}}
       - {target: {n: 6}, source: {i: 22}, value: {latex: '\mathbb{Z}/27\oplus\mathbb{Z}/3', plain: 'Z/27 + Z/3'}}
   - id: yang_2026_g2
-    atlas: exceptional
+    atlas: classical_exceptional
     title: '2-primary components of $\pi_i(G_2)$ for $i=25,26,28$ (Yang et al. 2026)'
     base: {id: two_primary}
     level: sections
@@ -50493,7 +50493,7 @@ tables:
       - {target: {n: 26}, source: {i: 26}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}}
       - {target: {n: 27}, source: {i: 26}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
   - id: kachi_1968_e678_two_primary
-    atlas: exceptional
+    atlas: classical_exceptional
     title: '2-primary parts of $\pi_i(E_6)$, $\pi_i(E_7)$, $\pi_i(E_8)$ (Kachi 1968)'
     base: {id: two_primary}
     level: sections
@@ -50591,7 +50591,7 @@ tables:
       - {target: {n: 8}, source: {i: 27}, value: {latex: '\mathbb{Z}_{2}', plain: 'Z_2'}}
       - {target: {n: 8}, source: {i: 28}, value: {latex: '0', plain: '0'}}
   - id: bott_samelson_e678_low
-    atlas: exceptional
+    atlas: classical_exceptional
     title: 'The first homotopy groups of $E_6$, $E_7$, $E_8$ (Bott–Samelson)'
     base: {id: integral}
     level: sections
@@ -50649,7 +50649,7 @@ tables:
       - {target: {n: 8}, source: {i: 14}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 15}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
   - id: mimura_toda_1991_e7_e8_low
-    atlas: exceptional
+    atlas: classical_exceptional
     title: '$E_7$ in degrees 12–15 and $E_8$ in degrees 16–22 (Mimura–Toda 1991)'
     base: {id: integral}
     level: sections
@@ -50690,7 +50690,7 @@ tables:
       - {target: {n: 8}, source: {i: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
       - {target: {n: 8}, source: {i: 22}, value: {latex: '0', plain: '0'}}
   - id: kachi_mimura_1999_f4_22
-    atlas: exceptional
+    atlas: classical_exceptional
     title: '$\pi_{22}(F_4)$ (Kachi–Mimura 1999 with Mimura 1967)'
     base: {id: integral}
     level: sections
@@ -50714,7 +50714,7 @@ tables:
     cells:
       - {target: {n: 4}, source: {i: 22}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}}
   - id: kachi_mimura_1999_three_primary
-    atlas: exceptional
+    atlas: classical_exceptional
     title: '3-primary parts of $G_2$ to $E_8$ (Kachi–Mimura 1999)'
     base: {id: three_primary}
     level: sections
@@ -50898,7 +50898,7 @@ tables:
       - {target: {n: 8}, source: {i: 35}, value: {latex: '\mathbb{Z}_{3}\oplus\mathbb{Z}/3', plain: 'Z_3 + Z/3'}}
       - {target: {n: 8}, source: {i: 36}, value: {latex: '0', plain: '0'}}
   - id: mimura_toda_1970_p_geq_5
-    atlas: exceptional
+    atlas: classical_exceptional
     title: 'Components at the primes $p\geq5$ of $F_4$ and $E_6$ (Mimura–Toda 1970)'
     base: {id: p_geq_5}
     level: sections
@@ -50999,7 +50999,7 @@ tables:
       - {target: {n: 6}, source: {i: 30}, value: {latex: '\mathbb{Z}/25\oplus\mathbb{Z}/11', plain: 'Z/25 + Z/11'}}
       - {target: {n: 6}, source: {i: 31}, value: {latex: '0', plain: '0'}}
   - id: mimura_toda_1970_p_geq_11
-    atlas: exceptional
+    atlas: classical_exceptional
     title: 'Components at the primes $p\geq11$ of $E_7$ and $E_8$ (Mimura–Toda 1970)'
     base: {id: p_geq_11}
     level: sections
@@ -51152,7 +51152,7 @@ tables:
       - {target: {n: 8}, source: {i: 80}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 81}, value: {latex: '0', plain: '0'}}
   - id: mimura_nishida_toda_1977_e7_p_geq_5
-    atlas: exceptional
+    atlas: classical_exceptional
     title: 'Components at the primes $p\geq5$ of $E_7$'
     base: {id: p_geq_5}
     level: sections
@@ -51227,7 +51227,7 @@ tables:
       - {target: {n: 7}, source: {i: 40}, value: {latex: '0', plain: '0'}}
       - {target: {n: 7}, source: {i: 41}, value: {latex: '0', plain: '0'}}
   - id: mimura_nishida_toda_1977_e8_p_geq_7
-    atlas: exceptional
+    atlas: classical_exceptional
     title: 'Components at the primes $p\geq7$ of $E_8$'
     base: {id: p_geq_7}
     level: sections
@@ -51342,7 +51342,7 @@ tables:
       - {target: {n: 8}, source: {i: 80}, value: {latex: '0', plain: '0'}}
       - {target: {n: 8}, source: {i: 81}, value: {latex: '0', plain: '0'}}
   - id: e7_integral_from_primary_parts
-    atlas: exceptional
+    atlas: classical_exceptional
     title: '$E_7$ in degrees 16 to 25, from its primary parts'
     base: {id: integral}
     level: sections
@@ -51379,7 +51379,7 @@ tables:
       - {target: {n: 7}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
       - {target: {n: 7}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
   - id: e8_integral_from_primary_parts
-    atlas: exceptional
+    atlas: classical_exceptional
     title: '$E_8$ in degrees 23 to 28, from its primary parts'
     base: {id: integral}
     level: sections
@@ -62076,18 +62076,18 @@ real_forms:
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: 'The five theorems, the table of Adams and Taïbi and the two remarks of Mimura and Toda read, partly on page images; the proofs were not checked. The three sources agree, but for two misprints in the third. The dimensions add up in every row (E105). That Yokota''s groups are the real points of the simply connected complex groups is his description of them as fixed points'}
     added: '2026-12-25'
     forms:
-      - {name: 'G_{2(2)}', compact: {atlas: exceptional, n: 2}, subgroup: '(\operatorname{Sp}(1)\times\operatorname{Sp}(1))/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 1}, {atlas: classical_sp, n: 1}], quotient: 2, euclidean: 8, index: 2, real_rank: 2, split: true, locator: 'Theorem 1.13.1 (p. 23)'}
-      - {name: 'F_{4(4)}', compact: {atlas: exceptional, n: 4}, subgroup: '(\operatorname{Sp}(1)\times\operatorname{Sp}(3))/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 1}, {atlas: classical_sp, n: 3}], quotient: 2, euclidean: 28, index: 4, real_rank: 4, split: true, locator: 'Theorem 2.14.1 (p. 67)'}
-      - {name: 'F_{4(-20)}', compact: {atlas: exceptional, n: 4}, subgroup: '\operatorname{Spin}(9)', factors: [{atlas: classical_so, n: 9}], euclidean: 16, index: -20, real_rank: 1, locator: 'Theorem 2.14.1 (p. 67)'}
-      - {name: 'E_{6(6)}', compact: {atlas: exceptional, n: 6}, subgroup: '\operatorname{Sp}(4)/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 4}], quotient: 2, euclidean: 42, index: 6, real_rank: 6, split: true, locator: 'Theorem 3.15.1 (p. 105)'}
-      - {name: 'E_{6(2)}', compact: {atlas: exceptional, n: 6}, subgroup: '(\operatorname{Sp}(1)\times\operatorname{SU}(6))/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 1}, {atlas: classical_su, n: 6}], quotient: 2, euclidean: 40, index: 2, real_rank: 4, locator: 'Theorem 3.15.1 (p. 105)'}
-      - {name: 'E_{6(-14)}', compact: {atlas: exceptional, n: 6}, subgroup: '(\operatorname{U}(1)\times\operatorname{Spin}(10))/\mathbb{Z}_4', factors: [{atlas: classical_so, n: 10}], circles: 1, quotient: 4, euclidean: 32, index: -14, real_rank: 2, locator: 'Theorem 3.15.1 (p. 105)'}
-      - {name: 'E_{6(-26)}', compact: {atlas: exceptional, n: 6}, subgroup: 'F_4', factors: [{atlas: exceptional, n: 4}], euclidean: 26, index: -26, real_rank: 2, locator: 'Theorem 3.15.1 (p. 105)'}
-      - {name: 'E_{7(7)}', compact: {atlas: exceptional, n: 7}, subgroup: '\operatorname{SU}(8)/\mathbb{Z}_2', factors: [{atlas: classical_su, n: 8}], quotient: 2, euclidean: 70, index: 7, real_rank: 7, split: true, locator: 'Theorem 4.15.1 (p. 156)'}
-      - {name: 'E_{7(-5)}', compact: {atlas: exceptional, n: 7}, subgroup: '(\operatorname{SU}(2)\times\operatorname{Spin}(12))/\mathbb{Z}_2', factors: [{atlas: classical_su, n: 2}, {atlas: classical_so, n: 12}], quotient: 2, euclidean: 64, index: -5, real_rank: 4, locator: 'Theorem 4.15.1 (p. 156)'}
-      - {name: 'E_{7(-25)}', compact: {atlas: exceptional, n: 7}, subgroup: '(\operatorname{U}(1)\times E_6)/\mathbb{Z}_3', factors: [{atlas: exceptional, n: 6}], circles: 1, quotient: 3, euclidean: 54, index: -25, real_rank: 3, locator: 'Theorem 4.15.1 (p. 156)'}
-      - {name: 'E_{8(8)}', compact: {atlas: exceptional, n: 8}, subgroup: '\operatorname{Spin}(16)/\mathbb{Z}_2', factors: [{atlas: classical_so, n: 16}], quotient: 2, euclidean: 128, index: 8, real_rank: 8, split: true, locator: 'Theorem 5.13.1 (p. 199)'}
-      - {name: 'E_{8(-24)}', compact: {atlas: exceptional, n: 8}, subgroup: '(\operatorname{SU}(2)\times E_7)/\mathbb{Z}_2', factors: [{atlas: classical_su, n: 2}, {atlas: exceptional, n: 7}], quotient: 2, euclidean: 112, index: -24, real_rank: 4, locator: 'Theorem 5.13.1 (p. 199)'}
+      - {name: 'G_{2(2)}', compact: {atlas: classical_exceptional, n: 2}, subgroup: '(\operatorname{Sp}(1)\times\operatorname{Sp}(1))/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 1}, {atlas: classical_sp, n: 1}], quotient: 2, euclidean: 8, index: 2, real_rank: 2, split: true, locator: 'Theorem 1.13.1 (p. 23)'}
+      - {name: 'F_{4(4)}', compact: {atlas: classical_exceptional, n: 4}, subgroup: '(\operatorname{Sp}(1)\times\operatorname{Sp}(3))/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 1}, {atlas: classical_sp, n: 3}], quotient: 2, euclidean: 28, index: 4, real_rank: 4, split: true, locator: 'Theorem 2.14.1 (p. 67)'}
+      - {name: 'F_{4(-20)}', compact: {atlas: classical_exceptional, n: 4}, subgroup: '\operatorname{Spin}(9)', factors: [{atlas: classical_so, n: 9}], euclidean: 16, index: -20, real_rank: 1, locator: 'Theorem 2.14.1 (p. 67)'}
+      - {name: 'E_{6(6)}', compact: {atlas: classical_exceptional, n: 6}, subgroup: '\operatorname{Sp}(4)/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 4}], quotient: 2, euclidean: 42, index: 6, real_rank: 6, split: true, locator: 'Theorem 3.15.1 (p. 105)'}
+      - {name: 'E_{6(2)}', compact: {atlas: classical_exceptional, n: 6}, subgroup: '(\operatorname{Sp}(1)\times\operatorname{SU}(6))/\mathbb{Z}_2', factors: [{atlas: classical_sp, n: 1}, {atlas: classical_su, n: 6}], quotient: 2, euclidean: 40, index: 2, real_rank: 4, locator: 'Theorem 3.15.1 (p. 105)'}
+      - {name: 'E_{6(-14)}', compact: {atlas: classical_exceptional, n: 6}, subgroup: '(\operatorname{U}(1)\times\operatorname{Spin}(10))/\mathbb{Z}_4', factors: [{atlas: classical_so, n: 10}], circles: 1, quotient: 4, euclidean: 32, index: -14, real_rank: 2, locator: 'Theorem 3.15.1 (p. 105)'}
+      - {name: 'E_{6(-26)}', compact: {atlas: classical_exceptional, n: 6}, subgroup: 'F_4', factors: [{atlas: classical_exceptional, n: 4}], euclidean: 26, index: -26, real_rank: 2, locator: 'Theorem 3.15.1 (p. 105)'}
+      - {name: 'E_{7(7)}', compact: {atlas: classical_exceptional, n: 7}, subgroup: '\operatorname{SU}(8)/\mathbb{Z}_2', factors: [{atlas: classical_su, n: 8}], quotient: 2, euclidean: 70, index: 7, real_rank: 7, split: true, locator: 'Theorem 4.15.1 (p. 156)'}
+      - {name: 'E_{7(-5)}', compact: {atlas: classical_exceptional, n: 7}, subgroup: '(\operatorname{SU}(2)\times\operatorname{Spin}(12))/\mathbb{Z}_2', factors: [{atlas: classical_su, n: 2}, {atlas: classical_so, n: 12}], quotient: 2, euclidean: 64, index: -5, real_rank: 4, locator: 'Theorem 4.15.1 (p. 156)'}
+      - {name: 'E_{7(-25)}', compact: {atlas: classical_exceptional, n: 7}, subgroup: '(\operatorname{U}(1)\times E_6)/\mathbb{Z}_3', factors: [{atlas: classical_exceptional, n: 6}], circles: 1, quotient: 3, euclidean: 54, index: -25, real_rank: 3, locator: 'Theorem 4.15.1 (p. 156)'}
+      - {name: 'E_{8(8)}', compact: {atlas: classical_exceptional, n: 8}, subgroup: '\operatorname{Spin}(16)/\mathbb{Z}_2', factors: [{atlas: classical_so, n: 16}], quotient: 2, euclidean: 128, index: 8, real_rank: 8, split: true, locator: 'Theorem 5.13.1 (p. 199)'}
+      - {name: 'E_{8(-24)}', compact: {atlas: classical_exceptional, n: 8}, subgroup: '(\operatorname{SU}(2)\times E_7)/\mathbb{Z}_2', factors: [{atlas: classical_su, n: 2}, {atlas: classical_exceptional, n: 7}], quotient: 2, euclidean: 112, index: -24, real_rank: 4, locator: 'Theorem 5.13.1 (p. 199)'}
   - id: classical_real_forms
     title: The non-compact real forms of the classical groups
     status: proved
@@ -77133,8 +77133,8 @@ notes:
       $18$ to $20$ for $E_7$ at $5$ and $29$ to $32$ for $E_8$ at $7$; $E_7$ and $E_8$ at $3$ are not treated. The lower bounds come from $v_1$-periodic homotopy, the upper ones from maps to spheres.
       The orders in the atlas are still small: $7^4$ in $\pi_{70}(E_8)$, $5^2$ in $\pi_{30}(E_7)$. For $\operatorname{SU}(n)$ with $n>p$ the exact value, $n$, is known only for $n=p+1$ and $n=2p$.
     about:
-      - {atlas: exceptional, target: {n: 7}, source: {i: 30}}
-      - {atlas: exceptional, target: {n: 8}, source: {i: 70}}
+      - {atlas: classical_exceptional, target: {n: 7}, source: {i: 30}}
+      - {atlas: classical_exceptional, target: {n: 8}, source: {i: 70}}
     citations:
       - {ref: DavisTheriault2008, locator: 'Theorem 1.10 with Table 1 (pp. 197–198); Corollary 1.3 (p. 196)', role: original}
     verification:
@@ -79829,7 +79829,7 @@ errata:
       - {ref: MimuraToda1970, locator: 'Table 1 (p. 328)', says: '$K_p(G_2)=S^3\times S^{11}$ for $p\geq7$'}
       - {ref: Furukawa1978, locator: 'Theorem 1.1, the table (p. 71)', says: '$\pi_{25}(\operatorname{SU}(3))=(2)^2+(3)^2+5+7$'}
     about:
-      - {atlas: exceptional, target: {n: 2}, source: {i: 25}}
+      - {atlas: classical_exceptional, target: {n: 2}, source: {i: 25}}
     resolution:
       state: resolved
       text: >-
@@ -79872,7 +79872,7 @@ errata:
       - {ref: MimuraToda1970, locator: 'Table 1 (p. 328) with (1.5) and Theorem 1.1 (p. 318)', says: '$K_{19}(E_8)$ has the factors $B_1(19)=B(3,39)$, $B_{11}(19)=B(23,59)$ and spheres $S^{15},S^{27},S^{35},S^{47}$'}
       - {ref: MimuraToda1970, locator: 'Proposition 3.1 and Theorem 3.2 (p. 324)', says: '$\pi_{2n+1+t}(B_n(p):p)=\mathbb{Z}_{p^2}$ for $t=2i(p-1)-1$, $2\leq i\leq p-1$, else $0$ for $t<2p(p-1)-2$, in the range $t<2(n+1)(p-1)-2$'}
     about:
-      - {atlas: exceptional, target: {n: 8}, source: {i: 74}}
+      - {atlas: classical_exceptional, target: {n: 8}, source: {i: 74}}
     resolution:
       state: resolved
       text: >-
@@ -84081,7 +84081,7 @@ errata:
       - {ref: Mimura1967, locator: '§3, case 2 (p. 148)', says: '$\pi_i(F_4:3)=Z_3\oplus Z_3$ for $i=12$'}
       - {ref: Mimura1967, locator: '(3.11) (p. 149)', says: '$Z_3\oplus Z_3$ for $i=21$'}
     about:
-      - {atlas: exceptional, target: {n: 4}, source: {i: 21}}
+      - {atlas: classical_exceptional, target: {n: 4}, source: {i: 21}}
     resolution:
       state: resolved
       text: >-
@@ -84112,7 +84112,7 @@ errata:
       - {ref: Mimura1967, locator: 'Theorem 8.1 (p. 171)', says: '$\pi_{23}(F_4:2)=G$, with $G\cong Z_4$ or $Z_2\oplus Z_2$'}
       - {ref: Mimura1967, locator: '§1, the table (p. 132)', says: '$\pi_{23}(F_4)=G+\infty$'}
     about:
-      - {atlas: exceptional, target: {n: 4}, source: {i: 23}}
+      - {atlas: classical_exceptional, target: {n: 4}, source: {i: 23}}
     resolution:
       state: resolved
       text: >-
@@ -84175,7 +84175,7 @@ errata:
       - {ref: KachiNagoya1968, locator: '§1 (p. 109)', says: 'the rank of $\pi_q(G)$ is the number of generators of $H^*(G;k)$ of degree $q$'}
       - {ref: KachiNagoya1968, locator: 'Proposition 4.4 (p. 132)', says: '$\pi_{23}(E_7:2)=Z+Z_2+Z_2$, $\pi_{24}(E_7:2)=Z_2+Z_2+Z_2$'}
     about:
-      - {atlas: exceptional, target: {n: 7}, source: {i: 23}}
+      - {atlas: classical_exceptional, target: {n: 7}, source: {i: 23}}
     resolution:
       state: resolved
       text: >-
@@ -84217,7 +84217,7 @@ errata:
       - {ref: MimuraToda1991, locator: 'Chapter VI, Theorem 7.15 (p. 362)', says: 'a map $f\colon K=S^{15}\cup e^{23}\cup e^{27}\to E_8$ with $f_*\colon\pi_i(K)\cong\pi_i(E_8)$ for $i\neq3$ and $i<28$'}
       - {ref: KachiNagoya1968, locator: '§1, the table of $\pi_j(E_8:2)$ (p. 109)', says: '$0$ in degree 22 and $Z+Z_2$ in degree 23'}
     about:
-      - {atlas: exceptional, target: {n: 8}, source: {i: 23}}
+      - {atlas: classical_exceptional, target: {n: 8}, source: {i: 23}}
     resolution:
       state: resolved
       text: >-
@@ -84251,8 +84251,8 @@ errata:
       - {ref: KachiMimura1999, locator: 'the text before Theorem 1 (p. 47)', says: 'E₆ is 3-equivalent to F₄ × B₂(9,17) (Harris)'}
       - {ref: KachiNagoya1968, locator: '§1, the table of $\pi_j(E_6:2)$ (p. 110)', says: 'π_11(E₆:2) = Z and π_15(E₆:2) = Z'}
     about:
-      - {atlas: exceptional, target: {n: 6}, source: {i: 11}}
-      - {atlas: exceptional, target: {n: 6}, source: {i: 15}}
+      - {atlas: classical_exceptional, target: {n: 6}, source: {i: 11}}
+      - {atlas: classical_exceptional, target: {n: 6}, source: {i: 15}}
     resolution:
       state: resolved
       text: >-

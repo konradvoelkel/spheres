@@ -11,150 +11,150 @@ namespace AtlasOfSpheres.ClassicalSU
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: su_stable_z  sha256:cf700357643cddc2
+-- ATLAS-STUB-BEGIN: su_stable_z  sha256:a0234121482f4708
 /-- Atlas family `su_stable_z`: Bott periodicity: $`\pi_i(\operatorname{SU}(n))\cong\mathbb{Z}` in the stable range.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_stable_z/). -/
+Value: Z. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_stable_z/). -/
 theorem su_stable_z (n i : ℤ) (h : i ≥ 1 ∧ i < 2 * n ∧ (i % 2 = 1 ∧ i ≥ 3)) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_stable_z
 
--- ATLAS-STUB-BEGIN: su_2n  sha256:d72233975276fdc4
+-- ATLAS-STUB-BEGIN: su_2n  sha256:5cb801447d2ecdb7
 /-- Atlas family `su_2n`: $`\pi_{2n}(\operatorname{SU}(n))` is cyclic of order $`n!`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: `Z/@{factorial(n)}`. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_2n/). -/
+Value: `Z/@{factorial(n)}`. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_2n/). -/
 theorem su_2n (n i : ℤ) (h : n ≥ 2 ∧ i = 2 * n) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ZMod (factorialZ n)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n
 
--- ATLAS-STUB-BEGIN: su_2n_plus_1  sha256:84a10c970e1bfacc
+-- ATLAS-STUB-BEGIN: su_2n_plus_1  sha256:eb4e4d8219bb3409
 /-- Atlas family `su_2n_plus_1`: $`\pi_{2n+1}(\operatorname{SU}(n))` for even $`n`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_2n_plus_1/). -/
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_2n_plus_1/). -/
 theorem su_2n_plus_1 (n i : ℤ) (h : n ≥ 2 ∧ n % 2 = 0 ∧ i = (2 * n) + 1) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n_plus_1
 
--- ATLAS-STUB-BEGIN: su_2n_plus_2_even  sha256:c22a2c78956275a4
+-- ATLAS-STUB-BEGIN: su_2n_plus_2_even  sha256:11b0f736dcc2a412
 /-- Atlas family `su_2n_plus_2_even`: $`\pi_{2n+2}(\operatorname{SU}(n))` for even $`n`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: `Z/@{factorial(n+1)} + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_2n_plus_2_even/). -/
+Value: `Z/@{factorial(n+1)} + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_2n_plus_2_even/). -/
 theorem su_2n_plus_2_even (n i : ℤ) (h : n ≥ 4 ∧ n % 2 = 0 ∧ i = (2 * n) + 2) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ZMod (factorialZ (n + 1)) × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n_plus_2_even
 
--- ATLAS-STUB-BEGIN: su_2n_plus_2_odd  sha256:7eea7608a7883d55
+-- ATLAS-STUB-BEGIN: su_2n_plus_2_odd  sha256:6862184738ee5f82
 /-- Atlas family `su_2n_plus_2_odd`: $`\pi_{2n+2}(\operatorname{SU}(n))` for odd $`n`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: `Z/@{factorial(n+1)//2}`. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_2n_plus_2_odd/). -/
+Value: `Z/@{factorial(n+1)//2}`. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_2n_plus_2_odd/). -/
 theorem su_2n_plus_2_odd (n i : ℤ) (h : n ≥ 3 ∧ n % 2 = 1 ∧ i = (2 * n) + 2) (h1 : 0 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ (factorialZ (n + 1) : ℤ) / 2) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ZMod (Int.toNat ((factorialZ (n + 1) : ℤ) / 2))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n_plus_2_odd
 
--- ATLAS-STUB-BEGIN: su_2n_plus_3_even  sha256:a077869118134431
+-- ATLAS-STUB-BEGIN: su_2n_plus_3_even  sha256:3bf8d28d9a93110b
 /-- Atlas family `su_2n_plus_3_even`: $`\pi_{2n+3}(\operatorname{SU}(n))` for even $`n`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: `Z/@{gcd24(n)}`. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_2n_plus_3_even/). -/
+Value: `Z/@{gcd24(n)}`. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_2n_plus_3_even/). -/
 theorem su_2n_plus_3_even (n i : ℤ) (h : n ≥ 4 ∧ n % 2 = 0 ∧ i = (2 * n) + 3) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ZMod (gcd24 n)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n_plus_3_even
 
--- ATLAS-STUB-BEGIN: su_2n_plus_3_odd  sha256:59e471a2a7d9b923
+-- ATLAS-STUB-BEGIN: su_2n_plus_3_odd  sha256:508b2abd59d143d4
 /-- Atlas family `su_2n_plus_3_odd`: $`\pi_{2n+3}(\operatorname{SU}(n))` for odd $`n`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: `Z/@{gcd24(n+3)//2}`. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_2n_plus_3_odd/). -/
+Value: `Z/@{gcd24(n+3)//2}`. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_2n_plus_3_odd/). -/
 theorem su_2n_plus_3_odd (n i : ℤ) (h : n ≥ 3 ∧ n % 2 = 1 ∧ (n % 4 = 1 ∨ n % 3 = 0) ∧ i = (2 * n) + 3) (h1 : 0 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ (gcd24 (n + 3) : ℤ) / 2) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ZMod (Int.toNat ((gcd24 (n + 3) : ℤ) / 2))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n_plus_3_odd
 
--- ATLAS-STUB-BEGIN: su_2n_plus_4_even  sha256:6bceded42c241591
+-- ATLAS-STUB-BEGIN: su_2n_plus_4_even  sha256:7478ef7927fbd972
 /-- Atlas family `su_2n_plus_4_even`: $`\pi_{2n+4}(\operatorname{SU}(n))` for even $`n`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: `Z/@{factorial(n+2)*gcd24(n)//48}`. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_2n_plus_4_even/). -/
+Value: `Z/@{factorial(n+2)*gcd24(n)//48}`. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_2n_plus_4_even/). -/
 theorem su_2n_plus_4_even (n i : ℤ) (h : n ≥ 4 ∧ n % 2 = 0 ∧ i = (2 * n) + 4) (h1 : 0 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ ((factorialZ (n + 2) : ℤ) * (gcd24 n : ℤ)) / 48) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ZMod (Int.toNat (((factorialZ (n + 2) : ℤ) * (gcd24 n : ℤ)) / 48))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n_plus_4_even
 
--- ATLAS-STUB-BEGIN: su_2n_plus_4_odd  sha256:8efb4468693dbec7
+-- ATLAS-STUB-BEGIN: su_2n_plus_4_odd  sha256:5b5d93c32db522e4
 /-- Atlas family `su_2n_plus_4_odd`: $`\pi_{2n+4}(\operatorname{SU}(n))` for odd $`n`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: `Z/@{factorial(n+2)*gcd24(n+3)//24}`. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_2n_plus_4_odd/). -/
+Value: `Z/@{factorial(n+2)*gcd24(n+3)//24}`. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_2n_plus_4_odd/). -/
 theorem su_2n_plus_4_odd (n i : ℤ) (h : n ≥ 3 ∧ n % 2 = 1 ∧ i = (2 * n) + 4) (h1 : 0 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ ((factorialZ (n + 2) : ℤ) * (gcd24 (n + 3) : ℤ)) / 24) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ZMod (Int.toNat (((factorialZ (n + 2) : ℤ) * (gcd24 (n + 3) : ℤ)) / 24))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n_plus_4_odd
 
--- ATLAS-STUB-BEGIN: su_2n_plus_5_even  sha256:e00e82060ad423d1
+-- ATLAS-STUB-BEGIN: su_2n_plus_5_even  sha256:f7c566830cffb47a
 /-- Atlas family `su_2n_plus_5_even`: $`\pi_{2n+5}(\operatorname{SU}(n))` for even $`n`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: `Z/@{gcd24(n+4)//2}`. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_2n_plus_5_even/). -/
+Value: `Z/@{gcd24(n+4)//2}`. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_2n_plus_5_even/). -/
 theorem su_2n_plus_5_even (n i : ℤ) (h : n ≥ 4 ∧ n % 2 = 0 ∧ (n % 4 = 0 ∨ n % 3 = 2) ∧ i = (2 * n) + 5) (h1 : 0 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ (gcd24 (n + 4) : ℤ) / 2) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ZMod (Int.toNat ((gcd24 (n + 4) : ℤ) / 2))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n_plus_5_even
 
--- ATLAS-STUB-BEGIN: su_2n_plus_5_odd  sha256:fae54f5113c2b179
+-- ATLAS-STUB-BEGIN: su_2n_plus_5_odd  sha256:4278cf4fb722717b
 /-- Atlas family `su_2n_plus_5_odd`: $`\pi_{2n+5}(\operatorname{SU}(n))` for odd $`n`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: `Z/@{gcd24(n+1)}`. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_2n_plus_5_odd/). -/
+Value: `Z/@{gcd24(n+1)}`. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_2n_plus_5_odd/). -/
 theorem su_2n_plus_5_odd (n i : ℤ) (h : n ≥ 3 ∧ n % 2 = 1 ∧ i = (2 * n) + 5) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ZMod (gcd24 (n + 1))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n_plus_5_odd
 
--- ATLAS-STUB-BEGIN: su_2n_plus_6_0  sha256:881bf792111b8183
+-- ATLAS-STUB-BEGIN: su_2n_plus_6_0  sha256:f84a4ba357233060
 /-- Atlas family `su_2n_plus_6_0`: $`\pi_{2n+6}(\operatorname{SU}(n))` for $`n\equiv0\pmod4`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: `Z/@{factorial(n+3)*gcd24(n+4)//24} + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_2n_plus_6_0/). -/
+Value: `Z/@{factorial(n+3)*gcd24(n+4)//24} + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_2n_plus_6_0/). -/
 theorem su_2n_plus_6_0 (n i : ℤ) (h : n ≥ 4 ∧ n % 4 = 0 ∧ i = (2 * n) + 6) (h1 : 0 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ ((factorialZ (n + 3) : ℤ) * (gcd24 (n + 4) : ℤ)) / 24) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ZMod (Int.toNat (((factorialZ (n + 3) : ℤ) * (gcd24 (n + 4) : ℤ)) / 24)) × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n_plus_6_0
 
--- ATLAS-STUB-BEGIN: su_2n_plus_6_1  sha256:a8fef41c55e94642
+-- ATLAS-STUB-BEGIN: su_2n_plus_6_1  sha256:e5346cfebbc77bb9
 /-- Atlas family `su_2n_plus_6_1`: $`\pi_{2n+6}(\operatorname{SU}(n))` for $`n\equiv1\pmod4`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: `Z/@{factorial(n+3)*gcd24(n+1)//48} + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_2n_plus_6_1/). -/
+Value: `Z/@{factorial(n+3)*gcd24(n+1)//48} + Z/2`. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_2n_plus_6_1/). -/
 theorem su_2n_plus_6_1 (n i : ℤ) (h : n ≥ 5 ∧ n % 4 = 1 ∧ i = (2 * n) + 6) (h1 : 0 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ ((factorialZ (n + 3) : ℤ) * (gcd24 (n + 1) : ℤ)) / 48) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ZMod (Int.toNat (((factorialZ (n + 3) : ℤ) * (gcd24 (n + 1) : ℤ)) / 48)) × ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n_plus_6_1
 
--- ATLAS-STUB-BEGIN: su_2n_plus_6_2  sha256:c092ead28113990a
+-- ATLAS-STUB-BEGIN: su_2n_plus_6_2  sha256:3ee7526a11e7389c
 /-- Atlas family `su_2n_plus_6_2`: $`\pi_{2n+6}(\operatorname{SU}(n))` for $`n\equiv2\pmod4`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: `Z/@{factorial(n+3)*gcd24(n+4)//24}`. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_2n_plus_6_2/). -/
+Value: `Z/@{factorial(n+3)*gcd24(n+4)//24}`. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_2n_plus_6_2/). -/
 theorem su_2n_plus_6_2 (n i : ℤ) (h : n ≥ 6 ∧ n % 4 = 2 ∧ i = (2 * n) + 6) (h1 : 0 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ ((factorialZ (n + 3) : ℤ) * (gcd24 (n + 4) : ℤ)) / 24) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ZMod (Int.toNat (((factorialZ (n + 3) : ℤ) * (gcd24 (n + 4) : ℤ)) / 24))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: su_2n_plus_6_2
 
--- ATLAS-STUB-BEGIN: su_2n_plus_6_3  sha256:5492bbd31a48aef6
+-- ATLAS-STUB-BEGIN: su_2n_plus_6_3  sha256:958a0329fe4d40ca
 /-- Atlas family `su_2n_plus_6_3`: $`\pi_{2n+6}(\operatorname{SU}(n))` for $`n\equiv3\pmod4`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: `Z/@{factorial(n+3)*gcd24(n+1)//48}`. See [the atlas](https://spheres.konradvoelkel.com/su/f/su_2n_plus_6_3/). -/
+Value: `Z/@{factorial(n+3)*gcd24(n+1)//48}`. See [the atlas](https://spheres.konradvoelkel.com/classical-su/f/su_2n_plus_6_3/). -/
 theorem su_2n_plus_6_3 (n i : ℤ) (h : n ≥ 3 ∧ n % 4 = 3 ∧ i = (2 * n) + 6) (h1 : 0 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ ((factorialZ (n + 3) : ℤ) * (gcd24 (n + 1) : ℤ)) / 48) [NeZero i.toNat] :
     Nonempty (Additive (SUPi n.toNat i.toNat) ≃+ ZMod (Int.toNat (((factorialZ (n + 3) : ℤ) * (gcd24 (n + 1) : ℤ)) / 48))) := by
 -- ATLAS-PROOF (human-owned below this line)

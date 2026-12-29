@@ -11,20 +11,20 @@ namespace AtlasOfSpheres.ClassicalSp
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: sp_stable_zero  sha256:c45a6afbd7199b9d
+-- ATLAS-STUB-BEGIN: sp_stable_zero  sha256:1c243080ada45fa5
 /-- Atlas vanishing rule `sp_stable_zero`: Bott periodicity: $`\pi_i(\operatorname{Sp}(n))=0` in the stable range.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/sp/r/sp_stable_zero/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/r/sp_stable_zero/). -/
 theorem sp_stable_zero (n i : ℤ) (h : i ≥ 1 ∧ i < (4 * n) + 2 ∧ (i % 8 = 0 ∨ i % 8 = 1 ∨ i % 8 = 2 ∨ i % 8 = 6)) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (CompactSpPi n.toNat i.toNat) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp_stable_zero
 
--- ATLAS-STUB-BEGIN: sp_4n_plus_5_zero  sha256:5766b30e0de05de4
+-- ATLAS-STUB-BEGIN: sp_4n_plus_5_zero  sha256:372c855de98312b3
 /-- Atlas vanishing rule `sp_4n_plus_5_zero`: $`\pi_{4n+5}(\operatorname{Sp}(n))=0` for $`n\equiv3,5\pmod6`.
 Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
-Value: 0. See [the atlas](https://spheres.konradvoelkel.com/sp/r/sp_4n_plus_5_zero/). -/
+Value: 0. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/r/sp_4n_plus_5_zero/). -/
 theorem sp_4n_plus_5_zero (n i : ℤ) (h : n ≥ 1 ∧ n % 2 = 1 ∧ n % 3 ≠ 1 ∧ i = (4 * n) + 5) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (CompactSpPi n.toNat i.toNat) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)

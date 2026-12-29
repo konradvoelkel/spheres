@@ -1,4 +1,4 @@
-The [table of the exceptional groups](/exceptional/) has long gaps at the start and irregular finite groups after them. Up to finite groups, $G$ is a product of odd spheres, and this places
+The [table of the exceptional groups](/classical-exceptional/) has long gaps at the start and irregular finite groups after them. Up to finite groups, $G$ is a product of odd spheres, and this places
 the copies of $\mathbb{Z}$. The gaps come from the cohomology of the loop space $\Omega G$. The finite groups come from fibrations over spheres, and at large primes from the spheres alone. We work out
 $\pi_5$ to $\pi_9$ of $G_2$ and then look at its split motivic form.
 
@@ -41,7 +41,7 @@ $$
 \cdots\to\pi_{i+1}(S^6)\xrightarrow{\Delta}\pi_i(\operatorname{SU}(3))\to\pi_i(G_2)\to\pi_i(S^6)\xrightarrow{\Delta}\pi_{i-1}(\operatorname{SU}(3))\to\cdots
 $$
 
-[@Mimura1967, (6.1), p. 159]. The groups of [$\operatorname{SU}(3)$](/su/) and [$S^6$](/classical-unstable/s/6/) are in the atlas. $\pi_i(G_2)$ is an extension of the kernel of $\Delta$ in row $i$ by the cokernel of $\Delta$ in row $i+1$. We put the table together by hand; Mimura works one prime at a time.
+[@Mimura1967, (6.1), p. 159]. The groups of [$\operatorname{SU}(3)$](/classical-su/) and [$S^6$](/classical-unstable/s/6/) are in the atlas. $\pi_i(G_2)$ is an extension of the kernel of $\Delta$ in row $i$ by the cokernel of $\Delta$ in row $i+1$. We put the table together by hand; Mimura works one prime at a time.
 
 | $i$ | $\pi_i(\operatorname{SU}(3))$ | $\pi_i(S^6)$ | $\Delta\colon\pi_i(S^6)\to\pi_{i-1}(\operatorname{SU}(3))$ | $\pi_i(G_2)$ |
 |---|---|---|---|---|
@@ -59,7 +59,7 @@ What has to be known about $\Delta$:
   [@Mimura1967, Proposition 6.3, p. 161]. This leaves $\mathbb{Z}/3$.
 - **Row 9.** $\pi_{10}(S^6)=0$, so all of $\pi_9(\operatorname{SU}(3))$ survives. At 2, $\nu$ goes to a generator [@Mimura1967, Proposition 6.3, p. 161; @MimuraToda1964, Theorem 4.1, p. 232]. At 3, $\Delta$ is onto because $\pi_8(G_2)$ has no 3-torsion: up to degree 9 the odd torsion of $G_2$ is that of $S^3$ [@Mimura1967, (3.1), p. 142].
 
-In this way Mimura found the 2-primary groups [up to degree 22](/exceptional/t/mimura_1967_exceptional/); for $F_4$ he uses the fibration over $F_4/G_2$ [@Mimura1967, §1, p. 132]. For the
+In this way Mimura found the 2-primary groups [up to degree 22](/classical-exceptional/t/mimura_1967_exceptional/); for $F_4$ he uses the fibration over $F_4/G_2$ [@Mimura1967, §1, p. 132]. For the
 $E$ groups Kachi [kills $\pi_3$](/techniques/serre_method/) at the prime 2 [@KachiNagoya1968, §1, p. 109]. Kachi and Mimura add the prime 3 [@KachiMimura1999, Theorem 1, pp. 47–48].
 
 ## The split forms

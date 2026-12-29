@@ -339,7 +339,7 @@ def audit_from_proved(
     or with one older than the Lean files, drew another site (2026-12-19, Konrad: "for real"). `proved.txt` is tracked,
     and every Lean build checks it against `#print axioms` (`sync_lean_stubs.py --status-from-lean` fails on any
     difference), so it says the same as the audit. A proved declaration is listed with Lean's three standard axioms, an
-    upper bound of what it uses; `/lean-audit.json` has the exact lists where the audit ran."""
+    upper bound of what it uses; `/data/lean-audit.json` has the exact lists where the audit ran."""
     proved = set(read_proved(lean_dir))
     blocks, _ = L.inventory(dom, plain)
     return {

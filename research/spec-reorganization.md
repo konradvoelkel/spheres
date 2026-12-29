@@ -64,7 +64,7 @@ The SPEC is cited about 900 times as "SPEC §…" from other files, which a scri
 
 1. **The compact groups**: `/su/`, `/so/`, `/sp/`, `/exceptional/` become `/classical-su/`, `/classical-so/`, `/classical-sp/`, `/classical-exceptional/`, beside `/motivic-…` and `/c2-…`. 192 of the 2,444 pages in the sitemap. The atlas id `exceptional` becomes `classical_exceptional`; then every path is the id with hyphens, without exceptions. The Lean files with these addresses are generated again.
 2. **Names for numbers**: `/motivic-spectra/s/1/` becomes `/motivic-spectra/s/kq/`, `/c2-exceptional/s/2/` becomes `/c2-exceptional/s/g2/`. 12 pages. The names of the cells keep the numbers.
-3. **All data files under `/data/`**: `/atlas.json`, `/atlas.schema.json`, `/lean-proved.json`, `/lean-audit.json` and `/lean/targets.json` join the others there.
+3. **All data files under `/data/`**: `/atlas.json`, `/atlas.schema.json`, `/lean-proved.json`, `/lean-audit.json` and `/lean/targets.json` join the others there, the last as `lean-targets.json`.
 4. **The proofs of our own values** move from `research/` to a folder `proofs/`. `research/` says that a note is deleted when it is done; a proof that a value rests on must not be. `data/atlas.yaml` names such notes several hundred times.
 
 Old addresses forward with a real redirect of the web server (a few lines in the server repository), because a program that reads `/atlas.json` cannot follow a forwarding page.
