@@ -168,12 +168,12 @@ def solve(
         return Class(*want, ()), ""
     found = []
     for source, image in DIFFERENTIALS.get(page, []):
-        s, v = names.read(source), names.read(image)
         for text in MULTIPLIERS:
-            m = names.read(text)
-            if s.stem + s.filtration + m.stem + m.filtration > ext.top:
+            try:
+                s, v, m = (names.read(t) for t in (source, image, text))
+                x, y = ext.times(s, m), ext.times(v, m)
+            except (KeyError, ValueError):  # beyond the classes that were read
                 continue
-            x, y = ext.times(s, m), ext.times(v, m)
             if x.degree == want and y:
                 label = source if text == "1" else f"{text} * {source}"
                 found.append((x, y, f"d_{page}({label})"))
