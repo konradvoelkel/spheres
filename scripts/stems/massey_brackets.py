@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from massey import Class, Ext, Names
-from moss import HOLDS, loaded
+from moss import FAILS, HOLDS, OPEN, Moss, loaded, worst
 from spectra_tables import Data, arguments
 
 # page of the differential -> (source, value); all printed in the proof column of Table 10, or multiples of them
@@ -69,6 +69,10 @@ ROWS: list[Row] = [
     ((23, 12), ("h3", "h0^4", "h0^4 * h4"), 2, "h0 * h0 * i + t * P h1 * d0", ("t * h4 * c0",)),
     ((32, 17), ("h1", "h0", "h4 * h4"), 3, "h1 * h5", ()),
     ((32, 18), ("h1", "h3 * h3", "h1", "h3 * h3"), 2, "d1", ()),
+    ((20, 11), ("d0", "h0", "h1", "h2"), 4, "t g", ("t * h0 * h2 * e0",)),
+    ((30, 16), ("h3 * h3", "h0", "h3 * h3", "h0"), 3, "h4 * h4", ()),
+    ((62, 32), ("h0", "h4 * h4", "h4 * h4", "h0"), 3, "h5 * h5", ("h5 * n",)),
+    ((66, 36), ("h1 * h1", "h4 * h4", "h1 * h1", "h4 * h4"), 2, "D1 h3^2", ()),
     ((33, 18), ("h1 * h4 * h4", "h1", "h0"), 2, "p", ()),
     ((39, 21), ("h1 * h5", "h2", "h0 * h2"), 2, "h5 * c0", ("h1 * h3 * h5",)),
     ((39, 21), ("c0", "h0", "h4 * h4"), 3, "h5 * c0", ()),
@@ -148,6 +152,60 @@ class Pages:
         n, f, w = at[0]
         u = self.moss.weight(n + 1, w)
         return u is not None and self.moss.zero((n, f, w), at[1], r) == HOLDS
+
+
+def classical_zero(
+    moss: Moss, deg: tuple[int, int, int], x: int, r: int
+) -> str:
+    """Is x zero in the classical E_r, that is after inverting tau? HOLDS, FAILS or OPEN; deg in the lowest weight studied."""
+    if moss.s.end(deg, x) < r or moss.zero(deg, x, r) == HOLDS:
+        return HOLDS
+    if moss.s.life(deg, x) >= r and moss.zero(deg, x, r) == FAILS:
+        return FAILS
+    return OPEN
+
+
+def kochman(
+    moss: Moss, degrees: list[tuple[int, int]]
+) -> tuple[str, list[str]]:
+    """The hypotheses (i) and (ii) of Theorem 4.2.3(b) of Kochman, Stable homotopy groups of spheres, LNM 1423 (1990), p. 77, for a Massey product on E_2.
+
+    It is about the classical Adams spectral sequence. `degrees`: (stem, filtration) of a, b, c, d. That <A, B, C, D> is defined in homotopy is not
+    checked.
+    """
+    (a, b, c, d) = degrees
+    w: int | None
+    found: list[tuple[str, str]] = []
+    for name, (x, y) in (("ab", (a, b)), ("bc", (b, c)), ("cd", (c, d))):
+        n, f = x[0] + y[0], x[1] + y[1]
+        w = min(moss.studied[n + 1], default=None)
+        if n + 1 > moss.last or w is None:
+            found.append((OPEN, f"stem {n + 1} is not studied"))
+            continue
+        found += [
+            (v, f"(ii) {name}: {t}") for v, t in moss.crossing((n, f, w), 2)
+        ]
+    for name, three in (("abc", (a, b, c)), ("bcd", (b, c, d))):
+        n = sum(x[0] for x in three) + 1
+        f = sum(x[1] for x in three) - 1
+        w = min(moss.studied.get(n, []), default=None)
+        if n > moss.last or w is None:
+            found.append((OPEN, f"stem {n} is not studied"))
+            continue
+        for g in range(f + 1, n + 3):
+            deg = n, g, w
+            size = moss.s.dim(deg)
+            if size is None:
+                found.append((OPEN, f"Ext is not known at {deg}"))
+                continue
+            for vector in range(1, 1 << size):
+                got = classical_zero(moss, deg, vector, g - f + 2)
+                if got != HOLDS:
+                    what = (
+                        f"(i) {name}: vector {vector} at {deg} on E_{g - f + 2}"
+                    )
+                    found.append((got, what))
+    return worst(v for v, _ in found), [f"{v}: {t}" for v, t in found]
 
 
 def combinations(ext: Ext, degree: tuple[int, int, int]) -> list[Class]:
@@ -244,7 +302,12 @@ def product(
         four = ext.fourfold(*xs)
         if not four.values:
             raise NotDecided(four.reason)
-        return Product(four.degree, four.values, four.linear)
+        note = ""
+        if pages is not None:
+            degrees = [(x.stem, x.filtration) for x in xs]
+            verdict, why = kochman(pages.moss, degrees)
+            note = f" (Kochman 4.2.3(b), classically: {verdict}{''.join('; ' + t for t in why[:3])})"
+        return Product(four.degree, four.values, four.linear, note=note)
     if page == 2:
         got = ext.massey(*xs)
         if got.value is None:
