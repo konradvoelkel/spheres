@@ -6,6 +6,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 ## Unreleased
 
 - **The split Cayley plane has two cells**: over fields of characteristic 0, $\mathbb{OP}^2=F_4/\mathrm{Spin}_9$ is the cofibre of a map $S^{15,8}\to S^{8,4}$, without any suspension. It was a conjecture; our proof, not refereed, has had one second reading ([the note](proofs/motivic-op2-cells.md)) (2026-12-29).
+- **A [correction](https://spheres.konradvoelkel.com/corrections/mahowald_1967_table_4_2_row_36_columns_14_15/) to Mahowald's table of 1967**: two groups in row 36 are too large, by our own computation of the unstable Adams spectral sequence (2026-12-29).
 - **One more correction**: the proof of [Behrens's generalized geometric boundary theorem](https://spheres.konradvoelkel.com/corrections/behrens_2012_lemma_a_4_1/) has a gap, which Ma points out and repairs. No value changes (2026-12-29).
 - **A statement on AI in mathematics**, signed by Konrad Völkel: [On AI and the atlas](https://spheres.konradvoelkel.com/about/ai/), linked from About, New results and the Impressum (2026-12-29).
 - **`SPEC.md` has twelve chapters by subject and new section numbers.** The words are the same; every citation in the repository has the new number. What the Lean definitions say is in `lean/DEFINITIONS.md` now (2026-12-29).

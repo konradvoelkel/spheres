@@ -80927,6 +80927,32 @@ errata:
     atlas_choice: 'No value of the atlas depends on it.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-29', note: 'read on the rendered page of a scan, also by a second instance'}
     added: '2026-12-29'
+  - id: mahowald_1967_table_4_2_row_36_columns_14_15
+    kind: error
+    title: 'Mahowald 1967, Table 4.2: too large groups in row 36 for $n=14$ and $15$'
+    statement: >-
+      For $k=36$ the table gives, at 2, groups of order $2^{12}$ for $\pi_{50}(S^{14})$ and $2^{13}$ for $\pi_{51}(S^{15})$: the line $\mathbb{Z}/2$ of the row with $\mathbb{Z}/16\oplus(\mathbb{Z}/8)^2\oplus\mathbb{Z}/2$ for $n=14$ and $\mathbb{Z}/16\oplus(\mathbb{Z}/8)^2\oplus\mathbb{Z}/4$ for $n=15$. The two groups are much smaller.
+    correction:
+      ref: Mahowald1967Metastable
+      place: 'Table 4.2, row k = 36, columns n = 14 and 15 (p. 8)'
+      printed: '$\mathbb{Z}/2$ and $16,8^2,2$ for $n=14$; $\mathbb{Z}/2$ and $16,8^2,4$ for $n=15$'
+      correct: '$\pi_{50}(S^{14})$: $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16$; $\pi_{51}(S^{15})$: $(\mathbb{Z}/2)^5$'
+    sources:
+      - {ref: Mahowald1967Metastable, locator: 'Table 4.1, rows k = 23 and 22, columns 14 and 15 (p. 7)', says: '$\pi_{37}(P_{14})$ has order $2^{10}$ and $\pi_{37}(P_{15})=(\mathbb{Z}/2)^5$'}
+      - {ref: Baer2026, locator: 'Tables 2 to 5 (v1, pp. 14–17) and the data set', says: 'the orders of $\pi_{50}(S^{14})$ and $\pi_{51}(S^{15})$ are between $2^8$ and $2^9$ and between $2^4$ and $2^5$'}
+    about:
+      - {atlas: classical_unstable, target: {n: 14}, source: {i: 50}}
+      - {atlas: classical_unstable, target: {n: 15}, source: {i: 51}}
+    resolution:
+      state: resolved
+      text: >-
+        In our computation of the unstable Adams spectral sequence (`programs/unadams`, with the differentials $d_2$ to $d_8$) at most $2^{10}$ elements remain for $\pi_{50}(S^{14})$ and $2^5$ for $\pi_{51}(S^{15})$; for the second the $E_2$ page has only $2^8$. So neither printed group fits, also without the line $\mathbb{Z}/2$. The same computation fits the table's row in the columns $16$ to $23$. What the two entries should have been we do not know.
+      by:
+        - {ref: Baer2026, locator: 'Tables 2 to 5 (v1, pp. 14–17)'}
+      basis: atlas
+    atlas_choice: 'The atlas has the groups of `unstable_groups_stems_33_50`, whose orders are Baer''s and the exact sequences''.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-29', note: 'the two tables read on rendered pages of a scan, row 36 also by a second instance that had not seen our groups; the upper bounds by a run of `unadams` to stem + filtration 60'}
+    added: '2026-12-29'
   - id: mahowald_1967_table_4_1_extensions
     kind: error
     title: 'Mahowald 1967, Table 4.1: $k=15$, $n\equiv5,13$; $k=11$, $n\equiv12$; $k=14$, $n\equiv2$ (16)'
