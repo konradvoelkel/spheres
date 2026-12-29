@@ -1,4 +1,4 @@
-// The signs, rails and board of the atlases (web/lib/signs.mjs, SPEC §13.30).
+// The signs, rails and board of the atlases (web/lib/signs.mjs, SPEC §9.19).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { board, familyOf, frame, isSphereAtlas, kindOf, sign, signBars, sprite } from "../lib/signs.mjs";

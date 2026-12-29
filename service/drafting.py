@@ -1,4 +1,4 @@
-"""Draft with Claude (SPEC §14.2): turn a submission into a suggested contribution.
+"""Draft with Claude (SPEC §11.2): turn a submission into a suggested contribution.
 
 Runs only when a moderator clicks. Sends the submission (never the submitter's name or e-mail), an
 excerpt of the dataset chosen for it (`service/draft_context.py`: the item, the items naming the same

@@ -97,7 +97,7 @@ def test_the_twelve_narrowed_orders() -> None:
 
 
 def test_the_narrower_order_is_the_one_shown() -> None:
-    """Of two items that state an order on one cell the narrower one comes first (SPEC §2.3.2), the wider one stays beside it."""
+    """Of two items that state an order on one cell the narrower one comes first (SPEC §3.5), the wider one stays beside it."""
     A = Atlas(load_plain(ATLAS))
     seen = 0
     for (atlas, _, _), slot in A.resolve(A.candidates()).items():

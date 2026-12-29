@@ -2,9 +2,9 @@
 
 import { boundNoun, concludedHere } from "./grid-core.js";
 
-// announced (SPEC §2.2.1): stated without a published proof
+// announced (SPEC §5.1): stated without a published proof
 export const GLYPH = { proved: "✓", announced: "✓*", conditional: "◐", conjecture: "◇", open_unknown: "?" };
-/** The mark of a value concluded here (SPEC §13.43): "therefore". */
+/** The mark of a value concluded here (SPEC §5.5): "therefore". */
 export const OWN = "∴";
 export const STATUS_LABEL = {
   proved: "proved in the literature",
@@ -13,9 +13,9 @@ export const STATUS_LABEL = {
   conjecture: "conjecture",
   open_unknown: "open / unknown",
 };
-/** A value's status in words; one concluded here is stated by no source read (SPEC §13.43). */
+/** A value's status in words; one concluded here is stated by no source read (SPEC §5.5). */
 export const statusWords = (v) => (concludedHere(v) ? "concluded here from the sources cited" : STATUS_LABEL[v.st]);
-/** What is settled of an open group, for its status line (SPEC §2.3.3): "; its order is concluded here from the sources cited";
+/** What is settled of an open group, for its status line (SPEC §5.2): "; its order is concluded here from the sources cited";
  *  "" where nothing is stated. The group itself stays open. */
 export function boundWords(v) {
   const [contains, onto, , nonzero, order] = v.bd || [[], []];

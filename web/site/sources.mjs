@@ -76,7 +76,7 @@ export const UNSEEN = [...B.references]
   .filter((r) => r.not_seen)
   .sort((a, b) => refAlpha(a).localeCompare(refAlpha(b)));
 
-/** One line for each kind of source marked `proofs_unchecked` (SPEC §13.42): recent preprints, and articles, whose proofs nobody here has checked. */
+/** One line for each kind of source marked `proofs_unchecked` (SPEC §5.3): recent preprints, and articles, whose proofs nobody here has checked. */
 export function uncheckedNote(citations) {
   const ids = [...new Set((citations || []).map((c) => c.ref))].filter((id) => refs[id]?.proofs_unchecked);
   const names = (some) => some.map((id) => `<a href="/refs/#ref-${esc(id)}">${esc(shortRef(refs[id]))}</a>`).join(", ");

@@ -1,4 +1,4 @@
-"""The homotopy groups of kq and kgl over fields (SPEC §13.62), against the rings and tables they are written out from."""
+"""The homotopy groups of kq and kgl over fields (SPEC §2.9), against the rings and tables they are written out from."""
 
 from __future__ import annotations
 

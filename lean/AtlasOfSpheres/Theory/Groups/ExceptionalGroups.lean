@@ -11,7 +11,7 @@ import AtlasOfSpheres.Theory.Groups.TopologicalGroupPi
 /-!
 # The exceptional groups `G₂`, `F₄`, `E₆`, `E₇` and `E₈`
 
-The compact exceptional groups of the atlas `exceptional` (SPEC §13.37), as groups of automorphisms:
+The compact exceptional groups of the atlas `exceptional` (SPEC §2.12), as groups of automorphisms:
 
 * `G2` is the group of automorphisms of the real division octonions `𝕆` (the Cayley–Dickson double
   of Hamilton's quaternions, `TauCeti.DivisionOctonionReal`);

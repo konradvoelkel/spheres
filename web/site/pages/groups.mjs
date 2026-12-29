@@ -172,7 +172,7 @@ function otherTheoriesHtml(k) {
   );
 }
 // The v₁-periodic part of a stem at p is the target of the unit map to the K(1)-local sphere, which is onto and splits for k ≥ 2
-// (SPEC §13.40; Konrad, 2026-12-27: on the pages of the stems). Prime -> degree -> cell; the row of the prime p is e = 100 + p.
+// (SPEC §2.8; Konrad, 2026-12-27: on the pages of the stems). Prime -> degree -> cell; the row of the prime p is e = 100 + p.
 const PERIODIC = new Map(
   [2, 3, 5, 7].map((p) => [
     p,
@@ -485,7 +485,7 @@ function leanClasses(k, cs, proved) {
 }
 
 const LISTED = 16; // the most classes a stem page lists itself
-/** What the E₂ page says about a stem (SPEC §13.38): its classes, the bound, and how much of it the group fills. */
+/** What the E₂ page says about a stem (SPEC §6.1): its classes, the bound, and how much of it the group fills. */
 function adamsHtml(k, proved) {
   const large = LARGE.stems.get(k);
   if (k > LAST_STEM && !large) return "";

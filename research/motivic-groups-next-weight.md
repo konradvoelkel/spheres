@@ -2,7 +2,7 @@
 
 Continues [`motivic-groups-metastable.md`](motivic-groups-metastable.md) (quoted as "M"), same notation.
 
-**Ours, and not refereed.** Written in one session of Claude on 2026-12-26 and gone through by a second one. It found one error (γη for n ≡ 7 mod 8 in §2), now corrected, and supplied the steps marked (*); the first has redone the corrected step and read the others. §3 had a second reading of its own, by a third session: it found no error in the values, supplied the steps marked (*) and settled the outer extension; the first has redone these steps. No mathematician has read any of it. §4, and then §5 and §6, were read in the same way by two more sessions, with the same outcome. §2 to §6 are in the atlas (SPEC §13.60).
+**Ours, and not refereed.** Written in one session of Claude on 2026-12-26 and gone through by a second one. It found one error (γη for n ≡ 7 mod 8 in §2), now corrected, and supplied the steps marked (*); the first has redone the corrected step and read the others. §3 had a second reading of its own, by a third session: it found no error in the values, supplied the steps marked (*) and settled the outer extension; the first has redone these steps. No mathematician has read any of it. §4, and then §5 and §6, were read in the same way by two more sessions, with the same outcome. §2 to §6 are in the atlas (SPEC §5.7).
 
 k has characteristic 0. **(Q̄)**: k contains an algebraic closure of Q. Everything in sight is defined over Q, so under (Q̄) every constant from Q in K_j/N, j ≥ 1, is 0, and all roots of unity are in k. (Q) of M leaves constants at the prime 3; for §2 it may be enough, but we have only a sketch of that.
 

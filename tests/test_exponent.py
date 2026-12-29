@@ -1,4 +1,4 @@
-"""Exponent rules (SPEC §2.4.1) and the expression functions they and families use (SPEC §2.3)."""
+"""Exponent rules (SPEC §4.2) and the expression functions they and families use (SPEC §3.3)."""
 
 from __future__ import annotations
 
@@ -338,7 +338,7 @@ def test_two_part_is_the_2_adic_part() -> None:
         two_part(0)
 
 
-# ---- unnamed bounds (SPEC §2.4.1, 2026-12-05) ------------------------------------------------
+# ---- unnamed bounds (SPEC §4.2, 2026-12-05) ------------------------------------------------
 
 
 def unnamed(**kw: Any) -> dict[str, Any]:

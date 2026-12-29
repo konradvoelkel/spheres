@@ -156,8 +156,8 @@ button.cell:focus-visible {
 .cell.unverified {
   text-decoration: underline dotted var(--open);
 }
-/* a localized value (SPEC §13.11): completed at a prime (∧₂), rationalized (ℚ) or with the characteristic inverted ([1/p]) */
-/* Two values in one cell (SPEC §13.11): the integral value, and a localized one as a small second line. */
+/* a localized value (SPEC §4.9): completed at a prime (∧₂), rationalized (ℚ) or with the characteristic inverted ([1/p]) */
+/* Two values in one cell (SPEC §4.9): the integral value, and a localized one as a small second line. */
 .cell.two {
   flex-direction: column;
   gap: 0;
@@ -173,7 +173,7 @@ button.cell:focus-visible {
 .cell .alt .katex {
   font-size: 1em;
 }
-/* The coefficients view (SPEC §13.15): computed groups set in the formula font, upright; the integral value where
+/* The coefficients view (SPEC §9.9): computed groups set in the formula font, upright; the integral value where
    nothing is computed, muted; a warning where a proved value disagrees with the computed one. */
 .cell .cv {
   font-family: KaTeX_Main, "Times New Roman", serif;
@@ -237,7 +237,7 @@ ol.all-values li + li {
 .cell.filtered {
   opacity: 0.28;
 }
-/* The selected cell (SPEC §13.8): a frame in the complement of the brand colour, above whatever the cell paints,
+/* The selected cell (SPEC §9.7): a frame in the complement of the brand colour, above whatever the cell paints,
    and its row and column numbers in the same colour. */
 table.grid td.selected {
   position: relative;

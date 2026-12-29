@@ -61,7 +61,7 @@ The number of classes in a degree is now known, and with it the order of the gro
 18. **Multiples by $\tau$ that are 0.** $\tau\eta^3=4\nu$ (GI, degree $(3,2)$). So $\tau\eta^3\rho_{23}=4\nu\rho_{23}$ and $\tau\eta^3\mu_{25}=4\nu\mu_{25}$; these are 0, as they lie in the range of step 10 and the classical stems 26 and 28 have no element of order 4. $\tau\eta^2\sigma\eta_4$ lies in $(25,14)$, so it is 0 or $\eta^2\rho_{23}$;
     $\eta$ times it is $4\nu\sigma\eta_4=0$, and $\eta^3\rho_{23}\neq0$, so it is 0. $\tau^2\nu^2x\in\pi_{29,16}=0$.
 19. **Multiples by $\tau$ that are not 0 although $\tau$ kills the class.** There are four hidden extensions by $\tau$ to stem 30 (IWX, Table 14 and Theorem 7.4): $\tau\eta^2\bar\kappa$ is detected by $Pd_0$, $\tau\cdot4x=4\nu\bar\kappa$ by $Ph_1d_0$, $\tau y=\kappa^2$ by $d_0^2$, $\tau\nu^2x=\eta\kappa^2$ by $h_1d_0^2$.
-    Only $\nu^2x$ realizes to 0 among the generators with such a multiple; it has `tau_torsion: 2` (SPEC §13.39).
+    Only $\nu^2x$ realizes to 0 among the generators with such a multiple; it has `tau_torsion: 2` (SPEC §3.13).
 
 ## The stems 31 to 40
 

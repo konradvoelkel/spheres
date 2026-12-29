@@ -1,6 +1,6 @@
 """The generators of the C-motivic stable stems 0 to 40 (`c_motivic_elements_to_20`, `c_motivic_elements_21_to_30`,
 `c_motivic_elements_31_to_40`) against the last page of the
-Adams spectral sequence over C, the values of the atlas and the classical generators (SPEC §13.39)."""
+Adams spectral sequence over C, the values of the atlas and the classical generators (SPEC §3.13)."""
 
 from __future__ import annotations
 

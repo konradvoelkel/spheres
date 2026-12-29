@@ -1,4 +1,4 @@
-"""Exact sequences between cells (SPEC §13.33): what they force, what they say, what contradicts them."""
+"""Exact sequences between cells (SPEC §3.12): what they force, what they say, what contradicts them."""
 
 from __future__ import annotations
 

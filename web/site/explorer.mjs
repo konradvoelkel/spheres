@@ -143,7 +143,7 @@ function spherePicker(a, pg) {
     );
   };
   const word = pageWord(a.id);
-  // the groups have one index: one row (SPEC §13.54); the spheres have two
+  // the groups have one index: one row (SPEC §2.13); the spheres have two
   const [caption, head, rows] = ky
     ? [
         `Rows ${ky}, columns ${kx}. Small number: cells with a value.`,
@@ -275,7 +275,7 @@ export function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
   ].join("\n");
 }
 
-/** The files of a grid (SPEC §13.23): the first step with what the explorer needs for any cell, the later steps, the details in
+/** The files of a grid (SPEC §9.13): the first step with what the explorer needs for any cell, the later steps, the details in
  *  pieces, and the items, one file for all atlases. `next`: the step that a wide screen draws at once with the first. */
 function gridModules(stem, { D, steps, details }) {
   const [first, ...later] = steps;

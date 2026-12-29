@@ -1,4 +1,4 @@
-// The write path (SPEC §14) and the pull-request path. The tests that submit skip themselves against a live site.
+// The write path (SPEC §11) and the pull-request path. The tests that submit skip themselves against a live site.
 import { test, expect } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";

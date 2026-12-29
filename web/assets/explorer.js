@@ -1,5 +1,5 @@
 // The explorer: the grid of an atlas page, its controls and the console above it, the selected cell and its drawer.
-// The grid's data are modules, assets/data/<name>.<hash>.js, beside this file's folder, written at build time (SPEC §13.23): the
+// The grid's data are modules, assets/data/<name>.<hash>.js, beside this file's folder, written at build time (SPEC §9.13): the
 // first is named by the table's data-src and names the others, which are loaded when they are needed. Every HTML string in them
 // is a formula typeset by our own build (KaTeX, or plain HTML in KaTeX's fonts), never user input.
 import { linkUrl } from "./cell-links.js";
@@ -46,10 +46,10 @@ class Explorer {
   narrow = matchMedia("(max-width: 34rem)"); // the drawer is 30rem wide (05-explorer.css)
   copyLink = this.drawer.querySelector("[data-copy-link]");
   console = document.querySelector("nav.lcars:not(.subnav)");
-  // The selected cell (SPEC §13.8): outlined in the grid, kept in the URL (#cell= with its drawer open, #sel= without),
+  // The selected cell (SPEC §9.7): outlined in the grid, kept in the URL (#cell= with its drawer open, #sel= without),
   // and carried to the corresponding cell when the reader switches atlas in the console. `from` is the cell this one was
   // reached from in another atlas (&from=<atlas>:<id> in the hash), so that switching back returns to it. All in the
-  // URL: the explorer stores nothing in the browser (SPEC §13.8, privacy page).
+  // URL: the explorer stores nothing in the browser (SPEC §9.7, privacy page).
   // `sel` is a cell of the grid, `details` what the drawer needs of it, once that is loaded (detailsOf).
   sel = null;
   details = null;
@@ -547,7 +547,7 @@ class Explorer {
           this.formChanged();
         });
       }
-    // The prime of ℤ₍ₚ₎ and ∧ₚ (SPEC §13.15).
+    // The prime of ℤ₍ₚ₎ and ∧ₚ (SPEC §9.9).
     lc.querySelector("select[data-prime]")?.addEventListener("change", (ev) => {
       form.elements.namedItem("p").value = ev.target.value;
       this.formChanged();

@@ -1,4 +1,4 @@
-// Problems (SPEC §13.13): no cell of their own, a dated history; on /open/ and in the drawer.
+// Problems (SPEC §3.15): no cell of their own, a dated history; on /open/ and in the drawer.
 import { esc, inline } from "../lib/md.mjs";
 import { atlases, PROBLEMS, PROBLEMS_BY_ID, refs } from "./bundle.mjs";
 import { atlasPath, atlasTag, cellUrl, problemUrl, shortRef } from "./links.mjs";

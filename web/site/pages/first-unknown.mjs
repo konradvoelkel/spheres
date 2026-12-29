@@ -1,4 +1,4 @@
-// /first-unknown-stable-stem/: the question people type into a search engine, and its answers (Konrad, 2026-12-23, SPEC §13.45).
+// /first-unknown-stable-stem/: the question people type into a search engine, and its answers (Konrad, 2026-12-23, SPEC §6.6).
 // The stems 84 to 86, 91 to 98, 101, 102, 105, 108 to 110 are named in prose; the build fails when the data no longer say what the prose says.
 import { cellValues, subNum } from "../../lib/groups.mjs";
 import { esc } from "../../lib/md.mjs";

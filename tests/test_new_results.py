@@ -1,4 +1,4 @@
-"""The page /new-results/ (SPEC §13.61): web/content/new-results.json places every conclusion of the atlas exactly once."""
+"""The page /new-results/ (SPEC §9.18): web/content/new-results.json places every conclusion of the atlas exactly once."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""The order of a group whose structure is not known: `bounds.order` and its check E104 (SPEC §2.3.2)."""
+"""The order of a group whose structure is not known: `bounds.order` and its check E104 (SPEC §3.5)."""
 
 from __future__ import annotations
 
@@ -127,7 +127,7 @@ def test_the_candidate_and_the_bundle_carry_it() -> None:
 def test_our_narrower_order_beside_the_range_of_a_source(
     validate_codes: ValidateCodes,
 ) -> None:
-    """SPEC §2.3.2: no E060 for an order the atlas concludes inside a source's wider range, and the narrower one is shown."""
+    """SPEC §3.5: no E060 for an order the atlas concludes inside a source's wider range, and the narrower one is shown."""
 
     def codes(ours: dict[str, Any], theirs: dict[str, Any]) -> list[str]:
         d = atlas_with((theirs, "two_primary"), (ours, "two_primary"))
@@ -150,7 +150,7 @@ def test_our_narrower_order_beside_the_range_of_a_source(
 
 
 def test_an_open_group_with_a_settled_bound() -> None:
-    """SPEC §2.3.3: the group is open; `conclusion: atlas` on an open item is about a bound, so there must be one."""
+    """SPEC §5.2: the group is open; `conclusion: atlas` on an open item is about a bound, so there must be one."""
     real = real_plain()
     own = [
         it

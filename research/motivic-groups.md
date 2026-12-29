@@ -1,6 +1,6 @@
 # The split groups as motivic spaces: reasons and what is open
 
-The atlases of $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$, $\operatorname{Spin}_n$ and the split $G_2$ to $E_8$ are built (SPEC §13.54, §13.56), and so are the groups with an involution (§13.57) and the page of the real forms (§13.59). The values with their
+The atlases of $\operatorname{SL}_n$, $\operatorname{Sp}_{2n}$, $\operatorname{Spin}_n$ and the split $G_2$ to $E_8$ are built (SPEC §2.13, §2.14), and so are the groups with an involution (§2.15) and the page of the real forms (§3.17). The values with their
 sources are in `data/atlas.yaml`. This note keeps the reasons that are written nowhere else, and what is open. "Read" means read at the locator given, "from memory" means it must not be entered.
 
 ## 1. Which groups, and why

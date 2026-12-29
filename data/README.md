@@ -1,36 +1,36 @@
 # The data
 
-`atlas.yaml` is the one source of the site and of the Lean statements; its format is in [`SPEC.md`](../SPEC.md) §2 and §13, how to change it in
+`atlas.yaml` is the one source of the site and of the Lean statements; its format is in [`SPEC.md`](../SPEC.md) §3 and §1.2, how to change it in
 [`CONTRIBUTING.md`](../CONTRIBUTING.md). `ext/` has the tables of Ext and of the stems ([`ext/README.md`](ext/README.md)).
 
 Every item cites its own sources. This page says, for the tables where it is not obvious, which work stands behind which part. A bare § is a section of `SPEC.md`.
 
-## Rationalized values (SPEC §13.20)
+## Rationalized values (SPEC §4.11)
 
 - **Data**: Déglise–Fasel–Khan–Jin's rational stems (motivic stable); Serre's groups on both classical atlases, $\mathbb{Q}$ at $\pi_n(S^n)$ and, for $n$ even, $\pi_{2n-1}(S^n)$,
   $0$ elsewhere (`serre_rational_*`). So every classical cell has a value in the ℚ view, and W068 checks every integral value against Serre.
 
-## Completion at η, and base rules (SPEC §13.29)
+## Completion at η, and base rules (SPEC §4.13)
 
 - **Data.** `bbx_alg_closed_char0_from_c` ($\mathbb{C}\to$ algebraically closed fields of characteristic $0$, 2-complete; Bachmann–Burklund–Xu, Theorem 8.3, with Hu–Kriz–Ormsby, and the proof of Wilson–Østvær's Lemma 6.4),
   `bbx_alg_closed_eta_from_c` ($\mathbb{C}\to$ algebraically closed fields of characteristic $\neq2$, $(2,\eta)$-complete) and `wo_alg_closed_char_p_from_c` ($\mathbb{C}\to$ algebraically closed fields of characteristic $p>2$,
   2-complete for $s\geq w\geq0$; Wilson–Østvær, Theorem 6.6). None at an odd prime: the atlas holds no $\ell$-complete values over $\mathbb{C}$ for odd $\ell$ that are not already stated over every perfect field.
 
-## The groups acting on spheres (SPEC §13.34)
+## The groups acting on spheres (SPEC §2.10)
 
 - **Beyond the stable range.** $\pi_{2n}$ to $\pi_{2n+6}$ of $\operatorname{SU}(n)$ and $\pi_{4n+2}$ to $\pi_{4n+8}$ of $\operatorname{Sp}(n)$ are families in $n$, with orders in `factorial` and `gcd24` (§2.3); the last of them after Mimura's
   survey (Handbook of Algebraic Topology, 1995, p. 971), which states them without proof. For $\operatorname{Sp}(n)$, $\pi_{4n+2}$ to $\pi_{4n+4}$ come from Harris (1963) and Mimura and Toda (1964), who also compute $\operatorname{Sp}(3)$ to degree 23 and $\operatorname{Sp}(4)$ to degree 24. Kervaire's groups $\pi_{n+r}(\operatorname{SO}(n))$, periodic in $n$ modulo 8, are written out as cells. The next groups, to $\pi_{2n+9}$ of $\operatorname{SU}(n)$ and $\pi_{4n+16}$ of $\operatorname{Sp}(n)$, are cells after Lundell's tables (1992), whose formulas in $n$ `tests/test_lundell_tables.py` evaluates. Where two sources have a cell, the earlier table has it and cites the later one as confirmation.
 
-## The exceptional groups (SPEC §13.37)
+## The exceptional groups (SPEC §2.12)
 
 - **Values.** Mimura (1967) to degree 22 for $G_2$ and 21 for $F_4$; degree 23 settles his two open extensions, for $G_2$ by Miyauchi–Mukai–Ohara, for $F_4$ by an argument of the atlas's own, written out in `f4_degree_23`; $\pi_{22}(F_4)$ after Kachi–Mimura (1999).
-  $E_6$, $E_7$, $E_8$ at the prime 2 after Kachi (1968), $i\le22$, $25$, $28$, with $E_7$ in degree 23 after his Proposition 4.4 (his table has a misprint, erratum `kachi_1968_e7_degree_23`); the primes from 5 on in §13.41. Put together, the parts give the integral groups of $E_6$ to degree 22, $E_7$ to 25 and $E_8$ to 28 (`e6_`, `e7_`, `e8_integral_from_primary_parts`).
+  $E_6$, $E_7$, $E_8$ at the prime 2 after Kachi (1968), $i\le22$, $25$, $28$, with $E_7$ in degree 23 after his Proposition 4.4 (his table has a misprint, erratum `kachi_1968_e7_degree_23`); the primes from 5 on in §2.6. Put together, the parts give the integral groups of $E_6$ to degree 22, $E_7$ to 25 and $E_8$ to 28 (`e6_`, `e7_`, `e8_integral_from_primary_parts`).
 
-## Primes inverted: the bases `p_geq_5`, `p_geq_7` and `p_geq_11` (SPEC §13.41)
+## Primes inverted: the bases `p_geq_5`, `p_geq_7` and `p_geq_11` (SPEC §2.6)
 
 - **Data.** `mimura_toda_1970_p_geq_5` ($F_4$, $E_6$; every row recomputed from the factors of Table 1) and `mimura_toda_1970_p_geq_11` ($E_7$, $E_8$, without degree 74 of $E_8$: erratum `mimura_toda_1970_table_6_e8_degree_74`). $E_7$ and $E_8$ are not quasi $p$-regular at 5 and 7. There the splittings of Mimura–Nishida–Toda (1977) into factors of $\operatorname{SU}(n)$ give `mimura_nishida_toda_1977_e7_p_geq_5` and, on the base `p_geq_7`, `mimura_nishida_toda_1977_e8_p_geq_7`; the homology of $E_8$ has torsion at 5, so it has no value on `p_geq_5`.
 
-## The unstable groups: generators (SPEC §13.53)
+## The unstable groups: generators (SPEC §6.5)
 
 - **At 2** (base `two_primary`), on $S^2$ to the first stable sphere $S^{k+2}$:
 

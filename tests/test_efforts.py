@@ -1,4 +1,4 @@
-"""SPEC §13.17: efforts (formalizations, computational tools) and formalization targets."""
+"""SPEC §3.16: efforts (formalizations, computational tools) and formalization targets."""
 
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ def test_kind_and_system_agree(validate_codes: ValidateCodes) -> None:
 
 
 def test_conditional_on_an_effort(validate_codes: ValidateCodes) -> None:
-    """SPEC §13.27: a value may rest on a machine effort; while the effort is unfinished the value stays unverified."""
+    """SPEC §5.4: a value may rest on a machine effort; while the effort is unfinished the value stays unverified."""
     d = minimal()
     d["efforts"] = [
         effort(id="release", status="announced", system="lean4_project")

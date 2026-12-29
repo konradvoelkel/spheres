@@ -1,4 +1,4 @@
-"""Value terms (SPEC §15.2): parsing, rendering, normal form, comparison."""
+"""Value terms (SPEC §3.7): parsing, rendering, normal form, comparison."""
 
 from __future__ import annotations
 
@@ -222,7 +222,7 @@ def test_complete_as_written_in_a_cell(
 
 
 def test_rationals(atlas: Atlas) -> None:
-    """`Q` is a built-in atom (SPEC §13.20): a summand of its own, never integral."""
+    """`Q` is a built-in atom (SPEC §4.11): a summand of its own, never integral."""
     voc = atlas.voc
     t = T.parse("Q + Q", voc)
     assert t == T.Sum((T.Rat(), T.Rat()))

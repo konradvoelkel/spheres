@@ -26,7 +26,7 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
   await cards.nth(0).locator("h2 > a").click();
   await expect(page).toHaveURL(/#proved$/);
   await expect(page.locator("#proved")).toHaveText("Proved in Lean");
-  // the catalogue on pages of its own (SPEC §13.50); an old address of each kind still arrives
+  // the catalogue on pages of its own (SPEC §9.15); an old address of each kind still arrives
   for (const [anchor, path] of [
     ["effort-arend_lib_homotopy", "/lean/elsewhere/"],
     ["glossary", "/lean/definitions/"],
@@ -272,7 +272,7 @@ test("Lean boilerplate: the names once on /lean/definitions/, item pages link th
   await expect(page.locator("#lean-toda_unstable_table-n2_i3 .lean-proof")).toContainText("✓ proved in Lean");
 });
 
-test("a stem's page says which Ext classes Lean has checked, and that this proves no group (SPEC §13.46)", async ({
+test("a stem's page says which Ext classes Lean has checked, and that this proves no group (SPEC §5.6)", async ({
   page,
 }) => {
   const line = page.locator("#adams ~ p", { hasText: "Lean has checked" });

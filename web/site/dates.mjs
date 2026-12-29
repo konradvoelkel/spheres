@@ -1,4 +1,4 @@
-// When the content of a page last changed: the dates of the sitemap (SPEC §6.5). An item page has its own date
+// When the content of a page last changed: the dates of the sitemap (SPEC §12.3). An item page has its own date
 // (item-search.mjs); this module has the others. Two sources: the dates in the data (when an entry was added or last
 // checked), and for a text or a table from a file the date of the last commit that changed the file.
 import { execFileSync } from "node:child_process";

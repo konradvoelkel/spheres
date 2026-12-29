@@ -1,4 +1,4 @@
-"""The Adams-Novikov E_2 terms at the odd primes (`data/ext/adams-novikov-P.json`, SPEC §13.47) against closed formulas, themselves and the
+"""The Adams-Novikov E_2 terms at the odd primes (`data/ext/adams-novikov-P.json`, SPEC §6.3) against closed formulas, themselves and the
 stable stems of the atlas. Nothing here uses the program that computed them."""
 
 from __future__ import annotations

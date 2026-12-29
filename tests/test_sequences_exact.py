@@ -1,4 +1,4 @@
-"""Exact sequences (SPEC §13.33) against sequences that are exact by construction.
+"""Exact sequences (SPEC §3.12) against sequences that are exact by construction.
 
 Draw the images K_1 … K_{L-1} of a long exact sequence 0 → G_1 → … → G_L → 0 of finitely generated abelian groups
 (K_0 = K_L = 0) and let G_j be an extension of K_j by K_{j-1}: split, or, where it exists, the cyclic one (ℤ/p^(a+b)
@@ -243,7 +243,7 @@ def zero(ch: dict[str, Any], k: int) -> bool:
 
 
 def forced(ch: dict[str, Any], h: int) -> bool:
-    """Whether `Sequences.derived` has to give the hidden group h (§13.33): 0 between two zeros at an exact place; an
+    """Whether `Sequences.derived` has to give the hidden group h (§3.12): 0 between two zeros at an exact place; an
     isomorphism between two exact places that have a zero before and a zero after."""
     return (
         (exact(ch, h) and zero(ch, h - 1) and zero(ch, h + 1))
@@ -317,7 +317,7 @@ def test_what_is_forced_is_the_hidden_group(ch: dict[str, Any]) -> None:
 
 
 def run_is_finite(ch: dict[str, Any], h: int, step: int) -> bool:
-    """§13.33: the order of the group at h is known when, on both sides, finite groups follow up to a zero, at exact places."""
+    """§3.12: the order of the group at h is known when, on both sides, finite groups follow up to a zero, at exact places."""
     k = h + step
     while True:
         g = known_after(ch, k, h)
@@ -331,7 +331,7 @@ def run_is_finite(ch: dict[str, Any], h: int, step: int) -> bool:
 
 
 def expected_says(ch: dict[str, Any], h: int) -> tuple[str, Any] | None:
-    """What §13.33 lets the neighbours of the unknown group h say of it: its order when finite groups lead to zeros on
+    """What §3.12 lets the neighbours of the unknown group h say of it: its order when finite groups lead to zeros on
     both sides, a subgroup or a quotient when a neighbour is 0, else a bound by the orders or the ranks."""
     mode = ch["mode"]
     a, c = (

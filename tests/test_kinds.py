@@ -1,7 +1,7 @@
 """The index rules of every atlas kind (scripts/atlas/kinds.py) against cells worked out by hand.
 
 Each kind has one cell whose indices are all different, so that an exchanged or wrongly signed index shows; the numbers
-come from the definitions in SPEC §1.1-1.3 and §13, not from the code."""
+come from the definitions in SPEC §2.1-2.3 and §1.3, not from the code."""
 
 from __future__ import annotations
 
@@ -164,7 +164,7 @@ def test_a_cell_of_each_kind(kind: str) -> None:
     assert k.paged == (len(t) + len(s) > 2 and bool(t))
 
 
-# S^{p,q} needs p >= q >= 0 and a circle, the source a >= b >= 0 (SPEC §1.1); S^n and G(n) need n >= 1, pi_i needs i >= 0
+# S^{p,q} needs p >= q >= 0 and a circle, the source a >= b >= 0 (SPEC §2.1); S^n and G(n) need n >= 1, pi_i needs i >= 0
 EDGES: dict[tuple[str, ...], tuple[list[Any], list[Any]]] = {
     ("p", "q", "a", "b"): (
         [(1, 0, 0, 0), (1, 1, 0, 0), (2, 1, 1, 1)],

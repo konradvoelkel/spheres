@@ -1,4 +1,4 @@
-// The Ext tables of data/ext/ (SPEC §13.38) as classes with names, the counts per stem, and the chart. Pure; the pages are
+// The Ext tables of data/ext/ (SPEC §6.1) as classes with names, the counts per stem, and the chart. Pure; the pages are
 // web/site/pages/ext.mjs.
 import { subNum, supNum } from "./groups.mjs";
 

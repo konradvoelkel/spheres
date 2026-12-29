@@ -5,7 +5,7 @@ import AtlasOfSpheres.Theory.Equivariant.EquivariantGroupsValues
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three. For the maps of the atlases `c2_su`
-and `c2_sp` (SPEC §13.57).
+and `c2_sp` (SPEC §2.15).
 
 *Fixed points.* The fixed group of $`\operatorname{SU}(n)` is $`\operatorname{SO}(n)`, so evaluation
 at the south pole of $`S^{b\sigma}` is a map

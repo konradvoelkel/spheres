@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://spheres.konradvoelkel.com/atlas.schema.json",
   "title": "Atlas of Spheres",
-  "description": "Structure of data/atlas.yaml (schema 2: a family of atlases, SPEC §13). Referential and mathematical checks live in scripts/validate_atlas.py.",
+  "description": "Structure of data/atlas.yaml (schema 2: a family of atlases, SPEC §1.2). Referential and mathematical checks live in scripts/validate_atlas.py.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -291,7 +291,7 @@
           "type": "boolean"
         }
       },
-      "description": "A source at a locator. `role` says what it is for the item or cell (SPEC §13.10): transcribed_from (the values were read off it; what citation_checked refers to), original (the first computation or proof), exposition, confirmation (a later independent check). `second_hand: true`: the attribution is taken from another source and this one was not read; it never supports a verification level (E088, E089)."
+      "description": "A source at a locator. `role` says what it is for the item or cell (SPEC §3.10): transcribed_from (the values were read off it; what citation_checked refers to), original (the first computation or proof), exposition, confirmation (a later independent check). `second_hand: true`: the attribution is taken from another source and this one was not read; it never supports a verification level (E088, E089)."
     },
     "value": {
       "type": "object",
@@ -387,7 +387,7 @@
             },
             "nonzero": {
               "const": true,
-              "description": "The group is not 0 (SPEC §2.3.1): what an open value knows when it names no subgroup or quotient. E094 where a value or a vanishing rule says 0."
+              "description": "The group is not 0 (SPEC §3.4): what an open value knows when it names no subgroup or quotient. E094 where a value or a vanishing rule says 0."
             },
             "order": {
               "type": "object",
@@ -421,7 +421,7 @@
                   "minimum": 0
                 }
               },
-              "description": "The order of the p-primary torsion (SPEC §2.3.2): at least p^log_min, at most p^log_max; both the same where the order is known. E104 where a value or another bound of the cell does not allow it."
+              "description": "The order of the p-primary torsion (SPEC §3.5): at least p^log_min, at most p^log_max; both the same where the order is known. E104 where a value or another bound of the cell does not allow it."
             },
             "note": {
               "type": [
@@ -503,7 +503,7 @@
         "type": "integer",
         "minimum": 2
       },
-      "description": "The primes inverted (kind inversion, SPEC §13.41), in increasing order: [2, 3] for the groups tensored with Z[1/6], the components at the primes p >= 5 together. That they are primes in increasing order is E034."
+      "description": "The primes inverted (kind inversion, SPEC §2.6), in increasing order: [2, 3] for the groups tensored with Z[1/6], the components at the primes p >= 5 together. That they are primes in increasing order is E034."
     },
     "localization": {
       "type": "object",
@@ -511,7 +511,7 @@
       "required": [
         "kind"
       ],
-      "description": "The values are not integral (SPEC §13.11): completed at a prime (kind completion, at the prime; the H-nilpotent completion of the 2-primary motivic Adams spectral sequence counts as completion at 2 over fields with cd_2(F[i]) finite; elsewhere it is the (2, eta)-completion), with the exponential characteristic of the base inverted (kind inversion, at `char`) or with fixed primes inverted (kind inversion, at a list of primes such as [2, 3]: the groups tensored with Z[1/6], SPEC §13.41), or rationalized (kind rationalization, without `at`: the groups tensored with Q, SPEC §13.20). A localized value never supersedes an integral one, has a Lean statement only in the classical atlases (the cell tensored with Z_p or Q, SPEC §5.7), is compared with integral values only after localizing them, and is marked in the grid. On a map rule or an implication (SPEC §13.19) the property holds after this localization (completion or rationalization only). With `eta: true` (kind completion only, motivic atlases only, SPEC §13.29) the sphere is completed at the prime and at η: never identified with the completion at the prime alone, except where Hu–Kriz–Ormsby make them one (requirement hko_eta_2: characteristic 0 and cd₂(k[i]) finite), and only in a base rule reading such a base.",
+      "description": "The values are not integral (SPEC §4.9): completed at a prime (kind completion, at the prime; the H-nilpotent completion of the 2-primary motivic Adams spectral sequence counts as completion at 2 over fields with cd_2(F[i]) finite; elsewhere it is the (2, eta)-completion), with the exponential characteristic of the base inverted (kind inversion, at `char`) or with fixed primes inverted (kind inversion, at a list of primes such as [2, 3]: the groups tensored with Z[1/6], SPEC §2.6), or rationalized (kind rationalization, without `at`: the groups tensored with Q, SPEC §4.11). A localized value never supersedes an integral one, has a Lean statement only in the classical atlases (the cell tensored with Z_p or Q, SPEC §8.3), is compared with integral values only after localizing them, and is marked in the grid. On a map rule or an implication (SPEC §4.10) the property holds after this localization (completion or rationalization only). With `eta: true` (kind completion only, motivic atlases only, SPEC §4.13) the sphere is completed at the prime and at η: never identified with the completion at the prime alone, except where Hu–Kriz–Ormsby make them one (requirement hko_eta_2: characteristic 0 and cd₂(k[i]) finite), and only in a base rule reading such a base.",
       "oneOf": [
         {
           "required": [
@@ -598,7 +598,7 @@
         },
         "eta": {
           "const": true,
-          "description": "Completed at η as well as at the prime (kind completion only): the groups of the sphere completed at ℓ and η (SPEC §13.29). Leave it out for the ℓ-completion; there is no `eta: false`."
+          "description": "Completed at η as well as at the prime (kind completion only): the groups of the sphere completed at ℓ and η (SPEC §4.13). Leave it out for the ℓ-completion; there is no `eta: false`."
         },
         "note": {
           "type": "string",
@@ -756,7 +756,7 @@
           "$ref": "#/$defs/localization"
         },
         "characteristic": {
-          "description": "The characteristic the base fixes, for the coefficients view [1/char] and W068 on values with the characteristic inverted (SPEC §13.15): 0, a prime, or {at_least: n} for an unknown prime p >= n (finite fields of odd characteristic: 3). Left out where the base does not fix it.",
+          "description": "The characteristic the base fixes, for the coefficients view [1/char] and W068 on values with the characteristic inverted (SPEC §9.9): 0, a prime, or {at_least: n} for an unknown prime p >= n (finite fields of odd characteristic: 3). Left out where the base does not fix it.",
           "oneOf": [
             {
               "type": "integer",
@@ -1061,7 +1061,7 @@
               },
               "mod": {
                 "const": true,
-                "description": "The value of the sheaf modulo every m >= 1, not of the sheaf itself (SPEC §13.24)."
+                "description": "The value of the sheaf modulo every m >= 1, not of the sheaf itself (SPEC §9.8)."
               },
               "latex": {
                 "type": "string"
@@ -1096,7 +1096,7 @@
         "latex",
         "role"
       ],
-      "description": "A named group, sheaf or cell reference usable in value terms (SPEC §15.2). Slots #0, #1, ... take integer indices or @{expr} templates.",
+      "description": "A named group, sheaf or cell reference usable in value terms (SPEC §3.7). Slots #0, #1, ... take integer indices or @{expr} templates.",
       "properties": {
         "id": {
           "type": "string",
@@ -1147,7 +1147,7 @@
         },
         "lean": {
           "type": "string",
-          "description": "Lean term for the symbol, slots as in plain (SPEC §15.5)."
+          "description": "Lean term for the symbol, slots as in plain (SPEC §8.4)."
         },
         "description": {
           "type": "string",
@@ -1220,15 +1220,15 @@
         },
         "contains": {
           "type": "string",
-          "description": "What the work contains that the atlas uses: statements with their numbers (SPEC 13.49). Markdown with $...$ math."
+          "description": "What the work contains that the atlas uses: statements with their numbers (SPEC §3.9). Markdown with $...$ math."
         },
         "notation": {
           "type": "string",
-          "description": "How the work's notation and conventions translate to the atlas's (SPEC 13.49). Markdown with $...$ math."
+          "description": "How the work's notation and conventions translate to the atlas's (SPEC §3.9). Markdown with $...$ math."
         },
         "read": {
           "type": "string",
-          "description": "What was read here: version and pages; or that it was not read (SPEC 13.49). Nothing about whose copy it was or how the file was opened: that belongs in docs/VERIFICATION.md."
+          "description": "What was read here: version and pages; or that it was not read (SPEC §3.9). Nothing about whose copy it was or how the file was opened: that belongs in docs/VERIFICATION.md."
         },
         "note": {
           "type": "string",
@@ -1236,7 +1236,7 @@
         },
         "proofs_unchecked": {
           "const": true,
-          "description": "A recent preprint whose proofs were not checked here (SPEC 13.42): every page of an item that cites it says so under the answer, and /refs/ marks it. Removed once the proofs are checked or the paper is refereed."
+          "description": "A recent preprint whose proofs were not checked here (SPEC §5.3): every page of an item that cites it says so under the answer, and /refs/ marks it. Removed once the proofs are checked or the paper is refereed."
         },
         "not_seen": {
           "type": "object",
@@ -1320,11 +1320,11 @@
             "conjecture",
             "open_unknown"
           ],
-          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
+          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §5.1)."
         },
         "conclusion": {
           "const": "atlas",
-          "description": "No source read here states the value (of an open item: the bound); the atlas concludes it from the results cited (SPEC 13.43)."
+          "description": "No source read here states the value (of an open item: the bound); the atlas concludes it from the results cited (SPEC §5.5)."
         },
         "statement": {
           "type": "string",
@@ -1380,7 +1380,7 @@
         "lean_weaker": {
           "type": "string",
           "minLength": 1,
-          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC 5.6)."
+          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC §8.7)."
         },
         "added": {
           "type": "string",
@@ -1501,7 +1501,7 @@
                   "string",
                   "null"
                 ],
-                "description": "e.g. 'after completion at 2 and η'; free text, so a qualified property is never used to transport values. A completion at a prime or a rationalization goes into `localization` instead (SPEC §13.19)."
+                "description": "e.g. 'after completion at 2 and η'; free text, so a qualified property is never used to transport values. A completion at a prime or a rationalization goes into `localization` instead (SPEC §4.10)."
               },
               "localization": {
                 "$ref": "#/$defs/localization"
@@ -1630,11 +1630,11 @@
             "conjecture",
             "open_unknown"
           ],
-          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
+          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §5.1)."
         },
         "conclusion": {
           "const": "atlas",
-          "description": "No source read here states the value (of an open item: the bound); the atlas concludes it from the results cited (SPEC 13.43)."
+          "description": "No source read here states the value (of an open item: the bound); the atlas concludes it from the results cited (SPEC §5.5)."
         },
         "statement": {
           "type": "string",
@@ -1690,7 +1690,7 @@
         "lean_weaker": {
           "type": "string",
           "minLength": 1,
-          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC 5.6)."
+          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC §8.7)."
         },
         "added": {
           "type": "string",
@@ -1816,11 +1816,11 @@
             "conjecture",
             "open_unknown"
           ],
-          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
+          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §5.1)."
         },
         "conclusion": {
           "const": "atlas",
-          "description": "No source read here states the value (of an open item: the bound); the atlas concludes it from the results cited (SPEC 13.43)."
+          "description": "No source read here states the value (of an open item: the bound); the atlas concludes it from the results cited (SPEC §5.5)."
         },
         "statement": {
           "type": "string",
@@ -1876,7 +1876,7 @@
         "lean_weaker": {
           "type": "string",
           "minLength": 1,
-          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC 5.6)."
+          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC §8.7)."
         },
         "added": {
           "type": "string",
@@ -1988,7 +1988,7 @@
             "conjecture",
             "open_unknown"
           ],
-          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
+          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §5.1)."
         },
         "statement": {
           "type": "string",
@@ -2044,7 +2044,7 @@
         "lean_weaker": {
           "type": "string",
           "minLength": 1,
-          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC 5.6)."
+          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC §8.7)."
         },
         "added": {
           "type": "string",
@@ -2069,11 +2069,11 @@
         },
         "from_base": {
           "type": "string",
-          "description": "For kind base_change (SPEC §13.29): the base whose values the rule carries, at its `localization` (a completion) or, with `integral`, as integral values, to every base of `base` (with its `requires`) at the cells of `where`, at sections level. The values arrive marked `transport`, with the rule's localization and hypotheses, status and verification the weaker of the value's and the rule's."
+          "description": "For kind base_change (SPEC §4.13): the base whose values the rule carries, at its `localization` (a completion) or, with `integral`, as integral values, to every base of `base` (with its `requires`) at the cells of `where`, at sections level. The values arrive marked `transport`, with the rule's localization and hypotheses, status and verification the weaker of the value's and the rule's."
         },
         "integral": {
           "const": true,
-          "description": "For kind base_change (SPEC §13.29): the rule carries integral values, in place of a `localization`. `where` names the range and `citations` the source, at a locator. The validator (E095) accepts it only where a source gives integral values: in a motivic stable atlas between algebraically closed fields of characteristic 0, for s >= 1 and w >= -1."
+          "description": "For kind base_change (SPEC §4.13): the rule carries integral values, in place of a `localization`. `where` names the range and `citations` the source, at a locator. The validator (E095) accepts it only where a source gives integral values: in a motivic stable atlas between algebraically closed fields of characteristic 0, for s >= 1 and w >= -1."
         },
         "between": {
           "type": "array",
@@ -2092,7 +2092,7 @@
         "summands": {
           "type": "array",
           "minItems": 1,
-          "description": "For kind direct_sum (SPEC §2.4.2): the cells whose groups sum to the group of each cell in the region `where`. Each index is an integer or an expression in the coordinates of the atlas kind (as in `where`), evaluated at the summed cell.",
+          "description": "For kind direct_sum (SPEC §4.3): the cells whose groups sum to the group of each cell in the region `where`. Each index is an integer or an expression in the coordinates of the atlas kind (as in `where`), evaluated at the summed cell.",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -2140,7 +2140,7 @@
           "type": "object",
           "additionalProperties": false,
           "required": [],
-          "description": "For kind exponent (SPEC §2.4.1): for every prime p named by `prime`, p^power annihilates the p-primary torsion of every group in the region `where`; or, with `bound: unnamed`, some number N that depends only on the coordinates `depends_on` annihilates every group there (the groups are torsion with a bound nobody names).",
+          "description": "For kind exponent (SPEC §4.2): for every prime p named by `prime`, p^power annihilates the p-primary torsion of every group in the region `where`; or, with `bound: unnamed`, some number N that depends only on the coordinates `depends_on` annihilates every group there (the groups are torsion with a bound nobody names).",
           "properties": {
             "prime": {
               "oneOf": [
@@ -2274,7 +2274,7 @@
             "conjecture",
             "open_unknown"
           ],
-          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
+          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §5.1)."
         },
         "statement": {
           "type": "string",
@@ -2330,7 +2330,7 @@
         "lean_weaker": {
           "type": "string",
           "minLength": 1,
-          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC 5.6)."
+          "description": "What the generated Lean statement leaves out of the text, one or two sentences beginning with \"It\"; shown above the statement (SPEC §8.7)."
         },
         "added": {
           "type": "string",
@@ -2360,14 +2360,14 @@
             "nonzero",
             "image_in"
           ],
-          "description": "`completion`: the target cell is the source cell's group tensored with the ℓ-adic integers (a map into the étale atlas); values are completed forward. `nonzero`: the map is not the zero map on any cell of the region. `image_in`: the image lies in n times the target group (n·ℤ for a target ℤ), n given by `image_in.multiple` (SPEC §13.12)."
+          "description": "`completion`: the target cell is the source cell's group tensored with the ℓ-adic integers (a map into the étale atlas); values are completed forward. `nonzero`: the map is not the zero map on any cell of the region. `image_in`: the image lies in n times the target group (n·ℤ for a target ℤ), n given by `image_in.multiple` (SPEC §4.8)."
         },
         "qualifier": {
           "type": [
             "string",
             "null"
           ],
-          "description": "Free text (e.g. 'after completion at 2 and η'): a qualified property is shown but never carries a value. A completion at a prime or a rationalization goes into `localization` instead (SPEC §13.19)."
+          "description": "Free text (e.g. 'after completion at 2 and η'): a qualified property is shown but never carries a value. A completion at a prime or a rationalization goes into `localization` instead (SPEC §4.10)."
         },
         "localization": {
           "$ref": "#/$defs/localization"
@@ -2494,7 +2494,7 @@
         "about",
         "verification"
       ],
-      "description": "A problem of the field without a cell of its own (a conjecture about all spheres, a question about a dimension), with its dated history (SPEC §13.13). Listed on /open/; shown in the drawer of the cells in `about` that name a source. The statement is written from the cited sources: at most 160 words, quotations at most 15 words, at most two (E046).",
+      "description": "A problem of the field without a cell of its own (a conjecture about all spheres, a question about a dimension), with its dated history (SPEC §3.15). Listed on /open/; shown in the drawer of the cells in `about` that name a source. The statement is written from the cited sources: at most 160 words, quotations at most 15 words, at most two (E046).",
       "properties": {
         "id": {
           "type": "string",
@@ -2629,7 +2629,7 @@
         "verification",
         "added"
       ],
-      "description": "A mistake in the literature (SPEC §13.14): a misprint (the source's own text settles it), an error (a wrong statement, with the reason), a gap (a step of a proof that fails; the statement stands or was not examined again), superseded (a computed value that later work corrected), a disagreement (sources disagree and it is unclear who is right), a citation (a wrong attribution or locator) or unclear (\"didn't understand\": a passage the atlas could not settle by reading it, left to an expert: what is unclear, the possible readings, what the atlas enters meanwhile). Quotations in `says` at most 15 words (E046); a disagreement names at least two sources, and a resolved erratum names what settles it and on whose word (E048).",
+      "description": "A mistake in the literature (SPEC §5.8): a misprint (the source's own text settles it), an error (a wrong statement, with the reason), a gap (a step of a proof that fails; the statement stands or was not examined again), superseded (a computed value that later work corrected), a disagreement (sources disagree and it is unclear who is right), a citation (a wrong attribution or locator) or unclear (\"didn't understand\": a passage the atlas could not settle by reading it, left to an expert: what is unclear, the possible readings, what the atlas enters meanwhile). Quotations in `says` at most 15 words (E046); a disagreement names at least two sources, and a resolved erratum names what settles it and on whose word (E048).",
       "properties": {
         "id": {
           "type": "string",
@@ -2805,7 +2805,7 @@
       }
     },
     "effort": {
-      "description": "SPEC §13.17: a machine effort that bears on the atlas: a formalization in a proof assistant (mathlib, a Lean project, HoTT in Coq or Agda, ...) or a computational tool (an Ext program, a spectral-sequence calculator, effective homology). Recorded so that work can be coordinated and, later, translated or extended; never itself a proof of an atlas value.",
+      "description": "SPEC §3.16: a machine effort that bears on the atlas: a formalization in a proof assistant (mathlib, a Lean project, HoTT in Coq or Agda, ...) or a computational tool (an Ext program, a spectral-sequence calculator, effective homology). Recorded so that work can be coordinated and, later, translated or extended; never itself a proof of an atlas value.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -3049,7 +3049,7 @@
       ]
     },
     "formalization_target": {
-      "description": "SPEC §13.17: an atlas statement offered as a target to formalization and autoformalization groups: well posed with mathlib's own definitions (no placeholder) and plausibly within reach.",
+      "description": "SPEC §3.16: an atlas statement offered as a target to formalization and autoformalization groups: well posed with mathlib's own definitions (no placeholder) and plausibly within reach.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -3096,7 +3096,7 @@
     "sequence": {
       "type": "object",
       "additionalProperties": false,
-      "description": "A long exact sequence between cells (SPEC §13.33): three groups that follow one another and then repeat, the parameters moved by `shift`. Where `where` holds it is exact at the second group, at the third, and at the first one of the next round.",
+      "description": "A long exact sequence between cells (SPEC §3.12): three groups that follow one another and then repeat, the parameters moved by `shift`. Where `where` holds it is exact at the second group, at the third, and at the first one of the next round.",
       "required": [
         "id",
         "title",
@@ -3210,7 +3210,7 @@
             "conjecture",
             "open_unknown"
           ],
-          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
+          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §5.1)."
         },
         "statement": {
           "type": "string",
@@ -3290,7 +3290,7 @@
     "form_table": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Real forms of simple groups with their maximal compact subgroups, transcribed from one source (SPEC §13.59). Adds no value to a cell; the page /real-forms/ reads the homotopy groups off the compact atlases.",
+      "description": "Real forms of simple groups with their maximal compact subgroups, transcribed from one source (SPEC §3.17). Adds no value to a cell; the page /real-forms/ reads the homotopy groups off the compact atlases.",
       "required": [
         "id",
         "title",
@@ -3412,7 +3412,7 @@
     "element_table": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Named elements of cells, transcribed from one source table (SPEC §13.39). Adds no value to a cell; the build checks the cells' values against it.",
+      "description": "Named elements of cells, transcribed from one source table (SPEC §3.13). Adds no value to a cell; the build checks the cells' values against it.",
       "required": [
         "id",
         "atlas",
@@ -3450,7 +3450,7 @@
             "conjecture",
             "open_unknown"
           ],
-          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
+          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §5.1)."
         },
         "citations": {
           "type": "array",
@@ -3663,7 +3663,7 @@
     "relation": {
       "type": "object",
       "additionalProperties": false,
-      "description": "A product, Toda bracket or hidden extension between named elements of one atlas (SPEC §13.39).",
+      "description": "A product, Toda bracket or hidden extension between named elements of one atlas (SPEC §3.13).",
       "required": [
         "id",
         "atlas",
@@ -3703,7 +3703,7 @@
             "conjecture",
             "open_unknown"
           ],
-          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
+          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §5.1)."
         },
         "citations": {
           "type": "array",

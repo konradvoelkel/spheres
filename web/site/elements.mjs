@@ -1,4 +1,4 @@
-// The named elements of a stable stem and how they multiply (SPEC §13.39, §13.52). At the prime 2 the classes and orders are the
+// The named elements of a stable stem and how they multiply (SPEC §3.13, §6.4). At the prime 2 the classes and orders are the
 // atlas's own computation (data/ext/low-stems-2.json); names and hidden products are read in the sources cited.
 import { esc, inline, tex } from "../lib/md.mjs";
 import { B } from "./bundle.mjs";
@@ -124,7 +124,7 @@ export function realLine(s, w) {
   return `${mine.map((e) => tex(e.name) + (e.order === "infinite" ? "" : ` (order ${e.order})`)).join(", ")}, for the group completed at 2`;
 }
 
-// The unstable groups at 2 and at the odd primes to 19 (SPEC §13.53): Toda's generators with the element each suspends to.
+// The unstable groups at 2 and at the odd primes to 19 (SPEC §6.5): Toda's generators with the element each suspends to.
 const primeOf = (t) => (t.base.id === "two_primary" ? 2 : t.localization?.at);
 const UNSTABLE = (B.element_tables || []).filter((t) => t.atlas === "classical_unstable" && primeOf(t));
 const BORN = new Map(
@@ -194,7 +194,7 @@ const upTo = (e) =>
 const image = (e, st) => (upTo(e) ? "\\equiv " : "") + sumTex(st);
 const sumTex = (sum) => [...sum].map(([name, c]) => (c === 1 ? name : `${c}${name}`)).join("+");
 
-// The generators of SU(3), SU(4) and Sp(2) at the prime 2 (SPEC §13.53).
+// The generators of SU(3), SU(4) and Sp(2) at the prime 2 (SPEC §6.5).
 const GROUPS = Map.groupBy(
   (B.element_tables || [])
     .filter((t) => t.atlas === "classical_su" || t.atlas === "classical_sp")

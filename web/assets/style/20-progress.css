@@ -1,4 +1,4 @@
-/* How far each atlas is (/progress/, the home page; web/site/progress.mjs, SPEC §13.35). The classes have the same colours in
+/* How far each atlas is (/progress/, the home page; web/site/progress.mjs, SPEC §9.16). The classes have the same colours in
    both themes, because they always lie on the dark field of the goal; from open to proved they get lighter. */
 :root {
   --pg-field: #0b0e12;

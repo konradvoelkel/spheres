@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../schema/atlas.schema.json
-# Atlas of Spheres -- the single source of truth (SPEC.md §2 and §13): a family of atlases joined by maps.
+# Atlas of Spheres -- the single source of truth (SPEC.md §3 and §1.2): a family of atlases joined by maps.
 # Every `citation_checked` below was read at its locator; see docs/VERIFICATION.md for what was read.
 schema_version: 2
 conventions_version: 2
@@ -241,7 +241,7 @@ vocabularies:
         fields. Results with an odd residue characteristic require `residue_char_odd`. Low-dimensional
         ($\operatorname{cd}F\leq2$: Ormsby–Østvær name local fields among their examples, arXiv 1310.2970v2, abstract and
         p. 1) and so nonreal (their Theorem 6.2, p. 22: "if $k$ is low-dimensional with $p\neq2$"); the items with those
-        requirements were reviewed on 2026-12-08 (SPEC §13.18). It has `finite_cd_level_4` too: every quadratic form of
+        requirements were reviewed on 2026-12-08 (SPEC §2.5). It has `finite_cd_level_4` too: every quadratic form of
         dimension $\geq5$ over $F$ is isotropic (Scharlau, Chapter 6, Theorem 4.2), and applied to
         $\langle1,1,1,1,1\rangle$ this makes $-1$ a sum of four squares in $F$.
       symbol: F
@@ -10321,7 +10321,7 @@ rules:
     statement: >-
       For every algebraically closed field $k$ of characteristic $0$ and all $s$, $w$,
       $\pi_{s,w}(\mathbb{1}^\wedge_2)(k)\cong\pi_{s,w}(\mathbb{1}^\wedge_2)(\mathbb{C})$: every 2-complete value over
-      $\mathbb{C}$ holds over $k$, and the atlas carries it there (SPEC §13.29). Bachmann–Burklund–Xu prove it for the
+      $\mathbb{C}$ holds over $k$, and the atlas carries it there (SPEC §4.13). Bachmann–Burklund–Xu prove it for the
       sphere completed at $2$ and $\eta$ over every field of characteristic $\neq2$ that contains all $2$-power roots of
       unity, with the factor $K^{MW}_*(k)^\wedge_{2,\eta}$, which for $k$ algebraically closed is the one of $\mathbb{C}$;
       in characteristic $0$ the completion at $2$ and $\eta$ is the 2-completion (Hu–Kriz–Ormsby). Wilson–Østvær's proof of
@@ -10404,7 +10404,7 @@ rules:
       For every algebraically closed field $k$ of characteristic $\neq2$ and all $s$, $w$,
       $\pi_{s,w}(\mathbb{1}^\wedge_{2,\eta})(k)\cong\pi_{s,w}(\mathbb{1}^\wedge_{2,\eta})(\mathbb{C})$, the groups of the
       sphere completed at $2$ and $\eta$. Over $\mathbb{C}$ these are the 2-complete groups the atlas shows (Hu–Kriz–Ormsby),
-      so every 2-complete value over $\mathbb{C}$ arrives on $k$ as a $(2,\eta)$-complete value, marked ∧₂,η (SPEC §13.29).
+      so every 2-complete value over $\mathbb{C}$ arrives on $k$ as a $(2,\eta)$-complete value, marked ∧₂,η (SPEC §4.13).
       In positive characteristic that is all the source gives: whether the completion at $2$ and $\eta$ is the
       2-completion there is not stated in a source read here, so these values are not 2-complete values. In
       characteristic $0$ the rule `bbx_alg_closed_char0_from_c` gives the 2-complete ones; Wilson–Østvær give 2-complete
@@ -10446,7 +10446,7 @@ rules:
       For an algebraically closed field $\overline{F}$ of characteristic $p>2$ and $s\geq w\geq0$,
       $\pi_{s,w}(\mathbb{1}^\wedge_2)(\overline{F})\cong\pi_{s,w}(\mathbb{1}^\wedge_2)(\mathbb{C})$ (Wilson–Østvær,
       Theorem 6.6, at $\ell=2$). The atlas carries the 2-complete values over $\mathbb{C}$ of that region there (SPEC
-      §13.29). The weight-$0$ line with $p$ inverted is `wo_weight_zero_alg_closed_char_p`.
+      §4.13). The weight-$0$ line with $p$ inverted is `wo_weight_zero_alg_closed_char_p`.
     sketch: >-
       Theorem 6.6 is stated for the 2-completions $G^\wedge_2=\lim G/2^\nu$ of the groups. In its proof, Propositions
       5.14 and 5.15 identify $\pi_{s,w}(\mathbb{1}^\wedge_H)$ with $\pi_{s,w}(\mathbb{1})^\wedge_2$ for $s\geq w\geq0$, over
@@ -53277,7 +53277,7 @@ element_tables:
     status: proved
     statement: >-
       Generators of $\pi^s_k$ for $21\leq k\leq29$. At the prime 2 the class that detects each, its filtration and the number of classes above it are computed by the atlas
-      (`scripts/tables/low_stems.py`); in stem 29 nothing is left at 2, by one differential that the atlas's ledger decides (SPEC §13.52). The names are those of Ravenel and of Isaksen, Wang and Xu. A name with a class of filtration $f$ is fixed
+      (`scripts/tables/low_stems.py`); in stem 29 nothing is left at 2, by one differential that the atlas's ledger decides (SPEC §6.4). The names are those of Ravenel and of Isaksen, Wang and Xu. A name with a class of filtration $f$ is fixed
       only up to elements of higher filtration. In stem 23 the column over $\nu\bar\kappa$ has two classes and the order is 8: a hidden extension. At odd primes the generators of the image of J
       continue Toda's names from the stems to 19. The unstable tables use the names of Mimura, Mori and Oda ($\bar\rho$, $\phi$, $\delta$, $\mu_3$, $\zeta_3$); each generator says which of them it is, and up to what.
     citations:
@@ -75067,7 +75067,7 @@ notes:
       line as $\lim_sK^{MW}_n/(2^s,I^s)$, show that at odd $\ell$ it vanishes in positive weight, where
       $\pi_{w,w}(\mathbb{1})=W(k)$, and bound the exponents in positive Milnor–Witt stems. Bachmann, Burklund and Xu
       compute all $(\ell,\eta)$-completed stems of fields that contain the $\ell$-power roots of unity: synthetic stems
-      tensored with $K^{MW}_*(k)$, completed at $\ell$. Such groups are now atlas values marked ∧₂,η (SPEC §13.29).
+      tensored with $K^{MW}_*(k)$, completed at $\ell$. Such groups are now atlas values marked ∧₂,η (SPEC §4.13).
     about:
       - {atlas: motivic_stable, source: {s: -1, w: -1}}
       - {atlas: motivic_stable, source: {s: 1, w: 1}}
@@ -75220,7 +75220,7 @@ notes:
         and Kong–Quigley are named as Remark 1.1 cites them, not read. The comparison with the $\eta$-periodic resolution
         is made in the paper's introduction (p. 1, quoting Bachmann–Hopkins); the example cells are the atlas's.
         Corrected on 2026-12-23 (claude-opus-5-6): the note said that the atlas has no completions at $\eta$, which it
-        has since SPEC Section 13.29.
+        has since SPEC §4.13.
   - id: beyond_k2_local_sphere
     kind: beyond
     title: The $K(2)$- and $E(2)$-local spheres
@@ -75390,7 +75390,7 @@ notes:
         both as text; the release's overview.pdf in full as text. Read 2026-12-11 as text: the
         sources of the characteristic restrictions at the locators cited (log of 2026-12-11), and the GitHub mirror's
         statement files, Comparator, Verification file, pull requests and issues (effort `resolution_lean_2026`). Unverified, since the text was changed on 2026-12-29
-        (the release now counts as true, SPEC §13.27) and not compared again with its sources. That the release would remove the
+        (the release now counts as true, SPEC §5.4) and not compared again with its sources. That the release would remove the
         $[1/p]$ from any cell is not claimed: no source derives integral values from it. The comparator checks are
         reported in the mirror's pull requests; they were not rerun here, and no record of a con-leche run was found.
         Grouping the sources by their reasons is the atlas's.
@@ -89295,7 +89295,7 @@ efforts:
         - https://math.mit.edu/~drew/
     note: >-
       Status `project_complete`: the code is public, and what it proves counts as true in the atlas as far as the Lean
-      statements go, as for every machine proof that no person signs for (SPEC §13.27). Nobody has audited it. The overview claims that the project compiles and
+      statements go, as for every machine proof that no person signs for (SPEC §5.4). Nobody has audited it. The overview claims that the project compiles and
       contains no axiom, sorry, admit or opaque declaration (§2, p. 16). Neither claim was checked here, and neither was
       the faithfulness of the Lean definitions. No atlas item rests on it today (note
       `beyond_char_p_inverted_and_resolution_2026`). Not 𝔸¹-homotopy theory: the record is here because the

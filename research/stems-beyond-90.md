@@ -159,7 +159,7 @@ Later, in this order, and not started: the ledger decides which are worth it.
 
 ## 6. For Konrad
 
-Decided 2026-12-23 (SPEC §13.46): a value that only our own programs have computed may enter the atlas, marked as computed here and not checked against
+Decided 2026-12-23 (SPEC §5.6): a value that only our own programs have computed may enter the atlas, marked as computed here and not checked against
 the literature. The mark is still to be built, with the first such value. Open: whether the ledger gets a page of its own beside the bounds.
 
 ## 7. Examined and not used

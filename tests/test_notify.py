@@ -1,4 +1,4 @@
-"""The mail to the moderator (SPEC §14.6): when it goes out, what it holds, what happens when it does not.
+"""The mail to the moderator (SPEC §11.6): when it goes out, what it holds, what happens when it does not.
 The SMTP server is a fake on 127.0.0.1; no test sends a real mail."""
 
 from __future__ import annotations

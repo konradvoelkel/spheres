@@ -1,4 +1,4 @@
-// Only web/assets/html.js writes HTML (SPEC §6.5). The browser enforces it where the server sends the header, but only on the
+// Only web/assets/html.js writes HTML (SPEC §12.3). The browser enforces it where the server sends the header, but only on the
 // code a test or a reader reaches; this reads all of it.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";

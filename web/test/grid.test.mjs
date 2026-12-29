@@ -133,7 +133,7 @@ test("proved in Lean and proved in the literature are filtered apart (Konrad, 20
   assert.equal(visible(x, st, computed), false);
 });
 
-test("a value concluded here has a mark and a filter of its own (SPEC §13.43)", () => {
+test("a value concluded here has a mark and a filter of its own (SPEC §5.5)", () => {
   const lit = { st: "proved", o: "entry", vf: "citation_checked", pl: "Z" };
   const own = { ...lit, ow: 1 };
   const stated = { ...own, al: [{ ...lit }] }; // another source of the cell states the same value
@@ -208,7 +208,7 @@ test("a localized value shows on a second line beside the integral one", () => {
   );
 });
 
-test("rationalized values stay in the ℚ view; a completed base is filled from the integral one (SPEC §13.20, §13.21)", () => {
+test("rationalized values stay in the ℚ view; a completed base is filled from the integral one (SPEC §4.11, §4.12)", () => {
   const Q = { k: "rationalization", m: "ℚ" };
   const TWO = { k: "completion", at: 2, m: "∧₂" };
   const D2 = {
@@ -337,7 +337,7 @@ test("the order of a group in words", () => {
   assert.equal(orderText({ p: 2, log_max: 0 }), "no 2-primary torsion");
 });
 
-test("an open group with a settled bound: open and settled are two statements (SPEC §2.3.3)", () => {
+test("an open group with a settled bound: open and settled are two statements (SPEC §5.2)", () => {
   const exact = orderText({ p: 2, log_min: 6, log_max: 6 });
   const range = orderText({ p: 2, log_min: 6, log_max: 8 });
   assert.equal(boundNoun([exact, orderText({ p: 2, log_max: 0 })], false), "order");

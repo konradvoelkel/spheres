@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply a contribution file (SPEC §14.2) to data/atlas.yaml.
+"""Apply a contribution file (SPEC §11.2) to data/atlas.yaml.
 
     uv run python scripts/apply_contribution.py CONTRIBUTION.yaml [--atlas data/atlas.yaml] [--write]
 

@@ -1,4 +1,4 @@
-"""`lean_weaker` (SPEC §5.7): an item whose Lean statement says less than its text says so."""
+"""`lean_weaker` (SPEC §8.3): an item whose Lean statement says less than its text says so."""
 
 from __future__ import annotations
 

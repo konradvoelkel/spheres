@@ -1,5 +1,5 @@
 """Generators of the unstable groups in stems 1 to 32, and 33 to S^9, at the prime 2 (`unstable_elements_stem…`), against the
-exact sequence of suspension, Hopf invariant and Delta, the atlas's values, and the stable stems we compute (SPEC §13.53)."""
+exact sequence of suspension, Hopf invariant and Delta, the atlas's values, and the stable stems we compute (SPEC §6.5)."""
 
 from __future__ import annotations
 

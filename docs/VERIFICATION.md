@@ -1,7 +1,7 @@
 # Verification
 
 `status` says what mathematics knows; `verification.level` says what this atlas has checked
-(SPEC §2.2). This file says how an item gets checked and keeps the log of what was read.
+(SPEC §3.2). This file says how an item gets checked and keeps the log of what was read.
 
 ## The bar
 
@@ -11,7 +11,7 @@
 | `citation_checked` | The cited statement was read **at the stated locator**, in the source version named below, and it says what the item says. A consequence the atlas draws itself is allowed only if the item says so in its `sketch` or `verification.note`. |
 
 There is no third level (Konrad, 2026-12-07): no expert review. The step after `citation_checked` is a Lean proof;
-the site marks an item *proved in Lean* when the proof audit (SPEC §5.3) finds every Lean statement of it proved on
+the site marks an item *proved in Lean* when the proof audit (SPEC §8.6) finds every Lean statement of it proved on
 mathlib and TauCeti, with the standard axioms only (no `sorry`, no placeholder).
 
 Rules:
@@ -80,7 +80,7 @@ To find what was read of a work, search all of it for the id of its reference: `
   the first map of its sequence open. Remark A.4 says that this map is $0$ over an algebraically closed field after $n$ contractions; for $n=4$ that is false (`wendt_2018_remark_a_4_rank_7`).
 - **Our own steps**: $\operatorname{Spin}$ for $\operatorname{SO}$ from degree 2 on, and the contractions (`mspin_first_unstable_contracted`).
 
-## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 20 to 22; SPEC §13.53)
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 20 to 22; SPEC §6.5)
 
 All on page images of the journal versions.
 
@@ -93,7 +93,7 @@ All on page images of the journal versions.
 - **Checked**: exactness of $E$, $H$, $\Delta$ on all spheres to stem 22, the orders against the atlas's tables, the stable groups against our Ext tables, $E(\alpha\beta)=E\alpha\,E\beta$ (`tests/test_unstable_elements.py`).
 - A second look at the maps of the groups with an involution: the fixed points of $\operatorname{Sp}(n)$ are $\operatorname{U}(n)$, whose $\pi_1$ is $\mathbb{Z}$; the map to the atlas of $\operatorname{SU}(n)$ now has no target in degree 1. No value depended on it.
 
-## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 23 and 24; SPEC §13.53)
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 23 and 24; SPEC §6.5)
 
 - Mimura–Mori–Oda 1975 (SHA-256 8d945a4a8d079da5), pp. 1–42 on page images: Theorem 1.1, §§2 to 6 completely.
 - Oda 1979 (5d9c4d6aaaf74b37), pp. 49–60, 107 and 108 on page images: Part I, (2.1) to (2.7), Propositions 3.1 to 3.5 with proofs; Part III, Propositions 2.1 and 2.2.
@@ -102,7 +102,7 @@ All on page images of the journal versions.
 - **A later improvement:** Mimura, Mori and Oda (4.39) have $\psi_{22}=0$ only up to $8\bar\rho_{22}$, $4\nu_{22}\bar\kappa_{25}$ and $\phi_{22}$. Yang et al. (v4, the lemma and remark on lifts of $\sigma_9^2$, read in the TeX source) prove $\psi_{22}=0$ and $\Delta(\nu_{43})=\psi_{21}$: $\psi_{10}$ is the J-image of an element that is torsion and goes to zero in $\pi_{23}(SO)$. The table follows them.
 - **Checked** as before to stem 24. In stem 23 the comparison with our Ext tables needs the hidden extension $4\nu\bar\kappa=\eta^3\bar\kappa\neq0$, which the classes do not show.
 
-## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 25 to 28; SPEC §13.53)
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 25 to 28; SPEC §6.5)
 
 - Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Parts I and II, pp. 49–103 on page images, completely; compared with the lists of generators B.5.1 to B.5.4 of Yang et al. (2610.28447v4, TeX source).
 - **One summand sharpened after the later source:** in $\pi_{32}(S^7)$ and $\pi_{32}(S^4)$ Oda writes two generators, among them $\phi'''$ and $E^2\phi''$, with the group $\mathbb{Z}/4\oplus\mathbb{Z}/8$ in one bracket, since $2\phi'''=\nu_7^2\bar\sigma_{13}$ only up to a multiple of $2E^2\phi''$. The table has the element $\phi'''-tE^2\phi''$ of order 4 of Yang et al.
@@ -110,21 +110,21 @@ All on page images of the journal versions.
 - Misprints of indices found on the way (they change no group): p. 66, Proposition 6.3 (11), $\eta_{35}^2\sigma_{38}$ for $\eta_{35}^2\sigma_{37}$; p. 70, (7.13), $\eta_7\bar\mu_8\sigma_{25}$ for $\eta_8\bar\mu_9\sigma_{26}$; p. 93, Proposition 4.5 (12), $\zeta_{39}$ for $\zeta_{37}$.
 - **Checked** as before to stem 28.
 
-## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 29 and 30; SPEC §13.53)
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 29 and 30; SPEC §6.5)
 
 - Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Part III, pp. 104–142 on page images, completely; compared with the lists of generators B.5.5 and B.5.6 of Yang et al. (2610.28447v4, TeX source): the same generators and orders. The element of $\pi_{35}(S^6)$ with $2\tilde\varepsilon'=\Delta(\tilde\varepsilon_{13})$ is written $\bar\varepsilon'$ there; the table writes it with the tilde of $\tilde\varepsilon_{13}$, to keep it apart from Toda's $\bar\varepsilon'$ in $\pi_{20}(S^3)$.
 - **Known only up to other elements**, as the notes of the elements say: in stem 29 the suspensions of $\nu_5\bar\kappa_8\nu_{28}^2$, $\nu_5^3\bar\kappa_{14}$ and $\tilde\varepsilon'$; in stem 30 those of $\phi_9\sigma_{32}$, of the second generator of $\pi_{42}(S^{12})$ and of $\omega_{16}\kappa_{32}$.
 - **Our conclusions**, not stated by Oda: $E(\sigma_8\sigma^{*\prime})$ is an odd multiple of $2\sigma_9\sigma^*_{16}$; $E(E\theta^V\pm2\theta^{IV})$ is an odd multiple of $4E\theta^{IV}$ (from (8.18)); $E(E^4\theta^{IV}+2x\theta''')$ is an odd multiple of $16E\theta'''$ (from (8.24)). The notes give the argument.
 - **Checked** as before to stem 30; the comparison with the stable stems we compute ends with that file, at stem 29.
 
-## Log, 2026-12-25 (Claude, generators of the unstable groups in stem 31; SPEC §13.53)
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stem 31; SPEC §6.5)
 
 - Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Part III, pp. 104–107 and 142–150 on page images; compared with the list B.5.7 of Yang et al. (2610.28447v4, TeX source): the same generators and orders.
 - **Two groups after the later source:** Oda leaves open one summand of $\pi_{40}(S^9)$ ((10.2), $\bar\nu_9\nu_{17}\bar\kappa_{20}$ is zero or not) and the extension in $\pi_{41}(S^{10})$ ((10.5), $2\kappa^*_{10}=x\delta_{10}\sigma_{34}$ with $x=0$ or $1$). Inoue and Mukai (1210.0995v1, Theorem 1.1) prove that the element is zero and that $x=1$.
 - **Known only up to other elements**, as the notes of the elements say: the suspensions of $\sigma_8\tilde\varepsilon_{15}$, $\sigma_8EG_1$, $E\alpha'''_3$, $\sigma_9\delta_{16}$, $\sigma_9\bar\sigma'_{16}$, $\alpha^V_3$ and $E^3\kappa^{*\prime}$.
 - **Checked** as before to stem 31. Oda's stems 32 and 33 follow in the next log.
 
-## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 32 and 33; SPEC §13.53)
+## Log, 2026-12-25 (Claude, generators of the unstable groups in stems 32 and 33; SPEC §6.5)
 
 - Oda 1979 (SHA-256 5d9c4d6aaaf74b37), Part III, pp. 119–120, 122, 125 and 142–146 on page images: Propositions 9.10 (stem 32) and 9.20 (stem 33), $n\leq8$, with the Hopf invariants of Proposition 4.4 and the values of Δ in Propositions 4.8 and 4.9.
 - Miyauchi and Mukai 2017 (SHA-256 46ebb68741842bbb): Theorem 1.1 (pp. 320–321) on page images; the values of $P$ (our Δ) in §5 and §6 (pp. 355–381) in the text layer. The proofs were not checked.
@@ -140,7 +140,7 @@ All on page images of the journal versions.
   $\delta\equiv\eta\phi$ modulo $\bar\mu\sigma$ (2.66), as $E\varepsilon'$ is $2\nu\sigma=0$ stably; so $\delta\equiv\eta\eta^*\sigma$. For $\bar\rho$, $\mu_3$ and $\zeta_3$ the orders and the bases leave no more than what `up_to` says.
 - **Misprints:** seven, in the erratum `mimura_mori_oda_1975_misprints`; no result is affected.
 
-## Log, 2026-12-25 (Claude, the printed tables over ℝ; SPEC §13.58)
+## Log, 2026-12-25 (Claude, the printed tables over ℝ; SPEC §6.2)
 
 - Belmont–Isaksen, arXiv 2001.03606v1 (SHA-256 787fa9a27c2d57ec), on page images: Tables 4 and 5 (pp. 26–27), 7 and 8 (pp. 29–30), 12 to 17 (pp. 34–36). In the text layer: Propositions 6.1 and 6.2, Theorem 6.11, Propositions 7.8 and 7.10, Theorems 8.6 and 8.13,
   Proposition 9.1, Theorems 9.3, 9.8 and 10.1, with their proofs as far as they say what the tables are complete for. The proofs of the rows were not checked. The journal version was not seen.
@@ -176,7 +176,7 @@ All on page images of the journal versions.
 - **Double suspensions that are 0:** those of stems 6, 14, 16, 17 ((13.14)) and 18 out of $S^3$. In stem 14 also our conclusion: $\pi_{16}(S^3)\to\pi_{18}(S^5)$ is an isomorphism, so $\pi_{19}(S^5)$ maps onto the relative group of order 3 next to it, and the image of $\pi_{17}(S^3)$ is 0.
 - **Not named by Toda**, left out: $\pi_{19}(S^5)$, $\pi_{21}(S^7)$, $\pi_{23}(S^5)$, $\pi_{25}(S^7)$, $\pi_{27}(S^9)$, each of order 3.
 
-## Log, 2026-12-25 (Claude, metastable groups of $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$; SPEC §13.34)
+## Log, 2026-12-25 (Claude, metastable groups of $\operatorname{SU}(n)$ and $\operatorname{Sp}(n)$; SPEC §2.10)
 
 - **Read:** Mimura, Homotopy theory of Lie groups, Handbook of Algebraic Topology (1995), Chapter 19, §3.2: the table on p. 970 and the formulas on p. 971, on the rendered pages; pp. 968, 969, 972, 973 in the text layer. The chapter gives no proofs
   and refers to Matsunaga (1961 to 1963), Mimura (1966) and Toda (1959), which we have not read.
@@ -188,7 +188,7 @@ All on page images of the journal versions.
 
 ## Log, 2026-12-25 (Claude, Ext over ℝ computed; Iriye's second table)
 
-- **Ext over ℝ** (`scripts/tables/ext_motivic_r.py`, SPEC §13.58). A minimal resolution over the ℝ-motivic Steenrod algebra, stem + filtration at most 45, coweight at most 13. The Adem relations were written from memory and are tested on the cohomology of three copies of
+- **Ext over ℝ** (`scripts/tables/ext_motivic_r.py`, SPEC §6.2). A minimal resolution over the ℝ-motivic Steenrod algebra, stem + filtration at most 45, coweight at most 13. The Adem relations were written from memory and are tested on the cohomology of three copies of
   $B\mu_2$, where they hold for $a+b\leq12$. Modulo ρ the resolution has the 488 generators of our table over ℂ, degree by degree. A separate program in C++ (not kept) gave the same table.
 - **Belmont–Isaksen against it:** the 62 differentials of Tables 4 and 5 occur, each in its degree and with its length. Of the 75 hidden extensions of Tables 7 and 8, 74 come out with exactly the printed power of ρ for every lift of the source; for $\tau^2f_0$ in Table 8
   it depends on the lift, because there is a second class in its degree. Compared are degrees, not names. Not tested: that there are no others.
@@ -226,7 +226,7 @@ All on page images of the journal versions.
   $p=3,\dots,13$: one solution each, the same. The $3$-component of $\pi_{26}(G_2)$ from the same sequences has the order Kachi and Mimura print. Not forced, and left open: the
   $3$-component in degree 29 below $\operatorname{SO}(15)$, and whether that of $\pi_{28}(\operatorname{SU}(3))$ (order 9) is cyclic.
 
-## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n and Sp_2m; SPEC §13.60)
+## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n and Sp_2m; SPEC §5.7)
 
 18 families, `msl_third_unstable_*`, `msp_third_unstable_*`, `msp_6_third_unstable_*`. The values are ours; the proof is `research/motivic-groups-metastable.md`, written in one session of Claude and gone through step by step in two others. They found one error in the draft (a direct sum for $n\equiv1\pmod4$ that is a non-split extension), corrected before the entry.
 
@@ -235,14 +235,14 @@ All on page images of the journal versions.
 - **Not opened**: Röndigs, *Remarks on motivic Moore spectra*, which Appendix B cites for $\langle\mathsf{h},\eta,\mathsf{h}\rangle$; Toda for $\langle\eta,\nu,\eta\rangle=\nu^2$.
 - **Tests**: the orders over $\mathbb{C}$ against $\pi_{2n+4}$, $\pi_{2n+5}$ of $\operatorname{SU}(n)$ and $\pi_{4m+5}$, $\pi_{4m+6}$ of $\operatorname{Sp}(m)$; the rule at odd primes for $\operatorname{SL}_4$, $\operatorname{SL}_5$, $\operatorname{SL}_6$, $\operatorname{Sp}_4$; each value contracted against the next weight.
 
-## Log, 2026-12-27 (Claude: the motivic groups against real points; the first stem of $S^{p,2}$; SPEC §13.60)
+## Log, 2026-12-27 (Claude: the motivic groups against real points; the first stem of $S^{p,2}$; SPEC §5.7)
 
 - **Read in the text layer:** Asok–Bachmann–Elmanto–Hopkins, arXiv 2501.15651v1, Lemmas 7.1 to 7.4, Theorems 7.14 and 7.15, Proposition 7.22; Asok–Bachmann–Hopkins, arXiv 2306.04631v3, Theorem 7.2.2 with its proof and Remark 7.2.3 (pp. 70–71), again; Du, arXiv 2612.28733v1, Lemma 7.2 with its proof (p. 30, not checked line by line); Wickelgren–Williams, arXiv 1411.5306v3, Theorem 1.3 and Corollary 1.4. Asok–Wickelgren–Williams, arXiv 1507.05152v2, Proposition 4.3.5 and Theorem 4.4.1 with its proof (pp. 37–39): the theorem assumes $p>1$, so for $S^{4,2}$ the proposition is cited. Röndigs–Spitzweck–Østvær, arXiv 2103.17116v1, Theorem 1.1. Toda 1962, Proposition 5.8, was read on page images on 2026-12-23.
 - **Ours, unrefereed:** the comparison of every value over formally real fields with the theorem on the Witt part (`research/motivic-groups-odd-primes.md` §4, `tests/test_real_points.py`): 129 rows, no difference. The theorem is ours as well. It sees the free part and the odd torsion on which $\langle-1\rangle$ acts as $-1$, nothing at 2, and no value that needs an algebraically closed subfield.
 - **Correction** `abh_2023_thm_7_2_2_part_3_small_d`: the case $d=2$ rests on our own argument now, $\eta\nu\neq0$ in $\pi_{9,5}(S^{5,2})$, beside Fasel's e-mail. Two sessions of Claude found it independently.
 - **Third reading** of `research/motivic-groups-small-rank.md` §§7 and 8, by a session that had not seen the earlier ones: every row confirmed, two gaps filled. The first stem of $S^{p,2}$ (`s_p_2_first_stem_*`) now holds over every field of characteristic $0$; before, the field had to contain an algebraically closed subfield. It rests on Du's Theorem C, a preprint whose proof we have not checked. Not read again: §9, and the notes on $\operatorname{SL}_n$ and $\operatorname{Sp}_{2m}$ that §§7 and 8 use.
 
-## Log, 2026-12-27 (Claude: E_8, E_7 and E_6 by the affine Grassmannian; SPEC §13.60)
+## Log, 2026-12-27 (Claude: E_8, E_7 and E_6 by the affine Grassmannian; SPEC §5.7)
 
 18 items (`research/motivic-groups-grassmannian.md`): the families `mexc_e_low_degrees`, `mexc_e_low_degrees_contracted`, `mexc_e7_pi5`, `mexc_e7_pi5_contracted`, `mexc_e7_pi5_weight_6`, `mexc_e7_pi5_high`, `mexc_e8_pi7_contracted`, `mexc_e8_pi7_weight_8`, `mexc_e7_pi6_low`, `mexc_e7_pi6_contracted`, `mexc_e7_pi6_high`, `mexc_e6_pi5_lowest`, `mexc_e6_pi5_low`, `mexc_e6_pi5_weight_6`, `mexc_e6_pi5_weight_7`, `mexc_e6_pi5_high`; `mexc_e6_pi4` now begins at weight 1, and `mexc_e6_pi4_weight_0` needs no algebraically closed subfield any more. The values are ours. Written in one session of Claude and gone through in another, which confirmed the values except the first draft of $\pi_5(E_6)$, where it found a missing layer in weights 1 to 3 and named the extension; it replaced the argument for $\pi_6(E_8/E_7)$, corrected one false sentence on $\pi_1$ and supplied missing steps. The first session has read these.
 
@@ -250,7 +250,7 @@ All on page images of the journal versions.
 - **Tests**: the first groups after $\pi_3$ of the compact $E_6$, $E_7$, $E_8$, in degrees 9, 11 and 15, and $\pi_{12}$ to $\pi_{14}$ of $E_7$ and $\pi_{10}$ to $\pi_{12}$ of $E_6$; the signs over $\mathbb{R}$ from $\operatorname{SU}(8)$ and $\operatorname{Spin}(16)$; $\pi_3$ and $\pi_4$ agree with the earlier proofs over fields that contain an algebraically closed subfield.
 - **Lean**: no statement; the split groups $E_6$, $E_7$, $E_8$ have no Lean definition.
 
-## Log, 2026-12-27 (Claude: the first unstable sheaf of Spin_n, Sp_4 and Sp_6 in all lower weights; SPEC §13.60)
+## Log, 2026-12-27 (Claude: the first unstable sheaf of Spin_n, Sp_4 and Sp_6 in all lower weights; SPEC §5.7)
 
 21 items. $\operatorname{Spin}_n$ for all $n\geq10$ (`research/motivic-groups-spin.md`): the families `mspin_unstable_odd_rank_even_m`, `mspin_unstable_odd_rank_odd_m_weight_0`, `mspin_unstable_even_m_low`, `mspin_unstable_even_m_weight_m`, `mspin_unstable_even_m_2_mod_4_high`, `mspin_unstable_odd_m_low`, `mspin_unstable_odd_m_weight_m`. $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$ (`research/motivic-groups-lower-weights.md` §9): the entries `msp_4_pi5_weight_0`, `_1`, `msp_4_pi6_weight_0` to `_2`, `msp_6_pi7_weight_0` to `_3`, `msp_6_pi8_weight_0` to `_4`. The values are ours. Each part was written in one session of Claude and gone through in another. The readers confirmed every value; one rewrote the lemma on the sheaves $\GWsh^0_i$, the other corrected a sentence of the tests, and both supplied missing steps. The first session has read these.
 
@@ -258,7 +258,7 @@ All on page images of the journal versions.
 - **Tests**: Kervaire's $\pi_{2m-1}$ and $\pi_{2m}$ of $\operatorname{SO}(2m)$ and $\pi_{2m-2}(\operatorname{SO}(2m-1))$ for $5\leq m\leq13$, up to extensions; of these only $\pi_{2m}(\operatorname{SO}(2m))=\mathbb{Z}/4$ for odd $m$ is an input. $\operatorname{Spin}_{10}$ by $E_6$ and $F_4$; the fibre sequence over $Q_{2m-1}$. For $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$: the constants of order 2 over $\mathbb{C}$, rational homotopy, the rule at the primes 5 and 7, each value contracted against the next weight. No test sees the extensions by $\GWsh$.
 - **Lean**: four of the families of $\operatorname{Spin}_n$ have a statement with `sorry`.
 
-## Log, 2026-12-27 (Claude: weight 0, the third sheaf of SL_n in all lower weights, Spin_10; SPEC §13.60)
+## Log, 2026-12-27 (Claude: weight 0, the third sheaf of SL_n in all lower weights, Spin_10; SPEC §5.7)
 
 19 items. Weight 0 of small rank (`research/motivic-groups-small-rank.md` §9): `pi_4_s_3_2_weight_0`, `pi_4_s_5_3_weight_0`, `pi_5_s_6_3_weight_0`, `pi_5_s_5_2_weight_0`, `msl_3_pi4_weight_0`; the rules `weight_3_second_stem_stable` and `weight_2_second_stem_stable` now hold in weight 0 too. Weight 0 of the exceptional groups (`research/motivic-groups-exceptional-lower.md` §6): `mexc_*_pi4_weight_0` for $G_2$, $F_4$, $E_6$ (for $E_7$ and $E_8$ now `mexc_e_low_degrees`), `mexc_g2_pi3_weight_0`, `mexc_f4_pi3_weight_0`, `mspin_7_9_pi3_weight_0`, `mspin_7_9_pi4_weight_0`. $\pi_4(\operatorname{Spin}_{10})$ (§7 there) is the case $m=5$ of the families in the log above. $\operatorname{SL}_n$, $n\geq4$ (`research/motivic-groups-lower-weights.md` §8): `msl_third_unstable_low_*`. The values are ours. Each part was written in one session of Claude and gone through in another. The readers confirmed every value; they corrected one sentence on $\eta$ in weight 0, one wrong citation (for $\GWsh^4_4$, now proved in the note) and one false sentence on the stems of low weight, and supplied missing steps. The first session has read these.
 
@@ -266,21 +266,21 @@ All on page images of the journal versions.
 - **Tests**: rational homotopy from the degrees of the groups; each value contracted against weight 1; the sequences of $\operatorname{SL}_2\to\operatorname{SL}_3\to\mathbb{A}^3\smallsetminus0$ and $\operatorname{SL}_3\to G_2\to S^{6,3}$, layer by layer; the rule at the prime 5 for $\operatorname{SL}_2$, $\operatorname{SL}_3$, $\operatorname{SL}_4$; $\pi_8$, $\pi_9$, $\pi_{10}$ of $\operatorname{Spin}(10)$. No test sees the splittings.
 - **Lean**: only the families of $\operatorname{Spin}_7$ and $\operatorname{Spin}_9$ that have no motivic cohomology in their value have a statement, with `sorry`; the sheaves $\mathbf{H}^{i,j}$ and $\mathbf{K}^{\mathrm{low}}_j$ have no Lean term yet.
 
-## Log, 2026-12-27 (Claude: the third sheaf of SL_3 and of S^{3,2}; SPEC §13.60)
+## Log, 2026-12-27 (Claude: the third sheaf of SL_3 and of S^{3,2}; SPEC §5.7)
 
 44 items: `pi_5_s_6_3_weight_1` to `_7` and `weight_3_second_stem_stable` (§7), `pi_5_s_5_2_weight_1` to `_6`, `s_p_2_first_stem_low`, `s_p_2_first_stem_weight_3`, `s_p_2_first_stem_high` and `weight_2_second_stem_stable` (§8), `pi_4_s_5_3_weight_1` to `_7`, the rules `hopf_split_s_4_2` and `hopf_split_s_8_4`, `pi_4_s_3_2_weight_1` to `_6` (the last also states the value $\W/8$ in all higher weights), `mspin_7_9_pi4_low` and `mspin_7_9_pi4_weight_4` to `_6` (from §9 and §12 of `research/motivic-groups-proofs.md`, the values of $F_4$ and, at the prime 3, §5 of `research/motivic-groups-exceptional-lower.md`), `msl_3_pi4_weight_1` to `_7`, `msl_3_pi4_high`. The values are ours. The proof is `research/motivic-groups-small-rank.md`: the second stem of $S^{7,4}$ is stable, so the proofs for $n\geq4$ and $m\geq2$ hold for $n=3$ and $m=1$. Written in one session of Claude and gone through in another, which confirmed every value, corrected one false connectivity claim in the proof and supplied missing steps; the first has read these.
 
 - **Read for this**: Asok–Bachmann–Hopkins (2306.04631v3), Theorem 6.3.3; Asok–Hoyois–Wendt III (1807.03365v1), Theorem 2.13. The other locators as in the earlier logs.
 - **Tests**: $\pi_a(S^3)$ for $5\leq a\leq11$ and $\pi_a(\operatorname{SU}(3))$ for $6\leq a\leq11$ (one of these, $\pi_7(\operatorname{SU}(3))=0$, is an input that can be replaced); the rule at the prime $5$; the exact sequence of $\operatorname{SL}_2\to\operatorname{SL}_3\to\mathbb{A}^3\smallsetminus0$, layer by layer. No test sees the $\mathbf{I}^j$ or the splittings.
 
-## Log, 2026-12-27 (Claude: G_2, F_4 and E_6 in lower weights; SPEC §13.60)
+## Log, 2026-12-27 (Claude: G_2, F_4 and E_6 in lower weights; SPEC §5.7)
 
 17 items: `mexc_g2_pi4_integral_weight_1` to `_7` and `mexc_g2_pi4_integral_high` (§5), weight 1 of `mexc_e6_pi4`, `mexc_f4_pi4_low`, `mexc_g2_pi4_low`, `mexc_g2_pi3_low`, `mexc_g2_pi3_weight_3` to `_6`, `mexc_g2_pi3_high`; and a sentence in `mexc_f4_pi4_weight_4`, whose top extension splits over the fields named there. The values are ours. The proof is `research/motivic-groups-exceptional-lower.md`, written in one session of Claude and gone through in another, which found one error (that extension) and supplied missing steps; the first has read these. A third session went through the part on $\operatorname{Spin}_7$ and $\operatorname{Spin}_9$, confirmed it and supplied two steps.
 
 - **Read for this**: Asok–Hoyois–Wendt, *Generically split octonion algebras* (1704.03657v1), Theorem 2.3.5; Asok–Bachmann–Hopkins (2306.04631v3), §4.3, where Morel's suspension theorem is quoted (his text was not opened). The other locators as in the earlier logs.
 - **Tests**: the groups over $\mathbb{C}$ against $\pi_a(G_2)$, $6\leq a\leq9$, and $\pi_a(F_4)$, $5\leq a\leq8$; only $b\leq4$ for $G_2$ is in the range of the comparison theorem, the rest is an observation. The rule at the prime $3$ gives the same layers for $\pi_3(G_2)$.
 
-## Log, 2026-12-27 (Claude: the second and third unstable sheaves of SL_n and Sp_2m in lower weights; SPEC §13.60)
+## Log, 2026-12-27 (Claude: the second and third unstable sheaves of SL_n and Sp_2m in lower weights; SPEC §5.7)
 
 45 items. 35 families: `msl_second_unstable_w0_*`, `_wm1_*`, `_wm2_*`, `msl_third_unstable_wm2_*`, `_wm3_*`, `msp_second_unstable_even_w1` to `_wm3`, `msp_second_unstable_odd_wm1` to `_wm3`, `msp_third_unstable_*_wm1` to `_wm3`; and `msl_second_unstable_w1_3_mod_4_not_3`, `_w2_3_mod_4_not_3`, which state for $3\nmid n$ what two older families prove. From §6 of the note: the families `msl_second_unstable_low_*` and `msp_second_unstable_*_wm4` and the entries `pi_3_s_3_2_weight_0` to `_3`. The classes of $n$ and $m$ that do not occur in the tables stand in the statements. The values are ours. The proof is `research/motivic-groups-lower-weights.md` §1 to §5, written in one session of Claude and gone through in two others, one for each group: they found no error in the values, corrected sentences of the proof and of its tests, and supplied missing steps. §6 was gone through by a third, who found no error in the values and showed that the extension by $\mathbf{K}^{\mathrm{ind}}_j$ splits. The first session has read all these.
 
@@ -288,35 +288,35 @@ All on page images of the journal versions.
 - **Tests**: each value contracted against the next weight; the congruences for $3\leq n<400$ and $2\leq m<400$; the orders of the torsion of $\pi_a(\operatorname{SU}(n))$ and $\pi_a(\operatorname{Sp}(m))$ in the range of the comparison; the rule at odd primes for $\operatorname{SL}_4$ and $\operatorname{SL}_5$. For §6: the exact sequences of $\operatorname{SL}_2\to\operatorname{SL}_3\to\mathbb{A}^3\smallsetminus0$ and $\operatorname{SL}_3\to\operatorname{SL}_4\to\mathbb{A}^4\smallsetminus0$, layer by layer, and $\pi_3(S^{3,2})\otimes\mathbb{Q}$ after Asok, Fasel and Hopkins. No test sees the $\mathbf{I}^j$, or whether $\KM_1/m$ splits off.
 - **Lean**: the values without $\mu_m$, $\mathbf{I}^j$, $\mathbf{K}^{\mathrm{ind}}$ and $\mathbf{H}^{0,2}$ have a statement with `sorry`.
 
-## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n; SPEC §13.60)
+## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n; SPEC §5.7)
 
 Four families, `msl_third_unstable_wm1_*` (the cases $n\equiv0,1,3\pmod8$ stand in the statements of the families for $n\equiv4,5,7$). The values are ours, and so is the lemma they use (over a field that contains $\overline{\mathbb{Q}}$, $H^{i,j}(F;\mathbb{Z})$ is divisible for $i<j$). The proof is `research/motivic-groups-next-weight.md` §5 and §6, gone through step by step in another session of Claude, which found no error in the values and supplied missing steps; the first session has gone through these.
 
 - **Read for this**: Jannsen, *Weights in arithmetic geometry* (1003.0927v1), §2 (pp. 3–4), a survey that cites Deligne, whose papers we did not open; Weibel, *The K-book*, Chapter VI (2012), 4.3.1 and 4.3.2; Röndigs–Spitzweck–Østvær (2103.17116v1), Lemma 3.19 (p. 29). The others as in the next log.
 - **Tests**: one contraction gives the values of weight $n+1$. Over $\mathbb{C}$ the torsion $\pi_{2n+1}(\operatorname{SU}(n))$ is an input. The congruences were checked for $4\leq n<400$. The four Lean statements (with `sorry`) compile in the full Lean build. Neither test sees the summand $\mathbb{Z}/2$, or whether $\KM_1/(n+1)!$ and $\KM_1/2$ split off.
 
-## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n+1; SPEC §13.60)
+## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n+1; SPEC §5.7)
 
 Four families, `msl_third_unstable_w0_*` (the cases $n\equiv1,3\pmod8$ stand in the statements of the families for $n\equiv5,7$). The values are ours; the proof is `research/motivic-groups-next-weight.md` §4, gone through step by step in another session of Claude, which found no error in the values and supplied missing steps; the first session has read these.
 
 - **Read for this**: Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.1, 2.32, 2.38 and 5.8 and Remark 5.10 with the text on $\eta_{\mathrm{top}}^2/\eta$ (pp. 39–40). Levine 1989 as in the next log. The comparison with $\operatorname{SU}(n)$ is `sl_unstable_betti_divisible` of the atlas, which rests on preprints.
 - **Tests**: over $\mathbb{C}$ the orders are those of $\pi_{2n+2}(\operatorname{SU}(n))$; for even $n$ the group structure is an input. One contraction gives the values of weight $n+2$. The congruences were checked for $4\leq n<400$. No test sees the layers $\KM_j/m$ with $j\geq1$ or their extensions beyond what the contraction shows.
 
-## Log, 2026-12-26 (Claude: the third unstable sheaf of Sp_2m in weight 2m+2; SPEC §13.60)
+## Log, 2026-12-26 (Claude: the third unstable sheaf of Sp_2m in weight 2m+2; SPEC §5.7)
 
 Two families, `msp_third_unstable_even_w0` and `msp_third_unstable_odd_w0`. The values are ours; the proof is `research/motivic-groups-next-weight.md` §3, gone through step by step in another session of Claude. It found no error in the values, supplied missing steps, and settled the outer extension for even $m$ ($(\mathbb{Z}/2)^2$ splits off, $\KM_1/2$ does not); the first session redid that argument.
 
 - **Read for this**: Levine, *The indecomposable $K_3$ of fields* (Ann. Sci. ENS 22, 1989, the published version on Numdam), Theorems 4.12 and 4.13 and Corollaries 4.4, 4.6 and 4.14 with their proofs; Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.2, 2.38 and 5.8 with the proof of 5.8 (p. 38). The other sources are those of the two entries below.
 - **Tests**: over $\mathbb{C}$ the value for odd $m$ is $\pi_{4m+4}(\operatorname{Sp}(m))=\mathbb{Z}/2$; for even $m$ that group is an input. One contraction gives the values of weight $2m+3$. The congruences were checked for $2\leq m<400$. No test sees $\KM_4/2$, $\mathbf{I}^3$ or the splittings.
 
-## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n+2; SPEC §13.60)
+## Log, 2026-12-26 (Claude: the third unstable sheaf of SL_n in weight n+2; SPEC §5.7)
 
 Four families, `msl_third_unstable_w1_*` (the cases $n\equiv1,3\pmod8$ begin at $n=9$ and $11$, outside the table, and stand in the statements of the families for $n\equiv5,7$), and a sentence on the splitting in `msl_third_unstable_w2_*`. The values are ours; the proof is `research/motivic-groups-next-weight.md`, written in one session of Claude and gone through in another, which found one error (for $n\equiv7\pmod8$ an extension does not split), corrected before the entry.
 
 - **Read for this**: Röndigs–Spitzweck–Østvær (2103.17116v1), Theorems 1.1, 1.2 and 5.8 and Remark 5.10 again, and Theorem 2.32 (p. 17: $\pi_1$ of $\mathbf{KQ}$ is generated by $\eta_{\mathrm{top}}$ in weights below 2, in their grading); Weibel, *The K-book*, Chapter VI in the author's file of 2012, Theorem 4.1 and Corollary 4.1.1 (p. 16), §5 up to 5.3.1 (pp. 23–24). The other sources are those of the entry on weights $\geq n+3$.
 - **Tests**: over $\mathbb{C}$ the orders are those of $\pi_{2n+3}(\operatorname{SU}(n))$; one contraction gives the values of weight $n+3$; the congruences for the attaching maps were checked for $4\leq n<400$.
 
-## Log, 2026-12-26 (Claude: our own values for the split groups; SPEC §13.60)
+## Log, 2026-12-26 (Claude: our own values for the split groups; SPEC §5.7)
 
 Statements read at the locators, in general not their proofs. arXiv versions; the published ones were not compared. The values are ours: written in one session, gone through step by step in another. The proofs: `research/motivic-groups-proofs.md`, `research/motivic-groups-odd-primes.md`.
 
@@ -337,7 +337,7 @@ Statements read at the locators, in general not their proofs. arXiv versions; th
 - **Asok–Fasel** (arXiv 1204.4538v3): Lemma 3.5 (p. 14) with its proof.
 - **Our own steps**: that $\pi_n(V_{2,2n+3})$ is generated by $\operatorname{SL}_{n+1}/\operatorname{SL}_n$; the vanishing in weight $m$, by the argument of Adams and Atiyah with the Adams operations on $K_0$ (sketch in `mspin_first_unstable_weight_m_2_mod_4`). Tested on `kervaire_1960_so` for $n=6$ and $n=10$, and on $\pi_2(\operatorname{Spin}_7)$ for $n=4$.
 
-## Log, 2026-12-25 (Claude: the real forms of the groups; SPEC §13.59)
+## Log, 2026-12-25 (Claude: the real forms of the groups; SPEC §3.17)
 
 - **Yokota**, *Exceptional Lie groups* (arXiv 0902.0431v1): Theorems 1.13.1 (p. 23), 2.14.1 (p. 67), 3.15.1 (p. 105, on the page image), 4.15.1 (p. 156) and 5.13.1 (p. 199), the polar decompositions of the 12 non-compact exceptional groups, with the
   definitions before them; the others in the text layer. The proofs were not checked. His $Ss(16)$ is written $\operatorname{Spin}(16)/\mathbb{Z}_2$.
@@ -531,7 +531,7 @@ Page images unless "text layer" is said. No proof was checked.
 - **Voevodsky's conjecture on the slices** (`voevodsky_slices_of_the_sphere`). Röndigs–Spitzweck–Østvær, arXiv 1604.00365v2: §2 (p. 4), Definition 2.1 and Remark 2.2 (p. 5), Theorem 2.12 (p. 10): the slices of the $\Lambda$-local sphere for every compatible pair $(S,\Lambda)$. Bachmann–Hopkins, arXiv 2611.02320v1, Theorems 7.2 and 7.3 (p. 57, text layer): $\mathrm{MGL}/(t_1,t_2,\dots)\simeq H\mathbb{Z}$ over every scheme.
   **Our step:** so $(\operatorname{Spec}F,\mathbb{Z})$ is compatible for every field $F$, and the conjecture holds integrally over fields of characteristic $p$; not refereed, and it rests on a preprint.
 - **Rule `abh_p1_freudenthal_iso`.** Asok–Bachmann–Hopkins, arXiv 2306.04631v3, Remark 6.3.2 and Theorem 6.3.3 (p. 67). The example $\mathbb{Z}\to\GW$ has $q=0$, $m=0$, outside the range $m\leq q-2$: it refutes the rule without this bound, not without $q\geq2$.
-- **Dimension 126.** `LinWangXu2024` has `proofs_unchecked` now (SPEC §13.42); arXiv lists it as a preprint, v2 of February 2025, without a journal (looked up today). Entries say so by themselves; the notes, problems, essays and the Ext page that name dimension 126 as settled say so in words. No status changed.
+- **Dimension 126.** `LinWangXu2024` has `proofs_unchecked` now (SPEC §5.3); arXiv lists it as a preprint, v2 of February 2025, without a journal (looked up today). Entries say so by themselves; the notes, problems, essays and the Ext page that name dimension 126 as settled say so in words. No status changed.
 - **Ravenel 2003**, p. 143 (author's PDF): Figure 4.4.46, the text after it and Theorem 4.4.47. Two locators in the techniques said p. 144.
 - **`research/spectra-reading.md`.** $\pi_{s,w}KQ=GW^{[-w]}_{s-2w}$, not $[w]$: with $[w]$, $\pi_{2,1}$ would be $GW^{[1]}_0=0$, against $\mu_2(F)$ (Ananyevskiy–Röndigs–Østvær, Proposition 4.4, as read before) and Bachmann's Table 1. The dimensions of Ravenel 1984, Theorem 8.15(c), are 0 and 1 there too.
 - **`afh_alpha1_squared_realization_splits`** (new rule). Asok–Fasel–Hopkins, arXiv 2008.03363v3, Lemma 2.2.10 with its proof (p. 17), Remark 2.1.8 (p. 9, text layer). **Our step:** the splitting at $(9,6)$. Not claimed at $(9,5)$.
@@ -1177,7 +1177,7 @@ Three independent readers went through the 42 new errata, tried to defend each a
   The dataset of Lin, Wang and Xu by scripts: the rows of the sphere, of $C2$ and $C\nu$ in the stems 85, 86, 90 and 91, and the record 2653689 of the proofs ($d_9$ on $h_4^2D_3$). The proofs of the program and the proof of Theorem 5.68 were not checked.
 - **Both arguments are ours**, unrefereed, and share these sources. A second instance of Claude tried to refute the second one, with its own reader for the tables; it closed gaps in four steps (`research/stems-push.md` §4). That $2\{h_1f_2\}$ is on $h_2h_4Q_3$ rests on the first argument alone.
 
-## Log, 2026-12-27 (Claude: kq and kgl over fields; SPEC §13.62)
+## Log, 2026-12-27 (Claude: kq and kgl over fields; SPEC §2.9)
 
 - **Belmont–Isaksen–Kong**, arXiv 2204.05937v1, Theorem 3.3 (p. 12), page image. The relation $h_1\cdot2v_1^2=0$ is missing there; Isaksen–Shkembi have it (`belmont_isaksen_kong_2024_theorem_3_3`).
 - **Isaksen–Shkembi**, arXiv 1002.2368v1: Theorem 4.10 (p. 14), page image; Proposition 4.1 (p. 12), text layer.
@@ -1250,7 +1250,7 @@ Three instances of Claude got the claims and the sources, wrote down their own d
 - **`sp3_degree_29_two_part_order`**: order $2^5$ confirmed in three ways. The item now cites the pages that the reader read as rendered: Toda 1962, (10.23), Proposition 1.2 ii) and Lemma 10.7; Morisugi 1987, p. 372; Lundell 1992, pp. 253, 256, 257. The first instance looked again at Morisugi, pp. 372 and 379, and Lundell, pp. 253 and 256, and Toda, pp. 10, 107, 110 and 111.
   Not read: the proofs behind Lundell's $\pi_{28}(\operatorname{Sp}(3))$ and $\pi_{28}(\operatorname{Sp}(4))$.
 - **`sp_4n_plus_13_integral`, $\pi_{29}(\operatorname{Sp}(4))$**: the reader found $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2$ at 2 against Lundell's $(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^2$; a second program (`tests/test_sp4_degree_29.py`) agrees. Errata `lundell_1992_sp_k12_group_at_2` and `morisugi_1987_main_theorem`. Morisugi's corrections of 1989 were not seen.
-- **$\mathbf{kq}$ and $\mathbf{kgl}$** (SPEC §13.62): all values confirmed. The open cells of $\mathbf{kgl}$ in negative weights were wrong in saying that there is no source: Ananyevskiy, Röndigs and Østvær (arXiv 1712.01349v1, p. 8) have the degree $(-1,-1)$. The symplectic values over $\mathbb{F}_q$ now rest on Bachmann, arXiv 1610.01346v3, §5 (pp. 16–18). Read on the page images by the first instance: ARØ, p. 8, Proposition 2.11, Theorem 4.2, Lemma 2.4; Bachmann, p. 16.
+- **$\mathbf{kq}$ and $\mathbf{kgl}$** (SPEC §2.9): all values confirmed. The open cells of $\mathbf{kgl}$ in negative weights were wrong in saying that there is no source: Ananyevskiy, Röndigs and Østvær (arXiv 1712.01349v1, p. 8) have the degree $(-1,-1)$. The symplectic values over $\mathbb{F}_q$ now rest on Bachmann, arXiv 1610.01346v3, §5 (pp. 16–18). Read on the page images by the first instance: ARØ, p. 8, Proposition 2.11, Theorem 4.2, Lemma 2.4; Bachmann, p. 16.
 - **`c_motivic_elements_31_to_40`, `r_motivic_elements_mw_0_to_3`**: generators, orders and multiples by $\tau$ agree (182 degrees over ℂ, 47 cells over ℝ); wording only. The tables of Isaksen, Wang and Xu were taken as given.
 - **`toda_pi_65_s_9_three_primary`**: $(\mathbb{Z}/3)^3$ derived again.
 - **`f4_degree_23`**: a second instance went through the argument on 2026-12-27 and found no error.

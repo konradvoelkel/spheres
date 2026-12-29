@@ -1,4 +1,4 @@
-// The two pictures of the atlases and the maps between them, as SVG: the overview and the floors (SPEC §13.55).
+// The two pictures of the atlases and the maps between them, as SVG: the overview and the floors (SPEC §9.22).
 import { esc } from "../lib/md.mjs";
 import { familyOf, LIGHT, signBars } from "../lib/signs.mjs";
 import { SITE } from "./config.mjs";

@@ -1,4 +1,4 @@
-"""Lean 4 statements for every item and atlas (SPEC §5, §15.5), rendered from the typed domain.
+"""Lean 4 statements for every item and atlas (SPEC §8, §8.4), rendered from the typed domain.
 
 Every entry, table cell, family, rule and map rule whose value is a term (and not open) becomes
 one theorem in a marker block. The generator owns each block's docstring and statement; everything
@@ -6,7 +6,7 @@ after the `-- ATLAS-PROOF` line belongs to humans and is never rewritten.
 
 How cells and values read is in `lean_terms`, the maps are in `lean_maps`. Families and rules are
 quantified over integers, and the `where` condition becomes a hypothesis over `ℤ`. A localized rule and a
-map rule that holds only after a completion or rationalization (SPEC §13.19) have no statement.
+map rule that holds only after a completion or rationalization (SPEC §4.10) have no statement.
 """
 
 from __future__ import annotations
@@ -139,7 +139,7 @@ def _ctx(dom: Domain, base: str, symbols: Symbols) -> tuple[Ctx, str]:
         raise Unexpressible(
             f"the placeholders know no ring for the base {base}", "base"
         )
-    # a base with fixed primes inverted has no field, like the topological ones (SPEC §13.41)
+    # a base with fixed primes inverted has no field, like the topological ones (SPEC §2.6)
     fld, binder = BASE_FIELD.get(base, (None, ""))
     kinds = {a.id: a.kind for a in dom.atlases.values()}
     half = base not in TWO_NOT_INVERTIBLE
@@ -465,7 +465,7 @@ def family_block(dom: Domain, f: Family, symbols: Symbols) -> Block:
 
 
 def uniform_bound_statement(lhs: str, level: str, base: str) -> str:
-    """SPEC §2.4.1, `bound: unnamed`: one positive number, the same for every base, kills the cell. The
+    """SPEC §4.2, `bound: unnamed`: one positive number, the same for every base, kills the cell. The
     base is quantified after the number; the indices the number may depend on stay outside. A sheaf is
     killed when the multiple of its identity is zero."""
     kills = (
@@ -477,7 +477,7 @@ def uniform_bound_statement(lhs: str, level: str, base: str) -> str:
 
 
 def exponent_statement(lhs: str, ex: Mapping[str, Any], ctx: Ctx) -> str:
-    """SPEC §2.4.1: p^e kills the p-primary torsion of the cell, for the primes `prime` names
+    """SPEC §4.2: p^e kills the p-primary torsion of the cell, for the primes `prime` names
     (a prime, `odd` or `all`). An unnamed bound (`bound: unnamed`) is `uniform_bound_statement`."""
     if ex.get("bound") == "unnamed" or "power" not in ex:
         raise Unexpressible(
@@ -553,7 +553,7 @@ def direct_sum_statement(
     summands: tuple[tuple[str, Template, Template], ...],
     ctx: Ctx,
 ) -> str:
-    """SPEC §2.4.2: the cell is the product of the summed cells."""
+    """SPEC §4.3: the cell is the product of the summed cells."""
     if not summands:
         raise Unexpressible("a direct sum without summands", "direct_sum")
     if level == "sheaf":
@@ -750,7 +750,7 @@ def map_rule_block(
 
 def _integral(mr: MapRule) -> None:
     """A map rule that holds only on localized groups, and is not one of `eta_on_completion` or
-    `completed_map`, has no statement (SPEC §13.19)."""
+    `completed_map`, has no statement (SPEC §4.10)."""
     loc = mr.localization
     if not loc:
         return

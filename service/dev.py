@@ -26,7 +26,7 @@ from service.store import Ledger, Store
 from service.web import App
 
 # As the web server sends it (role spheres of the server repository): change both together, here first.
-# The last two directives are the Trusted Types (SPEC §6.5): only web/assets/html.js writes HTML.
+# The last two directives are the Trusted Types (SPEC §12.3): only web/assets/html.js writes HTML.
 CSP = (
     "default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; "
     "style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; "

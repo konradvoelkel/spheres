@@ -1,4 +1,4 @@
-// /ext/c2/: Ext over the C₂-equivariant Steenrod algebra: Ext over ℝ and the part of the negative cone, computed by scripts/tables/ext_c2.py; then the Adams spectral sequence and the groups, by ext_c2_groups.py (SPEC §13.58).
+// /ext/c2/: Ext over the C₂-equivariant Steenrod algebra: Ext over ℝ and the part of the negative cone, computed by scripts/tables/ext_c2.py; then the Adams spectral sequence and the groups, by ext_c2_groups.py (SPEC §6.2).
 import { classText, extChart, groupText, twoExponents, twoLength } from "../../lib/ext.mjs";
 import { cellValues, supNum } from "../../lib/groups.mjs";
 import { esc, tex } from "../../lib/md.mjs";

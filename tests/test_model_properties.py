@@ -1,4 +1,4 @@
-"""Property tests of the engine in `atlas.model` (SPEC §13.5, §13.11, §13.19, §13.29): which value a cell shows, which
+"""Property tests of the engine in `atlas.model` (SPEC §4.7, §4.9, §4.10, §4.13): which value a cell shows, which
 bases an item holds on, and what one map or one base rule carries.
 
 Each arrow is tested against its rule written out a second time, on generated cells: a few values with their
@@ -361,7 +361,7 @@ def sheaf_on(it: Item | None, base: str) -> Held | None:
 
 
 def more(a: Held, b: Held | None) -> bool:
-    """A whole group more than a part, any part more than the rational one (SPEC §13.20)."""
+    """A whole group more than a part, any part more than the rational one (SPEC §4.11)."""
     size = {loc_key(None): 0, loc_key(AT2): 1, loc_key(RAT): 2}
     return b is None or size[loc_key(a[1])] < size[loc_key(b[1])]
 
@@ -699,7 +699,7 @@ def test_the_cells_and_the_fields_a_value_names(t: T.Term) -> None:
     )
 
 
-# ---- one base rule (SPEC §13.29) ---------------------------------------------------------------------
+# ---- one base rule (SPEC §4.13) ---------------------------------------------------------------------
 
 
 read_by_base_rules = items(
@@ -848,7 +848,7 @@ def test_a_carried_value_keeps_its_hypothesis_its_sheaf_and_its_index() -> None:
         )
 
 
-# ---- one direct sum (SPEC §2.4.2) --------------------------------------------------------------------
+# ---- one direct sum (SPEC §4.3) --------------------------------------------------------------------
 
 SUMMANDS = (({"n": 3}, {"i": 3}), ({"n": 5}, {"i": 5}))
 SUMMED = ({"n": 4}, {"i": 4})

@@ -8,7 +8,7 @@ import AtlasOfSpheres.Interface.Maps
 /-!
 # The notions of the Atlas of Spheres
 
-The notions in which the statements of `data/atlas.yaml` are written (SPEC §5). All of them are real
+The notions in which the statements of `data/atlas.yaml` are written (SPEC §8). All of them are real
 definitions on mathlib and TauCeti, in the files their docs name; since 2026-12-16 none is a
 placeholder.
 
@@ -21,7 +21,7 @@ The classical atlases need no placeholder. Their groups are real definitions, in
 `AtlasOfSpheres/TauCeti.lean`: mathlib's homotopy groups of the unit sphere (`SpherePi`), TauCeti's
 stable stems (`StableStem`, a colimit along TauCeti's suspension homomorphisms) and the
 stabilization between them (`stabClassical`), so their statements can be proved outright, and
-those that TauCeti already proves are (SPEC §5.1.1). The groups that values denote (SPEC §15.5) are
+those that TauCeti already proves are (`lean/DEFINITIONS.md` §1). The groups that values denote (SPEC §8.4) are
 real definitions too: `ℤ`, `ZMod n`, products, `Unit`, `ModN` (`A ⊗ ℤ/n` as `A/nA`),
 `IsExtension`, and for the étale atlas the `ℓ`-adic integers `ℤ_[ℓ]` and
 `TensorProduct ℤ A ℤ_[ℓ]` (the completion `A^∧_ℓ` of a finitely generated `A`). A classical value

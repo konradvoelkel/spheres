@@ -1,4 +1,4 @@
-"""Mistakes in the literature (SPEC §13.14): the `errata` collection, its checks, contributions and bundle."""
+"""Mistakes in the literature (SPEC §5.8): the `errata` collection, its checks, contributions and bundle."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-// Line charts of a program's cost against the stem (/tools/, SPEC §13.38). Pure.
+// Line charts of a program's cost against the stem (/tools/, SPEC §6.1). Pure.
 const W = 560;
 const LEFT = 52;
 const RIGHT = 118; // room for the names at the ends of the lines

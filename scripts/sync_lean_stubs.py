@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep lean/AtlasOfSpheres/**/*.lean in sync with data/atlas.yaml (SPEC §5, §15.5).
+"""Keep lean/AtlasOfSpheres/**/*.lean in sync with data/atlas.yaml (SPEC §8, §8.4).
 
     uv run python scripts/sync_lean_stubs.py --check              # CI: missing, drifted or orphaned stubs
     uv run python scripts/sync_lean_stubs.py --generate           # create files/blocks, refresh headers
@@ -316,7 +316,7 @@ def audit(plain: dict[str, Any]) -> int:
     lean_dir = ROOT / "lean"
     blocks, _ = load_blocks(plain)
     modules = sorted({module_name(b.file) for b in blocks})
-    # the companions (SPEC §5.6): non-generated, audited like the statements
+    # the companions (SPEC §8.7): non-generated, audited like the statements
     comp_path = lean_dir / lean_report.COMPANIONS
     comps = (
         lean_report.companions(comp_path.read_text(encoding="utf-8"))

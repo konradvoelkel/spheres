@@ -1,4 +1,4 @@
-// /lean/: what is proved and what to prove next. The catalogue behind it has pages of its own (SPEC §13.50): /lean/statements/ with a
+// /lean/: what is proved and what to prove next. The catalogue behind it has pages of its own (SPEC §9.15): /lean/statements/ with a
 // page per atlas and one for the map rules, /lean/definitions/, /lean/elsewhere/.
 import {
   atlasSummary,
@@ -462,7 +462,7 @@ page(LEAN_PAGES.statements, {
         `<p>${cap(plural(OPEN_VALUES.length, "value"))} of the atlas ${OPEN_VALUES.length === 1 ? "is" : "are"} open, ` +
         "with no bound that has a Lean statement: nothing is known of the group, or only its order, which we do not state in " +
         "Lean yet. They are counted as open, not among the statements that are missing above.</p>\n<ul>" +
-        // one line per item: a table may state the orders of hundreds of groups (SPEC §2.3.2)
+        // one line per item: a table may state the orders of hundreds of groups (SPEC §3.5)
         Object.values(Object.groupBy(OPEN_VALUES, (s) => s.item))
           .map(
             ([s, ...more]) =>
@@ -477,7 +477,7 @@ page(LEAN_PAGES.statements, {
 for (const aid of leanAtlases) {
   const name = plainLabel(atlases[aid].label);
   if (!hasLeanPage(LN, aid)) {
-    // its address stays (SPEC §13.50); the page comes back when a second item has a statement
+    // its address stays (SPEC §9.15); the page comes back when a second item has a statement
     page(leanAtlasPath(aid), {
       title: `Lean statements: ${name}`,
       description:

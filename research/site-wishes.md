@@ -11,7 +11,7 @@ what is to be done goes back to `TODO.md`. They come from the search audit of 20
   window of the grid there would do (Konrad decides).
   Reading that data as JSON (`fetch`, then `json()`) instead of as a module: 0.4 s instead of 1.2 in Firefox, 0.5 instead of 0.7 in Chromium
   (a busy desktop, 2026-12-27). It needs `connect-src 'self'`, which the server sends while the write path is on; with it off the grid would stay the
-  static table, against SPEC §13.23 (Konrad decides).
+  static table, against SPEC §9.13 (Konrad decides).
 - Extracted text: a superscript over a subscript (`.katex.ktx .ss`, 7,769 on 404 pages, e.g. $\pi^s_{21}$ in tables) still reads in pieces,
   since its `sup` and `sub` are blocks; `writing-mode: vertical-lr` on `.ss` joins the text but moved glyphs by up to 23 px (tried 2026-12-21).
   The single marks (`u.tx`) read whole since 2026-12-21. The 480 formulas KaTeX renders read about three times.

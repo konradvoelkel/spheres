@@ -1,4 +1,4 @@
-// The addresses of items that left the data because others replace them (SPEC §13.50, "Addresses stay"): a page that names the new item and
+// The addresses of items that left the data because others replace them (SPEC §9.15, "Addresses stay"): a page that names the new item and
 // forwards, with the anchor of a cell. The build fails if a retired id is in use again or its replacement is gone.
 import { LEAN_PAGE, tables } from "../bundle.mjs";
 import { atlasPath, itemUrl, titleHtml } from "../links.mjs";

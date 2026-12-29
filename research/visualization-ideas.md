@@ -1,6 +1,6 @@
 # Pictures for the atlas: what is undecided
 
-The still backdrops are chosen and built (SPEC §13.51). Undecided are the interactive pictures (Konrad chooses which to build, and whether they stand on the pages of the stems or on a page of their own). Working sketches of the five of §1 exist outside the repository; their formulas were checked by a program.
+The still backdrops are chosen and built (SPEC §9.21). Undecided are the interactive pictures (Konrad chooses which to build, and whether they stand on the pages of the stems or on a page of their own). Working sketches of the five of §1 exist outside the repository; their formulas were checked by a program.
 
 **Rules for all of them.** The build writes a still SVG that is useful without script; the script replaces it. Nothing moves by itself. No library, no WebGL. Under each picture: what is exact, and what not to conclude. One sentence that changes with the picture is the text for people who do not see it.
 Sources marked "to read" have to be read before the claim goes on a page.

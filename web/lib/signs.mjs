@@ -1,4 +1,4 @@
-// The sign of an atlas, the rails around its heading and the board of all atlases (layout review 2026-12-16, SPEC §13.30).
+// The sign of an atlas, the rails around its heading and the board of all atlases (layout review 2026-12-16, SPEC §9.19).
 // Two facts about an atlas, each with a shape of its own, so that neither depends on a colour:
 //   the theory: one bar for every theory its maps lead to (motivic → C₂ → classical): three, two, one; étale has dots;
 //   the kind: unbroken bars for a stable atlas, bars in pieces for an unstable one; η inverted is stable with one gap;
@@ -19,11 +19,11 @@ export const familyOf = (aid) =>
       : aid === "exceptional"
         ? "classical"
         : aid.split("_")[0];
-/** The atlases of groups: those acting on spheres, SU(n), SO(n), Sp(n) (SPEC §13.34), the exceptional ones (§13.37), and the
- *  split groups over a field, SLₙ, Spₙ, G₂ to E₈ (§13.54), Spinₙ (§13.56), and the compact groups with an involution (§13.57). */
+/** The atlases of groups: those acting on spheres, SU(n), SO(n), Sp(n) (SPEC §2.10), the exceptional ones (§2.12), and the
+ *  split groups over a field, SLₙ, Spₙ, G₂ to E₈ (§2.13), Spinₙ (§2.14), and the compact groups with an involution (§2.15). */
 export const isGroupAtlas = (aid) =>
   /^(classical_(su|so|sp)|exceptional|motivic_(sl|sp|spin|exceptional)|c2_(su|spin|sp|exceptional))$/.test(aid);
-/** The atlases of spectra other than the sphere: ko, ku, tmf and the K(1)-local sphere (SPEC §13.40), kq and kgl over a field (§13.62). Their groups are stable, and so is their sign. */
+/** The atlases of spectra other than the sphere: ko, ku, tmf and the K(1)-local sphere (SPEC §2.8), kq and kgl over a field (§2.9). Their groups are stable, and so is their sign. */
 export const isSpectra = (aid) => aid.endsWith("_spectra");
 /** The atlases of spheres: these the site counts. */
 export const isSphereAtlas = (aid) => !isGroupAtlas(aid) && !isSpectra(aid);

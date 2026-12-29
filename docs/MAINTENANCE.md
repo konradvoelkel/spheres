@@ -8,7 +8,7 @@ A push to `main`, a deploy and a release need the word of the person responsible
 
 - **This repository** holds the data, the programs, the site's source and the Lean files. GitHub runs the checks (`.github/workflows/ci.yml`).
 - **The server** holds a clone of the repository and builds the site from `origin/main` itself. Three services belong to the atlas: `spheres-web` (the form, `/api/`), `spheres-mod` (the moderation, `/mod/`) and `spheres-publish` (commits accepted
-  suggestions, builds, and is the only one that writes the site's folder). A fourth, `spheres-leads`, looks for new papers once a day; a fifth, `spheres-notify`, looks every six hours and mails the moderator when a submission waits (`SPEC.md` §14.6), once its app password is in the server repository's vault (`spheres_notify_password`).
+  suggestions, builds, and is the only one that writes the site's folder). A fourth, `spheres-leads`, looks for new papers once a day; a fifth, `spheres-notify`, looks every six hours and mails the moderator when a submission waits (`SPEC.md` §11.6), once its app password is in the server repository's vault (`spheres_notify_password`).
 - **The server's own configuration** (web server, certificate, users, units, secrets, backup) is in a separate private repository, the *server repository*. Its role `spheres` has a README with every unit and every step. Nothing here changes the server's configuration.
 
 ## A normal change

@@ -441,7 +441,7 @@ test("Techniques under Notes, where to start; wild guesses beside the open cells
     .locator('table.open-cells tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_3.2"])')
     .filter({ has: page.locator(".open-guess") });
   // (π^s_0, not π^s_0.?, since a complete value ranks before one with an unknown part, 2026-12-06; shown as its group ℤ,
-  // read from the classical stable atlas, SPEC §13.24)
+  // read from the classical stable atlas, SPEC §9.8)
   // (plain HTML in KaTeX's fonts since M10: the blackboard Z, then the die)
   await expect(row.locator(".open-guess .guess-val")).toHaveText("Z⚂");
   expect(w.foreign).toEqual([]);
@@ -640,7 +640,7 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
   const svg = await request.get("/assets/atlas-map.svg");
   expect(svg.ok()).toBe(true);
   expect(await svg.text()).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
-  // every atlas has a box on both pictures; the floors stand on /maps/ only, and as a file (SPEC §13.55)
+  // every atlas has a box on both pictures; the floors stand on /maps/ only, and as a file (SPEC §9.22)
   for (const picture of ["figure.concept-map", "figure.floor-map"])
     await expect(page.locator(`${picture} svg a.cm-node`)).toHaveCount(22);
   await expect(page.locator("figure.floor-map svg")).toContainText("with involution");
@@ -890,7 +890,7 @@ test("sphere pages tell the story of the sphere and link the other atlases (S^1,
   expect(s5).not.toContain('id="about-sphere"');
 });
 
-// A page per note and per map (SPEC §13.50): the list keeps a line with the old address, a rule's old address arrives on its map's page.
+// A page per note and per map (SPEC §9.15): the list keeps a line with the old address, a rule's old address arrives on its map's page.
 test("notes and maps: a page each, linked from a line; old addresses arrive", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -965,7 +965,7 @@ test("progress: a bar per atlas, every group on demand, and what stands under th
   await ctx.close();
 });
 
-test("the address of a table that another replaced leads there, with the cell (SPEC §13.50)", async ({
+test("the address of a table that another replaced leads there, with the cell (SPEC §9.15)", async ({
   page,
   baseURL,
 }) => {
@@ -983,7 +983,7 @@ test("the address of a table that another replaced leads there, with the cell (S
   expect(w.errors).toEqual([]);
 });
 
-test("references, open groups and running times on pages of their own; the old addresses arrive (SPEC §13.50)", async ({
+test("references, open groups and running times on pages of their own; the old addresses arrive (SPEC §9.15)", async ({
   page,
   baseURL,
 }) => {
@@ -1083,7 +1083,7 @@ test("the exceptional groups: rows headed by the groups' names, tables laid out 
   await expect(rows.first()).toHaveText("SO(10)");
 });
 
-test("the counts of the classical unstable atlas agree on the home page and on its own (SPEC §13.43)", async ({
+test("the counts of the classical unstable atlas agree on the home page and on its own (SPEC §5.5)", async ({
   page,
 }) => {
   const num = (re, s) => Number((re.exec(s)?.[1] ?? "0").replace(/,/g, ""));
@@ -1102,7 +1102,7 @@ test("the counts of the classical unstable atlas agree on the home page and on i
   expect(part).toBe(num(/(\d+) with only a part/, box));
 });
 
-test("pages claim no more than the data (SPEC §13.43)", async ({ page }) => {
+test("pages claim no more than the data (SPEC §5.5)", async ({ page }) => {
   const description = () => page.locator('meta[name="description"]').getAttribute("content");
   // a proved theorem about an open group is not announced as "Open: …"
   await page.goto("/classical-stable/e/classical_stable_pi_126_theta6/");
@@ -1136,7 +1136,7 @@ test("pages claim no more than the data (SPEC §13.43)", async ({ page }) => {
   await expect(page.locator(".badge.e-by-atlas").first()).toHaveText("concluded here");
 });
 
-test("an open group with a settled bound says both (SPEC §2.3.3)", async ({ page }) => {
+test("an open group with a settled bound says both (SPEC §5.2)", async ({ page }) => {
   await page.goto("/classical-stable/e/classical_stable_pi_95_two_primary_order/");
   await expect(page.locator(".answer")).toContainText("open; order concluded here: 2-primary torsion of order");
   await expect(page.locator("main .badge.open_unknown").first()).toHaveText("group open");

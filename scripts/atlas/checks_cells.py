@@ -1,5 +1,5 @@
 """Checks of the values on one cell: entries, table cells and families against each other and against the rules that
-speak of the cell (SPEC §2.4, §13.11)."""
+speak of the cell (SPEC §4.1, §4.9)."""
 
 from __future__ import annotations
 
@@ -76,8 +76,8 @@ def _by_cell(
 
 
 def _same_cell_twice(explicit: list[Value]) -> Findings:
-    """E060. An announced value may stand beside a proved one (SPEC §2.2.1); W043 compares them. An order that the atlas
-    concludes may stand beside the wider range it narrows (SPEC §2.3.2)."""
+    """E060. An announced value may stand beside a proved one (SPEC §5.1); W043 compares them. An order that the atlas
+    concludes may stand beside the wider range it narrows (SPEC §3.5)."""
     seen: defaultdict[
         tuple[Any, ...], list[tuple[Candidate, dict[str, Any]]]
     ] = defaultdict(list)
@@ -152,7 +152,7 @@ def _against_each_other(A: Atlas, explicit: list[Value]) -> Findings:
 def _localized_base_against_integral(
     A: Atlas, explicit: list[Value]
 ) -> Findings:
-    """W049 (SPEC §13.41): a value on a localized base (`two_primary`, `three_primary`, `p_geq_5`, which specialize
+    """W049 (SPEC §2.6): a value on a localized base (`two_primary`, `three_primary`, `p_geq_5`, which specialize
     nothing, so W068 never meets them) against each explicit integral value of the same cell, the integral one localized
     first: `Z/720 + Z/6` agrees with a `Z/5` with 2 and 3 inverted."""
     integral: defaultdict[tuple[Any, ...], list[Candidate]] = defaultdict(list)
@@ -202,7 +202,7 @@ def _implication_bases(A: Atlas, d: dict[str, Any]) -> Findings:
 def _nonzero_against_zero(
     A: Atlas, explicit: list[Value], families: ById, vanishing: ById
 ) -> Findings:
-    """E094: an open value bounded `nonzero` (SPEC §2.3.1) on a cell where an entry, table cell,
+    """E094: an open value bounded `nonzero` (SPEC §3.4) on a cell where an entry, table cell,
     family or vanishing rule says 0, on a shared base and in the same localization."""
     family_index = {fid: i for i, fid in enumerate(A.families)}
     placed = [(c, (*P, "value")) for c, P, _ in explicit]
@@ -280,7 +280,7 @@ def _power(p: int, order: dict[str, Any]) -> str:
 def _orders(
     A: Atlas, explicit: list[Value], families: ById, vanishing: ById
 ) -> Findings:
-    """E104: the order of the p-primary torsion that an item states (`bounds.order`, SPEC §2.3.2), in itself and
+    """E104: the order of the p-primary torsion that an item states (`bounds.order`, SPEC §3.5), in itself and
     against every value and every other such order on the cell."""
     family_index = {fid: i for i, fid in enumerate(A.families)}
     placed = [(c, (*P, "value")) for c, P, _ in explicit]
@@ -377,7 +377,7 @@ def _zero_speaks_of(
     if zero:
         # a localized group may vanish where the integral one does not
         return same_localization(zero, value)
-    # 0 is not assumed to complete at η to 0 (SPEC §13.29)
+    # 0 is not assumed to complete at η to 0 (SPEC §4.13)
     return not (value or {}).get("eta")
 
 
@@ -491,7 +491,7 @@ def _against_families(
 
 def check_exponents(A: Atlas, d: dict[str, Any]) -> Findings:
     """E069: a value whose p-primary part has a summand Z/p^f with f > e inside the region of an
-    exponent rule `p^e` (SPEC §2.4.1). Checked against entries, table cells and family values on
+    exponent rule `p^e` (SPEC §4.2). Checked against entries, table cells and family values on
     a base the rule applies to. A value completed at q has no p-part for p != q; a rule completed
     at q speaks only of q; an inverted characteristic is not checked (the prime is unknown).
     E056: a free, p-adic, ℓ-adic or rational summand inside the region of a rule with an unnamed
@@ -546,7 +546,7 @@ def _in_region(
 
 
 def _at_a_prime(loc: dict[str, Any] | None) -> bool:
-    """Integral, or completed at one prime; an η-completion may add η-adic summands (SPEC §13.29)."""
+    """Integral, or completed at one prime; an η-completion may add η-adic summands (SPEC §4.13)."""
     return not loc or (loc.get("kind") == "completion" and not loc.get("eta"))
 
 
@@ -605,7 +605,7 @@ def _torsion_primes(nf: T.NF, which: str) -> list[int]:
 def _unnamed_bound(
     A: Atlas, r: dict[str, Any], values: list[Value]
 ) -> Findings:
-    """E056 for one exponent rule with an unnamed bound (SPEC §2.4.1)."""
+    """E056 for one exponent rule with an unnamed bound (SPEC §4.2)."""
     for c, nf, P in _in_region(A, r, values):
         if nf.rank or nf.lrank or nf.padic or nf.qrank:
             yield Finding(

@@ -97,4 +97,4 @@ Neither is proved, and $\Gamma$ is not defined in Lean. Proved is what is needed
 
 ## 8. The label (Konrad, 2026-12-23)
 
-A table from our programs is a **"computation by the atlas"**; one that Lean has checked is a **"Lean-verified computation by the atlas"**, with the range beside it (SPEC §13.46). The second label covers a check by the kernel and one by the compiled checker, and the page says which. "Proved in Lean" stays for the kernel. No compiled run exists yet.
+A table from our programs is a **"computation by the atlas"**; one that Lean has checked is a **"Lean-verified computation by the atlas"**, with the range beside it (SPEC §5.6). The second label covers a check by the kernel and one by the compiled checker, and the page says which. "Proved in Lean" stays for the kernel. No compiled run exists yet.

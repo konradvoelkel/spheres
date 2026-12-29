@@ -1,4 +1,4 @@
-"""The publisher (SPEC §14.5, Konrad 2026-12-04: "server commits and rebuilds").
+"""The publisher (SPEC §11.5, Konrad 2026-12-04: "server commits and rebuilds").
 
 Takes accepted submissions one at a time, oldest decision first:
   1. brings its clone to origin/main (the clone is its own; local changes are discarded),
@@ -150,7 +150,7 @@ class Publisher:
         return self.git("rev-parse", "HEAD").stdout.strip(), r.applied
 
     def regenerate_lean(self, atlas_text: str) -> list[str]:
-        """Every item has a Lean statement (SPEC §15.5): new items get theirs in the same commit."""
+        """Every item has a Lean statement (SPEC §8.4): new items get theirs in the same commit."""
         if not (self.repo / "lean/AtlasOfSpheres.lean").exists():
             return []
         import sync_lean_stubs

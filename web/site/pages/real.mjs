@@ -1,4 +1,4 @@
-// /ext/motivic-r/: differentials and hidden extensions over ℝ, as Belmont and Isaksen print them (SPEC §13.58).
+// /ext/motivic-r/: differentials and hidden extensions over ℝ, as Belmont and Isaksen print them (SPEC §6.2).
 import { esc, tex } from "../../lib/md.mjs";
 import { B, refs, tables } from "../bundle.mjs";
 import { REPO } from "../config.mjs";

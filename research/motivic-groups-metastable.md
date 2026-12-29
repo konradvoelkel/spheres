@@ -1,6 +1,6 @@
 # One degree further: π_{2m+2}(Sp_{2m}) and π_{n+1}(SL_n) in high weights
 
-Programme 1 of [`homogeneous-spaces-plan.md`](homogeneous-spaces-plan.md). The values are in the atlas (SPEC §13.60).
+Programme 1 of [`homogeneous-spaces-plan.md`](homogeneous-spaces-plan.md). The values are in the atlas (SPEC §5.7).
 
 **Ours, and not refereed.** Written in one session of Claude on 2026-12-26 and gone through step by step by a second one, which found no error and settled the two cases marked (*); the first has read those arguments. No mathematician has read any of it. Notation as in [`motivic-groups-proofs.md`](motivic-groups-proofs.md): π_i(G)_{−b} is the b-fold contraction, K_i = K^M_i, "A . B" has the subsheaf A and the quotient B, k has characteristic 0.
 

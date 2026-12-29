@@ -444,7 +444,7 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
       ? `all ${checks.length} citation checks were made by Claude`
       : `${claudes} of the ${checks.length} citation checks were made by Claude`,
   );
-  // /data/ (SPEC §13.26): the cells of the same build, one file for all atlases and one per atlas
+  // /data/ (SPEC §10.2): the cells of the same build, one file for all atlases and one per atlas
   await expect(page.locator('nav[aria-label="Pages: About"] a[href="/data/"]')).toHaveText("Data");
   const cells = await (await request.get("/data/cells.json")).json();
   expect(cells.commit).toBe(data.commit);

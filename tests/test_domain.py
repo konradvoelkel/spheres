@@ -1,4 +1,4 @@
-"""The typed domain (SPEC §15.3): built after a clean validation, its invariants hold."""
+"""The typed domain (SPEC §7.6): built after a clean validation, its invariants hold."""
 
 from __future__ import annotations
 
@@ -155,7 +155,7 @@ def test_completion_never_goes_backwards(
     assert back == []
 
 
-# ---- the p-adic base (SPEC §13.18) ---------------------------------------------------------
+# ---- the p-adic base (SPEC §2.5) ---------------------------------------------------------
 
 
 def test_p_adic_fields_take_the_char_0_items_and_their_own(
@@ -168,7 +168,7 @@ def test_p_adic_fields_take_the_char_0_items_and_their_own(
     assert "p_adic_field" in A.applicable_bases(
         {"id": "char0_field"}, "motivic_stable"
     )
-    # nonreal and of cd <= 2 since 2026-12-08 (Ormsby–Østvær 2014), level <= 4 (Scharlau 1985; SPEC §13.18)
+    # nonreal and of cd <= 2 since 2026-12-08 (Ormsby–Østvær 2014), level <= 4 (Scharlau 1985; SPEC §2.5)
     for req in ("nonreal", "cd_le_2", "finite_cd_level_4"):
         assert "p_adic_field" in A.applicable_bases(
             {"id": "perfect_field", "requires": [req]}, "motivic_stable"

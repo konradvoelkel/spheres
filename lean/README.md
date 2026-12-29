@@ -7,7 +7,7 @@ them.
 | Where | What |
 |---|---|
 | [`STATUS.md`](../STATUS.md) | how many statements there are, how many are proved |
-| [`SPEC.md`](../SPEC.md) §5 | what each definition says, and what about it is *not* proved (§5.1); how a statement is read off the data (§5.7) |
+| [`DEFINITIONS.md`](DEFINITIONS.md), [`SPEC.md`](../SPEC.md) §8 | what each definition says, and what about it is *not* proved; how a statement is read off the data (§8.3) |
 | [`STYLE.md`](STYLE.md) | how the files are written; read it before you write one |
 | [`research/lean-plan.md`](../research/lean-plan.md) | the direction, the decisions that hold, the open work, the traps |
 | the catalogue at the end of this file | every file written by hand, with one line on what it contains |
@@ -81,7 +81,7 @@ it.
 ## Raising the pin
 
 Three things are pinned together: TauCeti by a nightly tag `main-YYYY-MM-DD` in `lakefile.toml`; mathlib through TauCeti's manifest, never by itself; Lean in `lean-toolchain`, the version
-TauCeti uses. `lake-manifest.json` holds the exact commits (`SPEC.md` §5.4). Nothing forces a raise. Do it for something TauCeti has now, by hand, in a commit
+TauCeti uses. `lake-manifest.json` holds the exact commits (`SPEC.md` §8.8). Nothing forces a raise. Do it for something TauCeti has now, by hand, in a commit
 of its own, and plan a day. What broke in earlier raises is in `research/lean-plan.md` §5.
 
 The steps are those of the raises of 2026-12-25 (a new Lean, a new mathlib) and 2026-12-26 (TauCeti alone). Both were done by Claude; no person has followed this text yet.
@@ -840,22 +840,22 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 
 ## The groups in Lean
 
-What the Lean definitions of the atlases of groups are. What about them is not proved: here and in `SPEC.md` §5.1.3. A bare § is a section of `SPEC.md`.
+What the Lean definitions of the atlases of groups are. What about them is not proved: here and in `lean/DEFINITIONS.md` §3. A bare § is a section of `SPEC.md`.
 
-### The groups acting on spheres (SPEC §13.34)
+### The groups acting on spheres (SPEC §2.10)
 
 - **Lean** (`lean/AtlasOfSpheres/Theory/Groups/`): `ClassicalGroups.lean`, mathlib's matrix groups with the topology of matrices; `ClassicalGroupsEval.lean`, the evaluation maps; `ClassicalGroupsValues.lean`, first values: the splittings of
   $\operatorname{SO}(2)$, $\operatorname{SO}(4)$, $\operatorname{SO}(8)$, $\operatorname{SU}(2)=\operatorname{Sp}(1)=S^3$, $\pi_3(\operatorname{SU}(n))$ for $n\ge2$. `JHomomorphism.lean` defines J: a rotation acts on $S^n=\mathbb{R}^n\cup\{\infty\}$, hence on the collapse
   $q\colon I^n\to S^n$; the loop $A\mapsto(Aq)\cdot q^{-1}$ in $\Omega^nS^n$ is moved to the constant base point. The stable families need Bott periodicity, which neither mathlib nor TauCeti has.
 
-### The stable groups: the row $n=\infty$ (SPEC §13.36)
+### The stable groups: the row $n=\infty$ (SPEC §2.11)
 
 - **Lean.** The stable groups are the colimits of $\pi_i(G(n))$ along the block embeddings (`ClassicalStableGroups.lean`, in the category of groups; that this is $\pi_i$ of the union is the usual compactness argument, not proved). The rules
   of `stabilization` are proved in Lean; those of `stable_j_homomorphism` have no statement. The Lean statements of Bott's items are about finite $n$.
 
-### The exceptional groups (SPEC §13.37)
+### The exceptional groups (SPEC §2.12)
 
-- **Lean** (`ExceptionalGroups.lean`). A cell is `Additive (G2Pi i)`, and likewise `F4Pi`, `E6Pi`, `E7Pi`, `E8Pi`; a cell completed at a prime is tensored with `ℤ_[p]` (§5.7: the groups of a compact Lie group are finitely generated).
+- **Lean** (`ExceptionalGroups.lean`). A cell is `Additive (G2Pi i)`, and likewise `F4Pi`, `E6Pi`, `E7Pi`, `E8Pi`; a cell completed at a prime is tensored with `ℤ_[p]` (§8.3: the groups of a compact Lie group are finitely generated).
   - $G_2$: the automorphisms of the real octonions. $F_4$: those of the compact Albert algebra $H_3(\mathbb{O})$. Each with the topology of the linear automorphisms of a finite-dimensional real vector space (on TauCeti's octonions and Albert algebra).
   - $E_6$: the $\mathbb{C}$-linear automorphisms of $H_3(\mathbb{O})\otimes\mathbb{C}$ that preserve the determinant (a cubic form) and the Hermitian form $\langle X,Y\rangle=T(\tau X\circ Y)$, $\tau$ the complex conjugation of the
     coefficients (Yokota, *Exceptional Lie groups*, arXiv:0902.0431, §3.1 and Theorem 3.9.2), with the topology of the units of the endomorphisms in their module topology.
@@ -868,15 +868,15 @@ What the Lean definitions of the atlases of groups are. What about them is not p
     (`ExceptionalFreudenthal.lean`) and the Jacobi identity of $\mathfrak{e}_8^{\mathbb{C}}$ (`ExceptionalJacobi.lean`).
   - $\pi_1$ of a topological group at $1$ is a commutative group (`TopologicalGroupPi.lean`, by the Eckmann–Hilton argument), so $\pi_1$ of $E_6$, $E_7$, $E_8$ at 2 is a tensor product like the other cells. The maps to and from these groups have no Lean statement.
 
-### The split groups as motivic spaces (SPEC §13.54)
+### The split groups as motivic spaces (SPEC §2.13)
 
 - **Lean.** `Interface/MotivicGroups.lean` names the spaces `MotSL`, `MotSp`, `MotSpin`, `MotG2`, `MotF4`, `MotE6`, `MotE7`, `MotE8` and the sheaf `KQSheaf` of Quillen K-theory; a value whose sheaf has a Lean form is stated on them. So are the maps between split groups; their realizations and some sheaves have no statement (`research/lean-missing-statements.md`).
 
-### The split spin groups (SPEC §13.56)
+### The split spin groups (SPEC §2.14)
 
 - **Lean**: `MotSpin`, the even units $u$ of the Clifford algebra of the split form that preserve the vectors and have $u\bar u=1$, for every ring; that this is the simply connected group scheme is not proved there.
 
-### The groups with an involution (SPEC §13.57)
+### The groups with an involution (SPEC §2.15)
 
 - **Lean.** $\operatorname{SU}(n)$ with complex conjugation and $\operatorname{Sp}(n)$ with conjugation by $i$ are $C_2$-spaces (`C2SUPi`, `C2SpPi`), and their values are stated; so are those of $\operatorname{Spin}(n)$ (`C2SpinPi`), of the exceptional groups (`C2ExcPi`) and the maps. A cell with $a=b$ is only a pointed
   set there (`research/lean-weaker-statements.md`).

@@ -91,7 +91,7 @@ def landweber_b(n: int) -> int:
 
 
 def two_part(n: int) -> int:
-    """The largest power of 2 dividing n, 2^nu_2(n): two_part(24) = 8 (Bachmann–Hopkins' 8n, SPEC §13.16)."""
+    """The largest power of 2 dividing n, 2^nu_2(n): two_part(24) = 8 (Bachmann–Hopkins' 8n, SPEC §2.7)."""
     if n < 1:
         raise ExprError(f"two_part({n}): n must be positive")
     return n & -n
@@ -105,7 +105,7 @@ def factorial(n: int) -> int:
 
 
 def gcd24(n: int) -> int:
-    """gcd(n, 24), the order of pi_2n+3(SU(n)) for even n >= 4 (SPEC §13.34)."""
+    """gcd(n, 24), the order of pi_2n+3(SU(n)) for even n >= 4 (SPEC §2.10)."""
     if n < 1:
         raise ExprError(f"gcd24({n}): n must be positive")
     return gcd(n, 24)
@@ -113,7 +113,7 @@ def gcd24(n: int) -> int:
 
 def prime_part(p: int, n: int) -> int:
     """The largest power of the prime p dividing n, for n of either sign: prime_part(3, -18) = 9 (the K(1)-local
-    sphere, SPEC §13.40)."""
+    sphere, SPEC §2.8)."""
     if not is_prime(p) or n == 0:
         raise ExprError(f"prime_part({p}, {n}): a prime and a number not 0")
     q = 1

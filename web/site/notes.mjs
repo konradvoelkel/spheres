@@ -1,4 +1,4 @@
-// Notes (SPEC §13.9): numerology and interpretation, attached to cells.
+// Notes (SPEC §9.6): numerology and interpretation, attached to cells.
 import { esc, inline } from "../lib/md.mjs";
 import { NOTES, NOTES_BY_ID, refs } from "./bundle.mjs";
 import { verifBadge } from "./badges.mjs";

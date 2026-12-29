@@ -1,4 +1,4 @@
-// The coefficients view (SPEC §13.15): the groups of a grid with coefficients other than ℤ. Pure, no DOM; shared by the
+// The coefficients view (SPEC §9.9): the groups of a grid with coefficients other than ℤ. Pure, no DOM; shared by the
 // browser (app.js), the site build and the Node tests.
 //
 // A value's structured form `fg` comes from the bundle (scripts/atlas/coefficients.py fg_form): [rank, torsion prime
@@ -40,7 +40,7 @@ const primeOf = (q) => {
 };
 
 /**
- * The group functor applied to an explicit integral group, or null where the atlas does not compute (SPEC §13.15):
+ * The group functor applied to an explicit integral group, or null where the atlas does not compute (SPEC §9.9):
  * ⊗ℚ kills torsion; ⊗ℤ_(p) and ⊗ℤ_p (= p-completion for finitely generated groups) keep the p-primary torsion;
  * [1/char] inverts the characteristic the base fixes (`ch`: [exact, atLeast], exact 1 for characteristic 0).
  * Result: {ring, r, t} with ring "Z", "Q", "Z_(p)", "Z_p", "Z[1/c]" (c a prime) or "Z[1/p]" (p unknown), r the rank
@@ -140,16 +140,16 @@ const sameFg = (a, b) =>
  *  at) say it is proved for this view? */
 export function markMatches(lz, coef, p) {
   if (!lz) return false;
-  // a value completed at p and η is not a value of the ∧ₚ view (SPEC §13.29)
+  // a value completed at p and η is not a value of the ∧ₚ view (SPEC §4.13)
   if (coef === "comp") return lz.k === "completion" && lz.at === p && !lz.eta;
-  // the view with the characteristic inverted; fixed primes inverted (SPEC §13.41) are not that view
+  // the view with the characteristic inverted; fixed primes inverted (SPEC §2.6) are not that view
   if (coef === "inv") return lz.k === "inversion" && !Array.isArray(lz.at);
   if (coef === "Q") return lz.k === "rationalization";
   return false; // no data marker for ⊗ℤ_(p) (yet)
 }
 
 /**
- * What a cell shows in a coefficients view (SPEC §13.15), from its variant (main value v and the others v.al):
+ * What a cell shows in a coefficients view (SPEC §9.9), from its variant (main value v and the others v.al):
  *  - {kind: "proved", x, computed?, warn}: a value proved for this localization (marker matches); `warn` when the atlas's
  *    own computation from the integral value disagrees with it;
  *  - {kind: "computed", x (the integral value it comes from), g}: computed by the atlas from an explicit integral value;

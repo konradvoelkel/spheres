@@ -1,4 +1,4 @@
-// /ext/odd/ and one page for each odd prime: the E₂ term of the Adams–Novikov spectral sequence (SPEC §13.47).
+// /ext/odd/ and one page for each odd prime: the E₂ term of the Adams–Novikov spectral sequence (SPEC §6.3).
 import { cyclic, heightBands, oddChart, oddClasses } from "../../lib/odd.mjs";
 import { supNum } from "../../lib/groups.mjs";
 import { B } from "../bundle.mjs";

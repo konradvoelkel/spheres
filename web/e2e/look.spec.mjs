@@ -133,7 +133,7 @@ test("tables: no column of short words is squeezed, at desktop and phone width",
   }
 });
 
-// Long lists as lines that open, with the sections beside them (SPEC §13.31).
+// Long lists as lines that open, with the sections beside them (SPEC §9.14).
 for (const area of [
   "ext",
   "open",

@@ -93,7 +93,7 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await grid.locator('button.cell[aria-label^="i = 58, n = 2:"]').click(); // π₅₈(S²): open / unknown
   await expect(drawer).toBeVisible();
   await expect(drawer.locator("dt", { hasText: /^Status$/ }).locator("xpath=following-sibling::dd[1]")).toHaveText(
-    "open / unknown; the bound under “Known” is proved in the literature", // SPEC §2.3.3
+    "open / unknown; the bound under “Known” is proved in the literature", // SPEC §5.2
   );
   // after "All values here" and "Known", then the link to /open/ last
   expect((await dt.allTextContents()).slice(-4)).toEqual(["All values here", "Known", "Wild guess", "Open problems"]);
@@ -119,13 +119,13 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   await expect(openRow).toBeInViewport();
   await expect(openRow.locator(".open-guess")).toContainText("⚂");
   // /maps/: "proved" is the literature's, and the Lean link says how far Lean is (Konrad, 2026-12-07)
-  await page.goto("/maps/#rule-heller_ormsby_iso"); // the address until 2026-12-23: forwarded to its map's page (SPEC §13.50)
+  await page.goto("/maps/#rule-heller_ormsby_iso"); // the address until 2026-12-23: forwarded to its map's page (SPEC §9.15)
   await expect(page).toHaveURL(/\/maps\/c2_stable_realization\/#rule-heller_ormsby_iso$/);
   const ho = page.locator('.row:has(> [id="rule-heller_ormsby_iso"])');
   await expect(ho.locator(".badge.proved")).toHaveText("proved in the literature");
   await expect(ho).toContainText("Lean statement (proof not yet formalized)");
   // a link to a collapsed statement on /lean/ opens it; its summary is text, not a link
-  await page.goto("/lean/#lean-heller_ormsby_iso"); // the address until 2026-12-23: forwarded (SPEC §13.50)
+  await page.goto("/lean/#lean-heller_ormsby_iso"); // the address until 2026-12-23: forwarded (SPEC §9.15)
   await expect(page).toHaveURL(/\/lean\/statements\/maps\/#lean-heller_ormsby_iso$/);
   const st = page.locator("details#lean-heller_ormsby_iso");
   await expect(st).toHaveJSProperty("open", true);
@@ -231,7 +231,7 @@ test("the corrections page lists an erratum, and the drawer of a cell it is abou
   await d.locator(".erratum-line a").first().click();
   await expect(page).toHaveURL(/\/corrections\/aww_conjecture_5_2_10_subscript\/$/);
   await expect(page.locator("main")).toContainText("What the sources say");
-  // the addresses until 2026-12-23: the page's name was Dissent, and an entry was an anchor on it (SPEC §13.50)
+  // the addresses until 2026-12-23: the page's name was Dissent, and an entry was an anchor on it (SPEC §9.15)
   await page.goto("/dissent/");
   await expect(page).toHaveURL(/\/corrections\/$/);
   await page.goto("/dissent/#aww_conjecture_5_2_10_subscript");
@@ -491,7 +491,7 @@ test("coefficients: the console switches ℤ, ℚ and ∧ₚ, the URL keeps it, 
   await expect(lc.locator("select[data-prime]")).toBeDisabled();
   await lc.locator('button[data-coef="Q"]').click();
   await expect(page).toHaveURL(/\?coef=Q$/);
-  // Serre's rational groups are in the atlas: under ⊗ℚ the cell shows a proved value (SPEC §13.20)
+  // Serre's rational groups are in the atlas: under ⊗ℚ the cell shows a proved value (SPEC §4.11)
   await expect(stem3).toHaveAttribute("data-coef", "proved");
   await expect(stem3).toHaveAttribute("aria-label", /^k = 3: 0, proved for this localization/);
   await lc.locator('button[data-coef="comp"]').click();
@@ -733,7 +733,7 @@ test("a piece of the grid's data that does not load is named, and the page goes 
   await expect(page.locator("#grid tbody tr")).toHaveCount(35);
 });
 
-// The signs of the atlases, the rails and the board (SPEC §13.30).
+// The signs of the atlases, the rails and the board (SPEC §9.19).
 test("the board: atlases where the maps put them, at every width, and rails that say stable or unstable", async ({
   page,
 }) => {
@@ -954,7 +954,7 @@ test("the panel of a cell: no word of the program, and every link leads somewher
   expect(w.errors).toEqual([]);
 });
 
-test("a swipe moves the grid, and at its edge the page; so does the wheel (SPEC §13.28)", async ({
+test("a swipe moves the grid, and at its edge the page; so does the wheel (SPEC §9.10)", async ({
   browser,
   baseURL,
   browserName,

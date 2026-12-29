@@ -1,4 +1,4 @@
-"""The cells of the atlas as data (SPEC §13.26, Konrad 2026-12-07): `/data/cells.json` with every atlas and
+"""The cells of the atlas as data (SPEC §10.2, Konrad 2026-12-07): `/data/cells.json` with every atlas and
 `/data/<atlas path>-cells.json` with one, written by build_browser_data.py beside atlas.json and copied into the site
 by web/build.mjs. Schema: schema/cells.schema.json (published as /data/cells.schema.json).
 
@@ -34,7 +34,7 @@ _SUMMAND = re.compile(r"\(?(Z(?:/(\d+))?)\)?(?:\^(\d+))?")
 @dataclass(frozen=True)
 class Marks:
     """What a value is marked with beside its own fields: `unchecked`, the recent preprints whose proofs nobody here has
-    checked (SPEC §13.42); `lean`, by item, the declaration of each of its Lean statements, None for one without a
+    checked (SPEC §5.3); `lean`, by item, the declaration of each of its Lean statements, None for one without a
     proof, under the id of the statement's cell ("" for a statement of the whole item)."""
 
     unchecked: frozenset[str] = frozenset()

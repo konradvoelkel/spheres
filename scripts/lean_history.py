@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """web/content/lean-history.json: how many statements of the atlas were proved in Lean at the end of each day on which
-the number changed. /news/ and /progress/ draw it (SPEC §13.35). A file, because the site is also built where the git
+the number changed. /news/ and /progress/ draw it (SPEC §9.16). A file, because the site is also built where the git
 history is not there.
 
     uv run python scripts/lean_history.py                  # bring the last line up to the Lean files

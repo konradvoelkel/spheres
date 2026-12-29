@@ -1,4 +1,4 @@
-"""Apply a contribution to data/atlas.yaml (SPEC §14.2).
+"""Apply a contribution to data/atlas.yaml (SPEC §11.2).
 
 A contribution is a YAML document
 
@@ -41,7 +41,7 @@ COLLECTIONS = (
 ACTIONS = ("add", "replace")
 MAX_CHANGES = 20
 # Lean source in the data is compiled by the Lean build, and Lean can run code at build time, so
-# no contribution may add or change it: the maintainers write Lean statements (SPEC §14.2).
+# no contribution may add or change it: the maintainers write Lean statements (SPEC §11.2).
 LEAN_CODE_FIELDS = ("statement",)
 
 

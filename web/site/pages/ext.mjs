@@ -1,4 +1,4 @@
-// /ext/: how the groups are computed. The E₂ pages of the Adams spectral sequence at 2, classical and over ℂ (SPEC §13.38).
+// /ext/: how the groups are computed. The E₂ pages of the Adams spectral sequence at 2, classical and over ℂ (SPEC §6.1).
 import {
   classText,
   dotChart,
@@ -76,7 +76,7 @@ const ALGNOV_ALONE = [
 export const zenodo = (n, name) => `<a href="https://zenodo.org/records/${n}">${name}</a>`;
 const leanFile = (file, text) =>
   REPO ? `<a href="${REPO}/blob/${B.version.commit}/lean/AtlasOfSpheres/Theory/Steenrod/${file}">${text}</a>` : text;
-/** The line under the heading: what our programs computed, and what of it Lean has checked (SPEC §13.46). */
+/** The line under the heading: what our programs computed, and what of it Lean has checked (SPEC §5.6). */
 export const computedLine = (text) => `<p class="computed-line">${COMPUTED_BADGE} ${text}</p>\n`;
 export const LEAN_MARK = '<span class="lean-mark">Lean</span>';
 /** The second line: `theorem` says what the theorem gives, `not` what it leaves out. */

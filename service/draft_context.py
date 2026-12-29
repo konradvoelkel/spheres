@@ -1,4 +1,4 @@
-"""The dataset part of a Claude draft's prompt (SPEC §14.2): an excerpt chosen for one submission.
+"""The dataset part of a Claude draft's prompt (SPEC §11.2): an excerpt chosen for one submission.
 
 The whole `data/atlas.yaml` stopped fitting into the model's context in December 2026 (submission #1,
 2026-12-17: 1 120 591 tokens > 1 000 000). The draft now sees, in this order and until a fixed budget is

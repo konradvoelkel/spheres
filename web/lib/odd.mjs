@@ -1,4 +1,4 @@
-// The Adams–Novikov E₂ terms at odd primes (data/ext/adams-novikov-P.json, SPEC §13.47): names, towers and the chart. Pure; the
+// The Adams–Novikov E₂ terms at odd primes (data/ext/adams-novikov-P.json, SPEC §6.3): names, towers and the chart. Pure; the
 // pages are web/site/pages/odd.mjs.
 import { subNum, supNum } from "./groups.mjs";
 

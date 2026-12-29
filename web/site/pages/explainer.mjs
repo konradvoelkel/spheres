@@ -1,5 +1,5 @@
 // /ext/explainer/: the spectral sequences in plain language, and what the atlas's programs, the literature and Lean
-// each prove (SPEC §13.44). Numbers come from the tables of web/site/ext.mjs, never from prose.
+// each prove (SPEC §9.17). Numbers come from the tables of web/site/ext.mjs, never from prose.
 import { esc } from "../../lib/md.mjs";
 import { refs } from "../bundle.mjs";
 import { REPO } from "../config.mjs";

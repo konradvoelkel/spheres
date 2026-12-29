@@ -13,7 +13,7 @@ A matrix `A` of `SO(n)`, `SU(n)` or `Sp(n)` sends the first basis vector `e₀` 
 `A e₀`, a unit vector of `Kⁿ` for `K = ℝ, ℂ, ℍ`. In real coordinates this is a map to the unit
 sphere `S^{kn-1}`, with `k = 1, 2, 4` the real dimension of `K` (in the Lean statements `d` is the
 dimension `kn - 1` of the sphere), whose fibre over `e₀` is the group for `n - 1`, embedded by
-`B ↦ diag(1, B)` (SPEC §13.34, the maps `eval_so`, `eval_su`, `eval_sp`). The coordinates are
+`B ↦ diag(1, B)` (SPEC §2.10, the maps `eval_so`, `eval_su`, `eval_sp`). The coordinates are
 ordered so that the coordinate `1` of the first entry comes last: the identity matrix goes to the
 base point of the sphere.
 

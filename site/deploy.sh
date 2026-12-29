@@ -7,7 +7,7 @@
 #            It does not build: what ships is exactly the tree that was checked. The server has no
 #            /api then, and its CSP forbids fetch and forms, so the tree must be built without the
 #            write path: SPHERES_WRITE=0 site/build.sh (./check.sh builds with it, for its tests).
-#   rebuild  (the normal case: service/publish.py runs on the server, SPEC §14.5) the publisher is the docroot's
+#   rebuild  (the normal case: service/publish.py runs on the server, SPEC §11.5) the publisher is the docroot's
 #            only writer, so no upload can roll back an accepted contribution. This mode needs HEAD
 #            to be origin/main (pushed, so checked by the pre-push hook), uploads build/lean-audit.json
 #            to the incoming directory and touches incoming/rebuild; the publisher builds origin/main

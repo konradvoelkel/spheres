@@ -1,4 +1,4 @@
-// Efforts (SPEC §13.17): formalizations elsewhere and computational tools; the open targets.
+// Efforts (SPEC §3.16): formalizations elsewhere and computational tools; the open targets.
 import { esc, inline } from "../lib/md.mjs";
 import { leanAnchor, proofLabel } from "../lib/lean.mjs";
 import { ORIGIN } from "./config.mjs";
@@ -48,7 +48,7 @@ const whereHtml = (ef) =>
           : ""),
     )
     .join("<br>");
-// Items whose value rests on the effort (`conditional_on`, SPEC §13.27), listed after those it is about.
+// Items whose value rests on the effort (`conditional_on`, SPEC §5.4), listed after those it is about.
 const RESTS_ON = {};
 for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables])
   for (const c of it.conditional_on || []) (RESTS_ON[c] ||= []).push(it.id);
@@ -252,7 +252,7 @@ export function leanSection(id, facts = "") {
   );
 }
 
-/** What the Lean statement leaves out of the text (`lean_weaker`, SPEC §5.7), or "". */
+/** What the Lean statement leaves out of the text (`lean_weaker`, SPEC §8.3), or "". */
 export const weakerHtml = (id) => {
   const says = statedItem(id)?.lean_weaker;
   return says

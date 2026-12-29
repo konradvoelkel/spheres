@@ -1,4 +1,4 @@
-// /contribute/ and /submissions/ (SPEC §14); the addresses of the former votes forward.
+// /contribute/ and /submissions/ (SPEC §11); the addresses of the former votes forward.
 import { esc } from "../../lib/md.mjs";
 import { REPO, WRITE } from "../config.mjs";
 import { B, EFFORTS, ERRATA, PROBLEMS, READING_LIST, V } from "../bundle.mjs";
@@ -223,7 +223,7 @@ writePage("/submissions/", {
     '<div id="submissions" data-filter="all"><p class="legend">The list is loaded from the server and needs ' +
     `JavaScript.</p></div>${lookupAll}`,
 });
-// The votes ended on 2026-12-23 (SPEC §14.3).
+// The votes ended on 2026-12-23 (SPEC §11.3).
 for (const path of ["/votes/doubts/", "/votes/confirmations/"])
   page(path, {
     title: "The votes have ended",

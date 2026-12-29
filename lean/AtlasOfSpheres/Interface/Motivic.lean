@@ -196,7 +196,7 @@ noncomputable def motivicStabSet (k : Type u) [CommRing k] (p q a b : ℕ) (s w 
     s w (by omega) hw
 
 /-- `π_m(𝟙_k[η⁻¹])`, the `m`-th homotopy sheaf of the η-periodic motivic sphere, for every integer
-`m`: with `η` inverted, `π_{s,w}` depends only on the Milnor–Witt stem `m = s - w` (SPEC §13.16).
+`m`: with `η` inverted, `π_{s,w}` depends only on the Milnor–Witt stem `m = s - w` (SPEC §2.7).
 `etaPeriodicPi` (`AtlasOfSpheres/Theory/Motivic/EtaMotivic.lean`): the colimit of sheaves `π_{a,b}(S^{2M,M})` with
 `a - b - M = m` along the `ℙ¹`-suspension followed by `η`, where `η` is
 `x ↦ μ^* x - p₁^* x - p₂^* x` on the `𝔾ₘ`-loops (`μ` the multiplication, `p₁`, `p₂` the projections

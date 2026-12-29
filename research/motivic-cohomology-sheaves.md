@@ -58,5 +58,5 @@ Compared on 2026-12-28. No difference was found that changes a group or a sheaf.
 - **What Grayson proves:** $K(R)$ has a filtration with these quotients (Theorem 10.6). Whether they are motivic cohomology is his motivation; there was no comparison to make, and that the Adams operations act on them with the right weight he leaves open.
   He first considers $K_0$ with exact sequences (2.3) and says that the two might be equivalent. The atlas has the direct-sum version (2.4), which is also Suslin's.
 - **What Suslin proves:** Theorem 6.1, over every field (first for perfect ones, then in general) and for every weight $n\geq0$. No resolution of singularities is assumed. That it carries over to $\mathbb{Z}/\ell$ follows by the cones.
-- **What stays ours:** that the Nisnevich sheaves on all smooth schemes and on those that are separated and of finite type are the same (SPEC §5.1.4, not proved in Lean).
+- **What stays ours:** that the Nisnevich sheaves on all smooth schemes and on those that are separated and of finite type are the same (`lean/DEFINITIONS.md` §4, not proved in Lean).
 - **Read:** Grayson §§1, 2, the definitions of §4, and §10 from Theorem 10.3 on; Suslin's introduction, the definitions of §1, §3, and in §6 the theorem with the beginning and the end of its proof. The other proofs were not read.

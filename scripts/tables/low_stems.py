@@ -1,4 +1,4 @@
-"""The 2-primary stable stems 1 to 29 from the atlas's own tables, no source read (SPEC §13.52).
+"""The 2-primary stable stems 1 to 29 from the atlas's own tables, no source read (SPEC §6.4).
 
     uv run python scripts/tables/low_stems.py [--check]
 

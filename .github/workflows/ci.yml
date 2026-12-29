@@ -185,7 +185,7 @@ jobs:
       # TauCeti (checkout and build) keyed on the pins and on the non-generated files whose imports
       # decide which TauCeti modules get built; a new import restores the last build of the same
       # pins and builds only the new modules. mathlib and its dependencies come from
-      # `lake exe cache get` below. TauCeti's own olean fetcher is not used (SPEC §5.4).
+      # `lake exe cache get` below. TauCeti's own olean fetcher is not used (SPEC §8.8).
       # Saved right after the build (below), not at the end of the job, so that a later failure does not lose it.
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: tauceti

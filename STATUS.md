@@ -47,14 +47,14 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 
 | Part | What it is | Checked by |
 |---|---|---|
-| `SPEC.md` | the rules as they hold: conventions (§1), data model (§2), the family of atlases (§13), write path (§14), contracts and Lean (§15) | the decisions in `docs/DECISIONS.md` |
+| `SPEC.md` | the rules as they hold: conventions (§2), data (§3), how a cell gets its value (§4), evidence (§5), checks (§7), Lean (§8), the site (§9), write path (§11) | the decisions in `docs/DECISIONS.md` |
 | `data/atlas.yaml`, `schema/atlas.schema.json` | the single source of truth, schema 2 | the validator; `scripts/fmt_atlas.py --check` |
 | `scripts/validate_atlas.py`, `scripts/atlas/` | schema, references, index sanity, status logic, cell consistency, cross-atlas comparison (W065 and the localized comparisons), values as terms, a typed domain with contracts | `tests/test_codes.py` (one mutation per finding code), the other `tests/test_*.py`; the real atlas is clean with `--strict` |
 | `scripts/build_browser_data.py` | the bundle: cells per atlas and page, transport along isomorphisms and completions, links between atlases, the coefficients' structured form | Python tests on the bundle and the transport |
 | `web/` | the static site: one explorer per atlas (console with atlas, base, coefficients and level; drawer, with a wild guess for a cell without a known value; selection carried across atlases), item pages, `/maps/`, `/open/`, `/lean/`, `/tools/`, `/tables/`, `/notes/`, `/dissent/`, `/refs/`, text pages (with `/news/`, what's new), `/progress/` (how much of its goal each atlas fills, `scripts/atlas/progress.py`, `tests/test_progress.py`); the release or "Unreleased" and the commit in every footer; "Cite this cell" in the drawer and the same `@misc` on item pages and About; per atlas a Source / Reliability / Completeness box; `atlas.json` with release, commit and build date; `/data/` with every cell as JSON, one file for all atlases and one per atlas, and each page's raw data, schema-checked (`tests/test_export_cells.py`, `tests/test_export_pages.py`), readable from other sites (CORS); "Download raw data [JSON]" and "Download PDF" (print layout) at the end of every page; with the write path also `/contribute/`, `/submissions/` | Node unit tests (`web/test/`), Playwright smoke (`web/e2e/`), the build's own checks (links, scripts, escaping, titles, descriptions, canonicals, sitemap, JSON-LD, no page above 2 MB, every plain-HTML formula read as KaTeX reads it); looked at in light, dark and phone width |
-| `lean/` | a Lean 4 statement for every item that can be stated, generated, on definitions from mathlib and TauCeti or built here; `lean/README.md` lists the files, SPEC §5.1 says what each definition means and what about it is not proved | `lake build`, the axiom audit (`AtlasAudit.lean`), `scripts/sync_lean_stubs.py --check` |
+| `lean/` | a Lean 4 statement for every item that can be stated, generated, on definitions from mathlib and TauCeti or built here; `lean/README.md` lists the files, SPEC §8.1 says what each definition means and what about it is not proved | `lake build`, the axiom audit (`AtlasAudit.lean`), `scripts/sync_lean_stubs.py --check` |
 | `efforts`, `formalization_targets` | formalizations and computational tools elsewhere, each checked against its sources on a date; targets for autoformalization; on `/lean/` and `/tools/others/` | `tests/test_efforts.py`, E090 |
-| `service/` | the write path (SPEC §14): public API, moderation with Claude drafts, publisher, local dev runner | `tests/test_service.py` (fake Claude only), Playwright write-path tests against `service.dev`, Caddy in a container in front of `service.mod` |
+| `service/` | the write path (SPEC §11): public API, moderation with Claude drafts, publisher, local dev runner | `tests/test_service.py` (fake Claude only), Playwright write-path tests against `service.dev`, Caddy in a container in front of `service.mod` |
 | `scripts/lit.py` (its parts in `scripts/literature/`), `research/literature/` | the literature campaign: crawl, triage, read, mechanical checks, proposals; campaign data local and gitignored | `tests/test_lit.py` (offline) |
 | `scripts/literature/pdf_library.py` | keeps a local folder with the PDF of every cited work, its index, and the list of papers at hand that the atlas does not cite; nothing of it is in git | `tests/test_pdf_library.py` |
 | `scripts/frontier.py` | the unknown cells ranked for a literature search | `tests/test_frontier.py` |
@@ -107,7 +107,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
   (`MotivicCompletion.lean`); that a completion exists is not proved in Lean, and none of these statements is proved.
 - Also in Lean, but not a statement of the atlas: the dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra for
   $t\le30$, over $\mathbb{C}$ and modulo τ in the same range (`MotivicBitExtMore.lean`, `MotivicBitExt.lean`, from the output of `cmot`), from a resolution found by a program and checked by the kernel, on the three standard axioms.
-- What the definitions rest on (SPEC §5.1 in detail, the open comparisons in `research/lean-plan.md` §3.8):
+- What the definitions rest on (SPEC §8.1 in detail, the open comparisons in `research/lean-plan.md` §3.8):
 
   | Area | Defined here | Proved about it | Not proved |
   |---|---|---|---|
@@ -118,7 +118,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
   | Hermitian K-theory | `GWSheaf`, `KSpSheaf`, $\mathbf{KQ}$, its effective cover, Asok and Fasel's sheaves | duality preserves quasi-isomorphisms | `GW00EqGWSm`, `GW1Comparison`; that $\mathbf{KQ}$ is the spectrum of the literature |
   | Realizations, completion | complex, real and $C_2$ realization, unstable and stable; the $\ell$-completed spheres | compatibility of the stable ones with the suspensions | that they come from a realization functor; the link to the étale homotopy type |
 
-  Four companions (SPEC §5.6, `Companions.lean`) prove values on TauCeti's definitions:
+  Four companions (SPEC §8.7, `Companions.lean`) prove values on TauCeti's definitions:
   $\mathrm{GW}(\mathbb{R})\cong\mathbb{Z}^2$, $\mathrm{W}(\mathbb{R})\cong\mathbb{Z}$, $\mathrm{W}(\mathbb{C})\cong\mathbb{Z}/2$, $K^M_2(\mathbb{F}_q)=0$. They back items, they do not prove them.
 
 ## What is not

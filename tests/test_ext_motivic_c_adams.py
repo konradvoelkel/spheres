@@ -1,5 +1,5 @@
 """The Adams spectral sequence over C to stem 40 (scripts/tables/ext_motivic_c_adams.py): the printed names against the classes of our table, and the
-groups it gives against those of the atlas (SPEC §13.38)."""
+groups it gives against those of the atlas (SPEC §6.1)."""
 
 from __future__ import annotations
 

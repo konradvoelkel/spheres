@@ -13,7 +13,7 @@
   a sphere `S^{2M,M}`, include into the colimit. The generator states `stab_motivic` rules with it, so
   `abh_p1_freudenthal_edge` (Asok–Bachmann–Hopkins) mentions no placeholder; it is not proved.
 - `AtlasMap` remains for the realizations, the fixed points of the stable `C₂` stems and the `ℓ`-adic completion
-  (SPEC §5.1, the eleventh part; TODO). Not formalized: that the stabilization does not depend on `M`.
+  (SPEC §8.1, the eleventh part; TODO). Not formalized: that the stabilization does not depend on `M`.
 
 ## 2026-12-11 — Lean: motivic spectra and `SH(S)`; `StablePi` is `π_{s,w}` of the sphere spectrum
 
@@ -28,11 +28,11 @@
   of its sphere (`SH.stablePi_sphere`), and a map of spectra is an isomorphism in `SH(S)` exactly when it is a
   `π_{*,*}`-isomorphism. That this is the `SH(S)` of the literature rests on Jardine's characterization of the stable
   equivalences, not checked against a locator and not formalized; no structure on `SH(S)` and no
-  `π_{s,w}(E) = [Σ^{s,w} 𝟙, E]` yet (SPEC §5.1, the tenth part).
+  `π_{s,w}(E) = [Σ^{s,w} 𝟙, E]` yet (SPEC §8.1, the tenth part).
 
 ## 2026-12-11 — Completion at η, and base rules that carry values from ℂ to algebraically closed fields
 
-Konrad's decision of the same day ("we need an η-completion level. The base rule is also sensible"); SPEC §13.29.
+Konrad's decision of the same day ("we need an η-completion level. The base rule is also sensible"); SPEC §4.13.
 
 - **Completion at η.** `localization: {kind: completion, at: ℓ, eta: true}`, the groups of the sphere completed at
   $\ell$ and $\eta$, marked ∧₂,η. Never identified with the $\ell$-completion except where Hu–Kriz–Ormsby make the two
@@ -61,7 +61,7 @@ Konrad's decision of the same day ("we need an η-completion level. The base rul
   `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)` (`PtSSet.loopPi_circle_bijective`); and `π_{m+1}` of the homotopy fibre of
   `Z(𝔾_m × V) ⟶ Z(V)` is the kernel of the restriction (`gmFiberPiMap_app_bijective`: the long exact sequence splits
   by the projection `𝔾_m × V ⟶ V`). Still not formalized: any homotopy category, so the reading as
-  `[S^{a,b}, E] ⟶ [S^{a,b} ∧ S¹ ∧ 𝔾_m, E']` rests on what the unstable sheaves rest on (SPEC §5.1, the ninth part).
+  `[S^{a,b}, E] ⟶ [S^{a,b} ∧ S¹ ∧ 𝔾_m, E']` rests on what the unstable sheaves rest on (SPEC §8.1, the ninth part).
 
 ## 2026-12-11 — Lean: the suspension map does not depend on the chosen extension
 
@@ -71,7 +71,7 @@ Konrad's decision of the same day ("we need an η-completion level. The base rul
   `StablePi` is computed by any extension (`motivicSuspension_eq_of_lift`). The two extensions are joined by a lift
   into the path object `Y^{Δ[1]}`, constant at the base point, and maps of Kan complexes joined by such a path agree
   on `π_{n+1}`. Not formalized at that point for `StablePi`: that the maps are the `P¹`-suspension maps of the
-  literature, and the comparison with the sphere spectrum (SPEC §5.1, TODO).
+  literature, and the comparison with the sphere spectrum (SPEC §8.1, TODO).
 
 ## 2026-12-11 — Three sources read together: Bachmann–Burklund–Xu, the Asok–Bachmann–Hopkins survey, Balderrama–Pstrągowski
 
@@ -109,7 +109,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 - The simplicial spheres of `MotSphere` are now the smash powers of the circle `Δ[1]/∂Δ[1]` in the universe of the
   base (`PtSSet.sphere`, `PointedCircle.lean`; Konrad, 2026-12-10), no longer the universe lift of TauCeti's spheres:
   isomorphic objects, and the structure maps are associativity isomorphisms.
-- Not formalized (SPEC §5.1, TODO): that the suspension maps do not depend on a chosen extension to the fibrant
+- Not formalized (SPEC §8.1, TODO): that the suspension maps do not depend on a chosen extension to the fibrant
   replacement and are the `P¹`-suspension maps of the literature, and that the colimit is the homotopy sheaf of the
   sphere spectrum in `SH(k)`; no spectra are defined.
 
@@ -118,7 +118,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 - `lean/AtlasOfSpheres/MotivicSuspensionMap.lean` (non-generated, no `sorry`, standard axioms only): for a map
   `(S¹ ∧ E) ∧ 𝔾_m ⟶ E'` of pointed spaces, the map of presheaves of groups
   `motivicPiPresheaf E n w ⟶ motivicPiPresheaf E' (n+1) (w+1)` (`MotSpaceFtOn.motivicSuspension`), the map the
-  colimit defining the stable `π_{s,w}` runs along (SPEC §5.1). Open: independence of the chosen extension to the
+  colimit defining the stable `π_{s,w}` runs along (SPEC §8.1). Open: independence of the chosen extension to the
   fibrant replacement, the structure maps of the spheres, the colimit.
 
 ## 2026-12-10 — Lean: `π_{n+1}(Ω^{2,1} Z) ⟶ ker(π_{n+2} Z(𝔾_m × −) ⟶ π_{n+2} Z)`
@@ -128,7 +128,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
   isomorphism when the total space has trivial homotopy groups; the path fibration of a pointed Kan complex gives
   `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)`, natural in `K`; for a fibrant pointed space `Z` the map of presheaves of
   groups in the title (`MotSpaceFtOn.loopsP1PiMap`), the second half of the suspension map of the stable `π_{s,w}`
-  (SPEC §5.1). That the maps are isomorphisms is open.
+  (SPEC §8.1). That the maps are isomorphisms is open.
 - The simplicial circle of the loop objects is now `Δ[1]/∂Δ[1]` as a pushout in every universe (`PtSSet.circle`),
   no longer the universe lift of TauCeti's circle. `MotSphere` is unchanged.
 
@@ -138,7 +138,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
   replacement of a pointed space, as a pointed space; the adjoint `A ⟶ Z(𝔾_m × −)` of a map `A ∧ 𝔾_m ⟶ Z`, by the
   tautological section of `𝔾_m` over `𝔾_m × V`; the adjoint `E ⟶ Ω^{2,1} Z` of a map `(S¹ ∧ E) ∧ 𝔾_m ⟶ Z`; and its
   extension `R E ⟶ Ω^{2,1} R E'` (`MotSpaceFtOn.suspensionLift`), the map behind the suspension maps of the stable
-  `π_{s,w}` (SPEC §5.1). The extension is a choice; that two choices are homotopic is open.
+  `π_{s,w}` (SPEC §8.1). The extension is a choice; that two choices are homotopic is open.
 - `MotSpaceFtOn.gmHomotopyFiber` now maps to `Z(𝔾_m × −)` itself (before: to the based maps from `∂Δ[1]` to it).
   `PointedZero.lean`: zero maps of pointed simplicial sets, vertices as maps from `S⁰`.
 
@@ -147,7 +147,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 - `lean/AtlasOfSpheres/MotivicLoops.lean` (non-generated, no `sorry`, standard axioms only): pointed mapping spaces
   `Map_*(K, Z)` from a pointed simplicial set, objectwise TauCeti's; the homotopy fibre of `Z(𝔾_m × −) ⟶ Z`; and
   `Ω^{2,1} Z`, its simplicial loops. Each is motivically fibrant when `Z` is. The target of the lift
-  `R E ⟶ Ω^{2,1} R E'` behind the suspension maps of the stable `π_{s,w}` (SPEC §5.1).
+  `R E ⟶ Ω^{2,1} R E'` behind the suspension maps of the stable `π_{s,w}` (SPEC §8.1).
 
 ## 2026-12-10 — Lean: the set `J` is closed under `𝔾_m × −`
 
@@ -163,7 +163,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 - `lean/AtlasOfSpheres/MotivicCotensor.lean` (non-generated, no `sorry`, standard axioms only): the cotensor of a map
   with the right lifting property against `J` by a monomorphism of simplicial sets has it again
   (`SPsh.rlp_cotensor_π`), so `Y^{Δ[1]} ⟶ Y^{∂Δ[1]}` is a path object of a motivically fibrant `Y`. The first part of the
-  suspension maps for a real stable `π_{s,w}` (the plan is in SPEC §5.1). Simplicial presheaves on the site are
+  suspension maps for a real stable `π_{s,w}` (the plan is in SPEC §8.1). Simplicial presheaves on the site are
   monoidal closed, by transport from its small model.
 
 ## 2026-12-10 — Lean: `π_{a,b}` is a definition for `a ≥ b + 1`
@@ -238,7 +238,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 - `UnstablePi` (abelian, `a ≥ b + 2`) is joined by `UnstablePiGrp` (groups, `a ≥ b + 1`) and `UnstablePiSet` (sets,
   `a ≥ b`); each checks its degree condition by `omega`. 18 statements in degree 0 or 1 that claimed an abelian sheaf
   now compare the cell with the underlying sheaf of groups or sets of the value (`AbSheaf.toGrp`, `AbSheaf.toSet`).
-  The map rule `abh_p1_freudenthal_iso` has no statement until its sheaf-of-sets part has a rendering (SPEC §5.1).
+  The map rule `abh_p1_freudenthal_iso` has no statement until its sheaf-of-sets part has a rendering (SPEC §8.1).
 
 ## 2026-12-10 — Lean: motivic spaces and spheres are real definitions, over any base
 
@@ -268,7 +268,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
   $d=2,3$ (not of that form), so `abh_first_stem_s3` and `abh_first_stem_suspended` now start at $d=4$ and their $d=2,3$
   cells are no longer entered, except $d=3$, $r=0$ from Asok–Fasel–Williams.
 - The two settled as typos are now under misprints and the 7.2.2(3) one under errors, no longer "Didn't understand,
-  resolved": a resolved `unclear` entry takes the kind its resolution shows (SPEC §13.14).
+  resolved": a resolved `unclear` entry takes the kind its resolution shows (SPEC §5.8).
 - Still open, with his answer recorded: Morel's epimorphism $\pi_1(S^1\wedge\mathbb{G}_m^{\wedge i})\to\KMW_i$ for
   $i\geq3$ (not known; the bound in `pi1_s1_gm_contractions_open` is dropped), and the stabilization of the
   $\mathbb{A}^1$-degree of $\mathbb{A}^2\smallsetminus0$ in positive characteristic (expected in characteristic
@@ -662,7 +662,7 @@ From the second SEO audit's action plan (fixes 6–12).
 
 - The TODO item "`freudenthal_range` rule" was already done on 2026-12-04 as the map rules `abh_p1_freudenthal_iso`
   and `abh_p1_freudenthal_edge` (Asok–Bachmann–Hopkins, Theorems 1, 6.3.1, 6.3.3); re-read on 2026-12-07, the range
-  agrees. SPEC §2.4 and §10, DEVELOPMENT_PLAN and `docs/VERIFICATION.md` no longer call it "not implemented"; the
+  agrees. SPEC §4.1 and (former) §10, DEVELOPMENT_PLAN and `docs/VERIFICATION.md` no longer call it "not implemented"; the
   stable-range imports stay open (the rule covers characteristic 0 only).
 
 ## 2026-12-07 — Asok–Bachmann–Hopkins 7.2.2(1)–(2); the first stem below $d-3$ from Röndigs–Spitzweck–Østvær
@@ -843,7 +843,7 @@ From the second SEO audit's action plan (fixes 6–12).
 ## 2026-12-07 — The bound `nonzero` for open values
 
 - Konrad: open values whose only knowledge was "nonzero" in a note now say so in a field, `bounds: {nonzero: true}`
-  (SPEC §2.3.1). Ten items carry it: Ivanov–Mikhailov–Wu ($\pi_i(S^2)$, $\pi_i(S^3)$), Mahowald's image of $J$, the
+  (SPEC §3.4). Ten items carry it: Ivanov–Mikhailov–Wu ($\pi_i(S^2)$, $\pi_i(S^3)$), Mahowald's image of $J$, the
   stems 70, 125 and 126, and Quigley's five motivic $v_1$-periodic families. **E094** catches such a value where
   another value or a vanishing rule says 0. The drawer reads the field instead of searching the note for "nonzero".
   In Lean the bound is `Nontrivial G`: the five classical ones are stated, so one classical item is left without a
@@ -852,7 +852,7 @@ From the second SEO audit's action plan (fixes 6–12).
 ## 2026-12-07 — Lean: localized classical values, bounds and the last rules are stated
 
 - Konrad ("Start on them", on the 97 classical items without a Lean statement): 91 of them are stated now, all on
-  mathlib and TauCeti, none on a placeholder (SPEC §5.7). A classical value completed at $p$ is a statement about
+  mathlib and TauCeti, none on a placeholder (SPEC §8.3). A classical value completed at $p$ is a statement about
   `TensorProduct ℤ G ℤ_[p]` (the groups of spheres are finitely generated, so this is the $p$-completion), a
   rationalized one about `TensorProduct ℤ G ℚ`; the localized tables alone give about 1300 cells. An open value
   with bounds states them: `contains A` as an injection $A\to G$, `surjects_onto A` as a surjection $G\to A$.
@@ -894,7 +894,7 @@ From the second SEO audit's action plan (fixes 6–12).
 
 ## 2026-12-07 — Values may rest on a machine effort (`conditional_on` an effort)
 
-- Konrad: build it. `conditional_on` now also names an effort (SPEC §13.27), so a value resting on the 2026
+- Konrad: build it. `conditional_on` now also names an effort (SPEC §5.4), so a value resting on the 2026
   resolution release can be entered as `conditional` on `resolution_lean_2026`. New check E093: while such an effort is
   neither in mathlib nor complete, what rests on it stays `unverified`. The item's page links the effort, and the
   effort's row on `/lean/` lists the items conditional on it. No value uses it yet.
@@ -927,7 +927,7 @@ From the second SEO audit's action plan (fixes 6–12).
   semistable reduction over every discrete valuation ring. New: reference `ResolutionLean2026`, machine effort
   `resolution_lean_2026` (`announced`, `unconfirmed`), and the "Beyond the atlas" note
   `beyond_char_p_inverted_and_resolution_2026` on the characteristic-$p$ cells that hold for $\mathbb{1}[1/p]$.
-  Konrad's rule, mapped onto the schema in SPEC §13.27: what rests on the release is conditional and unverified until
+  Konrad's rule, mapped onto the schema in SPEC §5.4: what rests on the release is conditional and unverified until
   human-written preprints and an audit of the Lean exist. No value changes. No source derives a value of the atlas
   from the release, and the $[1/p]$ in those cells comes from Röndigs–Spitzweck–Østvær's compatible pairs and from
   Hopkins–Morel–Hoyois. Bachmann–Hopkins (2026) remove the Hopkins–Morel part without resolution.
@@ -935,7 +935,7 @@ From the second SEO audit's action plan (fixes 6–12).
 ## 2026-12-07 — The grid is a map: zoom and pan
 
 - Konrad: the grids had "horrible UX", a table in a scroll box showing about five columns and ten rows at a time. The
-  grid is now a map (`web/assets/gridmap.js`, after the map of assess; SPEC §13.28): drag to move, pinch or
+  grid is now a map (`web/assets/gridmap.js`, after the map of assess; SPEC §9.10): drag to move, pinch or
   Ctrl + wheel to zoom, buttons "+", "−", "Whole grid" and "Start", keys on the focused map. Row and column numbers
   stay in rulers at the edges. Zoomed out, the cells become marks coloured by status, so the shape of an atlas shows.
   The map starts at the smallest spheres and stems; a linked or opened cell comes into view beside the drawer. The
@@ -1025,7 +1025,7 @@ From the second SEO audit's action plan (fixes 6–12).
   TauCeti's definitions, GW(ℝ) ≅ ℤ² (by the numbers of positive and negative squares), W(ℝ) ≅ ℤ, W(ℂ) ≅ ℤ/2 and
   K₂ᴹ(𝔽_q) = 0 (Kₙᴹ for all n ≥ 2), all with Lean's standard axioms only. Each names the items it backs
   (`motivic_stable_pi_0_0_r`, Morel's zero line, the η-periodic stem 0, `or_eta_periodic_witt`); the item pages show
-  it under the statements, `/lean/#companions` lists them, and the audit checks them (SPEC §5.6). No statement's
+  it under the statements, `/lean/#companions` lists them, and the audit checks them (SPEC §8.7). No statement's
   proof status changes.
 - Axiom's formalized Stacks project is not a dependency: it would bring a third mathlib pin, it has no tags or cache,
   and TauCeti has every field-level notion the placeholders could use (`research/archive/lean-stacks-comparison.md`). The
@@ -1067,7 +1067,7 @@ From the second SEO audit's action plan (fixes 6–12).
 ## 2026-12-07 — Dissent: "Didn't understand"
 
 - Konrad: what needs a real expert is recorded "completely in the atlas", under Dissent, in a category "didn't
-  understand". New erratum kind `unclear` (SPEC §13.14), shown on `/dissent/` as "Didn't understand" after the
+  understand". New erratum kind `unclear` (SPEC §5.8), shown on `/dissent/` as "Didn't understand" after the
   disagreements: a passage the atlas could not settle by reading it on the page, with what is unclear, the possible
   readings and what the atlas enters meanwhile; open until an expert or a later source settles it.
 - The literature campaign's `needs_konrad` papers now go to a verifier, who reads the flagged statement on the page
@@ -1086,7 +1086,7 @@ From the second SEO audit's action plan (fixes 6–12).
 - Below the statements, the definitions and lemmas of `lean/AtlasOfSpheres/TauCeti.lean` that they use (what
   `SpherePi` is, what `spherePi_one_one` rests on in TauCeti), their names linked from the statements.
   `lean_report.py` cuts that file into its declarations (`adapter_decls`); `build/lean.json` carries each statement's
-  proof text, axioms and uses. SPEC §5.5 says so.
+  proof text, axioms and uses. SPEC §8.9 says so.
 
 ## 2026-12-07 — Pull requests beside the form, prepared for the public repository (not switched on)
 
@@ -1108,13 +1108,13 @@ From the second SEO audit's action plan (fixes 6–12).
   site marks an item **proved in Lean** when the proof audit finds every Lean statement of it proved on mathlib and
   TauCeti with the standard axioms only (3 items so far: `classical_vanishing`, `classical_hopf_iso`,
   `pi_i_s1_vanishing`): a badge on item pages, "; proved in Lean" in a cell's Verification row, the count in each
-  atlas's Reliability box and on About. CLAUDE.md, SPEC §2.2, `docs/VERIFICATION.md`, `/conventions/` and the plan
+  atlas's Reliability box and on About. CLAUDE.md, SPEC §3.2, `docs/VERIFICATION.md`, `/conventions/` and the plan
   say so; the TODO's two review items for Konrad are gone.
 
 ## 2026-12-07 — Lean on TauCeti: the classical spheres are real, 30 statements proved
 
 - Konrad: the Lean track depends on TauCeti (`github.com/TauCetiProject/TauCeti`, Apache-2.0), pinned to the nightly
-  tag `main-2026-12-06`; Lean `v4.37.0-rc1` and mathlib follow TauCeti's pin. SPEC §5.4 loosened from "a mathlib
+  tag `main-2026-12-06`; Lean `v4.37.0-rc1` and mathlib follow TauCeti's pin. SPEC §8.8 loosened from "a mathlib
   release tag" to a TauCeti nightly, moved by hand. TauCeti is built from source (its olean fetcher runs unpinned
   remote code); CI caches its build keyed on the manifest and the toolchain. Assessment:
   `research/archive/lean-tauceti-comparison.md`.
@@ -1135,7 +1135,7 @@ From the second SEO audit's action plan (fixes 6–12).
   browser's print dialog ("Save as PDF"), Konrad's choice over prebuilt PDF files: always current, nothing to store.
 - The print layout printed the grids empty (their cells are buttons, and buttons were hidden on paper) and cut wide
   grids at the right edge: cells now print as text, a wide grid is scaled to the paper's width, and a line at the end
-  names the page's address, release and commit (SPEC §13.26).
+  names the page's address, release and commit (SPEC §10.2).
 - Each page's head names the same file, `<link rel="alternate" type="application/json">`, for programs and agents
   that read the HTML. Konrad decided against an MCP server and an agent write path (`research/archive/data-api.md`).
 
@@ -1146,7 +1146,7 @@ From the second SEO audit's action plan (fixes 6–12).
   (`research/archive/data-api.md`). `atlas.json` holds the items; these files hold the values after expansion, rules and
   transport, as the grids show them, with sources and locators, status and verification, localization, and each cell's
   address. 6,058 cells and 13,431 values; 19.9 MB, about 0.65 MB gzipped. Schema `/data/cells.schema.json`
-  (`format_version` 1), a page `/data/` with an example, "Data" in the footer (SPEC §13.26). Live the same day; the
+  (`format_version` 1), a page `/data/` with an example, "Data" in the footer (SPEC §10.2). Live the same day; the
   server sends `Access-Control-Allow-Origin: *` on every `.json` outside `/api` and `/mod`, so notebooks and other
   sites can read the files (server repo, role `spheres`).
 
@@ -1154,7 +1154,7 @@ From the second SEO audit's action plan (fixes 6–12).
 
 - Konrad: the hover-only "Wild guesses" button of the console is gone. The drawer of a cell without a known value ends,
   after "All values here" and "Known", with a row *Wild guess*: the guess, the die ⚂ and its reason, "not
-  mathematics", in the muted look of `/open/` (SPEC §6.3). Display only: no statement, no data.
+  mathematics", in the muted look of `/open/` (SPEC §9.4). Display only: no statement, no data.
 - Konrad: a cell listed on `/open/` links from its drawer to its own row there (*Open problems*; rows have anchors
   `#cell-<atlas>-<cell>`). The drawer's Lean link of a map rule went to `/maps/#rule-…#lean`; it now goes to the
   statement on `/lean/`.
@@ -1192,7 +1192,7 @@ Konrad: "Include as suggested". One commit per paper, each read on the rendered 
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked; pages of sane size; cite a cell
 
-- From the UX review (LMFDB editors, Pieter Belmans; SPEC §13.25): every cell's drawer has "Cite this cell", a
+- From the UX review (LMFDB editors, Pieter Belmans; SPEC §10.3): every cell's drawer has "Cite this cell", a
   plain-text citation and a BibTeX `@misc` with the cell (π_{6,4}(S^{3,2}) over ℂ, motivic unstable), its stable
   address, release, commit and the reader's access date, with copy buttons. Item pages and About (the atlas as a whole)
   use the same `@misc`, from one module (`web/assets/cite.js`); author, title and a future DOI come from
@@ -1207,13 +1207,13 @@ Konrad: "Include as suggested". One commit per paper, each read on the rendered 
   (a moderator amends it by its id) and its first cell, so that an author or an expert can settle it in a few words.
   The two open entries that rest on the atlas's own argument (Yiğit 2021; Asok–Wickelgren–Williams Conj. 5.2.10) say
   "Argument drafted by Claude, not expert reviewed". About shows the large logo.
-- Pages of sane size (M10, SPEC §13.23): `/` from 20.0 MB of HTML to 0.9 MB (gzip 463 kB to 69 kB, plus 184 kB for
+- Pages of sane size (M10, SPEC §9.13): `/` from 20.0 MB of HTML to 0.9 MB (gzip 463 kB to 69 kB, plus 184 kB for
   its grid's data, which `/classical-unstable/` shares and the browser keeps), `/motivic-stable/` from 17.1 to 0.6 MB,
   `dist/` from 416 to 65 MB; no page above 2 MB (were 131), and the build fails on one. Simple formulas (12,422 of
   12,774) are plain HTML in KaTeX's fonts, checked against KaTeX's own reading of each; the grid's data and the
   console's previews are modules with hashed names beside app.js. The static table for readers without JavaScript
   stays, each value also as plain text. The preview images are redrawn (a pixel here and there).
-- Values read as what they are (UX review, SPEC §13.24). In the ℤ view a cell with only a $p$-primary or rationalized
+- Values read as what they are (UX review, SPEC §9.8). In the ℤ view a cell with only a $p$-primary or rationalized
   value is muted with its mark before it (π₃₃(S⁸): "∧₃ 0"), and its drawer says "not catalogued integrally". A value
   that needs more of the base than the base gives carries † and names it in the drawer's Base row (π_{6,4}(S^{3,2}) =
   ℤ/3 under "perfect field k, with char k ≠ 2, k nonreal"). Groups are shown with equal summands merged and ordered
@@ -1307,7 +1307,7 @@ Konrad: "Include as suggested". One commit per paper, each read on the rendered 
 - The literature campaign files a disagreement the literature has already settled (a misprint corrected later) as
   `compare: conflicts_settled` with the source that settles it; it goes to a verifier, not to Konrad. `lit.py check`
   keeps a proposal a verifier edited and writes its new draft beside it.
-- The two tables after Hatcher (`toda_unstable_table`, `toda_stable_stems`) now follow SPEC §13.10: Hatcher is
+- The two tables after Hatcher (`toda_unstable_table`, `toda_stable_stems`) now follow SPEC §3.10: Hatcher is
   `transcribed_from`, Toda's *Composition Methods* `original`, with its Chapter XIV and, at chapter level, the chapters
   where the groups are computed (IV–VII, X, XII, XIII; located by the Contents and Introduction, not read);
   `toda_1962_unstable_tables` marks Toda's Tables I–III as `transcribed_from`.
@@ -1326,10 +1326,10 @@ Konrad: "Include as suggested". One commit per paper, each read on the rendered 
   `odd_torsion_outside_image_of_j` ($\beta_1$, $\alpha_1\beta_1$, …: every $\mathbb{Z}/3$ below stem 31 and every
   $p$-power summand, $p\geq5$, below stem 91, together with the image of J). The drawer merges map rules that differ
   only in the completion prime ("for p = 2, 3, 5, 7").
-- Konrad: `/open/`, `/lean/`, `/notes/` and `/dissent/` get a subnavigation below the main menu in the console's look (links to the sections, no JavaScript needed), and `/open/` shows beside each open cell the explorer's wild guess, marked ⚂ "wild guess, not mathematics" (SPEC §13.22; Playwright test `subnavigation on …`).
+- Konrad: `/open/`, `/lean/`, `/notes/` and `/dissent/` get a subnavigation below the main menu in the console's look (links to the sections, no JavaScript needed), and `/open/` shows beside each open cell the explorer's wild guess, marked ⚂ "wild guess, not mathematics" (SPEC §9.12; Playwright test `subnavigation on …`).
 - Konrad: works the atlas cites but nobody here has read, for want of a copy, are listed on `/refs/` under "Sources not
   yet seen", with what a copy would settle and where it was looked for, so that volunteers can help. Reference field
-  `not_seen` (SPEC §13.10), E091 (a citation of such a work must be `second_hand`). First eight: Oda 1979 and Smith
+  `not_seen` (SPEC §3.10), E091 (a citation of such a work must be `second_hand`). First eight: Oda 1979 and Smith
   1970 (not found by Konrad), Thomeier 1966, Mahowald–Tangora 1967, Barratt–Mahowald–Tangora 1970, Tangora 1970,
   Miyauchi–Mukai 2017, Yang–Wu 2025; eleven citations marked second hand. Reference titles on `/refs/` render their
   mathematics. Checked by `tests/test_codes.py` (E091) and the Playwright test `references: …`.
@@ -1362,12 +1362,12 @@ Konrad: "Include as suggested". One commit per paper, each read on the rendered 
   not $2^2\cdot\pi_6$; $(13,6)$: $48=\lambda$, to which $\pi_7$ is added); a new misprint `iriye_1982_theorem_1_9_x`.
 - Konrad: the 2-primary base of the classical atlases was empty below stem 20, though the 2-primary part follows from
   Toda's integral values. A completed base now shows, where it has no value of its own, the completion of the integral
-  value, marked as computed by the atlas (SPEC §13.21). In the ℚ view a cell with only a 2-complete value showed it
+  value, marked as computed by the atlas (SPEC §4.12). In the ℚ view a cell with only a 2-complete value showed it
   muted as "the integral value"; it now shows nothing, and Serre's rational groups (`serre_rational_*`, Serre 1951,
   Ch. V, Proposition 5) give every classical cell its value there: $\mathbb{Q}$ at $\pi_n(S^n)$ and, for $n$ even,
   $\pi_{2n-1}(S^n)$, else $0$. The validator now checks every integral value of the classical atlases against Serre
   (W068): no warning. Rationalized values appear in the grid only in the ℚ view and no longer widen windows (SPEC
-  §13.20): the classical stable window ends at stem 127, not 142 (stems 127–141 held rational values only); the motivic
+  §4.11): the classical stable window ends at stem 127, not 142 (stems 127–141 held rational values only); the motivic
   stable window keeps stem 64 as its configured end.
 - Bredon, *Equivariant homotopy* (Proceedings of the Conference on Transformation Groups, 1968), read from the
   proceedings volume Konrad supplied: Dugger–Isaksen cite its p. 284 for the splitting of the $C_2$ fixed point map for
@@ -1456,7 +1456,7 @@ Konrad: "Include as suggested". One commit per paper, each read on the rendered 
 - Gheorghe–Isaksen–Krause–Ricka, *C-motivic modular forms* (arXiv 1810.11050v1): Lemma 6.1 (Betti realization in non-positive weight over ℂ, 2-complete) as a second source on `gheorghe_isaksen_tau_local_betti`.
 - Déglise–Fasel–Khan–Jin, *On the rational motivic homotopy category* (J. Éc. polytech. Math. 8, 2021; arXiv
   2005.10147v3): new reference `DegliseFaselKhanJin2021`, the symbol `KadamsQ` and the first rationalized data
-  (SPEC §13.20): families `dfjk_rational_stems_spec_z` and `dfjk_rational_stems_fields` (Corollary 6.2: in Milnor–Witt
+  (SPEC §4.11): families `dfjk_rational_stems_spec_z` and `dfjk_rational_stems_fields` (Corollary 6.2: in Milnor–Witt
   stems $m\geq1$ and weights $w\leq-1$, $\pi_{s,w}(\mathbb{1})\otimes\mathbb{Q}$ is the Adams weight $-w$ piece of
   $K_{m-w}\otimes\mathbb{Q}$ of the base, over $\operatorname{Spec}\mathbb{Z}$ and over fields); the problem
   `morel_rational_witt_cohomology_conjecture` (Morel 2002/2004, after Theorem 5.2.2; proved by them in 2020); a second
@@ -1474,21 +1474,21 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
 - One core, `coefficients.localize_nf`, brings an integral value to a completion at a prime, an inverted characteristic or a
   rationalization; W068, transport and direct sums use it. It fixes a latent bug: an isomorphism rule with a localization
   relabelled an integral value as localized without localizing it.
-- Map rules and implications after localization (SPEC §13.19): field `localization` on them; along an isomorphism after
+- Map rules and implications after localization (SPEC §4.10): field `localization` on them; along an isomorphism after
   2-completion a value arrives 2-completed ($\mathbb{Z}/24$ as $\mathbb{Z}/8$, marked ∧₂), never as an integral value;
   W065 compares both sides completed; E081 for a misplaced one. `dugger_isaksen_iso`, `dugger_isaksen_inj` and the
   implication of `motivic_stable_pi_3_2` now say `{kind: completion, at: 2}` instead of "after 2-completion"; the
   Belmont–Guillou–Isaksen rules keep "after completion at 2 and η". Their Lean skip category is now `localized`.
-- Rationalized values (SPEC §13.20): `{kind: rationalization}`, the atom `Q`, E036 and E037, the mark ℚ, proved values in
+- Rationalized values (SPEC §4.11): `{kind: rationalization}`, the atom `Q`, E036 and E037, the mark ℚ, proved values in
   the coefficients view ⊗ℚ. No data uses it yet.
-- Direct-sum rules (SPEC §2.4.2): `kind: direct_sum` with `summands`; a cell without a value gets the sum of its summands'
+- Direct-sum rules (SPEC §4.3): `kind: direct_sum` with `summands`; a cell without a value gets the sum of its summands'
   values, a cell with one is compared (W065, W066). New rule `hopf_splitting_s4_s8` (Mimura–Toda, Theorem 6.5):
   $\pi_i(S^n)\cong\pi_{i-1}(S^{n-1})\oplus\pi_i(S^{2n-1})$ for $n=4,8$; it agrees with all 33 cells it can check and
   fills 12 cells $\pi_i(S^8)$, $33\le i\le49$, 3-completed.
-- Exponent rules with an unnamed bound (SPEC §2.4.1): `exponent: {bound: unnamed, depends_on: [...]}`, E056 for a free,
+- Exponent rules with an unnamed bound (SPEC §4.2): `exponent: {bound: unnamed, depends_on: [...]}`, E056 for a free,
   $p$-adic or rational summand. The note `uniform_torsion_bound_motivic_stems` (Ananyevskiy–Elmanto–Röndigs–Yakerson,
   Theorem A.2) became the rule `aery_uniform_torsion_bound`.
-- Base `p_adic_field` on the motivic stable atlas, requirement `residue_char_odd` (SPEC §13.18); no values of its own yet.
+- Base `p_adic_field` on the motivic stable atlas, requirement `residue_char_odd` (SPEC §2.5); no values of its own yet.
 - Asok–Bachmann–Hopkins: `abh_first_stem_punctured` and `abh_first_stem_s3` restricted to $j\geq d-3$ resp. $r\geq d-3$,
   where Theorem 7.2.2(3) makes the right map onto, as `abh_first_stem_suspended` already was. 15 cells lost their only
   value and are open; 4 cells now show only the Asok–Wickelgren–Williams conjecture.
@@ -1513,7 +1513,7 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
 
 ## 2026-12-05 (night) — formalization registers: formal-conjectures, Annals Challenge, Tau Ceti, Palomar
 
-- 15 new `efforts` records (SPEC §13.17) from the sources of the Xena post of 2026-10-16 ("How to formalize all of
+- 15 new `efforts` records (SPEC §3.16) from the sources of the Xena post of 2026-10-16 ("How to formalize all of
   mathematics"): the formal-conjectures project and its smooth Poincaré file (`FormalConjectures/Millennium/Poincare.lean`,
   the formal statement of `smooth_structures_on_spheres`; it cites only Wang–Xu), two formal-conjectures files of
   indirect bearing (regular primes and Kummer–Vandiver; Kaplansky's u-invariant), the Annals Challenge (no homotopy
@@ -1561,7 +1561,7 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
 
 ## 2026-12-05 (evening) — formalizations and computational tools
 
-- What exists towards a Lean-checked atlas, and who works on it (Konrad, SPEC §13.17): a new collection `efforts` with 73 formalizations (20 in or near mathlib, 23 other Lean 4 projects, 30 in other systems: Cubical Agda, the Coq/Rocq HoTT library, UniMath, HoTT-Agda, agda-unimath, Lean 2, Isabelle, HOL Light, Mizar, Metamath, Arend, Rzk) and 22 computational tools (Ext and Adams-chart programs, lambda-algebra programs, Kenzo, GAP HAP, Sage), each with what it states or computes, where (repository, file, declarations, pull request), who, the atlas items it bears on, and the date and sources checked; 34 records are marked partly unconfirmed. 15 `formalization_targets`: atlas statements well posed with mathlib's own definitions, for formalization and autoformalization groups.
+- What exists towards a Lean-checked atlas, and who works on it (Konrad, SPEC §3.16): a new collection `efforts` with 73 formalizations (20 in or near mathlib, 23 other Lean 4 projects, 30 in other systems: Cubical Agda, the Coq/Rocq HoTT library, UniMath, HoTT-Agda, agda-unimath, Lean 2, Isabelle, HOL Light, Mizar, Metamath, Arend, Rzk) and 22 computational tools (Ext and Adams-chart programs, lambda-algebra programs, Kenzo, GAP HAP, Sage), each with what it states or computes, where (repository, file, declarations, pull request), who, the atlas items it bears on, and the date and sources checked; 34 records are marked partly unconfirmed. 15 `formalization_targets`: atlas statements well posed with mathlib's own definitions, for formalization and autoformalization groups.
 - `/lean/` gains "In mathlib and on the way", "Targets for autoformalization" (also as `/lean/targets.json` with the generated Lean statements and sources) and "Other proof systems"; a new page `/tools/` ("Tools" in the menu); 74 item pages link the efforts about them. Validator: E090 (an effort or target naming an unknown item).
 
 ## 2026-12-05 (afternoon) — literature packages: Hornbostel, Clausen, Ivanov–Mikhailov–Wu, Brunerie; local PDFs
@@ -1585,16 +1585,16 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
 
 ## 2026-12-05 — the η-periodic atlas
 
-- An eighth atlas, `/eta-periodic/` ("Motivic, η inverted", SPEC §13.16; Konrad: "start the η-periodic atlas"): the groups $\pi_m(\mathbb{1}_k[\eta^{-1}])$, indexed by the Milnor–Witt stem $m$ alone, stems −1 to 24, one row per base (fields of characteristic $\neq2$: perfect, characteristic 0, ℂ, ℝ, number fields, $\mathbb{F}_q$). Values from Bachmann–Hopkins, *η-periodic motivic stable homotopy theory over fields* (arXiv 2005.06778v4, Theorem 8.1), `citation_checked` over every field of characteristic $\neq2$: $W$ in stem 0, $W[1/2]\otimes\pi^s_m\oplus W/2^{\nu_2(8n)}$ in stem $4n-1$, $W[1/2]\otimes\pi^s_m\oplus{}_{2^{\nu_2(8n)}}W$ in stem $4n$, $W[1/2]\otimes\pi^s_m$ otherwise, 0 below stem 0; the ℂ and ℝ specializations written out, `unverified` until checked. A map `eta_periodization` from the motivic stable atlas ($m=s-w$); maps may now list the `bases` they exist over. New symbols ($W[1/2]\otimes\pi^s_m$, ${}_NW$, $\pi^s_m[1/2]$), the expression function `two_part(n)`, the Lean placeholder `EtaPeriodicPi`. The note on the η-periodic stems moved from "Beyond the atlas" to Interpretation.
+- An eighth atlas, `/eta-periodic/` ("Motivic, η inverted", SPEC §2.7; Konrad: "start the η-periodic atlas"): the groups $\pi_m(\mathbb{1}_k[\eta^{-1}])$, indexed by the Milnor–Witt stem $m$ alone, stems −1 to 24, one row per base (fields of characteristic $\neq2$: perfect, characteristic 0, ℂ, ℝ, number fields, $\mathbb{F}_q$). Values from Bachmann–Hopkins, *η-periodic motivic stable homotopy theory over fields* (arXiv 2005.06778v4, Theorem 8.1), `citation_checked` over every field of characteristic $\neq2$: $W$ in stem 0, $W[1/2]\otimes\pi^s_m\oplus W/2^{\nu_2(8n)}$ in stem $4n-1$, $W[1/2]\otimes\pi^s_m\oplus{}_{2^{\nu_2(8n)}}W$ in stem $4n$, $W[1/2]\otimes\pi^s_m$ otherwise, 0 below stem 0; the ℂ and ℝ specializations written out, `unverified` until checked. A map `eta_periodization` from the motivic stable atlas ($m=s-w$); maps may now list the `bases` they exist over. New symbols ($W[1/2]\otimes\pi^s_m$, ${}_NW$, $\pi^s_m[1/2]$), the expression function `two_part(n)`, the Lean placeholder `EtaPeriodicPi`. The note on the η-periodic stems moved from "Beyond the atlas" to Interpretation.
 
 ## 2026-12-05 — the Notes page in three sections
 
-- `/notes/` is now in three sections, Numerology, Interpretation and Beyond the atlas, each ordered like a textbook from the oldest discovery to the newest; the year stands beside each title. It is the year of the oldest original source cited, or a note's new optional `discovered` year where it cites only later expositions (Bernoulli denominators and ζ-values 1966, framed manifolds and the Arf invariant in stems 1 and 2 1950). The six "Beyond the atlas" notes have their own kind `beyond` (schema, SPEC §13.7) and their own heading in the drawer. The line "quotations are marked and kept short" is gone from every note and technique summary; the page says once that the notes are written by Claude from the passages cited.
+- `/notes/` is now in three sections, Numerology, Interpretation and Beyond the atlas, each ordered like a textbook from the oldest discovery to the newest; the year stands beside each title. It is the year of the oldest original source cited, or a note's new optional `discovered` year where it cites only later expositions (Bernoulli denominators and ζ-values 1966, framed manifolds and the Arf invariant in stems 1 and 2 1950). The six "Beyond the atlas" notes have their own kind `beyond` (schema, SPEC §3.14) and their own heading in the drawer. The line "quotations are marked and kept short" is gone from every note and technique summary; the page says once that the notes are written by Claude from the passages cited.
 
 ## 2026-12-04 (late night) — both values in a cell, and a coefficients view
 
-- No value is hidden any more (Konrad: "Why does anyone have to 'win'? Can we not have both?", SPEC §13.11): the resolver still puts an integral value first, but the bundle keeps every other value known on a cell, level and base (`others`, best first). A cell with an integral and a localized value shows the integral one and, as a small second line, the localized one with its mark (`∧₂ ℤ/8`); the drawer lists all values ("All values here": value, localization, status, verification, source). No data is localized yet, so the real site looks the same; checked on a scratch atlas.
-- A coefficients toggle in the explorer's console (SPEC §13.15; Konrad wanted "a toggle" to rationalize, localize and complete the groups at primes): ℤ · ℚ · ℤ₍ₚ₎ · ∧ₚ · [1/char], with the prime chosen beside it, kept in the address bar (`?coef=comp&p=3`). Each cell shows a value proved for that localization if a source gives one; else the group functor applied to an explicit finitely generated integral value, labelled "computed by the atlas" (`ℤ/24` gives `ℤ/8` at ∧₂, `0` rationally; `π^s_3` and other cell symbols are resolved first); else the integral value, muted, with the reason (GW(k), K^MW, extensions, `?`) and, for ∧ₚ, the Ext/lim¹ caveat. A proved value that disagrees with the computed one gets ⚠. Bases get a `characteristic` (0, a prime, or `{at_least: n}`: $\mathbb{F}_q$ odd 3, $\operatorname{Spec}\mathbb{Z}_{(p)}$ 7); W068 now also compares values with the characteristic inverted on bases that fix it; E034 reports a characteristic that is neither 0 nor a prime. The bundle grows by about 1 MB (structured `fg` forms); the arithmetic runs in the browser (`web/assets/coef.js`). Inverting η, ρ, τ or completing at (2, η) is not part of the toggle: those are other atlases, later.
+- No value is hidden any more (Konrad: "Why does anyone have to 'win'? Can we not have both?", SPEC §4.9): the resolver still puts an integral value first, but the bundle keeps every other value known on a cell, level and base (`others`, best first). A cell with an integral and a localized value shows the integral one and, as a small second line, the localized one with its mark (`∧₂ ℤ/8`); the drawer lists all values ("All values here": value, localization, status, verification, source). No data is localized yet, so the real site looks the same; checked on a scratch atlas.
+- A coefficients toggle in the explorer's console (SPEC §9.9; Konrad wanted "a toggle" to rationalize, localize and complete the groups at primes): ℤ · ℚ · ℤ₍ₚ₎ · ∧ₚ · [1/char], with the prime chosen beside it, kept in the address bar (`?coef=comp&p=3`). Each cell shows a value proved for that localization if a source gives one; else the group functor applied to an explicit finitely generated integral value, labelled "computed by the atlas" (`ℤ/24` gives `ℤ/8` at ∧₂, `0` rationally; `π^s_3` and other cell symbols are resolved first); else the integral value, muted, with the reason (GW(k), K^MW, extensions, `?`) and, for ∧ₚ, the Ext/lim¹ caveat. A proved value that disagrees with the computed one gets ⚠. Bases get a `characteristic` (0, a prime, or `{at_least: n}`: $\mathbb{F}_q$ odd 3, $\operatorname{Spec}\mathbb{Z}_{(p)}$ 7); W068 now also compares values with the characteristic inverted on bases that fix it; E034 reports a characteristic that is neither 0 nor a prime. The bundle grows by about 1 MB (structured `fg` forms); the arithmetic runs in the browser (`web/assets/coef.js`). Inverting η, ρ, τ or completing at (2, η) is not part of the toggle: those are other atlases, later.
 - Wider display windows for the merge backlog (Konrad, 2026-12-04: "wider!"): the classical stable atlas to stem 126,
   the classical unstable atlas to $S^{35}$ and stem 42, the motivic stable atlas to Milnor–Witt stem 20 (for the
   weight-zero stems over $\mathbb{F}_q$). The literature packages that follow need these cells inside the grid (E032).
@@ -1787,28 +1787,28 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
-- Exponent rules (SPEC §2.4.1): `kind: exponent` with `exponent: {prime: <p> | odd | all, power: <e or an expression>}` says that $p^e$ kills the $p$-primary part of every group in its region (Selick, Cohen–Moore–Neisendorfer, James). It gives no value; its cells show the bound in the drawer, and a value with a larger $p$-primary summand is an error (**E069**). No Lean statement yet. The expression language gains integer division by a positive constant and the functions `adams_m(k)` (Adams' $m(2s)$, $k=4s-1$) and `landweber_b(n)`.
-- Status `announced` (SPEC §2.2.1): a result stated without a proof (a Proc. Japan Acad. note), between proved and conditional. It needs a located citation, may stand beside a proved value on the same cell without an E060 (the proved one is shown; **W043** if they differ), and is shown as `✓*` with a dotted badge, in the legend, the filters, the contribution form and the conventions.
-- Templated bounds (SPEC §2.3.1): a family's `bounds` may use `@{expr}` in its parameters, e.g. `contains: ['\mathbb{Z}/@{adams_m(8*s - 1)}']`, so Adams' image of $J$ can be one family for all stems instead of a table per window. Bounds of entries, table cells and families now show in the drawer ("Known") and on table and family pages.
-- Map-rule properties `nonzero` and `image_in: {multiple: n}` (SPEC §13.12), for Landweber's forgetful and fixed-point maps: a nonzero map into a 0 group, or an image in $n\cdot B$ ($n>1$) of a map that is also onto $B$, is an error (**E085**); an `image_in` on a target that is not $\mathbb{Z}$ is **W086**. Shown on `/maps/` and in the drawer; in Lean `AtlasMap … ≠ 0` and `AtlasMap … x = (n : ℤ) • y`.
-- A family is compared with a localized entry or table cell only after localizing (SPEC §13.11): no **E062** for an open integral family against a 5-primary $0$; the cases are now tests.
-- Problems without a cell (SPEC §13.13): a collection `problems` with status (open, proved, refuted, partly), a dated history whose steps cite located sources, and the atlases or cells it bears on. Listed first on `/open/` ("Problems and their history"), shown in the drawer of the cells named; **W087** for a history out of time order.
-- Original sources for tables (SPEC §13.10): citations may say their `role` (transcribed from, original, exposition, confirmation) and that they are `second_hand`; a table cell may cite its own sources. A second-hand transcription source is **E088**, `citation_checked` on second-hand citations alone **E089**.
-- SPEC §13.11: the motivic Adams spectral sequence's $H\mathbb{F}_2$-nilpotent completion is the 2-completion only over fields with $\operatorname{cd}_2(F[i])<\infty$ (Hu–Kriz–Ormsby 2011, Theorem 1, as reported by the literature lanes), elsewhere the $(2,\eta)$-completion; a later `eta` flag is noted, not built.
+- Exponent rules (SPEC §4.2): `kind: exponent` with `exponent: {prime: <p> | odd | all, power: <e or an expression>}` says that $p^e$ kills the $p$-primary part of every group in its region (Selick, Cohen–Moore–Neisendorfer, James). It gives no value; its cells show the bound in the drawer, and a value with a larger $p$-primary summand is an error (**E069**). No Lean statement yet. The expression language gains integer division by a positive constant and the functions `adams_m(k)` (Adams' $m(2s)$, $k=4s-1$) and `landweber_b(n)`.
+- Status `announced` (SPEC §5.1): a result stated without a proof (a Proc. Japan Acad. note), between proved and conditional. It needs a located citation, may stand beside a proved value on the same cell without an E060 (the proved one is shown; **W043** if they differ), and is shown as `✓*` with a dotted badge, in the legend, the filters, the contribution form and the conventions.
+- Templated bounds (SPEC §3.4): a family's `bounds` may use `@{expr}` in its parameters, e.g. `contains: ['\mathbb{Z}/@{adams_m(8*s - 1)}']`, so Adams' image of $J$ can be one family for all stems instead of a table per window. Bounds of entries, table cells and families now show in the drawer ("Known") and on table and family pages.
+- Map-rule properties `nonzero` and `image_in: {multiple: n}` (SPEC §4.8), for Landweber's forgetful and fixed-point maps: a nonzero map into a 0 group, or an image in $n\cdot B$ ($n>1$) of a map that is also onto $B$, is an error (**E085**); an `image_in` on a target that is not $\mathbb{Z}$ is **W086**. Shown on `/maps/` and in the drawer; in Lean `AtlasMap … ≠ 0` and `AtlasMap … x = (n : ℤ) • y`.
+- A family is compared with a localized entry or table cell only after localizing (SPEC §4.9): no **E062** for an open integral family against a 5-primary $0$; the cases are now tests.
+- Problems without a cell (SPEC §3.15): a collection `problems` with status (open, proved, refuted, partly), a dated history whose steps cite located sources, and the atlases or cells it bears on. Listed first on `/open/` ("Problems and their history"), shown in the drawer of the cells named; **W087** for a history out of time order.
+- Original sources for tables (SPEC §3.10): citations may say their `role` (transcribed from, original, exposition, confirmation) and that they are `second_hand`; a table cell may cite its own sources. A second-hand transcription source is **E088**, `citation_checked` on second-hand citations alone **E089**.
+- SPEC §4.9: the motivic Adams spectral sequence's $H\mathbb{F}_2$-nilpotent completion is the 2-completion only over fields with $\operatorname{cd}_2(F[i])<\infty$ (Hu–Kriz–Ormsby 2011, Theorem 1, as reported by the literature lanes), elsewhere the $(2,\eta)$-completion; a later `eta` flag is noted, not built.
 - Lean track: placeholder doc strings on `/lean/` show their notation as formulas; hypotheses lose repeats and weaker bounds (`(h : n ≥ 1) (h1 : 1 ≤ n)`); a map rule's doc string carries its title instead of "completion for completion". 17 statements regenerated; `lake build` passes.
 
 ## 2026-12-04 (late night) — the Lean page shows the whole Lean track
 
-- `/lean/` shows what the generator writes, not only the 4 entries with a tracked `lean.status`: 443 statements in 17 files (300 on mathlib notions only, the classical unstable ones; 143 against placeholders), the 17 items without a statement with the generator's reason (6 over Spec ℤ, 6 open, 4 qualified map rules, 1 symbol without a rendering), the placeholders of `Core.lean` ranked by the statements that need them ("what mathlib would need", each linked to its items), one statement and a collapsed list per atlas, the map rules' statements, the toolchain (Lean and mathlib `v4.36.0`) and the checks. Every entry, table, family and rule page has a Lean section with its statement(s) or the reason there is none; table values link to their cell's statement. Data: `build/lean.json` (246 KiB, build time only) from `scripts/atlas/lean_report.py` over `lean.inventory`; the placeholders a statement needs agree with the `#print axioms` audit on all 441 audited statements (SPEC §5.5). The audit's own placeholder list no longer cuts `C2Pi` to `C`.
+- `/lean/` shows what the generator writes, not only the 4 entries with a tracked `lean.status`: 443 statements in 17 files (300 on mathlib notions only, the classical unstable ones; 143 against placeholders), the 17 items without a statement with the generator's reason (6 over Spec ℤ, 6 open, 4 qualified map rules, 1 symbol without a rendering), the placeholders of `Core.lean` ranked by the statements that need them ("what mathlib would need", each linked to its items), one statement and a collapsed list per atlas, the map rules' statements, the toolchain (Lean and mathlib `v4.36.0`) and the checks. Every entry, table, family and rule page has a Lean section with its statement(s) or the reason there is none; table values link to their cell's statement. Data: `build/lean.json` (246 KiB, build time only) from `scripts/atlas/lean_report.py` over `lean.inventory`; the placeholders a statement needs agree with the `#print axioms` audit on all 441 audited statements (SPEC §8.9). The audit's own placeholder list no longer cuts `C2Pi` to `C`.
 
 ## 2026-12-04 (late night) — Dissent: mistakes in the literature
 
-- New collection `errata` (SPEC §13.14), on Konrad's suggestion: misprints, errors, disagreements where it is unclear who is right, and wrong citations, each with what the sources say at their locators, the cells concerned, whether it is settled (open or resolved, and by what) and what the atlas enters. New page `/dissent/` ("Dissent", Konrad's name for it, in the navigation; open errata first, grouped by kind); a cell named by an erratum links to it from its drawer; `/refs/` counts the errata of each reference. Validator: references, cells and short quotations checked as for notes, new code E048 (a disagreement needs two sources, a resolved erratum what settles it); `apply_contribution` accepts `errata`. First item: Asok–Wickelgren–Williams' Conjecture 5.2.10, printed with $\pi_n$ for all $i\geq0$, which for $i\geq1$ does not fit Morel's values on those spheres (open; the atlas keeps $i=0$).
+- New collection `errata` (SPEC §5.8), on Konrad's suggestion: misprints, errors, disagreements where it is unclear who is right, and wrong citations, each with what the sources say at their locators, the cells concerned, whether it is settled (open or resolved, and by what) and what the atlas enters. New page `/dissent/` ("Dissent", Konrad's name for it, in the navigation; open errata first, grouped by kind); a cell named by an erratum links to it from its drawer; `/refs/` counts the errata of each reference. Validator: references, cells and short quotations checked as for notes, new code E048 (a disagreement needs two sources, a resolved erratum what settles it); `apply_contribution` accepts `errata`. First item: Asok–Wickelgren–Williams' Conjecture 5.2.10, printed with $\pi_n$ for all $i\geq0$, which for $i\geq1$ does not fit Morel's values on those spheres (open; the atlas keeps $i=0$).
 
 ## 2026-12-04 (late night) — the étale atlas, by ℓ-completion
 
-- The value language gets the ℓ-adic completion: `(A)^_l` ($A^\wedge_\ell=A\otimes\mathbb{Z}_\ell$) and `Z_l` ($\mathbb{Z}_\ell$), with $\ell$ a parameter of the base `l_adic`; normal form additive and idempotent, $\mathbb{Z}\mapsto\mathbb{Z}_\ell$, $\mathbb{Z}/p^e\mapsto(\mathbb{Z}/p^e)^\wedge_\ell$; Lean `ℤ_[ℓ]` and `TensorProduct ℤ A ℤ_[ℓ]` (SPEC §15.2). New map-rule property `completion` (E084 on any other map): along it values go forward only, completed. Map rule `bousfield_kan_completion` ($\pi_i((S^n)^\wedge_\ell)\cong\pi_i(S^n)\otimes\mathbb{Z}_\ell$, $n\geq1$; Bousfield–Kan, LNM 304, Ch. VI, 5.2) and family `etale_s1_aspherical` fill all 150 cells of the étale window from the classical tables, e.g. $\pi_6((S^3)^\wedge_\ell)=(\mathbb{Z}/12)^\wedge_\ell$; the map `completion` is citation-checked (with AFW Lemma 3.1.5 for étale realization).
-- Localized values (SPEC §13.11): an item or a base may say `localization: {kind: completion, at: 2}` (values of the 2-completed sphere) or `{kind: inversion, at: char}` (characteristic inverted). Such a value ranks below every integral value of its cell, is compared with an integral one only after completing that at $p$ (W068: `Z/24` agrees with a 2-complete `Z/8`), gets no Lean statement, and shows a mark `∧₂` or `[1/p]` in the grid, the drawer and the item page. New built-in atom `Z_p` for a concrete prime ($\mathbb{Z}_2$), allowed only in items completed at $p$ (E035); E034 a misplaced localization. Prepared for the 2-complete ℂ-motivic and $C_2$ stems and the $\mathbb{F}_q$ values with the characteristic inverted; no data uses it yet.
+- The value language gets the ℓ-adic completion: `(A)^_l` ($A^\wedge_\ell=A\otimes\mathbb{Z}_\ell$) and `Z_l` ($\mathbb{Z}_\ell$), with $\ell$ a parameter of the base `l_adic`; normal form additive and idempotent, $\mathbb{Z}\mapsto\mathbb{Z}_\ell$, $\mathbb{Z}/p^e\mapsto(\mathbb{Z}/p^e)^\wedge_\ell$; Lean `ℤ_[ℓ]` and `TensorProduct ℤ A ℤ_[ℓ]` (SPEC §3.7). New map-rule property `completion` (E084 on any other map): along it values go forward only, completed. Map rule `bousfield_kan_completion` ($\pi_i((S^n)^\wedge_\ell)\cong\pi_i(S^n)\otimes\mathbb{Z}_\ell$, $n\geq1$; Bousfield–Kan, LNM 304, Ch. VI, 5.2) and family `etale_s1_aspherical` fill all 150 cells of the étale window from the classical tables, e.g. $\pi_6((S^3)^\wedge_\ell)=(\mathbb{Z}/12)^\wedge_\ell$; the map `completion` is citation-checked (with AFW Lemma 3.1.5 for étale realization).
+- Localized values (SPEC §4.9): an item or a base may say `localization: {kind: completion, at: 2}` (values of the 2-completed sphere) or `{kind: inversion, at: char}` (characteristic inverted). Such a value ranks below every integral value of its cell, is compared with an integral one only after completing that at $p$ (W068: `Z/24` agrees with a 2-complete `Z/8`), gets no Lean statement, and shows a mark `∧₂` or `[1/p]` in the grid, the drawer and the item page. New built-in atom `Z_p` for a concrete prime ($\mathbb{Z}_2$), allowed only in items completed at $p$ (E035); E034 a misplaced localization. Prepared for the 2-complete ℂ-motivic and $C_2$ stems and the $\mathbb{F}_q$ values with the characteristic inverted; no data uses it yet.
 
 ## 2026-12-04 (late night) — new references
 
@@ -1891,7 +1891,7 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
   Hogadi–Kulkarni (arXiv 1612.09393, Gabber's presentation lemma over finite fields) and Druzhinin (arXiv 1911.05014,
   stable connectivity over any field and over a base); previously only a characteristic-0 statement was cited.
 
-## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
+## 2026-12-04 (night) — Lean for every item (SPEC §7.4, M8)
 
 - `scripts/atlas/lean.py` renders a Lean statement for every entry, table cell, family, rule and map rule in all atlases, from the typed domain: 191 theorems (was 4), all checked by `lake build` and audited. The classical unstable atlas is stated against mathlib's homotopy groups of the unit sphere (`π₅(S³) ≅ ℤ/2` is `Nonempty (Additive (SpherePi 3 5) ≃+ ZMod 2)`) and needs no placeholder; the other atlases get placeholders per kind in `Core.lean` (`StablePi`, `StableStem`, `C2StablePi`, ...), values become `ℤ`, `ZMod n`, products, `ModN` and `IsExtension`.
 - Families and rules are theorems quantified over ℤ with their `where` conditions as hypotheses; map rules say that a placeholder homomorphism is bijective, injective, surjective or split.
@@ -1899,21 +1899,21 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
 - The publisher commits the Lean statements of accepted items together with `data/atlas.yaml`, so CI's `sync_lean_stubs --check` stays green after a contribution.
 - Fixed on the way: `site/deploy-app.sh` shipped `scripts/atlas/` but not `fmt_atlas.py` and `validate_atlas.py`, which `apply_contribution` imports, so applying a contribution would have failed on the server (the write path there is still off); they ship now, with `sync_lean_stubs.py`, and a test imports the service from a copy of exactly the allowlist.
 
-## 2026-12-04 (night) — typed domain and contracts (SPEC §15, M7)
+## 2026-12-04 (night) — typed domain and contracts (SPEC §7.4, M7)
 
 - `scripts/atlas/domain.py`: after every clean validation the atlas is built into frozen dataclasses (entries, tables and cells, families, rules, map rules, notes, bases, maps, atlases; values with their terms) whose construction checks what the validator must already have established (ids unique, references resolved, indices of the kind, well-formed terms); a failure is a validator bug, not a finding.
 - `deal` contracts on the core: terms (render and parse round trip, normal form well-formed and idempotent, `compare` symmetric, prime decomposition), expressions (only the allowed names are read), `transform` (target indices, stabilization keeps the stem), `weaker`, `resolve` (each pick is the best candidate on its base), `apply_contribution` (items not named keep their values), Lean blocks (the proof region comes back unchanged). Hypothesis property tests feed them (`tests/test_contracts.py`, `tests/test_domain.py`; 203 tests in all). `deal.has`/`deal.pure` are not used: they swap `sys.stdout` and `socket` process-wide.
 - Found by the property tests: an opaque extension tensored with ℤ/n produced a malformed term. Normal forms now also split extensions that must split (free quotient, or coprime finite orders) and send `A/1` to 0. The browser bundle is unchanged.
 
-## 2026-12-04 (night) — code quality, and values as terms (SPEC §15, M5–M6)
+## 2026-12-04 (night) — code quality, and values as terms (SPEC §7.4, M5–M6)
 
 - Python follows the EiPy notes' standards: ruff (E, F, I, UP, B; line length 80) and mypy `strict` on every file, both in `check.sh` (so the pre-push hook) and CI; `.python-version`; ruff 0.17.6 and mypy 2.4.1 pinned. The mechanical reformat is its own commit (`03f2072`). No `# type: ignore` and no `cast` anywhere.
-- Values are terms (SPEC §15.2, `scripts/atlas/terms.py`): the `plain` notation is parsed (sums, extensions `A . B`, quotients `A/n`, powers, `?`, and symbols from the vocabulary), with a normal form for the finitely generated part. New `vocabularies.symbols` for named groups and sheaves and for references to cells of other atlases (`pi^s_k`, `stable pi_{a,b}`). All 185 values parse; the browser bundle is unchanged.
+- Values are terms (SPEC §3.7, `scripts/atlas/terms.py`): the `plain` notation is parsed (sums, extensions `A . B`, quotients `A/n`, powers, `?`, and symbols from the vocabulary), with a normal form for the finitely generated part. New `vocabularies.symbols` for named groups and sheaves and for references to cells of other atlases (`pi^s_k`, `stable pi_{a,b}`). All 185 values parse; the browser bundle is unchanged.
 - W063 and W065 compare groups instead of strings (`Z/24 + Z/3` equals `Z/8 + Z/3 + Z/3`; `pi^s_3` is resolved to its cell's value); new W066 (values that cannot be compared), W067 (a value that is not a term), E053 (a broken symbol pattern).
 
 ## 2026-12-04 (night) — UX review: a shorter drawer, a visible sphere selector, empty atlases explained
 
-- From a UX review of staging (SPEC §13.9). The drawer puts "In other atlases" right after value and source, grouped by atlas and map, at most three links per atlas with the rest (and every link with nothing recorded about its map) behind "+N more"; notes collapse to title and first sentence; title and Close stay at the top. The drawer of $\pi^s_3$ shrinks from about 4,700 to about 2,200 px. Items are named by title instead of internal id in the drawer and on entry pages, `/open/`, `/refs/`, `/lean/` and technique pages (id as tooltip).
+- From a UX review of staging (SPEC §9.6). The drawer puts "In other atlases" right after value and source, grouped by atlas and map, at most three links per atlas with the rest (and every link with nothing recorded about its map) behind "+N more"; notes collapse to title and first sentence; title and Close stay at the top. The drawer of $\pi^s_3$ shrinks from about 4,700 to about 2,200 px. Items are named by title instead of internal id in the drawer and on entry pages, `/open/`, `/refs/`, `/lean/` and technique pages (id as tooltip).
 - Paged atlases: the sphere selector moves from a clipped table at the bottom of the sidebar to a popover next to the $S^{p,q}$ heading, naming each sphere, with its count of cells with a value as secondary text.
 - `/c2-unstable/` and `/etale/` say that nothing is catalogued yet; home cards count cells with a value (classical unstable 97, not 150) and say "1 result". The grid caption says what the source table covers and links to the conventions; technique pages link to the atlases with the technique highlighted.
 - Phone width: the console folds to one line, legend items wrap (no sideways scroll at 375 px), grid row and column numbers are sticky. Small fixes: no scrollbar on the drawer's value, 𝔾ₘ instead of "G_m" in a technique label, plain labels with Unicode sub- and superscripts (π₃,₂(𝟙)), coordinates in one order in every atlas (group, then sphere; no "row"), one row per open cell on `/open/` with all its bases and no "conjecture conjecture", clearer wording in the Toda table's statement, wild guesses marked ⚂ instead of ‽. Three new Playwright smoke tests (drawer order, sphere selector, phone width).
@@ -1928,16 +1928,16 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
 
 ## 2026-12-04 (night) — the selected cell is kept and carried across atlases
 
-- Explorer (SPEC §13.8): a clicked cell stays framed (orange, light and dark), with its row and column numbers; the selection lives in the URL (`#cell=` with the drawer, `#sel=` without; Escape closes the drawer, Escape again clears). The console's atlas buttons then open the corresponding cell, chosen from the cell's recorded links (round trip first, then the map from the base shown, stabilization before realizations, same value, smallest indices: $\pi^s_3$ goes to $\pi_8(S^5)$), with the drawer if it is open; hovering outlines that cell in the preview. No link, no correspondence. Nothing stored in the browser: the reached-from cell rides in the URL. Unit test for the ranking, Playwright smoke test for the round trip.
+- Explorer (SPEC §9.7): a clicked cell stays framed (orange, light and dark), with its row and column numbers; the selection lives in the URL (`#cell=` with the drawer, `#sel=` without; Escape closes the drawer, Escape again clears). The console's atlas buttons then open the corresponding cell, chosen from the cell's recorded links (round trip first, then the map from the base shown, stabilization before realizations, same value, smallest indices: $\pi^s_3$ goes to $\pi_8(S^5)$), with the drawer if it is open; hovering outlines that cell in the preview. No link, no correspondence. Nothing stored in the browser: the reached-from cell rides in the URL. Unit test for the ranking, Playwright smoke test for the round trip.
 - From the UX review of staging: links to other atlases (drawer and console) now open them over the right base (`?base=C` for $\pi^s_3\to\pi_{3,1}(\mathbb{1})=\mathbb{Z}/24$ instead of "nothing catalogued" over a perfect field; ℝ for real realization; the base shown here for stabilization); a clicked cell's address is in the URL and "Copy link" in the drawer copies it; console previews wait 250 ms of hovering (no accidental previews on the way to the grid) and the heading says "Preview" with the previewed atlas.
 
 ## 2026-12-04 (night) — interpretation notes: framed manifolds, K3, Arf, exotic spheres
 
-- Four **interpretation** notes (SPEC §13.7), shown under "What it means" in the drawer (numerology stays under "Why this number?") and on `/notes/`: Lie groups with their left-invariant framing as generators of the low stems via Pontryagin–Thom (Freed, *Bordism: Old and New*, Lecture 5); Atiyah's K3 argument for $24\nu=0$ (same lecture); the twisted circle and the Arf invariant in stems 1 and 2, leading to the Kervaire invariant and dimension 126 (Mondal 2025, Isaksen–Wang–Xu); exotic spheres, where the numerators of $\zeta(1-2k)$ give $|\Theta^{bp}_{4k-1}|=28, 992, 8128$ while the denominators give the image of J (Kervaire–Milnor as stated by Isaksen–Wang–Xu, Theorem 1.5). All `citation_checked`; log in `docs/VERIFICATION.md`.
+- Four **interpretation** notes (SPEC §3.14), shown under "What it means" in the drawer (numerology stays under "Why this number?") and on `/notes/`: Lie groups with their left-invariant framing as generators of the low stems via Pontryagin–Thom (Freed, *Bordism: Old and New*, Lecture 5); Atiyah's K3 argument for $24\nu=0$ (same lecture); the twisted circle and the Arf invariant in stems 1 and 2, leading to the Kervaire invariant and dimension 126 (Mondal 2025, Isaksen–Wang–Xu); exotic spheres, where the numerators of $\zeta(1-2k)$ give $|\Theta^{bp}_{4k-1}|=28, 992, 8128$ while the denominators give the image of J (Kervaire–Milnor as stated by Isaksen–Wang–Xu, Theorem 1.5). All `citation_checked`; log in `docs/VERIFICATION.md`.
 
 ## 2026-12-04 (night) — notes: why 24, 240, 504, 480, 264
 
-- New item kind **notes** (SPEC §13.7), short explanations attached to cells, shown under "Why this number?" in the drawer and on the new page `/notes/`. Three numerology notes on the image of J in the classical stable stems 3, 7, 11, 15 and 19: the orders $a_n$ and their prime rules ($264=2^3\cdot3\cdot11$), why Bernoulli numbers appear (the e-invariant, Hatcher's *Vector Bundles and K-Theory*, Theorems 4.7 and 4.9), and the link to $\zeta(1-2n)$ ($\zeta(-1)=-1/12$ and 24, Baez's Rankin lecture). The first two `citation_checked`, the third `unverified` (Euler's formula not read at a locator). Same brevity rules as technique summaries (E046, at most 160 words).
+- New item kind **notes** (SPEC §3.14), short explanations attached to cells, shown under "Why this number?" in the drawer and on the new page `/notes/`. Three numerology notes on the image of J in the classical stable stems 3, 7, 11, 15 and 19: the orders $a_n$ and their prime rules ($264=2^3\cdot3\cdot11$), why Bernoulli numbers appear (the e-invariant, Hatcher's *Vector Bundles and K-Theory*, Theorems 4.7 and 4.9), and the link to $\zeta(1-2n)$ ($\zeta(-1)=-1/12$ and 24, Baez's Rankin lecture). The first two `citation_checked`, the third `unverified` (Euler's formula not read at a locator). Same brevity rules as technique summaries (E046, at most 160 words).
 
 ## 2026-12-04 (night) — every cell can be opened
 
@@ -1945,7 +1945,7 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
 
 ## 2026-12-04 (night) — wider tables
 
-- Every atlas's display window grows by one or two steps (SPEC §11a): motivic unstable to $p\le14$, $q\le7$, stems to 4, weight shifts to 4; $C_2$ unstable to $p\le8$, $q\le4$; motivic stable to stem 4 and weights $-5..6$; $C_2$ stable to stem 4 and weights $-6..10$; classical unstable and étale to $n\le10$, $k\le13$; classical stable to stem 21. 5896 cells instead of 2965. New cells beyond the sources stay empty, marked "nothing catalogued"; families and the Freudenthal range fill what they cover (e.g. $\pi_{17}(S^{10})=\mathbb{Z}/240$). The open cells grow from 36 to 45 only because the open family `pi1_s1_gm_open` and the conjecture `af_p1_smash_stable_conjecture` reach more cells. Compressed atlas pages grow by at most about 40% (largest: motivic stable, 77 KB gzipped).
+- Every atlas's display window grows by one or two steps (SPEC §3.11): motivic unstable to $p\le14$, $q\le7$, stems to 4, weight shifts to 4; $C_2$ unstable to $p\le8$, $q\le4$; motivic stable to stem 4 and weights $-5..6$; $C_2$ stable to stem 4 and weights $-6..10$; classical unstable and étale to $n\le10$, $k\le13$; classical stable to stem 21. 5896 cells instead of 2965. New cells beyond the sources stay empty, marked "nothing catalogued"; families and the Freudenthal range fill what they cover (e.g. $\pi_{17}(S^{10})=\mathbb{Z}/240$). The open cells grow from 36 to 45 only because the open family `pi1_s1_gm_open` and the conjecture `af_p1_smash_stable_conjecture` reach more cells. Compressed atlas pages grow by at most about 40% (largest: motivic stable, 77 KB gzipped).
 
 ## 2026-12-04 (night) — technique summaries
 
@@ -1966,7 +1966,7 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
 
 ## 2026-12-04 (night) — site deployed without the write path; server role applied with the switch off
 
-- **Reader contributions and expert votes** (SPEC §14). Every result and every cell has **Add information**: a form prefilled with atlas, cell, base and item, all editable, where a reference and a description suffice. Submissions go to a moderation queue (`/mod/`, behind basic auth) and are listed on `/submissions/` (metadata while pending). In moderation, **Draft with Claude** sends the submission to Claude Opus 5.5, which reads the cited source and proposes a contribution in YAML; the moderator edits, validates (findings and diff) and accepts. A publisher process commits accepted contributions to GitHub and rebuilds the site. Claude calls are capped at $5 per day through a ledger that books the worst case first.
+- **Reader contributions and expert votes** (SPEC §11). Every result and every cell has **Add information**: a form prefilled with atlas, cell, base and item, all editable, where a reference and a description suffice. Submissions go to a moderation queue (`/mod/`, behind basic auth) and are listed on `/submissions/` (metadata while pending). In moderation, **Draft with Claude** sends the submission to Claude Opus 5.5, which reads the cited source and proposes a contribution in YAML; the moderator edits, validates (findings and diff) and accepts. A publisher process commits accepted contributions to GitHub and rebuilds the site. Claude calls are capped at $5 per day through a ledger that books the worst case first.
 - **Expert votes**: ✓ confirm and ⚑ doubt with counts on every entry, family, table value, rule and map rule; one vote per browser (random token, hashed on the server); `/votes/confirmations/` and `/votes/doubts/`; moderators resolve doubts with a public comment.
 - `scripts/apply_contribution.py`: apply a contribution file to `data/atlas.yaml` (canonical position, format, validate). `service/`: web, moderation, drafting, publisher, local dev runner with a fake Claude.
 - Privacy notice and Impressum describe the write path (local storage only after a vote, what is public when, Claude API, e-mail deleted six months after the decision).

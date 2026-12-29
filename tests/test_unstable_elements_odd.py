@@ -1,5 +1,5 @@
 """Generators of the unstable groups at the odd primes 3 to 19 (`unstable_elements_*_primary_*`), against the atlas's values,
-Toda's splitting on even spheres and the stable stems (SPEC §13.53)."""
+Toda's splitting on even spheres and the stable stems (SPEC §6.5)."""
 
 from __future__ import annotations
 

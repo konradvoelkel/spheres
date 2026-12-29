@@ -1,5 +1,5 @@
 """Checks of one item by itself: its expressions, its value as a term, its status, its localization, its Lean fields
-(SPEC §3.1, §13 and §15)."""
+(SPEC §7.1, §1.2 and §7.4)."""
 
 from __future__ import annotations
 
@@ -156,7 +156,7 @@ def _summand(x: dict[str, Any], k: Kind, own: Kind, P: Path) -> Findings:
 
 
 def _exponent(ex: dict[str, Any], k: Kind, P: Path) -> Findings:
-    """An exponent rule's `exponent` (SPEC §2.4.1): a power that compiles and a prime
+    """An exponent rule's `exponent` (SPEC §4.2): a power that compiles and a prime
     that is one; or, for an unnamed bound, no power, no single prime, and `depends_on` naming
     coordinates of the atlas kind."""
     if ex.get("bound") == "unnamed":
@@ -209,7 +209,7 @@ def _map_rule_expressions(r: dict[str, Any], k: Kind, P: Path) -> Findings:
 
 
 def check_terms(A: Atlas, d: dict[str, Any]) -> Findings:
-    """E053 broken symbol patterns; W067 values that are not terms (SPEC §15.2)."""
+    """E053 broken symbol patterns; W067 values that are not terms (SPEC §3.7)."""
     v = d.get("vocabularies") or {}
     for key in ("sheaves", "symbols"):
         for i, sy in items(v, key):
@@ -356,12 +356,12 @@ def check_localization(A: Atlas, d: dict[str, Any]) -> Findings:
     """E034 a localization that is not well placed (completion at a number that is not a prime,
     given on an item and on its base, a base specializing one with another localization, a base
     characteristic that is neither 0 nor a prime); E038 and W039 a completion at η out of place;
-    E035 a p-adic integer Z_p in a value of an item that is not completed at p (SPEC §13.11);
+    E035 a p-adic integer Z_p in a value of an item that is not completed at p (SPEC §4.9);
     E036 `Q` in a value of an item that is not rationalized, E037 a rationalized value with a
-    summand Z, Z/n or Z_p (SPEC §13.20); E047 a value with primes inverted that has torsion at one of
-    them (SPEC §13.41); E081 a map rule's or an implication's localization on a
+    summand Z, Z/n or Z_p (SPEC §4.11); E047 a value with primes inverted that has torsion at one of
+    them (SPEC §2.6); E081 a map rule's or an implication's localization on a
     property that is not an isomorphism, injection or surjection, an inversion, or beside a
-    qualifier (SPEC §13.19)."""
+    qualifier (SPEC §4.10)."""
     for i, b in items(d.get("vocabularies") or {}, "bases"):
         yield from _base_localization(A, b, ("vocabularies", "bases", i))
     for key in ITEM_LISTS:
@@ -382,7 +382,7 @@ NOT_AT_A_PRIME = "completion at a number that is not a prime, or primes inverted
 
 def _not_at_a_prime(loc: Any) -> bool:
     """A completion at a number that is not a prime, or an inversion at a list that is not of distinct
-    primes in increasing order (SPEC §13.41)."""
+    primes in increasing order (SPEC §2.6)."""
     if not isinstance(loc, dict):
         return False
     if loc.get("kind") == "inversion" and isinstance(loc.get("at"), list):
@@ -467,7 +467,7 @@ def _localized_values(
         if t is None:
             continue
         parts = list(T.subterms(t))
-        # a target that is complete at p by its definition (SPEC §13.40) allows ℤ_p like an item completed at p
+        # a target that is complete at p by its definition (SPEC §2.8) allows ℤ_p like an item completed at p
         own = complete_at(kind, target or {})
         padic = {x.p for x in parts if isinstance(x, T.PAdic)} - completed_at
         padic.discard(own or 0)
@@ -504,7 +504,7 @@ def _is_rational(A: Atlas, t: T.Term, P: Path) -> Findings:
 def _is_inverted(
     A: Atlas, t: T.Term, primes: tuple[int, ...], P: Path
 ) -> Findings:
-    """E047: a value with the primes inverted (SPEC §13.41) has no torsion of order divisible by one of them."""
+    """E047: a value with the primes inverted (SPEC §2.6) has no torsion of order divisible by one of them."""
     try:
         nf = T.normalize(T.instantiate(t, _sample(t)), A.voc)
     except (T.TermError, ExprError, KeyError):
@@ -532,7 +532,7 @@ def _sample(t: T.Term) -> dict[str, int]:
 
 
 def _map_localization(it: dict[str, Any], P: Path) -> Findings:
-    """E081 (SPEC §13.19) on a map rule or an entry's implication."""
+    """E081 (SPEC §4.10) on a map rule or an entry's implication."""
     loc = it.get("localization")
     if not loc:
         return
@@ -579,7 +579,7 @@ def _namespace(kind: str) -> str:
 
 
 def check_lean_statements(dom: domain.Domain, d: dict[str, Any]) -> Findings:
-    """E071: an entry whose Lean status is tracked has a statement (SPEC §15.5)."""
+    """E071: an entry whose Lean status is tracked has a statement (SPEC §8.4)."""
     blocks, skipped = L.blocks(dom, d)
     have = {b.entry for b in blocks if b.entry}
     why = dict(s.split(": ", 1) for s in skipped)

@@ -1,4 +1,4 @@
-"""Families whose bounds are templates in their parameters (SPEC §2.3.1)."""
+"""Families whose bounds are templates in their parameters (SPEC §3.4)."""
 
 from __future__ import annotations
 
@@ -137,7 +137,7 @@ def test_the_image_of_j_is_a_cyclic_summand_of_every_known_stem() -> None:
 def test_a_bound_does_not_hide_a_value_carried_by_an_isomorphism() -> None:
     """Konrad, 2026-12-06: pi_25(S^2) showed "?" (a family with the bound Z/15) beside pi_25(S^3) = Z/210, though
     the Hopf isomorphism carries the value across. A valueless candidate ranks after every candidate with a value
-    (SPEC §2.4); the bound stays beside it."""
+    (SPEC §4.1); the bound stays beside it."""
     from atlas.kinds import cell_key
 
     d = minimal()

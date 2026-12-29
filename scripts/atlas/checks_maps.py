@@ -1,5 +1,5 @@
 """Checks across cells: what maps, direct sums and base rules say against the values of the cells they join
-(SPEC §2.4.2, §13.12, §13.19 and §13.29)."""
+(SPEC §4.3, §4.8, §4.10 and §4.13)."""
 
 from __future__ import annotations
 
@@ -84,7 +84,7 @@ CONSTRAINTS = frozenset(
 
 
 def check_map_constraints(A: Atlas, d: dict[str, Any]) -> Findings:
-    """Map rules that say `nonzero`, `image_in` (SPEC §13.12), `injective` or `surjective`, against the cells they join.
+    """Map rules that say `nonzero`, `image_in` (SPEC §4.8), `injective` or `surjective`, against the cells they join.
 
     E050 a multiple that is not positive on a cell of the region; E085 a nonzero map with a zero
     source or target, or with an entry saying the map is zero there, and an image in n·B (n > 1)
@@ -233,7 +233,7 @@ def check_maps_agree(A: Atlas) -> Findings:
     """W065: two cells joined by a proved, unqualified isomorphism carry different values, or
     an ℓ-completion's target cell does not hold the completion of its source cell's value. An
     isomorphism after localization compares both values brought to that localization (SPEC
-    §13.19); an integral one is preferred where both hold."""
+    §4.10); an integral one is preferred where both hold."""
     try:
         table = A.base_table()
     except (ExprError, KeyError):
@@ -293,7 +293,7 @@ def _edge_agrees(
 
 
 def check_direct_sums(A: Atlas) -> Findings:
-    """W065 (SPEC §2.4.2): a cell in the region of a direct-sum rule holds a value other than the
+    """W065 (SPEC §4.3): a cell in the region of a direct-sum rule holds a value other than the
     sum of its summands' values; W066 where the two cannot be compared. Both come from the base
     candidates (entries, tables, families, isomorphism and vanishing rules), never from transport."""
     rules = [
@@ -348,7 +348,7 @@ def _sum_agrees(A: Atlas, table: Table, r: dict[str, Any], P: Path) -> Findings:
 
 
 def check_base_rules(A: Atlas) -> Findings:
-    """W065 for base rules (SPEC §13.29): where a target base holds its own value at the rule's
+    """W065 for base rules (SPEC §4.13): where a target base holds its own value at the rule's
     localization (from an entry, table, family or rule, not carried), it agrees with the value the
     rule reads on its source base."""
     rules = [
@@ -412,7 +412,7 @@ def _carried_agrees(
                 )
 
 
-# ---- exact sequences (SPEC §13.33)
+# ---- exact sequences (SPEC §3.12)
 
 
 def check_sequences(A: Atlas, d: dict[str, Any]) -> Findings:

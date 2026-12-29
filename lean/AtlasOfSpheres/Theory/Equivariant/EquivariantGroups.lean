@@ -6,7 +6,7 @@ import AtlasOfSpheres.Theory.Equivariant.Equivariant
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three. For the atlases `c2_su` and `c2_sp`
-(SPEC §13.57).
+(SPEC §2.15).
 
 A group `G` with an automorphism `θ`, `θ ∘ θ = id`, is a `C₂`-space with a fixed base point `1`
 (`GroupInvolution`, `GroupInvolution.Space`). Its homotopy groups are those of the representation

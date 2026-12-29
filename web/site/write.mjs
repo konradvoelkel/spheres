@@ -50,7 +50,7 @@ if (READING_LIST) cpSync(READING_LIST_FILE, join(OUT, "contribute/reading-list.j
 mkdirSync(join(OUT, "data"), { recursive: true });
 cpSync(DATA_DIR, join(OUT, "data"), { recursive: true });
 for (const f of ["cells.schema.json", "page.schema.json"]) cpSync(join(ROOT, "schema", f), join(OUT, "data", f));
-// the Ext tables, as the repository has them (SPEC §13.38)
+// the Ext tables, as the repository has them (SPEC §6.1)
 mkdirSync(join(OUT, "data/ext"), { recursive: true });
 for (const f of [
   ...new Set(Object.values(EXT_FILES)),
@@ -83,7 +83,7 @@ writeFileSync(
 mkdirSync(join(OUT, ".well-known"), { recursive: true });
 writeFileSync(join(OUT, ".well-known/security.txt"), securityTxt(ORIGIN, REPO));
 // /llms.txt (llmstxt.org): where programs and agents find the data, rather than scraping the pages
-// (SPEC §13.26). It promises /stem/<k>/ for every k of a range: the stems are that range, without a
+// (SPEC §10.2). It promises /stem/<k>/ for every k of a range: the stems are that range, without a
 // gap (checked below).
 export const STEM_KS = [...STEM_PAGE.keys()].sort((x, y) => x - y);
 // the pages that may be indexed (the last may be noindex)

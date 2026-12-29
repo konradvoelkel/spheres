@@ -34,7 +34,7 @@ Searched for and **not found**: a motivic Weiss calculus (there are an equivaria
 
 SL_∞/SL_n and Sp_∞/Sp_{2n} have one sphere as a cell in every, or every second, degree. The stems 0, 1 and 2 are known, so three sheaves from the bottom are within reach for all n at once. The stems 0 and 1 are used up in `motivic-groups-proofs.md` §4 and §7.
 
-- **Done**: π_{2m+2}(Sp_{2m}) for m ≥ 2 in weights ≥ 2m+3, and π_{n+1}(SL_n) for n ≥ 4 in weights ≥ n+3, the lowest weights over fields with a quadratically closed subfield: [`motivic-groups-metastable.md`](motivic-groups-metastable.md), in the atlas (SPEC §13.60).
+- **Done**: π_{2m+2}(Sp_{2m}) for m ≥ 2 in weights ≥ 2m+3, and π_{n+1}(SL_n) for n ≥ 4 in weights ≥ n+3, the lowest weights over fields with a quadratically closed subfield: [`motivic-groups-metastable.md`](motivic-groups-metastable.md), in the atlas (SPEC §5.7).
 - **Done, one weight further**: SL_n in weights n+2 to n and Sp_{2m} in weight 2m+2, over fields with an algebraically closed subfield: [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md).
 - **Done, lower weights**: π_n(SL_n) in all weights ≤ n, π_3(SL_2) = π_3(S^{3,2}) in weights ≤ 3, and π_{n+1}(SL_n) in weights n−1 and n−2; π_{2m+1}(Sp_{2m}) in weights 2m+3 to 2m−2 and π_{2m+2}(Sp_{2m}) in weights 2m+1 to 2m−1: [`motivic-groups-lower-weights.md`](motivic-groups-lower-weights.md).
 - **Done, small rank**: π_4(SL_3) and π_4(S^{3,2}) in all weights ≥ 1, as the 2-stem of S^{7,4} is stable: [`motivic-groups-small-rank.md`](motivic-groups-small-rank.md).

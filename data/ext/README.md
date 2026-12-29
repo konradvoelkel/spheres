@@ -1,7 +1,7 @@
 # The tables of Ext and of the stems: where each comes from
 
 44 files: computed by the atlas, cut from published data, or copied from papers. **None is edited by hand.** The programs' docstrings say what a table means; the fields at the top of each JSON file name its program, its range and its sources. Most files have a test in `tests/`.
-How the tables are used: `SPEC.md` §13.38 and after.
+How the tables are used: `SPEC.md` §6.1 and after.
 
 The site does not need any of the programs below: it reads these files. They matter only if a table is to be extended or checked.
 
@@ -83,10 +83,10 @@ Download the record from Zenodo by hand and unpack it into a folder. All are und
 
 The pages that show them, and the rules for what a page may say: `SPEC.md`, in the sections named here. A bare § is a section of it.
 
-### The steps of a computation (SPEC §13.38)
+### The steps of a computation (SPEC §6.1)
 
 - **Bounds from longer differentials.** `scripts/tables/ext_bounds.py` derives which differentials are forced from published tables (d₂, d₃ to stem 90), the cofibre of τ by the atlas's program `algnov` (compared with the published table in every run), the weights
-  of the large table and the unit map of tmf, and writes `data/ext/stem-bounds-2.json`; the site shows the column with tmf. They are the atlas's conclusion (§13.43), and the pages say so; the argument, its tests and what it depends on:
+  of the large table and the unit map of tmf, and writes `data/ext/stem-bounds-2.json`; the site shows the column with tmf. They are the atlas's conclusion (§5.5), and the pages say so; the argument, its tests and what it depends on:
   `research/stem-bounds.md`. They determine no group.
 - **The large table**: Ext over ℂ far beyond $t=60$, computed with the atlas's fork of `sseq` (`cmot`): `data/ext/motivic-c-large.csv.gz`, with the counts per stem in `large-2.json`. `scripts/tables/ext_large.py` writes both and compares every bidegree at τ = 1 with the published
   classical table. The published d₂ (Zenodo 8021736) enters only as the number of classes it leaves in a stem. `/ext/large/` has the download, an overview chart and the bounds.
@@ -104,12 +104,12 @@ The pages that show them, and the rules for what a page may say: `SPEC.md`, in t
 - **Names.** `scripts/tables/ext_names.py` matches the classes with the published chart data of Isaksen–Wang–Xu: all identifications that respect degree, torsion and the products with $h_0,h_1,h_2$. A class gets a name (or a sum of names) if all of them agree on it, up to
   multiples of τ and classes killed by a smaller power of τ (`data/ext/names-c-2.json`); else a product that is exactly that class; else none, and its place stands for it.
 
-### The odd primes (SPEC §13.47)
+### The odd primes (SPEC §6.3)
 
 - **File.** `data/ext/adams-novikov-P.json`, written by `scripts/tables/odd_prime_tables.py`: a row per class of filtration $s\ge2$ with its products by $p$, $\alpha_1$, $\beta_1$, the groups, and the published differentials with their sources. The line $s=1$ is the image
   of $J$ and is stated as a formula. Names only where Miller–Ravenel–Wilson's Theorem 2.6 fixes the class up to a unit, and for its products with $\alpha_1$ and $\beta_1$.
 
-### The stable stems: generators, products, reasons (SPEC §13.52)
+### The stable stems: generators, products, reasons (SPEC §6.4)
 
 - **Stems 1 to 29 at 2, computed here.** `scripts/tables/low_stems.py` writes `data/ext/low-stems-2.json` from our own tables (Ext over ℂ with its weights, the differentials of the cofibre of τ): which classes survive, the columns under multiplication by $h_0$, the products by
   $h_1$ and $h_2$. The program stops if a differential is undecided. The columns are the 2-primary groups of the atlas, but for one hidden extension by 2 in stem 23 ($4\nu\bar\kappa=\eta^3\bar\kappa$).
@@ -120,10 +120,10 @@ The pages that show them, and the rules for what a page may say: `SPEC.md`, in t
 - **Stems 62 to 92, the same way.** `stable_elements_62_to_92`, without the stems 85 and 86, whose groups are not known; $\pi^s_{61}=0$. The page is older than the computations of Lin, Wang and Xu: seven classes in the stems 70, 71, 84 and 90 to 92 are left out, as they do not survive
   there, and then the columns are the groups of the atlas. At 3 and 5 the names are those of Ravenel's tables A3.4 and A3.5, with Toda's $\lambda$ in stem 68.
 
-### Ext over ℝ (SPEC §13.58)
+### Ext over ℝ (SPEC §6.2)
 
 - **The printed tables**, `/ext/motivic-r/`, file `data/ext/motivic-r-belmont-isaksen.json`, typed by hand: differentials and hidden extensions as Belmont and Isaksen print them (arXiv 2001.03606v1, Tables 4, 5, 7, 8 and 12 to 17), first the ρ-Bockstein spectral sequence from Ext over ℂ to Ext over ℝ,
-  then the Adams spectral sequence; classes in TeX, with the paper's names. No $E_\infty$ page: the paper has it only as charts (§13.38). No value of the atlas rests on the tables. `tests/test_motivic_r_tables.py` computes the degree of every monomial and compares it with the printed place, and the target with
+  then the Adams spectral sequence; classes in TeX, with the paper's names. No $E_\infty$ page: the paper has it only as charts (§6.1). No value of the atlas rests on the tables. `tests/test_motivic_r_tables.py` computes the degree of every monomial and compares it with the printed place, and the target with
   what the differential or extension asks for; it found the misprint `belmont_isaksen_table_7_tau_power`.
 - **Computed again.** `scripts/tables/ext_motivic_r.py` computes a minimal resolution over the ℝ-motivic Steenrod algebra to stem + filtration 45 and coweight 13; `data/ext/motivic-r-2.json` keeps the ρ-Bockstein differentials by degree. `tests/test_ext_motivic_r.py` checks the Adem relations on
   $H^*((B\mu_2)^3)$, the resolution modulo ρ against our table over ℂ, and all rows of Tables 4, 5, 7 and 8. The comparison is by degree. The other direction: all 621
@@ -143,7 +143,7 @@ The pages that show them, and the rules for what a page may say: `SPEC.md`, in t
   The file lists the groups that stay possible; a group is entered if it is the only one (`r_stems_adams_8_11`, 46 cells). Three arguments apply to single cells of degree 11, one of them with $C_2$-equivariant K-theory. Blind test: of the 95 known groups in Milnor–Witt degrees 4 to 11 none is excluded, and 92 are
   the only possibility.
 
-### Ext over $C_2$ (SPEC §13.58)
+### Ext over $C_2$ (SPEC §6.2)
 
 - **The part of the negative cone**, `/ext/c2/`, file `data/ext/c2-2.json`: `scripts/tables/ext_c2.py` applies $\operatorname{Hom}(-,NC)$ to the minimal resolution over the ℝ-motivic Steenrod algebra to stem + filtration 60; its docstring has the argument in five steps. A row is a class $x$ with
   $\rho x=0$ in stems 0 to 30 and coweights −9 to 13, with the number $r$ of its quotients $x,x/\rho,\dots,x/\rho^{r-1}$, the target of $d_r(x/\rho^r)$, and the products with $h_0$ and $h_1$. `counts` has the number of classes over ℝ and of the negative cone in each stem to 25 and coweight to 12.

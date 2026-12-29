@@ -1,4 +1,4 @@
-/* The subnavigation of /open/, /lean/, /notes/ and /corrections/ (Konrad, 2026-12-06; SPEC §13.22): the console's buttons as
+/* The subnavigation of /open/, /lean/, /notes/ and /corrections/ (Konrad, 2026-12-06; SPEC §9.12): the console's buttons as
    plain links to the page's sections, below the main menu. Only a row of sister pages (GROUPS in web/site/frame.mjs) marks the current one. */
 nav.lcars.subnav {
   margin: 0.2rem 0 0.8rem;
@@ -53,7 +53,7 @@ nav.lcars.subnav .lc:active span + span {
     font-size: 0.85em;
   }
 }
-/* Beside the page on a wide screen (Konrad, 2026-12-16; SPEC §13.31): the sections stay in view, one under the other. */
+/* Beside the page on a wide screen (Konrad, 2026-12-16; SPEC §9.14): the sections stay in view, one under the other. */
 @media screen and (min-width: 64rem) {
   main.sided {
     max-width: 80rem;
@@ -128,7 +128,7 @@ nav.lcars.subnav .lc:active span + span {
     display: none;
   }
 }
-/* Items of a long list, each a line that links the item's page (/notes/, /maps/; SPEC §13.50). */
+/* Items of a long list, each a line that links the item's page (/notes/, /maps/; SPEC §9.15). */
 .item-lines {
   list-style: none;
   padding: 0;

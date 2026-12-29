@@ -1,4 +1,4 @@
-"""Citation roles and a table cell's own sources (SPEC §13.10)."""
+"""Citation roles and a table cell's own sources (SPEC §3.10)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Status `announced` (SPEC §2.2.1): stated without a published proof, ranked below proved."""
+"""Status `announced` (SPEC §5.1): stated without a published proof, ranked below proved."""
 
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 """What the typed domain, the engine and the checks share about values: the levels of an atlas kind, the vocabulary of
-terms, and the templates of a family's value (SPEC §15.2, §2.3)."""
+terms, and the templates of a family's value (SPEC §3.7, §3.3)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from typing import Any
 from . import terms as T
 from .expr import compile_expr
 
-# map-rule and implication properties that may hold only after localization (SPEC §13.19)
+# map-rule and implication properties that may hold only after localization (SPEC §4.10)
 LOCALIZABLE_PROPS = ("iso", "injective", "surjective", "split_surjective")
 MOTIVIC_KINDS = {
     "motivic_unstable",

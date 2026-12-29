@@ -1,5 +1,5 @@
 // /corrections/ (called Dissent until 2026-12-23): the atlas's own corrections, what is open, the corrections of papers as a table, the
-// other entries (SPEC §13.14); a page per entry with its argument (§13.50); /dissent/ forwards.
+// other entries (SPEC §5.8); a page per entry with its argument (§9.15); /dissent/ forwards.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { blocks, esc, inline } from "../../lib/md.mjs";

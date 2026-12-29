@@ -1,4 +1,4 @@
-// The data of a grid for the explorer in the browser, in two kinds of pieces (SPEC §13.23): the grid itself, with only what
+// The data of a grid for the explorer in the browser, in two kinds of pieces (SPEC §9.13): the grid itself, with only what
 // a cell shows, and the details that the drawer adds (links, guesses, notes, the source of each value). Formulas are typeset
 // once per piece and named by their index in its `html`.
 import { counts, orderText, parseState } from "../assets/grid-core.js";
@@ -19,7 +19,7 @@ import { citeInline } from "./sources.mjs";
 import { allItems } from "./templates.mjs";
 import { plainLabel } from "./text.mjs";
 
-// The generators of a group, where the atlas has them (SPEC §13.52, §13.53).
+// The generators of a group, where the atlas has them (SPEC §6.4, §6.5).
 const gens = (atlas, c, base) =>
   atlas === "classical_stable" && base === "integral"
     ? generatorsLine(c.source.k)
@@ -168,7 +168,7 @@ export function coordsOf(a, c) {
 
 /** What is said of the order of an open value, as HTML, in a list; an empty list without it. */
 const orderOf = ({ order }, id) => (order ? [inline(orderText(order), id)] : []);
-/** The bounds of an open value (SPEC §2.3.1): [contains, surjects onto] as formula indices, the note as HTML, 1 for
+/** The bounds of an open value (SPEC §3.4): [contains, surjects onto] as formula indices, the note as HTML, 1 for
  *  `nonzero`, and the order as HTML where one is stated. */
 function boundsOf({ contains, surjects_onto: onto, note, nonzero, order }, id, h) {
   const indices = (xs) => (xs || []).map((x) => h(x, `bounds of ${id}`));
@@ -245,7 +245,7 @@ class Details {
     const own = [...notesFor(a.id, c.target, c.source), ...problemsFor(a.id, c.target, c.source)];
     const viaSuspension = suspensionNotes(c, own);
     for (const id of [...own, ...viaSuspension]) this.notes.add(id);
-    // What a rule says about the cell without giving a value (an exponent, SPEC §2.4.1): [rule, text, status, bases].
+    // What a rule says about the cell without giving a value (an exponent, SPEC §4.2): [rule, text, status, bases].
     const constraints = (c.constraints || []).map((k) => [k.rule, k.text, k.status, k.bases]);
     for (const [rule] of constraints) this.used.add(rule);
     const errata = errataFor(a.id, c.target, c.source);
@@ -310,7 +310,7 @@ class Details {
       ...(cand.citations ? { ct: citeInline(cand.citations, id) } : {}),
       ...(cand.localization ? { lz: locMark(cand.localization), lzn: this.text(locNote(cand.localization, id)) } : {}),
       ...shownExtras(s, h),
-      // the value as an explicit finitely generated group, for the coefficients view (SPEC §13.15)
+      // the value as an explicit finitely generated group, for the coefficients view (SPEC §9.9)
       ...(s.fg ? { fg: s.fg } : {}),
       ...(cand.bounds ? { bd: boundsOf(absorbed(cand.bounds, cb), id, h) } : {}),
       // [ℤ/N, its summands by prime, the items whose bounds it combines]; the bounds one by one stay under "All values
@@ -318,7 +318,7 @@ class Details {
       ...(cb ? { cb: [h(cb.latex, "combined bound"), h(cb.parts, "combined bound"), cb.by] } : {}),
       tp: techniques(true),
       tc: techniques(false),
-      // every other value known on this cell and base, best first (SPEC §13.11: no value is dropped)
+      // every other value known on this cell and base, best first (SPEC §4.9: no value is dropped)
       ...(s.others
         ? {
             al: s.others.map((o) =>
@@ -513,11 +513,11 @@ export function gridData(a, pg) {
     techniques: Object.keys(techniques),
     req: REQ,
     baseLabels: Object.fromEntries(a.bases.map((b) => [b, plainLabel(bases[b].label)])),
-    // the coefficients view (SPEC §13.15): the primes offered, and the characteristic each base fixes ([exact, at least])
+    // the coefficients view (SPEC §9.9): the primes offered, and the characteristic each base fixes ([exact, at least])
     primes: ATLAS_PRIMES.get(a.id),
     chars: Object.fromEntries(a.bases.map((b) => [b, baseChar(b)])),
     // a base that is the p-completion of the atlas's unlocalized base shows that base's values completed where it has
-    // none of its own (SPEC §13.21; the 2-primary base of the classical atlases): {base: [from, p]}
+    // none of its own (SPEC §4.12; the 2-primary base of the classical atlases): {base: [from, p]}
     fill: fillBases(a),
     // the page of the cell's sphere or stem, for the drawer (group pages, SEO audit 2026-12-07)
     ...(groupPages(a) ? { gp: groupPages(a) } : {}),

@@ -53,7 +53,7 @@ export const ONLY_CHROMIUM = "reads the clipboard or the fonts used, which only 
 // GitHub's runner are wider, and there 706 to 744 px failed seven times with nothing wrong (research/fast-ci.md §2).
 export const FIRST_SCREEN = 780;
 
-// ---------- write path (SPEC §14); local dev server only ----------
+// ---------- write path (SPEC §11); local dev server only ----------
 export const LIVE = !!process.env.SMOKE_BASE_URL;
 
 // The marks "proved in Lean" come from the axiom audit (build/lean-audit.json, written by the Lean build; the build copies

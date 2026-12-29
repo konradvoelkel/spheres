@@ -1,4 +1,4 @@
-// How far each atlas is, and the Lean proofs over time, as SVG drawn at build time (SPEC §13.35).
+// How far each atlas is, and the Lean proofs over time, as SVG drawn at build time (SPEC §9.16).
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { esc, inline } from "../lib/md.mjs";

@@ -1,4 +1,4 @@
-// Contributions (SPEC §14): "Add information" and "Report a mistake", two links to the same form.
+// Contributions (SPEC §11): "Add information" and "Report a mistake", two links to the same form.
 import { esc } from "../lib/md.mjs";
 import { WRITE } from "./config.mjs";
 

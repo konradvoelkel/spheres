@@ -7,7 +7,7 @@ import AtlasOfSpheres.Theory.KTheory.GrothendieckWittHigher
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three. The sheaves `𝐊^Q_n` of the atlases of
-motivic spaces and split groups (SPEC §13.54).
+motivic spaces and split groups (SPEC §2.13).
 
 * `freeK R n = K_{n+1}(R)`, by free modules: Quillen's group `K_{n+1}` of the exact category of
   based free `R`-modules of finite rank with split exact sequences (`BasedFree`, `QuillenK`), a functor of

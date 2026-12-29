@@ -64,7 +64,7 @@ renders the static site (one module per subject in `web/site/`, the browser's pa
 cite them in a pull request.
 
 Please keep to what is there: ruff and mypy `strict` for Python, prettier for JavaScript
-(`npm run format` writes it, `./check.sh` compares) and its style for CSS, contracts on the pure core (`SPEC.md` §15), no
+(`npm run format` writes it, `./check.sh` compares) and its style for CSS, contracts on the pure core (`SPEC.md` §7.4), no
 request to another server from the site, no new dependency without a reason in the pull request (every dependency
 is pinned, and `THIRD_PARTY_NOTICES.md` and `service/requirements.txt` are regenerated from the lockfiles). Changes
 to lockfiles, workflows or the build are read line by line before a merge, so keep them in a pull request of their

@@ -1,4 +1,4 @@
-// The Ext tables (data/ext/, SPEC §13.38) as the pages use them: the classes, the classes of a stem, the group beside them.
+// The Ext tables (data/ext/, SPEC §6.1) as the pages use them: the classes, the classes of a stem, the group beside them.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
