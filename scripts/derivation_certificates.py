@@ -4,8 +4,8 @@
     uv run python scripts/derivation_certificates.py --write    # writes it
     uv run python scripts/derivation_certificates.py --counts   # which kinds of derivation there are, and how much rests on each
 
-Two kinds have certificates. The isomorphism rule `classical_hopf_iso`, π_i(S²) ≅ π_i(S³) for i ≥ 3; and, for a first
-batch of items (`BATCH`), the values of a family or of a vanishing rule over the classical spheres: one lemma for each
+Two kinds have certificates. The isomorphism rule `classical_hopf_iso`, π_i(S²) ≅ π_i(S³) for i ≥ 3; and, for the
+items of `BATCH`, the values of a family or of a vanishing rule over the classical spheres: one lemma for each
 value, the statement of the item at its numbers. The program
 reads the engine's candidates, not the rule: what it writes is what the atlas derived, and Lean finds out whether the rule
 gives it. The check and its proof are in lean/AtlasOfSpheres/Theory/Derivations/IsomorphismRule.lean.
@@ -39,8 +39,15 @@ OUT = ROOT / "lean/AtlasOfSpheres/Derived/HopfIsomorphism.lean"
 RULE = "classical_hopf_iso"
 WIDTH = 100
 VALUES = ROOT / "lean/AtlasOfSpheres/Derived/ClassicalValues.lean"
-# the items whose values have a lemma so far, all proved in Lean: research/derivation-certificates.md §5
-BATCH = ("classical_vanishing", "serre_stem_1")
+# the items whose values have a lemma, all proved in Lean: the families and the vanishing rule over the classical
+# spheres that are (research/derivation-certificates.md §4)
+BATCH = (
+    "classical_degree",
+    "classical_vanishing",
+    "pi_i_s1_vanishing",
+    "serre_stem_1",
+    "serre_stem_2",
+)
 
 
 # the tactic that the generated files share
@@ -276,7 +283,8 @@ import AtlasOfSpheres.Theory.Derivations.IsomorphismRule
 
 The atlas shows these {count} groups because a statement about a whole family of spheres or a whole
 region says so. Each lemma is that statement at its numbers: `n3_i4` is $`\\pi_4(S^3)`. The
-statements used ({items}) are proved, so no lemma rests on a `sorry`.
+statements used are proved, so no lemma rests on a `sorry`:
+{items}.
 -/
 
 namespace AtlasOfSpheres.Derivation.ClassicalValues
@@ -292,7 +300,10 @@ def render_values(found: tuple[Cited, ...]) -> str:
     head = VALUES_HEAD.replace("\\\\", "\\")
     for k, v in (
         ("count", str(len(found))),
-        ("items", ", ".join(f"`{x}`" for x in sorted({f.item for f in found}))),
+        (
+            "items",
+            ",\n".join(f"`{x}`" for x in sorted({f.item for f in found})),
+        ),
         ("at_numbers", AT_NUMBERS),
     ):
         head = head.replace(f"{{{k}}}", v)

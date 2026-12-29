@@ -76,17 +76,21 @@ Two parts are common to several kinds:
 - **Refused**, in `tests/test_derivation_certificates.py`: a wrong derived group; a step from the wrong premise; and a wrong group in the cited claim *and* in what follows from it. The last one passes the check, as it must, and fails where the cited claim is compared with the
   statement of the atlas. The test runs Lean only with `LEAN=1`. Smaller refused examples are in `IsomorphismRule.lean` and are checked in every Lean build.
 
-**Lemmas for single values** (the start of package 1): `lean/AtlasOfSpheres/Derived/ClassicalValues.lean` has one lemma for each of 177 values of `serre_stem_1` (88) and `classical_vanishing` (89), up to $S^{90}$.
-On 161 of these cells no table or entry has a value. A lemma is the statement of the item at its numbers, so no list and no check function is needed; all 177 rest on the three standard axioms only. The module builds in 2.5 s with its imports loaded from the cache.
-The 90th cell of the vanishing rule is $\pi_0(S^1)$, which is not a group and has no statement.
+**Lemmas for single values** (package 1, the classical spheres): `lean/AtlasOfSpheres/Derived/ClassicalValues.lean` has one lemma for each of 444 values of `classical_degree` (90), `classical_vanishing` (89),
+`pi_i_s1_vanishing` (89), `serre_stem_1` (88) and `serre_stem_2` (88), up to $S^{90}$. These are all the proved families and vanishing rules over the classical spheres with integral values. On 400 of the cells no table or entry has a value. A lemma is the
+statement of the item at its numbers, so no list and no check function is needed; all 444 rest on the three standard axioms only.
+
+**Cost**, measured on the module alone with the library built: 3.7 s and 3.6 GB at the peak, of which loading the imports is 2.0 s and 3.4 GB. So a lemma costs about 4 ms.
+
+**Left out:** $\pi_0(S^1)$, which the vanishing rule covers and which is not a group; and the rational values of `serre_rational_unstable_q` and `_zero`, which are localized (`Value` has no rational vector space).
 
 ## 5. The order of work
 
 Each package ends with a certificate, a test with wrong ones, and a new row for "built" above.
 
-1. **Families and vanishing regions, where the item is proved** (1,208 values). One lemma for each value, not one for all, so that Lean shows for each one whether it is proved. 177 are built (§4). Next the other 267 classical ones
-   (`classical_degree`, `serre_stem_2`, `pi_i_s1_vanishing`), then the $C_2$ and the motivic ones, whose statements need their own `Claim`.
-2. **The other families and vanishing regions with a statement** (6,112 more integral values). The same program; these inherit the `sorry` of their item. Whether so many theorems are worth the build time is decided by the measurement in 1; the alternative is one list for each item, as in §4.
+1. **Families and vanishing regions, where the item is proved** (1,208 values). One lemma for each value, not one for all, so that Lean shows for each one whether it is proved. The classical spheres are built (§4). Next the
+   $C_2$ and the motivic values, and 36 of $\operatorname{SO}(2)$ and one classical stable one: their statements speak of other groups and need their own `Claim`.
+2. **The other families and vanishing regions with a statement** (6,112 more integral values). The same program; these inherit the `sorry` of their item. At 4 ms a lemma, as measured in §4, this is under half a minute, if their statements are as cheap to apply; the alternative is one list for each item, as in §4.
 3. **Transport along one proved map rule**, starting with `freudenthal_iso` (3,516 values, classical unstable to stable). `Claim` then has to speak of cells of several atlases.
 4. **Chains**: the conclusion of one step is a premise of the next. A list of steps in which each may use earlier ones replaces the two lists of §4.
 5. **Sums and normal forms** (`rule_sum`), with the normal form of `Value`.

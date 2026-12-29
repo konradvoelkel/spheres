@@ -15,6 +15,7 @@ import derivation_certificates as D
 import pytest
 from atlas import domain
 from atlas import terms as T
+from atlas.candidates import valueless
 from atlas.engine import Engine
 from conftest import minimal, real_atlas
 
@@ -99,6 +100,20 @@ def test_only_a_half_line_is_a_region() -> None:
             D.least(where)
 
 
+def test_every_proved_classical_item_has_its_lemmas(engine: Engine) -> None:
+    proved = set((D.ROOT / "lean/proved.txt").read_text("utf-8").split())
+    assert set(D.BATCH) == {
+        c.origin_id
+        for c in engine.base_candidates()
+        if c.atlas == "classical_unstable"
+        and c.origin in ("family", "rule_vanishing")
+        and c.origin_id in proved
+        and not valueless(c)
+        # a localized value (over ℚ, say) is not a `Value`
+        and not c.localization
+    }
+
+
 def test_a_lemma_for_every_value_of_the_batch(engine: Engine) -> None:
     proved = set((D.ROOT / "lean/proved.txt").read_text("utf-8").split())
     assert set(D.BATCH) <= proved, (
@@ -136,12 +151,24 @@ def test_lean_refuses_wrong_values(engine: Engine, tmp_path: Path) -> None:
         zero.item,
         "⟨inferInstance, by at_numbers classical_vanishing 3 3⟩",
     )
-    for bad, at in (
+    # for each of the other items, one value with another group
+    spoiled = [
         (other, f"n{first.claim.n}_i{first.claim.i}"),
         (outside, "n3_i3"),
+    ]
+    for item, wrong in (
+        ("classical_degree", T.Zero()),
+        ("pi_i_s1_vanishing", FOUR),
+        ("serre_stem_2", FOUR),
     ):
-        text = D.render_values((zero, bad))
-        code, out = run_lean(text, tmp_path / "v.lean")
+        x = next(f for f in found if f.item == item)
+        bad = replace(x, claim=replace(x.claim, value=wrong))
+        spoiled.append((bad, f"n{x.claim.n}_i{x.claim.i}"))
+    texts = [D.render_values((zero, bad)) for bad, _ in spoiled]
+    files = [tmp_path / f"v{k}.lean" for k in range(len(texts))]
+    with ThreadPoolExecutor(2) as pool:
+        results = list(pool.map(run_lean, texts, files))
+    for text, (code, out), (_, at) in zip(texts, results, spoiled, strict=True):
         assert code != 0 and places(text, out) == {at}, out
 
 
