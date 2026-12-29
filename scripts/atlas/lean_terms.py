@@ -222,6 +222,16 @@ RING_GROUP_LEAN = {
     "Hmot": "MotivicCohomologyGroup {k} #0 #1",
     "KMW_naive": "↥(MilnorWittK.degree {k} #0)",
 }
+# symbols that are rational by their name, read only in a rationalized item, where the group is tensored with ℚ: the
+# Adams weight #0 piece of K_{#1} ⊗ ℚ is by the vocabulary the rational motivic cohomology H^{2·#0 − #1}(−, ℚ(#0))
+RATIONAL_SYMBOL_LEAN = {
+    "KadamsQ": "MotivicCohomologyGroup {k} (2 * #0 - #1) #0",
+}
+# groups that may be infinitely divisible in part, so that their ℓ-completion is not the tensor product with ℤ_ℓ: in a
+# value of the completed sphere they stand completed ℓ-adically, lim A/ℓⁿ
+ADICALLY_COMPLETED = frozenset({"Hmot"})
+# the Witt sheaf of symmetric bilinear forms, with no assumption on 2 (Interface/EtaPeriodic.lean)
+W_CHAR_TWO = "BilinearWittSheaf {k}"
 # the atlas's Lean namespace and folder
 FOLDER = {
     "motivic_unstable": "Unstable",
@@ -1506,6 +1516,8 @@ def group(t: T.Term, ctx: Ctx) -> str:
             raise Unexpressible("Q outside a rationalized item", "localized")
         case T.PAdic(p) if ctx.loc == ("completion", p) or ctx.complete == p:
             return f"ℤ_[{p}]"
+        case T.Sym() if ctx.sphere and ctx.loc and t.id in ADICALLY_COMPLETED:
+            return f"AdicCompletion (Ideal.span {{({ctx.loc[1]} : ℤ)}}) ({_symbol(t, ctx)})"
         case T.Sym() | T.Compl() if ctx.loc:
             raise Unexpressible(
                 "a symbol or completion inside a localized value", "localized"
@@ -1611,6 +1623,8 @@ def sheaf(t: T.Term, ctx: Ctx) -> str:
 
 
 def _symbol_sheaf(t: T.Sym, ctx: Ctx) -> str:
+    if t.id == "W" and ctx.base == "char2_field":
+        return _fill(W_CHAR_TWO, t.idx, ctx)
     if t.id in SHEAF_LEAN:
         if t.id in SHEAF_SECTIONS_LEAN and ctx.base == "char2_field":
             raise Unexpressible(
@@ -1724,7 +1738,26 @@ def _iso_tensor(lhs: str, t: T.Term, level: str, ctx: Ctx) -> str:
             "localized",
         )
 
+    def rational(x: T.Term) -> str | None:
+        """A part that is rational by its name; ℚ ⊗ ℚ = ℚ stands as it is."""
+        if level != "sections" or not loc or loc[0] != "rationalization":
+            return None
+        if isinstance(x, T.Rat):
+            return "ℚ"
+        if isinstance(x, T.Sym) and x.id in RATIONAL_SYMBOL_LEAN:
+            if ctx.fld in NOT_A_FIELD:
+                raise Unexpressible(
+                    f"symbol {x.id} has a Lean rendering only over a field", "symbol"
+                )
+            return tensored(
+                _fill(RATIONAL_SYMBOL_LEAN[x.id], x.idx, ctx), level, ctx
+            )
+        return None
+
     def side(x: T.Term) -> str:
+        r = rational(x)
+        if r is not None:
+            return r
         n = len(ctx.exts)
         ctx.loc = None
         try:

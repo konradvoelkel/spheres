@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Interface.Motivic
+import AtlasOfSpheres.Interface.EtaPeriodic
 
 /-!
 # Atlas statements: families of the `eta_periodic` atlas
@@ -102,5 +102,15 @@ theorem rondigs_eta_periodic_char2_zero (k : Type*) [Field k] [CharP k 2] (m : �
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: rondigs_eta_periodic_char2_zero
+
+-- ATLAS-STUB-BEGIN: rondigs_eta_periodic_char2  sha256:12d7fa3c426eea21
+/-- Atlas family `rondigs_eta_periodic_char2`: η-periodic stems in characteristic $`2`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`2` (requires: none).
+Value: W. See [the atlas](https://spheres.konradvoelkel.com/eta-periodic/f/rondigs_eta_periodic_char2/). -/
+theorem rondigs_eta_periodic_char2 (k : Type*) [Field k] [CharP k 2] (m : ℤ) (h : m = 0 ∨ m ≥ 2) :
+    AbSheaf.Iso (EtaPeriodicPi k m) (BilinearWittSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rondigs_eta_periodic_char2
 
 end AtlasOfSpheres.EtaPeriodic

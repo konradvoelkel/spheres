@@ -501,4 +501,34 @@ theorem rso_second_stem_kernel (k : Type*) [Field k] [CharZero k] (w : ℤ) (h :
   sorry
 -- ATLAS-STUB-END: rso_second_stem_kernel
 
+-- ATLAS-STUB-BEGIN: dfjk_rational_stems_fields  sha256:c51b73c0b52aa468
+/-- Atlas family `dfjk_rational_stems_fields`: Rationally, the positive Milnor–Witt stems of weight at most $`-2` over a field are rational K-theory.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
+Value: `KQ^(@{-w})_@{m-w}`; rationalized: cell and value are tensored with ℚ. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/dfjk_rational_stems_fields/). -/
+theorem dfjk_rational_stems_fields (k : Type*) [Field k] [PerfectField k] (m w : ℤ) (h : m ≥ 1 ∧ w ≤ -2) :
+    Nonempty (TensorProduct ℤ ((StablePi k (m + w) w).sections) ℚ ≃+ TensorProduct ℤ (MotivicCohomologyGroup k (2 * (-w) - (m - w)) (-w)) ℚ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: dfjk_rational_stems_fields
+
+-- ATLAS-STUB-BEGIN: dfjk_rational_stems_spec_z  sha256:d5f7fbcdb54e55c4
+/-- Atlas family `dfjk_rational_stems_spec_z`: Over $`\operatorname{Spec}\mathbb{Z}`, rationally, $`\pi_{-1,-n}` is $`\mathbb{Q}` for odd $`n\geq3`.
+Status `proved`; verification `citation_checked`; base $`\operatorname{Spec}\mathbb{Z}` (requires: none).
+Value: Q; rationalized: cell and value are tensored with ℚ. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/dfjk_rational_stems_spec_z/). -/
+theorem dfjk_rational_stems_spec_z (m : ℤ) (h : m ≥ 2 ∧ m % 2 = 0) :
+    Nonempty (TensorProduct ℤ ((StablePi ℤ (-1) ((-m) - 1)).sections) ℚ ≃+ ℚ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: dfjk_rational_stems_spec_z
+
+-- ATLAS-STUB-BEGIN: ormsby_padic_stem_minus_two  sha256:63d5c854605c53bb
+/-- Atlas family `ormsby_padic_stem_minus_two`: The stems $`s=-2` over a $`p`-adic field: the cyclic groups $`\mathbb{Z}/w_i` of motivic cohomology.
+Status `proved`; verification `citation_checked`; base $`p`-adic field $`F` (finite over $`\mathbb{Q}_p`) (requires: `residue_char_odd`).
+Value: `H^{2,@{m+2}}`; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/ormsby_padic_stem_minus_two/). -/
+theorem ormsby_padic_stem_minus_two (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] (hp2 : p ≠ 2) (m : ℤ) (h : m ≥ 1) (S_k : SphereCompletion k 2) :
+    Nonempty ((CompletedStablePi k S_k (-2) ((-2) - m)).sections ≃+ AdicCompletion (Ideal.span {(2 : ℤ)}) (MotivicCohomologyGroup k 2 (m + 2))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ormsby_padic_stem_minus_two
+
 end AtlasOfSpheres.MotivicStable
