@@ -1011,7 +1011,7 @@ target's own value.
 data/atlas.yaml        the data; README.md: the sources behind some tables; data/ext/: the large Ext tables, README.md: how each was made
 schema/                the JSON schema of the data
 scripts/               Python: validate_atlas, fmt_atlas, build_browser_data, sync_lean_stubs, apply_contribution, …
-  atlas/               the library: loader, checks, findings, kinds, expr, terms, domain, model, candidates, lean*, contrib
+  atlas/               the library: loader, checks, findings, kinds, expr, terms, domain, engine, model, candidates, lean*, contrib
   tables/, stems/      the programs that write data/ext/; the arguments on the stable stems (scripts/README.md)
   leads/, literature/  the search for new papers; the tools of the literature campaign (its data are not in git)
 service/               the write path (§14): web, mod, publish, store, drafting; dev and fake_claude for local use
@@ -2277,7 +2277,10 @@ symbol := a name from vocabularies.sheaves or .symbols, with its indices (intege
 After validation the plain data is built once into frozen dataclasses (`scripts/atlas/domain.py`): `Domain` with `AtlasDef`, `Base`, `MapDef`, the items `Entry`, `Table` with
 `TableCell`, `Family`, `Rule`, `MapRule`, `Note`, `Erratum`, and their parts `Value` (holding a term), `Citation`, `Verification`, `BaseUse`. Building them checks the invariants that
 the validator has already established (ids unique, references resolved, indices in the kind's domain); a failure there means that the validator missed something. The
-Lean files are rendered from this domain. The engine that expands and ranks cells (`model.py`, `candidates.py`) still works on the plain data; it moves with §15.6.
+Lean files are rendered from this domain, and the engine that expands, transports and ranks values (`engine.py`, with `sequences.py`) works on it.
+
+The validator needs the engine before those invariants are established. For it `Records` builds the same dataclasses one by one, when they are asked for, without the checks; `Atlas`
+(`model.py`) is the engine on such records, together with the plain data by id.
 
 ### 15.4 Contracts
 

@@ -67,7 +67,8 @@ from .lean_terms import (
     paren_arg,
     quantify,
 )
-from .model import Atlas, levels_of
+from .model import Atlas
+from .values import levels_of
 
 BEGIN = "-- ATLAS-STUB-BEGIN: "
 PROOF = "-- ATLAS-PROOF (human-owned below this line)"
@@ -379,7 +380,7 @@ def entry_block(dom: Domain, e: Entry, symbols: Symbols) -> Block:
     )
 
 
-def _cell_name(t: Mapping[str, int], s: Mapping[str, int]) -> str:
+def cell_name(t: Mapping[str, int], s: Mapping[str, int]) -> str:
     return "_".join(
         f"{n}{v}" if v >= 0 else f"{n}m{-v}"
         for n, v in [*t.items(), *s.items()]
@@ -391,7 +392,7 @@ def table_blocks(
 ) -> list[Block | Skip]:
     out: list[Block | Skip] = []
     for c in tb.cells:
-        key = f"{tb.id}.{_cell_name(c.target, c.source)}"
+        key = f"{tb.id}.{cell_name(c.target, c.source)}"
         try:
             out.append(_table_cell(dom, tb, c, key, symbols))
         except Unexpressible as ex:

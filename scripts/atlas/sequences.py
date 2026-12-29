@@ -30,7 +30,7 @@ from .candidates import (
     valueless,
     weaker,
 )
-from .coefficients import characteristic
+from .domain import ExactSequence
 from .expr import MAX_TRIES, ExprError, compile_expr
 from .kinds import KINDS, Idx, cell_key
 
@@ -87,7 +87,7 @@ def _prime(q: int) -> int:
 class Sequence:
     """One sequence of the data, its expressions compiled and its cells laid out."""
 
-    item: dict[str, Any]
+    item: ExactSequence
     atlases: tuple[str, ...]
     shift: tuple[int, ...]
     cells: dict[Pos, tuple[Idx, Idx]] = field(default_factory=dict)
@@ -95,11 +95,11 @@ class Sequence:
 
     @property
     def id(self) -> str:
-        return str(self.item["id"])
+        return self.item.id
 
     @property
     def localization(self) -> dict[str, Any] | None:
-        loc = self.item.get("localization")
+        loc = self.item.localization
         return dict(loc) if loc else None
 
     def after(self, p: Pos) -> Pos:
@@ -116,41 +116,38 @@ class Sequence:
 
     def arrow(self, p: Pos) -> str:
         """The name of the map that leaves the group, as TeX."""
-        return str(self.item["terms"][p[1]]["map"])
+        return self.item.terms[p[1]].map
 
 
-def lay_out(A: Any, item: dict[str, Any]) -> Sequence:
-    """The positions of a sequence that meet a window (`A` is the `model.Atlas`), with their cells. The parameters run
+def lay_out(A: Any, item: ExactSequence) -> Sequence:
+    """The positions of a sequence that meet a window (`A` is the `engine.Engine`), with their cells. The parameters run
     through the box that the windows' bounds give, as a family's do."""
-    params = list(item["params"])
+    params = list(item.params)
     names = set(params)
-    where = compile_expr(item["where"], names)
-    terms = item["terms"]
+    where = compile_expr(item.where, names)
+    terms = item.terms
     fns = [
         (
-            {
-                k: compile_expr(v, names)
-                for k, v in (t.get("target") or {}).items()
-            },
-            {k: compile_expr(v, names) for k, v in t["source"].items()},
+            {k: compile_expr(v, names) for k, v in t.target.items()},
+            {k: compile_expr(v, names) for k, v in t.source.items()},
         )
         for t in terms
     ]
     seq = Sequence(
         item,
-        tuple(str(t["atlas"]) for t in terms),
-        tuple(int((item.get("shift") or {}).get(p, 0)) for p in params),
+        tuple(t.atlas for t in terms),
+        tuple(int(item.shift.get(p, 0)) for p in params),
     )
     bound = 1
     for a in seq.atlases:
-        disp = (A.atlases.get(a) or {}).get("display") or {}
+        disp = A.display(a)
         bound = max(
             [bound, *(abs(v) for v in disp.values() if isinstance(v, int))]
         )
     box = range(-1, 2 * bound + 3)
     if len(box) ** len(params) > MAX_TRIES:
         raise ExprError(
-            f"sequence {item['id']!r}: more than {MAX_TRIES} combinations of the parameters"
+            f"sequence {item.id!r}: more than {MAX_TRIES} combinations of the parameters"
         )
 
     def place(p: Pos) -> None:
@@ -187,25 +184,23 @@ class Sequences:
 
     def __init__(self, A: Any):
         self.A = A
-        self.all = [lay_out(A, it) for it in A.sequences.values()]
+        self.all = [lay_out(A, it) for it in A.dom.sequences.values()]
         self._zero = [
             (
-                r["atlas"],
-                compile_expr(
-                    r["where"], KINDS[A.kind(r["atlas"])].vanishing_names
-                ),
+                r.atlas,
+                compile_expr(r.where, KINDS[A.kind(r.atlas)].vanishing_names),
                 r,
             )
-            for r in A.rules.values()
-            if r.get("kind") == "vanishing"
-            and r["status"] == "proved"
+            for r in A.dom.rules.values()
+            if r.kind == "vanishing"
+            and r.status == "proved"
             and not A.localization(r)
         ]
 
     # ---- reading the groups
 
     def bases(self, seq: Sequence) -> list[str]:
-        return sorted(self.A.applicable_bases(seq.item["base"], seq.atlases[0]))
+        return sorted(self.A.applicable_bases(seq.item.base, seq.atlases[0]))
 
     def group(
         self, table: Table, seq: Sequence, p: Pos, base: str
@@ -224,7 +219,7 @@ class Sequences:
         slot = table.get((atlas, cell_key(t, s), "sections"))
         if not slot:
             return None
-        char = characteristic(self.A.bases.get(base) or {})
+        char = self.A.characteristic(base)
         for i in ranked(slot["cands"], base):
             c = slot["cands"][i]
             if c.status not in ("proved", "announced") or valueless(c):
@@ -264,12 +259,10 @@ class Sequences:
         for a, where, r in self._zero:
             if (
                 a == atlas
-                and base in self.A.applicable_bases(r["base"], a)
+                and base in self.A.applicable_bases(r.base, a)
                 and where(coords)
             ):
-                return Group(
-                    T.NF(), "0", None, "proved", r["verification"]["level"]
-                )
+                return Group(T.NF(), "0", None, "proved", r.verification.level)
         return None
 
     # ---- the values a sequence forces
@@ -331,11 +324,11 @@ class Sequences:
         prop = {
             "by": seq.id,
             "status": weaker(
-                STATUS_ORDER, it["status"], *(z.status for z in zeros)
+                STATUS_ORDER, it.status, *(z.status for z in zeros)
             ),
             "verification": weaker(
                 VERIF_ORDER,
-                it["verification"]["level"],
+                it.verification.level,
                 *(z.verification for z in zeros),
             ),
             "localization": seq.localization,
@@ -344,7 +337,7 @@ class Sequences:
         c: Candidate = self.A.carry(
             frm.gv, atlas, t, s, [base], seq.id, prop, base, how
         )
-        c.hypotheses = list(it["base"].get("requires") or [])
+        c.hypotheses = list(it.base.requires)
         yield c
 
     # ---- what it says about a cell without a value
@@ -374,7 +367,7 @@ class Sequences:
                                 "kind": "sequence",
                                 "text": text,
                                 "status": weaker(
-                                    STATUS_ORDER, seq.item["status"], status
+                                    STATUS_ORDER, seq.item.status, status
                                 ),
                                 "base": base,
                             },
