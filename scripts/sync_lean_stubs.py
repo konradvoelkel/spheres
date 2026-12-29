@@ -55,7 +55,7 @@ INTERFACE = {
     "C2Stable": "Equivariant",
     "C2Unstable": "Equivariant",
     "Unstable": "MotivicFree",
-    "MotivicStable": "Motivic",
+    "MotivicStable": "MotivicCohomology",
     "EtaPeriodic": "Motivic",
     "MotivicSL": "MotivicGroups",
     "MotivicSp": "MotivicGroups",

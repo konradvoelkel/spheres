@@ -511,4 +511,34 @@ theorem mexc_e8_away_from_30_char_p.n8_a2_b0 (k : Type*) [Field k] [PerfectField
   sorry
 -- ATLAS-STUB-END: mexc_e8_away_from_30_char_p.n8_a2_b0
 
+-- ATLAS-STUB-BEGIN: mexc_g2_away_from_2_char0.n2_a4_b1  sha256:c20f29ab13558f31
+/-- Atlas table cell `mexc_g2_away_from_2_char0.n2_a4_b1`: $`\pi_3(G_2)` away from 2, characteristic 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `W + K^M_5/3 . Hsh_3^{2,3}`; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/t/mexc_g2_away_from_2_char0/). -/
+theorem mexc_g2_away_from_2_char0.n2_a4_b1 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 5) 3) (Localization.Away (2 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 3 2 3) (Localization.Away (2 : ℤ))) ∧ AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotG2 k) 4 1) (Localization.Away (2 : ℤ))) (AbSheaf.sum (AbSheaf.tensor (WittSheafSm k) (Localization.Away (2 : ℤ))) (X1)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_away_from_2_char0.n2_a4_b1
+
+-- ATLAS-STUB-BEGIN: mexc_g2_away_from_2_char0.n2_a5_b2  sha256:8634fcb61401b5a8
+/-- Atlas table cell `mexc_g2_away_from_2_char0.n2_a5_b2`: $`\pi_3(G_2)` away from 2, characteristic 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `W + K^M_4/3 . Hsh_3^{1,2}`; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/t/mexc_g2_away_from_2_char0/). -/
+theorem mexc_g2_away_from_2_char0.n2_a5_b2 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 4) 3) (Localization.Away (2 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 3 1 2) (Localization.Away (2 : ℤ))) ∧ AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotG2 k) 5 2) (Localization.Away (2 : ℤ))) (AbSheaf.sum (AbSheaf.tensor (WittSheafSm k) (Localization.Away (2 : ℤ))) (X1)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_away_from_2_char0.n2_a5_b2
+
+-- ATLAS-STUB-BEGIN: mexc_g2_away_from_2_char0.n2_a6_b3  sha256:7f20b64ae607cdb1
+/-- Atlas table cell `mexc_g2_away_from_2_char0.n2_a6_b3`: $`\pi_3(G_2)` away from 2, characteristic 0.
+Status `proved`; verification `unverified`; base field $`k` of characteristic $`0` (requires: none).
+Value: `W + K^M_3/3 . Hsh_3^{0,1}`; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/t/mexc_g2_away_from_2_char0/). -/
+theorem mexc_g2_away_from_2_char0.n2_a6_b3 (k : Type*) [Field k] [CharZero k] :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (KMSm k 3) 3) (Localization.Away (2 : ℤ))) X1 (AbSheaf.tensor (HModSheaf k 3 0 1) (Localization.Away (2 : ℤ))) ∧ AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotG2 k) 6 3) (Localization.Away (2 : ℤ))) (AbSheaf.sum (AbSheaf.tensor (WittSheafSm k) (Localization.Away (2 : ℤ))) (X1)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_g2_away_from_2_char0.n2_a6_b3
+
 end AtlasOfSpheres.MotivicExceptional

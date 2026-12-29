@@ -53,6 +53,11 @@ the list: there the text often names generators too, but the statement gives the
 **The text says that an extension does not split, Lean says only that the group is an extension**, as the value in the data does: `mexc_e6_pi5_low`, `mexc_f4_pi4_low`, `s_p_2_first_stem_low`, `msl_second_unstable_{wm2,low}_{even_not_8,5_mod_8}` (the first three found on 2026-12-27
 when they got their statements; the other extensions of the atlas were not gone through). A faithful statement needs "no exact sequence with these ends and this middle has a section".
 
+**The items with the sheaves $\mathbf{H}^{s,w}$ of motivic cohomology** (package 7 of `lean-missing-statements.md`, 2026-12-28). All 114 statements mean their item only through Suslin's theorem that Grayson's complexes are
+Suslin–Voevodsky's (SPEC §5.1.3); this is said here and in SPEC, not at each item. Besides, 44 entries and families and one table have texts that say more than Lean, and carry a note: that extensions do not split (as above); that $\mathbf{H}^{s,w}$, $s\le0$, is
+uniquely divisible, or divisible; that a Whitehead square generates a layer (`pi_5_s_6_3_weight_{0,1}`); that a projection is the stabilization map (`mspin_second_unstable_even_rank_*_low`); that the isomorphisms come from one map
+(`mexc_e_low_degrees`); that the sheaf is the first stem of $\mathrm{kq}$ (`mexc_e7_pi6_low`); that the injection is the kernel of the unit map (`rso_second_stem_kernel`); what $H^{1,2}(\mathbb{F}_q)$ is (`ormsby_ostvaer_finite_field_first_stem`). Both can be said now: uniquely divisible as "multiplication by $n$ is an isomorphism" for all $n\ge1$, divisible as "is an epimorphism".
+
 **The statement is a bound, and the text has more** (two or more alternatives for the $2$-primary part): `classical_stable_pi_{70,71,82,83,84,85,86,87,90}_iwx`, and, with the order in Lean, `classical_stable_pi_{95,98,101}_two_primary_order`
 (four, two and two groups; the alternatives can be stated now, but the data have them only in words).
 

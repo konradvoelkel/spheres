@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Interface.Motivic
+import AtlasOfSpheres.Interface.MotivicCohomology
 import AtlasOfSpheres.Theory.KTheory.FirstUnstableSheaves
 import AtlasOfSpheres.Theory.Motivic.Contraction
 import AtlasOfSpheres.Theory.Motivic.MotivicEvaluation

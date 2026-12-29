@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Interface.Motivic
+import AtlasOfSpheres.Interface.MotivicCohomology
 
 /-!
 # Atlas statements: tables of the `motivic_stable` atlas
@@ -2720,5 +2720,15 @@ theorem c_motivic_stems_31_to_33_high_weights.s33_w18 (S_ℂ : SphereCompletion 
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: c_motivic_stems_31_to_33_high_weights.s33_w18
+
+-- ATLAS-STUB-BEGIN: ormsby_ostvaer_finite_field_first_stem.sm1_wm2  sha256:83f9f83718d8c5be
+/-- Atlas table cell `ormsby_ostvaer_finite_field_first_stem.sm1_wm2`: The first Milnor–Witt stem over a finite field.
+Status `proved`; verification `citation_checked`; base finite field $`\mathbb{F}_q`, $`q` odd (requires: none).
+Value: `H^{1,2}`; the characteristic inverted: cell and value are tensored with `ℤ[1/e]`, `e` the exponential characteristic. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/ormsby_ostvaer_finite_field_first_stem/). -/
+theorem ormsby_ostvaer_finite_field_first_stem.sm1_wm2 (k : Type*) [Field k] [Fintype k] (hchar : ringChar k ≠ 2) :
+    Nonempty (TensorProduct ℤ ((StablePi k (-1) (-2)).sections) (Localization.Away (ringExpChar k : ℤ)) ≃+ TensorProduct ℤ (MotivicCohomologyGroup k 1 2) (Localization.Away (ringExpChar k : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ormsby_ostvaer_finite_field_first_stem.sm1_wm2
 
 end AtlasOfSpheres.MotivicStable

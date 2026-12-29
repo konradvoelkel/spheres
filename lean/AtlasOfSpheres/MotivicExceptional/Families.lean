@@ -431,4 +431,64 @@ theorem mexc_pi2 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ri
   sorry
 -- ATLAS-STUB-END: mexc_pi2
 
+-- ATLAS-STUB-BEGIN: mexc_e6_pi5_lowest  sha256:f24a8307b0320dc9
+/-- Atlas family `mexc_e6_pi5_lowest`: $`\pi_{5+b,b}(E_6)`, $`1\leq b\leq3`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_@{7-b}/12 . K^M_@{6-b} + Hsh^{@{4-b},@{5-b}}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e6_pi5_lowest/). -/
+theorem mexc_e6_pi5_lowest (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (b : ℤ) (h : b ≥ 1 ∧ b ≤ 3) (h1 : 0 ≤ 5 + b) (h2 : 0 ≤ b) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k (7 - b)) 12) X1 (KMSm k (6 - b)) ∧ AbSheaf.Iso (UnstablePi k (MotE6 k) (Int.toNat (5 + b)) b.toNat) (AbSheaf.sum (X1) (HSheaf k (4 - b) (5 - b))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_e6_pi5_lowest
+
+-- ATLAS-STUB-BEGIN: mexc_e7_pi5  sha256:b86af0dc727301ed
+/-- Atlas family `mexc_e7_pi5`: $`\pi_5(E_7)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: none).
+Value: `K^MW_6 . Hsh^{-2,2}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e7_pi5/). -/
+theorem mexc_e7_pi5 (k : Type*) [Field k] [CharZero k] (n : ℤ) (h : n = 7) (h1 : 0 ≤ n) :
+    AbSheaf.IsExtension (KMWSm k 6) (UnstablePi k (MotExceptional k n.toNat) 5 0) (HSheaf k (-2) 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_e7_pi5
+
+-- ATLAS-STUB-BEGIN: mexc_e7_pi6_low  sha256:4e597e735c55c2ce
+/-- Atlas family `mexc_e7_pi6_low`: $`\pi_{6+b,b}(E_7)`, $`b=1`, $`2`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_@{7-b}/2 . K^M_@{6-b}/2 + Hsh^{@{5-b},@{6-b}}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e7_pi6_low/). -/
+theorem mexc_e7_pi6_low (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (b : ℤ) (h : b ≥ 1 ∧ b ≤ 2) (h1 : 0 ≤ 6 + b) (h2 : 0 ≤ b) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k (7 - b)) 2) X1 (AbSheaf.modN (KMSm k (6 - b)) 2) ∧ AbSheaf.Iso (UnstablePi k (MotE7 k) (Int.toNat (6 + b)) b.toNat) (AbSheaf.sum (X1) (HSheaf k (5 - b) (6 - b))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_e7_pi6_low
+
+-- ATLAS-STUB-BEGIN: mexc_e_low_degrees  sha256:a738ea5f4fdce87a
+/-- Atlas family `mexc_e_low_degrees`: $`\pi_i` of $`E_6`, $`E_7`, $`E_8` as motivic cohomology of weight $`2`.
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite).
+Value: `Hsh^{@{3-i},2}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e_low_degrees/). -/
+theorem mexc_e_low_degrees (k : Type*) [Field k] [PerfectField k] [Infinite k] (n i : ℤ) (h : ((n = 8 ∧ i ≤ 6) ∨ (n = 7 ∧ i ≤ 4) ∨ (n = 6 ∧ i = 3)) ∧ i ≥ 3) (h1 : 0 ≤ n) (h2 : 0 ≤ i) :
+    AbSheaf.Iso (UnstablePi k (MotExceptional k n.toNat) i.toNat 0) (HSheaf k (3 - i) 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_e_low_degrees
+
+-- ATLAS-STUB-BEGIN: mexc_e6_pi6_low  sha256:92ded1d8d918f9df
+/-- Atlas family `mexc_e6_pi6_low`: $`\pi_{6+b,b}(E_6)`, $`1\leq b\leq3`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_@{6-b}/12 + Hsh^{@{5-b},@{6-b}} + Hsh^{@{3-b},@{5-b}}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e6_pi6_low/). -/
+theorem mexc_e6_pi6_low (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (b : ℤ) (h : b ≥ 1 ∧ b ≤ 3) (h1 : 0 ≤ 6 + b) (h2 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotE6 k) (Int.toNat (6 + b)) b.toNat) (AbSheaf.sum (AbSheaf.modN (KMSm k (6 - b)) 12) (AbSheaf.sum (HSheaf k (5 - b) (6 - b)) (HSheaf k (3 - b) (5 - b)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_e6_pi6_low
+
+-- ATLAS-STUB-BEGIN: mexc_e6_pi6_weight_4  sha256:8bc39adb9e42f243
+/-- Atlas family `mexc_e6_pi6_weight_4`: $`\pi_{10,4}(E_6)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_2/12 + Hsh^{1,2}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e6_pi6_weight_4/). -/
+theorem mexc_e6_pi6_weight_4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (b : ℤ) (h : b = 4) (h1 : 0 ≤ 6 + b) (h2 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotE6 k) (Int.toNat (6 + b)) b.toNat) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) 12) (HSheaf k 1 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mexc_e6_pi6_weight_4
+
 end AtlasOfSpheres.MotivicExceptional

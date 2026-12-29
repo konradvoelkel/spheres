@@ -750,7 +750,28 @@ def test_the_cokernel_of_milnor_in_quillen_k_theory() -> None:
     )
     low = by["msl_second_unstable_low_3_mod_4_not_3"]
     assert "(KIndSheaf k ((n + 1) - b))" in low.statement
-    assert len([b for b in blocks if "KIndSheaf k" in b.statement]) == 27
+    assert len([b for b in blocks if "KIndSheaf k" in b.statement]) == 30
+
+
+def test_the_sheaves_of_motivic_cohomology() -> None:
+    """𝐇^{s,w} by Grayson's complexes (GraysonComplex.lean): a sheaf for every (s, w), a group over the base field."""
+    blocks, _ = L.inventory(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    assert by["mexc_e_low_degrees"].statement == (
+        "AbSheaf.Iso (UnstablePi k (MotExceptional k n.toNat) i.toNat 0) (HSheaf k (3 - i) 2)"
+    )
+    assert by["mexc_e7_pi5"].statement == (
+        "AbSheaf.IsExtension (KMWSm k 6) "
+        "(UnstablePi k (MotExceptional k n.toNat) 5 0) (HSheaf k (-2) 2)"
+    )
+    assert (
+        "(HModSheaf k 3 2 3)" in by["msl_away_from_2_char0.n3_a4_b1"].statement
+    )
+    kernel = by["rso_second_stem_kernel"].statement
+    assert "ModN (MotivicCohomologyGroup k (1 - w) (2 - w)) 24" in kernel
+    names = ("HSheaf k", "HModSheaf k", "MotivicCohomologyGroup k")
+    used = [b for b in blocks if any(n in b.statement for n in names)]
+    assert len(used) == 114
 
 
 def test_the_free_sheaf_of_groups_on_a_smash_power() -> None:

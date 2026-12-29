@@ -5,6 +5,10 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Lean statements for the 114 items with motivic cohomology**: the sheaves $\mathbf{H}^{s,w}$, with coefficients $\mathbb{Z}$ and $\mathbb{Z}/\ell$, are defined by Grayson's complexes of projective modules with commuting automorphisms. That these are
+  Suslin–Voevodsky's complexes, which the sources use, is a theorem of Suslin, named and not proved. None of the statements is proved; 45 say less than their item, and the page says what is missing
+  ([the reasons for the definition](https://github.com/konradvoelkel/spheres/blob/main/research/motivic-cohomology-sheaves.md)) (2026-12-28).
+- **Lean statements for the 27 items with $\mathbf{K}^{\mathrm{ind}}$**, Quillen K-theory modulo the products of units; none is proved (2026-12-28).
 - **The number of 192-periodic families that vanish in $\mathrm{TMF}$ is no longer given.** Carrick and Davies counted 125 in version 2 of their paper and give up the count in version 3, because some may coincide. The stems and the orders stay (2026-12-28).
 - **Three more corrections** to papers of [Kylling, Röndigs and Østvær](https://spheres.konradvoelkel.com/corrections/kro_2020_zeta_index/) and of [Levine and Raksit](https://spheres.konradvoelkel.com/corrections/levine_raksit_2020_square_roots/), found when a second instance of Claude read them without knowing our claims; it also confirmed the five we had (2026-12-28).
 - **$\pi_6(E_6)$ and $\pi_5(F_4)$ of the split groups** in all weights $\geq1$, over fields of characteristic $0$ that contain an algebraically closed subfield: 11 entries; the divisible parts of $\pi_5(E_6)$ and $\pi_6(E_7)$ are direct summands

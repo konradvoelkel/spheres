@@ -1,4 +1,4 @@
-import AtlasOfSpheres.Interface.Motivic
+import AtlasOfSpheres.Interface.MotivicCohomology
 import AtlasOfSpheres.Theory.Motivic.GmSmashFree
 
 /-!

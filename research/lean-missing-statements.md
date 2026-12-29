@@ -15,14 +15,14 @@ Package 2 needs even less theory than package 1. It comes second because almost 
 | 4 | Complex realization of split groups | 8 | medium | done | |
 | 5 | Groups with an involution | 27 | medium | done | |
 | 6 | Cokernel sheaves of the first unstable groups | 13 | medium | done | |
-| 7 | Motivic cohomology sheaves | 108 | large | very large | high |
-| 8 | $K^{\mathrm{ind}}$ and its relatives | 31 | medium | done but for the four `Klow` items, which need 7 | |
+| 7 | Motivic cohomology sheaves | 114 | large | done | |
+| 8 | $K^{\mathrm{ind}}$ and its relatives | 31 | medium | done but for the four `Klow` items | |
 | 9 | $KO$, $KU$ and the $K(1)$-local sphere | 35 | large | large | medium |
 | 10 | Maps after completion, and the stable $J$ | 16 | medium | large | high |
 | 11 | Single symbols | 6 | with named hypotheses | small | medium |
 | | Stay without a statement | 206 | | | |
 
-Only these depend on each other: 4 uses the groups of 1 and some maps of 3; the four `Klow` items of 8 use 7; `ormsby_padic_stem_minus_two` in 11 uses 7. Everything else can be done in another order.
+Only these depend on each other: 4 uses the groups of 1 and some maps of 3; the four `Klow` items of 8 use 7 and the motivic spectral sequence; `ormsby_padic_stem_minus_two` in 11 uses 7. Everything else can be done in another order.
 
 ## The packages
 
@@ -76,13 +76,15 @@ Built on 2026-12-28; SPEC §5.1 and §5.7 have the definitions. The generator no
 - **Weaker than the entry:** `pi1_s1_gm_even` and `pi1_s1_gm_odd` do not describe $\gamma_2$ and $\gamma_3$ by Milnor–Witt K-theory, nor say that $\gamma_2$ has exponent $2$ (even $n$) or that some commutators have infinite order (odd $n$). The items with $\mathbf{T}_n$ do not say that it is the fibre product of $\mathbf{I}^n$ and $\mathbf{S}_n$, those with $\mathbf{S}_n$ not that it is a quotient of $K^M_n/(n-1)!$, and those with $\mathbf{D}_m$ and $\mathbf{D}'_m$ not which K-theory sheaves they are quotients of. `msl_first_unstable_odd` does not say that the sequence does not split for $n=3$. As for every extension in the atlas, the statement is that a short exact sequence exists, not that its maps are the stabilization maps.
 - **Moved to package 8:** `mexc_g2_pi2`, whose value also has $K^{\mathrm{ind}}_3$.
 
-### 7. Motivic cohomology sheaves (108)
+### 7. Motivic cohomology sheaves (114, done)
 
-- **Items:** `Hsheaf` (54), `Hsheaf5` (44), `Hsheaf3` (8), and the two items with `Hmot`.
-- **Missing:** the sheaves $\mathcal{H}^{s,w}$ with coefficients $\mathbb{Z}$, $\mathbb{Z}/3$, $\mathbb{Z}/5$. Two honest definitions: Suslin–Voevodsky's complexes $\mathbb{Z}(w)$ from finite correspondences, which neither mathlib nor TauCeti has; or Bloch's cubical higher Chow groups, for which TauCeti has cycles, faces, degeneracies and flat pullback. The second is much nearer but is functorial only for flat maps, so it would give sheaves on smooth schemes with flat morphisms, as for our $K^M$.
-- **Not allowed:** to define them as slices, as homotopy of a spectrum, or by étale cohomology. Each of these hides a theorem (Levine, Voevodsky, Beilinson–Lichtenbaum).
-- **How to see that it is right:** $\mathcal{H}^{0,0}=\mathbb{Z}$, $\mathcal{H}^{s,0}=0$ for $s\ne0$, $\mathcal{H}^{1,1}=\mathbb{G}_m$, $\mathcal{H}^{s,w}=0$ for $s>w$, and $\mathcal{H}^{w,w}(F)=K^M_w(F)$ on fields.
-- **First step, done:** [motivic-cohomology-sheaves.md](motivic-cohomology-sheaves.md) compares three definitions, for Konrad to decide.
+Built on 2026-12-28; SPEC §5.1.3 has the definition, [motivic-cohomology-sheaves.md](motivic-cohomology-sheaves.md) the reasons for it. The generator now counts 8278 statements and 306 items without one, 4 of these with an open value.
+
+- **The definition:** Grayson's complexes of projective modules with commuting automorphisms, not the finite correspondences of the sources (Konrad's decision). Suslin's theorem connects the two; it is named, not proved and not assumed.
+- **Items:** those with `Hsheaf`, `Hsheaf3`, `Hsheaf5`, `Hsheaf7` and the two with `Hmot`, the group over the base field.
+- **Proved:** $\mathbf{H}^{s,w}=0$ for $s>w$; over $R[\Delta^1]$ a class with the ends $[R;ab]$ and $[R;a]+[R;b]$.
+- **Not proved:** $\mathbf{H}^{0,0}=\mathbb{Z}$, $\mathbf{H}^{1,1}=\mathbb{G}_m$, $\mathbf{H}^{w,w}=\mathbf{K}^M_w$, and that contraction lowers both degrees by one.
+- **Weaker than the entry:** 44 entries and families and one table, listed by kind in [lean-weaker-statements.md](lean-weaker-statements.md).
 
 ### 8. $K^{\mathrm{ind}}$ and its relatives (31, 27 done)
 
@@ -93,7 +95,7 @@ Built on 2026-12-28; SPEC §5.1 has the definition. The generator now counts 815
 - **Proved:** the products are natural in the ring, additive on $K_n$ for $n\ge1$, and zero for the unit $1$; $\mathbf{K}^Q_n\to\mathbf{K}^{\mathrm{ind}}_n$ is an epimorphism.
 - **Not proved:** that the product is the one of the ring $K_*$ up to sign, that it is multiplicative in $a$, that Morel's sheaf $\mathbf{K}^M_n$ is generated by symbols on stalks (Kerz), that $\mathbf{K}^{\mathrm{ind}}_n=0$ for $n=1,2$, and that the contraction of $\mathbf{K}^{\mathrm{ind}}_3$ is $0$.
 - **Weaker than the entry:** `msl_second_unstable_wm2_even_not_8`, `_5_mod_8` and the same two of `msl_second_unstable_low` do not say that the extensions do not split. `mexc_g2_pi2` leaves out the epimorphism $K^M_4/3\to\mathbf{S}_4/3$, and has $\mathbf{S}_4$ only as a cokernel. `mspin_pi2` is about finite $n$.
-- **Left:** the four items with `Klow`, which need pieces of the motivic spectral sequence and so package 7.
+- **Left:** the four items with `Klow`, which need pieces of the motivic spectral sequence; package 7 gives its sheaves, not the spectral sequence.
 
 ### 9. $KO$, $KU$ and the $K(1)$-local sphere (35)
 

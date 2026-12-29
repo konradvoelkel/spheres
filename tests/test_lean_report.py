@@ -209,7 +209,7 @@ def test_skips_carry_a_category() -> None:
     assert sk["dugger_isaksen_iso"]["category"] == "localized"
     assert sk["dugger_isaksen_iso"]["kind"] == "map_rule"
     assert sk["bgi_iso"]["category"] == "qualifier"
-    assert sk["rso_second_stem_kernel"]["category"] == "symbol"  # Hmot
+    assert "rso_second_stem_kernel" not in sk  # Hmot, by Grayson's complexes
     assert sk["rondigs_char2_first_stem"]["category"] == "symbol"  # KQ: 2
     # a bound that names no number is stated when it is uniform in the base (2026-12-18)
     assert "aery_uniform_torsion_bound" not in sk

@@ -17447,6 +17447,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It does not say that the extensions do not split, nor that $\mathbf{H}^{0,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: msp_second_unstable_odd_wm4
@@ -17518,6 +17519,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It does not say that the extensions do not split, nor that $\mathbf{H}^{0,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: mspin_first_unstable_even_z4
@@ -18180,6 +18182,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    lean_weaker: 'It is only about $i\geq3$, not about $i=1$, $2$, where the text names the sheaf. It does not say that the sheaf is uniquely divisible for $i\geq4$, nor that the isomorphisms come from one map $E_n\to K(\mathbb{Z}(2),3)$.'
     added: '2026-12-27'
   - id: mexc_e_low_degrees_contracted
     atlas: motivic_exceptional
@@ -18420,6 +18423,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
+    lean_weaker: 'It does not say that $\mathbf{H}^{-2,2}$ is uniquely divisible.'
     added: '2026-12-27'
   - id: mexc_e8_pi7_contracted
     atlas: motivic_exceptional
@@ -18567,6 +18571,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`. That the divisible layer splits off: `research/motivic-groups-e6-f4-next.md`, §3 (2026-12-28).'
+    lean_weaker: 'It does not say that the sheaf is the first stem of $\mathrm{kq}$, nor that the other summand is $\KMW_{6-b}/(2,\eta^2)$.'
     added: '2026-12-27'
   - id: mexc_e7_pi6_contracted
     atlas: motivic_exceptional
@@ -18786,6 +18791,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-e6-f4-next.md`.'
+    lean_weaker: 'It does not say that $\mathbf{H}^{1,2}$ is $\mathbf{K}^{\mathrm{ind}}_3$, nor that it is divisible over an algebraically closed field.'
     added: '2026-12-28'
 
   - id: mexc_e6_pi6_weight_5
@@ -19369,6 +19375,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`. That the divisible layer splits off: `research/motivic-groups-e6-f4-next.md`, §3 (2026-12-28).'
+    lean_weaker: 'It does not say that the extension of $\KM_{6-b}$ by $\KM_{7-b}/12$ does not split, nor that $\mathbf{H}^{1,2}$ is $\mathbf{K}^{\mathrm{ind}}_3$.'
     added: '2026-12-27'
   - id: mexc_e6_pi5_low
     atlas: motivic_exceptional
@@ -20481,6 +20488,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
+    lean_weaker: 'It does not say that $\mathbf{H}^{0,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: mspin_7_9_pi4_weight_0
@@ -22268,6 +22276,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`. The splitting of the last extension: §9 there (2026-12-28), written later in the same session and gone through by the other.'
+    lean_weaker: 'It does not say that the extensions do not split, nor that the projection to $\GWsh^{-b}_{m+1-b}$ is the stabilization map, nor that $\mathbf{H}^{m-1-b,m-b}$ belongs to the Euler class.'
     added: '2026-12-28'
   - id: mspin_second_unstable_even_rank_0_mod_4_wm1
     atlas: motivic_spin
@@ -22612,6 +22621,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`. The splitting of the last extension: §9 there (2026-12-28), written later in the same session and gone through by the other.'
+    lean_weaker: 'It does not say that the projection to $\GWsh^{-b}_{m+1-b}$ is the stabilization map, nor that $\mathbf{H}^{m-1-b,m-b}$ belongs to the Euler class.'
     added: '2026-12-28'
   - id: mspin_second_unstable_even_rank_1_mod_4_wm1
     atlas: motivic_spin
@@ -22965,6 +22975,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`. The splitting of the last extension: §9 there (2026-12-28), written later in the same session and gone through by the other.'
+    lean_weaker: 'It does not say that the extensions do not split, nor that the projection to $\GWsh^{-b}_{m+1-b}$ is the stabilization map, nor that $\mathbf{H}^{m-1-b,m-b}$ belongs to the Euler class.'
     added: '2026-12-28'
   - id: mspin_second_unstable_even_rank_6_wm1
     atlas: motivic_spin
@@ -23321,6 +23332,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-spin-second.md`. The splitting of the last extension: §9 there (2026-12-28), written later in the same session and gone through by the other.'
+    lean_weaker: 'It does not say that the projection to $\GWsh^{-b}_{m+1-b}$ is the stabilization map, nor that $\mathbf{H}^{m-1-b,m-b}$ belongs to the Euler class.'
     added: '2026-12-28'
   - id: mspin_second_unstable_even_rank_3_mod_4_wm1
     atlas: motivic_spin
@@ -25819,6 +25831,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It does not say that the extensions do not split, nor that $\mathbf{H}^{0,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: msl_third_unstable_wm3_2_mod_4
@@ -25887,6 +25900,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It does not say that the extensions do not split, nor that $\mathbf{H}^{0,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: msl_third_unstable_wm3_5_mod_8
@@ -25955,6 +25969,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It does not say that the extensions do not split, nor that $\mathbf{H}^{0,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: msl_third_unstable_wm3_7_mod_8
@@ -26023,6 +26038,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It does not say that the extensions do not split, nor that $\mathbf{H}^{0,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: msl_third_unstable_low_4_mod_8
@@ -29477,6 +29493,7 @@ families:
       note: >-
         Theorem 1.2 read on the rendered page 4; π_{n+2,n} is the atlas's π_{s,w} (Notation, p. 5). The restriction to
         w ≤ 0 is the atlas's (the weights above have full values from the same and earlier sources).
+    lean_weaker: 'It says only that an injective homomorphism exists, not that its image is the kernel of the unit map to $\mathbf{kq}$, nor that $\nu^2$ generates $K^M_{4-w}/2$.'
     added: '2026-12-04'
   - id: rondigs_z_p_zero_line
     atlas: motivic_stable
@@ -41071,6 +41088,7 @@ tables:
       by: claude-opus-5-5
       date: '2026-12-15'
       note: Values read off the rendered page 27. k^×/2 = Z/2 for q odd is the atlas's evaluation; k^×/24 is kept as K^M_1/24 (cyclic of order gcd(q−1, 24)). Only n = 0 rests on the fully proved Theorem 7.1; the other weights on §8, which the authors call a roadmap. On 2026-12-15 the cell $n=-2$ changed from $0$ to $\mathbb{Z}/(q^2-1)$, after Röndigs–Spitzweck–Østvær pp. 57–58 and Ormsby–Østvær p. 26 read on page images; that $K^M_4/24$, $h^{2,3}$ and $h^{3,4}$ vanish over $\mathbb{F}_q$ and $H^{1,2}(\mathbb{F}_q)=K_3(\mathbb{F}_q)$ (Quillen) is the atlas's evaluation, and by the same sources the cells $n=-1,-3,-4$ are as printed.
+    lean_weaker: 'It does not say, for $n=-2$, that $H^{1,2}(\mathbb{F}_q)$ is $K_3(\mathbb{F}_q)=\mathbb{Z}/(q^2-1)$.'
     added: '2026-12-04'
     cells:
       - source:
@@ -63210,6 +63228,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions do not split, nor that $\mathbf{H}^{0,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: spec_z_pi_3_2_of_s_3_2
@@ -63376,6 +63395,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that $\mathbf{H}^{-1,2}$ is uniquely divisible, nor what the torsion is over $\mathbb{C}$.'
     added: '2026-12-27'
 
   - id: pi_3_s_3_2_weight_1
@@ -64337,6 +64357,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that $\mathbf{H}^{0,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: pi_5_s_5_2_weight_1
@@ -64919,6 +64940,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that $\mathbf{H}^{0,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: pi_4_s_5_3_weight_2
@@ -65507,6 +65529,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that $[\iota,\iota]$ generates $\KM_6$.'
     added: '2026-12-27'
 
   - id: pi_5_s_6_3_weight_1
@@ -65574,6 +65597,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that $\mathbf{H}^{0,2}$ is uniquely divisible, nor that $[\iota,\iota]$ generates $\KM_{5}$.'
     added: '2026-12-27'
 
   - id: pi_5_s_6_3_weight_2
@@ -69947,6 +69971,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that $\mathbf{H}^{-1,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: msl_3_pi4_weight_1
@@ -70014,6 +70039,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-small-rank.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that $\mathbf{H}^{0,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: msl_3_pi4_weight_2
@@ -70465,6 +70491,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions of sheaves $\KM_i/m$ do not split, nor that the sheaves $\mathbf{H}^{s,w}$ are divisible.'
     added: '2026-12-27'
 
   - id: msp_4_pi6_weight_0
@@ -70535,6 +70562,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions of sheaves $\KM_i/m$ do not split, nor that the sheaves $\mathbf{H}^{s,w}$ are divisible.'
     added: '2026-12-27'
 
   - id: msp_4_pi5_weight_1
@@ -70608,6 +70636,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions of sheaves $\KM_i/m$ do not split.'
     added: '2026-12-27'
 
   - id: msp_4_pi6_weight_1
@@ -70678,6 +70707,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions of sheaves $\KM_i/m$ do not split.'
     added: '2026-12-27'
 
   - id: msp_4_pi6_weight_2
@@ -70748,6 +70778,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions of sheaves $\KM_i/m$ do not split.'
     added: '2026-12-27'
 
   - id: msp_6_pi7_weight_0
@@ -70821,6 +70852,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions of sheaves $\KM_i/m$ do not split, nor that the sheaves $\mathbf{H}^{s,w}$ are divisible.'
     added: '2026-12-27'
 
   - id: msp_6_pi8_weight_0
@@ -70891,6 +70923,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions of sheaves $\KM_i/m$ do not split, nor that the sheaves $\mathbf{H}^{s,w}$ are divisible.'
     added: '2026-12-27'
 
   - id: msp_6_pi7_weight_1
@@ -70964,6 +70997,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions of sheaves $\KM_i/m$ do not split, nor that the sheaves $\mathbf{H}^{s,w}$ are divisible.'
     added: '2026-12-27'
 
   - id: msp_6_pi8_weight_1
@@ -71034,6 +71068,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions of sheaves $\KM_i/m$ do not split, nor that the sheaves $\mathbf{H}^{s,w}$ are divisible.'
     added: '2026-12-27'
 
   - id: msp_6_pi7_weight_2
@@ -71107,6 +71142,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions of sheaves $\KM_i/m$ do not split, nor that the sheaves $\mathbf{H}^{s,w}$ are divisible.'
     added: '2026-12-27'
 
   - id: msp_6_pi8_weight_2
@@ -71177,6 +71213,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions of sheaves $\KM_i/m$ do not split, nor that the sheaves $\mathbf{H}^{s,w}$ are divisible.'
     added: '2026-12-27'
 
   - id: msp_6_pi7_weight_3
@@ -71250,6 +71287,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions of sheaves $\KM_i/m$ do not split.'
     added: '2026-12-27'
 
   - id: msp_6_pi8_weight_3
@@ -71320,6 +71358,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions of sheaves $\KM_i/m$ do not split.'
     added: '2026-12-27'
 
   - id: msp_6_pi8_weight_4
@@ -71390,6 +71429,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that the extensions of sheaves $\KM_i/m$ do not split.'
     added: '2026-12-27'
 
   - id: mspin_4_pi2
@@ -71545,6 +71585,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that $\mathbf{H}^{0,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: mexc_g2_pi2_weight_1
@@ -71681,6 +71722,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that $\mathbf{H}^{-1,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: mexc_g2_pi4_integral_weight_1
@@ -72745,6 +72787,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that $\mathbf{H}^{0,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: mexc_f4_pi4_weight_0
@@ -72805,6 +72848,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-exceptional-lower.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that $\mathbf{H}^{-1,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
   - id: mexc_f4_pi4_weight_4
@@ -73045,6 +73089,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `research/motivic-groups-grassmannian.md`.'
     lean:
       status: none
+    lean_weaker: 'It does not say that $\mathbf{H}^{-1,2}$ is uniquely divisible.'
     added: '2026-12-27'
 
 notes:

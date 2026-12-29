@@ -77,4 +77,26 @@ theorem msl_3_pi4_weight_5 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlg
   sorry
 -- ATLAS-STUB-END: msl_3_pi4_weight_5
 
+-- ATLAS-STUB-BEGIN: msl_3_pi4_weight_0  sha256:6050f09af9128ba9
+/-- Atlas `msl_3_pi4_weight_0`: $`\pi_4(\operatorname{SL}_3)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_7/4 + K^M_6/30 + K^M_5/3 + K^M_4/12 + K^M_2/6 + Hsh^{1,3} + Hsh^{-1,2}`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/e/msl_3_pi4_weight_0/). -/
+theorem msl_3_pi4_weight_0 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    AbSheaf.Iso (UnstablePi k (MotSL k 3) 4 0) (AbSheaf.sum (AbSheaf.modN (KMSm k 7) 4) (AbSheaf.sum (AbSheaf.modN (KMSm k 6) 30) (AbSheaf.sum (AbSheaf.modN (KMSm k 5) 3) (AbSheaf.sum (AbSheaf.modN (KMSm k 4) 12) (AbSheaf.sum (AbSheaf.modN (KMSm k 2) 6) (AbSheaf.sum (HSheaf k 1 3) (HSheaf k (-1) 2))))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_3_pi4_weight_0
+
+-- ATLAS-STUB-BEGIN: msl_3_pi4_weight_1  sha256:32e2d051fadef5ff
+/-- Atlas `msl_3_pi4_weight_1`: $`\pi_{5,1}(\operatorname{SL}_3)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_6/4 + K^M_5/30 + K^M_4/3 + K^M_3/12 + K^M_1/6 + Hsh^{0,2}`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/e/msl_3_pi4_weight_1/). -/
+theorem msl_3_pi4_weight_1 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    AbSheaf.Iso (UnstablePi k (MotSL k 3) 5 1) (AbSheaf.sum (AbSheaf.modN (KMSm k 6) 4) (AbSheaf.sum (AbSheaf.modN (KMSm k 5) 30) (AbSheaf.sum (AbSheaf.modN (KMSm k 4) 3) (AbSheaf.sum (AbSheaf.modN (KMSm k 3) 12) (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 6) (HSheaf k 0 2)))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msl_3_pi4_weight_1
+
 end AtlasOfSpheres.MotivicSL
