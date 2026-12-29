@@ -26159,6 +26159,8 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: >-
+      It does not say which sheaf $\mathbf{K}^{\mathrm{low}}_m$, $m=n+2-b$, is: only that it is divisible and fits, with some maps, into a short exact sequence $0\to\mathbf{H}^{m-2,m-1}\to\mathbf{K}^{\mathrm{ind}}_m\to\mathbf{K}^{\mathrm{low}}_m\to0$, and nothing about its further layers. It does not say that the extensions do not split.
     added: '2026-12-27'
 
   - id: msl_third_unstable_low_2_mod_4
@@ -26225,6 +26227,8 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: >-
+      It does not say which sheaf $\mathbf{K}^{\mathrm{low}}_m$, $m=n+2-b$, is: only that it is divisible and fits, with some maps, into a short exact sequence $0\to\mathbf{H}^{m-2,m-1}\to\mathbf{K}^{\mathrm{ind}}_m\to\mathbf{K}^{\mathrm{low}}_m\to0$, and nothing about its further layers. It does not say that the extensions do not split.
     added: '2026-12-27'
 
   - id: msl_third_unstable_low_5_mod_8
@@ -26291,6 +26295,8 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: >-
+      It does not say which sheaf $\mathbf{K}^{\mathrm{low}}_m$, $m=n+2-b$, is: only that it is divisible and fits, with some maps, into a short exact sequence $0\to\mathbf{H}^{m-2,m-1}\to\mathbf{K}^{\mathrm{ind}}_m\to\mathbf{K}^{\mathrm{low}}_m\to0$, and nothing about its further layers. It does not say that the extensions do not split.
     added: '2026-12-27'
 
   - id: msl_third_unstable_low_7_mod_8
@@ -26357,6 +26363,8 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: >-
+      It does not say which sheaf $\mathbf{K}^{\mathrm{low}}_m$, $m=n+2-b$, is: only that it is divisible and fits, with some maps, into a short exact sequence $0\to\mathbf{H}^{m-2,m-1}\to\mathbf{K}^{\mathrm{ind}}_m\to\mathbf{K}^{\mathrm{low}}_m\to0$, and nothing about its further layers. It does not say that the extensions do not split.
     added: '2026-12-27'
 
   - id: msp_third_unstable_even_high
