@@ -28,11 +28,9 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
   (about $3.50), then `spheres_leads_pr: true`.
 - [ ] Decisions before `v1.0.0`, where `docs/DECISIONS.md` contradicts itself, the SPEC or the code:
   1. What does `v1.0.0` promise (section "Ideas, undecided")?
-  2. SPEC §13.46 calls a value that only our programs computed "weaker than a value from a preprint". Does that fit the new goal?
-  3. Machine proofs: those of `openai/math` count as true, the unsigned resolution project waits for an audit of its definitions (SPEC §13.42, §13.27). One rule for both?
-  4. Long computations: "may run, one at a time" there, "need Konrad's word" in `CLAUDE.md`.
-  5. The data of a grid: "one JSON per atlas" there, JavaScript modules in several files in the code and SPEC §13.23 (see also "the grid's data as JSON" below).
-  6. The lines marked *(implementation)* there: confirm or change.
+  2. Long computations: "may run, one at a time" there, "need Konrad's word" in `CLAUDE.md`.
+  3. The data of a grid: "one JSON per atlas" there, JavaScript modules in several files in the code and SPEC §13.23 (see also "the grid's data as JSON" below).
+  4. The lines marked *(implementation)* there: confirm or change.
 - [ ] Four open decisions on Lean statements (`research/lean-plan.md` §2): 23 (the name `complete`), 26 (the form of the statement on
   $\pi_1(\mathbb{P}^1)$), 27 (locators of `pi_1_0_of_s_2_1`), 31 (the characteristic map over ℂ and ℍ).
 - [ ] Lean statements that say less than their item (`research/lean-weaker-statements.md`): the faithful statements that need no new notion
@@ -106,12 +104,9 @@ over finite fields until after v1.0.
 
 ### Sources and corrections
 
-- [ ] The 2026 resolution release (effort `resolution_lean_2026`, note `beyond_char_p_inverted_and_resolution_2026`):
-  watch for the human-written preprints and an audit of the Lean definitions and axioms; then move the effort on from
-  `announced` and look again for a source deriving integral characteristic-$p$ values from resolution. Checked
-  2026-12-11: the release page still sits behind a bot check, no preprint on arXiv, no public record of a con-leche
-  run on the GitHub mirror. Konrad to decide whether the kernel-checked comparator statements change the rule of
-  2026-12-07.
+- [ ] The 2026 resolution project (effort `resolution_lean_2026`) counts as true as far as its Lean statements go (SPEC §13.27): look
+  for a source that derives integral characteristic-$p$ values from resolution; none found by 2026-12-11. The note
+  `beyond_char_p_inverted_and_resolution_2026` stays `unverified` until its text is compared with its sources again.
 - [ ] New literature: until the weekly stage of the leads pipeline runs, go through the daily leads by hand (read up to
   2026-12-28) and hand what is relevant to the literature campaign.
 - [ ] Claims from `openai/math` (chromatic splitting, Curtis, Kervaire classes at 3, the Lean proofs on the 4-sphere): look now and then for a check by people outside OpenAI, then change the status. None found by 2026-12-27.
@@ -223,7 +218,7 @@ over finite fields until after v1.0.
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
 - [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`;
   `tests/test_model_properties.py` says what it has to do afterwards.
-- [ ] Efforts (SPEC §13.17): refresh the open pull requests now and then; `resolution_lean_2026` stays partly unconfirmed until there is an audit.
+- [ ] Efforts (SPEC §13.17): refresh the open pull requests now and then; `resolution_lean_2026` stays partly unconfirmed while its authors and its release page are known only second hand.
 - [ ] Computational roadmap (named on the about page, not started): mark which items rest on a machine computation
   (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could
   produce certificates for them; then a page beside `/lean/`.
@@ -247,7 +242,7 @@ over finite fields until after v1.0.
 
 Done when the repository is linked to Zenodo, the tag is out and the release is announced.
 
-- [ ] `SPEC.md` as a consolidated document: rules on one subject together, each said once, no history, plans or single results. The plan, with a proposal for addresses and paths: `research/spec-reorganization.md`.
+- [ ] `SPEC.md` as a consolidated document: rules on one subject together, each said once, no history, plans or single results. The plan, with four changes of addresses and paths: `research/spec-reorganization.md`; approved, but it starts only on Konrad's explicit word.
 - [ ] A copy anyone can keep (Konrad, 2026-12-06), so the atlas stays citable if the site goes away: per release a zip
   of the built site that any static server serves (relative links, so it works from a subfolder; footer "archived copy
   of vX.Y.Z, commit …"; canonicals to the original), one A4 PDF per page and each atlas grid as a PDF on a page size

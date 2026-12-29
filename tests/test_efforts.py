@@ -58,7 +58,7 @@ def test_kind_and_system_agree(validate_codes: ValidateCodes) -> None:
 
 
 def test_conditional_on_an_effort(validate_codes: ValidateCodes) -> None:
-    """SPEC §13.27: a value may rest on a machine effort; while the effort is unaudited the value stays unverified."""
+    """SPEC §13.27: a value may rest on a machine effort; while the effort is unfinished the value stays unverified."""
     d = minimal()
     d["efforts"] = [
         effort(id="release", status="announced", system="lean4_project")
@@ -76,7 +76,7 @@ def test_conditional_on_an_effort(validate_codes: ValidateCodes) -> None:
     }
     assert validate_codes(d) == ["E093"]
     d["efforts"][0]["status"] = (
-        "project_complete"  # audited: the usual path to citation_checked
+        "project_complete"  # finished: the usual path to citation_checked
     )
     assert validate_codes(d) == []
     e["conditional_on"] = ["nowhere"]

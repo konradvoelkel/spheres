@@ -1,6 +1,6 @@
 # The SPEC, reorganized for `v1.0.0`; addresses and paths
 
-Konrad agrees with the new chapters and numbers. The last section, on addresses and paths, is a proposal. `SPEC.md` has 40,600 words now; the aim is a document of about 15,000 to 20,000 that can be read from front to back. Delete this note when the work is done.
+Konrad agrees with the new chapters and numbers. They also agree with the four changes of addresses and paths in the last section, together with the move. **Nothing of this starts before Konrad says so explicitly.** `SPEC.md` has 40,600 words now; the aim is a document of about 15,000 to 20,000 that can be read from front to back. Delete this note when the work is done.
 
 ## What makes it cluttered
 

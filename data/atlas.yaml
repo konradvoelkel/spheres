@@ -74267,12 +74267,11 @@ notes:
       unsigned Lean 4 project, released on Bhatt's IAS pages, claims resolution of singularities over perfect fields of
       characteristic $p$ and over $\mathbb{Z}$. On a GitHub mirror, Lean's comparator is reported to accept proofs of
       two human-written statements, a proper birational map from a smooth (over $\mathbb{Z}$: regular) integral scheme,
-      using only the three standard axioms. That does not show that the Lean definitions say what the mathematics says;
-      no human-written preprint exists. No source behind a characteristic restriction of the atlas says it is there only
+      using only the three standard axioms. The atlas counts these machine proofs as true, as far as the Lean statements
+      go; nobody has audited the definitions, and we found no human-written preprint. No source behind a characteristic restriction of the atlas says it is there only
       for lack of resolution. Most trace the inverted $p$ to motivic cohomology at the characteristic (its Steenrod
       algebra, the Hopkins–Morel isomorphism), which Bachmann and Hopkins determine without resolution. Where
-      resolution is named, other reasons stand beside it. No value of the atlas rests on the release; one that did would
-      enter only as conditional, naming it.
+      resolution is named, other reasons stand beside it. No value of the atlas rests on the release.
     about:
       - {atlas: motivic_stable, source: {s: 1, w: 0}}
       - {atlas: motivic_stable, source: {s: 2, w: 0}}
@@ -74302,8 +74301,8 @@ notes:
         Read 2026-12-07: Röndigs–Spitzweck–Østvær arXiv 1604.00365v2 §2.1 and Bachmann–Hopkins arXiv 2611.02320v1 pp. 2–3,
         both as text; the release's overview.pdf in full as text. Read 2026-12-11 as text: the
         sources of the characteristic restrictions at the locators cited (log of 2026-12-11), and the GitHub mirror's
-        statement files, Comparator, Verification file, pull requests and issues (effort `resolution_lean_2026`). Kept unverified on purpose (2026-12-07): nothing resting on this release goes above unverified until
-        human-written preprints and an audit of the Lean statements and axioms exist. That the release would remove the
+        statement files, Comparator, Verification file, pull requests and issues (effort `resolution_lean_2026`). Unverified, since the text was changed on 2026-12-29
+        (the release now counts as true, SPEC §13.27) and not compared again with its sources. That the release would remove the
         $[1/p]$ from any cell is not claimed: no source derives integral values from it. The comparator checks are
         reported in the mirror's pull requests; they were not rerun here, and no record of a con-leche run was found.
         Grouping the sources by their reasons is the atlas's.
@@ -88074,7 +88073,7 @@ efforts:
     kind: formalization
     title: Resolution of singularities and semistable reduction in positive and mixed characteristic (unsigned Lean 4 release, December 2026)
     system: lean4_project
-    status: announced
+    status: project_complete
     what: >-
       As the overview states them, with the Lean as the authority. Strict log resolution by one blowup of reduced
       Noetherian quasi-excellent schemes whose boundary points of positive residue characteristic have F-finite residue
@@ -88130,14 +88129,13 @@ efforts:
         - https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ResolutionOfSingularities.lean
         - https://math.mit.edu/~drew/
     note: >-
-      Status `announced`: the code is public, but nobody has audited it. The overview claims that the project compiles and
+      Status `project_complete`: the code is public, and what it proves counts as true in the atlas as far as the Lean
+      statements go, as for every machine proof that no person signs for (SPEC §13.27). Nobody has audited it. The overview claims that the project compiles and
       contains no axiom, sorry, admit or opaque declaration (§2, p. 16). Neither claim was checked here, and neither was
-      the faithfulness of the Lean definitions. The atlas's rule of 2026-12-07: anything in the atlas that rests on positive- or
-      mixed-characteristic resolution or semistable reduction from this release is conditional and unverified until
-      human-written preprints and an audit of the Lean definitions and axioms exist. No atlas item rests on it today (note
+      the faithfulness of the Lean definitions. No atlas item rests on it today (note
       `beyond_char_p_inverted_and_resolution_2026`). Not 𝔸¹-homotopy theory: the record is here because the
       characteristic-$p$ cells invert $p$. Looked again on 2026-12-08: the release page still behind a bot check, and no
-      human-written preprint on arXiv (search of abstracts for resolution in positive characteristic); status unchanged.
+      human-written preprint on arXiv (search of abstracts for resolution in positive characteristic).
       Read 2026-12-11, the GitHub mirror (commit 35194a3e). Its Comparator poses two human-specified challenges:
       `AlgebraicGeometry.resolution_of_singularities`, the statement of Formal Conjectures (revision e1528c8): an integral
       scheme $X$, separated, quasi-compact and locally of finite type over a perfect field of characteristic $p$, has a
@@ -88156,10 +88154,10 @@ efforts:
       Sutherland's verification pages, the con-leche repository, 2026-12-11). On 2026-12-11 Formal Conjectures still
       labels the statement `research open`. A kernel check, by any kernel, shows that the Lean theorem follows from its
       definitions and the three axioms; it does not show that the definitions (the archive's and Mathlib's: proper,
-      smooth, birational, regular local ring) say what the mathematics says. Status unchanged: the rule of 2026-12-07 still applies.
+      smooth, birational, regular local ring) say what the mathematics says.
       Looked again on 2026-12-26: the release page still behind a bot check, the mirror without a push since 2026-12-09, pull
       request 10 and issue 7 still open, the statement still `research open` in Formal Conjectures, and no human-written
-      preprint found on arXiv. Status unchanged. What stays unconfirmed: who wrote the Lean code and what the release
+      preprint found on arXiv. What stays unconfirmed: who wrote the Lean code and what the release
       page says of it, since that page is closed to automated reading; and whether its definitions say what the mathematics says, since no
       audit by a named person was found. The mirror also has the open pull requests 4, 6 and 8, which remove unused
       files and warnings and change no statement by their titles.

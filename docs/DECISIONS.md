@@ -40,12 +40,12 @@ Konrad Völkel, who is responsible for the atlas, decided what is here, except w
 ### Recent preprints and machine proofs
 
 - **A recent preprint whose author answers for the proofs** keeps `status: proved`, with `proofs_unchecked` (SPEC §13.42).
-- **The collection `openai/math`**: with a Lean proof its results count as true, as far as the Lean statement goes; without one they are treated like a very recent preprint (SPEC §13.42).
-- **The unsigned Lean release of December 2026** on resolution of singularities does not count as proved (SPEC §13.27).
+- **Machine proofs that no person signs for**, such as `openai/math` and the unsigned Lean project on resolution of singularities: what has a Lean proof counts as true, as far as the Lean statement goes; what has none is treated like a very recent preprint. One rule for all, without waiting for an audit (SPEC §13.27, §13.42).
 
 ### Our own results
 
 - **Marks.** Our own conclusions have a mark of their own, "concluded here"; a table from our programs is a "computation by the atlas" (SPEC §13.43, §13.46).
+- **Our own computations** are worth more than a preprint (SPEC §13.46).
 - **The split groups.** Our results on them, with their proofs as notes in `research/`, go into the atlas as concluded here; no mathematician has read the proofs (SPEC §13.60).
 - **$\pi_{74}(E_8)$ at the primes from 7 on** is entered as concluded here, though it rests only on two computations of ours.
 - **The stable stems after 90** (`research/stems-push.md` §§18 to 21). Entered as concluded here: the group in stem 105, a $\mathbb{Z}/4$ in 106, short lists for 95, 98 and 101; and as ranges those from the weight rule for the stems 116, 119, 120 ($2^4$ to $2^7$), 127 and 128, with narrower ones in 112, 113, 121, 127 (from $2^{16}$) and 128 (from $2^9$).

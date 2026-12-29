@@ -1621,20 +1621,17 @@ A cell's value comes only after expansion, rules and transport. The build publis
   The JSON file is also in the page's head, `<link rel="alternate" type="application/json">`.
 - **No MCP server and no write path for programs**: reading is served by the files, writing goes through the form and its moderation.
 
-### 13.27 Results resting on unaudited machine proofs
+### 13.27 Machine proofs that no person signs for
 
-In December 2026 an unsigned Lean 4 project was released that claims resolution of singularities and semistable reduction in positive and mixed characteristic. What rests on these claims stays conditional and unverified until
-human-written preprints and an audit of the Lean definitions and axioms exist. How such a source is entered:
+One rule for all of them, such as the collection `openai/math` and the unsigned Lean project of December 2026 on resolution of singularities and semistable reduction (reference `ResolutionLean2026`, effort `resolution_lean_2026`):
 
-- **Reference** `ResolutionLean2026` (`type: misc`, author `Anonymous`); its note says what was read and what is known only second hand. **Machine effort** `resolution_lean_2026` (§13.17), `status: announced`, `unconfirmed: true`, with the
-  claimed statements, the Lean names, the pins and the rule above.
-- **Note** `beyond_char_p_inverted_and_resolution_2026`: why the characteristic-$p$ cells that hold for $\mathbb{1}[1/p]$ invert $p$ (Röndigs–Spitzweck–Østvær's compatible pairs; Hopkins–Morel–Hoyois), that Bachmann–Hopkins
-  remove the Hopkins–Morel part without resolution, and that no value rests on the release.
-- **A value resting on it** has `status: conditional`, `conditional_on: [resolution_lean_2026]` and `verification.level: unverified`, and cites the Lean theorem it uses and every source that derives the value from it. It never
-  replaces a value that holds (the resolver prefers proved over conditional, §2.2.1). None exists.
-- `conditional_on` takes entry ids and effort ids (**E017**). An item conditional on an effort that is neither `in_mathlib` nor `project_complete` must be `unverified` (**E093**). The item's page links the effort's row, and the row lists the items
-  under "Conditional on it".
-- **Lifting the condition**: preprints and an audit move the effort to `project_complete`; the values then follow the usual path to `citation_checked`, reading the preprints at their locators.
+- **What has a Lean proof there counts as true**, exactly as far as the Lean statement goes. The Lean statement is read, not only a description of it, and the sources say that the proof is a machine proof. What the project claims without a Lean proof is treated like a recent
+  preprint (§13.42).
+- **The effort** (§13.17) of such a project is `project_complete`; its note says what was not checked here (whether it builds, whether the definitions say what the mathematics says), and `unconfirmed` marks a record with parts known only second hand.
+- **A value resting on it** is `proved`, not `conditional`, and cites the Lean theorem and every source that derives the value from it. No value rests on the resolution project: no source read derives a value of the atlas from it. The note
+  `beyond_char_p_inverted_and_resolution_2026` says why the characteristic-$p$ cells that hold for $\mathbb{1}[1/p]$ invert $p$ all the same.
+- **An effort that is only announced or in progress** proves nothing yet. `conditional_on` takes entry ids and effort ids (**E017**); an item conditional on an effort that is neither `in_mathlib` nor `project_complete` must be `unverified` (**E093**). The item's page
+  links the effort's row, and the row lists the items under "Conditional on it".
 
 ### 13.28 The grid as a map: zoom and pan
 
@@ -1874,10 +1871,10 @@ These bases hold all primes $p\geq5$ (or $\geq7$, $\geq11$) at once, so that the
 
 ### 13.42 Recent preprints whose proofs were not checked
 
-- **Field.** `proofs_unchecked: true` on a reference: a recent preprint, not refereed, whose author stands behind the proofs (unlike §13.27; for papers of a language model see the third point). Its results keep their `status`. The field says nothing about the statements, which are read at their
+- **Field.** `proofs_unchecked: true` on a reference: a recent preprint, not refereed, whose author stands behind the proofs (for papers of a language model see the third point). Its results keep their `status`. The field says nothing about the statements, which are read at their
   locators as always. So for Du 2026 (arXiv 2612.28733; written with the help of ChatGPT, the author takes responsibility) and Asok–Bachmann–Hopkins's survey (arXiv 2607.26190; theorems announced with sketches, its map rule `announced`).
 - **Pages.** An entry, family, table or rule that cites such a work says "… is a recent preprint; its proofs were not checked here"; so do a map rule on its page and an entry of `/corrections/`; `/refs/` has a badge. For a work of the type `article` the line and the badge say only that the proofs were not checked here. The drawer does not repeat it.
-- **Papers written by a language model that no person signs for** (the collection `openai/math`). What has a Lean proof there counts as true, exactly as far as the Lean statement goes; the sources say that the proof is a machine proof. The rest is treated
+- **Papers written by a language model that no person signs for** (the collection `openai/math`). What has a Lean proof counts as true (§13.27). The rest is treated
   like a recent preprint: the reference has the field, author `OpenAI`, and a link to a fixed commit. A problem that only such a paper claims to settle keeps its status; the claim is a step of the history that begins with "claimed", and the statement names it.
 - **Removal**, when the proofs are checked here or the paper is refereed.
 
@@ -1916,7 +1913,7 @@ Isaksen–Wang–Xu (stems 92 and 109), permanent cycles from $\theta_6$ and $\e
 
 ### 13.46 Values and tables computed only here
 
-- **A value** that only the atlas's own programs have computed may be published, with an indication that it was computed here and not checked against the literature: weaker than a value from a preprint and better than none. It is never
+- **A value** that only the atlas's own programs have computed may be published, with an indication that it was computed here and not checked against the literature. It is worth more than a value from a preprint. It is never
   `citation_checked`, which says that a cited statement was read. No such value exists; its mark (schema, pages, export) is built with the first one. A conclusion drawn from published tables, such as stem 84, is not of this kind.
 - **"computation by the atlas"**: one of our own programs computed the table. It stands under the heading of every page with such a table: `/ext/classical/`, `/ext/motivic-c/`, `/ext/large/`, `/ext/mod-tau/` and below, `/ext/odd/` and below. A mark for a single value takes
   the same words.

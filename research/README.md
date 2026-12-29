@@ -147,5 +147,5 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`visualization-ideas.md`](visualization-ideas.md) | interactive pictures, undecided |
 | [`llm-benchmark.md`](llm-benchmark.md) | the atlas as a benchmark for language models, a proposal |
 | [`fast-ci.md`](fast-ci.md) | how the CI is cut into jobs and why; what was refused |
-| [`spec-reorganization.md`](spec-reorganization.md) | the chapters of `SPEC.md` for `v1.0.0`, and where each section goes; a proposal for the addresses of the site and the paths here |
+| [`spec-reorganization.md`](spec-reorganization.md) | the chapters of `SPEC.md` for `v1.0.0`, and where each section goes; four changes of addresses and paths; approved, waits for Konrad's word to start |
 | [`literature/README.md`](literature/README.md) | runbook of the literature campaign; its data are local and not in git |

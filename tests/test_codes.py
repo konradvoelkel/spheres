@@ -574,7 +574,7 @@ def m_e091(d: dict[str, Any]) -> None:
 
 
 def m_e093(d: dict[str, Any]) -> None:
-    # a value resting on an unaudited machine proof, marked citation_checked (SPEC §13.27)
+    # a value resting on a machine proof that is only announced, marked citation_checked (SPEC §13.27)
     d["efforts"] = [
         {
             "id": "unaudited_release",

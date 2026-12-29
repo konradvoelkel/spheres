@@ -443,8 +443,8 @@ def _sheaf(A: Atlas, sh: dict[str, Any], P: Path) -> Findings:
 
 # ---- what the items name
 
-# SPEC §13.27: an effort whose own claims nobody has audited yet; what rests on it stays unverified (E093).
-AUDITED_EFFORT = ("in_mathlib", "project_complete")
+# SPEC §13.27: what rests on any other effort (announced, in progress) stays unverified (E093).
+FINISHED_EFFORT = ("in_mathlib", "project_complete")
 
 
 def check_refs(A: Atlas, d: dict[str, Any]) -> Findings:
@@ -544,7 +544,7 @@ def _item(
 def _conditions(
     A: Atlas, it: dict[str, Any], efforts: dict[str, Any], P: Path
 ) -> Findings:
-    """E017, E093: an item is conditional on entries and efforts, on an unaudited effort only while unverified."""
+    """E017, E093: an item is conditional on entries and efforts, on an unfinished effort only while unverified."""
     level = (it.get("verification") or {}).get("level")
     for j, c in enumerate(it.get("conditional_on") or []):
         if c not in A.entries and c not in efforts:
@@ -555,12 +555,12 @@ def _conditions(
             )
         elif (
             c in efforts
-            and efforts[c] not in AUDITED_EFFORT
+            and efforts[c] not in FINISHED_EFFORT
             and level != "unverified"
         ):
             yield Finding(
                 "E093",
-                f"conditional on the unaudited effort {c!r} ({efforts[c]}) but not unverified",
+                f"conditional on the unfinished effort {c!r} ({efforts[c]}) but not unverified",
                 (*P, "verification", "level"),
             )
 

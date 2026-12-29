@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Two rules changed.** Lean proofs that no person signs for count as true, as far as the Lean statement goes, now also those of the unsigned project on resolution of singularities; no value of the atlas rests on it. And a value computed only by our own programs counts for more than one from a preprint; there is none so far (2026-12-29).
 - **Six more 2-primary groups**: [$\pi_{n+s}(S^n)$ for $n=7,8,9$ and $s=49,50$](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_s7_s8_s9_stems_49_50/), concluded here from the differentials of our own program; not refereed. The products they need were computed a second time by a separate program (`programs/unstable-check`). With them the integral groups (2026-12-29).
 - **The 2-primary part of $\pi_{53}(S^{10})$** is $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^5$, concluded here from the differentials of our own program and read a second time ([the argument](https://github.com/konradvoelkel/spheres/blob/main/research/unstable-groups-plan.md), §§23 and 24); not refereed. With it the integral group (2026-12-29).
 - **One more correction** to [Isaksen, Wang and Xu](https://spheres.konradvoelkel.com/corrections/isaksen_wang_xu_2023_table_2_degrees/): two misprinted degrees in Table 2 (2026-12-28).
