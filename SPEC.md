@@ -639,7 +639,7 @@ sequences:
 The atlas names the elements of its groups: Toda's $\eta_n$, $\nu'$, $\bar\mu$, Isaksen's names over ℂ. Checks: `scripts/atlas/checks_elements.py`; plan: `research/ext-and-spectra-plan.md`.
 
 - **Element tables** (`element_tables`): one item per source table, one verification, many rows (`elements`). A row has `name` (LaTeX, as in the source), `aliases` (its names in other sources), its cell (`target`, `source`), its `order` (an integer,
-  or `infinite`), its Adams `filtration` where the source gives it, `detected_by` (a class of the Ext table named in `ext`), and optionally `suspends_to`, `hopf_invariant`, `called` (§6.5), a `note` and its own `citations`. An element table adds no value to a cell; the build checks the
+  or `infinite`), its Adams `filtration` where the source gives it, `detected_by` (a class of the Ext table named in `ext`), and optionally `suspends_to`, `hopf_invariant`, `called` (§6.5), `unit_images` (§6.4), a `note` and its own `citations`. An element table adds no value to a cell; the build checks the
   cells' values against it.
 - **Bases.** Rows marked `basis` are a basis of their cell: the cell is the direct sum of the cyclic groups they generate. Then the orders give the value (**E098**), checked against an integral, concrete value over the table's base, or for a table completed
   at $p$ against the $p$-completion of that value.
@@ -1217,6 +1217,8 @@ The tables of Ext, the bounds they give, and what may be concluded from them.
 - **Basis.** In stem 8 we take $\eta\sigma$ and $\varepsilon$, as each is a product or a class of its own; Toda takes $\bar\nu$ and $\varepsilon$.
 - **Site.** The section "Generators" on the page of a stem (`web/site/elements.mjs`): element, order, Adams class, what it is; the products that land in the stem, those that are zero, and where its generators lead. The notes `two_primary_outside_j_to_stem_20` and
   `two_primary_outside_j_21_to_28` say what the image of J leaves at 2.
+- **Seen by ko and tmf.** `unit_images` gives, for the rows with `basis: true`, the image of a generator under the unit map to $\mathrm{ko}$ or $\mathrm{tmf}$ where it is not zero, up to a unit. For $\{x\}$ it is the image of a suitable element of the class, and no element of the class goes to zero. A generator whose image is zero, is zero for some choice, or is not known to us has no entry, and the page shows
+  nothing: the column "Seen by" has the words ko and tmf, with one sentence above the table. `tests/test_unit_images.py` compares the entries with the image that Bruner and Rognes give in each stem (Theorems 11.89 and 13.32), so no stem with generators is left out.
 - **Reasons from stem 30 on.** To stem 92, without 85 and 86, a note `two_primary_outside_j_…` goes through its stems one by one: the group outside the image of J and the family $\mu$, each generator of the table, and what kind of reason it has: a product, a Toda bracket, an image in
   $\mathrm{tmf}$, a hidden extension. Where no source gives one, the note says that we know only the Adams spectral sequence. Two notes follow one reason through the stems from 61 to 90, the brackets $\langle x,2,\theta_5\rangle$ and what $\mathrm{tmf}$ sees. A third, `two_primary_small_complexes_63_to_92`, says how the tables of Lin, Wang and Xu give brackets through complexes with few cells. `tests/test_two_primary_notes.py`
   compares every group and element in them with the atlas and with the groups of $\mathrm{tmf}$. From stem 81 on it also checks the stem of the brackets and products and the filtration of the products. An image of order $2^k$ in $\mathrm{tmf}$ is only used for a lower bound of the order.
@@ -1253,6 +1255,10 @@ conclusions of the atlas (`classical_stable_pi_91_lwx` and the entries after it)
 the list of stems on `/classical-stable/`, the pages of the stems from 84 to 95 and `/open/`.
 
 `/orders-of-stable-stems/` lists the order of every stem whose group the atlas has, factorized, and as one line to copy up to the first gap; its text says where OEIS A048648 differs (stems 70 and 71; `tests/test_stem_orders_oeis.py`).
+
+`/groups-of-homotopy-spheres/` lists the groups $\Theta_n$ of homotopy spheres for $n\le126$. `scripts/atlas/homotopy_spheres.py` computes them with every build from the stems as the atlas has them, the ranges for the 2-primary orders and the tables at the odd primes, so no value of $\Theta_n$ stands
+in the data: `homotopy_spheres` in the bundle, `/data/groups-of-homotopy-spheres.json` for readers. Where the stem is not known a row has the parts at single primes, or bounds. A row that rests on a conclusion of the atlas is marked. The argument is `proofs/homotopy-spheres.md`; `tests/test_homotopy_spheres.py`
+compares with the published tables. The page of each stem from 5 on has a line with the result. The build fails when the prose of the page no longer agrees.
 
 The ranges for the 2-primary orders of the stems 91 to 173 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set of Lin, Wang and Xu by `scripts/tables/ext_published_ranges.py`, with two differentials settled from
 Isaksen–Wang–Xu (stems 92 and 109), permanent cycles from $\theta_6$ and $\eta_7$, and fourteen permanent cycles, nine differentials and twelve classes that are not hit, from arguments of ours that nobody has refereed (stems 94 to 103, 105 to 108, 112 to 117, 119 to 121, 124 to 129); the lower ends come from the image of J and the image in tmf
@@ -1562,7 +1568,7 @@ be read without JavaScript, few pinned dependencies.
 | `/classical-unstable/s/<n>/`, `/classical-stable/stem/<k>/` | what the atlas knows of one sphere, of one stem; a stem's page also has the same stem over ℂ, over ℝ and with an action of $C_2$, by weight from 0 to the stem |
 | `/maps/`, `/maps/<id>/` | the maps between atlases and the exact sequences; per map its example, map rules and sources (§9.15) |
 | `/open/`, `/open/groups/`, `/open/<atlas-path>/`, `/open/solved/` | open problems (§9.11, §3.15, §9.12); the groups not determined, together and by atlas; the settled problems |
-| `/first-unknown-stable-stem/`, `/orders-of-stable-stems/` | §6.6 |
+| `/first-unknown-stable-stem/`, `/orders-of-stable-stems/`, `/groups-of-homotopy-spheres/` | §6.6 |
 | `/ext/` and the pages below it, `/tables/`, `/real-forms/` | the Ext tables, charts and the explainer (§6.1, §9.17, §6.3); the tables of the atlas; the real forms (§3.17) |
 | `/tools/`, `/tools/speed/`, `/tools/others/` | the atlas's own programs (§6.1); what they cost (§9.15); computational tools of others (§3.16) |
 | `/corrections/`, `/corrections/<id>/` | mistakes in the literature and the atlas's own (§5.8); `/dissent/`, the former name, forwards |

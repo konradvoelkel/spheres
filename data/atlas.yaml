@@ -8820,6 +8820,31 @@ references:
       Which of the groups $\mathrm{SO}(k)$, $\mathrm{SU}(k)$, $\mathrm{Sp}(k)$ are structure groups of the tangent bundle of a sphere, and through which representations (Theorem 2.1, p. 3).
     read: >-
       Read as arXiv v2, whose pages are cited: pp. 1–4.
+  - id: Brumfiel1968
+    type: article
+    authors: [Gregory Brumfiel]
+    title: On the homotopy groups of BPL and PL/O
+    year: 1968
+    venue: Annals of Mathematics (2)
+    volume: '88'
+    pages: 291–311
+    contains: >-
+      Theorem 1.3 (p. 292): $\Gamma_{4n-1}\cong bP_{4n}\oplus\pi^s_{4n-1}/\operatorname{im}J$, where $\Gamma_k$ is the group of homotopy $k$-spheres.
+    read: >-
+      Read: pp. 291 and 292 in a scan; not the proof.
+  - id: Brumfiel1970
+    type: article
+    authors: [Gregory Brumfiel]
+    title: The homotopy groups of BPL and PL/O. III
+    year: 1970
+    venue: Michigan Mathematical Journal
+    volume: '17'
+    pages: 217–224
+    contains: >-
+      The introduction and Theorem 1.1 (p. 217): the group $\Gamma_k$ of homotopy $k$-spheres is the direct sum of $bP_{k+1}$ and its image in $\pi^s_k/\operatorname{im}J$, for
+      $k=4m-1$ (part I), for $k=8m+1$ (part II) and for $k=4m+1$ with $4m+2\neq2^j-2$ (Theorem 1.1); elsewhere $bP_{k+1}=0$ or the question is left open.
+    read: >-
+      Read: p. 217 in a scan; not the proofs. Part II (Topology 8, 1969) only on its first page.
   - id: Bruner1984Differential
     type: article
     authors: [Robert R. Bruner]
@@ -53237,63 +53262,65 @@ element_tables:
       - {ref: Toda1962, locator: 'Ch. XIV, table of generators, p. 189', role: original, note: 'names and orders for k ≤ 19'}
       - {ref: Ravenel2003, locator: 'Tables A3.3 (pp. 366–367) and A3.4 (p. 369)', role: confirmation, note: 'names and Adams classes of the 2-primary elements outside the v₁-periodic part, stems 6 to 20; κ̄ with 2κ̄ and 4κ̄, and β₁²'}
       - {ref: IsaksenWangXu2023, locator: '§8, Table 1 (v3, p. 97)', role: confirmation, note: 'the classes that detect η, ν, σ, ε, μ₉, κ, ρ₁₅, η₄, μ₁₇, σ̄, κ̄'}
+      - {ref: BrunerRognes2021, locator: 'Theorem 11.40 (p. 432); Theorem 11.80 (p. 493); Table 9.4 (p. 338); proof of Theorem 11.89 (p. 502)', role: confirmation, note: 'the images under the unit maps to ko and tmf at 2'}
+      - {ref: BrunerRognes2021, locator: 'Proposition 13.29 (p. 594)', role: confirmation, note: 'the images in tmf at 3'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'Toda, pp. 189–191, Ravenel, pp. 366, 367, 369, and Isaksen–Wang–Xu, Table 1, read on page images. The classes and the orders at 2 come from the atlas''s own tables and agree with all three (tests/test_low_stems.py)'}
     added: '2026-12-23'
     ext: low-stems-2
     elements:
-      - {name: '\iota', source: {k: 0}, order: infinite, basis: true, note: 'the identity'}
+      - {name: '\iota', source: {k: 0}, order: infinite, basis: true, unit_images: {ko: '1', tmf: '1'}, note: 'the identity'}
       - {name: '2\iota', source: {k: 0}, order: infinite}
       - {name: '8\iota', source: {k: 0}, order: infinite}
       - {name: '3\iota', source: {k: 0}, order: infinite}
       - {name: '5\iota', source: {k: 0}, order: infinite}
-      - {name: '\eta', source: {k: 1}, order: 2, basis: true, filtration: 1, detected_by: {class: 'h1'}, note: 'the Hopf map $S^3\to S^2$, suspended'}
-      - {name: '\eta^2', source: {k: 2}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h1^2'}}
-      - {name: '\nu', source: {k: 3}, order: 8, basis: true, filtration: 1, detected_by: {class: 'h2'}, note: 'the Hopf map $S^7\to S^4$, suspended, at 2'}
+      - {name: '\eta', source: {k: 1}, order: 2, basis: true, unit_images: {ko: '\eta', tmf: '\eta'}, filtration: 1, detected_by: {class: 'h1'}, note: 'the Hopf map $S^3\to S^2$, suspended'}
+      - {name: '\eta^2', source: {k: 2}, order: 2, basis: true, unit_images: {ko: '\eta^2', tmf: '\eta^2'}, filtration: 2, detected_by: {class: 'h1^2'}}
+      - {name: '\nu', source: {k: 3}, order: 8, basis: true, unit_images: {tmf: '\nu'}, filtration: 1, detected_by: {class: 'h2'}, note: 'the Hopf map $S^7\to S^4$, suspended, at 2'}
       - {name: '4\nu', source: {k: 3}, order: 2, filtration: 3, detected_by: {class: 'h1^3'}}
-      - {name: '\alpha_1', source: {k: 3}, order: 3, basis: true, note: generates the image of J at 3}
-      - {name: '\nu^2', source: {k: 6}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h2^2'}}
+      - {name: '\alpha_1', source: {k: 3}, order: 3, basis: true, unit_images: {tmf: '\nu'}, note: generates the image of J at 3}
+      - {name: '\nu^2', source: {k: 6}, order: 2, basis: true, unit_images: {tmf: '\nu^2'}, filtration: 2, detected_by: {class: 'h2^2'}}
       - {name: '\sigma', source: {k: 7}, order: 16, basis: true, filtration: 1, detected_by: {class: 'h3'}, note: 'the Hopf map $S^{15}\to S^8$, suspended, at 2'}
       - {name: '2\sigma', source: {k: 7}, order: 8, filtration: 2, detected_by: {class: 'h0 h3'}}
       - {name: '8\sigma', source: {k: 7}, order: 2, filtration: 4, detected_by: {class: 'h0^3 h3'}}
       - {name: '\alpha_2', source: {k: 7}, order: 3, basis: true, note: generates the image of J at 3}
       - {name: '\alpha_{1,5}', source: {k: 7}, order: 5, basis: true, note: generates the image of J at 5}
       - {name: '\eta\sigma', aliases: ['\bar\nu+\varepsilon'], source: {k: 8}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h1 h3'}}
-      - {name: '\varepsilon', aliases: ['\epsilon'], source: {k: 8}, order: 2, basis: true, filtration: 3, detected_by: {class: 'c0'}}
+      - {name: '\varepsilon', aliases: ['\epsilon'], source: {k: 8}, order: 2, basis: true, unit_images: {tmf: '\epsilon'}, filtration: 3, detected_by: {class: 'c0'}}
       - {name: '\bar\nu', source: {k: 8}, order: 2, filtration: 2, detected_by: {class: 'h1 h3'}}
-      - {name: '\nu^3', source: {k: 9}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1^2 h3'}}
-      - {name: '\eta\varepsilon', source: {k: 9}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h1 c0'}}
-      - {name: '\mu', aliases: ['\mu_9'], source: {k: 9}, order: 2, basis: true, filtration: 5, detected_by: {class: 'P h1'}}
-      - {name: '\eta\mu', source: {k: 10}, order: 2, basis: true, filtration: 6, detected_by: {class: 'P h1^2'}}
-      - {name: '\beta_1', source: {k: 10}, order: 3, basis: true}
+      - {name: '\nu^3', source: {k: 9}, order: 2, basis: true, unit_images: {tmf: '\eta\epsilon'}, filtration: 3, detected_by: {class: 'h1^2 h3'}}
+      - {name: '\eta\varepsilon', source: {k: 9}, order: 2, basis: true, unit_images: {tmf: '\eta\epsilon'}, filtration: 4, detected_by: {class: 'h1 c0'}}
+      - {name: '\mu', aliases: ['\mu_9'], source: {k: 9}, order: 2, basis: true, unit_images: {ko: '\eta B', tmf: '\eta B'}, filtration: 5, detected_by: {class: 'P h1'}}
+      - {name: '\eta\mu', source: {k: 10}, order: 2, basis: true, unit_images: {ko: '\eta^2B', tmf: '\eta^2B'}, filtration: 6, detected_by: {class: 'P h1^2'}}
+      - {name: '\beta_1', source: {k: 10}, order: 3, basis: true, unit_images: {tmf: '\beta'}}
       - {name: '\zeta', source: {k: 11}, order: 8, basis: true, filtration: 5, detected_by: {class: 'P h2'}}
       - {name: '4\zeta', source: {k: 11}, order: 2, filtration: 7, detected_by: {class: 'P h1^3'}}
       - {name: '\alpha_3''', source: {k: 11}, order: 9, basis: true, note: generates the image of J at 3}
       - {name: '\alpha_3', source: {k: 11}, order: 3, note: '$3\alpha_3''$, for a choice of $\alpha_3''$ (Toda 1959, (4.12))'}
       - {name: '\alpha_{1,7}', source: {k: 11}, order: 7, basis: true, note: generates the image of J at 7}
-      - {name: '\alpha_1\beta_1', source: {k: 13}, order: 3, basis: true}
+      - {name: '\alpha_1\beta_1', source: {k: 13}, order: 3, basis: true, unit_images: {tmf: '\nu\beta'}}
       - {name: '\sigma^2', source: {k: 14}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h3^2'}}
-      - {name: '\kappa', source: {k: 14}, order: 2, basis: true, filtration: 4, detected_by: {class: 'd0'}}
+      - {name: '\kappa', source: {k: 14}, order: 2, basis: true, unit_images: {tmf: '\kappa'}, filtration: 4, detected_by: {class: 'd0'}}
       - {name: '\rho', aliases: ['\rho_{15}'], source: {k: 15}, order: 32, basis: true, filtration: 4, detected_by: {class: 'h0^3 h4'}}
-      - {name: '\eta\kappa', aliases: ['\bar\varepsilon'], source: {k: 15}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 d0'}}
+      - {name: '\eta\kappa', aliases: ['\bar\varepsilon'], source: {k: 15}, order: 2, basis: true, unit_images: {tmf: '\eta\kappa'}, filtration: 5, detected_by: {class: 'h1 d0'}}
       - {name: '\alpha_4', source: {k: 15}, order: 3, basis: true, note: generates the image of J at 3}
       - {name: '\alpha_{2,5}', source: {k: 15}, order: 5, basis: true, note: generates the image of J at 5}
       - {name: '\eta^*', aliases: ['\eta_4', '\omega'], source: {k: 16}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h1 h4'}}
       - {name: '\eta\rho', aliases: ['\sigma\mu'], source: {k: 16}, order: 2, basis: true, filtration: 7, detected_by: {class: 'P c0'}}
       - {name: '\eta\eta^*', aliases: ['\varepsilon^*'], source: {k: 17}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1^2 h4'}}
-      - {name: '\nu\kappa', source: {k: 17}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h0 e0'}}
+      - {name: '\nu\kappa', source: {k: 17}, order: 2, basis: true, unit_images: {tmf: '\nu\kappa'}, filtration: 5, detected_by: {class: 'h0 e0'}}
       - {name: '\eta^2\rho', aliases: ['\sigma\eta\mu'], source: {k: 17}, order: 2, basis: true, filtration: 8, detected_by: {class: 'P h1 c0'}}
-      - {name: '\bar\mu', aliases: ['\mu_{17}'], source: {k: 17}, order: 2, basis: true, filtration: 9, detected_by: {class: 'P^2 h1'}}
+      - {name: '\bar\mu', aliases: ['\mu_{17}'], source: {k: 17}, order: 2, basis: true, unit_images: {ko: '\eta B^2', tmf: '\eta B^2'}, filtration: 9, detected_by: {class: 'P^2 h1'}}
       - {name: '\nu^*', source: {k: 18}, order: 8, basis: true, filtration: 2, detected_by: {class: 'h2 h4'}}
       - {name: '4\nu^*', source: {k: 18}, order: 2, filtration: 4, detected_by: {class: 'h1^3 h4'}}
-      - {name: '\eta\bar\mu', source: {k: 18}, order: 2, basis: true, filtration: 10, detected_by: {class: 'P^2 h1^2'}}
+      - {name: '\eta\bar\mu', source: {k: 18}, order: 2, basis: true, unit_images: {ko: '\eta^2B^2', tmf: '\eta^2B^2'}, filtration: 10, detected_by: {class: 'P^2 h1^2'}}
       - {name: '\bar\sigma', source: {k: 19}, order: 2, basis: true, filtration: 3, detected_by: {class: 'c1'}}
       - {name: '\bar\zeta', source: {k: 19}, order: 8, basis: true, filtration: 9, detected_by: {class: 'P^2 h2'}}
       - {name: '4\bar\zeta', source: {k: 19}, order: 2, filtration: 11, detected_by: {class: 'P^2 h1^3'}}
       - {name: '\alpha_5', source: {k: 19}, order: 3, basis: true, note: generates the image of J at 3}
       - {name: '\alpha_{1,11}', source: {k: 19}, order: 11, basis: true, note: generates the image of J at 11}
-      - {name: '\bar\kappa', source: {k: 20}, order: 8, basis: true, filtration: 4, detected_by: {class: 'g'}, note: 'in the fourfold bracket $\langle\kappa,2,\eta,\nu\rangle$ (Isaksen–Wang–Xu)'}
+      - {name: '\bar\kappa', source: {k: 20}, order: 8, basis: true, unit_images: {tmf: '\bar\kappa'}, filtration: 4, detected_by: {class: 'g'}, note: 'in the fourfold bracket $\langle\kappa,2,\eta,\nu\rangle$ (Isaksen–Wang–Xu)'}
       - {name: '4\bar\kappa', source: {k: 20}, order: 2, filtration: 6, detected_by: {class: 'h0 h2 e0'}}
-      - {name: '\beta_1^2', source: {k: 20}, order: 3, basis: true}
+      - {name: '\beta_1^2', source: {k: 20}, order: 3, basis: true, unit_images: {tmf: '\beta^2'}}
   - id: stable_elements_21_to_28
     atlas: classical_stable
     title: Generators of the stable stems 21 to 29
@@ -53310,14 +53337,15 @@ element_tables:
       - {ref: MimuraMoriOda1975, locator: 'Theorem 1.2 and Remark 1.3, p. 5', role: confirmation, note: 'ρ̄ generates the image of J; φ and δ are products stably'}
       - {ref: BrunerRognes2021, locator: 'Theorem 11.61 (22)–(28), pp. 461–462', role: confirmation, note: 'the groups with generators; εκ = η²κ̄, σμ̄ = ηρ̄, εκ̄ = κ²'}
       - {ref: MiyauchiMukai2017, locator: '(2.66) and (2.88), pp. 327, 329', role: confirmation, note: 'ηφ ≡ δ and σω ≡ φ, for the names φ and δ of Mimura, Mori and Oda'}
+      - {ref: BrunerRognes2021, locator: 'Theorem 11.40 (p. 432); Theorem 11.80 (p. 493); Table 9.4 (p. 339); proof of Theorem 11.89 (p. 502)', role: confirmation, note: 'the images under the unit maps to ko and tmf at 2'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-23', note: 'the rows of all six tables read on page images. The classes at 2 come from the atlas''s own tables; the orders agree with its values for these stems, with the one hidden extension (tests/test_low_stems.py)'}
     added: '2026-12-23'
     ext: low-stems-2
     elements:
       - {name: '\sigma^3', source: {k: 21}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h2^2 h4'}, note: 'the class is also $h_3^3$'}
-      - {name: '\eta\bar\kappa', source: {k: 21}, order: 2, basis: true, filtration: 5, detected_by: {class: 't h1 g'}}
+      - {name: '\eta\bar\kappa', source: {k: 21}, order: 2, basis: true, unit_images: {tmf: '\eta\bar\kappa'}, filtration: 5, detected_by: {class: 't h1 g'}}
       - {name: '\nu\bar\sigma', source: {k: 22}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h2 c1'}}
-      - {name: '\eta^2\bar\kappa', aliases: ['\varepsilon\kappa'], source: {k: 22}, order: 2, basis: true, filtration: 8, detected_by: {class: 'P d0'}, note: 'the classes do not show this product by $\eta$ (Isaksen–Wang–Xu, Table 18)'}
+      - {name: '\eta^2\bar\kappa', aliases: ['\varepsilon\kappa'], source: {k: 22}, order: 2, basis: true, unit_images: {tmf: '\eta^2\bar\kappa'}, filtration: 8, detected_by: {class: 'P d0'}, note: 'the classes do not show this product by $\eta$ (Isaksen–Wang–Xu, Table 18)'}
       - {name: '\eta^*\sigma', called: [{name: '\phi', up_to: '$4\nu\bar\kappa$'}], source: {k: 23}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h4 c0'}, note: 'the classes do not show this product (Isaksen–Wang–Xu, Table 24)'}
       - {name: '\nu\bar\kappa', source: {k: 23}, order: 8, basis: true, filtration: 5, detected_by: {class: 'h2 g'}, note: 'of order 8, not 4 as the column of classes suggests: $4\nu=\eta^3$, and $\eta^3\bar\kappa$ is not zero'}
       - {name: '4\nu\bar\kappa', source: {k: 23}, order: 2, filtration: 9, detected_by: {class: 'P h1 d0'}}
@@ -53331,14 +53359,14 @@ element_tables:
       - {name: '\eta\eta^*\sigma', called: [{name: '\delta', up_to: '$\eta\rho_{23}$'}], source: {k: 24}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 h4 c0'}, note: 'equal to the Toda brackets $\langle\bar\nu,\sigma,\bar\nu\rangle$ and $\langle\nu,\eta,\bar\sigma\rangle$ (Miyauchi–Mukai 2026, Theorem 1.1; a preprint)'}
       - {name: '\eta\rho_{23}', aliases: ['\bar\mu\sigma'], source: {k: 24}, order: 2, basis: true, filtration: 11, detected_by: {class: 'P^2 c0'}, note: 'the classes do not show this product (Isaksen–Wang–Xu, Table 18)'}
       - {name: '\eta^2\rho_{23}', aliases: ['\eta\bar\mu\sigma'], source: {k: 25}, order: 2, basis: true, filtration: 12, detected_by: {class: 'P^2 h1 c0'}}
-      - {name: '\mu_{25}', called: [{name: '\mu_3', up_to: '$\eta^2\rho_{23}$'}], source: {k: 25}, order: 2, basis: true, filtration: 13, detected_by: {class: 'P^3 h1'}, note: 'the next of Adams''s elements after $\mu$ and $\bar\mu$'}
+      - {name: '\mu_{25}', called: [{name: '\mu_3', up_to: '$\eta^2\rho_{23}$'}], source: {k: 25}, order: 2, basis: true, unit_images: {ko: '\eta B^3', tmf: '\eta B^3'}, filtration: 13, detected_by: {class: 'P^3 h1'}, note: 'the next of Adams''s elements after $\mu$ and $\bar\mu$'}
       - {name: '\nu^2\bar\kappa', source: {k: 26}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h2^2 g'}}
-      - {name: '\eta\mu_{25}', aliases: ['\eta\mu_3'], source: {k: 26}, order: 2, basis: true, filtration: 14, detected_by: {class: 'P^3 h1^2'}}
+      - {name: '\eta\mu_{25}', aliases: ['\eta\mu_3'], source: {k: 26}, order: 2, basis: true, unit_images: {ko: '\eta^2B^3', tmf: '\eta^2B^3'}, filtration: 14, detected_by: {class: 'P^3 h1^2'}}
       - {name: '\beta_2', source: {k: 26}, order: 3, basis: true}
       - {name: '\zeta_{27}', called: [{name: '\zeta_3', up_to: 'an odd multiple'}], source: {k: 27}, order: 8, basis: true, filtration: 13, detected_by: {class: 'P^3 h2'}, note: 'generates the image of J at 2; the name is ours, after $\zeta$ and $\bar\zeta$'}
       - {name: '4\zeta_{27}', source: {k: 27}, order: 2, filtration: 15, detected_by: {class: 'P^3 h1^3'}, note: 'equal to $\eta^2\mu_{25}$ by our table'}
       - {name: '\alpha_7', source: {k: 27}, order: 3, basis: true, note: 'generates the image of J at 3'}
-      - {name: '\kappa^2', aliases: ['\varepsilon\bar\kappa'], source: {k: 28}, order: 2, basis: true, filtration: 8, detected_by: {class: 'd0^2'}}
+      - {name: '\kappa^2', aliases: ['\varepsilon\bar\kappa'], source: {k: 28}, order: 2, basis: true, unit_images: {tmf: '\eta\nu_1'}, filtration: 8, detected_by: {class: 'd0^2'}}
       - {name: '\alpha_1\beta_2', source: {k: 29}, order: 3, basis: true}
   - id: stable_elements_30_to_60
     atlas: classical_stable
@@ -53357,11 +53385,13 @@ element_tables:
       - {ref: MiyauchiMukai2017, locator: '(3.40) (pp. 345–346); Proposition 7.2 and the display before Lemma 7.3 (pp. 383–384)', role: confirmation, note: '$\eta\rho_3=\sigma\mu_3$; $\kappa^*=\langle\nu,\sigma,\bar\kappa\rangle$; $\pi^s_{31}=\{\omega^*,\kappa^*,\rho_3\}$ at 2'}
       - {ref: MiyauchiMukai2017, locator: 'Theorem 1.1 (pp. 320–321), rows $n=10$, $n=14$ and $n\geq34$', role: confirmation, note: '$\overline{\nu\bar\kappa}$ comes from $S^{10}$ and $\bar{\bar\sigma}$ from $S^{14}$; with $\eta_{4,n}$, our $\eta_5$, and $\sigma_n\mu_{3,n+7}$ they are a basis of $\pi^s_{32}$ at 2'}
       - {ref: Ravenel2003, locator: '3.3.1–3.3.6 (pp. 77–78)', role: confirmation, note: 'the lambda algebra; the cohomology of $\Lambda(n)$ is the $E_2$-term of a spectral sequence converging to the 2-component of $\pi_*(S^n)$'}
+      - {ref: BrunerRognes2021, locator: 'Theorem 11.40 (p. 432); Theorem 11.80 (p. 493); Table 9.4 (p. 339); Propositions 11.83 and 11.85 (p. 499); proof of Theorem 11.89 (p. 502)', role: confirmation, note: 'the images under the unit maps to ko and tmf at 2'}
+      - {ref: BrunerRognes2021, locator: 'Proposition 13.29 (p. 594)', role: confirmation, note: 'the images in tmf at 3'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-25', note: "the file read by a program, the pages of the other two sources on page images. The orders agree with the atlas's groups in every stem (tests/test_stable_elements_30.py). In the stems 40 and 41 the file has a multiple by h_1 in the column of h_0, twice; the test names both. On 2026-12-26 the names of Miyauchi and Mukai in stem 32 were matched by an argument of our own, with the lambda algebra of S^10 and S^14 computed in tests/test_stem_32_names.py"}
     added: '2026-12-25'
     elements:
       - {name: '\theta_4', aliases: ['\theta'''], source: {k: 30}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h4^2'}, note: 'the element of Kervaire invariant one'}
-      - {name: '\beta_1^3', source: {k: 30}, order: 3, basis: true}
+      - {name: '\beta_1^3', source: {k: 30}, order: 3, basis: true, unit_images: {tmf: '\beta^3'}}
       - {name: '\eta\theta_4', called: [{name: '\omega^*', up_to: 'elements of $\{\{n\},32\rho_{31}\}$'}], source: {k: 31}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1 h4^2'}}
       - {name: '\{n\}', called: [{name: '\kappa^*', up_to: 'elements of higher filtration'}], source: {k: 31}, order: 2, basis: true, filtration: 5, detected_by: {class: 'n'}, note: 'contains the Toda bracket $\langle\nu,\sigma,\bar\kappa\rangle$ (Barratt, Mahowald and Tangora), which is $\kappa^*$ (Miyauchi and Mukai)'}
       - {name: '\rho_{31}', called: [{name: '\rho_3', up_to: 'an odd multiple and elements of $\{\eta\theta_4,\{n\}\}$'}], source: {k: 31}, order: 64, basis: true, filtration: 11, detected_by: {class: 'h0^10 h5'}, note: 'generates the image of J at 2'}
@@ -53370,19 +53400,19 @@ element_tables:
       - {name: '\alpha_{1,17}', source: {k: 31}, order: 17, basis: true, note: 'generates the image of J at 17'}
       - {name: '\eta_5', source: {k: 32}, order: 2, basis: true, filtration: 2, detected_by: {class: 'h1 h5'}}
       - {name: '\kappa_1', called: [{name: '\bar{\bar\sigma}', up_to: 'elements of $\{\{q\},\eta\rho_{31}\}$'}], source: {k: 32}, order: 2, basis: true, filtration: 4, detected_by: {class: 'd1'}, note: 'that $\bar{\bar\sigma}$ of Miyauchi and Mukai is detected by $d_1$ is our argument: it comes from $S^{14}$, whose unstable Adams $E_2$-term is zero in this stem below filtration 4, so its filtration is at least 4; $\overline{\nu\bar\kappa}$ and $\sigma\mu_3$ have filtration above 4, and the three are independent, while only four elements have filtration above 4. This agrees with its Hopf invariant $\bar\sigma_{27}$: the leading word of $d_1$ in the lambda algebra is $\lambda_{13}$ times that of $c_1$'}
-      - {name: '\{q\}', called: [{name: '\overline{\nu\bar\kappa}', up_to: 'a multiple of $\eta\rho_{31}$'}], source: {k: 32}, order: 2, basis: true, filtration: 6, detected_by: {class: 'q'}, note: 'that $\overline{\nu\bar\kappa}$ of Miyauchi and Mukai is detected by $q$ is our argument: it comes from $S^{10}$, whose unstable Adams $E_2$-term is zero in this stem below filtration 4 and has zero image in the stable one in filtration 4, so its filtration is above 4; and it is not in $\{0,\eta\rho_{31}\}=\{0,\sigma\mu_3\}$. This agrees with its Hopf invariant $\nu_{19}\bar\kappa_{22}$: the leading word of $q$ in the lambda algebra is $\lambda_9$ times that of $h_2g$'}
+      - {name: '\{q\}', called: [{name: '\overline{\nu\bar\kappa}', up_to: 'a multiple of $\eta\rho_{31}$'}], source: {k: 32}, order: 2, basis: true, unit_images: {tmf: '\epsilon_1'}, filtration: 6, detected_by: {class: 'q'}, note: 'that $\overline{\nu\bar\kappa}$ of Miyauchi and Mukai is detected by $q$ is our argument: it comes from $S^{10}$, whose unstable Adams $E_2$-term is zero in this stem below filtration 4 and has zero image in the stable one in filtration 4, so its filtration is above 4; and it is not in $\{0,\eta\rho_{31}\}=\{0,\sigma\mu_3\}$. This agrees with its Hopf invariant $\nu_{19}\bar\kappa_{22}$: the leading word of $q$ in the lambda algebra is $\lambda_9$ times that of $h_2g$'}
       - {name: '\eta\rho_{31}', aliases: ['\sigma\mu_3'], source: {k: 32}, order: 2, basis: true, filtration: 15, detected_by: {class: 'P^3 c0'}, note: '$\sigma\mu_3$ is the name of Miyauchi and Mukai. Both products have filtration at least 12, where this is the only non-zero element'}
       - {name: '\eta\eta_5', source: {k: 33}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1^2 h5'}}
       - {name: '\{p\}', source: {k: 33}, order: 2, basis: true, filtration: 4, detected_by: {class: 'p'}}
-      - {name: '\eta\{q\}', source: {k: 33}, order: 2, basis: true, filtration: 7, detected_by: {class: 'h1 q'}}
+      - {name: '\eta\{q\}', source: {k: 33}, order: 2, basis: true, unit_images: {tmf: '\eta\epsilon_1'}, filtration: 7, detected_by: {class: 'h1 q'}}
       - {name: '\eta^2\rho_{31}', source: {k: 33}, order: 2, basis: true, filtration: 16, detected_by: {class: 'P^3 h1 c0'}}
-      - {name: '\mu_{33}', source: {k: 33}, order: 2, basis: true, filtration: 17, detected_by: {class: 'P^4 h1'}}
+      - {name: '\mu_{33}', source: {k: 33}, order: 2, basis: true, unit_images: {ko: '\eta B^4', tmf: '\eta B^4'}, filtration: 17, detected_by: {class: 'P^4 h1'}}
       - {name: '\{h_0h_2h_5\}', source: {k: 34}, order: 4, basis: true, filtration: 3, detected_by: {class: 'h0 h2 h5'}}
       - {name: '\nu\{n\}', source: {k: 34}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h2 n'}}
-      - {name: '\kappa\bar\kappa', source: {k: 34}, order: 2, basis: true, filtration: 8, detected_by: {class: 'e0^2'}}
-      - {name: '\eta\mu_{33}', source: {k: 34}, order: 2, basis: true, filtration: 18, detected_by: {class: 'P^4 h1^2'}}
+      - {name: '\kappa\bar\kappa', source: {k: 34}, order: 2, basis: true, unit_images: {tmf: '\kappa\bar\kappa'}, filtration: 8, detected_by: {class: 'e0^2'}}
+      - {name: '\eta\mu_{33}', source: {k: 34}, order: 2, basis: true, unit_images: {ko: '\eta^2B^4', tmf: '\eta^2B^4'}, filtration: 18, detected_by: {class: 'P^4 h1^2'}}
       - {name: '\nu\kappa_1', source: {k: 35}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h2 d1'}}
-      - {name: '\eta\kappa\bar\kappa', source: {k: 35}, order: 2, basis: true, filtration: 9, detected_by: {class: 'h1 e0^2'}}
+      - {name: '\eta\kappa\bar\kappa', source: {k: 35}, order: 2, basis: true, unit_images: {tmf: '\eta\kappa\bar\kappa'}, filtration: 9, detected_by: {class: 'h1 e0^2'}}
       - {name: '\zeta_{35}', source: {k: 35}, order: 8, basis: true, filtration: 17, detected_by: {class: 'P^4 h2'}, note: 'generates the image of J at 2'}
       - {name: '\alpha_9''''', source: {k: 35}, order: 27, basis: true, note: 'generates the image of J at 3'}
       - {name: '\alpha_{3,7}', source: {k: 35}, order: 7, basis: true, note: 'generates the image of J at 7'}
@@ -53391,7 +53421,7 @@ element_tables:
       - {name: '\beta_1\beta_2', source: {k: 36}, order: 3, basis: true}
       - {name: '\{h_2^2h_5\}', source: {k: 37}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h2^2 h5'}}
       - {name: '\{x\}', source: {k: 37}, order: 2, basis: true, filtration: 5, detected_by: {class: 'x'}}
-      - {name: '\varepsilon''', source: {k: 37}, order: 3, basis: true, note: 'in the Toda bracket $\langle\alpha_1,\alpha_1,\beta_1^3\rangle$'}
+      - {name: '\varepsilon''', source: {k: 37}, order: 3, basis: true, unit_images: {tmf: '\nu_1\beta'}, note: 'in the Toda bracket $\langle\alpha_1,\alpha_1,\beta_1^3\rangle$'}
       - {name: '\{h_0^2h_3h_5\}', source: {k: 38}, order: 4, basis: true, filtration: 4, detected_by: {class: 'h0^2 h3 h5'}}
       - {name: '\eta\{x\}', source: {k: 38}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h2^2 d1'}}
       - {name: '\varepsilon_1', source: {k: 38}, order: 3, basis: true, note: 'in the Toda bracket $\langle\alpha_1,3,\beta_1^3,\alpha_1\rangle$'}
@@ -53400,7 +53430,7 @@ element_tables:
       - {name: '\{h_5c_0\}', source: {k: 39}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h5 c0'}}
       - {name: '\{h_1e_1\}', source: {k: 39}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 e1'}}
       - {name: '\nu\{T\}', source: {k: 39}, order: 2, basis: true, filtration: 7, detected_by: {class: 'c1 g'}}
-      - {name: '\{u\}', source: {k: 39}, order: 2, basis: true, filtration: 9, detected_by: {class: 'u'}}
+      - {name: '\{u\}', source: {k: 39}, order: 2, basis: true, unit_images: {tmf: '\eta_1\kappa'}, filtration: 9, detected_by: {class: 'u'}}
       - {name: '\rho_{39}', source: {k: 39}, order: 16, basis: true, filtration: 17, detected_by: {class: 'P^2 h0^2 i'}, note: 'generates the image of J at 2'}
       - {name: '\alpha_{10}', source: {k: 39}, order: 3, basis: true, note: 'generates the image of J at 3'}
       - {name: '\alpha_1\beta_1\beta_2', source: {k: 39}, order: 3, basis: true}
@@ -53410,17 +53440,17 @@ element_tables:
       - {name: '\{f_1\}', source: {k: 40}, order: 2, basis: true, filtration: 4, detected_by: {class: 'f1'}}
       - {name: '\eta\{h_5c_0\}', source: {k: 40}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 h5 c0'}}
       - {name: '\{Ph_1h_5\}', source: {k: 40}, order: 2, basis: true, filtration: 6, detected_by: {class: 'P h1 h5'}}
-      - {name: '\bar\kappa^2', source: {k: 40}, order: 4, basis: true, filtration: 8, detected_by: {class: 'g^2'}, note: 'a hidden extension by 2 leads from $g^2$ to $h_1u$'}
+      - {name: '\bar\kappa^2', source: {k: 40}, order: 4, basis: true, unit_images: {tmf: '\bar\kappa^2'}, filtration: 8, detected_by: {class: 'g^2'}, note: 'a hidden extension by 2 leads from $g^2$ to $h_1u$'}
       - {name: '\eta\rho_{39}', source: {k: 40}, order: 2, basis: true, filtration: 19, detected_by: {class: 'P^4 c0'}}
-      - {name: '\beta_1^4', source: {k: 40}, order: 3, basis: true, note: 'equal to $\alpha_1\varepsilon''$ up to sign'}
+      - {name: '\beta_1^4', source: {k: 40}, order: 3, basis: true, unit_images: {tmf: '\beta^4'}, note: 'equal to $\alpha_1\varepsilon''$ up to sign'}
       - {name: '\eta\{f_1\}', source: {k: 41}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 f1'}}
       - {name: '\{Ph_1^2h_5\}', source: {k: 41}, order: 2, basis: true, filtration: 7, detected_by: {class: 'P h1^2 h5'}}
-      - {name: '\{z\}', source: {k: 41}, order: 2, basis: true, filtration: 10, detected_by: {class: 'z'}}
+      - {name: '\{z\}', source: {k: 41}, order: 2, basis: true, unit_images: {tmf: '\eta\bar\kappa^2'}, filtration: 10, detected_by: {class: 'z'}}
       - {name: '\eta^2\rho_{39}', source: {k: 41}, order: 2, basis: true, filtration: 20, detected_by: {class: 'P^4 h1 c0'}}
-      - {name: '\mu_{41}', source: {k: 41}, order: 2, basis: true, filtration: 21, detected_by: {class: 'P^5 h1'}}
+      - {name: '\mu_{41}', source: {k: 41}, order: 2, basis: true, unit_images: {ko: '\eta B^5', tmf: '\eta B^5'}, filtration: 21, detected_by: {class: 'P^5 h1'}}
       - {name: '\{Ph_2h_5\}', source: {k: 42}, order: 8, basis: true, filtration: 6, detected_by: {class: 'P h2 h5'}}
-      - {name: '\kappa^3', source: {k: 42}, order: 2, basis: true, filtration: 12, detected_by: {class: 'd0^3'}}
-      - {name: '\eta\mu_{41}', source: {k: 42}, order: 2, basis: true, filtration: 22, detected_by: {class: 'P^5 h1^2'}}
+      - {name: '\kappa^3', source: {k: 42}, order: 2, basis: true, unit_images: {tmf: '\eta^2\bar\kappa^2'}, filtration: 12, detected_by: {class: 'd0^3'}}
+      - {name: '\eta\mu_{41}', source: {k: 42}, order: 2, basis: true, unit_images: {ko: '\eta^2B^5', tmf: '\eta^2B^5'}, filtration: 22, detected_by: {class: 'P^5 h1^2'}}
       - {name: '\varepsilon_2', source: {k: 42}, order: 3, basis: true, note: 'in the Toda bracket $\langle\alpha_1,3,\varepsilon_1\rangle$'}
       - {name: '\zeta_{43}', source: {k: 43}, order: 8, basis: true, filtration: 21, detected_by: {class: 'P^5 h2'}, note: 'generates the image of J at 2'}
       - {name: '\alpha_{11}', source: {k: 43}, order: 3, basis: true, note: 'generates the image of J at 3'}
@@ -53429,13 +53459,13 @@ element_tables:
       - {name: '\theta_{4.5}', source: {k: 45}, order: 16, basis: true, filtration: 3, detected_by: {class: 'h3^2 h5'}, note: '$4\theta_{4.5}$ is detected by $h_0h_5d_0$ and $8\theta_{4.5}$ by $h_0^2h_5d_0$: not visible on this page'}
       - {name: '\eta\bar\kappa_2', source: {k: 45}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h1 g2'}}
       - {name: '2\theta_{4.5}-\{h_5d_0\}', source: {k: 45}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h0 h3^2 h5'}, note: 'for the element of $\{h_5d_0\}$ with $2\{h_5d_0\}=4\theta_{4.5}$; there is one, since twice the group is generated by $2\theta_{4.5}$'}
-      - {name: '\{\Delta h_1g\}', source: {k: 45}, order: 2, basis: true, filtration: 9, detected_by: {class: 'D h1 g'}}
+      - {name: '\{\Delta h_1g\}', source: {k: 45}, order: 2, basis: true, unit_images: {tmf: '\eta_1\bar\kappa'}, filtration: 9, detected_by: {class: 'D h1 g'}}
       - {name: '\varphi', source: {k: 45}, order: 9, basis: true, note: 'in the Toda bracket $\langle\alpha_1,\alpha_1,\varepsilon_1\rangle$; $3\varphi=\alpha_1\varepsilon_2$ up to sign'}
       - {name: '\alpha_{1,5}\beta_{1,5}', source: {k: 45}, order: 5, basis: true}
       - {name: '\eta\{h_5d_0\}', source: {k: 46}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h1 h5 d0'}}
       - {name: '\{B_1\}', source: {k: 46}, order: 2, basis: true, filtration: 7, detected_by: {class: 'B1'}}
       - {name: '\{N\}', source: {k: 46}, order: 2, basis: true, filtration: 8, detected_by: {class: 'N'}}
-      - {name: '\{d_0l\}', source: {k: 46}, order: 2, basis: true, filtration: 11, detected_by: {class: 'd0 l'}}
+      - {name: '\{d_0l\}', source: {k: 46}, order: 2, basis: true, unit_images: {tmf: '\eta\eta_1\bar\kappa'}, filtration: 11, detected_by: {class: 'd0 l'}}
       - {name: '\beta_1^2\beta_2', source: {k: 46}, order: 3, basis: true}
       - {name: '\nu\bar\kappa_2', source: {k: 47}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h2 g2'}}
       - {name: '\eta\{B_1\}', source: {k: 47}, order: 2, basis: true, filtration: 8, detected_by: {class: 'h1 B1'}}
@@ -53453,11 +53483,11 @@ element_tables:
       - {name: '\kappa^2\bar\kappa', source: {k: 48}, order: 2, basis: true, filtration: 12, detected_by: {class: 'd0 e0^2'}}
       - {name: '\eta\rho_{47}', source: {k: 48}, order: 2, basis: true, filtration: 23, detected_by: {class: 'P^5 c0'}}
       - {name: '\eta^2\rho_{47}', source: {k: 49}, order: 2, basis: true, filtration: 24, detected_by: {class: 'P^5 h1 c0'}}
-      - {name: '\mu_{49}', source: {k: 49}, order: 2, basis: true, filtration: 25, detected_by: {class: 'P^6 h1'}}
+      - {name: '\mu_{49}', source: {k: 49}, order: 2, basis: true, unit_images: {ko: '\eta B^6', tmf: '\eta B^6'}, filtration: 25, detected_by: {class: 'P^6 h1'}}
       - {name: '\alpha_1\beta_1^2\beta_2', source: {k: 49}, order: 3, basis: true}
       - {name: '\{h_5c_1\}', source: {k: 50}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h5 c1'}}
       - {name: '\{C\}', source: {k: 50}, order: 2, basis: true, filtration: 6, detected_by: {class: 'C'}}
-      - {name: '\eta\mu_{49}', source: {k: 50}, order: 2, basis: true, filtration: 26, detected_by: {class: 'P^6 h1^2'}}
+      - {name: '\eta\mu_{49}', source: {k: 50}, order: 2, basis: true, unit_images: {ko: '\eta^2B^6', tmf: '\eta^2B^6'}, filtration: 26, detected_by: {class: 'P^6 h1^2'}}
       - {name: '\beta_1^5', source: {k: 50}, order: 3, basis: true}
       - {name: '\{h_3g_2\}', source: {k: 51}, order: 8, basis: true, filtration: 5, detected_by: {class: 'h3 g2'}, note: 'a hidden extension by 2 leads from $h_0h_3g_2$ to $gn$'}
       - {name: '\nu\{B_2\}', source: {k: 51}, order: 2, basis: true, filtration: 8, detected_by: {class: 'h2 B2'}}
@@ -53465,13 +53495,13 @@ element_tables:
       - {name: '\alpha_{13}', source: {k: 51}, order: 3, basis: true, note: 'generates the image of J at 3'}
       - {name: '\eta\{h_3g_2\}', source: {k: 52}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h1 h3 g2'}}
       - {name: '\{d_1g\}', source: {k: 52}, order: 2, basis: true, filtration: 8, detected_by: {class: 'd1 g'}}
-      - {name: '\{e_0m\}', source: {k: 52}, order: 2, basis: true, filtration: 11, detected_by: {class: 'e0 m'}}
+      - {name: '\{e_0m\}', source: {k: 52}, order: 2, basis: true, unit_images: {tmf: '\eta\nu_2'}, filtration: 11, detected_by: {class: 'e0 m'}}
       - {name: '\beta_2^2', source: {k: 52}, order: 3, basis: true, note: 'in the Toda bracket $\langle\alpha_1,\alpha_1,\varphi\rangle$'}
       - {name: '\nu\{h_5c_1\}', source: {k: 53}, order: 2, basis: true, filtration: 5, detected_by: {class: 'h2 h5 c1'}}
       - {name: '\nu\{C\}', source: {k: 53}, order: 2, basis: true, filtration: 7, detected_by: {class: 'i1'}}
       - {name: '\{x''\}', source: {k: 53}, order: 2, basis: true, filtration: 10, detected_by: {class: 'x'''}}
-      - {name: '\{d_0u\}', source: {k: 53}, order: 2, basis: true, filtration: 13, detected_by: {class: 'd0 u'}}
-      - {name: '\{h_0h_5i\}', source: {k: 54}, order: 4, basis: true, filtration: 9, detected_by: {class: 'h0 h5 i'}, note: 'a hidden extension by 2 leads from $h_0h_5i$ to $e_0^2g$'}
+      - {name: '\{d_0u\}', source: {k: 53}, order: 2, basis: true, unit_images: {tmf: '\eta^2\nu_2'}, filtration: 13, detected_by: {class: 'd0 u'}}
+      - {name: '\{h_0h_5i\}', source: {k: 54}, order: 4, basis: true, unit_images: {tmf: '\nu\nu_2'}, filtration: 9, detected_by: {class: 'h0 h5 i'}, note: 'a hidden extension by 2 leads from $h_0h_5i$ to $e_0^2g$'}
       - {name: '\{h_1x''\}', source: {k: 54}, order: 2, basis: true, filtration: 11, detected_by: {class: 'h1 x'''}}
       - {name: '\rho_{55}', source: {k: 55}, order: 16, basis: true, filtration: 25, detected_by: {class: 'P^4 h0^2 i'}, note: 'generates the image of J at 2'}
       - {name: '\alpha_{14}', source: {k: 55}, order: 3, basis: true, note: 'generates the image of J at 3'}
@@ -53479,19 +53509,19 @@ element_tables:
       - {name: '\alpha_{7,5}', source: {k: 55}, order: 5, basis: true, note: 'generates the image of J at 5'}
       - {name: '\alpha_{1,29}', source: {k: 55}, order: 29, basis: true, note: 'generates the image of J at 29'}
       - {name: '\eta\rho_{55}', source: {k: 56}, order: 2, basis: true, filtration: 27, detected_by: {class: 'P^6 c0'}}
-      - {name: '\nu\{h_0h_5i\}', source: {k: 57}, order: 2, basis: true, filtration: 10, detected_by: {class: 'P h1 h5 e0'}}
+      - {name: '\nu\{h_0h_5i\}', source: {k: 57}, order: 2, basis: true, unit_images: {tmf: '\nu^2\nu_2'}, filtration: 10, detected_by: {class: 'P h1 h5 e0'}}
       - {name: '\eta^2\rho_{55}', source: {k: 57}, order: 2, basis: true, filtration: 28, detected_by: {class: 'P^6 h1 c0'}}
-      - {name: '\mu_{57}', source: {k: 57}, order: 2, basis: true, filtration: 29, detected_by: {class: 'P^7 h1'}}
+      - {name: '\mu_{57}', source: {k: 57}, order: 2, basis: true, unit_images: {ko: '\eta B^7', tmf: '\eta B^7'}, filtration: 29, detected_by: {class: 'P^7 h1'}}
       - {name: '\{h_1Q_2\}', source: {k: 58}, order: 2, basis: true, filtration: 8, detected_by: {class: 'h1 Q2'}}
-      - {name: '\eta\mu_{57}', source: {k: 58}, order: 2, basis: true, filtration: 30, detected_by: {class: 'P^7 h1^2'}}
+      - {name: '\eta\mu_{57}', source: {k: 58}, order: 2, basis: true, unit_images: {ko: '\eta^2B^7', tmf: '\eta^2B^7'}, filtration: 30, detected_by: {class: 'P^7 h1^2'}}
       - {name: '\{B_{21}\}', source: {k: 59}, order: 2, basis: true, filtration: 10, detected_by: {class: 'B21'}}
-      - {name: '\{\Delta h_1d_0g\}', source: {k: 59}, order: 2, basis: true, filtration: 13, detected_by: {class: 'D h1 d0 g'}}
+      - {name: '\{\Delta h_1d_0g\}', source: {k: 59}, order: 2, basis: true, unit_images: {tmf: '\nu_2B'}, filtration: 13, detected_by: {class: 'D h1 d0 g'}}
       - {name: '\zeta_{59}', source: {k: 59}, order: 8, basis: true, filtration: 29, detected_by: {class: 'P^7 h2'}, note: 'generates the image of J at 2'}
       - {name: '\alpha_{15}''', source: {k: 59}, order: 9, basis: true, note: 'generates the image of J at 3'}
       - {name: '\alpha_{5,7}', source: {k: 59}, order: 7, basis: true, note: 'generates the image of J at 7'}
       - {name: '\alpha_{3,11}', source: {k: 59}, order: 11, basis: true, note: 'generates the image of J at 11'}
       - {name: '\alpha_{1,31}', source: {k: 59}, order: 31, basis: true, note: 'generates the image of J at 31'}
-      - {name: '\bar\kappa^3', source: {k: 60}, order: 4, basis: true, filtration: 12, detected_by: {class: 'g^3'}, note: 'a hidden extension by 2 leads from $g^3$ to $d_0^2l$'}
+      - {name: '\bar\kappa^3', source: {k: 60}, order: 4, basis: true, unit_images: {tmf: '\bar\kappa^3'}, filtration: 12, detected_by: {class: 'g^3'}, note: 'a hidden extension by 2 leads from $g^3$ to $d_0^2l$'}
   - id: stable_elements_62_to_92
     atlas: classical_stable
     title: Generators of the stable stems 62 to 84 and 87 to 92
@@ -53505,6 +53535,8 @@ element_tables:
       - {ref: LinWangXu2024Dataset, locator: 'S0_AdamsE2_ss.csv, stems 70, 71, 84 and 90 to 92', role: original, note: 'the classes that do not survive, by stem and filtration: (71,5) kills (70,10), (84,15) and (90,15) are hit by $d_9$ from (85,6) and (91,6), (91,17) is hit by $d_8$, and (92,9) does not survive'}
       - {ref: Ravenel2003, locator: 'Appendix 3, Table A3.4 and its footnote (p. 369); Table A3.5 (p. 370)', note: 'generators, orders and brackets at 3 and 5'}
       - {ref: Toda2003, locator: '(6.1.1) (p. 62)', role: confirmation, note: 'the names and brackets at 3'}
+      - {ref: BrunerRognes2021, locator: 'Theorem 11.40 (p. 432); Table 9.4 (p. 339); Propositions 11.83, 11.86 and 11.87 (pp. 499–500); proof of Theorem 11.89 (p. 502)', role: confirmation, note: 'the images under the unit maps to ko and tmf at 2'}
+      - {ref: BrunerRognes2021, locator: 'Proposition 13.29 (p. 594)', role: confirmation, note: 'the images in tmf at 3'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: "the file read by a program, Ravenel's two tables on the rendered pages (PDF 382, 383). What Lin, Wang and Xu's dataset says about the classes left out was looked up in its file for each of the seven classes: the level says that it supports, or is hit by, a differential. The orders agree with the atlas's groups in every stem listed (tests/test_stable_elements_30.py). That a class of the dataset is one of the page is our identification by stem and filtration"}
     added: '2026-12-26'
     elements:
@@ -53533,18 +53565,18 @@ element_tables:
       - {name: '\eta\{h_3Q_2\}', source: {k: 65}, order: 2, basis: true, filtration: 9, detected_by: {class: 'h1 h3 Q2'}}
       - {name: '\{B_{23}\}', source: {k: 65}, order: 4, basis: true, filtration: 10, detected_by: {class: 'B23'}}
       - {name: '\eta\{q_1\}', source: {k: 65}, order: 2, basis: true, filtration: 11, detected_by: {class: 'h1 q1'}}
-      - {name: '\{Ph_5j\}', source: {k: 65}, order: 2, basis: true, filtration: 12, detected_by: {class: 'P h5 j'}}
-      - {name: '\{\Delta h_1g^2\}', source: {k: 65}, order: 2, basis: true, filtration: 13, detected_by: {class: 'D h1 g^2'}}
+      - {name: '\{Ph_5j\}', source: {k: 65}, order: 2, basis: true, unit_images: {tmf: '\nu_2\kappa'}, filtration: 12, detected_by: {class: 'P h5 j'}}
+      - {name: '\{\Delta h_1g^2\}', source: {k: 65}, order: 2, basis: true, unit_images: {tmf: '\eta_1\bar\kappa^2'}, filtration: 13, detected_by: {class: 'D h1 g^2'}}
       - {name: '\eta^2\rho_{63}', source: {k: 65}, order: 2, basis: true, filtration: 32, detected_by: {class: 'P^7 h1 c0'}}
-      - {name: '\mu_{65}', source: {k: 65}, order: 2, basis: true, filtration: 33, detected_by: {class: 'P^8 h1'}}
+      - {name: '\mu_{65}', source: {k: 65}, order: 2, basis: true, unit_images: {ko: '\eta B^8', tmf: '\eta B^8'}, filtration: 33, detected_by: {class: 'P^8 h1'}}
       - {name: '\alpha_1\beta_1\beta_2^2', source: {k: 65}, order: 3, basis: true}
       - {name: '\eta^2\eta_6', source: {k: 66}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h1^3 h6'}}
       - {name: '\{r_1\}', source: {k: 66}, order: 2, basis: true, filtration: 6, detected_by: {class: 'r1'}}
       - {name: '\nu\{X_2\}', source: {k: 66}, order: 2, basis: true, filtration: 8, detected_by: {class: 'h2 C'''}}
       - {name: '\{B_5+D_2''\}', source: {k: 66}, order: 8, basis: true, filtration: 10, detected_by: {class: 'B5 + D2'''}}
       - {name: '\eta\{B_{23}\}', source: {k: 66}, order: 2, basis: true, filtration: 11, detected_by: {class: 'h1 B23'}, note: 'in the table a hidden extension by $\nu$ leads here from $h_1H_1$'}
-      - {name: '\{d_0e_0m\}', source: {k: 66}, order: 2, basis: true, filtration: 15, detected_by: {class: 'd0 e0 m'}, note: 'in the table a hidden extension by $\eta$ leads here from $\Delta h_1g^2$'}
-      - {name: '\eta\mu_{65}', source: {k: 66}, order: 2, basis: true, filtration: 34, detected_by: {class: 'P^8 h1^2'}}
+      - {name: '\{d_0e_0m\}', source: {k: 66}, order: 2, basis: true, unit_images: {tmf: '\eta\nu_2\kappa'}, filtration: 15, detected_by: {class: 'd0 e0 m'}, note: 'in the table a hidden extension by $\eta$ leads here from $\Delta h_1g^2$'}
+      - {name: '\eta\mu_{65}', source: {k: 66}, order: 2, basis: true, unit_images: {ko: '\eta^2B^8', tmf: '\eta^2B^8'}, filtration: 34, detected_by: {class: 'P^8 h1^2'}}
       - {name: '\{Q_3\}', source: {k: 67}, order: 4, basis: true, filtration: 5, detected_by: {class: 'Q3'}}
       - {name: '\nu\{h_2D_3\}', source: {k: 67}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h0 n1'}}
       - {name: '\nu\{h_2A''\}', source: {k: 67}, order: 2, basis: true, filtration: 8, detected_by: {class: 'h1 G0'}}
@@ -53553,7 +53585,7 @@ element_tables:
       - {name: '\alpha_{17}', source: {k: 67}, order: 3, basis: true, note: 'generates the image of J at 3'}
       - {name: '\eta\{Q_3\}', source: {k: 68}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h1 Q3'}, note: 'in the table a hidden extension by $\nu$ leads here from $h_2h_5^2$'}
       - {name: '\{h_3A''\}', source: {k: 68}, order: 2, basis: true, filtration: 7, detected_by: {class: 'h3 A'''}}
-      - {name: '\nu\{Ph_5j\}', source: {k: 68}, order: 2, basis: true, filtration: 13, detected_by: {class: 'h0^5 G21'}}
+      - {name: '\nu\{Ph_5j\}', source: {k: 68}, order: 2, basis: true, unit_images: {tmf: '\nu\nu_2\kappa'}, filtration: 13, detected_by: {class: 'h0^5 G21'}}
       - {name: '\lambda', aliases: ['x_{68}'], source: {k: 68}, order: 3, basis: true, note: 'in the Toda bracket $\langle\beta_2,\varepsilon_1,\alpha_1\rangle$'}
       - {name: '\{h_2^2h_6\}', source: {k: 69}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h2^2 h6'}}
       - {name: '\{p''\}', source: {k: 69}, order: 2, basis: true, filtration: 4, detected_by: {class: 'p'''}}
@@ -53565,7 +53597,7 @@ element_tables:
       - {name: '\{h_1h_3H_1\}', source: {k: 70}, order: 2, basis: true, filtration: 7, detected_by: {class: 'h1 h3 H1'}}
       - {name: '\{h_1D_3''\}', source: {k: 70}, order: 2, basis: true, filtration: 9, detected_by: {class: 'h1 D3'''}}
       - {name: '\nu\{C_{11}\}', source: {k: 70}, order: 2, basis: true, filtration: 12, detected_by: {class: 'h2 C11'}}
-      - {name: '\{\Delta^2 h_1^2g\}', source: {k: 70}, order: 2, basis: true, filtration: 14, detected_by: {class: 'D^2 h1^2 g'}}
+      - {name: '\{\Delta^2 h_1^2g\}', source: {k: 70}, order: 2, basis: true, unit_images: {tmf: '\eta_1^2\bar\kappa'}, filtration: 14, detected_by: {class: 'D^2 h1^2 g'}}
       - {name: '\{h_1h_3h_6\}', source: {k: 71}, order: 2, basis: true, filtration: 3, detected_by: {class: 'h1 h3 h6'}}
       - {name: '\{h_6c_0\}', source: {k: 71}, order: 4, basis: true, filtration: 4, detected_by: {class: 'h6 c0'}, note: 'a hidden extension by 2 leads from $h_6c_0$ to $h_1^2p''$'}
       - {name: '\{l_1\}', source: {k: 71}, order: 2, basis: true, filtration: 7, detected_by: {class: 'l1'}}
@@ -53595,11 +53627,11 @@ element_tables:
       - {name: '\{Md_0^2\}', source: {k: 73}, order: 2, basis: true, filtration: 14, detected_by: {class: 'M d0^2'}, note: 'in the table a hidden extension by $\eta$ leads here from $h_0d_0D_2$; in the table a hidden extension by $\nu$ leads here from $h_1D_3''$'}
       - {name: '\{\Delta h_1d_0e_0^2\}', source: {k: 73}, order: 2, basis: true, filtration: 17, detected_by: {class: 'D h1 d0 e0^2'}, note: 'in the table a hidden extension by $\eta$ leads here from $e_0gm$; in the table a hidden extension by $\nu$ leads here from $\Delta^2 h_1^2g$'}
       - {name: '\eta^2\rho_{71}', source: {k: 73}, order: 2, basis: true, filtration: 36, detected_by: {class: 'P^8 h1 c0'}}
-      - {name: '\mu_{73}', source: {k: 73}, order: 2, basis: true, filtration: 37, detected_by: {class: 'P^9 h1'}}
+      - {name: '\mu_{73}', source: {k: 73}, order: 2, basis: true, unit_images: {ko: '\eta B^9', tmf: '\eta B^9'}, filtration: 37, detected_by: {class: 'P^9 h1'}}
       - {name: '\{h_3n_1\}', source: {k: 74}, order: 4, basis: true, filtration: 6, detected_by: {class: 'h3 n1'}, note: 'a hidden extension by 2 leads from $h_3n_1$ to $x_{74,8}$'}
       - {name: '\{Ph_0h_2h_6\}', source: {k: 74}, order: 4, basis: true, filtration: 7, detected_by: {class: 'P h0 h2 h6'}}
       - {name: '\{\Delta^2 h_2^2g\}', source: {k: 74}, order: 4, basis: true, filtration: 14, detected_by: {class: 'D^2 h2^2 g'}, note: 'a hidden extension by 2 leads from $\Delta^2 h_2^2g$ to $e_0^2g^2$'}
-      - {name: '\eta\mu_{73}', source: {k: 74}, order: 2, basis: true, filtration: 38, detected_by: {class: 'P^9 h1^2'}}
+      - {name: '\eta\mu_{73}', source: {k: 74}, order: 2, basis: true, unit_images: {ko: '\eta^2B^9', tmf: '\eta^2B^9'}, filtration: 38, detected_by: {class: 'P^9 h1^2'}}
       - {name: '\beta_5', source: {k: 74}, order: 3, basis: true}
       - {name: '\{h_0h_3d_2\}', source: {k: 75}, order: 2, basis: true, filtration: 6, detected_by: {class: 'h0 h3 d2'}}
       - {name: '\zeta_{75}', source: {k: 75}, order: 8, basis: true, filtration: 37, detected_by: {class: 'P^9 h2'}, note: 'generates the image of J at 2'}
@@ -53640,7 +53672,7 @@ element_tables:
       - {name: '\{h_2x_{77,8}\}', source: {k: 80}, order: 2, basis: true, filtration: 9, detected_by: {class: 'h2 x77,8'}, note: 'in the table a hidden extension by $\nu$ leads here from $h_1x_{76,6}$'}
       - {name: '\{P^2h_1h_6\}', source: {k: 80}, order: 2, basis: true, filtration: 10, detected_by: {class: 'P^2 h1 h6'}}
       - {name: '\{x_{80,12}\}', source: {k: 80}, order: 2, basis: true, filtration: 12, detected_by: {class: 'x80,12'}}
-      - {name: '\{g^4\}', source: {k: 80}, order: 2, basis: true, filtration: 16, detected_by: {class: 'g^4'}}
+      - {name: '\{g^4\}', source: {k: 80}, order: 2, basis: true, unit_images: {tmf: '\bar\kappa^4'}, filtration: 16, detected_by: {class: 'g^4'}}
       - {name: '\eta\rho_{79}', source: {k: 80}, order: 2, basis: true, filtration: 39, detected_by: {class: 'P^9 c0'}}
       - {name: '\{h_2h_4h_6\}', source: {k: 81}, order: 8, basis: true, filtration: 3, detected_by: {class: 'h2 h4 h6'}}
       - {name: '\{h_3^2n_1\}', source: {k: 81}, order: 2, basis: true, filtration: 7, detected_by: {class: 'h3^2 n1'}}
@@ -53648,7 +53680,7 @@ element_tables:
       - {name: '\eta\{P^2h_1h_6\}', source: {k: 81}, order: 2, basis: true, filtration: 11, detected_by: {class: 'P^2 h1^2 h6'}}
       - {name: '\{\Delta^2 p\}', source: {k: 81}, order: 4, basis: true, filtration: 12, detected_by: {class: 'D^2 p'}, note: 'in the table a hidden extension by $\nu$ leads here from $h_0^6h_4h_6$'}
       - {name: '\eta^2\rho_{79}', source: {k: 81}, order: 2, basis: true, filtration: 40, detected_by: {class: 'P^9 h1 c0'}}
-      - {name: '\mu_{81}', source: {k: 81}, order: 2, basis: true, filtration: 41, detected_by: {class: 'P^10 h1'}}
+      - {name: '\mu_{81}', source: {k: 81}, order: 2, basis: true, unit_images: {ko: '\eta B^{10}', tmf: '\eta B^{10}'}, filtration: 41, detected_by: {class: 'P^10 h1'}}
       - {name: '\gamma_2', source: {k: 81}, order: 3, basis: true}
       - {name: 'x_{81}', source: {k: 81}, order: 3, basis: true, note: 'in the Toda bracket $\langle\alpha_1,\alpha_1,\beta_5\rangle$; Toda writes $\mu_2$'}
       - {name: '\{h_6c_1\}', source: {k: 82}, order: 2, basis: true, filtration: 4, detected_by: {class: 'h6 c1'}}
@@ -53657,8 +53689,8 @@ element_tables:
       - {name: '\{h_0^2h_4Q_3\}', source: {k: 82}, order: 2, basis: true, filtration: 8, detected_by: {class: 'h0^2 h4 Q3'}}
       - {name: '\{P^2h_2h_6\}', source: {k: 82}, order: 8, basis: true, filtration: 10, detected_by: {class: 'P^2 h2 h6'}}
       - {name: '\nu\{\Delta^2 n\}', source: {k: 82}, order: 2, basis: true, filtration: 14, detected_by: {class: 'D^2 h2 n'}}
-      - {name: '\eta\mu_{81}', source: {k: 82}, order: 2, basis: true, filtration: 42, detected_by: {class: 'P^10 h1^2'}}
-      - {name: '\beta_{6/3}', source: {k: 82}, order: 3, basis: true}
+      - {name: '\eta\mu_{81}', source: {k: 82}, order: 2, basis: true, unit_images: {ko: '\eta^2B^{10}', tmf: '\eta^2B^{10}'}, filtration: 42, detected_by: {class: 'P^10 h1^2'}}
+      - {name: '\beta_{6/3}', source: {k: 82}, order: 3, basis: true, unit_images: {tmf: '\beta H'}}
       - {name: '\beta_{1,7}', source: {k: 82}, order: 7, basis: true}
       - {name: '\{h_6g\}', source: {k: 83}, order: 8, basis: true, filtration: 5, detected_by: {class: 'h6 g'}}
       - {name: '\nu\{h_2x_{77,8}\}', source: {k: 83}, order: 2, basis: true, filtration: 10, detected_by: {class: 't h1 g H1'}, note: 'the class has a power of $\tau$ in front in the source, which is $1$ here'}
@@ -53696,11 +53728,11 @@ element_tables:
       - {name: '\eta\{\Delta^2 f_1\}', source: {k: 89}, order: 2, basis: true, filtration: 13, detected_by: {class: 'D^2 h1 f1'}}
       - {name: '\eta\{P^3h_1h_6\}', source: {k: 89}, order: 2, basis: true, filtration: 15, detected_by: {class: 'P^3 h1^2 h6'}}
       - {name: '\eta^2\rho_{87}', source: {k: 89}, order: 2, basis: true, filtration: 44, detected_by: {class: 'P^10 h1 c0'}}
-      - {name: '\mu_{89}', source: {k: 89}, order: 2, basis: true, filtration: 45, detected_by: {class: 'P^11 h1'}}
+      - {name: '\mu_{89}', source: {k: 89}, order: 2, basis: true, unit_images: {ko: '\eta B^{11}', tmf: '\eta B^{11}'}, filtration: 45, detected_by: {class: 'P^11 h1'}}
       - {name: '\{M^2\}', source: {k: 90}, order: 2, basis: true, filtration: 12, detected_by: {class: 'M^2'}}
       - {name: '\{P^3h_2h_6\}', source: {k: 90}, order: 8, basis: true, filtration: 14, detected_by: {class: 'P^3 h2 h6'}}
-      - {name: '\{gm^2\}', source: {k: 90}, order: 2, basis: true, filtration: 18, detected_by: {class: 't^3 g m^2'}, note: 'the class has a power of $\tau$ in front in the source, which is $1$ here'}
-      - {name: '\eta\mu_{89}', source: {k: 90}, order: 2, basis: true, filtration: 46, detected_by: {class: 'P^11 h1^2'}}
+      - {name: '\{gm^2\}', source: {k: 90}, order: 2, basis: true, unit_images: {tmf: '\eta_1^2\bar\kappa^2'}, filtration: 18, detected_by: {class: 't^3 g m^2'}, note: 'the class has a power of $\tau$ in front in the source, which is $1$ here'}
+      - {name: '\eta\mu_{89}', source: {k: 90}, order: 2, basis: true, unit_images: {ko: '\eta^2B^{11}', tmf: '\eta^2B^{11}'}, filtration: 46, detected_by: {class: 'P^11 h1^2'}}
       - {name: '\beta_6', source: {k: 90}, order: 3, basis: true}
       - {name: '\{\Delta h_2^2A''\}', source: {k: 91}, order: 2, basis: true, filtration: 12, detected_by: {class: 'D h2^2 A'''}}
       - {name: '\eta\{M^2\}', source: {k: 91}, order: 2, basis: true, filtration: 13, detected_by: {class: 'M^2 h1'}}
@@ -53713,7 +53745,7 @@ element_tables:
       - {name: '\{h_1h_4^2D_3\}', source: {k: 92}, order: 2, basis: true, filtration: 7, detected_by: {class: 'h1 h4^2 D3'}}
       - {name: '\{x_{92,10}\}', source: {k: 92}, order: 2, basis: true, filtration: 10, detected_by: {class: 'x92,10'}}
       - {name: '\{\Delta^2 g_2\}', source: {k: 92}, order: 2, basis: true, filtration: 12, detected_by: {class: 'D^2 g2'}}
-      - {name: '\beta_1\beta_{6/3}', source: {k: 92}, order: 3, basis: true}
+      - {name: '\beta_1\beta_{6/3}', source: {k: 92}, order: 3, basis: true, unit_images: {tmf: '\beta^2H'}}
       - {name: 'x_{92}', source: {k: 92}, order: 3, basis: true, note: 'in the Toda bracket $\langle\beta_1,3,\gamma_2\rangle$'}
   - id: unstable_elements_stems_1_to_7
     atlas: classical_unstable
@@ -78694,6 +78726,33 @@ errata:
     atlas_choice: 'The [essay on degrees with symmetry](/notes/degrees-with-symmetry/) uses only Theorem A.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 2 of arXiv v1 on the page image'}
     added: '2026-12-27'
+  - id: kervaire_milnor_1963_order_bp_20
+    kind: misprint
+    title: 'Kervaire–Milnor 1963: the order of $bP_{20}$'
+    statement: >-
+      The table of the orders of $bP_{n+1}$ has $130{,}816$ for $n=19$. The right number is $261632$, twice as many. The paper's own formula (2) on p. 531, for odd $m$, is $2^{2m-2}(2^{2m-1}-1)$ times the numerator of $4B_m/m$. With $m=5$ and
+      $B_5=5/66$ this is $2^8\cdot511\cdot2$; the table lacks the last factor. The value for $n=11$ in the same table, $992=2^4\cdot31\cdot2$, has it.
+    correction:
+      ref: KervaireMilnor1963
+      place: 'table of the orders of $bP_{n+1}$ (p. 512), $n=19$'
+      printed: '$130{,}816$'
+      correct: '$261632$'
+    sources:
+      - {ref: KervaireMilnor1963, locator: 'table of the orders of $bP_{n+1}$ (p. 512)', says: '$130{,}816$ for $n=19$'}
+      - {ref: KervaireMilnor1963, locator: 'formula (2) (p. 531)', says: '$bP_{4m}$ is cyclic of order $2^{2m-2}(2^{2m-1}-1)$ numerator$(4B_m/m)$ when $m$ is odd'}
+      - {ref: IsaksenWangXu2023, locator: 'the values of $b_k$ after Theorem 1.5 (v3, p. 10)', says: '28, 992, 8128, 261632'}
+    about:
+      - {atlas: classical_stable, source: {k: 19}}
+    resolution:
+      state: resolved
+      text: Settled by the formula of the same paper; Isaksen, Wang and Xu print the right number.
+      by:
+        - {ref: KervaireMilnor1963, locator: 'formula (2) (p. 531)'}
+        - {ref: IsaksenWangXu2023, locator: 'the values of $b_k$ after Theorem 1.5 (v3, p. 10)'}
+      basis: source
+    atlas_choice: 'The [table of homotopy spheres](/groups-of-homotopy-spheres/) and the [essay on exotic spheres](/notes/exotic-spheres/) have $261632$.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-29', note: 'Kervaire–Milnor, pp. 512 and 531, on the page images of the journal version; Isaksen–Wang–Xu in the text layer of arXiv v3'}
+    added: '2026-12-29'
   - id: crowley_schick_gromoll_table_dimension_17
     kind: misprint
     title: 'Crowley–Schick–Steimle 2018: the group of 17-spheres'
@@ -81531,6 +81590,37 @@ errata:
       note: >-
         Read in arXiv v3: p. 41 and the row of Table 6 on the page image, Lemma 5.50 and Table 4 in the text layer. The published version was not compared.
     added: '2026-12-26'
+  - id: isaksen_wang_xu_2023_table_1_row_82
+    kind: misprint
+    title: 'Isaksen–Wang–Xu 2023, Table 1, row 82: an alternative that is ruled out'
+    statement: >-
+      The last column gives the group of smooth structures in dimension 82 as "$2^6\cdot8\cdot3\cdot7$ or $2^4\cdot4\cdot8\cdot3\cdot7$". The columns before it in the same row have only one possibility: $2^5\cdot8$ for the 2-primary $v_1$-torsion,
+      $3\cdot7$ at the odd primes and $2$ for the $v_1$-periodic part. Together they give $2^6\cdot8\cdot3\cdot7$, as the image of J is 0 in stem 82. The survey of 2020 still left three alternatives for the 2-primary $v_1$-torsion,
+      $2^5\cdot8$, $2^4\cdot8$ and $2^3\cdot4\cdot8$. The second alternative of the last column belongs to the third of these.
+    correction:
+      ref: IsaksenWangXu2023
+      place: 'Table 1, row 82, last column (arXiv v3, p. 7)'
+      printed: '$2^6\cdot8\cdot3\cdot7$ or $2^4\cdot4\cdot8\cdot3\cdot7$'
+      correct: '$2^6\cdot8\cdot3\cdot7$'
+    sources:
+      - {ref: IsaksenWangXu2023, locator: 'Table 1, row 82 (v3, p. 7)', says: '2-primary $v_1$-torsion $2^5\cdot8$; group of smooth structures with two alternatives'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Table 1, row 82 (v1)', says: '$2^5\cdot8$ or $2^4\cdot8$ or $2^3\cdot4\cdot8$ for the 2-primary $v_1$-torsion'}
+    about:
+      - {atlas: classical_stable, source: {k: 82}}
+    resolution:
+      state: resolved
+      text: Settled by the other columns of the row, which determine the group by Theorem 1.5 of the paper.
+      by:
+        - {ref: IsaksenWangXu2023, locator: 'Table 1, row 82 (v3, p. 7); Theorems 1.5 and 1.6 (pp. 9–10)'}
+      basis: atlas
+    atlas_choice: 'The [table of homotopy spheres](/groups-of-homotopy-spheres/) has $(\mathbb{Z}/2)^6\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/7$ in dimension 82.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-29'
+      note: >-
+        The row read on the page image of arXiv v3, the survey (arXiv v1) in the text layer. The published version was not compared. That the alternative is a leftover of the survey is our reading.
+    added: '2026-12-29'
   - id: isaksen_wang_xu_2023_table_2_degrees
     kind: misprint
     title: 'Isaksen–Wang–Xu 2023, Table 2: the degrees of $\tau^3h_1e_0^2$ and $Ph_2h_5j$'

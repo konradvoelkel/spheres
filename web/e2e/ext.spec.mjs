@@ -328,15 +328,40 @@ test("the orders of the stable stems: one line to copy, a row per known stem, li
   await expect(page.locator('main a[href="/orders-of-stable-stems/"]')).toHaveCount(1);
 });
 
+test("the groups of homotopy spheres: a row per dimension, bounds where the stem is open, linked from stems and atlas", async ({
+  page,
+}) => {
+  await page.goto("/groups-of-homotopy-spheres/");
+  await expect(page.locator("tr[id^='n-']")).toHaveCount(126);
+  const cell = (n, i) => page.locator(`#n-${n} td`).nth(i);
+  await expect(cell(7, 2)).toHaveText("28");
+  await expect(cell(8, 2)).toHaveText("2");
+  await expect(cell(23, 2)).toContainText("· 48");
+  await expect(cell(94, 2)).toContainText("*"); // rests on a stem that the atlas concluded
+  await expect(cell(126, 2)).toContainText("to"); // bounded
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await page.goto("/classical-stable/stem/8/");
+  await expect(page.locator('main a[href="/groups-of-homotopy-spheres/#n-8"]')).toHaveCount(1);
+  await page.goto("/classical-stable/");
+  await expect(page.locator('main a[href="/groups-of-homotopy-spheres/"]')).toHaveCount(1);
+});
+
 test("the page of a stable stem to 60 names its generators and products (SPEC §6.4)", async ({ page }) => {
   await page.goto("/classical-stable/stem/20/");
   const rows = page.locator("table.elements tbody tr");
   await expect(rows).toHaveCount(2);
   await expect(rows.first().locator("td").first()).toHaveText("8");
+  await expect(rows.first().locator("td").nth(1)).toHaveText("tmf"); // the unit map does not kill κ̄
+  await expect(page.locator("#seen-by")).toContainText("or that we do not know");
   await rows.first().locator("a").first().click();
   await expect(page).toHaveURL(/\/ext\/classical\/#/);
   await expect(page.locator(":target")).toHaveCount(1);
   await page.goto("/classical-stable/stem/4/"); // zero: nothing to name
+  await expect(page.locator("#seen-by")).toHaveCount(0);
+  await page.goto("/classical-stable/stem/9/"); // μ is seen by both
+  await expect(page.locator("table.elements td", { hasText: /^ko, tmf$/ })).toHaveCount(1);
+  await page.goto("/classical-stable/stem/4/");
   await expect(page.locator("#generators")).toHaveCount(0);
   await page.goto("/classical-stable/stem/61/"); // beyond the table
   await expect(page.locator("#generators")).toHaveCount(0);

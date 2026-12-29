@@ -95,6 +95,11 @@ const DATES = {
   "/real-forms/": () => code("real-forms"),
   "/first-unknown-stable-stem/": () => [atlasDate("classical_stable"), code("first-unknown")],
   "/orders-of-stable-stems/": () => [atlasDate("classical_stable"), code("stem-orders")],
+  "/groups-of-homotopy-spheres/": () => [
+    atlasDate("classical_stable"),
+    ext("stem-ranges-lwx-2.json"),
+    code("homotopy-spheres"),
+  ],
   "/lean/": () => fileDate("lean/"),
   "/lean/statements/": () => fileDate("lean/"),
   "/lean/statements/maps/": () => fileDate("lean/AtlasOfSpheres/Maps.lean"),
