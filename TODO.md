@@ -27,7 +27,7 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
   own directory and group; the split itself is live), the first real weekly run only on Konrad's word
   (about $3.50), then `spheres_leads_pr: true`.
 - [ ] Decisions before `v1.0.0`, where `docs/DECISIONS.md` contradicts itself, the SPEC or the code:
-  1. Does `v1.0.0` need the DOI, which is postponed? And what does the number promise (section "Ideas, undecided")?
+  1. What does `v1.0.0` promise (section "Ideas, undecided")?
   2. Is "everything computed here too" a condition for `v1.0.0`, or a goal beyond it?
   3. SPEC §13.46 calls a value that only our programs computed "weaker than a value from a preprint". Does that fit the new goal?
   4. Machine proofs: those of `openai/math` count as true, the unsigned resolution project waits for an audit of its definitions (SPEC §13.42, §13.27). One rule for both?
@@ -234,7 +234,7 @@ over finite fields until after v1.0.
 
 ### Ideas, undecided (study of 2026-12-23)
 
-- [ ] `v1.0.0` as a promise: addresses and cell names stay, a changed value leaves a dated trace, the data files of each release can be downloaded. This would not need the DOI; Konrad decides what the number means.
+- [ ] `v1.0.0` as a promise: addresses and cell names stay, a changed value leaves a dated trace, the data files of each release can be downloaded. Konrad decides what the number means.
 - [ ] A field `covers` on a citation (the ranges are in prose now), so that a cell shows the one locator that applies.
 - [ ] The filter by technique: one label per table, or drop the filter. On 2026-12-23, 996 of 7,653 values of the classical unstable atlas had a label and none of the 1,918 of the group atlases.
 - [ ] The étale atlas into the classical one: 300 of its 332 values were the classical ones carried over by completion (2026-12-23).
@@ -246,11 +246,9 @@ over finite fields until after v1.0.
 
 ## M14 — `v1.0.0`, with a DOI (after M13)
 
-The Zenodo step is postponed indefinitely (last section).
-
 Done when the repository is linked to Zenodo, the tag is out and the release is announced.
 
-- [ ] `SPEC.md` as a consolidated document: rules on one subject together, each said once, no history, plans or single results. The proposal: `research/spec-reorganization.md`.
+- [ ] `SPEC.md` as a consolidated document: rules on one subject together, each said once, no history, plans or single results. The plan, with a proposal for addresses and paths: `research/spec-reorganization.md`.
 - [ ] A copy anyone can keep (Konrad, 2026-12-06), so the atlas stays citable if the site goes away: per release a zip
   of the built site that any static server serves (relative links, so it works from a subfolder; footer "archived copy
   of vX.Y.Z, commit …"; canonicals to the original), one A4 PDF per page and each atlas grid as a PDF on a page size
@@ -258,6 +256,9 @@ Done when the repository is linked to Zenodo, the tag is out and the release is 
   it in the Zenodo record beside `atlas.json` and the `/data/` files. A page "Keep a copy" (linked from About and the footer): unzip and
   serve, or clone, `uv sync`, build and run `service.dev` as an editable edition. The built site is about 580 MB without the
   compressed copies, its largest page 1.6 MB (2026-12-27; the build stops above 2 MB).
+- [ ] Konrad: link the repository to Zenodo (before: `.zenodo.json`, a dataset, CC BY 4.0 for the data and Apache 2.0 for the code, or the
+  decision that `CITATION.cff` is enough); then publish `v1.0.0` as a GitHub release (Zenodo archives releases, not bare tags); the concept DOI
+  goes into README, `CITATION.cff` and the about page; the first entry of `/news/` loses "not yet released".
 
 ## Later, after all of the above (Konrad, 2026-12-28)
 
@@ -272,9 +273,6 @@ Not to be started or offered until Konrad brings one up again.
 
 - [ ] One short mail to each author of an open Dissent entry (question 31).
 - [ ] Personal mails about the atlas to further mathematicians (2026-12-28).
-- [ ] Konrad: link the repository to Zenodo (before: `.zenodo.json`, a dataset, CC BY 4.0 for the data and Apache 2.0 for the code, or the
-  decision that `CITATION.cff` is enough); then publish `v1.0.0` as a GitHub release (Zenodo archives releases, not bare tags); the concept DOI
-  goes into README, `CITATION.cff` and the about page; the first entry of `/news/` loses "not yet released".
 - [ ] Dissent entries that rest on the atlas's own argument (Yiğit 2021; Asok–Wickelgren–Williams Conj. 5.2.10; Bachmann 2021
   Example 1.2; Ormsby–Østvær §8.10; Toda 2003 at $(9,56)$): whether to tell the authors.
 - [ ] A command that deletes one submission, for a contributor who withdraws consent (2026-12-28).

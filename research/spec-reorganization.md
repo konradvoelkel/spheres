@@ -1,6 +1,6 @@
-# The SPEC, reorganized for `v1.0.0`: a proposal
+# The SPEC, reorganized for `v1.0.0`; addresses and paths
 
-Nothing here is decided except that the sections get new numbers. `SPEC.md` has 40,600 words now; the aim is a document of about 15,000 to 20,000 that can be read from front to back. Delete this note when the work is done.
+Konrad agrees with the new chapters and numbers. The last section, on addresses and paths, is a proposal. `SPEC.md` has 40,600 words now; the aim is a document of about 15,000 to 20,000 that can be read from front to back. Delete this note when the work is done.
 
 ## What makes it cluttered
 
@@ -53,3 +53,28 @@ The SPEC is cited about 900 times as "SPEC §…" from other files, which a scri
 1. **Move, in one short step.** Sections go to their new places with their words unchanged, get their new numbers, and a script rewrites the citations. The other sessions pause their edits of `SPEC.md` for this step only, then run the same script on their branches.
 2. **Rewrite, a chapter at a time.** Each chapter is shortened, reworded and merged on its own. What leaves the SPEC arrives at its new place in the same commit.
 3. **Read it as a whole**, against the code, before the tag. The script and this note go.
+
+## Addresses and paths, in the same step
+
+`v1.0.0` fixes what others rely on: addresses, ids, the published files. Those have to be right before it. Folders that only we use can be moved at any time. So the question for each change is whether somebody outside would notice it later.
+
+### Change now
+
+1. **The compact groups**: `/su/`, `/so/`, `/sp/`, `/exceptional/` become `/classical-su/`, `/classical-so/`, `/classical-sp/`, `/classical-exceptional/`, beside `/motivic-…` and `/c2-…`. 192 of the 2,444 pages in the sitemap. The atlas id `exceptional` becomes `classical_exceptional`; then every path is the id with hyphens, without exceptions. The Lean files with these addresses are generated again.
+2. **Names for numbers**: `/motivic-spectra/s/1/` becomes `/motivic-spectra/s/kq/`, `/c2-exceptional/s/2/` becomes `/c2-exceptional/s/g2/`. 12 pages. The names of the cells keep the numbers.
+3. **All data files under `/data/`**: `/atlas.json`, `/atlas.schema.json`, `/lean-proved.json`, `/lean-audit.json` and `/lean/targets.json` join the others there.
+4. **The proofs of our own values** move from `research/` to a folder `proofs/`. `research/` says that a note is deleted when it is done; a proof that a value rests on must not be. `data/atlas.yaml` names such notes several hundred times.
+
+Old addresses forward with a real redirect of the web server (a few lines in the server repository), because a program that reads `/atlas.json` cannot follow a forwarding page.
+
+### Leave
+
+- **`/e/`, `/f/`, `/t/`, `/r/`** for entry, family, table and rule. They say how an item is stored, which no reader needs, but nothing breaks, and an item that changes its kind can forward. Dropping them would move most pages of the site.
+- **The atlases at the top level**, not below `/atlas/`: shorter addresses, nothing gained otherwise.
+- **`/first-unknown-stable-stem/`, `/orders-of-stable-stems/`**: they answer what people type into a search engine.
+- **`site/` and `web/`**: the names are too close, but the server calls the scripts in `site/`. Ours alone, so it can wait.
+- **`data/atlas.yaml` as one file** of 88,500 lines: readers use `atlas.json`, so it can be split later without anyone noticing.
+
+### Can be tidied at any time
+
+The notes on single mathematicians (39 `…-ideas.md`, 34 `…-bibliography.md`) are more than half of `research/`; a folder of their own would make the rest visible.

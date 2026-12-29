@@ -137,5 +137,5 @@ The decisions about single definitions, proofs and TauCeti are in [`research/lea
 
 ## 8. Releases, and what is postponed
 
-- **Releases** are tags `vMAJOR.MINOR.PATCH`, announced on `/news/`. `v1.0.0` is the first that is no preview: with the write path and the DOI. Until then `/news/` says that addresses may change.
-- **Postponed until Konrad brings them up again**: mails to authors about open entries under Corrections; Zenodo and the DOI (and with it `v1.0.0`); a command that deletes one submission; the rehearsal of "Go back" on the live site.
+- **Releases** are tags `vMAJOR.MINOR.PATCH`, announced on `/news/`. `v1.0.0` is the first that is no preview: with the write path, and in one step with the DOI from Zenodo. Until then `/news/` says that addresses may change.
+- **Postponed until Konrad brings them up again**: mails to authors about open entries under Corrections; a command that deletes one submission; the rehearsal of "Go back" on the live site.
