@@ -1352,3 +1352,12 @@ Ivanov–Mikhailov–Wu, arXiv 1503.08314v3 (`dbcfc121b2549837`): all 15 pages, 
 - **Mahowald 1967** (Memoirs 72), Table 4.2 (pp. 8–9) with Table 4.1 (pp. 6–7), rendered pages of a scan: the cells $(n,k)=(31,35),(32,35),(33,35),(34,38),(35,38),(36,38),(35,39),(36,39),(37,39),(20,35),(16,36)$. Read once by us and once by a second instance (Sonnet) that saw neither our groups nor our notes; the two readings agree in all eleven.
 - The 2-primary group agrees in six cells of `near_stable_groups_stems_35_87` and the order in two of `exact_orders_stems_34_50`; each cites the table as a confirmation. In the three cells of stem 38 the table has one $\mathbb{Z}/2$ more, in the stable summand (`mahowald_1967_table_4_2_stem_38`). A wrong index in row 36 is `mahowald_1967_table_4_2_row_36`.
 - The columns are placed against the heading of the table, as the entries have no rules between them. The lines that repeat a group end left of the columns used for $n\ge31$; we read them by the rule printed under the table.
+
+## Log, 2026-12-29 (Claude, Sonnet 5.6): $\pi_{2m+1}$ and $\pi_{2m+2}$ of $\operatorname{Sp}_{2m}$ in all lower weights
+
+11 entries `msp_8_pi9_*`, `msp_8_pi10_*` and 4 families `msp_{second,third}_unstable_{even,odd}_*`; the table of $\operatorname{Sp}_n$ now goes to $n=8$ and degree 10. The proof is ours: `research/motivic-groups-sp-all-weights.md`. Nobody has refereed it.
+
+- **Second reader** (a new instance of Claude, asked to derive the answer before reading ours and to break it): same two tables; six entries confirmed by hand. It found a false sentence about where no new pieces occur, a sign and a formula for the constants that were wrong with right conclusions, statements that claimed more non-splitting than is shown, and gaps in the lifting step; all are repaired.
+- **Read for this**: nothing new by the first session; the citations are those of the entries for $\operatorname{Sp}_6$, at the same locators. The reader redid the $E_2$ page from Röndigs–Østvær (1311.5833v2), Theorems 4.18 and 5.5.
+- **Not read**: the proofs in the sources.
+- **Test** (`tests/test_sp_lower_weights.py`): the closed formulas against every entry of the atlas in these weights, among them the 13 for $m=2,3$ that were derived weight by weight. It is no evidence for the pieces those entries do not contain.

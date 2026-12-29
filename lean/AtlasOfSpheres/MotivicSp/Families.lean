@@ -421,4 +421,44 @@ theorem msp_second_unstable_odd_wm4 (k : Type*) [Field k] [CharZero k] (hac : Co
   sorry
 -- ATLAS-STUB-END: msp_second_unstable_odd_wm4
 
+-- ATLAS-STUB-BEGIN: msp_second_unstable_even_wm5  sha256:ddf5cf64f0707100
+/-- Atlas family `msp_second_unstable_even_wm5`: $`\pi_{4m - 2,2m - 3}(\operatorname{Sp}_{2m})`, $`m` even.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_7/@{gcd24(m+2)} + K^M_6/2 . K^M_5/2 . K^M_4/@{factorial(2*m+1)} + I^6 + Hsh^{1,3}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/f/msp_second_unstable_even_wm5/). -/
+theorem msp_second_unstable_even_wm5 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 2 ∧ m < 498 ∧ m % 2 = 0 ∧ m % 8 ≠ 6) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (4 * m) - 2) (h3 : 0 ≤ (2 * m) - 3) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 5) 2) X1 (AbSheaf.modN (KMSm k 4) (factorialZ ((2 * m) + 1))) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 6) 2) X2 (X1) ∧ AbSheaf.Iso (UnstablePi k (MotSp k (Int.toNat (2 * m))) (Int.toNat ((4 * m) - 2)) (Int.toNat ((2 * m) - 3))) (AbSheaf.sum (AbSheaf.modN (KMSm k 7) (gcd24 (m + 2))) (AbSheaf.sum (X2) (AbSheaf.sum (FundamentalIdealPow k 6) (HSheaf k 1 3)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_second_unstable_even_wm5
+
+-- ATLAS-STUB-BEGIN: msp_second_unstable_odd_wm5  sha256:aa7a592cf08b2332
+/-- Atlas family `msp_second_unstable_odd_wm5`: $`\pi_{4m - 2,2m - 3}(\operatorname{Sp}_{2m})`, $`m` odd.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_6/2 . K^M_5/2 . K^M_4/@{2*factorial(2*m+1)} . K^M_3/2 . K^M_2/2 + Hsh^{1,3}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/f/msp_second_unstable_odd_wm5/). -/
+theorem msp_second_unstable_odd_wm5 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 3 ∧ m < 498 ∧ m % 2 = 1 ∧ m % 3 ≠ 1) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (4 * m) - 2) (h3 : 0 ≤ (2 * m) - 3) (h4 : 0 ≤ 2 * (factorialZ ((2 * m) + 1) : ℤ)) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X1 (AbSheaf.modN (KMSm k 2) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) (Int.toNat (2 * (factorialZ ((2 * m) + 1) : ℤ)))) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 5) 2) X3 (X2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 6) 2) X4 (X3) ∧ AbSheaf.Iso (UnstablePi k (MotSp k (Int.toNat (2 * m))) (Int.toNat ((4 * m) - 2)) (Int.toNat ((2 * m) - 3))) (AbSheaf.sum (X4) (HSheaf k 1 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_second_unstable_odd_wm5
+
+-- ATLAS-STUB-BEGIN: msp_third_unstable_even_wm4  sha256:eda371ef0e713a1b
+/-- Atlas family `msp_third_unstable_even_wm4`: $`\pi_{4m,2m - 2}(\operatorname{Sp}_{2m})`, $`m` even.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_8/2 + I^7 + K^M_6/@{factorial(2*m+3)*gcd24(m+2)//12} . K^M_5/2 . K^M_4/2 + K^M_5/@{gcd24(m+2)} + K^M_4/2 . K^M_3/2 . K^M_2/@{factorial(2*m+1)} + Hsh^{-1,2}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/f/msp_third_unstable_even_wm4/). -/
+theorem msp_third_unstable_even_wm4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 2 ∧ m < 498 ∧ m % 2 = 0 ∧ m % 8 ≠ 6) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ 4 * m) (h3 : 0 ≤ (2 * m) - 2) (h4 : 0 ≤ ((factorialZ ((2 * m) + 3) : ℤ) * (gcd24 (m + 2) : ℤ)) / 12) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X1 (AbSheaf.modN (KMSm k 2) (factorialZ ((2 * m) + 1))) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) 2) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 5) 2) X3 (AbSheaf.modN (KMSm k 4) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 6) (Int.toNat (((factorialZ ((2 * m) + 3) : ℤ) * (gcd24 (m + 2) : ℤ)) / 12))) X4 (X3) ∧ AbSheaf.Iso (UnstablePi k (MotSp k (Int.toNat (2 * m))) (Int.toNat (4 * m)) (Int.toNat ((2 * m) - 2))) (AbSheaf.sum (AbSheaf.modN (KMSm k 8) 2) (AbSheaf.sum (FundamentalIdealPow k 7) (AbSheaf.sum (X4) (AbSheaf.sum (AbSheaf.modN (KMSm k 5) (gcd24 (m + 2))) (AbSheaf.sum (X2) (HSheaf k (-1) 2)))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_third_unstable_even_wm4
+
+-- ATLAS-STUB-BEGIN: msp_third_unstable_odd_wm4  sha256:1781302224df8186
+/-- Atlas family `msp_third_unstable_odd_wm4`: $`\pi_{4m,2m - 2}(\operatorname{Sp}_{2m})`, $`m` odd.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `I^7 + K^M_6/@{factorial(2*m+3)*gcd24(m+2)//24} + K^M_4/2 . K^M_3/2 . K^M_2/@{2*factorial(2*m+1)} . K^M_1/2 + Z/2 + Hsh^{-1,2}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/f/msp_third_unstable_odd_wm4/). -/
+theorem msp_third_unstable_odd_wm4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m : ℤ) (h : m ≥ 3 ∧ m < 498 ∧ m % 2 = 1 ∧ m % 3 ≠ 1) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ 4 * m) (h3 : 0 ≤ (2 * m) - 2) (h4 : 0 ≤ 2 * (factorialZ ((2 * m) + 1) : ℤ)) (h5 : 0 ≤ ((factorialZ ((2 * m) + 3) : ℤ) * (gcd24 (m + 2) : ℤ)) / 24) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) (Int.toNat (2 * (factorialZ ((2 * m) + 1) : ℤ)))) X1 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) 2) X3 (X2) ∧ AbSheaf.Iso (UnstablePi k (MotSp k (Int.toNat (2 * m))) (Int.toNat (4 * m)) (Int.toNat ((2 * m) - 2))) (AbSheaf.sum (FundamentalIdealPow k 7) (AbSheaf.sum (AbSheaf.modN (KMSm k 6) (Int.toNat (((factorialZ ((2 * m) + 3) : ℤ) * (gcd24 (m + 2) : ℤ)) / 24))) (AbSheaf.sum (X3) (AbSheaf.sum (AbSheaf.const k (ZMod 2)) (HSheaf k (-1) 2))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_third_unstable_odd_wm4
+
 end AtlasOfSpheres.MotivicSp

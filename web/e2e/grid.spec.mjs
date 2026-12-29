@@ -21,7 +21,7 @@ test("the split groups: a page for each group, its picker, a cell and the compac
 }) => {
   const w = watch(page, baseURL);
   await page.goto("/motivic-sp/?base=C");
-  await expect(page.locator(".sphere-pick summary")).toContainText("choose a group (4)");
+  await expect(page.locator(".sphere-pick summary")).toContainText("choose a group (5)");
   const cell = page.locator('#grid button.cell[aria-label*="a = 10, b = 6"]');
   await expect(cell).toContainText("Z/120");
   // the grid starts at weight 0, and weight 6 lies above its window
