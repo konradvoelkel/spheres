@@ -1411,3 +1411,7 @@ The field `unit_images` of 69 generators (rows with `basis: true`) in the four t
 ## Log, 2026-12-29 (Claude, further stems over ℝ)
 
 - **`r_stems_adams_further`.** Belmont–Isaksen, arXiv 2001.03606v1, abstract and Theorems 8.6, 8.13, 9.3, 9.8 with the statement of Proposition 9.1, read again in the text layer (pp. 1, 20–23): the ranges are bounds on the coweight only. Guillou–Isaksen, arXiv 1510.01283v2, Theorem 1.1 (p. 2), statement read in the text layer. The tables were not read again.
+
+## Log, 2026-12-30 (Claude, further C-motivic stems in high weights)
+
+- **`c_motivic_stems_30_to_40_higher_weights`** (31 groups): Isaksen–Wang–Xu, arXiv 2001.04511v3, Tables 4, 6, 7, 15, 17 and Theorems 5.1, 5.7, 5.37, 5.58, 5.68, 7.14. Read on the rendered pages for the neighbouring items on 2026-12-27; a second reader read them again in the text layer on 2026-12-30 and derived all 31 groups before opening our argument.

@@ -65,10 +65,48 @@ The number of classes in a degree is now known, and with it the order of the gro
 
 ## The stems 31 to 40
 
-No second reader yet. The atlas shows weights up to 18, so only four cells were open: $\pi_{31,17}=(\mathbb{Z}/2)^2$, $\pi_{31,18}=0$, $\pi_{32,18}=\mathbb{Z}/2$, $\pi_{33,18}=(\mathbb{Z}/2)^4$ (`c_motivic_stems_31_to_33_high_weights`). The generators are in `c_motivic_elements_31_to_40`.
+The cells up to weight 18 that were open are in `c_motivic_stems_31_to_33_high_weights`: $\pi_{31,17}=(\mathbb{Z}/2)^2$, $\pi_{31,18}=0$, $\pi_{32,18}=\mathbb{Z}/2$, $\pi_{33,18}=(\mathbb{Z}/2)^4$. The 31 cells in the weights 19 to 25, with the stem 30, are in `c_motivic_stems_30_to_40_higher_weights`; their groups are in the table below, and have had a second reading. The generators are in `c_motivic_elements_31_to_40`.
 
 20. **The last page.** As in steps 1 to 3, now with the rows of IWX, Tables 4, 6, 7 to stem 41. A zero that the degrees do not force is needed for seven classes: $d_3$ on $h_1h_5$, $t$, $h_3h_5$, $f_1$, $Ph_1h_5$, $\Delta h_0^2e_0$ and $d_4$ on $h_0h_2h_5$; Theorems 5.7 and 5.37 give it. Four classes stay in some of their weights only: $h_1d_0^2$, $h_1d_1$ (weight 19), $h_0e_0g$ (22, 21), $h_1^2e_1$ (23).
-21. **Extensions by 2** (Table 15): one, $\tau^2g^2\to\Delta h_1^2d_0$ in the degree $(40,22)$. With the lemma of step 6, all groups in the weights $w>\frac12s+1$ are sums of $\mathbb{Z}/2$ but in stem 40: $\mathbb{Z}/4\oplus\mathbb{Z}/2$, $\mathbb{Z}/8\oplus\mathbb{Z}/2$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$ in the weights 24, 23, 22 (in weight 24 the generator $v$ of order 4 has $4v=0$ and not $\eta^7\mu_{33}$, since $\eta\cdot4v=0$ and $\eta^8\mu_{33}\neq0$), and in stem 39 only from weight 20 on.
+21. **Extensions by 2** (Table 15): one, $\tau^2g^2\to\Delta h_1^2d_0$ in the degree $(40,22)$. With the lemma of step 6, all groups in the weights $w>\frac12s+1$ are sums of $\mathbb{Z}/2$ but in stem 40: $\mathbb{Z}/4\oplus\mathbb{Z}/2$, $\mathbb{Z}/8\oplus\mathbb{Z}/2$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$ in the weights 24, 23, 22 (in weight 24 the generator $v$ of order 4 has $4v=0$ and not $\eta^7\mu_{33}$, since $\eta\cdot4v=0$ and $\eta^8\mu_{33}\neq0$).
+The groups of `c_motivic_stems_30_to_40_higher_weights`, by the number of classes of the last page in each degree (step 20) and steps 6 and 21:
+
+| $(s,w)$ | group |
+|---|---|
+| (30,19) | $\mathbb{Z}/2$ |
+| (31,19) | $\mathbb{Z}/2$ |
+| (32,19) | $0$ |
+| (32,20) | $\mathbb{Z}/2$ |
+| (33,19) | $\mathbb{Z}/2$ |
+| (33,20) | $0$ |
+| (34,19) | $(\mathbb{Z}/2)^{4}$ |
+| (34,20) | $(\mathbb{Z}/2)^{2}$ |
+| (34,21) | $0$ |
+| (35,19) | $(\mathbb{Z}/2)^{3}$ |
+| (35,20) | $(\mathbb{Z}/2)^{4}$ |
+| (35,21) | $\mathbb{Z}/2$ |
+| (35,22) | $0$ |
+| (36,20) | $(\mathbb{Z}/2)^{2}$ |
+| (36,21) | $(\mathbb{Z}/2)^{2}$ |
+| (36,22) | $0$ |
+| (37,20) | $(\mathbb{Z}/2)^{2}$ |
+| (37,21) | $(\mathbb{Z}/2)^{2}$ |
+| (37,22) | $(\mathbb{Z}/2)^{3}$ |
+| (37,23) | $0$ |
+| (38,21) | $\mathbb{Z}/2$ |
+| (38,22) | $(\mathbb{Z}/2)^{2}$ |
+| (38,23) | $(\mathbb{Z}/2)^{2}$ |
+| (39,21) | $(\mathbb{Z}/2)^{5}$ |
+| (39,22) | $(\mathbb{Z}/2)^{2}$ |
+| (39,23) | $(\mathbb{Z}/2)^{2}$ |
+| (39,24) | $\mathbb{Z}/2$ |
+| (40,22) | $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}$ |
+| (40,23) | $\mathbb{Z}/8\oplus\mathbb{Z}/2$ |
+| (40,24) | $\mathbb{Z}/4\oplus\mathbb{Z}/2$ |
+| (40,25) | $\mathbb{Z}/2$ |
+
+**Second reading of these** (another Claude, asked to refute them; 30 December 2026): all 31 derived independently, from the table of Ext and the printed differentials, before reading the argument; all agree. It checked in particular the product differentials $d_3(\tau Ph_1d_0e_0)=P^2h_1c_0d_0$, $d_3(\tau h_1e_0g)=h_1c_0d_0^2$, $d_4(\tau^2h_1e_0g)=Ph_1d_0^2$, the differentials into stem 40 and that $d_3(h_2^2h_5)$ does not hit $t$. It did not check steps 22 to 27, nor that the seven zeros of step 20 are all that are needed.
+
 22. **Choices.** $\tau$ is onto between two weights if no class of the last page begins in the lower one. If a class $b$ is there in all lower weights, some element of $\{b\}$ realizes to an element of the classical $\{b\}$. The classical names are fixed only up to higher filtration, and we take them for these realizations. Products then go to products.
 23. **$e=\{e_0^2\}$** with $\tau e=\kappa\bar\kappa$: the difference of the two sides is $0$ or $\eta^3\rho_{31}$ for some $e\in\{e_0^2\}$. $\eta^2$ kills $\kappa\bar\kappa$, and $\eta^2e\in\pi_{36,22}=0$, but $\eta^5\rho_{31}\neq0$. So it is $0$.
 24. **$\nu e$** is detected by $h_2e_0^2=h_0e_0g$, which is left in the weights 22 and 21. $\tau^2\nu e$ lies in $\pi_{37,20}$ in filtration at least 9, where nothing is left. So `tau_torsion: 2`.
@@ -83,4 +121,4 @@ No second reader yet. The atlas shows weights up to 18, so only four cells were 
   This does not see the extensions by 2.
 - `tests/test_c_motivic_elements.py`: the generators with the last page in every weight, and with the classical generators.
 
-Open: the stems from 41 on, and a second reading of steps 20 to 28.
+Open: the stems from 41 on, and a second reading of steps 22 to 27.
