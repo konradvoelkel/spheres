@@ -385,7 +385,7 @@ def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
 ):
     """Cell and value are tensored with ℤ[1/e] or ℚ: groups on the level of sections, `AbSheaf.tensor` on the
     level of sheaves; 0 stays 0, an extension stays one, and a finite field has odd characteristic."""
-    blocks, skipped = L.inventory(DOM, PLAIN)
+    blocks, _skipped = L.inventory(DOM, PLAIN)
     by = {b.key: b for b in blocks}
     away = "(Localization.Away (ringExpChar k : ℤ))"
     b = by["wilson_ostvaer_fq_weight_zero"]
