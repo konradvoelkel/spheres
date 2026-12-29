@@ -1049,4 +1049,56 @@ theorem j_so_surjective (i : ℤ) (h : i = 1 ∨ i = 3 ∨ i = 7 ∨ i = 11) (h1
   sorry
 -- ATLAS-STUB-END: j_so_surjective
 
+-- ATLAS-STUB-BEGIN: gheorghe_isaksen_tau_local_betti  sha256:18f663f5ea954ee8
+/-- Atlas map rule `gheorghe_isaksen_tau_local_betti`: Complex realization is an isomorphism in the $`\tau`-local region over $`\mathbb{C}`, after 2-completion.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: iso; completed at 2. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem gheorghe_isaksen_tau_local_betti (s w : ℤ) (h : (s > 0 ∧ 2 * w ≤ s + 2) ∨ (s = 0 ∧ w ≤ 0)) :
+    ∀ (C : SphereCompletion ℂ 2) (Y : ClassicalSpectrum) (f : ClassicalSpectrum.sphere ⟶ Y),
+      ClassicalSpectrum.IsSphereCompletionAt 2 f →
+      (∃ g, IsCompletedComplexStable C f s w g) ∧
+        ∀ g, IsCompletedComplexStable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gheorghe_isaksen_tau_local_betti
+
+-- ATLAS-STUB-BEGIN: stahn_tau_local_betti_3  sha256:608bdb2de3f38713
+/-- Atlas map rule `stahn_tau_local_betti_3`: Complex realization is an isomorphism in the $`\tau`-local region over $`\mathbb{C}`, after 3-completion (Stahn).
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: iso; completed at 3. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stahn_tau_local_betti_3 (s w : ℤ) (h : (s > 0 ∧ 2 * w ≤ s + 2) ∨ (s = 0 ∧ w ≤ 0)) :
+    ∀ (C : SphereCompletion ℂ 3) (Y : ClassicalSpectrum) (f : ClassicalSpectrum.sphere ⟶ Y),
+      ClassicalSpectrum.IsSphereCompletionAt 3 f →
+      (∃ g, IsCompletedComplexStable C f s w g) ∧
+        ∀ g, IsCompletedComplexStable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stahn_tau_local_betti_3
+
+-- ATLAS-STUB-BEGIN: stahn_tau_local_betti_5  sha256:b83b6417be855fe6
+/-- Atlas map rule `stahn_tau_local_betti_5`: Complex realization is an isomorphism in the $`\tau`-local region over $`\mathbb{C}`, after 5-completion (Stahn).
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: iso; completed at 5. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stahn_tau_local_betti_5 (s w : ℤ) (h : (s > 0 ∧ 2 * w ≤ s + 2) ∨ (s = 0 ∧ w ≤ 0)) :
+    ∀ (C : SphereCompletion ℂ 5) (Y : ClassicalSpectrum) (f : ClassicalSpectrum.sphere ⟶ Y),
+      ClassicalSpectrum.IsSphereCompletionAt 5 f →
+      (∃ g, IsCompletedComplexStable C f s w g) ∧
+        ∀ g, IsCompletedComplexStable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stahn_tau_local_betti_5
+
+-- ATLAS-STUB-BEGIN: stahn_tau_local_betti_7  sha256:60ad8e297d68d315
+/-- Atlas map rule `stahn_tau_local_betti_7`: Complex realization is an isomorphism in the $`\tau`-local region over $`\mathbb{C}`, after 7-completion (Stahn).
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: iso; completed at 7. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stahn_tau_local_betti_7 (s w : ℤ) (h : (s > 0 ∧ 2 * w ≤ s + 2) ∨ (s = 0 ∧ w ≤ 0)) :
+    ∀ (C : SphereCompletion ℂ 7) (Y : ClassicalSpectrum) (f : ClassicalSpectrum.sphere ⟶ Y),
+      ClassicalSpectrum.IsSphereCompletionAt 7 f →
+      (∃ g, IsCompletedComplexStable C f s w g) ∧
+        ∀ g, IsCompletedComplexStable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stahn_tau_local_betti_7
+
 end AtlasOfSpheres.Maps

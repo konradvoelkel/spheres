@@ -12905,6 +12905,8 @@ map_rules:
     property: iso
     base: {id: C}
     status: proved
+    lean_weaker: >-
+      Multiplication by τ, which the item also says is an isomorphism on the region, is not stated; only the realization is.
     statement: >-
       For the 2-completed motivic sphere over $\mathbb{C}$, multiplication by $\tau$,
       $\pi_{s,w}\to\pi_{s,w-1}$, is an isomorphism if $s>0$ and $w\leq\frac12s+1$, or if $s=0$ and $w\leq0$, and in
@@ -12950,6 +12952,8 @@ map_rules:
     property: iso
     base: {id: C}
     status: proved
+    lean_weaker: >-
+      Multiplication by τ, which the item also says is an isomorphism on the region, is not stated; only the realization is.
     statement: >-
       For an odd prime $\ell$ and the $\ell$-completed motivic sphere over $\mathbb{C}$, multiplication by $\tau$,
       $\pi_{s,w}\to\pi_{s,w-1}$, is an isomorphism if $s>0$ and $w\leq\frac12s+1$, or if $s=0$ and $w\leq0$; since the
@@ -12988,6 +12992,8 @@ map_rules:
     property: iso
     base: {id: C}
     status: proved
+    lean_weaker: >-
+      Multiplication by τ, which the item also says is an isomorphism on the region, is not stated; only the realization is.
     statement: >-
       For an odd prime $\ell$ and the $\ell$-completed motivic sphere over $\mathbb{C}$, multiplication by $\tau$,
       $\pi_{s,w}\to\pi_{s,w-1}$, is an isomorphism if $s>0$ and $w\leq\frac12s+1$, or if $s=0$ and $w\leq0$; since the
@@ -13026,6 +13032,8 @@ map_rules:
     property: iso
     base: {id: C}
     status: proved
+    lean_weaker: >-
+      Multiplication by τ, which the item also says is an isomorphism on the region, is not stated; only the realization is.
     statement: >-
       For an odd prime $\ell$ and the $\ell$-completed motivic sphere over $\mathbb{C}$, multiplication by $\tau$,
       $\pi_{s,w}\to\pi_{s,w-1}$, is an isomorphism if $s>0$ and $w\leq\frac12s+1$, or if $s=0$ and $w\leq0$; since the

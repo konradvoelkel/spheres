@@ -1,3 +1,4 @@
+import AtlasOfSpheres.Theory.Realization.CompletedRealization
 import AtlasOfSpheres.Interface.Groups
 import AtlasOfSpheres.Interface.Equivariant
 import AtlasOfSpheres.Interface.EquivariantGroups

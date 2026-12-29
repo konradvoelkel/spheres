@@ -36,6 +36,8 @@ from .kinds import KINDS
 from .lean_maps import (
     DIVISIBLE_KERNEL,
     completed_map,
+    completed_realization,
+    completed_realization_statement,
     eta_completion_statement,
     eta_on_completion,
     map_rule_atlas,
@@ -719,8 +721,12 @@ def map_rule_block(
             " closed under (s, w) ↦ (s+1, w+1), so the η-periodization is one there"
         )
     else:
-        statement, binder, names = map_statement(dom, mr, ctx, binder)
-        if completed_map(dom, mr):
+        statement, binder, names = (
+            completed_realization_statement(dom, mr, ctx, binder)
+            if completed_realization(mr)
+            else map_statement(dom, mr, ctx, binder)
+        )
+        if completed_map(dom, mr) or completed_realization(mr):
             value += f"; completed at {(mr.localization or {})['at']}"
     if not mr.title:
         mr = replace(mr, title=f"{mr.property} along the map {mr.map}")
@@ -757,7 +763,11 @@ def _item_blocks(
 ) -> Sequence[Block | Skip]:
     """The statement of an item, or one per cell of a table. Its localization is the first reason to have none."""
     if isinstance(it, MapRule):
-        if not (eta_on_completion(dom, it) or completed_map(dom, it)):
+        if not (
+            eta_on_completion(dom, it)
+            or completed_map(dom, it)
+            or completed_realization(it)
+        ):
             _integral(it)
         return [map_rule_block(dom, it, qualifier, symbols)]
     localization(dom, it)

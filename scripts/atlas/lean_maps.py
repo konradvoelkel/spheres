@@ -51,6 +51,7 @@ from .lean_terms import (
     need_field,
     nexpr,
     quantify,
+    zexpr,
 )
 from .lean_terms import _degree as group_degree
 from .lean_terms import _py as lean_to_py
@@ -190,6 +191,44 @@ def eta_on_completion(dom: Domain, mr: MapRule) -> bool:
         and int(loc["at"]) in FACT_PRIMES
         and mr.property == "iso"
         and dom.atlases[dom.maps[mr.map].from_].kind in SPHERE_KINDS
+    )
+
+
+# the maps between a motivic and a topological sphere whose rule, completed at a prime, is stated on a completion of
+# each sphere (`IsCompletedComplexStable`, Theory/Realization/CompletedRealization.lean)
+COMPLETED_REALIZATIONS = frozenset({"complex_stable"})
+COMPLETED_PROPERTY = {"iso": "Function.Bijective g", "injective": "Function.Injective g"}
+
+
+def completed_realization(mr: MapRule) -> bool:
+    """Whether the map rule is stated on completed spheres (`COMPLETED_REALIZATIONS`)."""
+    loc = mr.localization or {}
+    return (
+        mr.map in COMPLETED_REALIZATIONS
+        and loc.get("kind") == "completion"
+        and not loc.get("eta")
+        and int(loc["at"]) in FACT_PRIMES
+        and mr.property in COMPLETED_PROPERTY
+    )
+
+
+def completed_realization_statement(
+    dom: Domain, mr: MapRule, ctx: Ctx, binder: str
+) -> tuple[str, str, list[str]]:
+    """Every map that realization induces from the completed motivic sphere to the completed classical one has the
+    property, and there is one; for every completion of each sphere."""
+    fk = dom.atlases[dom.maps[mr.map].from_].kind
+    names, _, s = quantify(fk, mr.where, ctx)
+    p = int((mr.localization or {})["at"])
+    at = f"{zexpr(s['s'])} {zexpr(s['w'])}"
+    g = f"IsCompletedComplexStable C f {at} g"
+    return (
+        f"∀ (C : SphereCompletion ℂ {p}) (Y : ClassicalSpectrum) (f : ClassicalSpectrum.sphere ⟶ Y),\n"
+        f"      ClassicalSpectrum.IsSphereCompletionAt {p} f →\n"
+        f"      (∃ g, {g}) ∧\n"
+        f"        ∀ g, {g} → {COMPLETED_PROPERTY[mr.property]}",
+        binder,
+        names,
     )
 
 
