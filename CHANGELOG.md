@@ -5,7 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
-- **80 more stable groups over ℝ**, the Milnor–Witt degrees 4 to 11 to the stem 30: Ext computed by `rmot` to stem + filtration 65, then the same rules as for the stems to 26. Each has one group; our conclusion from the printed tables of Belmont and Isaksen (2026-12-29).
+- **80 more stable groups over ℝ**, the Milnor–Witt degrees 4 to 11 to the stem 30 (44 of them, up to weight 18, in the atlas; all in `motivic-r-adams-long-2.json`): Ext computed by `rmot` to stem + filtration 65, then the same rules as for the stems to 26. Each has one group; our conclusion from the printed tables of Belmont and Isaksen (2026-12-29).
 - **One more correction**: the proof of [Behrens's generalized geometric boundary theorem](https://spheres.konradvoelkel.com/corrections/behrens_2012_lemma_a_4_1/) has a gap, which Ma points out and repairs. No value changes (2026-12-29).
 - **A statement on AI in mathematics**, signed by Konrad Völkel: [On AI and the atlas](https://spheres.konradvoelkel.com/about/ai/), linked from About, New results and the Impressum (2026-12-29).
 - **`SPEC.md` has twelve chapters by subject and new section numbers.** The words are the same; every citation in the repository has the new number. What the Lean definitions say is in `lean/DEFINITIONS.md` now (2026-12-29).

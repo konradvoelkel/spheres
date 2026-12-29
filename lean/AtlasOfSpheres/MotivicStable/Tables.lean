@@ -2731,8 +2731,8 @@ theorem ormsby_ostvaer_finite_field_first_stem.sm1_wm2 (k : Type*) [Field k] [Fi
   sorry
 -- ATLAS-STUB-END: ormsby_ostvaer_finite_field_first_stem.sm1_wm2
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s15_w10  sha256:05e237c2f5eb0458
-/-- Atlas table cell `r_stems_adams_further.s15_w10`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s15_w10  sha256:bc691e17de3b1151
+/-- Atlas table cell `r_stems_adams_further.s15_w10`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s15_w10 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2741,8 +2741,8 @@ theorem r_stems_adams_further.s15_w10 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s15_w10
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s15_w11  sha256:9cf0ed8c9a613990
-/-- Atlas table cell `r_stems_adams_further.s15_w11`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s15_w11  sha256:68562bcd411d49f2
+/-- Atlas table cell `r_stems_adams_further.s15_w11`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s15_w11 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2751,8 +2751,8 @@ theorem r_stems_adams_further.s15_w11 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s15_w11
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s16_w11  sha256:e1e5d570c6971eb7
-/-- Atlas table cell `r_stems_adams_further.s16_w11`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s16_w11  sha256:43b73e685bb19eaf
+/-- Atlas table cell `r_stems_adams_further.s16_w11`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s16_w11 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2761,8 +2761,8 @@ theorem r_stems_adams_further.s16_w11 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s16_w11
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s16_w12  sha256:454260da849c4815
-/-- Atlas table cell `r_stems_adams_further.s16_w12`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s16_w12  sha256:5d5a6fdd5be78f26
+/-- Atlas table cell `r_stems_adams_further.s16_w12`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s16_w12 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2771,8 +2771,8 @@ theorem r_stems_adams_further.s16_w12 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s16_w12
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s17_w11  sha256:22d1393b34174661
-/-- Atlas table cell `r_stems_adams_further.s17_w11`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s17_w11  sha256:7dc0958cd9967317
+/-- Atlas table cell `r_stems_adams_further.s17_w11`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s17_w11 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2781,8 +2781,8 @@ theorem r_stems_adams_further.s17_w11 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s17_w11
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s17_w12  sha256:b429a9b5ae1abbb2
-/-- Atlas table cell `r_stems_adams_further.s17_w12`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s17_w12  sha256:76a259b7cf1683b4
+/-- Atlas table cell `r_stems_adams_further.s17_w12`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s17_w12 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2791,8 +2791,8 @@ theorem r_stems_adams_further.s17_w12 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s17_w12
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s17_w13  sha256:e36a8de517fda3f7
-/-- Atlas table cell `r_stems_adams_further.s17_w13`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s17_w13  sha256:321e4a9a2461a6dd
+/-- Atlas table cell `r_stems_adams_further.s17_w13`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s17_w13 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2801,8 +2801,8 @@ theorem r_stems_adams_further.s17_w13 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s17_w13
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s18_w12  sha256:ec56ecc5d381f0a3
-/-- Atlas table cell `r_stems_adams_further.s18_w12`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s18_w12  sha256:a2883b8683c47e74
+/-- Atlas table cell `r_stems_adams_further.s18_w12`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s18_w12 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2811,8 +2811,8 @@ theorem r_stems_adams_further.s18_w12 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s18_w12
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s18_w13  sha256:4dde6d69fa50bc27
-/-- Atlas table cell `r_stems_adams_further.s18_w13`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s18_w13  sha256:1a5606fc54a609fb
+/-- Atlas table cell `r_stems_adams_further.s18_w13`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s18_w13 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2821,8 +2821,8 @@ theorem r_stems_adams_further.s18_w13 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s18_w13
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s18_w14  sha256:381e991c47e84462
-/-- Atlas table cell `r_stems_adams_further.s18_w14`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s18_w14  sha256:e8d4dba681d33587
+/-- Atlas table cell `r_stems_adams_further.s18_w14`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s18_w14 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2831,8 +2831,8 @@ theorem r_stems_adams_further.s18_w14 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s18_w14
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s19_w12  sha256:e7e0f154fc40a029
-/-- Atlas table cell `r_stems_adams_further.s19_w12`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s19_w12  sha256:bc908db3310e6470
+/-- Atlas table cell `r_stems_adams_further.s19_w12`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/16; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s19_w12 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2841,8 +2841,8 @@ theorem r_stems_adams_further.s19_w12 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s19_w12
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s19_w13  sha256:ce6dda8bb18174e0
-/-- Atlas table cell `r_stems_adams_further.s19_w13`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s19_w13  sha256:8c68233e9e23c277
+/-- Atlas table cell `r_stems_adams_further.s19_w13`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s19_w13 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2851,8 +2851,8 @@ theorem r_stems_adams_further.s19_w13 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s19_w13
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s19_w14  sha256:0dd642218103c00e
-/-- Atlas table cell `r_stems_adams_further.s19_w14`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s19_w14  sha256:0aa26205df7616e5
+/-- Atlas table cell `r_stems_adams_further.s19_w14`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s19_w14 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2861,8 +2861,8 @@ theorem r_stems_adams_further.s19_w14 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s19_w14
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s19_w15  sha256:3eff40d87932364b
-/-- Atlas table cell `r_stems_adams_further.s19_w15`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s19_w15  sha256:26803aebb254d4e1
+/-- Atlas table cell `r_stems_adams_further.s19_w15`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s19_w15 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2871,8 +2871,8 @@ theorem r_stems_adams_further.s19_w15 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s19_w15
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s20_w13  sha256:eae8e2daedbeb6ac
-/-- Atlas table cell `r_stems_adams_further.s20_w13`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s20_w13  sha256:fd90936f4aa8bd9e
+/-- Atlas table cell `r_stems_adams_further.s20_w13`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/16; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s20_w13 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2881,8 +2881,8 @@ theorem r_stems_adams_further.s20_w13 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s20_w13
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s20_w14  sha256:7bc40c3fb88c2155
-/-- Atlas table cell `r_stems_adams_further.s20_w14`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s20_w14  sha256:4d8aa7114b38fb3a
+/-- Atlas table cell `r_stems_adams_further.s20_w14`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s20_w14 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2891,8 +2891,8 @@ theorem r_stems_adams_further.s20_w14 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s20_w14
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s20_w15  sha256:97bf0823b2e551b2
-/-- Atlas table cell `r_stems_adams_further.s20_w15`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s20_w15  sha256:9a52c3d8e296e206
+/-- Atlas table cell `r_stems_adams_further.s20_w15`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s20_w15 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2901,8 +2901,8 @@ theorem r_stems_adams_further.s20_w15 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s20_w15
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s20_w16  sha256:44313d118959838d
-/-- Atlas table cell `r_stems_adams_further.s20_w16`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s20_w16  sha256:80260a18a9147479
+/-- Atlas table cell `r_stems_adams_further.s20_w16`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s20_w16 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2911,8 +2911,8 @@ theorem r_stems_adams_further.s20_w16 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s20_w16
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s21_w14  sha256:ae3ae4b34013d7e0
-/-- Atlas table cell `r_stems_adams_further.s21_w14`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s21_w14  sha256:06a4b8159c23ced5
+/-- Atlas table cell `r_stems_adams_further.s21_w14`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/16; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s21_w14 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2921,8 +2921,8 @@ theorem r_stems_adams_further.s21_w14 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s21_w14
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s21_w15  sha256:7897aa41bd15acc6
-/-- Atlas table cell `r_stems_adams_further.s21_w15`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s21_w15  sha256:2308c42650cda4e9
+/-- Atlas table cell `r_stems_adams_further.s21_w15`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s21_w15 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2931,8 +2931,8 @@ theorem r_stems_adams_further.s21_w15 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s21_w15
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s21_w16  sha256:870feba988754fc1
-/-- Atlas table cell `r_stems_adams_further.s21_w16`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s21_w16  sha256:c06a94b4f9484ac2
+/-- Atlas table cell `r_stems_adams_further.s21_w16`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s21_w16 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2941,8 +2941,8 @@ theorem r_stems_adams_further.s21_w16 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s21_w16
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s21_w17  sha256:992b727937f94935
-/-- Atlas table cell `r_stems_adams_further.s21_w17`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s21_w17  sha256:ff5c270470973eca
+/-- Atlas table cell `r_stems_adams_further.s21_w17`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s21_w17 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2951,8 +2951,8 @@ theorem r_stems_adams_further.s21_w17 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s21_w17
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s22_w15  sha256:cc6489741d01919f
-/-- Atlas table cell `r_stems_adams_further.s22_w15`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s22_w15  sha256:3a5933ba5cf39de7
+/-- Atlas table cell `r_stems_adams_further.s22_w15`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/16; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s22_w15 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2961,8 +2961,8 @@ theorem r_stems_adams_further.s22_w15 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s22_w15
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s22_w16  sha256:7655dd7570638a5f
-/-- Atlas table cell `r_stems_adams_further.s22_w16`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s22_w16  sha256:1a99f18cb1d8c143
+/-- Atlas table cell `r_stems_adams_further.s22_w16`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s22_w16 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2971,8 +2971,8 @@ theorem r_stems_adams_further.s22_w16 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s22_w16
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s22_w17  sha256:726286333ee9e1e3
-/-- Atlas table cell `r_stems_adams_further.s22_w17`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s22_w17  sha256:eeb05d4ad6c28182
+/-- Atlas table cell `r_stems_adams_further.s22_w17`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s22_w17 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2981,8 +2981,8 @@ theorem r_stems_adams_further.s22_w17 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s22_w17
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s22_w18  sha256:4eee97576380f700
-/-- Atlas table cell `r_stems_adams_further.s22_w18`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s22_w18  sha256:6d8af30665a94b60
+/-- Atlas table cell `r_stems_adams_further.s22_w18`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s22_w18 (S_ℝ : SphereCompletion ℝ 2) :
@@ -2991,8 +2991,8 @@ theorem r_stems_adams_further.s22_w18 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s22_w18
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s23_w16  sha256:6ad93f6b4f6303ac
-/-- Atlas table cell `r_stems_adams_further.s23_w16`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s23_w16  sha256:5f92401739c0430e
+/-- Atlas table cell `r_stems_adams_further.s23_w16`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/16; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s23_w16 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3001,8 +3001,8 @@ theorem r_stems_adams_further.s23_w16 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s23_w16
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s23_w17  sha256:fcf79fdf18a70747
-/-- Atlas table cell `r_stems_adams_further.s23_w17`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s23_w17  sha256:1173734e154e91c4
+/-- Atlas table cell `r_stems_adams_further.s23_w17`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s23_w17 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3011,8 +3011,8 @@ theorem r_stems_adams_further.s23_w17 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s23_w17
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s23_w18  sha256:6fe95f9280af3ad5
-/-- Atlas table cell `r_stems_adams_further.s23_w18`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s23_w18  sha256:ca1dec566e708dfc
+/-- Atlas table cell `r_stems_adams_further.s23_w18`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s23_w18 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3021,18 +3021,8 @@ theorem r_stems_adams_further.s23_w18 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s23_w18
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s23_w19  sha256:5b11177a4e4c6f49
-/-- Atlas table cell `r_stems_adams_further.s23_w19`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s23_w19 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 23 19).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s23_w19
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s24_w17  sha256:957fd2d75bed4040
-/-- Atlas table cell `r_stems_adams_further.s24_w17`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s24_w17  sha256:8017cd2888ac84cf
+/-- Atlas table cell `r_stems_adams_further.s24_w17`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/16; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s24_w17 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3041,8 +3031,8 @@ theorem r_stems_adams_further.s24_w17 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s24_w17
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s24_w18  sha256:706b161d07bd602c
-/-- Atlas table cell `r_stems_adams_further.s24_w18`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s24_w18  sha256:024a5956785e6a3a
+/-- Atlas table cell `r_stems_adams_further.s24_w18`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s24_w18 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3051,28 +3041,8 @@ theorem r_stems_adams_further.s24_w18 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s24_w18
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s24_w19  sha256:8a0b86b381378c51
-/-- Atlas table cell `r_stems_adams_further.s24_w19`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s24_w19 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 24 19).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s24_w19
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s24_w20  sha256:7135a74090abfcf6
-/-- Atlas table cell `r_stems_adams_further.s24_w20`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s24_w20 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 24 20).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s24_w20
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s25_w14  sha256:f4a8a017f5ae8a69
-/-- Atlas table cell `r_stems_adams_further.s25_w14`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s25_w14  sha256:3f2a1f40aea7637a
+/-- Atlas table cell `r_stems_adams_further.s25_w14`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: (Z/8)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s25_w14 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3081,8 +3051,8 @@ theorem r_stems_adams_further.s25_w14 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s25_w14
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s25_w16  sha256:5e854b47edf1ba99
-/-- Atlas table cell `r_stems_adams_further.s25_w16`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s25_w16  sha256:95637c928dc0ac74
+/-- Atlas table cell `r_stems_adams_further.s25_w16`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s25_w16 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3091,8 +3061,8 @@ theorem r_stems_adams_further.s25_w16 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s25_w16
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s25_w17  sha256:8df3965d6fbc5d1a
-/-- Atlas table cell `r_stems_adams_further.s25_w17`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s25_w17  sha256:b1c1da82f330cff9
+/-- Atlas table cell `r_stems_adams_further.s25_w17`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s25_w17 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3101,8 +3071,8 @@ theorem r_stems_adams_further.s25_w17 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s25_w17
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s25_w18  sha256:2b3a802792fe192b
-/-- Atlas table cell `r_stems_adams_further.s25_w18`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s25_w18  sha256:31bcf09a0278c67a
+/-- Atlas table cell `r_stems_adams_further.s25_w18`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/16; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s25_w18 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3111,38 +3081,8 @@ theorem r_stems_adams_further.s25_w18 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s25_w18
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s25_w19  sha256:59eabfcb73a9925d
-/-- Atlas table cell `r_stems_adams_further.s25_w19`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s25_w19 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 25 19).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s25_w19
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s25_w20  sha256:0e8a3aa9dc041066
-/-- Atlas table cell `r_stems_adams_further.s25_w20`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s25_w20 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 25 20).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s25_w20
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s25_w21  sha256:ad56e4daa9455ccd
-/-- Atlas table cell `r_stems_adams_further.s25_w21`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s25_w21 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 25 21).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s25_w21
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s26_w15  sha256:562957f8b6a62a50
-/-- Atlas table cell `r_stems_adams_further.s26_w15`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s26_w15  sha256:5c130d78683f3902
+/-- Atlas table cell `r_stems_adams_further.s26_w15`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: (Z/8)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s26_w15 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3151,8 +3091,8 @@ theorem r_stems_adams_further.s26_w15 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s26_w15
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s26_w17  sha256:6ee50e3d323fa99f
-/-- Atlas table cell `r_stems_adams_further.s26_w17`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s26_w17  sha256:a0003ad5a6358c44
+/-- Atlas table cell `r_stems_adams_further.s26_w17`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s26_w17 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3161,8 +3101,8 @@ theorem r_stems_adams_further.s26_w17 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s26_w17
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s26_w18  sha256:10b5293f3d35feb2
-/-- Atlas table cell `r_stems_adams_further.s26_w18`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s26_w18  sha256:d86394f5b98cb2da
+/-- Atlas table cell `r_stems_adams_further.s26_w18`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s26_w18 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3171,48 +3111,8 @@ theorem r_stems_adams_further.s26_w18 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s26_w18
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s26_w19  sha256:834c72085ba21b89
-/-- Atlas table cell `r_stems_adams_further.s26_w19`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: Z/16; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s26_w19 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 26 19).sections ≃+ ZMod 16) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s26_w19
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s26_w20  sha256:933d2df44a20e00b
-/-- Atlas table cell `r_stems_adams_further.s26_w20`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s26_w20 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 26 20).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s26_w20
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s26_w21  sha256:49675400182ba5ab
-/-- Atlas table cell `r_stems_adams_further.s26_w21`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s26_w21 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 26 21).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s26_w21
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s26_w22  sha256:c2791b5b87fc0fa5
-/-- Atlas table cell `r_stems_adams_further.s26_w22`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s26_w22 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 26 22).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s26_w22
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s27_w16  sha256:0dec6a5c1d0285be
-/-- Atlas table cell `r_stems_adams_further.s27_w16`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s27_w16  sha256:c2e1d4cf81350f3d
+/-- Atlas table cell `r_stems_adams_further.s27_w16`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/8 + Z/4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s27_w16 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3221,8 +3121,8 @@ theorem r_stems_adams_further.s27_w16 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s27_w16
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s27_w17  sha256:7bcf7e5a023656bd
-/-- Atlas table cell `r_stems_adams_further.s27_w17`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s27_w17  sha256:6cf4520be8fdd754
+/-- Atlas table cell `r_stems_adams_further.s27_w17`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s27_w17 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3231,8 +3131,8 @@ theorem r_stems_adams_further.s27_w17 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s27_w17
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s27_w18  sha256:e158afc0a805a842
-/-- Atlas table cell `r_stems_adams_further.s27_w18`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s27_w18  sha256:0aa0825149926045
+/-- Atlas table cell `r_stems_adams_further.s27_w18`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s27_w18 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3241,58 +3141,8 @@ theorem r_stems_adams_further.s27_w18 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s27_w18
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s27_w19  sha256:6ed329bcf76300d6
-/-- Atlas table cell `r_stems_adams_further.s27_w19`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s27_w19 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 27 19).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s27_w19
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s27_w20  sha256:f92de5071c1f4311
-/-- Atlas table cell `r_stems_adams_further.s27_w20`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: Z/16; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s27_w20 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 27 20).sections ≃+ ZMod 16) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s27_w20
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s27_w21  sha256:db37bed9d811dee8
-/-- Atlas table cell `r_stems_adams_further.s27_w21`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s27_w21 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 27 21).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s27_w21
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s27_w22  sha256:da639ae793db43fe
-/-- Atlas table cell `r_stems_adams_further.s27_w22`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s27_w22 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 27 22).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s27_w22
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s27_w23  sha256:b70bd1ed6fa077f0
-/-- Atlas table cell `r_stems_adams_further.s27_w23`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s27_w23 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 27 23).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s27_w23
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s28_w17  sha256:c2534570c9dab647
-/-- Atlas table cell `r_stems_adams_further.s28_w17`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s28_w17  sha256:0c0883963ed25939
+/-- Atlas table cell `r_stems_adams_further.s28_w17`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/8 + Z/4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s28_w17 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3301,8 +3151,8 @@ theorem r_stems_adams_further.s28_w17 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s28_w17
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s28_w18  sha256:beb7cf230b4a76a8
-/-- Atlas table cell `r_stems_adams_further.s28_w18`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s28_w18  sha256:c14340568aefc8d6
+/-- Atlas table cell `r_stems_adams_further.s28_w18`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s28_w18 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3311,68 +3161,8 @@ theorem r_stems_adams_further.s28_w18 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s28_w18
 
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s28_w19  sha256:60fe124024272e5b
-/-- Atlas table cell `r_stems_adams_further.s28_w19`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s28_w19 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 28 19).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s28_w19
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s28_w20  sha256:18034ee2cf9704a1
-/-- Atlas table cell `r_stems_adams_further.s28_w20`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s28_w20 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 28 20).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s28_w20
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s28_w21  sha256:3f0eb9ec86581fbe
-/-- Atlas table cell `r_stems_adams_further.s28_w21`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: Z/16; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s28_w21 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 28 21).sections ≃+ ZMod 16) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s28_w21
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s28_w22  sha256:f8e64a20bd4cf6c8
-/-- Atlas table cell `r_stems_adams_further.s28_w22`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s28_w22 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 28 22).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s28_w22
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s28_w23  sha256:1a4fed36e3b56ae0
-/-- Atlas table cell `r_stems_adams_further.s28_w23`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s28_w23 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 28 23).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s28_w23
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s28_w24  sha256:41a9f7942b9df90f
-/-- Atlas table cell `r_stems_adams_further.s28_w24`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s28_w24 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 28 24).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s28_w24
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s29_w18  sha256:6a45bde031a42489
-/-- Atlas table cell `r_stems_adams_further.s29_w18`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
+-- ATLAS-STUB-BEGIN: r_stems_adams_further.s29_w18  sha256:ad1f4cd6c2f8edce
+/-- Atlas table cell `r_stems_adams_further.s29_w18`: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11.
 Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/8 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
 theorem r_stems_adams_further.s29_w18 (S_ℝ : SphereCompletion ℝ 2) :
@@ -3380,155 +3170,5 @@ theorem r_stems_adams_further.s29_w18 (S_ℝ : SphereCompletion ℝ 2) :
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s29_w18
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s29_w19  sha256:fc421f3ffefac7cb
-/-- Atlas table cell `r_stems_adams_further.s29_w19`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s29_w19 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 29 19).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s29_w19
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s29_w20  sha256:f8f72bb5744e0479
-/-- Atlas table cell `r_stems_adams_further.s29_w20`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s29_w20 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 29 20).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s29_w20
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s29_w21  sha256:ce5d789211d3f23e
-/-- Atlas table cell `r_stems_adams_further.s29_w21`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s29_w21 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 29 21).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s29_w21
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s29_w22  sha256:0946eae60465bdcb
-/-- Atlas table cell `r_stems_adams_further.s29_w22`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: Z/16; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s29_w22 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 29 22).sections ≃+ ZMod 16) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s29_w22
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s29_w23  sha256:3bbd11d165ed6ca4
-/-- Atlas table cell `r_stems_adams_further.s29_w23`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s29_w23 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 29 23).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s29_w23
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s29_w24  sha256:6a520a1ea35672ab
-/-- Atlas table cell `r_stems_adams_further.s29_w24`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s29_w24 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 29 24).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s29_w24
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s29_w25  sha256:dbaaa6721c079aef
-/-- Atlas table cell `r_stems_adams_further.s29_w25`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s29_w25 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 29 25).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s29_w25
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s30_w19  sha256:cf0446d9e1d54a91
-/-- Atlas table cell `r_stems_adams_further.s30_w19`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: Z/8; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s30_w19 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 30 19).sections ≃+ ZMod 8) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s30_w19
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s30_w20  sha256:757440e3ae23b89d
-/-- Atlas table cell `r_stems_adams_further.s30_w20`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s30_w20 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 30 20).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s30_w20
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s30_w21  sha256:f6334e18b1e5ab7a
-/-- Atlas table cell `r_stems_adams_further.s30_w21`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s30_w21 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 30 21).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s30_w21
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s30_w22  sha256:6f85e17923c54988
-/-- Atlas table cell `r_stems_adams_further.s30_w22`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s30_w22 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 30 22).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s30_w22
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s30_w23  sha256:9b8e9da90a16a08b
-/-- Atlas table cell `r_stems_adams_further.s30_w23`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: Z/16; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s30_w23 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 30 23).sections ≃+ ZMod 16) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s30_w23
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s30_w24  sha256:5c1fa67d5b9a4631
-/-- Atlas table cell `r_stems_adams_further.s30_w24`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s30_w24 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 30 24).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s30_w24
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s30_w25  sha256:6480f06f76d22cf0
-/-- Atlas table cell `r_stems_adams_further.s30_w25`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s30_w25 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 30 25).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s30_w25
-
--- ATLAS-STUB-BEGIN: r_stems_adams_further.s30_w26  sha256:71db0d19a3ee7b6b
-/-- Atlas table cell `r_stems_adams_further.s30_w26`: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11.
-Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
-Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/r_stems_adams_further/). -/
-theorem r_stems_adams_further.s30_w26 (S_ℝ : SphereCompletion ℝ 2) :
-    Nonempty ((CompletedStablePi ℝ S_ℝ 30 26).sections ≃+ Unit) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: r_stems_adams_further.s30_w26
 
 end AtlasOfSpheres.MotivicStable

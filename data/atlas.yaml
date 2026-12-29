@@ -41399,7 +41399,7 @@ tables:
       at: 2
   - id: r_stems_adams_further
     atlas: motivic_stable
-    title: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11
+    title: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11
     base: {id: R}
     level: sections
     group_kind: abelian
@@ -41407,9 +41407,9 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      $\hat\pi_{s,w}$ over $\mathbb{R}$, 2-completed, to the stem $30$: in Milnor–Witt degrees $s-w=4$ and $5$ for $s\geq15$ (all $0$); in degree $6$ for $s\geq17$ (all $0$); in degree $7$ for $s\geq19$ (all $\mathbb{Z}/16$); in degrees $8$ and $9$ for $s\geq25$ and in degree $10$ for $s\geq27$ (all $0$); in degree $11$ for $s\geq25$. Belmont and Isaksen give the differentials and the hidden extensions in tables; they do not list these groups. That the tables determine them is our conclusion.
+      $\hat\pi_{s,w}$ over $\mathbb{R}$, 2-completed, to the stem $30$ and the weight $w=18$, where the window of this atlas ends: in Milnor–Witt degrees $s-w=4$ to $7$ from the stem $15$, $17$ or $19$ on, and in degrees $8$ to $11$ from the stem $25$ or $27$ on. In degrees $4$ to $6$ and $8$ to $10$ they are $0$ and in degree $7$ they are $\mathbb{Z}/16$. Belmont and Isaksen give the differentials and the hidden extensions in tables; they do not list these groups. That the tables determine them is our conclusion.
     sketch: >-
-      As `r_stems_adams_8_11`, with $\operatorname{Ext}$ and its products computed to stem + filtration $65$ by our program `rmot`. The printed values of $d_2$ and $d_3$ speak of all multiplicative generators; we find the same ones as to stem + filtration $39$. That no class is cut off is checked by counting: in the degrees used, each class over $\mathbb{C}$ is the source or the target of a $\rho$-Bockstein differential, or is free, and no target lies beyond the classes that are kept. Real realization is not known to be onto the classical stem in degree $11$ from the stem $28$ on, and only its vanishing on $2^nM$ is used there. The bounds leave one group in every cell. The last stems have the groups of the $\eta$-inverted sphere, which the computation does not use.
+      As `r_stems_adams_8_11`, with $\operatorname{Ext}$ and its products computed to stem + filtration $65$ by our program `rmot`. The printed values of $d_2$ and $d_3$ speak of all multiplicative generators; we find the same ones as to stem + filtration $39$. That no class is cut off is checked by counting: in the degrees used, each class over $\mathbb{C}$ is the source or the target of a $\rho$-Bockstein differential, or is free, and no target lies beyond the classes that are kept. Real realization is not known to be onto the classical stem in degree $11$ from the stem $28$ on, and only its vanishing on $2^nM$ is used there. The bounds leave one group in every cell. The same computation gives the groups of higher weight to the stem $30$; they are in our data file.
     techniques: [{id: motivic_adams_spectral_sequence, role: primary}]
     citations:
       - {ref: BelmontIsaksen2022, locator: 'Theorem 8.6 with Table 12 (v1, pp. 20, 34); Theorem 8.13 with Table 13 (pp. 21, 35)', note: 'the Adams differentials over R to coweight 12, on all multiplicative generators; $E_4=E_\infty$'}
@@ -41417,13 +41417,12 @@ tables:
       - {ref: BelmontIsaksen2022, locator: 'Table 10 (v1, p. 33); Table 11 (p. 34); Corollaries 3.5 and 3.8 (p. 7)', note: 'the brackets; the kernel of the map to ℂ consists of the multiples of ρ'}
       - {ref: Bachmann2018, locator: 'Corollary 38 (v3, p. 22)', note: 'after inverting ρ, $\pi_{s,w}$ over ℝ becomes the classical stem $s-w$'}
       - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574)', note: 'over R the completion at 2 and η is the 2-completion'}
-      - {ref: GuillouIsaksen2016EtaInvertedR, locator: 'Theorem 1.1 (v2, p. 2)', role: confirmation, note: 'with η inverted the Milnor–Witt 7- and 11-stems are $\mathbb{Z}/16$ and $\mathbb{Z}/8$, and the stems 4–6 and 8–10 are $0$: the values at the stem 30'}
     verification:
       level: citation_checked
       by: claude-sonnet-5-6
       date: '2026-12-29'
       note: >-
-        Abstract, Theorems 8.6, 8.13, 9.3 and 9.8 and the statement of Proposition 9.1 of Belmont and Isaksen (arXiv 2001.03606v1) were read again in the text layer: their ranges are bounds on the coweight, with none on the stem. The tables are as read for `r_stems_adams_8_11`. Theorem 1.1 of Guillou and Isaksen (arXiv 1510.01283v2) was read for its statement. The step to the groups is the atlas's; nobody has refereed it. A second reader, also Claude, asked to refute it, found no cell or step wrong, one bound that the written argument had not stated (now stated and checked), and derived the groups of a sample of cells by hand. The orders agree with those over ℂ through the exact sequence of ρ in the 59 cells where it applies.
+        Abstract, Theorems 8.6, 8.13, 9.3 and 9.8 and the statement of Proposition 9.1 of Belmont and Isaksen (arXiv 2001.03606v1) were read again in the text layer: their ranges are bounds on the coweight, with none on the stem. The tables are as read for `r_stems_adams_8_11`. The step to the groups is the atlas's; nobody has refereed it. A second reader, also Claude, asked to refute it, found no cell or step wrong, one bound that the written argument had not stated (now stated and checked), and derived the groups of a sample of cells by hand. The orders agree with those over ℂ through the exact sequence of ρ wherever it applies.
     added: '2026-12-29'
     cells:
       - {source: {s: 15, w: 11}, value: {latex: '0', plain: '0'}}
@@ -41434,14 +41433,6 @@ tables:
       - {source: {s: 20, w: 16}, value: {latex: '0', plain: '0'}}
       - {source: {s: 21, w: 17}, value: {latex: '0', plain: '0'}}
       - {source: {s: 22, w: 18}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 23, w: 19}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 24, w: 20}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 25, w: 21}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 26, w: 22}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 27, w: 23}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 28, w: 24}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 29, w: 25}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 30, w: 26}, value: {latex: '0', plain: '0'}}
       - {source: {s: 15, w: 10}, value: {latex: '0', plain: '0'}}
       - {source: {s: 16, w: 11}, value: {latex: '0', plain: '0'}}
       - {source: {s: 17, w: 12}, value: {latex: '0', plain: '0'}}
@@ -41451,13 +41442,6 @@ tables:
       - {source: {s: 21, w: 16}, value: {latex: '0', plain: '0'}}
       - {source: {s: 22, w: 17}, value: {latex: '0', plain: '0'}}
       - {source: {s: 23, w: 18}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 24, w: 19}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 25, w: 20}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 26, w: 21}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 27, w: 22}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 28, w: 23}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 29, w: 24}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 30, w: 25}, value: {latex: '0', plain: '0'}}
       - {source: {s: 17, w: 11}, value: {latex: '0', plain: '0'}}
       - {source: {s: 18, w: 12}, value: {latex: '0', plain: '0'}}
       - {source: {s: 19, w: 13}, value: {latex: '0', plain: '0'}}
@@ -41466,12 +41450,6 @@ tables:
       - {source: {s: 22, w: 16}, value: {latex: '0', plain: '0'}}
       - {source: {s: 23, w: 17}, value: {latex: '0', plain: '0'}}
       - {source: {s: 24, w: 18}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 25, w: 19}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 26, w: 20}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 27, w: 21}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 28, w: 22}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 29, w: 23}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 30, w: 24}, value: {latex: '0', plain: '0'}}
       - {source: {s: 19, w: 12}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
       - {source: {s: 20, w: 13}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
       - {source: {s: 21, w: 14}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
@@ -41479,33 +41457,18 @@ tables:
       - {source: {s: 23, w: 16}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
       - {source: {s: 24, w: 17}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
       - {source: {s: 25, w: 18}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
-      - {source: {s: 26, w: 19}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
-      - {source: {s: 27, w: 20}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
-      - {source: {s: 28, w: 21}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
-      - {source: {s: 29, w: 22}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
-      - {source: {s: 30, w: 23}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
       - {source: {s: 25, w: 17}, value: {latex: '0', plain: '0'}}
       - {source: {s: 26, w: 18}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 27, w: 19}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 28, w: 20}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 29, w: 21}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 30, w: 22}, value: {latex: '0', plain: '0'}}
       - {source: {s: 25, w: 16}, value: {latex: '0', plain: '0'}}
       - {source: {s: 26, w: 17}, value: {latex: '0', plain: '0'}}
       - {source: {s: 27, w: 18}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 28, w: 19}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 29, w: 20}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 30, w: 21}, value: {latex: '0', plain: '0'}}
       - {source: {s: 27, w: 17}, value: {latex: '0', plain: '0'}}
       - {source: {s: 28, w: 18}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 29, w: 19}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 30, w: 20}, value: {latex: '0', plain: '0'}}
       - {source: {s: 25, w: 14}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
       - {source: {s: 26, w: 15}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
       - {source: {s: 27, w: 16}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4', plain: 'Z/8 + Z/4'}}
       - {source: {s: 28, w: 17}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4', plain: 'Z/8 + Z/4'}}
       - {source: {s: 29, w: 18}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
-      - {source: {s: 30, w: 19}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
     localization: {kind: completion, at: 2}
   - id: ormsby_ostvaer_finite_field_first_stem
     atlas: motivic_stable
