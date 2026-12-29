@@ -90,11 +90,8 @@ def test_what_is_beyond_the_bounds() -> None:
 
 
 def test_the_groups_that_the_atlas_enters() -> None:
-    """`r_stems_adams_further` has the further cells that the atlas did not have, up to the weight 18 of the window, each with its one group."""
+    """`r_stems_adams_further` has the further cells that the atlas did not have, each with its one group."""
     cells = T.atlas_groups(("r_stems_adams_further",))
-    assert set(cells) == {(c, s) for c, s in ROWS if s - c <= 18} - {
-        (6, 15),
-        (6, 16),
-    }
+    assert set(cells) == set(ROWS) - {(6, 15), (6, 16)}
     for cell, group in cells.items():
         assert ROWS[cell][2] == [list(group)], cell
