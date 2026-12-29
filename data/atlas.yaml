@@ -44602,6 +44602,41 @@ tables:
     added: '2026-12-29'
     cells:
       - {target: {n: 10}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^5 + (Z/8)^2'}, note: 'Baer: order between $2^{11}$ and $2^{12}$'}
+  - id: unstable_groups_s7_s8_s9_stems_49_50
+    atlas: classical_unstable
+    title: 2-primary groups of $S^7$, $S^8$ and $S^9$ in the stems 49 and 50
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_{n+s}(S^n)\otimes\mathbb{Z}_{(2)}$ for $n=7,8,9$ and $s=49,50$. Baer gives a range for each order and not the groups. This is our conclusion, and nobody outside has refereed it. It takes a stable differential of Lin, Wang and Xu and the Leibniz rule for compositions as published; we have not read the proofs of either.
+    sketch: >-
+      Places are (sphere, stem, Adams filtration) in the unstable Adams spectral sequence. Baer's page leaves two differentials $d_3$ open that matter here, on the class $x$ of $(7,50,6)$ and on the class $p$ of $(9,49,7)$. Both are decided by composing with the permanent class $\bar\kappa$. **$d_3x\neq0$:** on $E_2$, $x\circ\bar\kappa=E^2(\nu_5\circ w)$ for a class $w$ of $(8,67,9)$ over a stable class whose $d_3$ is not 0 (Lin, Wang and Xu). By naturality and the Leibniz rule $d_3(x\circ\bar\kappa)=b\circ\bar\kappa\neq0$ for a class $b$ of $(7,49,9)$, so $d_3x\neq0$. **$d_3p=0$:** $p\circ\bar\kappa$ is a composite of permanent classes, while the one other value $m$ of $d_3p$ has $m\circ\bar\kappa\neq0$ in $(9,68,14)$, which is no boundary of $d_2$. The orders and the extensions then follow from the page and from the maps $E$, $H$ and $P$ to the known groups next to it. Longer differentials do not occur, as the exact sequences already give these orders as lower bounds. On $S^8$, $\pi_i(S^8)\cong\pi_{i-1}(S^7)\oplus\pi_i(S^{15})$.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+      - {id: ehp_spectral_sequence, role: primary}
+      - {id: hopf_fiber_sequences, role: contributory}
+    citations:
+      - {ref: Baer2026, locator: 'data set (Zenodo 10.5281/zenodo.22820890, v1.0.0)', note: 'the last page and the open differentials; our own program gives the same ranks where both decide'}
+      - {ref: Baer2026, locator: 'Tables 2 to 5 (v1, pp. 14–17)', note: 'the ranges of the orders'}
+      - {ref: Baer2026, locator: 'Propositions 2.1 and 2.2 (v1, pp. 3–4)', note: 'naturality, and the Leibniz rule for compositions, which he takes from Bousfield–Kan and Ivanov–Mikhailov–Wu; the proofs there were not read'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-29'
+      note: >-
+        Found by a program from the classes and differentials of our own program (`scripts/stems/unstable_propagation.py`). Another instance of Claude, asked to refute it, did not reach the groups on its own, and then confirmed the argument step by step (`research/unstable-groups-plan.md`, §24). The products beyond stem + filtration 76 were computed a second time by a program that shares no code with the first (`programs/unstable-check`); it computes no differentials. The stable differential behind $d_3x$ is in the published data of Lin, Wang and Xu.
+    added: '2026-12-29'
+    cells:
+      - {target: {n: 7}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}, note: 'Baer: order between $2^{7}$ and $2^{8}$'}
+      - {target: {n: 8}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^6 + Z/4 + (Z/8)^2'}, note: 'Baer: order between $2^{14}$ and $2^{15}$'}
+      - {target: {n: 9}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: '(Z/2)^4 + Z/8'}, note: 'Baer: order between $2^{6}$ and $2^{8}$'}
+      - {target: {n: 7}, source: {i: 57}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/8'}, note: 'Baer: order between $2^{4}$ and $2^{5}$'}
+      - {target: {n: 8}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^2 + (Z/8)^2'}, note: 'Baer: order between $2^{8}$ and $2^{9}$'}
+      - {target: {n: 9}, source: {i: 59}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/8'}, note: 'Baer: order between $2^{4}$ and $2^{5}$'}
   - id: unstable_compared_groups_stems_34_49
     atlas: classical_unstable
     title: 2-primary groups from comparing spheres, stems 34 to 49
@@ -44775,7 +44810,7 @@ tables:
     regime: unstable
     status: open_unknown
     statement: >-
-      The order of the 2-primary component of $\pi_{n+s}(S^n)$ for $33\le s\le50$ and $2\le n\le45$ below the stable range, exactly or between two powers of 2. The source gives the orders and not the groups. The ranges are the source's own; the tables `baer_orders_narrowed_stems_36_50` and `exact_orders_stems_34_50` narrow some of them. Left out are the groups that the atlas has (stem 33 for $n\le9$ and $n\ge28$, those of order 2, table `baer_order_two_stems_36_48`, the 25 that the last page forces, table `unstable_last_page_groups_stems_36_45`, the 439 found from all spheres at once, table `unstable_groups_stems_33_50`, the 32 found by comparing spheres, table `unstable_compared_groups_stems_34_49`, $\pi_{53}(S^{10})$, table `unstable_group_pi_53_s10`, and the last ones before the stable range, tables `thomeier_near_stable_stems_34_89` and `near_stable_groups_stems_35_87`) and those that contain a $\mathbb{Z}$, of which the source gives no order.
+      The order of the 2-primary component of $\pi_{n+s}(S^n)$ for $33\le s\le50$ and $2\le n\le45$ below the stable range, exactly or between two powers of 2. The source gives the orders and not the groups. The ranges are the source's own; the tables `baer_orders_narrowed_stems_36_50` and `exact_orders_stems_34_50` narrow some of them. Left out are the groups that the atlas has (stem 33 for $n\le9$ and $n\ge28$, those of order 2, table `baer_order_two_stems_36_48`, the 25 that the last page forces, table `unstable_last_page_groups_stems_36_45`, the 439 found from all spheres at once, table `unstable_groups_stems_33_50`, the 32 found by comparing spheres, table `unstable_compared_groups_stems_34_49`, $\pi_{53}(S^{10})$, table `unstable_group_pi_53_s10`, six on $S^7$, $S^8$ and $S^9$, table `unstable_groups_s7_s8_s9_stems_49_50`, and the last ones before the stable range, tables `thomeier_near_stable_stems_34_89` and `near_stable_groups_stems_35_87`) and those that contain a $\mathbb{Z}$, of which the source gives no order.
     sketch: >-
       A computer proof: a program finds differentials of the unstable Adams spectral sequence from those of the stable one for the sphere and for $S/2$ (Isaksen–Wang–Xu, Lin–Wang–Xu; assumed as published, to stem 80), by the maps of the EHP sequence and the Leibniz rule. Where differentials stay open, the order is known only between two bounds.
     techniques:
@@ -44879,9 +44914,6 @@ tables:
       - {target: {n: 21}, source: {i: 69}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
       - {target: {n: 28}, source: {i: 76}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
       - {target: {n: 6}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 13}}}}
-      - {target: {n: 7}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 8}}}}
-      - {target: {n: 8}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 15}}}}
-      - {target: {n: 9}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 8}}}}
       - {target: {n: 10}, source: {i: 59}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 8}}}}
       - {target: {n: 11}, source: {i: 60}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 8}}}}
       - {target: {n: 12}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 16}}}}
@@ -44895,9 +44927,6 @@ tables:
       - {target: {n: 28}, source: {i: 77}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 8}}}}
       - {target: {n: 5}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 8}}}}
       - {target: {n: 6}, source: {i: 56}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 12}}}}
-      - {target: {n: 7}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
-      - {target: {n: 8}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 9}}}}
-      - {target: {n: 9}, source: {i: 59}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 4, log_max: 5}}}}
       - {target: {n: 10}, source: {i: 60}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 10}}}}
       - {target: {n: 11}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 11}}}}
       - {target: {n: 12}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 23}}}}
@@ -46252,7 +46281,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      The integral groups $\pi_{n+k}(S^n)$ for 224 pairs $(n,k)$ with $43\le k\le50$, put together by the atlas from their primary parts: the 2-primary parts of the tables `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49`, `unstable_last_page_groups_stems_36_45` and `baer_order_two_stems_36_48`, and Toda's $p$-primary parts for odd $p$, for even $n$ through Serre's isomorphism $\pi_{i-1}(S^{n-1})_{(p)}\oplus\pi_i(S^{2n-1})_{(p)}\cong\pi_i(S^n)_{(p)}$. All the 2-primary parts rest on the data of an unrefereed preprint, most of them through a conclusion of ours, as said there. No source read prints these integral groups.
+      The integral groups $\pi_{n+k}(S^n)$ for 230 pairs $(n,k)$ with $43\le k\le50$, put together by the atlas from their primary parts: the 2-primary parts of the tables `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49`, `unstable_last_page_groups_stems_36_45` and `baer_order_two_stems_36_48`, and Toda's $p$-primary parts for odd $p$, for even $n$ through Serre's isomorphism $\pi_{i-1}(S^{n-1})_{(p)}\oplus\pi_i(S^{2n-1})_{(p)}\cong\pi_i(S^n)_{(p)}$. All the 2-primary parts rest on the data of an unrefereed preprint, most of them through a conclusion of ours, as said there. No source read prints these integral groups.
     techniques:
       - {id: ehp_spectral_sequence, role: contributory}
       - {id: adams_spectral_sequence, role: contributory}
@@ -46447,6 +46476,9 @@ tables:
       - {target: {n: 3}, source: {i: 52}, value: {latex: '(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{4}', plain: '(Z/6)^2 + (Z/2)^4'}}
       - {target: {n: 4}, source: {i: 53}, value: {latex: '\mathbb{Z}/2520\oplus(\mathbb{Z}/6)^{3}\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/2520 + (Z/6)^3 + (Z/2)^6'}}
       - {target: {n: 5}, source: {i: 54}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/12 + Z/6 + (Z/2)^4'}}
+      - {target: {n: 7}, source: {i: 56}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + Z/6 + (Z/2)^3'}}
+      - {target: {n: 8}, source: {i: 57}, value: {latex: '(\mathbb{Z}/24)^{2}\oplus\mathbb{Z}/12\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{5}', plain: '(Z/24)^2 + Z/12 + Z/6 + (Z/2)^5'}}
+      - {target: {n: 9}, source: {i: 58}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + Z/6 + (Z/2)^3'}}
       - {target: {n: 20}, source: {i: 69}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/12 + (Z/6)^2 + (Z/2)^2'}}
       - {target: {n: 21}, source: {i: 70}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/12 + (Z/2)^3'}}
       - {target: {n: 22}, source: {i: 71}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/12 + (Z/2)^3'}}
@@ -46473,6 +46505,9 @@ tables:
       - {target: {n: 2}, source: {i: 52}, value: {latex: '(\mathbb{Z}/6)^{2}\oplus(\mathbb{Z}/2)^{4}', plain: '(Z/6)^2 + (Z/2)^4'}}
       - {target: {n: 3}, source: {i: 53}, value: {latex: '(\mathbb{Z}/12)^{2}\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: '(Z/12)^2 + Z/6 + (Z/2)^2'}}
       - {target: {n: 4}, source: {i: 54}, value: {latex: '\mathbb{Z}/32760\oplus(\mathbb{Z}/12)^{4}\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/32760 + (Z/12)^4 + Z/6 + (Z/2)^5'}}
+      - {target: {n: 7}, source: {i: 57}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus\mathbb{Z}/3', plain: 'Z/24 + Z/6 + Z/3'}}
+      - {target: {n: 8}, source: {i: 58}, value: {latex: '\mathbb{Z}/552\oplus\mathbb{Z}/24\oplus(\mathbb{Z}/6)^{2}\oplus\mathbb{Z}/3', plain: 'Z/552 + Z/24 + (Z/6)^2 + Z/3'}}
+      - {target: {n: 9}, source: {i: 59}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6', plain: 'Z/24 + Z/6'}}
       - {target: {n: 21}, source: {i: 71}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + Z/6 + (Z/2)^3'}}
       - {target: {n: 22}, source: {i: 72}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/6)^{2}\oplus\mathbb{Z}/2', plain: 'Z/24 + (Z/6)^2 + Z/2'}}
       - {target: {n: 23}, source: {i: 73}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/6 + (Z/2)^2'}}

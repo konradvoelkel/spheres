@@ -510,7 +510,7 @@ The 37 groups are those that the test names in `OTHERWISE`. For each of them the
 
 **The three rows** that seem to be missing in Baer's map to $S/2$, $(5,52,8)$, $(7,54,8)$ and $(15,62,8)$: `unstable-pages` was run to 76 with these rows taken out of our map as well. The output is the same line by line. So no differential of ours depends on them, in either direction.
 
-**Not in the atlas.** Our pages decide more than Baer's near the stem 49, and the propagation then gives seven groups that the atlas does not have:
+**Seven new groups.** Our pages decide more than Baer's near the stem 49, and the propagation then gives seven groups that the atlas did not have:
 
 | $(n,s)$ | $\pi_{n+s}(S^n)$ at 2 |
 |---|---|
@@ -522,11 +522,11 @@ The 37 groups are those that the test names in `OTHERWISE`. For each of them the
 
 Six of the seven need the Leibniz rule and classes beyond stem + filtration 76 (§24, a second reading).
 
-`unstable_neighbours.py`, which does not use the propagation, finds the five in the rows of $S^7$, $S^9$ and $(8,50)$ too; for $(8,49)$ it leaves four groups, this one among them, and leaves out $(10,43)$. Both programs start from the same differentials, which nobody else has. So these are candidates, not values, except $(10,43)$, which is in the atlas since the second reading (table `unstable_group_pi_53_s10`). The propagation also gives $(21,45)$, from both sources: $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^7$.
+`unstable_neighbours.py`, which does not use the propagation, finds the five in the rows of $S^7$, $S^9$ and $(8,50)$ too; for $(8,49)$ it leaves four groups, this one among them, and leaves out $(10,43)$. Both programs start from the same differentials, which nobody else has. After the second reading and the second computation (§24) they are in the atlas: tables `unstable_group_pi_53_s10` and `unstable_groups_s7_s8_s9_stems_49_50`. The propagation also gives $(21,45)$, from both sources: $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^7$.
 
 ## 24. A second reading of the seven groups of §23 (2026-12-28)
 
-By another instance of Claude than the one that wrote §23, with a helper that got the seven groups and the sources before §23 and the scripts, and was asked to refute them. **All seven hold, given the inputs below. Six of them were not reached independently.** Only $(10,43)$ is in the atlas, and nobody has refereed any of it. Places are (sphere, stem, Adams filtration).
+By another instance of Claude than the one that wrote §23, with a helper that got the seven groups and the sources before §23 and the scripts, and was asked to refute them. **All seven hold, given the inputs below. Six of them were not reached independently.** All seven are in the atlas, and nobody has refereed any of it. Places are (sphere, stem, Adams filtration).
 
 | $(n,s)$ | Verdict | Weakest step |
 |---|---|---|
