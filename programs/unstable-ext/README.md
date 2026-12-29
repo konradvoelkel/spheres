@@ -55,7 +55,7 @@ What is not known is a set that is too large, never a zero. These rules shorten 
 
 - on one sphere: the differentials are linear, defined modulo earlier boundaries, and their values are permanent cycles; if $x$ survives to $E_r$ and not beyond, then $d_r(x)\ne0$;
 - naturality for $E$, $H$, $P$ and the map to $S/2$, in both directions;
-- the Leibniz rule $d_r(x\circ Ey)=d_r(x)\circ y+x\circ d_r(Ey)$ for $x$ on $S^n$ in stem $s$ and $y$ on $S^{n+s-1}$, both alive on $E_r$, in both directions. It is Proposition `prop:leibniz` of Baer 2026, which cites Bousfield and Kan and Ivanov, Mikhailov and Wu; we have not read the proofs there.
+- the Leibniz rule $d_r(x\circ Ey)=d_r(x)\circ y+x\circ d_r(Ey)$ for $x$ on $S^n$ in stem $s$ and $y$ on $S^{n+s-1}$, both alive on $E_r$, in both directions. It is Proposition `prop:leibniz` of Baer 2026, which cites Bousfield and Kan and Ivanov, Mikhailov and Wu; the latter's proof is read in `research/unstable-groups-plan.md` §25.
 
 `--naturality-only` leaves out the last rule. If two rules contradict each other, the program says so and ends with status 1. A place of dimension above 8 is left out, and what goes there counts as unknown (to 76 there is one).
 
