@@ -21,7 +21,7 @@ noncomputable section
 namespace AtlasOfSpheres
 
 /-- *The Witt sheaf `𝐖` of symmetric bilinear forms* on the smooth `k`-schemes with all morphisms:
-the Nisnevich sheaf associated to `U ↦ W(Γ(U))` (`bilinearWittSheaf`,
+the Nisnevich sheaf associated to `U ↦ W(Γ(U))`, by forms on free modules (`bilinearWittSheaf`,
 `Theory/MilnorWitt/SymmetricBilinearWitt.lean`, which says what is not proved about it). -/
 def BilinearWittSheaf (k : Type u) [CommRing k] : AbSheaf k :=
   bilinearWittSheaf (Spec (.of k))

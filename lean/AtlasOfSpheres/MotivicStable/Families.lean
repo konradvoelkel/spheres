@@ -521,10 +521,10 @@ theorem dfjk_rational_stems_spec_z (m : ℤ) (h : m ≥ 2 ∧ m % 2 = 0) :
   sorry
 -- ATLAS-STUB-END: dfjk_rational_stems_spec_z
 
--- ATLAS-STUB-BEGIN: ormsby_padic_stem_minus_two  sha256:63d5c854605c53bb
+-- ATLAS-STUB-BEGIN: ormsby_padic_stem_minus_two  sha256:717cffb8d8a48c15
 /-- Atlas family `ormsby_padic_stem_minus_two`: The stems $`s=-2` over a $`p`-adic field: the cyclic groups $`\mathbb{Z}/w_i` of motivic cohomology.
 Status `proved`; verification `citation_checked`; base $`p`-adic field $`F` (finite over $`\mathbb{Q}_p`) (requires: `residue_char_odd`).
-Value: `H^{2,@{m+2}}`; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/ormsby_padic_stem_minus_two/). -/
+Value: `H^{2,@{m+2}}`; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one; the group of the value is completed 2-adically. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/ormsby_padic_stem_minus_two/). -/
 theorem ormsby_padic_stem_minus_two (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] (hp2 : p ≠ 2) (m : ℤ) (h : m ≥ 1) (S_k : SphereCompletion k 2) :
     Nonempty ((CompletedStablePi k S_k (-2) ((-2) - m)).sections ≃+ AdicCompletion (Ideal.span {(2 : ℤ)}) (MotivicCohomologyGroup k 2 (m + 2))) := by
 -- ATLAS-PROOF (human-owned below this line)

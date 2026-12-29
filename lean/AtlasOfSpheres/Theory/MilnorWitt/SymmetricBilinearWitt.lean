@@ -21,7 +21,8 @@ perfect field, or `2` invertible. Here is a definition without either, by matric
 These are the non-degenerate symmetric bilinear forms on free modules with a basis. Over a local
 ring every finitely generated projective module is free, so this is there the Witt group of
 symmetric bilinear forms. The sheaf `bilinearWittSheaf S` is the Nisnevich sheaf on the smooth
-`S`-schemes associated to `U ↦ BilinearWitt Γ(U)`; it depends only on the values on local rings.
+`S`-schemes associated to `U ↦ BilinearWitt Γ(U)`; it depends only on the values on henselian local
+rings.
 
 ## Main definitions
 
@@ -31,15 +32,16 @@ symmetric bilinear forms. The sheaf `bilinearWittSheaf S` is the Nisnevich sheaf
 
 ## Main results
 
-* `BilinearWitt.mk_add_mk_neg`: `[A] + [-A] = 0`, so every element is the class of a matrix up to
-  the sum of classes.
+* `BilinearWitt.mk_add_mk_neg`: `[A] + [-A] = 0`, so every element is the class of a matrix.
 * `BilinearWitt.rank`: the rank modulo `2`, `BilinearWitt.rank_one`: it is `1` on the form `⟨1⟩`,
   so the group is not zero.
 
 ## What is not proved
 
 That the sheaf is the Witt sheaf `WittSheafSm` over a perfect field, or `WittSheafSmOverRing` where
-`2` is invertible, and that its sections over a field `F` are `W(F)`.
+`2` is invertible, and that its sections over a field `F` are `W(F)`. Röndigs (arXiv:2610.03069v2,
+Proposition 4.7) has over a field of characteristic `2`, perfect or not, the unramified Witt sheaf.
+That it is this sheaf is expected and neither proved here nor found in a source.
 
 ## References
 

@@ -42,6 +42,7 @@ from .lean_maps import (
     map_statement,
 )
 from .lean_terms import (
+    ADICALLY_COMPLETED,
     BASE_ELL,
     BASE_FIELD,
     FOLDER,
@@ -279,6 +280,11 @@ def _value_text(value: Value, ctx: Ctx) -> str:
                 else f"{p}-completion of the sphere"
             )
             out += f"; completed at {p}{' and η' if ctx.eta else ''}: the cell is the homotopy of a {what}, and the statement holds for every one"
+            if (
+                isinstance(value.term, T.Sym)
+                and value.term.id in ADICALLY_COMPLETED
+            ):
+                out += f"; the group of the value is completed {p}-adically"
         elif kind == "completion" and ctx.tensor:
             out += (
                 f"; completed at {p}, in the narrow reading: cell and value are tensored with `ℤ_[{p}]`, stated only for a"

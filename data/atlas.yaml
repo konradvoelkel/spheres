@@ -13389,6 +13389,7 @@ map_rules:
       note: >-
         Adams, pp. 21–22, read on the page images of the journal version. He states the theorems for
         $J\colon\pi_i(\operatorname{SO})\to\pi^s_i$; both groups are stable for $n\geq i+2$.
+    lean_weaker: 'It does not say that the image is a direct summand.'
     added: '2026-12-17'
   - id: j_stable_surjective
     title: The image of J is the whole stem in degrees 1, 3, 7 and 11 (Adams)
@@ -31217,6 +31218,7 @@ families:
       note: >-
         Theorem 5.7 and its proof read on the page image. A preprint; the proof is short and rests on Lemma 5.6 and on
         a comparison with the complex numbers. The reading by Milnor–Witt stems is the atlas's.
+    lean_weaker: 'It is about each stem by itself; it does not have the ring structure or the generators $\tilde\alpha$ and $\sigma$.'
     added: '2026-12-27'
   - id: rondigs_eta_periodic_char2_zero
     atlas: eta_periodic
@@ -33591,6 +33593,7 @@ families:
       by: claude-opus-5-5
       date: '2026-12-15'
       note: The theorems read on the page images of arXiv 1002.5007v2, pp. 15–18 (2026-12-06). Ormsby states that $\Gamma$ "represents a copy" of $\pi_\star H\mathbb{Z}_2$; that it is the whole group for $s=-2$ is the atlas's count of the $E_2$-term (2026-12-15), and so is the uniform form $2^{\nu_2(q^i-1)}$ of $w_i$.
+    lean_weaker: 'It says that the group is the $2$-adic completion of $H^{2,m+2}(F)$, not that this is cyclic of order $w_{m+1}$.'
     added: '2026-12-15'
     localization:
       kind: completion
