@@ -15,16 +15,13 @@ homotopy theory (motivic, $\eta$-periodic, classical, $C_2$-equivariant, étale;
 spheres (§13.1). For each group: the value, or the best known bounds or extension; the hypotheses; the literature with
 theorem-level locators; the techniques used; and what the result says in the other atlases along the maps between them.
 
-**Non-goals.**
-- Not a computation engine: no spectral sequence solver, and no derivation beyond the small, explicit set of declared rules (§2.4)
-  and the transport along maps (§13.5). One exception: the programs that compute Ext tables, whose output is checked against the
-  literature or by Lean. A program never enters a differential by itself: a differential is an item with its source, or with a
-  written argument of ours that says so (§13.38, §13.46).
-- Not a reproduction of published charts. The atlas records groups with sources at locators, the steps by which stable groups are
-  computed as far as they connect its atlases (§13.38), and the elements of the groups with the relations between them (§13.39).
-- The Lean track (§5) states what the atlas says on definitions from mathlib, TauCeti or its own files, and proves what it can.
-  It is not a general formalization of $\mathbb{A}^1$-homotopy theory. Nothing may be called "proved in Lean" while its statement or
-  proof depends on `sorry` or on an axiom other than Lean's three standard ones.
+**Goal.** Everything in the atlas is to be computed here too, by programs of our own, as far as programs can reach: to make sure that it is
+true, or at least to verify the data of others independently. A computation is as reliable as its program, so the site says what was computed
+here and what Lean has checked (§13.46). The sources stay cited.
+
+**Non-goal.** The Lean track (§5) states what the atlas says on definitions from mathlib, TauCeti or its own files, and proves what it can.
+It is not a general formalization of $\mathbb{A}^1$-homotopy theory. Nothing may be called "proved in Lean" while its statement or
+proof depends on `sorry` or on an axiom other than Lean's three standard ones.
 
 ---
 
@@ -1820,6 +1817,7 @@ The stable groups (the unions over $n$) are a row of the atlases of §13.34, not
   group differs from the atlas; a value that is only rational does not count. A class can be left in some of its weights only (`stays_partly` in the file). `tests/test_ext_motivic_c_adams.py` compares the orders also with the exact sequence that ties the stems to the homotopy of the cofibre of τ, which another program computes.
   Where the atlas has no other value, these groups are entered, completed at 2, as conclusions of the atlas.
 - **Differentials and extensions** of the sphere that enter the atlas are items with `status`, `verification` and a locator; a hidden extension is a relation (§13.39).
+  A program never enters a differential by itself: the item names its source, or a written argument of ours that says so (§13.46).
 - **Wording.** "Proved in Lean" on an Ext table speaks about Ext, not about homotopy groups; the page says so.
 - **Charts.** Tables are transcribed, charts are not read. Where a source has charts only, look first for the data behind them.
 
