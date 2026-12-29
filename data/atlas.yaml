@@ -79740,7 +79740,7 @@ errata:
         The later stable stem is followed (erratum `mahowald_tangora_1967_table_1_1_2`, on the table of 1967 that gives order 16). The summand $\pi_{n+39}(P_n)$ of the table agrees with ours in all three cells.
       by:
         - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1 (v1, pp. 3–5)'}
-      basis: source
+      basis: other
     atlas_choice: 'The atlas has $\pi^s_{38}$ as it is known now, in `near_stable_groups_stems_35_87`.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-29', note: 'the table read on the rendered page of a scan, and again by a second instance that had not seen our groups'}
     added: '2026-12-29'
