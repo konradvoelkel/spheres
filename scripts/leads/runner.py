@@ -40,6 +40,7 @@ from .weekly import (
     Decision,
     Paper,
     Pdf,
+    Refused,
     Week,
     WeeklyError,
     apply_papers,
@@ -136,6 +137,11 @@ def _draft_papers(
         papers.append(p)
         try:
             pdf = fetch_pdf(env.fetcher, aid)
+        except Refused:
+            # the pull request is public and does not say why; the report does
+            p.status, p.reason = "skipped", "not read here"
+            env.report["refused"].append(lead.key)
+            continue
         except (FetchError, WeeklyError) as ex:
             p.status, p.reason = "skipped", safe(f"PDF: {ex}", 300)
             continue
@@ -251,6 +257,7 @@ def draft_and_review(env: Env, week: str, branch: str) -> dict[str, Any]:
             "week": week,
             "leads": len(wk.papers),
             "missing_days": list(wk.missing),
+            "refused": list(wk.refused),
         }
     )
     if not wk.papers:

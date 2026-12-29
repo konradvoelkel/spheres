@@ -55,7 +55,8 @@ from literature.campaign import LIT, ROOT, Campaign, now, today
 from literature.findings import cmd_check, load_atlas
 from literature.leads import cmd_sync_leads, held_back
 from literature.names import author_slug
-from literature.refusals import REASON, Refused, record, refused
+from literature.notices import REASON
+from literature.refusals import Refused, record, refused
 from literature.texts import fetch, fetch_local, fetched_text, text_path
 
 STATES = (

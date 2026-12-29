@@ -21,6 +21,10 @@ This page is for agents. What people need is in the documents below; do not repe
 `status` is the state of mathematics; `verification.level` is the state of this atlas. Never mark an entry `citation_checked` without having read the cited statement at the stated locator, and record what was read (source version, theorem number) in
 `docs/VERIFICATION.md`. Anything not confirmed stays `unverified` with a reason. There is no expert review: the step after `citation_checked` is a Lean proof without `sorry` on mathlib and TauCeti.
 
+## Papers that refuse language models
+
+If a paper says that language models should not read it, do not read it: not the file, not a copy, not a summary from elsewhere. The site promises this (`/about/ai/`). When you meet such a notice, stop, run `lit.py refuses ID "the notice"` and tell Konrad. `lit.py` and the weekly leads look for the notice by themselves; a PDF you open directly nobody checks but you, so look at its first page for one. Do not name such a paper or its author in a tracked file. Only Konrad decides that a notice is no refusal.
+
 ## What needs Konrad's word, every time
 
 - A push, a deploy (`site/deploy.sh`, `site/deploy-app.sh`), a release.
