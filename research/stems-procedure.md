@@ -419,7 +419,7 @@ $t\ge f-f'+1$, and "above $f$, below $f+n+1$" for a $d_{r+n}$ says $f'\le f-r$.
 - An unknown product, a degree beyond the tables, a stem that was not studied, a differential that is only possible: each gives *open*.
 - A later page has weaker conditions, but its Massey product is another one and often says only "0 or higher filtration". So the program answers page by page, and as one answer it gives that of the first page on which both products are zero.
 
-**What it does not see.** That $\alpha\beta=0=\beta\gamma$; which α is meant, if $a$ detects several; the Massey product and its indeterminacy. *So "holds" is no statement about a Toda bracket.*
+**What it does not see.** That $\alpha\beta=0=\beta\gamma$; which α is meant, if $a$ detects several. The Massey product is computed separately, see below. *So "holds" is no statement about a Toda bracket.*
 
 ### Blind test
 
@@ -435,13 +435,15 @@ Engine to stem 96 with products on the cofibres and the classical $d_2$ (last ru
 
 No disagreement. The run with our own tables and 78 factors, without the $d_2$, has none either (213,911 and 700 decided).
 
+*On 2026-12-29 two entries of this table were corrected: in (57, 30) and (83, 44) the program had been given a class that is zero in Ext or lies in the wrong degree, so two "holds" were statements about nothing. The program now refuses an entry that is zero.*
+
 **Table 10 of IWX.** 51 rows of threefold brackets have a Massey product or one differential as their proof, which means Moss's theorem (IWX, proof of Theorem 6.3). On the page that they use:
 
 | | rows | |
 |---|---|---|
-| holds | 28 | |
+| holds | 26 | |
 | holds if $\theta_5$ exists | 16 | the rows $\langle\alpha,2,\theta_5\rangle$. That $h_5^2$ is permanent is a published theorem, which the engine does not have |
-| open | 5 | $d_5(A')$ is missing for three (IWX cite it), $d_6(h_2^2H_1)$ and $d_3(M\Delta^2h_1)$ for one each |
+| open | 7 | $d_5(A')$ is missing for three (IWX cite it), $d_6(h_2^2H_1)$ and $d_3(M\Delta^2h_1)$ for one each; in (57, 30) $ab=0$ on $E_6$ is open, and in (83, 44) $\langle\tau h_1Q_3,h_0,h_3^2\rangle$ a crossing from (69, 4, 36) is possible |
 | **fails** | 2 | see below |
 
 **Other places.** Print and program agree on Moss's Example (i) (*holds*) and Example (ii) (*fails*), IWX Example 2.23 (*holds* on $E_4$) and 2.24 (*fails*), and Lemma 7.83 (*holds*; there the lemma concludes that $\eta\alpha\ne0$). For $\langle\kappa,2,\theta_5\rangle$ the program says *fails* on $E_3$, because
@@ -495,11 +497,33 @@ Every *fails* and every *open* is a crossing, by the way the triples are chosen.
 
 **Tests.** 22 on made-up spectral sequences. Of 26 changes to the program that shift a bound or drop a condition they find 24; the other two change nothing, as the engine makes the same check again.
 
-**Not done.** The Massey product with its indeterminacy next to the verdict; fourfold brackets, which need the condition for the subbrackets too; condition 2 from extensions; stems beyond 95.
+### The Massey products
+
+*Built 2026-12-29: `scripts/stems/massey.py`, `scripts/tables/massey.cpp`, `scripts/stems/massey_brackets.py`, `tests/test_massey.py`. Computed, not refereed.*
+
+From the stored resolution of `cmot`, over $\mathbb C$. A product $\langle a,b,c\rangle$ on $E_2$ comes from a homotopy, with the indeterminacy $a\cdot\mathrm{Ext}+\mathrm{Ext}\cdot c$; a fourfold product from all defining systems, so that its set of values is computed and not assumed. On $E_r$, $r\ge3$,
+it is $uc+av$ with $d_{r-1}u=ab$ and $d_{r-1}v=bc$; the differentials are a short list in the program, taken from print, and only for these pages does it use any input from the literature. The indeterminacy takes the cycles and boundaries from the facts of the engine.
+
+*Checks.* 3,000 random products agree with the tables of `cmot` (1,626 nonzero). Known products and fourfold products come out; $\langle h_1,h_1,h_1\rangle$, $\langle h_1,h_0,h_3^2\rangle$ on $E_2$ and $\langle h_1,h_0,h_1,h_0\rangle$ are refused, and wrong values are reported as *differs*.
+
+**Table 10 of IWX**, with 56 rows entered: 48 agree; 4 more agree only because the printed element lies in the indeterminacy; 1, (70, 37), agrees only up to the choice of basis behind the printed name (the difference is $\tau MPe_0$); 3 cannot be decided, namely (20, 11) and two other fourfold products on a later page. None contradicts print.
+
+**The brackets of the atlas** (`--atlas`): of the 2-primary ones whose entries are classes of Ext, 18 agree. They include $\langle\theta_4,2,\kappa\rangle$ on $E_4$, where $u=0$ and $d_3(h_0h_4)=h_0d_0$ give $h_0h_4^3$, and $\langle\nu\theta_4,\nu,\sigma\rangle$ with $\nu\theta_4$ entered as $p$. *Cannot decide*, 8:
+$\langle2,\theta_4,2\rangle$ and $\langle\nu,\eta,\eta\theta_4\rangle$ (the product is zero and the atlas's class is in another filtration), $\langle\bar\kappa,t,\eta\rangle$ (no listed $d_3$ hits $ab$), the two fourfold products on later pages, $\langle\theta_5,2,\{X_2+C'\}\rangle$ (stem 126), the bracket over a general field and the odd primary ones.
+A product that agrees says that the algebra is consistent with the entry of the atlas; it does not prove the statement about homotopy.
+
+**The two rows where a differential crosses.** The Massey products are what IWX print: $d_0jm$ in (75, 42) and the class at (82, 12, 45), which is $(\Delta e_1+C_0)g$. The check changes nothing: the algebra is right and the hypothesis of Moss's theorem still fails.
+
+**Fourfold brackets and Moss.** *No source that we read states a $\mathbb C$-motivic version.* IWX (Remark 2.25) say that one exists. For the classical Adams spectral sequence there is S. O. Kochman, *Stable homotopy groups of spheres*, LNM 1423 (1990), Theorem 4.2.3(b), pp. 76–77, read in the original.
+Its hypotheses are stronger than "no crossing": for the two threefold subbrackets the whole group $E_{N+r}^{p,q+N}$ must vanish, $N\ge1$. The program checks its (i) and (ii), not that the fourfold bracket is defined. For $\langle h_1^2,h_2,h_1,h_0\rangle$, $\langle h_1,h_3^2,h_1,h_3^2\rangle$ and $\langle h_1^2,h_4^2,h_1^2,h_4^2\rangle$
+(i) is false, so the theorem does not give them; their Massey products agree with print.
+
+**Not done.** Condition 2 from extensions; a fourfold product on $E_r$ with $r\ge3$; stems beyond 95 for Moss's hypotheses.
 
 ```bash
 uv run python scripts/stems/moss.py --tables DIR --cofibre DIR --products DIR --more-products DIR --max-stem 96 --facts OUT/facts.csv --triple "h3 * h3, h0, h1"     # 6 seconds; --count: one minute
 uv run python scripts/stems/moss_blind_test.py (the same) --reference DIR     # 35 seconds
+uv run python scripts/stems/massey_brackets.py RESOLUTION --factors DIR/factors.csv (the same) --facts OUT/facts.csv.gz     # 30 seconds; --atlas for the atlas's
 ```
 
 ## 14. mmf over ℂ: Ext over $A(2)$ and the map from the sphere
