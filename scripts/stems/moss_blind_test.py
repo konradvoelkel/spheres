@@ -43,7 +43,7 @@ TABLE_10: list[tuple[int, int, str, int]] = [
     (39, 21, "h1 * h5, h2, h0 * h2", 2),
     (39, 21, "c0, h0, h4 * h4", 3),
     (45, 24, "h0, h4 * h4, d0", 3),
-    (57, 30, "t, t * h1 * d0 * t g * t g, h1", 6),
+    (57, 30, "t, D h0^2 e0 * d0, h1", 6),
     (64, 33, "h1, h0, h5 * h5", 3),
     (64, 34, "h2, h1, t * M d0", 6),
     (68, 36, "h3, d0, M h1 * t", 6),
@@ -69,7 +69,7 @@ TABLE_10: list[tuple[int, int, str, int]] = [
     (72, 38, "t * t M g, h0 * h2, h2", 3),
     (75, 42, "D h0^2 e0 * d0, h1, h1^3 * h4", 2),
     (82, 45, "C0 + D e1, h1^3, h1 * h4", 2),
-    (83, 44, "h2 * h2 * h5 * h5, h0, h3 * h3", 3),
+    (83, 44, "t h1 Q3, h0, h3 * h3", 3),
     (84, 44, "h2 * h2 * h4, h0, h5 * h5", 3),
     (87, 46, "h4 * h4, t * t g, T", 4),
     (87, 47, "h1 * 71.6.1, h0, h3 * h3", 3),
@@ -158,6 +158,9 @@ def brackets(moss: Moss, classes: Classes, last: int) -> dict[str, object]:
             continue
         part = f"{'Table 10' if where == 'Table 10' else 'others'}, {said} in print"
         a, b, c = (classes.read(x) for x in text.split(", "))
+        if not (a[1] and b[1] and c[1]):
+            wrong.append(f"<{text}> has an entry that is zero in Ext")
+            continue
         at = tuple(sum(x[0][k] for x in (a, b, c)) for k in (0, 2))
         if at != (n - 1, w):
             wrong.append(f"<{text}> lies in {at}, not in {(n - 1, w)}")
