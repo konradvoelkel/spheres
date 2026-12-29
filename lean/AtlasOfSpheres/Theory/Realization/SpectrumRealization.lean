@@ -10,7 +10,7 @@ import AtlasOfSpheres.Theory.Stable.Classical.ClassicalSpectrum
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-For a realization functor `R` over a base `S` with trivial action (the complex points) and a
+For a realization functor `R` over a base `S` (the complex points, over `ℝ` with conjugation) and a
 spectrum of spaces `Y`, the mapping presheaves `U ↦ Sing Map(T(U), Y_m)` are motivically fibrant
 (`MappingPresheaf.lean`). Those of even level form a motivic spectrum `G(Y)` over `S`
 (`CircleSpectrum.motivic`): the structure map `S¹ ∧ G_n ∧ 𝔾ₘ ⟶ G_{n+1}` is the bonding map of `Y`
@@ -63,7 +63,9 @@ lemma bondLoop_one : bondLoop 1 = RepSphere.pt 0 1 := repCube_boundary 1 _ ⟨0,
 /-- *A spectrum of spaces with involution, suspended by the two circles in turn*: pointed spaces
 `Z_m` with maps `S¹ × Z_{2n} → Z_{2n+1}`, the circle with the trivial self-map, and
 `S × Z_{2n+1} → Z_{2n+2}`, the circle with the sign (`c = true`) or the trivial self-map
-(`c = false`). Both collapse the wedge and are equivariant. -/
+(`c = false`). Both collapse the wedge and are equivariant. The self-map `act` of a level is not
+required to be an involution, as it is in all the examples; homotopy groups and `G(Z)` see only the
+points that `act ∘ act` fixes. -/
 structure CircleSpectrum (c : Bool) : Type 1 where
   /-- The space of level `2n`. -/
   even : ℕ → EqSpace.{0}

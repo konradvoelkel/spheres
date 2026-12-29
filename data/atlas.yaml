@@ -11926,6 +11926,8 @@ map_rules:
     qualifier: after completion at 2 and η
     base: {id: R}
     status: proved
+    lean_weaker: >-
+      It does not state that the range is sharp: that the map is not an isomorphism at (8k+1, 4k+3) for k≥1.
     statement: >-
       Betti realization $\pi^{\mathbb{R}}_{s,w}\to\pi^{C_2}_{s,w}$ of the stems completed at $2$ and $\eta$ is an isomorphism
       for $2w-s<5$ and $(s,w)\neq(0,2)$; this supersedes the Dugger–Isaksen range. It is sharp: for every $k\geq1$ the map is
@@ -12906,7 +12908,7 @@ map_rules:
     base: {id: C}
     status: proved
     lean_weaker: >-
-      It does not state multiplication by τ, which the item also says is an isomorphism on the region; only the realization is stated.
+      It does not state multiplication by τ, which the item also says is an isomorphism on the region; only the realization is stated. It does not state that the slope is sharp.
     statement: >-
       For the 2-completed motivic sphere over $\mathbb{C}$, multiplication by $\tau$,
       $\pi_{s,w}\to\pi_{s,w-1}$, is an isomorphism if $s>0$ and $w\leq\frac12s+1$, or if $s=0$ and $w\leq0$, and in

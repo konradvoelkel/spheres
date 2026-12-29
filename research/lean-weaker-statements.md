@@ -67,6 +67,7 @@ when they got their statements; the other extensions of the atlas were not gone 
 | `j_so_injective`, `j_stable_injective` | that the image is a direct summand | can be said now: a homomorphism back |
 | `ormsby_padic_stem_minus_two` | that the group is cyclic of order $w_{m+1}$ | can be said now, with the term for the residue field of `ormsby_padic_hz_quotient`; the value in the data is $H^{2,m+2}$ |
 | `rondigs_eta_periodic_char2` | the ring $W[\eta^{\pm1},\tilde\alpha,\sigma]/(\sigma^2)$ and its generators | the product on the η-periodic stems |
+| `bgi_iso`, `gheorghe_isaksen_tau_local_betti` | that the range is sharp | that the map is not an isomorphism at the named degrees; for Gheorghe–Isaksen also the classes $P^kh_1^4$ |
 | `gheorghe_isaksen_tau_local_betti`, `stahn_tau_local_betti_*` (3) | that multiplication by $\tau$ is an isomorphism on the region | $\tau$ as a class of $\pi_{0,-1}$ of the completed sphere, and its product with the homotopy groups |
 
 **The items with the sheaves $\mathbf{H}^{s,w}$ of motivic cohomology** (package 7 of `lean-missing-statements.md`, 2026-12-28). All 114 statements mean their item only through Suslin's theorem that Grayson's complexes are
