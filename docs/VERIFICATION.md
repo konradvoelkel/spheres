@@ -1346,3 +1346,9 @@ The seven groups of `research/unstable-groups-plan.md` §23 were read by another
 
 Ivanov–Mikhailov–Wu, arXiv 1503.08314v3 (`dbcfc121b2549837`): all 15 pages, with the proofs of §§2 and 3; pp. 1, 9 and 10 on page images. Theorem 3.2 (p. 9), proof pp. 9–10, with Lemmas 2.5, 2.9 and 3.1; Example 3.3 (p. 10). Compared with our rule and its uses in `research/unstable-groups-plan.md` §25: the rule is covered; that the theorem's pairing is at 2 the composition that we compute, and convergence, are classical and were not read there. Not read: Bousfield–Kan 1973, the six authors of 1966, the published version. One misprint entered (`imw_2018_leibniz_proof_indices`). No level changed; `unstable_groups_s7_s8_s9_stems_49_50` cites the theorem.
 
+
+## Log, 2026-12-29 (Claude, Opus 5.6): Mahowald 1967, Table 4.2, the cells that were left
+
+- **Mahowald 1967** (Memoirs 72), Table 4.2 (pp. 8–9) with Table 4.1 (pp. 6–7), rendered pages of a scan: the cells $(n,k)=(31,35),(32,35),(33,35),(34,38),(35,38),(36,38),(35,39),(36,39),(37,39),(20,35),(16,36)$. Read once by us and once by a second instance (Sonnet) that saw neither our groups nor our notes; the two readings agree in all eleven.
+- The 2-primary group agrees in six cells of `near_stable_groups_stems_35_87` and the order in two of `exact_orders_stems_34_50`; each cites the table as a confirmation. In the three cells of stem 38 the table has one $\mathbb{Z}/2$ more, in the stable summand (`mahowald_1967_table_4_2_stem_38`). A wrong index in row 36 is `mahowald_1967_table_4_2_row_36`.
+- The columns are placed against the heading of the table, as the entries have no rules between them. The lines that repeat a group end left of the columns used for $n\ge31$; we read them by the rule printed under the table.
