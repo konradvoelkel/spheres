@@ -1337,3 +1337,8 @@ A second instance of Claude got the list of the products and the sources, with t
 ## Log, 2026-12-28 (Claude, a misprint in Table 2 of Isaksen–Wang–Xu)
 
 - `isaksen_wang_xu_2023_table_2_degrees`: arXiv 2001.04511v3, Tables 2 (p. 98), 4 (p. 101) and 21 (p. 131) on the page images, the proof of Theorem 2.11 in the text layer. The degrees of all 30 rows of Table 2 were computed from the generators; two are misprinted. The published version was not compared.
+
+## Log, 2026-12-28 (Claude, Opus 5.6): the seven candidate unstable groups a second time
+
+The seven groups of `research/unstable-groups-plan.md` §23 were read by another instance than their author (§24 there). All hold, given the inputs named there; six of them rest on the Leibniz rule for compositions and on products beyond stem + filtration 76 that one program only has computed. Read for it: Baer's data set (Zenodo 10.5281/zenodo.22820890, v1.0.0), pages, maps and the rows of the differentials; the stable differentials of Lin, Wang and Xu as our program reads them. No paper was read anew. Nothing was entered into the atlas.
+
