@@ -11926,8 +11926,6 @@ map_rules:
     qualifier: after completion at 2 and η
     base: {id: R}
     status: proved
-    lean_weaker: >-
-      It does not state that the range is sharp: that the map is not an isomorphism at (8k+1, 4k+3) for k≥1.
     statement: >-
       Betti realization $\pi^{\mathbb{R}}_{s,w}\to\pi^{C_2}_{s,w}$ of the stems completed at $2$ and $\eta$ is an isomorphism
       for $2w-s<5$ and $(s,w)\neq(0,2)$; this supersedes the Dugger–Isaksen range. It is sharp: for every $k\geq1$ the map is
@@ -11937,6 +11935,8 @@ map_rules:
       - {ref: BelmontGuillouIsaksen2020, locator: 'Example 4.3 (v1, pp. 8–9)', note: 'the elements γ/τ·P^k h_1 in degree (8k+1, 4k+3) are not in the image; the range is sharp'}
       - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574); p. 575, after Proposition 2', note: 'on the R-motivic side the completion at 2 and η of the sphere is its 2-completion (cd₂(R[i]) = 0), the completion of the Dugger–Isaksen rules; the C₂-equivariant side is not treated there'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
+    lean_weaker: >-
+      It does not state that the range is sharp: that the map is not an isomorphism at (8k+1, 4k+3) for k≥1.
     added: '2026-12-04'
   - id: bgi_inj
     title: R-motivic to C₂-equivariant, injective edge (wider range)
@@ -12907,8 +12907,6 @@ map_rules:
     property: iso
     base: {id: C}
     status: proved
-    lean_weaker: >-
-      It does not state multiplication by τ, which the item also says is an isomorphism on the region; only the realization is stated. It does not state that the slope is sharp.
     statement: >-
       For the 2-completed motivic sphere over $\mathbb{C}$, multiplication by $\tau$,
       $\pi_{s,w}\to\pi_{s,w-1}$, is an isomorphism if $s>0$ and $w\leq\frac12s+1$, or if $s=0$ and $w\leq0$, and in
@@ -12945,6 +12943,8 @@ map_rules:
         Gheorghe–Isaksen–Krause–Ricka, Lemma 6.1, read on the page image of arXiv 1810.11050v1, p. 22: $\pi_k$ of
         $\mathrm{Map}(S^{0,p},S^{0,q})$ is $\pi_{k,p-q}$ (atlas's reading, with $B(S^{p,q})=S^p$ and
         $\tau\colon S^{0,-1}\to S^{0,0}$ as there), so the lemma is the case $w\leq0$, every $s$.
+    lean_weaker: >-
+      It does not state multiplication by τ, which the item also says is an isomorphism on the region; only the realization is stated. It does not state that the slope is sharp.
     added: '2026-12-05'
     localization: {kind: completion, at: 2}
   - id: stahn_tau_local_betti_3
@@ -12954,8 +12954,6 @@ map_rules:
     property: iso
     base: {id: C}
     status: proved
-    lean_weaker: >-
-      It does not state multiplication by τ, which the item also says is an isomorphism on the region; only the realization is stated.
     statement: >-
       For an odd prime $\ell$ and the $\ell$-completed motivic sphere over $\mathbb{C}$, multiplication by $\tau$,
       $\pi_{s,w}\to\pi_{s,w-1}$, is an isomorphism if $s>0$ and $w\leq\frac12s+1$, or if $s=0$ and $w\leq0$; since the
@@ -12985,6 +12983,8 @@ map_rules:
         paper says the weight-0 groups "determine" those in the region; that the isomorphism is Betti realization is the
         atlas's reading, as for Gheorghe–Isaksen (realization induces $\tau$-localization, and the region is closed under
         $w\mapsto w-1$). The cases $\ell=3,5,7$ are the atlas's choice of primes.
+    lean_weaker: >-
+      It does not state multiplication by τ, which the item also says is an isomorphism on the region; only the realization is stated.
     added: '2026-12-06'
     localization: {kind: completion, at: 3}
   - id: stahn_tau_local_betti_5
@@ -12994,8 +12994,6 @@ map_rules:
     property: iso
     base: {id: C}
     status: proved
-    lean_weaker: >-
-      It does not state multiplication by τ, which the item also says is an isomorphism on the region; only the realization is stated.
     statement: >-
       For an odd prime $\ell$ and the $\ell$-completed motivic sphere over $\mathbb{C}$, multiplication by $\tau$,
       $\pi_{s,w}\to\pi_{s,w-1}$, is an isomorphism if $s>0$ and $w\leq\frac12s+1$, or if $s=0$ and $w\leq0$; since the
@@ -13025,6 +13023,8 @@ map_rules:
         paper says the weight-0 groups "determine" those in the region; that the isomorphism is Betti realization is the
         atlas's reading, as for Gheorghe–Isaksen (realization induces $\tau$-localization, and the region is closed under
         $w\mapsto w-1$). The cases $\ell=3,5,7$ are the atlas's choice of primes.
+    lean_weaker: >-
+      It does not state multiplication by τ, which the item also says is an isomorphism on the region; only the realization is stated.
     added: '2026-12-06'
     localization: {kind: completion, at: 5}
   - id: stahn_tau_local_betti_7
@@ -13034,8 +13034,6 @@ map_rules:
     property: iso
     base: {id: C}
     status: proved
-    lean_weaker: >-
-      It does not state multiplication by τ, which the item also says is an isomorphism on the region; only the realization is stated.
     statement: >-
       For an odd prime $\ell$ and the $\ell$-completed motivic sphere over $\mathbb{C}$, multiplication by $\tau$,
       $\pi_{s,w}\to\pi_{s,w-1}$, is an isomorphism if $s>0$ and $w\leq\frac12s+1$, or if $s=0$ and $w\leq0$; since the
@@ -13065,6 +13063,8 @@ map_rules:
         paper says the weight-0 groups "determine" those in the region; that the isomorphism is Betti realization is the
         atlas's reading, as for Gheorghe–Isaksen (realization induces $\tau$-localization, and the region is closed under
         $w\mapsto w-1$). The cases $\ell=3,5,7$ are the atlas's choice of primes.
+    lean_weaker: >-
+      It does not state multiplication by τ, which the item also says is an isomorphism on the region; only the realization is stated.
     added: '2026-12-06'
     localization: {kind: completion, at: 7}
   - id: gheorghe_isaksen_eta_local
