@@ -1,0 +1,204 @@
+"""The derivations as data that Lean checks (scripts/derivation_certificates.py, SPEC §15.6)."""
+
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import subprocess
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+from pathlib import Path
+
+import derivation_certificates as D
+import pytest
+from atlas import domain
+from atlas import terms as T
+from atlas.engine import Engine
+from conftest import minimal, real_atlas
+
+LEAN = D.ROOT / "lean"
+BUILT = LEAN / ".lake/build/lib/lean/AtlasOfSpheres.olean"
+
+
+@pytest.fixture(scope="module")
+def engine() -> Engine:
+    return real_atlas()
+
+
+@pytest.fixture(scope="module")
+def cert(engine: Engine) -> D.Certificate:
+    return D.certificate(engine)
+
+
+def test_the_file_is_what_the_engine_derived(cert: D.Certificate) -> None:
+    assert D.OUT.read_text(encoding="utf-8") == D.render(cert), (
+        "run scripts/derivation_certificates.py --write"
+    )
+
+
+def test_every_value_carried_by_the_rule_is_in_the_certificate(
+    engine: Engine, cert: D.Certificate
+) -> None:
+    carried = [
+        (c.target["n"], c.source["i"], c.plain)
+        for c in engine.base_candidates()
+        if c.origin_id == D.RULE and c.plain != "?"
+    ]
+    voc = engine.voc
+    written = [
+        (
+            s.conclusion.n,
+            s.conclusion.i,
+            T.render_plain(s.conclusion.value, voc),
+        )
+        for s in cert.steps
+    ]
+    assert carried and len(written) == len(carried)
+    assert {(n, i) for n, i, _ in written} == {(n, i) for n, i, _ in carried}
+
+
+def leads(c: D.Certificate, s: D.Step) -> bool:
+    """`IsoRule.leads` of the Lean file, written out a second time."""
+    if s.premise >= len(c.cited):
+        return False
+    a, b = c.cited[s.premise].claim, s.conclusion
+    return (
+        {a.n, b.n} == {c.first, c.second}
+        and a.i == b.i >= c.least
+        and a.value == b.value
+    )
+
+
+def test_every_step_follows(cert: D.Certificate) -> None:
+    assert (cert.first, cert.second, cert.least) == (2, 3, 3)
+    assert all(leads(cert, s) for s in cert.steps)
+    assert {s.premise for s in cert.steps} == set(range(len(cert.cited)))
+
+
+def test_values_nest_as_the_statements_do() -> None:
+    voc = domain.build(minimal()).voc
+    for plain, want in (
+        ("0", ".zero"),
+        ("Z", ".int"),
+        ("Z/12 + Z/2", ".sum (.mod 12) (.mod 2)"),
+        ("Z/84 + (Z/2)^2", ".sum (.mod 84) (.sum (.mod 2) (.mod 2))"),
+        ("(Z/6)^2 + Z/2", ".sum (.sum (.mod 6) (.mod 6)) (.mod 2)"),
+    ):
+        assert D.lean_value(T.parse(plain, voc)) == want
+    for plain in ("Q", "Z/2 . Z", "?"):
+        with pytest.raises(ValueError, match="not a finitely generated"):
+            D.lean_value(T.parse(plain, voc))
+
+
+def test_only_a_half_line_is_a_region() -> None:
+    assert D.least("i >= 3") == 3
+    for where in ("i >= 3 and i != 7", "i <= 5", "i < 0"):
+        with pytest.raises(ValueError, match="not of the form"):
+            D.least(where)
+
+
+# ---- Lean refuses a wrong certificate -----------------------------------------------------------
+
+FOUR = T.Quot(T.Int(), 4)
+
+
+def wrong_conclusion(c: D.Certificate) -> D.Certificate:
+    """The first value of π_5(S²) becomes Z/4."""
+    k = next(k for k, s in enumerate(c.steps) if s.conclusion.i == 5)
+    s = c.steps[k]
+    bad = replace(s, conclusion=replace(s.conclusion, value=FOUR))
+    return replace(c, steps=(*c.steps[:k], bad, *c.steps[k + 1 :]))
+
+
+def wrong_premise(c: D.Certificate) -> D.Certificate:
+    """The last step names the first cited claim."""
+    return replace(c, steps=(*c.steps[:-1], replace(c.steps[-1], premise=0)))
+
+
+def wrong_citation(c: D.Certificate) -> D.Certificate:
+    """The cited π_5(S³) and what follows from it both become Z/4: every step follows, but nobody states the premise."""
+    k = next(k for k, x in enumerate(c.cited) if x.claim.i == 5)
+    x = c.cited[k]
+    cited = replace(x, claim=replace(x.claim, value=FOUR))
+    return replace(
+        c,
+        cited=(*c.cited[:k], cited, *c.cited[k + 1 :]),
+        steps=tuple(
+            replace(s, conclusion=replace(s.conclusion, value=FOUR))
+            if s.premise == k
+            else s
+            for s in c.steps
+        ),
+    )
+
+
+def test_the_wrong_certificates_are_wrong_as_they_say(
+    cert: D.Certificate,
+) -> None:
+    for spoil in (wrong_conclusion, wrong_premise):
+        bad = spoil(cert)
+        assert sum(not leads(bad, s) for s in bad.steps) == 1
+    bad = wrong_citation(cert)
+    assert bad != cert and all(leads(bad, s) for s in bad.steps)
+
+
+def run_lean(text: str, at: Path) -> tuple[int, str]:
+    at.write_text(text, encoding="utf-8")
+    r = subprocess.run(
+        ["lake", "env", "lean", str(at)],
+        cwd=LEAN,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return r.returncode, r.stdout + r.stderr
+
+
+def places(text: str, out: str) -> set[str]:
+    """The declarations in which Lean reports an error."""
+    lines = text.splitlines()
+    found = set()
+    for m in re.finditer(r":(\d+):\d+: error", out):
+        for line in reversed(lines[: int(m.group(1))]):
+            d = re.match(r"(?:theorem|lemma|def) (\S+)", line)
+            if d:
+                found.add(d.group(1))
+                break
+    return found
+
+
+@pytest.mark.skipif(
+    os.environ.get("LEAN") != "1"
+    or not BUILT.exists()
+    or not shutil.which("lake"),
+    reason="needs the built Lean library; runs with LEAN=1",
+)
+def test_lean_accepts_the_certificate_and_refuses_wrong_ones(
+    cert: D.Certificate, tmp_path: Path
+) -> None:
+    axioms = "\n#print axioms AtlasOfSpheres.Derivation.HopfIsomorphism."
+    right = D.render(cert) + axioms + "holds_of_cited" + axioms + "holds\n"
+    spoils: list[tuple[Callable[[D.Certificate], D.Certificate], str]] = [
+        (wrong_conclusion, "check_steps"),
+        (wrong_premise, "check_steps"),
+        (wrong_citation, "holds_cited"),
+    ]
+    texts = [right, *(D.render(spoil(cert)) for spoil, _ in spoils)]
+    with ThreadPoolExecutor(2) as pool:
+        (code, out), *refused = pool.map(
+            run_lean,
+            texts,
+            [tmp_path / f"c{k}.lean" for k in range(len(texts))],
+        )
+    assert code == 0, out
+    assert re.search(
+        r"holds_of_cited' depends on axioms: \[propext(, Classical\.choice)?(, Quot\.sound)?\]",
+        out,
+    ), out
+    assert re.search(r"\.holds' depends on axioms: \[[^\]]*sorryAx", out), out
+    for text, (code, out), (_, where) in zip(
+        texts[1:], refused, spoils, strict=True
+    ):
+        assert code != 0 and places(text, out) == {where}, out

@@ -2328,15 +2328,18 @@ bounds states its bounds; one without is counted as open, not as missing (§5.7)
 - **No statement**: each item or table cell without one is reported with its reason and a category (`lean_terms.SKIP_CATEGORIES`), on `/lean/` too.
 - `sync_lean_stubs.py --check` compares data and files, `lake build` checks the statements, `--status-from-lean` audits their axioms (§5.3). Counts are in `STATUS.md`.
 
-### 15.6 Derivations are data, and Lean checks them (not built: M9 in `TODO.md`)
+### 15.6 Derivations are data, and Lean checks them
 
-The plan: the engine (`model.candidates`, `resolve`, transport) moves onto the typed domain and returns **derivations**: a conclusion (cell, base, level, term, status, verification) and how
-it was reached (`entry`, `table`, `family_instance`, `rule_vanishing`, `rule_iso`, `normalize`, `evaluate`, `transport`) from which premises (item ids, parameter values, the map rule used).
-The site's "why" and the Lean output render the same derivation. In Lean a cited item is a theorem that may still rest on `sorry`; every derived value becomes a theorem **proved from** the
-cited ones without a new `sorry`, so the axiom audit tells "cited" from "derived from cited X, Y", and `lake build` fails if the Python engine derives something its premises do not give. The same
-build is to check the expression language: `decide` evaluates each `where` condition on the window's cells, and the lists must equal Python's. Until then only the tests of §15.4 compare the two.
+A **certificate** says how the engine reached a derived value: the cited claims it started from, the step, the conclusion. The engine finds it, Lean checks it. The check is a Boolean
+function that the kernel evaluates (`decide +kernel`, never `native_decide`), with a theorem without `sorry`: *if the cited claims hold and the certificate passes, the derived claims hold.*
+The cited claims are hypotheses of that theorem. A second theorem takes them from the statements of the atlas and rests on whatever `sorry` those still have.
 
-This would not prove any $\mathbb{A}^1$-homotopy theory.
+- **Built**: the isomorphism rule `classical_hopf_iso` ($\pi_i(S^2)\cong\pi_i(S^3)$, $i\geq3$). `scripts/derivation_certificates.py --write` writes `lean/AtlasOfSpheres/Derived/HopfIsomorphism.lean`
+  from the engine's candidates; without an option it compares. The check is in `Theory/Derivations/IsomorphismRule.lean`. `tests/test_derivation_certificates.py` compares the file with the
+  engine, and with `LEAN=1` gives Lean certificates with one thing wrong, which it must refuse.
+- **Not built**: every other kind. `research/derivation-certificates.md` has the kinds, what each needs and the order; `--counts` counts them.
+- **What a certificate does not say**: that a cited claim is true; that the Lean statement says what the source says; that the site shows the right one of several values (`resolve`), or its
+  status and verification level. These are not statements about homotopy groups, and tests cover them (§15.4). Open values with bounds have no certificate.
 
 ### 15.7 Codes
 
@@ -2345,7 +2348,7 @@ All codes with one line each are in `scripts/atlas/findings.py`; §3.1 sorts the
 
 ### 15.8 Milestones M5–M9
 
-M5 (code quality), M6 (value terms), M7 (typed domain and contracts) and M8 (Lean for all items) are done; M9 is §15.6. *Done when* `lake build` passes with no `sorry` outside cited items.
+M5 (code quality), M6 (value terms), M7 (typed domain and contracts) and M8 (Lean for all items) are done. M9 is §15.6: the engine works on the typed domain and one kind has certificates. *Done when* `lake build` passes with no `sorry` outside cited items.
 
 ---
 
