@@ -407,7 +407,7 @@ For $(24,40)$ the orders make $0\to\pi^s_{17}\to\pi^s_{41}(P_{24})\to\pi^s_{41}(
 
 ## 21. The $E_2$ page by a program of our own (2026-12-28)
 
-`programs/unstable-ext`, in Rust: $E_2$ of all spheres at once with $E$, $H$, $P$ and all compositions. It does not use the lambda algebra, on which Baer's program and our Python script rest, but a minimal resolution of each sphere in the category of unstable modules (how: `programs/unstable-ext/README.md`).
+`programs/unadams`, in Rust: $E_2$ of all spheres at once with $E$, $H$, $P$ and all compositions. It does not use the lambda algebra, on which Baer's program and our Python script rest, but a minimal resolution of each sphere in the category of unstable modules (how: `programs/unadams/README.md`).
 
 **The whole range of Baer's $E_2$ page takes 42 seconds and 0.4 GB** on 16 threads (8 cores, no other work on the machine). For the same step his README gives about 6 hours to 76 on a laptop, and 3.2 minutes to 70.
 
@@ -446,7 +446,7 @@ Equal ranks do not prove that there is one isomorphism of all pages that respect
 
 ## 22. The differentials by our own rules (2026-12-28)
 
-`unstable-ext --moore` computes the map from the odd spheres to Ext of $S/2$, and a second program in the same folder, `unstable-pages`, the differentials $d_2$ to $d_8$ of all spheres to stem + filtration 76. The rules are Baer's: naturality for $E$, $H$, $P$ and the map to $S/2$, and the Leibniz rule for compositions (`programs/unstable-ext/README.md` has them in full). His differentials are not an input.
+`unadams --moore` computes the map from the odd spheres to Ext of $S/2$, and a second program in the same folder, `unadams-pages`, the differentials $d_2$ to $d_8$ of all spheres to stem + filtration 76. The rules are Baer's: naturality for $E$, $H$, $P$ and the map to $S/2$, and the Leibniz rule for compositions (`programs/unadams/README.md` has them in full). His differentials are not an input.
 
 **What is taken from others.**
 
@@ -482,7 +482,7 @@ A rank of his counts as decided only if no open differential of an earlier page 
 
 ## 23. The groups of the atlas from our own pages (2026-12-28)
 
-The scripts of §§7 to 14 start from the classes and differentials of `programs/unstable-ext`. `scripts/stems/unstable_own.py` reads them; Baer's archive can be given in their place, for comparison. The tables go to stem + filtration 84, because in high filtration the targets from the stems 46 to 51 lie beyond 76. That takes 19 minutes for $E_2$ and the compositions and 5 for the differentials.
+The scripts of §§7 to 14 start from the classes and differentials of `programs/unadams`. `scripts/stems/unstable_own.py` reads them; Baer's archive can be given in their place, for comparison. The tables go to stem + filtration 84, because in high filtration the targets from the stems 46 to 51 lie beyond 76. That takes 19 minutes for $E_2$ and the compositions and 5 for the differentials.
 
 **Result.** Every group and every order in the tables that rest on these scripts comes out as before, or is untouched; none is contradicted. `scripts/tables/unstable_compare_sources.py` compares the dimensions, the ranks of $h_0$, $E$, $H$, $P$ and the bounds for the orders in each cell.
 
@@ -508,7 +508,7 @@ The 37 groups are those that the test names in `OTHERWISE`. For each of them the
 
 **The neighbour program** (`unstable_neighbours.py`) with the same known groups: no known group is excluded from either source, and no cell with one group left has another one from the other source. One group is left in 853 cells from our pages, in 821 from Baer's. In $(10,37)$, $(11,37)$ and $(14,35)$ only his page settles it, because this program does not use the decisions about $(10,38,10)$ and $(14,36,7)$ above.
 
-**The three rows** that seem to be missing in Baer's map to $S/2$, $(5,52,8)$, $(7,54,8)$ and $(15,62,8)$: `unstable-pages` was run to 76 with these rows taken out of our map as well. The output is the same line by line. So no differential of ours depends on them, in either direction.
+**The three rows** that seem to be missing in Baer's map to $S/2$, $(5,52,8)$, $(7,54,8)$ and $(15,62,8)$: `unadams-pages` was run to 76 with these rows taken out of our map as well. The output is the same line by line. So no differential of ours depends on them, in either direction.
 
 **Seven new groups.** Our pages decide more than Baer's near the stem 49, and the propagation then gives seven groups that the atlas did not have:
 
@@ -536,7 +536,7 @@ By another instance of Claude than the one that wrote §23, with a helper that g
 
 **$(10,43)$ rests on naturality alone.** Baer's page determines a $d_4$ on $(9,44,9)$; its image under $E$ kills the one open class, in $(10,43,13)$. No rule for compositions and nothing beyond stem + filtration 76 is used. The differential on $(9,44,9)$ itself was not derived again.
 
-**The other six rest on two places that Baer leaves open.** Each of their pages differs from his by one class. Let $x$ be the class of $(7,50,6)$ and $p$ the one of $(9,49,7)$. `unstable-pages --naturality-only` leaves $d_3x$ and $d_3p$ open (values $0$ or not). With the Leibniz rule for compositions of §22 (Baer's Proposition `prop:leibniz`, not the generalised rule of `stems-procedure.md`) both are decided, through the permanent class $\bar\kappa$:
+**The other six rest on two places that Baer leaves open.** Each of their pages differs from his by one class. Let $x$ be the class of $(7,50,6)$ and $p$ the one of $(9,49,7)$. `unadams-pages --naturality-only` leaves $d_3x$ and $d_3p$ open (values $0$ or not). With the Leibniz rule for compositions of §22 (Baer's Proposition `prop:leibniz`, not the generalised rule of `stems-procedure.md`) both are decided, through the permanent class $\bar\kappa$:
 
 - **$d_3x\neq0$.** (1) The stable $d_3$ on the class of $(67,9)$ is not $0$ (Lin, Wang and Xu). (2) By naturality the $d_3$ of the class $w$ of $(8,67,9)$ over it is one of two classes of $(8,66,12)$. (3) $d_3(\nu_5\circ w)$ is then the same for both. (4) On $E_2$, $E^2(\nu_5\circ w)=x\circ\bar\kappa$, and its $d_3$ is $b\circ\bar\kappa\neq0$ for a class $b$ of $(7,49,9)$. (5) As $d_3(x\circ\bar\kappa)=d_3x\circ\bar\kappa$, $d_3x\neq0$.
 - **$d_3p=0$.** $p\circ\bar\kappa$ survives to $E_7$ by naturality alone. So $d_3p\circ\bar\kappa=0$, while the one other value $m$ of $d_3p$ has $m\circ\bar\kappa\neq0$ in $(9,68,14)$.
@@ -551,7 +551,7 @@ With these two facts the orders and the extensions follow from the page. Where $
 
 **Not read:** $(21,45)$ and the narrower order ranges of §23.
 
-**The second computation** (2026-12-29, `programs/unstable-check`). A new program that shares no code with `unstable-ext`: the admissible basis of Adem instead of Milnor's, one minimal resolution for each sphere asked for, chain maps for $E$ and for compositions. It is the same method, not another one: the lambda algebra would need up to $10^{10}$ monomials in one place. Its claims do not depend on a basis, and it stops if one fails. **All hold.** Here $x$, $p$, $m$, $\nu_7$ and $\bar\kappa$ are the only classes of their places.
+**The second computation** (2026-12-29, `programs/unstable-check`). A new program that shares no code with `unadams`: the admissible basis of Adem instead of Milnor's, one minimal resolution for each sphere asked for, chain maps for $E$ and for compositions. It is the same method, not another one: the lambda algebra would need up to $10^{10}$ monomials in one place. Its claims do not depend on a basis, and it stops if one fails. **All hold.** Here $x$, $p$, $m$, $\nu_7$ and $\bar\kappa$ are the only classes of their places.
 
 - **For $d_3x\neq0$.** $x\circ\bar\kappa\neq0$. For every $y$ of $(8,67,9)$, $\nu_7\circ E^2y=x\circ\bar\kappa$ if $y$ is not stably 0, and else 0. On $(7,49,9)$ the map $y\mapsto y\circ\bar\kappa$ has rank 1, and its kernel is 0 on $S^{11}$; so it does not contain $b$, which is 0 only from $S^{18}$ on. For every $v$ of $(8,66,12)$, $\nu_7\circ E^2v=b\circ\bar\kappa\neq0$ if $v$ is not stably 0, and else 0.
 - **$d_2w=0$.** A lift of the stable class is $E^2$ of a class of $S^6$, and $E^2$ of $(6,66,11)$ has no class that is stably 0.

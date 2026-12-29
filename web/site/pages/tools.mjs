@@ -294,11 +294,11 @@ const ODD_PRIMES =
 
 /** The program for the unstable Adams spectral sequence, a folder of this repository (Konrad, 2026-12-28). */
 const UNSTABLE_SOURCE = REPO
-  ? `<a href="${esc(REPO)}/tree/main/programs/unstable-ext"><code>programs/unstable-ext</code></a>, with a README`
-  : "<code>programs/unstable-ext</code>";
+  ? `<a href="${esc(REPO)}/tree/main/programs/unadams"><code>programs/unadams</code></a>, with a README`
+  : "<code>programs/unadams</code>";
 const UNSTABLE =
   '<h2 id="unstable">Our program: the unstable Adams spectral sequence of all spheres</h2>' +
-  "<p><code>unstable-ext</code> computes the E₂-page of the unstable Adams spectral sequence at the prime 2 for all spheres at once. With it come the maps E, H and P of the algebraic " +
+  "<p><code>unadams</code> computes the E₂-page of the unstable Adams spectral sequence at the prime 2 for all spheres at once. With it come the maps E, H and P of the algebraic " +
   'EHP sequence, which joins Sⁿ, Sⁿ⁺¹ and S²ⁿ⁺¹, and on request all compositions x∘y, for x on Sⁿ in stem s and y on Sⁿ⁺ˢ. <a href="#unstable-differentials">A second program</a> beside it finds ' +
   `Adams differentials from stable ones. Both are Rust without dependencies. The source is in the repository of the atlas: ${UNSTABLE_SOURCE}.</p>` +
   "<p>Up to stem + filtration 76, E₂ with the three maps takes 42 seconds and 0.4 GB of memory on an AMD Ryzen 7 5700X with 16 threads, without a graphics card; with all compositions it is 73 seconds and " +
@@ -310,7 +310,7 @@ const UNSTABLE =
   "the basis sorted by excess, all these modules read the same table and stop at different places in it.</li>" +
   "<li><strong>The maps are chain maps.</strong> They are stored by their values on generators, which is little. A matrix exists only while one place is computed, and all places with the same " +
   "stem + filtration are computed side by side.</li></ol>" +
-  '<h3 id="unstable-differentials">The differentials</h3><p><code>unstable-pages</code> takes the stable Adams differentials of the sphere and of the mod 2 Moore spectrum that ' +
+  '<h3 id="unstable-differentials">The differentials</h3><p><code>unadams-pages</code> takes the stable Adams differentials of the sphere and of the mod 2 Moore spectrum that ' +
   '<a href="https://doi.org/10.5281/zenodo.14875701">Lin, Wang and Xu</a> published, and finds from them d₂ to d₈ on all spheres up to stem + filtration 76. It uses two rules: differentials commute with ' +
   "E, H, P and a map to the Moore spectrum, and the Leibniz rule holds for compositions. For each class it keeps the set of all values that its differential can still have, and the rules make these sets " +
   "smaller until nothing changes. What the rules do not decide stays open; longer differentials are not studied. The method is Baer’s. Of the 439 groups in the stems 33 to 50 that the atlas concluded from Baer’s data, 402 also follow from ours.</p>" +
@@ -334,7 +334,7 @@ const SUB = subnav("Sections of this page", [
       ["#our-program", "Ext over ℂ", "cmot"],
       ["#algebraic-novikov", "Algebraic Novikov", "algnov"],
       ["#odd-primes", "Odd primes", "oddnov"],
-      ["#unstable", "Unstable Adams", "unstable-ext"],
+      ["#unstable", "Unstable Adams", "unadams"],
       ["#other-tools", "The programs of others"],
     ],
   ],
@@ -369,7 +369,7 @@ const ODD_COST =
   '</tbody></table></div><p>The runs for p = 7 and 13 used the first version of the program, the others <a href="/tools/#odd-memory">the present one</a>, which needs much less memory: a product into degree t needs only the degrees t, t − 1 and t − p, so older ones can be dropped. Memory sets the range at the larger primes.</p>';
 
 const UNSTABLE_COST =
-  '<h2 id="unstable-cost">Cost of <code>unstable-ext</code></h2><p>Measured on 28 December 2026 on an AMD Ryzen 7 5700X (8 cores) with 16 threads, without a graphics card and with no other long computation running. ' +
+  '<h2 id="unstable-cost">Cost of <code>unadams</code></h2><p>Measured on 28 December 2026 on an AMD Ryzen 7 5700X (8 cores) with 16 threads, without a graphics card and with no other long computation running. ' +
   "Each time is from the start, the memory is the peak.</p>" +
   '<div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col">Stem + filtration</th><th scope="col">E₂ with E, H, P</th><th scope="col">RAM</th>' +
   '<th scope="col">With all compositions</th><th scope="col">RAM</th></tr></thead><tbody>' +
@@ -386,7 +386,7 @@ const UNSTABLE_COST =
 page(SPEED, {
   title: "What our programs cost, and why cmot is fast",
   description:
-    "Measured time and memory of cmot (Ext over ℂ), algnov (algebraic Novikov), oddnov (odd primes) and unstable-ext, and why cmot is fast.",
+    "Measured time and memory of cmot (Ext over ℂ), algnov (algebraic Novikov), oddnov (odd primes) and unadams, and why cmot is fast.",
   sided: true,
   sub: subnav("Sections of this page", [
     [
@@ -396,7 +396,7 @@ page(SPEED, {
         ["#speedup", "Why it is fast", "five steps"],
         ["#novikov-cost", "Cost of algnov", "time and memory"],
         ["#odd-cost", "Cost of oddnov", "one run per prime"],
-        ["#unstable-cost", "Cost of unstable-ext", "time and memory"],
+        ["#unstable-cost", "Cost of unadams", "time and memory"],
       ],
     ],
   ]),

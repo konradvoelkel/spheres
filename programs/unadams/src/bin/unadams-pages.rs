@@ -1,6 +1,6 @@
 //! Differentials of the unstable Adams spectral sequences at 2 of all
 //! spheres, from stable ones, by naturality and the Leibniz rule for
-//! compositions. It reads the tables that `unstable-ext` writes.
+//! compositions. It reads the tables that `unadams` writes.
 //!
 //! For every class x of E2 of a place, not only for a basis:
 //!   life   x survives to E_life
@@ -978,9 +978,9 @@ fn run(dir: &Path, stable: &Path, out: &Path, top: usize, leibniz: bool) -> Resu
     Ok(e.disputes.is_empty())
 }
 
-const USAGE: &str = "usage: unstable-pages TOP DIR STABLE OUT [--naturality-only]
-  TOP     the largest stem + filtration, as given to unstable-ext
-  DIR     what unstable-ext wrote with --compositions --moore
+const USAGE: &str = "usage: unadams-pages TOP DIR STABLE OUT [--naturality-only]
+  TOP     the largest stem + filtration, as given to unadams
+  DIR     what unadams wrote with --compositions --moore
   STABLE  the differentials of S and S/2 (see the README)
   OUT     the file to write";
 

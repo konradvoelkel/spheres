@@ -1,9 +1,9 @@
 """The published Adams differentials of S and S/2 at 2, in the bases of our own
-program: the input of `unstable-pages` (programs/unstable-ext).
+program: the input of `unadams-pages` (programs/unadams).
 
     python scripts/stems/unstable_input.py TOP TABLES KERVAIRE OUT
 
-TABLES is what `unstable-ext TOP --compositions --moore` wrote. KERVAIRE is the
+TABLES is what `unadams TOP --compositions --moore` wrote. KERVAIRE is the
 folder kervaire_csv of Lin, Wang and Xu (doi 10.5281/zenodo.14875701).
 
 They name classes by monomials in generators. Which of our classes a generator
