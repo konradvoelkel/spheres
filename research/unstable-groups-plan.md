@@ -543,7 +543,7 @@ By another instance of Claude than the one that wrote §23, with a helper that g
 
 With these two facts the orders and the extensions follow from the page. Where $d_3x=0$, the group in $(7,50)$ would be $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$; where $d_3p\neq0$, the group in $(9,49)$ would be $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$.
 
-**The inputs.** For all seven: $E_2$ with $E$, $H$ and compositions, and the differentials (our programs; Baer's ranks agree to 76). For the six besides: **products and $E$ beyond stem + filtration 76, which one program only has computed**; the stable $d_3$ on $(67,9)$; the Leibniz rule, whose proof we have not read. $(8,49)$ and $(8,50)$ are $(7,s)$ plus $(15,s-7)$ by the Hopf fibration; $(15,42)$ and $(15,43)$ are groups of the atlas, and no open place touches them.
+**The inputs.** For all seven: $E_2$ with $E$, $H$ and compositions, and the differentials (our programs; Baer's ranks agree to 76). For the six besides: **products and $E$ beyond stem + filtration 76** (computed a second time, below); the stable $d_3$ on $(67,9)$; the Leibniz rule, whose proof we have not read. $(8,49)$ and $(8,50)$ are $(7,s)$ plus $(15,s-7)$ by the Hopf fibration; $(15,42)$ and $(15,43)$ are groups of the atlas, and no open place touches them.
 
 **Later differentials.** By the degrees, $d_9$ or longer could act on most of the seven. For each of them the lower bound of the order from the exact sequences and known groups (`Late` in `unstable_propagation.py`) is the size of the page, so none can make the group smaller. Baer's printed lower bounds are these orders too, except for $(9,49)$, where he has $2^6$ and the sequences give $2^7$.
 
@@ -551,4 +551,11 @@ With these two facts the orders and the extensions follow from the page. Where $
 
 **Not read:** $(21,45)$ and the narrower order ranges of §23.
 
-**Before the six enter the atlas:** a second computation of the two products with $\bar\kappa$ on $E_2$ would remove the dependence on one program.
+**The second computation** (2026-12-29, `programs/unstable-check`). A new program that shares no code with `unstable-ext`: the admissible basis of Adem instead of Milnor's, one minimal resolution for each sphere asked for, chain maps for $E$ and for compositions. It is the same method, not another one: the lambda algebra would need up to $10^{10}$ monomials in one place. Its claims do not depend on a basis, and it stops if one fails. **All hold.** Here $x$, $p$, $m$, $\nu_7$ and $\bar\kappa$ are the only classes of their places.
+
+- **For $d_3x\neq0$.** $x\circ\bar\kappa\neq0$. For every $y$ of $(8,67,9)$, $\nu_7\circ E^2y=x\circ\bar\kappa$ if $y$ is not stably 0, and else 0. On $(7,49,9)$ the map $y\mapsto y\circ\bar\kappa$ has rank 1, and its kernel is 0 on $S^{11}$; so it does not contain $b$, which is 0 only from $S^{18}$ on. For every $v$ of $(8,66,12)$, $\nu_7\circ E^2v=b\circ\bar\kappa\neq0$ if $v$ is not stably 0, and else 0.
+- **$d_2w=0$.** A lift of the stable class is $E^2$ of a class of $S^6$, and $E^2$ of $(6,66,11)$ has no class that is stably 0.
+- **$b\circ\bar\kappa$ is not a $d_2$ boundary.** $(7,70,11)$ is spanned by the kernel of $E^2$ and a composite of permanent classes of $(7,52,8)$ and $(59,18,3)$, and $E^2(b\circ\bar\kappa)\neq0$.
+- **For $d_3p=0$.** $m\circ\bar\kappa\neq0$. It is not a $d_2$ boundary, as $(9,69,12)$ is a composite of permanent classes of $(9,21,5)$ and $(30,48,7)$. And $p\circ\bar\kappa$ is a composite $(9,23,3)\circ(32,46,8)$, where every class of both places is permanent. **So $p\circ\bar\kappa$ is a permanent cycle**, and no naturality beyond stem + filtration 76 is needed for it.
+
+**What the second program does not give:** differentials. It takes from the two programs for differentials, within stem + filtration 76, that $d_3x$ can only be $0$ or $b$, $d_3p$ only $0$ or $m$, that $d_2x=0$, $d_2p=0$ and that the factors of the composites above are permanent; from Lin, Wang and Xu that the stable $d_3$ on $(67,9)$ is not 0; and the rule that $d_r$ of a composite follows from those of its factors.
