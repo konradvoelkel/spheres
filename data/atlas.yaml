@@ -71847,287 +71847,6 @@ entries:
     lean:
       status: none
     added: '2026-12-29'
-
-  - id: msp_8_pi9_weight_1
-    atlas: motivic_sp
-    title: '$\pi_{10,1}(\operatorname{Sp}_8)$'
-    target:
-      n: 8
-    source:
-      a: 10
-      b: 1
-    base:
-      id: char0_field
-      requires:
-        - contains_alg_closed
-    level: sheaf
-    group_kind: abelian
-    regime: unstable
-    status: proved
-    conclusion: atlas
-    value:
-      latex: '\KM_{11}/6\oplus\KM_{10}/2\mathbin{.}\KM_{9}/2\mathbin{.}\KM_{8}/362880\oplus\mathbf{I}^{10}\oplus\mathbf{H}^{5,7}\mathbin{.}(\KM_{3}/2\mathbin{.}\KM_{2}/2\oplus\mathbf{H}^{1,5}\mathbin{.}\mathbf{H}^{-3,3})'
-      plain: 'K^M_11/6 + K^M_10/2 . K^M_9/2 . K^M_8/362880 + I^10 + Hsh^{5,7} . (K^M_3/2 . K^M_2/2 + Hsh^{1,5} . Hsh^{-3,3})'
-    statement: '$\pi_{10,1}(\operatorname{Sp}_8)\cong \KM_{11}/6\oplus\KM_{10}/2\mathbin{.}\KM_{9}/2\mathbin{.}\KM_{8}/362880\oplus\mathbf{I}^{10}\oplus\mathbf{H}^{5,7}\mathbin{.}(\KM_{3}/2\mathbin{.}\KM_{2}/2\oplus\mathbf{H}^{1,5}\mathbin{.}\mathbf{H}^{-3,3})$. A dot has the subsheaf on its left and the quotient on its right. The extensions of sheaves $\KM_i/m$ by one another, and of them by the motivic cohomology sheaf they are glued to, do not split; between the sheaves of motivic cohomology only a successive extension is claimed. A constant top layer splits off as a sheaf of abelian groups. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'As for $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$: an extension of the kernel of $\GWsh^{2-b}_{i}\to$ (the first cells of $\operatorname{Sp}/\operatorname{Sp}_{2m}$) by the cokernel of the map from the next degree. The constants of order $2$ that do not reach the cells lift uniquely; twice the Hopf map carries each into the torsion of a sheaf of motivic cohomology. The proof: `research/motivic-groups-sp-all-weights.md`.'
-    techniques:
-      - id: p1_freudenthal
-        role: primary
-      - id: hermitian_k_theory
-        role: contributory
-    citations:
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 6.3.3 (v3)'
-        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
-        note: 'the first stable stem, and that of KQ'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
-        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
-      - ref: AsokFasel2014Duke
-        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
-        note: 'GW^j_(−i) = W^(i+j) for i > 0'
-      - ref: Adams1966
-        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
-        note: 'the e-invariant on the 3-stem'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
-        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
-      - ref: Levine1989
-        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
-        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
-      - ref: Jannsen2010
-        locator: '§2 (v1, pp. 3–4)'
-        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
-      - ref: MimuraHandbook1995
-        locator: '§3.2 (p. 971)'
-        note: 'the first unstable groups of Sp(m); stated without proof'
-      - ref: BrunerRognes2021
-        locator: 'Example 3.15 (p. 131)'
-        note: 'the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²'
-      - ref: RondigsOstvaer2016
-        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
-        note: 'the slices of KQ and their first differential'
-    verification:
-      level: citation_checked
-      by: claude-sonnet-5-6
-      date: '2026-12-29'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `research/motivic-groups-sp-all-weights.md`.'
-    lean:
-      status: none
-    added: '2026-12-29'
-
-  - id: msp_8_pi9_weight_2
-    atlas: motivic_sp
-    title: '$\pi_{11,2}(\operatorname{Sp}_8)$'
-    target:
-      n: 8
-    source:
-      a: 11
-      b: 2
-    base:
-      id: char0_field
-      requires:
-        - contains_alg_closed
-    level: sheaf
-    group_kind: abelian
-    regime: unstable
-    status: proved
-    conclusion: atlas
-    value:
-      latex: '\KM_{10}/6\oplus\KM_{9}/2\mathbin{.}\KM_{8}/2\mathbin{.}\KM_{7}/362880\oplus\mathbf{I}^{9}\oplus\mathbf{H}^{4,6}\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2\oplus\mathbf{H}^{0,4}\mathbin{.}\mathbf{H}^{-4,2})'
-      plain: 'K^M_10/6 + K^M_9/2 . K^M_8/2 . K^M_7/362880 + I^9 + Hsh^{4,6} . (K^M_2/2 . K^M_1/2 + Hsh^{0,4} . Hsh^{-4,2})'
-    statement: '$\pi_{11,2}(\operatorname{Sp}_8)\cong \KM_{10}/6\oplus\KM_{9}/2\mathbin{.}\KM_{8}/2\mathbin{.}\KM_{7}/362880\oplus\mathbf{I}^{9}\oplus\mathbf{H}^{4,6}\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2\oplus\mathbf{H}^{0,4}\mathbin{.}\mathbf{H}^{-4,2})$. A dot has the subsheaf on its left and the quotient on its right. The extensions of sheaves $\KM_i/m$ by one another, and of them by the motivic cohomology sheaf they are glued to, do not split; between the sheaves of motivic cohomology only a successive extension is claimed. A constant top layer splits off as a sheaf of abelian groups. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'As for $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$: an extension of the kernel of $\GWsh^{2-b}_{i}\to$ (the first cells of $\operatorname{Sp}/\operatorname{Sp}_{2m}$) by the cokernel of the map from the next degree. The constants of order $2$ that do not reach the cells lift uniquely; twice the Hopf map carries each into the torsion of a sheaf of motivic cohomology. The proof: `research/motivic-groups-sp-all-weights.md`.'
-    techniques:
-      - id: p1_freudenthal
-        role: primary
-      - id: hermitian_k_theory
-        role: contributory
-    citations:
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 6.3.3 (v3)'
-        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
-        note: 'the first stable stem, and that of KQ'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
-        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
-      - ref: AsokFasel2014Duke
-        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
-        note: 'GW^j_(−i) = W^(i+j) for i > 0'
-      - ref: Adams1966
-        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
-        note: 'the e-invariant on the 3-stem'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
-        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
-      - ref: Levine1989
-        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
-        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
-      - ref: Jannsen2010
-        locator: '§2 (v1, pp. 3–4)'
-        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
-      - ref: MimuraHandbook1995
-        locator: '§3.2 (p. 971)'
-        note: 'the first unstable groups of Sp(m); stated without proof'
-      - ref: BrunerRognes2021
-        locator: 'Example 3.15 (p. 131)'
-        note: 'the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²'
-      - ref: RondigsOstvaer2016
-        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
-        note: 'the slices of KQ and their first differential'
-    verification:
-      level: citation_checked
-      by: claude-sonnet-5-6
-      date: '2026-12-29'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `research/motivic-groups-sp-all-weights.md`.'
-    lean:
-      status: none
-    added: '2026-12-29'
-
-  - id: msp_8_pi9_weight_3
-    atlas: motivic_sp
-    title: '$\pi_{12,3}(\operatorname{Sp}_8)$'
-    target:
-      n: 8
-    source:
-      a: 12
-      b: 3
-    base:
-      id: char0_field
-      requires:
-        - contains_alg_closed
-    level: sheaf
-    group_kind: abelian
-    regime: unstable
-    status: proved
-    conclusion: atlas
-    value:
-      latex: '\KM_{9}/6\oplus\KM_{8}/2\mathbin{.}\KM_{7}/2\mathbin{.}\KM_{6}/362880\oplus\mathbf{I}^{8}\oplus\mathbf{H}^{3,5}\mathbin{.}(\KM_{1}/2\oplus\mathbf{H}^{-1,3})\oplus\mathbb{Z}/2'
-      plain: 'K^M_9/6 + K^M_8/2 . K^M_7/2 . K^M_6/362880 + I^8 + Hsh^{3,5} . (K^M_1/2 + Hsh^{-1,3}) + Z/2'
-    statement: '$\pi_{12,3}(\operatorname{Sp}_8)\cong \KM_{9}/6\oplus\KM_{8}/2\mathbin{.}\KM_{7}/2\mathbin{.}\KM_{6}/362880\oplus\mathbf{I}^{8}\oplus\mathbf{H}^{3,5}\mathbin{.}(\KM_{1}/2\oplus\mathbf{H}^{-1,3})\oplus\mathbb{Z}/2$. A dot has the subsheaf on its left and the quotient on its right. The extensions of sheaves $\KM_i/m$ by one another, and of them by the motivic cohomology sheaf they are glued to, do not split; between the sheaves of motivic cohomology only a successive extension is claimed. A constant top layer splits off as a sheaf of abelian groups. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'As for $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$: an extension of the kernel of $\GWsh^{2-b}_{i}\to$ (the first cells of $\operatorname{Sp}/\operatorname{Sp}_{2m}$) by the cokernel of the map from the next degree. The constants of order $2$ that do not reach the cells lift uniquely; twice the Hopf map carries each into the torsion of a sheaf of motivic cohomology. The proof: `research/motivic-groups-sp-all-weights.md`.'
-    techniques:
-      - id: p1_freudenthal
-        role: primary
-      - id: hermitian_k_theory
-        role: contributory
-    citations:
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 6.3.3 (v3)'
-        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
-        note: 'the first stable stem, and that of KQ'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
-        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
-      - ref: AsokFasel2014Duke
-        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
-        note: 'GW^j_(−i) = W^(i+j) for i > 0'
-      - ref: Adams1966
-        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
-        note: 'the e-invariant on the 3-stem'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
-        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
-      - ref: Levine1989
-        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
-        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
-      - ref: Jannsen2010
-        locator: '§2 (v1, pp. 3–4)'
-        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
-      - ref: MimuraHandbook1995
-        locator: '§3.2 (p. 971)'
-        note: 'the first unstable groups of Sp(m); stated without proof'
-      - ref: BrunerRognes2021
-        locator: 'Example 3.15 (p. 131)'
-        note: 'the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²'
-      - ref: RondigsOstvaer2016
-        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
-        note: 'the slices of KQ and their first differential'
-    verification:
-      level: citation_checked
-      by: claude-sonnet-5-6
-      date: '2026-12-29'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `research/motivic-groups-sp-all-weights.md`.'
-    lean:
-      status: none
-    added: '2026-12-29'
-
-  - id: msp_8_pi9_weight_4
-    atlas: motivic_sp
-    title: '$\pi_{13,4}(\operatorname{Sp}_8)$'
-    target:
-      n: 8
-    source:
-      a: 13
-      b: 4
-    base:
-      id: char0_field
-      requires:
-        - contains_alg_closed
-    level: sheaf
-    group_kind: abelian
-    regime: unstable
-    status: proved
-    conclusion: atlas
-    value:
-      latex: '\KM_{8}/6\oplus\KM_{7}/2\mathbin{.}\KM_{6}/2\mathbin{.}\KM_{5}/362880\oplus\mathbf{I}^{7}\oplus\mathbf{H}^{2,4}\mathbin{.}\mathbf{H}^{-2,2}\oplus\mathbb{Z}/2'
-      plain: 'K^M_8/6 + K^M_7/2 . K^M_6/2 . K^M_5/362880 + I^7 + Hsh^{2,4} . Hsh^{-2,2} + Z/2'
-    statement: '$\pi_{13,4}(\operatorname{Sp}_8)\cong \KM_{8}/6\oplus\KM_{7}/2\mathbin{.}\KM_{6}/2\mathbin{.}\KM_{5}/362880\oplus\mathbf{I}^{7}\oplus\mathbf{H}^{2,4}\mathbin{.}\mathbf{H}^{-2,2}\oplus\mathbb{Z}/2$. A dot has the subsheaf on its left and the quotient on its right. The extensions of sheaves $\KM_i/m$ by one another, and of them by the motivic cohomology sheaf they are glued to, do not split; between the sheaves of motivic cohomology only a successive extension is claimed. A constant top layer splits off as a sheaf of abelian groups. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
-    sketch: 'As for $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$: an extension of the kernel of $\GWsh^{2-b}_{i}\to$ (the first cells of $\operatorname{Sp}/\operatorname{Sp}_{2m}$) by the cokernel of the map from the next degree. The constants of order $2$ that do not reach the cells lift uniquely; twice the Hopf map carries each into the torsion of a sheaf of motivic cohomology. The proof: `research/motivic-groups-sp-all-weights.md`.'
-    techniques:
-      - id: p1_freudenthal
-        role: primary
-      - id: hermitian_k_theory
-        role: contributory
-    citations:
-      - ref: AsokBachmannHopkins2023
-        locator: 'Theorem 6.3.3 (v3)'
-        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
-        note: 'the first stable stem, and that of KQ'
-      - ref: RondigsSpitzweckOstvaer2024
-        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
-        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
-      - ref: AsokFasel2014Duke
-        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
-        note: 'GW^j_(−i) = W^(i+j) for i > 0'
-      - ref: Adams1966
-        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
-        note: 'the e-invariant on the 3-stem'
-      - ref: Weibel2013KBook
-        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
-        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
-      - ref: Levine1989
-        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
-        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
-      - ref: Jannsen2010
-        locator: '§2 (v1, pp. 3–4)'
-        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
-      - ref: MimuraHandbook1995
-        locator: '§3.2 (p. 971)'
-        note: 'the first unstable groups of Sp(m); stated without proof'
-      - ref: BrunerRognes2021
-        locator: 'Example 3.15 (p. 131)'
-        note: 'the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²'
-      - ref: RondigsOstvaer2016
-        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
-        note: 'the slices of KQ and their first differential'
-    verification:
-      level: citation_checked
-      by: claude-sonnet-5-6
-      date: '2026-12-29'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `research/motivic-groups-sp-all-weights.md`.'
-    lean:
-      status: none
-    added: '2026-12-29'
-
   - id: msp_8_pi10_weight_0
     atlas: motivic_sp
     title: '$\pi_{10}(\operatorname{Sp}_8)$'
@@ -72197,7 +71916,75 @@ entries:
     lean:
       status: none
     added: '2026-12-29'
-
+  - id: msp_8_pi9_weight_1
+    atlas: motivic_sp
+    title: '$\pi_{10,1}(\operatorname{Sp}_8)$'
+    target:
+      n: 8
+    source:
+      a: 10
+      b: 1
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{11}/6\oplus\KM_{10}/2\mathbin{.}\KM_{9}/2\mathbin{.}\KM_{8}/362880\oplus\mathbf{I}^{10}\oplus\mathbf{H}^{5,7}\mathbin{.}(\KM_{3}/2\mathbin{.}\KM_{2}/2\oplus\mathbf{H}^{1,5}\mathbin{.}\mathbf{H}^{-3,3})'
+      plain: 'K^M_11/6 + K^M_10/2 . K^M_9/2 . K^M_8/362880 + I^10 + Hsh^{5,7} . (K^M_3/2 . K^M_2/2 + Hsh^{1,5} . Hsh^{-3,3})'
+    statement: '$\pi_{10,1}(\operatorname{Sp}_8)\cong \KM_{11}/6\oplus\KM_{10}/2\mathbin{.}\KM_{9}/2\mathbin{.}\KM_{8}/362880\oplus\mathbf{I}^{10}\oplus\mathbf{H}^{5,7}\mathbin{.}(\KM_{3}/2\mathbin{.}\KM_{2}/2\oplus\mathbf{H}^{1,5}\mathbin{.}\mathbf{H}^{-3,3})$. A dot has the subsheaf on its left and the quotient on its right. The extensions of sheaves $\KM_i/m$ by one another, and of them by the motivic cohomology sheaf they are glued to, do not split; between the sheaves of motivic cohomology only a successive extension is claimed. A constant top layer splits off as a sheaf of abelian groups. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'As for $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$: an extension of the kernel of $\GWsh^{2-b}_{i}\to$ (the first cells of $\operatorname{Sp}/\operatorname{Sp}_{2m}$) by the cokernel of the map from the next degree. The constants of order $2$ that do not reach the cells lift uniquely; twice the Hopf map carries each into the torsion of a sheaf of motivic cohomology. The proof: `research/motivic-groups-sp-all-weights.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: MimuraHandbook1995
+        locator: '§3.2 (p. 971)'
+        note: 'the first unstable groups of Sp(m); stated without proof'
+      - ref: BrunerRognes2021
+        locator: 'Example 3.15 (p. 131)'
+        note: 'the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-29'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `research/motivic-groups-sp-all-weights.md`.'
+    lean:
+      status: none
+    added: '2026-12-29'
   - id: msp_8_pi10_weight_1
     atlas: motivic_sp
     title: '$\pi_{11,1}(\operatorname{Sp}_8)$'
@@ -72267,7 +72054,75 @@ entries:
     lean:
       status: none
     added: '2026-12-29'
-
+  - id: msp_8_pi9_weight_2
+    atlas: motivic_sp
+    title: '$\pi_{11,2}(\operatorname{Sp}_8)$'
+    target:
+      n: 8
+    source:
+      a: 11
+      b: 2
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{10}/6\oplus\KM_{9}/2\mathbin{.}\KM_{8}/2\mathbin{.}\KM_{7}/362880\oplus\mathbf{I}^{9}\oplus\mathbf{H}^{4,6}\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2\oplus\mathbf{H}^{0,4}\mathbin{.}\mathbf{H}^{-4,2})'
+      plain: 'K^M_10/6 + K^M_9/2 . K^M_8/2 . K^M_7/362880 + I^9 + Hsh^{4,6} . (K^M_2/2 . K^M_1/2 + Hsh^{0,4} . Hsh^{-4,2})'
+    statement: '$\pi_{11,2}(\operatorname{Sp}_8)\cong \KM_{10}/6\oplus\KM_{9}/2\mathbin{.}\KM_{8}/2\mathbin{.}\KM_{7}/362880\oplus\mathbf{I}^{9}\oplus\mathbf{H}^{4,6}\mathbin{.}(\KM_{2}/2\mathbin{.}\KM_{1}/2\oplus\mathbf{H}^{0,4}\mathbin{.}\mathbf{H}^{-4,2})$. A dot has the subsheaf on its left and the quotient on its right. The extensions of sheaves $\KM_i/m$ by one another, and of them by the motivic cohomology sheaf they are glued to, do not split; between the sheaves of motivic cohomology only a successive extension is claimed. A constant top layer splits off as a sheaf of abelian groups. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'As for $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$: an extension of the kernel of $\GWsh^{2-b}_{i}\to$ (the first cells of $\operatorname{Sp}/\operatorname{Sp}_{2m}$) by the cokernel of the map from the next degree. The constants of order $2$ that do not reach the cells lift uniquely; twice the Hopf map carries each into the torsion of a sheaf of motivic cohomology. The proof: `research/motivic-groups-sp-all-weights.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: MimuraHandbook1995
+        locator: '§3.2 (p. 971)'
+        note: 'the first unstable groups of Sp(m); stated without proof'
+      - ref: BrunerRognes2021
+        locator: 'Example 3.15 (p. 131)'
+        note: 'the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-29'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `research/motivic-groups-sp-all-weights.md`.'
+    lean:
+      status: none
+    added: '2026-12-29'
   - id: msp_8_pi10_weight_2
     atlas: motivic_sp
     title: '$\pi_{12,2}(\operatorname{Sp}_8)$'
@@ -72337,7 +72192,75 @@ entries:
     lean:
       status: none
     added: '2026-12-29'
-
+  - id: msp_8_pi9_weight_3
+    atlas: motivic_sp
+    title: '$\pi_{12,3}(\operatorname{Sp}_8)$'
+    target:
+      n: 8
+    source:
+      a: 12
+      b: 3
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{9}/6\oplus\KM_{8}/2\mathbin{.}\KM_{7}/2\mathbin{.}\KM_{6}/362880\oplus\mathbf{I}^{8}\oplus\mathbf{H}^{3,5}\mathbin{.}(\KM_{1}/2\oplus\mathbf{H}^{-1,3})\oplus\mathbb{Z}/2'
+      plain: 'K^M_9/6 + K^M_8/2 . K^M_7/2 . K^M_6/362880 + I^8 + Hsh^{3,5} . (K^M_1/2 + Hsh^{-1,3}) + Z/2'
+    statement: '$\pi_{12,3}(\operatorname{Sp}_8)\cong \KM_{9}/6\oplus\KM_{8}/2\mathbin{.}\KM_{7}/2\mathbin{.}\KM_{6}/362880\oplus\mathbf{I}^{8}\oplus\mathbf{H}^{3,5}\mathbin{.}(\KM_{1}/2\oplus\mathbf{H}^{-1,3})\oplus\mathbb{Z}/2$. A dot has the subsheaf on its left and the quotient on its right. The extensions of sheaves $\KM_i/m$ by one another, and of them by the motivic cohomology sheaf they are glued to, do not split; between the sheaves of motivic cohomology only a successive extension is claimed. A constant top layer splits off as a sheaf of abelian groups. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'As for $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$: an extension of the kernel of $\GWsh^{2-b}_{i}\to$ (the first cells of $\operatorname{Sp}/\operatorname{Sp}_{2m}$) by the cokernel of the map from the next degree. The constants of order $2$ that do not reach the cells lift uniquely; twice the Hopf map carries each into the torsion of a sheaf of motivic cohomology. The proof: `research/motivic-groups-sp-all-weights.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: MimuraHandbook1995
+        locator: '§3.2 (p. 971)'
+        note: 'the first unstable groups of Sp(m); stated without proof'
+      - ref: BrunerRognes2021
+        locator: 'Example 3.15 (p. 131)'
+        note: 'the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-29'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `research/motivic-groups-sp-all-weights.md`.'
+    lean:
+      status: none
+    added: '2026-12-29'
   - id: msp_8_pi10_weight_3
     atlas: motivic_sp
     title: '$\pi_{13,3}(\operatorname{Sp}_8)$'
@@ -72407,7 +72330,75 @@ entries:
     lean:
       status: none
     added: '2026-12-29'
-
+  - id: msp_8_pi9_weight_4
+    atlas: motivic_sp
+    title: '$\pi_{13,4}(\operatorname{Sp}_8)$'
+    target:
+      n: 8
+    source:
+      a: 13
+      b: 4
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\KM_{8}/6\oplus\KM_{7}/2\mathbin{.}\KM_{6}/2\mathbin{.}\KM_{5}/362880\oplus\mathbf{I}^{7}\oplus\mathbf{H}^{2,4}\mathbin{.}\mathbf{H}^{-2,2}\oplus\mathbb{Z}/2'
+      plain: 'K^M_8/6 + K^M_7/2 . K^M_6/2 . K^M_5/362880 + I^7 + Hsh^{2,4} . Hsh^{-2,2} + Z/2'
+    statement: '$\pi_{13,4}(\operatorname{Sp}_8)\cong \KM_{8}/6\oplus\KM_{7}/2\mathbin{.}\KM_{6}/2\mathbin{.}\KM_{5}/362880\oplus\mathbf{I}^{7}\oplus\mathbf{H}^{2,4}\mathbin{.}\mathbf{H}^{-2,2}\oplus\mathbb{Z}/2$. A dot has the subsheaf on its left and the quotient on its right. The extensions of sheaves $\KM_i/m$ by one another, and of them by the motivic cohomology sheaf they are glued to, do not split; between the sheaves of motivic cohomology only a successive extension is claimed. A constant top layer splits off as a sheaf of abelian groups. Here $k$ has characteristic $0$ and contains an algebraically closed subfield.'
+    sketch: 'As for $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$: an extension of the kernel of $\GWsh^{2-b}_{i}\to$ (the first cells of $\operatorname{Sp}/\operatorname{Sp}_{2m}$) by the cokernel of the map from the next degree. The constants of order $2$ that do not reach the cells lift uniquely; twice the Hopf map carries each into the torsion of a sheaf of motivic cohomology. The proof: `research/motivic-groups-sp-all-weights.md`.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+    citations:
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 6.3.3 (v3)'
+        note: 'the fibre of X → QX for X in O(S^(p,q)); a preprint'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.1 (v1, p. 3) and Theorem 2.32 (v1, p. 17)'
+        note: 'the first stable stem, and that of KQ'
+      - ref: RondigsSpitzweckOstvaer2024
+        locator: 'Theorem 1.2 and the paragraph after it (v1, p. 4), Theorem 2.38 (v1, p. 19) and Theorem 5.8 (v1, p. 38)'
+        note: 'the second stable stem, that of KQ, and the kernel of the unit map'
+      - ref: AsokFasel2014Duke
+        locator: '§4.1, after Definition 4.1 (v5, p. 11)'
+        note: 'GW^j_(−i) = W^(i+j) for i > 0'
+      - ref: Adams1966
+        locator: '§7, Proposition 7.14 (p. 44) and the paragraph on Toda’s tables (p. 46)'
+        note: 'the e-invariant on the 3-stem'
+      - ref: Weibel2013KBook
+        locator: 'Chapter VI, Theorem 4.1 (p. 16 of the chapter), 4.3.1 and Proposition 4.3.2 (pp. 17–18)'
+        note: 'motivic and étale cohomology agree in degrees up to the weight; K_3 of a field and its Milnor part; read in the version of 2012 on the author’s page'
+      - ref: Levine1989
+        locator: 'Theorem 4.13 and Corollary 4.14 (pp. 336–337)'
+        note: 'the indecomposable part of K_3 is divisible over a field that contains an algebraically closed one'
+      - ref: Jannsen2010
+        locator: '§2 (v1, pp. 3–4)'
+        note: 'the weights of the l-adic cohomology of a smooth variety, for the divisibility of motivic cohomology below the diagonal'
+      - ref: MimuraHandbook1995
+        locator: '§3.2 (p. 971)'
+        note: 'the first unstable groups of Sp(m); stated without proof'
+      - ref: BrunerRognes2021
+        locator: 'Example 3.15 (p. 131)'
+        note: 'the cofibre sequence Σko → ko → ku; the generator in degree 4 goes to 2v₁²'
+      - ref: RondigsOstvaer2016
+        locator: 'Theorem 4.18 and Theorem 5.5 (arXiv 1311.5833v2)'
+        note: 'the slices of KQ and their first differential'
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-29'
+      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `research/motivic-groups-sp-all-weights.md`.'
+    lean:
+      status: none
+    added: '2026-12-29'
   - id: msp_8_pi10_weight_4
     atlas: motivic_sp
     title: '$\pi_{14,4}(\operatorname{Sp}_8)$'
@@ -72477,7 +72468,6 @@ entries:
     lean:
       status: none
     added: '2026-12-29'
-
   - id: msp_8_pi10_weight_5
     atlas: motivic_sp
     title: '$\pi_{15,5}(\operatorname{Sp}_8)$'

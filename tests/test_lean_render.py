@@ -771,7 +771,7 @@ def test_the_sheaves_of_motivic_cohomology() -> None:
     assert "ModN (MotivicCohomologyGroup k (1 - w) (2 - w)) 24" in kernel
     names = ("HSheaf k", "HModSheaf k", "MotivicCohomologyGroup k")
     used = [b for b in blocks if any(n in b.statement for n in names)]
-    assert len(used) == 114
+    assert len(used) == 129
 
 
 def test_the_free_sheaf_of_groups_on_a_smash_power() -> None:
