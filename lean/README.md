@@ -220,7 +220,7 @@ the bottom up. A changed proof in a module does not rebuild the modules that imp
 
 What the generated statements are written with. `Interface/` has one file per atlas, and a generated file imports only its own, so that work on one
 atlas does not rebuild the statements of the others: `Values.lean` (the groups and functions that values denote), `Classical.lean` (with the étale
-atlas), `Groups.lean`, `Equivariant.lean`, `EquivariantGroups.lean`, `Motivic.lean`, `MotivicCohomology.lean`, `MotivicFree.lean`, `MotivicGroups.lean`, `Spectra.lean` (ko, ku and the $K(1)$-local sphere), `Maps.lean`. `Core.lean` imports them all but `EquivariantGroups.lean`, `MotivicCohomology.lean`, `MotivicFree.lean` and `MotivicGroups.lean`; start there.
+atlas), `Groups.lean`, `Equivariant.lean`, `EquivariantGroups.lean`, `Motivic.lean`, `EtaPeriodic.lean` (the Witt sheaf in characteristic 2), `MotivicCohomology.lean`, `MotivicFree.lean`, `MotivicGroups.lean`, `Spectra.lean` (ko, ku and the $K(1)$-local sphere), `Maps.lean`. `Core.lean` imports them all but `EquivariantGroups.lean`, `EtaPeriodic.lean`, `MotivicCohomology.lean`, `MotivicFree.lean` and `MotivicGroups.lean`; start there.
 
 | File | What it is |
 |---|---|
@@ -615,6 +615,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `MilnorWittToMilnor.lean` | From Milnor–Witt K-theory to Milnor K-theory |
 | `SmFlatSite.lean` | The smooth schemes with flat morphisms as a Nisnevich site |
 | `UnramifiedSheaf.lean` | The unramified sheaf of a theory of unramified classes |
+| `SymmetricBilinearWitt.lean` | The Witt group of symmetric bilinear forms over any commutative ring, by matrices, and its Nisnevich sheaf: $\mathbf{W}$ in characteristic 2 |
 | `WittSheaves.lean` | `GW` and `WittSheaf`: the unramified Grothendieck–Witt and Witt sheaves |
 | `MotivicGmValues.lean` | First values: the motivic homotopy sheaves of `𝔾ₘ` |
 

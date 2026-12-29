@@ -1747,7 +1747,8 @@ def _iso_tensor(lhs: str, t: T.Term, level: str, ctx: Ctx) -> str:
         if isinstance(x, T.Sym) and x.id in RATIONAL_SYMBOL_LEAN:
             if ctx.fld in NOT_A_FIELD:
                 raise Unexpressible(
-                    f"symbol {x.id} has a Lean rendering only over a field", "symbol"
+                    f"symbol {x.id} has a Lean rendering only over a field",
+                    "symbol",
                 )
             return tensored(
                 _fill(RATIONAL_SYMBOL_LEAN[x.id], x.idx, ctx), level, ctx

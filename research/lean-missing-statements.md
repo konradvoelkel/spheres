@@ -113,10 +113,12 @@ Built on 2026-12-29; SPEC §5.1.1 has the definitions.
 - **Missing:** a map between completions that exist on both sides, and $\tau$ for the four τ-local ones. `j_so_injective` and `j_so_surjective` are stated with `JSuspension.stableJHom` (2026-12-29).
 - **Risk:** completion is not a tensor product in general. The sphere has to be completed, not its homotopy groups.
 
-### 11. Single symbols (6)
+### 11. Single symbols (6, 4 done)
 
-- `rondigs_spec_z_first_stem`, `rondigs_char2_first_stem` (`pi_kq` where 2 is not invertible), `dfjk_rational_stems_fields` (`KadamsQ`), `dfjk_rational_stems_spec_z`, `rondigs_eta_periodic_char2` (the sheaf $W$ in characteristic 2), `ormsby_padic_stem_minus_two`.
-- The way is decision 24: the theorem that the definition would hide becomes a named hypothesis of the statement.
+Built on 2026-12-29; SPEC §5.1 and §13.40 have the readings. No statement got a hypothesis.
+
+- **Done:** `rondigs_eta_periodic_char2`, by a Witt sheaf of symmetric bilinear forms that needs no assumption on $2$; `dfjk_rational_stems_fields`, since the vocabulary defines `KadamsQ` as rational motivic cohomology; `dfjk_rational_stems_spec_z`; `ormsby_padic_stem_minus_two`, with the motivic cohomology group completed $2$-adically.
+- **Left:** `rondigs_spec_z_first_stem`, `rondigs_char2_first_stem`. Their $\mathbf{kq}$ is built on homotopy symmetric forms (Calmès–Harpaz–Nardin), which Lean does not have. A named hypothesis does not help: it would have to say which spectrum is meant.
 
 ## What stays without a statement (206)
 

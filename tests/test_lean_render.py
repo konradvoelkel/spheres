@@ -467,9 +467,6 @@ def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
             True,
             c,
         )
-    # not with a symbol in the value (an unstable item: the narrow reading, test above)
-    sk = {s.key: s for s in skipped}
-    assert sk["ormsby_padic_stem_minus_two"].category == "localized"
 
 
 def test_a_rationalized_vanishing_rule_is_cut_by_the_level_of_its_cells() -> (
@@ -771,7 +768,36 @@ def test_the_sheaves_of_motivic_cohomology() -> None:
     assert "ModN (MotivicCohomologyGroup k (1 - w) (2 - w)) 24" in kernel
     names = ("HSheaf k", "HModSheaf k", "MotivicCohomologyGroup k")
     used = [b for b in blocks if any(n in b.statement for n in names)]
-    assert len(used) == 114
+    assert len(used) == 114 + 2  # and the two of the test below
+
+
+def test_rational_and_completed_values_that_are_symbols() -> None:
+    """K-theory in one Adams weight is rational motivic cohomology by the vocabulary; ℚ needs no tensor product; the
+    completed value is lim A/2ⁿ, since a uniquely divisible part of A would survive in A ⊗ ℤ₂ (SPEC §13.40)."""
+    blocks, skipped = L.blocks(DOM, PLAIN)
+    by = {b.key: b.statement for b in blocks}
+    assert by["dfjk_rational_stems_fields"] == (
+        "Nonempty (TensorProduct ℤ ((StablePi k (m + w) w).sections) ℚ ≃+ TensorProduct ℤ "
+        "(MotivicCohomologyGroup k (2 * (-w) - (m - w)) (-w)) ℚ)"
+    )
+    assert by["dfjk_rational_stems_spec_z"].endswith("ℚ ≃+ ℚ)")
+    assert by["ormsby_padic_stem_minus_two"].endswith(
+        "≃+ AdicCompletion (Ideal.span {(2 : ℤ)}) (MotivicCohomologyGroup k 2 (m + 2)))"
+    )
+    # 𝐤𝐪 where 2 is not invertible stays without a statement
+    assert {str(s).split(":")[0] for s in skipped if "pi_kq" in str(s)} == {
+        "rondigs_spec_z_first_stem",
+        "rondigs_char2_first_stem",
+    }
+
+
+def test_the_witt_sheaf_in_characteristic_two() -> None:
+    by = {b.key: b.statement for b in L.blocks(DOM, PLAIN)[0]}
+    assert by["rondigs_eta_periodic_char2"] == (
+        "AbSheaf.Iso (EtaPeriodicPi k m) (BilinearWittSheaf k)"
+    )
+    used = [k for k, s in by.items() if "BilinearWittSheaf" in s]
+    assert used == ["rondigs_eta_periodic_char2"]
 
 
 def test_the_free_sheaf_of_groups_on_a_smash_power() -> None:
