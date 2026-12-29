@@ -18,7 +18,7 @@ export const atlases = byId(B.atlases),
 export const tables = byId(B.tables),
   mapRules = byId(B.map_rules),
   sequences = byId(B.sequences);
-// An entry that a newer one `supersedes` (SPEC §1.2): out of the grids already (scripts/atlas/model.py active_entries);
+// An entry that a newer one `supersedes` (SPEC §3.2): out of the grids already (scripts/atlas/model.py active_entries);
 // its page stays, says so under its heading and stays out of search (SEO audit 2026-12-07: "π₈₂ˢ not determined" was
 // indexed with no pointer to the complete value).
 export const SUPERSEDED_BY = Object.fromEntries(B.entries.filter((e) => e.supersedes).map((e) => [e.supersedes, e.id]));

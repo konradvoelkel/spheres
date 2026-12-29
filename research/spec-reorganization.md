@@ -54,6 +54,8 @@ The SPEC is cited about 900 times as "SPEC §…" from other files, which a scri
 2. **Rewrite, a chapter at a time.** Each chapter is shortened, reworded and merged on its own. What leaves the SPEC arrives at its new place in the same commit.
 3. **Read it as a whole**, against the code, before the tag. Both scripts (`spec_move.py`, `proofs_move.py`) and this note go.
 
+**Step 2, rewritten so far:** chapter 1.
+
 **Step 1 is done** (`scripts/spec_move.py`). A branch that started before it: run `python3 scripts/spec_move.py` from this branch's version of the script on the old branch, commit, then merge. The script has the full list of old and new numbers.
 
 ## Addresses and paths, in the same step

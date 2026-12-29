@@ -1,4 +1,4 @@
-"""The engine (SPEC §1.2): from the records of the atlas (`domain.py`) to the value of every cell.
+"""The engine (SPEC §4): from the records of the atlas (`domain.py`) to the value of every cell.
 
 A cell position is (atlas, cell key, level). Candidates come from entries and tables (explicit),
 families, isomorphism rules, vanishing rules, direct-sum rules (SPEC §4.3), and transport along a
@@ -812,7 +812,7 @@ class Engine:
     def resolve(
         cands: list[Candidate],
     ) -> Table:
-        """Per cell position and base, the winning candidate (SPEC §1.2: most specific first)."""
+        """Per cell position and base, the winning candidate (SPEC §4.1: most specific first)."""
         table: Table = {}
         for c in cands:
             table.setdefault(c.pos, {"cands": [], "pick": {}})["cands"].append(

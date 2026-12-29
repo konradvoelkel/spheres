@@ -1,4 +1,4 @@
-"""The atlas as plain data, with its engine (SPEC §1.2).
+"""The atlas as plain data, with its engine (SPEC §4).
 
 `Atlas(plain)` keeps the vocabularies and items by id, as the validator, the site build and the tests read them, and is
 the `engine.Engine` of the same data: the engine works on the typed records of `domain.py`, and the methods here that take
