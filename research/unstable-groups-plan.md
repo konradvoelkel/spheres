@@ -584,7 +584,7 @@ $\sigma$ the suspension. Example 3.3 applies it to the accelerated $p$-lower cen
 **The uses.**
 
 - *The six groups of §24.* Covered. $d_3x\circ\bar\kappa=d_3(x\circ\bar\kappa)$ is the rule with $a=x$ on $S^7$, $b=\bar\kappa$ on $S^{56}$. $d_3(\nu_7\circ E^2w)=\nu_7\circ E^2(d_3w)$ is the rule with $a=\nu_7$ and $b=Ew$ on $S^9$, a class of $E_3$ since $w$ on $S^8$ is one. The first reading wrote $\nu_5\circ w$, which would need $w$ to be a suspension of a class of $S^7$; the form with $\nu_7$ needs no such thing. That $p\circ\bar\kappa$ is permanent is the pairing alone.
-- *Baer's pages*, so every table that starts from them, and *`unstable-pages`* (§22): the rule in the form above, forwards and backwards. Covered. So are the steps "a composite of permanent classes is permanent" in §§8 to 17 and 24, and "a composite has at least the sum of the filtrations", which is the filtration condition of the theorem.
+- *Baer's pages*, so every table that starts from them, and *`unadams-pages`* (§22): the rule in the form above, forwards and backwards. Covered. So are the steps "a composite of permanent classes is permanent" in §§8 to 17 and 24, and "a composite has at least the sum of the filtrations", which is the filtration condition of the theorem.
 - *$y\circ-$ and $-\circ Ez$ on groups* (§10) are homomorphisms of homotopy theory and use no spectral sequence.
 - *The differentials by hand* (the 104 zeros that the second program of §10 takes as input, on which 53 of its groups rest): from naturality, from $J$ and $K(1)$, and from composites. The 16 relations for compositions named one by one in the report of that work have the form of the theorem. The 922 relations in its list do not record which rule gave them; they were not checked one by one.
 

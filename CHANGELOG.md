@@ -5,6 +5,9 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Lean checks the first derived values**: 92 values of $\pi_i(S^2)$ and $\pi_i(S^3)$ that follow from cited ones by $\pi_i(S^2)\cong\pi_i(S^3)$, given the cited ones, and 177 classical values that follow from proved statements alone. The engine that derives values works on the typed domain; no value changed
+  ([the plan](https://github.com/konradvoelkel/spheres/blob/main/research/derivation-certificates.md)) (2026-12-29).
+- **The Massey products beside Moss's theorem are computed by program**: of the 56 rows of Table 10 of Isaksen, Wang and Xu, none contradicts print, and three cannot be decided ([what was checked](https://github.com/konradvoelkel/spheres/blob/main/research/stems-procedure.md), §13) (2026-12-29).
 - **Proved in Lean: $\mathbf{K}^{MW}_1/h\cong\mathbf{I}^1$**, for fields and for the sheaves over every perfect field in which 2 is invertible, without `sorry`. Characteristic 2 and $\mathbf{I}^n$ for $n\geq2$ are open (2026-12-29).
 - **A faster program for Ext over ℝ**, `programs/rmot`: the same resolution, differentials and products as our Python scripts, with far less memory. No value changes; no longer run has been made (2026-12-29).
 - **Our program for the unstable Adams spectral sequence is called `unadams`** (before: `unstable-ext`, with `unstable-pages` now `unadams-pages`); what it computes is unchanged (2026-12-29).
