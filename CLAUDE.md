@@ -31,7 +31,7 @@ This page is for agents. What people need is in the documents below; do not repe
 ## Rules for the documents
 
 - `TODO.md` holds open tasks only; a finished one leaves it, and an important change gets a dated line in `CHANGELOG.md`. A decision goes to `docs/DECISIONS.md`.
-- `SPEC.md` says what holds now, in the present tense. Change the rule in place; no "since", no "before", no log.
+- `SPEC.md` says what holds now, in the present tense. Change the rule in place; no "since", no "before", no log, and not who decided it or when (git and `docs/DECISIONS.md` have that).
 - A new note in `research/` gets a line in `research/README.md`, and is deleted when it is done; what is still needed moves to one of the documents above first.
 - Counts in prose between `<!--n:NAME-->` and `<!--/n-->` are written by `scripts/status_numbers.py`.
 - `paper/` is a paused draft: kept, not linked from the site, the README or the changelog.

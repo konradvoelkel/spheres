@@ -91,6 +91,7 @@ What was decided, when, by whom, and why, as far as it still holds. A decision t
 | Date | Decision | By |
 |---|---|---|
 | 2026-12-08 | The repository is public, with its whole history. The early commits contain notes on the server and paths of one computer; nothing in them is secret (a scan with gitleaks over all refs found nothing) | Konrad |
+| 2026-12-29 | `SPEC.md` becomes a consolidated document for `v1.0.0`. It does not say who decided a rule or when | Konrad |
 | 2026-12-16 | Code is under the Apache License 2.0, the licence of mathlib and TauCeti, so that Lean files can move in both directions. Everything up to `v0.5.0` also stays available under MIT | Konrad |
 | 2026-12-23 | Data, texts and pictures are under CC BY 4.0; what a pull request adds to them is given under CC0 1.0 | Konrad |
 | 2026-12-06 | `CITATION.cff` names Konrad alone; Claude is in the README's acknowledgements | Konrad |
