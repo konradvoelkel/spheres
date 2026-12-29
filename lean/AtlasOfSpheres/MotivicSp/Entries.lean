@@ -165,4 +165,125 @@ theorem msp_6_pi8_weight_4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlg
   sorry
 -- ATLAS-STUB-END: msp_6_pi8_weight_4
 
+-- ATLAS-STUB-BEGIN: msp_8_pi10_weight_0  sha256:084ea988361c9977
+/-- Atlas `msp_8_pi10_weight_0`: $`\pi_{10}(\operatorname{Sp}_8)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_14/2 + I^13 + K^M_12/19958400 . K^M_11/2 . K^M_10/2 + K^M_11/6 + K^M_10/2 . K^M_9/2 . K^M_8/362880 + Hsh^{5,8} . (K^M_3/2 . K^M_2/2 + Hsh^{1,6} . Hsh^{-3,4} . Hsh^{-7,2})`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/e/msp_8_pi10_weight_0/). -/
+theorem msp_8_pi10_weight_0 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k) (X5 : AbSheaf k) (X6 : AbSheaf k) (X7 : AbSheaf k) (X8 : AbSheaf k), AbSheaf.IsExtension (HSheaf k (-3) 4) X1 (HSheaf k (-7) 2) ∧ AbSheaf.IsExtension (HSheaf k 1 6) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X3 (AbSheaf.modN (KMSm k 2) 2) ∧ AbSheaf.IsExtension (HSheaf k 5 8) X4 (AbSheaf.sum (X3) (X2)) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 9) 2) X5 (AbSheaf.modN (KMSm k 8) 362880) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 10) 2) X6 (X5) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 11) 2) X7 (AbSheaf.modN (KMSm k 10) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 12) 19958400) X8 (X7) ∧ AbSheaf.Iso (UnstablePi k (MotSp k 8) 10 0) (AbSheaf.sum (AbSheaf.modN (KMSm k 14) 2) (AbSheaf.sum (FundamentalIdealPow k 13) (AbSheaf.sum (X8) (AbSheaf.sum (AbSheaf.modN (KMSm k 11) 6) (AbSheaf.sum (X6) (X4)))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_8_pi10_weight_0
+
+-- ATLAS-STUB-BEGIN: msp_8_pi10_weight_1  sha256:ec685a20d0f61b7c
+/-- Atlas `msp_8_pi10_weight_1`: $`\pi_{11,1}(\operatorname{Sp}_8)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_13/2 + I^12 + K^M_11/19958400 . K^M_10/2 . K^M_9/2 + K^M_10/6 + K^M_9/2 . K^M_8/2 . K^M_7/362880 + Hsh^{4,7} . (K^M_2/2 . K^M_1/2 + Hsh^{0,5} . Hsh^{-4,3})`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/e/msp_8_pi10_weight_1/). -/
+theorem msp_8_pi10_weight_1 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k) (X5 : AbSheaf k) (X6 : AbSheaf k) (X7 : AbSheaf k), AbSheaf.IsExtension (HSheaf k 0 5) X1 (HSheaf k (-4) 3) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X2 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (HSheaf k 4 7) X3 (AbSheaf.sum (X2) (X1)) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 8) 2) X4 (AbSheaf.modN (KMSm k 7) 362880) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 9) 2) X5 (X4) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 10) 2) X6 (AbSheaf.modN (KMSm k 9) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 11) 19958400) X7 (X6) ∧ AbSheaf.Iso (UnstablePi k (MotSp k 8) 11 1) (AbSheaf.sum (AbSheaf.modN (KMSm k 13) 2) (AbSheaf.sum (FundamentalIdealPow k 12) (AbSheaf.sum (X7) (AbSheaf.sum (AbSheaf.modN (KMSm k 10) 6) (AbSheaf.sum (X5) (X3)))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_8_pi10_weight_1
+
+-- ATLAS-STUB-BEGIN: msp_8_pi10_weight_2  sha256:8fc5df6ce8bf67b2
+/-- Atlas `msp_8_pi10_weight_2`: $`\pi_{12,2}(\operatorname{Sp}_8)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_12/2 + I^11 + K^M_10/19958400 . K^M_9/2 . K^M_8/2 + K^M_9/6 + K^M_8/2 . K^M_7/2 . K^M_6/362880 + Hsh^{3,6} . (K^M_1/2 + Hsh^{-1,4} . Hsh^{-5,2}) + Z/2`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/e/msp_8_pi10_weight_2/). -/
+theorem msp_8_pi10_weight_2 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k) (X5 : AbSheaf k) (X6 : AbSheaf k), AbSheaf.IsExtension (HSheaf k (-1) 4) X1 (HSheaf k (-5) 2) ∧ AbSheaf.IsExtension (HSheaf k 3 6) X2 (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 2) (X1)) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 7) 2) X3 (AbSheaf.modN (KMSm k 6) 362880) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 8) 2) X4 (X3) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 9) 2) X5 (AbSheaf.modN (KMSm k 8) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 10) 19958400) X6 (X5) ∧ AbSheaf.Iso (UnstablePi k (MotSp k 8) 12 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 12) 2) (AbSheaf.sum (FundamentalIdealPow k 11) (AbSheaf.sum (X6) (AbSheaf.sum (AbSheaf.modN (KMSm k 9) 6) (AbSheaf.sum (X4) (AbSheaf.sum (X2) (AbSheaf.const k (ZMod 2)))))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_8_pi10_weight_2
+
+-- ATLAS-STUB-BEGIN: msp_8_pi10_weight_3  sha256:1ee120684367fe8e
+/-- Atlas `msp_8_pi10_weight_3`: $`\pi_{13,3}(\operatorname{Sp}_8)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_11/2 + I^10 + K^M_9/19958400 . K^M_8/2 . K^M_7/2 + K^M_8/6 + K^M_7/2 . K^M_6/2 . K^M_5/362880 + Hsh^{2,5} . Hsh^{-2,3} + Z/2`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/e/msp_8_pi10_weight_3/). -/
+theorem msp_8_pi10_weight_3 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k) (X5 : AbSheaf k), AbSheaf.IsExtension (HSheaf k 2 5) X1 (HSheaf k (-2) 3) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 6) 2) X2 (AbSheaf.modN (KMSm k 5) 362880) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 7) 2) X3 (X2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 8) 2) X4 (AbSheaf.modN (KMSm k 7) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 9) 19958400) X5 (X4) ∧ AbSheaf.Iso (UnstablePi k (MotSp k 8) 13 3) (AbSheaf.sum (AbSheaf.modN (KMSm k 11) 2) (AbSheaf.sum (FundamentalIdealPow k 10) (AbSheaf.sum (X5) (AbSheaf.sum (AbSheaf.modN (KMSm k 8) 6) (AbSheaf.sum (X3) (AbSheaf.sum (X1) (AbSheaf.const k (ZMod 2)))))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_8_pi10_weight_3
+
+-- ATLAS-STUB-BEGIN: msp_8_pi10_weight_4  sha256:743c115b052b7c9b
+/-- Atlas `msp_8_pi10_weight_4`: $`\pi_{14,4}(\operatorname{Sp}_8)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_10/2 + I^9 + K^M_8/19958400 . K^M_7/2 . K^M_6/2 + K^M_7/6 + K^M_6/2 . K^M_5/2 . K^M_4/362880 + Hsh^{1,4} . Hsh^{-3,2}`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/e/msp_8_pi10_weight_4/). -/
+theorem msp_8_pi10_weight_4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k) (X5 : AbSheaf k), AbSheaf.IsExtension (HSheaf k 1 4) X1 (HSheaf k (-3) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 5) 2) X2 (AbSheaf.modN (KMSm k 4) 362880) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 6) 2) X3 (X2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 7) 2) X4 (AbSheaf.modN (KMSm k 6) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 8) 19958400) X5 (X4) ∧ AbSheaf.Iso (UnstablePi k (MotSp k 8) 14 4) (AbSheaf.sum (AbSheaf.modN (KMSm k 10) 2) (AbSheaf.sum (FundamentalIdealPow k 9) (AbSheaf.sum (X5) (AbSheaf.sum (AbSheaf.modN (KMSm k 7) 6) (AbSheaf.sum (X3) (X1)))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_8_pi10_weight_4
+
+-- ATLAS-STUB-BEGIN: msp_8_pi10_weight_5  sha256:bd5d5bd75cde1a47
+/-- Atlas `msp_8_pi10_weight_5`: $`\pi_{15,5}(\operatorname{Sp}_8)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_9/2 + I^8 + K^M_7/19958400 . K^M_6/2 . K^M_5/2 + K^M_6/6 + K^M_5/2 . K^M_4/2 . K^M_3/362880 + Hsh^{0,3}`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/e/msp_8_pi10_weight_5/). -/
+theorem msp_8_pi10_weight_5 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) 2) X1 (AbSheaf.modN (KMSm k 3) 362880) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 5) 2) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 6) 2) X3 (AbSheaf.modN (KMSm k 5) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 7) 19958400) X4 (X3) ∧ AbSheaf.Iso (UnstablePi k (MotSp k 8) 15 5) (AbSheaf.sum (AbSheaf.modN (KMSm k 9) 2) (AbSheaf.sum (FundamentalIdealPow k 8) (AbSheaf.sum (X4) (AbSheaf.sum (AbSheaf.modN (KMSm k 6) 6) (AbSheaf.sum (X2) (HSheaf k 0 3)))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_8_pi10_weight_5
+
+-- ATLAS-STUB-BEGIN: msp_8_pi9_weight_0  sha256:fa041966bea1207b
+/-- Atlas `msp_8_pi9_weight_0`: $`\pi_{9}(\operatorname{Sp}_8)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_12/6 + K^M_11/2 . K^M_10/2 . K^M_9/362880 + I^11 + Hsh^{6,8} . (K^M_4/2 . K^M_3/2 + Hsh^{2,6} . Hsh^{-2,4} . Hsh^{-6,2})`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/e/msp_8_pi9_weight_0/). -/
+theorem msp_8_pi9_weight_0 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k) (X5 : AbSheaf k) (X6 : AbSheaf k), AbSheaf.IsExtension (HSheaf k (-2) 4) X1 (HSheaf k (-6) 2) ∧ AbSheaf.IsExtension (HSheaf k 2 6) X2 (X1) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 4) 2) X3 (AbSheaf.modN (KMSm k 3) 2) ∧ AbSheaf.IsExtension (HSheaf k 6 8) X4 (AbSheaf.sum (X3) (X2)) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 10) 2) X5 (AbSheaf.modN (KMSm k 9) 362880) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 11) 2) X6 (X5) ∧ AbSheaf.Iso (UnstablePi k (MotSp k 8) 9 0) (AbSheaf.sum (AbSheaf.modN (KMSm k 12) 6) (AbSheaf.sum (X6) (AbSheaf.sum (FundamentalIdealPow k 11) (X4)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_8_pi9_weight_0
+
+-- ATLAS-STUB-BEGIN: msp_8_pi9_weight_1  sha256:c981421a1e11a368
+/-- Atlas `msp_8_pi9_weight_1`: $`\pi_{10,1}(\operatorname{Sp}_8)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_11/6 + K^M_10/2 . K^M_9/2 . K^M_8/362880 + I^10 + Hsh^{5,7} . (K^M_3/2 . K^M_2/2 + Hsh^{1,5} . Hsh^{-3,3})`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/e/msp_8_pi9_weight_1/). -/
+theorem msp_8_pi9_weight_1 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k) (X5 : AbSheaf k), AbSheaf.IsExtension (HSheaf k 1 5) X1 (HSheaf k (-3) 3) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 3) 2) X2 (AbSheaf.modN (KMSm k 2) 2) ∧ AbSheaf.IsExtension (HSheaf k 5 7) X3 (AbSheaf.sum (X2) (X1)) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 9) 2) X4 (AbSheaf.modN (KMSm k 8) 362880) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 10) 2) X5 (X4) ∧ AbSheaf.Iso (UnstablePi k (MotSp k 8) 10 1) (AbSheaf.sum (AbSheaf.modN (KMSm k 11) 6) (AbSheaf.sum (X5) (AbSheaf.sum (FundamentalIdealPow k 10) (X3)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_8_pi9_weight_1
+
+-- ATLAS-STUB-BEGIN: msp_8_pi9_weight_2  sha256:12f77934bec1a62c
+/-- Atlas `msp_8_pi9_weight_2`: $`\pi_{11,2}(\operatorname{Sp}_8)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_10/6 + K^M_9/2 . K^M_8/2 . K^M_7/362880 + I^9 + Hsh^{4,6} . (K^M_2/2 . K^M_1/2 + Hsh^{0,4} . Hsh^{-4,2})`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/e/msp_8_pi9_weight_2/). -/
+theorem msp_8_pi9_weight_2 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k) (X4 : AbSheaf k) (X5 : AbSheaf k), AbSheaf.IsExtension (HSheaf k 0 4) X1 (HSheaf k (-4) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 2) 2) X2 (AbSheaf.modN (KMSm k 1) 2) ∧ AbSheaf.IsExtension (HSheaf k 4 6) X3 (AbSheaf.sum (X2) (X1)) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 8) 2) X4 (AbSheaf.modN (KMSm k 7) 362880) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 9) 2) X5 (X4) ∧ AbSheaf.Iso (UnstablePi k (MotSp k 8) 11 2) (AbSheaf.sum (AbSheaf.modN (KMSm k 10) 6) (AbSheaf.sum (X5) (AbSheaf.sum (FundamentalIdealPow k 9) (X3)))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_8_pi9_weight_2
+
+-- ATLAS-STUB-BEGIN: msp_8_pi9_weight_3  sha256:2f51a1cfcddfacb3
+/-- Atlas `msp_8_pi9_weight_3`: $`\pi_{12,3}(\operatorname{Sp}_8)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_9/6 + K^M_8/2 . K^M_7/2 . K^M_6/362880 + I^8 + Hsh^{3,5} . (K^M_1/2 + Hsh^{-1,3}) + Z/2`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/e/msp_8_pi9_weight_3/). -/
+theorem msp_8_pi9_weight_3 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (HSheaf k 3 5) X1 (AbSheaf.sum (AbSheaf.modN (KMSm k 1) 2) (HSheaf k (-1) 3)) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 7) 2) X2 (AbSheaf.modN (KMSm k 6) 362880) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 8) 2) X3 (X2) ∧ AbSheaf.Iso (UnstablePi k (MotSp k 8) 12 3) (AbSheaf.sum (AbSheaf.modN (KMSm k 9) 6) (AbSheaf.sum (X3) (AbSheaf.sum (FundamentalIdealPow k 8) (AbSheaf.sum (X1) (AbSheaf.const k (ZMod 2)))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_8_pi9_weight_3
+
+-- ATLAS-STUB-BEGIN: msp_8_pi9_weight_4  sha256:f69d77885dd06e6a
+/-- Atlas `msp_8_pi9_weight_4`: $`\pi_{13,4}(\operatorname{Sp}_8)`.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `K^M_8/6 + K^M_7/2 . K^M_6/2 . K^M_5/362880 + I^7 + Hsh^{2,4} . Hsh^{-2,2} + Z/2`.
+See [the atlas](https://spheres.konradvoelkel.com/motivic-sp/e/msp_8_pi9_weight_4/). -/
+theorem msp_8_pi9_weight_4 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) :
+    ∃ (X1 : AbSheaf k) (X2 : AbSheaf k) (X3 : AbSheaf k), AbSheaf.IsExtension (HSheaf k 2 4) X1 (HSheaf k (-2) 2) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 6) 2) X2 (AbSheaf.modN (KMSm k 5) 362880) ∧ AbSheaf.IsExtension (AbSheaf.modN (KMSm k 7) 2) X3 (X2) ∧ AbSheaf.Iso (UnstablePi k (MotSp k 8) 13 4) (AbSheaf.sum (AbSheaf.modN (KMSm k 8) 6) (AbSheaf.sum (X3) (AbSheaf.sum (FundamentalIdealPow k 7) (AbSheaf.sum (X1) (AbSheaf.const k (ZMod 2)))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: msp_8_pi9_weight_4
+
 end AtlasOfSpheres.MotivicSp

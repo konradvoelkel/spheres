@@ -5,6 +5,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **The second and third unstable homotopy sheaves of $\operatorname{Sp}_{2m}$ in all lower weights**, for every $m\geq2$, over fields of characteristic $0$ that contain an algebraically closed subfield: all weights of $\operatorname{Sp}_8$ (11 entries) and one more weight for general $m$ (4 families)
+  ([the proof](https://github.com/konradvoelkel/spheres/blob/main/research/motivic-groups-sp-all-weights.md); ours, not refereed) (2026-12-29).
 - **Six more 2-primary groups**: [$\pi_{n+s}(S^n)$ for $n=7,8,9$ and $s=49,50$](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_s7_s8_s9_stems_49_50/), concluded here from the differentials of our own program; not refereed. The products they need were computed a second time by a separate program (`programs/unstable-check`). With them the integral groups (2026-12-29).
 - **The 2-primary part of $\pi_{53}(S^{10})$** is $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^5$, concluded here from the differentials of our own program and read a second time ([the argument](https://github.com/konradvoelkel/spheres/blob/main/research/unstable-groups-plan.md), §§23 and 24); not refereed. With it the integral group (2026-12-29).
 - **One more correction** to [Isaksen, Wang and Xu](https://spheres.konradvoelkel.com/corrections/isaksen_wang_xu_2023_table_2_degrees/): two misprinted degrees in Table 2 (2026-12-28).
