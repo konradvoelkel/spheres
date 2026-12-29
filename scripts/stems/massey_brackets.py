@@ -38,9 +38,11 @@ DIFFERENTIALS: dict[int, list[tuple[str, str]]] = {
         ("P (A+A')", "t * t M g * h0 * h2"),
     ],
     3: [
+        ("h0 * h4", "h0 * d0"),
         ("D h2^2", "t * h1 * d0 * d0"),
         ("Q2", "t * t g * T"),
         ("t D^2 h1 g", "t^4 * e0^4"),
+        ("h0 * h4", "h0 * d0"),
     ],
     5: [("A'", "t * M h1 * d0"), ("t * P h5 e0", "t * D h0^2 e0 * d0")],
     6: [("h2^2 H1", "M c0 * d0")],
@@ -49,7 +51,9 @@ DIFFERENTIALS: dict[int, list[tuple[str, str]]] = {
 MULTIPLIERS = ["1", "h0", "h1", "h2", "h3", "d0", "t", "t^2", "h5 * h5"]
 
 # (stem, weight), a, b, c, (d), page, printed element, printed indeterminacy
-type Row = tuple[tuple[int, int], tuple[str, ...], int, str, tuple[str, ...]]
+type Row = tuple[
+    tuple[int, int] | None, tuple[str, ...], int, str, tuple[str, ...]
+]
 ROWS: list[Row] = [
     ((2, 1), ("h0", "h1", "h0"), 2, "t * h1 * h1", ()),
     ((3, 2), ("h1", "h0", "h1"), 2, "h0 * h2", ("t * h1^3",)),
@@ -216,6 +220,90 @@ def combinations(ext: Ext, degree: tuple[int, int, int]) -> list[Class]:
     return out
 
 
+# the 2-primary homotopy brackets of data/atlas.yaml whose entries are classes of Ext, with what the atlas says detects them (no stem or
+# weight given: the program's own)
+ATLAS: list[Row] = [
+    (None, ("h2 * h2", "h0", "h1"), 2, "c0", ()),  # epsilon in <nu^2, 2, eta>
+    (None, ("h1", "h2", "h1"), 2, "h2 * h2", ()),  # <eta, nu, eta> = nu^2
+    (None, ("h0", "h1", "h0"), 2, "t * h1 * h1", ()),  # <2, eta, 2> = eta^2
+    (
+        None,
+        ("h0", "h4 * h4", "h0"),
+        3,
+        "h1 * h4 * h4",
+        (),
+    ),  # <2, theta_4, 2> = eta theta_4
+    (
+        None,
+        ("h1", "h0", "h1 * h5"),
+        2,
+        "h0 * h2 * h5",
+        (),
+    ),  # alpha_34 in <eta, 2, eta_5>
+    (None, ("t g", "T", "h1"), 4, "h1 * Q2", ()),  # <kappabar, t, eta>
+    (
+        None,
+        ("h0^3 * h3", "h0", "h4 * h4"),
+        3,
+        "h0^3 * h3 * h5",
+        (),
+    ),  # <8 sigma, 2, theta_4>
+    (None, ("h4 * h4", "h0", "c0"), 3, "h5 * c0", ()),  # <theta_4, 2, epsilon>
+    (None, ("h4 * h4", "h0", "P h1"), 3, "h5 * P h1", ()),  # <theta_4, 2, mu_9>
+    (
+        None,
+        ("p", "h2", "h3"),
+        2,
+        "h0 * g2",
+        (),
+    ),  # <nu theta_4, nu, sigma>; nu theta_4 is detected by p
+    (None, ("h0", "h4 * h4", "d0"), 3, "h5 * d0", ()),  # <2, theta_4, kappa>
+    (
+        None,
+        ("h4 * h4", "h0", "d0"),
+        4,
+        "h0 * h4 * h4 * h4",
+        (),
+    ),  # <theta_4, 2, kappa>
+    (
+        None,
+        ("h1", "h0", "t D h1 g"),
+        2,
+        "t * e0 * D h2^2",
+        (),
+    ),  # <eta, 2, {tau w}>
+    (None, ("h1", "h0", "h3 * h3"), 3, "h1 * h4", ()),  # <eta, 2, sigma^2>
+    (None, ("h0", "h1", "t * h1 * c0"), 2, "P h2", ()),  # <2, eta, eta epsilon>
+    (None, ("h1", "h0", "h5 * h5"), 3, "h1 * h6", ()),  # <eta, 2, theta_5>
+    (None, ("c0", "h0", "h5 * h5"), 3, "h6 * c0", ()),  # <epsilon, 2, theta_5>
+    (None, ("h2", "h1", "h1 * h4 * h4"), 2, "T", ()),  # <nu, eta, eta theta_4>
+    (None, ("h2", "h3", "t g"), 2, "n", ()),  # <nu, sigma, kappabar>
+    (None, ("d1", "h0", "h5 * h5"), 3, "h6 * d1", ()),  # <kappa_1, 2, theta_5>
+    (
+        None,
+        ("h0 * h2", "h2", "c0"),
+        2,
+        "h1 * d0",
+        (),
+    ),  # eta kappa in <2 nu, nu, epsilon>
+    (
+        None,
+        ("h0", "h4 * h4", "h4 * h4", "h0"),
+        3,
+        "h5 * h5",
+        (),
+    ),  # theta_5 in <2, theta_4, theta_4, 2>
+    (None, ("d0", "h0", "h1", "h2"), 4, "t g", ()),  # <kappa, 2, eta, nu>
+]
+
+# what the program cannot even start on
+OUTSIDE = {
+    "<theta_5, 2, {X_2 + C'}> (stem 126)": "beyond the classes that are read",
+    "<h, eta, h> over a general field": "not a bracket of the sphere over C or R",
+    "the brackets with alpha, beta, rho at odd primes": "the program is 2-primary",
+}
+
+
 def solve(
     ext: Ext, names: Names, page: int, ab: Class
 ) -> tuple[Class, str] | None:
@@ -258,13 +346,25 @@ class NotDecided(Exception):
     pass
 
 
+def zero_before(
+    ext: Ext, names: Names, page: int, ab: Class, pages: Pages | None
+) -> tuple[Class, str] | None:
+    """u with d_(page-1) u = ab on E_(page-1); u = 0 if ab is zero there already."""
+    if pages is not None and ab and pages.vanishes(ab, page - 1):
+        n, f, w = ab.degree
+        return Class(n + 1, f - page + 1, w, ()), ""
+    return solve(ext, names, page - 1, ab)
+
+
 def higher(
     ext: Ext, names: Names, xs: list[Class], page: int, pages: Pages | None
 ) -> Product:
     """u c + a v on E_page, page >= 3."""
     a, b, c = xs
-    u = solve(ext, names, page - 1, ext.times(a, b))
-    v = solve(ext, names, page - 1, ext.times(b, c))
+    u, v = (
+        zero_before(ext, names, page, x, pages)
+        for x in (ext.times(a, b), ext.times(b, c))
+    )
     if u is None or v is None:
         what = "a b" if u is None else "b c"
         raise NotDecided(f"no listed d_{page - 1} hits {what}")
@@ -339,8 +439,9 @@ def judge(
 
 def row(ext: Ext, names: Names, r: Row, pages: Pages | None) -> tuple[str, str]:
     """The verdict and a line about it."""
-    (stem, weight), entries, page, printed, more = r
-    head = f"({stem}, {weight}) <{', '.join(entries)}> on E_{page}"
+    where, entries, page, printed, more = r
+    at = "" if where is None else f"({where[0]}, {where[1]}) "
+    head = f"{at}<{', '.join(entries)}> on E_{page}"
     try:
         xs = [names.read(x) for x in entries]
         said = names.read(printed)
@@ -360,7 +461,12 @@ def row(ext: Ext, names: Names, r: Row, pages: Pages | None) -> tuple[str, str]:
     if got.used:
         text += f" [from {got.used}]"
     text += got.note
-    n, _, w = got.degree
+    n, f, w = got.degree
+    vanishes = any(ext.inside(v, got.linear) for v in got.values)
+    if vanishes and said.stem == n and said.filtration != f:
+        reason = f"zero there, and {printed} is in filtration {said.filtration}, not {f}"
+        return "cannot decide", f"{text}: {reason}"
+    stem, weight = (n, w) if where is None else where
     if (n, w) != (stem, weight):
         return (
             "differs",
@@ -386,6 +492,9 @@ def main() -> None:
     ap.add_argument("save_file", type=Path)
     ap.add_argument("--factors", type=Path, required=True)
     ap.add_argument("--top", type=int, default=125)
+    ap.add_argument(
+        "--atlas", action="store_true", help="the brackets of data/atlas.yaml"
+    )
     ap.add_argument("--facts", type=Path, help="facts of the engine, for E_r")
     args = ap.parse_args()
     count = Counter[str]()
@@ -394,7 +503,7 @@ def main() -> None:
         ext = Ext(args.save_file, args.top, Path(folder))
         names = Names(ext, args.factors)
         pages = Pages(ext, args) if args.facts else None
-        for r in ROWS:
+        for r in ATLAS if args.atlas else ROWS:
             try:
                 verdict, text = row(ext, names, r, pages)
             except RuntimeError as error:
@@ -403,6 +512,10 @@ def main() -> None:
             lines.append(f"{verdict}: {text}")
             print(lines[-1], flush=True)
         ext.close()
+    if args.atlas:
+        for what, why in OUTSIDE.items():
+            count["cannot decide"] += 1
+            print(f"cannot decide: {what}: {why}")
     print(json.dumps(count, indent=1))
 
 
