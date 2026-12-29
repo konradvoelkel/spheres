@@ -201,7 +201,7 @@ const vars = {
   ).length,
   away_n: inGroups("motivic_away").length,
   cmot_n: count(ids(/^c_motivic_stems_/)),
-  rmot_n: count(ids(/^r_stems_adams_8_11$/)),
+  rmot_n: count(ids(/^r_stems_adams_(8_11|further)$/)),
   ext_max: LARGE.tmax,
   ext_c: LARGE.complete_to_stem.C,
   modtau: MOD_TAU.last,

@@ -1408,3 +1408,6 @@ The field `unit_images` of 69 generators (rows with `basis: true`) in the four t
 - `tests/test_unit_images.py` compares the marks with Table 9.4 and with the generators of the atlas's groups of $\mathrm{tmf}$.
 - A second reading by a fresh agent, from the page images, found no wrong and no missing mark.
 - **Not marked**: the stems 85 and 86, for which the atlas has no generators, and the stems from 93 on.
+## Log, 2026-12-29 (Claude, further stems over ℝ)
+
+- **`r_stems_adams_further`.** Belmont–Isaksen, arXiv 2001.03606v1, abstract and Theorems 8.6, 8.13, 9.3, 9.8 with the statement of Proposition 9.1, read again in the text layer (pp. 1, 20–23): the ranges are bounds on the coweight only. Guillou–Isaksen, arXiv 1510.01283v2, Theorem 1.1 (p. 2), statement read in the text layer. The tables were not read again.

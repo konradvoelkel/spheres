@@ -671,11 +671,13 @@ def differentials(adams: Adams, third: Page) -> list[list[Any]]:
     return out
 
 
-def table() -> dict[str, Any]:
+def table(adams: Adams | None = None) -> dict[str, Any]:
+    """Of `adams`, which `ext_motivic_r_long.py` makes with larger bounds."""
     import ext_motivic_r_groups as G  # it imports this file
 
-    algebra = P.Algebra(P.Resolution(), COWEIGHT, LAST, TOTAL)
-    adams = Adams(algebra)
+    if adams is None:
+        adams = Adams(P.Algebra(P.Resolution(), COWEIGHT, LAST, TOTAL))
+    algebra = adams.algebra
     third = adams.second()
     page = adams.third(third)
     groups = Groups(adams, page)

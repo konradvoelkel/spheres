@@ -167,3 +167,33 @@ Table 4.1 prints $(\mathbb Z/2)^3$ for $\pi_8(P_{-6})$ ($k=14$, $n\equiv10$) and
 Step 2 uses the $C_2$-equivariant stems for the multiplication only, not their groups.
 
 **Without the printed orders.** The program of [`stunted-projective-groups.md`](stunted-projective-groups.md) (§6, step 23, with $n=-6$ and $n=-10$) finds $\pi_8(P_{-6})=\mathbb Z/4\oplus\mathbb Z/2$ outright, and the order $2^6$ for $\pi_{11}(P_{-10})$. For $\pi_{10}(P_{-9})$, used in step 1 above, it leaves $2^5$ or $2^6$; so for the second group the argument still needs printed orders. The group itself, in `c2_stems_adams_8_11`, does not.
+
+## 9. Further stems, to 30
+
+`scripts/tables/ext_motivic_r_long.py` runs the program of §2 with classes to $s+f\leq65$, $f\leq30$, and the cells of coweights 4 to 11 to stem 30. Ext and its products come from `programs/rmot`, whose resolution goes to $s+f\leq71$. What has to be argued again:
+
+- **The inputs.** Theorems 8.6, 8.13, 9.3 and 9.8 and Proposition 9.1 of BI bound the coweight and not the stem. Theorems 8.6 and 8.13 speak of every multiplicative generator. As a check: the program finds the same 58 algebra generators of $E_2$ as to $s+f\leq39$, and again 74 of $E_3$, and all 40 differentials of the smaller run are among the 47 of the larger. Table 14 is needed to be complete only to stem 23: further on, no class $v$ of $E_\infty$ with $\rho v=0$ has a possible target of filtration $\geq f(v)+2$ (second reader).
+- **Step 2, nothing is cut off.** Over $\mathbb{C}[\rho]$ each class is the source of a Bockstein differential, the target of one, or free, and the free ones are the classical classes of the stem $c$ placed at $(2c+f,f)$. The program counts this in every degree with coweight at most 12 and stem at most 31, at every filtration, from the differentials of the resolution to $s+f\leq71$: nothing is missing from the resolution. The computation keeps less, classes with $s+f\leq65$ and $f\leq30$, so the program also checks every differential from a stem 1 to 31 and a coweight 1 to 12: its target has $s+f\leq61$ and $f\leq28$. So in the cells and the cells that a differential joins to them, no generator of Ext is missing from the computation. The same count with the resolution to 45 fails in 46 degrees.
+- **Step 1.** $F^{31}M=0$ here in place of $F^{17}M=0$: by the count no class of these degrees has filtration above 28.
+- **The exponents to $N=7$.** The counting uses them before the program asserts that $2^7$ kills every group. A run with $N=10$ gives the same rows (second reader).
+- **Rule 6.** It takes $\Phi$ to be onto by counting: as many classes survive $\rho^{s-1}$ as the classical stem needs. In coweight 11 this stops from stem 28 on (the free classes are in the stems to 29, so fewer are left above). There the filtrations of the image of $\Phi$ are not known, and the program uses only that $\Phi(2^nM)=0$ once $2^n$ kills the classical stem. In the cells of §2 the count holds and nothing changes.
+- **The other rules** do not use a bound on the stem. The single cells of coweight 11 are those of §2.
+
+**Result.** 82 cells, each with one group; the 158 cells of §2 come out as before. The two cells already known, (6,15) and (6,16), agree.
+
+**Tests** (`tests/test_ext_motivic_r_long.py`). The orders agree with those over $\mathbb{C}$ in the 59 further cells where the exact sequence of ρ applies, and the groups of all 240 cells fit that sequence. At stem 30 the groups are those of the η-inverted sphere (Guillou–Isaksen, arXiv 1510.01283v2, Theorem 1.1): $\mathbb{Z}/16$ in coweight 7, $\mathbb{Z}/8$ in coweight 11, $0$ in 4–6 and 8–10. The program does not use that theorem.
+
+**Second reading** (another Claude, asked to refute §9; 29 December 2026). No cell and no step found wrong; the bound of the computation in step 2 had not been stated. Cells worked out by hand from the classes of the last page and their products, $y$ the lift of order 8 of the lowest $P^2h_1^kc_0$ in its stem. This does not test $d_2$ and $d_3$, except in the zero cells.
+
+| Cell (coweight, stem) | Argument | Group |
+|---|---|---|
+| (7,19) to (7,30) | the classes $\rho^{3..6}h_1^ke_0$ form one chain under $\rho\eta$; the part of $\mathsf h$ vanishes; $16x=0$ by filtration | ℤ/16 |
+| (11,25), (11,26) | $a=\rho^2h_3g$ resp. $\rho h_3g$: $8a=\mathsf h^3a+\rho^3\eta^3a=0$, as $\rho^3$ takes the $y$ concerned into high filtration and $\eta\cdot4y\neq0$ forces $\mathsf h^3a=0$ | (ℤ/8)² |
+| (11,27), (11,28) | $a=\rho h_1h_3g$ resp. $h_1h_3g$: $2a$ is visible, $4a$ is in $4\langle y\rangle$, so correct $a$ by a multiple of $y$ | ℤ/8 ⊕ ℤ/4 |
+| (11,29) | $x=h_1^2h_3g$: $\mathsf hx=0$ as $\eta\cdot4y\neq0$, and $\rho\eta x\in2\langle y\rangle$, so $x-ky$ has order 2 | ℤ/8 ⊕ ℤ/2 |
+| (11,30) | one chain $P^2h_1^6c_0$, $\rho P^2h_1^7c_0$, $\rho^2P^2h_1^8c_0$ | ℤ/8 |
+| (10,29) | $\rho^{0..2}h_1^{4+}c_0e_0$ all have $d_2\neq0$ | 0 |
+| (9,27) | the classes $\rho^kh_1^{5+k}c_0d_0$ are $d_2$-boundaries | 0 |
+| (6,30) | $\rho^kh_1^{16+k}d_0$ do not survive $E_2$ | 0 |
+
+**Not checked:** the transcription of Tables 12 to 16, `rmot` beyond its comparison with the Python scripts to 45, and the orders over $\mathbb{C}$ at the stems 27 to 30.

@@ -112,7 +112,8 @@ const DATES = {
   "/ext/classical/": () => ext("names-c-2.json", "low-stems-2.json"),
   "/ext/motivic-c/": () => ext("names-c-2.json", "motivic-c-adams-2.json"),
   "/ext/large/": () => ext("large-2.json", "stem-bounds-2.json", "stem-ranges-lwx-2.json"),
-  "/ext/motivic-r/": () => ext("motivic-r-2.json", "motivic-r-adams-2.json", "motivic-r-belmont-isaksen.json"),
+  "/ext/motivic-r/": () =>
+    ext("motivic-r-2.json", "motivic-r-adams-2.json", "motivic-r-adams-long-2.json", "motivic-r-belmont-isaksen.json"),
   "/ext/motivic-r/classes/": () => ext("motivic-r-generators-2.json"),
   "/ext/c2/": () => ext("c2-2.json", "c2-adams-2.json"),
   "/ext/c2/tables/": () => ext("c2-guillou-isaksen.json"),
