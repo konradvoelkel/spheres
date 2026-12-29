@@ -535,28 +535,32 @@ A second instance of Claude answered the question before it saw this section, fo
 
 *Weak points.* The rows of LWX for $C\eta$, machine-made, carry the argument, and so do the orders of §13. *What would refute the claim:* a source of filtration 8 or more in stem 96 of $C\eta$, other than $h_2x_{93,8}[0]$, that hits $A[0]$ or $g^3m[0]$.
 
-## 26. The $d_{10}$ of §25: still open, and an equivalent question in the sphere (2026-12-29; ours, unrefereed)
+## 26. The $d_{10}$ of §25: still open, and the question it leads to in the sphere (2026-12-29; ours, unrefereed)
 
 **Not decided:** $d_{10}(h_2x_{93,8}[0])=g^3m[0]$ in $C\eta$, case 1 of §25. So the group in stem 95 does not follow. Cases 2 and 3 and the value of $4c$ were not looked at again.
 
-**An equivalent form.** Let $\beta\in\pi_{90}$ be detected by $g^3\Delta h_2^2$ (90,18), a permanent cycle. Modulo the image of $J$,
-$$d_{10}(h_2x_{93,8}[0])=g^3m[0]\iff 0\in\langle\eta,\nu,\beta\rangle .$$
+**A form in the sphere.** Let $\beta\in\pi_{90}$ be detected by $g^3\Delta h_2^2$ (90,18), a permanent cycle. Modulo the image of $J$, $\langle\eta,\nu,\beta\rangle=\{g^3m\}+\eta\pi_{94}$, and
+$$d_{10}(h_2x_{93,8}[0])=g^3m[0]\ \Longrightarrow\ \{g^3m\}\in\eta\pi_{94}\iff 0\in\langle\eta,\nu,\beta\rangle .$$
 
-*Argument.* Let $\tilde\nu\in\pi_5(C\eta)$ lift ν on the top cell. LWX's sequence $S^5\xrightarrow{\tilde\nu}C\eta$ takes $g^3\Delta h_2^2$ to $g^3m[0]$, raising the filtration by one. So $\tilde\nu\beta$ is detected by $g^3m[0]$ if that class survives to $E_\infty$, and lies in filtration 20 or more if it does not.
-By the only source left (§25), it survives exactly if the $d_{10}$ is zero. In filtration 20 or more, $\pi_{95}(C\eta)$ holds only the image of $J$. Hence the $d_{10}$ is nonzero exactly if $\tilde\nu\beta=0$ modulo $J$.
-In $\pi_{93}$ there is nothing in filtration 19 or more, so $\nu\beta$, of filtration at least 20, is 0, the bracket $\langle\eta,\nu,\beta\rangle$ is defined and $\tilde\nu\beta=i(\langle\eta,\nu,\beta\rangle)$; and $i(x)=0$ exactly if $x\in\eta\pi_{94}$, which is the indeterminacy up to multiples of β. $\square$
-The choice of β does not matter: $\pi_{90}$ has only the image of $J$ in filtration 19 or more.
+*Argument.* Let $\tilde\nu\in\pi_5(C\eta)$ lift ν on the top cell. LWX's sequence $S^5\xrightarrow{\tilde\nu}C\eta$ takes $g^3\Delta h_2^2$ to $g^3m[0]=i(g^3m)$, raising the filtration by one. In $\pi_{93}$ there is nothing in filtration 19 or more, so $\nu\beta$, of filtration at least 20, is 0, the bracket is defined and $\tilde\nu\beta=i\langle\eta,\nu,\beta\rangle$.
+So $\tilde\nu\beta$ is detected by $g^3m[0]$ if that class survives to $E_\infty$, and lies in filtration 20 or more, where $\pi_{95}(C\eta)$ holds only the image of $J$, if it does not. As $i(x)=0$ exactly if $x\in\eta\pi_{94}$, this gives the display. The indeterminacy is $\eta\pi_{94}$, as $\pi_5=0$.
+The choice of β does not matter: above filtration 18, $\pi_{90}$ has the image of $J$ and $\eta\mu_{89}$ only, and $\tilde\nu$ times the latter is 0 or $i(\nu^2\mu_{89})=0$. $\square$
 
-So the question is whether $\{g^3m\}$, which lies in $\langle\eta,\nu,\beta\rangle$ if the $d_{10}$ is zero, is divisible by η.
+**The converse of the first arrow is open.** If $g^3m[0]$ does not survive, it need not be hit by this $d_{10}$. LWX also leave three top-cell classes in stem 96 of $C\eta$ that could hit it: $h_6(h_1h_4^2[2])$ (96,4) by a $d_{15}$, and $h_1^2g_3[2]$ and $h_6n[2]$ (96,6) by a $d_{13}$.
+They have filtration below 8, so the claim of §25, which is about $z$ of filtration at least 8, is not touched.
 
-**Tried, without an answer.**
+So the value of the bracket is known. What is not known is whether $\{g^3m\}$ is divisible by η. If it is not, the $d_{10}$ is zero and case 1 of §25 is out.
+
+**Tried on the $d_{10}$, without an answer.**
 
 - *Print.* We found no published statement on this differential. LWX leave $h_2x_{93,8}[0]$ open from page 10; the IWX charts end before it.
 - *Our engine* (state of the run to stem 96 with the classical $d_2$ and the products on the cofibres of 2, η and ν, replayed): assume the $d_{10}$, assume $d_{10}=0$, assume a permanent cycle. After a full priming pass none of the three meets a contradiction; each adds at most six facts. Over $\mathbb C$ the classical class is $\tau h_2x_{93,8}[0]$ of weight 50; $h_2x_{93,8}[0]$ itself, of weight 51, has a $d_4$ onto a τ-torsion class.
-- *Other complexes of LWX.* In the complexes that add to $C\eta$ a cell attached by ν (their CW_eta_nu and CW_eta_nu_sigma) the image of $h_2x_{93,8}[0]$ is permanent, but $g^3m[0]$ is zero there, being a $\tilde\nu$-multiple: no information. In CW_eta_2 and Joker the class is open from page 10 as in $C\eta$, and $g^3m[0]$ is permanent: no information. C2_Ceta and CW_2_V_eta also have open rows from page 10 or earlier at (96,9); we did not match their basis to the class.
-- *Products.* $h_0g^3m$ and $h_2g^3m$ vanish on $E_2$, and $\bar\kappa g^3m=g^4m$ is hit by a $d_4$. So multiplication by a permanent class found no element that separates the two cases.
+- *Other complexes of LWX.* In the complexes that add to $C\eta$ a cell attached by ν (their CW_eta_nu and CW_eta_nu_sigma) the image of $h_2x_{93,8}[0]$ is permanent, but $g^3m[0]$ is zero there, being a $\tilde\nu$-multiple: no information. In CW_eta_2 and Joker the class is open from page 10 as in $C\eta$, and $g^3m[0]$ is permanent: no information. C2_Ceta and CW_2_V_eta also have open rows at (96,9); we did not match their basis to the class.
+- *Products.* $h_0g^3m$ and $h_2g^3m$ vanish on $E_2$, and $\bar\kappa g^3m=g^4m$ is hit by a $d_4$. We tried $h_0$, $h_2$ and $\bar\kappa$ only; none separates the two cases.
 - *tmf.* The image of $g^3m$ is a boundary there (§25), so tmf sees neither side.
 
-**What is missing:** a value of $\langle\eta,\nu,\beta\rangle$, or a factorisation of β, or a complex in which $g^3m[0]$ stays nonzero while the class over $h_2x_{93,8}$ has a known differential.
+**What is missing:** whether $\{g^3m\}\in\eta\pi_{94}$, for instance through a factorisation of β, or a complex in which $g^3m[0]$ stays nonzero while the class over $h_2x_{93,8}$ has a known differential.
 
-*Weak points.* The row of LWX for $\tilde\nu\beta$ and their $E_\infty$ pages for $S$ and $C\eta$, all machine-made, carry the equivalence. No new rule was used, so there was nothing to blind-test.
+A second instance of Claude read the rows and tried to refute this section. It found that a first version claimed an equivalence, overlooking the three top-cell classes.
+
+*Weak points.* The row of LWX for $\tilde\nu\beta$ and their $E_\infty$ pages for $S$ and $C\eta$, all machine-made, carry the argument. The corrected text has not been read again. No new rule was used, so there was nothing to blind-test.
