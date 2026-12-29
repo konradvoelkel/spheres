@@ -1029,4 +1029,24 @@ theorem unit_ku_zero_stem (k : ℤ) (h : k = 0) :
   sorry
 -- ATLAS-STUB-END: unit_ku_zero_stem
 
+-- ATLAS-STUB-BEGIN: j_so_injective  sha256:c59c2fd06cc796bf
+/-- Atlas map rule `j_so_injective`: J on the stable group $`\operatorname{SO}` is one-to-one in degrees 0 and 1 mod 8 (Adams).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: injective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem j_so_injective (i : ℤ) (h : i ≥ 1 ∧ (i % 8 = 0 ∨ i % 8 = 1)) (h1 : 0 ≤ i) [NeZero i.toNat] :
+    Function.Injective ((StableStem.castHom (k' := i) (by omega)).comp (JSuspension.stableJHom i.toNat)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: j_so_injective
+
+-- ATLAS-STUB-BEGIN: j_so_surjective  sha256:abb35c107b24ee0c
+/-- Atlas map rule `j_so_surjective`: J on the stable group $`\operatorname{SO}` is onto in degrees 1, 3, 7 and 11 (Adams).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem j_so_surjective (i : ℤ) (h : i = 1 ∨ i = 3 ∨ i = 7 ∨ i = 11) (h1 : 0 ≤ i) [NeZero i.toNat] :
+    Function.Surjective ((StableStem.castHom (k' := i) (by omega)).comp (JSuspension.stableJHom i.toNat)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: j_so_surjective
+
 end AtlasOfSpheres.Maps

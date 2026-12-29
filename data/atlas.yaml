@@ -11331,6 +11331,7 @@ rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    lean_weaker: 'It is about $\mathrm{ko}$ and $\mathrm{ku}$ only; $\mathrm{tmf}$ has no definition in Lean.'
     added: '2026-12-26'
   - id: ko_zero
     atlas: classical_spectra
@@ -13540,6 +13541,7 @@ map_rules:
       date: '2026-12-17'
       note: >-
         Adams, pp. 21–22, read on the page images of the journal version.
+    lean_weaker: 'It does not say that the image is a direct summand.'
     added: '2026-12-17'
   - id: j_so_surjective
     title: J on the stable group $\operatorname{SO}$ is onto in degrees 1, 3, 7 and 11 (Adams)
@@ -14245,6 +14247,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    lean_weaker: 'It does not say that the map is zero in the other positive degrees.'
     added: '2026-12-26'
   - id: unit_ku_zero_stem
     title: 'The unit map to $\mathrm{ku}$ in degree $0$'
@@ -14263,6 +14266,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    lean_weaker: 'It says only that the map is bijective in degree 0, not that it is a ring homomorphism or that it is zero in positive degrees.'
     added: '2026-12-26'
   - id: unit_tmf_low
     title: 'The unit map to $\mathrm{tmf}$ is an isomorphism in degrees $0$ to $6$'
@@ -14364,6 +14368,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages of the authors' preliminary version, whose page numbers are cited. The book gives the images 2-locally; the integral statement follows from the exact sequence.
+    lean_weaker: 'It does not say that the map is zero in the degrees not divisible by 4.'
     added: '2026-12-26'
   - id: complexification_injective
     title: '$\pi_{8j+4}(\mathrm{ko})\to\pi_{8j+4}(\mathrm{ku})$ is one-to-one'
@@ -14402,6 +14407,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    lean_weaker: 'It says that the image lies in $2\pi_{8j+4}(\mathrm{ku})$, not that it is all of it.'
     added: '2026-12-26'
     image_in: {multiple: 2}
   - id: tmf_to_ko_onto
@@ -14442,6 +14448,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages. Ravenel's theorem is about $L_1S^0$, whose finite groups in degrees other than $-2$ are those of $L_{K(1)}S^0$. For the degrees in which the cokernel lies see `ravenel_1984_8_15_cokernel_dimensions`.
+    lean_weaker: 'It does not say that $\eta$ maps to an element that is not zero in $\pi_1(\mathrm{KO})$.'
     added: '2026-12-26'
   - id: unit_k1_2_onto
     title: 'The unit map to the $K(1)$-local sphere at $p=2$ is split onto in degrees $k\geq2$'
@@ -14481,6 +14488,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages.
+    lean_weaker: 'It says only that the map is one-to-one, not that it is the unital inclusion $\mathbb{Z}\to\mathbb{Z}_3$.'
     added: '2026-12-26'
   - id: unit_k1_3_onto
     title: 'The unit map to the $K(1)$-local sphere at $p=3$ is split onto in positive degrees'
@@ -14501,6 +14509,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages. The step from Bousfield's $j_{(p)}$ to the $K(1)$-local sphere is ours: $\pi_m(j_{(p)})\to\pi_m(J_{(p)})$ is an isomorphism for $m\geq2$ at $p=2$ and for $m\geq1$ at odd $p$, by the two triangles; the $K(1)$-localization is the $p$-completion of the localization at $K$-theory with coefficients $\mathbb{Z}_{(p)}$ (Propositions 2.5 and 2.11, pp. 262–263), and it does not change the finite groups in positive degrees.
+    lean_weaker: 'It says that the map has a section, not that its restriction to the $3$-primary part of the image of $J$ is an isomorphism.'
     added: '2026-12-26'
   - id: unit_k1_5_zero_stem
     title: 'The unit map to the $K(1)$-local sphere at $p=5$ in degree $0$'
@@ -14520,6 +14529,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages.
+    lean_weaker: 'It says only that the map is one-to-one, not that it is the unital inclusion $\mathbb{Z}\to\mathbb{Z}_5$.'
     added: '2026-12-26'
   - id: unit_k1_5_onto
     title: 'The unit map to the $K(1)$-local sphere at $p=5$ is split onto in positive degrees'
@@ -14540,6 +14550,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages. The step from Bousfield's $j_{(p)}$ to the $K(1)$-local sphere is ours: $\pi_m(j_{(p)})\to\pi_m(J_{(p)})$ is an isomorphism for $m\geq2$ at $p=2$ and for $m\geq1$ at odd $p$, by the two triangles; the $K(1)$-localization is the $p$-completion of the localization at $K$-theory with coefficients $\mathbb{Z}_{(p)}$ (Propositions 2.5 and 2.11, pp. 262–263), and it does not change the finite groups in positive degrees.
+    lean_weaker: 'It says that the map has a section, not that its restriction to the $5$-primary part of the image of $J$ is an isomorphism.'
     added: '2026-12-26'
   - id: unit_k1_7_zero_stem
     title: 'The unit map to the $K(1)$-local sphere at $p=7$ in degree $0$'
@@ -14559,6 +14570,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages.
+    lean_weaker: 'It says only that the map is one-to-one, not that it is the unital inclusion $\mathbb{Z}\to\mathbb{Z}_7$.'
     added: '2026-12-26'
   - id: unit_k1_7_onto
     title: 'The unit map to the $K(1)$-local sphere at $p=7$ is split onto in positive degrees'
@@ -14579,6 +14591,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages. The step from Bousfield's $j_{(p)}$ to the $K(1)$-local sphere is ours: $\pi_m(j_{(p)})\to\pi_m(J_{(p)})$ is an isomorphism for $m\geq2$ at $p=2$ and for $m\geq1$ at odd $p$, by the two triangles; the $K(1)$-localization is the $p$-completion of the localization at $K$-theory with coefficients $\mathbb{Z}_{(p)}$ (Propositions 2.5 and 2.11, pp. 262–263), and it does not change the finite groups in positive degrees.
+    lean_weaker: 'It says that the map has a section, not that its restriction to the $7$-primary part of the image of $J$ is an isomorphism.'
     added: '2026-12-26'
   - id: metastable_stabilization_iso
     title: Four families of unstable groups that are already stable
@@ -52861,6 +52874,7 @@ tables:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages. At $p=2$ the group $\pi_0$ is compared with $\mathbb{Z}_{(2)}\oplus\mathbb{Z}/2$, the group of the localization at $K$ in Bousfield, Corollary 4.5 (p. 269).
+    lean_weaker: 'It is about the primes 2, 3, 5 and 7, not about every prime.'
     added: '2026-12-26'
     cells:
       - {target: {e: 102}, source: {k: -1}, value: {latex: '\mathbb{Z}_2', plain: 'Z_2'}}

@@ -53,6 +53,19 @@ the list: there the text often names generators too, but the statement gives the
 **The text says that an extension does not split, Lean says only that the group is an extension**, as the value in the data does: `mexc_e6_pi5_low`, `mexc_f4_pi4_low`, `s_p_2_first_stem_low`, `msl_second_unstable_{wm2,low}_{even_not_8,5_mod_8}` (the first three found on 2026-12-27
 when they got their statements; the other extensions of the atlas were not gone through). A faithful statement needs "no exact sequence with these ends and this middle has a section".
 
+**ko, ku and the $K(1)$-local sphere, and the stable $J$** (packages 9 and 10 of `lean-missing-statements.md`, 2026-12-29).
+
+| Items | What Lean leaves out | A faithful statement needs |
+|---|---|---|
+| `spectra_connective` | tmf | the spectrum tmf |
+| `complexification_twice` | that the image is all of $2\pi_{8j+4}(\mathrm{ku})$ | can be said now: the image has index 2; the property `image_in` of a map rule only means "lies in" |
+| `k1_free_degrees` | the primes $p\geq11$ | can be said now, as a family over $p$; a table has single cells |
+| `unit_ko_mu`, `unit_ku_zero_stem`, `complexification_iso` | that the map is zero in the other degrees | can be said now, as further map rules |
+| `unit_ku_zero_stem`, `unit_k1_{3,5,7}_zero_stem` | that the map is a homomorphism of unital rings | the products on these spectra |
+| `unit_k1_2_low` | that $\eta$ is not zero in $\pi_1(\mathrm{KO})$ | the map $L_{K(1)}\mathbb{S}\to\mathrm{KO}^\wedge_2$ |
+| `unit_k1_{3,5,7}_onto` | that the $p$-primary image of $J$ is mapped isomorphically | can be said now, with `JSuspension.stableJHom` |
+| `j_so_injective` | that the image is a direct summand | can be said now: a homomorphism back |
+
 **The items with the sheaves $\mathbf{H}^{s,w}$ of motivic cohomology** (package 7 of `lean-missing-statements.md`, 2026-12-28). All 114 statements mean their item only through Suslin's theorem that Grayson's complexes are
 Suslin–Voevodsky's (SPEC §5.1.3); this is said here and in SPEC, not at each item. Besides, 44 entries and families and one table have texts that say more than Lean, and carry a note: that extensions do not split (as above); that $\mathbf{H}^{s,w}$, $s\le0$, is
 uniquely divisible, or divisible; that a Whitehead square generates a layer (`pi_5_s_6_3_weight_{0,1}`); that a projection is the stabilization map (`mspin_second_unstable_even_rank_*_low`); that the isomorphisms come from one map

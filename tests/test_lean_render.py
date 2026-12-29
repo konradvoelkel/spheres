@@ -831,7 +831,7 @@ def test_pi_0_is_not_a_group() -> None:
 @pytest.mark.parametrize(("map_kind", "fk"), sorted(MAPS))
 def test_affine_reproduces_the_map(map_kind: str, fk: str) -> None:
     tk = MAPS[(map_kind, fk)][0]
-    # maps of single groups have no formula in n; the stable J-homomorphism has no Lean definition yet
+    # maps of single groups have no formula in n; the stable J-homomorphism starts from n = ∞ alone
     # that of Sp halves the size of the matrices, which is not affine
     if (
         (map_kind, fk) in SINGLE_GROUPS

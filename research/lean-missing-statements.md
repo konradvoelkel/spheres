@@ -97,16 +97,20 @@ Built on 2026-12-28; SPEC §5.1 has the definition. The generator now counts 815
 - **Weaker than the entry:** `msl_second_unstable_wm2_even_not_8`, `_5_mod_8` and the same two of `msl_second_unstable_low` do not say that the extensions do not split. `mexc_g2_pi2` leaves out the epimorphism $K^M_4/3\to\mathbf{S}_4/3$, and has $\mathbf{S}_4$ only as a cokernel. `mspin_pi2` is about finite $n$.
 - **Left:** the four items with `Klow`, which need pieces of the motivic spectral sequence; package 7 gives its sheaves, not the spectral sequence.
 
-### 9. $KO$, $KU$ and the $K(1)$-local sphere (35)
+### 9. ko, ku and the $K(1)$-local sphere (35, done)
 
-- **Items:** `ko_*`, `ku_*`, `complexification_*`, `spectra_connective`, `k1_*` and the maps `unit_ko_*`, `unit_ku_*`, `unit_k1_*`.
-- **Missing:** the spectra. TauCeti has symmetric spectra, Ω-spectra and topological $K$-theory of compact spaces, but no spectrum $KO$. The groups can be defined without one: $\pi_k(ko)=\widetilde{KO}(S^k)$ for $k\ge0$. The $K(1)$-local sphere is the fibre of $\psi^g-1$ on $KO_2$ or $KU_p$; that this fibre is the localization is a theorem and would have to be a named hypothesis. The unit maps can be given by the $e$- and $d$-invariants or by a ring spectrum; the second is honest.
-- **How to see that it is right:** $\pi_0$ and $\pi_1$ by hand, and the Bott map.
+Built on 2026-12-29; SPEC §5.1.1 has the definitions.
 
-### 10. Maps after completion, and the stable $J$ (16)
+- **The definitions:** spectra, not the groups $\widetilde{KO}(S^k)$, because the unit maps need them. ko and ku by Segal's orthogonal lines with labels in a sphere; the $K(1)$-local sphere by its universal property. The fibre of $\psi^g-1$, which this plan had asked for, is not needed, and no theorem has to be assumed.
+- **Proved:** the sphere spectrum has the stable stems as homotopy groups; the groups of the $K(1)$-local sphere and the unit map do not depend on the localization chosen.
+- **Not proved:** that a localization exists (Bousfield), Bott periodicity, and every homotopy group.
+- **Weaker than the entry:** `spectra_connective`, which leaves out tmf, and those listed in [lean-weaker-statements.md](lean-weaker-statements.md).
+- **Not in this plan:** the items of the atlas of motivic spectra ($\mathbf{kq}$, $\mathbf{kgl}$), which are newer; they have no statement.
+
+### 10. Maps after completion (14), and the stable $J$ (2, done)
 
 - **Items:** `dugger_isaksen_*`, `heller_ormsby_p_complete_*`, `bgi_*`, `stahn_tau_local_betti_*`, `gheorghe_isaksen_tau_local_betti` (14); `j_so_injective`, `j_so_surjective`.
-- **Missing:** a map between completions that exist on both sides, and $\tau$ for the four τ-local ones. For $J$, only the place of `JStableHom.lean` in the generated statements.
+- **Missing:** a map between completions that exist on both sides, and $\tau$ for the four τ-local ones. `j_so_injective` and `j_so_surjective` are stated with `JSuspension.stableJHom` (2026-12-29).
 - **Risk:** completion is not a tensor product in general. The sphere has to be completed, not its homotopy groups.
 
 ### 11. Single symbols (6)

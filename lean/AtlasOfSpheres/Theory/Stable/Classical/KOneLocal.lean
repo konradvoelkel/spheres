@@ -58,8 +58,8 @@ non-trivial map from an acyclic object. For this the periodic spectrum is needed
 ## References
 
 * A. K. Bousfield, _The localization of spectra with respect to homology_, Topology 18 (1979):
-  the localization at K-theory with coefficients (Theorem 4.3 and Corollary 4.7, read for the
-  atlas, `docs/VERIFICATION.md`, not again for this file).
+  the localization at K-theory (pp. 267–269, read for the atlas, `docs/VERIFICATION.md`, not again
+  for this file).
 * M. F. Atiyah, _K-theory_, Benjamin, 1967: the Bott class as the line bundle of `S²` minus the
   trivial one. Not read for this file, so without a locator.
 -/
@@ -357,7 +357,7 @@ def mooreStructure (p : ℕ) (E : ClassicalSpectrum) (i : ℕ) :
       (continuous_snd.comp continuous_fst)
 
 /-- *The spectrum of based maps from the Moore space* `S¹ ∪ₚ D²` to `E`: up to a shift, `E` with
-coefficients modulo `p`. -/
+coefficients modulo `p`, for `p ≥ 1`. -/
 def mooreCotensor (p : ℕ) (E : ClassicalSpectrum) : ClassicalSpectrum :=
   ClassicalSpectrum.ofCylinder (fun i ↦ mooreMaps p (E.obj i)) (mooreStructure p E)
     (fun i _ ↦ Subtype.ext (ContinuousMap.ext fun _ ↦
@@ -368,7 +368,7 @@ def mooreCotensor (p : ℕ) (E : ClassicalSpectrum) : ClassicalSpectrum :=
       (congrArg (E.σ i).toContinuousMap (ReducedSuspension.mk_basepoint _)).trans
         (E.σ i).map_basepoint))
 
-/-- *Periodic K-theory modulo `p`*, `KU/p ∨ ΣKU/p` up to a shift, in the stable homotopy
+/-- *Periodic K-theory modulo `p`* for `p ≥ 1`, `KU/p ∨ ΣKU/p` up to a shift, in the stable homotopy
 category. -/
 def modPK (p : ℕ) : ClassicalSpectrum.SH :=
   ClassicalSpectrum.toSH.obj (mooreCotensor p periodicK)

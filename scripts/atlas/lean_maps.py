@@ -67,7 +67,7 @@ def affine(
     line through its points."""
     if fk in GROUPS and map_kind == "stable_j_homomorphism":
         raise Unexpressible(
-            "the stable J-homomorphism has no Lean definition yet", "map"
+            "the stable J-homomorphism starts from the row n = ∞ alone", "map"
         )
     FK = KINDS[fk]
     names = [*FK.target, *FK.source]
@@ -281,6 +281,20 @@ def _own_statement(
     return PROPERTY[mr.property].format(f=f)
 
 
+def _one_row(
+    mr: MapRule, map_kind: str, fk: str
+) -> tuple[str, tuple[dict[str, str], dict[str, str]] | None]:
+    """The rule's condition and, for a map out of one row of its atlas, the indices of the target: a map between two
+    spectra, which keeps the degree, and the stable J, π_i(SO) → π^s_i."""
+    if fk == "classical_spectra" and map_kind in RING_MAPS:
+        e, f = RING_MAPS[map_kind]
+        same = {n: n for n in KINDS[fk].source}
+        return f"e == {e} and {mr.where}", ({"e": str(f)}, same)
+    if map_kind == "stable_j_homomorphism":
+        return f"n >= 1000 and ({mr.where})", ({}, {"k": "i"})
+    return mr.where, None
+
+
 def map_statement(
     dom: Domain, mr: MapRule, ctx: Ctx, binder: str
 ) -> tuple[str, str, list[str]]:
@@ -294,8 +308,7 @@ def map_statement(
     one = (fk == "exceptional" or m.id in ONE_GROUP) and re.fullmatch(
         r"n == (\d+)(?: and (.+))?", mr.where
     )
-    ring = RING_MAPS.get(m.kind) if fk == "classical_spectra" else None
-    where = f"e == {ring[0]} and {mr.where}" if ring else mr.where
+    where, target = _one_row(mr, m.kind, fk)
     names, t, s = quantify(fk, (one[2] or "") if one else where, ctx)
     if one:  # a map out of one group: its number is no variable
         names.remove("n")
@@ -308,10 +321,7 @@ def map_statement(
     if own:
         return own, binder, names
     a, comm = _source_cell(mr, m.id, fk, t, s, ctx)
-    if ring:  # a map between two spectra, which keeps the degree
-        tt, ss = {"e": str(ring[1])}, {n: n for n in KINDS[fk].source}
-    else:
-        tt, ss = affine(m.kind, fk, tk, single=m.id in MAP_TERMS)
+    tt, ss = target or affine(m.kind, fk, tk, single=m.id in MAP_TERMS)
     ranks = RANKS.get((m.kind, fk))
     if one and ranks is not None and int(one[1]) in ranks:
         tt["n"] = str(ranks[int(one[1])])
@@ -743,6 +753,17 @@ def _j_homomorphism(a: str, b: str) -> str | None:
     return None
 
 
+def _stable_j(a: str, b: str) -> str | None:
+    """`JSuspension.stableJHom` (JStableHom.lean), πᵢ(SO) → πˢᵢ, for a natural number i."""
+    src = re.fullmatch(rf"Additive \(SOStablePi {_ARG}\)", a)
+    if src is None or not b.startswith("StableStem "):
+        return None
+    k = b.removeprefix("StableStem ")
+    if src[1] != f"{k}.toNat":
+        return None
+    return f"(StableStem.castHom (k' := {k}){OMEGA}).comp (JSuspension.stableJHom {src[1]})"
+
+
 def _spin_cover_sp(a: str, b: str) -> str | None:
     """`spinCoverSp` (SpinCover.lean), πᵢ(Sp(n)) → πᵢ(SO(m)) for (n, m) = (1, 3) and (2, 5)."""
     src = re.fullmatch(rf"Additive \(CompactSpPi {_ARG} {_ARG}\)", a)
@@ -818,6 +839,7 @@ MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
     "eval_su": _evaluation,
     "eval_sp": _evaluation,
     "j_homomorphism": _j_homomorphism,
+    "j_stable": _stable_j,
     "stab_su": _stab_group("SUPi", "SUStablePi", "stabSU"),
     "stab_so": _stab_group("SOPi", "SOStablePi", "stabSO"),
     "stab_sp": _stab_group("CompactSpPi", "SpStablePi", "stabSp"),

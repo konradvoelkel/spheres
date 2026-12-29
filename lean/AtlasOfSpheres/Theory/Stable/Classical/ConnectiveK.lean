@@ -9,7 +9,7 @@ import Mathlib.Topology.ContinuousMap.Compact
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Let `𝕜` be `ℝ` or `ℂ` and `X` a compact space. A homomorphism of real star algebras
+Let `𝕜` be `ℝ` or `ℂ` and `X` a compact Hausdorff space. A homomorphism of real star algebras
 `φ : C(X, ℝ) → M_N(𝕜)` is the same as a decomposition of `𝕜ᴺ` into pairwise orthogonal subspaces
 labelled by finitely many points of `X`: the common eigenspaces of the commuting self-adjoint
 matrices `φ(f)`. We write `LabelledSplittings 𝕜 N X` for the space of these homomorphisms, with the

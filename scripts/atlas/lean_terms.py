@@ -360,7 +360,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "exceptional": "an exceptional group has no Lean definition",
     "c2_group": "the compact groups with an involution have no Lean definition",
     "spin": "the split spin groups have no Lean definition",
-    "spectrum": "the spectra ko, ku, tmf, kq, kgl and the K(1)-local sphere have no Lean definition",
+    "spectrum": "the spectra tmf, kq and kgl have no Lean definition",
     "other": "other",
 }
 
@@ -581,7 +581,9 @@ def zexpr(i: Ix) -> str:
 
 
 # a whole index that is a call of one of NAT_FUNCS, as `lean_expr` renders it (the outer parentheses stripped)
-NAT_CALL = re.compile(rf"((?:{'|'.join([*NAT_FUNCS.values(), 'primePart'])}) .+) : ℤ")
+NAT_CALL = re.compile(
+    rf"((?:{'|'.join([*NAT_FUNCS.values(), 'primePart'])}) .+) : ℤ"
+)
 
 
 @deal.post(_balanced)
@@ -776,9 +778,7 @@ def above_k1(e: str, facts: list[str]) -> bool:
     f = eval(  # comparisons over the two indices only (checked above)
         f"lambda {e}, k: ({' and '.join(src)})", {"__builtins__": {}}
     )
-    return not any(
-        f(n, k) for n in range(K1_LOCAL + 1) for k in range(-24, 25)
-    )
+    return not any(f(n, k) for n in range(K1_LOCAL + 1) for k in range(-24, 25))
 
 
 def _classical_spectra(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
@@ -791,7 +791,9 @@ def _classical_spectra(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
         return f"{'KoPi' if e == 1 else 'KuPi'} {k}", True
     if isinstance(e, int):
         if e <= K1_LOCAL:
-            raise Unexpressible("this spectrum has no Lean definition", "spectrum")
+            raise Unexpressible(
+                "this spectrum has no Lean definition", "spectrum"
+            )
         ctx.complete = e - K1_LOCAL
         p = str(ctx.complete)
     elif hit := _K1_PRIME.fullmatch(e.e):
@@ -810,7 +812,7 @@ def _classical_spectra(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
 
 
 def _no_spectrum(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
-    """π_k of a spectrum other than the sphere, which has no Lean definition yet (SPEC §13.40)."""
+    """π_{s,w} of kq or kgl, which has no Lean definition yet (SPEC §13.62)."""
     raise Unexpressible("this spectrum has no Lean definition", "spectrum")
 
 

@@ -263,7 +263,7 @@ constant; comparisons, also chained; `and`, `or`, `not`; and these functions, `p
 | `adams_m(k)` | Adams' $m(2s)$ for the stem $k=4s-1$, the denominator of $B_{2s}/4s$ (24, 240, 504, 480, 264 for $k=3,7,11,15,19$; J(X) IV); an error for other $k$ and above 2003 | `adamsM k` |
 | `landweber_b(n)` | Landweber's $b_n$ (Ann. of Math. 89, 1969, §2): with $a_n=2^{\theta(n)}$, $\theta(n)=\#\{0<k<n: k\equiv0,1,2,4 \bmod 8\}$, it is $2a_n$, or $4a_n$ for $4\mid n$; for $n\leq2000$ | none |
 | `two_part(n)` | the largest power of 2 dividing $n$ | `twoPart n` |
-| `prime_part(p, n)` | the largest power of $p$ dividing $n$, for $n\neq0$ | none |
+| `prime_part(p, n)` | the largest power of $p$ dividing $n$, for $n\neq0$ | `primePart p n` |
 | `is_prime(n)` | false below 2 | `Nat.Prime (Int.toNat n)` |
 | `factorial(n)` | $n!$, for $0\le n\le1000$ | `factorialZ n` |
 | `gcd24(n)` | $\gcd(n,24)$ | `gcd24 n` |
@@ -573,6 +573,14 @@ without a folder is in the folder last named.
   codegeneracies and does not use them); that its groups are $\pi_i\otimes\mathbb{Z}_\ell$ (the map rule `bousfield_kan_completion` states it); any link to the étale
   homotopy type of schemes.
 
+- **Classical spectra** (`Theory/Stable/Classical/ClassicalSpectrum.lean`): sequential spectra of based spaces for TauCeti's reduced suspension, their homotopy groups for every integer, and `ClassicalSpectrum.SH`, the localization
+  at the maps that are isomorphisms on all of them. **Proved**: the homotopy groups of the sphere spectrum are the stable stems (`stemToSphere_bijective`).
+- **ko and ku** (`ConnectiveK.lean`): the $n$-th space is the space of star homomorphisms from $C(S^n,\mathbb{R})$ to the $n\times n$ matrices over $\mathbb{R}$ or $\mathbb{C}$, that is, of $n$ dimensions split into orthogonal lines with labels in $S^n$ (after Segal). The unit
+  maps and complexification are explicit. **Not proved**: that these are the connective covers of $KO$ and $KU$; any homotopy group.
+- **The $K(1)$-local sphere** (`KOneLocal.lean`): `KOneLocalSphere p` is the type of the reflections of the sphere, in `ClassicalSpectrum.SH`, to the objects that receive only the zero map from every $KU/p$-acyclic object. An object is acyclic if it has only the zero map to
+  $KU/p\vee\Sigma KU/p$, a spectrum made of unitary groups, their loops, an explicit Bott map and a Moore space. A statement is about every such reflection. **Proved**: homotopy groups and unit map do not depend on the reflection. **Not proved**: that one exists
+  (Bousfield); Bott periodicity; that acyclic for cohomology and for homology in $KU/p$ is the same.
+
 #### 5.1.2 $C_2$-equivariant groups
 
 All files are in `Theory/Equivariant/`. $C_2$ is `ℤˣ`; the representation sphere $S^{m+n\sigma}$ is `RepSphere m n`, a unit sphere with $-1$ acting on $n$ coordinates.
@@ -868,7 +876,7 @@ The list with what a faithful statement needs: `research/lean-weaker-statements.
 
 **Bases, families, rules.**
 - A base becomes hypotheses on $k$; $\mathbb{F}_q$ carries `ringChar k ≠ 2` ($q$ is odd). A requirement without a Lean rendering leaves the item without a statement (category `requirement`) instead of being dropped.
-- Families and rules are quantified over their parameters, with `where` as a hypothesis. `adams_m`, `two_part`, `factorial`, `gcd24` are `adamsM`, `twoPart`, `factorialZ`, `gcd24`; another function has no statement (category `expression`).
+- Families and rules are quantified over their parameters, with `where` as a hypothesis. `adams_m`, `two_part`, `factorial`, `gcd24`, `prime_part` are `adamsM`, `twoPart`, `factorialZ`, `gcd24`, `primePart`; another function has no statement (category `expression`).
 - A vanishing rule states the value $0$ on its region; an isomorphism rule the isomorphism of two cells. **Exponent** and **direct-sum rules**: §2.4.1, §2.4.2; at the level of sheaves a direct-sum rule has no statement, and an exponent rule only with an unnamed bound.
 - **Map rules** state one property of the map: bijective, injective, surjective, split surjective (with a uniquely divisible kernel, `UniquelyDivisible`, where the text says so: `lean_maps.DIVISIBLE_KERNEL`), non-zero, image contained in $nB$, or a completion (the map induces $A\otimes\mathbb{Z}_\ell\cong B$). A map out of a cell that may be only a set (`motivicStabSet`, `motivicComplexSet`, `c2Stab`, the maps between split groups) is a function and is stated only as bijective, injective or surjective. A rule with a qualifier, or with a
   map that has no Lean definition between its cells, has no statement (categories `qualifier`, `map`).
@@ -1853,7 +1861,7 @@ The atlases of spectra other than the sphere stand under a heading of their own,
 - **The $K(1)$-local sphere** $L_{K(1)}\mathbb{S}$ is not $L_{E(1)}\mathbb{S}$, which is not in the atlas: in degrees $0,-1,-2$ the first has $\mathbb{Z}_p$ (at 2 also $\mathbb{Z}/2$), $\mathbb{Z}_p$, $0$ and the second $\mathbb{Z}_{(p)}$ (at 2 also $\mathbb{Z}/2$), $0$, $\mathbb{Q}/\mathbb{Z}_{(p)}$. The other groups agree. The values are
   families over all degrees, negative ones too, and those at odd primes families over $p$; the infinite groups are the table `k1_free_degrees`. They stand over the base `integral` without a localization, since the spectrum is $p$-complete itself: `kinds.complete_at` gives the prime, and E035 allows $\mathbb{Z}_p$ there. The tests compute the orders again from the fibre sequence with $\psi^r-1$ on KO.
 - **Maps.** One map kind per unit map (`unit_ko`, `unit_ku`, `unit_tmf`, `unit_k1_p`), because a map kind has one target per atlas; `complexification` (ko → ku) and `tmf_to_ko` stay within the atlas and are defined on one row. Every map rule has a source. The rules of a unit map say where it is an isomorphism, onto, split onto or not zero. The last gives a constraint, that the stem is not zero there, and never a value. The unit map to $L_{K(1)}\mathbb{S}$ is split onto in degrees $k\geq2$, and $k\geq1$ at odd primes: its target is the $v_1$-periodic part of the stem. The page of a stem $k\geq2$ names that part at 2, 3, 5 and 7 (`groups.mjs: periodicHtml`; Konrad, 2026-12-27).
-- **Lean.** These spectra have no definition in Lean, so their items have no statement (category `spectrum`).
+- **Lean.** ko, ku and the $K(1)$-local sphere are defined (§5.1.1); the rule `spectra_connective` is stated for ko and ku only and says so. tmf has no definition in Lean, so its items have no statement (category `spectrum`).
 - **The site.** The console has a row "Spectra" under the groups; the sign is that of the stable spheres. Names of rows are in small letters everywhere, since KO, KU and TMF are other spectra. `signs.isSphereAtlas` says which atlases the site counts as atlases of spheres.
 - **Over a field**: §13.62. Not built: the covers. Those of KGL are shifts of kgl, so a rule; for KQ rows or pages is open (K3).
 

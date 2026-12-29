@@ -9,6 +9,7 @@ import AtlasOfSpheres.Theory.Realization.ComplexRealizationSet
 import AtlasOfSpheres.Theory.Realization.StableRealization
 import AtlasOfSpheres.Theory.Realization.StableC2Realization
 import AtlasOfSpheres.Theory.Realization.CompactRetraction
+import AtlasOfSpheres.Theory.Groups.JStableHom
 import AtlasOfSpheres.Theory.Realization.SpinRetraction
 import AtlasOfSpheres.Theory.Realization.G2Retraction
 
