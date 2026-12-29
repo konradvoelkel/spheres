@@ -223,6 +223,15 @@ def combinations(ext: Ext, degree: tuple[int, int, int]) -> list[Class]:
 # the 2-primary homotopy brackets of data/atlas.yaml whose entries are classes of Ext, with what the atlas says detects them (no stem or
 # weight given: the program's own)
 ATLAS: list[Row] = [
+    # the two that the atlas concludes itself from Moss's theorem (notes of the stems 61 to 63 and 77 and 78)
+    (None, ("h4 * h4", "h0", "n"), 3, "h5 * n", ()),  # <theta_4, 2, {n}>
+    (
+        None,
+        ("h0^7 * h4", "h0", "h5 * h5"),
+        3,
+        "h0^7 * h4 * h6",
+        (),
+    ),  # <16 rho_15, 2, theta_5>
     (None, ("h2 * h2", "h0", "h1"), 2, "c0", ()),  # epsilon in <nu^2, 2, eta>
     (None, ("h1", "h2", "h1"), 2, "h2 * h2", ()),  # <eta, nu, eta> = nu^2
     (None, ("h0", "h1", "h0"), 2, "t * h1 * h1", ()),  # <2, eta, 2> = eta^2
