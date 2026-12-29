@@ -8762,6 +8762,22 @@ references:
       $\pi_3(\Sigma\mathbb{RP}^2)=\mathbb{Z}/4$ from three normal subgroups of a free group (pp. 2 and 16).
     read: >-
       Read as arXiv v1: pp. 2 and 16.
+  - id: IvanovMikhailovWu2018
+    type: article
+    authors: [Sergei O. Ivanov, Roman Mikhailov, Jie Wu]
+    title: Leibniz rule on higher pages of unstable spectral sequences
+    year: 2018
+    venue: Proceedings of the Edinburgh Mathematical Society
+    volume: '61'
+    pages: 265–282
+    arxiv: '1503.08314'
+    doi: 10.1017/S0013091517000220
+    contains: >-
+      The composition pairing on all pages of the lower central series spectral sequences of simplicial groups, and the
+      rule $d^r(a\odot\sigma b)=\pm d^ra\odot b+a\odot d^r\sigma b$, $\sigma$ the suspension (Theorem 3.2).
+    read: >-
+      Read as arXiv v3 (3 June 2015): all 15 pages, the proofs of §§2 and 3 with them.
+      The published version was not compared.
   - id: LiPanWu2023
     type: article
     authors: [Pengcheng Li, Jianzhong Pan, Jie Wu]
@@ -44612,9 +44628,9 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      **2-primary components, not the integral groups:** $\pi_{n+s}(S^n)\otimes\mathbb{Z}_{(2)}$ for $n=7,8,9$ and $s=49,50$. Baer gives a range for each order and not the groups. This is our conclusion, and nobody outside has refereed it. It takes a stable differential of Lin, Wang and Xu and the Leibniz rule for compositions as published; we have not read the proofs of either.
+      **2-primary components, not the integral groups:** $\pi_{n+s}(S^n)\otimes\mathbb{Z}_{(2)}$ for $n=7,8,9$ and $s=49,50$. Baer gives a range for each order and not the groups. This is our conclusion, and nobody outside has refereed it. It takes a stable differential of Lin, Wang and Xu as published, whose proof we have not checked, and the Leibniz rule for compositions of Ivanov, Mikhailov and Wu.
     sketch: >-
-      Places are (sphere, stem, Adams filtration) in the unstable Adams spectral sequence. Baer's page leaves two differentials $d_3$ open that matter here, on the class $x$ of $(7,50,6)$ and on the class $p$ of $(9,49,7)$. Both are decided by composing with the permanent class $\bar\kappa$. **$d_3x\neq0$:** on $E_2$, $x\circ\bar\kappa=E^2(\nu_5\circ w)$ for a class $w$ of $(8,67,9)$ over a stable class whose $d_3$ is not 0 (Lin, Wang and Xu). By naturality and the Leibniz rule $d_3(x\circ\bar\kappa)=b\circ\bar\kappa\neq0$ for a class $b$ of $(7,49,9)$, so $d_3x\neq0$. **$d_3p=0$:** $p\circ\bar\kappa$ is a composite of permanent classes, while the one other value $m$ of $d_3p$ has $m\circ\bar\kappa\neq0$ in $(9,68,14)$, which is no boundary of $d_2$. The orders and the extensions then follow from the page and from the maps $E$, $H$ and $P$ to the known groups next to it. Longer differentials do not occur, as the exact sequences already give these orders as lower bounds. On $S^8$, $\pi_i(S^8)\cong\pi_{i-1}(S^7)\oplus\pi_i(S^{15})$.
+      Places are (sphere, stem, Adams filtration) in the unstable Adams spectral sequence. Baer's page leaves two differentials $d_3$ open that matter here, on the class $x$ of $(7,50,6)$ and on the class $p$ of $(9,49,7)$. Both are decided by composing with the permanent class $\bar\kappa$. **$d_3x\neq0$:** on $E_2$, $x\circ\bar\kappa=\nu_7\circ E^2w$ for a class $w$ of $(8,67,9)$ over a stable class whose $d_3$ is not 0 (Lin, Wang and Xu). By naturality and the Leibniz rule $d_3(x\circ\bar\kappa)=\nu_7\circ E^2(d_3w)=b\circ\bar\kappa\neq0$ for a class $b$ of $(7,49,9)$. The left side is $d_3x\circ\bar\kappa$, so $d_3x\neq0$. **$d_3p=0$:** $p\circ\bar\kappa$ is a composite of permanent classes, while the one other value $m$ of $d_3p$ has $m\circ\bar\kappa\neq0$ in $(9,68,14)$, which is no boundary of $d_2$. The orders and the extensions then follow from the page and from the maps $E$, $H$ and $P$ to the known groups next to it. Longer differentials do not occur, as the exact sequences already give these orders as lower bounds. On $S^8$, $\pi_i(S^8)\cong\pi_{i-1}(S^7)\oplus\pi_i(S^{15})$.
     techniques:
       - {id: adams_spectral_sequence, role: primary}
       - {id: ehp_spectral_sequence, role: primary}
@@ -44622,7 +44638,8 @@ tables:
     citations:
       - {ref: Baer2026, locator: 'data set (Zenodo 10.5281/zenodo.22820890, v1.0.0)', note: 'the last page and the open differentials; our own program gives the same ranks where both decide'}
       - {ref: Baer2026, locator: 'Tables 2 to 5 (v1, pp. 14–17)', note: 'the ranges of the orders'}
-      - {ref: Baer2026, locator: 'Propositions 2.1 and 2.2 (v1, pp. 3–4)', note: 'naturality, and the Leibniz rule for compositions, which he takes from Bousfield–Kan and Ivanov–Mikhailov–Wu; the proofs there were not read'}
+      - {ref: Baer2026, locator: 'Propositions 2.1 and 2.2 (v1, pp. 3–4)', note: 'naturality, and the Leibniz rule for compositions'}
+      - {ref: IvanovMikhailovWu2018, locator: 'Theorem 3.2 and Example 3.3 (arXiv v3, pp. 9–10)', note: 'the Leibniz rule, with proof; that the pairing is at $p=2$ the composition on $E_2$ that we compute is classical and was not read there'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
@@ -77154,6 +77171,34 @@ errata:
     atlas_choice: 'The atlas uses the formula nowhere.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 3 of arXiv v1 read; the same in the published version, read 2026-12-28; found again on 2026-12-28 by a second instance that had not seen our claim'}
     added: '2026-12-27'
+  - id: imw_2018_leibniz_proof_indices
+    kind: misprint
+    title: 'Ivanov–Mikhailov–Wu, proof of Theorem 3.2: face indices and a letter'
+    statement: >-
+      In the last part of the proof, the Leibniz rule, the faces of the simplex of dimension $t+1$ are given as
+      $d_i=1$ for $1\leq i\leq t-1$ and as $d_t$ for the last one, and $a\odot d^r\sigma b$ is printed as
+      $a\odot d^r\sigma\beta$.
+    correction:
+      ref: IvanovMikhailovWu2018
+      place: 'proof of Theorem 3.2 (arXiv v3, p. 10)'
+      printed: '$1\leq i\leq t-1$, $d_t$, $a\odot d^r\sigma\beta$'
+      correct: '$1\leq i\leq t$, $d_{t+1}$, $a\odot d^r\sigma b$'
+    sources:
+      - {ref: IvanovMikhailovWu2018, locator: 'proof of Theorem 3.2 (arXiv v3, p. 10)', says: 'the indices and the letter as above'}
+      - {ref: IvanovMikhailovWu2018, locator: 'Lemma 2.9 (arXiv v3, p. 6)', says: 'the last face of $a\odot\tau\mathbf{s}x$, $x$ of dimension $m$, is $d_{m+1}$'}
+    about:
+      - {atlas: classical_unstable, target: {n: 7}, source: {i: 57}}
+    resolution:
+      state: resolved
+      text: >-
+        Misprints: a simplex of dimension $t+1$ has the faces $0$ to $t+1$, and Lemma 2.9, which the step uses, gives
+        the last one as $d_{t+1}$. The theorem is not affected.
+      by:
+        - {ref: IvanovMikhailovWu2018, locator: 'Lemma 2.9 (arXiv v3, p. 6)'}
+      basis: source
+    atlas_choice: 'The atlas uses the theorem as stated.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-29', note: 'p. 10 of arXiv v3 read on the page image; the published version was not compared'}
+    added: '2026-12-29'
   - id: kro_2020_zeta_factor
     kind: misprint
     title: 'Kylling–Röndigs–Østvær 2020: a power of 2 too many in (5.2)'

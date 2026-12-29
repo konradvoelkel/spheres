@@ -1342,3 +1342,7 @@ A second instance of Claude got the list of the products and the sources, with t
 
 The seven groups of `research/unstable-groups-plan.md` §23 were read by another instance than their author (§24 there). All hold, given the inputs named there; six of them rest on the Leibniz rule for compositions and on products beyond stem + filtration 76 that one program only has computed. Read for it: Baer's data set (Zenodo 10.5281/zenodo.22820890, v1.0.0), pages, maps and the rows of the differentials; the stable differentials of Lin, Wang and Xu as our program reads them. No paper was read anew. Nothing was entered into the atlas.
 
+## Log, 2026-12-29 (Claude, Opus 5.6): the Leibniz rule for unstable compositions
+
+Ivanov–Mikhailov–Wu, arXiv 1503.08314v3 (`dbcfc121b2549837`): all 15 pages, with the proofs of §§2 and 3; pp. 1, 9 and 10 on page images. Theorem 3.2 (p. 9), proof pp. 9–10, with Lemmas 2.5, 2.9 and 3.1; Example 3.3 (p. 10). Compared with our rule and its uses in `research/unstable-groups-plan.md` §25: the rule is covered; that the theorem's pairing is at 2 the composition that we compute, and convergence, are classical and were not read there. Not read: Bousfield–Kan 1973, the six authors of 1966, the published version. One misprint entered (`imw_2018_leibniz_proof_indices`). No level changed; `unstable_groups_s7_s8_s9_stems_49_50` cites the theorem.
+
