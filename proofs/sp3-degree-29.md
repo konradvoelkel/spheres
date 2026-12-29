@@ -10,15 +10,16 @@ Below dimension 34 the space $X$ is the quasi-projective space with one cell in 
 
 1. $\pi_{29}(\operatorname{Sp}(3))\cong\mathbb{Z}/2\oplus\pi_{30}(X)$ (Morisugi 1987, Proposition 3.1, p. 372; read as printed, its proof not).
 2. $\pi_{30}(X)$ has order $2^4$, the image of $i\colon\pi_{30}(S^{15})\to\pi_{30}(X)$ is $\langle i\rho_{15}\rangle\cong\mathbb{Z}/4$, and $\pi_{30}(Y)$ is stable
-   (the item `sp3_degree_29_two_part_order`, which rests on Lundell's $\pi_{28}(\operatorname{Sp}(3))$, $\pi_{28}(\operatorname{Sp}(4))$).
+   (the order part of the item `sp3_degree_29_two_part_order`, which rests on Lundell's $\pi_{28}(\operatorname{Sp}(3))$, $\pi_{28}(\operatorname{Sp}(4))$ and the order $2^6$ of
+   $\pi_{29}(\operatorname{Sp}(4))$, and on $\Delta(\eta_{15}\kappa_{16})=0$ and $\Delta\rho_{15}$ of order 4).
 3. $\pi_{29}(S^{15})=\mathbb{Z}/4\,\sigma_{15}^2\oplus\mathbb{Z}/2\,\kappa_{15}$; stably $\sigma^2$ has order 2 and Adams filtration 2 ($h_3^2$), and $\kappa$ has filtration 4 ($d_0$) (Toda, Theorem 10.3, as recorded in the atlas; not reread here).
 
 It follows from 2 that $\ker\partial\subset\pi_{30}(Y)$ has order $2^4/4=4$.
 
 ## 2. The numbers from $J$-homology
 
-$J$ is the fibre of $\psi^3-1$ on $KO$. For the cells $4j+3$ with $a\le j\le b$ write $J_{30}(a,b)$; its torsion is the cokernel computed in the test, on the dual basis $f_j$
-of the basis $e_j=(L-L^{-1})(L+L^{-1}-2)^j$ of $K^1$. Write $f_j$ for the generator of $KO$ there: the element dual to $e_j$ for $j$ odd, twice it for $j$ even. So
+$J$ is the fibre of $\psi^3-1$ on $KO$. For the cells $4j+3$ with $a\le j\le b$ write $J_{30}(a,b)$; its torsion is the cokernel computed in the test, on the basis of $KO$ described next,
+made from the basis $e_j=(L-L^{-1})(L+L^{-1}-2)^j$ of $K^1$. Write $f_j$ for the generator of $KO$ there: the element dual to $e_j$ for $j$ odd, twice it for $j$ even. So
 $f_3,\dots,f_7$ belong to the cells $15,\dots,31$, and the doubled ones are those of the cells 19 and 27. The Hurewicz map
 $h\colon\pi_{30}\to J_{30}$ commutes with the maps of cells.
 
@@ -44,7 +45,8 @@ filtration 3: this class is not zero in $\operatorname{Ext}$ (the cell 27 has no
 filtration $\le1$. So $\bar w$ has filtration exactly 1.
 
 **(3)** The only class of filtration 1 in $\operatorname{Ext}$ of $Y$ in stem 30 is $h_3$ on the cell 23: the cell 19 (stem 11) and the cell 31 (stem $-1$) have none, and
-$h_2$ on the cell 27 does not lift, its boundary $h_2^2$ on the cell 23 not being zero. It detects $\tilde\sigma$, and by (2) also $w$. So $w-\tilde\sigma$ has filtration $\ge2$.
+$h_2$ on the cell 27 does not lift, its boundary $h_2^2$ on the cell 23 not being zero. It detects $\tilde\sigma$. On the cells $19,23,27$ it is also the only class of filtration 1 in stem 30; there $w$ has filtration 1 by (2), and the class stays
+nonzero in $Y$ because $\mathrm{Sq}^8x_{23}=0$. So it detects $w$ too, and $w-\tilde\sigma$ has filtration $\ge2$.
 
 **(4) $\partial(2w-2\tilde\sigma)=0$.** The restriction $H^*(X)\to H^*(S^{15})$ is onto, so $\partial$ raises the Adams filtration. Hence $\partial(w-\tilde\sigma)=a\sigma_{15}^2+b\kappa_{15}$
 has stably filtration $\ge3$, which forces $a$ to be even by 1.3. So $\partial(2w-2\tilde\sigma)=2a\,\sigma_{15}^2+2b\,\kappa_{15}=0$.
@@ -61,3 +63,6 @@ The numbers of §2 came out the same with $\psi^5$ in place of $\psi^3$.
 A second reading of this note (another instance of Claude, 2026-12-29) rebuilt the lattice from $KO$ of $\mathbb{H}P^\infty$, confirmed (a) to (d) with $\psi^3$ and $\psi^5$ and the
 classes of (2) and (3) with a resolution of its own, and found one false statement, in (1), which is repaired above. It did not check Lundell's groups or the inputs of §1
 beyond Morisugi's statement. It also found that the sequence of $\operatorname{Sp}(3)\to\operatorname{Sp}(4)\to S^{15}$ cannot tell the two candidates apart.
+
+A third reader (a new instance, 2026-12-29), given §§1–3 without this section and asked to refute them, found that they hold, with $J$ computed from the Chern character and a
+resolution of its own. They asked for the link from (2) to (3) and the full list of inputs in 1.2, both now written out.
