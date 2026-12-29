@@ -1361,3 +1361,7 @@ Ivanov–Mikhailov–Wu, arXiv 1503.08314v3 (`dbcfc121b2549837`): all 15 pages, 
 - **Read for this**: nothing new by the first session; the citations are those of the entries for $\operatorname{Sp}_6$, at the same locators. The reader redid the $E_2$ page from Röndigs–Østvær (1311.5833v2), Theorems 4.18 and 5.5.
 - **Not read**: the proofs in the sources.
 - **Test** (`tests/test_sp_lower_weights.py`): the closed formulas against every entry of the atlas in these weights, among them the 13 for $m=2,3$ that were derived weight by weight. It is no evidence for the pieces those entries do not contain.
+
+## Erratum `behrens_2012_lemma_a_4_1` (2026-12-29)
+
+- **Behrens**, arXiv 1009.1125v2, Lemma A.4.1: the step on p. 84 where a lift of $y$ is concluded from $p_*(y')=0$ on the $E^\alpha$-page (text layer). **Ma**, arXiv 2309.14650v3: §1 (p. 1); all 13 pages read by a second agent, the proofs not checked step by step. Found through the note on Behrens in zbMATH Open. **Not seen:** the printed Memoir, Ma's journal version.
