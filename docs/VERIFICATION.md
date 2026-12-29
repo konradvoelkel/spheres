@@ -1365,3 +1365,9 @@ Ivanov–Mikhailov–Wu, arXiv 1503.08314v3 (`dbcfc121b2549837`): all 15 pages, 
 ## Erratum `behrens_2012_lemma_a_4_1` (2026-12-29)
 
 - **Behrens**, arXiv 1009.1125v2, Lemma A.4.1: the step on p. 84 where a lift of $y$ is concluded from $p_*(y')=0$ on the $E^\alpha$-page (text layer). **Ma**, arXiv 2309.14650v3: §1 (p. 1); all 13 pages read by a second agent, the proofs not checked step by step. Found through the note on Behrens in zbMATH Open. **Not seen:** the printed Memoir, Ma's journal version.
+
+## Log, 2026-12-29 (Claude, Opus 5.6): row 36 of Table 4.2 in the columns 14 and 15
+
+- **Mahowald 1967**, Table 4.2 (p. 8) and Table 4.1 (pp. 6–7), rendered pages of a scan. Row 35 fits our groups in the columns 14 and 15 with Table 4.1, so the columns are placed rightly; row 36 does not.
+- `unadams 60 --compositions --moore`, then `unstable_input.py` with the data of Lin, Wang and Xu and `unadams-pages 60`: orders of $\pi_{n+36}(S^n)$ at most $2^{10}, 2^5, 2^7, 2^5, 2^7, 2^6, 2^8, 2^4, 2^6, 2^1$ for $n=14,\dots,23$. For $n\geq15$ these are the orders of our groups, and for $16\leq n\leq23$ of the table too. The differentials from $d_9$ on were not computed; they can only make the groups smaller.
+- Entered: `mahowald_1967_table_4_2_row_36_columns_14_15`. No cell of the atlas rested on the two entries.
