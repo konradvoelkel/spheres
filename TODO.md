@@ -176,7 +176,7 @@ over finite fields until after v1.0.
 - [ ] More spectral sequence computations, for later (Konrad, 2026-12-26), by what they would give; every long run is to be asked for:
   1. *mmf over ℂ* (`research/stems-procedure.md` §14): the hidden extensions of tmf as an input, the differential on $\Delta^2h_0g^2$ in (88,17,48), and a faster resolution over $A(2)$ for stems above 96.
   2. *`cmot` beyond stem + filtration 280*: needs a new format of the save file, and an option to open it read-only for the tables.
-  3. *Ext over ℝ* beyond the stem 30: stems to 36 need classes to stem + filtration about 65 and a filtration check again; a reader who tries to refute the further cells of `r_stems_adams_further` (`proofs/ext-r-groups.md` §9).
+  3. *Ext over ℝ* beyond the stem 30: stems to 36 need classes to stem + filtration about 65 and a filtration check again. 36 groups above weight 18 are computed (`motivic-r-adams-long-2.json`) but lie outside the window of the atlas.
   4. *The prime 3* from stem 321 to about 400: `oddnov` with numbers of two words, more than 5 hours and 60 GB (`proofs/odd-primes.md` §6). $E_2$ only; the differentials are the bottleneck. A second program for the range beyond stem + s = 184.
 - [ ] The general engine for several spectra (`research/several-spectra-plan.md`): stages 0 to 3 built, the engine is the reference; of stage 4 the cofibre of σ is computed and left out of the standard run for now (§12). The rest waits for Konrad.
 - [ ] Pages for the steps of a computation (`research/ext-and-spectra-plan.md` §5). In: Ext classical, over $\mathbb{C}$, $\mathbb{R}$ and $C_2$.
