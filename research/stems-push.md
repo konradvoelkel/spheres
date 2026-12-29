@@ -89,6 +89,12 @@ The order at 2 and a short list of groups: 95 ($2^{16}$), 98 ($2^6$), §§11, 13
   *The test itself.* An earlier version of this item expected $d_{10}(T)$ on $D[1]$, $D=x_{84,15}+x_{84,15,2}$, and concluded that $z[0]$ must be hit early in $C\nu$ or the first argument is wrong. That does not follow: $d_9(T)=gMg[0]$ fits both, with $2\{h_1f_2\}$ on $h_2h_4Q_3$ up to
   an element on $gMg$. Whether classically $d_8(x_{87,7}[4])$ or $d_5(\Delta h_1H_1[4])$ is $z[0]$ stays open; neither argument needs it.
   *Weak points:* the $d_9$ on $h_4^2D_3$ is from LWX's program alone (IWX leave it open); step 3 is a list of classes by weight from our tables; IWX's theorem on the differentials was not proved again.
+- **A product by σ from stem 72 to stem 79, and what it does not say about stem 85 (2026-12-29; ours, computed, unrefereed; a second instance of Claude tried to refute both parts).** In the group of the cofibre of τ in (72, weight 38),
+  Novikov filtration 4 (`algnov groups`), σ times each of the 8 elements of Adams filtration exactly 8 has Adams filtration exactly 10 in (79, weight 42), on the one class there, $h_1x_{78,9}=h_2x_{76,9}$. So over $\mathbb{C}$ $\sigma\gamma$ is on $h_1x_{78,9}$
+  for each $\gamma\in\pi_{72,38}$ on $h_4Q_2+h_3^2D_2$: it has filtration at most 10 by the image, and at least 10 because $\tau h_1^3x_{76,6}$, alone in filtration 9, is hit by $d_4(h_0e_2)$ (IWX, Lemma 5.46). IWX, Table 24, do not list this product;
+  they reach the same class by $\eta_4$ from stem 63.
+  *Stem 85.* Let $x=x_{85,6}+h_0^3c_3$. In the notation above, a $d_6(T)=h_1x_{84,10}[0]$, with $h_1x_{84,10}=Ph_1x_{76,6}$, would not decide on which class $2\{h_1f_2\}$ is, like $d_9(T)=gMg[0]$: $h_2h_4Q_3=h_0x$ is zero in $\mathrm{Ext}(C2)$, and $x$ lives
+  until its $d_9$. Modulo filtration 15 there would be an element $y$ on $Ph_1x_{76,6}$ with $2\{h_1f_2\}=y$ up to higher filtration, or $2\{h_1f_2\}=2X+y$, with $X$ a lift of $x$ and so on $h_2h_4Q_3$. The group is known without this, by the steps 5 and 6 above.
 - **The step $4\{h_1f_2\}=0$:** an element of order 8 is excluded by IWX, Table 1, and by an argument of ours in `conditional-inputs.md`, card `x-85`.
 
 ## 5. Stem 86: what was tried first
