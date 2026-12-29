@@ -81,14 +81,14 @@ namespace KOne
 /-- *The projection `Pₓ` of `ℂ²` to a line*, for `x = (x₀, x₁, x₂)` in `S²`:
 `(1 + x₀σ₁ + x₁σ₂ + x₂σ₃) / 2` with the Pauli matrices. -/
 def lineProjection (x : Sphere 2) : Matrix (Fin 2) (Fin 2) ℂ :=
-  !![(1 + (x.1 2 : ℂ)) / 2, ((x.1 0 : ℂ) - x.1 1 * Complex.I) / 2;
-    ((x.1 0 : ℂ) + x.1 1 * Complex.I) / 2, (1 - (x.1 2 : ℂ)) / 2]
+  !![(1 + (x.val 2 : ℂ)) / 2, ((x.val 0 : ℂ) - x.val 1 * Complex.I) / 2;
+    ((x.val 0 : ℂ) + x.val 1 * Complex.I) / 2, (1 - (x.val 2 : ℂ)) / 2]
 
 /-- The coordinates of a point of `S²` satisfy the equation of the sphere. -/
 theorem sphere_two_eq (x : Sphere 2) :
-    (x.1 0 : ℂ) ^ 2 + (x.1 1 : ℂ) ^ 2 + (x.1 2 : ℂ) ^ 2 = 1 := by
-  have h : ‖x.1‖ = 1 := mem_sphere_zero_iff_norm.1 x.2
-  have h2 := EuclideanSpace.norm_sq_eq x.1
+    (x.val 0 : ℂ) ^ 2 + (x.val 1 : ℂ) ^ 2 + (x.val 2 : ℂ) ^ 2 = 1 := by
+  have h : ‖x.val‖ = 1 := mem_sphere_zero_iff_norm.1 x.property
+  have h2 := EuclideanSpace.norm_sq_eq x.val
   rw [h, Fin.sum_univ_three] at h2
   simp only [Real.norm_eq_abs, sq_abs, one_pow] at h2
   exact_mod_cast h2.symm
@@ -102,7 +102,10 @@ theorem lineProjection_mul_self (x : Sphere 2) :
   fin_cases i <;> fin_cases j <;>
     simp only [lineProjection, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
       Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-      Fin.zero_eta, Fin.mk_one] <;> linear_combination (exp := 1) h / 4 - (x.1 1 : ℂ) ^ 2 * hI / 4
+      Fin.zero_eta, Fin.mk_one] <;>
+    first
+      | (ring; done)
+      | linear_combination h / 4 - (x.val 1 : ℂ) ^ 2 * hI / 4
 
 /-- `Pₓ` is self-adjoint. -/
 theorem star_lineProjection (x : Sphere 2) : star (lineProjection x) = lineProjection x := by
@@ -113,7 +116,9 @@ theorem star_lineProjection (x : Sphere 2) : star (lineProjection x) = lineProje
 /-- `Pₓ` is continuous in `x`. -/
 theorem continuous_lineProjection : Continuous lineProjection := by
   refine continuous_matrix fun i j ↦ ?_
-  fin_cases i <;> fin_cases j <;> simp [lineProjection] <;> fun_prop
+  fin_cases i <;> fin_cases j <;>
+    simp only [lineProjection, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one] <;> fun_prop
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
@@ -133,10 +138,12 @@ theorem tensorLineMatrix_mul (x : Sphere 2) (u v : Matrix ι ι ℂ) :
   simp only [tensorLineMatrix, add_mul, mul_add, ← Matrix.mul_kronecker_mul, h, h1, h2, h3,
     Matrix.zero_kronecker, mul_one, add_zero, zero_add]
 
+omit [Fintype ι] in
 /-- `u ↦ (1 - Pₓ) ⊗ 1 + Pₓ ⊗ u` keeps the identity. -/
 theorem tensorLineMatrix_one (x : Sphere 2) : tensorLineMatrix x (1 : Matrix ι ι ℂ) = 1 := by
   rw [tensorLineMatrix, ← Matrix.add_kronecker, sub_add_cancel, Matrix.one_kronecker_one]
 
+omit [Fintype ι] in
 /-- `u ↦ (1 - Pₓ) ⊗ 1 + Pₓ ⊗ u` keeps adjoints. -/
 theorem star_tensorLineMatrix (x : Sphere 2) (u : Matrix ι ι ℂ) :
     star (tensorLineMatrix x u) = tensorLineMatrix x (star u) := by
@@ -146,11 +153,11 @@ theorem star_tensorLineMatrix (x : Sphere 2) (u : Matrix ι ι ℂ) :
 
 /-- *The homomorphism `u ↦ (1 - Pₓ) ⊗ 1 + Pₓ ⊗ u`* from `U(N)` to `U(2N)`. -/
 def tensorLine (x : Sphere 2) : Matrix.unitaryGroup ι ℂ →* Matrix.unitaryGroup (Fin 2 × ι) ℂ where
-  toFun u := ⟨tensorLineMatrix x u.1, Matrix.mem_unitaryGroup_iff.2 (by
-    rw [star_tensorLineMatrix, ← tensorLineMatrix_mul, Matrix.mem_unitaryGroup_iff.1 u.2,
+  toFun u := ⟨tensorLineMatrix x u.val, Matrix.mem_unitaryGroup_iff.2 (by
+    rw [star_tensorLineMatrix, ← tensorLineMatrix_mul, Matrix.mem_unitaryGroup_iff.1 u.property,
       tensorLineMatrix_one])⟩
   map_one' := Subtype.ext (tensorLineMatrix_one x)
-  map_mul' u v := Subtype.ext (tensorLineMatrix_mul x u.1 v.1)
+  map_mul' u v := Subtype.ext (tensorLineMatrix_mul x u.val v.val)
 
 /-- `(1 - Pₓ) ⊗ 1 + Pₓ ⊗ u` is continuous in `x` and `u` together. -/
 theorem continuous_tensorLine :
@@ -160,7 +167,7 @@ theorem continuous_tensorLine :
       lineProjection p.1 a b := (continuous_lineProjection.matrix_elem a b).comp continuous_fst
   have hu (a b : ι) : Continuous fun p : Sphere 2 × Matrix.unitaryGroup ι ℂ ↦
       (p.2 : Matrix ι ι ℂ) a b :=
-    (continuous_subtype_val.matrix_elem a b).comp continuous_snd
+    (continuous_subtypeVal.matrix_elem a b).comp continuous_snd
   simp only [tensorLineMatrix, Matrix.add_apply, Matrix.kroneckerMap_apply, Matrix.sub_apply]
   exact ((continuous_const.sub (hP _ _)).mul continuous_const).add ((hP _ _).mul (hu _ _))
 
@@ -179,13 +186,104 @@ theorem bott_pt (u : Matrix.unitaryGroup ι ℂ) : bott (Sphere.pt 2) u = 1 := b
 theorem bott_one (x : Sphere 2) : bott x (1 : Matrix.unitaryGroup ι ℂ) = 1 := by
   rw [bott, star_one, map_one, map_one, mul_one]
 
+/-- The product in the Bott map is continuous, with any point `y` in place of the base point. -/
+theorem continuous_bott_aux (y : Sphere 2) :
+    Continuous fun p : Sphere 2 × Matrix.unitaryGroup ι ℂ ↦
+      tensorLine p.1 p.2 * tensorLine y (star p.2) := by
+  have hs : Continuous fun p : Sphere 2 × Matrix.unitaryGroup ι ℂ ↦ star p.2 :=
+    Continuous.subtype_mk (continuous_subtypeVal.comp continuous_snd).star _
+  have h2 : Continuous fun p : Sphere 2 × Matrix.unitaryGroup ι ℂ ↦ tensorLine y (star p.2) :=
+    Continuous.comp (g := fun q : Sphere 2 × Matrix.unitaryGroup ι ℂ ↦ tensorLine q.1 q.2)
+      (f := fun p : Sphere 2 × Matrix.unitaryGroup ι ℂ ↦ (y, star p.2)) continuous_tensorLine
+      (continuous_const.prodMk hs)
+  exact continuous_tensorLine.mul h2
+
 /-- The Bott map is continuous. -/
 theorem continuous_bott :
     Continuous fun p : Sphere 2 × Matrix.unitaryGroup ι ℂ ↦ bott p.1 p.2 :=
-  continuous_tensorLine.mul
-    (continuous_tensorLine.comp (continuous_const.prodMk (continuous_star.comp continuous_snd)))
+  continuous_bott_aux (Sphere.pt 2)
+
+attribute [irreducible] bott tensorLine
 
 /-! ### The periodic spectrum -/
+
+variable (ι) in
+/-- The space `U(N) × ΩU(N)`, with the identity matrix and the constant loop as base point. -/
+abbrev unitaryAndLoops : BasedTopologicalSpace.{0} :=
+  ⟨Matrix.unitaryGroup ι ℂ × Path (1 : Matrix.unitaryGroup ι ℂ) 1, (1, Path.refl 1)⟩
+
+/-- The collapse `q : I² → S²`, `(s, t) ↦ q(s, t)`, of TauCeti. -/
+def squareToSphere : C(I × I, Sphere 2) where
+  toFun p := cubeToSphere 2 ![p.1, p.2]
+  continuous_toFun := (cubeToSphere 2).continuous.comp <| continuous_pi fun i ↦ by
+    fin_cases i
+    · exact continuous_fst
+    · exact continuous_snd
+
+/-- The collapse sends the boundary of the square to the base point. -/
+theorem squareToSphere_eq_pt {s t : I} (h : s = 0 ∨ s = 1 ∨ t = 0 ∨ t = 1) :
+    squareToSphere (s, t) = Sphere.pt 2 := by
+  refine cubeToSphere_eq_sphereNorthPole_iff.2 ?_
+  rcases h with h | h | h | h
+  · exact ⟨0, Or.inl h⟩
+  · exact ⟨0, Or.inr h⟩
+  · exact ⟨1, Or.inl h⟩
+  · exact ⟨1, Or.inr h⟩
+
+attribute [irreducible] squareToSphere
+
+/-- The double loop `(s, t) ↦ b(q(s, t), u)` of a unitary matrix `u`, as a loop in `t`. -/
+def bottLoop (u : Matrix.unitaryGroup ι ℂ) (s : I) :
+    Path (1 : Matrix.unitaryGroup (Fin 2 × ι) ℂ) 1 where
+  toFun t := bott (squareToSphere (s, t)) u
+  continuous_toFun := by
+    have h : Continuous fun t : I ↦ (squareToSphere (s, t), u) := by fun_prop
+    exact continuous_bott.comp h
+  source' := by rw [squareToSphere_eq_pt (by simp), bott_pt]
+  target' := by rw [squareToSphere_eq_pt (by simp), bott_pt]
+
+/-- The loop of the Bott map is constant at the ends of the interval. -/
+theorem bottLoop_eq_refl (u : Matrix.unitaryGroup ι ℂ) {s : I} (h : s = 0 ∨ s = 1) :
+    bottLoop u s = Path.refl 1 := by
+  refine Path.ext (funext fun t ↦ ?_)
+  change bott (squareToSphere (s, t)) u = 1
+  rw [squareToSphere_eq_pt (by tauto), bott_pt]
+
+/-- The loop of the Bott map is constant for the identity matrix. -/
+theorem bottLoop_one (s : I) : bottLoop (1 : Matrix.unitaryGroup ι ℂ) s = Path.refl 1 :=
+  Path.ext (funext fun t ↦ bott_one (squareToSphere (s, t)))
+
+variable (ι) in
+/-- The structure map of the periodic spectrum: a loop `ω` goes at the time `s` to the block matrix
+of `ω(s)` and `1`, and a unitary matrix `u` to the double loop of the Bott map. -/
+def periodicStep :
+    C((unitaryAndLoops ι).carrier × I, (unitaryAndLoops (Fin 2 × ι)).carrier) where
+  toFun p := (tensorLine (Sphere.pt 2) (p.1.2 p.2), bottLoop p.1.1 p.2)
+  continuous_toFun := by
+    refine Continuous.prodMk ?_ ?_
+    · have h : Continuous fun p : (unitaryAndLoops ι).carrier × I ↦
+          (Sphere.pt 2, p.1.2 p.2) := by fun_prop
+      exact continuous_tensorLine.comp h
+    · refine Path.continuous_uncurry_iff.1 ?_
+      have h : Continuous fun p : ((unitaryAndLoops ι).carrier × I) × I ↦
+          (squareToSphere (p.1.2, p.2), p.1.1.1) := by fun_prop
+      exact continuous_bott.comp h
+
+/-- The structure map collapses the ends of the cylinder. -/
+theorem periodicStep_ends (x : (unitaryAndLoops ι).carrier) {s : I} (h : s = 0 ∨ s = 1) :
+    periodicStep ι (x, s) = (unitaryAndLoops (Fin 2 × ι)).basepoint := by
+  refine Prod.ext ?_ (bottLoop_eq_refl x.1 h)
+  have : x.2 s = 1 := by
+    rcases h with rfl | rfl
+    · exact x.2.source
+    · exact x.2.target
+  exact (congrArg (tensorLine (Sphere.pt 2)) this).trans (map_one _)
+
+/-- The structure map collapses the segment over the base point. -/
+theorem periodicStep_basepoint (s : I) :
+    periodicStep ι ((unitaryAndLoops ι).basepoint, s) =
+      (unitaryAndLoops (Fin 2 × ι)).basepoint :=
+  Prod.ext (map_one (tensorLine (Sphere.pt 2))) (bottLoop_one s)
 
 /-- An index set with `2ⁿ` elements: `n`-fold products of `Fin 2`. -/
 def Index : ℕ → Type
@@ -208,51 +306,11 @@ theorem card_index : ∀ n, Fintype.card (Index n) = 2 ^ n
   | n + 1 => (Fintype.card_prod (Fin 2) (Index n)).trans (by
       rw [card_index n, Fintype.card_fin, pow_succ, mul_comm])
 
-/-- The unitary group `U(2ⁿ)`. -/
-abbrev U (n : ℕ) : Type := Matrix.unitaryGroup (Index n) ℂ
-
-/-- The space `U(2ⁿ) × ΩU(2ⁿ)`, with the identity matrix and the constant loop as base point. -/
-abbrev periodicKSpace (n : ℕ) : BasedTopologicalSpace.{0} :=
-  ⟨U n × Path (1 : U n) 1, (1, Path.refl 1)⟩
-
-/-- The double loop `(s, t) ↦ b(q(s, t), u)` of a unitary matrix, as a loop in `t`. -/
-def bottLoop {n : ℕ} (u : U n) (s : I) : Path (1 : U (n + 1)) 1 where
-  toFun t := bott (cubeToSphere 2 ![s, t]) u
-  continuous_toFun := continuous_bott.comp (Continuous.prodMk
-    ((cubeToSphere 2).continuous.comp (continuous_pi fun i ↦ by
-      fin_cases i
-      · exact continuous_const
-      · exact continuous_id)) continuous_const)
-  source' := by
-    rw [cubeToSphere_eq_sphereNorthPole_iff.2 ⟨1, Or.inl rfl⟩, bott_pt]
-  target' := by
-    rw [cubeToSphere_eq_sphereNorthPole_iff.2 ⟨1, Or.inr rfl⟩, bott_pt]
-
-/-- The structure map of the periodic spectrum: a loop `ω` goes at the time `s` to the block matrix
-of `ω(s)` and `1`, and a unitary matrix `u` to the double loop of the Bott map. -/
-def periodicKStructure (n : ℕ) :
-    C((periodicKSpace n).carrier × I, (periodicKSpace (n + 1)).carrier) where
-  toFun p := (tensorLine (Sphere.pt 2) (p.1.2 p.2), bottLoop p.1.1 p.2)
-  continuous_toFun := by
-    refine Continuous.prodMk (continuous_tensorLine.comp (continuous_const.prodMk ?_)) ?_
-    · exact Path.continuous_eval.comp ((continuous_snd.comp continuous_fst).prodMk continuous_snd)
-    · refine Path.continuous_uncurry_iff.1 ?_
-      refine continuous_bott.comp (Continuous.prodMk ((cubeToSphere 2).continuous.comp
-        (continuous_pi fun i ↦ ?_)) (by fun_prop))
-      fin_cases i
-      · exact continuous_snd.comp continuous_fst
-      · exact continuous_snd
-
 /-- *The periodic K-theory spectrum* `KU ∨ ΣKU`, with the spaces `U(2ⁿ) × ΩU(2ⁿ)`. -/
 def periodicK : ClassicalSpectrum :=
-  ClassicalSpectrum.ofCylinder periodicKSpace periodicKStructure
-    (fun n p ↦ Prod.ext ((congrArg _ p.2.source).trans (map_one _)) (Path.ext (funext fun t ↦ by
-      change bott (cubeToSphere 2 ![0, t]) p.1 = 1
-      rw [cubeToSphere_eq_sphereNorthPole_iff.2 ⟨0, Or.inl rfl⟩, bott_pt])))
-    (fun n p ↦ Prod.ext ((congrArg _ p.2.target).trans (map_one _)) (Path.ext (funext fun t ↦ by
-      change bott (cubeToSphere 2 ![1, t]) p.1 = 1
-      rw [cubeToSphere_eq_sphereNorthPole_iff.2 ⟨0, Or.inr rfl⟩, bott_pt])))
-    (fun n s ↦ Prod.ext (map_one _) (Path.ext (funext fun t ↦ bott_one _)))
+  ClassicalSpectrum.ofCylinder (fun n ↦ unitaryAndLoops (Index n))
+    (fun n ↦ periodicStep (Index n)) (fun _ x ↦ periodicStep_ends x (Or.inl rfl))
+    (fun _ x ↦ periodicStep_ends x (Or.inr rfl)) (fun _ s ↦ periodicStep_basepoint s)
 
 /-! ### Coefficients modulo `p` -/
 
@@ -264,8 +322,8 @@ def Disk.one : Disk := ⟨1, by simp⟩
 
 /-- The rotation of the disk by the angle `2π/p`. -/
 def Disk.rotate (p : ℕ) (z : Disk) : Disk :=
-  ⟨Complex.exp (2 * Real.pi * Complex.I / p) * z.1, by
-    have hz : ‖z.1‖ ≤ 1 := mem_closedBall_zero_iff.1 z.2
+  ⟨Complex.exp (2 * Real.pi * Complex.I / p) * z.val, by
+    have hz : ‖z.val‖ ≤ 1 := mem_closedBall_zero_iff.1 z.property
     have h : ‖Complex.exp (2 * Real.pi * Complex.I / p)‖ = 1 := by
       rw [show (2 * Real.pi * Complex.I / p : ℂ) = ((2 * Real.pi / p : ℝ) : ℂ) * Complex.I by
         push_cast; ring]
@@ -278,22 +336,24 @@ maps `f` of the disk with `f(1) = *` and `f(ζz) = f(z)` for `|z| = 1`, where
 `ζ = exp(2πi/p)`. -/
 abbrev mooreMaps (p : ℕ) (X : BasedTopologicalSpace.{0}) : BasedTopologicalSpace.{0} :=
   ⟨{f : C(Disk, X.carrier) // f Disk.one = X.basepoint ∧
-      ∀ z : Disk, ‖z.1‖ = 1 → f (Disk.rotate p z) = f z},
+      ∀ z : Disk, ‖z.val‖ = 1 → f (Disk.rotate p z) = f z},
     ⟨ContinuousMap.const _ X.basepoint, rfl, fun _ _ ↦ rfl⟩⟩
 
 /-- The structure map of the spectrum of maps from the Moore space: that of `E` in every point. -/
 def mooreStructure (p : ℕ) (E : ClassicalSpectrum) (i : ℕ) :
     C((mooreMaps p (E.obj i)).carrier × I, (mooreMaps p (E.obj (i + 1))).carrier) where
-  toFun q := ⟨⟨fun z ↦ (E.σ i).toContinuousMap (ReducedSuspension.mk (q.1.1 z, q.2)), by fun_prop⟩,
-    (congrArg (fun x ↦ (E.σ i).toContinuousMap (ReducedSuspension.mk (x, q.2))) q.1.2.1).trans
+  toFun q := ⟨⟨fun z ↦ (E.σ i).toContinuousMap (ReducedSuspension.mk (q.1.val z, q.2)),
+      by fun_prop⟩,
+    (congrArg (fun x ↦ (E.σ i).toContinuousMap (ReducedSuspension.mk (x, q.2)))
+      q.1.property.1).trans
       ((congrArg _ (ReducedSuspension.mk_basepoint _)).trans (E.σ i).map_basepoint),
     fun z hz ↦ congrArg (fun x ↦ (E.σ i).toContinuousMap (ReducedSuspension.mk (x, q.2)))
-      (q.1.2.2 z hz)⟩
+      (q.1.property.2 z hz)⟩
   continuous_toFun := by
     refine Continuous.subtype_mk (ContinuousMap.continuous_of_continuous_uncurry _ ?_) _
     refine (E.σ i).toContinuousMap.continuous.comp (ReducedSuspension.mk.continuous.comp ?_)
     exact Continuous.prodMk (ContinuousEval.continuous_eval.comp
-      ((continuous_subtype_val.comp (continuous_fst.comp continuous_fst)).prodMk continuous_snd))
+      ((continuous_subtypeVal.comp (continuous_fst.comp continuous_fst)).prodMk continuous_snd))
       (continuous_snd.comp continuous_fst)
 
 /-- *The spectrum of based maps from the Moore space* `S¹ ∪ₚ D²` to `E`: up to a shift, `E` with
