@@ -10,28 +10,38 @@ The site: **https://spheres.konradvoelkel.com**.
 
 ## 1. What the atlas is
 
-Purpose, goal and the family of atlases.
+What the atlas is for, what it consists of, and what its main words mean.
 
-### 1.1 Purpose and non-goals
+### 1.1 Purpose and limits
 
-**Purpose.** Curated, citeable, machine-checked atlases of what is known about the homotopy groups of spheres, one atlas per
-homotopy theory (motivic, $\eta$-periodic, classical, $C_2$-equivariant, étale; unstable and stable), and about the groups acting on
-spheres (§1.3). For each group: the value, or the best known bounds or extension; the hypotheses; the literature with
-theorem-level locators; the techniques used; and what the result says in the other atlases along the maps between them.
+The Atlas of Spheres is a set of curated, citeable, machine-checked tables of what is known about the homotopy groups of spheres, and about
+the groups acting on them, in several homotopy theories. For each group it gives:
+
+- the value, or the best known bounds or extension;
+- the hypotheses;
+- the literature, with theorem-level locators;
+- the techniques used;
+- what the result says in the other theories, along the maps between them.
+
+The site and the data are in English.
 
 **Goal.** Everything in the atlas is to be computed here too, by programs of our own, as far as programs can reach: to make sure that it is
 true, or at least to verify the data of others independently. A computation is as reliable as its program, so the site says what was computed
 here and what Lean has checked (§5.6). The sources stay cited.
 
-**Non-goal.** The Lean track (§8) states what the atlas says on definitions from mathlib, TauCeti or its own files, and proves what it can.
-It is not a general formalization of $\mathbb{A}^1$-homotopy theory. Nothing may be called "proved in Lean" while its statement or
-proof depends on `sorry` or on an axiom other than Lean's three standard ones.
+**Limit.** The Lean side (§8) states what the atlas says, and proves what it can. It is not a general formalization of $\mathbb{A}^1$-homotopy
+theory.
 
 ### 1.2 The family of atlases
 
-The atlas is a family of atlases of homotopy groups, one per homotopy theory. Each has its own entries, grid, sources and
-conjectures; the comparison functors between the theories are maps between the atlases. Side by side one sees which values are
-forced, which are only constrained, and whether a conjecture is consistent with the other theories.
+There is one atlas for each homotopy theory (motivic, $\eta$-periodic, classical, $C_2$-equivariant, étale; unstable and stable), and there are
+atlases of the groups acting on spheres and of some other spectra (§1.3). Each has its own entries, grid, sources and conjectures. The
+comparison functors between the theories are maps between the atlases (§4.4): side by side one sees which values are forced, which are only
+constrained, and whether a conjecture fits the other theories.
+
+An atlas is a record under `atlases` in `data/atlas.yaml`: its bases, its window (`display`), its default target and base. Its *kind* in
+`scripts/atlas/kinds.py` gives the index names, the coordinates of the grid and the condition for a valid cell. Every entry, table,
+family and rule names its atlas (`atlas: <id>`).
 
 ### 1.3 Atlases
 
@@ -52,22 +62,20 @@ forced, which are only constrained, and whether a conjecture is consistent with 
 | `classical_spectra` (§2.8) | $\pi_k(E)$ for ko, ku, tmf and the $K(1)$-local sphere | number $e$ of the spectrum, degree $k$ | integral, 2-primary, 3-primary |
 | `motivic_spectra` (§2.9) | $\pi_{s,w}(E)$ for $\mathbf{kq}$ and $\mathbf{kgl}$ | number $e$ of the spectrum, stem $s$, weight $w$ | field |
 
-An atlas is a record under `atlases` in `data/atlas.yaml`: its bases, its window (`display`), its default target and base. Its *kind* in
-`scripts/atlas/kinds.py` gives the index names, the coordinates of the grid and the condition for a valid cell. Every entry, table,
-family and rule names its atlas (`atlas: <id>`).
+### 1.4 Words
 
-### 1.4 Verification and evidence
+| word | meaning |
+|---|---|
+| cell | one group at one place of an atlas's grid, over one base and level; it shows one value (§4.1) |
+| item | a record that says something about cells: an entry (one group, §3.2), a family (§3.3), a table (of values as published, §3.10), a rule (§4.1) or a map rule (§4.7) |
+| value | a group or sheaf, written as a term (§3.7), or bounds on it (§3.4) |
+| base | what a value holds over: a field or a scheme, or a setting such as integral or 2-primary (§2.4) |
+| `status` | the state of the mathematics: `proved`, `announced`, `conditional`, `conjecture` or `open_unknown` |
+| `verification.level` | the state of this atlas: `unverified`, with the reason, or `citation_checked`: the cited statement was read at its locator. There is no expert review. The rules for a check, and its log: `docs/VERIFICATION.md` |
+| proved in Lean | every Lean statement of the item is proved without `sorry` and with no axiom beyond Lean's three standard ones (§8.6). Nothing else may be called so |
+| concluded here | no source read here states the value: the atlas concludes it from results it cites (`conclusion: atlas`, §5.5) |
 
-What was read for an item, and by which rules, is in `docs/VERIFICATION.md`; decisions are in `docs/DECISIONS.md`. The rule in one sentence: the cited statement
-is read at its locator before an item becomes `citation_checked`, and what cannot be confirmed stays `unverified` with a reason.
-
-### 1.5 Assumptions
-
-1. Site and data are in English.
-2. Python 3.14 for the tools and in CI (`.python-version`); 3.13 stays supported, because the server runs it. Node 22 or later. All dependencies are pinned with lockfiles;
-   Lean, mathlib and TauCeti as in §8.8.
-3. No analytics and no request to third parties.
-4. Pushes, releases, deploys and changes on the server need Konrad's word each time.
+---
 
 ## 2. Mathematical conventions
 
@@ -1564,7 +1572,7 @@ be read without JavaScript, few pinned dependencies.
 | `/lean/`, `/lean/statements/…`, `/lean/definitions/`, `/lean/elsewhere/` | what is proved, and which stems follow from named hypotheses (`#conditional`; these count nowhere as proved); every statement by atlas and of the maps, with the items skipped and why; the notions and companions; formalizations in other projects (§8.9, §9.15) |
 | `/progress/`, `/news/` | §9.16; what is new |
 | `/new-results/` | what the atlas concludes itself (§9.18) |
-| `/conventions/`, `/about/`, `/impressum/`, `/privacy/` | texts in `web/content/*.md`; `/conventions/` is §2 for readers |
+| `/conventions/`, `/about/`, `/about/ai/`, `/impressum/`, `/privacy/` | texts in `web/content/*.md`; `/conventions/` is §2 for readers |
 | `/contribute/`, `/submissions/` | the write path (§11.4); built with `SPHERES_WRITE=0` they say that it opens soon |
 | `/data/` and the files below it, `/data/atlas.json`, `/data/atlas.schema.json` | the data, their schemas and a page that explains them (§10.3, §10.2) |
 | `/data/lean-proved.json`, `/data/lean-audit.json`, `/llms.txt`, `/robots.txt`, `/sitemap.xml` | for programs; the audit only if the build had one |
@@ -2045,6 +2053,9 @@ paper/                 a draft, paused
 check.sh               everything CI checks, locally
 ```
 
+**Versions.** Python 3.14 for the tools and in CI (`.python-version`); 3.13 stays supported, because the server runs it. Node 22 or later. All
+dependencies are pinned with lockfiles; Lean, mathlib and TauCeti as in §8.8.
+
 At the top level: `README.md`, `SPEC.md`, `STATUS.md` (what exists, with generated numbers), `TODO.md` (open tasks only), `CHANGELOG.md`, `CONTRIBUTING.md`,
 `SECURITY.md`, `CITATION.cff`, `LICENSE`, `LICENSE-DATA.md`, `THIRD_PARTY_NOTICES.md` (generated).
 
@@ -2087,8 +2098,8 @@ pull requests of the leads pipeline (`research/leads-pipeline.md`).
   says how many groups it holds and which.
 - **`site/deploy.sh`**, two modes, `DEPLOY_MODE` in the gitignored `site/deploy.local.env`. `rebuild`, the one in use, asks the publisher on the server to build `origin/main`
   (§11.5); HEAD must be `origin/main`. `files`, the script's default and the way without a publisher, uploads a tree built with `SPHERES_WRITE=0`: it checks that `dist/` is
-  complete, that HEAD contains `origin/main` and that `data/` equals it. `DRY_RUN` may only be `1` or unset; the first line of output says which. Every push and
-  every deploy waits for Konrad's word. The steps, and how to go back, are in `docs/MAINTENANCE.md`.
+  complete, that HEAD contains `origin/main` and that `data/` equals it. `DRY_RUN` may only be `1` or unset; the first line of output says which. Every push, release, deploy and change
+  on the server waits for Konrad's word. The steps, and how to go back, are in `docs/MAINTENANCE.md`.
 - **The server** (DNS, web server, users, units) is managed from a repository of its own; this one only delivers files.
 - **Trusted Types**: only `web/assets/html.js` turns a string into markup in the browser, through the one policy `spheres`, and only strings of our own build or code; what a
   reader typed, the address or an answer of `/api/` goes into the page as text (`el()` in `dom.js`). The header `require-trusted-types-for 'script'; trusted-types
