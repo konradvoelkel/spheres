@@ -6709,6 +6709,20 @@ references:
     read: >-
       Read in the authors' typescript (30 pages, numbered 1–30 like the published ones). The published version
       was not compared.
+  - id: Ma2024
+    type: article
+    authors: [Sihao Ma]
+    title: A proof of the generalized geometric boundary theorem using filtered spectra
+    year: 2024
+    venue: Topology and its Applications
+    volume: '355'
+    arxiv: '2309.14650'
+    doi: 10.1016/j.topol.2024.109006
+    contains: >-
+      Reformulates Behrens's generalization of the geometric boundary theorem (Lemma A.4.1 of his memoir), whose proof has a
+      gap, and proves it for filtered spectra.
+    read: >-
+      Read as arXiv v3 (all 13 pages); the journal version was not seen.
   - id: Behrens2012EHP
     type: book
     authors: [Mark Behrens]
@@ -40129,7 +40143,7 @@ tables:
       - {ref: Toda1962, locator: 'Ch. XIV, Table II, p. 187', role: transcribed_from, note: 'k = 11..19, n = 2..11'}
       - {ref: Toda1962, locator: 'Ch. XIV, Table III, p. 188', role: transcribed_from, note: 'k = 11..19, n = 12..20'}
       - {ref: Toda1962, locator: 'Chapters IV–VII (pp. 34–81), X (pp. 95–111), XII (pp. 135–171): the 2-primary components; Chapter XIII (pp. 172–185): the odd components', role: original, note: 'where the groups of the tables are computed, as the Contents and the Introduction (pp. 3–4) say: k ≤ 13 in Chapters IV–VII, k = 14, 15 in X, 16 ≤ k ≤ 19 in XII, the odd components for k ≤ 19 in XIII; the chapters themselves were not read'}
-      - {ref: Behrens2012EHP, locator: 'Table 6.5.4 (arXiv v2, pp. 63–65)', role: confirmation, note: 'a second computation of the 2-primary orders, by another method; two lines of the table are missing (erratum behrens_2012_table_6_5_4)'}
+      - {ref: Behrens2012EHP, locator: 'Table 6.5.4 (arXiv v2, pp. 63–65)', role: confirmation, note: 'a second computation of the 2-primary orders, by another method; two lines of the table are missing (erratum behrens_2012_table_6_5_4), and his Lemma A.4.1, which the computation uses, has a gap in its proof (erratum behrens_2012_lemma_a_4_1)'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'each row read on the scanned page images (pp. 186–188) and re-read once before entry; index translation i = n + k'}
     added: '2026-12-04'
     cells:
@@ -79477,6 +79491,38 @@ errata:
       note: >-
         Both tables read on the page images of arXiv 1009.1125v2; the printed Memoir was not seen. The comparison is a test (`tests/test_ehp_table.py`).
     added: '2026-12-25'
+  - id: behrens_2012_lemma_a_4_1
+    kind: gap
+    title: 'Behrens 2012, Lemma A.4.1: the proof of the generalized geometric boundary theorem has a gap'
+    statement: >-
+      Behrens's Lemma A.4.1 generalizes the geometric boundary theorem: for a fiber sequence of towers and a differential
+      $d_\alpha(y)=y'$ in the middle term, one of five cases is to occur. The proof treats first the case $p_*(y')\neq0$ on the
+      $E^\alpha$-page. Otherwise it concludes from $p_*(y')=0$ on that page that a certain lift of $y$ exists. Ma points out that
+      the lift exists if $p_*(y')$ vanishes already on the $E^1$-page, which the hypothesis does not give, so that possibly none
+      of the five cases occurs.
+    sources:
+      - {ref: Behrens2012EHP, locator: 'Lemma A.4.1 and its proof; the step on p. 84 (arXiv v2)', says: 'that $p_*(y'')=0$ in $E^\alpha$ implies the existence of the lift'}
+      - {ref: Ma2024, locator: '§1 (arXiv v3, p. 1)', says: 'there is a mistake in the proof, which might cause that none of the five cases occurs'}
+    resolution:
+      state: resolved
+      text: >-
+        Ma reformulates the lemma and proves the new statements for filtered spectra (Theorems 1 to 5); we have not checked
+        these proofs, nor which of Behrens's uses of the lemma they cover.
+      by:
+        - {ref: Ma2024, locator: 'Theorems 1–5 (arXiv v3, pp. 5–7)'}
+      basis: other
+    atlas_choice: >-
+      No value changes. The atlas cites Behrens's Table 6.5.4 only as a second computation of orders that it takes from Toda;
+      the computation uses the lemma. The geometric boundary theorem of our own arguments is the classical one (Ravenel,
+      Theorem 2.3.4), which Ma does not question.
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-29'
+      note: >-
+        Ma's introduction and the step on p. 84 of arXiv 1009.1125v2 read; the whole of Ma's arXiv v3 was read by a second
+        agent (claude-opus-5-6). The journal version and the printed Memoir were not seen.
+    added: '2026-12-29'
   - id: toda_2003_theorem_4_3_range
     kind: misprint
     title: 'Toda 2003, Theorem 4.3: the range of $\alpha^{*(s)}_r(2m+1)$ is one sphere too long'
