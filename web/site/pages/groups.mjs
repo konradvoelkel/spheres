@@ -49,6 +49,7 @@ import {
   stemUrl,
 } from "../group-index.mjs";
 import { bornHtml, elementsDate, elementsHtml, sphereElementsHtml } from "../elements.mjs";
+import { spheresLine } from "../homotopy-spheres.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { leanOf, ownValue } from "../grid-data.mjs";
@@ -679,6 +680,7 @@ for (const [k, c] of STEM_CELLS) {
         vals.some((v) => leanOf(a, c, v.cand).lq),
       )}` +
       periodicHtml(k) +
+      spheresLine(k) +
       otherTheoriesHtml(k) +
       (uRows
         ? `<h2 id="unstable">The unstable groups of stem ${k}</h2><p>π<sub>n+${k}</sub>(S<sup>n</sup>) on the ` +

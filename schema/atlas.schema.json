@@ -3552,6 +3552,16 @@
                 },
                 "description": "Names of the same element in other sources."
               },
+              "unit_images": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": false,
+                "description": "classical_stable: the image of the element under the unit map to ko or to tmf where it is not zero, in LaTeX with the names of Bruner and Rognes, up to a unit; for a name with a class in braces, the image of a suitable element of the class, and no element of the class goes to zero. Only for rows with basis: true; without an entry such a row has image zero, or zero for some choice, or we do not know.",
+                "properties": {
+                  "ko": {"type": "string", "minLength": 1},
+                  "tmf": {"type": "string", "minLength": 1}
+                }
+              },
               "called": {
                 "type": "array",
                 "minItems": 1,

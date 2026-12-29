@@ -109,7 +109,7 @@ $$
 | 19 | $0$ | $\mathbb{Z}/2$ | 261632 | 523264 |
 
 Sullivan printed the column $\pi_i(G/O)$ in 1967 for $i\le19$. We computed it again from [our table of the stems](/classical-stable/), and it agrees. The last column is the product of the orders of $bP_{i+1}$ and of the kernel of $\pi_i(G/O)\to\pi_i(G/PL)$, without the $\mathbb{Z}$. That map is the Kervaire invariant for $i\equiv2$ modulo 4. It is onto for $i=6$ and $14$ and
-zero for $i=10$ and $18$.
+zero for $i=10$ and $18$. [The table of the groups $\Theta_n$](/groups-of-homotopy-spheres/) goes on to dimension 126.
 
 The space $G/PL$ itself is understood at each prime ([Sullivan 1974](/refs/#ref-Sullivan1974Genetics), p. 24). Away from 2 it is $BO$, the space of real K-theory. At 2 it is a product of spaces with one homotopy group each, except for one link between the groups in degrees 2 and 4.
 

@@ -91,3 +91,118 @@ def test_known_boundaries(n: int, stem: int, log: int) -> None:
 
 def test_rho_15() -> None:
     assert order_of_boundary(3, 15) == 2
+
+
+def classes(
+    k: int, a: int, b: int, *vectors: list[int]
+) -> list[tuple[tuple[int, int], ...]]:
+    """The torsion classes of J_30 of the cells 4j+3, a <= j <= b, for psi^k: for each vector in the f_j its
+    coordinates as pairs (residue, order)."""
+    d, cells = 7, range(a, b + 1)
+    scale = {j: 2 if (d - j) % 2 else 1 for j in cells}
+    # the rows of `rel` are the coordinates f_j, its columns the relations
+    rel = [
+        [
+            Fraction(
+                scale[x] * (coefficient(k, y, x) - k ** (2 * d + 1) * (x == y)),
+                scale[y],
+            )
+            for x in cells
+        ]
+        for y in cells
+    ]
+    vecs = [[Fraction(c) for c in v] for v in vectors]
+    free, pivots = set(range(len(cells))), []
+    # Smith form; the row operations (on the coordinates) are applied to the vectors too
+    m = [row[:] for row in rel]
+    used: set[int] = set()
+    while found := [
+        (nu(x), i, j)
+        for i in free
+        for j, x in enumerate(m[i])
+        if j not in used and x
+    ]:
+        e, i, j = min(found)
+        free.remove(i)
+        used.add(j)
+        pivots.append((i, e))
+        for r in range(len(m)):
+            if r != i and m[r][j]:
+                f = m[r][j] / m[i][j]
+                m[r] = [x - f * y for x, y in zip(m[r], m[i], strict=True)]
+                for v in vecs:
+                    v[r] -= f * v[i]
+        for col in range(len(cells)):
+            if col != j and m[i][col]:
+                f = m[i][col] / m[i][j]
+                for r in range(len(m)):
+                    m[r][col] -= f * m[r][j]
+    assert all(v[i] == 0 for v in vecs for i in free)
+    return [
+        tuple(
+            (v[i].numerator * pow(v[i].denominator, -1, 2**e) % 2**e, 2**e)
+            for i, e in pivots
+            if e
+        )
+        for v in vecs
+    ]
+
+
+def coefficient(k: int, j: int, i: int) -> int:
+    """The coefficient of e_i in psi^k e_j, k odd."""
+    power = [[2], [2, 1]]  # L^n + L^-n in z
+    for _ in range(2, k + 1):
+        nxt = times([2, 1], power[-1])
+        for t, x in enumerate(power[-2]):
+            nxt[t] -= x
+        power.append(nxt)
+    out = [1] + [0] * k
+    for n in range(k - 1, 0, -2):
+        for t, x in enumerate(power[n]):
+            out[t] += x
+    base = power[k][:]
+    base[0] -= 2
+    for _ in range(j):
+        out = times(out, base)
+    return out[i] if i < len(out) else 0
+
+
+def order(c: tuple[tuple[int, int], ...]) -> int:
+    n = 1
+    while any(n * x % m for x, m in c):
+        n *= 2
+    return n
+
+
+def combination(
+    *terms: tuple[int, tuple[tuple[int, int], ...]],
+) -> tuple[tuple[int, int], ...]:
+    return tuple(
+        (sum(n * c[t][0] for n, c in terms) % m, m)
+        for t, (_, m) in enumerate(terms[0][1])
+    )
+
+
+def test_coefficient_agrees_with_psi3() -> None:
+    for j in range(3, 8):
+        assert [coefficient(3, j, i) for i in range(len(psi3(j)))] == psi3(j)
+
+
+@pytest.mark.parametrize("k", [3, 5])
+def test_group_of_sp3_degree_29(k: int) -> None:
+    """The numbers (a) to (d) of proofs/sp3-degree-29.md, section 2."""
+    (rho,) = classes(k, 3, 7, [1, 0, 0, 0, 0])
+    assert order(rho) == 4
+    (a, _) = classes(k, 4, 5, [1, 0], [0, 1])
+    assert sorted(m for _, m in a) == [2, 64]
+    f5, w = classes(k, 5, 6, [1, 0], [0, 2])
+    assert [m for _, m in f5] in ([4, 32], [32, 4])
+    assert order(f5) == 16
+    assert combination((4, w)) == combination((4, f5))
+    (z,) = classes(k, 4, 7, [0, -2, 4, 0])
+    assert order(z) == 4
+    # every xi over z: xi = [4 f_6 - 2 f_5] + r [f_3]
+    rho, lift = classes(k, 3, 7, [1, 0, 0, 0, 0], [0, 0, -2, 4, 0])
+    for r in range(32):
+        assert combination((4, lift), (4 * r, rho)) == combination((2, rho))
+    assert order(combination((2, rho))) == 2

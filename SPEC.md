@@ -10,28 +10,38 @@ The site: **https://spheres.konradvoelkel.com**.
 
 ## 1. What the atlas is
 
-Purpose, goal and the family of atlases.
+What the atlas is for, what it consists of, and what its main words mean.
 
-### 1.1 Purpose and non-goals
+### 1.1 Purpose and limits
 
-**Purpose.** Curated, citeable, machine-checked atlases of what is known about the homotopy groups of spheres, one atlas per
-homotopy theory (motivic, $\eta$-periodic, classical, $C_2$-equivariant, étale; unstable and stable), and about the groups acting on
-spheres (§1.3). For each group: the value, or the best known bounds or extension; the hypotheses; the literature with
-theorem-level locators; the techniques used; and what the result says in the other atlases along the maps between them.
+The Atlas of Spheres is a set of curated, citeable, machine-checked tables of what is known about the homotopy groups of spheres, and about
+the groups acting on them, in several homotopy theories. For each group it gives:
+
+- the value, or the best known bounds or extension;
+- the hypotheses;
+- the literature, with theorem-level locators;
+- the techniques used;
+- what the result says in the other theories, along the maps between them.
+
+The site and the data are in English.
 
 **Goal.** Everything in the atlas is to be computed here too, by programs of our own, as far as programs can reach: to make sure that it is
 true, or at least to verify the data of others independently. A computation is as reliable as its program, so the site says what was computed
 here and what Lean has checked (§5.6). The sources stay cited.
 
-**Non-goal.** The Lean track (§8) states what the atlas says on definitions from mathlib, TauCeti or its own files, and proves what it can.
-It is not a general formalization of $\mathbb{A}^1$-homotopy theory. Nothing may be called "proved in Lean" while its statement or
-proof depends on `sorry` or on an axiom other than Lean's three standard ones.
+**Limit.** The Lean side (§8) states what the atlas says, and proves what it can. It is not a general formalization of $\mathbb{A}^1$-homotopy
+theory.
 
 ### 1.2 The family of atlases
 
-The atlas is a family of atlases of homotopy groups, one per homotopy theory. Each has its own entries, grid, sources and
-conjectures; the comparison functors between the theories are maps between the atlases. Side by side one sees which values are
-forced, which are only constrained, and whether a conjecture is consistent with the other theories.
+There is one atlas for each homotopy theory (motivic, $\eta$-periodic, classical, $C_2$-equivariant, étale; unstable and stable), and there are
+atlases of the groups acting on spheres and of some other spectra (§1.3). Each has its own entries, grid, sources and conjectures. The
+comparison functors between the theories are maps between the atlases (§4.4): side by side one sees which values are forced, which are only
+constrained, and whether a conjecture fits the other theories.
+
+An atlas is a record under `atlases` in `data/atlas.yaml`: its bases, its window (`display`), its default target and base. Its *kind* in
+`scripts/atlas/kinds.py` gives the index names, the coordinates of the grid and the condition for a valid cell. Every entry, table,
+family and rule names its atlas (`atlas: <id>`).
 
 ### 1.3 Atlases
 
@@ -52,22 +62,20 @@ forced, which are only constrained, and whether a conjecture is consistent with 
 | `classical_spectra` (§2.8) | $\pi_k(E)$ for ko, ku, tmf and the $K(1)$-local sphere | number $e$ of the spectrum, degree $k$ | integral, 2-primary, 3-primary |
 | `motivic_spectra` (§2.9) | $\pi_{s,w}(E)$ for $\mathbf{kq}$ and $\mathbf{kgl}$ | number $e$ of the spectrum, stem $s$, weight $w$ | field |
 
-An atlas is a record under `atlases` in `data/atlas.yaml`: its bases, its window (`display`), its default target and base. Its *kind* in
-`scripts/atlas/kinds.py` gives the index names, the coordinates of the grid and the condition for a valid cell. Every entry, table,
-family and rule names its atlas (`atlas: <id>`).
+### 1.4 Words
 
-### 1.4 Verification and evidence
+| word | meaning |
+|---|---|
+| cell | one group at one place of an atlas's grid, over one base and level; it shows one value (§4.1) |
+| item | a record that says something about cells: an entry (one group, §3.2), a family (§3.3), a table (of values as published, §3.10), a rule (§4.1) or a map rule (§4.7) |
+| value | a group or sheaf, written as a term (§3.7), or bounds on it (§3.4) |
+| base | what a value holds over: a field or a scheme, or a setting such as integral or 2-primary (§2.4) |
+| `status` | the state of the mathematics: `proved`, `announced`, `conditional`, `conjecture` or `open_unknown` |
+| `verification.level` | the state of this atlas: `unverified`, with the reason, or `citation_checked`: the cited statement was read at its locator. There is no expert review. The rules for a check, and its log: `docs/VERIFICATION.md` |
+| proved in Lean | every Lean statement of the item is proved without `sorry` and with no axiom beyond Lean's three standard ones (§8.6). Nothing else may be called so |
+| concluded here | no source read here states the value: the atlas concludes it from results it cites (`conclusion: atlas`, §5.5) |
 
-What was read for an item, and by which rules, is in `docs/VERIFICATION.md`; decisions are in `docs/DECISIONS.md`. The rule in one sentence: the cited statement
-is read at its locator before an item becomes `citation_checked`, and what cannot be confirmed stays `unverified` with a reason.
-
-### 1.5 Assumptions
-
-1. Site and data are in English.
-2. Python 3.14 for the tools and in CI (`.python-version`); 3.13 stays supported, because the server runs it. Node 22 or later. All dependencies are pinned with lockfiles;
-   Lean, mathlib and TauCeti as in §8.8.
-3. No analytics and no request to third parties.
-4. Pushes, releases, deploys and changes on the server need Konrad's word each time.
+---
 
 ## 2. Mathematical conventions
 
@@ -631,7 +639,7 @@ sequences:
 The atlas names the elements of its groups: Toda's $\eta_n$, $\nu'$, $\bar\mu$, Isaksen's names over ℂ. Checks: `scripts/atlas/checks_elements.py`; plan: `research/ext-and-spectra-plan.md`.
 
 - **Element tables** (`element_tables`): one item per source table, one verification, many rows (`elements`). A row has `name` (LaTeX, as in the source), `aliases` (its names in other sources), its cell (`target`, `source`), its `order` (an integer,
-  or `infinite`), its Adams `filtration` where the source gives it, `detected_by` (a class of the Ext table named in `ext`), and optionally `suspends_to`, `hopf_invariant`, `called` (§6.5), a `note` and its own `citations`. An element table adds no value to a cell; the build checks the
+  or `infinite`), its Adams `filtration` where the source gives it, `detected_by` (a class of the Ext table named in `ext`), and optionally `suspends_to`, `hopf_invariant`, `called` (§6.5), `unit_images` (§6.4), a `note` and its own `citations`. An element table adds no value to a cell; the build checks the
   cells' values against it.
 - **Bases.** Rows marked `basis` are a basis of their cell: the cell is the direct sum of the cyclic groups they generate. Then the orders give the value (**E098**), checked against an integral, concrete value over the table's base, or for a table completed
   at $p$ against the $p$-completion of that value.
@@ -1209,6 +1217,8 @@ The tables of Ext, the bounds they give, and what may be concluded from them.
 - **Basis.** In stem 8 we take $\eta\sigma$ and $\varepsilon$, as each is a product or a class of its own; Toda takes $\bar\nu$ and $\varepsilon$.
 - **Site.** The section "Generators" on the page of a stem (`web/site/elements.mjs`): element, order, Adams class, what it is; the products that land in the stem, those that are zero, and where its generators lead. The notes `two_primary_outside_j_to_stem_20` and
   `two_primary_outside_j_21_to_28` say what the image of J leaves at 2.
+- **Seen by ko and tmf.** `unit_images` gives, for the rows with `basis: true`, the image of a generator under the unit map to $\mathrm{ko}$ or $\mathrm{tmf}$ where it is not zero, up to a unit. For $\{x\}$ it is the image of a suitable element of the class, and no element of the class goes to zero. A generator whose image is zero, is zero for some choice, or is not known to us has no entry, and the page shows
+  nothing: the column "Seen by" has the words ko and tmf, with one sentence above the table. `tests/test_unit_images.py` compares the entries with the image that Bruner and Rognes give in each stem (Theorems 11.89 and 13.32), so no stem with generators is left out.
 - **Reasons from stem 30 on.** To stem 92, without 85 and 86, a note `two_primary_outside_j_…` goes through its stems one by one: the group outside the image of J and the family $\mu$, each generator of the table, and what kind of reason it has: a product, a Toda bracket, an image in
   $\mathrm{tmf}$, a hidden extension. Where no source gives one, the note says that we know only the Adams spectral sequence. Two notes follow one reason through the stems from 61 to 90, the brackets $\langle x,2,\theta_5\rangle$ and what $\mathrm{tmf}$ sees. A third, `two_primary_small_complexes_63_to_92`, says how the tables of Lin, Wang and Xu give brackets through complexes with few cells. `tests/test_two_primary_notes.py`
   compares every group and element in them with the atlas and with the groups of $\mathrm{tmf}$. From stem 81 on it also checks the stem of the brackets and products and the filtration of the products. An image of order $2^k$ in $\mathrm{tmf}$ is only used for a lower bound of the order.
@@ -1245,6 +1255,10 @@ conclusions of the atlas (`classical_stable_pi_91_lwx` and the entries after it)
 the list of stems on `/classical-stable/`, the pages of the stems from 84 to 95 and `/open/`.
 
 `/orders-of-stable-stems/` lists the order of every stem whose group the atlas has, factorized, and as one line to copy up to the first gap; its text says where OEIS A048648 differs (stems 70 and 71; `tests/test_stem_orders_oeis.py`).
+
+`/groups-of-homotopy-spheres/` lists the groups $\Theta_n$ of homotopy spheres for $n\le126$. `scripts/atlas/homotopy_spheres.py` computes them with every build from the stems as the atlas has them, the ranges for the 2-primary orders and the tables at the odd primes, so no value of $\Theta_n$ stands
+in the data: `homotopy_spheres` in the bundle, `/data/groups-of-homotopy-spheres.json` for readers. Where the stem is not known a row has the parts at single primes, or bounds. A row that rests on a conclusion of the atlas is marked. The argument is `proofs/homotopy-spheres.md`; `tests/test_homotopy_spheres.py`
+compares with the published tables. The page of each stem from 5 on has a line with the result. The build fails when the prose of the page no longer agrees.
 
 The ranges for the 2-primary orders of the stems 91 to 173 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set of Lin, Wang and Xu by `scripts/tables/ext_published_ranges.py`, with two differentials settled from
 Isaksen–Wang–Xu (stems 92 and 109), permanent cycles from $\theta_6$ and $\eta_7$, and fourteen permanent cycles, nine differentials and twelve classes that are not hit, from arguments of ours that nobody has refereed (stems 94 to 103, 105 to 108, 112 to 117, 119 to 121, 124 to 129); the lower ends come from the image of J and the image in tmf
@@ -1483,7 +1497,7 @@ The cited claims are hypotheses of that theorem. A second theorem takes them fro
 - **Built**: the isomorphism rule `classical_hopf_iso` ($\pi_i(S^2)\cong\pi_i(S^3)$, $i\geq3$). `scripts/derivation_certificates.py --write` writes `lean/AtlasOfSpheres/Derived/HopfIsomorphism.lean`
   from the engine's candidates; without an option it compares. The check is in `Theory/Derivations/IsomorphismRule.lean`. `tests/test_derivation_certificates.py` compares the file with the
   engine, and with `LEAN=1` gives Lean certificates with one thing wrong, which it must refuse.
-- **Built**: one lemma for each value of the items in the program's `BATCH` (proved families and vanishing rules over the classical spheres), in `Derived/ClassicalValues.lean`: the statement of the item at its numbers, without `sorry`.
+- **Built**: one lemma for each value of the items in the program's `BATCH` (the proved families and vanishing rules over the classical spheres with integral values), in `Derived/ClassicalValues.lean`: the statement of the item at its numbers, without `sorry`.
   $\pi_0$ is not a group and has none.
 - **Not built**: the other values. `research/derivation-certificates.md` has the kinds, what each needs and the order; `--counts` counts them.
 - **What a certificate does not say**: that a cited claim is true; that the Lean statement says what the source says; that the site shows the right one of several values (`resolve`), or its
@@ -1554,7 +1568,7 @@ be read without JavaScript, few pinned dependencies.
 | `/classical-unstable/s/<n>/`, `/classical-stable/stem/<k>/` | what the atlas knows of one sphere, of one stem; a stem's page also has the same stem over ℂ, over ℝ and with an action of $C_2$, by weight from 0 to the stem |
 | `/maps/`, `/maps/<id>/` | the maps between atlases and the exact sequences; per map its example, map rules and sources (§9.15) |
 | `/open/`, `/open/groups/`, `/open/<atlas-path>/`, `/open/solved/` | open problems (§9.11, §3.15, §9.12); the groups not determined, together and by atlas; the settled problems |
-| `/first-unknown-stable-stem/`, `/orders-of-stable-stems/` | §6.6 |
+| `/first-unknown-stable-stem/`, `/orders-of-stable-stems/`, `/groups-of-homotopy-spheres/` | §6.6 |
 | `/ext/` and the pages below it, `/tables/`, `/real-forms/` | the Ext tables, charts and the explainer (§6.1, §9.17, §6.3); the tables of the atlas; the real forms (§3.17) |
 | `/tools/`, `/tools/speed/`, `/tools/others/` | the atlas's own programs (§6.1); what they cost (§9.15); computational tools of others (§3.16) |
 | `/corrections/`, `/corrections/<id>/` | mistakes in the literature and the atlas's own (§5.8); `/dissent/`, the former name, forwards |
@@ -1564,7 +1578,7 @@ be read without JavaScript, few pinned dependencies.
 | `/lean/`, `/lean/statements/…`, `/lean/definitions/`, `/lean/elsewhere/` | what is proved, and which stems follow from named hypotheses (`#conditional`; these count nowhere as proved); every statement by atlas and of the maps, with the items skipped and why; the notions and companions; formalizations in other projects (§8.9, §9.15) |
 | `/progress/`, `/news/` | §9.16; what is new |
 | `/new-results/` | what the atlas concludes itself (§9.18) |
-| `/conventions/`, `/about/`, `/impressum/`, `/privacy/` | texts in `web/content/*.md`; `/conventions/` is §2 for readers |
+| `/conventions/`, `/about/`, `/about/ai/`, `/impressum/`, `/privacy/` | texts in `web/content/*.md`; `/conventions/` is §2 for readers |
 | `/contribute/`, `/submissions/` | the write path (§11.4); built with `SPHERES_WRITE=0` they say that it opens soon |
 | `/data/` and the files below it, `/data/atlas.json`, `/data/atlas.schema.json` | the data, their schemas and a page that explains them (§10.3, §10.2) |
 | `/data/lean-proved.json`, `/data/lean-audit.json`, `/llms.txt`, `/robots.txt`, `/sitemap.xml` | for programs; the audit only if the build had one |
@@ -2045,6 +2059,9 @@ paper/                 a draft, paused
 check.sh               everything CI checks, locally
 ```
 
+**Versions.** Python 3.14 for the tools and in CI (`.python-version`); 3.13 stays supported, because the server runs it. Node 22 or later. All
+dependencies are pinned with lockfiles; Lean, mathlib and TauCeti as in §8.8.
+
 At the top level: `README.md`, `SPEC.md`, `STATUS.md` (what exists, with generated numbers), `TODO.md` (open tasks only), `CHANGELOG.md`, `CONTRIBUTING.md`,
 `SECURITY.md`, `CITATION.cff`, `LICENSE`, `LICENSE-DATA.md`, `THIRD_PARTY_NOTICES.md` (generated).
 
@@ -2087,8 +2104,8 @@ pull requests of the leads pipeline (`research/leads-pipeline.md`).
   says how many groups it holds and which.
 - **`site/deploy.sh`**, two modes, `DEPLOY_MODE` in the gitignored `site/deploy.local.env`. `rebuild`, the one in use, asks the publisher on the server to build `origin/main`
   (§11.5); HEAD must be `origin/main`. `files`, the script's default and the way without a publisher, uploads a tree built with `SPHERES_WRITE=0`: it checks that `dist/` is
-  complete, that HEAD contains `origin/main` and that `data/` equals it. `DRY_RUN` may only be `1` or unset; the first line of output says which. Every push and
-  every deploy waits for Konrad's word. The steps, and how to go back, are in `docs/MAINTENANCE.md`.
+  complete, that HEAD contains `origin/main` and that `data/` equals it. `DRY_RUN` may only be `1` or unset; the first line of output says which. Every push, release, deploy and change
+  on the server waits for Konrad's word. The steps, and how to go back, are in `docs/MAINTENANCE.md`.
 - **The server** (DNS, web server, users, units) is managed from a repository of its own; this one only delivers files.
 - **Trusted Types**: only `web/assets/html.js` turns a string into markup in the browser, through the one policy `spheres`, and only strings of our own build or code; what a
   reader typed, the address or an answer of `/api/` goes into the page as text (`el()` in `dom.js`). The header `require-trusted-types-for 'script'; trusted-types

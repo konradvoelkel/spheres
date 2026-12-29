@@ -20,6 +20,12 @@ How the tables of Ext were made, with commands: [`data/ext/README.md`](../data/e
 | [`hidden-extensions.md`](hidden-extensions.md) | hidden extensions that the cofibre of τ forces |
 | [`odd-primes.md`](odd-primes.md) | the same computation at the primes 3 to 23 |
 
+## Homotopy spheres
+
+| Note | What it holds |
+|---|---|
+| [`homotopy-spheres.md`](homotopy-spheres.md) | the groups $\Theta_n$ of homotopy spheres for $n\leq126$ from our stable stems: the cited theorems, the steps, what is only bounded, the comparison with print |
+
 ## Unstable groups, and groups over $C_2$
 
 | Note | What it holds |
@@ -29,6 +35,7 @@ How the tables of Ext were made, with commands: [`data/ext/README.md`](../data/e
 | [`c2-lower-bounds-ko.md`](c2-lower-bounds-ko.md) | a proof of the lower bounds for $C_2$-equivariant stems that $ko_{C_2}$ sees, without the preprints that state them |
 | [`c2-unstable-splitting.md`](c2-unstable-splitting.md) | proofs of unstable $C_2$-groups from classical ones: few sign coordinates in the source, none in the target, or up to four more in the source in low stems; from §16 on the targets up to $S^4$ through the group $S^3$, and single cells up to $S^6$ |
 | [`stunted-projective-groups.md`](stunted-projective-groups.md) | the 2-primary stable homotopy of stunted projective spaces, and with it groups of $\operatorname{SO}(n)$ in degrees 30 to 36 and three $C_2$-equivariant stems of weight 12: orders by program, six extensions by hand |
+| [`sp3-degree-29.md`](sp3-degree-29.md) | $\pi_{29}(\operatorname{Sp}(3))$ at 2 is $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$: an Adams filtration decides which of two elements lies in the kernel of a boundary map |
 | [`nonzero-groups-odd-spheres.md`](nonzero-groups-odd-spheres.md) | a proof that $\pi_{n+k}(S^n)\neq0$ for $n\equiv3,5$ mod 8, $n>3$, $k\geq n$, without Theorem 1.5 of Mahowald 1982 |
 | [`unstable-groups.md`](unstable-groups.md) | from the published orders of the unstable groups in the stems 33 to 50 to the groups: stages, the lists of possible groups, 25 forced ones and 32 found by comparing spheres (in the atlas); §10: 217 more from all spheres at once; §11: a second way, which confirms 172 of them; §9: 233 groups in the stems 51 to 89 and four stable families, with the proof; §21: our own program for the $E_2$ page |
 
@@ -36,6 +43,7 @@ How the tables of Ext were made, with commands: [`data/ext/README.md`](../data/e
 
 | Note | What it holds |
 |---|---|
+| [`motivic-op2-cells.md`](motivic-op2-cells.md) | the split Cayley plane F_4/Spin_9 has two cells unsuspended, over fields of characteristic 0: OP² ≃ cofib(S^{15,8} → S^{8,4}) |
 | [`motivic-groups-proofs.md`](motivic-groups-proofs.md) | the proofs of our values for the split groups as motivic spaces |
 | [`motivic-groups-odd-primes.md`](motivic-groups-odd-primes.md) | the same away from small primes: a rule that reads the values off the degrees of the group |
 | [`motivic-groups-metastable.md`](motivic-groups-metastable.md) | programme 1: one more sheaf of $\operatorname{Sp}_{2m}$ and $\operatorname{SL}_n$ in high weights |

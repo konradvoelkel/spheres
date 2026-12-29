@@ -1362,10 +1362,52 @@ Ivanov–Mikhailov–Wu, arXiv 1503.08314v3 (`dbcfc121b2549837`): all 15 pages, 
 - **Not read**: the proofs in the sources.
 - **Test** (`tests/test_sp_lower_weights.py`): the closed formulas against every entry of the atlas in these weights, among them the 13 for $m=2,3$ that were derived weight by weight. It is no evidence for the pieces those entries do not contain.
 
+## Log, 2026-12-29 (Claude, Sonnet 5.6): the cells of $\mathbb{OP}^2$
+
+No item of the atlas changes; this is for [`proofs/motivic-op2-cells.md`](../proofs/motivic-op2-cells.md).
+
+- **Voelkel**, arXiv 1805.04338v1: the Conjecture of the introduction, Theorem 35, Examples 37 and 38 (text layer).
+- **Asok, Bachmann, Hopkins**, arXiv 2306.04631v3: Theorem 2.2.5, 2.2.27, Theorem 2.2.30, Proposition 2.3.12, Theorem 3.2.10 and the proof using Theorem 2.2.30 before it (text layer).
+- **Second reading**, a separate session asked to break the proof: it found one step not proved (that the complement is $\mathbb A^1$-connected), supplied the argument that is now in §4, and asked for smaller repairs.
+- **Not reopened:** Morel's book, Asok–Hoyois–Wendt, Asok–Doran (the reader read its Theorem 4.1, and the note no longer uses it).
+
 ## Erratum `behrens_2012_lemma_a_4_1` (2026-12-29)
 
 - **Behrens**, arXiv 1009.1125v2, Lemma A.4.1: the step on p. 84 where a lift of $y$ is concluded from $p_*(y')=0$ on the $E^\alpha$-page (text layer). **Ma**, arXiv 2309.14650v3: §1 (p. 1); all 13 pages read by a second agent, the proofs not checked step by step. Found through the note on Behrens in zbMATH Open. **Not seen:** the printed Memoir, Ma's journal version.
 
+## Log, 2026-12-29 (Claude, Opus 5.6): row 36 of Table 4.2 in the columns 14 and 15
+
+- **Mahowald 1967**, Table 4.2 (p. 8) and Table 4.1 (pp. 6–7), rendered pages of a scan. Row 35 fits our groups in the columns 14 and 15 with Table 4.1, so the columns are placed rightly; row 36 does not.
+- `unadams 60 --compositions --moore`, then `unstable_input.py` with the data of Lin, Wang and Xu and `unadams-pages 60`: orders of $\pi_{n+36}(S^n)$ at most $2^{10}, 2^5, 2^7, 2^5, 2^7, 2^6, 2^8, 2^4, 2^6, 2^1$ for $n=14,\dots,23$. For $n\geq15$ these are the orders of our groups, and for $16\leq n\leq23$ of the table too. The differentials from $d_9$ on were not computed; they can only make the groups smaller.
+- Entered: `mahowald_1967_table_4_2_row_36_columns_14_15`. No cell of the atlas rested on the two entries.
+## Log, 2026-12-29 (Claude, Sonnet 5.6): the group $\pi_{29}(\operatorname{Sp}(3))$ at 2
+
+`sp3_degree_29_two_part_order`: now a group, $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$, **ours and unrefereed** (`proofs/sp3-degree-29.md`).
+
+- **Read for it**: Morisugi 1987, pp. 371–372 as rendered (Proposition 3.1; its proof is in his reference [10], not read). The other inputs are those of the order, logged on 2026-12-28. Toda's Theorem 10.3 was not reread.
+- **Computed**: the classes in $J$-homology (`tests/test_sp3_degree_29.py`, with $\psi^3$ and $\psi^5$) and small tables of Ext by a script that is not kept; the classes used are also derived by hand in the note.
+- **Second reader** (a new instance of Claude, asked to break it): the result holds; step (1) said the 27-cell is attached by an even multiple of $\nu$, it is odd; repaired. The exact sequence of $S^{15}$ and the orders cannot tell the two candidates apart.
+- **Lean**: the stub of the cell is regenerated; the Lean build was not run.
+## Log, 2026-12-29 (Claude, Opus 5.6): the groups of homotopy spheres
+
+The table on `/groups-of-homotopy-spheres/` (`proofs/homotopy-spheres.md`). It is computed, so no entry carries a level.
+
+- **Isaksen–Wang–Xu**, arXiv 2001.04511v3: Table 1 (pp. 5–7) with its last column on the page images; Theorems 1.5 and 1.6 (pp. 9–10) in the text layer. Row 82 is the erratum `isaksen_wang_xu_2023_table_1_row_82`; the survey (arXiv 2001.04247v1), rows 82 to 86, in the text layer.
+- **Kervaire–Milnor 1963**: pp. 504, 512 and 531 on the page images. The value for $n=19$ on p. 512 is the erratum `kervaire_milnor_1963_order_bp_20`.
+- **Brumfiel**: *On the homotopy groups of BPL and PL/O* (`a863d5867ebdad2a`), pp. 291 (text layer) and 292; part II (`c46cd5d5e0622cce`), p. 305; part III (`f034769d91c8e817`), p. 217, on the page images. The statements only.
+- **OEIS A001676**, the list of terms, read on 2026-12-29.
+- **Not read**: the proofs in the sources; the published version of Isaksen–Wang–Xu.
+
+## Log, 2026-12-29 (Claude, Opus 5.6): what ko and tmf see of the stable stems
+
+The field `unit_images` of 69 generators (rows with `basis: true`) in the four tables `stable_elements_*`: the images under the unit maps to $\mathrm{ko}$ and $\mathrm{tmf}$ that are not zero, up to a unit; at 3 the source has $\varepsilon'\mapsto\pm\nu_1\beta$ and $\beta_{6/3}\mapsto\pm\beta H$.
+
+- **Bruner–Rognes** (the authors' version), on the page images: Theorem 11.40 (p. 432, the images of $\mu_{8k+1}$ and $\eta\mu_{8k+1}$ in $\mathrm{ko}$; the text before it says that the map is zero in all other positive degrees), Table 9.4 (pp. 338–339), Theorem 11.80 (p. 493), Propositions 11.83 to 11.87 (pp. 499–500), Theorem 11.89 with its proof (pp. 501–502), Theorem 13.32 (p. 595) and Proposition 13.29 (p. 594). The proofs of the statements they cite were not read.
+- **Concluded here**: that our names are the lifts of Table 9.4. For $\kappa^2=\varepsilon\bar\kappa$ and $\nu^3=\eta^2\sigma+\eta\varepsilon$ this is a relation of the atlas, with $\sigma\mapsto0$; $\kappa^3=\eta^2\bar\kappa^2$ follows from $\varepsilon\kappa=\eta^2\bar\kappa$. For $\{z\}$, $\{d_0l\}$, $\{e_0m\}$, $\{d_0u\}$, $\{\Delta h_1d_0g\}$, $\{\Delta h_1g^2\}$, $\{d_0e_0m\}$, $\{g^4\}$ and $\{gm^2\}$ the product named in the table is not zero, and no other surviving class of its filtration or higher lies outside the image of J and the $\mu$ family. The book writes the class of $\{\Delta^2h_1^2g\}$ as $m^2+\Delta^2h_1^2g$ (Proposition 11.87); one class survives in stem 70 and filtration 14.
+- **The choice of an element in $\{x\}$ does not matter for the mark**: the elements of higher filtration in the same stem go to zero, to $\eta B^k$ or $\eta^2B^k$, in stem 65 to $\eta_1\bar\kappa^2$, or in stem 54 to a multiple of $2\nu\nu_2$, and never to the negative of the image.
+- `tests/test_unit_images.py` compares the marks with Table 9.4 and with the generators of the atlas's groups of $\mathrm{tmf}$.
+- A second reading by a fresh agent, from the page images, found no wrong and no missing mark.
+- **Not marked**: the stems 85 and 86, for which the atlas has no generators, and the stems from 93 on.
 ## Log, 2026-12-29 (Claude, further stems over ℝ)
 
 - **`r_stems_adams_further`.** Belmont–Isaksen, arXiv 2001.03606v1, abstract and Theorems 8.6, 8.13, 9.3, 9.8 with the statement of Proposition 9.1, read again in the text layer (pp. 1, 20–23): the ranges are bounds on the coweight only. Guillou–Isaksen, arXiv 1510.01283v2, Theorem 1.1 (p. 2), statement read in the text layer. The tables were not read again.

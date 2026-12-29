@@ -571,3 +571,24 @@ So the value of the bracket is known. What is not known is whether $\{g^3m\}$ is
 A second instance of Claude read the rows and tried to refute this section. It found that a first version claimed an equivalence, overlooking the three top-cell classes.
 
 *Weak points.* The row of LWX for $\tilde\nu\beta$ and their $E_\infty$ pages for $S$ and $C\eta$, all machine-made, carry the argument. The corrected text has not been read again. No new rule was used, so there was nothing to blind-test.
+
+## 27. Stem 98: the three differentials of §21 once more (2026-12-29; rows computed, readings ours, unrefereed)
+
+**Nothing is settled.** $\pi_{98}$ at 2 stays $(\mathbb{Z}/2)^6$ or $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$. Here $Y$ is LWX's CW_sigma_nu_eta, the cofibre of a map $\Sigma^7Q\to S$ extending σ, with $Q$ the complex on cells 0, 4, 6 (CW_nu_eta). $D=d_0gMg$ (99,18), and $(n,s)$ is stem and filtration.
+
+**(a) $d_5$ of (100,13)[2,3].** The source is $i(a)$, $a=[\Delta^2D_1+h_0h_6d_0i]+h_0d_0ih_6$ on the bottom sphere.
+- In $C\sigma$, LWX's rows give $i(a)$ a nonzero $d_4$, onto $g\,x_{79,13}=\bar\kappa\,x_{79,13}$ on the bottom cell. $x_{79,13}$ is a permanent cycle of the sphere.
+- In $Y$ this value is zero already in Ext, which is why $d_4$ vanishes there. So the $d_5$ in $Y$ is a term of second order, and naturality from $S$, $C\sigma$ or CW_sigma_nu does not give it.
+- **Missing:** the class of filtration 18 by which the lift of $g\,x_{79,13}$ fails to vanish in $Y$.
+
+**(b) $d_6$ of (100,12)[0].** Its image in $Q$ is $h_3v+x_{92,12}\langle0\rangle$, up to a permanent class, where $v$ is on (85,11)[0]. This is $d_4$ of $x_{93,8}\langle0\rangle$ (§21 and the maps).
+So this candidate is what one expects $d_9(h_3x_{93,8})=D$ of the sphere to look like in $Y$, not an independent test of it. We have not proved the equivalence: the lift can fail in a lower filtration.
+
+**(c) $d_4$ of (100,14)[0].** The image in $Q$ is $\Delta^2d_1$ on the cell carrying $c_1$, which we take to be permanent (our argument of 2026-12-27, unread). So the question is the hidden extension $\{\Delta^2d_1\}\cdot\bar\sigma\overset?=\{D\}$ from (99,15) to (99,18).
+- We found no published value: the stem is beyond the tables of hidden extensions that we know.
+- The weights allow it: it would be a jump of $\tau^3$, from weight 53 to 56.
+- **Missing:** that one product.
+
+*Also looked at.* Weights exclude none of the three. Whether $D$ itself survives would settle the group (then $2u=0$); $D=\kappa\bar\kappa\{Mg\}$, and we found nothing that detects it.
+
+*Weak points.* All rows are LWX's machine data, read with a reader of ours. No second instance has read this section; no value rests on it.

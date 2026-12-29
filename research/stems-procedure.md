@@ -419,7 +419,7 @@ $t\ge f-f'+1$, and "above $f$, below $f+n+1$" for a $d_{r+n}$ says $f'\le f-r$.
 - An unknown product, a degree beyond the tables, a stem that was not studied, a differential that is only possible: each gives *open*.
 - A later page has weaker conditions, but its Massey product is another one and often says only "0 or higher filtration". So the program answers page by page, and as one answer it gives that of the first page on which both products are zero.
 
-**What it does not see.** That $\alpha\beta=0=\beta\gamma$; which α is meant, if $a$ detects several. The Massey product is computed separately, see below. *So "holds" is no statement about a Toda bracket.*
+**What it does not see.** That $\alpha\beta=0=\beta\gamma$, checked separately (below); which α is meant, if $a$ detects several. The Massey product is computed separately, see below. *So "holds" is no statement about a Toda bracket.*
 
 ### Blind test
 
@@ -518,11 +518,51 @@ A product that agrees says that the algebra is consistent with the entry of the 
 Its hypotheses are stronger than "no crossing": for the two threefold subbrackets the whole group $E_{N+r}^{p,q+N}$ must vanish, $N\ge1$. The program checks its (i) and (ii), not that the fourfold bracket is defined. For $\langle h_1^2,h_2,h_1,h_0\rangle$, $\langle h_1,h_3^2,h_1,h_3^2\rangle$ and $\langle h_1^2,h_4^2,h_1^2,h_4^2\rangle$
 (i) is false, so the theorem does not give them; their Massey products agree with print.
 
-**Not done.** Condition 2 from extensions; a fourfold product on $E_r$ with $r\ge3$; stems beyond 95 for Moss's hypotheses.
+### Condition 2, from hidden extensions
+
+*Built 2026-12-29: `scripts/stems/moss_extensions.py`, `tests/test_moss_extensions.py`. Computed, not refereed.*
+
+The condition is (2) above: Moss 1970, Theorem 1.2; IWX Theorem 2.16 (2); Belmont–Kong Theorem 1.1. It asks for **one** choice of α, β, γ with both products zero (IWX, Remark 2.17). Since $ab=0$ (condition 1), $\alpha\beta$ lies above the filtration of $ab$. A pair is settled by one of:
+
+- **room**: $E_\infty$ is zero above that filtration in the stem and weight of $\alpha\beta$, from the engine's facts.
+- **lift**: one entry is $2$, $\eta$, $\nu$ or $\tau$ and a lift of the other to the top cell of the cofibre is a permanent cycle. Then some α has $h\alpha=0$.
+- **local**: everything left above is $P^kh_1^m$ or $P^kh_1^mc_0$, and α or β can be chosen to vanish after inverting η. Uses Andrews–Miller (arXiv 1710.08018v1, §1.1: $\eta^{-1}\pi_{*,*}=\mathbb F_2[\eta^{\pm1},\sigma,\mu_9]/(\sigma^2)$, nothing in coweights 1 and 2 mod 4) and Guillou–Isaksen (arXiv 1501.02872v1, Theorem 1.1).
+- **factor**: $x=gx'$ with $x'$ permanent and $(x',y)$ settled.
+- **chart** (a marked input, only with `--reference`): the classical chart of IWX has no hidden extension by that $h$ on $x$, and their Tables 17, 20, 23 list no possible one. Over $\mathbb C$ it also needs that no class above $\alpha\beta$ is τ-torsion in its weight, and that every class above $a$ exists in the weight of $a$.
+
+*Fails* comes only from a hidden extension on the chart whose target exists in the weight of the product.
+
+**Blind test** (`--blind`): against the hidden extensions on the chart by 2, η, ν, the computed rules prove 0 of 35 products zero. 10 more say nothing over $\mathbb C$ (the target has a smaller weight), for 40 the class is not found here as a permanent cycle. The first run found 15 false proofs: two rules did not ask that $ab$ be zero in $E_\infty$. The chart rule has no independent test.
+
+**Result**, over the threefold brackets of Table 10, of §13 and of the atlas (76):
+
+| | |
+|---|---|
+| holds | 55 |
+| open | 20 |
+| fails | 1: $\langle e_0A',h_1,h_2\rangle$, which IWX Lemma 7.83 assumes in order to prove that $\eta\alpha\ne0$. As expected |
+
+**No value of the atlas was found to rest on an unmet condition.** Its two own conclusions by Moss hold: $\langle\theta_4,2,\{n\}\rangle$ (stem 62) has all of 1–3, and $\langle16\rho_{15},2,\theta_5\rangle$ (note of the stems 77, 78) lacks only that $h_5^2$ is permanent, which is published.
+
+**Not covered** (condition 2 open):
+
+| brackets | what is not shown to vanish |
+|---|---|
+| $\langle\bar\kappa,t,\eta\rangle$ (atlas), $\langle\nu\theta_4,\nu,\sigma\rangle$ (atlas) | both pairs of the first, $\nu\theta_4\cdot\nu$ of the second |
+| (15, 8), (18, 10) | $\sigma$ times $8\sigma$, $2\sigma$: κ lies above |
+| (16, 9) $\langle\eta,\sigma^2,2\rangle$ | each pair for some σ², not shown for the same one |
+| (57, 30), (79, 42), (83, 44), (82, 45), (87, 47), (72, 38) | $ab$ |
+| (64, 34), (68, 36), (71, 39), (93, 50), (95, 50) | $bc$ |
+| Lemmas 5.38, 5.64, 5.78, 7.92 | one pair each |
+
+That σ·8σ and σ·2σ vanish is classical (Toda); the program has no rule for such relations.
+
+**Not done.** Relations in homotopy from print (Toda's, IWX Tables 16, 19, 22 beyond the chart); fourfold brackets; a fourfold product on $E_r$ with $r\ge3$; stems beyond 95 for Moss's hypotheses.
 
 ```bash
 uv run python scripts/stems/moss.py --tables DIR --cofibre DIR --products DIR --more-products DIR --max-stem 96 --facts OUT/facts.csv --triple "h3 * h3, h0, h1"     # 6 seconds; --count: one minute
 uv run python scripts/stems/moss_blind_test.py (the same) --reference DIR     # 35 seconds
+uv run python scripts/stems/moss_extensions.py (the same, with --complexes DIR --facts OUT/facts.csv.gz) --reference DIR     # 15 seconds; --blind: the test
 uv run python scripts/stems/massey_brackets.py RESOLUTION --factors DIR/factors.csv (the same) --facts OUT/facts.csv.gz     # 30 seconds; --atlas for the atlas's
 ```
 

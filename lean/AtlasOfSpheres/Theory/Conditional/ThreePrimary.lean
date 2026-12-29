@@ -38,7 +38,8 @@ $`3` in the filtrations $`2` and $`6`. So the groups have the orders $`27` and $
 
 ## Generality
 
-The two stems only. The general part is in `FilteredGroups.lean` and `PageOrders.lean`; the next
+The two stems only. `Lift110` and `Lifts109` follow from one rule for maps whose image $`3` kills
+(`ThreePrimaryExtensions.lean`). The general part is in `FilteredGroups.lean` and `PageOrders.lean`; the next
 stem would need its own table and its own list of differentials.
 
 ## References

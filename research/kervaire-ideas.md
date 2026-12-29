@@ -8,5 +8,5 @@ How sure each statement is: **theorem** (proved in print, with the place), **our
 |---|---|---|---|
 | 1 | The Hopf invariant modulo 2 of a framed manifold, from its semi-characteristic | `hopf-fibrations` | theorem for $d=1,3,7$, read; the table is ours |
 | 2 | *Some non-stable homotopy groups of Lie groups* (1960), against our tables of the classical groups | – | not obtained |
-| 3 | The joint paper with Milnor on groups of homotopy spheres, against our table of $\Theta_n$ | – | not obtained here; the results are in the atlas from other sources |
+| 3 | The joint paper with Milnor on groups of homotopy spheres, against our table of $\Theta_n$ | – | the joint paper, part I: read; the table is `/groups-of-homotopy-spheres/`, and one misprint of theirs is on the Corrections page. Part II we have not seen |
 | 4 | Knots of higher dimension: which groups of homotopy spheres enter | – | not looked at (1965, obtained) |

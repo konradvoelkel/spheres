@@ -17,7 +17,7 @@ No new value for a homotopy group of a sphere. The gain is on the edges of the t
 | | Idea | Becomes | Sure? | First step | Size |
 |---|---|---|---|---|---|
 | 1 | **24, 240, 504 and lattices**: the Euler class of a bundle with group $\operatorname{SL}_n(\mathbb{Z})$ is killed by these numbers | a section in `why-24`, a link from `two-halves-of-zeta` | first part theorem; the bound stated, proof ours | look whether the exact order is known | small |
-| 2 | **Smooth, piecewise linear, topological**: the groups $\pi_i(G/O)$, $\pi_i(G/PL)$, $\Theta_i$ side by side | a table in `exotic-spheres`, computed from our stems, and a test | theorem; the comparison ours | a program for the table as far as our stems go | medium |
+| 2 | **Smooth, piecewise linear, topological**: the groups $\pi_i(G/O)$, $\pi_i(G/PL)$, $\Theta_i$ side by side | a table in `exotic-spheres`, computed from our stems, and a test | theorem; the comparison ours | done for $\Theta_n$ (`scripts/atlas/homotopy_spheres.py`); $\pi_i(G/O)$ beyond 19 is open | medium |
 | 3 | **The primes of the exotic spheres**: 7, 23, 31, 37, 47, … | a paragraph in `exotic-spheres` | stated; the meaning ours, tested to 107 | write out the short argument | very small |
 | 4 | **Odd spheres that are loop spaces at a prime** | a section with a table in `odd-primes` | theorem | none | small |
 | 5 | **What a map of degree $d$ does to homotopy groups** | a section in `from-unstable-to-stable`, a table for small spheres, a test | example stated; the formula by Toda 1952 | a table from Toda's formulas | small |

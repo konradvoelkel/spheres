@@ -101,7 +101,9 @@ Step 4 is not done in Lean; the blind test of the ledger to the stem 108 was don
 - **State of Lean.** We found no product on `StableStem`. For conditional theorems a ring with hypotheses is enough; that it is *the* product would be one more hypothesis.
 - **Size.** Small in Lean for each stem. **Worth it** only after a second reader has checked the argument for 94; Lean does not replace this reader.
 
-### G. Extensions by the geometric boundary theorem
+### G. Extensions by the geometric boundary theorem (built 2026-12-29, without step 4)
+
+*Result:* `conditional-stems.md` §27. One rule for every map whose image $p$ kills, products included; the geometric boundary theorem is its hypothesis and is not proved. The plan was:
 
 - **Goal.** `Lift110`, `Lifts109` and the lifts of E from a permanent cycle on $S/3$ or $S/(3,v_1^k)$, with the theorem itself (Ravenel, Theorem 2.3.4) as one general hypothesis instead of a new one for each stem.
 - **Steps.** (1) State it for a short exact sequence of pages and a long exact sequence of groups. (2) Test the statement on $\alpha_1$ and $\beta_1$. (3) Derive X110 and X109. (4) Then its proof, for filtered complexes only.

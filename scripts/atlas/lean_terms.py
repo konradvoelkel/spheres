@@ -396,6 +396,8 @@ class Ctx:
     hyps: list[str] = field(default_factory=list)
     insts: list[str] = field(default_factory=list)
     exts: list[tuple[str, str, str]] = field(default_factory=list)
+    # the sheaves 𝐊^low the statement binds: variable, index (`IsKLow`)
+    klows: list[tuple[str, str]] = field(default_factory=list)
     # the prime of an ℓ-adic base, if the statement binds one
     ell: str | None = None
     # whether 2 is invertible in the base (`TWO_NOT_INVERTIBLE`)
@@ -1339,8 +1341,10 @@ def known_end(t: T.Term | None) -> tuple[str, T.Term] | None:
 def _bind(
     exts: list[tuple[str, str, str]], main: str, level: str, ctx: Ctx
 ) -> str:
-    """`main`, a statement that names the variables `exts`, with each of them bound: an extension of its two ends."""
-    if not exts:
+    """`main`, a statement that names the variables `exts`, with each of them bound: an extension of its two ends.
+    At sheaf level the sheaves 𝐊^low that `main` names are bound too."""
+    klows, ctx.klows = (ctx.klows, []) if level == "sheaf" else ([], ctx.klows)
+    if not exts and not klows:
         return main
     if level == "sheaf":
         binder = f" : AbSheaf {need_field(ctx, 'a sheaf')}"
@@ -1348,8 +1352,12 @@ def _bind(
     else:
         binder = " : Type) (_ : AddCommGroup {x}"
         cond = "IsExtension ({a}) {x} ({b})"
-    xs = " ".join(f"({x}{binder.format(x=x)})" for x, _, _ in exts)
-    conds = " ∧ ".join(cond.format(a=a, x=x, b=b) for x, a, b in exts)
+    bound = [(x, cond.format(a=a, x=x, b=b)) for x, a, b in exts]
+    bound += [
+        (d, f"IsKLow {need_field(ctx, 'a sheaf')} {i} {d}") for d, i in klows
+    ]
+    xs = " ".join(f"({x}{binder.format(x=x)})" for x, _ in bound)
+    conds = " ∧ ".join(c for _, c in bound)
     return f"∃ {xs}, {conds} ∧ {main}"
 
 
@@ -1634,6 +1642,11 @@ def _symbol_sheaf(t: T.Sym, ctx: Ctx) -> str:
         return _fill(_sheaf_on_all_morphisms(t.id, ctx.fld), t.idx, ctx)
     if t.id in GROUP_SYMBOL_SHEAF_LEAN:
         return _fill(GROUP_SYMBOL_SHEAF_LEAN[t.id], t.idx, ctx)
+    if t.id == "Klow":
+        # not a sheaf with a definition: a variable with the property the atlas's sheaf has (`IsKLow`)
+        d = f"D{len(ctx.klows) + 1}"
+        ctx.klows.append((d, _fill("#0", t.idx, ctx)))
+        return d
     _two_invertible(t, ctx)
     sym = ctx.symbols.get(t.id) or {}
     if sym.get("role") == "cell":
