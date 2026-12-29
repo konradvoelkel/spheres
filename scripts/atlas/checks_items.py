@@ -15,10 +15,10 @@ from .checks_names import outside, unknown
 from .expr import ExprError, compile_expr
 from .findings import ITEM_LISTS, Finding, Findings, Path, items
 from .kinds import KINDS, Kind, complete_at
-from .model import (
+from .model import Atlas
+from .values import (
     LOCALIZABLE_PROPS,
     MOTIVIC_KINDS,
-    Atlas,
     bounds_texts,
     template_exprs,
 )

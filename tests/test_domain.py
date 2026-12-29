@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import dataclasses
 from pathlib import Path
 from typing import Any
@@ -11,6 +12,7 @@ import pytest
 from atlas import domain, loader
 from atlas import terms as T
 from atlas.candidates import Table
+from atlas.engine import Engine
 from atlas.kinds import cell_key
 from atlas.model import Atlas
 from conftest import minimal, real_plain, real_table
@@ -186,3 +188,46 @@ def test_plain_data_is_read_once_and_handed_out_as_copies() -> None:
     assert (after.misses - before.misses, after.hits - before.hits) == (1, 1)
     one["entries"][0]["id"] = "b"
     assert two == {"entries": [{"id": "a", "added": "2026-12-04"}]}
+
+
+# ---- records read before the validation is done, and the engine on both ------------------------
+
+
+def test_records_read_what_the_domain_refuses() -> None:
+    """The validator needs the engine on data it has not judged yet: `Records` reads them, `build` raises."""
+
+    def twice(d: dict[str, Any]) -> None:
+        second = copy.deepcopy(d["entries"][0])
+        second["status"] = "maybe"
+        d["entries"].append(second)
+
+    d = broken(twice)
+    records = domain.Records(d)
+    assert [e.status for e in records.entries.values()] == [
+        "proved"
+    ]  # the first
+    assert records.entry(d["entries"][1]).status == "maybe"
+    with pytest.raises(deal.InvContractError):
+        domain.build(d)
+    # reading without the checks leaves them on for everybody else
+    with pytest.raises(deal.InvContractError):
+        domain.Verification("maybe")
+
+
+def test_the_engine_gives_the_same_on_the_domain_and_on_plain_data() -> None:
+    d: dict[str, Any] = minimal()
+    on_domain, on_plain = Engine(domain.build(d)), Atlas(d)
+    cands = on_domain.candidates()
+    assert cands and cands == on_plain.candidates()
+    assert on_domain.edges() == on_plain.edges()
+
+
+def test_the_methods_for_plain_items_read_them_as_the_domain_does() -> None:
+    d: dict[str, Any] = minimal()
+    A = Atlas(d)
+    for e in d["entries"]:
+        assert A.entry_candidate(e) == A.entry_candidate(A.dom.entries[e["id"]])
+    for r in d.get("rules") or []:
+        assert A.region(r) == A.region(A.dom.rules[r["id"]])
+    for f in d.get("families") or []:
+        assert A.localization(f) == A.localization(A.dom.families[f["id"]])

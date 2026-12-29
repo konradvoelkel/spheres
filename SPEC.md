@@ -1011,7 +1011,7 @@ target's own value.
 data/atlas.yaml        the data; README.md: the sources behind some tables; data/ext/: the large Ext tables, README.md: how each was made
 schema/                the JSON schema of the data
 scripts/               Python: validate_atlas, fmt_atlas, build_browser_data, sync_lean_stubs, apply_contribution, …
-  atlas/               the library: loader, checks, findings, kinds, expr, terms, domain, model, candidates, lean*, contrib
+  atlas/               the library: loader, checks, findings, kinds, expr, terms, domain, engine, model, candidates, lean*, contrib
   tables/, stems/      the programs that write data/ext/; the arguments on the stable stems (scripts/README.md)
   leads/, literature/  the search for new papers; the tools of the literature campaign (its data are not in git)
 service/               the write path (§14): web, mod, publish, store, drafting; dev and fake_claude for local use
@@ -2277,7 +2277,10 @@ symbol := a name from vocabularies.sheaves or .symbols, with its indices (intege
 After validation the plain data is built once into frozen dataclasses (`scripts/atlas/domain.py`): `Domain` with `AtlasDef`, `Base`, `MapDef`, the items `Entry`, `Table` with
 `TableCell`, `Family`, `Rule`, `MapRule`, `Note`, `Erratum`, and their parts `Value` (holding a term), `Citation`, `Verification`, `BaseUse`. Building them checks the invariants that
 the validator has already established (ids unique, references resolved, indices in the kind's domain); a failure there means that the validator missed something. The
-Lean files are rendered from this domain. The engine that expands and ranks cells (`model.py`, `candidates.py`) still works on the plain data; it moves with §15.6.
+Lean files are rendered from this domain, and the engine that expands, transports and ranks values (`engine.py`, with `sequences.py`) works on it.
+
+The validator needs the engine before those invariants are established. For it `Records` builds the same dataclasses one by one, when they are asked for, without the checks; `Atlas`
+(`model.py`) is the engine on such records, together with the plain data by id.
 
 ### 15.4 Contracts
 
@@ -2325,15 +2328,20 @@ bounds states its bounds; one without is counted as open, not as missing (§5.7)
 - **No statement**: each item or table cell without one is reported with its reason and a category (`lean_terms.SKIP_CATEGORIES`), on `/lean/` too.
 - `sync_lean_stubs.py --check` compares data and files, `lake build` checks the statements, `--status-from-lean` audits their axioms (§5.3). Counts are in `STATUS.md`.
 
-### 15.6 Derivations are data, and Lean checks them (not built: M9 in `TODO.md`)
+### 15.6 Derivations are data, and Lean checks them
 
-The plan: the engine (`model.candidates`, `resolve`, transport) moves onto the typed domain and returns **derivations**: a conclusion (cell, base, level, term, status, verification) and how
-it was reached (`entry`, `table`, `family_instance`, `rule_vanishing`, `rule_iso`, `normalize`, `evaluate`, `transport`) from which premises (item ids, parameter values, the map rule used).
-The site's "why" and the Lean output render the same derivation. In Lean a cited item is a theorem that may still rest on `sorry`; every derived value becomes a theorem **proved from** the
-cited ones without a new `sorry`, so the axiom audit tells "cited" from "derived from cited X, Y", and `lake build` fails if the Python engine derives something its premises do not give. The same
-build is to check the expression language: `decide` evaluates each `where` condition on the window's cells, and the lists must equal Python's. Until then only the tests of §15.4 compare the two.
+A **certificate** says how the engine reached a derived value: the cited claims it started from, the step, the conclusion. The engine finds it, Lean checks it. The check is a Boolean
+function that the kernel evaluates (`decide +kernel`, never `native_decide`), with a theorem without `sorry`: *if the cited claims hold and the certificate passes, the derived claims hold.*
+The cited claims are hypotheses of that theorem. A second theorem takes them from the statements of the atlas and rests on whatever `sorry` those still have.
 
-This would not prove any $\mathbb{A}^1$-homotopy theory.
+- **Built**: the isomorphism rule `classical_hopf_iso` ($\pi_i(S^2)\cong\pi_i(S^3)$, $i\geq3$). `scripts/derivation_certificates.py --write` writes `lean/AtlasOfSpheres/Derived/HopfIsomorphism.lean`
+  from the engine's candidates; without an option it compares. The check is in `Theory/Derivations/IsomorphismRule.lean`. `tests/test_derivation_certificates.py` compares the file with the
+  engine, and with `LEAN=1` gives Lean certificates with one thing wrong, which it must refuse.
+- **Built**: one lemma for each value of the items in the program's `BATCH` (proved families and vanishing rules over the classical spheres), in `Derived/ClassicalValues.lean`: the statement of the item at its numbers, without `sorry`.
+  $\pi_0$ is not a group and has none.
+- **Not built**: the other values. `research/derivation-certificates.md` has the kinds, what each needs and the order; `--counts` counts them.
+- **What a certificate does not say**: that a cited claim is true; that the Lean statement says what the source says; that the site shows the right one of several values (`resolve`), or its
+  status and verification level. These are not statements about homotopy groups, and tests cover them (§15.4). Open values with bounds have no certificate.
 
 ### 15.7 Codes
 
@@ -2342,7 +2350,7 @@ All codes with one line each are in `scripts/atlas/findings.py`; §3.1 sorts the
 
 ### 15.8 Milestones M5–M9
 
-M5 (code quality), M6 (value terms), M7 (typed domain and contracts) and M8 (Lean for all items) are done; M9 is §15.6. *Done when* `lake build` passes with no `sorry` outside cited items.
+M5 (code quality), M6 (value terms), M7 (typed domain and contracts) and M8 (Lean for all items) are done. M9 is §15.6: the engine works on the typed domain and one kind has certificates. *Done when* `lake build` passes with no `sorry` outside cited items.
 
 ---
 

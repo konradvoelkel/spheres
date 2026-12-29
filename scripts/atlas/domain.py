@@ -4,20 +4,28 @@
 the invariants that the validator has already established (ids unique, references resolved,
 indices named as the kind requires, values well-formed terms); a failure there is a bug in the
 validator, raised as `deal.InvContractError`, never a finding.
+
+`Records(plain)` holds the same records, each list read when it is first asked for. The validator
+itself needs the engine (`engine.py`), for example to see that two items give one cell different
+values, so the engine reads records whose invariants nobody has established yet: `Records` does not
+check them. `build` reads with the checks on.
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
+from contextvars import ContextVar
 from dataclasses import dataclass
+from functools import cached_property
 from types import MappingProxyType
 from typing import Any
 
 import deal
 
 from . import terms as T
+from .expr import compile_expr
 from .kinds import KINDS
-from .model import LOCALIZABLE_PROPS, Atlas, levels_of
+from .values import LOCALIZABLE_PROPS, levels_of, vocabulary
 
 STATUSES = (
     "proved",
@@ -48,8 +56,12 @@ Template = Mapping[
 ROLES = ("transcribed_from", "original", "exposition", "confirmation")
 
 
+# whether the invariants are checked: not while `Records` reads data that the validator has yet to judge
+_checking: ContextVar[bool] = ContextVar("checking", default=True)
+
+
 def _inv(ok: bool, what: str) -> None:
-    if not ok:
+    if not ok and _checking.get():
         raise deal.InvContractError(what)
 
 
@@ -116,9 +128,27 @@ class Citation:
 
 
 @dataclass(frozen=True)
+class TechniqueUse:
+    id: str
+    role: str
+
+
+@dataclass(frozen=True)
 class BaseUse:
     id: str
     requires: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Known:
+    """What is known of an open value, as written (SPEC §2.3.1, §2.3.2); a family's texts are templates."""
+
+    contains: tuple[str, ...] = ()
+    surjects_onto: tuple[str, ...] = ()
+    nonzero: bool = False
+    # (p, log_min, log_max), a bound that is not given being None
+    order: tuple[int, int | None, int | None] | None = None
+    note: str | None = None
 
 
 @dataclass(frozen=True)
@@ -135,6 +165,10 @@ class Value:
     bounds: tuple[tuple[str, str], ...] = ()
     # the order of the p-primary torsion (SPEC §2.3.2) as (p, log_min, log_max); None: no upper bound
     order: tuple[int, int, int | None] | None = None
+    # `bounds` and `order` as written, with the note
+    known: Known | None = None
+    # whether the value is said to be 0; None: read off the LaTeX
+    zero: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -148,9 +182,10 @@ class Item:
     status: str
     verification: Verification
     citations: tuple[Citation, ...]
-    techniques: tuple[str, ...]
+    techniques: tuple[TechniqueUse, ...]
     statement: str
     level: str | None
+    group_kind: str | None
     # None (integral) or {kind: completion, at: p} / {kind: inversion, at: char} /
     # {kind: inversion, at: [2, 3]} / {kind: rationalization} (SPEC §13.11, §13.20, §13.41)
     localization: Mapping[str, Any] | None
@@ -161,12 +196,24 @@ class Item:
 
 
 @dataclass(frozen=True)
+class Implication:
+    """What an entry says of a map at its cell (SPEC §2.2)."""
+
+    via: str
+    property: str
+    at_base: str | None = None
+    qualifier: str | None = None
+    localization: Mapping[str, Any] | None = None
+
+
+@dataclass(frozen=True)
 class Entry(Item):
     target: Idx
     source: Idx
     value: Value
     supersedes: str | None
     lean: Mapping[str, Any]
+    implications: tuple[Implication, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -205,7 +252,8 @@ class Rule(Item):
     # kind base_change: the base whose values the rule carries to `base` (SPEC §13.29)
     from_base: str | None = None
     # kind base_change: the values are carried as integral ones, not completed (SPEC §13.29)
-    integral: bool = False
+    # None: the rule does not say
+    integral: bool | None = None
 
     def __post_init__(self) -> None:
         super().__post_init__()
@@ -257,6 +305,10 @@ class MapRule:
     multiple: int | str | None = None
     # the property holds after this completion or rationalization (SPEC §13.19)
     localization: Mapping[str, Any] | None = None
+    # sheaf: a map of homotopy sheaves, so it carries sheaf values
+    level: str | None = None
+    # a property that holds with a restriction carries no value
+    qualifier: str | None = None
 
     def __post_init__(self) -> None:
         _inv(
@@ -272,6 +324,31 @@ class MapRule:
             ),
             f"{self.id}: a localization on {self.property} (E081)",
         )
+
+
+@dataclass(frozen=True)
+class SequenceTerm:
+    """One of the three groups of an exact sequence, and the map that leaves it (as TeX)."""
+
+    atlas: str
+    target: Template
+    source: Template
+    map: str
+
+
+@dataclass(frozen=True)
+class ExactSequence:
+    """An item of `sequences` (SPEC §13.33)."""
+
+    id: str
+    params: tuple[str, ...]
+    where: str
+    terms: tuple[SequenceTerm, ...]
+    shift: Mapping[str, int]
+    base: BaseUse
+    status: str
+    verification: Verification
+    localization: Mapping[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -335,9 +412,51 @@ class Base:
     properties: tuple[str, ...]
     specializes: tuple[str, ...]
     localization: Mapping[str, Any] | None = None
+    # 0, a prime, or {at_least: n}; None where the base does not fix it
+    characteristic: int | Mapping[str, Any] | None = None
 
     def __post_init__(self) -> None:
         _inv(_loc_ok(self.localization), f"base {self.id}: localization")
+
+
+@dataclass(frozen=True)
+class Requirement:
+    id: str
+    satisfied_by: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Evaluation:
+    """What a sheaf's group over a base is, or (`mod`) that group modulo every m >= 1."""
+
+    base: str
+    when: str | None
+    mod: bool
+    latex: str
+    plain: str
+    note: str | None
+    citations: tuple[Citation, ...]
+    verification: Verification
+
+
+@dataclass(frozen=True)
+class Sheaf:
+    id: str
+    latex: str
+    plain: str
+    indexed: bool
+    constant: bool
+    normalize: tuple[tuple[str, str], ...] = ()  # (when, the sheaf it is then)
+    evaluations: tuple[Evaluation, ...] = ()
+
+
+@dataclass(frozen=True)
+class CellRef:
+    """The cell a symbol names, its indices numbers or slots (`#0`)."""
+
+    atlas: str
+    target: Template
+    source: Template
 
 
 @dataclass(frozen=True)
@@ -348,6 +467,7 @@ class MapDef:
     to: str
     requires_property: str | None
     to_base: str | None
+    bases: tuple[str, ...] | None = None  # only on these
 
 
 @dataclass(frozen=True)
@@ -380,6 +500,10 @@ class Domain:
     notes: Mapping[str, Note]
     voc: T.Vocabulary
     errata: Mapping[str, Erratum] = MappingProxyType({})
+    sequences: Mapping[str, ExactSequence] = MappingProxyType({})
+    requirements: Mapping[str, Requirement] = MappingProxyType({})
+    sheaves: Mapping[str, Sheaf] = MappingProxyType({})
+    cell_symbols: Mapping[str, CellRef] = MappingProxyType({})
 
     def __post_init__(self) -> None:
         for b in self.bases.values():
@@ -397,6 +521,10 @@ class Domain:
         for mr in self.map_rules.values():
             _inv(mr.map in self.maps, f"{mr.id}: unknown map {mr.map}")
             self._check_use(mr.base, mr.citations, mr.id)
+        for q in self.sequences.values():
+            self._check_use(q.base, (), q.id)
+            for x in q.terms:
+                _inv(x.atlas in self.atlases, f"{q.id}: unknown {x.atlas}")
         for n in self.notes.values():
             self._check_refs(n.citations, n.id)
         for er in self.errata.values():
@@ -454,7 +582,7 @@ class Domain:
         _inv(it.atlas in self.atlases, f"{it.id}: unknown atlas {it.atlas}")
         self._check_use(it.base, it.citations, it.id)
         for t in it.techniques:
-            _inv(t in self.techniques, f"{it.id}: unknown technique {t}")
+            _inv(t.id in self.techniques, f"{it.id}: unknown technique {t.id}")
         kind = self.atlases[it.atlas].kind
         _inv(
             it.level is None or it.level in levels_of(kind),
@@ -500,29 +628,89 @@ def _base_use(d: Mapping[str, Any]) -> BaseUse:
     return BaseUse(d["id"], tuple(d.get("requires") or ()))
 
 
-def _value(A: Atlas, v: Mapping[str, Any]) -> Value:
-    term = A.value_term(dict(v))
+def sheaf_term(sh: Sheaf, index: int | str | None) -> T.Term:
+    """A sheaf as a term; the index of a family's value is an expression and stays one."""
+    if sh.constant:
+        return T.Int()
+    if not sh.indexed:
+        return T.Sym(sh.id)
+    idx = 0 if index is None else index
+    return T.Sym(sh.id, (idx if isinstance(idx, int) else str(idx),))
+
+
+def sheaf_at(
+    sheaves: Mapping[str, Sheaf],
+    sid: str,
+    index: int | str | None,
+    env: Mapping[str, int],
+) -> dict[str, Any]:
+    """A sheaf with its index evaluated over `env` and its `normalize` rules applied: {latex, plain, zero, sheaf, n, term}."""
+    sh = sheaves[sid]
+    n = None
+    latex, plain = sh.latex, sh.plain
+    if sh.indexed:
+        n = int(
+            compile_expr(0 if index is None else index, set(env))(dict(env))
+        )
+        for when, to in sh.normalize:
+            if compile_expr(when, {"n"})({"n": n}):
+                out = sheaf_at(sheaves, to, None, {})
+                out["normalized_from"] = (sid, n)
+                return out
+        latex, plain = latex.replace("#", str(n)), plain.replace("#", str(n))
+    return {
+        "latex": latex,
+        "plain": plain,
+        "zero": False,
+        "sheaf": sid,
+        "n": n,
+        "term": sheaf_term(sh, n),
+    }
+
+
+def _known(b: Mapping[str, Any]) -> Known | None:
+    if not b:
+        return None
+    o = b.get("order")
+    return Known(
+        tuple(str(x) for x in b.get("contains") or []),
+        tuple(str(x) for x in b.get("surjects_onto") or []),
+        bool(b.get("nonzero")),
+        (int(o["p"]), o.get("log_min"), o.get("log_max")) if o else None,
+        str(b["note"]) if b.get("note") else None,
+    )
+
+
+def _value(R: Records, v: Mapping[str, Any]) -> Value:
     if "sheaf" in v:
         idx = v.get("index")
+        sh = R.sheaves[v["sheaf"]]
+        term = sheaf_term(sh, idx)
         if isinstance(idx, str):  # a family's template: keep the patterns
-            sh = A.sheaves[v["sheaf"]]
-            latex, plain = str(sh["latex"]), str(sh["plain"])
-        else:
-            rv = A.render_value(dict(v))
-            latex, plain = str(rv["latex"]), str(rv["plain"])
-        return Value(latex, plain, term, v["sheaf"], idx)
-    b = v.get("bounds") or {}
-    bounds = tuple(
-        (k, str(x))
-        for k in ("contains", "surjects_onto")
-        for x in b.get(k) or []
-    ) + ((("nonzero", ""),) if b.get("nonzero") else ())
-    o = b.get("order")
-    order = (
-        (int(o["p"]), int(o.get("log_min", 0)), o.get("log_max")) if o else None
-    )
+            return Value(sh.latex, sh.plain, term, v["sheaf"], idx)
+        rv = sheaf_at(R.sheaves, v["sheaf"], idx, {})
+        return Value(str(rv["latex"]), str(rv["plain"]), term, v["sheaf"], idx)
+    known = _known(v.get("bounds") or {})
+    bounds: tuple[tuple[str, str], ...] = ()
+    order = None
+    if known:
+        bounds = (
+            *(("contains", x) for x in known.contains),
+            *(("surjects_onto", x) for x in known.surjects_onto),
+            *((("nonzero", ""),) if known.nonzero else ()),
+        )
+        if known.order:
+            p, low, high = known.order
+            order = (p, int(low or 0), high)
+    zero = v.get("zero")
     return Value(
-        str(v["latex"]), str(v["plain"]), term, bounds=bounds, order=order
+        str(v["latex"]),
+        str(v["plain"]),
+        R.term(str(v["plain"])),
+        bounds=bounds,
+        order=order,
+        known=known,
+        zero=None if zero is None else bool(zero),
     )
 
 
@@ -535,40 +723,54 @@ def _item_fields(it: Mapping[str, Any]) -> dict[str, Any]:
         "status": it["status"],
         "verification": _verification(it["verification"]),
         "citations": _cites(it.get("citations")),
-        "techniques": tuple(t["id"] for t in it.get("techniques") or []),
+        "techniques": tuple(
+            TechniqueUse(t["id"], t["role"]) for t in it.get("techniques") or []
+        ),
         "statement": it["statement"],
         "level": it.get("level"),
+        "group_kind": it.get("group_kind"),
         "localization": _frozen_or_none(it.get("localization")),
     }
 
 
 def _ids(xs: Iterable[Any]) -> Mapping[str, Any]:
+    """The records by id; of two with one id (an error) the first."""
     out: dict[str, Any] = {}
     for x in xs:
         _inv(x.id not in out, f"duplicate id {x.id}")
-        out[x.id] = x
+        out.setdefault(x.id, x)
     return MappingProxyType(out)
 
 
-def _entry(A: Atlas, e: Mapping[str, Any]) -> Entry:
+def _entry(R: Records, e: Mapping[str, Any]) -> Entry:
     return Entry(
         **_item_fields(e),
         target=_frozen(e.get("target")),
         source=_frozen(e["source"]),
-        value=_value(A, e["value"]),
+        value=_value(R, e["value"]),
         supersedes=e.get("supersedes"),
         lean=_frozen(e.get("lean")),
+        implications=tuple(
+            Implication(
+                im["via"],
+                im["property"],
+                im.get("at_base"),
+                im.get("qualifier"),
+                _frozen_or_none(im.get("localization")),
+            )
+            for im in e.get("implications") or []
+        ),
     )
 
 
-def _table(A: Atlas, tb: Mapping[str, Any]) -> Table:
+def _table(R: Records, tb: Mapping[str, Any]) -> Table:
     return Table(
         **_item_fields(tb),
         cells=tuple(
             TableCell(
                 _frozen(c.get("target")),
                 _frozen(c["source"]),
-                _value(A, c["value"]),
+                _value(R, c["value"]),
                 c.get("note"),
                 _cites(c.get("citations")),
             )
@@ -577,14 +779,14 @@ def _table(A: Atlas, tb: Mapping[str, Any]) -> Table:
     )
 
 
-def _family(A: Atlas, f: Mapping[str, Any]) -> Family:
+def _family(R: Records, f: Mapping[str, Any]) -> Family:
     return Family(
         **_item_fields(f),
         params=tuple(f["params"]),
         where=str(f["where"]),
         target=_frozen(f.get("target")),
         source=_frozen(f["source"]),
-        value=_value(A, f["value"]),
+        value=_value(R, f["value"]),
     )
 
 
@@ -604,7 +806,7 @@ def _rule(r: Mapping[str, Any]) -> Rule:
             for x in r.get("summands") or []
         ),
         from_base=r.get("from_base"),
-        integral=bool(r.get("integral")),
+        integral=r.get("integral"),
     )
 
 
@@ -621,6 +823,30 @@ def _map_rule(m: Mapping[str, Any]) -> MapRule:
         str(m.get("title") or ""),
         (m.get("image_in") or {}).get("multiple"),
         _frozen_or_none(m.get("localization")),
+        m.get("level"),
+        m.get("qualifier"),
+    )
+
+
+def _sequence(q: Mapping[str, Any]) -> ExactSequence:
+    return ExactSequence(
+        q["id"],
+        tuple(q["params"]),
+        str(q["where"]),
+        tuple(
+            SequenceTerm(
+                str(t["atlas"]),
+                _frozen(t.get("target")),
+                _frozen(t["source"]),
+                str(t["map"]),
+            )
+            for t in q["terms"]
+        ),
+        _frozen(q.get("shift")),
+        _base_use(q["base"]),
+        q["status"],
+        _verification(q["verification"]),
+        _frozen_or_none(q.get("localization")),
     )
 
 
@@ -673,6 +899,41 @@ def _base(b: Mapping[str, Any]) -> Base:
         tuple(b["properties"]),
         tuple(b.get("specializes") or ()),
         _frozen_or_none(b.get("localization")),
+        b.get("characteristic"),
+    )
+
+
+def _requirement(r: Mapping[str, Any]) -> Requirement:
+    return Requirement(r["id"], tuple(r.get("satisfied_by") or ()))
+
+
+def _sheaf(s: Mapping[str, Any]) -> Sheaf:
+    return Sheaf(
+        s["id"],
+        str(s["latex"]),
+        str(s["plain"]),
+        bool(s.get("indexed")),
+        bool(s.get("constant")),
+        tuple((str(r["when"]), str(r["to"])) for r in s.get("normalize") or []),
+        tuple(
+            Evaluation(
+                e["base"],
+                e.get("when"),
+                bool(e.get("mod")),
+                str(e["latex"]),
+                str(e["plain"]),
+                e.get("note"),
+                _cites(e.get("citations")),
+                _verification(e["verification"]),
+            )
+            for e in s.get("evaluations") or []
+        ),
+    )
+
+
+def _cell_ref(c: Mapping[str, Any]) -> CellRef:
+    return CellRef(
+        str(c.get("atlas")), _frozen(c.get("target")), _frozen(c.get("source"))
     )
 
 
@@ -684,32 +945,160 @@ def _map(m: Mapping[str, Any]) -> MapDef:
         m["to"],
         m.get("requires_property"),
         m.get("to_base"),
+        None if m.get("bases") is None else tuple(m["bases"]),
     )
+
+
+class Records:
+    """The records of an atlas's plain data, each list read when it is first asked for. The invariants are checked only
+    with `check`; without it a list with a broken record still reads, and of two records with one id the first counts."""
+
+    def __init__(self, plain: Mapping[str, Any], check: bool = False):
+        self._plain = plain
+        self._names = plain.get("vocabularies") or {}
+        self._check = check
+        self._terms: dict[str, T.Term | None] = {}
+
+    def read[X](self, make: Callable[[], X]) -> X:
+        """`make()`, with the invariants checked or not, as these records are."""
+        token = _checking.set(self._check)
+        try:
+            return make()
+        finally:
+            _checking.reset(token)
+
+    def _all(
+        self,
+        xs: Iterable[Mapping[str, Any]] | None,
+        make: Callable[[Mapping[str, Any]], Any],
+    ) -> Mapping[str, Any]:
+        return self.read(lambda: _ids(make(x) for x in xs or []))
+
+    def term(self, plain: str) -> T.Term | None:
+        """A value in plain notation as a term, templates unevaluated; None for free text (W067)."""
+        if plain not in self._terms:
+            try:
+                self._terms[plain] = T.parse(plain, self.voc)
+            except T.TermError:
+                self._terms[plain] = None
+        return self._terms[plain]
+
+    # one value, item or rule of plain data, read like the others
+    def value(self, v: Mapping[str, Any]) -> Value:
+        return self.read(lambda: _value(self, v))
+
+    def entry(self, e: Mapping[str, Any]) -> Entry:
+        return self.read(lambda: _entry(self, e))
+
+    def table(self, tb: Mapping[str, Any]) -> Table:
+        return self.read(lambda: _table(self, tb))
+
+    def family(self, f: Mapping[str, Any]) -> Family:
+        return self.read(lambda: _family(self, f))
+
+    def rule(self, r: Mapping[str, Any]) -> Rule:
+        return self.read(lambda: _rule(r))
+
+    def map(self, m: Mapping[str, Any]) -> MapDef:
+        return self.read(lambda: _map(m))
+
+    @cached_property
+    def voc(self) -> T.Vocabulary:
+        def by_id(xs: Any) -> dict[str, dict[str, Any]]:
+            out: dict[str, dict[str, Any]] = {}
+            for x in xs or []:
+                out.setdefault(x["id"], x)
+            return out
+
+        return vocabulary(
+            by_id(self._names.get("sheaves")), by_id(self._names.get("symbols"))
+        )
+
+    @cached_property
+    def atlases(self) -> Mapping[str, AtlasDef]:
+        return self._all(self._plain.get("atlases"), _atlas)
+
+    @cached_property
+    def bases(self) -> Mapping[str, Base]:
+        return self._all(self._names.get("bases"), _base)
+
+    @cached_property
+    def requirements(self) -> Mapping[str, Requirement]:
+        return self._all(self._names.get("requirements"), _requirement)
+
+    @cached_property
+    def maps(self) -> Mapping[str, MapDef]:
+        return self._all(self._names.get("maps"), _map)
+
+    @cached_property
+    def sheaves(self) -> Mapping[str, Sheaf]:
+        return self._all(self._names.get("sheaves"), _sheaf)
+
+    @cached_property
+    def cell_symbols(self) -> Mapping[str, CellRef]:
+        out: dict[str, CellRef] = {}
+        for s in self._names.get("symbols") or []:
+            if s.get("cell"):
+                out.setdefault(s["id"], _cell_ref(s["cell"]))
+        return MappingProxyType(out)
+
+    @cached_property
+    def entries(self) -> Mapping[str, Entry]:
+        return self._all(self._plain.get("entries"), lambda e: _entry(self, e))
+
+    @cached_property
+    def tables(self) -> Mapping[str, Table]:
+        return self._all(self._plain.get("tables"), lambda t: _table(self, t))
+
+    @cached_property
+    def families(self) -> Mapping[str, Family]:
+        return self._all(
+            self._plain.get("families"), lambda f: _family(self, f)
+        )
+
+    @cached_property
+    def rules(self) -> Mapping[str, Rule]:
+        return self._all(self._plain.get("rules"), _rule)
+
+    @cached_property
+    def map_rules(self) -> Mapping[str, MapRule]:
+        return self._all(self._plain.get("map_rules"), _map_rule)
+
+    @cached_property
+    def sequences(self) -> Mapping[str, ExactSequence]:
+        return self._all(self._plain.get("sequences"), _sequence)
+
+    @cached_property
+    def notes(self) -> Mapping[str, Note]:
+        return self._all(self._plain.get("notes"), _note)
+
+    @cached_property
+    def errata(self) -> Mapping[str, Erratum]:
+        return self._all(self._plain.get("errata"), _erratum)
 
 
 @deal.ensure(lambda plain, result: len(result.entries) == len(plain["entries"]))
 def build(plain: Mapping[str, Any]) -> Domain:
     """The domain of a validated atlas (validate first: this checks, it does not report)."""
-    A = Atlas(dict(plain))
-    vocabularies = plain["vocabularies"]
-
-    def listed(key: str) -> list[dict[str, Any]]:
-        return plain.get(key) or []
-
+    R = Records(plain, check=True)
     return Domain(
-        entries=_ids(_entry(A, e) for e in listed("entries")),
-        tables=_ids(_table(A, t) for t in listed("tables")),
-        families=_ids(_family(A, f) for f in listed("families")),
-        rules=_ids(map(_rule, listed("rules"))),
-        map_rules=_ids(map(_map_rule, listed("map_rules"))),
-        notes=_ids(map(_note, listed("notes"))),
-        errata=_ids(map(_erratum, listed("errata"))),
-        atlases=_ids(map(_atlas, plain["atlases"])),
-        bases=_ids(map(_base, vocabularies["bases"])),
-        maps=_ids(map(_map, vocabularies.get("maps") or [])),
-        references=frozenset(r["id"] for r in listed("references")),
+        entries=R.entries,
+        tables=R.tables,
+        families=R.families,
+        rules=R.rules,
+        map_rules=R.map_rules,
+        notes=R.notes,
+        errata=R.errata,
+        sequences=R.sequences,
+        atlases=R.atlases,
+        bases=R.bases,
+        requirements=R.requirements,
+        maps=R.maps,
+        sheaves=R.sheaves,
+        cell_symbols=R.cell_symbols,
+        references=frozenset(r["id"] for r in plain.get("references") or []),
         techniques=frozenset(
-            t["id"] for t in vocabularies.get("techniques") or []
+            t["id"] for t in plain["vocabularies"].get("techniques") or []
         ),
-        voc=A.voc,
+        voc=R.voc,
     )

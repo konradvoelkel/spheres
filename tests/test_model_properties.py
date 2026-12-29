@@ -3,8 +3,8 @@ bases an item holds on, and what one map or one base rule carries.
 
 Each arrow is tested against its rule written out a second time, on generated cells: a few values with their
 localizations in a table (`LOCALIZED`), not computed by the code under test. The tests use the public interface
-(`Atlas(data).candidates()`, `Atlas.resolve`) wherever the behaviour can be seen there, so that they stay when the engine
-moves onto `atlas.domain`."""
+(`Atlas(data).candidates()`, `Atlas.resolve`) wherever the behaviour can be seen there, and on plain data, so that they do
+not depend on how the engine stores its records."""
 
 from __future__ import annotations
 

@@ -38,6 +38,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | Note | What it holds |
 |---|---|
 | [`lean-plan.md`](lean-plan.md) | the plan: what is proved, what comes next and in which order, what is missing in the libraries |
+| [`derivation-certificates.md`](derivation-certificates.md) | derived values as certificates that Lean checks: the kinds, counted, what each needs, the first one (built), and the order of the others |
 | [`lean-missing-statements.md`](lean-missing-statements.md) | the items without a Lean statement: eleven packages in order, and what stays without |
 | [`motivic-cohomology-sheaves.md`](motivic-cohomology-sheaves.md) | three possible Lean definitions of the motivic cohomology sheaves, and why the atlas uses Grayson's |
 | [`conditional-stems.md`](conditional-stems.md) | stable stems from named hypotheses that are not proved in Lean: what this gives; all stems up to 98 and 101, 102, 104 to 106, 108 to 110, 123 and 124 (nine of them only at 2, up to two to five groups), and bounds for the orders at 2 to 127; a first test on six unstable groups; no stem is proved |

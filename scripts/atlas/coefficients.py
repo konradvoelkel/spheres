@@ -51,7 +51,11 @@ class Char:
 def characteristic(base: Mapping[str, Any]) -> Char | None:
     """The base's `characteristic` field (0, a prime, or {at_least: n}); None where the base
     does not fix it (a perfect field, Spec Z, the topological bases)."""
-    c = base.get("characteristic")
+    return char_of(base.get("characteristic"))
+
+
+def char_of(c: int | Mapping[str, Any] | None) -> Char | None:
+    """The same of the field itself."""
     if c is None:
         return None
     if isinstance(c, Mapping):
