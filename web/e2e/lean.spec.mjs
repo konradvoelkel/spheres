@@ -41,10 +41,10 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
     await page.goto("about:blank");
   }
   // an atlas with hardly any statement has a line among the atlases; its old address leads there
-  await page.goto("/lean/statements/classical-spectra/");
-  await expect(page).toHaveURL(/\/lean\/statements\/#atlas-classical_spectra$/);
-  await expect(page.locator("#atlas-classical_spectra")).toBeInViewport();
-  await expect(page.locator("#atlas-classical_spectra")).toContainText(
+  await page.goto("/lean/statements/motivic-spectra/");
+  await expect(page).toHaveURL(/\/lean\/statements\/#atlas-motivic_spectra$/);
+  await expect(page.locator("#atlas-motivic_spectra")).toBeInViewport();
+  await expect(page.locator("#atlas-motivic_spectra")).toContainText(
     /no statement; \d+ values or rules without one, \d+ because the spectra/,
   );
   await page.goto("/lean/statements/");
