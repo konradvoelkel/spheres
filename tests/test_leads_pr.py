@@ -18,7 +18,7 @@ from atlas import contrib
 from atlas.lean import BEGIN, END, PROOF
 from atlas.loader import to_plain, yaml_rt
 from conftest import SMALL_AND_REAL, real_plain, small_repo
-from leads import gate
+from leads import gate, weekly
 from leads.claude import Budget, OverBudget, cost_of
 from leads.daily import daily, load_config, load_profile
 from leads.fake import FakeClaude, default_review
@@ -44,6 +44,7 @@ from leads.weekly import (
     fetch_pdf,
     iso_week,
     parse_triage,
+    pdf_text,
     split_draft,
     to_read,
     tracked_files,
@@ -88,6 +89,12 @@ def pdfs(tmp_path: Path) -> Path:
     index["https://export.arxiv.org/pdf/2612.90002"] = "html"
     (d / "index.json").write_text(json.dumps(index), encoding="utf-8")
     return d
+
+
+@pytest.fixture(autouse=True)
+def text_of_pdfs(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The synthetic PDFs have no text, and CI no pdftotext."""
+    monkeypatch.setattr(weekly, "pdf_text", lambda data: "We compute a stem.")
 
 
 def small_tree(dest: Path) -> Path:
@@ -194,6 +201,60 @@ def test_a_page_that_is_not_a_pdf_is_refused(pdfs: Path) -> None:
     with pytest.raises(WeeklyError, match="not a PDF"):
         fetch_pdf(ReplayFetcher(pdfs), "2612.90002")
     assert fetch_pdf(ReplayFetcher(FX / "pdf"), "2612.90001").sha256
+
+
+REFUSAL = "This paper may not be read by language models."
+
+
+def test_no_model_gets_a_paper_that_refuses_language_models(
+    tmp_path: Path,
+    leads_dir: Path,
+    pdfs: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The promise on /about/ai/: the notice in the PDF. The public pull request would not say why."""
+    monkeypatch.setattr(weekly, "pdf_text", lambda data: REFUSAL)
+    env = make_env(tmp_path, leads_dir, pdfs)
+    report = run(env)
+    assert report["status"] == "no-changes"
+    assert report["refused"] == ["arxiv:2612.90001"]
+    assert [p["reason"] for p in report["papers"]] == ["not read here"]
+    assert [c["kind"] for c in report["calls"]] == ["triage"]
+
+    # a text that cannot be searched is not sent either
+    monkeypatch.setattr(weekly, "pdf_text", lambda data: " \f")
+    with pytest.raises(WeeklyError, match="no text"):
+        fetch_pdf(ReplayFetcher(pdfs), "2612.90001")
+
+
+def test_a_refusal_known_or_in_the_abstract_is_not_even_sorted(
+    tmp_path: Path, leads_dir: Path
+) -> None:
+    own = tmp_path / "leads"
+    shutil.copytree(leads_dir, own)
+    wk = weekly.load_week(own, TODAY, CONFIG)
+    first, second = wk.papers[0], wk.papers[1]
+    assert wk.refused == () and first.key.startswith("arxiv:")
+    row = {"id": first.key.replace(":", "-"), "why": "x", "cleared": False}
+    (own / "refusals.jsonl").write_text(json.dumps(row) + "\n", "utf-8")
+    day = own / f"{TODAY.isoformat()}.jsonl"
+    day.write_text(
+        day.read_text("utf-8").replace(
+            json.dumps(second.abstract, ensure_ascii=False),
+            json.dumps(REFUSAL),
+        ),
+        "utf-8",
+    )
+    wk = weekly.load_week(own, TODAY, CONFIG)
+    assert set(wk.refused) == {first.key, second.key}
+    assert not set(wk.refused) & {x.key for x in wk.papers}
+
+
+@pytest.mark.skipif(not shutil.which("pdftotext"), reason="needs pdftotext")
+def test_pdf_text_reads_a_pdf() -> None:
+    assert "synthetic" in pdf_text((FX / "pdf" / "paper.pdf").read_bytes())
+    with pytest.raises(WeeklyError, match="pdftotext"):
+        pdf_text(b"no pdf")
 
 
 def test_runs_once_a_week_and_not_before_the_weekday(

@@ -16,7 +16,8 @@ from typing import Any
 
 from .campaign import Campaign
 from .names import fold, norm_arxiv, split_name, title_key
-from .refusals import REASON, refused
+from .notices import REASON
+from .refusals import refused
 
 # A lead whose includer_status starts with one of these words is handled outside this campaign, so its
 # paper is not offered for reading; the first word wins when several leads name one paper. `open` leads

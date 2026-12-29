@@ -16,6 +16,7 @@ import html
 import io
 import json
 import re
+import subprocess
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -28,6 +29,7 @@ from atlas import contrib
 from atlas.domain import LEVELS
 from atlas.loader import parse_plain, to_plain, yaml_rt
 from literature.names import norm_arxiv
+from literature.notices import REASON, notice
 from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
 
@@ -45,6 +47,10 @@ MAX_RELATED = 10
 
 class WeeklyError(Exception):
     """An answer or an input the weekly run cannot use (reported, never a contract violation)."""
+
+
+class Refused(WeeklyError):
+    """The paper says that language models should not read it: it is not sent to one (the promise on /about/ai/)."""
 
 
 def iso_week(day: dt.date) -> str:
@@ -68,6 +74,21 @@ class Week:
     missing: tuple[str, ...]
     papers: tuple[Lead, ...]  # sent to the triage
     lean: tuple[Lead, ...]  # listed in the PR body only
+    refused: tuple[str, ...] = ()  # sent to no model, named in the report only
+
+
+def known_refusals(leads_dir: Path) -> set[str]:
+    """The arXiv ids in `refusals.jsonl` beside the daily files, if there is one: the campaign's local list
+    (scripts/literature/refusals.py), copied there by hand."""
+    path = leads_dir / "refusals.jsonl"
+    if not path.exists():
+        return set()
+    rows = map(json.loads, path.read_text(encoding="utf-8").splitlines())
+    return {
+        str(r["id"]).removeprefix("arxiv-").replace("_", "/")
+        for r in rows
+        if not r.get("cleared")
+    }
 
 
 @deal.ensure(lambda leads_dir, today, config, result: len(result.days) == 7)
@@ -80,7 +101,8 @@ def load_week(
     leads_dir: Path, today: dt.date, config: Mapping[str, Any]
 ) -> Week:
     """The last seven daily files (today included), one lead per key (the best), above the
-    threshold; papers for the triage (at most `max_leads`), Lean leads apart."""
+    threshold; papers for the triage (at most `max_leads`), Lean leads apart. No model sees a paper that refuses
+    language models in its abstract or by the known list."""
     days = tuple(
         (today - dt.timedelta(days=i)).isoformat() for i in range(6, -1, -1)
     )
@@ -95,14 +117,20 @@ def load_week(
     best = [
         x for x in best_of_week(leads) if x.score >= int(config["min_score"])
     ]
+    known = known_refusals(leads_dir)
+    papers: list[Lead] = []
+    refused: list[Lead] = []
+    for x in best:
+        if x.source in ("arxiv", "openalex"):
+            no = norm_arxiv(x.key.removeprefix("arxiv:")) in known
+            (refused if no or notice(x.abstract) else papers).append(x)
     w = config["weekly"]
     return Week(
         label=iso_week(today),
         days=days,
         missing=tuple(missing),
-        papers=tuple(x for x in best if x.source in ("arxiv", "openalex"))[
-            : int(w["max_leads"])
-        ],
+        papers=tuple(papers[: int(w["max_leads"])]),
+        refused=tuple(x.key for x in refused),
         lean=tuple(x for x in best if x.source in ("mathlib", "tauceti")),
     )
 
@@ -321,11 +349,32 @@ class Pdf:
     sha256: str = ""
 
 
+def pdf_text(data: bytes) -> str:
+    """The text of a PDF, by pdftotext."""
+    try:
+        run = subprocess.run(
+            ["pdftotext", "-enc", "UTF-8", "-", "-"],
+            input=data,
+            capture_output=True,
+            check=True,
+            timeout=300,
+        )
+    except (OSError, subprocess.SubprocessError) as ex:
+        raise WeeklyError(f"pdftotext: {type(ex).__name__}") from ex
+    return run.stdout.decode("utf-8", errors="replace")
+
+
 def fetch_pdf(fetcher: Fetcher, aid: str) -> Pdf:
-    """The paper's PDF from arXiv (the fetcher throttles, retries and bounds the size)."""
+    """The paper's PDF from arXiv (the fetcher throttles, retries and bounds the size). A paper that refuses language
+    models is `Refused`; one whose text cannot be searched for that notice is an error, so neither is sent on."""
     data = fetcher.get(PDF_URL.format(aid), "application/pdf")
     if not data.startswith(b"%PDF-"):
         raise WeeklyError(f"arXiv:{aid}: the answer is not a PDF")
+    text = pdf_text(data)
+    if not text.strip():
+        raise WeeklyError(f"arXiv:{aid}: no text to search for a notice")
+    if notice(text):
+        raise Refused(f"arXiv:{aid} {REASON}")
     return Pdf(aid, data, hashlib.sha256(data).hexdigest())
 
 

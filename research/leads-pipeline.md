@@ -454,7 +454,9 @@ server through `site/deploy-app.sh` (its allowlist gains `scripts/leads/`, `scri
 | The cap refuses a call | draft: stop, PR from what was drafted; review: `leads-pending` stays, retried next day |
 | Refusal (`stop_reason: refusal`) after server-side fallbacks | that paper is skipped (draft) or `needs-human` (review), with the category |
 | `max_tokens` reached | that answer is discarded (no half contributions) and named |
-| The PDF is missing, too large, not a PDF | the paper is skipped and named |
+| The PDF is missing, too large, not a PDF, or has no text | the paper is skipped and named |
+| The paper says that language models should not read it (abstract, text, or `refusals.jsonl` beside the daily files) | no model gets it; the pull request says "not read here", the reason is in the local report only |
+| `pdftotext` (poppler-utils) is not installed | no paper can be searched for such a notice, so none is read |
 | The contribution does not apply/validate | that paper's changes are dropped and named |
 | Push rejected (main moved) | rebase is not attempted: the branch is recreated from the new `origin/main` once, else the run fails |
 | A bot PR is still open from last week | no new PR; reviewing it again only if it has no verdict |

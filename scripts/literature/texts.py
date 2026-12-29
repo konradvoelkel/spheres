@@ -11,7 +11,8 @@ from typing import Any
 from . import arxiv
 from .campaign import Campaign, today
 from .names import fold, paper_id_for, same_work, split_name, title_key
-from .refusals import REASON, Refused, refused, stop_if_refused
+from .notices import REASON
+from .refusals import Refused, refused, stop_if_refused
 
 
 def text_path(c: Campaign, p: dict[str, Any]) -> Path | None:

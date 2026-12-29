@@ -34,7 +34,8 @@ from literature.names import (
     split_name,
     title_key,
 )
-from literature.refusals import notice, refused
+from literature.notices import notice
+from literature.refusals import refused
 from literature.texts import fetched_text
 
 ATOM = b"""<?xml version='1.0' encoding='UTF-8'?>

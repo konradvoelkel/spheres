@@ -8,7 +8,7 @@
 # What ships is an allowlist, not the repo: the service modules (without the local dev server and
 # the fake Claude), scripts/atlas/ and the three scripts it imports (fmt_atlas, validate_atlas,
 # sync_lean_stubs), the Ext tables it reads (data/ext/), and the leads pipeline (scripts/leads/, find_leads, leads_pr, status_numbers,
-# schema/leads.schema.json and the two modules of scripts/literature/ it uses; its units are oneshot
+# schema/leads.schema.json and the modules of scripts/literature/ it uses; its units are oneshot
 # timers and need no restart, like that of service/notify.py). The publisher builds the site from its own clone of origin/main; it does
 # not need anything from here.
 #
@@ -89,7 +89,7 @@ cp data/ext/*.json data/ext/*.csv.gz "$out/data/ext/"
 # its package with configuration, its two programs, the scripts it imports, and its file schema
 mkdir -p "$out/scripts/leads" "$out/scripts/literature" "$out/schema"
 cp scripts/leads/*.py scripts/leads/config.yaml "$out/scripts/leads/"
-cp scripts/literature/{__init__,arxiv,names}.py "$out/scripts/literature/"
+cp scripts/literature/{__init__,arxiv,names,notices}.py "$out/scripts/literature/"
 cp scripts/find_leads.py scripts/leads_pr.py scripts/status_numbers.py "$out/scripts/"
 cp schema/leads.schema.json "$out/schema/"
 
