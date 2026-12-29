@@ -1380,3 +1380,11 @@ No item of the atlas changes; this is for [`proofs/motivic-op2-cells.md`](../pro
 - **Mahowald 1967**, Table 4.2 (p. 8) and Table 4.1 (pp. 6–7), rendered pages of a scan. Row 35 fits our groups in the columns 14 and 15 with Table 4.1, so the columns are placed rightly; row 36 does not.
 - `unadams 60 --compositions --moore`, then `unstable_input.py` with the data of Lin, Wang and Xu and `unadams-pages 60`: orders of $\pi_{n+36}(S^n)$ at most $2^{10}, 2^5, 2^7, 2^5, 2^7, 2^6, 2^8, 2^4, 2^6, 2^1$ for $n=14,\dots,23$. For $n\geq15$ these are the orders of our groups, and for $16\leq n\leq23$ of the table too. The differentials from $d_9$ on were not computed; they can only make the groups smaller.
 - Entered: `mahowald_1967_table_4_2_row_36_columns_14_15`. No cell of the atlas rested on the two entries.
+## Log, 2026-12-29 (Claude, Sonnet 5.6): the group $\pi_{29}(\operatorname{Sp}(3))$ at 2
+
+`sp3_degree_29_two_part_order`: now a group, $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$, **ours and unrefereed** (`proofs/sp3-degree-29.md`).
+
+- **Read for it**: Morisugi 1987, pp. 371–372 as rendered (Proposition 3.1; its proof is in his reference [10], not read). The other inputs are those of the order, logged on 2026-12-28. Toda's Theorem 10.3 was not reread.
+- **Computed**: the classes in $J$-homology (`tests/test_sp3_degree_29.py`, with $\psi^3$ and $\psi^5$) and small tables of Ext by a script that is not kept; the classes used are also derived by hand in the note.
+- **Second reader** (a new instance of Claude, asked to break it): the result holds; step (1) said the 27-cell is attached by an even multiple of $\nu$, it is odd; repaired. The exact sequence of $S^{15}$ and the orders cannot tell the two candidates apart.
+- **Lean**: the stub of the cell is regenerated; the Lean build was not run.

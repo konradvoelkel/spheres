@@ -51921,35 +51921,37 @@ tables:
     localization: {kind: inversion, at: [2], note: 'the components at all odd primes together; the 2-primary component is not stated'}
   - id: sp3_degree_29_two_part_order
     atlas: classical_sp
-    title: 'The order of $\pi_{29}(\operatorname{Sp}(3))$ at the prime 2'
+    title: 'The group $\pi_{29}(\operatorname{Sp}(3))$ at the prime 2'
     base: {id: two_primary}
     level: sections
     group_kind: abelian
     regime: unstable
-    status: open_unknown
+    status: proved
     conclusion: atlas
     statement: >-
-      The 2-primary component of $\pi_{29}(\operatorname{Sp}(3))$ has order $2^5$. The group is not determined. No text read here states the order.
+      The 2-primary component of $\pi_{29}(\operatorname{Sp}(3))$ is $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$; with the odd part $\mathbb{Z}/9$ the group is $\mathbb{Z}/72\oplus(\mathbb{Z}/2)^2$. No text read here states it.
     sketch: >-
-      All groups are 2-primary; $\Delta$ is the boundary map of $\operatorname{Sp}(3)\to\operatorname{Sp}(4)\to S^{15}$. (1) $\pi_{28}(\operatorname{Sp}(3))$ and $\pi_{28}(\operatorname{Sp}(4))$ have order $4$ and $\pi_{28}(S^{15})=0$, so they are isomorphic and $\pi_{29}(\operatorname{Sp}(4))$, of order $64$, maps onto $\pi_{29}(S^{15})$, of order $8$.
+      All groups are 2-primary; $\Delta$ is the boundary map of $\operatorname{Sp}(3)\to\operatorname{Sp}(4)\to S^{15}$. **The order.** (1) $\pi_{28}(\operatorname{Sp}(3))$ and $\pi_{28}(\operatorname{Sp}(4))$ have order $4$ and $\pi_{28}(S^{15})=0$, so they are isomorphic and $\pi_{29}(\operatorname{Sp}(4))$, of order $64$, maps onto $\pi_{29}(S^{15})$, of order $8$.
       So the order sought is $8$ times that of the image of $\Delta$ on $\pi_{30}(S^{15})=\mathbb{Z}/32\,\rho_{15}\oplus\mathbb{Z}/2\,\eta_{15}\kappa_{16}$. (2) $\Delta(\eta_{15}\kappa_{16})=0$: $\bar\nu_{15}$ lifts to an element of order $2$, so $\langle\bar\nu_{15},2\nu,\nu\rangle$ lifts. It is $\eta\kappa$: Toda proves $\langle\bar\nu,2\iota,\nu^2\rangle=\eta\kappa$, this bracket lies in $\langle\bar\nu,2\nu,\nu\rangle$, and that is a single element, since $\bar\nu\sigma=0$ and $\pi^s_{12}=0$.
       (3) Let $X=\operatorname{Sp}/\operatorname{Sp}(3)$, up to dimension $33$ a complex with cells in dimension $15,19,23,27,31$. As $\pi_{30}(\operatorname{Sp})=0$, $\pi_{30}(X)$ embeds in $\pi_{29}(\operatorname{Sp}(3))$, and $\Delta\rho_{15}$ is $\rho$ on the bottom cell. $\pi_{30}(X)$ embeds in the stable group: the kernel comes from the quadratic part, whose cells $S^{30}\cup_2e^{31}\cup_\eta e^{32}$ have no homotopy in degree $31$. (4) In the homology theory $J$, from $KO$ and $\psi^3$, that element has order $4$. (5) The stable group of the cells up to $27$ maps to its $J$-homology with kernel at most $\{\eta\kappa\}$ on the bottom cell. So $4\rho$ is a multiple of the attaching map of the $31$-cell, up to $\eta\kappa$, and with (2) $4\Delta\rho_{15}=0$.
+      **The group.** $\pi_{29}(\operatorname{Sp}(3))\cong\mathbb{Z}/2\oplus\pi_{30}(X)$ (Morisugi), and $\pi_{30}(X)$ is an extension of the kernel of the boundary $\pi_{30}(\operatorname{Sp}/\operatorname{Sp}(4))\to\pi_{29}(S^{15})$, of order $4$, by $\langle\Delta\rho_{15}\rangle\cong\mathbb{Z}/4$.
+      (6) Take $\tilde\sigma$ over $\sigma$ on the cell $23$ and $w$ over $2\nu$ on the cell $27$ with Hurewicz images the $KO$-generators of these cells. On the cells $23$ and $27$ alone $4w=4\sigma$, of Adams filtration $3$, so $w$ has filtration $1$, like $\tilde\sigma$, and $w-\tilde\sigma$ has filtration at least $2$. The boundary raises filtration, so it has no odd multiple of $\sigma^2$ on $w-\tilde\sigma$, and $z=2w-2\tilde\sigma$ lies in its kernel. (7) $z$ has order $4$ in $J$-homology, and every $x$ over $z$ has $4x=2\,\Delta\rho_{15}$. So $\pi_{30}(X)\cong\mathbb{Z}/8\oplus\mathbb{Z}/2$. The full proof is in `proofs/sp3-degree-29.md`.
     techniques: []
     citations:
       - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 11, 12, 15 (pp. 256–257)', note: 'π_28(Sp(4)), the order of π_29(Sp(4)), π_28(Sp(3))'}
       - {ref: Toda1962, locator: '(10.23) with its proof (pp. 110–111), Proposition 1.2 ii) (p. 10), Lemma 10.7 (p. 107)', note: 'the bracket for ηκ'}
-      - {ref: Morisugi1987, locator: 'Proposition 3.1 and the text after it (p. 372)', note: 'the quasi-projective space in place of Sp/Sp(3)'}
+      - {ref: Morisugi1987, locator: 'Proposition 3.1 and the text after it (p. 372)', note: 'the splitting π_29(Sp(3)) = Z/2 + π_30(Sp/Sp(3)); the quasi-projective space in place of Sp/Sp(3)'}
       - {ref: Lundell1992, locator: 'the quaternionic James numbers X{n,k}, k = 4, 5 (p. 253)', note: 'X{8,5}/X{8,4} is 8 at 2: the order of the boundary of the 31-cell on S^15, without KO-theory'}
     verification:
       level: citation_checked
-      by: claude-opus-5-6
-      date: '2026-12-28'
+      by: claude-sonnet-5-6
+      date: '2026-12-29'
       note: >-
-        Ours, unrefereed. A second instance of Claude found the order before it saw this argument, by the same way and by two others, and then found no wrong step (2026-12-28); it read the pages cited as rendered. Everything rests on Lundell's $\pi_{28}(\operatorname{Sp}(3))$ and $\pi_{28}(\operatorname{Sp}(4))$, whose proofs were not read. `tests/test_sp3_degree_29.py` computes step (4); the same program gives the orders of $\Delta$ on the image of $J$ in five other places, where the groups of the atlas fix them.
+        Ours, unrefereed. The order: a second instance of Claude found it before it saw this argument, by the same way and by two others, and then found no wrong step (2026-12-28); it read the pages cited as rendered. The group (2026-12-29): that reader had left $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$ and $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$; another instance read the deciding steps a second time, redid the numbers and found one false statement, since repaired. Toda's $\pi_{29}(S^{15})$ was not reread for it. Everything rests on Lundell's $\pi_{28}(\operatorname{Sp}(3))$ and $\pi_{28}(\operatorname{Sp}(4))$, whose proofs were not read. `tests/test_sp3_degree_29.py` computes step (4) and the numbers of (6) and (7); step (4)'s program gives the orders of $\Delta$ on the image of $J$ in five other places, where the groups of the atlas fix them.
     added: '2026-12-27'
     cells:
-      - {target: {n: 3}, source: {i: 29}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 5, log_max: 5}, note: 'by the exact sequence of $S^{15}$ and $KO$-theory; the group is open'}}}
+      - {target: {n: 3}, source: {i: 29}, value: {latex: '\mathbb{Z}/8 \oplus (\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
   - id: sp3_degrees_30_to_35_odd_part
     atlas: classical_sp
     title: 'The odd parts of $\pi_i(\operatorname{Sp}(3))$, $i=30,31,32,35$'
