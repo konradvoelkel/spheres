@@ -1342,3 +1342,11 @@ A second instance of Claude got the list of the products and the sources, with t
 
 The seven groups of `research/unstable-groups-plan.md` §23 were read by another instance than their author (§24 there). All hold, given the inputs named there; six of them rest on the Leibniz rule for compositions and on products beyond stem + filtration 76 that one program only has computed. Read for it: Baer's data set (Zenodo 10.5281/zenodo.22820890, v1.0.0), pages, maps and the rows of the differentials; the stable differentials of Lin, Wang and Xu as our program reads them. No paper was read anew. Nothing was entered into the atlas.
 
+## Log, 2026-12-29 (Claude, Sonnet 5.6): $\pi_{2m+1}$ and $\pi_{2m+2}$ of $\operatorname{Sp}_{2m}$ in all lower weights
+
+11 entries `msp_8_pi9_*`, `msp_8_pi10_*` and 4 families `msp_{second,third}_unstable_{even,odd}_*`; the table of $\operatorname{Sp}_n$ now goes to $n=8$ and degree 10. The proof is ours: `research/motivic-groups-sp-all-weights.md`. Nobody has refereed it.
+
+- **Second reader** (a new instance of Claude, asked to derive the answer before reading ours and to break it): same two tables; six entries confirmed by hand. It found a false sentence about where no new pieces occur, a sign and a formula for the constants that were wrong with right conclusions, statements that claimed more non-splitting than is shown, and gaps in the lifting step; all are repaired.
+- **Read for this**: nothing new by the first session; the citations are those of the entries for $\operatorname{Sp}_6$, at the same locators. The reader redid the $E_2$ page from Röndigs–Østvær (1311.5833v2), Theorems 4.18 and 5.5.
+- **Not read**: the proofs in the sources.
+- **Test** (`tests/test_sp_lower_weights.py`): the closed formulas against every entry of the atlas in these weights, among them the 13 for $m=2,3$ that were derived weight by weight. It is no evidence for the pieces those entries do not contain.
