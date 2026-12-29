@@ -5,6 +5,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **The 2-primary part of $\pi_{53}(S^{10})$** is $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^5$, concluded here from the differentials of our own program and read a second time ([the argument](https://github.com/konradvoelkel/spheres/blob/main/research/unstable-groups-plan.md), §§23 and 24); not refereed. With it the integral group (2026-12-29).
+- **One more correction** to [Isaksen, Wang and Xu](https://spheres.konradvoelkel.com/corrections/isaksen_wang_xu_2023_table_2_degrees/): two misprinted degrees in Table 2 (2026-12-28).
 - **Lean statements for the 114 items with motivic cohomology**: the sheaves $\mathbf{H}^{s,w}$, with coefficients $\mathbb{Z}$ and $\mathbb{Z}/\ell$, are defined by Grayson's complexes of projective modules with commuting automorphisms. That these are
   Suslin–Voevodsky's complexes, which the sources use, is a theorem of Suslin, named and not proved. None of the statements is proved; 45 say less than their item, and the page says what is missing
   ([the reasons for the definition](https://github.com/konradvoelkel/spheres/blob/main/research/motivic-cohomology-sheaves.md)) (2026-12-28).
