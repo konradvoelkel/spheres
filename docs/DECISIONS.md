@@ -67,6 +67,7 @@ What was decided, when, by whom, and why, as far as it still holds. A decision t
 | 2026-12-27 | Long computations may run, one at a time | Konrad |
 | 2026-12-27 | The page of new results opens with a large caveat: not refereed, no claim of originality, only an indicator for researchers of what to look at more closely (SPEC §13.61) | Konrad |
 | 2026-12-27 | "New results" stands in the row of buttons under About | Konrad |
+| 2026-12-29 | The statement on AI, `/about/ai/`, is signed by Konrad and says "I"; About, New results and the Impressum link to it, no menu does. Claude reads no paper that says language models should not read it | Konrad |
 | 2026-12-23 | One faint drawing for each area of the site, no marks beside headings (SPEC §13.51) | Konrad |
 | 2026-12-07 | The site is public and indexed. Robots of every kind are allowed, except on `/api/` and `/mod/`; `robots.txt` says yes to search, AI input and AI training; sphere pages with nothing beyond the vanishing range are `noindex` | Konrad |
 | 2026-12-04 | The contact address is `mail@spheres.konradvoelkel.com`; its name needs an MX pair of its own in the DNS | Konrad |

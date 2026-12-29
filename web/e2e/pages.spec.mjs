@@ -1159,3 +1159,16 @@ test("the page of a stem has the same stem over ℂ, over ℝ and with C₂, by 
   await expect(page.locator("#other-theories ~ .tablewrap").first()).toContainText("1 to 18");
   await expect(page.locator("#other-theories + p")).toContainText("The grids end at weight 18");
 });
+
+test("the statement on AI: signed and dated, linked from three pages, in no menu (Konrad, 2026-12-29)", async ({
+  page,
+}) => {
+  await page.goto("/about/ai/");
+  await expect(page.locator("h1")).toHaveText("On AI and the atlas");
+  await expect(page.locator("main")).toContainText("Konrad Völkel, 29 December 2026");
+  await expect(page.locator('nav[aria-label="Main"] a[aria-current="page"]')).toHaveText("About");
+  for (const path of ["/about/", "/new-results/", "/impressum/"]) {
+    await page.goto(path);
+    await expect(page.locator('a[href="/about/ai/"]'), path).toHaveCount(1);
+  }
+});
