@@ -11,6 +11,7 @@ from typing import Any
 from . import arxiv
 from .campaign import Campaign, today
 from .names import fold, paper_id_for, same_work, split_name, title_key
+from .refusals import REASON, Refused, refused, stop_if_refused
 
 
 def text_path(c: Campaign, p: dict[str, Any]) -> Path | None:
@@ -19,7 +20,9 @@ def text_path(c: Campaign, p: dict[str, Any]) -> Path | None:
 
 
 def fetched_text(c: Campaign, p: dict[str, Any]) -> str:
-    """The extracted text of a fetched paper; a paper not yet fetched is the user's error."""
+    """The extracted text of a fetched paper; a paper not yet fetched is the user's error. Of a paper that refuses language models nothing is given."""
+    if refused(c, p):
+        raise SystemExit(f"lit: {p['id']} {REASON}; not read here")
     path = text_path(c, p)
     if path is None or not path.exists():
         raise SystemExit(
@@ -84,6 +87,13 @@ def _extract(
         capture_output=True,
     )
     text = txt.read_text(encoding="utf-8", errors="replace")
+    try:
+        stop_if_refused(c, p, text)
+    except Refused:
+        # the cache's own copies go, so that nobody reads them by accident
+        pdf.unlink(missing_ok=True)
+        txt.unlink(missing_ok=True)
+        raise
     p["fetched"] = {
         "pdf": str(pdf.relative_to(c.cache)),
         "text": str(txt.relative_to(c.cache)),
@@ -150,14 +160,18 @@ def _as_arxiv_paper(c: Campaign, ref: dict[str, Any]) -> dict[str, Any]:
 
 def fetch(c: Campaign, p: dict[str, Any]) -> dict[str, Any]:
     """Download a paper from arXiv and extract its text, unless that is done; the paper's record, which is another
-    one if a cited work turned out to be on arXiv."""
+    one if a cited work turned out to be on arXiv. Raises `Refused` for a paper that language models are not to read."""
     path = text_path(c, p)
     if path is not None and path.exists():
+        stop_if_refused(
+            c, p, path.read_text(encoding="utf-8", errors="replace")
+        )
         return p
     if not p.get("arxiv"):
         p = _as_arxiv_paper(c, p)
         if p["state"] not in ("new", "triaged", "reading", "unavailable"):
             return p  # read already (or skipped): nothing to fetch; cmd_start says so
+    stop_if_refused(c, p, p.get("abstract") or "")
     if not p.get("version"):
         _, rows = arxiv.by_id(p["arxiv"], c.cache)
         if rows:

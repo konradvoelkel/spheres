@@ -16,6 +16,8 @@
                                                    draft the proposal, close the paper
     uv run python scripts/lit.py release ID        drop a claim (paper back to triaged)
     uv run python scripts/lit.py reopen ID "why"   a checked paper back to triaged, findings kept
+    uv run python scripts/lit.py refuses ID "why"  a paper that language models are not to read (paper id or arXiv
+                                                   number); with --cleared, on Konrad's word: it may be read
     uv run python scripts/lit.py library           works without an arXiv version
     uv run python scripts/lit.py note "text"       a line in LOG.md
     uv run python scripts/lit.py sync-leads [--write]  match leads/leads.yaml to papers: hold back papers
@@ -53,6 +55,7 @@ from literature.campaign import LIT, ROOT, Campaign, now, today
 from literature.findings import cmd_check, load_atlas
 from literature.leads import cmd_sync_leads, held_back
 from literature.names import author_slug
+from literature.refusals import REASON, Refused, record, refused
 from literature.texts import fetch, fetch_local, fetched_text, text_path
 
 STATES = (
@@ -164,6 +167,7 @@ def cmd_triage_batch(c: Campaign, args: argparse.Namespace) -> int:
             p
             for p in c.papers.values()
             if p["state"] == "new"
+            and not refused(c, p)
             and int(hashlib.sha256(p["id"].encode()).hexdigest(), 16) % n == k
         ),
         key=lambda p: -c.priority(p),
@@ -214,6 +218,62 @@ cites: []
 """
 
 
+def _close_refused(c: Campaign, p: dict[str, Any]) -> None:
+    """Close a paper that language models are not to read; the cache's own copies go."""
+    for name in ("pdf", "text"):
+        if p.get("fetched"):
+            (c.cache / p["fetched"][name]).unlink(missing_ok=True)
+    p["state"], p["unavailable_reason"], p["unavailable_at"] = (
+        "unavailable",
+        REASON,
+        now(),
+    )
+    for k in ("unavailable_code", "fetched", "claimed"):
+        p.pop(k, None)
+    c.save()
+
+
+def _stopped(c: Campaign, ex: Refused) -> int:
+    """Close a paper whose text says that language models should not read it, and say so."""
+    p = ex.p
+    _close_refused(c, p)
+    c.log(f"refused {p['id']}: {ex.why}")
+    print(
+        f"{p['id']}: STOP, it {REASON}. Do not read it from anywhere else.\n"
+        f"The notice: {ex.why}\n"
+        "Tell Konrad; if it is no refusal, Konrad can clear it (lit.py refuses ID WHY --cleared). "
+        "Then run `lit.py next` again"
+    )
+    return 0
+
+
+def cmd_refuses(c: Campaign, args: argparse.Namespace) -> int:
+    pid = record(c, args.id, args.why, args.cleared)
+    p = c.papers.get(pid)
+    if p and not args.cleared and p["state"] in ("new", "triaged", "reading"):
+        _close_refused(c, p)
+    if p and args.cleared and p.get("unavailable_reason") == REASON:
+        p["state"] = "triaged" if p.get("relevance") else "new"
+        for k in ("unavailable_reason", "unavailable_at"):
+            p.pop(k, None)
+        c.save()
+    word = "cleared, may be read" if args.cleared else REASON
+    c.log(f"refuses {pid}: {word} ({args.why})")
+    print(f"{pid}: {word}")
+    return 0
+
+
+def _known_refusal(c: Campaign, p: dict[str, Any]) -> bool:
+    """Whether the paper is known to refuse language models; says so."""
+    if not refused(c, p):
+        return False
+    print(
+        f"lit: {p['id']} {REASON}; not read here, with --force neither",
+        file=sys.stderr,
+    )
+    return True
+
+
 def cmd_start(c: Campaign, args: argparse.Namespace) -> int:
     p = c.papers.get(args.id)
     if not p:
@@ -221,6 +281,8 @@ def cmd_start(c: Campaign, args: argparse.Namespace) -> int:
         return 2
     if p["state"] not in ("triaged", "reading", "new", "unavailable"):
         print(f"lit: {p['id']} is {p['state']}", file=sys.stderr)
+        return 2
+    if _known_refusal(c, p):
         return 2
     why = held_back(c, p) if p["state"] != "reading" else None
     if why and not args.force:
@@ -235,9 +297,13 @@ def cmd_start(c: Campaign, args: argparse.Namespace) -> int:
         except LookupError as ex:
             print(f"lit: {ex}", file=sys.stderr)
             return 2
+        except Refused as ex:
+            return _stopped(c, ex)
         c.log(f"local pdf {p['id']}: {p['fetched']['local_path']}")
     try:
         p = fetch(c, p)
+    except Refused as ex:
+        return _stopped(c, ex)
     except (LookupError, urllib.error.HTTPError) as ex:
         p["state"], p["unavailable_reason"], p["unavailable_at"] = (
             "unavailable",
@@ -483,8 +549,11 @@ def cmd_library(c: Campaign, args: argparse.Namespace) -> int:
         (
             p
             for p in c.papers.values()
-            if p["state"] == "unavailable"
-            or (not p.get("arxiv") and p["state"] == "triaged")
+            if not refused(c, p)
+            and (
+                p["state"] == "unavailable"
+                or (not p.get("arxiv") and p["state"] == "triaged")
+            )
         ),
         key=lambda p: -c.priority(p),
     )
@@ -558,7 +627,7 @@ def _jobs(c: Campaign) -> Iterator[tuple[int, str, str]]:
                 "crawl",
                 f"Run `uv run python scripts/lit.py crawl {a['id']}` ({a['name']}, depth {a['depth']}).",
             )
-    new = [p for p in papers if p["state"] == "new"]
+    new = [p for p in papers if p["state"] == "new" and not refused(c, p)]
     if new:
         yield (
             max(c.priority(p) for p in new),
@@ -668,7 +737,11 @@ def cmd_status(c: Campaign, args: argparse.Namespace) -> int:
     )
     held = held_back_papers(c)
     reasons = Counter(
-        p["lead"]["status"] if p.get("lead") else "in atlas or queue"
+        "refuses language models"
+        if refused(c, p)
+        else p["lead"]["status"]
+        if p.get("lead")
+        else "in atlas or queue"
         for _, p, _ in held
     )
     print(
@@ -752,6 +825,10 @@ COMMANDS: dict[
     "check": (cmd_check, [ID]),
     "release": (cmd_release, [ID]),
     "reopen": (cmd_reopen, [ID, _arg("why")]),
+    "refuses": (
+        cmd_refuses,
+        [ID, _arg("why"), _arg("--cleared", action="store_true")],
+    ),
     "library": (cmd_library, [_arg("n", nargs="?", type=int, default=50)]),
     "merged": (
         cmd_merged,

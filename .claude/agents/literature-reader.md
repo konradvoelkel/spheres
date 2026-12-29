@@ -11,7 +11,8 @@ You read one paper for the literature campaign of the Atlas of Spheres. The pape
 1. Read `research/literature/README.md`, sections Rules, Reading a paper and The findings file, and
    `web/content/conventions.md` (the atlas's indexing; every finding is stated in it).
 2. `uv run python scripts/lit.py start ID --by claude-sonnet-5-5` (the paper may already be started: then it
-   keeps the findings file and you continue it). If it says unavailable, report that and stop.
+   keeps the findings file and you continue it). If it says unavailable or STOP, report that and stop. If you meet a notice
+   that language models should not read the paper, stop too (README, Rules, 6).
 3. Low- and medium-relevance papers get a skim (README, Reading a paper, step 4). Read as the README says: introduction first (`lit.py page ID 1 --count 4`), then the statements that can
    concern homotopy groups or sheaves of spheres or the maps between them; `lit.py grep ID 'REGEX'` and
    `lit.py cell ATLAS k=v ...` before every comparison; `lit.py vocab` for ids.
