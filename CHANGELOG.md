@@ -5,7 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
-- **Lean statements for the four third unstable sheaves of $\operatorname{SL}_n$ with a summand $\mathbf{K}^{\mathrm{low}}$.** Each says less than its item: of the summand it says only that it is divisible and the cokernel of some map from motivic cohomology to indecomposable K-theory. None is proved (2026-12-29).
+- **Lean statements for the four third unstable sheaves of $\operatorname{SL}_n$ with a summand $\mathbf{K}^{\mathrm{low}}$.** Each says less than its item: of the summand it says only that it is divisible and the quotient of indecomposable K-theory by a copy of a motivic cohomology sheaf. None is proved (2026-12-29).
 - **One more correction**: the proof of [Behrens's generalized geometric boundary theorem](https://spheres.konradvoelkel.com/corrections/behrens_2012_lemma_a_4_1/) has a gap, which Ma points out and repairs. No value changes (2026-12-29).
 - **A statement on AI in mathematics**, signed by Konrad Völkel: [On AI and the atlas](https://spheres.konradvoelkel.com/about/ai/), linked from About, New results and the Impressum (2026-12-29).
 - **`SPEC.md` has twelve chapters by subject and new section numbers.** The words are the same; every citation in the repository has the new number. What the Lean definitions say is in `lean/DEFINITIONS.md` now (2026-12-29).

@@ -106,24 +106,26 @@ def KQSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
 def KIndSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
   if n ≤ 0 then ZeroSheaf k else kIndSheaf (Spec (.of k)) n.toNat
 
-/-- *`D` can be Asok–Fasel–Williams' or the atlas's `𝐊^low_n`*: `D` is a divisible sheaf, and it is
-the cokernel of some map `𝐇^{n-2,n-1} ⟶ 𝐊^ind_n`. The atlas defines `𝐊^low_n` as the quotient of
-`𝐊^Q_n` by its pieces of weight `≥ n - 1` in the motivic spectral sequence, over fields of
-characteristic `0` that contain an algebraically closed subfield. That spectral sequence is not built
-here. What is asked is what it gives: the piece of weight `n` is the image of the products of `n`
-units, so `𝐊^ind_n` is left (`KIndSheaf`); the piece of weight `n - 1` is a quotient of
-`𝐇^{n-2,n-1}`; and the rest is divisible. None of the three is proved here, and which map it is, and
-the further layers `𝐇^{2q-n,q}`, `2 ≤ q ≤ n - 2`, are not said. So this is a property of `D` that
-determines it less than the atlas does, and no definition of `𝐊^low_n`. -/
+/-- *`D` has what the atlas's sheaf `𝐊^low_n` has*: `D` is divisible, and there is a short exact
+sequence `0 ⟶ 𝐇^{n-2,n-1} ⟶ 𝐊^ind_n ⟶ D ⟶ 0`.
+
+The atlas defines `𝐊^low_n` as the quotient of `𝐊^Q_n` by its pieces of weight `≥ n - 1` in the
+motivic spectral sequence, over fields of characteristic `0` that contain an algebraically closed
+subfield. That spectral sequence is not built here. What is asked is what it gives there: the piece
+of weight `n` is the image of the products of `n` units, so `𝐊^ind_n` is left (`KIndSheaf`); the
+piece of weight `n - 1` is all of `𝐇^{n-2,n-1}` (`proofs/motivic-groups-lower-weights.md`, §1); and
+the rest is divisible. None of the three is proved here, and which maps these are, and the further
+layers `𝐇^{2q-n,q}`, `2 ≤ q ≤ n - 2`, are not said. So this is a property of `D` that determines it
+less than the atlas does, and no definition of `𝐊^low_n`. -/
 def IsKLow (k : Type u) [CommRing k] (n : ℤ) (D : AbSheaf k) : Prop :=
-  (∃ (φ : HSheaf k (n - 2) (n - 1) ⟶ KIndSheaf k n) (π : KIndSheaf k n ⟶ D) (w : φ ≫ π = 0),
-    (ShortComplex.mk φ π w).Exact ∧ Epi π) ∧ ∀ ℓ : ℕ, 0 < ℓ → Epi (ℓ • 𝟙 D)
+  AbSheaf.IsExtension (HSheaf k (n - 2) (n - 1)) (KIndSheaf k n) D ∧
+    ∀ ℓ : ℕ, 0 < ℓ → Epi (ℓ • 𝟙 D)
 
 /-- A `𝐊^low_n` is a quotient of `𝐊^ind_n`. -/
 lemma IsKLow.exists_epi {k : Type u} [CommRing k] {n : ℤ} {D : AbSheaf k} (h : IsKLow k n D) :
     ∃ π : KIndSheaf k n ⟶ D, Epi π :=
-  let ⟨⟨_, π, _, _, hπ⟩, _⟩ := h
-  ⟨π, hπ⟩
+  let ⟨⟨_, π, _, hS⟩, _⟩ := h
+  ⟨π, hS.epi_g⟩
 
 /-- The `j`-fold contraction `F₋ⱼ` of a sheaf over `k`: `contractionIter`
 (`Theory/Motivic/Contraction.lean`). -/
