@@ -889,4 +889,356 @@ theorem stab_c2spin_iso (n a b : ℤ) (h : a - b ≤ (n / 2) - 2 ∧ a ≤ n - 2
   sorry
 -- ATLAS-STUB-END: stab_c2spin_iso
 
+-- ATLAS-STUB-BEGIN: complexification_injective  sha256:bdc94bb445cfe002
+/-- Atlas map rule `complexification_injective`: $`\pi_{8j+4}(\mathrm{ko})\to\pi_{8j+4}(\mathrm{ku})` is one-to-one.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: injective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem complexification_injective (k : ℤ) (h : k ≥ 0 ∧ k % 8 = 4) :
+    Function.Injective (complexificationPi k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: complexification_injective
+
+-- ATLAS-STUB-BEGIN: complexification_iso  sha256:99353d67d3cbcdd6
+/-- Atlas map rule `complexification_iso`: $`\pi_{8j}(\mathrm{ko})\to\pi_{8j}(\mathrm{ku})` is an isomorphism.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem complexification_iso (k : ℤ) (h : k ≥ 0 ∧ k % 8 = 0) :
+    Function.Bijective (complexificationPi k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: complexification_iso
+
+-- ATLAS-STUB-BEGIN: complexification_twice  sha256:ecafad3a95fe2bf7
+/-- Atlas map rule `complexification_twice`: The image of $`\pi_{8j+4}(\mathrm{ko})` in $`\pi_{8j+4}(\mathrm{ku})` has index $`2`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: `image_in`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem complexification_twice (k : ℤ) (h : k ≥ 0 ∧ k % 8 = 4) :
+    ∀ x : KoPi k, ∃ y : KuPi k, (complexificationPi k) x = (2 : ℤ) • y := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: complexification_twice
+
+-- ATLAS-STUB-BEGIN: unit_k1_2_low  sha256:3d8d482670fea326
+/-- Atlas map rule `unit_k1_2_low`: The unit map to the $`K(1)`-local sphere at $`p=2` is one-to-one in degrees $`0` and $`1`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: injective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_2_low (k : ℤ) (h : k = 0 ∨ k = 1) (L : KOneLocalSphere 2) :
+    Function.Injective (L.unit k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_2_low
+
+-- ATLAS-STUB-BEGIN: unit_k1_2_onto  sha256:7cd0995e11650b38
+/-- Atlas map rule `unit_k1_2_onto`: The unit map to the $`K(1)`-local sphere at $`p=2` is split onto in degrees $`k\geq2`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_2_onto (k : ℤ) (h : k ≥ 2 ∧ (k % 8 ≤ 3 ∨ k % 8 = 7)) (L : KOneLocalSphere 2) :
+    ∃ g : L.Pi k →+ StableStem k, (L.unit k).comp g = AddMonoidHom.id _ := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_2_onto
+
+-- ATLAS-STUB-BEGIN: unit_k1_3_onto  sha256:fbba9bbec237f0e4
+/-- Atlas map rule `unit_k1_3_onto`: The unit map to the $`K(1)`-local sphere at $`p=3` is split onto in positive degrees.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_3_onto (k : ℤ) (h : k ≥ 1 ∧ (k + 1) % 4 = 0) (L : KOneLocalSphere 3) :
+    ∃ g : L.Pi k →+ StableStem k, (L.unit k).comp g = AddMonoidHom.id _ := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_3_onto
+
+-- ATLAS-STUB-BEGIN: unit_k1_3_zero_stem  sha256:afc2a9bca44313df
+/-- Atlas map rule `unit_k1_3_zero_stem`: The unit map to the $`K(1)`-local sphere at $`p=3` in degree $`0`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: injective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_3_zero_stem (k : ℤ) (h : k = 0) (L : KOneLocalSphere 3) :
+    Function.Injective (L.unit k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_3_zero_stem
+
+-- ATLAS-STUB-BEGIN: unit_k1_5_onto  sha256:a43ed1d2e83f4941
+/-- Atlas map rule `unit_k1_5_onto`: The unit map to the $`K(1)`-local sphere at $`p=5` is split onto in positive degrees.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_5_onto (k : ℤ) (h : k ≥ 1 ∧ (k + 1) % 8 = 0) (L : KOneLocalSphere 5) :
+    ∃ g : L.Pi k →+ StableStem k, (L.unit k).comp g = AddMonoidHom.id _ := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_5_onto
+
+-- ATLAS-STUB-BEGIN: unit_k1_5_zero_stem  sha256:612c92e3f21a1f8d
+/-- Atlas map rule `unit_k1_5_zero_stem`: The unit map to the $`K(1)`-local sphere at $`p=5` in degree $`0`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: injective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_5_zero_stem (k : ℤ) (h : k = 0) (L : KOneLocalSphere 5) :
+    Function.Injective (L.unit k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_5_zero_stem
+
+-- ATLAS-STUB-BEGIN: unit_k1_7_onto  sha256:65620fbfcdf5a8ca
+/-- Atlas map rule `unit_k1_7_onto`: The unit map to the $`K(1)`-local sphere at $`p=7` is split onto in positive degrees.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_7_onto (k : ℤ) (h : k ≥ 1 ∧ (k + 1) % 12 = 0) (L : KOneLocalSphere 7) :
+    ∃ g : L.Pi k →+ StableStem k, (L.unit k).comp g = AddMonoidHom.id _ := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_7_onto
+
+-- ATLAS-STUB-BEGIN: unit_k1_7_zero_stem  sha256:458176f63372b613
+/-- Atlas map rule `unit_k1_7_zero_stem`: The unit map to the $`K(1)`-local sphere at $`p=7` in degree $`0`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: injective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_7_zero_stem (k : ℤ) (h : k = 0) (L : KOneLocalSphere 7) :
+    Function.Injective (L.unit k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_7_zero_stem
+
+-- ATLAS-STUB-BEGIN: unit_ko_low  sha256:2322ccff3a8c8c6e
+/-- Atlas map rule `unit_ko_low`: The unit map to $`\mathrm{ko}` is an isomorphism in degrees $`0` to $`2`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_ko_low (k : ℤ) (h : k ≥ 0 ∧ k ≤ 2) :
+    Function.Bijective (unitKo k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_ko_low
+
+-- ATLAS-STUB-BEGIN: unit_ko_mu  sha256:378c97b47d21ad11
+/-- Atlas map rule `unit_ko_mu`: The unit map to $`\mathrm{ko}` is split onto in degrees $`1` and $`2` mod $`8` (Adams).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_ko_mu (k : ℤ) (h : k ≥ 1 ∧ (k % 8 = 1 ∨ k % 8 = 2)) :
+    ∃ g : KoPi k →+ StableStem k, (unitKo k).comp g = AddMonoidHom.id _ := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_ko_mu
+
+-- ATLAS-STUB-BEGIN: unit_ku_zero_stem  sha256:274ee39ee4e183c0
+/-- Atlas map rule `unit_ku_zero_stem`: The unit map to $`\mathrm{ku}` in degree $`0`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_ku_zero_stem (k : ℤ) (h : k = 0) :
+    Function.Bijective (unitKu k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_ku_zero_stem
+
+-- ATLAS-STUB-BEGIN: j_so_injective  sha256:c59c2fd06cc796bf
+/-- Atlas map rule `j_so_injective`: J on the stable group $`\operatorname{SO}` is one-to-one in degrees 0 and 1 mod 8 (Adams).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: injective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem j_so_injective (i : ℤ) (h : i ≥ 1 ∧ (i % 8 = 0 ∨ i % 8 = 1)) (h1 : 0 ≤ i) [NeZero i.toNat] :
+    Function.Injective ((StableStem.castHom (k' := i) (by omega)).comp (JSuspension.stableJHom i.toNat)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: j_so_injective
+
+-- ATLAS-STUB-BEGIN: j_so_surjective  sha256:abb35c107b24ee0c
+/-- Atlas map rule `j_so_surjective`: J on the stable group $`\operatorname{SO}` is onto in degrees 1, 3, 7 and 11 (Adams).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem j_so_surjective (i : ℤ) (h : i = 1 ∨ i = 3 ∨ i = 7 ∨ i = 11) (h1 : 0 ≤ i) [NeZero i.toNat] :
+    Function.Surjective ((StableStem.castHom (k' := i) (by omega)).comp (JSuspension.stableJHom i.toNat)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: j_so_surjective
+
+-- ATLAS-STUB-BEGIN: gheorghe_isaksen_tau_local_betti  sha256:18f663f5ea954ee8
+/-- Atlas map rule `gheorghe_isaksen_tau_local_betti`: Complex realization is an isomorphism in the $`\tau`-local region over $`\mathbb{C}`, after 2-completion.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: iso; completed at 2. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem gheorghe_isaksen_tau_local_betti (s w : ℤ) (h : (s > 0 ∧ 2 * w ≤ s + 2) ∨ (s = 0 ∧ w ≤ 0)) :
+    ∀ (C : SphereCompletion ℂ 2) (Y : ClassicalSpectrum) (f : ClassicalSpectrum.sphere ⟶ Y),
+      ClassicalSpectrum.IsSphereCompletionAt 2 f →
+      (∃ g, IsCompletedComplexStable C f s w g) ∧
+        ∀ g, IsCompletedComplexStable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gheorghe_isaksen_tau_local_betti
+
+-- ATLAS-STUB-BEGIN: stahn_tau_local_betti_3  sha256:608bdb2de3f38713
+/-- Atlas map rule `stahn_tau_local_betti_3`: Complex realization is an isomorphism in the $`\tau`-local region over $`\mathbb{C}`, after 3-completion (Stahn).
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: iso; completed at 3. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stahn_tau_local_betti_3 (s w : ℤ) (h : (s > 0 ∧ 2 * w ≤ s + 2) ∨ (s = 0 ∧ w ≤ 0)) :
+    ∀ (C : SphereCompletion ℂ 3) (Y : ClassicalSpectrum) (f : ClassicalSpectrum.sphere ⟶ Y),
+      ClassicalSpectrum.IsSphereCompletionAt 3 f →
+      (∃ g, IsCompletedComplexStable C f s w g) ∧
+        ∀ g, IsCompletedComplexStable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stahn_tau_local_betti_3
+
+-- ATLAS-STUB-BEGIN: stahn_tau_local_betti_5  sha256:b83b6417be855fe6
+/-- Atlas map rule `stahn_tau_local_betti_5`: Complex realization is an isomorphism in the $`\tau`-local region over $`\mathbb{C}`, after 5-completion (Stahn).
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: iso; completed at 5. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stahn_tau_local_betti_5 (s w : ℤ) (h : (s > 0 ∧ 2 * w ≤ s + 2) ∨ (s = 0 ∧ w ≤ 0)) :
+    ∀ (C : SphereCompletion ℂ 5) (Y : ClassicalSpectrum) (f : ClassicalSpectrum.sphere ⟶ Y),
+      ClassicalSpectrum.IsSphereCompletionAt 5 f →
+      (∃ g, IsCompletedComplexStable C f s w g) ∧
+        ∀ g, IsCompletedComplexStable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stahn_tau_local_betti_5
+
+-- ATLAS-STUB-BEGIN: stahn_tau_local_betti_7  sha256:60ad8e297d68d315
+/-- Atlas map rule `stahn_tau_local_betti_7`: Complex realization is an isomorphism in the $`\tau`-local region over $`\mathbb{C}`, after 7-completion (Stahn).
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: iso; completed at 7. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem stahn_tau_local_betti_7 (s w : ℤ) (h : (s > 0 ∧ 2 * w ≤ s + 2) ∨ (s = 0 ∧ w ≤ 0)) :
+    ∀ (C : SphereCompletion ℂ 7) (Y : ClassicalSpectrum) (f : ClassicalSpectrum.sphere ⟶ Y),
+      ClassicalSpectrum.IsSphereCompletionAt 7 f →
+      (∃ g, IsCompletedComplexStable C f s w g) ∧
+        ∀ g, IsCompletedComplexStable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stahn_tau_local_betti_7
+
+-- ATLAS-STUB-BEGIN: bgi_inj  sha256:773c09521313b5ac
+/-- Atlas map rule `bgi_inj`: R-motivic to C₂-equivariant, injective edge (wider range).
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: injective; after completion at 2 and η. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem bgi_inj (s w : ℤ) (h : (2 * w) - s = 5) :
+    ∀ (C : SphereCompletionAtPrimeEta ℝ 2) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 2 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Injective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bgi_inj
+
+-- ATLAS-STUB-BEGIN: bgi_iso  sha256:743f4f98f0c2c21c
+/-- Atlas map rule `bgi_iso`: R-motivic and C₂-equivariant stems agree in a wider range.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: iso; after completion at 2 and η. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem bgi_iso (s w : ℤ) (h : (2 * w) - s < 5 ∧ (¬(s = 0 ∧ w = 2))) :
+    ∀ (C : SphereCompletionAtPrimeEta ℝ 2) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 2 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bgi_iso
+
+-- ATLAS-STUB-BEGIN: dugger_isaksen_inj  sha256:fcc3ae21ca81f593
+/-- Atlas map rule `dugger_isaksen_inj`: R-motivic to C₂-equivariant, injective edge.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: injective; completed at 2. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem dugger_isaksen_inj (s w : ℤ) (h : s = (3 * w) - 6) :
+    ∀ (C : SphereCompletion ℝ 2) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 2 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Injective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: dugger_isaksen_inj
+
+-- ATLAS-STUB-BEGIN: dugger_isaksen_iso  sha256:fac8036519f495fc
+/-- Atlas map rule `dugger_isaksen_iso`: R-motivic and C₂-equivariant stems agree in a range.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: iso; completed at 2. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem dugger_isaksen_iso (s w : ℤ) (h : s ≥ (3 * w) - 5 ∨ s ≤ -1) :
+    ∀ (C : SphereCompletion ℝ 2) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 2 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: dugger_isaksen_iso
+
+-- ATLAS-STUB-BEGIN: heller_ormsby_p_complete_inj_3  sha256:18025cdebe48cfd7
+/-- Atlas map rule `heller_ormsby_p_complete_inj_3`: R-motivic to C₂-equivariant, injective edge after 3-completion.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: injective; completed at 3. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem heller_ormsby_p_complete_inj_3 (s w : ℤ) (h : s - w = ((3 * w) - 10) / 2) :
+    ∀ (C : SphereCompletion ℝ 3) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 3 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Injective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: heller_ormsby_p_complete_inj_3
+
+-- ATLAS-STUB-BEGIN: heller_ormsby_p_complete_inj_5  sha256:aae2c30e38894843
+/-- Atlas map rule `heller_ormsby_p_complete_inj_5`: R-motivic to C₂-equivariant, injective edge after 5-completion.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: injective; completed at 5. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem heller_ormsby_p_complete_inj_5 (s w : ℤ) (h : s - w = ((5 * w) - 18) / 4) :
+    ∀ (C : SphereCompletion ℝ 5) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 5 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Injective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: heller_ormsby_p_complete_inj_5
+
+-- ATLAS-STUB-BEGIN: heller_ormsby_p_complete_inj_7  sha256:2154e8c81ed40a38
+/-- Atlas map rule `heller_ormsby_p_complete_inj_7`: R-motivic to C₂-equivariant, injective edge after 7-completion.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: injective; completed at 7. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem heller_ormsby_p_complete_inj_7 (s w : ℤ) (h : s - w = ((7 * w) - 26) / 6) :
+    ∀ (C : SphereCompletion ℝ 7) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 7 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Injective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: heller_ormsby_p_complete_inj_7
+
+-- ATLAS-STUB-BEGIN: heller_ormsby_p_complete_iso_3  sha256:b0624ef57e5002ae
+/-- Atlas map rule `heller_ormsby_p_complete_iso_3`: R-motivic and C₂-equivariant stems agree in a range after 3-completion.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: iso; completed at 3. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem heller_ormsby_p_complete_iso_3 (s w : ℤ) (h : 2 * (s - w) > (3 * w) - 10) :
+    ∀ (C : SphereCompletion ℝ 3) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 3 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: heller_ormsby_p_complete_iso_3
+
+-- ATLAS-STUB-BEGIN: heller_ormsby_p_complete_iso_5  sha256:ef3f1190f484487f
+/-- Atlas map rule `heller_ormsby_p_complete_iso_5`: R-motivic and C₂-equivariant stems agree in a range after 5-completion.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: iso; completed at 5. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem heller_ormsby_p_complete_iso_5 (s w : ℤ) (h : 4 * (s - w) > (5 * w) - 18) :
+    ∀ (C : SphereCompletion ℝ 5) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 5 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: heller_ormsby_p_complete_iso_5
+
+-- ATLAS-STUB-BEGIN: heller_ormsby_p_complete_iso_7  sha256:1fa615bf586541d2
+/-- Atlas map rule `heller_ormsby_p_complete_iso_7`: R-motivic and C₂-equivariant stems agree in a range after 7-completion.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: iso; completed at 7. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem heller_ormsby_p_complete_iso_7 (s w : ℤ) (h : 6 * (s - w) > (7 * w) - 26) :
+    ∀ (C : SphereCompletion ℝ 7) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 7 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: heller_ormsby_p_complete_iso_7
+
 end AtlasOfSpheres.Maps

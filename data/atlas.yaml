@@ -11347,6 +11347,7 @@ rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    lean_weaker: 'It is about $\mathrm{ko}$ and $\mathrm{ku}$ only; $\mathrm{tmf}$ has no definition in Lean.'
     added: '2026-12-26'
   - id: ko_zero
     atlas: classical_spectra
@@ -11950,6 +11951,8 @@ map_rules:
       - {ref: BelmontGuillouIsaksen2020, locator: 'Example 4.3 (v1, pp. 8–9)', note: 'the elements γ/τ·P^k h_1 in degree (8k+1, 4k+3) are not in the image; the range is sharp'}
       - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574); p. 575, after Proposition 2', note: 'on the R-motivic side the completion at 2 and η of the sphere is its 2-completion (cd₂(R[i]) = 0), the completion of the Dugger–Isaksen rules; the C₂-equivariant side is not treated there'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
+    lean_weaker: >-
+      It does not state that the range is sharp: that the map is not an isomorphism at (8k+1, 4k+3) for k≥1.
     added: '2026-12-04'
   - id: bgi_inj
     title: R-motivic to C₂-equivariant, injective edge (wider range)
@@ -12956,6 +12959,8 @@ map_rules:
         Gheorghe–Isaksen–Krause–Ricka, Lemma 6.1, read on the page image of arXiv 1810.11050v1, p. 22: $\pi_k$ of
         $\mathrm{Map}(S^{0,p},S^{0,q})$ is $\pi_{k,p-q}$ (atlas's reading, with $B(S^{p,q})=S^p$ and
         $\tau\colon S^{0,-1}\to S^{0,0}$ as there), so the lemma is the case $w\leq0$, every $s$.
+    lean_weaker: >-
+      It does not state multiplication by τ, which the item also says is an isomorphism on the region; only the realization is stated. It does not state that the slope is sharp.
     added: '2026-12-05'
     localization: {kind: completion, at: 2}
   - id: stahn_tau_local_betti_3
@@ -12994,6 +12999,8 @@ map_rules:
         paper says the weight-0 groups "determine" those in the region; that the isomorphism is Betti realization is the
         atlas's reading, as for Gheorghe–Isaksen (realization induces $\tau$-localization, and the region is closed under
         $w\mapsto w-1$). The cases $\ell=3,5,7$ are the atlas's choice of primes.
+    lean_weaker: >-
+      It does not state multiplication by τ, which the item also says is an isomorphism on the region; only the realization is stated.
     added: '2026-12-06'
     localization: {kind: completion, at: 3}
   - id: stahn_tau_local_betti_5
@@ -13032,6 +13039,8 @@ map_rules:
         paper says the weight-0 groups "determine" those in the region; that the isomorphism is Betti realization is the
         atlas's reading, as for Gheorghe–Isaksen (realization induces $\tau$-localization, and the region is closed under
         $w\mapsto w-1$). The cases $\ell=3,5,7$ are the atlas's choice of primes.
+    lean_weaker: >-
+      It does not state multiplication by τ, which the item also says is an isomorphism on the region; only the realization is stated.
     added: '2026-12-06'
     localization: {kind: completion, at: 5}
   - id: stahn_tau_local_betti_7
@@ -13070,6 +13079,8 @@ map_rules:
         paper says the weight-0 groups "determine" those in the region; that the isomorphism is Betti realization is the
         atlas's reading, as for Gheorghe–Isaksen (realization induces $\tau$-localization, and the region is closed under
         $w\mapsto w-1$). The cases $\ell=3,5,7$ are the atlas's choice of primes.
+    lean_weaker: >-
+      It does not state multiplication by τ, which the item also says is an isomorphism on the region; only the realization is stated.
     added: '2026-12-06'
     localization: {kind: completion, at: 7}
   - id: gheorghe_isaksen_eta_local
@@ -13404,6 +13415,7 @@ map_rules:
       note: >-
         Adams, pp. 21–22, read on the page images of the journal version. He states the theorems for
         $J\colon\pi_i(\operatorname{SO})\to\pi^s_i$; both groups are stable for $n\geq i+2$.
+    lean_weaker: 'It does not say that the image is a direct summand.'
     added: '2026-12-17'
   - id: j_stable_surjective
     title: The image of J is the whole stem in degrees 1, 3, 7 and 11 (Adams)
@@ -13556,6 +13568,7 @@ map_rules:
       date: '2026-12-17'
       note: >-
         Adams, pp. 21–22, read on the page images of the journal version.
+    lean_weaker: 'It does not say that the image is a direct summand.'
     added: '2026-12-17'
   - id: j_so_surjective
     title: J on the stable group $\operatorname{SO}$ is onto in degrees 1, 3, 7 and 11 (Adams)
@@ -14261,6 +14274,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    lean_weaker: 'It does not say that the map is zero in the other positive degrees.'
     added: '2026-12-26'
   - id: unit_ku_zero_stem
     title: 'The unit map to $\mathrm{ku}$ in degree $0$'
@@ -14279,6 +14293,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    lean_weaker: 'It says only that the map is bijective in degree 0, not that it is a ring homomorphism or that it is zero in positive degrees.'
     added: '2026-12-26'
   - id: unit_tmf_low
     title: 'The unit map to $\mathrm{tmf}$ is an isomorphism in degrees $0$ to $6$'
@@ -14380,6 +14395,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages of the authors' preliminary version, whose page numbers are cited. The book gives the images 2-locally; the integral statement follows from the exact sequence.
+    lean_weaker: 'It does not say that the map is zero in the degrees not divisible by 4.'
     added: '2026-12-26'
   - id: complexification_injective
     title: '$\pi_{8j+4}(\mathrm{ko})\to\pi_{8j+4}(\mathrm{ku})$ is one-to-one'
@@ -14418,6 +14434,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages of the authors' preliminary version, whose page numbers are cited.
+    lean_weaker: 'It says that the image lies in $2\pi_{8j+4}(\mathrm{ku})$, not that it is all of it.'
     added: '2026-12-26'
     image_in: {multiple: 2}
   - id: tmf_to_ko_onto
@@ -14458,6 +14475,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages. Ravenel's theorem is about $L_1S^0$, whose finite groups in degrees other than $-2$ are those of $L_{K(1)}S^0$. For the degrees in which the cokernel lies see `ravenel_1984_8_15_cokernel_dimensions`.
+    lean_weaker: 'It does not say that $\eta$ maps to an element that is not zero in $\pi_1(\mathrm{KO})$.'
     added: '2026-12-26'
   - id: unit_k1_2_onto
     title: 'The unit map to the $K(1)$-local sphere at $p=2$ is split onto in degrees $k\geq2$'
@@ -14497,6 +14515,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages.
+    lean_weaker: 'It says only that the map is one-to-one, not that it is the unital inclusion $\mathbb{Z}\to\mathbb{Z}_3$.'
     added: '2026-12-26'
   - id: unit_k1_3_onto
     title: 'The unit map to the $K(1)$-local sphere at $p=3$ is split onto in positive degrees'
@@ -14517,6 +14536,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages. The step from Bousfield's $j_{(p)}$ to the $K(1)$-local sphere is ours: $\pi_m(j_{(p)})\to\pi_m(J_{(p)})$ is an isomorphism for $m\geq2$ at $p=2$ and for $m\geq1$ at odd $p$, by the two triangles; the $K(1)$-localization is the $p$-completion of the localization at $K$-theory with coefficients $\mathbb{Z}_{(p)}$ (Propositions 2.5 and 2.11, pp. 262–263), and it does not change the finite groups in positive degrees.
+    lean_weaker: 'It says that the map has a section, not that its restriction to the $3$-primary part of the image of $J$ is an isomorphism.'
     added: '2026-12-26'
   - id: unit_k1_5_zero_stem
     title: 'The unit map to the $K(1)$-local sphere at $p=5$ in degree $0$'
@@ -14536,6 +14556,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages.
+    lean_weaker: 'It says only that the map is one-to-one, not that it is the unital inclusion $\mathbb{Z}\to\mathbb{Z}_5$.'
     added: '2026-12-26'
   - id: unit_k1_5_onto
     title: 'The unit map to the $K(1)$-local sphere at $p=5$ is split onto in positive degrees'
@@ -14556,6 +14577,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages. The step from Bousfield's $j_{(p)}$ to the $K(1)$-local sphere is ours: $\pi_m(j_{(p)})\to\pi_m(J_{(p)})$ is an isomorphism for $m\geq2$ at $p=2$ and for $m\geq1$ at odd $p$, by the two triangles; the $K(1)$-localization is the $p$-completion of the localization at $K$-theory with coefficients $\mathbb{Z}_{(p)}$ (Propositions 2.5 and 2.11, pp. 262–263), and it does not change the finite groups in positive degrees.
+    lean_weaker: 'It says that the map has a section, not that its restriction to the $5$-primary part of the image of $J$ is an isomorphism.'
     added: '2026-12-26'
   - id: unit_k1_7_zero_stem
     title: 'The unit map to the $K(1)$-local sphere at $p=7$ in degree $0$'
@@ -14575,6 +14597,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages.
+    lean_weaker: 'It says only that the map is one-to-one, not that it is the unital inclusion $\mathbb{Z}\to\mathbb{Z}_7$.'
     added: '2026-12-26'
   - id: unit_k1_7_onto
     title: 'The unit map to the $K(1)$-local sphere at $p=7$ is split onto in positive degrees'
@@ -14595,6 +14618,7 @@ map_rules:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages. The step from Bousfield's $j_{(p)}$ to the $K(1)$-local sphere is ours: $\pi_m(j_{(p)})\to\pi_m(J_{(p)})$ is an isomorphism for $m\geq2$ at $p=2$ and for $m\geq1$ at odd $p$, by the two triangles; the $K(1)$-localization is the $p$-completion of the localization at $K$-theory with coefficients $\mathbb{Z}_{(p)}$ (Propositions 2.5 and 2.11, pp. 262–263), and it does not change the finite groups in positive degrees.
+    lean_weaker: 'It says that the map has a section, not that its restriction to the $7$-primary part of the image of $J$ is an isomorphism.'
     added: '2026-12-26'
   - id: metastable_stabilization_iso
     title: Four families of unstable groups that are already stable
@@ -31504,6 +31528,7 @@ families:
       note: >-
         Theorem 5.7 and its proof read on the page image. A preprint; the proof is short and rests on Lemma 5.6 and on
         a comparison with the complex numbers. The reading by Milnor–Witt stems is the atlas's.
+    lean_weaker: 'It is about each stem by itself; it does not have the ring structure or the generators $\tilde\alpha$ and $\sigma$.'
     added: '2026-12-27'
   - id: rondigs_eta_periodic_char2_zero
     atlas: eta_periodic
@@ -33878,6 +33903,7 @@ families:
       by: claude-opus-5-5
       date: '2026-12-15'
       note: The theorems read on the page images of arXiv 1002.5007v2, pp. 15–18 (2026-12-06). Ormsby states that $\Gamma$ "represents a copy" of $\pi_\star H\mathbb{Z}_2$; that it is the whole group for $s=-2$ is the atlas's count of the $E_2$-term (2026-12-15), and so is the uniform form $2^{\nu_2(q^i-1)}$ of $w_i$.
+    lean_weaker: 'It says that the group is the $2$-adic completion of $H^{2,m+2}(F)$, not that this is cyclic of order $w_{m+1}$.'
     added: '2026-12-15'
     localization:
       kind: completion
@@ -53162,6 +53188,7 @@ tables:
       date: '2026-12-26'
       note: >-
         Read on the rendered pages. At $p=2$ the group $\pi_0$ is compared with $\mathbb{Z}_{(2)}\oplus\mathbb{Z}/2$, the group of the localization at $K$ in Bousfield, Corollary 4.5 (p. 269).
+    lean_weaker: 'It is about the primes 2, 3, 5 and 7, not about every prime.'
     added: '2026-12-26'
     cells:
       - {target: {e: 102}, source: {k: -1}, value: {latex: '\mathbb{Z}_2', plain: 'Z_2'}}

@@ -31,7 +31,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import replace
 
 from .domain import Domain, MapRule
-from .kinds import GROUPS, KINDS, MAPS, RANKS, transform
+from .kinds import GROUPS, KINDS, MAPS, RANKS, RING_MAPS, transform
 from .lean_terms import (
     BASE_ELL,
     BASE_FIELD,
@@ -51,6 +51,7 @@ from .lean_terms import (
     need_field,
     nexpr,
     quantify,
+    zexpr,
 )
 from .lean_terms import _degree as group_degree
 from .lean_terms import _py as lean_to_py
@@ -67,7 +68,7 @@ def affine(
     line through its points."""
     if fk in GROUPS and map_kind == "stable_j_homomorphism":
         raise Unexpressible(
-            "the stable J-homomorphism has no Lean definition yet", "map"
+            "the stable J-homomorphism starts from the row n = ∞ alone", "map"
         )
     FK = KINDS[fk]
     names = [*FK.target, *FK.source]
@@ -193,6 +194,81 @@ def eta_on_completion(dom: Domain, mr: MapRule) -> bool:
     )
 
 
+# the maps between a motivic and a topological sphere whose rule, completed at a prime, is stated on a completion of
+# each sphere (Theory/Realization/CompletedRealization.lean): the predicate on the maps, and the field
+COMPLETED_REALIZATIONS = {
+    "complex_stable": ("IsCompletedComplexStable", "ℂ"),
+    "c2_stable_realization": ("IsCompletedC2Stable", "ℝ"),
+}
+COMPLETED_PROPERTY = {
+    "iso": "Function.Bijective g",
+    "injective": "Function.Injective g",
+}
+# The one completion that is at η too. Over ℝ it is the completion `SphereCompletionAtPrimeEta`; on the C₂ side it is
+# the 2-completion: η is nilpotent on the underlying spectrum and acts by ±2 on the geometric fixed points, so a
+# spectrum on which η is invertible has 2 invertible, and a 2-complete C₂-spectrum is η-complete (our argument).
+AT_PRIME_ETA = "after completion at 2 and η"
+
+
+def _completed_at(
+    mr: MapRule, qualifier: str | None
+) -> tuple[int, bool] | None:
+    """The prime of a completed realization, and whether the motivic side is completed at η too."""
+    if mr.map == "c2_stable_realization" and qualifier == AT_PRIME_ETA:
+        return 2, True
+    loc = mr.localization or {}
+    if qualifier or loc.get("kind") != "completion" or loc.get("eta"):
+        return None
+    return int(loc["at"]), False
+
+
+def completed_realization(mr: MapRule, qualifier: str | None) -> bool:
+    """Whether the map rule is stated on completed spheres (`COMPLETED_REALIZATIONS`)."""
+    at = _completed_at(mr, qualifier)
+    return (
+        mr.map in COMPLETED_REALIZATIONS
+        and at is not None
+        and at[0] in FACT_PRIMES
+        and mr.property in COMPLETED_PROPERTY
+    )
+
+
+def completed_realization_statement(
+    dom: Domain, mr: MapRule, qualifier: str | None, ctx: Ctx, binder: str
+) -> tuple[str, str, list[str]]:
+    """Every map that realization induces from the completed motivic sphere to the completed topological one has the
+    property, and there is one; for every completion of each sphere."""
+    fk = dom.atlases[dom.maps[mr.map].from_].kind
+    names, _, s = quantify(fk, mr.where, ctx)
+    at = _completed_at(mr, qualifier)
+    assert at is not None
+    p, eta = at
+    predicate, field = COMPLETED_REALIZATIONS[mr.map]
+    motivic = (
+        f"SphereCompletionAtPrimeEta {field} {p}"
+        if eta
+        else f"SphereCompletion {field} {p}"
+    )
+    if mr.map == "complex_stable":
+        target = "(Y : ClassicalSpectrum) (f : ClassicalSpectrum.sphere ⟶ Y)"
+        completion = f"ClassicalSpectrum.IsSphereCompletionAt {p} f"
+    else:
+        target = "(Z : CircleSpectrum true)\n      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z)"
+        completion = f"CircleSpectrum.IsSphereCompletionAt {p} f"
+    g = f"{predicate} C f {zexpr(s['s'])} {zexpr(s['w'])} g"
+    statement = (
+        f"∀ (C : {motivic}) {target},\n"
+        f"      {completion} →\n"
+        f"      (∃ g, {g}) ∧\n"
+        f"        ∀ g, {g} → {COMPLETED_PROPERTY[mr.property]}"
+    )
+    return (
+        statement,
+        binder,
+        names,
+    )
+
+
 def completed_map(dom: Domain, mr: MapRule) -> bool:
     """Whether the map rule is stated as `f ⊗ ℤ_[p]` (`localizedHom`, Interface/Values.lean): completed at p,
     between atlases of finitely generated groups."""
@@ -281,6 +357,20 @@ def _own_statement(
     return PROPERTY[mr.property].format(f=f)
 
 
+def _one_row(
+    mr: MapRule, map_kind: str, fk: str
+) -> tuple[str, tuple[dict[str, str], dict[str, str]] | None]:
+    """The rule's condition and, for a map out of one row of its atlas, the indices of the target: a map between two
+    spectra, which keeps the degree, and the stable J, π_i(SO) → π^s_i."""
+    if fk == "classical_spectra" and map_kind in RING_MAPS:
+        e, f = RING_MAPS[map_kind]
+        same = {n: n for n in KINDS[fk].source}
+        return f"e == {e} and {mr.where}", ({"e": str(f)}, same)
+    if map_kind == "stable_j_homomorphism":
+        return f"n >= 1000 and ({mr.where})", ({}, {"k": "i"})
+    return mr.where, None
+
+
 def map_statement(
     dom: Domain, mr: MapRule, ctx: Ctx, binder: str
 ) -> tuple[str, str, list[str]]:
@@ -294,7 +384,8 @@ def map_statement(
     one = (fk == "exceptional" or m.id in ONE_GROUP) and re.fullmatch(
         r"n == (\d+)(?: and (.+))?", mr.where
     )
-    names, t, s = quantify(fk, (one[2] or "") if one else mr.where, ctx)
+    where, target = _one_row(mr, m.kind, fk)
+    names, t, s = quantify(fk, (one[2] or "") if one else where, ctx)
     if one:  # a map out of one group: its number is no variable
         names.remove("n")
         t["n"] = int(one[1])
@@ -306,7 +397,7 @@ def map_statement(
     if own:
         return own, binder, names
     a, comm = _source_cell(mr, m.id, fk, t, s, ctx)
-    tt, ss = affine(m.kind, fk, tk, single=m.id in MAP_TERMS)
+    tt, ss = target or affine(m.kind, fk, tk, single=m.id in MAP_TERMS)
     ranks = RANKS.get((m.kind, fk))
     if one and ranks is not None and int(one[1]) in ranks:
         tt["n"] = str(ranks[int(one[1])])
@@ -738,6 +829,17 @@ def _j_homomorphism(a: str, b: str) -> str | None:
     return None
 
 
+def _stable_j(a: str, b: str) -> str | None:
+    """`JSuspension.stableJHom` (JStableHom.lean), πᵢ(SO) → πˢᵢ, for a natural number i."""
+    src = re.fullmatch(rf"Additive \(SOStablePi {_ARG}\)", a)
+    if src is None or not b.startswith("StableStem "):
+        return None
+    k = b.removeprefix("StableStem ")
+    if src[1] != f"{k}.toNat":
+        return None
+    return f"(StableStem.castHom (k' := {k}){OMEGA}).comp (JSuspension.stableJHom {src[1]})"
+
+
 def _spin_cover_sp(a: str, b: str) -> str | None:
     """`spinCoverSp` (SpinCover.lean), πᵢ(Sp(n)) → πᵢ(SO(m)) for (n, m) = (1, 3) and (2, 5)."""
     src = re.fullmatch(rf"Additive \(CompactSpPi {_ARG} {_ARG}\)", a)
@@ -781,6 +883,24 @@ def _stab_group(
     return term
 
 
+def _unit_of_spectrum(a: str, b: str) -> str | None:
+    """`unitKo`, `unitKu` (ConnectiveK.lean) and `KOneLocalSphere.unit` (KOneLocal.lean), from the stable stems."""
+    src = re.fullmatch(rf"StableStem {_ARG}", a)
+    dst = re.fullmatch(rf"(KoPi|KuPi|L\.Pi) {_ARG}", b)
+    if src and dst and src[1] == dst[2]:
+        name = {"KoPi": "unitKo", "KuPi": "unitKu", "L.Pi": "L.unit"}[dst[1]]
+        return f"{name} {src[1]}"
+    return None
+
+
+def _complexification(a: str, b: str) -> str | None:
+    """`complexificationPi` (ConnectiveK.lean), πₖ(ko) → πₖ(ku)."""
+    src = re.fullmatch(rf"KoPi {_ARG}", a)
+    if src and b == f"KuPi {src[1]}":
+        return f"complexificationPi {src[1]}"
+    return None
+
+
 MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
     "stab_classical": _stab_classical,
     "stab_c2": _stab_c2,
@@ -795,12 +915,17 @@ MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
     "eval_su": _evaluation,
     "eval_sp": _evaluation,
     "j_homomorphism": _j_homomorphism,
+    "j_stable": _stable_j,
     "stab_su": _stab_group("SUPi", "SUStablePi", "stabSU"),
     "stab_so": _stab_group("SOPi", "SOStablePi", "stabSO"),
     "stab_sp": _stab_group("CompactSpPi", "SpStablePi", "stabSp"),
     "spin_cover_sp": _spin_cover_sp,
     "spin_cover_su": _spin_cover_su,
     "g2_in_spin7": _g2_in_spin7,
+    "unit_ko": _unit_of_spectrum,
+    "unit_ku": _unit_of_spectrum,
+    **{f"unit_k1_{p}": _unit_of_spectrum for p in (2, 3, 5, 7)},
+    "complexification": _complexification,
 }
 # the maps defined between all their cells: two cells they do not fit are an error of the generator
 DEFINED_EVERYWHERE = (

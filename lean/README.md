@@ -220,7 +220,7 @@ the bottom up. A changed proof in a module does not rebuild the modules that imp
 
 What the generated statements are written with. `Interface/` has one file per atlas, and a generated file imports only its own, so that work on one
 atlas does not rebuild the statements of the others: `Values.lean` (the groups and functions that values denote), `Classical.lean` (with the étale
-atlas), `Groups.lean`, `Equivariant.lean`, `EquivariantGroups.lean`, `Motivic.lean`, `MotivicCohomology.lean`, `MotivicFree.lean`, `MotivicGroups.lean`, `Maps.lean`. `Core.lean` imports them all but `EquivariantGroups.lean`, `MotivicCohomology.lean`, `MotivicFree.lean` and `MotivicGroups.lean`; start there.
+atlas), `Groups.lean`, `Equivariant.lean`, `EquivariantGroups.lean`, `Motivic.lean`, `EtaPeriodic.lean` (the Witt sheaf in characteristic 2), `MotivicCohomology.lean`, `MotivicFree.lean`, `MotivicGroups.lean`, `Spectra.lean` (ko, ku and the $K(1)$-local sphere), `Maps.lean`. `Core.lean` imports them all but `EquivariantGroups.lean`, `EtaPeriodic.lean`, `MotivicCohomology.lean`, `MotivicFree.lean` and `MotivicGroups.lean`; start there.
 
 | File | What it is |
 |---|---|
@@ -421,6 +421,9 @@ From motivic spaces to spaces and to `C₂`-spaces: complex points, singular com
 | `SphereValue.lean` | The class of a motivic sphere on the points, as a class of a sphere: the one map behind the unstable and the stable realization maps, for an order of the coordinates of the cube and of the sphere; the two suspensions without a sign |
 | `StableC2Realization.lean` | Stable `C₂`-equivariant realization |
 | `StableRealization.lean` | Stable complex realization |
+| `SpectrumRealization.lean` | The motivic spectrum of a spectrum of spaces: what Betti realization has as its right adjoint |
+| `TwoCircleHomotopy.lean` | Homotopy groups of spectra suspended by two circles, the C₂ sphere and its stems |
+| `CompletedRealization.lean` | Betti realization of the completed motivic sphere, over ℂ and over ℝ |
 | `EqLoopsEval.lean` | Iterated loops as maps on cubes and on representation spheres |
 | `EquivariantDescent.lean` | The double mapping cylinder with an involution |
 | `BettiPoints.lean` | The first step of the Betti realization `SH(ℝ) ⥤ SH(C₂)` (decision 38 (a)): a smooth real scheme `U` goes to its complex points with conjugation, a topological `C₂`-space, and to `Fix(Sing U(ℂ))`, the system of fixed points of its singular complex on the orbit category (`ForMathlib/CategoryTheory/Action/FixedPoints.lean`); its values at `C₂/e` and `C₂/C₂`; products and the point of the site (the fibre product over the base), which the Betti points and the generator preserve. The left Kan extension is in `BettiRealization.lean` |
@@ -486,6 +489,16 @@ motivic spectrum by its universal property, `η`, the effective covers.
 | `StableEta.lean` | **`η` on the homotopy sheaves of a motivic spectrum**, `π_{s,w}(E) ⟶ π_{s+1,w+1}(E)`: on the terms of the colimit the suspension followed by the unstable `η` of `EtaMotivic.lean` (`MotSpectrumOn.stablePiEta`, `ι_stablePiEtaApp`), natural in the spectrum, and on `SH(S)` (`SH.stablePiEta`); `SH.IsEtaPeriodic`: `η` acts invertibly. That `η` is the multiplication by the Hopf map is not formalized |
 | `EtaPeriodicComparison.lean` | **The two `η`-periodic homotopy sheaves of the sphere agree**: `SH.etaColimPi E s w`, the colimit `colim_j π_{s+j,w+j}(E)` along `η` for an object of `SH(S)`, and `etaPeriodicPiToEtaColimPi`, the map from `etaPeriodicPi` (the diagonal of unstable sheaves) to it, is an isomorphism (`isIso_etaPeriodicPiToEtaColimPi`), by cofinality of the diagonal in the double sequence of suspensions and unstable `η`s (`MotSpectrumOn.etaDouble`, for every spectrum; `colimitDiagUncurryIso`, for every filtered category) |
 | `SpectrumColimits.lean` | Colimits of motivic spectra and free spectra |
+
+### `Theory/Stable/Classical/`: Classical spectra
+
+Spectra of based topological spaces, the third instance of the common layer; connective K-theory and the `K(1)`-local sphere.
+
+| File | What it is |
+|---|---|
+| `ClassicalSpectrum.lean` | Sequential spectra of based spaces for TauCeti's reduced suspension, their homotopy groups `Pi E k` for every integer `k`, and the stable homotopy category `SH`; the homotopy groups of the sphere spectrum are the stable stems (`stemToSphere_bijective`) |
+| `ConnectiveK.lean` | The connective K-theory spectra `ko` and `ku`, by star homomorphisms `C(Sⁿ, ℝ) → Mₙ` (Segal's labelled orthogonal lines); the maps from the stable stems `unitKo`, `unitKu`, and complexification. No homotopy group is computed |
+| `KOneLocal.lean` | The Bott map `S² × U(N) → U(2N)`, the periodic spectrum `KU ∨ ΣKU`, coefficients modulo `p` by maps from a Moore space, and the localization of the sphere at `K(1)` by its universal property (`KOneLocalSphere`); its homotopy groups and the map from the stable stems do not depend on the choice (`KOneLocalSphere.piEquiv_unit`). That a localization exists is not proved |
 
 ### `Theory/Stable/C2/`: $C_2$-spaces and $C_2$-spectra
 
@@ -606,6 +619,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `MilnorWittToMilnor.lean` | From Milnor–Witt K-theory to Milnor K-theory |
 | `SmFlatSite.lean` | The smooth schemes with flat morphisms as a Nisnevich site |
 | `UnramifiedSheaf.lean` | The unramified sheaf of a theory of unramified classes |
+| `SymmetricBilinearWitt.lean` | The Witt group of symmetric bilinear forms over any commutative ring, by matrices, and its Nisnevich sheaf: $\mathbf{W}$ in characteristic 2 |
 | `WittSheaves.lean` | `GW` and `WittSheaf`: the unramified Grothendieck–Witt and Witt sheaves |
 | `MotivicGmValues.lean` | First values: the motivic homotopy sheaves of `𝔾ₘ` |
 

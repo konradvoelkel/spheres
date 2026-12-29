@@ -367,6 +367,9 @@ import AtlasOfSpheres.Theory.Realization.RealizationMaps
 import AtlasOfSpheres.Theory.Realization.ComplexRealizationSet
 import AtlasOfSpheres.Theory.Equivariant.SmashSuspension
 import AtlasOfSpheres.Theory.Realization.StableEval
+import AtlasOfSpheres.Theory.Realization.TwoCircleHomotopy
+import AtlasOfSpheres.Theory.Realization.CompletedRealization
+import AtlasOfSpheres.Theory.Realization.SpectrumRealization
 import AtlasOfSpheres.Theory.Realization.StableRealization
 import AtlasOfSpheres.Theory.Stable.Motivic.SpectrumColimits
 import AtlasOfSpheres.Theory.Stable.Motivic.EffectiveCover
@@ -428,6 +431,9 @@ import AtlasOfSpheres.ClassicalSU.Tables
 import AtlasOfSpheres.ClassicalSp.Families
 import AtlasOfSpheres.ClassicalSp.Rules
 import AtlasOfSpheres.ClassicalSp.Tables
+import AtlasOfSpheres.ClassicalSpectra.Families
+import AtlasOfSpheres.ClassicalSpectra.Rules
+import AtlasOfSpheres.ClassicalSpectra.Tables
 import AtlasOfSpheres.ClassicalStable.Entries
 import AtlasOfSpheres.ClassicalStable.Families
 import AtlasOfSpheres.ClassicalStable.Rules
