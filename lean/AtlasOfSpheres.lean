@@ -365,6 +365,7 @@ import AtlasOfSpheres.Theory.Realization.RealizationMaps
 import AtlasOfSpheres.Theory.Realization.ComplexRealizationSet
 import AtlasOfSpheres.Theory.Equivariant.SmashSuspension
 import AtlasOfSpheres.Theory.Realization.StableEval
+import AtlasOfSpheres.Theory.Realization.TwoCircleHomotopy
 import AtlasOfSpheres.Theory.Realization.CompletedRealization
 import AtlasOfSpheres.Theory.Realization.SpectrumRealization
 import AtlasOfSpheres.Theory.Realization.StableRealization

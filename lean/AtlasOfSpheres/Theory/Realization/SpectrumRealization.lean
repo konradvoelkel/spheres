@@ -16,24 +16,29 @@ spectrum of spaces `Y`, the mapping presheaves `U ↦ Sing Map(T(U), Y_m)` are m
 (`CircleSpectrum.motivic`): the structure map `S¹ ∧ G_n ∧ 𝔾ₘ ⟶ G_{n+1}` is the bonding map of `Y`
 along the constant circle and then along the realization of `𝔾ₘ`, retracted to the circle.
 
-This is what Betti realization needs on spectra in one direction: a map `X ⟶ G(Y)` of motivic
-spectra, or of `SH(S)`, is what the adjunction would turn into a map `Re X ⟶ Y`. No functor on the
+This is what Betti realization needs on spectra in one direction: a map `X ⟶ G(Z)` of motivic
+spectra, or of `SH(S)`, is what the adjunction would turn into a map `Re X ⟶ Z`. No functor on the
 stable homotopy categories is built, and no left adjoint.
+
+The spectra `Z` are suspended by two circles in turn (`CircleSpectrum c`): the trivial one and the
+one with the sign (`c = true`, over `ℝ`) or again the trivial one (`c = false`, over `ℂ`).
 
 ## Main definitions
 
-* `CircleSpectrum`: spaces `Z_m` with bonding maps `S¹ × Z_m → Z_{m+1}`, `Z_0` included.
-* `CircleSpectrum.ofClassical Y`: that of a classical spectrum, with `Z_{m+1} = Y_m` (the space of
-  level `m + 1`) and `Z_0 = Ω Y_0`.
+* `CircleSpectrum c`: spaces in even and odd levels with the two bonding maps.
+* `CircleSpectrum.ofClassical Y`: that of a classical spectrum, with `Y_m` (the space of level
+  `m + 1`) as level `m + 1` and `Ω Y_0` as level `0`.
 * `CircleSpectrum.motivic R l G Z`: the motivic spectrum `G(Z)`.
+* `CircleSpectrum.circleStep`, `signStep`: the two suspensions on the homotopy groups of the levels,
+  to which the suspensions of `G(Z)` go (`levelPi_circle`, `levelPi_gm`).
 * `ClassicalSpectrum.toPi`: the class in `π_k(Y)` of a class of a homotopy group of a level.
-* `CircleSpectrum.realize`: the homomorphism `π_{s,w}(G(Y))(U) ⟶ π_s(Y)` at a point of `T(U)`.
+* `CircleSpectrum.complexRealize`: `π_{s,w}(G(Y))(ℂ) →+ π_s(Y)`.
 
 ## What is not proved
 
 That `G` is the right adjoint of Betti realization on the stable homotopy categories, and that it
-preserves stable equivalences. The statements of the atlas use it for one spectrum `Y` at a time,
-with no functor.
+preserves stable equivalences. The statements of the atlas use it for one spectrum at a time, with
+no functor.
 -/
 
 open CategoryTheory Limits Opposite MonoidalCategory TauCeti AlgebraicGeometry unitInterval
@@ -55,14 +60,25 @@ lemma bondLoop_zero : bondLoop 0 = RepSphere.pt 0 1 := repCube_boundary 1 _ ⟨0
 
 lemma bondLoop_one : bondLoop 1 = RepSphere.pt 0 1 := repCube_boundary 1 _ ⟨0, Or.inr rfl⟩
 
-/-- *A spectrum of spaces with a level `0`*: pointed spaces `Z_m` with maps `S¹ × Z_m → Z_{m+1}`
-that collapse the wedge. The spaces carry the trivial self-map. -/
-structure CircleSpectrum : Type 1 where
-  /-- The space of level `m`. -/
-  level : ℕ → EqSpace.{0}
-  act_level (m : ℕ) (x : (level m).X) : (level m).act x = x
-  /-- The bonding map. -/
-  bond (m : ℕ) : Pairing bondCircle (RepSphere.pt 0 1) (level m) (level (m + 1))
+/-- *A spectrum of spaces with involution, suspended by the two circles in turn*: pointed spaces
+`Z_m` with maps `S¹ × Z_{2n} → Z_{2n+1}`, the circle with the trivial self-map, and
+`S × Z_{2n+1} → Z_{2n+2}`, the circle with the sign (`c = true`) or the trivial self-map
+(`c = false`). Both collapse the wedge and are equivariant. -/
+structure CircleSpectrum (c : Bool) : Type 1 where
+  /-- The space of level `2n`. -/
+  even : ℕ → EqSpace.{0}
+  /-- The space of level `2n + 1`. -/
+  odd : ℕ → EqSpace.{0}
+  /-- The bonding map along the trivial circle. -/
+  circ (n : ℕ) : Pairing (TopCat.of (RepSphere 1 0)) (RepSphere.pt 1 0) (even n)
+    (odd n)
+  /-- The bonding map along the second circle. -/
+  sign (n : ℕ) : C(bondCircle × (odd n).X, (even (n + 1)).X)
+  sign_right (n : ℕ) (y : bondCircle) : sign n (y, (odd n).pt) = (even (n + 1)).pt
+  sign_left (n : ℕ) (k : (odd n).X) :
+    sign n (RepSphere.pt 0 1, k) = (even (n + 1)).pt
+  sign_act (n : ℕ) (y : bondCircle) (k : (odd n).X) :
+    sign n ((rep c 0 1).act y, (odd n).act k) = (even (n + 1)).act (sign n (y, k))
 
 namespace CircleSpectrum
 
@@ -123,13 +139,15 @@ lemma classicalBond_pt (Y : ClassicalSpectrum) (m : ℕ) (c : bondCircle) :
   · obtain ⟨t, rfl⟩ := exists_repCube_eq 1 c hc
     rw [classicalBond_cube, cubeBond_pt]
 
-/-- *The spectrum with a level `0` of a classical spectrum.* -/
-def ofClassical (Y : ClassicalSpectrum) : CircleSpectrum where
-  level := classicalLevel Y
-  act_level
-    | 0, _ => Subtype.ext (ContinuousMap.ext fun _ ↦ rfl)
-    | _ + 1, _ => rfl
-  bond
+/-- The self-maps of the levels are trivial. -/
+lemma act_classicalLevel (Y : ClassicalSpectrum) :
+    ∀ (m : ℕ) (x : (classicalLevel Y m).X), (classicalLevel Y m).act x = x
+  | 0, _ => Subtype.ext (ContinuousMap.ext fun _ ↦ rfl)
+  | _ + 1, _ => rfl
+
+/-- The bonding maps of a classical spectrum, including the evaluation `S¹ × Ω Y_0 → Y_0`. -/
+def classicalPairing (Y : ClassicalSpectrum) : (m : ℕ) →
+    Pairing bondCircle (RepSphere.pt 0 1) (classicalLevel Y m) (classicalLevel Y (m + 1))
     | 0 =>
       { ν := sphereEval false 1 (classicalSpace Y 0)
         right := fun c ↦ sphereEval_pt_right false 1 _ c
@@ -142,6 +160,46 @@ def ofClassical (Y : ClassicalSpectrum) : CircleSpectrum where
         act := fun _ _ ↦ rfl
         left := fun _ ↦ dite_eq_left rfl }
 
+/-- The circle with the trivial self-map and the circle of the cube are the same space. -/
+def turn : C(TopCat.of (RepSphere 1 0), bondCircle) :=
+  ⟨fun z ↦ (RepSphere.underlyingHomeomorph 0 1).symm (RepSphere.underlyingHomeomorph 1 0 z),
+    (RepSphere.underlyingHomeomorph 0 1).symm.continuous.comp
+      (RepSphere.underlyingHomeomorph 1 0).continuous⟩
+
+/-- `turn` takes the one cube map to the other. -/
+lemma turn_circleCube (s : Fin 1 → I) : turn (circleCube s) = repCube 1 s := by
+  change (RepSphere.underlyingHomeomorph 0 1).symm (RepSphere.underlyingHomeomorph 1 0
+    ((RepSphere.underlyingHomeomorph 1 0).symm (cubeToSphere 1 s))) = _
+  rw [Homeomorph.apply_symm_apply]
+  rfl
+
+lemma turn_pt : turn (RepSphere.pt 1 0) = RepSphere.pt 0 1 := by
+  have h : circleCube (fun _ ↦ 0) = RepSphere.pt 1 0 := circleCube_boundary _ ⟨0, Or.inl rfl⟩
+  rw [← h, turn_circleCube]
+  exact repCube_boundary 1 _ ⟨0, Or.inl rfl⟩
+
+/-- The bonding map of a classical spectrum on the trivial circle. -/
+def turnedPairing (Y : ClassicalSpectrum) (m : ℕ) :
+    Pairing (TopCat.of (RepSphere 1 0)) (RepSphere.pt 1 0) (classicalLevel Y m)
+      (classicalLevel Y (m + 1)) where
+  ν := (classicalPairing Y m).ν.comp (turn.prodMap (.id _))
+  right z := (classicalPairing Y m).right (turn z)
+  left k := (congrArg (fun y ↦ (classicalPairing Y m).ν (y, k)) turn_pt).trans
+    ((classicalPairing Y m).left k)
+  act z k := (classicalPairing Y m).act (turn z) k
+
+/-- *The spectrum with a level `0` of a classical spectrum.* -/
+def ofClassical (Y : ClassicalSpectrum) : CircleSpectrum false where
+  even n := classicalLevel Y (2 * n)
+  odd n := classicalLevel Y (2 * n + 1)
+  circ n := turnedPairing Y (2 * n)
+  sign n := (classicalPairing Y (2 * n + 1)).ν
+  sign_right n := (classicalPairing Y (2 * n + 1)).right
+  sign_left n := (classicalPairing Y (2 * n + 1)).left
+  sign_act n y k :=
+    (congrArg (fun x ↦ (classicalPairing Y (2 * n + 1)).ν (y, x))
+      (act_classicalLevel Y _ k)).trans (act_classicalLevel Y _ _).symm
+
 end CircleSpectrum
 
 /-! ### The motivic spectrum -/
@@ -150,55 +208,61 @@ namespace CircleSpectrum
 
 open Realization PtSSet MotSpaceFtOn
 
-variable {S : Scheme.{0}} (R : Realization S Unit) (l : R.GmLoop false) (G : GmSphere l false)
-  (Z : CircleSpectrum)
+variable {c : Bool} {S : Scheme.{0}} (R : Realization S Unit) (l : R.GmLoop c) (G : GmSphere l c)
+  (Z : CircleSpectrum c)
 
 /-- The bonding map along the constant circle `S¹`. -/
-def circleBond (m : ℕ) : circle S ⊗ R.space (Z.level m) ⟶ R.space (Z.level (m + 1)) :=
-  (Functor.const _).map (circleTop bondLoop bondLoop_zero bondLoop_one) ▷ _ ≫
-    R.spacePair₁ (Z.bond m)
+def circleBond (n : ℕ) : circle S ⊗ R.space (Z.even n) ⟶ R.space (Z.odd n) :=
+  (Functor.const _).map (circleTop circleLoop circleLoop_zero circleLoop_one) ▷ _ ≫
+    R.spacePair₁ (Z.circ n)
 
 /-- The bonding map along `𝔾ₘ`, retracted to the circle. -/
-def gmBond (m : ℕ) : R.space (Z.level m) ⊗ gm S ⟶ R.space (Z.level (m + 1)) :=
-  _ ◁ R.gmToSpace l (G := rep false 0 1) G.g G.g_one G.g_act ≫
-    R.spaceSmash (K₁ := Z.level m) (K₂ := rep false 0 1) (K₃ := Z.level (m + 1))
-      (μ := (Z.bond m).ν.comp ContinuousMap.prodSwap)
-      (hl := fun y ↦ (Z.bond m).right y) (hr := fun x ↦ (Z.bond m).left x)
-      (ha := fun x y ↦ (congrArg (fun x ↦ (Z.bond m).ν (y, x)) (Z.act_level m x)).trans
-        (Z.act_level (m + 1) _).symm)
+def gmBond (n : ℕ) : R.space (Z.odd n) ⊗ gm S ⟶ R.space (Z.even (n + 1)) :=
+  _ ◁ R.gmToSpace l (G := rep c 0 1) G.g G.g_one G.g_act ≫
+    R.spaceSmash (K₁ := Z.odd n) (K₂ := rep c 0 1) (K₃ := Z.even (n + 1))
+      (μ := (Z.sign n).comp ContinuousMap.prodSwap)
+      (hl := fun y ↦ Z.sign_right n y) (hr := fun x ↦ Z.sign_left n x)
+      (ha := fun x y ↦ Z.sign_act n y x)
 
 /-- *The motivic spectrum `G(Z)`*: the mapping presheaves of the spaces of even level. -/
 def motivic : MotSpectrumOn S where
-  obj n := R.space (Z.level (2 * n))
-  «σ» n := (Z.circleBond R (2 * n) ▷ gm S) ≫ Z.gmBond R l G (2 * n + 1)
+  obj n := R.space (Z.even n)
+  «σ» n := (Z.circleBond R n ▷ gm S) ≫ Z.gmBond R l G n
 
-/-- The bonding map as a family of loops `S¹ → Z_{m+1}`, from the loop of the middle third to the
-loop of the circle itself. -/
-def gmFam (m : ℕ) : Family (TopCat.of I) (Z.level m) ((Z.level (m + 1)).loops false) where
-  ν := ⟨fun p ↦ ⟨⟨fun t ↦ (Z.bond m).ν (bondLoop (param (p.1, t)), p.2),
-      (Z.bond m).ν.continuous.comp (by fun_prop)⟩, by
-      change (Z.bond m).ν (bondLoop (param (p.1, 0)), p.2) = _
+/-- The second bonding map as a family of loops `S → Z_{2n+2}`, from the loop of the middle third
+to the loop of the circle itself. -/
+def gmFam (n : ℕ) : Family (TopCat.of I) (Z.odd n) ((Z.even (n + 1)).loops c) where
+  ν := ⟨fun p ↦ ⟨⟨fun t ↦ Z.sign n (bondLoop (param (p.1, t)), p.2),
+      (Z.sign n).continuous.comp (by fun_prop)⟩, by
+      change Z.sign n (bondLoop (param (p.1, 0)), p.2) = _
       rw [param_zero, bondLoop_zero]
-      exact (Z.bond m).left p.2, by
-      change (Z.bond m).ν (bondLoop (param (p.1, 1)), p.2) = _
+      exact Z.sign_left n p.2, by
+      change Z.sign n (bondLoop (param (p.1, 1)), p.2) = _
       rw [param_one, bondLoop_one]
-      exact (Z.bond m).left p.2⟩, by
+      exact Z.sign_left n p.2⟩, by
     refine Continuous.subtype_mk ?_ _
     refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
-    exact (Z.bond m).ν.continuous.comp (by fun_prop)⟩
-  right r := Subtype.ext (ContinuousMap.ext fun _ ↦ (Z.bond m).right _)
-  act r k := Subtype.ext (ContinuousMap.ext fun t ↦
-    (congrArg (fun x ↦ (Z.bond m).ν (bondLoop (param (r, t)), x)) (Z.act_level m k)).trans
-      (Z.act_level (m + 1) _).symm)
+    exact (Z.sign n).continuous.comp (by fun_prop)⟩
+  right r := Subtype.ext (ContinuousMap.ext fun _ ↦ Z.sign_right n _)
+  act r k := Subtype.ext (ContinuousMap.ext fun t ↦ by
+    have h : (rep c 0 1).act (bondLoop (param (r, flip c t))) = bondLoop (param (r, t)) := by
+      rw [param_flip]
+      refine (repCube_flip G (flip c (param (r, t)))).symm.trans
+        (congrArg (fun u ↦ repCube 1 fun _ ↦ u) ?_)
+      cases c
+      · rfl
+      · exact unitInterval.symm_symm _
+    exact (congrArg (fun y ↦ Z.sign n (y, (Z.odd n).act k)) h.symm).trans
+      (Z.sign_act n _ k))
 
 /-- The adjoint of the `𝔾ₘ`-bonding map, at a point of `𝔾ₘ × V`. -/
 lemma gmAdjoint_gmBond_apply (m : ℕ) (V : (SmFtSite S)ᵒᵖ) (n : SimplexCategoryᵒᵖ)
-    (y : ((R.space (Z.level m)).obj V).right.obj n) (w) (u : PUnit.{1})
+    (y : ((R.space (Z.odd m)).obj V).right.obj n) (w) (u : PUnit.{1})
     (z : R.T.obj V.unop.gmProdObj) :
-    ((R.maps (Z.level (m + 1)) V.unop.gmProdObj).toSSetObjEquiv n
+    ((R.maps (Z.even (m + 1)) V.unop.gmProdObj).toSSetObjEquiv n
       (((gmAdjoint (Z.gmBond R l G m ≫ 𝟙 _)).app V).right.app n y) w).val (u, z) =
-      (Z.bond m).ν (G.g (R.gmEquiv V.unop z).1,
-        ((R.maps (Z.level m) V.unop).toSSetObjEquiv n y w).val (u, (R.gmEquiv V.unop z).2)) := by
+      Z.sign m (G.g (R.gmEquiv V.unop z).1,
+        ((R.maps (Z.odd m) V.unop).toSSetObjEquiv n y w).val (u, (R.gmEquiv V.unop z).2)) := by
   rw [← R.gmEquiv_proj V.unop z, ← gmPoint_taut]
   rfl
 
@@ -206,30 +270,30 @@ lemma gmAdjoint_gmBond_apply (m : ℕ) (V : (SmFtSite S)ᵒᵖ) (n : SimplexCate
 the parameter `midParam`. -/
 lemma gmBond_loops (m : ℕ) :
     gmHomotopyFiberLift (gmAdjoint (Z.gmBond R l G m ≫ 𝟙 _)) (gmAdjoint_gmRestrict _) ≫
-      fibreToLoops l (Z.level (m + 1)) = 𝟙 _ ≫ R.spaceMap (Z.gmFam m) (0 : I) := by
+      fibreToLoops l (Z.even (m + 1)) = 𝟙 _ ≫ R.spaceMap (Z.gmFam R l G m) (0 : I) := by
   rw [Category.id_comp]
   ext V : 3
   apply loops_hom_ext
   intro n y w x t
   refine (fibreToLoopsApp_apply l _ V n _ w x t).trans ?_
-  refine Eq.trans (b := (Z.bond m).ν (bondLoop (midParam t),
-    ((R.maps (Z.level m) V.unop).toSSetObjEquiv n y w).val x)) ?_ ?_
+  refine Eq.trans (b := Z.sign m (bondLoop (midParam t),
+    ((R.maps (Z.odd m) V.unop).toSSetObjEquiv n y w).val x)) ?_ ?_
   · unfold loopVal
     split_ifs with ht
     · refine (congrArg
-        (fun a ↦ ((R.maps (Z.level (m + 1)) V.unop.gmProdObj).toSSetObjEquiv n a w).val
+        (fun a ↦ ((R.maps (Z.even (m + 1)) V.unop.gmProdObj).toSSetObjEquiv n a w).val
         (x.1, (R.gmEquiv V.unop).symm (l.e (midParam t), x.2)))
           (fibreMap_lift _ _ V n _)).trans ?_
       refine (Z.gmAdjoint_gmBond_apply R l G m V n y w _ _).trans ?_
       rw [Homeomorph.apply_symm_apply]
-      exact congrArg (fun r ↦ (Z.bond m).ν (r, _)) (G.g_loop _)
+      exact congrArg (fun r ↦ Z.sign m (r, _)) (G.g_loop _)
     · have hm := midParam_of_lt (not_le.1 ht)
       have hp : bondLoop (midParam t) = RepSphere.pt 0 1 := repCube_boundary 1 _ ⟨0, hm⟩
       rw [hp]
-      refine Eq.trans ?_ ((Z.bond m).left _).symm
-      exact congrArg (fun a : R.maps (Z.level (m + 1)) V.unop ↦ a.val x)
+      refine Eq.trans ?_ (Z.sign_left m _).symm
+      exact congrArg (fun a : R.maps (Z.even (m + 1)) V.unop ↦ a.val x)
         (fibrePath_lift _ _ V n _ w _)
-  · exact congrArg (fun r ↦ (Z.bond m).ν (bondLoop r, _)) (param_left t).symm
+  · exact congrArg (fun r ↦ Z.sign m (bondLoop r, _)) (param_left t).symm
 
 end CircleSpectrum
 
@@ -366,10 +430,10 @@ theorem loopsVal_circle (j w n m : ℕ) (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (m +
       (HomotopyGroup.congrMulEquiv finSumFinEquiv (extProdHom
         (m₀ := ((EqSpace.loopsIter false w) (classicalSpace Y j)).fixPt)
         (m₀' := ((EqSpace.loopsIter false w) (classicalSpace Y (j + 1))).fixPt)
-        (((ofClassical Y).bond (j + 1)).loopsIter false w).fix
-        (fun k ↦ Subtype.ext ((((ofClassical Y).bond (j + 1)).loopsIter false w).left k.val))
-        (((ofClassical Y).bond (j + 1)).loopsIter false w).fix_pt (repCube 1)
-        (repCube_boundary 1) x)) =
+        ((turnedPairing Y (j + 1)).loopsIter false w).fix
+        (fun k ↦ Subtype.ext (((turnedPairing Y (j + 1)).loopsIter false w).left k.val))
+        ((turnedPairing Y (j + 1)).loopsIter false w).fix_pt circleCube
+        circleCube_boundary x)) =
       (ClassicalSpectrum.susp (Y.σ j) m).hom (loopsVal (classicalSpace Y j) w cb x) := by
   induction x using Quotient.inductionOn with | h γ
   obtain ⟨δ, hδ, e⟩ := loopsVal_mk _ w cb γ
@@ -379,17 +443,17 @@ theorem loopsVal_circle (j w n m : ℕ) (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (m +
     (stepIndex 0 1 cb) (GenLoop.congr _ finSumFinEquiv (extLoop
       (m₀ := ((EqSpace.loopsIter false w) (classicalSpace Y j)).fixPt)
       (m₀' := ((EqSpace.loopsIter false w) (classicalSpace Y (j + 1))).fixPt)
-      (((ofClassical Y).bond (j + 1)).loopsIter false w).fix
-      (fun k ↦ Subtype.ext ((((ofClassical Y).bond (j + 1)).loopsIter false w).left k.val))
-      (((ofClassical Y).bond (j + 1)).loopsIter false w).fix_pt (repCube 1)
-      (repCube_boundary 1) γ))
+      ((turnedPairing Y (j + 1)).loopsIter false w).fix
+      (fun k ↦ Subtype.ext (((turnedPairing Y (j + 1)).loopsIter false w).left k.val))
+      ((turnedPairing Y (j + 1)).loopsIter false w).fix_pt circleCube
+      circleCube_boundary γ))
   refine e'.trans (susp_eq_of_apply Y j m δ Q fun t ↦ ?_)
   refine (hQ t).trans ?_
   refine Eq.trans ?_ (congrArg (fun y ↦ classicalBond Y j
     (repCube 1 fun _ ↦ t (Fin.last _), y)) (hδ (Fin.init t))).symm
-  have h := Family.cubeEval_loopsIter false w ((ofClassical Y).bond (j + 1)).toFamily
+  have h := Family.cubeEval_loopsIter false w (turnedPairing Y (j + 1)).toFamily
     (fun k ↦ t (stepIndex 0 1 cb (.inr k)))
-    (repCube 1 fun k ↦ t (stepIndex 0 1 cb (.inl (Fin.natAdd (n + 1) k))))
+    (circleCube fun k ↦ t (stepIndex 0 1 cb (.inl (Fin.natAdd (n + 1) k))))
     (γ fun k ↦ t (stepIndex 0 1 cb (.inl (Fin.castAdd 1 k)))).val
   rw [← Pairing.loopsIter_toFamily] at h
   refine h.trans ?_
@@ -400,38 +464,39 @@ theorem loopsVal_circle (j w n m : ℕ) (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (m +
   have h₃ (k : Fin 1) : stepIndex 0 1 cb (.inl (Fin.natAdd (n + 1) k)) = Fin.last (m + 2) :=
     stepIndex_inr 0 1 cb (.inl k)
   simp only [h₁, h₂, h₃]
-  rfl
+  exact congrArg (fun y ↦ classicalBond Y j (y, _)) (turn_circleCube _)
 
 variable {S : Scheme.{0}} {R : Realization S Unit} {l : R.GmLoop false}
 
 /-- *The suspension by `S¹` in a new loop coordinate is the suspension of `Y`.* -/
-theorem loopsVal_gm (j w n m : ℕ) (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (m + 2))
+theorem loopsVal_gm (G : GmSphere l false) (k w n m : ℕ) (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (m + 2))
     (x : HomotopyGroup (Fin (n + 1))
-      ((EqSpace.loopsIter false w) (classicalSpace Y j)).Fix
-      ((EqSpace.loopsIter false w) (classicalSpace Y j)).fixPt) :
-    loopsVal (classicalSpace Y (j + 1)) (w + 1) (n := n) (i := m + 2) (stepIndex 1 0 cb)
-      (HomotopyGroup.map (x := ((EqSpace.loopsIter false w) (classicalSpace Y j)).fixPt)
-        (y := ((EqSpace.loopsIter false (w + 1)) (classicalSpace Y (j + 1))).fixPt)
-        ((((ofClassical Y).gmFam (j + 1)).loopsIter false w).fix.comp
+      ((EqSpace.loopsIter false w) (classicalSpace Y (2 * k))).Fix
+      ((EqSpace.loopsIter false w) (classicalSpace Y (2 * k))).fixPt) :
+    loopsVal (classicalSpace Y (2 * k + 1)) (w + 1) (n := n) (i := m + 2) (stepIndex 1 0 cb)
+      (HomotopyGroup.map (x := ((EqSpace.loopsIter false w) (classicalSpace Y (2 * k))).fixPt)
+        (y := ((EqSpace.loopsIter false (w + 1)) (classicalSpace Y (2 * k + 1))).fixPt)
+        ((((ofClassical Y).gmFam R l G k).loopsIter false w).fix.comp
           ⟨fun k ↦ ((1 : I), k), by fun_prop⟩)
-        ((((ofClassical Y).gmFam (j + 1)).loopsIter false w).fix_pt _) x) =
-      (ClassicalSpectrum.susp (Y.σ j) m).hom (loopsVal (classicalSpace Y j) w cb x) := by
+        ((((ofClassical Y).gmFam R l G k).loopsIter false w).fix_pt _) x) =
+      (ClassicalSpectrum.susp (Y.σ (2 * k)) m).hom (loopsVal (classicalSpace Y (2 * k)) w cb x)
+          := by
   induction x using Quotient.inductionOn with | h γ
   obtain ⟨δ, hδ, e⟩ := loopsVal_mk _ w cb γ
   rw [e]
-  obtain ⟨Q, hQ, e'⟩ := loopsVal_mk (classicalSpace Y (j + 1)) (w + 1) (n := n) (i := m + 2)
+  obtain ⟨Q, hQ, e'⟩ := loopsVal_mk (classicalSpace Y (2 * k + 1)) (w + 1) (n := n) (i := m + 2)
     (stepIndex 1 0 cb)
-    (GenLoop.map (x := ((EqSpace.loopsIter false w) (classicalSpace Y j)).fixPt)
-      (y := ((EqSpace.loopsIter false (w + 1)) (classicalSpace Y (j + 1))).fixPt)
-      ((((ofClassical Y).gmFam (j + 1)).loopsIter false w).fix.comp
+    (GenLoop.map (x := ((EqSpace.loopsIter false w) (classicalSpace Y (2 * k))).fixPt)
+      (y := ((EqSpace.loopsIter false (w + 1)) (classicalSpace Y (2 * k + 1))).fixPt)
+      ((((ofClassical Y).gmFam R l G k).loopsIter false w).fix.comp
         ⟨fun k ↦ ((1 : I), k), by fun_prop⟩)
-      ((((ofClassical Y).gmFam (j + 1)).loopsIter false w).fix_pt _) γ)
-  refine Eq.trans ?_ (e'.trans (susp_eq_of_apply Y j m δ Q fun t ↦ ?_))
+      ((((ofClassical Y).gmFam R l G k).loopsIter false w).fix_pt _) γ)
+  refine Eq.trans ?_ (e'.trans (susp_eq_of_apply Y (2 * k) m δ Q fun t ↦ ?_))
   · rfl
   refine (hQ t).trans ?_
-  refine Eq.trans ?_ (congrArg (fun y ↦ classicalBond Y j
+  refine Eq.trans ?_ (congrArg (fun y ↦ classicalBond Y (2 * k)
     (repCube 1 fun _ ↦ t (Fin.last _), y)) (hδ (Fin.init t))).symm
-  have h := Family.cubeEval_loopsIter false w ((ofClassical Y).gmFam (j + 1))
+  have h := Family.cubeEval_loopsIter false w ((ofClassical Y).gmFam R l G k)
     (fun k ↦ t (stepIndex 1 0 cb (.inr k.castSucc))) (1 : I)
     (γ fun k ↦ t (stepIndex 1 0 cb (.inl k))).val
   refine (congrArg (fun p ↦ EqSpace.loops.path p (t (stepIndex 1 0 cb (.inr (Fin.last w))))) h
@@ -443,7 +508,7 @@ theorem loopsVal_gm (j w n m : ℕ) (cb : Fin (n + 1) ⊕ Fin w ≃ Fin (m + 2))
   have h₃ : stepIndex 1 0 cb (.inr (Fin.last w)) = Fin.last (m + 2) :=
     stepIndex_inr 1 0 cb (.inr 0)
   simp only [h₁, h₂, h₃]
-  exact congrArg (fun r ↦ classicalBond Y j (repCube 1 fun _ ↦ r, _)) (param_right _)
+  exact congrArg (fun r ↦ classicalBond Y (2 * k) (repCube 1 fun _ ↦ r, _)) (param_right _)
 
 end CircleSpectrum
 
@@ -455,53 +520,70 @@ open Realization MotSpaceFtOn MotSpectrumOn
 
 section Levels
 
-variable {S : Scheme.{0}} {R : Realization S Unit} (l : R.GmLoop false) {U : SmFtSite S}
+variable {c : Bool} {S : Scheme.{0}} {R : Realization S Unit} (l : R.GmLoop c) {U : SmFtSite S}
   (x : R.T.obj U) (hx : R.actOn U () x = x)
 
 /-- The homotopy presheaves of `Map(T(-), K)` at a fixed point, as homotopy groups of the fixed
 points of the iterated loops of `K`. -/
 def levelPi (K : EqSpace.{0}) (n w : ℕ) :
     (motivicPiPresheaf (R.space K) n w).obj (op U) →*
-      HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter false w) K).Fix
-        ((EqSpace.loopsIter false w) K).fixPt :=
+      HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter c w) K).Fix
+        ((EqSpace.loopsIter c w) K).fixPt :=
   (R.piGrpToFix _ x hx n).comp ((piMap l (𝟙 (R.space K)) n w).app (op U)).hom
 
-variable (G : GmSphere l false) (Z : CircleSpectrum) (m : ℕ)
+variable (G : GmSphere l c) (Z : CircleSpectrum c) (m : ℕ)
 
-/-- The suspension by `S¹` on the homotopy groups of the levels. -/
+/-- *The suspension by `S¹` on the homotopy groups of the levels*: the class of a loop, smashed
+with the circle in a new simplicial coordinate and pushed along the bonding map. -/
+def circleStep (n w : ℕ) :
+    HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter c w) (Z.even m)).Fix
+        ((EqSpace.loopsIter c w) (Z.even m)).fixPt →*
+      HomotopyGroup (Fin (n + 2)) ((EqSpace.loopsIter c w) (Z.odd m)).Fix
+        ((EqSpace.loopsIter c w) (Z.odd m)).fixPt :=
+  (HomotopyGroup.congrMulEquiv (finSumFinEquiv (m := n + 1) (n := 1))).toMonoidHom.comp (extProdHom
+    (m₀ := ((EqSpace.loopsIter c w) (Z.even m)).fixPt)
+    (m₀' := ((EqSpace.loopsIter c w) (Z.odd m)).fixPt)
+    ((Z.circ m).loopsIter c w).fix
+    (fun k ↦ Subtype.ext (((Z.circ m).loopsIter c w).left k.val))
+    ((Z.circ m).loopsIter c w).fix_pt circleCube circleCube_boundary)
+
+/-- *The suspension by the second circle on the homotopy groups of the levels*: the loops in one
+more coordinate, along the bonding map. -/
+def signStep (n w : ℕ) :
+    HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter c w) (Z.odd m)).Fix
+        ((EqSpace.loopsIter c w) (Z.odd m)).fixPt →*
+      HomotopyGroup (Fin (n + 1)) ((EqSpace.loopsIter c (w + 1)) (Z.even (m + 1))).Fix
+        ((EqSpace.loopsIter c (w + 1)) (Z.even (m + 1))).fixPt :=
+  HomotopyGroup.mapHom (x := ((EqSpace.loopsIter c w) (Z.odd m)).fixPt)
+    (y := ((EqSpace.loopsIter c (w + 1)) (Z.even (m + 1))).fixPt)
+    (((Z.gmFam R l G m).loopsIter c w).fix.comp ⟨fun k ↦ ((1 : I), k), by fun_prop⟩)
+    (((Z.gmFam R l G m).loopsIter c w).fix_pt _)
+
+/-- The suspension by `S¹` of motivic spectra is `circleStep`. -/
 lemma levelPi_circle (n w : ℕ)
-    (a : (motivicPiPresheaf (R.space (Z.level m)) n w).obj (op U)) :
-    levelPi l x hx (Z.level (m + 1)) (n + 1) w
+    (a : (motivicPiPresheaf (R.space (Z.even m)) n w).obj (op U)) :
+    levelPi l x hx (Z.odd m) (n + 1) w
         (((circleSuspension (Z.circleBond R m) n w).app (op U)).hom a) =
-      HomotopyGroup.congrMulEquiv finSumFinEquiv (extProdHom
-        (m₀ := ((EqSpace.loopsIter false w) (Z.level m)).fixPt)
-        (m₀' := ((EqSpace.loopsIter false w) (Z.level (m + 1))).fixPt)
-        ((Z.bond m).loopsIter false w).fix
-        (fun k ↦ Subtype.ext (((Z.bond m).loopsIter false w).left k.val))
-        ((Z.bond m).loopsIter false w).fix_pt (repCube 1) (repCube_boundary 1)
-        (levelPi l x hx (Z.level m) n w a)) := by
+      Z.circleStep m n w (levelPi l x hx (Z.even m) n w a) := by
   have h := congrArg (fun φ ↦ (φ.app (op U)).hom a) (circleSuspension_piMap l
-    (f := 𝟙 (R.space (Z.level m))) (f' := 𝟙 (R.space (Z.level (m + 1)))) (Z.bond m) bondLoop
-    bondLoop_zero bondLoop_one (Z.circleBond R m) (by
+    (f := 𝟙 (R.space (Z.even m))) (f' := 𝟙 (R.space (Z.odd m))) (Z.circ m)
+    circleLoop circleLoop_zero circleLoop_one (Z.circleBond R m) (by
       rw [Category.comp_id, MonoidalCategory.whiskerLeft_id, Category.id_comp]
       rfl) n w)
   refine (congrArg (R.piGrpToFix _ x hx (n + 1)) h).trans ?_
-  exact piGrpToFix_pairPi x hx ((Z.bond m).loopsIter false w) bondLoop bondLoop_zero bondLoop_one
-    (repCube 1) (repCube_boundary 1)
-    (fun s ↦ congrArg (repCube 1) (funext fun i ↦ congrArg s (Subsingleton.elim i 0))) n _
+  exact piGrpToFix_pairPi x hx ((Z.circ m).loopsIter c w) circleLoop circleLoop_zero circleLoop_one
+    circleCube circleCube_boundary
+    (fun s ↦ congrArg circleCube (funext fun i ↦ congrArg s (Subsingleton.elim i 0))) n _
 
-include G in
-/-- The suspension by `𝔾ₘ` on the homotopy groups of the levels. -/
-lemma levelPi_gm (n w : ℕ) (a : (motivicPiPresheaf (R.space (Z.level m)) n w).obj (op U)) :
-    levelPi l x hx (Z.level (m + 1)) n (w + 1)
+/-- The suspension by `𝔾ₘ` of motivic spectra is `signStep`. -/
+lemma levelPi_gm (n w : ℕ)
+    (a : (motivicPiPresheaf (R.space (Z.odd m)) n w).obj (op U)) :
+    levelPi l x hx (Z.even (m + 1)) n (w + 1)
         (((gmSuspension (Z.gmBond R l G m) n w).app (op U)).hom a) =
-      HomotopyGroup.map (x := ((EqSpace.loopsIter false w) (Z.level m)).fixPt)
-        (y := ((EqSpace.loopsIter false (w + 1)) (Z.level (m + 1))).fixPt)
-        (((Z.gmFam m).loopsIter false w).fix.comp ⟨fun k ↦ ((1 : I), k), by fun_prop⟩)
-        (((Z.gmFam m).loopsIter false w).fix_pt _) (levelPi l x hx (Z.level m) n w a) := by
+      Z.signStep l G m n w (levelPi l x hx (Z.odd m) n w a) := by
   have h := congrArg (fun φ ↦ (φ.app (op U)).hom a) (gmSuspension_piMap l
-    (𝟙 (R.space (Z.level m))) (𝟙 (R.space (Z.level (m + 1)))) (Z.gmFam m) (0 : I)
-    (Z.gmBond R l G m) (Z.gmBond_loops R l G m) n w)
+    (𝟙 (R.space (Z.odd m))) (𝟙 (R.space (Z.even (m + 1)))) (Z.gmFam R l G m)
+    (0 : I) (Z.gmBond R l G m) (Z.gmBond_loops R l G m) n w)
   refine (congrArg (R.piGrpToFix _ x hx n) h).trans ?_
   refine (piGrpToFix_spaceMap x hx _ _ n _).trans ?_
   exact family_map_eq _ n _
@@ -521,7 +603,7 @@ lemma degree_eq (n : ℕ) :
 
 /-- The term `n + 1` of the sequence of `π_{s,w}(G(Y))` to `π_s(Y)`. -/
 def topTerm (n : ℕ) :
-    (motivicPiPresheaf (R.space ((ofClassical Y).level (2 * (N + n + 1)))) (m + n + 1)
+    (motivicPiPresheaf (R.space ((ofClassical Y).even (N + n + 1))) (m + n + 1)
       (w + n + 1)).obj (op U) →* Multiplicative (Y.Pi s) :=
   (AddMonoidHom.toMultiplicativeRight
     (show Additive (HomotopyGroup.Pi (m + w + 2 * n + 3) (Y.obj (2 * (N + n) + 1)).carrier
@@ -543,15 +625,15 @@ lemma piSequence_step (n : ℕ)
     (a : ((((ofClassical Y).motivic R l G).piSequence N m w).obj n).obj (op U)) :
     (((((ofClassical Y).motivic R l G).piSequence N m w).map
         (homOfLE (n.le_add_right 1))).app (op U)).hom a =
-      (((gmSuspension ((ofClassical Y).gmBond R l G (2 * (N + n) + 1)) (m + n + 1) (w + n)).app
-        (op U)).hom (((circleSuspension ((ofClassical Y).circleBond R (2 * (N + n))) (m + n)
+      (((gmSuspension ((ofClassical Y).gmBond R l G (N + n)) (m + n + 1) (w + n)).app
+        (op U)).hom (((circleSuspension ((ofClassical Y).circleBond R (N + n)) (m + n)
           (w + n)).app (op U)).hom a)) := by
   have h₁ : (((ofClassical Y).motivic R l G).piSequence N m w).map (homOfLE (n.le_add_right 1)) =
       motivicSuspension (((ofClassical Y).motivic R l G).σ (N + n)) (m + n) (w + n) :=
     (MotSpectrumOn.homotopyData S).piSequence_map_succ ((ofClassical Y).motivic R l G) N m w n
   have h₂ := motivicSuspension_eq_circle_comp_gm
-    ((ofClassical Y).circleBond R (2 * (N + n)))
-    ((ofClassical Y).gmBond R l G (2 * (N + n) + 1)) (m + n) (w + n)
+    ((ofClassical Y).circleBond R (N + n))
+    ((ofClassical Y).gmBond R l G (N + n)) (m + n) (w + n)
   exact congrArg (fun φ ↦ (φ.app (op U)).hom a) (h₁.trans h₂)
 
 lemma topTerm_step (n : ℕ)
@@ -566,14 +648,14 @@ lemma topTerm_step (n : ℕ)
     (cubeOrder m w (n + 1)) (levelPi l x hx (classicalSpace Y j) (m + n + 1) (w + n + 1) a)
   have hc := (congrArg (loopsVal (classicalSpace Y (j + 1)) (w + n + 1)
       (n := m + n + 2) (i := m + w + 2 * n + 3) (stepIndex 0 1 (cubeOrder m w (n + 1))))
-    (levelPi_circle l x hx (ofClassical Y) (j + 1) (m + n + 1) (w + n + 1) a)).trans
+    (levelPi_circle l x hx (ofClassical Y) (N + n + 1) (m + n + 1) (w + n + 1) a)).trans
     (loopsVal_circle Y j (w + n + 1) (m + n + 1) (m + w + 2 * n + 1) (cubeOrder m w (n + 1)) _)
   have hg := (congrArg (loopsVal (classicalSpace Y (j + 2)) (w + n + 2)
       (n := m + n + 2) (i := m + w + 2 * n + 4) (cubeOrder m w (n + 2)))
-    (levelPi_gm l x hx G (ofClassical Y) (j + 2) (m + n + 2) (w + n + 1)
-      (((circleSuspension ((ofClassical Y).circleBond R (j + 1)) (m + n + 1) (w + n + 1)).app
-        (op U)).hom a))).trans
-    (loopsVal_gm Y (j + 1) (w + n + 1) (m + n + 2) (m + w + 2 * n + 2)
+    (levelPi_gm l x hx G (ofClassical Y) (N + n + 1) (m + n + 2) (w + n + 1)
+      (((circleSuspension ((ofClassical Y).circleBond R (N + n + 1)) (m + n + 1)
+        (w + n + 1)).app (op U)).hom a))).trans
+    (loopsVal_gm Y G (N + n + 1) (w + n + 1) (m + n + 2) (m + w + 2 * n + 2)
       (stepIndex 0 1 (cubeOrder m w (n + 1))) _)
   have h := hg.trans (congrArg (ClassicalSpectrum.susp (Y.σ (j + 1)) (m + w + 2 * n + 2)).hom hc)
   refine (congrArg (fun z ↦ (Y.toPi (m + w + 2 * n + 3) (j + 2) s

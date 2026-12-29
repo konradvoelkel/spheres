@@ -703,7 +703,8 @@ def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
 def map_rule_block(
     dom: Domain, mr: MapRule, qualifier: str | None, symbols: Symbols
 ) -> Block:
-    if qualifier:
+    completed = completed_realization(mr, qualifier)
+    if qualifier and not completed:
         raise Unexpressible(
             f"qualifier {qualifier!r} has no Lean rendering", "qualifier"
         )
@@ -722,12 +723,14 @@ def map_rule_block(
         )
     else:
         statement, binder, names = (
-            completed_realization_statement(dom, mr, ctx, binder)
-            if completed_realization(mr)
+            completed_realization_statement(dom, mr, qualifier, ctx, binder)
+            if completed
             else map_statement(dom, mr, ctx, binder)
         )
-        if completed_map(dom, mr) or completed_realization(mr):
+        if completed_map(dom, mr):
             value += f"; completed at {(mr.localization or {})['at']}"
+        elif completed:
+            value += f"; {qualifier or 'completed at ' + str((mr.localization or {})['at'])}"
     if not mr.title:
         mr = replace(mr, title=f"{mr.property} along the map {mr.map}")
     return Block(
@@ -766,7 +769,7 @@ def _item_blocks(
         if not (
             eta_on_completion(dom, it)
             or completed_map(dom, it)
-            or completed_realization(it)
+            or completed_realization(it, qualifier)
         ):
             _integral(it)
         return [map_rule_block(dom, it, qualifier, symbols)]

@@ -1101,4 +1101,144 @@ theorem stahn_tau_local_betti_7 (s w : ℤ) (h : (s > 0 ∧ 2 * w ≤ s + 2) ∨
   sorry
 -- ATLAS-STUB-END: stahn_tau_local_betti_7
 
+-- ATLAS-STUB-BEGIN: bgi_inj  sha256:773c09521313b5ac
+/-- Atlas map rule `bgi_inj`: R-motivic to C₂-equivariant, injective edge (wider range).
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: injective; after completion at 2 and η. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem bgi_inj (s w : ℤ) (h : (2 * w) - s = 5) :
+    ∀ (C : SphereCompletionAtPrimeEta ℝ 2) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 2 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Injective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bgi_inj
+
+-- ATLAS-STUB-BEGIN: bgi_iso  sha256:743f4f98f0c2c21c
+/-- Atlas map rule `bgi_iso`: R-motivic and C₂-equivariant stems agree in a wider range.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: iso; after completion at 2 and η. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem bgi_iso (s w : ℤ) (h : (2 * w) - s < 5 ∧ (¬(s = 0 ∧ w = 2))) :
+    ∀ (C : SphereCompletionAtPrimeEta ℝ 2) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 2 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bgi_iso
+
+-- ATLAS-STUB-BEGIN: dugger_isaksen_inj  sha256:fcc3ae21ca81f593
+/-- Atlas map rule `dugger_isaksen_inj`: R-motivic to C₂-equivariant, injective edge.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: injective; completed at 2. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem dugger_isaksen_inj (s w : ℤ) (h : s = (3 * w) - 6) :
+    ∀ (C : SphereCompletion ℝ 2) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 2 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Injective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: dugger_isaksen_inj
+
+-- ATLAS-STUB-BEGIN: dugger_isaksen_iso  sha256:fac8036519f495fc
+/-- Atlas map rule `dugger_isaksen_iso`: R-motivic and C₂-equivariant stems agree in a range.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: iso; completed at 2. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem dugger_isaksen_iso (s w : ℤ) (h : s ≥ (3 * w) - 5 ∨ s ≤ -1) :
+    ∀ (C : SphereCompletion ℝ 2) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 2 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: dugger_isaksen_iso
+
+-- ATLAS-STUB-BEGIN: heller_ormsby_p_complete_inj_3  sha256:18025cdebe48cfd7
+/-- Atlas map rule `heller_ormsby_p_complete_inj_3`: R-motivic to C₂-equivariant, injective edge after 3-completion.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: injective; completed at 3. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem heller_ormsby_p_complete_inj_3 (s w : ℤ) (h : s - w = ((3 * w) - 10) / 2) :
+    ∀ (C : SphereCompletion ℝ 3) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 3 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Injective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: heller_ormsby_p_complete_inj_3
+
+-- ATLAS-STUB-BEGIN: heller_ormsby_p_complete_inj_5  sha256:aae2c30e38894843
+/-- Atlas map rule `heller_ormsby_p_complete_inj_5`: R-motivic to C₂-equivariant, injective edge after 5-completion.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: injective; completed at 5. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem heller_ormsby_p_complete_inj_5 (s w : ℤ) (h : s - w = ((5 * w) - 18) / 4) :
+    ∀ (C : SphereCompletion ℝ 5) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 5 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Injective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: heller_ormsby_p_complete_inj_5
+
+-- ATLAS-STUB-BEGIN: heller_ormsby_p_complete_inj_7  sha256:2154e8c81ed40a38
+/-- Atlas map rule `heller_ormsby_p_complete_inj_7`: R-motivic to C₂-equivariant, injective edge after 7-completion.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: injective; completed at 7. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem heller_ormsby_p_complete_inj_7 (s w : ℤ) (h : s - w = ((7 * w) - 26) / 6) :
+    ∀ (C : SphereCompletion ℝ 7) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 7 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Injective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: heller_ormsby_p_complete_inj_7
+
+-- ATLAS-STUB-BEGIN: heller_ormsby_p_complete_iso_3  sha256:b0624ef57e5002ae
+/-- Atlas map rule `heller_ormsby_p_complete_iso_3`: R-motivic and C₂-equivariant stems agree in a range after 3-completion.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: iso; completed at 3. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem heller_ormsby_p_complete_iso_3 (s w : ℤ) (h : 2 * (s - w) > (3 * w) - 10) :
+    ∀ (C : SphereCompletion ℝ 3) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 3 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: heller_ormsby_p_complete_iso_3
+
+-- ATLAS-STUB-BEGIN: heller_ormsby_p_complete_iso_5  sha256:ef3f1190f484487f
+/-- Atlas map rule `heller_ormsby_p_complete_iso_5`: R-motivic and C₂-equivariant stems agree in a range after 5-completion.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: iso; completed at 5. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem heller_ormsby_p_complete_iso_5 (s w : ℤ) (h : 4 * (s - w) > (5 * w) - 18) :
+    ∀ (C : SphereCompletion ℝ 5) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 5 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: heller_ormsby_p_complete_iso_5
+
+-- ATLAS-STUB-BEGIN: heller_ormsby_p_complete_iso_7  sha256:1fa615bf586541d2
+/-- Atlas map rule `heller_ormsby_p_complete_iso_7`: R-motivic and C₂-equivariant stems agree in a range after 7-completion.
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
+Value: iso; completed at 7. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem heller_ormsby_p_complete_iso_7 (s w : ℤ) (h : 6 * (s - w) > (7 * w) - 26) :
+    ∀ (C : SphereCompletion ℝ 7) (Z : CircleSpectrum true)
+      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z),
+      CircleSpectrum.IsSphereCompletionAt 7 f →
+      (∃ g, IsCompletedC2Stable C f s w g) ∧
+        ∀ g, IsCompletedC2Stable C f s w g → Function.Bijective g := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: heller_ormsby_p_complete_iso_7
+
 end AtlasOfSpheres.Maps

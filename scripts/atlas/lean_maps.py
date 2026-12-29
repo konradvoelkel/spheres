@@ -195,36 +195,65 @@ def eta_on_completion(dom: Domain, mr: MapRule) -> bool:
 
 
 # the maps between a motivic and a topological sphere whose rule, completed at a prime, is stated on a completion of
-# each sphere (`IsCompletedComplexStable`, Theory/Realization/CompletedRealization.lean)
-COMPLETED_REALIZATIONS = frozenset({"complex_stable"})
+# each sphere (Theory/Realization/CompletedRealization.lean): the predicate on the maps, and the field
+COMPLETED_REALIZATIONS = {
+    "complex_stable": ("IsCompletedComplexStable", "ℂ"),
+    "c2_stable_realization": ("IsCompletedC2Stable", "ℝ"),
+}
 COMPLETED_PROPERTY = {"iso": "Function.Bijective g", "injective": "Function.Injective g"}
+# The one completion that is at η too. Over ℝ it is the completion `SphereCompletionAtPrimeEta`; on the C₂ side it is
+# the 2-completion: η is nilpotent on the underlying spectrum and acts by ±2 on the geometric fixed points, so a
+# spectrum on which η is invertible has 2 invertible, and a 2-complete C₂-spectrum is η-complete (our argument).
+AT_PRIME_ETA = "after completion at 2 and η"
 
 
-def completed_realization(mr: MapRule) -> bool:
-    """Whether the map rule is stated on completed spheres (`COMPLETED_REALIZATIONS`)."""
+def _completed_at(mr: MapRule, qualifier: str | None) -> tuple[int, bool] | None:
+    """The prime of a completed realization, and whether the motivic side is completed at η too."""
+    if mr.map == "c2_stable_realization" and qualifier == AT_PRIME_ETA:
+        return 2, True
     loc = mr.localization or {}
+    if qualifier or loc.get("kind") != "completion" or loc.get("eta"):
+        return None
+    return int(loc["at"]), False
+
+
+def completed_realization(mr: MapRule, qualifier: str | None) -> bool:
+    """Whether the map rule is stated on completed spheres (`COMPLETED_REALIZATIONS`)."""
+    at = _completed_at(mr, qualifier)
     return (
         mr.map in COMPLETED_REALIZATIONS
-        and loc.get("kind") == "completion"
-        and not loc.get("eta")
-        and int(loc["at"]) in FACT_PRIMES
+        and at is not None
+        and at[0] in FACT_PRIMES
         and mr.property in COMPLETED_PROPERTY
     )
 
 
 def completed_realization_statement(
-    dom: Domain, mr: MapRule, ctx: Ctx, binder: str
+    dom: Domain, mr: MapRule, qualifier: str | None, ctx: Ctx, binder: str
 ) -> tuple[str, str, list[str]]:
-    """Every map that realization induces from the completed motivic sphere to the completed classical one has the
+    """Every map that realization induces from the completed motivic sphere to the completed topological one has the
     property, and there is one; for every completion of each sphere."""
     fk = dom.atlases[dom.maps[mr.map].from_].kind
     names, _, s = quantify(fk, mr.where, ctx)
-    p = int((mr.localization or {})["at"])
-    at = f"{zexpr(s['s'])} {zexpr(s['w'])}"
-    g = f"IsCompletedComplexStable C f {at} g"
+    at = _completed_at(mr, qualifier)
+    assert at is not None
+    p, eta = at
+    predicate, field = COMPLETED_REALIZATIONS[mr.map]
+    motivic = (
+        f"SphereCompletionAtPrimeEta {field} {p}"
+        if eta
+        else f"SphereCompletion {field} {p}"
+    )
+    if mr.map == "complex_stable":
+        target = "(Y : ClassicalSpectrum) (f : ClassicalSpectrum.sphere ⟶ Y)"
+        completion = f"ClassicalSpectrum.IsSphereCompletionAt {p} f"
+    else:
+        target = "(Z : CircleSpectrum true)\n      (f : CircleSpectrum.Hom CircleSpectrum.c2Sphere Z)"
+        completion = f"CircleSpectrum.IsSphereCompletionAt {p} f"
+    g = f"{predicate} C f {zexpr(s['s'])} {zexpr(s['w'])} g"
     return (
-        f"∀ (C : SphereCompletion ℂ {p}) (Y : ClassicalSpectrum) (f : ClassicalSpectrum.sphere ⟶ Y),\n"
-        f"      ClassicalSpectrum.IsSphereCompletionAt {p} f →\n"
+        f"∀ (C : {motivic}) {target},\n"
+        f"      {completion} →\n"
         f"      (∃ g, {g}) ∧\n"
         f"        ∀ g, {g} → {COMPLETED_PROPERTY[mr.property]}",
         binder,
