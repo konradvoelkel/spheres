@@ -1390,3 +1390,12 @@ def test_realization_of_completed_spheres() -> None:
         "∀ (C : SphereCompletion ℂ 2) (Y : ClassicalSpectrum)"
     )
     assert "IsCompletedComplexStable C f s w g" in over_c
+
+
+def test_the_summand_k_low_is_a_bound_sheaf() -> None:
+    """𝐊^low has no definition: the statement binds a sheaf with the property the atlas's sheaf has (`IsKLow`), with
+    the index of the value, and the item says that it says less."""
+    by = {b.key: b.statement for b in L.inventory(DOM, PLAIN)[0]}
+    s = by["msl_third_unstable_low_4_mod_8"]
+    assert "(D1 : AbSheaf k)" in s and "IsKLow k ((n + 2) - b) D1" in s
+    assert s.rstrip(")").endswith("(D1")
