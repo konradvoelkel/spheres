@@ -589,6 +589,29 @@ RULE_VALUE = {
 }
 
 
+# a condition on the cells of the spectra with the numbers 1, …, n
+SEVERAL_SPECTRA = re.compile(r"e <= (\d+) and (.+)")
+
+
+def connective_statement(
+    where: re.Match[str], r: Rule, ctx: Ctx
+) -> tuple[list[str], str]:
+    """A vanishing rule about ko, ku and tmf together: the statements about ko and ku. tmf has no Lean definition, so
+    such a rule needs its `lean_weaker` line."""
+    if r.kind != "vanishing" or int(where[1]) != 3:
+        raise Unexpressible(
+            "a statement about several spectra together", "spectrum"
+        )
+    names, _, s = quantify("classical_spectra", f"e == 1 and {where[2]}", ctx)
+    cells = [
+        cell("classical_spectra", "group", {"e": e}, s, ctx) for e in (1, 2)
+    ]
+    return names, " ∧ ".join(
+        iso(lhs, Value("0", "0", T.Zero()), "group", comm, ctx)
+        for lhs, comm in cells
+    )
+
+
 def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
     atlas = dom.atlases[r.atlas]
     kind = atlas.kind
@@ -613,7 +636,11 @@ def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
             "a localized rule has no rendering yet", "localized"
         )
     requires = r.base.requires
-    if r.kind in RULE_VALUE:
+    if kind == "classical_spectra" and (
+        several := SEVERAL_SPECTRA.fullmatch(r.where)
+    ):
+        names, statement = connective_statement(several, r, ctx)
+    elif r.kind in RULE_VALUE:
         names, t, s = quantify(kind, r.where, ctx)
         lhs, comm = cell(kind, level, t, s, ctx)
         lhs = localize(lhs, comm, kind, s, ctx, level)

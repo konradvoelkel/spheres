@@ -889,4 +889,144 @@ theorem stab_c2spin_iso (n a b : ℤ) (h : a - b ≤ (n / 2) - 2 ∧ a ≤ n - 2
   sorry
 -- ATLAS-STUB-END: stab_c2spin_iso
 
+-- ATLAS-STUB-BEGIN: complexification_injective  sha256:bdc94bb445cfe002
+/-- Atlas map rule `complexification_injective`: $`\pi_{8j+4}(\mathrm{ko})\to\pi_{8j+4}(\mathrm{ku})` is one-to-one.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: injective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem complexification_injective (k : ℤ) (h : k ≥ 0 ∧ k % 8 = 4) :
+    Function.Injective (complexificationPi k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: complexification_injective
+
+-- ATLAS-STUB-BEGIN: complexification_iso  sha256:99353d67d3cbcdd6
+/-- Atlas map rule `complexification_iso`: $`\pi_{8j}(\mathrm{ko})\to\pi_{8j}(\mathrm{ku})` is an isomorphism.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem complexification_iso (k : ℤ) (h : k ≥ 0 ∧ k % 8 = 0) :
+    Function.Bijective (complexificationPi k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: complexification_iso
+
+-- ATLAS-STUB-BEGIN: complexification_twice  sha256:ecafad3a95fe2bf7
+/-- Atlas map rule `complexification_twice`: The image of $`\pi_{8j+4}(\mathrm{ko})` in $`\pi_{8j+4}(\mathrm{ku})` has index $`2`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: `image_in`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem complexification_twice (k : ℤ) (h : k ≥ 0 ∧ k % 8 = 4) :
+    ∀ x : KoPi k, ∃ y : KuPi k, (complexificationPi k) x = (2 : ℤ) • y := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: complexification_twice
+
+-- ATLAS-STUB-BEGIN: unit_k1_2_low  sha256:3d8d482670fea326
+/-- Atlas map rule `unit_k1_2_low`: The unit map to the $`K(1)`-local sphere at $`p=2` is one-to-one in degrees $`0` and $`1`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: injective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_2_low (k : ℤ) (h : k = 0 ∨ k = 1) (L : KOneLocalSphere 2) :
+    Function.Injective (L.unit k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_2_low
+
+-- ATLAS-STUB-BEGIN: unit_k1_2_onto  sha256:7cd0995e11650b38
+/-- Atlas map rule `unit_k1_2_onto`: The unit map to the $`K(1)`-local sphere at $`p=2` is split onto in degrees $`k\geq2`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_2_onto (k : ℤ) (h : k ≥ 2 ∧ (k % 8 ≤ 3 ∨ k % 8 = 7)) (L : KOneLocalSphere 2) :
+    ∃ g : L.Pi k →+ StableStem k, (L.unit k).comp g = AddMonoidHom.id _ := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_2_onto
+
+-- ATLAS-STUB-BEGIN: unit_k1_3_onto  sha256:fbba9bbec237f0e4
+/-- Atlas map rule `unit_k1_3_onto`: The unit map to the $`K(1)`-local sphere at $`p=3` is split onto in positive degrees.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_3_onto (k : ℤ) (h : k ≥ 1 ∧ (k + 1) % 4 = 0) (L : KOneLocalSphere 3) :
+    ∃ g : L.Pi k →+ StableStem k, (L.unit k).comp g = AddMonoidHom.id _ := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_3_onto
+
+-- ATLAS-STUB-BEGIN: unit_k1_3_zero_stem  sha256:afc2a9bca44313df
+/-- Atlas map rule `unit_k1_3_zero_stem`: The unit map to the $`K(1)`-local sphere at $`p=3` in degree $`0`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: injective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_3_zero_stem (k : ℤ) (h : k = 0) (L : KOneLocalSphere 3) :
+    Function.Injective (L.unit k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_3_zero_stem
+
+-- ATLAS-STUB-BEGIN: unit_k1_5_onto  sha256:a43ed1d2e83f4941
+/-- Atlas map rule `unit_k1_5_onto`: The unit map to the $`K(1)`-local sphere at $`p=5` is split onto in positive degrees.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_5_onto (k : ℤ) (h : k ≥ 1 ∧ (k + 1) % 8 = 0) (L : KOneLocalSphere 5) :
+    ∃ g : L.Pi k →+ StableStem k, (L.unit k).comp g = AddMonoidHom.id _ := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_5_onto
+
+-- ATLAS-STUB-BEGIN: unit_k1_5_zero_stem  sha256:612c92e3f21a1f8d
+/-- Atlas map rule `unit_k1_5_zero_stem`: The unit map to the $`K(1)`-local sphere at $`p=5` in degree $`0`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: injective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_5_zero_stem (k : ℤ) (h : k = 0) (L : KOneLocalSphere 5) :
+    Function.Injective (L.unit k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_5_zero_stem
+
+-- ATLAS-STUB-BEGIN: unit_k1_7_onto  sha256:65620fbfcdf5a8ca
+/-- Atlas map rule `unit_k1_7_onto`: The unit map to the $`K(1)`-local sphere at $`p=7` is split onto in positive degrees.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_7_onto (k : ℤ) (h : k ≥ 1 ∧ (k + 1) % 12 = 0) (L : KOneLocalSphere 7) :
+    ∃ g : L.Pi k →+ StableStem k, (L.unit k).comp g = AddMonoidHom.id _ := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_7_onto
+
+-- ATLAS-STUB-BEGIN: unit_k1_7_zero_stem  sha256:458176f63372b613
+/-- Atlas map rule `unit_k1_7_zero_stem`: The unit map to the $`K(1)`-local sphere at $`p=7` in degree $`0`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: injective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_k1_7_zero_stem (k : ℤ) (h : k = 0) (L : KOneLocalSphere 7) :
+    Function.Injective (L.unit k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_k1_7_zero_stem
+
+-- ATLAS-STUB-BEGIN: unit_ko_low  sha256:2322ccff3a8c8c6e
+/-- Atlas map rule `unit_ko_low`: The unit map to $`\mathrm{ko}` is an isomorphism in degrees $`0` to $`2`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_ko_low (k : ℤ) (h : k ≥ 0 ∧ k ≤ 2) :
+    Function.Bijective (unitKo k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_ko_low
+
+-- ATLAS-STUB-BEGIN: unit_ko_mu  sha256:378c97b47d21ad11
+/-- Atlas map rule `unit_ko_mu`: The unit map to $`\mathrm{ko}` is split onto in degrees $`1` and $`2` mod $`8` (Adams).
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: `split_surjective`. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_ko_mu (k : ℤ) (h : k ≥ 1 ∧ (k % 8 = 1 ∨ k % 8 = 2)) :
+    ∃ g : KoPi k →+ StableStem k, (unitKo k).comp g = AddMonoidHom.id _ := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_ko_mu
+
+-- ATLAS-STUB-BEGIN: unit_ku_zero_stem  sha256:274ee39ee4e183c0
+/-- Atlas map rule `unit_ku_zero_stem`: The unit map to $`\mathrm{ku}` in degree $`0`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
+theorem unit_ku_zero_stem (k : ℤ) (h : k = 0) :
+    Function.Bijective (unitKu k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: unit_ku_zero_stem
+
 end AtlasOfSpheres.Maps

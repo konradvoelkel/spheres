@@ -31,7 +31,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import replace
 
 from .domain import Domain, MapRule
-from .kinds import GROUPS, KINDS, MAPS, RANKS, transform
+from .kinds import GROUPS, KINDS, MAPS, RANKS, RING_MAPS, transform
 from .lean_terms import (
     BASE_ELL,
     BASE_FIELD,
@@ -294,7 +294,9 @@ def map_statement(
     one = (fk == "exceptional" or m.id in ONE_GROUP) and re.fullmatch(
         r"n == (\d+)(?: and (.+))?", mr.where
     )
-    names, t, s = quantify(fk, (one[2] or "") if one else mr.where, ctx)
+    ring = RING_MAPS.get(m.kind) if fk == "classical_spectra" else None
+    where = f"e == {ring[0]} and {mr.where}" if ring else mr.where
+    names, t, s = quantify(fk, (one[2] or "") if one else where, ctx)
     if one:  # a map out of one group: its number is no variable
         names.remove("n")
         t["n"] = int(one[1])
@@ -306,7 +308,10 @@ def map_statement(
     if own:
         return own, binder, names
     a, comm = _source_cell(mr, m.id, fk, t, s, ctx)
-    tt, ss = affine(m.kind, fk, tk, single=m.id in MAP_TERMS)
+    if ring:  # a map between two spectra, which keeps the degree
+        tt, ss = {"e": str(ring[1])}, {n: n for n in KINDS[fk].source}
+    else:
+        tt, ss = affine(m.kind, fk, tk, single=m.id in MAP_TERMS)
     ranks = RANKS.get((m.kind, fk))
     if one and ranks is not None and int(one[1]) in ranks:
         tt["n"] = str(ranks[int(one[1])])
@@ -781,6 +786,24 @@ def _stab_group(
     return term
 
 
+def _unit_of_spectrum(a: str, b: str) -> str | None:
+    """`unitKo`, `unitKu` (ConnectiveK.lean) and `KOneLocalSphere.unit` (KOneLocal.lean), from the stable stems."""
+    src = re.fullmatch(rf"StableStem {_ARG}", a)
+    dst = re.fullmatch(rf"(KoPi|KuPi|L\.Pi) {_ARG}", b)
+    if src and dst and src[1] == dst[2]:
+        name = {"KoPi": "unitKo", "KuPi": "unitKu", "L.Pi": "L.unit"}[dst[1]]
+        return f"{name} {src[1]}"
+    return None
+
+
+def _complexification(a: str, b: str) -> str | None:
+    """`complexificationPi` (ConnectiveK.lean), πₖ(ko) → πₖ(ku)."""
+    src = re.fullmatch(rf"KoPi {_ARG}", a)
+    if src and b == f"KuPi {src[1]}":
+        return f"complexificationPi {src[1]}"
+    return None
+
+
 MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
     "stab_classical": _stab_classical,
     "stab_c2": _stab_c2,
@@ -801,6 +824,10 @@ MAP_TERMS: dict[str, Callable[[str, str], str | None]] = {
     "spin_cover_sp": _spin_cover_sp,
     "spin_cover_su": _spin_cover_su,
     "g2_in_spin7": _g2_in_spin7,
+    "unit_ko": _unit_of_spectrum,
+    "unit_ku": _unit_of_spectrum,
+    **{f"unit_k1_{p}": _unit_of_spectrum for p in (2, 3, 5, 7)},
+    "complexification": _complexification,
 }
 # the maps defined between all their cells: two cells they do not fit are an error of the generator
 DEFINED_EVERYWHERE = (

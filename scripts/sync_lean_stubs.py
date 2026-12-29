@@ -65,6 +65,7 @@ INTERFACE = {
     "C2Spin": "EquivariantGroups",
     "C2Sp": "EquivariantGroups",
     "C2Exceptional": "EquivariantGroups",
+    "ClassicalSpectra": "Spectra",
     "Maps.lean": "Maps",
 }
 

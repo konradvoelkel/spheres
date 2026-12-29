@@ -45,7 +45,7 @@ import deal
 
 from . import terms as T
 from .domain import Domain, Item, Value
-from .kinds import EXCEPTIONAL, INFTY, KINDS
+from .kinds import EXCEPTIONAL, INFTY, K1_LOCAL, KINDS
 
 # base id -> (field term or None, binders)
 BASE_FIELD: dict[str, tuple[str | None, str]] = {
@@ -401,6 +401,8 @@ class Ctx:
     # the completion of the sphere is at a prime and at η (`SphereCompletionAtPrimeEta`); only the value 0 and the
     # comparison of two cells are read in it (`iso`)
     eta: bool = False
+    # the prime at which the cell is complete by its definition, the K(1)-local sphere (`kinds.complete_at`)
+    complete: int | None = None
     # the `[NeZero (a - b)]` that an unstable C₂ cell added for its group structure (`cell`), dropped
     # again when the value is 0 and the statement is `Subsingleton` (`iso`)
     c2_inst: str | None = None
@@ -534,6 +536,9 @@ def _lean_call(name: str, args: list[ast.expr], names: Names) -> str:
         # a function ℤ → ℕ, read over ℤ here; `nexpr` takes it as ℕ directly
         arg = paren_arg(_strip(_lean(args[0], names)))
         return f"({NAT_FUNCS[name]} {arg} : ℤ)"
+    if name == "prime_part" and len(args) == 2:
+        p, n = (paren_arg(_strip(_lean(a, names))) for a in args)
+        return f"(primePart {p} {n} : ℤ)"
     raise Unexpressible(
         f"the function {name} has no Lean rendering", "expression"
     )
@@ -576,7 +581,7 @@ def zexpr(i: Ix) -> str:
 
 
 # a whole index that is a call of one of NAT_FUNCS, as `lean_expr` renders it (the outer parentheses stripped)
-NAT_CALL = re.compile(rf"((?:{'|'.join(NAT_FUNCS.values())}) .+) : ℤ")
+NAT_CALL = re.compile(rf"((?:{'|'.join([*NAT_FUNCS.values(), 'primePart'])}) .+) : ℤ")
 
 
 @deal.post(_balanced)
@@ -752,6 +757,58 @@ def _split_exceptional(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return _unstable_pi(k, f"{SPLIT_EXCEPTIONAL[n]} {k}", s, ctx)
 
 
+# the prime of the K(1)-local sphere, read off a spectrum number `100 + p` that contains a variable
+_K1_PRIME = re.compile(rf"{K1_LOCAL} \+ (\w+)")
+
+
+def above_k1(e: str, facts: list[str]) -> bool:
+    """Whether the hypotheses keep the spectrum number `e` above `K1_LOCAL`: none of the numbers from 0 to
+    `K1_LOCAL` satisfies them, in any degree of a box."""
+    src = [_py(f"({x})") for x in facts]
+    names = {
+        n.id
+        for x in src
+        for n in ast.walk(ast.parse(x, mode="eval"))
+        if isinstance(n, ast.Name)
+    }
+    if not src or not names <= {e, "k"}:
+        return False
+    f = eval(  # comparisons over the two indices only (checked above)
+        f"lambda {e}, k: ({' and '.join(src)})", {"__builtins__": {}}
+    )
+    return not any(
+        f(n, k) for n in range(K1_LOCAL + 1) for k in range(-24, 25)
+    )
+
+
+def _classical_spectra(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    """π_k of ko, of ku or of a K(1)-localization `L` of the sphere (Interface/Spectra.lean); tmf has no Lean
+    definition. A spectrum number that is a variable is a K(1)-local sphere: the rule must put it above `K1_LOCAL`."""
+    e, k = t["e"], zexpr(s["k"])
+    if isinstance(e, Z) and e.e.isdigit():
+        e = int(e.e)
+    if e in (1, 2):
+        return f"{'KoPi' if e == 1 else 'KuPi'} {k}", True
+    if isinstance(e, int):
+        if e <= K1_LOCAL:
+            raise Unexpressible("this spectrum has no Lean definition", "spectrum")
+        ctx.complete = e - K1_LOCAL
+        p = str(ctx.complete)
+    elif hit := _K1_PRIME.fullmatch(e.e):
+        p = nexpr(Z(hit[1]), ctx)
+    elif above_k1(e.e, [*ctx.facts, *ctx.hyps]):
+        # the numbers above 100 that name a spectrum are the 100 + p, p a prime
+        p = nexpr(Z(f"{e.e} - {K1_LOCAL}"), ctx)
+        ctx.inst(f"[Fact (Nat.Prime {p})]")
+    else:
+        raise Unexpressible(
+            "a statement about ko, ku and tmf together: tmf has no Lean definition",
+            "spectrum",
+        )
+    ctx.inst(f"(L : KOneLocalSphere {p})")
+    return f"L.Pi {k}", True
+
+
 def _no_spectrum(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     """π_k of a spectrum other than the sphere, which has no Lean definition yet (SPEC §13.40)."""
     raise Unexpressible("this spectrum has no Lean definition", "spectrum")
@@ -925,7 +982,7 @@ GROUP_CELLS: dict[str, Cell] = {
     "c2_sp": _c2_group("C2SpPi"),
     "c2_spin": _c2_group("C2SpinPi"),
     "c2_exceptional": _c2_group("C2ExcPi"),
-    "classical_spectra": _no_spectrum,
+    "classical_spectra": _classical_spectra,
 }
 
 
@@ -939,6 +996,10 @@ def c2_set(t: Indices, s: Indices, ctx: Ctx) -> str:
 
 
 C2_GROUP = re.compile(r"Additive \((C2(?:|SU|Sp|Spin|Exc)Pi .+)\)")
+
+
+# a condition on the cells of one spectrum
+ONE_SPECTRUM = re.compile(r"e == (\d+) and (.+)")
 
 
 def quantify(
@@ -956,6 +1017,16 @@ def quantify(
             if STABLE_ROW not in h:
                 ctx.hyp(h)
         return [*k.source], {"n": INFTY}, {n: Z(n) for n in k.source}
+    one = kind == "classical_spectra" and ONE_SPECTRUM.fullmatch(where)
+    if one:  # a statement about one spectrum: its number is no variable
+        v = {n: n for n in k.source}
+        ctx.env = v
+        ctx.hyp(lean_expr(one[2], ctx.env))
+        return (
+            [*k.source],
+            {"e": int(one[1])},
+            {n: Z(n) for n in k.source},
+        )
     names = [*k.target, *k.source]
     v = {n: n for n in names}
     ctx.env = {**v, **COORDS[kind](v)} if kind in COORDS else v
@@ -1431,7 +1502,7 @@ def group(t: T.Term, ctx: Ctx) -> str:
             if ctx.loc and ctx.loc[0] == "rationalization":
                 return "ℚ"
             raise Unexpressible("Q outside a rationalized item", "localized")
-        case T.PAdic(p) if ctx.loc == ("completion", p):
+        case T.PAdic(p) if ctx.loc == ("completion", p) or ctx.complete == p:
             return f"ℤ_[{p}]"
         case T.Sym() | T.Compl() if ctx.loc:
             raise Unexpressible(
