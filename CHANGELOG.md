@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Conditional Lean: one rule for extensions.** The inputs on extensions of the 3-primary stems 109 and 110 now follow from a map of spectral sequences whose image 3 kills (the geometric boundary theorem, or a product), a permanent cycle and one class that is not zero (2026-12-29).
 - **One more correction**: the proof of [Behrens's generalized geometric boundary theorem](https://spheres.konradvoelkel.com/corrections/behrens_2012_lemma_a_4_1/) has a gap, which Ma points out and repairs. No value changes (2026-12-29).
 - **A statement on AI in mathematics**, signed by Konrad Völkel: [On AI and the atlas](https://spheres.konradvoelkel.com/about/ai/), linked from About, New results and the Impressum (2026-12-29).
 - **`SPEC.md` has twelve chapters by subject and new section numbers.** The words are the same; every citation in the repository has the new number. What the Lean definitions say is in `lean/DEFINITIONS.md` now (2026-12-29).

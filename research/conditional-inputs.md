@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 273 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 275 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 247 confirmed, 26 partly.
+State: 247 confirmed, 2 not read again, 26 partly.
 
 ## `rows-110`
 
@@ -7300,5 +7300,47 @@ In Lean (`UnstableStems.lean`, `Inputs.even₆`, fingerprint `86a244f1bbb6`):
 <details><summary>The comment in Lean</summary>
 
 The Hopf invariants of the maps $`S^{11} \to S^6` are the even numbers: $`2` is the one of $`[\iota_6, \iota_6]`, and $`1` does not occur (Adem).
+
+</details>
+
+## `boundary-rule`
+
+A map of spectra that raises the Adams-Novikov filtration by j takes an element detected by a class a to an element detected by the image of a. For the boundary map of a cofibre sequence with E_*(h) = 0 this is the geometric boundary theorem, with j = 1.
+
+- Kind: print
+- Used in: `threePrimary_stableStem_110_of_boundary`, `threePrimary_stableStem_109_of_boundary`
+- Source: Ravenel, Complex cobordism, 2nd ed., Theorem 2.3.4(a)-(c) (p. 54); for products Theorem 2.3.3
+- **Not read again yet**
+
+In Lean (`ShiftMap.lean`, `ShiftMap.detects`, fingerprint `2d5dc51639d7`):
+
+```lean
+  detects : ∀ {s a y}, DetectsAt s a y → DetectsAt (s + j) (page s a) (hom y)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*If $`a` detects $`y`, then $`f_*(a)` detects $`f(y)`.*
+
+</details>
+
+## `killed-image`
+
+3 kills the image of the map: by exactness of the homotopy groups for a boundary map from S/3, or because 3 kills the class that is multiplied.
+
+- Kind: standard
+- Used in: `threePrimary_stableStem_110_of_boundary`, `threePrimary_stableStem_109_of_boundary`
+- Source: Ravenel, Complex cobordism, 2nd ed., the long exact sequence of a cofibre
+- **Not read again yet**
+
+In Lean (`KilledClasses.lean`, `KilledMap.killed`, fingerprint `6ca943523a66`):
+
+```lean
+  killed : ∀ y, p • map.hom y = 0
+```
+
+<details><summary>The comment in Lean</summary>
+
+$`p` kills the image.
 
 </details>

@@ -786,6 +786,9 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `ThreePrimaryRange.lean` | *Conditional:* the 3-primary parts of the stems 109 to 158, if the table and the inputs on extensions hold (`threePrimary_stem`); part of the table is our own deduction |
 | `ThreePrimaryRangeModel.lean` | These hypotheses do not contradict each other (`exists_model_range`); without the inputs on extensions the stems 110 and 111 could be `ℤ/9` (`exists_model_range_zmod_nine`) |
 | `ShiftMap.lean` | Maps from one stem to another that raise the filtration (products, the map to a top cell); an element of a given filtration makes a class a permanent cycle (`permanentCycles_eq_top`) |
+| `KilledClasses.lean` | *Conditional:* one rule for extensions at any prime: a class that detects an element killed by `p`, from a map of spectra whose image `p` kills (a boundary map, or a product) |
+| `ThreePrimaryExtensions.lean` | *Conditional:* the inputs on extensions of the 3-primary stems follow from that rule |
+| `ThreePrimaryExtensionsModel.lean` | The hypotheses of that rule do not contradict each other (`exists_killedMap_110`, `exists_killedMaps_109`); a spectral sequence with the right orders converges in TauCeti's sense (`ofConvergesTo`) |
 | `GroupInvariants.lean` | A finite abelian p-group is known from the orders of its multiples `pʲG` (`nonempty_addEquiv_of_card_multiples`) |
 | `OneExtension.lean` | Stems with at most one extension: two groups are left (`nonempty_or_of_card_multiples_le`) |
 | `CoordinateModel.lean` | Tools for models: groups with a basis in given filtrations, maps between them, and one spectral sequence with limits in two stems |
