@@ -20,6 +20,12 @@ How the tables of Ext were made, with commands: [`data/ext/README.md`](../data/e
 | [`hidden-extensions.md`](hidden-extensions.md) | hidden extensions that the cofibre of τ forces |
 | [`odd-primes.md`](odd-primes.md) | the same computation at the primes 3 to 23 |
 
+## Homotopy spheres
+
+| Note | What it holds |
+|---|---|
+| [`homotopy-spheres.md`](homotopy-spheres.md) | the groups $\Theta_n$ of homotopy spheres for $n\leq126$ from our stable stems: the cited theorems, the steps, what is only bounded, the comparison with print |
+
 ## Unstable groups, and groups over $C_2$
 
 | Note | What it holds |

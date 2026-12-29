@@ -1246,6 +1246,10 @@ the list of stems on `/classical-stable/`, the pages of the stems from 84 to 95 
 
 `/orders-of-stable-stems/` lists the order of every stem whose group the atlas has, factorized, and as one line to copy up to the first gap; its text says where OEIS A048648 differs (stems 70 and 71; `tests/test_stem_orders_oeis.py`).
 
+`/groups-of-homotopy-spheres/` lists the groups $\Theta_n$ of homotopy spheres for $n\le126$. `scripts/atlas/homotopy_spheres.py` computes them with every build from the stems as the atlas has them, the ranges for the 2-primary orders and the tables at the odd primes, so no value of $\Theta_n$ stands
+in the data: `homotopy_spheres` in the bundle, `/data/homotopy-spheres.json` for readers. Where the stem is not known a row has the parts at single primes, or bounds. A row that rests on a conclusion of the atlas is marked. The argument is `proofs/homotopy-spheres.md`; `tests/test_homotopy_spheres.py`
+compares with the published tables. The page of each stem from 5 on has a line with the result. The build fails when the prose of the page no longer agrees.
+
 The ranges for the 2-primary orders of the stems 91 to 173 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set of Lin, Wang and Xu by `scripts/tables/ext_published_ranges.py`, with two differentials settled from
 Isaksen–Wang–Xu (stems 92 and 109), permanent cycles from $\theta_6$ and $\eta_7$, and fourteen permanent cycles, nine differentials and twelve classes that are not hit, from arguments of ours that nobody has refereed (stems 94 to 103, 105 to 108, 112 to 117, 119 to 121, 124 to 129); the lower ends come from the image of J and the image in tmf
 (`proofs/stem-bounds.md` §6, `proofs/stems-push.md` §§11 to 14, 18 and 22). A conclusion of the atlas like the bounds of §6.1, and no cells of a table.
@@ -1554,7 +1558,7 @@ be read without JavaScript, few pinned dependencies.
 | `/classical-unstable/s/<n>/`, `/classical-stable/stem/<k>/` | what the atlas knows of one sphere, of one stem; a stem's page also has the same stem over ℂ, over ℝ and with an action of $C_2$, by weight from 0 to the stem |
 | `/maps/`, `/maps/<id>/` | the maps between atlases and the exact sequences; per map its example, map rules and sources (§9.15) |
 | `/open/`, `/open/groups/`, `/open/<atlas-path>/`, `/open/solved/` | open problems (§9.11, §3.15, §9.12); the groups not determined, together and by atlas; the settled problems |
-| `/first-unknown-stable-stem/`, `/orders-of-stable-stems/` | §6.6 |
+| `/first-unknown-stable-stem/`, `/orders-of-stable-stems/`, `/groups-of-homotopy-spheres/` | §6.6 |
 | `/ext/` and the pages below it, `/tables/`, `/real-forms/` | the Ext tables, charts and the explainer (§6.1, §9.17, §6.3); the tables of the atlas; the real forms (§3.17) |
 | `/tools/`, `/tools/speed/`, `/tools/others/` | the atlas's own programs (§6.1); what they cost (§9.15); computational tools of others (§3.16) |
 | `/corrections/`, `/corrections/<id>/` | mistakes in the literature and the atlas's own (§5.8); `/dissent/`, the former name, forwards |

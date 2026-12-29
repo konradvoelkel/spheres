@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import deal
 import export_cells
 import export_pages
-from atlas import domain, lean_report, progress
+from atlas import domain, homotopy_spheres, lean_report, progress
 from atlas import lean as leanmod
 from atlas import terms as T
 from atlas.candidates import (
@@ -845,6 +845,27 @@ def expand(plain: dict[str, Any]) -> Expanded:
     return Expanded(A, cands, A.resolve(cands))
 
 
+def sphere_rows(A: Atlas, table: Table) -> list[dict[str, Any]]:
+    """The groups of homotopy spheres (SPEC §6.6), for an atlas with the stable stems."""
+    if "classical_stable" not in A.atlases:
+        return []
+
+    def ext(name: str) -> dict[str, Any]:
+        doc: dict[str, Any] = json.loads(
+            (ROOT / f"data/ext/{name}.json").read_text(encoding="utf-8")
+        )
+        return doc
+
+    ranges, odd = homotopy_spheres.inputs(
+        ext("stem-ranges-lwx-2"),
+        {p: ext(f"adams-novikov-{p}") for p in homotopy_spheres.TABLES},
+    )
+    return [
+        homotopy_spheres.to_json(x)
+        for x in homotopy_spheres.spheres(A, table, ranges, odd)
+    ]
+
+
 def build(
     plain: dict[str, Any],
     lean_audit: dict[str, Any] | None,
@@ -909,6 +930,7 @@ def build(
         "sphere_links": sphere_links(A),
         "problems": plain.get("problems") or [],
         "errata": plain.get("errata") or [],
+        "homotopy_spheres": sphere_rows(A, table),
         "efforts": plain.get("efforts") or [],
         "formalization_targets": plain.get("formalization_targets") or [],
         "open_cells": [
@@ -1084,6 +1106,11 @@ def write_data_files(
     ):
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         (out / name).write_text(text, encoding="utf-8")
+    (out / "homotopy-spheres.json").write_text(
+        json.dumps({**header, "groups": bundle["homotopy_spheres"]}, indent=1)
+        + "\n",
+        encoding="utf-8",
+    )
     every = cells[export_cells.ALL_NAME][1]
     (out / export_cells.CSV_NAME).write_text(
         export_cells.table(every), encoding="utf-8"

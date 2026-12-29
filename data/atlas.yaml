@@ -8820,6 +8820,31 @@ references:
       Which of the groups $\mathrm{SO}(k)$, $\mathrm{SU}(k)$, $\mathrm{Sp}(k)$ are structure groups of the tangent bundle of a sphere, and through which representations (Theorem 2.1, p. 3).
     read: >-
       Read as arXiv v2, whose pages are cited: pp. 1–4.
+  - id: Brumfiel1968
+    type: article
+    authors: [Gregory Brumfiel]
+    title: On the homotopy groups of BPL and PL/O
+    year: 1968
+    venue: Annals of Mathematics (2)
+    volume: '88'
+    pages: 291–311
+    contains: >-
+      Theorem 1.3 (p. 292): $\Gamma_{4n-1}\cong bP_{4n}\oplus\pi^s_{4n-1}/\operatorname{im}J$, where $\Gamma_k$ is the group of homotopy $k$-spheres.
+    read: >-
+      Read: pp. 291 and 292 in a scan; not the proof.
+  - id: Brumfiel1970
+    type: article
+    authors: [Gregory Brumfiel]
+    title: The homotopy groups of BPL and PL/O. III
+    year: 1970
+    venue: Michigan Mathematical Journal
+    volume: '17'
+    pages: 217–224
+    contains: >-
+      The introduction and Theorem 1.1 (p. 217): the group $\Gamma_k$ of homotopy $k$-spheres is the direct sum of $bP_{k+1}$ and its image in $\pi^s_k/\operatorname{im}J$, for
+      $k=4m-1$ (part I), for $k=8m+1$ (part II) and for $k=4m+1$ with $4m+2\neq2^j-2$ (Theorem 1.1); elsewhere $bP_{k+1}=0$ or the question is left open.
+    read: >-
+      Read: p. 217 in a scan; not the proofs. Part II (Topology 8, 1969) only on its first page.
   - id: Bruner1984Differential
     type: article
     authors: [Robert R. Bruner]
@@ -78684,6 +78709,33 @@ errata:
     atlas_choice: 'The [essay on degrees with symmetry](/notes/degrees-with-symmetry/) uses only Theorem A.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'p. 2 of arXiv v1 on the page image'}
     added: '2026-12-27'
+  - id: kervaire_milnor_1963_order_bp_20
+    kind: misprint
+    title: 'Kervaire–Milnor 1963: the order of $bP_{20}$'
+    statement: >-
+      The table of the orders of $bP_{n+1}$ has $130{,}816$ for $n=19$. The right number is $261632$, twice as many. The paper's own formula (2) on p. 531, for odd $m$, is $2^{2m-2}(2^{2m-1}-1)$ times the numerator of $4B_m/m$. With $m=5$ and
+      $B_5=5/66$ this is $2^8\cdot511\cdot2$; the table lacks the last factor. The value for $n=11$ in the same table, $992=2^4\cdot31\cdot2$, has it.
+    correction:
+      ref: KervaireMilnor1963
+      place: 'table of the orders of $bP_{n+1}$ (p. 512), $n=19$'
+      printed: '$130{,}816$'
+      correct: '$261632$'
+    sources:
+      - {ref: KervaireMilnor1963, locator: 'table of the orders of $bP_{n+1}$ (p. 512)', says: '$130{,}816$ for $n=19$'}
+      - {ref: KervaireMilnor1963, locator: 'formula (2) (p. 531)', says: '$bP_{4m}$ is cyclic of order $2^{2m-2}(2^{2m-1}-1)$ numerator$(4B_m/m)$ when $m$ is odd'}
+      - {ref: IsaksenWangXu2023, locator: 'the values of $b_k$ after Theorem 1.5 (v3, p. 10)', says: '28, 992, 8128, 261632'}
+    about:
+      - {atlas: classical_stable, source: {k: 19}}
+    resolution:
+      state: resolved
+      text: Settled by the formula of the same paper; Isaksen, Wang and Xu print the right number.
+      by:
+        - {ref: KervaireMilnor1963, locator: 'formula (2) (p. 531)'}
+        - {ref: IsaksenWangXu2023, locator: 'the values of $b_k$ after Theorem 1.5 (v3, p. 10)'}
+      basis: source
+    atlas_choice: 'The [table of homotopy spheres](/groups-of-homotopy-spheres/) and the [essay on exotic spheres](/notes/exotic-spheres/) have $261632$.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-29', note: 'Kervaire–Milnor, pp. 512 and 531, on the page images of the journal version; Isaksen–Wang–Xu in the text layer of arXiv v3'}
+    added: '2026-12-29'
   - id: crowley_schick_gromoll_table_dimension_17
     kind: misprint
     title: 'Crowley–Schick–Steimle 2018: the group of 17-spheres'
@@ -81495,6 +81547,37 @@ errata:
       note: >-
         Read in arXiv v3: p. 41 and the row of Table 6 on the page image, Lemma 5.50 and Table 4 in the text layer. The published version was not compared.
     added: '2026-12-26'
+  - id: isaksen_wang_xu_2023_table_1_row_82
+    kind: misprint
+    title: 'Isaksen–Wang–Xu 2023, Table 1, row 82: an alternative that is ruled out'
+    statement: >-
+      The last column gives the group of smooth structures in dimension 82 as "$2^6\cdot8\cdot3\cdot7$ or $2^4\cdot4\cdot8\cdot3\cdot7$". The columns before it in the same row have only one possibility: $2^5\cdot8$ for the 2-primary $v_1$-torsion,
+      $3\cdot7$ at the odd primes and $2$ for the $v_1$-periodic part. Together they give $2^6\cdot8\cdot3\cdot7$, as the image of J is 0 in stem 82. The survey of 2020 still left three alternatives for the 2-primary $v_1$-torsion,
+      $2^5\cdot8$, $2^4\cdot8$ and $2^3\cdot4\cdot8$. The second alternative of the last column belongs to the third of these.
+    correction:
+      ref: IsaksenWangXu2023
+      place: 'Table 1, row 82, last column (arXiv v3, p. 7)'
+      printed: '$2^6\cdot8\cdot3\cdot7$ or $2^4\cdot4\cdot8\cdot3\cdot7$'
+      correct: '$2^6\cdot8\cdot3\cdot7$'
+    sources:
+      - {ref: IsaksenWangXu2023, locator: 'Table 1, row 82 (v3, p. 7)', says: '2-primary $v_1$-torsion $2^5\cdot8$; group of smooth structures with two alternatives'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Table 1, row 82 (v1)', says: '$2^5\cdot8$ or $2^4\cdot8$ or $2^3\cdot4\cdot8$ for the 2-primary $v_1$-torsion'}
+    about:
+      - {atlas: classical_stable, source: {k: 82}}
+    resolution:
+      state: resolved
+      text: Settled by the other columns of the row, which determine the group by Theorem 1.5 of the paper.
+      by:
+        - {ref: IsaksenWangXu2023, locator: 'Table 1, row 82 (v3, p. 7); Theorems 1.5 and 1.6 (pp. 9–10)'}
+      basis: atlas
+    atlas_choice: 'The [table of homotopy spheres](/groups-of-homotopy-spheres/) has $(\mathbb{Z}/2)^6\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/7$ in dimension 82.'
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-29'
+      note: >-
+        The row read on the page image of arXiv v3, the survey (arXiv v1) in the text layer. The published version was not compared. That the alternative is a leftover of the survey is our reading.
+    added: '2026-12-29'
   - id: isaksen_wang_xu_2023_table_2_degrees
     kind: misprint
     title: 'Isaksen–Wang–Xu 2023, Table 2: the degrees of $\tau^3h_1e_0^2$ and $Ph_2h_5j$'

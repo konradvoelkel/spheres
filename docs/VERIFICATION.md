@@ -1365,3 +1365,13 @@ Ivanov–Mikhailov–Wu, arXiv 1503.08314v3 (`dbcfc121b2549837`): all 15 pages, 
 ## Erratum `behrens_2012_lemma_a_4_1` (2026-12-29)
 
 - **Behrens**, arXiv 1009.1125v2, Lemma A.4.1: the step on p. 84 where a lift of $y$ is concluded from $p_*(y')=0$ on the $E^\alpha$-page (text layer). **Ma**, arXiv 2309.14650v3: §1 (p. 1); all 13 pages read by a second agent, the proofs not checked step by step. Found through the note on Behrens in zbMATH Open. **Not seen:** the printed Memoir, Ma's journal version.
+
+## Log, 2026-12-29 (Claude, Opus 5.6): the groups of homotopy spheres
+
+The table on `/groups-of-homotopy-spheres/` (`proofs/homotopy-spheres.md`). It is computed, so no entry carries a level.
+
+- **Isaksen–Wang–Xu**, arXiv 2001.04511v3: Table 1 (pp. 5–7) with its last column on the page images; Theorems 1.5 and 1.6 (pp. 9–10) in the text layer. Row 82 is the erratum `isaksen_wang_xu_2023_table_1_row_82`; the survey (arXiv 2001.04247v1), rows 82 to 86, in the text layer.
+- **Kervaire–Milnor 1963**: pp. 504, 512 and 531 on the page images. The value for $n=19$ on p. 512 is the erratum `kervaire_milnor_1963_order_bp_20`.
+- **Brumfiel**: *On the homotopy groups of BPL and PL/O* (`a863d5867ebdad2a`), pp. 291 (text layer) and 292; part II (`c46cd5d5e0622cce`), p. 305; part III (`f034769d91c8e817`), p. 217, on the page images. The statements only.
+- **OEIS A001676**, the list of terms, read on 2026-12-29.
+- **Not read**: the proofs in the sources; the published version of Isaksen–Wang–Xu.

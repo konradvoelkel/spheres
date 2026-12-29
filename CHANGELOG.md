@@ -5,6 +5,9 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **[The groups of homotopy spheres](https://spheres.konradvoelkel.com/groups-of-homotopy-spheres/)** $\Theta_n$ for $n\leq126$, computed from our stable stems with every build: the group wherever the stem is known, else bounds. The published tables agree, except where the stems 70 and 71 were corrected
+  ([the argument](https://github.com/konradvoelkel/spheres/blob/main/proofs/homotopy-spheres.md)). Two misprints found on the way: [the order of $bP_{20}$](https://spheres.konradvoelkel.com/corrections/kervaire_milnor_1963_order_bp_20/) in Kervaire and Milnor, and
+  [one row](https://spheres.konradvoelkel.com/corrections/isaksen_wang_xu_2023_table_1_row_82/) of Isaksen, Wang and Xu (2026-12-29).
 - **One more correction**: the proof of [Behrens's generalized geometric boundary theorem](https://spheres.konradvoelkel.com/corrections/behrens_2012_lemma_a_4_1/) has a gap, which Ma points out and repairs. No value changes (2026-12-29).
 - **A statement on AI in mathematics**, signed by Konrad Völkel: [On AI and the atlas](https://spheres.konradvoelkel.com/about/ai/), linked from About, New results and the Impressum (2026-12-29).
 - **`SPEC.md` has twelve chapters by subject and new section numbers.** The words are the same; every citation in the repository has the new number. What the Lean definitions say is in `lean/DEFINITIONS.md` now (2026-12-29).
