@@ -1005,12 +1005,12 @@ theorem sp_3_4_degrees_33_34_odd_part.n4_i34 :
   sorry
 -- ATLAS-STUB-END: sp_3_4_degrees_33_34_odd_part.n4_i34
 
--- ATLAS-STUB-BEGIN: sp3_degree_29_two_part_order.n3_i29  sha256:2bdbdeca91e3094b
-/-- Atlas table cell `sp3_degree_29_two_part_order.n3_i29`: The order of $`\pi_{29}(\operatorname{Sp}(3))` at the prime 2.
-Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: ? (2-primary torsion of order 2^5); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp3_degree_29_two_part_order/). -/
+-- ATLAS-STUB-BEGIN: sp3_degree_29_two_part_order.n3_i29  sha256:91e0600923ffbdfa
+/-- Atlas table cell `sp3_degree_29_two_part_order.n3_i29`: The group $`\pi_{29}(\operatorname{Sp}(3))` at the prime 2.
+Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + (Z/2)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/sp3_degree_29_two_part_order/). -/
 theorem sp3_degree_29_two_part_order.n3_i29 :
-    Nat.card (TensorProduct ℤ (Additive (CompactSpPi 3 29)) ℤ_[2]) = 2 ^ 5 := by
+    Nonempty (TensorProduct ℤ (Additive (CompactSpPi 3 29)) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: sp3_degree_29_two_part_order.n3_i29

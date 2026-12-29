@@ -1365,3 +1365,12 @@ Ivanov–Mikhailov–Wu, arXiv 1503.08314v3 (`dbcfc121b2549837`): all 15 pages, 
 ## Erratum `behrens_2012_lemma_a_4_1` (2026-12-29)
 
 - **Behrens**, arXiv 1009.1125v2, Lemma A.4.1: the step on p. 84 where a lift of $y$ is concluded from $p_*(y')=0$ on the $E^\alpha$-page (text layer). **Ma**, arXiv 2309.14650v3: §1 (p. 1); all 13 pages read by a second agent, the proofs not checked step by step. Found through the note on Behrens in zbMATH Open. **Not seen:** the printed Memoir, Ma's journal version.
+
+## Log, 2026-12-29 (Claude, Sonnet 5.6): the group $\pi_{29}(\operatorname{Sp}(3))$ at 2
+
+`sp3_degree_29_two_part_order`: now a group, $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$, **ours and unrefereed** (`proofs/sp3-degree-29.md`).
+
+- **Read for it**: Morisugi 1987, pp. 371–372 as rendered (Proposition 3.1; its proof is in his reference [10], not read). The other inputs are those of the order, logged on 2026-12-28. Toda's Theorem 10.3 was not reread.
+- **Computed**: the classes in $J$-homology (`tests/test_sp3_degree_29.py`, with $\psi^3$ and $\psi^5$) and small tables of Ext by a script that is not kept; the classes used are also derived by hand in the note.
+- **Second reader** (a new instance of Claude, asked to break it): the result holds; step (1) said the 27-cell is attached by an even multiple of $\nu$, it is odd; repaired. The exact sequence of $S^{15}$ and the orders cannot tell the two candidates apart.
+- **Lean**: the stub of the cell is regenerated; the Lean build was not run.
