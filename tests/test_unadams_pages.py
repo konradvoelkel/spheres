@@ -1,4 +1,4 @@
-"""The unstable Adams differentials by our own rules (unstable-pages, in programs/unstable-ext), from the resolution to
+"""The unstable Adams differentials by our own rules (unadams-pages, in programs/unadams), from the resolution to
 the orders of groups, in a small range. The fixture is the part of the data of Lin, Wang and Xu (Zenodo 14875701,
 CC BY 4.0) up to stem + filtration 30."""
 
@@ -14,7 +14,7 @@ import unstable_input as ui
 from atlas.loader import load_plain
 
 HERE = Path(__file__).resolve().parent
-PROGRAM = HERE.parent / "programs" / "unstable-ext"
+PROGRAM = HERE.parent / "programs" / "unadams"
 FIXTURE = HERE / "fixtures" / "unstable_input_30.json"
 TOP = 30
 
@@ -37,7 +37,7 @@ def tables(tmp_path_factory: pytest.TempPathFactory) -> Path:
     for name, lines in json.loads(FIXTURE.read_text("utf-8")).items():
         (out / f"{name}.csv").write_text("\n".join(lines) + "\n", "utf-16")
     done = run(
-        "unstable-ext", str(TOP), "--compositions", "--moore", "--out", str(out)
+        "unadams", str(TOP), "--compositions", "--moore", "--out", str(out)
     )
     assert done.returncode == 0, done.stderr
     match = ui.Match(ui.Ours(out, TOP), ui.Theirs(out, TOP))
@@ -69,7 +69,7 @@ def toda() -> dict[tuple[int, int], int]:
 def test_the_orders_of_todas_groups(tables: Path) -> None:
     pages = tables / "pages.csv"
     done = run(
-        "unstable-pages",
+        "unadams-pages",
         str(TOP),
         *map(str, (tables, tables / "stable.csv", pages)),
     )
@@ -94,7 +94,7 @@ def test_the_orders_of_todas_groups(tables: Path) -> None:
     assert wrong != text
     (tables / "wrong.csv").write_text("\n".join(wrong) + "\n")
     done = run(
-        "unstable-pages",
+        "unadams-pages",
         str(TOP),
         *map(str, (tables, tables / "wrong.csv", pages)),
     )

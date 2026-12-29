@@ -1,5 +1,5 @@
 //! A second computation of the few products and maps in the unstable Ext at 2 on which
-//! `research/unstable-groups-plan.md` §24 rests, sharing no code with `unstable-ext`:
+//! `research/unstable-groups-plan.md` §24 rests, sharing no code with `unadams`:
 //! the admissible (Adem) basis, one minimal resolution for each sphere asked for, and
 //! chain maps for suspensions and compositions.
 

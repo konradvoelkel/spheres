@@ -18,7 +18,7 @@ use parallel::parallel_map;
 use products::Lifts;
 use resolution::{Maps, Spheres};
 
-const USAGE: &str = "usage: unstable-ext TOP [--out DIR] [--threads N] [--compositions] [--moore]
+const USAGE: &str = "usage: unadams TOP [--out DIR] [--threads N] [--compositions] [--moore]
   TOP   the largest stem + filtration
   DIR   where dimensions.csv, E.csv, H.csv and P.csv are written,
         compositions.csv if they are asked for, and with --moore the maps

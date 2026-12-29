@@ -9,7 +9,7 @@ product.
 
     uv run python scripts/tables/unstable_compare.py OURS OTHER TOP [MOST]
 
-OURS is a folder that programs/unstable-ext wrote. OTHER is one more, or the
+OURS is a folder that programs/unadams wrote. OTHER is one more, or the
 folder `data` of Baer's release, or the word `curtis` for our Python script
 (dimensions and E^k only). TOP bounds stem + filtration, MOST the spheres.
 """

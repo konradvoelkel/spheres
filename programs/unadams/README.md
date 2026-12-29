@@ -1,11 +1,11 @@
-# unstable-ext
+# unadams
 
-The $E_2$ page of the unstable Adams spectral sequence at 2, for all spheres at once, with the maps $E$, $H$ and $P$ of the EHP sequence and, on request, all compositions and the map to Ext of the mod 2 Moore spectrum $S/2$. A second program, `unstable-pages`, computes from these and from stable differentials the differentials $d_2$ to $d_8$.
+The $E_2$ page of the unstable Adams spectral sequence at 2, for all spheres at once, with the maps $E$, $H$ and $P$ of the EHP sequence and, on request, all compositions and the map to Ext of the mod 2 Moore spectrum $S/2$. A second program, `unadams-pages`, computes from these and from stable differentials the differentials $d_2$ to $d_8$.
 
 ```bash
 cargo run --release -- 76 --out DIR     # stem + filtration to 76
 cargo run --release -- 76 --out DIR --compositions --moore
-cargo run --release --bin unstable-pages -- 76 DIR STABLE OUT
+cargo run --release --bin unadams-pages -- 76 DIR STABLE OUT
 cargo test --release                    # 9 tests, about a second
 ```
 
@@ -43,7 +43,7 @@ The program stops with an error if the sequence is not exact where it computes $
 
 The first homology of $\Omega^2P(2n+1)$ is, in its lowest two degrees, the cohomology of $S/2$: it is that of the fibre of the double suspension. With $\tau$ a lift of $h_0$, $Pu\oplus Pv$ with $d(gu)=dg\,u+\tau(g)\,v$ resolves $S/2$, and the program lifts the inclusion to a chain map from it to $\Omega^2P(2n+1)$. That this algebraic map is the one that the map of spaces induces (Mahowald; Theorem `thm:mah` in Baer's paper) we take from the literature; a test checks that it is 0 on double suspensions and that its top cell is $H$.
 
-## The differentials: `unstable-pages`
+## The differentials: `unadams-pages`
 
 It starts knowing nothing but the stable differentials in STABLE and that the identity of each sphere survives. For every class $x$ of $E_2$, not only for a basis, it keeps
 
@@ -63,7 +63,7 @@ STABLE is written by `scripts/stems/unstable_input.py` from the published data o
 
 ## Compared with other programs
 
-- *Baer 2026* (Zenodo 22820890, `jfbaer/adams-ehp`, Apache 2.0) uses the algorithm of Curtis on the lambda algebra, like `scripts/tables/unstable_ext.py`. We read its documentation, its paper, its file formats and, for the comparison of the differentials, some of its scripts. The rules of `unstable-pages` are those of the paper, with other data structures. No code was taken over.
+- *Baer 2026* (Zenodo 22820890, `jfbaer/adams-ehp`, Apache 2.0) uses the algorithm of Curtis on the lambda algebra, like `scripts/tables/unstable_ext.py`. We read its documentation, its paper, its file formats and, for the comparison of the differentials, some of its scripts. The rules of `unadams-pages` are those of the paper, with other data structures. No code was taken over.
 - *sseq* (`SpectralSequences/sseq`, Apache 2.0 or MIT) has examples that resolve unstable modules, one sphere at a time. We did not read or use them.
 
 The bases are not Baer's: he names a class by a leading monomial of the lambda algebra, and this program knows no monomials. `scripts/tables/unstable_compare.py` compares what does not depend on the basis; `scripts/tables/unstable_compare_pages.py` does the same for the differentials. The results are in `research/unstable-groups-plan.md`.

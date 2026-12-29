@@ -1,9 +1,9 @@
 """The last page E_9 of the unstable Adams spectral sequences at 2 with all its
-maps, from our own programs `unstable-ext` and `unstable-pages`.
+maps, from our own programs `unadams` and `unadams-pages`.
 
 The same attributes as `unstable_pages.Pages`, which reads Baer's archives. The
 folder holds dimensions.csv, E.csv, H.csv, P.csv, compositions.csv and
-pages.csv, computed to stem + filtration TOP (programs/unstable-ext/README.md).
+pages.csv, computed to stem + filtration TOP (programs/unadams/README.md).
 TOP = 84 contains each d_2 to d_8 out of the stems up to 51, with its target.
 
 A place (n, s, f) can be undecided in four ways:

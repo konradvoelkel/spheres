@@ -1,4 +1,4 @@
-"""The program for the unstable E2 page (programs/unstable-ext)."""
+"""The program for the unstable E2 page (programs/unadams)."""
 
 import shutil
 import subprocess
@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 import unstable_compare as uc
 
-PROGRAM = Path(__file__).resolve().parent.parent / "programs" / "unstable-ext"
+PROGRAM = Path(__file__).resolve().parent.parent / "programs" / "unadams"
 TOP = 22
 
 if shutil.which("cargo") is None:
