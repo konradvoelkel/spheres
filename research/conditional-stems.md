@@ -740,3 +740,20 @@ The stems without a theorem on the group, and 104, 123 and 124, with the range o
 **The other cards.** We went through the claims and the fields of all of them for the same question. Besides finiteness one is a conclusion of another conditional theorem: that 4 kills the 2-primary stem 102 (`exponent-102`, used for the stem 95). It stays, since the hypotheses of `twoPrimary_stableStem_102` in its place would be more. The rows of the tables, the products and the lifts are data for one place each; none was found to follow from the others. This was a reading, not a proof that none does.
 
 **What it says about the stems 33 to 50.** The count carries over as it stands. The work is in the input: for each place the images of $P$ and $H$, which come from Baer's data and arguments of ours. For a table of hundreds of places they would have to be written by a program, as in §11, with the open places named. Not built.
+
+## 27. One rule for extensions
+
+`KilledClasses.lean` and `ThreePrimaryExtensions.lean`. A class on the page 2 that detects an element killed by $p$ comes from a map of spectra that raises the filtration and whose image $p$ kills: the boundary map of a cofibre sequence, by the geometric boundary theorem (Ravenel, Theorem 2.3.4, p. 54, read in the online edition on 2026-12-29), or the product with a class of order $p$. In Lean this is a `KilledMap`, a `ShiftMap` with the property that $p$ kills its image. From it, at any prime:
+
+- such a class that is not hit gives an element of order dividing $p$ in exactly its filtration (`exists_killed`);
+- two independent ones give two elements independent modulo the higher filtration (`exists_killed_pair`);
+- if every permanent cycle of a filtration is such a class, there is no hidden extension by $p$ from it (`stage_le_sup_killedBy`).
+
+**At 3.** `Lift110` follows from the boundary $S/3\to S^1$, a permanent cycle in the stem 111 and that its image is not zero. `Lifts109` follows from the product with $\alpha_1$, the two boundaries from $S/(3,v_1^2)$, two permanent cycles and that the images are independent. Both conditional theorems are restated in that form (`threePrimary_stableStem_110_of_boundary`, `…_109_of_boundary`). For the stems 109 to 158 `extensions_of_killedClasses` reduces `Extensions.lifts` to a statement on the page 2.
+
+**What is assumed now.** `ShiftMap.detects` for each map, that 3 kills its image, a permanent cycle of its source and that its image is not zero (or independent). The old statements about elements of the homotopy group are deduced.
+
+**What it does not do.** The sources of the maps are spectral sequences about which nothing else is assumed: that they are those of $S/3$, of $S$ and of $S/(3,v_1^2)$, and that the classes are the ones of Belmont–Shimomura and of Ravenel's table, is said in the comments and not in the statements. The geometric boundary theorem is not proved. For the 15 stems of the range with an input on extensions no instance with named classes is written, since the classes of its page 2 are not in Lean. A new input on extensions still needs a second reader for the class.
+
+**Model.** In the stems 110 and 109 one spectral sequence has `PageInputs`, converges in TauCeti's sense and has the maps with their classes (`exists_killedMap_110`, `exists_killedMaps_109`); the maps are made up.
+

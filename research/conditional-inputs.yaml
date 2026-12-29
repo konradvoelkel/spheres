@@ -4312,3 +4312,17 @@ inputs:
       verdict: confirmed
       read: 'James 1957, pp. 77, 97, 98; Hatcher, pp. 428, 474, 497'
       note: 'The image is exactly the even numbers. Theorem 4L.9 excludes every odd value: mod 2 the cofibre would have a truncated polynomial algebra on a class of degree 6. James only quotes Adem; Hatcher proves it. This holds for any H and P that make the sequence exact. No circle: none of these places uses pi_10(S^6). Toda, (5.10), would be one, and the card does not cite it.'
+  - id: boundary-rule
+    lean: ShiftMap.lean#ShiftMap.detects
+    used_in: [threePrimary_stableStem_110_of_boundary, threePrimary_stableStem_109_of_boundary]
+    kind: print
+    claim: 'A map of spectra that raises the Adams-Novikov filtration by j takes an element detected by a class a to an element detected by the image of a. For the boundary map of a cofibre sequence with E_*(h) = 0 this is the geometric boundary theorem, with j = 1.'
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'Theorem 2.3.4(a)-(c) (p. 54); for products Theorem 2.3.3'}
+  - id: killed-image
+    lean: KilledClasses.lean#KilledMap.killed
+    used_in: [threePrimary_stableStem_110_of_boundary, threePrimary_stableStem_109_of_boundary]
+    kind: standard
+    claim: '3 kills the image of the map: by exactness of the homotopy groups for a boundary map from S/3, or because 3 kills the class that is multiplied.'
+    sources:
+      - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'the long exact sequence of a cofibre'}
