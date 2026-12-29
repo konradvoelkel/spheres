@@ -11,10 +11,11 @@ from . import terms as T
 from .candidates import Table, covers, localization_label, same_localization
 from .coefficients import characteristic
 from .compare import cell_resolver, compare_loc_terms, compare_values
+from .engine import proved_props
 from .expr import ExprError
 from .findings import Finding, Findings, Path, items
 from .kinds import KINDS, cell_key
-from .model import Atlas, proved_props
+from .model import Atlas
 from .sequences import Group, impossible
 
 # The resolved cells, `Atlas.resolve`.

@@ -77,6 +77,7 @@ The decisions about single definitions, proofs and TauCeti are in [`research/lea
 - **`KM` is Morel's unramified sheaf**, not the sheaf of symbols; `GW` and `WittSheaf` are `KMW` in degrees 0 and −1 (`research/lean-k-theory-sheaves.md`).
 - **The motivic spaces are on separated schemes**, so that complex points are Hausdorff.
 - **Motivic cohomology** is defined by Grayson's complexes; that they are Suslin–Voevodsky's is a theorem of Suslin, which is named and not proved (`research/motivic-cohomology-sheaves.md`, SPEC §5.1.3).
+- **The Betti realization on spectra** is built now, so that the maps after completion can be stated; as the right adjoint and not as a functor on the stable homotopy categories *(the route: implementation; SPEC §5.1.9)*.
 
 ### What the site says about Lean
 

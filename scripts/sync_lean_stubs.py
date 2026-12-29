@@ -56,7 +56,7 @@ INTERFACE = {
     "C2Unstable": "Equivariant",
     "Unstable": "MotivicFree",
     "MotivicStable": "MotivicCohomology",
-    "EtaPeriodic": "Motivic",
+    "EtaPeriodic": "EtaPeriodic",
     "MotivicSL": "MotivicGroups",
     "MotivicSp": "MotivicGroups",
     "MotivicSpin": "MotivicGroups",
@@ -65,6 +65,7 @@ INTERFACE = {
     "C2Spin": "EquivariantGroups",
     "C2Sp": "EquivariantGroups",
     "C2Exceptional": "EquivariantGroups",
+    "ClassicalSpectra": "Spectra",
     "Maps.lean": "Maps",
 }
 

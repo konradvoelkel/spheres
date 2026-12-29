@@ -91,11 +91,12 @@ matter:
 uv run python scripts/fmt_atlas.py data/atlas.yaml
 uv run python scripts/validate_atlas.py data/atlas.yaml schema/atlas.schema.json --strict
 uv run python scripts/sync_lean_stubs.py --generate   # the Lean statements of new or changed items
+uv run python scripts/derivation_certificates.py --write   # after a change to values that have certificates
 uv run python scripts/status_numbers.py               # the counts in STATUS.md, README.md and other texts
 uv run pytest -q -n auto
 ```
 
-The third and fourth write files that belong in the same commit. Without them CI fails ("Lean stubs in sync") or the tests about the counts do.
+The third to fifth write files that belong in the same commit. Without them CI fails ("Lean stubs in sync") or the tests about the counts do.
 
 CI runs all of it on every pull request; a first-time contributor's run starts once a maintainer approves it.
 

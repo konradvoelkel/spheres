@@ -385,7 +385,7 @@ def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
 ):
     """Cell and value are tensored with ℤ[1/e] or ℚ: groups on the level of sections, `AbSheaf.tensor` on the
     level of sheaves; 0 stays 0, an extension stays one, and a finite field has odd characteristic."""
-    blocks, skipped = L.inventory(DOM, PLAIN)
+    blocks, _skipped = L.inventory(DOM, PLAIN)
     by = {b.key: b for b in blocks}
     away = "(Localization.Away (ringExpChar k : ℤ))"
     b = by["wilson_ostvaer_fq_weight_zero"]
@@ -467,9 +467,6 @@ def test_motivic_items_with_the_characteristic_inverted_or_rationalized() -> (
             True,
             c,
         )
-    # not with a symbol in the value (an unstable item: the narrow reading, test above)
-    sk = {s.key: s for s in skipped}
-    assert sk["ormsby_padic_stem_minus_two"].category == "localized"
 
 
 def test_a_rationalized_vanishing_rule_is_cut_by_the_level_of_its_cells() -> (
@@ -771,7 +768,36 @@ def test_the_sheaves_of_motivic_cohomology() -> None:
     assert "ModN (MotivicCohomologyGroup k (1 - w) (2 - w)) 24" in kernel
     names = ("HSheaf k", "HModSheaf k", "MotivicCohomologyGroup k")
     used = [b for b in blocks if any(n in b.statement for n in names)]
-    assert len(used) == 114
+    assert len(used) == 129 + 2  # and the two of the test below
+
+
+def test_rational_and_completed_values_that_are_symbols() -> None:
+    """K-theory in one Adams weight is rational motivic cohomology by the vocabulary; ℚ needs no tensor product; the
+    completed value is lim A/2ⁿ, since a uniquely divisible part of A would survive in A ⊗ ℤ₂ (SPEC §13.40)."""
+    blocks, skipped = L.blocks(DOM, PLAIN)
+    by = {b.key: b.statement for b in blocks}
+    assert by["dfjk_rational_stems_fields"] == (
+        "Nonempty (TensorProduct ℤ ((StablePi k (m + w) w).sections) ℚ ≃+ TensorProduct ℤ "
+        "(MotivicCohomologyGroup k (2 * (-w) - (m - w)) (-w)) ℚ)"
+    )
+    assert by["dfjk_rational_stems_spec_z"].endswith("ℚ ≃+ ℚ)")
+    assert by["ormsby_padic_stem_minus_two"].endswith(
+        "≃+ AdicCompletion (Ideal.span {(2 : ℤ)}) (MotivicCohomologyGroup k 2 (m + 2)))"
+    )
+    # 𝐤𝐪 where 2 is not invertible stays without a statement
+    assert {str(s).split(":")[0] for s in skipped if "pi_kq" in str(s)} == {
+        "rondigs_spec_z_first_stem",
+        "rondigs_char2_first_stem",
+    }
+
+
+def test_the_witt_sheaf_in_characteristic_two() -> None:
+    by = {b.key: b.statement for b in L.blocks(DOM, PLAIN)[0]}
+    assert by["rondigs_eta_periodic_char2"] == (
+        "AbSheaf.Iso (EtaPeriodicPi k m) (BilinearWittSheaf k)"
+    )
+    used = [k for k, s in by.items() if "BilinearWittSheaf" in s]
+    assert used == ["rondigs_eta_periodic_char2"]
 
 
 def test_the_free_sheaf_of_groups_on_a_smash_power() -> None:
@@ -831,7 +857,7 @@ def test_pi_0_is_not_a_group() -> None:
 @pytest.mark.parametrize(("map_kind", "fk"), sorted(MAPS))
 def test_affine_reproduces_the_map(map_kind: str, fk: str) -> None:
     tk = MAPS[(map_kind, fk)][0]
-    # maps of single groups have no formula in n; the stable J-homomorphism has no Lean definition yet
+    # maps of single groups have no formula in n; the stable J-homomorphism starts from n = ∞ alone
     # that of Sp halves the size of the matrices, which is not affine
     if (
         (map_kind, fk) in SINGLE_GROUPS
@@ -1341,3 +1367,24 @@ def test_a_uniform_bound_quantifies_the_base_after_the_number() -> None:
     assert b.statement.endswith(
         "(AbSheaf.tensor (StablePi k s w) (Localization.Away (ringExpChar k : ℤ))) = 0"
     )
+
+
+def test_realization_of_completed_spheres() -> None:
+    """A map rule of Betti realization "after completion at p" is stated on completions of both spheres: there is a
+    map that the completed motivic sphere induces, and each one has the property. At (2, η) the motivic side is
+    completed at η too; the C₂ side is the 2-completion."""
+    by = {b.key: b.statement for b in L.inventory(DOM, PLAIN)[0]}
+    iso = by["dugger_isaksen_iso"]
+    assert iso.startswith(
+        "∀ (C : SphereCompletion ℝ 2) (Z : CircleSpectrum true)"
+    )
+    assert "CircleSpectrum.IsSphereCompletionAt 2 f" in iso
+    assert "(∃ g, IsCompletedC2Stable C f s w g)" in iso
+    assert iso.endswith("Function.Bijective g")
+    assert by["bgi_inj"].startswith("∀ (C : SphereCompletionAtPrimeEta ℝ 2)")
+    assert by["bgi_inj"].endswith("Function.Injective g")
+    over_c = by["gheorghe_isaksen_tau_local_betti"]
+    assert over_c.startswith(
+        "∀ (C : SphereCompletion ℂ 2) (Y : ClassicalSpectrum)"
+    )
+    assert "IsCompletedComplexStable C f s w g" in over_c

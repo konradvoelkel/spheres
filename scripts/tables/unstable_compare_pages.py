@@ -1,9 +1,9 @@
-"""The differentials of `unstable-pages` against those of Baer 2026, and
+"""The differentials of `unadams-pages` against those of Baer 2026, and
 against the orders of the groups known from Toda's method.
 
     python scripts/tables/unstable_compare_pages.py TOP PAGES CHAINS
 
-PAGES is the file that unstable-pages wrote, CHAINS the folder of his archive
+PAGES is the file that unadams-pages wrote, CHAINS the folder of his archive
 proof-chains-76. The bases differ, so the rank of d_r is compared, in each
 place with stem + filtration at most TOP at both ends.
 """

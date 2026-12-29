@@ -204,11 +204,8 @@ def test_skips_carry_a_category() -> None:
     assert "pi1_s1_gm_open" not in sk
     # an open value with a bound has a statement: its bound
     assert not [s for s in REP["skipped"] if s["category"] == "bound"]
-    # a map rule after 2-completion is localized (SPEC §13.19); one after (2, η)-completion is
-    # still a qualifier in words
-    assert sk["dugger_isaksen_iso"]["category"] == "localized"
-    assert sk["dugger_isaksen_iso"]["kind"] == "map_rule"
-    assert sk["bgi_iso"]["category"] == "qualifier"
+    # the Betti realization after completion, at 2 and also at (2, η), is stated on completed spheres
+    assert not {"dugger_isaksen_iso", "bgi_iso"} & set(sk)
     assert "rso_second_stem_kernel" not in sk  # Hmot, by Grayson's complexes
     assert sk["rondigs_char2_first_stem"]["category"] == "symbol"  # KQ: 2
     # a bound that names no number is stated when it is uniform in the base (2026-12-18)

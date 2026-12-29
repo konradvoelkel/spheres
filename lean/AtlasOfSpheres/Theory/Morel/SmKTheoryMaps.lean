@@ -27,8 +27,9 @@ Any perfect field `k`; `smSheafHom` is for any two `UnramifiedDatum`s over it.
 
 ## References
 
-Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: Lemma 1.12 for the sheaves. That `𝐈ⁿ` is
-`K^{MW}_n/h` for `n ≥ 1` is not proved here. The formulation of the maps is ours.
+Morel, _`𝔸¹`-algebraic topology over a field_, manuscript: Lemma 1.12 for the sheaves. That `𝐈¹` is
+`K^{MW}_1/h`, where 2 is invertible, is proved in `FundamentalIdealOne.lean`; for `n ≥ 2` the
+corresponding statement is not proved. The formulation of the maps is ours.
 -/
 
 universe u

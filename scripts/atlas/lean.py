@@ -36,12 +36,15 @@ from .kinds import KINDS
 from .lean_maps import (
     DIVISIBLE_KERNEL,
     completed_map,
+    completed_realization,
+    completed_realization_statement,
     eta_completion_statement,
     eta_on_completion,
     map_rule_atlas,
     map_statement,
 )
 from .lean_terms import (
+    ADICALLY_COMPLETED,
     BASE_ELL,
     BASE_FIELD,
     FOLDER,
@@ -67,7 +70,8 @@ from .lean_terms import (
     paren_arg,
     quantify,
 )
-from .model import Atlas, levels_of
+from .model import Atlas
+from .values import levels_of
 
 BEGIN = "-- ATLAS-STUB-BEGIN: "
 PROOF = "-- ATLAS-PROOF (human-owned below this line)"
@@ -279,6 +283,11 @@ def _value_text(value: Value, ctx: Ctx) -> str:
                 else f"{p}-completion of the sphere"
             )
             out += f"; completed at {p}{' and η' if ctx.eta else ''}: the cell is the homotopy of a {what}, and the statement holds for every one"
+            if (
+                isinstance(value.term, T.Sym)
+                and value.term.id in ADICALLY_COMPLETED
+            ):
+                out += f"; the group of the value is completed {p}-adically"
         elif kind == "completion" and ctx.tensor:
             out += (
                 f"; completed at {p}, in the narrow reading: cell and value are tensored with `ℤ_[{p}]`, stated only for a"
@@ -379,7 +388,7 @@ def entry_block(dom: Domain, e: Entry, symbols: Symbols) -> Block:
     )
 
 
-def _cell_name(t: Mapping[str, int], s: Mapping[str, int]) -> str:
+def cell_name(t: Mapping[str, int], s: Mapping[str, int]) -> str:
     return "_".join(
         f"{n}{v}" if v >= 0 else f"{n}m{-v}"
         for n, v in [*t.items(), *s.items()]
@@ -391,7 +400,7 @@ def table_blocks(
 ) -> list[Block | Skip]:
     out: list[Block | Skip] = []
     for c in tb.cells:
-        key = f"{tb.id}.{_cell_name(c.target, c.source)}"
+        key = f"{tb.id}.{cell_name(c.target, c.source)}"
         try:
             out.append(_table_cell(dom, tb, c, key, symbols))
         except Unexpressible as ex:
@@ -589,6 +598,29 @@ RULE_VALUE = {
 }
 
 
+# a condition on the cells of the spectra with the numbers 1, …, n
+SEVERAL_SPECTRA = re.compile(r"e <= (\d+) and (.+)")
+
+
+def connective_statement(
+    where: re.Match[str], r: Rule, ctx: Ctx
+) -> tuple[list[str], str]:
+    """A vanishing rule about ko, ku and tmf together: the statements about ko and ku. tmf has no Lean definition, so
+    such a rule needs its `lean_weaker` line."""
+    if r.kind != "vanishing" or int(where[1]) != 3:
+        raise Unexpressible(
+            "a statement about several spectra together", "spectrum"
+        )
+    names, _, s = quantify("classical_spectra", f"e == 1 and {where[2]}", ctx)
+    cells = [
+        cell("classical_spectra", "group", {"e": e}, s, ctx) for e in (1, 2)
+    ]
+    return names, " ∧ ".join(
+        iso(lhs, Value("0", "0", T.Zero()), "group", comm, ctx)
+        for lhs, comm in cells
+    )
+
+
 def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
     atlas = dom.atlases[r.atlas]
     kind = atlas.kind
@@ -613,7 +645,11 @@ def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
             "a localized rule has no rendering yet", "localized"
         )
     requires = r.base.requires
-    if r.kind in RULE_VALUE:
+    if kind == "classical_spectra" and (
+        several := SEVERAL_SPECTRA.fullmatch(r.where)
+    ):
+        names, statement = connective_statement(several, r, ctx)
+    elif r.kind in RULE_VALUE:
         names, t, s = quantify(kind, r.where, ctx)
         lhs, comm = cell(kind, level, t, s, ctx)
         lhs = localize(lhs, comm, kind, s, ctx, level)
@@ -668,7 +704,8 @@ def rule_block(dom: Domain, r: Rule, symbols: Symbols) -> Block:
 def map_rule_block(
     dom: Domain, mr: MapRule, qualifier: str | None, symbols: Symbols
 ) -> Block:
-    if qualifier:
+    completed = completed_realization(mr, qualifier)
+    if qualifier and not completed:
         raise Unexpressible(
             f"qualifier {qualifier!r} has no Lean rendering", "qualifier"
         )
@@ -686,9 +723,15 @@ def map_rule_block(
             " closed under (s, w) ↦ (s+1, w+1), so the η-periodization is one there"
         )
     else:
-        statement, binder, names = map_statement(dom, mr, ctx, binder)
+        statement, binder, names = (
+            completed_realization_statement(dom, mr, qualifier, ctx, binder)
+            if completed
+            else map_statement(dom, mr, ctx, binder)
+        )
         if completed_map(dom, mr):
             value += f"; completed at {(mr.localization or {})['at']}"
+        elif completed:
+            value += f"; {qualifier or 'completed at ' + str((mr.localization or {})['at'])}"
     if not mr.title:
         mr = replace(mr, title=f"{mr.property} along the map {mr.map}")
     return Block(
@@ -724,7 +767,11 @@ def _item_blocks(
 ) -> Sequence[Block | Skip]:
     """The statement of an item, or one per cell of a table. Its localization is the first reason to have none."""
     if isinstance(it, MapRule):
-        if not (eta_on_completion(dom, it) or completed_map(dom, it)):
+        if not (
+            eta_on_completion(dom, it)
+            or completed_map(dom, it)
+            or completed_realization(it, qualifier)
+        ):
             _integral(it)
         return [map_rule_block(dom, it, qualifier, symbols)]
     localization(dom, it)

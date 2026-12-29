@@ -38,6 +38,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | Note | What it holds |
 |---|---|
 | [`lean-plan.md`](lean-plan.md) | the plan: what is proved, what comes next and in which order, what is missing in the libraries |
+| [`derivation-certificates.md`](derivation-certificates.md) | derived values as certificates that Lean checks: the kinds, counted, what each needs, the first one (built), and the order of the others |
 | [`lean-missing-statements.md`](lean-missing-statements.md) | the items without a Lean statement: eleven packages in order, and what stays without |
 | [`motivic-cohomology-sheaves.md`](motivic-cohomology-sheaves.md) | three possible Lean definitions of the motivic cohomology sheaves, and why the atlas uses Grayson's |
 | [`conditional-stems.md`](conditional-stems.md) | stable stems from named hypotheses that are not proved in Lean: what this gives; all stems up to 98 and 101, 102, 104 to 106, 108 to 110, 123 and 124 (nine of them only at 2, up to two to five groups), and bounds for the orders at 2 to 127; a first test on six unstable groups; no stem is proved |
@@ -66,6 +67,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`motivic-groups-spin.md`](motivic-groups-spin.md) | the first unstable sheaf of $\operatorname{Spin}_n$ for all $n\geq9$, over fields that contain an algebraically closed subfield of characteristic $0$ |
 | [`motivic-groups-spin-second.md`](motivic-groups-spin-second.md) | the second unstable sheaf of $\operatorname{Spin}_n$ for all $n\geq10$, over the same fields |
 | [`motivic-groups-exceptional-lower.md`](motivic-groups-exceptional-lower.md) | $\pi_3$ and $\pi_4$ of the exceptional groups, $\operatorname{Spin}_7$ and $\operatorname{Spin}_9$ in low weights and in weight $0$, and $\pi_4(\operatorname{Spin}_{10})$ |
+| [`motivic-groups-sp-all-weights.md`](motivic-groups-sp-all-weights.md) | $\pi_{2m+1}$ and $\pi_{2m+2}$ of $\operatorname{Sp}_{2m}$ in all lower weights, over fields of characteristic $0$ that contain an algebraically closed field |
 | [`motivic-groups-grassmannian.md`](motivic-groups-grassmannian.md) | $\pi_i(E_8)$ for $i\leq7$ (the last in positive weights), $\pi_i(E_7)$ for $i\leq5$ $\pi_4(E_6)$, and in positive weights $\pi_6(E_7)$ and $\pi_5(E_6)$, by the affine Grassmannian |
 | [`motivic-groups-e6-f4-next.md`](motivic-groups-e6-f4-next.md) | $\pi_6(E_6)$ and $\pi_5(F_4)$ in positive weights, over fields of characteristic $0$ that contain an algebraically closed field |
 | [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md) | programme 1: $\pi_{n+1}(\operatorname{SL}_n)$ in weights $n+2$ to $n$, and $\pi_{2m+2}(\operatorname{Sp}_{2m})$ in weight $2m+2$ |

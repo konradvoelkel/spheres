@@ -260,7 +260,7 @@ constant; comparisons, also chained; `and`, `or`, `not`; and these functions, `p
 | `adams_m(k)` | Adams' $m(2s)$ for the stem $k=4s-1$, the denominator of $B_{2s}/4s$ (24, 240, 504, 480, 264 for $k=3,7,11,15,19$; J(X) IV); an error for other $k$ and above 2003 | `adamsM k` |
 | `landweber_b(n)` | Landweber's $b_n$ (Ann. of Math. 89, 1969, §2): with $a_n=2^{\theta(n)}$, $\theta(n)=\#\{0<k<n: k\equiv0,1,2,4 \bmod 8\}$, it is $2a_n$, or $4a_n$ for $4\mid n$; for $n\leq2000$ | none |
 | `two_part(n)` | the largest power of 2 dividing $n$ | `twoPart n` |
-| `prime_part(p, n)` | the largest power of $p$ dividing $n$, for $n\neq0$ | none |
+| `prime_part(p, n)` | the largest power of $p$ dividing $n$, for $n\neq0$ | `primePart p n` |
 | `is_prime(n)` | false below 2 | `Nat.Prime (Int.toNat n)` |
 | `factorial(n)` | $n!$, for $0\le n\le1000$ | `factorialZ n` |
 | `gcd24(n)` | $\gcd(n,24)$ | `gcd24 n` |
@@ -570,6 +570,14 @@ without a folder is in the folder last named.
   codegeneracies and does not use them); that its groups are $\pi_i\otimes\mathbb{Z}_\ell$ (the map rule `bousfield_kan_completion` states it); any link to the étale
   homotopy type of schemes.
 
+- **Classical spectra** (`Theory/Stable/Classical/ClassicalSpectrum.lean`): sequential spectra of based spaces for TauCeti's reduced suspension, their homotopy groups for every integer, and `ClassicalSpectrum.SH`, the localization
+  at the maps that are isomorphisms on all of them. **Proved**: the homotopy groups of the sphere spectrum are the stable stems (`stemToSphere_bijective`).
+- **ko and ku** (`ConnectiveK.lean`): the $n$-th space is the space of star homomorphisms from $C(S^n,\mathbb{R})$ to the $n\times n$ matrices over $\mathbb{R}$ or $\mathbb{C}$, that is, of $n$ dimensions split into orthogonal lines with labels in $S^n$ (after Segal). The unit
+  maps and complexification are explicit. **Not proved**: that these are the connective covers of $KO$ and $KU$; any homotopy group.
+- **The $K(1)$-local sphere** (`KOneLocal.lean`): `KOneLocalSphere p` is the type of the reflections of the sphere, in `ClassicalSpectrum.SH`, to the objects that receive only the zero map from every $KU/p$-acyclic object. An object is acyclic if it has only the zero map to
+  $KU/p\vee\Sigma KU/p$, a spectrum made of unitary groups, their loops, an explicit Bott map and a Moore space. A statement is about every such reflection. **Proved**: homotopy groups and unit map do not depend on the reflection. **Not proved**: that one exists
+  (Bousfield); Bott periodicity; that acyclic for cohomology and for homology in $KU/p$ is the same.
+
 #### 5.1.2 $C_2$-equivariant groups
 
 All files are in `Theory/Equivariant/`. $C_2$ is `ℤˣ`; the representation sphere $S^{m+n\sigma}$ is `RepSphere m n`, a unit sphere with $-1$ acting on $n$ coordinates.
@@ -711,6 +719,9 @@ $K^M_2(\mathbb{F}_2(t))$ (proved, `Theory/MilnorWitt/MilnorSymbols.lean`; that i
 - **$\mathbf{GW}$ and $\mathbf{W}$** (`WittSheaves.lean`): `GW k` and `WittSheaf k` are `KMW` in degrees $0$ and $-1$. **Proved** for $2$ invertible: the sections are TauCeti's Grothendieck–Witt and Witt rings (`GW.sectionsEquiv`, `WittSheaf.sectionsEquiv`). **Not proved**: the same in characteristic 2,
   and that the unramified classes are those with zero second residue in the Witt ring. Over a ring that is not a field, `GWSmOverRing` and `WittSheafSmOverRing` are the sheaves of symmetric complexes of §5.1.8, meant for $2$ invertible; that the first is `GWSm` over a perfect field of characteristic $\neq2$
   is the `Prop` `GW00EqGWSm` (`Theory/KTheory/GrothendieckWittSheaf.lean`), neither proved nor assumed.
+- **$\mathbf{W}$ in characteristic 2**: `BilinearWittSheaf k` (`Interface/EtaPeriodic.lean`, `SymmetricBilinearWitt.lean`), the Nisnevich sheaf associated to $U\mapsto W(\Gamma(U))$, where $W(R)$ is the group of the invertible symmetric matrices over $R$ up to change of basis, with $[A\oplus B]=[A]+[B]$, modulo the metabolic
+  forms. It needs neither a perfect field nor $2$ invertible. **Proved**: $W$ is a functor, $[A]+[-A]=0$, and the rank modulo $2$ is defined on it, so $W(R)\neq0$. **Not proved**: that the sheaf is `WittSheafSm` or `WittSheafSmOverRing` where those are meant, that its sections over a field $F$ are $W(F)$,
+  and that over an imperfect field of characteristic 2 it is the unramified Witt sheaf of the source (Röndigs, arXiv 2610.03069v2, Proposition 4.7).
 - **`GWtilde k`** (`GWtilde.lean`) is $\operatorname{GW}(k)\times_{k^\times/k^{\times2}}k^\times$, with its exact sequence proved. That it is $[\mathbb{P}^1,\mathbb{P}^1]$ is what the statements say.
 - **`kmwToKM`** (`MilnorWittComparison.lean`) is the map $\mathbf{K}^{MW}_n\to\mathbf{K}^M_n$. **Not proved**: that it is an epimorphism of sheaves with kernel $\eta\mathbf{K}^{MW}_{n+1}$.
 - **Objects of their own beside `KM`**, in no statement: the sheaf of symbols `KMSymbols`; the symbols up to pointwise vanishing `KMPointwise` (`MilnorPointwise.lean`); improved K-theory after Gabber and Kerz `KMImproved` (`MilnorImproved.lean`). The map
@@ -760,6 +771,8 @@ The maps are in `Interface/Maps.lean`, the constructions in `Theory/Realization/
   (`c2Val_circle`, `c2Val_sign`), which the stable maps need.
 - **Not proved**: that the maps are induced by a realization functor on the unstable or stable homotopy categories, with the signs that the order of the loop coordinates brings; their naturality; that they commute with the stabilizations; that `motivicComplexSet` is `motivicComplex` on the underlying sets; how another choice of coordinates changes the maps of $\operatorname{Spin}_n$ and $G_2$; that $\operatorname{Sp}_{2n}(\mathbb{C})$ and $G_2(\mathbb{C})$ have the homotopy type of their compact groups, and $\operatorname{Spin}_n(\mathbb{C})$ that of the covering of $\operatorname{SO}(n)$; that the maps of $\operatorname{SL}_2$ and $S^{3,2}$ agree. No
   statement about them is proved. A first step to a functor $\operatorname{SH}(\mathbb{R})\to\operatorname{SH}(C_2)$ is in `BettiRealization.lean`, on presheaves only (decision 38 (a) of `research/lean-plan.md`).
+
+- **After completion** (`SpectrumRealization.lean`, `TwoCircleHomotopy.lean`, `CompletedRealization.lean`): a rule that holds "after completion at $p$" is about a map $\pi_{s,w}(\mathbb{S}^\wedge)\to\pi(T)$ with $T$ a completion of the classical or the $C_2$-equivariant sphere. A completion of the topological sphere is a spectrum of spaces with a map from the sphere that gives its homotopy groups after $\otimes\,\mathbb{Z}_p$. The map of the rule is read through the right adjoint of realization: the motivic spectrum $G(T)$, whose spaces are the mapping spaces into the levels of $T$, and every $g$ that some map $u\colon\mathbb{S}^\wedge\to G(T)$ under the sphere induces. The statement says that there is such a $g$ and that each one has the property, for all completions on both sides. The $\pi_{s,w}$ of the $C_2$ sphere so built is the stem `C2StablePi s w` (proved). At $(2,\eta)$ the motivic sphere is completed at $2$ and $\eta$, and the $C_2$ sphere at $2$: $\eta$ is nilpotent on the underlying spectrum and acts by $\pm2$ on the geometric fixed points, so a $C_2$-spectrum on which $\eta$ is invertible has $2$ invertible, and a $2$-complete one is $\eta$-complete (our argument). **Not proved**: that $G$ is right adjoint to a realization functor; that a $u$, or a completion of either sphere, exists; that $g$ is `complexStable` or `c2StableRealization` on the classes from the uncompleted sphere.
 
 #### 5.1.10 Hypotheses on the base field
 
@@ -852,7 +865,7 @@ The list with what a faithful statement needs: `research/lean-weaker-statements.
 - A group: $\mathbb{Z}$ is `ℤ`, $\mathbb{Z}/n$ `ZMod n`, a sum `×`, $0$ `Unit`, $A/n$ `ModN A n`, an extension $A.B$ `IsExtension` (`IsExtension'` where the group is not known to be commutative). A sheaf: `ZSheaf`, `AbSheaf.sum`, `AbSheaf.modN`, `AbSheaf.IsExtension`,
   `ZeroSheaf`; a group or a cell of an atlas without sheaves inside a sheaf is the constant sheaf `AbSheaf.const`. The statement is the existence of an isomorphism, `Nonempty (… ≃+ …)` or `AbSheaf.Iso`; it names no generator. The
   `extension` field of a value is for display and is in no statement.
-- A symbol is read by level: over a field, at the level of sections, `(KMW k n).sections` (`SHEAF_SECTIONS_LEAN`), at the level of sheaves `KMWSm k n` (`SHEAF_LEAN`), and $\mathbf{GW}$, $\mathbf{W}$ over a base in `NOT_A_FIELD` as the `OverRing` sheaves.
+- A symbol is read by level: over a field, at the level of sections, `(KMW k n).sections` (`SHEAF_SECTIONS_LEAN`), at the level of sheaves `KMWSm k n` (`SHEAF_LEAN`), and $\mathbf{GW}$, $\mathbf{W}$ over a base in `NOT_A_FIELD` as the `OverRing` sheaves. $\mathbf{W}$ at the level of sheaves in characteristic 2 is `BilinearWittSheaf k`.
 - **Level** of an unstable motivic cell (§5.1.5): from the least degree $a-b$ the item allows, exact for a cell, for a family or rule the least over the integer points of a sample box that satisfy its hypotheses (if the sample misleads, `omega` fails and the file does not compile). Below the abelian level the cell is compared with
   the underlying sheaf of groups or sets of the value (`AbSheaf.toGrp`, `AbSheaf.toSet`), and an extension has no statement.
 - $\pi_0$ is not a group: a variable $i$ carries `[NeZero i]`. For $a=b$ the value $0$ of a $C_2$ cell is `Subsingleton`.
@@ -861,11 +874,11 @@ The list with what a faithful statement needs: `research/lean-weaker-statements.
 - **$\mathbf{P}_n$** (Du) is rendered the same way with `FA1GmSmash k n`. The statement also says that $\KMW_n$ is the abelianization of the cell (`GrpSheaf.HasAbelianization`) and that its nilpotence class is $2$ for even $n$ and $3$ for odd $n$ (`GrpSheaf.HasClass`). It does not say what the
   terms of the lower central series are.
 - **$\mathbf{KQ}$, $\mathbf{kq}$**: `pi_f0KQ` and `pi_kq` are `PiF0KQ` and `PiKQ`, without a rendering where $2$ is not invertible (`TWO_NOT_INVERTIBLE`: $\operatorname{Spec}\mathbb{Z}$, characteristic 2). The two items there (Röndigs, arXiv 2610.03069v2) take $\mathbf{KQ}$ from Calmès–Harpaz–Nardin, built on homotopy
-  symmetric forms (his §4, first sentence, and the proof of Proposition 4.6); ours has the symmetric forms of Schlichting's complexes, and that the two agree there is a theorem we do not have.
+  symmetric forms (his §4, first sentence, and the proof of Proposition 4.6); ours has the symmetric forms of Schlichting's complexes, which are not known here to agree with them. A hypothesis "let $E$ be this spectrum" would need its definition, and without it the name would be a placeholder.
 
 **Bases, families, rules.**
 - A base becomes hypotheses on $k$; $\mathbb{F}_q$ carries `ringChar k ≠ 2` ($q$ is odd). A requirement without a Lean rendering leaves the item without a statement (category `requirement`) instead of being dropped.
-- Families and rules are quantified over their parameters, with `where` as a hypothesis. `adams_m`, `two_part`, `factorial`, `gcd24` are `adamsM`, `twoPart`, `factorialZ`, `gcd24`; another function has no statement (category `expression`).
+- Families and rules are quantified over their parameters, with `where` as a hypothesis. `adams_m`, `two_part`, `factorial`, `gcd24`, `prime_part` are `adamsM`, `twoPart`, `factorialZ`, `gcd24`, `primePart`; another function has no statement (category `expression`).
 - A vanishing rule states the value $0$ on its region; an isomorphism rule the isomorphism of two cells. **Exponent** and **direct-sum rules**: §2.4.1, §2.4.2; at the level of sheaves a direct-sum rule has no statement, and an exponent rule only with an unnamed bound.
 - **Map rules** state one property of the map: bijective, injective, surjective, split surjective (with a uniquely divisible kernel, `UniquelyDivisible`, where the text says so: `lean_maps.DIVISIBLE_KERNEL`), non-zero, image contained in $nB$, or a completion (the map induces $A\otimes\mathbb{Z}_\ell\cong B$). A map out of a cell that may be only a set (`motivicStabSet`, `motivicComplexSet`, `c2Stab`, the maps between split groups) is a function and is stated only as bijective, injective or surjective. A rule with a qualifier, or with a
   map that has no Lean definition between its cells, has no statement (categories `qualifier`, `map`).
@@ -876,14 +889,15 @@ The list with what a faithful statement needs: `research/lean-weaker-statements.
   absent (rationalized) or prime to $N$ (inverted); anything else has no statement (category `localized`). A variable $i$ carries `[Nontrivial (Fin i)]`, so that the group is commutative; $i=1$ drops out. `ℤ_[p]` needs `Fact p.Prime`: mathlib has 2 and 3, `Interface/Values.lean` the primes 5 to 19, `FACT_PRIMES` lists them.
 - **Motivic atlases, primes inverted or rationalized** (`TENSOR_KINDS`: stable, unstable, η-periodic, the split groups, over a field): tensor products, whatever the group, since $F[1/N]=F\otimes\mathbb{Z}[1/N]$ for every sheaf of abelian groups. Cell and value are tensored with `Localization.Away (ringExpChar k : ℤ)` for the characteristic (the exponential characteristic, 1 in characteristic 0, so that nothing is inverted there), with `Localization.Away (N : ℤ)` for fixed primes, or with `ℚ`; for sheaves by
   `AbSheaf.tensor`, the sheaf associated to $U\mapsto F(U)\otimes A$ (`Theory/Motivic/LocalizedSheaves.lean`). The value $0$ stays $0$, and an extension stays one ($A$ is flat); an extension inside a
-  value of sheaves is a sheaf bound by the statement, between the localized ends.
+  value of sheaves is a sheaf bound by the statement, between the localized ends. The value $\mathbb{Q}$ is `ℚ`. `KadamsQ i j`, the Adams weight $i$ piece of $K_j\otimes\mathbb{Q}$, is by the vocabulary the rational motivic cohomology $H^{2i-j}(-,\mathbb{Q}(i))$: `MotivicCohomologyGroup k (2i-j) i` tensored with `ℚ` (§5.1.3), over a field only; the Adams
+  operations are not defined.
 - **Stable motivic, completed at $\ell$** (§13.29) is not a tensor product. The statement is about `(CompletedStablePi k S s w).sections` for every `S : SphereCompletion k ℓ`; that one exists is not proved. $\mathbb{Z}$ is read as `ℤ_[ℓ]`, $\mathbb{Z}/n$ needs $n$ a power of $\ell$, and a quotient $A/n$ of a symbol is read as it
-  stands (it is the same before and after the completion). Vanishing rules and `nonzero` bounds are stated the same way; a base rule compares the cells of two completions, one over each field. **At $\ell$ and $\eta$**, with `SphereCompletionAtPrimeEta k ℓ`, only the value $0$ and the comparison of two cells: $\pi_{0,0}$ of that completion is not $\mathbb{Z}_\ell$.
+  stands (it is the same before and after the completion). A motivic cohomology group is completed $\ell$-adically, $\lim A/\ell^n$ (`AdicCompletion`), not tensored with $\mathbb{Z}_\ell$, because it can have uniquely divisible parts. Vanishing rules and `nonzero` bounds are stated the same way; a base rule compares the cells of two completions, one over each field. **At $\ell$ and $\eta$**, with `SphereCompletionAtPrimeEta k ℓ`, only the value $0$ and the comparison of two cells: $\pi_{0,0}$ of that completion is not $\mathbb{Z}_\ell$.
 - **Unstable motivic, completed at $p$**, is read narrowly (decision 32 (a) of `research/lean-plan.md`): `AbSheaf.tensor F ℤ_[p]` is isomorphic to `AbSheaf.tensor V ℤ_[p]`, and only for a value $V$ that is a finite $p$-group. Since $\mathbb{Z}_{(p)}\to\mathbb{Z}_p$ is faithfully flat this says that $F\otimes\mathbb{Z}_{(p)}$, the
   $p$-primary part of a torsion sheaf, is $V$; it says nothing about a completion of $F$ ($F\otimes\mathbb{Z}_p$ is one only for finitely generated $F$). A completion of sheaves may later replace it, with this reading as a lemma.
 - **"Rationally 0" on a sheaf of groups** is `GrpSheaf.IsLocallyTorsion`, every section locally of finite order (decision 36: the reading until a rationalization of sheaves of groups exists; the docstring of the statement marks it). On abelian sheaves it is $F\otimes\mathbb{Q}=0$ (proved, `LocallyTorsion.lean`). A localized rule whose range has cells of several levels is cut in the
   data, one rule per range (decision 35 (b)); the generator does not split a range.
-- **Without a statement**: a completed value in which a symbol stands alone; a value other than $0$ completed at $\ell$ and $\eta$; the rationalization of a sheaf of sets, and of a sheaf of groups with a value other than $0$; any other localized item; localized rules other than vanishing rules, base rules at a completion and exponent rules with an unnamed bound; localized map rules, except two kinds: a map completed at $p$ between two cells of `LOCALIZED_KINDS`, stated for `localizedHom ℤ_[p] f`, that is $f\otimes\mathbb{Z}_p$; and the η-periodization completed at $p$ (§13.19), which is stated as the bijectivity of
+- **Without a statement**: a completed value in which a symbol other than motivic cohomology stands alone; a value other than $0$ completed at $\ell$ and $\eta$; the rationalization of a sheaf of sets, and of a sheaf of groups with a value other than $0$; any other localized item; localized rules other than vanishing rules, base rules at a completion and exponent rules with an unnamed bound; localized map rules, except two kinds: a map completed at $p$ between two cells of `LOCALIZED_KINDS`, stated for `localizedHom ℤ_[p] f`, that is $f\otimes\mathbb{Z}_p$; and the η-periodization completed at $p$ (§13.19), which is stated as the bijectivity of
   `completedEta` on a region closed under $\eta$. Among those left out are the realizations to the completed $C_2$-stems: `C2CompletedStablePi` belongs to the second model (§5.1.2) and no realization of completed spheres leads to it.
 - $\pi^s_m[1/2]$ and $\pi^s_m[1/p]$ for the characteristic $p$ are symbols of values, `TensorProduct ℤ (StableStem m) (Localization.Away (2 : ℤ))`.
 
@@ -1008,7 +1022,7 @@ target's own value.
 data/atlas.yaml        the data; README.md: the sources behind some tables; data/ext/: the large Ext tables, README.md: how each was made
 schema/                the JSON schema of the data
 scripts/               Python: validate_atlas, fmt_atlas, build_browser_data, sync_lean_stubs, apply_contribution, …
-  atlas/               the library: loader, checks, findings, kinds, expr, terms, domain, model, candidates, lean*, contrib
+  atlas/               the library: loader, checks, findings, kinds, expr, terms, domain, engine, model, candidates, lean*, contrib
   tables/, stems/      the programs that write data/ext/; the arguments on the stable stems (scripts/README.md)
   leads/, literature/  the search for new papers; the tools of the literature campaign (its data are not in git)
 service/               the write path (§14): web, mod, publish, store, drafting; dev and fake_claude for local use
@@ -1806,7 +1820,7 @@ The stable groups (the unions over $n$) are a row of the atlases of §13.34, not
 - **Bound.** At the prime 2 the order of a stem is at most 2 to the number of its classes, where the spectral sequence converges (cited). A value that is larger is an error (**E103**). The bound is shown on cells without a value and used only in the stems
   a table has completely (`complete_to_stem` in the file). E103 takes its numbers from the large table: classically the classes left after d₂, from stem 91 on the bounds below; over ℂ all classes in the weight.
 - **The tables**, how they are made, what they hold and how they are checked: `data/ext/README.md`, "What the tables hold".
-- **Programs.** `/tools/#our-program` (`cmot`), `/tools/#algebraic-novikov` (`algnov`), `/tools/#odd-primes` (`oddnov`) and `/tools/#unstable` (`unstable-ext`); the first two with the measured cost from `data/ext/cmot-timing.json` and `algnov-timing.json`; the general method is at `/ext/#method`.
+- **Programs.** `/tools/#our-program` (`cmot`), `/tools/#algebraic-novikov` (`algnov`), `/tools/#odd-primes` (`oddnov`) and `/tools/#unstable` (`unadams`); the first two with the measured cost from `data/ext/cmot-timing.json` and `algnov-timing.json`; the general method is at `/ext/#method`.
 - **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/mod-tau/`, `/ext/large/`, `/ext/motivic-r/`, `/ext/c2/`, `/ext/c2/tables/`, `/ext/odd/`, and a section on the page of every stem that has a bound. The two charts are drawn from the large table up to stem 95, in three
   parts, and link each class to its line below; the text says everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The classical chart shows Adams's edge as grey steps (`edgeStem`). The tables to $t\le60$ of `scripts/tables/ext_motivic.py` are an independent check, for E103 and as downloads.
 - **What follows from the cofibre of τ.** The rules and their proofs, ours and unrefereed: `research/tau-multiples.md` (differentials on τ-multiples), `research/hidden-extensions.md`, `research/stems-procedure.md`, `research/tau-extensions.md`.
@@ -1848,7 +1862,7 @@ The atlases of spectra other than the sphere stand under a heading of their own,
 - **The $K(1)$-local sphere** $L_{K(1)}\mathbb{S}$ is not $L_{E(1)}\mathbb{S}$, which is not in the atlas: in degrees $0,-1,-2$ the first has $\mathbb{Z}_p$ (at 2 also $\mathbb{Z}/2$), $\mathbb{Z}_p$, $0$ and the second $\mathbb{Z}_{(p)}$ (at 2 also $\mathbb{Z}/2$), $0$, $\mathbb{Q}/\mathbb{Z}_{(p)}$. The other groups agree. The values are
   families over all degrees, negative ones too, and those at odd primes families over $p$; the infinite groups are the table `k1_free_degrees`. They stand over the base `integral` without a localization, since the spectrum is $p$-complete itself: `kinds.complete_at` gives the prime, and E035 allows $\mathbb{Z}_p$ there. The tests compute the orders again from the fibre sequence with $\psi^r-1$ on KO.
 - **Maps.** One map kind per unit map (`unit_ko`, `unit_ku`, `unit_tmf`, `unit_k1_p`), because a map kind has one target per atlas; `complexification` (ko → ku) and `tmf_to_ko` stay within the atlas and are defined on one row. Every map rule has a source. The rules of a unit map say where it is an isomorphism, onto, split onto or not zero. The last gives a constraint, that the stem is not zero there, and never a value. The unit map to $L_{K(1)}\mathbb{S}$ is split onto in degrees $k\geq2$, and $k\geq1$ at odd primes: its target is the $v_1$-periodic part of the stem. The page of a stem $k\geq2$ names that part at 2, 3, 5 and 7 (`groups.mjs: periodicHtml`).
-- **Lean.** These spectra have no definition in Lean, so their items have no statement (category `spectrum`).
+- **Lean.** ko, ku and the $K(1)$-local sphere are defined (§5.1.1); the rule `spectra_connective` is stated for ko and ku only and says so. tmf has no definition in Lean, so its items have no statement (category `spectrum`).
 - **The site.** The console has a row "Spectra" under the groups; the sign is that of the stable spheres. Names of rows are in small letters everywhere, since KO, KU and TMF are other spectra. `signs.isSphereAtlas` says which atlases the site counts as atlases of spheres.
 - **Over a field**: §13.62. Not built: the covers. Those of KGL are shifts of kgl, so a rule; for KQ rows or pages is open (K3).
 
@@ -2272,7 +2286,10 @@ symbol := a name from vocabularies.sheaves or .symbols, with its indices (intege
 After validation the plain data is built once into frozen dataclasses (`scripts/atlas/domain.py`): `Domain` with `AtlasDef`, `Base`, `MapDef`, the items `Entry`, `Table` with
 `TableCell`, `Family`, `Rule`, `MapRule`, `Note`, `Erratum`, and their parts `Value` (holding a term), `Citation`, `Verification`, `BaseUse`. Building them checks the invariants that
 the validator has already established (ids unique, references resolved, indices in the kind's domain); a failure there means that the validator missed something. The
-Lean files are rendered from this domain. The engine that expands and ranks cells (`model.py`, `candidates.py`) still works on the plain data; it moves with §15.6.
+Lean files are rendered from this domain, and the engine that expands, transports and ranks values (`engine.py`, with `sequences.py`) works on it.
+
+The validator needs the engine before those invariants are established. For it `Records` builds the same dataclasses one by one, when they are asked for, without the checks; `Atlas`
+(`model.py`) is the engine on such records, together with the plain data by id.
 
 ### 15.4 Contracts
 
@@ -2320,15 +2337,20 @@ bounds states its bounds; one without is counted as open, not as missing (§5.7)
 - **No statement**: each item or table cell without one is reported with its reason and a category (`lean_terms.SKIP_CATEGORIES`), on `/lean/` too.
 - `sync_lean_stubs.py --check` compares data and files, `lake build` checks the statements, `--status-from-lean` audits their axioms (§5.3). Counts are in `STATUS.md`.
 
-### 15.6 Derivations are data, and Lean checks them (not built: M9 in `TODO.md`)
+### 15.6 Derivations are data, and Lean checks them
 
-The plan: the engine (`model.candidates`, `resolve`, transport) moves onto the typed domain and returns **derivations**: a conclusion (cell, base, level, term, status, verification) and how
-it was reached (`entry`, `table`, `family_instance`, `rule_vanishing`, `rule_iso`, `normalize`, `evaluate`, `transport`) from which premises (item ids, parameter values, the map rule used).
-The site's "why" and the Lean output render the same derivation. In Lean a cited item is a theorem that may still rest on `sorry`; every derived value becomes a theorem **proved from** the
-cited ones without a new `sorry`, so the axiom audit tells "cited" from "derived from cited X, Y", and `lake build` fails if the Python engine derives something its premises do not give. The same
-build is to check the expression language: `decide` evaluates each `where` condition on the window's cells, and the lists must equal Python's. Until then only the tests of §15.4 compare the two.
+A **certificate** says how the engine reached a derived value: the cited claims it started from, the step, the conclusion. The engine finds it, Lean checks it. The check is a Boolean
+function that the kernel evaluates (`decide +kernel`, never `native_decide`), with a theorem without `sorry`: *if the cited claims hold and the certificate passes, the derived claims hold.*
+The cited claims are hypotheses of that theorem. A second theorem takes them from the statements of the atlas and rests on whatever `sorry` those still have.
 
-This would not prove any $\mathbb{A}^1$-homotopy theory.
+- **Built**: the isomorphism rule `classical_hopf_iso` ($\pi_i(S^2)\cong\pi_i(S^3)$, $i\geq3$). `scripts/derivation_certificates.py --write` writes `lean/AtlasOfSpheres/Derived/HopfIsomorphism.lean`
+  from the engine's candidates; without an option it compares. The check is in `Theory/Derivations/IsomorphismRule.lean`. `tests/test_derivation_certificates.py` compares the file with the
+  engine, and with `LEAN=1` gives Lean certificates with one thing wrong, which it must refuse.
+- **Built**: one lemma for each value of the items in the program's `BATCH` (proved families and vanishing rules over the classical spheres), in `Derived/ClassicalValues.lean`: the statement of the item at its numbers, without `sorry`.
+  $\pi_0$ is not a group and has none.
+- **Not built**: the other values. `research/derivation-certificates.md` has the kinds, what each needs and the order; `--counts` counts them.
+- **What a certificate does not say**: that a cited claim is true; that the Lean statement says what the source says; that the site shows the right one of several values (`resolve`), or its
+  status and verification level. These are not statements about homotopy groups, and tests cover them (§15.4). Open values with bounds have no certificate.
 
 ### 15.7 Codes
 
@@ -2337,7 +2359,7 @@ All codes with one line each are in `scripts/atlas/findings.py`; §3.1 sorts the
 
 ### 15.8 Milestones M5–M9
 
-M5 (code quality), M6 (value terms), M7 (typed domain and contracts) and M8 (Lean for all items) are done; M9 is §15.6. *Done when* `lake build` passes with no `sorry` outside cited items.
+M5 (code quality), M6 (value terms), M7 (typed domain and contracts) and M8 (Lean for all items) are done. M9 is §15.6: the engine works on the typed domain and one kind has certificates. *Done when* `lake build` passes with no `sorry` outside cited items.
 
 ---
 

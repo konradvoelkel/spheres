@@ -62,7 +62,8 @@ from atlas.kinds import (
     transform,
 )
 from atlas.loader import load_plain
-from atlas.model import Atlas, levels_of
+from atlas.model import Atlas
+from atlas.values import levels_of
 from validate_atlas import validate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -889,9 +890,9 @@ def build(
         ],
         "sequences": [
             {
-                **q.item,
+                **A.sequences[q.id],
                 "places": len(q.exact),
-                "tex": sequence_tex(A, q.item),
+                "tex": sequence_tex(A, A.sequences[q.id]),
             }
             for q in A.exact_sequences().all
         ],

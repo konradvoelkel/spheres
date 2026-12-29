@@ -11,7 +11,8 @@ from typing import Any
 from .expr import ExprError
 from .findings import ITEM_LISTS, Finding, Findings, Path, items
 from .kinds import KINDS, MAPS
-from .model import Atlas, levels_of
+from .model import Atlas
+from .values import levels_of
 
 # What an item can name: the code of a finding about an unknown one, and where `Atlas` has the known ones.
 NAMED = {

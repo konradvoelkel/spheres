@@ -407,7 +407,7 @@ For $(24,40)$ the orders make $0\to\pi^s_{17}\to\pi^s_{41}(P_{24})\to\pi^s_{41}(
 
 ## 21. The $E_2$ page by a program of our own (2026-12-28)
 
-`programs/unstable-ext`, in Rust: $E_2$ of all spheres at once with $E$, $H$, $P$ and all compositions. It does not use the lambda algebra, on which Baer's program and our Python script rest, but a minimal resolution of each sphere in the category of unstable modules (how: `programs/unstable-ext/README.md`).
+`programs/unadams`, in Rust: $E_2$ of all spheres at once with $E$, $H$, $P$ and all compositions. It does not use the lambda algebra, on which Baer's program and our Python script rest, but a minimal resolution of each sphere in the category of unstable modules (how: `programs/unadams/README.md`).
 
 **The whole range of Baer's $E_2$ page takes 42 seconds and 0.4 GB** on 16 threads (8 cores, no other work on the machine). For the same step his README gives about 6 hours to 76 on a laptop, and 3.2 minutes to 70.
 
@@ -446,12 +446,12 @@ Equal ranks do not prove that there is one isomorphism of all pages that respect
 
 ## 22. The differentials by our own rules (2026-12-28)
 
-`unstable-ext --moore` computes the map from the odd spheres to Ext of $S/2$, and a second program in the same folder, `unstable-pages`, the differentials $d_2$ to $d_8$ of all spheres to stem + filtration 76. The rules are Baer's: naturality for $E$, $H$, $P$ and the map to $S/2$, and the Leibniz rule for compositions (`programs/unstable-ext/README.md` has them in full). His differentials are not an input.
+`unadams --moore` computes the map from the odd spheres to Ext of $S/2$, and a second program in the same folder, `unadams-pages`, the differentials $d_2$ to $d_8$ of all spheres to stem + filtration 76. The rules are Baer's: naturality for $E$, $H$, $P$ and the map to $S/2$, and the Leibniz rule for compositions (`programs/unadams/README.md` has them in full). His differentials are not an input.
 
 **What is taken from others.**
 
 - *The stable differentials* of the sphere and of $S/2$: Lin, Wang and Xu, *Machine proofs for Adams differentials and extension problems among CW spectra*, the data set (Zenodo 14875701, CC BY 4.0). `scripts/stems/unstable_input.py` translates them. Their classes are monomials; which of our classes a generator is, follows from their relations. Of 191 generators to 76, 24 keep more than one choice; a fact is then used only if it holds for each choice, which weakens what is known of 2 of 1,379 classes.
-- *The Leibniz rule* $d_r(x\circ Ey)=d_r(x)\circ y+x\circ d_r(Ey)$ for $x$ on $S^n$ in stem $s$ and $y$ on $S^{n+s-1}$: Proposition `prop:leibniz` of Baer 2026, which cites Bousfield and Kan (1973) and Ivanov, Mikhailov and Wu (2018). We have not read the proofs there. We use it only if $x$ and $y$ live to $E_r$. The other Leibniz rule, that of `research/stems-procedure.md` §11, is not used.
+- *The Leibniz rule* $d_r(x\circ Ey)=d_r(x)\circ y+x\circ d_r(Ey)$ for $x$ on $S^n$ in stem $s$ and $y$ on $S^{n+s-1}$: Proposition `prop:leibniz` of Baer 2026, which cites Bousfield and Kan (1973) and Ivanov, Mikhailov and Wu (2018). The proof of Ivanov, Mikhailov and Wu is read in §25. We use it only if $x$ and $y$ live to $E_r$. The other Leibniz rule, that of `research/stems-procedure.md` §11, is not used.
 - *That the map to $S/2$ is one of spectral sequences* (Mahowald; Theorem `thm:mah` there). Our algebraic map is computed from the resolutions; to 76 it is 0 on double suspensions (26,421 classes) and, where $H$ is not 0 stably (1,288 classes), its top cell is $H$.
 
 **The map to $S/2$ against Baer's.** The ranks agree with his `C2.csv` in all but nine places. In six of them our map is not 0 on the class of Hopf invariant one in stem $2^k-1$, whose image has filtration 0; his file leaves these out. The other three are $(5,52,8)$, $(7,54,8)$ and $(15,62,8)$, all with image in stem 49, filtration 7 of $S/2$. There his file has no row, so his map is read as 0. But by his own `H.csv` and `E.csv` a class in each has a Hopf invariant that is not 0 stably, and the top cell of the map is the stable $H$. So rows seem to be missing in his file. His proof chains use the 0 in three places: for $d_2$ and $d_5$ on $(5,52,8)$ and for $d_2$ on $(7,54,8)$. No result of ours depends on it (§23).
@@ -482,7 +482,7 @@ A rank of his counts as decided only if no open differential of an earlier page 
 
 ## 23. The groups of the atlas from our own pages (2026-12-28)
 
-The scripts of §§7 to 14 start from the classes and differentials of `programs/unstable-ext`. `scripts/stems/unstable_own.py` reads them; Baer's archive can be given in their place, for comparison. The tables go to stem + filtration 84, because in high filtration the targets from the stems 46 to 51 lie beyond 76. That takes 19 minutes for $E_2$ and the compositions and 5 for the differentials.
+The scripts of §§7 to 14 start from the classes and differentials of `programs/unadams`. `scripts/stems/unstable_own.py` reads them; Baer's archive can be given in their place, for comparison. The tables go to stem + filtration 84, because in high filtration the targets from the stems 46 to 51 lie beyond 76. That takes 19 minutes for $E_2$ and the compositions and 5 for the differentials.
 
 **Result.** Every group and every order in the tables that rest on these scripts comes out as before, or is untouched; none is contradicted. `scripts/tables/unstable_compare_sources.py` compares the dimensions, the ranks of $h_0$, $E$, $H$, $P$ and the bounds for the orders in each cell.
 
@@ -508,7 +508,7 @@ The 37 groups are those that the test names in `OTHERWISE`. For each of them the
 
 **The neighbour program** (`unstable_neighbours.py`) with the same known groups: no known group is excluded from either source, and no cell with one group left has another one from the other source. One group is left in 853 cells from our pages, in 821 from Baer's. In $(10,37)$, $(11,37)$ and $(14,35)$ only his page settles it, because this program does not use the decisions about $(10,38,10)$ and $(14,36,7)$ above.
 
-**The three rows** that seem to be missing in Baer's map to $S/2$, $(5,52,8)$, $(7,54,8)$ and $(15,62,8)$: `unstable-pages` was run to 76 with these rows taken out of our map as well. The output is the same line by line. So no differential of ours depends on them, in either direction.
+**The three rows** that seem to be missing in Baer's map to $S/2$, $(5,52,8)$, $(7,54,8)$ and $(15,62,8)$: `unadams-pages` was run to 76 with these rows taken out of our map as well. The output is the same line by line. So no differential of ours depends on them, in either direction.
 
 **Seven new groups.** Our pages decide more than Baer's near the stem 49, and the propagation then gives seven groups that the atlas did not have:
 
@@ -536,14 +536,14 @@ By another instance of Claude than the one that wrote §23, with a helper that g
 
 **$(10,43)$ rests on naturality alone.** Baer's page determines a $d_4$ on $(9,44,9)$; its image under $E$ kills the one open class, in $(10,43,13)$. No rule for compositions and nothing beyond stem + filtration 76 is used. The differential on $(9,44,9)$ itself was not derived again.
 
-**The other six rest on two places that Baer leaves open.** Each of their pages differs from his by one class. Let $x$ be the class of $(7,50,6)$ and $p$ the one of $(9,49,7)$. `unstable-pages --naturality-only` leaves $d_3x$ and $d_3p$ open (values $0$ or not). With the Leibniz rule for compositions of §22 (Baer's Proposition `prop:leibniz`, not the generalised rule of `stems-procedure.md`) both are decided, through the permanent class $\bar\kappa$:
+**The other six rest on two places that Baer leaves open.** Each of their pages differs from his by one class. Let $x$ be the class of $(7,50,6)$ and $p$ the one of $(9,49,7)$. `unadams-pages --naturality-only` leaves $d_3x$ and $d_3p$ open (values $0$ or not). With the Leibniz rule for compositions of §22 (Baer's Proposition `prop:leibniz`, not the generalised rule of `stems-procedure.md`) both are decided, through the permanent class $\bar\kappa$:
 
-- **$d_3x\neq0$.** (1) The stable $d_3$ on the class of $(67,9)$ is not $0$ (Lin, Wang and Xu). (2) By naturality the $d_3$ of the class $w$ of $(8,67,9)$ over it is one of two classes of $(8,66,12)$. (3) $d_3(\nu_5\circ w)$ is then the same for both. (4) On $E_2$, $E^2(\nu_5\circ w)=x\circ\bar\kappa$, and its $d_3$ is $b\circ\bar\kappa\neq0$ for a class $b$ of $(7,49,9)$. (5) As $d_3(x\circ\bar\kappa)=d_3x\circ\bar\kappa$, $d_3x\neq0$.
+- **$d_3x\neq0$.** (1) The stable $d_3$ on the class of $(67,9)$ is not $0$ (Lin, Wang and Xu). (2) By naturality the $d_3$ of the class $w$ of $(8,67,9)$ over it is one of two classes of $(8,66,12)$. (3) $\nu_7\circ E^2(d_3w)$ is then the same for both. (4) On $E_2$, $\nu_7\circ E^2w=x\circ\bar\kappa$, and its $d_3$ is $\nu_7\circ E^2(d_3w)=b\circ\bar\kappa\neq0$ for a class $b$ of $(7,49,9)$. (5) As $d_3(x\circ\bar\kappa)=d_3x\circ\bar\kappa$, $d_3x\neq0$.
 - **$d_3p=0$.** $p\circ\bar\kappa$ survives to $E_7$ by naturality alone. So $d_3p\circ\bar\kappa=0$, while the one other value $m$ of $d_3p$ has $m\circ\bar\kappa\neq0$ in $(9,68,14)$.
 
 With these two facts the orders and the extensions follow from the page. Where $d_3x=0$, the group in $(7,50)$ would be $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$; where $d_3p\neq0$, the group in $(9,49)$ would be $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$.
 
-**The inputs.** For all seven: $E_2$ with $E$, $H$ and compositions, and the differentials (our programs; Baer's ranks agree to 76). For the six besides: **products and $E$ beyond stem + filtration 76** (computed a second time, below); the stable $d_3$ on $(67,9)$; the Leibniz rule, whose proof we have not read. $(8,49)$ and $(8,50)$ are $(7,s)$ plus $(15,s-7)$ by the Hopf fibration; $(15,42)$ and $(15,43)$ are groups of the atlas, and no open place touches them.
+**The inputs.** For all seven: $E_2$ with $E$, $H$ and compositions, and the differentials (our programs; Baer's ranks agree to 76). For the six besides: **products and $E$ beyond stem + filtration 76** (computed a second time, below); the stable $d_3$ on $(67,9)$; the Leibniz rule (§25). $(8,49)$ and $(8,50)$ are $(7,s)$ plus $(15,s-7)$ by the Hopf fibration; $(15,42)$ and $(15,43)$ are groups of the atlas, and no open place touches them.
 
 **Later differentials.** By the degrees, $d_9$ or longer could act on most of the seven. For each of them the lower bound of the order from the exact sequences and known groups (`Late` in `unstable_propagation.py`) is the size of the page, so none can make the group smaller. Baer's printed lower bounds are these orders too, except for $(9,49)$, where he has $2^6$ and the sequences give $2^7$.
 
@@ -551,7 +551,7 @@ With these two facts the orders and the extensions follow from the page. Where $
 
 **Not read:** $(21,45)$ and the narrower order ranges of §23.
 
-**The second computation** (2026-12-29, `programs/unstable-check`). A new program that shares no code with `unstable-ext`: the admissible basis of Adem instead of Milnor's, one minimal resolution for each sphere asked for, chain maps for $E$ and for compositions. It is the same method, not another one: the lambda algebra would need up to $10^{10}$ monomials in one place. Its claims do not depend on a basis, and it stops if one fails. **All hold.** Here $x$, $p$, $m$, $\nu_7$ and $\bar\kappa$ are the only classes of their places.
+**The second computation** (2026-12-29, `programs/unstable-check`). A new program that shares no code with `unadams`: the admissible basis of Adem instead of Milnor's, one minimal resolution for each sphere asked for, chain maps for $E$ and for compositions. It is the same method, not another one: the lambda algebra would need up to $10^{10}$ monomials in one place. Its claims do not depend on a basis, and it stops if one fails. **All hold.** Here $x$, $p$, $m$, $\nu_7$ and $\bar\kappa$ are the only classes of their places.
 
 - **For $d_3x\neq0$.** $x\circ\bar\kappa\neq0$. For every $y$ of $(8,67,9)$, $\nu_7\circ E^2y=x\circ\bar\kappa$ if $y$ is not stably 0, and else 0. On $(7,49,9)$ the map $y\mapsto y\circ\bar\kappa$ has rank 1, and its kernel is 0 on $S^{11}$; so it does not contain $b$, which is 0 only from $S^{18}$ on. For every $v$ of $(8,66,12)$, $\nu_7\circ E^2v=b\circ\bar\kappa\neq0$ if $v$ is not stably 0, and else 0.
 - **$d_2w=0$.** A lift of the stable class is $E^2$ of a class of $S^6$, and $E^2$ of $(6,66,11)$ has no class that is stably 0.
@@ -559,3 +559,32 @@ With these two facts the orders and the extensions follow from the page. Where $
 - **For $d_3p=0$.** $m\circ\bar\kappa\neq0$. It is not a $d_2$ boundary, as $(9,69,12)$ is a composite of permanent classes of $(9,21,5)$ and $(30,48,7)$. And $p\circ\bar\kappa$ is a composite $(9,23,3)\circ(32,46,8)$, where every class of both places is permanent. **So $p\circ\bar\kappa$ is a permanent cycle**, and no naturality beyond stem + filtration 76 is needed for it.
 
 **What the second program does not give:** differentials. It takes from the two programs for differentials, within stem + filtration 76, that $d_3x$ can only be $0$ or $b$, $d_3p$ only $0$ or $m$, that $d_2x=0$, $d_2p=0$ and that the factors of the composites above are permanent; from Lin, Wang and Xu that the stable $d_3$ on $(67,9)$ is not 0; and the rule that $d_r$ of a composite follows from those of its factors.
+
+## 25. The Leibniz rule for compositions, read (2026-12-29)
+
+**The text.** Ivanov, Mikhailov and Wu, *Leibniz rule on higher pages of unstable spectral sequences* (arXiv:1503.08314v3; in print Proc. Edinburgh Math. Soc. 61, 265–282, not compared). Read with the proofs.
+
+**Theorem 3.2** (p. 9). Let $\mathcal M$ be a monad on pointed sets over the free group functor, filtered by normal subfunctors with $F_i\circ F_j\to F_{i+j}$, and $A$ an $\mathcal M$-algebra. Composition induces a well-defined $\odot\colon E^r(A)\times E^r(S^*)\to E^r(A)$, and for $a\in E^r_{k,l}(A)$, $b\in E^r_{s,t}(S^*)$
+$$d^r(a\odot\sigma b)=(-1)^{l+t}\,d^ra\odot b+a\odot d^r\sigma b,$$
+$\sigma$ the suspension. Example 3.3 applies it to the accelerated $p$-lower central series of Milnor's construction, for any prime $p$. The proof was followed step by step and holds; p. 10 has misprints (erratum `imw_2018_leibniz_proof_indices`).
+
+**Against our rule** (§22).
+
+| | the theorem | the rule as used |
+|---|---|---|
+| factors | $a$ any class of $E^r$; $b$ a class of $E^r$ of the sphere **below** the one where the composition takes it | $x\in E_r$ on $S^n$, stem $s$; $y\in E_r$ on $S^{n+s-1}$, not only $Ey$ on $S^{n+s}$: the same |
+| product | $a\odot\sigma b$ lies in $E^r$ | the same |
+| signs | $(-1)^{l+t}$ | none at 2 |
+| pages | every $r\ge1$ | $2$ to $8$ |
+| spheres | all; the sum $E(S^*)$ is written from $S^3$ on, which the proof does not use | all |
+| second factor not a suspension | only that $a\odot b$ is defined, no rule for $d^r$ | none of the two programs uses one |
+
+**Two things the text does not give.** It identifies $E^1$ with the lambda algebra, and $\odot$ with its product, for odd $p$ only (§§3.3 and 3.4). At $p=2$ that $\odot$ on $E_2$ is the composition that our programs compute (the product of the lambda algebra, the Yoneda product of unstable Ext) is classical: Bousfield, Curtis, Kan, Quillen, Rector and Schlesinger, Topology 5 (1966), and Bousfield and Kan, Trans. AMS 177 (1973), 319–343. Neither was read. And it does not treat convergence: that a composite of permanent classes detects the composite of the elements follows from its §2.1 (the pairing is composition of maps) and the convergence of the series for spheres, which is classical and was not read.
+
+**The uses.**
+
+- *The six groups of §24.* Covered. $d_3x\circ\bar\kappa=d_3(x\circ\bar\kappa)$ is the rule with $a=x$ on $S^7$, $b=\bar\kappa$ on $S^{56}$. $d_3(\nu_7\circ E^2w)=\nu_7\circ E^2(d_3w)$ is the rule with $a=\nu_7$ and $b=Ew$ on $S^9$, a class of $E_3$ since $w$ on $S^8$ is one. The first reading wrote $\nu_5\circ w$, which would need $w$ to be a suspension of a class of $S^7$; the form with $\nu_7$ needs no such thing. That $p\circ\bar\kappa$ is permanent is the pairing alone.
+- *Baer's pages*, so every table that starts from them, and *`unadams-pages`* (§22): the rule in the form above, forwards and backwards. Covered. So are the steps "a composite of permanent classes is permanent" in §§8 to 17 and 24, and "a composite has at least the sum of the filtrations", which is the filtration condition of the theorem.
+- *$y\circ-$ and $-\circ Ez$ on groups* (§10) are homomorphisms of homotopy theory and use no spectral sequence.
+- *The differentials by hand* (the 104 zeros that the second program of §10 takes as input, on which 53 of its groups rest): from naturality, from $J$ and $K(1)$, and from composites. The 16 relations for compositions named one by one in the report of that work have the form of the theorem. The 922 relations in its list do not record which rule gave them; they were not checked one by one.
+
