@@ -135,6 +135,7 @@ const following =
   `The numbered proofs are in ${REPO ? `<a href="${REPO}/blob/${B.version.commit}/proofs/ext-r-groups.md">a note</a>` : "the note <code>proofs/ext-r-groups.md</code>"}.</p>` +
   "<p>As a test we compared the result with the 95 groups in coweights 4 to 11 that the atlas has in another way, from the C₂-equivariant stems. None is excluded, and 92 are the only group left. These groups do not test every rule. A second test uses none of the rules: multiplication by ρ ties the groups over ℝ to those over ℂ in a long exact sequence, and all our groups fit it. " +
   `The ${tables.r_stems_adams_8_11.cells.length} groups in coweights 8 to 11 from stem 14 on have no other source: they entered the atlas from here, as <a href="${itemUrl("r_stems_adams_8_11")}">an item of its own</a>.</p>` +
+  `<p>With Ext computed further, to stem + filtration 65, the same rules give one group in each place of these coweights to the stem 30: ${tables.r_stems_adams_further.cells.length} more groups, <a href="${itemUrl("r_stems_adams_further")}">an item of its own</a> (<a href="/data/ext/motivic-r-adams-long-2.json" download>motivic-r-adams-long-2.json</a>).</p>` +
   "<p>The groups are completed at 2. Each leads to its place in the atlas, whose value counts where two groups are left here; an empty place was not computed.</p>" +
   groupsTable +
   '<h3 id="last-page">The last page</h3><p>For each stem a basis over 𝔽₂. Where a name says “or”, two classes over ℂ have the same degree.</p>\n' +

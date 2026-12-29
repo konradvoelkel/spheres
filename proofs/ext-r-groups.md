@@ -167,3 +167,18 @@ Table 4.1 prints $(\mathbb Z/2)^3$ for $\pi_8(P_{-6})$ ($k=14$, $n\equiv10$) and
 Step 2 uses the $C_2$-equivariant stems for the multiplication only, not their groups.
 
 **Without the printed orders.** The program of [`stunted-projective-groups.md`](stunted-projective-groups.md) (§6, step 23, with $n=-6$ and $n=-10$) finds $\pi_8(P_{-6})=\mathbb Z/4\oplus\mathbb Z/2$ outright, and the order $2^6$ for $\pi_{11}(P_{-10})$. For $\pi_{10}(P_{-9})$, used in step 1 above, it leaves $2^5$ or $2^6$; so for the second group the argument still needs printed orders. The group itself, in `c2_stems_adams_8_11`, does not.
+
+## 9. Further stems, to 30
+
+`scripts/tables/ext_motivic_r_long.py` runs the program of §2 with classes to $s+f\leq65$, $f\leq30$, and the cells of coweights 4 to 11 to stem 30. Ext and its products come from `programs/rmot`, whose resolution goes to $s+f\leq71$. What has to be argued again:
+
+- **The inputs.** Theorems 8.6, 8.13, 9.3 and 9.8 and Proposition 9.1 of BI bound the coweight and not the stem. The algebra generators of $E_2$ (58) and of $E_3$ (74) that the program finds are the same as to $s+f\leq39$, so no generator appears on which BI would have to give a new value. All 40 differentials of the smaller run are among the 47 of the larger.
+- **Step 2, nothing is cut off.** Over $\mathbb{C}[\rho]$ each class is the source of a Bockstein differential, the target of one, or free, and the free ones are the classical classes of the stem $c$ placed at $(2c+f,f)$. The program counts this in every degree with coweight at most 12 and stem at most 31, at every filtration, from the differentials of the resolution to $s+f\leq71$: nothing is missing. So in the cells and the cells that a differential joins to them, no generator of Ext is missing from the computation. The same count with the resolution to 45 fails in 46 degrees.
+- **Rule 6.** It takes $\Phi$ to be onto by counting: as many classes survive $\rho^{s-1}$ as the classical stem needs. In coweight 11 this stops from stem 28 on (the free classes are in the stems to 29, so fewer are left above). There the filtrations of the image of $\Phi$ are not known, and the program uses only that $\Phi(2^nM)=0$ once $2^n$ kills the classical stem. In the cells of §2 the count holds and nothing changes.
+- **The other rules** do not use a bound on the stem. The single cells of coweight 11 are those of §2.
+
+**Result.** 82 cells, each with one group; the 158 cells of §2 come out as before. The two cells already known, (6,15) and (6,16), agree.
+
+**Tests** (`tests/test_ext_motivic_r_long.py`). The orders agree with those over $\mathbb{C}$ in the 59 further cells where the exact sequence of ρ applies, and the groups of all 240 cells fit that sequence. At stem 30 the groups are those of the η-inverted sphere (Guillou–Isaksen, arXiv 1510.01283v2, Theorem 1.1): $\mathbb{Z}/16$ in coweight 7, $\mathbb{Z}/8$ in coweight 11, $0$ in 4–6 and 8–10. The program does not use that theorem.
+
+**Not done:** no reader has been asked to refute the further cells, and none has been worked out by hand.

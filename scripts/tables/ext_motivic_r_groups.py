@@ -35,7 +35,9 @@ by 2^n. A lift of v minus a lift of 2-power order of the same class lies in high
     Phi(h) = 0. On constant elements it is the identity: rho^(c-1) times these is a group T of the order of the classical stem in the stem 1. For
     the coweights 6 and 8 to 11 the bound of `image` for rho^(c-1) M has the same order. So it is T, Phi is injective on it, and Phi is not 0 on an
     element of the stem s >= c whose class has a part that rho^(s-1) does not kill. Such a part of 2^n M belongs to 2^n times the classical stem. An
-    element with Phi = 0 has a class that rho^(s-1) kills.
+    element with Phi = 0 has a class that rho^(s-1) kills. Where fewer classes are left by rho^(s-1) than the cyclic classical stem needs (coweight
+    11 from the stem 28, in the further stems of `ext_motivic_r_long.py`), Phi is not known to be onto, and the rule says only that Phi(2^n M) = 0
+    once 2^n kills that stem.
  7. Cancellation (`cancel`). If h x and rho eta x are both the only element that is not 0 in the filtrations above x, then 2x = 0.
  8. rho^2 tau eta = 0 (`rho_squared`; Table 10 has the bracket <rho^2, tau eta, nu>). If rho^i eta^n z has the class th_1 y, Phi vanishes on both,
     and no class with Phi = 0 lies in higher filtration, then rho^i eta^n z = tau eta y', and 2^n rho^j z = rho^(j+n) eta^n z = 0 for j + n >= i +
@@ -624,7 +626,12 @@ class Bounds:
         if not seen:
             return
         cyclic = len(CLASSICAL[x[0]]) == 1
-        assert not cyclic or len(seen) == sum(CLASSICAL[x[0]])
+        if cyclic and len(seen) != sum(CLASSICAL[x[0]]):
+            # Phi is not onto by counting: a class that rho^(s-1) kills may have a lift with Phi != 0, so the filtrations of the image are not known.
+            # Only that Phi is 0 on 2^n M, when 2^n kills the classical stem, is left.
+            assert len(seen) < sum(CLASSICAL[x[0]])
+            if n < sum(CLASSICAL[x[0]]):
+                return
         for f in self.size[x]:
             if f not in (seen[n:] if cyclic else []):
                 self.restrict(x, n, f, self.points[x][f])

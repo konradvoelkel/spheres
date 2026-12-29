@@ -63,6 +63,7 @@ for (const f of [
   "motivic-c-2.json",
   "motivic-r-2.json",
   "motivic-r-adams-2.json",
+  "motivic-r-adams-long-2.json",
   "c2-guillou-isaksen.json",
   "c2-adams-2.json",
   "motivic-c-adams-2.json",

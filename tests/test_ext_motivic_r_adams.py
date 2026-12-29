@@ -250,7 +250,7 @@ def fits_over_c(groups: dict[tuple[int, int], list[tuple[int, ...]]]) -> bool:
     some += [
         (coker, (c, s), ker, (c - 1, s), [over_c().get((c, s), ())])
         for c, s in cells
-        if (c - 1, s) in groups and s <= 22
+        if (c - 1, s) in groups
     ]
     changed = True
     while changed:
