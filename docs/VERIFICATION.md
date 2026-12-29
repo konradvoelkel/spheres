@@ -1342,3 +1342,8 @@ A second instance of Claude got the list of the products and the sources, with t
 
 The seven groups of `research/unstable-groups-plan.md` §23 were read by another instance than their author (§24 there). All hold, given the inputs named there; six of them rest on the Leibniz rule for compositions and on products beyond stem + filtration 76 that one program only has computed. Read for it: Baer's data set (Zenodo 10.5281/zenodo.22820890, v1.0.0), pages, maps and the rows of the differentials; the stable differentials of Lin, Wang and Xu as our program reads them. No paper was read anew. Nothing was entered into the atlas.
 
+## Log, 2026-12-29 (Claude, Opus 5.6): Mahowald 1967, Table 4.2, the cells that were left
+
+- **Mahowald 1967** (Memoirs 72), Table 4.2 (pp. 8–9) with Table 4.1 (pp. 6–7), rendered pages of a scan: the cells $(n,k)=(31,35),(32,35),(33,35),(34,38),(35,38),(36,38),(35,39),(36,39),(37,39),(20,35),(16,36)$. Read once by us and once by a second instance (Sonnet) that saw neither our groups nor our notes; the two readings agree in all eleven.
+- The 2-primary group agrees in six cells of `near_stable_groups_stems_35_87` and the order in two of `exact_orders_stems_34_50`; each cites the table as a confirmation. In the three cells of stem 38 the table has one $\mathbb{Z}/2$ more, in the stable summand (`mahowald_1967_table_4_2_stem_38`). A wrong index in row 36 is `mahowald_1967_table_4_2_row_36`.
+- The columns are placed against the heading of the table, as the entries have no rules between them. The lines that repeat a group end left of the columns used for $n\ge31$; we read them by the rule printed under the table.

@@ -43389,15 +43389,15 @@ tables:
         The cited statements were read at their locators; Thomeier's proofs were not checked. The three arguments are ours and unrefereed; a second reading by another instance of Claude (2026-12-26), with a program of its own, found no gap that stays and no wrong group. The statements on $H(\Lambda(n))$ were also computed for each of the 13 spheres $S^{r-2}$, and the towers for $P_n$ (`tests/test_near_stable_groups.py`). The same rules give the groups of Toda, Mimura, Oda and others in the stems 11, 19, 22, 23, 27 and 30.
     added: '2026-12-26'
     cells:
-      - {target: {n: 31}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/27\oplus\mathbb{Z}/7\oplus\mathbb{Z}/19', plain: '(Z/2)^3 + Z/8 + Z/27 + Z/7 + Z/19'}}
-      - {target: {n: 32}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/27\oplus\mathbb{Z}/7\oplus\mathbb{Z}/19', plain: '(Z/2)^3 + Z/8 + Z/27 + Z/7 + Z/19'}}
-      - {target: {n: 33}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/27\oplus\mathbb{Z}/7\oplus\mathbb{Z}/19', plain: '(Z/2)^3 + Z/8 + Z/27 + Z/7 + Z/19'}}
-      - {target: {n: 34}, source: {i: 72}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: 'Z/2 + Z/4 + Z/16 + Z/3 + Z/5'}}
-      - {target: {n: 35}, source: {i: 73}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: 'Z/2 + Z/4 + Z/16 + Z/3 + Z/5'}}
-      - {target: {n: 36}, source: {i: 74}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5', plain: 'Z/2 + (Z/4)^2 + Z/16 + (Z/3)^2 + Z/5'}}
-      - {target: {n: 35}, source: {i: 74}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11', plain: '(Z/2)^6 + Z/16 + (Z/3)^2 + Z/25 + Z/11'}}
-      - {target: {n: 36}, source: {i: 75}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11', plain: '(Z/2)^6 + Z/16 + (Z/3)^2 + Z/25 + Z/11'}}
-      - {target: {n: 37}, source: {i: 76}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11', plain: '(Z/2)^6 + Z/16 + (Z/3)^2 + Z/25 + Z/11'}}
+      - {target: {n: 31}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/27\oplus\mathbb{Z}/7\oplus\mathbb{Z}/19', plain: '(Z/2)^3 + Z/8 + Z/27 + Z/7 + Z/19'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8), with Table 4.1', role: confirmation, note: 'the 2-primary part'}]}
+      - {target: {n: 32}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/27\oplus\mathbb{Z}/7\oplus\mathbb{Z}/19', plain: '(Z/2)^3 + Z/8 + Z/27 + Z/7 + Z/19'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8), with Table 4.1', role: confirmation, note: 'the 2-primary part'}]}
+      - {target: {n: 33}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/27\oplus\mathbb{Z}/7\oplus\mathbb{Z}/19', plain: '(Z/2)^3 + Z/8 + Z/27 + Z/7 + Z/19'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8), with Table 4.1', role: confirmation, note: 'the 2-primary part'}]}
+      - {target: {n: 34}, source: {i: 72}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: 'Z/2 + Z/4 + Z/16 + Z/3 + Z/5'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 38 (p. 9), with Table 4.1', note: 'the summand from $P_n$ agrees; the stable summand is the one of 1967, with one $\mathbb{Z}/2$ more (erratum `mahowald_1967_table_4_2_stem_38`)'}]}
+      - {target: {n: 35}, source: {i: 73}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: 'Z/2 + Z/4 + Z/16 + Z/3 + Z/5'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 38 (p. 9), with Table 4.1', note: 'the summand from $P_n$ agrees; the stable summand is the one of 1967, with one $\mathbb{Z}/2$ more (erratum `mahowald_1967_table_4_2_stem_38`)'}]}
+      - {target: {n: 36}, source: {i: 74}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/5', plain: 'Z/2 + (Z/4)^2 + Z/16 + (Z/3)^2 + Z/5'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 38 (p. 9), with Table 4.1', note: 'the summand from $P_n$ agrees; the stable summand is the one of 1967, with one $\mathbb{Z}/2$ more (erratum `mahowald_1967_table_4_2_stem_38`)'}]}
+      - {target: {n: 35}, source: {i: 74}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11', plain: '(Z/2)^6 + Z/16 + (Z/3)^2 + Z/25 + Z/11'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9), with Table 4.1', role: confirmation, note: 'the 2-primary part'}]}
+      - {target: {n: 36}, source: {i: 75}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11', plain: '(Z/2)^6 + Z/16 + (Z/3)^2 + Z/25 + Z/11'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9), with Table 4.1', role: confirmation, note: 'the 2-primary part'}]}
+      - {target: {n: 37}, source: {i: 76}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/3)^{2}\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11', plain: '(Z/2)^6 + Z/16 + (Z/3)^2 + Z/25 + Z/11'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 39 (p. 9), with Table 4.1', role: confirmation, note: 'the 2-primary part'}]}
       - {target: {n: 39}, source: {i: 82}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/23', plain: 'Z/2 + Z/8 + Z/3 + Z/23'}}
       - {target: {n: 40}, source: {i: 83}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/23', plain: 'Z/2 + Z/8 + Z/3 + Z/23'}}
       - {target: {n: 41}, source: {i: 84}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/23', plain: 'Z/2 + Z/8 + Z/3 + Z/23'}}
@@ -44758,8 +44758,8 @@ tables:
         The cited statements were read at their locators; their proofs were not checked, and Baer's data are not refereed. Found by one instance of Claude with a program and by hand; a second one judged every order with a program of its own, which uses neither Baer's ranges nor the orders claimed. It found two wrong, of $\pi_{65}(S^{22})$ and $\pi_{66}(S^{22})$, which are given here as corrected. On known groups up to stem 34 neither program gave a wrong order. Three further orders that only the first program has are left out. A test counts in the exact sequences that the orders fit together.
     added: '2026-12-27'
     cells:
-      - {target: {n: 20}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}, note: 'by counting in the exact sequences; Baer: between $2^{9}$ and $2^{11}$'}}}
-      - {target: {n: 16}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}, note: 'by counting in the exact sequences; Baer: between $2^{6}$ and $2^{7}$'}}}
+      - {target: {n: 20}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}, note: 'by counting in the exact sequences; Baer: between $2^{9}$ and $2^{11}$'}}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 35 (p. 8), with Table 4.1, row k = 16, column 4 (p. 7)', role: confirmation, note: 'the same order, $2^{11}$'}]}
+      - {target: {n: 16}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 7, log_max: 7}, note: 'by counting in the exact sequences; Baer: between $2^{6}$ and $2^{7}$'}}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 36 (p. 8)', role: confirmation, note: 'the same order, $2^{7}$'}]}
       - {target: {n: 12}, source: {i: 50}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 13}, note: 'by counting in the exact sequences, with a Whitehead product computed by us, given that no differential longer than $d_8$ occurs here; Baer: between $2^{12}$ and $2^{13}$'}}}
       - {target: {n: 18}, source: {i: 58}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{10}$ and $2^{11}$'}}}
       - {target: {n: 22}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 12}, note: 'by counting in the exact sequences; Baer: between $2^{11}$ and $2^{12}$'}}}
@@ -79717,6 +79717,55 @@ errata:
     atlas_choice: 'The atlas reads $2^5$ and takes $n$ modulo $16$.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the table read on the page image'}
     added: '2026-12-27'
+  - id: mahowald_1967_table_4_2_stem_38
+    kind: superseded
+    title: 'Mahowald 1967, Table 4.2: the stem 38 has one $\mathbb{Z}/2$ too many'
+    statement: >-
+      For $k=38$ and large $n$ the table gives the 2-primary part of $\pi_{n+38}(S^n)$ as $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/4\oplus\pi_{n+39}(P_n)$. The first two terms are the stable stem as it was known then, of order 16. It has order 8.
+    correction:
+      ref: Mahowald1967Metastable
+      place: 'Table 4.2, row k = 38 (p. 9)'
+      printed: '$2^2$ and $4$ beside $\pi_{39}(P_n)$, the stable part $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/4$'
+      correct: '$\mathbb{Z}/2\oplus\mathbb{Z}/4$'
+    sources:
+      - {ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 38 (p. 9); Table 4.1, row k = 3 to 5, columns 4, 3, 2 (p. 6)', says: 'for $n=36,35,34$ the groups of orders $2^{10}$, $2^8$, $2^8$'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1 (v1, pp. 3–5)', says: 'the current stable group in stem 38'}
+    about:
+      - {atlas: classical_unstable, target: {n: 34}, source: {i: 72}}
+      - {atlas: classical_unstable, target: {n: 35}, source: {i: 73}}
+      - {atlas: classical_unstable, target: {n: 36}, source: {i: 74}}
+    resolution:
+      state: resolved
+      text: >-
+        The later stable stem is followed (erratum `mahowald_tangora_1967_table_1_1_2`, on the table of 1967 that gives order 16). The summand $\pi_{n+39}(P_n)$ of the table agrees with ours in all three cells.
+      by:
+        - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1 (v1, pp. 3–5)'}
+      basis: source
+    atlas_choice: 'The atlas has $\pi^s_{38}$ as it is known now, in `near_stable_groups_stems_35_87`.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-29', note: 'the table read on the rendered page of a scan, and again by a second instance that had not seen our groups'}
+    added: '2026-12-29'
+  - id: mahowald_1967_table_4_2_row_36
+    kind: misprint
+    title: 'Mahowald 1967, Table 4.2: $\pi_{36}(P_n)$ for $\pi_{37}(P_n)$ in row 36'
+    statement: >-
+      In the row $k=36$ the table adds $\pi_{36}(P_n)$. The group $\pi_{n+36}(S^n)$ has the summand $\pi_{n+37}(P_n)$ there, so the index is $37$, as $k+1$ in the other rows.
+    correction:
+      ref: Mahowald1967Metastable
+      place: 'Table 4.2, row k = 36 (p. 8)'
+      printed: '$\oplus\,\pi_{36}(P_n)$'
+      correct: '$\oplus\,\pi_{37}(P_n)$'
+    sources:
+      - {ref: Mahowald1967Metastable, locator: 'Table 4.2, rows k = 35 to 39 (pp. 8–9)', says: 'row $k=35$ has $\pi_{36}(P_n)$, rows $37$, $38$, $39$ have $\pi_{k+1}(P_n)$'}
+    resolution:
+      state: resolved
+      text: >-
+        In the metastable range $\pi_{n+k}(S^n)\cong\pi^s_k\oplus\pi_{n+k+1}(P_n)$ at 2, and the other rows are written so.
+      by:
+        - {ref: Mahowald1967Metastable, locator: 'Table 4.2 (pp. 8–9)'}
+      basis: source
+    atlas_choice: 'No value of the atlas depends on it.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-29', note: 'read on the rendered page of a scan, also by a second instance'}
+    added: '2026-12-29'
   - id: mahowald_1967_table_4_1_extensions
     kind: error
     title: 'Mahowald 1967, Table 4.1: $k=15$, $n\equiv5,13$; $k=11$, $n\equiv12$; $k=14$, $n\equiv2$ (16)'
