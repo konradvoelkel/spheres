@@ -66,7 +66,7 @@ Then push and run `site/deploy.sh` as above (and `site/deploy-app.sh`, if the co
 A release is a tag `vMAJOR.MINOR.PATCH`; the site names the last tag in its footer.
 
 1. Set the version in `pyproject.toml` (then `uv lock`), `package.json` (then `npm install --package-lock-only`), `lean/lakefile.toml`, and `CITATION.cff` (with `date-released`).
-2. Write an entry in `web/content/news.md` in readers' terms, one in `CHANGELOG.md`, and a line in [`docs/DECISIONS.md`](DECISIONS.md).
+2. Write an entry in `web/content/news.md` in readers' terms and one in `CHANGELOG.md`.
 3. Build the site. If `node web/og.mjs --check` complains, redraw the preview images with `node web/og.mjs`.
 4. `LEAN=1 ./check.sh`, commit, push.
 5. `git tag -a vX.Y.Z -m "..."`, `git push origin vX.Y.Z`, deploy.

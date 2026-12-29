@@ -26,6 +26,14 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
   `weekly.bot_login` set to the machine user's login. Then the server role's change for the ledger (`ledger.db` into its
   own directory and group; the split itself is live), the first real weekly run only on Konrad's word
   (about $3.50), then `spheres_leads_pr: true`.
+- [ ] Decisions before `v1.0.0`, where `docs/DECISIONS.md` contradicts itself, the SPEC or the code:
+  1. Does `v1.0.0` need the DOI, which is postponed? And what does the number promise (section "Ideas, undecided")?
+  2. Is "everything computed here too" a condition for `v1.0.0`, or a goal beyond it?
+  3. SPEC §13.46 calls a value that only our programs computed "weaker than a value from a preprint". Does that fit the new goal?
+  4. Machine proofs: those of `openai/math` count as true, the unsigned resolution project waits for an audit of its definitions (SPEC §13.42, §13.27). One rule for both?
+  5. Long computations: "may run, one at a time" there, "need Konrad's word" in `CLAUDE.md`.
+  6. The data of a grid: "one JSON per atlas" there, JavaScript modules in several files in the code and SPEC §13.23 (see also "the grid's data as JSON" below).
+  7. The lines marked *(implementation)* there: confirm or change.
 - [ ] Four open decisions on Lean statements (`research/lean-plan.md` §2): 23 (the name `complete`), 26 (the form of the statement on
   $\pi_1(\mathbb{P}^1)$), 27 (locators of `pi_1_0_of_s_2_1`), 31 (the characteristic map over ℂ and ℍ).
 - [ ] Lean statements that say less than their item (`research/lean-weaker-statements.md`): the faithful statements that need no new notion
@@ -135,7 +143,7 @@ over finite fields until after v1.0.
 
 ### Unstable groups of spheres
 
-- [ ] A fast program of our own that reproduces Baer's data for the unstable Adams spectral sequence (Konrad, 2026-12-27; the goal behind it is in `docs/DECISIONS.md`, "Data and sources"). `programs/unstable-ext` gives $E_2$ with its maps and the differentials $d_2$ to $d_8$ for all spheres to $s+f=76$ (`research/unstable-groups-plan.md` §§21 and 22). The scripts for the stems 33 to 50 start from it (§23). Open: 11 differentials that only Baer decides; the 37 groups and 22 orders whose arguments by hand were not redone from our data; the stable differentials, which are those of Lin, Wang and Xu, and two stable extensions of Isaksen, Wang and Xu.
+- [ ] A fast program of our own that reproduces Baer's data for the unstable Adams spectral sequence (Konrad, 2026-12-27; the goal behind it is in `docs/DECISIONS.md` §1). `programs/unstable-ext` gives $E_2$ with its maps and the differentials $d_2$ to $d_8$ for all spheres to $s+f=76$ (`research/unstable-groups-plan.md` §§21 and 22). The scripts for the stems 33 to 50 start from it (§23). Open: 11 differentials that only Baer decides; the 37 groups and 22 orders whose arguments by hand were not redone from our data; the stable differentials, which are those of Lin, Wang and Xu, and two stable extensions of Isaksen, Wang and Xu.
 - [ ] Unstable groups in the stems 33 to 50 (`research/unstable-groups-plan.md`): from the published orders to the groups, 122 of them outside the metastable range. In the atlas are the groups of §7, §8, §10, §13 to §15, §17, §19 and §20. Open: 108 groups, among them $(18,40)$ with two candidates; five are questions about $\pi^s_*(P_n)$ alone (§20). A proof of the Leibniz rule for unstable compositions, read in Bousfield–Kan or Ivanov–Mikhailov–Wu: six groups rest on it directly (`unstable_groups_s7_s8_s9_stems_49_50`); of the 104 differentials decided by hand, 99 agree with a second program, which cannot prove them, and 53 groups rest on them. After new 2-primary groups in the stems 43 to 50: `scripts/tables/integral_unstable.py --write`.
 - [ ] Unstable groups in the stems 51 to 89, 13 to 18 below the stable range (`research/unstable-groups-plan.md` §16): 23 groups with a list of candidates, 84 open; a second source for the groups with $s-n\ge17$.
 - [ ] Unstable groups in the stems 51 to 89 (`research/unstable-groups-plan.md` §9): whether the stable classes $h_2h_4h_6$ (81), $gh_6+h_2e_2$ (83), $h_1f_2$ (85) and $h_1^2c_3$ (87) lift to the spheres with $s-n\leq12$; a second source for $\theta_5$ on $S^{55}$ and $S^{56}$.

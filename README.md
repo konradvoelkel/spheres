@@ -86,7 +86,7 @@ The project's working papers:
 | File | What it holds |
 |---|---|
 | [`SPEC.md`](SPEC.md) | The rules as they hold: conventions, data model, the family of atlases, write path, Lean. |
-| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Who decided what, when and why. |
+| [`docs/DECISIONS.md`](docs/DECISIONS.md) | What was chosen and why, by subject. |
 | [`TODO.md`](TODO.md) | Open tasks. |
 | [`research/`](research/README.md) | The proofs behind the values computed here, and open plans; its README lists them. |
 | [`research/literature/README.md`](research/literature/README.md) | Runbook of the literature campaign (`scripts/lit.py`). |
