@@ -15,7 +15,7 @@ test("the Ext pages: a class of the chart leads to its line, τ = 1 to the other
   await page.locator("#c-14-4 a").click();
   await expect(page).toHaveURL(/\/ext\/motivic-c\/#c-14-4-8$/);
   await expect(page.locator("#c-14-4-8 b")).toHaveText("d₀");
-  await expect(page.locator("#gaps")).toHaveCount(0); // every cell over ℂ in these stems has a value
+  await expect(page.locator("#gaps + p")).toContainText("for these 31 cells"); // weights 19 to 25, not entered over ℂ
   await page.goto("/ext/classical/");
   await expect(page.locator("svg.ext-chart")).toHaveCount(3);
   await page.locator('svg.ext-chart a[href="#c-62-2"]').click();

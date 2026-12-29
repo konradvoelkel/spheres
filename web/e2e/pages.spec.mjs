@@ -1156,7 +1156,7 @@ test("the page of a stem has the same stem over ℂ, over ℝ and with C₂, by 
   await expect(rows.last().locator("td")).toHaveCount(3);
   await expect(rows.first().locator("td a").first()).toHaveAttribute("href", /^\/motivic-stable\/#cell=/);
   await page.goto("/classical-stable/stem/60/"); // equal weights in one row, and where the grids end
-  await expect(page.locator("#other-theories ~ .tablewrap").first()).toContainText("1 to 18");
+  await expect(page.locator("#other-theories ~ .tablewrap").first()).toContainText("1 to 26");
   await expect(page.locator("#other-theories + p")).toContainText("The grids end at weight 26");
 });
 
