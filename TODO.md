@@ -114,23 +114,21 @@ over finite fields until after v1.0.
 - [ ] `stab_mspin_edge` holds here over every perfect field of characteristic not 2, but the cited Proposition 3.1.3 of Asok, Hoyois and Wendt is said to assume an infinite field (not read again): a source for finite fields, or the condition `infinite` in the rule.
 - [ ] `WeibelKBook` has no publisher in `data/atlas.yaml`.
 - [ ] Reading list over all areas (`research/literature/reading-list-2026-12-23.md`, local): what to read further, to read for the first time and to obtain, each with what it would give. Its top says what has been read since.
-- [ ] Read the MathSciNet reviews (Konrad, 2026-12-28) of all papers we have read and of all we decided to maybe read, also those of
-  probably low interest: a review of one or two pages is cheaper than the paper and sometimes says more than the abstract. The papers are
-  in the local lists `research/literature/papers-A-to-H*.md`; note for each what the abstract did not tell us, and move a paper up the
-  reading list where its review shows something for the atlas. To settle first: how we get the reviews (MathSciNet needs a subscription;
-  check whether its terms allow a program to fetch or read them).
+- [ ] zbMATH reviews (lists A to H read through on 2026-12-29; local `research/literature/zbmath/`): read the papers they moved up, at
+  the top of `research/literature/reading-list-2026-12-23.md`. When papers join the lists, run `zbmath/extra.py`, then `zbmath/report.py`,
+  and read the new reviews. Reviews come only from `api.zbmath.org`; MathSciNet shuts out Claude.
 - [ ] What stays undecided from the works of single authors: the first table of each `research/*-ideas.md`.
 - [ ] Weak chromatic splitting: read the two inputs of Beaudry and Schlank that we took as given, Nave (powers of $\beta_1$ at height $p-1$) and Henn, Karamanov and Mahowald 2013. Low priority.
 
 ### Stable stems
 
-- [ ] The push for new stems, `proofs/stems-push.md`: 85, 86, 93, 94, 96, 102, 105, 108, 109 and 110 are in the atlas as concluded here, 101 too, and orders with short lists at 2 in 95 and 98 (ours, unrefereed; the weak points are in §§10 to 23). Open: the group in 95 (four candidates; the smallest open question is one $d_{10}$ in the cofibre of η, §25); in 98 three differentials of the complex CW_sigma_nu_eta (§21); in 106 the order; 104 (§6); whether $h_1x_{113,9}$ is permanent, for 113 and 114 (§22); stem 273 at 3 (§7). The engine alone settles none of these (§24): they need a complex it does not have, first CW_sigma_nu_eta, or an argument in homotopy;
+- [ ] The push for new stems, `proofs/stems-push.md`: 85, 86, 93, 94, 96, 102, 105, 108, 109 and 110 are in the atlas as concluded here, 101 too, and orders with short lists at 2 in 95 and 98 (ours, unrefereed; the weak points are in §§10 to 23). Open: the group in 95 (four candidates; the smallest open question is one $d_{10}$ in the cofibre of η, §25); in 98 three differentials of the complex CW_sigma_nu_eta (§21; what each needs: §27, not read a second time); in 106 the order; 104 (§6); whether $h_1x_{113,9}$ is permanent, for 113 and 114 (§22); stem 273 at 3 (§7). The engine alone settles none of these (§24): they need a complex it does not have, first CW_sigma_nu_eta, or an argument in homotopy;
   for stem 96 a proof of $d_8(x_{97,7}[0])=x_{96,15}[0]$ in the cofibre of 2 that does not use the cofibre of τ (§17); for stem 101 a second proof of $d_4(z)$ (§14, weak point a); for §18 a second program for the four entries of $C\tau$ and for the ones the lower ends in 127 and 128 use.
 - [ ] The stems 99 to 127 one by one, from the data set of Lin, Wang and Xu (ranges: `/ext/large/#ranges`): in
   104 and 123 one factor 2 of the order, each one differential (`research/stems-beyond-90.md`, "One open factor 2"). Settle them, and for the 3-primary part beyond stem 106 (upper bounds to stem 158: `proofs/odd-primes.md` §3, shown on `/ext/odd/3/`). The tables of `/ext/odd/` are from runs of up to 28 minutes (`data/ext/README.md`); longer ones at the primes 5 to 13 are to be asked for. Open there for Konrad (§4): Table A3.5 to stem 1000 as entries, two entries for `/corrections/`, publishing `oddnov`.
 - [ ] Bounds for the stems 91 to 177 (`proofs/stem-bounds.md`): stem 166 is the weakest, its bound rests on a count without a margin. The arguments of §6 there are read by other instances of Claude only, not refereed.
 - [ ] `/new-results/`, what nobody has read a second time: the corrections of 2026-12-27 to the page (`3d5db638`) and the comparison with Mahowald's Table 4.2, on which its counts depend. Of the work of 2026-12-27, without a second reader: `metastable_groups_by_splitting`.
-- [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): for the full Leibniz rule, which is built (§11), a second reading, and the same rule on the cofibres of 2, η and ν; Moss's theorem: its hypotheses on differentials and the Massey products are checked by program (§13), but not yet its condition from hidden extensions, fourfold products on $E_3$ and later, and the hypotheses beyond stem 95; no source that we read states a fourfold version over $\mathbb{C}$; for two brackets of Isaksen, Wang and Xu a differential crosses (§13: open is whether an element detected by $h_0h_2G_0$ times $\eta_4$ can be detected by $\tau Mh_0g^2$; the published text is not compared); the length of the differential on $Q_2$ in stem 57 by an argument of our own, differentials from hidden extensions in $C\tau$,
+- [ ] From Ext to the stems by rules (`research/stems-procedure.md` §7, rows 3 to 5): for the full Leibniz rule, which is built (§11), a second reading, and the same rule on the cofibres of 2, η and ν; Moss's theorem: its hypotheses on differentials and the Massey products are checked by program (§13), its condition from hidden extensions too (55 of 76 brackets hold, 20 are open, one fails as its lemma intends); not yet these 20, fourfold products on $E_3$ and later, and the hypotheses beyond stem 95; no source that we read states a fourfold version over $\mathbb{C}$; for two brackets of Isaksen, Wang and Xu a differential crosses (§13: open is whether an element detected by $h_0h_2G_0$ times $\eta_4$ can be detected by $\tau Mh_0g^2$; the published text is not compared); the length of the differential on $Q_2$ in stem 57 by an argument of our own, differentials from hidden extensions in $C\tau$,
   extensions as facts that rule E reads (`proofs/tau-extensions.md` §7), what the extensions beyond stem 90 say about the stems. In the cofibres of 2 and $\nu$ modulo $\tau$, 159 and 161 classes are checked for differentials only to page 14 (`proofs/hidden-extensions.md` §5). The arguments have been read by a second instance of Claude, not by a person who knows the subject.
 - [ ] Generators (SPEC §6.4, §6.5), what is left: the unstable groups at 3 in the stems 80 to 92 below the stable range ($S^n$ with $2n\leq k$, where the groups are not known) and from stem 93 on, and at 2 in stem 33 from $S^{10}$ on, where the groups are not known; the stable stems 85, 86 and from 93 on, and 30 to 92 by our own computation; the motivic stems over ℂ from stem 41 on, and over ℝ from Milnor–Witt stem 4 on.
 - [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems), what is left at 2 outside the image of J and the $\mu$ family: no reason is known to us for the generators $R$ (62), $Q_3$ (67), $x_{76,9}$ (76), $h_1h_4D_3$ (77) and $h_0^6h_4h_6$ (78), and only one for the order for $B_5+D_2'$ (66), $h_2h_4h_6$ (81) and $x_{87,7}$ (87); a bracket for $\theta_{4.5}$ (45); 85 and 86 wait for their generators.
@@ -142,7 +140,6 @@ over finite fields until after v1.0.
 - [ ] Unstable groups in the stems 51 to 89, 13 to 18 below the stable range (`proofs/unstable-groups.md` §16): 23 groups with a list of candidates, 84 open; a second source for the groups with $s-n\ge17$.
 - [ ] Unstable groups in the stems 51 to 89 (`proofs/unstable-groups.md` §9): whether the stable classes $h_2h_4h_6$ (81), $gh_6+h_2e_2$ (83), $h_1f_2$ (85) and $h_1^2c_3$ (87) lift to the spheres with $s-n\leq12$; a second source for $\theta_5$ on $S^{55}$ and $S^{56}$.
 - [ ] Baer 2026 (arXiv 2609.23984; SPEC §3.5), what is left: the groups behind the orders, where a source gives them (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
-- [ ] Mahowald 1967: row 36, columns 14 and 15, of Table 4.2 does not seem to fit Table 4.1 (`research/mahowald-ideas.md` §2.9). No cell of ours uses it.
 
 ### Groups acting on spheres, homogeneous spaces
 
@@ -150,7 +147,7 @@ over finite fields until after v1.0.
   the misprint in Proposition 3.15 of Asok–Fasel (1204.4538v3), once the journal version is compared. On the $C_2$ floor (§2.15): the stable $\operatorname{Sp}$ and $\operatorname{Spin}$ in positive weight, $\pi_{1+2\sigma}$ of the exceptional groups, both without a source; in Lean, $\operatorname{Spin}(n)$, the exceptional groups and the maps.
   J from $\operatorname{SO}(n)$ is from memory, not to be entered. After our own values (§5.7): a form in the schema for a value known by its layers and for a splitting with localized summands; a source for the
   Adem relations of the motivic Steenrod algebra at odd primes, so that the tables away from small primes can be `citation_checked`.
-- [ ] Homogeneous spaces (`research/homogeneous-spaces-plan.md`): programme 1 goes on with the third unstable sheaf of $\operatorname{Spin}_n$. Programmes 2 to 4 are not begun.
+- [ ] Homogeneous spaces (`research/homogeneous-spaces-plan.md`): programme 1 goes on with the third unstable sheaf of $\operatorname{Spin}_n$. Programme 2: the cells of $\mathbb{OP}^2$ in characteristic 0 are done (`proofs/motivic-op2-cells.md`); next its attaching map, then $\pi_7(\mathbb{OP}^2)$ and the values for $F_4$ against $\operatorname{Spin}(9)$. Programmes 3 and 4 are not begun.
 - [ ] The groups acting on spheres, what is left (SPEC §2.10). In: $\operatorname{SO}(n)$ to degree 29 at 2 (Yang et al.; integrally to 25),
   SU(3) to degree 27 integrally and to 36 at 2, SU(4) and Sp(2) to 36 integrally. Open: (1) at 2, $\pi_{29}(\operatorname{SO}(n))$ for $7\leq n\leq14$, and $\pi_{28}(\operatorname{SO}(11))$ (one of two groups, entry `yang_2026_so_28_n11`); the odd parts are in.
   (2) $\operatorname{SO}(n)$ above degree 29: to degree 36 all groups in the range $i<2(n-1)$, $n\geq17$, are in (`mahowald_1967_so_metastable`, `so_metastable_stunted_projective`).
@@ -188,9 +185,9 @@ over finite fields until after v1.0.
 
 ### Lean
 
-- [ ] Conditional theorems, later and only if wanted: the unstable groups in the stems 33 to 50, with inputs written by a program (§26), and one general rule for extensions at 3 (`research/conditional-stems-plan.md`, package G).
+- [ ] Conditional theorems, later and only if wanted: the unstable groups in the stems 33 to 50 (`research/conditional-stems-plan.md`), with inputs written by a program (§26); for the rule on extensions at 3 (package G, built) the 15 stems between 111 and 158 with named classes, and a proof of the geometric boundary theorem.
 - [ ] The items without a statement, the open proofs and the open points of single files: `research/lean-plan.md` §3.
-- [ ] Statements that are still missing (`research/lean-missing-statements.md`): the four `Klow` items of package 8, and the items on $\mathbf{kq}$ and $\mathbf{kgl}$, which need homotopy symmetric forms or are in no package. 47 older items name a non-split extension in their text and have no `lean_weaker` line: look at them. With them: the punctured plane as $S^{3,2}$ (`PiZigzag`), a first step to `eval_msl_2_iso` and `eval_msp_2_iso`; and that a map of motivic spaces induces the same map on the sheaves of groups and of sets (`motivicPiGrpMap`, `motivicPiSetMap`).
+- [ ] Statements that are still missing (`research/lean-missing-statements.md`): the items on $\mathbf{kq}$ and $\mathbf{kgl}$, which need homotopy symmetric forms or are in no package. 47 older items name a non-split extension in their text and have no `lean_weaker` line: look at them. With them: the punctured plane as $S^{3,2}$ (`PiZigzag`), a first step to `eval_msl_2_iso` and `eval_msp_2_iso`; and that a map of motivic spaces induces the same map on the sheaves of groups and of sets (`motivicPiGrpMap`, `motivicPiSetMap`).
 - [ ] Compare the fibrant motivic spaces of our library with those of the literature: until then “null” and $\pi_1$ in the Steinberg relation (`research/steinberg-relation.md` §4) are those of the library.
 - [ ] Ideas from the Lean library of `openai/math` (Konrad, 2026-12-27): read it for statements and routes, as with the Stacks project; copy nothing, no dependency (Lean 4.34.1, dense code far from mathlib's style). Looked through on
   2026-12-27 at `0364b3e0`, by file names and statements only; nothing built. Worth reading, in this order, each time after a look at what TauCeti has by then:
@@ -214,7 +211,7 @@ over finite fields until after v1.0.
   octonion reference (Baez, "The octonions") is not in the library.
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
-- [ ] SPEC §8.5: more derivations as Lean certificates (`research/derivation-certificates.md`). Next: the values that rest only on proved items, 1,208 in all; of the 445 classical ones 177 are done.
+- [ ] SPEC §8.5: more derivations as Lean certificates (`research/derivation-certificates.md`). The 444 classical values that rest only on proved items are done. Next: the other 760 or so, mostly motivic and over $C_2$, which need a new kind of claim.
 - [ ] Efforts (SPEC §3.16): refresh the open pull requests now and then; `resolution_lean_2026` stays partly unconfirmed while its authors and its release page are known only second hand.
 - [ ] Computational roadmap (named on the about page, not started): mark which items rest on a machine computation
   (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could
@@ -228,7 +225,7 @@ over finite fields until after v1.0.
 - [ ] A field `covers` on a citation (the ranges are in prose now), so that a cell shows the one locator that applies.
 - [ ] The filter by technique: one label per table, or drop the filter. On 2026-12-23, 996 of 7,653 values of the classical unstable atlas had a label and none of the 1,918 of the group atlases.
 - [ ] The étale atlas into the classical one: 300 of its 332 values were the classical ones carried over by completion (2026-12-23).
-- [ ] Marks "seen by $KO$" and "seen by $tmf$" on the stable stems (the unit maps are in `classical_spectra`); K, KQ and KW of the atlas's bases as one table; $\Theta_n$ from the stems, the image of $J$ and the Kervaire invariant.
+- [ ] K, KQ and KW of the atlas's bases as one table.
 
 ### The proof paper (paused)
 
