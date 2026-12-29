@@ -32,8 +32,8 @@ from `G(Z)` being complete. That such a `C` or such a completion of the topologi
 That `g` is the map of the atlas, `complexStable` or `c2StableRealization`, on the classes that come
 from the uncompleted sphere. Over `ℂ` the two order the coordinates of the spheres differently, so
 they can differ by a sign depending on `(s, w)`, which injectivity and bijectivity do not see. Over
-`ℝ` the comparison is not stated, and neither is `π_{s,w}` of `CircleSpectrum.c2Sphere` identified
-with `C2StablePi s w`.
+`ℝ` the comparison is not stated. (That `π_{s,w}` of `CircleSpectrum.c2Sphere` is `C2StablePi s w`
+is proved: `CircleSpectrum.c2SpherePiIso`.)
 -/
 
 open CategoryTheory Limits Opposite MonoidalCategory TauCeti AlgebraicGeometry unitInterval

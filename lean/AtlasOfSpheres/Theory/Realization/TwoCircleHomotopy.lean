@@ -21,14 +21,14 @@ suspensions correspond: this gives `π_{s,w}(G(Z))(ℝ) ⟶ π_{s,w}(Z)`.
 * `CircleSpectrum.Hom Z Z'`: the maps of spectra.
 * `CircleSpectrum.Pi Z s w`, `CircleSpectrum.piMap`: the homotopy groups and the maps on them.
 * `CircleSpectrum.c2Sphere`: the sphere, `S^{nρ}` in the even levels.
-* `CircleSpectrum.realize`: `π_{s,w}(G(Z))(Spec k) →+ π_{s,w}(Z)`.
+* `CircleSpectrum.c2SpherePiIso`: `π_{s,w}` of the sphere is the `C₂`-stem `C2StablePi s w` of
+  `EquivariantStable.lean`.
+* `CircleSpectrum.c2Realize`: `π_{s,w}(G(Z))(ℝ) →+ π_{s,w}(Z)`.
 
 ## What is not proved
 
-That `Pi c2Sphere s w` is the `C₂`-stem `C2StablePi s w` of `EquivariantStable.lean`. The terms are
-those from which `C2StablePi` is built, up to `c2Val`, and the suspensions correspond
-(`c2Val_circle`, `c2Val_sign`); the isomorphism of the colimits is not stated here. That the maps of
-spectra that induce isomorphisms of all `Pi` are the stable equivalences of `C₂`-spectra.
+That the maps of spectra that induce isomorphisms of all `Pi` are the stable equivalences of
+`C₂`-spectra. That `c2Realize` composed with the unit is `c2StableRealization`.
 -/
 
 open CategoryTheory Limits Opposite TauCeti AlgebraicGeometry unitInterval
@@ -303,6 +303,161 @@ def c2Realize (Z : CircleSpectrum true) (s w : ℤ) :
       (stablePiDegree s w) (stablePiWeight s w))
     (realizeLeg_step c2GmSphere (basePt .complex) (basePt_fixed _) Z (stablePiStart s w)
       (stablePiDegree s w) (stablePiWeight s w))
+
+end CircleSpectrum
+
+/-! ### The homotopy groups of the sphere are the `C₂`-equivariant stems -/
+
+namespace EqSpace
+
+/-- A continuous family of maps on the cube that take the boundary to the base point is a continuous
+family of points of the iterated loop space. -/
+lemma exists_cubeLift {T : Type} [TopologicalSpace T] (ε : Bool) (w : ℕ) (K : EqSpace.{0})
+    (h : C(T × (Fin w → I), K.X)) (hb : ∀ t, ∀ s ∈ Cube.boundary (Fin w), h (t, s) = K.pt) :
+    ∃ P : C(T, ((EqSpace.loopsIter ε w) K).X), ∀ t s, cubeEval ε w K (s, P t) = h (t, s) := by
+  induction w generalizing K with
+  | zero =>
+    exact ⟨h.comp ⟨fun t ↦ (t, Fin.elim0), by fun_prop⟩,
+      fun t s ↦ congrArg (fun s ↦ h (t, s)) (funext fun i ↦ i.elim0)⟩
+  | succ w ih =>
+    have hsnoc : Continuous fun q : (T × (Fin w → I)) × I ↦
+        h (q.1.1, (Fin.snoc q.1.2 q.2 : Fin (w + 1) → I)) :=
+      h.continuous.comp (by fun_prop)
+    have h0 (t : T) (s : Fin w → I) (r : I) (hr : r = 0 ∨ r = 1) :
+        h (t, Fin.snoc s r) = K.pt :=
+      hb t _ ⟨Fin.last w, by rwa [Fin.snoc_last]⟩
+    let h' : C(T × (Fin w → I), (K.loops ε).X) :=
+      ⟨fun q ↦ ⟨(ContinuousMap.curry ⟨_, hsnoc⟩) q, h0 q.1 q.2 0 (Or.inl rfl),
+        h0 q.1 q.2 1 (Or.inr rfl)⟩, (ContinuousMap.curry ⟨_, hsnoc⟩).continuous.subtype_mk _⟩
+    obtain ⟨P, hP⟩ := ih (K.loops ε) h' fun t s ⟨i, hi⟩ ↦
+      Subtype.ext (ContinuousMap.ext fun r ↦ hb t _ ⟨i.castSucc, by rwa [Fin.snoc_castSucc]⟩)
+    refine ⟨P, fun t s ↦ ?_⟩
+    refine (congrArg (fun z ↦ loops.path z (s (Fin.last w)))
+      (hP t fun i ↦ s i.castSucc)).trans ?_
+    change h (t, Fin.snoc (fun i ↦ s i.castSucc) (s (Fin.last w))) = h (t, s)
+    exact congrArg (fun s ↦ h (t, s)) (Fin.snoc_init_self s)
+
+end EqSpace
+
+/-- *The fixed points of the iterated loops of a representation sphere are the equivariant maps on
+`S^{bσ}`*: `toBased` has a continuous inverse. -/
+lemma exists_toBased_inverse (b d q : ℕ) :
+    ∃ Q : C(BasedEquivariantMaps C₂ (RepSphere 0 b) (RepSphere.pt 0 b) (RepSphere d q)
+        (RepSphere.pt d q), ((EqSpace.loopsIter true b) (rep true d q)).Fix),
+      (∀ g, toBased b d q (Q g) = g) ∧ ∀ p, Q (toBased b d q p) = p := by
+  have hc : Continuous fun v : BasedEquivariantMaps C₂ (RepSphere 0 b) (RepSphere.pt 0 b)
+      (RepSphere d q) (RepSphere.pt d q) × (Fin b → I) ↦ v.1.val (repCube b v.2) :=
+    (continuous_subtypeVal.comp continuous_fst).eval ((repCube b).continuous.comp continuous_snd)
+  obtain ⟨P, hP⟩ := EqSpace.exists_cubeLift (T := BasedEquivariantMaps C₂ (RepSphere 0 b)
+      (RepSphere.pt 0 b) (RepSphere d q) (RepSphere.pt d q)) true b (rep true d q) ⟨_, hc⟩
+    fun g s hs ↦ (congrArg g.val (repCube_boundary b s hs)).trans g.property.1
+  have hfix (g) : ((EqSpace.loopsIter true b) (rep true d q)).act (P g) = P g := by
+    refine EqSpace.loopsIter_ext true b _ _ _ fun s ↦ ?_
+    rw [cubeEval_act]
+    refine (congrArg (rep true d q).act (hP g _)).trans (Eq.trans ?_ (hP g s).symm)
+    change (-1 : C₂) • g.val (repCube b fun i ↦ flip true (s i)) = g.val (repCube b s)
+    have e : repCube b (fun i ↦ flip true (s i)) = (-1 : C₂) • repCube b s :=
+      (repCube_symm b s).symm ▸ rfl
+    rw [e, g.property.2, smul_smul]
+    exact one_smul _ _
+  refine ⟨⟨fun g ↦ ⟨P g, hfix g⟩, P.continuous.subtype_mk _⟩, fun g ↦ ?_, fun p ↦ ?_⟩
+  · refine Subtype.ext (ContinuousMap.ext fun y ↦ ?_)
+    change sphereEval true b (rep true d q) (y, P g) = g.val y
+    by_cases hy : y = RepSphere.pt 0 b
+    · rw [hy, sphereEval_pt_left, g.property.1]
+      rfl
+    · obtain ⟨s, rfl⟩ := exists_repCube_eq b y hy
+      rw [sphereEval_repCube]
+      exact hP g s
+  · refine Subtype.ext (EqSpace.loopsIter_ext true b _ _ _ fun s ↦ ?_)
+    exact (hP _ s).trans (sphereEval_repCube true b (rep true d q) s p.val)
+
+/-- `c2Val` is bijective. -/
+lemma bijective_c2Val {p q a b d n : ℕ} (hp : d = p - q) (hn : n + 1 = a - b) [NeZero (a - b)] :
+    Function.Bijective (c2Val (q := q) (b := b) hp hn) := by
+  subst hp
+  obtain ⟨Q, h₁, h₂⟩ := exists_toBased_inverse b (p - q) q
+  have e (x) : toBasedIdx (q := q) b rfl x = toBased b (p - q) q x := by
+    refine Subtype.ext (ContinuousMap.ext fun y ↦ ?_)
+    exact congrArg (fun z ↦ z) (rfl : (toBasedIdx (q := q) b rfl x).val y = _)
+  have hQ : Q (BasedEquivariantMaps.const RepSphere.pt_mem_fixedPoints) =
+      ((EqSpace.loopsIter true b) (rep true (p - q) q)).fixPt := by
+    refine (congrArg Q ((toBasedIdx_pt (q := q) rfl).symm.trans (e _))).trans (h₂ _)
+  refine (HomotopyGroup.congrMulEquiv (finCongr hn)).bijective.comp
+    (Function.bijective_iff_has_inverse.2
+      ⟨HomotopyGroup.map (x := BasedEquivariantMaps.const RepSphere.pt_mem_fixedPoints)
+        (y := ((EqSpace.loopsIter true b) (rep true (p - q) q)).fixPt) Q hQ, ?_, ?_⟩)
+  · intro x
+    induction x using Quotient.inductionOn with | h γ
+    exact congrArg (Quotient.mk _) (GenLoop.ext _ _ fun t ↦
+      (congrArg Q (e _)).trans (h₂ _))
+  · intro x
+    induction x using Quotient.inductionOn with | h γ
+    exact congrArg (Quotient.mk _) (GenLoop.ext _ _ fun t ↦ (e _).trans (h₁ _))
+
+namespace CircleSpectrum
+
+section Stems
+
+variable (N m w A : ℕ) [NeZero m] (hA : m + 1 + w = A) (h2 : w + 2 ≤ A)
+
+/-- The `n`-th term of the sequence of the sphere as a homotopy group `π^{C₂}_{a,b}(S^{p,q})`. -/
+def c2SphereVal (n : ℕ) [NeZero (A + 2 * n - (w + n))] :
+    c2Sphere.term N m w n →* C2Pi (2 * N + 2 * n) (N + n) (A + 2 * n) (w + n) :=
+  c2Val (d := N + n) (n := m + n) (by omega) (c2Term_index m w A hA n)
+
+omit [NeZero m] in
+/-- A step of the sequence of the sphere is the `ρ`-suspension. -/
+lemma c2SphereVal_step (n : ℕ) [NeZero (A + 2 * n - (w + n))]
+    [NeZero (A + 2 * n + 2 - (w + n + 1))] (x : c2Sphere.term N m w n) :
+    c2Val (d := N + n + 1) (n := m + n + 1) (p := 2 * N + 2 * n + 2) (q := N + n + 1)
+        (a := A + 2 * n + 2) (b := w + n + 1) (by omega) (by omega)
+        (c2Sphere.step c2Realization c2GmLoop c2GmSphere N m w n x) =
+      c2RhoSuspensionHom (2 * N + 2 * n) (N + n) (A + 2 * n) (w + n) (by omega) (by omega)
+        (c2SphereVal N m w A hA n x) := by
+  have : NeZero (A + 2 * n + 1 - (w + n)) := ⟨by omega⟩
+  refine (c2Val_sign c2GmSphere (d := N + n + 1) (q := N + n) (b := w + n)
+    (p := 2 * N + 2 * n + 1) (a := A + 2 * n + 1) (n := m + n + 1) (by omega) (by omega)
+      (by omega) (by omega) _).trans ?_
+  refine congrArg (c2SignSuspensionHom (2 * N + 2 * n + 1) (N + n) (A + 2 * n + 1) (w + n)) ?_
+  exact c2Val_circle _ _ (by omega) (by omega) _ _ x
+
+/-- The `n`-th term of the sequence of the sphere is the `n`-th term of the sequence of the
+`C₂`-stem. -/
+def c2SphereTerm (n : ℕ) :
+    (c2Sphere.sequence c2Realization c2GmLoop c2GmSphere N m w).obj n ≅
+      (c2StableSequence (2 * N) N A w (by omega) h2).obj n :=
+  haveI : NeZero (A + 2 * n - (w + n)) := ⟨by omega⟩
+  haveI : Nontrivial (Fin (A + 2 * n - (w + n))) := Fin.nontrivial_iff_two_le.2 (by omega)
+  AddEquiv.toAddCommGrpIso (show
+    Additive (c2Sphere.term N m w n) ≃+
+      Additive (C2Pi (2 * N + 2 * n) (N + n) (A + 2 * n) (w + n)) from
+    MulEquiv.toAdditive (MulEquiv.ofBijective (c2SphereVal N m w A hA n) (bijective_c2Val _ _)))
+
+/-- The sequence of the sphere is the sequence of the `C₂`-stem. -/
+def c2SphereSequenceIso :
+    c2Sphere.sequence c2Realization c2GmLoop c2GmSphere N m w ≅
+      c2StableSequence (2 * N) N A w (by omega) h2 :=
+  NatIso.ofComponents (c2SphereTerm N m w A hA h2) fun {i j} f ↦ by
+    refine (NatTrans.ofSequence (F := c2Sphere.sequence c2Realization c2GmLoop c2GmSphere N m w)
+      (G := c2StableSequence (2 * N) N A w (by omega) h2)
+      (fun n ↦ (c2SphereTerm N m w A hA h2 n).hom) fun n ↦ ?_).naturality f
+    have : NeZero (A + 2 * n - (w + n)) := ⟨by omega⟩
+    have : NeZero (A + 2 * n + 2 - (w + n + 1)) := ⟨by omega⟩
+    refine (congrArg (· ≫ _) (c2Sphere.sequence_map_succ _ _ _ _ _ _ n)).trans
+      (Eq.trans ?_ (congrArg (_ ≫ ·) (c2StableSequence_map_succ _ _ _ _ _ _ n)).symm)
+    refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun x ↦ ?_)
+    refine Eq.trans ?_ (c2StableStep_apply (2 * N) N A w (by omega) h2 n _).symm
+    exact congrArg Additive.ofMul (c2SphereVal_step N m w A hA h2 n x.toMul)
+
+end Stems
+
+/-- *`π_{s,w}` of the `C₂`-equivariant sphere, as a spectrum of spaces, is the stem
+`C2StablePi s w` of the atlas.* -/
+def c2SpherePiIso (s w : ℤ) : c2Sphere.Pi s w ≃+ C2StablePi s w :=
+  (HasColimit.isoOfNatIso (c2SphereSequenceIso (stablePiStart s w) (stablePiDegree s w)
+    (stablePiWeight s w) (s + 2 * stablePiStart s w).toNat (c2StableStart_eq s w)
+    (c2StableStart_two_le s w))).addCommGroupIsoToAddEquiv
 
 end CircleSpectrum
 
