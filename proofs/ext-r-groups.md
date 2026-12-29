@@ -95,7 +95,7 @@ Cells are (coweight, stem). The last column lists the cells where another group 
 
 ## 4. Tests
 
-- **Known groups.** 95 cells have a group from the $C_2$-equivariant stems. None is excluded, 92 are the only one left. 81 of them, in the stems to 11 and in the stems 12 and 13 of coweights 8 to 11, rest on Araki–Iriye and Iriye, who use neither Ext nor this page: independent of everything here. The other 14, in the stems 12 to 18 of coweights 4 to 7, come from the charts of Guillou and Isaksen and from `research/c2-stem-15-8.md`:
+- **Known groups.** 95 cells have a group from the $C_2$-equivariant stems. None is excluded, 92 are the only one left. 81 of them, in the stems to 11 and in the stems 12 and 13 of coweights 8 to 11, rest on Araki–Iriye and Iriye, who use neither Ext nor this page: independent of everything here. The other 14, in the stems 12 to 18 of coweights 4 to 7, come from the charts of Guillou and Isaksen and from `proofs/c2-stem-15-8.md`:
   independent of the rules, but not of the $E_\infty$-page. The known groups open if rules 1, 3, 4 or 5 are left out, so they test these. **Rules 2, 6, 7, 8 and (a) to (d) are not tested by them.**
 - **Orders over ℂ.** By Corollary 3.8 the orders over ℝ and the ranks of ρ give the orders over ℂ. In 124 cells with stems to 22 they agree with `motivic-c-adams-2.json`. A further hidden extension by ρ would make the numbers too small, so this confirms, in these cells, that Table 14 is complete. BI prove Proposition 9.1 by the same count; ours is a separate calculation.
 - **Groups over ℂ.** The same sequence restricts the groups, by the Littlewood–Richardson rule for subgroups and quotients of abelian 2-groups. It uses the orders and Table 14 and none of the rules. All 158 results fit. Of the 966 other groups of the right order in 39 cells of `r_stems_adams_8_11`, changed one at a time, 205 also fit; in 9 cells none does: (8,15), (8,17), (8,20), (9,16), (9,18), (9,19), (9,22), (10,14), (11,20).
@@ -140,7 +140,7 @@ From the classes and their products by $h_0$, $h_1$, ρ, without the bounds of t
 
 In place of the first paragraph of "Which groups follow":
 
-> **The step from the last page to the groups is our own argument.** Claude has read it twice with the task to refute it; nobody has refereed it. The last page gives the order of each group. For its structure we use 2 = h + ρη, where h is detected by h₀. We read Table 14 as the complete list of hidden extensions by ρ, as the paper states, and use single rows of Tables 15 and 16. This bounds the subgroups 2ⁿM and M[2ⁿ] of each group M. In 150 of 158 places one group is left, in 8 two. The numbered proofs are in the note `research/ext-r-groups.md`.
+> **The step from the last page to the groups is our own argument.** Claude has read it twice with the task to refute it; nobody has refereed it. The last page gives the order of each group. For its structure we use 2 = h + ρη, where h is detected by h₀. We read Table 14 as the complete list of hidden extensions by ρ, as the paper states, and use single rows of Tables 15 and 16. This bounds the subgroups 2ⁿM and M[2ⁿ] of each group M. In 150 of 158 places one group is left, in 8 two. The numbered proofs are in the note `proofs/ext-r-groups.md`.
 
 And after the paragraph on the 95 known groups:
 

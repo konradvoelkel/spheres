@@ -129,7 +129,7 @@ theorem threePrimary_stableStem_141 {E : StemSpectralSequence} (h : RangeInputs 
   exact ⟨e.trans AddEquiv.prodUnique⟩
 
 /-- *Conditional: the 3-primary part of $`\pi^s_{129}` is $`\mathbb{Z}/3`.* A published theorem
-implies a larger group (`research/stems-push.md` §7), so for this stem one of the hypotheses or that
+implies a larger group (`proofs/stems-push.md` §7), so for this stem one of the hypotheses or that
 theorem is wrong. -/
 theorem threePrimary_stableStem_129 {E : StemSpectralSequence} (h : RangeInputs E)
     (C : ConvergesTo E 129 (ThreePrimaryStem 129)) :

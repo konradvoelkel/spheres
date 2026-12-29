@@ -1,6 +1,6 @@
 # The SPEC, reorganized for `v1.0.0`; addresses and paths
 
-Konrad agrees with the new chapters and numbers. They also agree with the four changes of addresses and paths in the last section, together with the move. **Nothing of this starts before Konrad says so explicitly.** `SPEC.md` has 40,600 words now; the aim is a document of about 15,000 to 20,000 that can be read from front to back. Delete this note when the work is done.
+Konrad agrees with the new chapters and numbers. They also agree with the four changes of addresses and paths in the last section, together with the move. The chapters, numbers, addresses and paths are done; what is left is step 2, the new wording, and step 3. `SPEC.md` has 40,600 words now; the aim is a document of about 15,000 to 20,000 that can be read from front to back. Delete this note when the work is done.
 
 ## What makes it cluttered
 
@@ -52,11 +52,13 @@ The SPEC is cited about 900 times as "SPEC §…" from other files, which a scri
 
 1. **Move, in one short step.** Sections go to their new places with their words unchanged, get their new numbers, and a script rewrites the citations. The other sessions pause their edits of `SPEC.md` for this step only, then run the same script on their branches.
 2. **Rewrite, a chapter at a time.** Each chapter is shortened, reworded and merged on its own. What leaves the SPEC arrives at its new place in the same commit.
-3. **Read it as a whole**, against the code, before the tag. The script and this note go.
+3. **Read it as a whole**, against the code, before the tag. Both scripts (`spec_move.py`, `proofs_move.py`) and this note go.
 
 **Step 1 is done** (`scripts/spec_move.py`). A branch that started before it: run `python3 scripts/spec_move.py` from this branch's version of the script on the old branch, commit, then merge. The script has the full list of old and new numbers.
 
 ## Addresses and paths, in the same step
+
+**Done.** A branch that started before: after the merge, run `python3 scripts/proofs_move.py`, and write `atlas: classical_exceptional` for `atlas: exceptional` in new items.
 
 `v1.0.0` fixes what others rely on: addresses, ids, the published files. Those have to be right before it. Folders that only we use can be moved at any time. So the question for each change is whether somebody outside would notice it later.
 

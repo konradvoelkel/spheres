@@ -69,9 +69,9 @@ Konrad, 2026-12-21, all as proposed:
 - **P7, over ℝ.** Ext, the printed tables of differentials and hidden extensions, and the groups they give in part are in (SPEC §6.2). Open: whether Tables 5, 7 and 8 of Belmont–Isaksen are complete, and the
   groups in coweights 9 and 11 where two stay possible.
 - **P8, over $BP_*BP$ at 2.** The Adams spectral sequence of the cofibre of τ is on `/ext/mod-tau/`. Not built: the exact sequence of §2 as a check of the atlas's stems over ℂ (SPEC §3.12).
-- **P9, over $C_2$.** Ext with the negative cone is on `/ext/c2/` (SPEC §6.2). The Adams spectral sequence and the groups in coweights −1 to 7, stems to 25, are there too ([`ext-c2-groups.md`](ext-c2-groups.md)). Open: the groups in (18,15), (19,16), (21,16), (22,15) and (23,16); hidden extensions from coweight 8 on.
+- **P9, over $C_2$.** Ext with the negative cone is on `/ext/c2/` (SPEC §6.2). The Adams spectral sequence and the groups in coweights −1 to 7, stems to 25, are there too ([`ext-c2-groups.md`](../proofs/ext-c2-groups.md)). Open: the groups in (18,15), (19,16), (21,16), (22,15) and (23,16); hidden extensions from coweight 8 on.
 - **Restriction** from $A$ to $A(1)$ and $A(2)$ as a check on the names on both sides. The tables of both are there.
-- **Unstable.** The unstable $E_2$ pages at 2 are published (Baer 2026); what the atlas can add is in `unstable-groups-plan.md`.
+- **Unstable.** The unstable $E_2$ pages at 2 are published (Baer 2026); what the atlas can add is in `proofs/unstable-groups.md`.
 
 A trap in the published data: the classical $E_2$ file of Isaksen–Wang–Xu lists four classes twice, with names ending in "again", in the places $(28,8)$, $(28,9)$, $(32,7)$, $(32,8)$. This is a drawing aid, not an erratum.
 

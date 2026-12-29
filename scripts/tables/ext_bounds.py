@@ -1,4 +1,4 @@
-"""Upper bounds for the 2-primary stable stems from published differentials (research/stem-bounds.md has the argument).
+"""Upper bounds for the 2-primary stable stems from published differentials (proofs/stem-bounds.md has the argument).
 
     uv run python scripts/tables/ext_bounds.py --reference DIR --algnov FILE [--seed 90] [--without STEM,FILTRATION,WEIGHT ...] [--tmf DIR] [--lwx DIR] [--write]
 

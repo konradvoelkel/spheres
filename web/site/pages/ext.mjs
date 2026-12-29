@@ -45,7 +45,7 @@ import { page, subnav } from "../frame.mjs";
 export const cite = (id, locator) => `<a href="/refs/#ref-${id}">${esc(shortRef(refs[id]))}</a>, ${locator}`;
 export const arxiv = (id, name, locator) =>
   `<a href="https://arxiv.org/abs/${id}">${name}, arXiv ${id}</a>, ${locator}`;
-/** The differentials of the cofibre of τ from `algnov` alone behind a bound beyond stem 117 (research/stem-bounds.md §5). */
+/** The differentials of the cofibre of τ from `algnov` alone behind a bound beyond stem 117 (proofs/stem-bounds.md §5). */
 const ALGNOV_ALONE = [
   ["121", "120, 121", "7 (62): d₄"],
   ["131", "130, 131", "9 (68): d₃"],
@@ -582,7 +582,7 @@ page(EXT.motivic.path, {
       ).join("") +
       "</tbody></table></div><p>" +
       (REPO
-        ? `<a href="${REPO}/blob/${B.version.commit}/research/stem-bounds.md">The argument</a> · ` +
+        ? `<a href="${REPO}/blob/${B.version.commit}/proofs/stem-bounds.md">The argument</a> · ` +
           `<a href="${REPO}/blob/${B.version.commit}/scripts/tables/ext_bounds.py">the program</a> · `
         : "") +
       '<a href="/data/ext/stem-bounds-2.json" download>the bounds [JSON]</a></p>\n' +

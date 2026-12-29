@@ -19,7 +19,7 @@ possible exceptions from stem 48 on.
    those of the sources, or follow by the Leibniz rule for the products in `PRODUCTS`. The program stops at a class that is neither, and if the
    values contradict each other. A value may hold only below some weight: tau h_1 d_0^2 is hit, h_1 d_0^2 is not.
 3. *Groups.* On E_infinity, in a stem and a weight, multiplication by 2 is h_0 and the hidden extensions by 2. Where neither is there on a
-   class, an element of it has order 2 (`research/c-motivic-stems-23-to-30.md`, step 6), so the cyclic summands on
+   class, an element of it has order 2 (`proofs/c-motivic-stems-23-to-30.md`, step 6), so the cyclic summands on
    E_infinity are those of the group. `tests/test_ext_motivic_c_adams.py` compares them with the atlas, and the orders
    with the homotopy of the cofibre of tau.
 """

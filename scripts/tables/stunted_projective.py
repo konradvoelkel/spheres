@@ -1,6 +1,6 @@
 """The 2-primary stable homotopy of the stunted projective spectra P_n = RP^oo/RP^(n-1): orders and groups of pi_(n+k)(P_n).
 
-`research/stunted-projective-groups.md` has the argument with numbered steps; this program does the finite part of it. It reads
+`proofs/stunted-projective-groups.md` has the argument with numbered steps; this program does the finite part of it. It reads
 `data/ext/stunted-projective-2.txt.gz`: Ext over the Steenrod algebra and over A(2) for the sphere, for P_n and for the same smashed
 with the Moore spectrum of Z/2, with the maps between them and the products, all from `stunted_ext.cpp` (its head says how to run it).
 The differentials follow by the rules of `spectra_engine.py` from those of the sphere, which stand below. No group of P_n goes in, and no table.

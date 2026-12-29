@@ -13,7 +13,7 @@ This page is for agents. What people need is in the documents below; do not repe
 | `SPEC.md` | the rules as they hold today; section numbers are stable, code cites them |
 | `docs/DECISIONS.md` | what was chosen and why, by subject |
 | `lean/README.md`, `lean/STYLE.md` | the Lean side |
-| `research/README.md` | open notes and the proofs behind our computed values |
+| `proofs/README.md`, `research/README.md` | the proofs behind our computed values; open notes and plans |
 | `data/ext/README.md` | how each table of Ext was made |
 
 ## The one rule about the mathematics
@@ -32,7 +32,7 @@ This page is for agents. What people need is in the documents below; do not repe
 
 - `TODO.md` holds open tasks only; a finished one leaves it, and an important change gets a dated line in `CHANGELOG.md`. A decision goes to `docs/DECISIONS.md`.
 - `SPEC.md` says what holds now, in the present tense. Change the rule in place; no "since", no "before", no log, and not who decided it or when (git has that). `docs/DECISIONS.md` has no dates either.
-- A new note in `research/` gets a line in `research/README.md`, and is deleted when it is done; what is still needed moves to one of the documents above first.
+- A proof that a value rests on goes to `proofs/`, with a line in `proofs/README.md`, and stays. A new note in `research/` gets a line in `research/README.md`, and is deleted when it is done; what is still needed moves to one of the documents above first.
 - Counts in prose between `<!--n:NAME-->` and `<!--/n-->` are written by `scripts/status_numbers.py`.
 - `paper/` is a paused draft: kept, not linked from the site, the README or the changelog.
 - `research/literature/` holds local data (seeds, state, findings) that never go into git. Nothing about this machine, no names from private mail and no keys go into a tracked file.

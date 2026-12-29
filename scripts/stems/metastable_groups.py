@@ -1,6 +1,6 @@
 """Groups near the stable range: the stable group plus a small periodic kernel.
 
-research/unstable-groups-plan.md §9. For s <= 3n - 4 the sequence
+proofs/unstable-groups.md §9. For s <= 3n - 4 the sequence
 
     pi^s_{s+1} -> pi^s_{s+1}(P_n) -> pi_{n+s}(S^n) -> pi^s_s -> pi^s_s(P_n)
 

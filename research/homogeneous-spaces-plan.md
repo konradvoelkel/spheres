@@ -32,20 +32,20 @@ Searched for and **not found**: a motivic Weiss calculus (there are an equivaria
 
 ## 3. Programme 1: Stiefel varieties and stunted projective spaces → SL_n, Sp_{2n}
 
-SL_∞/SL_n and Sp_∞/Sp_{2n} have one sphere as a cell in every, or every second, degree. The stems 0, 1 and 2 are known, so three sheaves from the bottom are within reach for all n at once. The stems 0 and 1 are used up in `motivic-groups-proofs.md` §4 and §7.
+SL_∞/SL_n and Sp_∞/Sp_{2n} have one sphere as a cell in every, or every second, degree. The stems 0, 1 and 2 are known, so three sheaves from the bottom are within reach for all n at once. The stems 0 and 1 are used up in `proofs/motivic-groups-proofs.md` §4 and §7.
 
-- **Done**: π_{2m+2}(Sp_{2m}) for m ≥ 2 in weights ≥ 2m+3, and π_{n+1}(SL_n) for n ≥ 4 in weights ≥ n+3, the lowest weights over fields with a quadratically closed subfield: [`motivic-groups-metastable.md`](motivic-groups-metastable.md), in the atlas (SPEC §5.7).
-- **Done, one weight further**: SL_n in weights n+2 to n and Sp_{2m} in weight 2m+2, over fields with an algebraically closed subfield: [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md).
-- **Done, lower weights**: π_n(SL_n) in all weights ≤ n, π_3(SL_2) = π_3(S^{3,2}) in weights ≤ 3, and π_{n+1}(SL_n) in weights n−1 and n−2; π_{2m+1}(Sp_{2m}) in weights 2m+3 to 2m−2 and π_{2m+2}(Sp_{2m}) in weights 2m+1 to 2m−1: [`motivic-groups-lower-weights.md`](motivic-groups-lower-weights.md).
-- **Done, small rank**: π_4(SL_3) and π_4(S^{3,2}) in all weights ≥ 1, as the 2-stem of S^{7,4} is stable: [`motivic-groups-small-rank.md`](motivic-groups-small-rank.md).
+- **Done**: π_{2m+2}(Sp_{2m}) for m ≥ 2 in weights ≥ 2m+3, and π_{n+1}(SL_n) for n ≥ 4 in weights ≥ n+3, the lowest weights over fields with a quadratically closed subfield: [`motivic-groups-metastable.md`](../proofs/motivic-groups-metastable.md), in the atlas (SPEC §5.7).
+- **Done, one weight further**: SL_n in weights n+2 to n and Sp_{2m} in weight 2m+2, over fields with an algebraically closed subfield: [`motivic-groups-next-weight.md`](../proofs/motivic-groups-next-weight.md).
+- **Done, lower weights**: π_n(SL_n) in all weights ≤ n, π_3(SL_2) = π_3(S^{3,2}) in weights ≤ 3, and π_{n+1}(SL_n) in weights n−1 and n−2; π_{2m+1}(Sp_{2m}) in weights 2m+3 to 2m−2 and π_{2m+2}(Sp_{2m}) in weights 2m+1 to 2m−1: [`motivic-groups-lower-weights.md`](../proofs/motivic-groups-lower-weights.md).
+- **Done, small rank**: π_4(SL_3) and π_4(S^{3,2}) in all weights ≥ 1, as the 2-stem of S^{7,4} is stable: [`motivic-groups-small-rank.md`](../proofs/motivic-groups-small-rank.md).
 - **Done, spheres**: π_4 of S^{5,3}, π_5 of S^{6,3} and the first two stems of S^{p,2} and S^{p,3} in all weights, by the EHP sequence: the same note.
-- **Done, E_8 to degree 7 (the last in positive weights), E_7 to degree 5, E_6 to degree 4** ([`motivic-groups-grassmannian.md`](motivic-groups-grassmannian.md)): the low cells of the affine Grassmannian form a projective space, so these groups agree with K(Z(2),3) in low degrees.
-- **Done, weight 0**: the sheaves themselves for SL_3, SL_2 and the exceptional groups, π_{n+1}(SL_n) in all weights, and π_4(Spin_10) ([`motivic-groups-exceptional-lower.md`](motivic-groups-exceptional-lower.md) §6, §7).
-- **Done**: the first unstable sheaf of Spin_n for all n ≥ 9 ([`motivic-groups-spin.md`](motivic-groups-spin.md)); π_5, π_6 of Sp_4 and π_7, π_8 of Sp_6 in all weights.
-- **Done**: the second unstable sheaf of Spin_n for all n ≥ 10 ([`motivic-groups-spin-second.md`](motivic-groups-spin-second.md)). The extensions by GW in the first and the second one split, in all weights ([`motivic-groups-spin.md`](motivic-groups-spin.md) §7, [`motivic-groups-spin-second.md`](motivic-groups-spin-second.md) §9).
-- **Done**: π_{2m+1} and π_{2m+2} of Sp_{2m} in all lower weights for every m ≥ 2 ([`motivic-groups-sp-all-weights.md`](motivic-groups-sp-all-weights.md)).
+- **Done, E_8 to degree 7 (the last in positive weights), E_7 to degree 5, E_6 to degree 4** ([`motivic-groups-grassmannian.md`](../proofs/motivic-groups-grassmannian.md)): the low cells of the affine Grassmannian form a projective space, so these groups agree with K(Z(2),3) in low degrees.
+- **Done, weight 0**: the sheaves themselves for SL_3, SL_2 and the exceptional groups, π_{n+1}(SL_n) in all weights, and π_4(Spin_10) ([`motivic-groups-exceptional-lower.md`](../proofs/motivic-groups-exceptional-lower.md) §6, §7).
+- **Done**: the first unstable sheaf of Spin_n for all n ≥ 9 ([`motivic-groups-spin.md`](../proofs/motivic-groups-spin.md)); π_5, π_6 of Sp_4 and π_7, π_8 of Sp_6 in all weights.
+- **Done**: the second unstable sheaf of Spin_n for all n ≥ 10 ([`motivic-groups-spin-second.md`](../proofs/motivic-groups-spin-second.md)). The extensions by GW in the first and the second one split, in all weights ([`motivic-groups-spin.md`](../proofs/motivic-groups-spin.md) §7, [`motivic-groups-spin-second.md`](../proofs/motivic-groups-spin-second.md) §9).
+- **Done**: π_{2m+1} and π_{2m+2} of Sp_{2m} in all lower weights for every m ≥ 2 ([`motivic-groups-sp-all-weights.md`](../proofs/motivic-groups-sp-all-weights.md)).
 - **Next**: the third unstable sheaf of Spin_n, which needs the 2-stem on two cells.
-- **Done, in the weights ≥ 1**: π_6(E_6) and π_5(F_4), and the divisible layers of π_5(E_6) and π_6(E_7), which split off ([`motivic-groups-e6-f4-next.md`](motivic-groups-e6-f4-next.md)). Next would be π_7(E_6) and π_6(F_4), which need the 3-stem, and weight 0.
+- **Done, in the weights ≥ 1**: π_6(E_6) and π_5(F_4), and the divisible layers of π_5(E_6) and π_6(E_7), which split off ([`motivic-groups-e6-f4-next.md`](../proofs/motivic-groups-e6-f4-next.md)). Next would be π_7(E_6) and π_6(F_4), which need the 3-stem, and weight 0.
 - **Ends** where the 3-stem is needed, and for small n where the spheres are not stable.
 
 ## 4. Programme 2: the rank-one spaces and the exceptional ladder
@@ -58,13 +58,13 @@ SL_∞/SL_n and Sp_∞/Sp_{2n} have one sphere as a cell in every, or every seco
 | E_6/F_4 = {N = 1} ⊂ A^27 | S^{9,5}, S^{17,9}, S^{26,14} | π_i(F_4) = π_i(E_6) for i ≤ 2, and a boundary K^MW_5 → π_3(F_4) |
 | SL_{2n}/Sp_{2n}, SL_n/SO_n | S^{4j−3,2j−1}; mixed | unstable Bott periodicity |
 
-The cells of F_4/G_2 and E_6/F_4 are carried over from the compact groups and need a proof. First steps: the unsuspended cells of OP² (a conjecture in 1805.04338), then whether ΩOP² ≃ S^{7,4} × ΩS^{23,12}. An atlas "homogeneous spaces" with Pⁿ, HPⁿ, OP², Stiefel varieties and E_6/F_4 would hold the results; that is Konrad's decision. **Done meanwhile**, from E_6/F_4 and G_2/SL_3: π_4 of F_4, G_2, Spin_7 and Spin_9 and π_3(G_2) in the weights ≥ 1 that were open: [`motivic-groups-exceptional-lower.md`](motivic-groups-exceptional-lower.md).
+The cells of F_4/G_2 and E_6/F_4 are carried over from the compact groups and need a proof. First steps: the unsuspended cells of OP² (a conjecture in 1805.04338), then whether ΩOP² ≃ S^{7,4} × ΩS^{23,12}. An atlas "homogeneous spaces" with Pⁿ, HPⁿ, OP², Stiefel varieties and E_6/F_4 would hold the results; that is Konrad's decision. **Done meanwhile**, from E_6/F_4 and G_2/SL_3: π_4 of F_4, G_2, Spin_7 and Spin_9 and π_3(G_2) in the weights ≥ 1 that were open: [`motivic-groups-exceptional-lower.md`](../proofs/motivic-groups-exceptional-lower.md).
 
 ## 5. Programme 3: the affine Grassmannian
 
 π_i(Gr_G) = π_i(G)_{−1}, and Gr_G is filtered by projective Schubert varieties with cells S^{2i,i} only.
 
-- For SL_2 this is a filtration of Ω^{1,1}S^{3,2} with one cell S^{2i,i} for each i. π_3 and π_4 of S^{3,2} are now known by another route ([`motivic-groups-small-rank.md`](motivic-groups-small-rank.md)), so the filtration can be tested against them.
+- For SL_2 this is a filtration of Ω^{1,1}S^{3,2} with one cell S^{2i,i} for each i. π_3 and π_4 of S^{3,2} are now known by another route ([`motivic-groups-small-rank.md`](../proofs/motivic-groups-small-rank.md)), so the filtration can be tested against them.
 - The map Gr_{SL_n} → BGL and its Thom spectrum, see programme 4.
 - A guess: in our rule at odd primes a degree d is linked to d+p−1. In geometric Satake the cohomology of Gr_G is described by the centralizer of a principal nilpotent, and the link may be the (p−1)-st power of that nilpotent.
 

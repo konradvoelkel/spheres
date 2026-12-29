@@ -33,7 +33,7 @@ RULES. Each only makes a set smaller, a life longer or an end earlier.
 A map may be a product by a permanent cycle; then the fact that it is one is a premise. The conditions of `product` are in
 `research/stems-procedure.md` §11. Every fact has a number and the numbers of its
 premises, and `replay` derives it again from these alone. All rules but `triangle`, `leibniz` and `pairing` are the definition of a map of
-spectral sequences; the proof of `triangle` is ours and in `research/tau-multiples.md`, that of `leibniz` is ours and in
+spectral sequences; the proof of `triangle` is ours and in `proofs/tau-multiples.md`, that of `leibniz` is ours and in
 `research/several-spectra-plan.md` §10. It is the Generalized Leibniz Rule and the Generalized Mahowald Trick of Lin, Wang and Xu
 (arXiv 2412.10879, Theorems 6.1 and 6.12) read together and for sets of values: what they exclude as a crossing is here one more value.
 """

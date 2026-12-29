@@ -8,7 +8,7 @@ blind test stays a test. Konrad agreed to the input on 2026-12-22 ("Add them").
 **Data.** (D1) Ext over the Steenrod algebra at 2 with all its d_2, to stem 200: Beauvais-Feisthauer, Chua and
 Chatham, Zenodo 8021736, `rank.csv` and `d2.csv`. (D2) The classical d_3 of Isaksen, Wang and Xu, Zenodo 6987157,
 `Adams-classical-E3.csv`, complete to stem 90. These are the sets `scripts/tables/ext_bounds.py` uses; the argument and
-the caveats are in `research/stem-bounds.md` (D1, D2). Nothing from a preprint or a machine search is added here.
+the caveats are in `proofs/stem-bounds.md` (D1, D2). Nothing from a preprint or a machine search is added here.
 
 **These are classical**, so they are compared with the ledger's classical column only: inverting tau turns this
 spectral sequence into the classical one, tau-torsion classes vanish, and a motivic d_r with a tau-free target

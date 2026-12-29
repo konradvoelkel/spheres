@@ -310,7 +310,7 @@ def ContainsQuadClosedSubfield (k : Type u) [Field k] : Prop :=
 
 /-- `k` contains an algebraically closed subfield. In characteristic `0` this says that `k` contains
 an algebraic closure of `ℚ`, the hypothesis of the atlas's own values of `SL_n` in weight `n + 2`
-(`research/motivic-groups-next-weight.md`). A real definition. -/
+(`proofs/motivic-groups-next-weight.md`). A real definition. -/
 def ContainsAlgClosedSubfield (k : Type u) [Field k] : Prop :=
   ∃ K : Subfield k, IsAlgClosed K
 

@@ -26,7 +26,7 @@ FIXTURE = ROOT / "fixtures" / "unstable_propagation.json"
 TABLE = "unstable_groups_stems_33_50"
 # The cells of the table without a certificate, and what they rest on instead.
 OTHERWISE: dict[up.Cell, str] = {
-    (16, 34): "rule for J, by hand (research/unstable-groups-plan.md, 14)",
+    (16, 34): "rule for J, by hand (proofs/unstable-groups.md, 14)",
     (19, 35): "image of E from (18, 35), by hand; a second program agrees",
     (15, 36): "image of E from (14, 36), by hand; a second program agrees",
     (18, 37): "search over several cells at once",

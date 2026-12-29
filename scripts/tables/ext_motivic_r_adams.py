@@ -7,10 +7,10 @@ Belmont and Isaksen (arXiv 2001.03606v1), and what it forces about the stable gr
    the order of each group.
 3. **Extensions.** 2 = h + rho eta, h detected by h_0 (Remark 2.2), rho h = 0 and h eta = 0. Table 14 is read as the complete list of the hidden
    extensions by rho to coweight 11 (Proposition 9.1); of Tables 15 and 16 only the rows are used. `ext_motivic_r_groups.py` has the rules that follow
-   for the groups, with their proofs, which are ours (`research/ext-r-groups.md`). A group with more than one possibility may still be determined by a better argument.
+   for the groups, with their proofs, which are ours (`proofs/ext-r-groups.md`). A group with more than one possibility may still be determined by a better argument.
 
 What is out of reach: the classes with stem + filtration above 39 or filtration above 16 are left out (they span an ideal that the differentials
-respect). No group in the cells listed in `CELLS` sees them: `research/ext-r-groups.md`, step 2.
+respect). No group in the cells listed in `CELLS` sees them: `proofs/ext-r-groups.md`, step 2.
 
     uv run python scripts/tables/ext_motivic_r_adams.py --write    # data/ext/motivic-r-adams-2.json, about five minutes
     uv run python scripts/tables/ext_motivic_r_adams.py --check

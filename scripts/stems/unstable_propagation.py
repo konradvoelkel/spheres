@@ -492,7 +492,7 @@ PERMANENT = {"5_47_10": "5_46_22"}
 # 8(σ_9∘r) ≠ 0 for a generator r of the image of J in the stem 39; so 9_46_22
 # survives, and 9_46_18, for a hit would raise the filtration of 8(σ_9∘r) too
 # far. 27_50_14 detects E^3 V ≠ 0, V ∈ π_74(S^24) detected by 24_50_14. For the
-# others see research/unstable-groups-plan.md, sections 10, 13 and 15.
+# others see proofs/unstable-groups.md, sections 10, 13 and 15.
 NOT_HIT = (
     "6_35_16",
     "9_46_18",
@@ -506,7 +506,7 @@ NOT_HIT = (
 
 
 # An element of order 2^e whose value in J_*(P^{n-1}) has order 2^e, where 2^e
-# kills that group (research/unstable-groups-plan.md, section 14, by hand).
+# kills that group (proofs/unstable-groups.md, section 14, by hand).
 # So an element of higher order brings Z/2^(e+1) ⊕ Z/2^e with it.
 ORDER_IN_J: dict[Cell, int] = {
     (18, 34): 3,

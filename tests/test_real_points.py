@@ -1,7 +1,7 @@
 """The integral values of the motivic groups and spheres against the real points.
 
 Away from 2 the part of pi_i(X)_{-b}, b >= 1, on which <-1> acts as -1 is W tensor pi_i fib(X(R) -> X(C)^{hC_2})
-(`research/motivic-groups-odd-primes.md` §4). So the number of free summands W, I^j, GW, K^MW in every value over the
+(`proofs/motivic-groups-odd-primes.md` §4). So the number of free summands W, I^j, GW, K^MW in every value over the
 formally real fields is known from topology. The proofs of the integral values do not use it, up to a few signatures.
 """
 

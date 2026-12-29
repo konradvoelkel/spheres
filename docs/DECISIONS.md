@@ -47,9 +47,9 @@ Konrad Völkel, who is responsible for the atlas, decided what is here, except w
 
 - **Marks.** Our own conclusions have a mark of their own, "concluded here"; a table from our programs is a "computation by the atlas" (SPEC §5.5, §5.6).
 - **Our own computations** are worth more than a preprint (SPEC §5.6).
-- **The split groups.** Our results on them, with their proofs as notes in `research/`, go into the atlas as concluded here; no mathematician has read the proofs (SPEC §5.7).
+- **The split groups.** Our results on them, with their proofs in `proofs/`, go into the atlas as concluded here; no mathematician has read the proofs (SPEC §5.7).
 - **$\pi_{74}(E_8)$ at the primes from 7 on** is entered as concluded here, though it rests only on two computations of ours.
-- **The stable stems after 90** (`research/stems-push.md` §§18 to 21). Entered as concluded here: the group in stem 105, a $\mathbb{Z}/4$ in 106, short lists for 95, 98 and 101; and as ranges those from the weight rule for the stems 116, 119, 120 ($2^4$ to $2^7$), 127 and 128, with narrower ones in 112, 113, 121, 127 (from $2^{16}$) and 128 (from $2^9$).
+- **The stable stems after 90** (`proofs/stems-push.md` §§18 to 21). Entered as concluded here: the group in stem 105, a $\mathbb{Z}/4$ in 106, short lists for 95, 98 and 101; and as ranges those from the weight rule for the stems 116, 119, 120 ($2^4$ to $2^7$), 127 and 128, with narrower ones in 112, 113, 121, 127 (from $2^{16}$) and 128 (from $2^9$).
 - **Corrections.** One that our own argument settles is marked as concluded by the atlas, not as open: in the end Lean shows what is true.
 - **The page of new results** opens with a large caveat: not refereed, no claim of originality, only an indicator for researchers of what to look at more closely (SPEC §9.18).
 - **Long computations** may run, one at a time.

@@ -1,6 +1,6 @@
 # The second unstable sheaf of Spin_n
 
-Continues [`motivic-groups-spin.md`](motivic-groups-spin.md) (quoted as "S"), same notation. Programme 1 of [`homogeneous-spaces-plan.md`](homogeneous-spaces-plan.md).
+Continues [`motivic-groups-spin.md`](motivic-groups-spin.md) (quoted as "S"), same notation. Programme 1 of [`homogeneous-spaces-plan.md`](../research/homogeneous-spaces-plan.md).
 
 **Ours, and not refereed.** Written in one session of Claude on 2026-12-28 and gone through step by step by another, which confirmed all layers and orders, found one error in the values (constants on top of a chain split off), corrected three justifications and supplied the steps marked (*). No mathematician has read it.
 

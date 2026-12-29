@@ -1,4 +1,4 @@
-"""`metastable_groups_by_splitting`: the stable stem plus pi^s_(s+1)(P_n) at 2, as on a smaller sphere (research/unstable-groups-plan.md §19)."""
+"""`metastable_groups_by_splitting`: the stable stem plus pi^s_(s+1)(P_n) at 2, as on a smaller sphere (proofs/unstable-groups.md §19)."""
 
 from collections import Counter
 from functools import cache
@@ -8,7 +8,7 @@ import test_metastable_groups as metastable
 
 TABLE = metastable.TABLES["metastable_groups_by_splitting"]
 NEAR = P.FILE.with_name("stunted-projective-2-n43.txt.gz")
-# what the last page of Baer's spectral sequence leaves for pi_78(S^32): one of the three groups (research/unstable-groups-plan.md §15)
+# what the last page of Baer's spectral sequence leaves for pi_78(S^32): one of the three groups (proofs/unstable-groups.md §15)
 BY_BAER = {(32, 15): (5, 5, 1, 1, 1)}
 
 

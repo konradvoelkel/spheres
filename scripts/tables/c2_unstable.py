@@ -1,6 +1,6 @@
 """Unstable $C_2$-equivariant groups pi_{a,b}(S^{p,q}) from the classical groups of spheres.
 
-The formulas and their proofs are in `research/c2-unstable-splitting.md`; the numbers of its sections stand at each
+The formulas and their proofs are in `proofs/c2-unstable-splitting.md`; the numbers of its sections stand at each
 case below. Input: the classical groups pi_i(S^n) and the groups `MOD2` of maps out of suspended projective planes.
 `cell` returns the direct sum as a list of orders of cyclic groups (0 for Z), or None where no formula applies.
 

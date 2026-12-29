@@ -1,5 +1,5 @@
 """What the last page of the C2-equivariant Adams spectral sequence at the prime 2 (`ext_c2_adams.py`) says about the groups. The argument is ours and
-unrefereed; the proofs, step by step, are in `research/ext-c2-groups.md`.
+unrefereed; the proofs, step by step, are in `proofs/ext-c2-groups.md`.
 
 It uses Guillou and Isaksen, arXiv 2404.14627v1: the complete lists of the hidden extensions by rho, h and eta in the stems below 26 and the coweights -1
 to 7 (Theorem 12.6 with Table 12.1, Theorem 13.1 with Table 13.1, Theorem 13.11 with Table 13.2; for eta the sources in the stems below 25), and
@@ -95,12 +95,12 @@ ELEMENTS: dict[str, tuple[int, int, int, bool]] = {
     "sigma eta_4": (23, 4, 1, False),
     "nu kappabar": (23, 5, 3, False),
 }
-# 2^n kills x on the cell -13 of P_-15: research/ext-c2-groups.md, section 8
+# 2^n kills x on the cell -13 of P_-15: proofs/ext-c2-groups.md, section 8
 ON_THIRD_CELL = {"kappabar": 3, "nu_4": 1, "sigmabar": 1}
 FIRST = (
     7,
     23,
-)  # the group in (23,16): research/ext-c2-groups.md, section 8, step 14
+)  # the group in (23,16): proofs/ext-c2-groups.md, section 8, step 14
 NONE = 99  # a filtration above all
 Rows = dict[Degree, list[tuple[Vector, int, Vector]]]
 
@@ -207,7 +207,7 @@ class Reader:
 
 def lifts(name: str, w: int) -> list[tuple[int, int]]:
     """Pairs (k, n): in the weight w there is e with rho^k e = the transfer of the element x, a unit multiple allowed, and 2^n e = 0. The proofs are in
-    `research/ext-c2-groups.md`, section 8. With the lowest cell -w split off (4 | w, or 8 | w), what holds in the weight w - 1 holds one cell higher.
+    `proofs/ext-c2-groups.md`, section 8. With the lowest cell -w split off (4 | w, or 8 | w), what holds in the weight w - 1 holds one cell higher.
     """
     _, _, n, short = ELEMENTS[name]
     out = [(0, 1 if w % 2 else n)]
@@ -641,7 +641,7 @@ class Bounds:
             )
         a = self.t.products["t3c1"]
         if d == a.degree and r == self.page.coordinates(a.vector, d):
-            return 1  # research/ext-r-groups.md, step (d)
+            return 1  # proofs/ext-r-groups.md, step (d)
         return over_r().get(d[:2])
 
     # elements on the cells of the stunted projective spectra

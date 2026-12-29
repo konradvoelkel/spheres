@@ -296,8 +296,8 @@ const open = ADAMS.decided
   )
   .join("");
 const note = REPO
-  ? `<a href="${REPO}/blob/${B.version.commit}/research/ext-c2-groups.md">a note</a>`
-  : "the note <code>research/ext-c2-groups.md</code>";
+  ? `<a href="${REPO}/blob/${B.version.commit}/proofs/ext-c2-groups.md">a note</a>`
+  : "the note <code>proofs/ext-c2-groups.md</code>";
 const adamsPart =
   `<h2 id="adams">The Adams spectral sequence</h2><p class="computed-line">${COMPUTED_BADGE} Computed by us in coweights −1 to 8 and stems 1 to 25, with values and theorems from two papers. Nobody has refereed it.</p>` +
   "<p>A differential d<sub>r</sub> is one linear map on both parts together. It commutes with ρ, with the map to the classical spectral sequence and with the transfer back from it, and it satisfies the Leibniz rule for products with Ext over ℝ, where " +

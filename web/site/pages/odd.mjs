@@ -21,10 +21,10 @@ const published = (t) =>
     to: (3 * t.prime ** 2 + 4 * t.prime) * t.q - 1,
     by: `${AUBRY}, as reported by ${cite("BrunerRognes2021", "p. 464")}`,
   };
-/** Prime, stem, filtration: how far the ranks were compared with sseq (research/odd-primes.md §6). */
+/** Prime, stem, filtration: how far the ranks were compared with sseq (proofs/odd-primes.md §6). */
 /**
  * The primes 29 to 47 (Konrad, 2026-12-23): runs to t = 128, checked against the closed formulas, and a guess of the cost to the end of Aubry's range
- * (research/odd-primes.md, "Larger primes"): measured runs to t = p² + 2p at 11 to 29, extrapolated in t with the exponents 7 to 8 (time) and 5 to 6.5
+ * (proofs/odd-primes.md, "Larger primes"): measured runs to t = p² + 2p at 11 to 29, extrapolated in t with the exponents 7 to 8 (time) and 5 to 6.5
  * (memory) measured at 17 to 23, in p beyond 29 with the exponents 4.7 and 3.2 measured between 17 and 29; both products in two runs.
  * Prime, stem to which t ≤ 128 is complete, hours on one thread (low, high), gigabytes (low, high), machine words of a number.
  */
@@ -64,7 +64,7 @@ const SSEQ = [
   [19, 2200, 45],
   [23, 3200, 45],
 ];
-/** The run of 2026-12-28 at 3 (research/odd-primes.md §6): what was compared, and what was not. */
+/** The run of 2026-12-28 at 3 (proofs/odd-primes.md §6): what was compared, and what was not. */
 const LONGER_AT_3 =
   '<p id="longer">An earlier table ended at stem 261. The same program, run again to there, gives the same output byte for byte, and this longer table contains it unchanged: ' +
   "every class, algebraic differential, group and product. A run to stem 301 in between is contained in it too. The lines s = 1 and s = 2 are those of the theorems in every degree, and up to stem 48 all lines are " +

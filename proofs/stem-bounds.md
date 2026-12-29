@@ -344,7 +344,7 @@ $\pi_{98,52}(C\tau)=(\mathbb Z/2)^5$, detected in the filtrations 6, 8, 12, 18 a
 
 ## 7. Smaller bounds with the engine's verdicts (2026-12-28; a report, nothing of it is in the atlas)
 
-`scripts/tables/ext_pages.py` with tmf, the engine's ledger and `--classes`, the engine's verdict on every vector (`stems-procedure.md` §11), to stem 112, without `--classical`. In the least weight of a stem $\tau$ is an isomorphism on Ext in the stems $n-1$, $n$, $n+1$ from there on, so a vector that supports a differential there is no
+`scripts/tables/ext_pages.py` with tmf, the engine's ledger and `--classes`, the engine's verdict on every vector (`research/stems-procedure.md` §11), to stem 112, without `--classical`. In the least weight of a stem $\tau$ is an isomorphism on Ext in the stems $n-1$, $n$, $n+1$ from there on, so a vector that supports a differential there is no
 classical permanent cycle. The permanent cycles are a subspace that has no such vector; the program takes its largest possible dimension.
 
 $b$ is the exponent on the site (`bound_with_tmf`); A: the engine without the rule `product`; B: with it and 78 factors. **No value may rest on B**: the rule is ours and has had no second reading. The entry is the exponent, or its range, in `data/ext/stem-ranges-lwx-2.json`.
@@ -367,4 +367,4 @@ $b$ is the exponent on the site (`bound_with_tmf`); A: the engine without the ru
 - **Four orders are met from above, by A: 94, 97, 101 and 109.** This does not read the differentials of the sphere of Lin, Wang and Xu, but only their tmf and its unit map. With B also 95 and 96. For 101 that is one half of $2^7$ only: that $x_{101,7}$ is permanent (`stems-push.md` §14) is the other half.
 - No range gets narrower. The published $d_r$ with $r\ge3$ are not needed: with `--seed 0` all 44 numbers are the same.
 - *What they depend on:* the published $d_2$ and products (D1), our table over $\mathbb C$ (D4), `algnov` (D3′), and the engine's run, whose facts to stem 112 were not replayed (those to stem 96 were).
-- **Stem 95 without the rule.** The engine to stem 96 with the classical $d_2$ as a table and products on the cofibres (`stems-procedure.md` §12) gives 8, 10, 11, 7, 16 for the stems 91 to 95. So $2^{16}$ is met from above in stem 95 without B. That run was replayed. It says nothing on 96, whose bound needs stem 97.
+- **Stem 95 without the rule.** The engine to stem 96 with the classical $d_2$ as a table and products on the cofibres (`research/stems-procedure.md` §12) gives 8, 10, 11, 7, 16 for the stems 91 to 95. So $2^{16}$ is met from above in stem 95 without B. That run was replayed. It says nothing on 96, whose bound needs stem 97.

@@ -1107,7 +1107,7 @@ One rule for all of them, such as the collection `openai/math` and the unsigned 
 ### 5.7 Our own values for the split groups
 
 - **What they are.** Many values of `motivic_sl`, `motivic_sp`, `motivic_spin` and `motivic_exceptional` beyond the first unstable sheaf, and $\pi_3(S^{3,2})$ in all weights, $\pi_4$ of $S^{3,2}$ and $S^{5,3}$ and the first two stems of the spheres of weight 2 and 3, are stated by no source. They have `conclusion: atlas` (§5.5) and a verification note that says what was read and who
-  went through the argument: another session of Claude, no mathematician. The proofs are public: `research/motivic-groups-proofs.md`, `research/motivic-groups-metastable.md` and `research/motivic-groups-next-weight.md` for the third unstable sheaf of $\operatorname{SL}_n$ and $\operatorname{Sp}_{2m}$, `research/motivic-groups-lower-weights.md` for the second and third in lower weights, `research/motivic-groups-small-rank.md` for $\pi_4$ of $\operatorname{SL}_3$ and $S^{3,2}$, `research/motivic-groups-spin.md` and `research/motivic-groups-spin-second.md` for the first and the second unstable sheaf of $\operatorname{Spin}_n$, `research/motivic-groups-exceptional-lower.md` for the exceptional groups in low weights and $\pi_4$ of $\operatorname{Spin}_7$, $\operatorname{Spin}_9$ and $\operatorname{Spin}_{10}$, `research/motivic-groups-grassmannian.md` for $E_6$, $E_7$ and $E_8$ by the affine Grassmannian, and `research/motivic-groups-odd-primes.md` for the values away from small primes.
+  went through the argument: another session of Claude, no mathematician. The proofs are public: `proofs/motivic-groups-proofs.md`, `proofs/motivic-groups-metastable.md` and `proofs/motivic-groups-next-weight.md` for the third unstable sheaf of $\operatorname{SL}_n$ and $\operatorname{Sp}_{2m}$, `proofs/motivic-groups-lower-weights.md` for the second and third in lower weights, `proofs/motivic-groups-small-rank.md` for $\pi_4$ of $\operatorname{SL}_3$ and $S^{3,2}$, `proofs/motivic-groups-spin.md` and `proofs/motivic-groups-spin-second.md` for the first and the second unstable sheaf of $\operatorname{Spin}_n$, `proofs/motivic-groups-exceptional-lower.md` for the exceptional groups in low weights and $\pi_4$ of $\operatorname{Spin}_7$, $\operatorname{Spin}_9$ and $\operatorname{Spin}_{10}$, `proofs/motivic-groups-grassmannian.md` for $E_6$, $E_7$ and $E_8$ by the affine Grassmannian, and `proofs/motivic-groups-odd-primes.md` for the values away from small primes.
 - **Constants.** Where a constant class of $K_j(\mathbb{Q})/2$ in an extension or a relation is not determined, the value is stated only for fields that contain a quadratically closed subfield (`contains_quad_closed`), or an algebraically closed one (`contains_alg_closed`) where constants at the prime $3$ or roots of unity matter too.
 - **Level.** `citation_checked` if every cited statement was read at its locator. The tables `*_away_from_*` are `unverified`, because their proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.
 - **Preprints as inputs** are named in the citations: most values in characteristic $0$ rest on Asok–Bachmann–Hopkins, the tables over nonreal fields on Bachmann–Hopkins, the comparison with $\pi_a(\operatorname{SU}(n))$ on Bachmann–Engelmann–Mattis.
@@ -1166,7 +1166,7 @@ The tables of Ext, the bounds they give, and what may be concluded from them.
 - **Programs.** `/tools/#our-program` (`cmot`), `/tools/#algebraic-novikov` (`algnov`), `/tools/#odd-primes` (`oddnov`) and `/tools/#unstable` (`unadams`); the first two with the measured cost from `data/ext/cmot-timing.json` and `algnov-timing.json`; the general method is at `/ext/#method`.
 - **Pages.** `/ext/`, `/ext/classical/`, `/ext/motivic-c/`, `/ext/mod-tau/`, `/ext/large/`, `/ext/motivic-r/`, `/ext/c2/`, `/ext/c2/tables/`, `/ext/odd/`, and a section on the page of every stem that has a bound. The two charts are drawn from the large table up to stem 95, in three
   parts, and link each class to its line below; the text says everything the chart shows. Over ℂ an $h_1$-tower of classes killed by τ is an arrow at its first class. The classical chart shows Adams's edge as grey steps (`edgeStem`). The tables to $t\le60$ of `scripts/tables/ext_motivic.py` are an independent check, for E103 and as downloads.
-- **What follows from the cofibre of τ.** The rules and their proofs, ours and unrefereed: `research/tau-multiples.md` (differentials on τ-multiples), `research/hidden-extensions.md`, `research/stems-procedure.md`, `research/tau-extensions.md`.
+- **What follows from the cofibre of τ.** The rules and their proofs, ours and unrefereed: `proofs/tau-multiples.md` (differentials on τ-multiples), `proofs/hidden-extensions.md`, `research/stems-procedure.md`, `proofs/tau-extensions.md`.
 - **Over ℂ to stem 40** `/ext/motivic-c/` has the whole Adams spectral sequence: the differentials and hidden extensions of two published tables, the fate of every class, and the groups. The page says what is printed and what follows by our computation. The build fails if a
   group differs from the atlas; a value that is only rational does not count. A class can be left in some of its weights only (`stays_partly` in the file). `tests/test_ext_motivic_c_adams.py` compares the orders also with the exact sequence that ties the stems to the homotopy of the cofibre of τ, which another program computes.
   Where the atlas has no other value, these groups are entered, completed at 2, as conclusions of the atlas.
@@ -1178,19 +1178,19 @@ The tables of Ext, the bounds they give, and what may be concluded from them.
 ### 6.2 Ext over ℝ and over $C_2$
 
 - **The tables**, how they are made, what they hold and how they are checked: `data/ext/README.md`, "What the tables hold".
-- **`/ext/motivic-r/`** has the printed tables, the differentials $d_2$ and $d_3$ on all generators in stems 0 to 30, the last page, and the groups it leaves possible. It says that the step from the last page to the groups is our own argument, which nobody has refereed (`research/ext-r-groups.md`).
+- **`/ext/motivic-r/`** has the printed tables, the differentials $d_2$ and $d_3$ on all generators in stems 0 to 30, the last page, and the groups it leaves possible. It says that the step from the last page to the groups is our own argument, which nobody has refereed (`proofs/ext-r-groups.md`).
 - **Stable groups over ℝ**: `r_stems_by_realization` and `r_stems_12_13_by_realization`, the 2-completed $C_2$-equivariant groups carried over by `bgi_iso`; `conclusion: atlas`. A test compares their orders with Ext: equal in coweights 4, 5 and 8 to 12, at most that in 6 and 7, where Adams differentials are known.
 - **Back to $C_2$**: `c2_stems_adams_8_11`, the 2-complete groups of `r_stems_adams_8_11` at the 24 places with $2w-s<5$ and $s<3w-5$; `conclusion: atlas`. At $s\geq3w-5$ the build carries them itself (`dugger_isaksen_iso`); `bgi_iso` has a `qualifier` and carries nothing. `tests/test_c2_stems_from_r.py` recomputes the
   table and compares the kernels of the fixed point map with Mahowald's table of 1967; the three entries that differ are named there.
 - **`/ext/c2/`** has Ext over the $C_2$-equivariant Steenrod algebra as the direct sum of Ext over ℝ and the part of the negative cone, a sum of modules over Ext over ℝ without a connecting map (Guillou–Hill–Isaksen–Ravenel, arXiv 1708.09568v2, Prop. 2.2). The part of the negative cone is our computation; the printed
   tables of Guillou–Isaksen are on `/ext/c2/tables/`, marked as theirs. No chart is read off. The build counts the classes of both parts in each stem and coweight and fails if a finite 2-completed or integral group of `c2_stable` is larger than they allow.
-- **The Adams spectral sequence over $C_2$**, on the same page for stems to 25 and coweights −1 to 7: every differential, the number of classes that stay, and the groups that are left (`c2-adams-2`). The page says which two values and which theorems of Guillou–Isaksen go in, and that the step to the groups is our own argument, which nobody has refereed (`research/ext-c2-groups.md`).
+- **The Adams spectral sequence over $C_2$**, on the same page for stems to 25 and coweights −1 to 7: every differential, the number of classes that stay, and the groups that are left (`c2-adams-2`). The page says which two values and which theorems of Guillou–Isaksen go in, and that the step to the groups is our own argument, which nobody has refereed (`proofs/ext-c2-groups.md`).
   The build fails if a group of `c2_stable` in this range is not among those that are left. A group is entered only if it is the only one left and the atlas has no value (`c2_stems_adams`, and `c2_stems_on_cells` where elements on the cells of the stunted projective spectra are needed; 2-completed, `conclusion: atlas`).
 
 ### 6.3 The odd primes
 
 - **What.** The $E_2$ term of the Adams–Novikov spectral sequence of the sphere at the primes 3 to 23, computed by the atlas's program `oddnov`: `/ext/odd/` and one page for each prime. At an odd prime the motivic $E_2$ page over ℂ is the classical one with τ adjoined, so there is
-  no motivic page. The mathematics and the checks: `research/odd-primes.md`.
+  no motivic page. The mathematics and the checks: `proofs/odd-primes.md`.
 - **Range.** Per prime what one run reaches; `complete_to_stem` and `program_run` in the file say what was done and what it cost. Outside nothing is claimed.
 - **The tables**, how they are made, what they hold and how they are checked: `data/ext/README.md`, "What the tables hold".
 - **Groups.** The table is Ext, not homotopy. What is left in a stem is shown as an order only as far as the differentials are published (stem 108 at 3, 404 at 5, below $(p^2+p)q$ for $p\ge7$); at 3 it is shown as an upper bound to stem 158. No value of the atlas rests on it.
@@ -1248,7 +1248,7 @@ the list of stems on `/classical-stable/`, the pages of the stems from 84 to 95 
 
 The ranges for the 2-primary orders of the stems 91 to 173 (`data/ext/stem-ranges-lwx-2.json`, `/ext/large/#ranges`, the pages of the stems) are counted from the published data set of Lin, Wang and Xu by `scripts/tables/ext_published_ranges.py`, with two differentials settled from
 Isaksen–Wang–Xu (stems 92 and 109), permanent cycles from $\theta_6$ and $\eta_7$, and fourteen permanent cycles, nine differentials and twelve classes that are not hit, from arguments of ours that nobody has refereed (stems 94 to 103, 105 to 108, 112 to 117, 119 to 121, 124 to 129); the lower ends come from the image of J and the image in tmf
-(`research/stem-bounds.md` §6, `research/stems-push.md` §§11 to 14, 18 and 22). A conclusion of the atlas like the bounds of §6.1, and no cells of a table.
+(`proofs/stem-bounds.md` §6, `proofs/stems-push.md` §§11 to 14, 18 and 22). A conclusion of the atlas like the bounds of §6.1, and no cells of a table.
 
 ## 7. Checks and contracts
 
@@ -2039,6 +2039,7 @@ lean/                  generated statements, one folder per atlas, and Maps.lean
 site/                  settings, build and deploy scripts
 tests/                 pytest and its fixtures
 docs/                  DECISIONS.md, MAINTENANCE.md, VERIFICATION.md with verification/ (older parts of the log of checks)
+proofs/                the arguments behind the values concluded here; they stay
 research/              open notes and plans; each says at its top what is decided
 paper/                 a draft, paused
 check.sh               everything CI checks, locally

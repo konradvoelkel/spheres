@@ -225,7 +225,7 @@ def test_atlas_values(p: int, most: int) -> None:
 
 
 def test_the_range_at_3() -> None:
-    """The run to t = 96 (research/odd-primes.md §6). To t = 78 it is the table that stood here before: 2,082 classes in 1,347 groups."""
+    """The run to t = 96 (proofs/odd-primes.md §6). To t = 78 it is the table that stood here before: 2,082 classes in 1,347 groups."""
     d = data(3)
     assert (d["tmax"], d["complete_to_stem"]) == (96, 321)
     assert (len(d["rows"]), len(d["groups"])) == (4053, 2201)

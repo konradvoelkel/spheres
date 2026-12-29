@@ -78,7 +78,7 @@ def test_the_groups_of_the_atlas() -> None:
 
 
 def test_the_cells() -> None:
-    """research/ext-c2-groups.md, section 8: the orders of the named generators give the order of the last page, and the program leaves the same group.
+    """proofs/ext-c2-groups.md, section 8: the orders of the named generators give the order of the last page, and the program leaves the same group.
     (17,14) was open before; there the atlas has its group from the charts of Guillou and Isaksen."""
     generators = {
         (18, 15): [1, 1, 1, 3],
@@ -99,7 +99,7 @@ def test_the_cells() -> None:
 
 def test_the_classical_stems() -> None:
     """The exact sequence (12.1) of Guillou and Isaksen, from the cofibre of rho: 0 -> coker(rho) in (s, c) -> pi_s -> ker(rho) in (s, c - 1) -> 0.
-    It does not test the differentials in `decided`, where the changes cancel (research/ext-c2-groups.md, section 5)."""
+    It does not test the differentials in `decided`, where the changes cancel (proofs/ext-c2-groups.md, section 5)."""
     for c in range(2, 8):
         for s in range(1, 25):
             here, above, below = (

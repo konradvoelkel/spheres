@@ -1,5 +1,5 @@
 """The groups of `unstable_compared_groups_stems_34_49`: of those that the last page allows, one is left after the comparison with a
-known group (research/unstable-groups-plan.md §8). The fixture holds the pages and maps of our own programs, written by
+known group (proofs/unstable-groups.md §8). The fixture holds the pages and maps of our own programs, written by
 scripts/tables/unstable_comparison.py --write."""
 
 import json

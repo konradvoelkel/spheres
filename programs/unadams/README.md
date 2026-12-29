@@ -55,7 +55,7 @@ What is not known is a set that is too large, never a zero. These rules shorten 
 
 - on one sphere: the differentials are linear, defined modulo earlier boundaries, and their values are permanent cycles; if $x$ survives to $E_r$ and not beyond, then $d_r(x)\ne0$;
 - naturality for $E$, $H$, $P$ and the map to $S/2$, in both directions;
-- the Leibniz rule $d_r(x\circ Ey)=d_r(x)\circ y+x\circ d_r(Ey)$ for $x$ on $S^n$ in stem $s$ and $y$ on $S^{n+s-1}$, both alive on $E_r$, in both directions. It is Proposition `prop:leibniz` of Baer 2026, which cites Bousfield and Kan and Ivanov, Mikhailov and Wu; the latter's proof is read in `research/unstable-groups-plan.md` §25.
+- the Leibniz rule $d_r(x\circ Ey)=d_r(x)\circ y+x\circ d_r(Ey)$ for $x$ on $S^n$ in stem $s$ and $y$ on $S^{n+s-1}$, both alive on $E_r$, in both directions. It is Proposition `prop:leibniz` of Baer 2026, which cites Bousfield and Kan and Ivanov, Mikhailov and Wu; the latter's proof is read in `proofs/unstable-groups.md` §25.
 
 `--naturality-only` leaves out the last rule. If two rules contradict each other, the program says so and ends with status 1. A place of dimension above 8 is left out, and what goes there counts as unknown (to 76 there is one).
 
@@ -66,4 +66,4 @@ STABLE is written by `scripts/stems/unstable_input.py` from the published data o
 - *Baer 2026* (Zenodo 22820890, `jfbaer/adams-ehp`, Apache 2.0) uses the algorithm of Curtis on the lambda algebra, like `scripts/tables/unstable_ext.py`. We read its documentation, its paper, its file formats and, for the comparison of the differentials, some of its scripts. The rules of `unadams-pages` are those of the paper, with other data structures. No code was taken over.
 - *sseq* (`SpectralSequences/sseq`, Apache 2.0 or MIT) has examples that resolve unstable modules, one sphere at a time. We did not read or use them.
 
-The bases are not Baer's: he names a class by a leading monomial of the lambda algebra, and this program knows no monomials. `scripts/tables/unstable_compare.py` compares what does not depend on the basis; `scripts/tables/unstable_compare_pages.py` does the same for the differentials. The results are in `research/unstable-groups-plan.md`.
+The bases are not Baer's: he names a class by a leading monomial of the lambda algebra, and this program knows no monomials. `scripts/tables/unstable_compare.py` compares what does not depend on the basis; `scripts/tables/unstable_compare_pages.py` does the same for the differentials. The results are in `proofs/unstable-groups.md`.
