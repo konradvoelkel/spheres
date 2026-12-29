@@ -12,7 +12,7 @@ Konrad Völkel, who is responsible for the atlas, decided what is here, except w
 
 - **The name** is "Atlas of Spheres", short "spheres". It is in English only *(implementation)*.
 - **A family of atlases** (motivic, classical, equivariant, étale; unstable and stable), joined by maps, with two roadmaps: one for formalization and one for open problems.
-- **The goal: computed here.** Everything in the atlas is to be computed here too, by programs of our own, to make sure that it is true, or at least to verify the data of others independently. In its final form the atlas does not depend on external data sources. So "not a computation engine" and "not a reproduction of published charts" are no longer non-goals (SPEC §0).
+- **The goal: computed here.** Everything in the atlas is to be computed here too, by programs of our own, to make sure that it is true, or at least to verify the data of others independently. In its final form the atlas does not depend on external data sources. This is a goal beyond `v1.0.0`, not a condition for it. So "not a computation engine" and "not a reproduction of published charts" are no longer non-goals (SPEC §0).
 - **The goal: checked by Lean.** First every statement of the atlas in Lean on formalized notions, in the end the whole atlas checked by Lean.
 - **Order of work**: the site and the repository, the submissions, then as much data work as possible, then a release with a DOI, so that the project can pause after it.
 
