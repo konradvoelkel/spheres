@@ -14,7 +14,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Atlases | 22: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, classical_exceptional, c2_su, c2_spin, c2_sp, c2_exceptional, motivic_sl, motivic_sp, motivic_spin, motivic_exceptional, classical_spectra, motivic_spectra |
 | Entries | 224 (proved 193, open_unknown 31) |
 | Families | 505 |
-| Tables | 181, with 8136 values |
+| Tables | 181, with 8191 values |
 | Rules | 89 |
 | Maps | 73 |
 | Map rules | 125 |
@@ -25,7 +25,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Errata | 231 (resolved 225, open 6) |
 | Efforts | 125 (formalization 101, tool 24; 2 partly unconfirmed) |
 | Formalization targets | 19 |
-| Lean statements | 8450 generated; 243 items without a statement (spectrum 225, localized 15, symbol 2, map 1); 4 open values, counted as open |
+| Lean statements | 8505 generated; 243 items without a statement (spectrum 225, localized 15, symbol 2, map 1); 4 open values, counted as open |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 

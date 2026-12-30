@@ -1,5 +1,5 @@
 """Unstable C_2-groups from the group structure of S^3 (`scripts/tables/c2_unstable_groups.py`,
-`proofs/c2-unstable-splitting.md`, §§16 to 25): the tables, every value from elsewhere, and five independent tests."""
+`proofs/c2-unstable-splitting.md`, §§16 to 26): the tables, every value from elsewhere, and five independent tests."""
 
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ def test_the_earlier_values_agree() -> None:
 
 
 def test_the_tables_are_what_the_program_gives() -> None:
-    tables = ((SPHERE, 95, 0), (BEYOND, 70, 1), (OCTONIONS, 11, 2))
+    tables = ((SPHERE, 95, 0), (BEYOND, 125, 1), (OCTONIONS, 11, 2))
     for name, count, kind in tables:
         table = next(t for t in real_plain()["tables"] if t["id"] == name)
         entered = {
@@ -175,7 +175,7 @@ def test_the_three_primary_orders() -> None:
         found = prod(3 for x in g if x and x % 3 == 0)
         assert found == expected, (p, q, a, b)
         beyond += (p, q) in groups.FAR
-    assert beyond == 81
+    assert beyond == 136
 
 
 # The unstable Adams spectral sequence for [Sigma^n RP^b, S^3]: words of Lambda(3) on the classes x^1, ..., x^b.
