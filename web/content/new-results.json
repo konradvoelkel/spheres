@@ -1,5 +1,5 @@
 {
-  "about": "Every item with conclusion: atlas, sorted for /new-results/ into the three classes of SPEC §9.18. Class 1, stated in a source: 'printed' counts the cells of a table that an older table already prints (at 2: Mahowald 1967, Table 4.2; research/mahowald-ideas.md 2.9); they are listed and not counted. Class 2, worked out from the literature: a group of kind 'worked'; in another group the items of 'worked_items', the cells of 'combined' (only combine published theorems) and 'worked' cells (the number, with no list of which). Class 3, computed or derived by the atlas, the only one called new: the rest, of kind 'own', or 'order' where only an order or a bound is ours. A group with 'atlases' takes every item of these atlases that no other group names. tests/test_new_results.py checks that each item has exactly one place.",
+  "about": "Every item with conclusion: atlas, sorted for /new-results/ into the three classes of SPEC §9.18. Class 1, stated in a source: 'printed' counts the cells of a table that an older table already prints (at 2: Mahowald 1967, Table 4.2; research/mahowald-ideas.md 2.9); they are listed and not counted. Class 2, worked out from the literature: a group of kind 'worked'; in another group the items of 'worked_items', the cells of 'combined' (only combine published theorems) and 'worked' cells (the number, with no list of which). 'open' counts cells with a step that is not settled; they are in no class. Class 3, computed or derived by the atlas, the only one called new: the rest, of kind 'own', or 'order' where only an order or a bound is ours. A group with 'atlases' takes every item of these atlases that no other group names. tests/test_new_results.py checks that each item has exactly one place.",
   "groups": [
     {
       "key": "stems",
@@ -28,7 +28,10 @@
     },
     {
       "key": "near",
-      "worked": 396,
+      "worked": 395,
+   "open": {
+    "metastable_groups_stems_51_89_wider": 1
+   },
       "area": "spheres",
       "kind": "own",
       "title": "Near the stable range, stems 35 to 89",

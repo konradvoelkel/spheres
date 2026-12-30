@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **π₁₄₁(S⁶²)** has a step that is not settled: the table and the proof say so, and the page on new results counts the group in no class (2026-12-30).
 - **"The Lean statement says less than the text"** now also stands where the text says that an extension does not split and the statement only that there is one (2026-12-30).
 - **New results in three classes:** what a specialist gets from the sources without a new idea now stands under "Worked out from the literature" and is not called new (2026-12-30).
 - **The motivic cells of the octonionic plane** now stand on the site, in [Hopf fibrations](https://spheres.konradvoelkel.com/notes/hopf-fibrations/#the-octonionic-plane-over-a-field) and among the new results (2026-12-30).
