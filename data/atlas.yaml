@@ -45072,12 +45072,12 @@ tables:
       by: claude-sonnet-5-6
       date: '2026-12-30'
       note: >-
-        Another instance of Claude, asked to refute the three groups, did not (`proofs/unstable-groups.md`, §26). It proved the first two by hand from the groups next to them, with facts of Toda that it did not look up again; the second program of ours finds $\pi_{66}(S^{21})$ too. For $\pi_{67}(S^{25})$ it checked the order and part of the extensions, so this group rests on one program.
+        Another instance of Claude, asked to refute the three groups, did not (`proofs/unstable-groups.md`, §26). It proved the first two by hand from the groups next to them, with facts of Toda (Lemma 12.14) and one Hopf invariant taken from the data; the second program of ours finds $\pi_{66}(S^{21})$ too. For $\pi_{67}(S^{25})$ it checked the order and part of the extensions, so this group rests on one program.
     added: '2026-12-30'
     cells:
       - {target: {n: 16}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
       - {target: {n: 21}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/16', plain: '(Z/2)^7 + Z/16'}}
-      - {target: {n: 25}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^5 + (Z/8)^2'}, note: 'one program, partly checked by a second reader'}
+      - {target: {n: 25}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^5 + (Z/8)^2'}, note: 'one program, partly checked by two more readers: not proved by hand that $2x\neq P(\eta\mu_{17})$ and one further class; then the group would be $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$'}
   - id: exact_orders_stems_48_50_all_inputs
     atlas: classical_unstable
     title: Orders of two 2-primary groups in the stems 48 and 50
