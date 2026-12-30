@@ -1585,7 +1585,7 @@ be read without JavaScript, few pinned dependencies.
 
 ### 9.3 The atlas says "we"
 
-Like a research paper, the atlas speaks of itself as "we": Konrad and Claude, or the readers and the authors. No "I" for Konrad on the site, except in the passage at the top of `/about/` on who does what, in words Konrad approved. The sentences a contributor
+Like a research paper, the atlas speaks of itself as "we": Konrad and Claude, or the readers and the authors. No "I" for Konrad on the site, except in the passage at the top of `/about/` on who does what, in words Konrad approved, and in his statement on AI, `/about/ai/`, which he signs. The sentences a contributor
 ticks in the form ("I agree …") keep theirs: there the reader speaks.
 
 ### 9.4 Grid explorer
