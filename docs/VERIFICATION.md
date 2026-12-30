@@ -1475,3 +1475,11 @@ Cell $\pi_{67}(S^{25})$ of `unstable_groups_stems_36_to_45_all_inputs` is remove
 ## 2026-12-30: the unstable groups on our own pages
 
 `proofs/unstable-groups.md`, §28; ours. **Read:** Mukai, arXiv 0904.1006v1, Table 2 (p. 357), row $\nu^*$, column 7, on the page image, for $[\iota_{23},\nu^*]=0$. **New cells:** $\pi_{64}(S^{14})$ in `exact_orders_stems_34_50`; $\pi_{65}(S^{15})$ and $\pi_{66}(S^{16})$ in `own_page_orders_stem_50`. Baer's archive (Zenodo 10.5281/zenodo.22820890) was compared with our pages; no value of it is used.
+## Log, 2026-12-30 (Claude, Sonnet 5.6): mmf over $\mathbb C$, a differential and the hidden extensions
+
+- **`proofs/c-motivic-d4-stem-88.md`** (ours) and `research/stems-procedure.md` §14. Text layers, not page images. No value of the atlas changes.
+- **Isaksen, Kong, Li, Ruan, Zhu**, arXiv 2302.09123v1: pp. 6–13 (§2, with Remark 2.10), Table 4 (p. 16), Table 6, Theorem 4.1, Proposition 4.2, Tables 5 and 7 to 9 (pp. 23–32). The charts were not read, and the proofs only in part.
+- **Bruner–Rognes** (preliminary version): Propositions 5.21 and 5.22 (pp. 204–205), Theorems 9.8 (p. 315, with the case (110) of its proof), 9.14 (p. 323) and 9.16 (pp. 325–326). The proofs were not checked.
+- **Behrens, Mahowald, Quigley**, arXiv 2011.08956v4: Theorem 1.2 (p. 4) and the introduction.
+- **Lin, Wang, Xu**, files `tmf_AdamsE2_*` of Zenodo 14272279: the differentials on the classes named in the proof, read by program.
+

@@ -14,6 +14,7 @@ How the tables of Ext were made, with commands: [`data/ext/README.md`](../data/e
 | [`stems-second-reading-116-128.md`](stems-second-reading-116-128.md) | a second reading of narrower ranges for the stems 116, 119, 120, 127 and 128: the weight rule with its proof, the verdicts, the weak points |
 | [`c-motivic-stems-23-to-30.md`](c-motivic-stems-23-to-30.md) | the $\mathbb{C}$-motivic stems 23 to 40 at 2: from the published differentials and hidden extensions to 23 groups, their generators and four equations, as numbered steps |
 | [`ext-r-groups.md`](ext-r-groups.md) | from the last page of the Adams spectral sequence over ℝ to the groups: numbered proofs, verdicts, tests, fourteen groups by hand |
+| [`c-motivic-d4-stem-88.md`](c-motivic-d4-stem-88.md) | the differential $d_4(\Delta^2h_0g^2)$ in (88,17,48) over $\mathbb{C}$, printed with the reason "mmf": derived from Ext over $A(2)$, a permanent cycle $g$ and one differential of tmf |
 | [`motivic-nilpotence.md`](motivic-nilpotence.md) | which torsion elements of the motivic stable stems are nilpotent: the line $s=2w$ over every field, a half-plane over ℂ, and counterexamples at every odd prime over ℂ and ℝ |
 | [`tau-multiples.md`](tau-multiples.md) | differentials on τ-multiples; §9 has the proofs of the step to the sphere |
 | [`tau-extensions.md`](tau-extensions.md) | hidden extensions across τ; the ledger of arguments with proof trees |
