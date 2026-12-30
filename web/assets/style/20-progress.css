@@ -234,3 +234,7 @@
     break-inside: avoid;
   }
 }
+/* /how-known/: a number stays on one line, whatever width its column gets */
+.pg-how td {
+  white-space: nowrap;
+}

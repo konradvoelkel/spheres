@@ -62,7 +62,7 @@ const byAtlas = table(
     ...ROWS.map(([aid, n]) => row(`<a href="${atlasPath(aid)}">${inline(atlases[aid].label, aid)}</a>`, n)),
     row("All", total),
   ],
-  ' class="pg-numbers"',
+  ' class="pg-numbers pg-how"',
 );
 
 const examples =
