@@ -350,7 +350,7 @@ page("/tools/", {
     '<h1>Our computational tools</h1><p class="lede">Four programs were written for the atlas: <a href="#our-program">one for Ext over ℂ</a>, ' +
     '<a href="#algebraic-novikov">one for the algebraic Novikov spectral sequence</a> at 2, <a href="#odd-primes">one for the odd primes</a>, and <a href="#unstable">one for the unstable Adams spectral sequence</a>. All build on the algorithms of ' +
     'others. <a href="/ext/explainer/">What these spectral sequences are</a>, and what a table from a program of the ' +
-    "atlas proves, is said in plain words.</p>\n" +
+    'atlas proves, is said in plain words. <a href="/how-known/">How the values are known</a> counts the groups that need them.</p>\n' +
     // The programs of others stood on this page until 2026-12-22: the ids keep the links to them alive.
     `${OURS}${NOVIKOV}${ODD_PRIMES}${UNSTABLE}<h2 id="other-tools">The programs of others</h2><p><a href="/tools/others/">A page of its own</a> says what each computes and how far it ` +
     `got: ${TOOLS.map((ef) => `<a id="effort-${esc(ef.id)}" href="${esc(effortUrl(ef))}">${inline(ef.title, ef.id)}</a>`).join("; ")}.</p>` +
@@ -421,7 +421,7 @@ page("/tools/others/", {
     "minimal resolutions and Ext groups, Adams differentials, effective homology.</p>\n" +
     "<p>What these programs reached, where to find them, and which items of the atlas they bear on, ordered by task; a program that does several " +
     "things stands under its main one. No group in the atlas rests on a computation " +
-    'that is not published. The atlas’s own programs are on <a href="/tools/">Our tools</a>.</p>\n' +
+    'that is not published. The atlas’s own programs are on <a href="/tools/">Our tools</a>. <a href="/how-known/">How the values are known</a> counts the groups that rest on such programs.</p>\n' +
     TOOL_GROUPS.map((g) => `<h2 id="${g.id}">${esc(g.title)}</h2>\n${effortTable(g.tools, true, false)}\n`).join("") +
     effortsChecked(TOOLS),
 });

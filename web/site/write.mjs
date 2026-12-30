@@ -149,6 +149,7 @@ writeFileSync(
     `- [About](${ORIGIN}/about/): what the atlas is, how to cite\n` +
     `- [On AI and the atlas](${ORIGIN}/about/ai/): a personal statement of the maintainer on AI in mathematics\n` +
     `- [New results](${ORIGIN}/new-results/): the groups that the atlas concludes itself; not refereed, no claim of originality, only pointers to what may deserve a closer look\n` +
+    `- [How the values are known](${ORIGIN}/how-known/): which values rest on a computer calculation and which on argument alone, counted by atlas, and what is not recorded\n` +
     `- [Conventions](${ORIGIN}/conventions/): notation, the marks in the grids, what the statuses mean\n` +
     `- [Progress](${ORIGIN}/progress/): how many groups of each atlas are known, against a goal\n` +
     `- [Lean](${ORIGIN}/lean/): the Lean statements and which are proved\n` +

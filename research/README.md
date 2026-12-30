@@ -37,6 +37,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 
 | Note | What it holds |
 |---|---|
+| [`how-known.md`](how-known.md) | which values rest on a computer calculation: what the data tell, the classes of `/how-known/`, and what is still not recorded |
 | [`ext-and-spectra-plan.md`](ext-and-spectra-plan.md) | Ext, named elements and other spectra: decisions, reasons, what is open |
 | [`spectra-reading.md`](spectra-reading.md) | what was read for the atlases of spectra, with locators |
 | [`several-spectra-plan.md`](several-spectra-plan.md) | the general engine for several spectra: stages 0 to 3 built and the reference, the cofibre of σ measured (§12) |

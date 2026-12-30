@@ -21,7 +21,7 @@ A table of homotopy groups is not one large conjecture but a dense grid of sharp
 - **A goal in every cell.** Each cell states a group up to isomorphism, under stated hypotheses, with a source and a locator. Its [Lean statement](/lean/statements/) is a precise goal even while the proof is still `sorry`, and the [targets for autoformalization](/lean/#targets) name where to begin.
 - **Where a number comes from.** For each value the atlas records the source, the [techniques](/techniques/) it rests on, and the rule or [map rule](/maps/) that carried it from another cell. A formal proof would complete this into a dependency graph: which exact sequence, which differential, which extension produced the value.
 - **Theory on demand.** Computing the stems brought about the Freudenthal suspension theorem, Whitehead products, the [EHP sequence](/techniques/ehp_spectral_sequence/) and Toda brackets. Proving single cells pulls just these notions into Lean, as they are needed; the [Lean page](/lean/definitions/) says which ones this project had to define itself.
-- **Deduction apart from computation.** Many values rest on machine computation: minimal resolutions, Ext groups, differentials found by computer (see the [computational tools](/tools/others/)). Recording which claims rest on a computation and which on deduction alone would give exact specifications for programs that produce certificates; the atlas does not record this yet.
+- **Deduction apart from computation.** Many values rest on machine computation: minimal resolutions, Ext groups, differentials found by computer (see the [computational tools](/tools/others/)). [How the values are known](/how-known/) says which values rest on a computation and which on argument alone, as far as this is recorded. Those that rest on one are what programs with certificates would have to check.
 - **Beyond homotopy theory.** The stems reach into [framed manifolds](/notes/framed_manifolds_and_lie_groups/), [spin structures](/notes/stem_1_spin/), [exotic spheres](/notes/exotic_spheres_and_coker_j/), the homology of symmetric groups (Barratt–Priddy–Quillen, and [Kahn–Priddy](/notes/kahn_priddy_stems_from_rp_infinity/)), and through bordism the classification of topological phases in physics. A checked table with its sources makes [patterns and periodicities](/notes/#notes-numerology) easier to look up from those fields too.
 
 ## A benchmark for autoformalization
@@ -34,7 +34,7 @@ What would be measured: how many cells, and which, a model proves for a given wa
 
 - the [open problems](/open/): [conjectures](/open/#conjectures), conditional results and [undetermined cells](/open/#open-cells), each with what the other atlases say about it, and the [history of the big problems](/open/#problems);
 - the [formalization roadmap](/lean/): the statements of the atlas in Lean, which of them are proved, the [notions defined for them](/lean/definitions/), and what is [already in mathlib or on the way](/lean/elsewhere/);
-- a computational roadmap, not started: which claims rest on a computation, and which certified programs would check them.
+- a computational roadmap, only begun: [which values rest on a computation](/how-known/) is recorded, which certified programs would check them is not.
 
 ## How to read it
 
@@ -46,6 +46,8 @@ What would be measured: how many cells, and which, a model proves for a given wa
 ## How the content is made and checked
 
 Entries are drafted with the help of a language model (Claude, by Anthropic) and checked against the sources: an entry is marked *citation checked* only when the cited statement was read at the stated theorem number or table, and the log of what was read is kept with the data. Each check records who made it and when: so far {{who_checked}}, and the badges say "citation checked by Claude" where that is so. Everything else is marked *unverified*. There is no expert-review step: the last step is a Lean proof. An item is marked *proved in Lean* when every Lean statement of it is proved on mathlib and TauCeti, with no `sorry` ({{lean_proved}} so far; see [Lean](/lean/)). Misprints, errors and disagreements found in the literature along the way are listed under [Corrections](/corrections/), each with what the atlas enters. Errors of the atlas are still possible; please report them with the page's address to {{contact}}.
+
+Which values rest on a computer calculation and which on argument alone is on [a page of its own](/how-known/).
 
 To find what the atlas is still missing, Claude also goes through the literature itself, following citations and authors outward from the sources the atlas already has. By {{lit_date}} it had considered **{{lit_considered}} papers** and sorted them by title and abstract. It read {{lit_read}} of them, most only in part, looking for statements and not for proofs, and compared the statements it found on homotopy groups of spheres with the atlas, cell by cell, and it set {{lit_set_aside}} aside as not about spheres. What it found went through the same checks as everything else; what it could not settle is under [Corrections](/corrections/), as "Didn't understand". Most of what is left is older work with no copy online; the [sources not yet seen](/refs/#not-seen) are the most wanted.
 
