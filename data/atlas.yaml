@@ -13989,6 +13989,7 @@ map_rules:
       $\pi_{a,b}(\operatorname{Spin}_n)\to\pi_{a,b}(\operatorname{Spin})$ is an isomorphism for $a-b\leq\lfloor n/2\rfloor-2$.
     citations:
       - {ref: Wendt2018WittCancellation, locator: 'Proposition A.1 (v1, p. 24)', note: 'π_i(SO(2n+1)) and π_i(SO(2n)) are GW^0_(i+1) for 1 ≤ i ≤ n − 2'}
+      - {ref: AsokHoyoisWendt2018AffineIII, locator: 'Theorem 2.5 (arXiv 1807.03365v1, p. 5)', note: 'the fibre sequences of the source hold over finite fields too'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
     verification:
       level: citation_checked
@@ -14009,12 +14010,13 @@ map_rules:
     citations:
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 3.1.3 (v1, p. 19)', note: 'the fibre sequence of Q_n, B Spin_n and B Spin_(n+1)'}
       - {ref: Wendt2018WittCancellation, locator: 'Remark 2.10 (v1, p. 7)', note: 'the same for SO(n)'}
+      - {ref: AsokHoyoisWendt2018AffineIII, locator: 'Theorem 2.5 (arXiv 1807.03365v1, p. 5)', note: 'the classifying space of an isotropic group is A¹-naive over every field, finite ones too'}
     verification:
       level: citation_checked
-      by: claude-opus-5-6
-      date: '2026-12-24'
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
       note: >-
-        Read in the arXiv version named, in the text layer. Our step: $Q_m$ is $(\lfloor m/2\rfloor-1)$-connected for $m\geq n$, so $\operatorname{Spin}_n\to\operatorname{Spin}_{n+1}\to\dots$ are onto in this degree.
+        Read in the arXiv version named, in the text layer. Proposition 3.1.3 assumes an infinite field; its proof takes from the second affine representability paper only that $B_{\mathrm{Nis}}$ of a split group is $\mathbb{A}^1$-naive, which the third paper (Theorem 2.5) gives over every field, finite ones too, so the fibre sequence holds over every field of characteristic $\neq2$ (checked on 2026-12-30). Our step: $Q_m$ is $(\lfloor m/2\rfloor-1)$-connected for $m\geq n$, so $\operatorname{Spin}_n\to\operatorname{Spin}_{n+1}\to\dots$ are onto in this degree.
     added: '2026-12-24'
   - id: stab_mspin_pi2
     title: '$\pi_2(\operatorname{Spin}_7)$ is stable'
