@@ -41023,7 +41023,7 @@ tables:
       - {ref: IsaksenWangXu2023, locator: '§8, Tables 4, 6 and 7 (v3, pp. 101, 102, 110, 113)', note: 'the Adams differentials d₂, d₃ and d₄ from the stems up to 41'}
       - {ref: IsaksenWangXu2023, locator: 'Theorems 5.1, 5.7, 5.37, 5.58 and 5.68 (v3, pp. 35, 36, 43, 47, 50)', note: 'on the generators not listed the differentials are zero'}
       - {ref: IsaksenWangXu2023, locator: '§8, Table 15 (v3, p. 125); Theorem 7.14 with Table 17 (v3, pp. 68, 126)', note: 'the hidden extensions by 2, and that none before stem 59 is undecided'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the tables read on the rendered pages. The groups are ours. Their orders fit the exact sequence with the homotopy of the cofibre of $\tau$, which another program computed (tests/test_ext_motivic_c_adams.py). No second reading'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the tables read on the rendered pages. The groups are ours. Their orders fit the exact sequence with the homotopy of the cofibre of $\tau$, which another program computed (tests/test_ext_motivic_c_adams.py). A second reader, also Claude (2026-12-30), derived the four groups again, from the same Ext and the printed differentials, and agreed'}
     added: '2026-12-27'
     cells:
       - {source: {s: 31, w: 18}, value: {latex: '0', plain: '0'}}

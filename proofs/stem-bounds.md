@@ -1,7 +1,7 @@
 # Upper bounds for the 2-primary stable stems 91 to 177, and ranges
 
 Status (2026-12-22): argument and program written, read by a second reader (a separate Claude agent without the author's assessment), whose
-corrections are in; the change of (D3) to the atlas's own table, and its extension from stem 120 to 150 and then to 180 (2026-12-26), came after that reading; so did the longer tables (D4), to stem + filtration 240 (2026-12-23), 267 (2026-12-25) and 269 (2026-12-26), and with the last two the stems 159 to 177. No person has refereed it. On the site at `/ext/large/#bounds`. Program: `scripts/tables/ext_bounds.py`.
+corrections are in; the change of (D3) to the atlas's own table, and its extension from stem 120 to 150 and then to 180 (2026-12-26), came after that reading; so did the longer tables (D4), to stem + filtration 240 (2026-12-23), 267 (2026-12-25) and 269 (2026-12-26), and with the last two the stems 159 to 177. A later second reader (2026-12-30) computed all the bounds, stems 91 to 177, again with a program of its own and found them right. No person has refereed it. On the site at `/ext/large/#bounds`. Program: `scripts/tables/ext_bounds.py`.
 
 **Claim.** For $91\le n\le177$ the 2-primary part of $\pi_n^s$ has at most $2^{b(n)}$ elements, $b(n)$ in `data/ext/stem-bounds-2.json`, provided the
 data below are correct.
@@ -47,7 +47,7 @@ Sources use a subspace known to lie in $F^w$, targets one known to contain it.
 
 *Completeness of (D3′).* "No differential listed" is used only in tridegrees where the number of listed classes is the one that (D4) predicts for
 $E_2(C\tau)=\operatorname{coker}\tau\oplus\ker\tau$ (a generator $(n,f,w)$ killed by $\tau^t$ gives also a class in $(n+1,f-1,w-t)$), for the source, the
-target and the source of the $d_2$. In (D3′) these are all tridegrees of its range with stem + filtration at most 266, where (D4) can check them; the others are not used. (With (D3) alone also those where an $h_1$-tower starts are left out: the
+target and the source of the $d_2$. In (D3′) these are all tridegrees of its range with stem + filtration at most 268, where (D4) can check them; the others are not used. (With (D3) alone also those where an $h_1$-tower starts are left out: the
 machine table omits the towers.)
 
 ## 3. Differentials of every length
@@ -77,19 +77,19 @@ The graded pieces of $k$ are added over $w$.
 
 The unit map $\varphi$ of tmf is a map of spectral sequences, so it takes permanent cycles to permanent cycles. Let $V\subset E_2^k$ be the span of the classes whose image in $\mathrm{Ext}_{A(2)}$ is known, and $Z$ the
 classes there that are hit or have no known differential. If a class of tmf is undetermined from $E_q$ on, $Z$ also contains the sources on $E_q$ and later: the sum of the two may be permanent (found by the second reader, below; to stem 178 the table has one such class, in $(177,84)$, and the program allows for it). The permanent cycles in $V$ lie in the kernel of $(d_2,\varphi)\colon V\to E_2^{n-1,f+2}\oplus\mathrm{Ext}_{A(2)}^k/Z$, so $s(k)$ is at least the rank of this map.
-The equations of $\varphi(d_3x)=d_3(\varphi x)$ are used in §2 as well. (D5) The ring $\mathrm{Ext}_{A(2)}$, $\varphi$ on generators and the differentials of tmf: Lin, Wang, Xu (Zenodo 14272279); their differentials of the sphere are not read.
+The equations of $\varphi(d_3x)=d_3(\varphi x)$ are used in §2 as well. (D5) The ring $\mathrm{Ext}_{A(2)}$, $\varphi$ on generators and the differentials of tmf: Lin, Wang, Xu (Zenodo 14272279); of their differentials of the sphere only $d_2$ is read.
 
 Since 2026-12-26 the rank is also taken in the basis of the data set itself (`UnitMap.stopped_in_their_basis`), where the map is given on every class; a rank does not depend on the basis, so the two rings need not be identified. Their table has $d_2$ up to stem + filtration 176; beyond, only $\varphi$ counts. For each bidegree the program takes the larger rank.
 
-It says more in 157 places and lowers all 86 bounds, by 1 to 7 (the largest: 173, 88 to 81). `data/ext/stem-bounds-2.json` keeps both columns; §5 is about the first. The full map gives twelve bounds one less than before: 94, 95, 99 to 102, 110, 111, 115 to 118. Tests: no contradiction with the published differentials to stem 90, with their $d_3$ to stem 0, 60 and 90
-(the rank found rises to 417 of 499); none with Lin–Wang–Xu from stem 91 on (3076 of their 3974 differentials found, see §4). The second is the weaker test, since they use the same table of tmf.
+It says more in 160 places and lowers all 87 bounds, by 1 to 7 (the largest: 173, 88 to 81). `data/ext/stem-bounds-2.json` keeps both columns; §5 is about the first. The full map gives twelve bounds one less than before: 94, 95, 99 to 102, 110, 111, 115 to 118. Tests: no contradiction with the published differentials to stem 90, with their $d_3$ to stem 0, 60 and 90
+(the rank found rises to 417 of 499); none with Lin–Wang–Xu from stem 91 on (3140 of their 4050 differentials found, see §4). The second is the weaker test, since they use the same table of tmf.
 
 ## 4. Tests
 
 These are about the bounds without tmf.
 
 
-- Every published $d_2$ to stem 177 obeys the weight rule (4288 nonzero values).
+- Every published $d_2$ to stem 177 obeys the weight rule (4377 nonzero values).
 - $E_2(C\tau)$ predicted from (D4) equals the curated table in every tridegree with $0<n\le110$ inside the range of (D4), after dropping the second lines of
   classes listed twice ("again").
 - (D3′) against (D3): all 2436 differentials of the machine table start in (D3′) from the same tridegree with the same length, 328 of them in the stems 111 to 120.
@@ -202,7 +202,7 @@ These are about the bounds without tmf.
   |---|---|---|---|---|---|---|---|---|---|---|
   | to 150 | 58 | 62 | 66 | 76 | 82 | 75 | 80 | 91 | 88 | 74 |
   | to 180 | 57 | 61 | 63 | 72 | 81 | 74 | 79 | 89 | 85 | 73 |
-- Not used here: the differentials of the sphere in the dataset of Lin, Wang and Xu. Counted directly they give the ranges on `/ext/large/#ranges` (`scripts/tables/ext_published_ranges.py`), since 2026-12-26 to stem 173, with much smaller upper ends (128: 20 instead of 43; 158: 28 instead of 67). No range lies above a bound.
+- Not used here beyond $d_2$: the differentials of the sphere in the dataset of Lin, Wang and Xu. Counted directly they give the ranges on `/ext/large/#ranges` (`scripts/tables/ext_published_ranges.py`), since 2026-12-26 to stem 173, with much smaller upper ends (128: 20 instead of 43; 158: 28 instead of 67). No range lies above a bound.
 - That the spectral sequence of $C\tau$ is the algebraic Novikov spectral sequence, on which (D3′) rests, is published: Gheorghe, Wang and Xu, Theorem 1.17.
 
 **Second reading (2026-12-25), of the 68 bounds from the table to 240; the stems 159 to 176 and (D3′) beyond stem 150 were not part of it.** A separate reader, given the statement, the data and the sources, looked for a gap or a counterexample and found no wrong bound. Nothing is subtracted twice: for each bidegree the program takes the largest of the three lower bounds, not their sum. A program

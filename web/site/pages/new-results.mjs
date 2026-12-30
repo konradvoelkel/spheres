@@ -179,6 +179,9 @@ const vars = {
   theta_n: fmtN(count(item("metastable_groups_stems_61_67"))),
   three_n: n("three"),
   split_n: count(item("metastable_groups_by_splitting")),
+  near_late: fmtN(
+    new Set(inGroups("near").flatMap((x) => x.cells.filter((c) => c.target.n >= 40).map((c) => place(x, c)))).size,
+  ),
   three_toda: left("three", "combined"),
   baer_printed: left("baer", "printed"),
   near_printed: left("near", "printed"),

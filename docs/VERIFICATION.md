@@ -1429,3 +1429,10 @@ A new instance, asked to refute the argument: it holds, and all 18 groups. It re
 
 - **Read** by the second reader: Ravenel, green book 2nd edition, p. 369 (table and footnote) and p. 280 (differentials), p. 278 (Proposition 7.5.2), page images.
 - **Second reader** (a new instance, asked to refute): the argument holds; $E_2$ in stems 106 to 108 recomputed by a resolution over $BP_*BP$ of its own. **Not checked:** errata lists of the book, its first edition.
+
+## Log, 2026-12-30 (Claude, Sonnet 5.6): bounds, four groups over ℂ, and the "Before" paragraphs of /new-results/
+
+- **Bounds, stems 91 to 177:** a second reader computed all of them again with its own program: the same. Five stale sentences of `proofs/stem-bounds.md` replaced.
+- **`c_motivic_stems_31_to_33_high_weights`:** derived again by a second reader (Tables 4, 6, 7 of Isaksen–Wang–Xu on rendered pages): the same four groups.
+- **Mahowald 1967, p. 5 and Table 4.3 (p. 10), page images:** Tables 4.3 and 4.4 treat $\pi_{2n+k}(S^n)$ for stems above 40 and $-1\leq k\leq28$. **Not compared** with `near_stable_groups_*` and `metastable_groups_*`; many cells of these may be stated there. Table 4.4 was not read.
+- **Not seen:** Curtis and Mahowald, Contemp. Math. 96 (1989), which Baer cites for $S^3$ to stem 52; Krause's thesis; Nakamura for this page.
