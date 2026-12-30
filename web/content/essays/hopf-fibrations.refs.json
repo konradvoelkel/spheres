@@ -1,9 +1,7 @@
 [
   {
     "id": "Kervaire1956Courbure",
-    "authors": [
-      "Michel A. Kervaire"
-    ],
+    "authors": ["Michel A. Kervaire"],
     "title": "Courbure intégrale généralisée et homotopie",
     "year": 1956,
     "venue": "Mathematische Annalen",
@@ -14,10 +12,7 @@
   },
   {
     "id": "BauesFrankland2015",
-    "authors": [
-      "Hans-Joachim Baues",
-      "Martin Frankland"
-    ],
+    "authors": ["Hans-Joachim Baues", "Martin Frankland"],
     "title": "The realizability of operations on homotopy groups concentrated in two degrees",
     "year": 2015,
     "venue": "Journal of Homotopy and Related Structures",
@@ -26,9 +21,7 @@
   },
   {
     "id": "Lawson2015",
-    "authors": [
-      "Tyler Lawson"
-    ],
+    "authors": ["Tyler Lawson"],
     "title": "A note on H∞ structures",
     "year": 2015,
     "arxiv": "1311.0796",
@@ -37,10 +30,7 @@
   },
   {
     "id": "DuggerIsaksen2007Hopf",
-    "authors": [
-      "Daniel Dugger",
-      "Daniel C. Isaksen"
-    ],
+    "authors": ["Daniel Dugger", "Daniel C. Isaksen"],
     "title": "The Hopf condition for bilinear forms over arbitrary fields",
     "year": 2007,
     "arxiv": "math/0309197",
@@ -49,10 +39,7 @@
   },
   {
     "id": "DuggerIsaksen2008Etale",
-    "authors": [
-      "Daniel Dugger",
-      "Daniel C. Isaksen"
-    ],
+    "authors": ["Daniel Dugger", "Daniel C. Isaksen"],
     "title": "Étale homotopy and sums-of-squares formulas",
     "year": 2008,
     "arxiv": "math/0609301",
@@ -61,13 +48,18 @@
   },
   {
     "id": "DuggerIsaksen2004KTheory",
-    "authors": [
-      "Daniel Dugger",
-      "Daniel C. Isaksen"
-    ],
+    "authors": ["Daniel Dugger", "Daniel C. Isaksen"],
     "title": "Algebraic K-theory and sums-of-squares formulas",
     "year": 2004,
     "arxiv": "math/0407226",
     "read": "Read as arXiv v1: pp. 1–2."
+  },
+  {
+    "id": "Voelkel2018Cells",
+    "authors": ["Konrad Voelkel"],
+    "title": "Motivic cell structures for spherical varieties",
+    "year": 2018,
+    "arxiv": "1805.04338",
+    "read": "Read as arXiv v1: the introduction, Theorem 35 and Example 38. The proofs were not checked."
   }
 ]
