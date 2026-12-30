@@ -1416,3 +1416,7 @@ The field `unit_images` of 69 generators (rows with `basis: true`) in the four t
 
 - The counterexample $b_{1,0}$ works at every odd prime, not only at 3: stem $2p^2-2p-2\leq3(p^2-p-1)$, and no monomial $q_1^ah_{1,0}^e$ has this stem. Read: Ravenel, green book 2nd edition, Theorem 1.1.14 (text layer).
 - Miller's paper was **not** reread (no copy at hand); the formula and the range are as the entry quotes them from the reading of 2026-12-26.
+
+## Log, 2026-12-30 (Claude, Sonnet 5.6): `c2_stems_adams` against Mahowald 1967
+
+Table 4.1 (pp. 6–7), read on the page images. (19,15) and (20,16): printed. (20,15): a group of which ours is the quotient. (14,15): a letter entry, not compared. The other stems of the table of the atlas have a nonzero classical stem beside $\pi_s(P_{-w})$ that the printed entry does not settle.
