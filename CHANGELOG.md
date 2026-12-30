@@ -6,6 +6,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 ## Unreleased
 
 - **The cells of $\mathbf{OP}^2$ in Lean, conditionally:** the theorem follows, with no `sorry`, from published theorems and four steps of our note; the equations of the plane and the connectedness of $\mathbf{OP}^2 \setminus \mathbb A^8$ are proved outright (`Theory/Conditional/OP2Cells.lean`, 2026-12-30).
+- **A¹-homotopy in Lean:** the fibrant replacement is an A¹-equivalence, so are objectwise equivalences, cobase changes along monomorphisms preserve them, the gluing lemma holds, and Zariski squares satisfy excision; the $\mathbf{OP}^2$ theorem rests on two hypotheses fewer (2026-12-30).
 - **The motivic cells of the octonionic plane** now stand on the site, in [Hopf fibrations](https://spheres.konradvoelkel.com/notes/hopf-fibrations/#the-octonionic-plane-over-a-field) and among the new results (2026-12-30).
 - **The stable groups over ℝ no longer count as [new results](https://spheres.konradvoelkel.com/new-results/#what-we-do-not-count)**, nor do their 24 images over $C_2$: Belmont and Isaksen determine them for $s-w\leq11$ by charts and tables, we only wrote the groups out (2026-12-30).
 - **New results, near the stable range:** Mahowald's Tables 4.3 and 4.4 of 1967 state the form of most of these groups; the page said that we had found no source, and now says what our part is (2026-12-30).
