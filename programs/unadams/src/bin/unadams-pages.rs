@@ -892,7 +892,11 @@ fn pairs_at(e: &Engine) -> Vec<Vec<usize>> {
 fn read_stable(path: &Path, top: usize, e: &mut Engine) -> Result<(), String> {
     e.rule = "input";
     for r in rows(path)? {
-        let n = if r[0] == "S" { top } else { 0 };
+        let n = match r[0].as_str() {
+            "S" => top,
+            "M" => 0,
+            sphere => number(sphere)?, // a fact decided elsewhere
+        };
         let Some(&k) = e.index.get(&(n, number(&r[1])?, number(&r[2])?)) else {
             continue;
         };

@@ -766,3 +766,58 @@ with $m=20$ or $24$ in the stem 40, $m=13$, $19$ or $20$ in the stem 47, and $m=
 **Missing:** for one $m$ in each stem, a way to compute $2x$: a formula from $H(x)$, or a bracket with its value.
 
 **$(25,42)$:** one short further attempt, without a proof; the cell has its order and two candidates (§26).
+
+## 28. Without Baer's data (2026-12-30; ours, unrefereed)
+
+§23 left three things that only Baer's data decided or that had not been carried out on our own pages: the arguments by hand for 37 groups and 22 orders, and 11 differentials. **All are settled.** At 2; places are (sphere, stem, Adams filtration). His archive is read here to compare, and his chains of proof told us where to look; no value of his is an input.
+
+### The two pages are the same page
+
+`scripts/tables/unstable_isomorphism.py` looks for linear maps, one in each tridegree, from our basis of $E_2$ to his, that commute with $E$, $H$, $P$ and all compositions. **There are such maps**: on the places with stem $\le53$, stem + filtration $\le76$ and sphere $\le77$ no equation contradicts another, and each of them is checked on the solution. They are invertible on every place on a sphere below 40; the 23 places where the free entries did not give an invertible map lie on $S^{40}$ and higher, in stems from 39 on, where his tables reach too few products. His files stop the infinite towers under $h_0$; the values between towers that they leave out are not compared.
+
+Under these maps the last page that the scripts read, with its boundaries, is his, in the stems to 51 and on the spheres below 40, except:
+
+- where our rules decide more than his page does (stems 43 to 51, and one basis choice of his at $(12,41,8)$); at $(7,49,14)$ and $(8,49,14)$ the boundaries have the same dimension and another span, where his are known only up to a sum;
+- at $(16,30,5)$, where neither program knows which of the two classes is the cycle of $d_4$ and each takes one. The scripts give the same output, line by line, for each of the three choices.
+
+So each statement about $E_2$, its maps, boundaries and cycles that §§14 to 17 use is a statement about our page. **The 37 groups and the 22 orders rest on our pages**, with one change: §17 used that $x\in(24,41,3)$ survives, which was Baer's decision (below). The 11 orders that are given "if no differential longer than $d_8$ occurs" keep that condition; our programs say nothing about $d_9$. This is a transfer and not a second writing of the arguments: our program of the sequences (`Late`) alone gives 22 of the 43 exact orders only as ranges.
+
+The comparison of the last pages stops below $S^{40}$, while some sequences reach higher spheres through $P$; the second reader compared the ranks there and found no difference.
+
+### The eleven differentials
+
+| places | | how |
+|---|---|---|
+| $(10,38,10)$, $(10,46,14)$ | $d_3\neq0$ | the orders, as before (`check_decided`) |
+| $(14,36,7)$ | $d_3\neq0$ | $[\iota_{14},\eta^2]=0$, as before (§23) |
+| $(10,52,14)$, $(14,50,11)$, $(14,58,15)$ | $d_3\neq0$ | the program, given the three lines above (`programs/unadams/decided.csv`): the Leibniz rule with $(10,38,10)\circ(48,14,4)$ and $(14,36,7)\circ(50,14,4)$, $(14,36,7)\circ(50,22,8)$ |
+| $(16,33,3)$ | $d_r=0$ | the orders: without the class the exact sequences give a contradiction |
+| $(24,41,3)$ | $d_r=0$ | Mukai, below |
+| $(8,60,7)$, $(8,61,5)$ | $d_2$ | the Hopf fibration, below |
+
+**$(24,41,3)$.** The class $x$ with $H(x)\neq0$ on $(47,18,2)$, that is $\nu^*$. $[\iota_{23},\nu^*]=0$ (Mukai, Geom. Topol. Monogr. 13, Table 2, p. 357, column $n\equiv7$ mod 8, read on the page image). So some $y\in\pi_{65}(S^{24})$ has $H(y)=\nu^*$, and $y$ is detected in filtration at most 3. The places $(24,41,1)$ and $(24,41,2)$ are 0, and of the two classes of $(24,41,3)$ the only $d_2$-cycle that is not 0 is $x$. So $x$ is a permanent cycle. Then the exact order of §17 for $(24,41)$ no longer rests on Baer's $d_5=d_6=0$.
+
+**$(8,60,7)$ and $(8,61,5)$.** The results: $d_2$ has rank 2 on $(8,60,7)$ and is 0 on $(8,61,5)$. Our program leaves both out: $(8,60,7)$, the source of the first and the target of the second, has more than 8 classes. On $E_2$, $(8,s,f)=E(7,s,f)\oplus\sigma_8\circ(15,s-7,f-1)$ (ranks checked for the sources and the target $(8,59,9)$). On the first summand $d_2$ is that of $S^7$, which the program has: rank 2 on $(7,60,7)$, as on Baer's page. On the second it is 0:
+
+- All of $(15,54,4)$ is $E(14,54,4)$, and $d_2=0$ on $(15,54,4)$. So $d_2(\sigma_8\circ Ey)=\sigma_8\circ d_2(Ey)=0$ (Leibniz, §25).
+- In $(15,53,6)$ all is in the image of $E$ but one class, and $z=c\circ Eb$ modulo that image represents it, with $c$ the class of $(15,15,2)$ and $b$ a class of $(29,38,4)$. Here $\sigma_8\circ z=(\sigma_8\circ c)\circ Eb$, $d_2(\sigma_8\circ c)=0$ (the program, on $(8,22,3)$) and $d_2c=0$. As $d_2z=0$, $c\circ d_2Eb$ is $d_2$ of a suspension in $(15,53,6)$, which is 0. So $d_2(\sigma_8\circ z)=\sigma_8\circ(c\circ d_2Eb)=0$.
+
+### One order more, and two ranges
+
+With the three derived differentials the exact sequences give on our pages: the 2-primary part of $\pi_{64}(S^{14})$ has order $2^{14}$, that of $\pi_{65}(S^{15})$ $2^{10}$ or $2^{11}$, that of $\pi_{66}(S^{16})$ between $2^{15}$ and $2^{17}$. Baer prints $2^{12}$ to $2^{15}$, $2^9$ to $2^{12}$ and $2^{13}$ to $2^{18}$. The groups that the scripts find are unchanged, and nothing contradicts. All three are in the atlas, the ranges in table `own_page_orders_stem_50`.
+
+### What is still taken from others
+
+The stable differentials of the sphere and of $S/2$ (Lin, Wang and Xu), two stable extensions by 2 (Isaksen, Wang and Xu), the known groups and Whitehead products of the literature, and the arguments by hand. The table of Baer's printed ranges stays a citation.
+
+**A second reading** (another instance of Claude, asked to refute) found no mathematical claim wrong and corrected several wordings. It reran the comparison and the orders; it did not rerun the three Leibniz deductions or the three choices at $(16,30,5)$. No test in the repository checks the statement about $(16,33,3)$, which uses known groups of the stem 32.
+
+**Seen, not entered.** On our pages the order of $\pi_{55}(S^6)$ at 2 is at most $2^{10}$, and the atlas has $2^{10}$ to $2^{12}$, whose lower end rests on Baer's orders. Together the order is $2^{10}$; one reading only.
+
+### To run it again
+
+```bash
+cargo run --release --bin unadams-pages -- 84 DIR STABLE_AND_DECIDED DIR/pages.csv
+```
+
+where `STABLE_AND_DECIDED` is the output of `unstable_input.py` followed by `programs/unadams/decided.csv`; `DIR` as in `programs/unadams/README.md`.

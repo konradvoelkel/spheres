@@ -59,7 +59,7 @@ What is not known is a set that is too large, never a zero. These rules shorten 
 
 `--naturality-only` leaves out the last rule. If two rules contradict each other, the program says so and ends with status 1. A place of dimension above 8 is left out, and what goes there counts as unknown (to 76 there is one).
 
-STABLE is written by `scripts/stems/unstable_input.py` from the published data of Lin, Wang and Xu. OUT has a line for each class: sphere (0 is $S/2$), stem, filtration, the class (bits over the basis), `life`, `end`, `hit`, and the sets of the pages that are not decided. Nothing is said about $d_9$ and later ones. `scripts/stems/unstable_own.py` reads this file, and the scripts for the groups in the stems 33 to 50 start from it; they need TOP = 84.
+STABLE is written by `scripts/stems/unstable_input.py` from the published data of Lin, Wang and Xu. OUT has a line for each class: sphere (0 is $S/2$), stem, filtration, the class (bits over the basis), `life`, `end`, `hit`, and the sets of the pages that are not decided. A line whose first column is a sphere number states a fact about that sphere which is decided outside the program; `decided.csv` has the five of `proofs/unstable-groups.md` §28, to be appended to STABLE. Nothing is said about $d_9$ and later ones. `scripts/stems/unstable_own.py` reads this file, and the scripts for the groups in the stems 33 to 50 start from it; they need TOP = 84.
 
 ## Compared with other programs
 

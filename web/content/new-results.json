@@ -32,8 +32,7 @@
       "area": "spheres",
       "kind": "own",
       "title": "Near the stable range, stems 35 to 89",
-      "printed": { "near_stable_groups_stems_35_87": 6,
-    "metastable_groups_by_splitting": 1 },
+      "printed": { "near_stable_groups_stems_35_87": 6, "metastable_groups_by_splitting": 1 },
       "items": [
         "near_stable_groups_stems_35_87",
         "metastable_groups_stems_51_89",
@@ -73,7 +72,12 @@
       "kind": "order",
       "title": "Orders in the stems 34 to 50",
       "printed": { "exact_orders_stems_34_50": 2 },
-      "items": ["exact_orders_stems_34_50", "baer_orders_narrowed_stems_36_50", "exact_orders_stems_48_50_all_inputs"]
+      "items": [
+        "exact_orders_stems_34_50",
+        "baer_orders_narrowed_stems_36_50",
+        "exact_orders_stems_48_50_all_inputs",
+        "own_page_orders_stem_50"
+      ]
     },
     {
       "key": "three",
