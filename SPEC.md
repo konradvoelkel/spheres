@@ -1502,6 +1502,8 @@ The cited claims are hypotheses of that theorem. A second theorem takes them fro
   $\pi_0$ is not a group and has none.
 - **Built**: one lemma for each value of the proved families of vanishing motivic homotopy sheaves (`SHEAF_BATCH`), in `Derived/MotivicVanishing.lean`, over every perfect field. The claim (`Theory/Derivations/SheafVanishing.lean`) records whether
   it is about the sheaf of sets, of groups or of abelian groups: it is what the family states.
+- **Built**: one lemma for each other value that rests on a proved family or vanishing region (`FAMILIES`): 186 sets over $C_2$ with one element, 89 nonzero groups over $C_2$ and of $\operatorname{SO}(2)$, 69 other zeros, in `Derived/OneElement.lean`,
+  `NonzeroValues.lean` and `ZeroGroups.lean`, with claims of the same names in `Theory/Derivations/`.
 - **Not built**: the other values. `research/derivation-certificates.md` has the kinds, what each needs and the order; `--counts` counts them.
 - **What a certificate does not say**: that a cited claim is true; that the Lean statement says what the source says; that the site shows the right one of several values (`resolve`), or its
   status and verification level. These are not statements about homotopy groups, and tests cover them (§7.7). Open values with bounds have no certificate.

@@ -1,7 +1,7 @@
 # Certificates for derived values
 
 Most values of the atlas are not stated by a source at their cell: the engine (`scripts/atlas/engine.py`) derives them. This note says which kinds of derivation there are, what a certificate for each has to contain, what Lean needs to check it, and in which order to
-build them. **Built:** the engine on the typed domain, one kind end to end, the isomorphism rule for $S^2$ and $S^3$, and the classical and the vanishing motivic values of package 1. **Proposed:** the rest of §5. The rule is in [`SPEC.md`](../SPEC.md) §8.5.
+build them. **Built:** the engine on the typed domain, one kind end to end, the isomorphism rule for $S^2$ and $S^3$, and package 1, the values that rest only on a proved family or vanishing region. **Proposed:** the rest of §5. The rule is in [`SPEC.md`](../SPEC.md) §8.5.
 
 ## 1. What a certificate proves, and what it assumes
 
@@ -93,19 +93,29 @@ statement of the item at its numbers, so no list and no check function is needed
 | a value that is not zero ($C_2$, $\operatorname{SO}(2)$) | 93 | 93 |
 | a group is zero as $\simeq$ `Unit` ($C_2$ stable, $\operatorname{SO}(2)$, one classical stable) | 69 | 63 |
 
-The first shape is built. `Theory/Derivations/SheafVanishing.lean` has the claim `SheafClaim`: $q\leq p$, and over every perfect field the sheaf $\boldsymbol{\pi}_{b+d,b}(S^{p,q})$ is trivial. `Derived/MotivicVanishing.lean` has one lemma for each value, the family at its numbers.
+All four shapes are built. `Theory/Derivations/SheafVanishing.lean` has the claim `SheafClaim`: $q\leq p$, and over every perfect field the sheaf $\boldsymbol{\pi}_{b+d,b}(S^{p,q})$ is trivial. `Derived/MotivicVanishing.lean` has one lemma for each value, the family at its numbers.
 
 - The claim records **which statement** it makes, the one of the family: the sheaf of sets (35 values, $d=0$), of groups (285) or of abelian groups (89). For 210 of the 285, $d\geq2$, where the atlas speaks of an abelian sheaf: the families `gm_discrete_vanishing` and `gm_smash_discrete_vanishing` state the sheaf of groups, and
   that a trivial sheaf of groups gives the trivial sheaf of abelian groups is not proved in Lean.
 - The hypothesis $q\leq p$ is part of the claim because `MotSphere` takes no proof of it and truncates $p-q$.
 - **Cost**: the module takes 4.0 s and 3.8 GB at the peak, of which loading the imports is 2.4 s and 3.7 GB.
 
+**The other three shapes**, one claim file and one generated file of lemmas each, in `Theory/Derivations/` and `Derived/`:
+
+| Files | Values | What a claim states |
+|---|---:|---|
+| `OneElement` | 186 | $q\leq p$, $b\leq a$, and the set of classes has at most one element (it holds the constant map) |
+| `NonzeroValues` | 89 | the same bounds, degree at least 1, and an isomorphism to the group the atlas writes, or to $\pi_a(S^p)$ where it names that |
+| `ZeroGroups` | 69 | an isomorphism to `Unit` |
+
+All 344 follow from their items and rest on the three standard axioms only. **Left out:** the 10 values of the stable groups $\operatorname{SU}(\infty)$ and $\operatorname{Sp}(\infty)$, 6 one-element sets and 4 nonzero groups: the families give them, but no Lean statement speaks of the
+stable groups. On the cells $\pi^{C_2}_{a,2}(S^{1,0})$, $3\leq a\leq7$, the claim is $\cong\pi_a(S^1)$, which is what the atlas shows; that this is 0 comes from another rule, not proved in Lean. A module builds in 3 to 7 s with its imports from the cache, at 3.8 GB.
+
 ## 5. The order of work
 
 Each package ends with a certificate, a test with wrong ones, and a new row for "built" above.
 
-1. **Families and vanishing regions, where the item is proved** (1,208 values). One lemma for each value, not one for all, so that Lean shows for each one whether it is proved. The classical spheres and the vanishing motivic sheaves are built (§4). Next the
-   $C_2$ values, 36 of $\operatorname{SO}(2)$ and one classical stable one: their statements speak of other groups and need their own `Claim`.
+1. **Families and vanishing regions, where the item is proved** (1,208 values). Built (§4), except $\pi_0(S^1)$, which is not a group, and the 10 values of the stable groups.
 2. **The other families and vanishing regions with a statement** (6,112 more integral values). The same program; these inherit the `sorry` of their item. At 4 ms a lemma, as measured in §4, this is under half a minute, if their statements are as cheap to apply; the alternative is one list for each item, as in §4.
 3. **Transport along one proved map rule**, starting with `freudenthal_iso` (3,516 values, classical unstable to stable). `Claim` then has to speak of cells of several atlases.
 4. **Chains**: the conclusion of one step is a premise of the next. A list of steps in which each may use earlier ones replaces the two lists of §4.
