@@ -13,7 +13,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 * `nonempty_piZigzag_puncturedPlane`: so they have the same motivic homotopy sheaves, of sets and of
   groups.
 
-Here `𝔸² ∖ 0` is the sheaf of pairs of functions that generate the unit ideal, pointed at `(1, 0)`.
+Here `𝔸² ∖ 0` is the sheaf of pairs of functions that nowhere vanish together (the unit ideal,
+locally), pointed at `(1, 0)`.
 The space `M` is the homotopy pushout of the Zariski square of the opens `x ≠ 0` and `y ≠ 0`. Its
 map to the punctured plane is an A¹-equivalence by excision. The two opens are `𝔾ₘ × 𝔸¹` and
 `𝔸¹ × 𝔾ₘ`, so the square is A¹-equivalent to `𝔾ₘ ← 𝔾ₘ × 𝔾ₘ → 𝔾ₘ`, whose homotopy pushout is the
@@ -242,8 +243,8 @@ theorem isA1Equiv_unitMap (i j : Fin 2) (hij : i ≠ j) (f : (Fun (away (P S) (x
   have hw : IsUnit w := (t S).isUnit.map _
   let z : Fun G'.affineLine := lineCrd G'
   let v : Fin 2 → Fun G'.affineLine := fun k ↦ if k = i then w else z
-  have hvi : v i = w := if_pos rfl
-  have hvj : v j = z := if_neg hij.symm
+  have hvi : v i = w := ite_eq_left rfl
+  have hvj : v j = z := ite_eq_right hij.symm
   have hv : G'.affineLine.scheme.basicOpen (v 0) ⊔ G'.affineLine.scheme.basicOpen (v 1) = ⊤ := by
     have top : G'.affineLine.scheme.basicOpen (v i) = ⊤ := by
       rw [hvi]

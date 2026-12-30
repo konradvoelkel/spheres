@@ -552,6 +552,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `CircleModel.lean` | The sheaf `C(-, Bℤ)` has no homotopy groups above `π₁` |
 | `MotivicTrivialFibration.lean` | The generating maps of the motivic model lift against objectwise trivial fibrations |
 | `MotivicWeakComparison.lean` | Two maps out of a fibrant replacement `R` of `A` that agree on `A`: if one is an objectwise weak equivalence, so is the other |
+| `A1PiEquivalence.lean` | A map of pointed spaces that is an A¹-equivalence induces isomorphisms of all motivic homotopy sheaves, of sets and of groups |
 | `MotivicLeftProper.lean` | A¹-equivalences: the map to the fibrant replacement, objectwise weak equivalences, pushouts along monomorphisms, and the gluing lemma for pushouts |
 | `MotivicExcision.lean` | Zariski excision: for two open subschemes that cover, the maps from the homotopy pushout and from the strict pushout to the scheme, and the map of cofibres, are A¹-equivalences |
 | `MotivicFibrantCoproduct.lean` | A motivically fibrant presheaf takes finite disjoint unions to products, up to weak equivalence |
@@ -584,6 +585,8 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `SpinCoincidenceSix.lean` | **`SL₄ ≅ Spin₆`** as functors on rings |
 | `SplitG2Spin.lean` | The homomorphism from the split `G₂` to the split `Spin₇` through the octonions: injective, and on vectors it is the action of `G₂` |
 | `MotivicEvaluation.lean` | The evaluations `SLₙ, Sp₂ₘ → 𝔸ⁿ ∖ 0` and `Spinₙ → {q = 1}` on the pointed motivic spaces, and identifications of pointed spaces up to isomorphism of all homotopy sheaves (`PiZigzag`) |
+| `JoinSmash.lean` | The join of two pointed presheaves of sets collapses onto `S¹ ∧ (A ∧ B)` by an A¹-equivalence |
+| `PuncturedPlane.lean` | `𝔸² ∖ 0` is `S^{3,2}`: a pointed space maps to both by A¹-equivalences, by Zariski excision and the join of two copies of `𝔾ₘ` |
 | `MotivicStabilization.lean` | The stabilization `π_{a,b}(S^{p,q}) ⟶ π_{a-p,b-q}(𝟙)` of the motivic homotopy sheaves |
 | `MotivicSuspensionSet.lean` | The motivic homotopy sheaves of sets on maps of pointed spaces, and their `𝔾ₘ`-suspension in every degree `n ≥ 0`; in positive degree it is the suspension of the groups |
 | `MotivicSuspensionSetZero.lean` | The simplicial suspension on the motivic homotopy sheaves of sets in degree zero, `π_{0+w,w}(E) ⟶ π_{1+w,w}(E')`, through the exchange `Ω_{𝔾ₘ}^w Ω ⟶ Ω Ω_{𝔾ₘ}^w` and `π_0(Ω K) ≃ π_1(K)` |
