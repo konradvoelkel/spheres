@@ -43,7 +43,7 @@ How the tables of Ext were made, with commands: [`data/ext/README.md`](../data/e
 
 | Note | What it holds |
 |---|---|
-| [`motivic-op2-cells.md`](motivic-op2-cells.md) | the split Cayley plane F_4/Spin_9 has two cells unsuspended, over fields of characteristic 0: OP² ≃ cofib(S^{15,8} → S^{8,4}) |
+| [`motivic-op2-cells.md`](motivic-op2-cells.md) | the split Cayley plane F_4/Spin_9 has two cells unsuspended, over fields of characteristic 0: OP² ≃ cofib(S^{15,8} → S^{8,4}); the attaching map is the octonionic Hopf map up to units and a suspension, and π_i(OP²) ≅ π_{i−1}(S^{7,4}) for i ≤ 9 |
 | [`motivic-groups-spin-third-odd.md`](motivic-groups-spin-third-odd.md) | the third unstable sheaf of Spin_n with 2 inverted, and stability of the spin groups away from 2 |
 | [`motivic-groups-proofs.md`](motivic-groups-proofs.md) | the proofs of our values for the split groups as motivic spaces |
 | [`motivic-groups-odd-primes.md`](motivic-groups-odd-primes.md) | the same away from small primes: a rule that reads the values off the degrees of the group |

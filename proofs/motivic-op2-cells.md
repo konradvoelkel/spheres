@@ -4,7 +4,7 @@
 
 **Theorem.** Let k be a field of characteristic 0 and OP² the variety of rank one elements of trace 1 in the split Albert algebra, F_4/Spin_9. Let Q_8 ⊂ OP² be the elements orthogonal to E = diag(1,0,0). Then there is a cofibre sequence Q_8 → OP² → (P¹)^{∧8}, and
 **OP² ≃ cofib(α : S^{15,8} → S^{8,4})**
-for a class α ∈ π_{15,8}(S^{8,4}) that the sequence determines up to the choice of Z ≃ S^{8,4} and OP²/Z ≃ S^{16,8}. So OP² is unstably cellular. Which element α is, is not decided here.
+for a class α ∈ π_{15,8}(S^{8,4}) that the sequence determines up to the choice of Z ≃ S^{8,4} and OP²/Z ≃ S^{16,8}. So OP² is unstably cellular. What is known about α is in §7: up to units it is the Hopf map of the split octonions plus a suspension, and that determines π_i(OP²) ≅ π_{i−1}(S^{7,4}) for i ≤ 9 (§8).
 
 ## 0. Model
 
@@ -57,8 +57,33 @@ By relative Hurewicz, π_8(OP², Z) ≅ H_8(OP², Z) = H_8(S^{16,8}) = K^MW_8. T
 
 ## 6. What follows
 
-- π_i(OP²) = π_i(S^{8,4}) for i ≤ 6, as used in [`motivic-groups-proofs.md`](motivic-groups-proofs.md) §9, and π_7(OP²) = π_7(S^{8,4})/(α), the cokernel of composing with α from K^MW_{8−b} in weight b.
+- π_i(OP²) = π_i(S^{8,4}) for i ≤ 6, as used in [`motivic-groups-proofs.md`](motivic-groups-proofs.md) §9; further in §8.
 - With the fibre sequence Spin_9 → F_4 → OP² (Asok–Hoyois–Wendt), F_4 and Spin_9 differ by the homotopy of a two-cell space.
-- **Open.** α itself: it should be the Hopf map of the split octonions up to a unit (on complex points it is σ, on real points ν, up to sign). Characteristic p. Whether ΩOP² ≃ S^{7,4} × ΩS^{23,12}. The same method for other varieties with two cells above the point.
+- **Open.** The part β′ of α (§7). Characteristic p. Whether ΩOP² ≃ S^{7,4} × ΩS^{23,12}. The same method for other varieties with two cells above the point.
+
+## 7. The attaching map
+
+Let σ : Q_15 → Q_8 be the projection Spin_9/Spin_7 → Spin_9/Spin_8, the Hopf map of the split octonions, and E : S^{7,4} → ΩS^{8,4} the suspension. In characteristic 0, [`motivic-groups-small-rank.md`](motivic-groups-small-rank.md) §6 gives, in all degrees and weights,
+π_{a,b}(S^{8,4}) = σ_\*π_{a,b}(S^{15,8}) ⊕ E_\*π_{a−1,b}(S^{7,4}),
+so α = σ∘u + Eβ with u ∈ GW(k) and β ∈ π_{14,8}(S^{7,4}). All of this is defined over ℚ, and by uniqueness of the decomposition u over k is the base change of u over ℚ.
+
+**u is a unit.** On complex points and on real points α is the attaching map of the projective plane (§2: OP²(ℂ) and OP²(ℝ) ≃ HP²), of Hopf invariant ±1. σ, a torsor-type bundle that is locally trivial, realizes to a sphere bundle S^7 → S^15 → S^8, or S^3 → S^7 → S^4, so it has Hopf invariant ±1 too, and Eβ has Hopf invariant 0. So u has rank ±1 and signature ±1. Such an element of GW(ℚ) lies in no prime ideal, so it is a unit.
+
+**So α = σ + Eβ′ after a change of the identification OP²/Z ≃ S^{16,8}** (precompose with u^{-1}, a suspension, so composition is additive), with β′ = βu^{-1}:
+**OP² ≃ cofib(σ + Eβ′ : S^{15,8} → S^{8,4}).**
+
+**β′ is not determined here.** It lies in π_{14,8}(S^{7,4}), the third stem of S^{7,4}, which is not computed. Its complex realization lies in π_14(S^7) = Z/120; nothing here excludes a class that neither realization sees. So we do not claim α = σ.
+
+## 8. π_i(OP²) for i ≤ 9
+
+**Proposition.** In characteristic 0, for i ≤ 9 and all weights, the composite of E with S^{8,4} = Q_8 ⊂ OP² induces
+**π_{i−1}(S^{7,4}) ≅ π_i(OP²)**,
+whatever β′ is.
+
+*Proof.* Q_8 is 3-connected and the pair (OP², Q_8) is 7-connected, so π_i(OP², Q_8) → π_i(S^{16,8}) is an isomorphism for i ≤ 10 (motivic Blakers–Massey, Asok–Fasel). The suspension π_{i−1}(S^{15,8}) → π_i(S^{16,8}) is onto there (Freudenthal for P¹ and for the circle, Asok–Bachmann–Hopkins), and the boundary of Σa is α∘a by §5. As a is a suspension in this range, α∘a = σ∘a + E(β′∘a′), whose first part is injective in a by the splitting. So the boundary π_{i+1}(OP², Q_8) → π_i(Q_8) is injective for i ≤ 9, and its image is a graph over σ_\*π_i(S^{15,8}). With the same injectivity one degree lower, π_i(S^{8,4}) → π_i(OP²) is onto, so π_i(OP²) = π_i(S^{8,4}) modulo that image, and E_\*π_{i−1}(S^{7,4}) maps isomorphically to it. ∎
+
+So π_7(OP²) ≅ π_6(S^{7,4}), the third stem of S^{7,4} shifted by one. It agrees with π_i(OP²) ≅ π_{i−1}(S^7) on complex points and π_i(HP²) ≅ π_{i−1}(S^3) on real points. Whether ΩOP² ≃ S^{7,4} × ΩS^{23,12} stays open.
 
 **Second reading** (2026-12-29, a separate session of Claude, asked to break it): the model checked by point counts and at random points over a finite field; §§1, 2, 3, 5 found valid with the small repairs that are now in; the connectedness of U was not proved in the first version, and the argument in §4 is the reader's, written out here and read once. Not reopened by the reader: the proofs inside the cited theorems, and §8 of the groups note. Morel's theorems (relative Hurewicz, universal covering), purity and Asok–Hoyois–Wendt are cited by name and were not reopened for this note.
+
+**§7 and §8**, added on 2026-12-30, were read once more by a separate session asked to refute them: it found every step valid. The Blakers–Massey theorem is cited by name and was not reopened.

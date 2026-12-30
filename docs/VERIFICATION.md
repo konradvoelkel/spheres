@@ -1377,6 +1377,10 @@ No item of the atlas changes; this is for [`proofs/motivic-op2-cells.md`](../pro
 - **Second reading** by a separate session asked to refute it: the core held; one sentence on real fields was wrong and one hypothesis on the characteristic too weak, both corrected before the entries were made.
 - **Test by hand:** the same splitting one degree lower agrees with the 3-parts of every row of the second unstable sheaf, which was found by cells.
 
+## Log, 2026-12-30 (Claude, Sonnet 5.6): the attaching map of $\mathbb{OP}^2$
+
+No item of the atlas changes. §7 and §8 of [`proofs/motivic-op2-cells.md`](../proofs/motivic-op2-cells.md) rest on §6 of `proofs/motivic-groups-small-rank.md` and on the motivic Blakers–Massey theorem of Asok and Fasel, cited by name and not reopened. A second session was asked to refute them.
+
 ## Erratum `behrens_2012_lemma_a_4_1` (2026-12-29)
 
 - **Behrens**, arXiv 1009.1125v2, Lemma A.4.1: the step on p. 84 where a lift of $y$ is concluded from $p_*(y')=0$ on the $E^\alpha$-page (text layer). **Ma**, arXiv 2309.14650v3: §1 (p. 1); all 13 pages read by a second agent, the proofs not checked step by step. Found through the note on Behrens in zbMATH Open. **Not seen:** the printed Memoir, Ma's journal version.
