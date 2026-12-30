@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Our classical d₂ compared with a second published release** (Zenodo 4766457 and 6329875): no difference in the stems 1 to 112; not an independent second check (2026-12-30).
 - **Three claims from newly read papers:** Morisugi (1986) gives summands $\mathbb{Z}/32$ of $\pi_{30}$ and $\mathbb{Z}/16$ of $\pi_{34}$ of $\operatorname{Sp}(3)$ at 2, entered as bounds; a correction of Ravenel's Theorem 8.15(d) (kernel $\mathbb{Z}/4$, found by Hovey and Sadofsky); and our correction on Mahowald's Theorem 1.5 says where the range was repeated (2026-12-30).
 - **The cells of $\mathbf{OP}^2$ in Lean, conditionally:** the theorem follows, with no `sorry`, from published theorems and four steps of the note; the equations of the plane and the connectedness of $\mathbf{OP}^2 \setminus \mathbb A^8$ are proved outright (`Theory/Conditional/OP2Cells.lean`, 2026-12-30).
 - **A¹-homotopy in Lean:** the fibrant replacement is an A¹-equivalence, so are objectwise equivalences, cobase changes along monomorphisms preserve them, the gluing lemma holds, and Zariski squares satisfy excision; the $\mathbf{OP}^2$ theorem rests on two hypotheses fewer. The plane is proved a smooth scheme, and purity for it is replaced by the value of the cofibre of $\mathbb A^{16}\setminus\mathbb A^8\to\mathbb A^{16}$ (2026-12-30).
