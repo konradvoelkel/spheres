@@ -578,17 +578,39 @@ A second instance of Claude read the rows and tried to refute this section. It f
 
 **(a) $d_5$ of (100,13)[2,3].** The source is $i(a)$, $a=[\Delta^2D_1+h_0h_6d_0i]+h_0d_0ih_6$ on the bottom sphere.
 - In $C\sigma$, LWX's rows give $i(a)$ a nonzero $d_4$, onto $g\,x_{79,13}=\bar\kappa\,x_{79,13}$ on the bottom cell. $x_{79,13}$ is a permanent cycle of the sphere.
-- In $Y$ this value is zero already in Ext, which is why $d_4$ vanishes there. So the $d_5$ in $Y$ is a term of second order, and naturality from $S$, $C\sigma$ or CW_sigma_nu does not give it.
+- In $Y$ this value is zero already in Ext, which is why $d_4$ vanishes there. So the $d_5$ in $Y$ is a term of second order, and naturality from $S$, $C\sigma$ or CW_sigma_nu does not give it: in $S$, $a$ is not even a $d_2$-cycle, and in CW_sigma_nu the $d_5$ is open as well.
 - **Missing:** the class of filtration 18 by which the lift of $g\,x_{79,13}$ fails to vanish in $Y$.
 
-**(b) $d_6$ of (100,12)[0].** Its image in $Q$ is $h_3v+x_{92,12}\langle0\rangle$, up to a permanent class, where $v$ is on (85,11)[0]. This is $d_4$ of $x_{93,8}\langle0\rangle$ (§21 and the maps).
-So this candidate is what one expects $d_9(h_3x_{93,8})=D$ of the sphere to look like in $Y$, not an independent test of it. We have not proved the equivalence: the lift can fail in a lower filtration.
+**(b) $d_6$ of (100,12)[0].** Its image in $Q$ is $h_3v+x_{92,12}\langle0\rangle+h_0^3ih_6$, where $v$ is on (85,11)[0]. The last term is the image of the permanent class (100,12)[2], so adding that class to the source removes it. What is left is $d_4$ of $x_{93,8}\langle0\rangle$ (§21 and the maps).
+So this candidate is what one expects $d_9(h_3x_{93,8})=D$ of the sphere to look like in $Y$. We have not proved the equivalence, so it may or may not be an independent test: the lift can fail in a lower filtration.
 
-**(c) $d_4$ of (100,14)[0].** The image in $Q$ is $\Delta^2d_1$ on the cell carrying $c_1$, which we take to be permanent (our argument of 2026-12-27, unread). So the question is the hidden extension $\{\Delta^2d_1\}\cdot\bar\sigma\overset?=\{D\}$ from (99,15) to (99,18).
+**(c) $d_4$ of (100,14)[0].** The image in $Q$ is $\Delta^2d_1$ on the class of $Q$ whose boundary is $c_1$, which we take to be permanent (our argument of 2026-12-27, unread). So the question is the hidden extension $\{\Delta^2d_1\}\cdot\bar\sigma\overset?=\{D\}$ from (99,15) to (99,18). The boundary of the lift is $\bar\sigma$ only up to higher filtration; those terms times $\{\Delta^2d_1\}$ have filtration 21 or more.
 - We found no published value: the stem is beyond the tables of hidden extensions that we know.
 - The weights allow it: it would be a jump of $\tau^3$, from weight 53 to 56.
 - **Missing:** that one product.
 
 *Also looked at.* Weights exclude none of the three. Whether $D$ itself survives would settle the group (then $2u=0$); $D=\kappa\bar\kappa\{Mg\}$, and we found nothing that detects it.
 
-*Weak points.* All rows are LWX's machine data, read with a reader of ours. No second instance has read this section; no value rests on it.
+*Weak points.* All rows are LWX's machine data, read with a reader of ours. A second instance of Claude read the section on 2026-12-30 and tried to refute it; it did not, and the wording is corrected by what it found. No value rests on it.
+
+## 28. Stems 104 and 123: the two open factors of 2 (2026-12-30; computed, readings ours, unrefereed)
+
+**Neither is decided.** $(n,s)$ is stem and filtration; rows and products are read from LWX's tables.
+
+| Stem | Order at 2 | Depends on | Over $\mathbb{C}$ |
+|---|---|---|---|
+| 104 | $2^6$ or $2^7$ | $d_6(x)=e_0g\,x_{66,7}$? with $x=h_0h_3x_{97,7}$ (104,9) | weight 56 to 58: the value would be $\tau^2$ times the target |
+| 123 | $2^5$ or $2^6$ | $d_{12}(x)=h_0^2d_0e_0x_{91,11}$? with $x=x_{123,9}+h_0x_{123,8}$ (123,9) | weight 64 to 67: $\tau^3$ times the target |
+
+The long differentials into the image of $J$ are excluded (§6).
+
+**Stem 104: products do not reach it.** $x$ is $h_2x_{101,8}$ and also $h_3\cdot h_0x_{97,7}$, but $x_{101,8}$ and $h_0x_{97,7}$ both support a $d_2$. So neither way of writing $x$ gives its $d_6$.
+
+**Stem 123.** $x$ is a sum for a reason: $x_{123,9}$ and $h_0x_{123,8}$ both support a $d_3$, with the same value $h_0\,d_3(x_{123,8})$.
+
+- We multiplied source and target by 154 permanent classes of stem at most 60 and filtration at most 14. Every product of the target is zero or hit before page 12, so none of them gives a condition.
+- (123,9) is beyond our tables for the cofibre of τ and for Massey products. The estimate of an earlier attempt for the brackets there is some hours of computing; we did not start it.
+
+**What had been tried before**, without a result: natural maps between all of LWX's complexes, the products in stems to 49 (104), Massey products and Moss's theorem, the engine with one assumption at a time (104), tmf, weights, power operations (§§6, 24; `stem-bounds.md`).
+
+**What is missing:** for 104 a complex or a bracket that sees $d_6(x)$; for 123 the same, or a computation in that range that LWX have not made.
