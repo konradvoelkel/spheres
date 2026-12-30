@@ -55,7 +55,6 @@ Konrad Völkel, who is responsible for the atlas, decided what is here, except w
 - **The page of new results** opens with a large caveat: not refereed, no claim of originality, only an indicator for researchers of what to look at more closely (SPEC §9.18).
 - **New results are sorted in three classes** (SPEC §9.18): stated in a source; worked out from the literature, in a section of its own and not called new; computed or derived by the atlas, the only one called new. A doubtful case gets the weaker class. What a specialist reads off a chart is not a new result.
 - **Long computations** may run, one at a time.
-- **The groups over ℝ with $s-w\leq11$ are not new.** Belmont and Isaksen determine them by charts and tables, so our lists of them, and their images over $C_2$, stand under "What we do not count".
 - **Long computations** run one at a time, each on Konrad's word.
 
 ## 3. How values are recorded and shown

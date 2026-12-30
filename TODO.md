@@ -183,9 +183,9 @@ over finite fields until after v1.0.
 
 ### Lean
 
-- [ ] Conditional theorems, later and only if wanted: the unstable groups in the stems 33 to 50 (`research/conditional-stems-plan.md`), with inputs written by a program (§26); for the rule on extensions at 3 (package G, built) the 15 stems between 111 and 158 with named classes, and a proof of the geometric boundary theorem.
+- [ ] Conditional theorems, later and only if wanted: for the unstable stems 33 to 50 (`research/conditional-stems.md` §28) the 100 cells with hidden extensions and fewer assumed statements; for the rule on extensions at 3 (package G, built) the 15 stems between 111 and 158 with named classes, and a proof of the geometric boundary theorem.
 - [ ] The items without a statement, the open proofs and the open points of single files: `research/lean-plan.md` §3.
-- [ ] Statements that are still missing (`research/lean-missing-statements.md`): the items on $\mathbf{kq}$ and $\mathbf{kgl}$, which need homotopy symmetric forms or are in no package. With them: the punctured plane as $S^{3,2}$ (`PiZigzag`), a first step to `eval_msl_2_iso` and `eval_msp_2_iso`; and that a map of motivic spaces induces the same map on the sheaves of groups and of sets (`motivicPiGrpMap`, `motivicPiSetMap`).
+- [ ] Statements that are still missing (`research/lean-missing-statements.md`): the forgetful map $\mathbf{kq}\to\mathbf{kgl}$ (`forgetful_kq_rank`), which is not defined in Lean, and the unit of $\mathbf{KQ}$ (`unit_kq_zero_line`). With them: the punctured plane as $S^{3,2}$ (`PiZigzag`), a first step to `eval_msl_2_iso` and `eval_msp_2_iso`; and that a map of motivic spaces induces the same map on the sheaves of groups and of sets (`motivicPiGrpMap`, `motivicPiSetMap`).
 - [ ] Compare the fibrant motivic spaces of our library with those of the literature: until then “null” and $\pi_1$ in the Steinberg relation (`research/steinberg-relation.md` §4) are those of the library.
 - [ ] Ideas from the Lean library of `openai/math` (Konrad, 2026-12-27): read it for statements and routes, as with the Stacks project; copy nothing, no dependency (Lean 4.34.1, dense code far from mathlib's style). Looked through on
   2026-12-27 at `0364b3e0`, by file names and statements only; nothing built. Worth reading, in this order, each time after a look at what TauCeti has by then:
@@ -209,7 +209,7 @@ over finite fields until after v1.0.
   octonion reference (Baez, "The octonions") is not in the library.
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
-- [ ] SPEC §8.5: more derivations as Lean certificates (`research/derivation-certificates.md`). The 444 classical values that rest only on proved items are done. Next: the other 760 or so, mostly motivic and over $C_2$, which need a new kind of claim.
+- [ ] SPEC §8.5: more derivations as Lean certificates (`research/derivation-certificates.md`). The 444 classical values that rest only on proved items and the 409 zero motivic sheaves are done. Next: 192 values over $C_2$ that a group has one element, then 93 values that are not zero and 69 other zeros.
 - [ ] Efforts (SPEC §3.16): refresh the open pull requests now and then; `resolution_lean_2026` stays partly unconfirmed while its authors and its release page are known only second hand.
 - [ ] Computational roadmap (named on the about page, not started): mark which items rest on a machine computation
   (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could
