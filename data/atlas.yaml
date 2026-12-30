@@ -44316,9 +44316,8 @@ tables:
     conclusion: atlas
     statement: >-
       The integral groups $\pi_{n+s}(S^n)$ for 99 pairs $(n,s)$ with $51\le s\le89$ and $13\le s-n\le18$. At 2 there is an exact sequence $0\to K\to\pi_{n+s}(S^n)\to\pi^s_s$ with $K$ the part that dies stably; here the stable classes lift, except in $\pi_{123}(S^{55})$, $\pi_{122}(S^{54})$, $\pi_{124}(S^{55})$ and $\pi_{123}(S^{54})$. This is our conclusion, and nobody outside has refereed it. The groups with $s-n\ge17$ are less sure: no known group tests the method there. $\pi_{97}(S^{41})$, $\pi_{129}(S^{57})$ and $\pi_{161}(S^{73})$ use the known $\pi_{33}(S^9)$. Mahowald's memoir of 1967 states most of these groups for $n\geq40$ in terms of the stable stems (Tables 4.3 and 4.4).
-      At $n=72$ the summand $\mathbb{Z}/64$ of $\pi_{158}(S^{72})$ is not covered by the argument made for $n=40$ (correction `mahowald_1967_table_4_1_k15_n8`): from the bottom cell, order 32 is certain.
     sketch: >-
-      Notation and the steps on the image of $J$ and on $K(1)$-localization as in `metastable_groups_stems_69_87`. **$K$.** $K$ is the cokernel of $\pi^s_{s+1}\to\pi^s_{s+1}(P_n)$. The Adams spectral sequence of $P_n$ was computed for all $n$ mod 32, with the inclusions, projections and products; the differentials follow from naturality, the Leibniz rule, Hopf invariant one and the $K(1)$-local values. **Lifts.** Now $s-n\ge13$, and a stable $x$ may meet $i_*\sigma^2$, $i_*\kappa$, $i_*\eta_4$ or $i_*\eta\kappa$ on the bottom cell. If $x$ lifts to $S^{m+1}$, its obstruction $\varphi(x)$ on $S^m$ comes from $\pi^s_s(P_n)$ for each smaller $n$ in the range, since $\varphi$ is natural and defined on all of $\pi^s_s$. For $m\equiv0,1$ mod 4 the cell $m$ meets the cell $m-2$ by $\eta$, and $\eta\kappa$, $\eta\eta_4$ are neither 0 nor divisible by 2: so $i_*\kappa$ and $i_*\eta_4$ do not occur. For $m\equiv0$ mod 4 the bracket $\langle2,\eta,\eta\kappa\rangle\ni\nu\kappa$ excludes $i_*\eta\kappa$. **Extensions.** A lift of an element of order $2^i$ has $2^i$ times itself in $K$; the filtration, $\eta$, and $2\langle\alpha,2,\theta_5\rangle=\alpha\eta\theta_5$ leave no value that a change of the lift does not remove. If all stable classes lift to $S^n$ and the group splits there, it splits on all larger spheres. For $n\equiv9$ mod 16 and $s-n=15$, $K=(\mathbb{Z}/2)^5$: for $n=9$ this follows from $\pi_{33}(S^9)=(\mathbb{Z}/2)^7$ at 2, and James periodicity carries it to $n=73$; for $n=41,57$ the attaching maps change by multiples of $\eta\sigma$, which act as 0 on the classes in question. **The four exceptions.** $h_2^2h_6$ has the algebraic Hopf invariant $h_3^2$ on $S^{56}$, so it does not lift to $S^{55}$, and $i_*\sigma^2$ goes to $0$; and $d_3(h_3h_6)=h_0p'$ needs $h_3h_6$, which is born on $S^{56}$, so on $S^{55}$ and $S^{54}$ twice the lift of $p'$ is not 0. The known groups $\pi_{58}(S^{22})$, $\pi_{59}(S^{23})$, $\pi_{59}(S^{22})$ and $\pi_{60}(S^{23})$ have the same form.
+      Notation and the steps on the image of $J$ and on $K(1)$-localization as in `metastable_groups_stems_69_87`. **$K$.** $K$ is the cokernel of $\pi^s_{s+1}\to\pi^s_{s+1}(P_n)$. The Adams spectral sequence of $P_n$ was computed for all $n$ mod 32, with the inclusions, projections and products; the differentials follow from naturality, the Leibniz rule, Hopf invariant one and the $K(1)$-local values. **Lifts.** Now $s-n\ge13$, and a stable $x$ may meet $i_*\sigma^2$, $i_*\kappa$, $i_*\eta_4$ or $i_*\eta\kappa$ on the bottom cell. If $x$ lifts to $S^{m+1}$, its obstruction $\varphi(x)$ on $S^m$ comes from $\pi^s_s(P_n)$ for each smaller $n$ in the range, since $\varphi$ is natural and defined on all of $\pi^s_s$. For $m\equiv0,1$ mod 4 the cell $m$ meets the cell $m-2$ by $\eta$, and $\eta\kappa$, $\eta\eta_4$ are neither 0 nor divisible by 2: so $i_*\kappa$ and $i_*\eta_4$ do not occur. For $m\equiv0$ mod 4 the bracket $\langle2,\eta,\eta\kappa\rangle\ni\nu\kappa$ excludes $i_*\eta\kappa$. **Extensions.** A lift of an element of order $2^i$ has $2^i$ times itself in $K$; the filtration, $\eta$, and $2\langle\alpha,2,\theta_5\rangle=\alpha\eta\theta_5$ leave no value that a change of the lift does not remove. If all stable classes lift to $S^n$ and the group splits there, it splits on all larger spheres. For $n\equiv9$ mod 16 and $s-n=15$, $K=(\mathbb{Z}/2)^5$: for $n=41,57,73$ by step 27 of `proofs/stunted-projective-groups.md`, which holds for every $n=8a+1$ whose last pages are those of $P_{25}$ (step 28 there). **The four exceptions.** $h_2^2h_6$ has the algebraic Hopf invariant $h_3^2$ on $S^{56}$, so it does not lift to $S^{55}$, and $i_*\sigma^2$ goes to $0$; and $d_3(h_3h_6)=h_0p'$ needs $h_3h_6$, which is born on $S^{56}$, so on $S^{55}$ and $S^{54}$ twice the lift of $p'$ is not 0. The known groups $\pi_{58}(S^{22})$, $\pi_{59}(S^{23})$, $\pi_{59}(S^{22})$ and $\pi_{60}(S^{23})$ have the same form.
     techniques:
       - {id: adams_spectral_sequence, role: primary}
       - {id: ehp_spectral_sequence, role: primary}
@@ -81242,28 +81241,29 @@ errata:
     added: '2026-12-30'
   - id: mahowald_1967_table_4_1_k15_n8
     kind: error
-    title: 'Mahowald 1967, Table 4.1: $\pi_{55}(P_{40})$ has an element of order 64'
+    title: 'Mahowald 1967, Table 4.1: $\pi_{n+15}(P_n)$ for $n\equiv8$ (16) has an element of order 64'
     statement: >-
-      For $k=15$ and $n\equiv8$ mod 16 the table prints $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/32$ for the 2-primary part of $\pi_{n+15}(P_n)$. For $n=40$ there is an element of order 64. The column stands for all $n\equiv8$ mod 16; only $n=40$ is covered here.
+      For $k=15$ and $n\equiv8$ mod 16 the table prints $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/32$ for the 2-primary part of $\pi_{n+15}(P_n)$. There is an element of order 64 (for $n\geq24$).
     correction:
       ref: Mahowald1967Metastable
       place: 'Table 4.1, row k = 15, column 8 (p. 7)'
       printed: '$(\mathbb{Z}/2)^2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/32$'
-      correct: 'at $n=40$: $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/64$'
+      correct: '$(\mathbb{Z}/2)^2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/64$'
     sources:
       - {ref: Mahowald1967Metastable, locator: 'Table 4.1 (p. 7), row k = 15, column 8', says: 'the printed group'}
       - {ref: Adams1966, locator: '§1 and §7', says: 'the e-invariant is injective on the image of J in the stem 15'}
     about:
       - {atlas: classical_unstable, target: {n: 40}, source: {i: 94}}
+      - {atlas: classical_unstable, target: {n: 72}, source: {i: 158}}
     resolution:
       state: resolved
       text: >-
-        On $S^{40}$ the unstable Adams spectral sequence has a class $x$ in stem 54 and filtration 5 whose products by $h_0^j$, $j\leq5$, are not 0 on $E_2$, and $h_0^5x$ is the image of $16\rho_{15}$ on the bottom cell of $P_{40}$. That element is not 0, by the $e$-invariant; it dies stably, as $\mathrm{Ext}(P_{40})$ vanishes in this stem above filtration 8; and no element of filtration 11 or more dies stably. So $h_0^5x$ is not 0 in $E_\infty$ and $32x\neq0$. Since $\pi^s_{54}$ has exponent 4, the part that dies stably, $\pi_{55}(P_{40})$, has a summand $\mathbb{Z}/64$; the order $2^{11}$ of the group is the printed one. This argument is a second instance of Claude’s, which did not see the table. The argument does not cover $n=72$, where the atlas has a group of the same form ($\pi_{158}(S^{72})$): the dimensions of $\mathrm{Ext}(P_{72})$ agree, but James periodicity does not identify the cells that carry $x$ with those for $n=40$, and whether $x$ is a permanent cycle there is not shown. Order 32 is certain there, from the bottom cell.
+        The Adams spectral sequence of $P_n$, computed from its Ext, maps and products, which depend on $n$ modulo 32 only, leaves one group of order $2^{11}$, $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$, for $n\equiv8$ mod 16: step 28 of `proofs/stunted-projective-groups.md`. At $n=40$ a second instance of Claude, which did not see the table, also found the order 64 by hand: a class of filtration 5 on $S^{40}$ has $h_0^5x$ equal to the image of $16\rho_{15}$ on the bottom cell, which is not 0 in $E_\infty$.
       by:
         - {ref: LinWangXu2024Dataset, locator: 'S0_AdamsE2_ss.csv, the stable differentials from which ours follow'}
       basis: atlas
     atlas_choice: 'The atlas keeps its groups.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-30', note: 'Table 4.1 read on a rendered page of a scan by two instances; the argument by the second'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-30', note: 'Table 4.1 read on a rendered page of a scan by two instances; the group computed by the program and read a second time'}
     added: '2026-12-30'
   - id: mahowald_1967_table_4_1_extensions
     kind: error
