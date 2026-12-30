@@ -44,7 +44,7 @@ SL_∞/SL_n and Sp_∞/Sp_{2n} have one sphere as a cell in every, or every seco
 - **Done**: the first unstable sheaf of Spin_n for all n ≥ 9 ([`motivic-groups-spin.md`](../proofs/motivic-groups-spin.md)); π_5, π_6 of Sp_4 and π_7, π_8 of Sp_6 in all weights.
 - **Done**: the second unstable sheaf of Spin_n for all n ≥ 10 ([`motivic-groups-spin-second.md`](../proofs/motivic-groups-spin-second.md)). The extensions by GW in the first and the second one split, in all weights ([`motivic-groups-spin.md`](../proofs/motivic-groups-spin.md) §7, [`motivic-groups-spin-second.md`](../proofs/motivic-groups-spin-second.md) §9).
 - **Done**: π_{2m+1} and π_{2m+2} of Sp_{2m} in all lower weights for every m ≥ 2 ([`motivic-groups-sp-all-weights.md`](../proofs/motivic-groups-sp-all-weights.md)).
-- **Next**: the third unstable sheaf of Spin_n, which needs the 2-stem on two cells.
+- **Done with 2 inverted**: the third unstable sheaf of Spin_n ([`motivic-groups-spin-third-odd.md`](../proofs/motivic-groups-spin-third-odd.md)). **Next**: its 2-primary part, which needs the cells of Spin/Spin_n through level m+3 and the 2-stem on them.
 - **Done, in the weights ≥ 1**: π_6(E_6) and π_5(F_4), and the divisible layers of π_5(E_6) and π_6(E_7), which split off ([`motivic-groups-e6-f4-next.md`](../proofs/motivic-groups-e6-f4-next.md)). Next would be π_7(E_6) and π_6(F_4), which need the 3-stem, and weight 0.
 - **Ends** where the 3-stem is needed, and for small n where the spheres are not stable.
 
