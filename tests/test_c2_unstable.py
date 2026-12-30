@@ -35,6 +35,8 @@ def known() -> dict[tuple[str, tuple[int, ...]], str]:
             continue
         c = slot["cands"][slot["pick"][base]]
         own = {*OWN, ABOVE, SPHERE, BEYOND, OCTONIONS}
+        if c.plain == "?":
+            continue
         if c.localization is None and c.origin_id not in own:
             out[atlas, tuple(x[1] for x in key if x != "|")] = c.plain
     return out
