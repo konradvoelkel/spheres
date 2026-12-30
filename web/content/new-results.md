@@ -124,8 +124,6 @@ We also computed {{so_meta_n}} groups $\pi_i(\operatorname{SO}(n))$ with $17\leq
 - for $E_6$, $E_7$ and $E_8$ over infinite perfect fields: $\pi_i(E_8)$ is the motivic cohomology sheaf $\mathbf{H}^{3-i,2}$ for $2\leq i\leq6$, and likewise for $E_7$ up to $i=4$ and $E_6$ up to $i=3$; further sheaves of $G_2$ to $E_8$ up to $\pi_7$;
 - $\pi_3$ and $\pi_4$ of $S^{3,2}=\mathbb{A}^2\smallsetminus0$ in every weight, for example $\pi_{9,6}(S^{3,2})\cong\mathbb{Z}/3$, and low sheaves of $S^{5,2}$, $S^{5,3}$ and $S^{6,3}$.
 
-**Here, a space.** Over fields of characteristic 0 the split octonionic plane $\mathbb{OP}^2=F_4/\operatorname{Spin}_9$ is the cofibre of the octonionic Hopf map $\sigma\colon S^{15,8}\to S^{8,4}$, so it has [an unstable motivic cell structure](/notes/hopf-fibrations/#the-octonionic-plane-over-a-field), as conjectured by Konrad Voelkel, who gave one to its suspension in 2018. It follows that $\pi_i(\mathbb{OP}^2)\cong\pi_{i-1}(S^{7,4})$ for $i\leq9$.
-
 **Stably** we conclude nothing new over $\mathbb{C}$ or $\mathbb{R}$: the groups that we wrote out there are [worked out from the literature](#worked-out-from-the-literature).
 
 **How.** Unstably, fibre sequences such as $\operatorname{SL}_n\to\operatorname{SL}\to\operatorname{SL}/\operatorname{SL}_n$, whose quotient has few cells in the range, with the known low stable stems and K-theory; for $E_6$ to $E_8$ the affine Grassmannian.

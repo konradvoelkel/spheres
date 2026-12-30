@@ -1,6 +1,6 @@
 # The cells of OP² = F_4/Spin_9, unsuspended
 
-**Ours, and not refereed.** Written by Claude, 2026-12-29. No source with this statement was found; Voelkel (arXiv 1805.04338v1, Conjecture in the introduction and Example 38) conjectures that OP² is unstably cellular and builds the cells of ΣOP².
+**Not refereed.** Written by Claude, 2026-12-29. Voelkel (arXiv 1805.04338v1, Conjecture in the introduction and Example 38) conjectures that OP² is unstably cellular and builds the cells of ΣOP².
 
 **Theorem.** Let k be a field of characteristic 0 and OP² the variety of rank one elements of trace 1 in the split Albert algebra, F_4/Spin_9. Let Q_8 ⊂ OP² be the elements x with E∘x = 0, where E = diag(1,0,0). Then there is a cofibre sequence Q_8 → OP² → (P¹)^{∧8}, and
 **OP² ≃ cofib(α : S^{15,8} → S^{8,4})**
@@ -71,7 +71,7 @@ By relative Hurewicz, π_8(OP², Z) ≅ H_8(OP², Z) = H_8(S^{16,8}) = K^MW_8. T
 
 - π_i(OP²) = π_i(S^{8,4}) for i ≤ 6, as used in [`motivic-groups-proofs.md`](motivic-groups-proofs.md) §9; further in §8.
 - With the fibre sequence Spin_9 → F_4 → OP² (Asok–Hoyois–Wendt), F_4 and Spin_9 differ by the homotopy of a two-cell space.
-- **Open.** Characteristic p (§10). Whether ΩOP² ≃ S^{7,4} × ΩS^{23,12}. The same method for other varieties with two cells above the point.
+- **Not covered:** characteristic p (§10). **Open:** whether ΩOP² ≃ S^{7,4} × ΩS^{23,12}. The same method for other varieties with two cells above the point.
 
 ## 7. The attaching map
 
@@ -114,7 +114,7 @@ On the compact core of the complex points, π on the hemisphere λ ≥ 0 is the 
 
 ## 10. Characteristic p
 
-§0, §1, §3 and the map π of §9 need only char ≠ 2 (and a perfect field where Morel is used). What fails is **§2**: over a field of characteristic p there are no complex or real points, and the statements relating motives to P¹-spectra hold with p inverted. So the first thing missing is a proof that Z → U is a P¹-stable equivalence there, p included. A direct unstable argument that Z → U is an equivalence (for instance a structure of affine bundle on U, or a chain of elementary pieces) would replace §2–§4 and give the theorem over every field of characteristic ≠ 2; we have none. §7 also uses characteristic 0 (the splitting and the realizations).
+§0, §1, §3 and the map π of §9 need only char ≠ 2 (and a perfect field where Morel is used). What fails is **§2**: over a field of characteristic p there are no complex or real points, and the statements relating motives to P¹-spectra hold with p inverted. So the first thing missing in this proof is a proof that Z → U is a P¹-stable equivalence there, p included. A direct unstable argument that Z → U is an equivalence (for instance a structure of affine bundle on U, or a chain of elementary pieces) would replace §2–§4 and give the theorem over every field of characteristic ≠ 2; this note has none. §7 also uses characteristic 0 (the splitting and the realizations).
 
 ## What it rests on
 
