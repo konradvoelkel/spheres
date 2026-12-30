@@ -23,7 +23,9 @@ predicates that satisfy the laws, and the intended ones are those of A¹-homolog
 
 What is proved and no longer a hypothesis: the algebra of section 0; `Z ≅ Q₈` (`zIsoQuadric`);
 that every point of `U` over every field is joined to `Z` by lines in `U`
-(`OP2.exists_chain_inZ`); the whole deduction.
+(`OP2.exists_chain_inZ`); that the map to the fibrant replacement is an A¹-equivalence
+(`SPsh.isA1Equiv_toFibrantReplacement`) and that cones preserve A¹-equivalences
+(`isA1Equiv_coneMap`); the whole deduction.
 
 ## Generality
 

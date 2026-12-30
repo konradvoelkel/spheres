@@ -552,6 +552,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `CircleModel.lean` | The sheaf `C(-, Bℤ)` has no homotopy groups above `π₁` |
 | `MotivicTrivialFibration.lean` | The generating maps of the motivic model lift against objectwise trivial fibrations |
 | `MotivicWeakComparison.lean` | Two maps out of a fibrant replacement `R` of `A` that agree on `A`: if one is an objectwise weak equivalence, so is the other |
+| `MotivicLeftProper.lean` | A¹-equivalences: the map to the fibrant replacement, objectwise weak equivalences, pushouts along monomorphisms, and the gluing lemma for pushouts |
 | `MotivicFibrantCoproduct.lean` | A motivically fibrant presheaf takes finite disjoint unions to products, up to weak equivalence |
 | `AffinePoints.lean` | Maps to basic opens, affine spaces and `𝔾ₘ × 𝔾ₘ`, written by coordinates |
 | `MotivicMayerVietoris.lean` | The boundary, exactness at the corner and gluing of the Mayer–Vietoris sequence of a distinguished square, for the homotopy groups of the values of a presheaf that satisfies descent for it |
@@ -595,7 +596,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `SheafProducts.lean` | Products of sheaves of sets and of groups, their sections; homomorphisms from a sheaf of groups onto an abelian sheaf |
 | `SplitCayleyPlane.lean` | The points of `OP² = F₄/Spin₉` over a commutative ring, on TauCeti's split octonions and Albert algebra: rank one and trace one (the idempotents, where `2` is invertible), the charts, the line `Z` as the quadric `Q₈`, the closed `𝔸⁸` called `A` and its complement `U` |
 | `SplitCayleyPlaneLines.lean` | Over every field every point of `U = OP² ∖ A` is joined to `Z` by affine lines in `U`, by explicit paths |
-| `SplitCayleyPlaneSpaces.lean` | `OP²`, `Z`, `U`, `Q_{2n}` as pointed motivic spaces; A¹-equivalences (by fibrant replacement), isomorphism in the A¹-homotopy category, reduced mapping cones |
+| `SplitCayleyPlaneSpaces.lean` | `OP²`, `Z`, `U`, `Q_{2n}` as pointed motivic spaces; isomorphism in the A¹-homotopy category, reduced mapping cones and their invariance under A¹-equivalences |
 | `SmFtSite.lean` | The site of smooth separated schemes of finite type, essentially small |
 | `SmoothNisnevich.lean` | Nisnevich sheaves of abelian groups on smooth schemes |
 | `StronglyA1Invariant.lean` | Strongly `𝔸¹`-invariant sheaves of groups (Morel), and the free one on a pointed sheaf of sets by its universal property |
