@@ -276,6 +276,11 @@ def _value_text(value: Value, ctx: Ctx) -> str:
             out += f"; primes inverted: cell and value are tensored with `ℤ[1/{p}]`"
         elif kind == "inversion":
             out += "; the characteristic inverted: cell and value are tensored with `ℤ[1/e]`, `e` the exponential characteristic"
+        elif ctx.completed_spectrum:
+            out += (
+                f"; completed at {p}: the cell is the homotopy of a {p}-completion of"
+                f" `{ctx.completed_spectrum}`, and the statement holds for every one"
+            )
         elif ctx.sphere:
             what = (
                 f"completion of the sphere at {p} and η"

@@ -82,6 +82,8 @@ uniquely divisible, or divisible; that a Whitehead square generates a layer (`pi
 **The same shape, nothing missing**: `imw_s2_s3_nonvanishing`, `imw_s2_s3_contains_z3`, `imw_s2_s3_contains_z15`, `mahowald_image_of_j_nonvanishing` (they claim no more than
 that the groups are nonzero or contain $\mathbb{Z}/n$).
 
+**Motivic spectra** (2026-12-30): the statement gives the group, the text also names generators (`kq_c_free`, `kq_c_eta_tau`, `kq_c_eta_towers`, `kgl_c_even`, `kgl_c_even_negative`) or the maps that give the isomorphism (`kq_zero_line`, `kq_witt_shift`).
+
 ## 3. The note on the page
 
 Built on 2026-12-27 on Konrad's word: the field `lean_weaker` (SPEC §8.3), set on all items of §2 and on those with the same shapes that were found with it, and `tests/test_lean_weaker.py`. None of the statements is proved today (`lean/proved.txt`).

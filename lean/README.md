@@ -685,6 +685,7 @@ use Morel's axioms (`SmKTheory`, `MilnorWittExactSequence`, `MilnorWittFiltratio
 | `GrothendieckWittSheaf.lean` | Smallness of the Grothendieck–Witt groups, and their Nisnevich sheaves |
 | `GrothendieckWittSpace.lean` | The Grothendieck–Witt space and the higher Grothendieck–Witt groups |
 | `GrothendieckWittSpaceFunctor.lean` | Functoriality of the Grothendieck–Witt space along exact form functors |
+| `AlgebraicKSpectrum.lean` | The algebraic K-theory spectrum `𝐊𝐆𝐋`, for `𝐤𝐠𝐥` |
 | `HermitianKSpectrum.lean` | The hermitian K-theory spectrum `𝐊𝐐` |
 | `HermitianR.lean` | The hermitian `R•`-construction |
 | `KRing.lean` | Quillen's K-groups of a ring |

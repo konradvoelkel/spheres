@@ -138,6 +138,8 @@ Built on 2026-12-29; SPEC §8.1 and §2.8 have the readings. No statement got a 
 
 **Order.** (1) $\mathbf{KGL}$; (2) the generator: cells of the two spectra, the items over fields; (3) $\mathbb{F}_q$; (4) completed items over $\mathbb{C}$; (5) the forgetful map $\mathbf{kq}\to\mathbf{kgl}$.
 
+**Done 2026-12-30.** 35 items stated (`MotivicSpectra/Families.lean`, `Rules.lean`); `AlgebraicKSpectrum.lean` is new, completions of a spectrum are `SpectrumCompletion` in `Interface/Motivic.lean`. Without a statement: `forgetful_kq_rank`, and `unit_kq_zero_line` of the map `unit_kq` (not in the 38). `kgl_negative_weights_open` and `kq_first_line_negative` are open values. The forgetful map needs a duality on the realization of $wS_\bullet$, or a second model of $\mathbf{KGL}$ built from the forms $R_\bullet$; the unit map needs the unit of $\mathbf{KQ}$. Neither was built. Seven items carry `lean_weaker`: they name generators or a map.
+
 ## What stays without a statement (206)
 
 - **Topological modular forms (199):** `tmf_integral` (192 cells), `tmf_two_primary`, `tmf_three_primary`, `unit_tmf_*` (4), `tmf_to_ko_onto`. The definition of $tmf$ rests on the theorem of Goerss, Hopkins and Miller. To name a spectrum "tmf" without that construction would be a placeholder.

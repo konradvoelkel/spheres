@@ -57,6 +57,7 @@ INTERFACE = {
     "Unstable": "MotivicFree",
     "MotivicStable": "MotivicCohomology",
     "EtaPeriodic": "EtaPeriodic",
+    "MotivicSpectra": "MotivicGroups",
     "MotivicSL": "MotivicGroups",
     "MotivicSp": "MotivicGroups",
     "MotivicSpin": "MotivicGroups",
