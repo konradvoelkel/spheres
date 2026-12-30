@@ -1411,3 +1411,7 @@ The field `unit_images` of 69 generators (rows with `basis: true`) in the four t
 ## Log, 2026-12-29 (Claude, further stems over ℝ)
 
 - **`r_stems_adams_further`.** Belmont–Isaksen, arXiv 2001.03606v1, abstract and Theorems 8.6, 8.13, 9.3, 9.8 with the statement of Proposition 9.1, read again in the text layer (pp. 1, 20–23): the ranges are bounds on the coweight only. Guillou–Isaksen, arXiv 1510.01283v2, Theorem 1.1 (p. 2), statement read in the text layer. The tables were not read again.
+
+## Log, 2026-12-30 (Claude, Opus 5.6): $C_2$-groups of $S^{7,q}$ and $S^{8,q}$
+
+- **`c2_unstable_seven_eight_groups`**, eleven cells: ours (`proofs/c2-unstable-splitting.md` §25), nothing new read; Toda's statements are those of the earlier logs. A second instance of Claude derived the groups again, one of them only after the correction that the text gives, and computed the stable groups at 2 with its own minimal resolution. No value was wrong. The torsion of $(7,4;14,8)$ rests on the isomorphism of §25.2 alone.

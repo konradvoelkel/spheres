@@ -1,8 +1,8 @@
 """Unstable $C_2$-equivariant groups pi_{a,b}(S^{p,q}) with a >= 2p - 1.
 
-Proofs: `proofs/c2-unstable-splitting.md`, §§16 to 22; the numbers stand at each case. S^{3,q} is the group S^3 with
+Proofs: `proofs/c2-unstable-splitting.md`, §§16 to 25; the numbers stand at each case. S^{3,q} is the group S^3 with
 an automorphism (q even) or an antiautomorphism (q odd); this moves one sign coordinate between source and target and
-gives the targets up to S^3, S^{4,2} and S^{4,4}. `FAR` holds single cells for the other targets with 4 <= p <= 6.
+gives the targets up to S^3, S^{4,2} and S^{4,4}. `FAR` holds single cells for the other targets with 4 <= p <= 8.
 
     uv run python scripts/tables/c2_unstable_groups.py    # the cells of the table, one per line
 """
@@ -37,7 +37,8 @@ CONJUGATION: dict[int, tuple[Group, ...]] = {
 # §19.3: pi_{1 + b sigma}(S^{7,4}) for b = 5 to 8
 FIRST: dict[int, Group] = {5: [], 6: [0], 7: [2], 8: [2, 2]}
 
-# (p, q) -> (a, b) -> the group: first a = 2p - 1 (§§21 and 24), then the others (§§22 and 24)
+# (p, q) -> (a, b) -> the group: first a = 2p - 1 (§§21 and 24), then the others (§§22 and 24);
+# p = 7, 8: §25
 FAR: dict[tuple[int, int], dict[tuple[int, int], Group]] = {
     (4, 1): {(7, 3): [12], (7, 4): [0, 0], (7, 5): [12]}
     | {(8, 3): [2], (8, 4): [2], (8, 5): [0, 2], (9, 3): [0, 12, 2]},
@@ -66,6 +67,14 @@ FAR: dict[tuple[int, int], dict[tuple[int, int], Group]] = {
     | {(12, 5): [4, 2, 2], (12, 7): [2]},
     (6, 4): {(11, 5): [12, 4, 2, 2], (11, 6): [0, 0, 8, 2]}
     | {(11, 7): [2], (11, 8): [0, 0], (12, 7): [0, 8, 2]},
+    (7, 1): {(14, 4): [2], (14, 5): [120, 12, 2]},
+    (7, 2): {(14, 6): [120, 12, 2]},
+    (7, 3): {(14, 7): [0, 120, 12, 4]},
+    (7, 4): {(14, 8): [0, 120, 12, 4]},
+    (8, 1): {(15, 4): [0, 2], (15, 5): [240, 12, 2]},
+    (8, 2): {(15, 5): [12, 2, 2], (15, 6): [0, 120, 12, 2]},
+    (8, 3): {(15, 7): [240, 12, 4]},
+    (8, 4): {(15, 8): [0, 0, 0, 120, 12, 4]},
 }
 
 
@@ -109,7 +118,7 @@ def total(*parts: Group | None) -> Group | None:
 
 
 def cell(p: int, q: int, a: int, b: int, pi: c2.Classical) -> Group | None:
-    """pi_{a,b}(S^{p,q}) for a - b >= 1, b >= max(q, 2), or None where §§16 to 24 give nothing."""
+    """pi_{a,b}(S^{p,q}) for a - b >= 1, b >= max(q, 2), or None where §§16 to 25 give nothing."""
     n = a - b
     if n < 1 or b < max(q, 2):
         return None
@@ -129,7 +138,7 @@ def cell(p: int, q: int, a: int, b: int, pi: c2.Classical) -> Group | None:
 
 
 def cells(pi: c2.Classical) -> Iterator[tuple[int, int, int, int, Group]]:
-    """Every cell of the display window that §§16 to 24 cover."""
+    """Every cell of the display window that §§16 to 25 cover."""
     for p, q, a, b in c2.window():
         g = cell(p, q, a, b, pi)
         if g is not None:

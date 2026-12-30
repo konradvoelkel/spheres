@@ -6333,4 +6333,114 @@ theorem c2_unstable_beyond_range_groups.p6_q3_a11_b5 :
   sorry
 -- ATLAS-STUB-END: c2_unstable_beyond_range_groups.p6_q3_a11_b5
 
+-- ATLAS-STUB-BEGIN: c2_unstable_seven_eight_groups.p7_q1_a14_b4  sha256:19a17f3b86ba9cdd
+/-- Atlas table cell `c2_unstable_seven_eight_groups.p7_q1_a14_b4`: Unstable $`C_2`-groups of $`S^{7,q}` and $`S^{8,q}`.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_seven_eight_groups/). -/
+theorem c2_unstable_seven_eight_groups.p7_q1_a14_b4 :
+    Nonempty (Additive (C2Pi 7 1 14 4) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_seven_eight_groups.p7_q1_a14_b4
+
+-- ATLAS-STUB-BEGIN: c2_unstable_seven_eight_groups.p7_q1_a14_b5  sha256:d86c2d727ce34ec8
+/-- Atlas table cell `c2_unstable_seven_eight_groups.p7_q1_a14_b5`: Unstable $`C_2`-groups of $`S^{7,q}` and $`S^{8,q}`.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/120 + Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_seven_eight_groups/). -/
+theorem c2_unstable_seven_eight_groups.p7_q1_a14_b5 :
+    Nonempty (Additive (C2Pi 7 1 14 5) ≃+ ZMod 120 × ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_seven_eight_groups.p7_q1_a14_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_seven_eight_groups.p7_q2_a14_b6  sha256:26d7a70973fb7901
+/-- Atlas table cell `c2_unstable_seven_eight_groups.p7_q2_a14_b6`: Unstable $`C_2`-groups of $`S^{7,q}` and $`S^{8,q}`.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/120 + Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_seven_eight_groups/). -/
+theorem c2_unstable_seven_eight_groups.p7_q2_a14_b6 :
+    Nonempty (Additive (C2Pi 7 2 14 6) ≃+ ZMod 120 × ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_seven_eight_groups.p7_q2_a14_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_seven_eight_groups.p7_q3_a14_b7  sha256:f154a677fc14b776
+/-- Atlas table cell `c2_unstable_seven_eight_groups.p7_q3_a14_b7`: Unstable $`C_2`-groups of $`S^{7,q}` and $`S^{8,q}`.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z/120 + Z/12 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_seven_eight_groups/). -/
+theorem c2_unstable_seven_eight_groups.p7_q3_a14_b7 :
+    Nonempty (Additive (C2Pi 7 3 14 7) ≃+ ℤ × ZMod 120 × ZMod 12 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_seven_eight_groups.p7_q3_a14_b7
+
+-- ATLAS-STUB-BEGIN: c2_unstable_seven_eight_groups.p7_q4_a14_b8  sha256:ce78c340fa8458d5
+/-- Atlas table cell `c2_unstable_seven_eight_groups.p7_q4_a14_b8`: Unstable $`C_2`-groups of $`S^{7,q}` and $`S^{8,q}`.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z/120 + Z/12 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_seven_eight_groups/). -/
+theorem c2_unstable_seven_eight_groups.p7_q4_a14_b8 :
+    Nonempty (Additive (C2Pi 7 4 14 8) ≃+ ℤ × ZMod 120 × ZMod 12 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_seven_eight_groups.p7_q4_a14_b8
+
+-- ATLAS-STUB-BEGIN: c2_unstable_seven_eight_groups.p8_q1_a15_b4  sha256:1e5d5d2013f17aa2
+/-- Atlas table cell `c2_unstable_seven_eight_groups.p8_q1_a15_b4`: Unstable $`C_2`-groups of $`S^{7,q}` and $`S^{8,q}`.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_seven_eight_groups/). -/
+theorem c2_unstable_seven_eight_groups.p8_q1_a15_b4 :
+    Nonempty (Additive (C2Pi 8 1 15 4) ≃+ ℤ × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_seven_eight_groups.p8_q1_a15_b4
+
+-- ATLAS-STUB-BEGIN: c2_unstable_seven_eight_groups.p8_q1_a15_b5  sha256:e9905a7685b15eef
+/-- Atlas table cell `c2_unstable_seven_eight_groups.p8_q1_a15_b5`: Unstable $`C_2`-groups of $`S^{7,q}` and $`S^{8,q}`.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/240 + Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_seven_eight_groups/). -/
+theorem c2_unstable_seven_eight_groups.p8_q1_a15_b5 :
+    Nonempty (Additive (C2Pi 8 1 15 5) ≃+ ZMod 240 × ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_seven_eight_groups.p8_q1_a15_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_seven_eight_groups.p8_q2_a15_b5  sha256:0b33ed8c0366c260
+/-- Atlas table cell `c2_unstable_seven_eight_groups.p8_q2_a15_b5`: Unstable $`C_2`-groups of $`S^{7,q}` and $`S^{8,q}`.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/12 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_seven_eight_groups/). -/
+theorem c2_unstable_seven_eight_groups.p8_q2_a15_b5 :
+    Nonempty (Additive (C2Pi 8 2 15 5) ≃+ ZMod 12 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_seven_eight_groups.p8_q2_a15_b5
+
+-- ATLAS-STUB-BEGIN: c2_unstable_seven_eight_groups.p8_q2_a15_b6  sha256:d2bedfc3a1184711
+/-- Atlas table cell `c2_unstable_seven_eight_groups.p8_q2_a15_b6`: Unstable $`C_2`-groups of $`S^{7,q}` and $`S^{8,q}`.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z/120 + Z/12 + Z/2. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_seven_eight_groups/). -/
+theorem c2_unstable_seven_eight_groups.p8_q2_a15_b6 :
+    Nonempty (Additive (C2Pi 8 2 15 6) ≃+ ℤ × ZMod 120 × ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_seven_eight_groups.p8_q2_a15_b6
+
+-- ATLAS-STUB-BEGIN: c2_unstable_seven_eight_groups.p8_q3_a15_b7  sha256:f75319fec9cbf3a2
+/-- Atlas table cell `c2_unstable_seven_eight_groups.p8_q3_a15_b7`: Unstable $`C_2`-groups of $`S^{7,q}` and $`S^{8,q}`.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z/240 + Z/12 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_seven_eight_groups/). -/
+theorem c2_unstable_seven_eight_groups.p8_q3_a15_b7 :
+    Nonempty (Additive (C2Pi 8 3 15 7) ≃+ ZMod 240 × ZMod 12 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_seven_eight_groups.p8_q3_a15_b7
+
+-- ATLAS-STUB-BEGIN: c2_unstable_seven_eight_groups.p8_q4_a15_b8  sha256:7049eb1abedc83e2
+/-- Atlas table cell `c2_unstable_seven_eight_groups.p8_q4_a15_b8`: Unstable $`C_2`-groups of $`S^{7,q}` and $`S^{8,q}`.
+Status `proved`; verification `citation_checked`; base the group $`C_2` (requires: none).
+Value: Z + Z + Z + Z/120 + Z/12 + Z/4. See [the atlas](https://spheres.konradvoelkel.com/c2-unstable/t/c2_unstable_seven_eight_groups/). -/
+theorem c2_unstable_seven_eight_groups.p8_q4_a15_b8 :
+    Nonempty (Additive (C2Pi 8 4 15 8) ≃+ ℤ × ℤ × ℤ × ZMod 120 × ZMod 12 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_seven_eight_groups.p8_q4_a15_b8
+
 end AtlasOfSpheres.C2Unstable

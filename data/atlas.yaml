@@ -42874,6 +42874,47 @@ tables:
       - {target: {p: 5, q: 3}, source: {a: 9, b: 5}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
       - {target: {p: 5, q: 3}, source: {a: 10, b: 6}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
       - {target: {p: 6, q: 3}, source: {a: 11, b: 5}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/4 + Z/2'}}
+  - id: c2_unstable_seven_eight_groups
+    atlas: c2_unstable
+    title: Unstable $C_2$-groups of $S^{7,q}$ and $S^{8,q}$
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      Eleven cells $\pi^{C_2}_{a,b}(S^{p,q})$ with $p\in\{7,8\}$, $1\leq q\leq4$ and $a=2p$ for $p=7$, $a=2p-1$ for $p=8$. An isomorphism $\pi^{C_2}_{a,b}(S^{7,3})\cong\pi^{C_2}_{a,b+1}(S^{7,4})$ for $a-b\geq2$ and the splitting
+      $\pi^{C_2}_{a,b}(S^{8,4})\cong\pi^{C_2}_{a,b}(S^{15,8})\oplus\pi^{C_2}_{a-1,b}(S^{7,4})$ connect some of them. Other cells of this range are open.
+    sketch: >-
+      The Hopf fibration of the octonions, with the involution that is $-1$ on the second copy of the quaternions, gives the isomorphism and the splitting. The groups follow from the exact sequence of one sign coordinate and from the stable groups;
+      James's Hopf invariant shows which stable classes with $\sigma$ on the lowest cell are unstable.
+      Numbered proofs: `proofs/c2-unstable-splitting.md`, §25; program: `scripts/tables/c2_unstable_groups.py`.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+      - {id: hopf_fiber_sequences, role: contributory}
+    citations:
+      - {ref: Bredon1968, locator: 'pp. 286–287', note: 'the exact sequence of the fixed point map'}
+      - {ref: Toda1962, locator: 'Propositions 5.11 and 5.15 (pp. 39–50); Lemma 5.14 (p. 49); (5.16) (p. 50)', note: 'the 2-primary groups of S⁷ and S⁸, the Hopf invariant of σ′, and the Whitehead square of ι_8'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-6
+      date: '2026-12-30'
+      note: >-
+        Our own argument, unrefereed; the statements of Toda were read for other entries (docs/VERIFICATION.md), nothing new was read. Ranks, 3-primary orders and the exact sequence of one sign coordinate are tested (`tests/test_c2_unstable_groups.py`). A second reader derived the groups, checked each step, and computed the stable groups again; no value was wrong.
+    added: '2026-12-30'
+    cells:
+      - {target: {p: 7, q: 1}, source: {a: 14, b: 4}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {p: 7, q: 1}, source: {a: 14, b: 5}, value: {latex: '\mathbb{Z}/120\oplus\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/120 + Z/12 + Z/2'}}
+      - {target: {p: 7, q: 2}, source: {a: 14, b: 6}, value: {latex: '\mathbb{Z}/120\oplus\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/120 + Z/12 + Z/2'}}
+      - {target: {p: 7, q: 3}, source: {a: 14, b: 7}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/120\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4', plain: 'Z + Z/120 + Z/12 + Z/4'}}
+      - {target: {p: 7, q: 4}, source: {a: 14, b: 8}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/120\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4', plain: 'Z + Z/120 + Z/12 + Z/4'}}
+      - {target: {p: 8, q: 1}, source: {a: 15, b: 4}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}}
+      - {target: {p: 8, q: 1}, source: {a: 15, b: 5}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/240 + Z/12 + Z/2'}}
+      - {target: {p: 8, q: 2}, source: {a: 15, b: 5}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/12 + (Z/2)^2'}}
+      - {target: {p: 8, q: 2}, source: {a: 15, b: 6}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/120\oplus\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z + Z/120 + Z/12 + Z/2'}}
+      - {target: {p: 8, q: 3}, source: {a: 15, b: 7}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4', plain: 'Z/240 + Z/12 + Z/4'}}
+      - {target: {p: 8, q: 4}, source: {a: 15, b: 8}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}\oplus\mathbb{Z}\oplus\mathbb{Z}/120\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4', plain: 'Z + Z + Z + Z/120 + Z/12 + Z/4'}}
   - id: c2_stems_adams_8_11
     atlas: c2_stable
     title: $C_2$-equivariant stable stems 15–24, coweights 8 to 11

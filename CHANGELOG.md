@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Eleven more unstable $C_2$-groups**, of $S^{7,q}$ and $S^{8,q}$ just beyond the metastable range. The octonions give an isomorphism between groups of $S^{7,3}$ and of $S^{7,4}$ and a splitting for $S^{8,4}$ ([the argument](https://github.com/konradvoelkel/spheres/blob/main/proofs/c2-unstable-splitting.md), §25; ours, not refereed) (2026-12-30).
 - **The split Cayley plane has two cells**: over fields of characteristic 0, $\mathbb{OP}^2=F_4/\mathrm{Spin}_9$ is the cofibre of a map $S^{15,8}\to S^{8,4}$, without any suspension. It was a conjecture; our proof, not refereed, has had one second reading ([the note](proofs/motivic-op2-cells.md)) (2026-12-29).
 - **A [correction](https://spheres.konradvoelkel.com/corrections/mahowald_1967_table_4_2_row_36_columns_14_15/) to Mahowald's table of 1967**: two groups in row 36 are too large, by our own computation of the unstable Adams spectral sequence (2026-12-29).
 - **$\pi_{29}(\operatorname{Sp}(3))$ is $\mathbb{Z}/72\oplus(\mathbb{Z}/2)^2$**: the 2-primary part $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$ was open between two groups ([the proof](https://github.com/konradvoelkel/spheres/blob/main/proofs/sp3-degree-29.md); ours, not refereed) (2026-12-29).

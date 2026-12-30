@@ -133,6 +133,7 @@ def _main() -> None:
         "c2_unstable_above_groups",
         "c2_unstable_three_sphere_groups",
         "c2_unstable_beyond_range_groups",
+        "c2_unstable_seven_eight_groups",
     }
     for (atlas, key, _), slot in real_table().items():
         base = {"c2_unstable": "C2", "classical_unstable": "integral"}.get(

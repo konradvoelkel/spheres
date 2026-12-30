@@ -1,5 +1,5 @@
 """Unstable C_2-groups from the group structure of S^3 (`scripts/tables/c2_unstable_groups.py`,
-`proofs/c2-unstable-splitting.md`, §§16 to 23): the tables, every value from elsewhere, and five independent tests."""
+`proofs/c2-unstable-splitting.md`, §§16 to 25): the tables, every value from elsewhere, and five independent tests."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ import c2_unstable_groups as groups
 from conftest import real_plain
 from test_c2_unstable import (
     BEYOND,
+    OCTONIONS,
     SPHERE,
     known,
     pi,
@@ -52,7 +53,8 @@ def test_the_earlier_values_agree() -> None:
 
 
 def test_the_tables_are_what_the_program_gives() -> None:
-    for name, count, far in ((SPHERE, 95, False), (BEYOND, 70, True)):
+    tables = ((SPHERE, 95, 0), (BEYOND, 70, 1), (OCTONIONS, 11, 2))
+    for name, count, kind in tables:
         table = next(t for t in real_plain()["tables"] if t["id"] == name)
         entered = {
             (
@@ -67,7 +69,8 @@ def test_the_tables_are_what_the_program_gives() -> None:
         assert entered == {
             (p, q, a, b): c2.write(g)
             for p, q, a, b, g in window()
-            if earlier(p, q, a, b) is None and ((p, q) in groups.FAR) == far
+            if earlier(p, q, a, b) is None
+            and ((p, q) in groups.FAR) + (p >= 7) == kind
         }
 
 
@@ -113,6 +116,32 @@ def test_one_sign_coordinate_moves() -> None:
     assert seen >= 5
 
 
+def test_the_octonions() -> None:
+    """§25.1 and §25.2: S^{7,3} and S^{7,4}, and the splitting of S^{8,4}."""
+
+    def value(p: int, q: int, a: int, b: int) -> c2.Group | None:
+        g = groups.cell(p, q, a, b, pi)
+        return earlier(p, q, a, b) if g is None else g
+
+    moved = split = 0
+    for a in range(6, 17):
+        for b in range(9):
+            if a - b < 2:
+                continue
+            one, two = value(7, 3, a, b), value(7, 4, a, b + 1)
+            if one is not None and two is not None and a - b >= 3:
+                assert above.primary(one) == above.primary(two), (a, b)
+                moved += 1
+            top = value(15, 8, a, b)
+            whole = value(8, 4, a, b)
+            fibre = value(7, 4, a - 1, b)
+            if top is None or whole is None or fibre is None:
+                continue
+            assert above.primary(whole) == above.primary(top + fibre), (a, b)
+            split += 1
+    assert moved >= 15 and split >= 1, (moved, split)
+
+
 def test_the_ranks() -> None:
     for p, q, a, b, g in window():
         if (p, q) != (2, 1):
@@ -146,7 +175,7 @@ def test_the_three_primary_orders() -> None:
         found = prod(3 for x in g if x and x % 3 == 0)
         assert found == expected, (p, q, a, b)
         beyond += (p, q) in groups.FAR
-    assert beyond == 70
+    assert beyond == 81
 
 
 # The unstable Adams spectral sequence for [Sigma^n RP^b, S^3]: words of Lambda(3) on the classes x^1, ..., x^b.
