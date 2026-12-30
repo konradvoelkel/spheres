@@ -95,7 +95,6 @@
       "area": "groups",
       "kind": "own",
       "title": "Classical and exceptional groups",
-      "combined": { "so_degrees_30_to_36_odd_part": 49, "so_degrees_28_29_odd_part": 7 },
       "items": [
         "f4_degree_23",
         "su_6_7_odd_part_by_harris",
@@ -110,6 +109,15 @@
         "so_degrees_28_29_odd_part",
         "so_degrees_30_to_36_odd_part",
         "so_7_to_10_degrees_33_34_odd_part"
+      ],
+      "worked_items": [
+        "su_6_7_odd_part_by_harris",
+        "sp3_degree_29_odd_part",
+        "sp3_degrees_30_to_35_odd_part",
+        "sp_3_4_degrees_35_36_odd_part",
+        "sp_4n_plus_15_integral",
+        "so_degrees_28_29_odd_part",
+        "so_degrees_30_to_36_odd_part"
       ]
     },
     {
@@ -124,33 +132,52 @@
       "area": "c2",
       "kind": "own",
       "title": "Stable, with an action of $C_2$",
-      "atlases": ["c2_stable"]
+      "atlases": ["c2_stable"],
+      "worked_items": ["c2_stable_pi_15_12", "c2_stable_pi_16_12", "c2_stable_pi_17_12", "c2_stems_on_cells"]
     },
     {
       "key": "c2_unstable",
       "area": "c2",
       "kind": "own",
       "title": "Unstable, with an action of $C_2$",
-      "atlases": ["c2_unstable"]
+      "atlases": ["c2_unstable"],
+      "worked_items": [
+        "c2_degree_fixed_circle",
+        "c2_unstable_split_groups",
+        "c2_unstable_projective_groups",
+        "c2_unstable_above_groups"
+      ]
     },
     {
       "key": "motivic_spheres",
       "area": "motivic",
       "kind": "own",
       "title": "Motivic spheres",
-      "atlases": ["motivic_unstable"]
+      "atlases": ["motivic_unstable"],
+      "worked_items": ["fasel_first_stem_p1_wedge_2"]
     },
     {
       "key": "motivic_groups",
       "area": "motivic",
       "kind": "own",
       "title": "Split groups",
-      "atlases": ["motivic_sl", "motivic_sp", "motivic_spin", "motivic_exceptional"]
+      "atlases": ["motivic_sl", "motivic_sp", "motivic_spin", "motivic_exceptional"],
+      "worked_items": [
+        "msl_first_unstable_odd_away_from_2",
+        "msp_4_first_unstable_high_witt",
+        "mspin_first_unstable_contracted_odd",
+        "mspin_first_unstable_contracted_odd_high",
+        "mspin_first_unstable_contracted_odd_z",
+        "mspin_7_9_pi3",
+        "mspin_7_pi3_witt",
+        "mexc_pi2",
+        "mexc_pi2_contracted"
+      ]
     },
     {
       "key": "motivic_away",
       "area": "motivic",
-      "kind": "own",
+      "kind": "worked",
       "title": "Away from small primes (unverified)",
       "items": [
         "s32_away_from_2_char0",

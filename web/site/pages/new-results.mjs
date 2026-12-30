@@ -65,6 +65,8 @@ const workedIn = (g) =>
 const newIn = (key) => count(inGroups(key)) - left(key, "printed") - workedIn(group(key));
 const n = (key) => fmtN(newIn(key));
 const item = (id) => byId.get(id) ?? fail(`no item ${id}`);
+const newItems = (...keys) =>
+  keys.flatMap((k) => inGroups(k).filter((x) => !(SORTED.find((g) => g.key === k).worked_items ?? []).includes(x.id)));
 
 const same = (a, b) => Object.keys(b).every((k) => a?.[k] === b[k]);
 /** The value of one cell of a table, as LaTeX. */
@@ -210,16 +212,14 @@ const vars = {
   sp3_29: cell("sp3_degree_29_two_part_order", { n: 3 }, { i: 29 }).includes("\\mathbb{Z}/8 \\oplus")
     ? "\\mathbb{Z}/72 \\oplus (\\mathbb{Z}/2)^{2}"
     : fail("the 2-primary part of pi_29(Sp(3)) changed. Rewrite the page"),
-  so_odd_n: count(inGroups("lie").filter((x) => x.atlas === "classical_so")) - left("lie", "combined"),
-  combined_n: left("lie", "combined"),
+  so_odd_n: count(item("so_7_to_10_degrees_33_34_odd_part")),
   f4_23: item("f4_degree_23").value?.latex ?? item("f4_degree_23").cells[0].value.latex,
   so_meta_n: count(item("so_metastable_stunted_projective")),
   su5_31: cell("su_5_6_degrees_31_35_odd_part", { n: 5 }, { i: 31 }),
-  c2u_n: fmtN(count(inGroups("c2_unstable").filter((x) => isTable.has(x.id)))), // without the family of the degrees
-  c2s_n: n("c2_stable"),
-  c2_23_16: cell("c2_stems_on_cells", {}, { s: 23, w: 16 }),
-  motivic_items: inGroups("motivic_groups", "motivic_spheres").length,
-  du_n: inGroups("motivic_groups", "motivic_spheres").filter((x) =>
+  c2u_n: n("c2_unstable"),
+  c2_15_8: item("c2_stable_pi_15_8").value.latex,
+  motivic_items: newItems("motivic_groups", "motivic_spheres").length,
+  du_n: newItems("motivic_groups", "motivic_spheres").filter((x) =>
     x.citations.some((c) => c.ref === "Du2026SheavesSimplicialDimensionOne"),
   ).length,
   away_n: inGroups("motivic_away").length,
@@ -252,7 +252,11 @@ const vars = {
   c2s_worked: workedIn(group("c2_stable_adams")),
   int_n: fmtN(count(item("integral_unstable_stems_23_24"), item("integral_unstable_stems_25_31"))),
   list_rest: {
-    html: rest.map((g) => list(g.key)).join("") + `<ul>${workedItems("stems").map(itemRow).join("")}</ul>`,
+    html:
+      rest.map((g) => list(g.key)).join("") +
+      `<ul>${SORTED.flatMap((g) => workedItems(g.key))
+        .map(itemRow)
+        .join("")}</ul>`,
   },
   lit_judged: fmtN(LIT_NUMBERS.judged),
   lit_read: fmtN(LIT_NUMBERS.read),

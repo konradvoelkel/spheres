@@ -287,7 +287,7 @@ test("the new results: a summary by area, the lists folded, and links to it", as
   const w = watch(page, baseURL);
   await page.goto("/new-results/");
   await expect(page.locator("h1")).toHaveText("New results");
-  await expect(page.locator("#in-short + ul > li")).toHaveCount(8);
+  await expect(page.locator("#in-short + ul > li")).toHaveCount(9);
   const caveat = page.locator("h1 + .caveat"); // before anything else (Konrad, 2026-12-27)
   await expect(caveat).toContainText("This is not refereed work.");
   await expect(caveat).toContainText("We make no claim of originality.");

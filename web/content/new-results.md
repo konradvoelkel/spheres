@@ -7,14 +7,14 @@ This page collects what the atlas concludes itself, area by area: what was known
 - **[Stable stems](#stable-stems).** The groups in the {{stems_n}} stems {{stems}}, for example $\pi_{85}^s\cong{{g85}}$, and short lists for the stems {{lists}}.
 - **[Unstable groups of spheres](#unstable-groups-of-spheres).** {{baer_n}} groups at the prime 2 in the stems {{baer_stems}}, {{near_n}} whole groups near the stable range in the stems {{near_stems}}, and {{three_n}} groups at the prime 3.
 - **[Classical and exceptional groups](#classical-and-exceptional-groups).** {{lie_n}} values, most of them odd parts, for example $\pi_{23}(F_4)\cong{{f4_23}}$ and the odd part ${{su5_31}}$ of $\pi_{31}(\operatorname{SU}(5))$.
-- **[With an action of $C_2$](#with-an-action-of-c-2).** {{c2u_n}} unstable groups and {{c2s_n}} stable ones, for example $\pi^{C_2}_{23,16}\cong{{c2_23_16}}$ after completion at 2.
+- **[With an action of $C_2$](#with-an-action-of-c-2).** {{c2u_n}} unstable groups, and one stable one, $\pi^{C_2}_{15,8}\cong{{c2_15_8}}$ after completion at 2.
 - **[Motivic homotopy](#motivic-homotopy).** The second and third unstable sheaves of $\operatorname{SL}_n$ (except for some residue classes of $n$ mod 8 in low weights), and of $\operatorname{Sp}_{2m}$ in high weights, over fields that contain an algebraically closed field of characteristic 0; low sheaves of the exceptional groups, $\pi_3$ and $\pi_4$ of $\mathbb{A}^2\smallsetminus0$.
 - **[Tables of Ext and bounds](#tables-of-ext-and-bounds).** Ext over $\mathbb{C}$ up to stem + filtration {{ext_max}}, and bounds for the 2-primary stable stems up to stem {{bound_last}}.
 - **[Worked out from the literature](#worked-out-from-the-literature).** {{worked_n}} more groups, which we do not call new.
 - **[Corrections](#corrections-to-published-papers).** {{corr_n}} corrections to papers that we found in no publication.
 - **[Open questions](#open-questions).** Three partial answers to a question of Hornbostel on nilpotence, and one step on Voevodsky's conjecture about the slices of the sphere.
 
-**The least certain:** $\pi_{96}^s$; everything that rests on [Baer's preprint](/refs/#ref-Baer2026), which is most of the unstable stems 33 to 50; the few unstable groups near the stable range with $s-n\geq17$, $s$ the stem; and the motivic values away from small primes, which we have not checked to our own standard.
+**The least certain:** $\pi_{96}^s$; everything that rests on [Baer's preprint](/refs/#ref-Baer2026), which is most of the unstable stems 33 to 50; the few unstable groups near the stable range with $s-n\geq17$, $s$ the stem.
 
 {{lean}} The programs have [a page of their own](/tools/).
 
@@ -64,7 +64,7 @@ Lean checks only the last deduction: it [proves these groups from named hypothes
 
 **Here.** {{near_n}} whole groups $\pi_{n+s}(S^n)$ with $s-n\leq18$: those where Mahowald's tables give another group, for example $\pi_{125}(S^{63})\cong{{s63_125}}$, and those outside his tables. The other {{near_worked}} groups of our lists are [worked out](#worked-out-from-the-literature): his tables give their form. At 2 such a group is as a rule the sum of the stable stem and a part that dies stably, a quotient of a homotopy group of a stunted projective space. The exceptions are in the stems 62 to 66, around $\theta_5$, and in four places in the stems 68 and 69.
 
-**How.** We computed the homotopy of the stunted projective spaces again; in the cases that occur here it differs from Mahowald's table in five classes. Then we showed for each stable class whether it comes from $S^n$, and that the sum splits. Beyond stem 40 Mahowald's Tables 4.3 and 4.4 state this second step. We compared all 463 cells of our tables with them: 380 are the group that the memoir gives once today's stable stems are put in, 17 contain a letter of its Table 4.1 that we did not evaluate (we count them as worked out, the weaker class), 40 lie outside its two tables, and 26 differ; the reasons for the differences are under [Corrections](/corrections/). One further difference, in $\pi_{141}(S^{62})$, was found later.
+**How.** We computed the homotopy of the stunted projective spaces again; in the cases that occur here it differs from Mahowald's table in five classes. Then we showed for each stable class whether it comes from $S^n$, and that the sum splits. Beyond stem 40 Mahowald's Tables 4.3 and 4.4 state this second step. We compared all 463 cells of our tables with them: 380 are the group that the memoir gives once today's stable stems are put in, 17 contain a letter of its Table 4.1 that we did not evaluate (we count them as worked out, the weaker class), 40 lie outside its two tables, and 26 differ; the reasons for the differences are under [Corrections](/corrections/). In $\pi_{141}(S^{62})$ ours differs too, as far as our computation goes; we count it with the worked-out groups until this is checked.
 
 **How sure.** Two readings by separate instances of Claude, with separate programs; for the {{split_n}} groups that split off on a smaller sphere the second reader checked the argument and compared with the table of 1967, and did not run the whole computation again. Six of those, in the stems 35 to 47, rest on Baer's data through the group of the smaller sphere. In the stems 84 to 86 the stable group is our conclusion too. Of the {{theta_n}} groups in the table around $\theta_5$ all but 12 use Baer's data. From stem 67 on nothing else confirms that the classes lift, and one step uses a fact about the Goodwillie tower for which we opened no source. **The weakest** are those with $s-n\geq17$: no known group tests the method there.
 
@@ -90,9 +90,7 @@ Lean checks only the last deduction: it [proves these groups from named hypothes
 - odd parts of $\operatorname{SU}(n)$, $\operatorname{Sp}(n)$ and $\operatorname{SO}(n)$ in degrees 27 to 36, mostly at the prime 3: for example ${{su5_31}}$ in $\pi_{31}(\operatorname{SU}(5))$, where Oka leaves $\mathbb{Z}/27$ or $\mathbb{Z}/9\oplus\mathbb{Z}/3$;
 - $\pi_{29}(\operatorname{Sp}(3))\cong{{sp3_29}}$, where the 2-primary part is ours too.
 
-{{so_odd_n}} of the {{lie_n}} are odd parts of $\operatorname{SO}(n)$ that follow from ours for $\operatorname{Sp}(m)$ and groups of spheres through Harris's splittings.
-
-The lists below have {{combined_n}} more groups, odd parts of $\operatorname{SO}(n)$ that only combine theorems of Harris, Imanishi and others.
+{{so_odd_n}} of the {{lie_n}} are odd parts of $\operatorname{SO}(n)$ that follow from ours for $\operatorname{Sp}(m)$ through Harris's splittings. Odd parts that follow from published inputs by a splitting or an exact sequence are [worked out](#worked-out-from-the-literature).
 
 We also computed {{so_meta_n}} groups $\pi_i(\operatorname{SO}(n))$ with $17\leq n\leq22$ and $30\leq i\leq36$ from stunted projective spaces. We do not count them, because Mahowald's table gives all but two of their 2-primary parts, those in degree 30 through a letter with a rule. Two differ from it, with the same order: for $\pi_{30}(\operatorname{SO}(20))$ it gives $\mathbb{Z}/64\oplus\mathbb{Z}/8$ at 2 and we have $\mathbb{Z}/128\oplus\mathbb{Z}/4$; the other is $\pi_{35}(\operatorname{SO}(21))$.
 
@@ -104,11 +102,11 @@ We also computed {{so_meta_n}} groups $\pi_i(\operatorname{SO}(n))$ with $17\leq
 
 **Before.** Bredon, Landweber, Araki and Iriye computed stable groups in low stems. [Guillou and Isaksen](/refs/#ref-GuillouIsaksen2024) have the Adams spectral sequence with its differentials and many hidden extensions, up to stem 25 and coweight 7; they give charts from which the groups can be read, not a list. Of unstable groups with a sign representation we found few in print.
 
-**Here, unstable.** {{c2u_n}} groups $\pi^{C_2}_{a,b}(S^{p,q})$ with small $p$ and $q$, and the group structure and the degrees of the self-maps of $S^{1+q\sigma}$, whose homotopy classes Hauschild counted in 1977. With few sign coordinates in the source the group splits into classical ones; with more, it comes from finite spectra made of stunted projective spaces, or for the targets $S^{2,q}$, $S^{3,q}$, $S^{4,2}$ and $S^{4,4}$ from the group structure of $S^3$. James's Hopf invariant, made equivariant, and for $S^{7,q}$ and $S^{8,q}$ the octonions give most of the groups just beyond the metastable range.
+**Here, unstable.** {{c2u_n}} groups $\pi^{C_2}_{a,b}(S^{p,q})$ with small $p$ and $q$ that need an argument of ours: for the targets $S^{2,q}$, $S^{3,q}$, $S^{4,2}$ and $S^{4,4}$ from the group structure of $S^3$, and just beyond the metastable range from James's Hopf invariant, made equivariant, and for $S^{7,q}$ and $S^{8,q}$ from the octonions.
 
-**Here, stable.** {{c2s_n}} groups completed at 2, in the stems 14 to 23, among them $\pi^{C_2}_{23,16}\cong{{c2_23_16}}$.
+**Here, stable.** One group, $\pi^{C_2}_{15,8}$: an extension that Guillou and Isaksen leave open, where we also contradict [Mahowald's table](/refs/#ref-Mahowald1967Metastable) of 1967.
 
-**How sure.** Two of the unstable formulas give 113 and 67 cells that the atlas had from other sources, and all agree. For the targets up to $S^{4,4}$ there are only 6 such cells, and the groups just beyond the metastable range have no outside check; second readings of these found one wrong value, which is corrected. Most of the stable groups take the published lists of hidden extensions as complete. **Partly in print:** in at least 8 of the {{c2s_n}} stems, $(23,16)$ among them, our groups agree with [Mahowald's table](/refs/#ref-Mahowald1967Metastable) of 1967 for stunted projective spectra. It has them, or a summand whose complement is a classical stem, or a group of which ours is the quotient, though not as $C_2$-equivariant stems; we have not compared all the others. In $(15,8)$ we contradict that table.
+**How sure.** Only a few of the unstable cells could be compared with other sources: for the targets up to $S^{4,4}$ there are 6 such cells, and the groups just beyond the metastable range have no outside check; second readings of these found one wrong value, which is corrected.
 
 {{list_c2_unstable}}
 
@@ -132,13 +130,11 @@ We also computed {{so_meta_n}} groups $\pi_i(\operatorname{SO}(n))$ with $17\leq
 
 **How.** Unstably, fibre sequences such as $\operatorname{SL}_n\to\operatorname{SL}\to\operatorname{SL}/\operatorname{SL}_n$, whose quotient has few cells in the range, with the known low stable stems and K-theory; for $E_6$ to $E_8$ the affine Grassmannian.
 
-**How sure.** The unstable proofs are the longest on this page. Nearly all were written in one session of Claude and gone through in another; no mathematician has read them. The general sequence for $\operatorname{Spin}_n$ with $n$ even had no second reading. The second readings found at least five wrong values, two in the third sheaf of $\operatorname{SL}_n$, two in low sheaves of $F_4$ and $E_6$ and one in the second sheaf of $\operatorname{Spin}_n$; they are corrected. Most values use [Asok, Bachmann and Hopkins](/refs/#ref-AsokBachmannHopkins2023) on $\mathbb{P}^1$-stabilization, whose proofs we did not check, and {{du_n}} use [a recent preprint of Du](/refs/#ref-Du2026SheavesSimplicialDimensionOne), also unchecked. **The weakest** are the {{away_n}} tables of values away from small primes. They rest on [a preprint](/refs/#ref-BachmannHopkins2026Characteristic) of Bachmann and Hopkins and on relations for which we opened no source, and stay marked "unverified".
+**How sure.** The unstable proofs are the longest on this page. Nearly all were written in one session of Claude and gone through in another; no mathematician has read them. The general sequence for $\operatorname{Spin}_n$ with $n$ even had no second reading. The second readings found at least five wrong values, two in the third sheaf of $\operatorname{SL}_n$, two in low sheaves of $F_4$ and $E_6$ and one in the second sheaf of $\operatorname{Spin}_n$; they are corrected. Most values use [Asok, Bachmann and Hopkins](/refs/#ref-AsokBachmannHopkins2023) on $\mathbb{P}^1$-stabilization, whose proofs we did not check, and {{du_n}} use [a recent preprint of Du](/refs/#ref-Du2026SheavesSimplicialDimensionOne), also unchecked.
 
 {{list_motivic_groups}}
 
 {{list_motivic_spheres}}
-
-{{list_motivic_away}}
 
 ## Tables of Ext and bounds
 
@@ -177,6 +173,9 @@ The other entries were settled by a source, by the authors or in another way. Wh
 - **Near the stable range.** {{near_worked}} groups whose form [Mahowald's memoir](/refs/#ref-Mahowald1967Metastable) gives, with today's stable stems.
 - **Stems 33 to 50.** {{baer_worked}} groups of $S^2$ and $S^3$ at 2, which Curtis and Mahowald may state, and {{whole_worked}} whole groups with such a 2-primary part or one that Mahowald prints.
 - **At the prime 3.** Groups that follow from [Toda's report](/refs/#ref-Toda2003).
+- **With an action of $C_2$.** Unstable groups that split into classical ones, or follow from stunted projective spaces and Bredon's sequence; and four stable results that follow from Mahowald's table and the charts of Guillou and Isaksen.
+- **Classical and exceptional groups.** Odd parts that follow from Harris's splittings, Imanishi's theorems and exact sequences without a choice.
+- **Motivic groups.** A few values that are a short step from published exact sequences; and {{away_n}} tables of values away from small primes. These rest on [a preprint](/refs/#ref-BachmannHopkins2026Characteristic) of Bachmann and Hopkins and on relations for which we opened no source, and stay marked "unverified".
 - **Parts put together.** Mostly a source gives the 2-primary part, and the odd part comes from another source or from a short argument. For example {{int_n}} groups of spheres in the stems 23 to 31, after Oda, Mimura and Toda, and the integral groups of $\mathrm{tmf}$.
 - **Short steps.** A stated result and one short step, such as a contraction, a covering or a periodicity; for the first unstable sheaf of $\operatorname{Spin}_n$ with $n$ odd also with our correction of the source.
 
