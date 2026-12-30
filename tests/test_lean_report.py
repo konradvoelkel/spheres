@@ -123,6 +123,7 @@ def test_every_order_is_stated() -> None:
     assert {
         "baer_orders_narrowed_stems_36_50",
         "exact_orders_stems_34_50",
+        "exact_orders_stems_48_50_all_inputs",
         "baer_orders_stems_33_50",
         "classical_stable_pi_95_two_primary_order",
         "classical_stable_pi_101_two_primary_order",

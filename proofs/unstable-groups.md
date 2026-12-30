@@ -590,7 +590,7 @@ $\sigma$ the suspension. Example 3.3 applies it to the accelerated $p$-lower cen
 
 ## 26. Every group of the atlas as input (2026-12-30)
 
-The earlier runs of the propagation (§10) started from the published groups; the groups read off Baer's pages were its output, not its input. A run with **all** of them as input, the arguments of §§14 to 20 included, and with the exact orders of §17, gives three more groups and three more exact orders. Ours and unrefereed; at 2; on Baer's pages; cells are $(n,s)$.
+The earlier runs of the propagation (§10) started from the published groups; the groups read off Baer's pages were its output, not its input. A run with **all** of them as input, the arguments of §§14 to 20 included, and with the exact orders of §17, gives three more groups and two more exact orders. Ours and unrefereed; at 2; on Baer's pages; cells are $(n,s)$.
 
 | $(n,s)$ | $\pi_{n+s}(S^n)$ at 2 |
 |---|---|
@@ -598,7 +598,7 @@ The earlier runs of the propagation (§10) started from the published groups; th
 | $(21,45)$ | $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^7$ |
 | $(25,42)$ | $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^5$ |
 
-Orders: $2^8$ for $(13,48)$ and $(5,50)$, $2^{11}$ for $(9,48)$, where Baer has ranges. **$(9,48)$ rests on our own groups $(9,49)$, $(8,50)$, $(9,50)$ of §23**, and so on what §24 lists; without one of them the order is again $2^{10}$ or $2^{11}$.
+Orders: $2^8$ for $(5,50)$ and $2^{11}$ for $(9,48)$, where Baer has ranges (the run also gives $2^8$ for $(13,48)$, which the atlas had). **$(9,48)$ rests on our own groups $(9,49)$, $(8,50)$, $(9,50)$ of §23**, and so on what §24 lists; without one of them the order is again $2^{10}$ or $2^{11}$.
 
 **$(16,36)$ by hand** (second reader). In $\pi_{n+s}$ the sequence $(31,22)\xrightarrow{P}(15,36)\xrightarrow{E}(16,36)\xrightarrow{H}(31,21)\xrightarrow{P}(15,35)$ is exact. $\pi^s_{21}=\langle\sigma^3,\eta\bar\kappa\rangle$, and $\sigma^3=H(\sigma^*_{16}\circ\sigma^2)$, $\eta\bar\kappa=H(\eta^*_{16}\circ\bar\kappa)$: so $H$ is onto, and both lifts have order 2 (the second as $2\eta^*_{16}=0$). $\pi^s_{22}=\langle\nu\bar\sigma,\eta^2\bar\kappa\rangle=H\langle\nu^*_{16}\circ\bar\sigma,\ \eta^*_{16}\circ\eta\bar\kappa\rangle$, so $P=0$ on it. Hence $(16,36)\cong(15,36)\oplus(\mathbb{Z}/2)^2$, and $(15,36)=(\mathbb{Z}/2)^5$ (§10). The Hopf invariants of $\sigma^*_{16}$, $\eta^*_{16}$, $\nu^*_{16}$ and $2\eta^*_{16}=0$ are Toda's and were not looked up again.
 
@@ -606,7 +606,7 @@ Orders: $2^8$ for $(13,48)$ and $(5,50)$, $2^{11}$ for $(9,48)$, where Baer has 
 
 **$(25,42)$** comes from the propagation; the second reader checked the order, the two chains of three classes and two of the extensions by other maps, and did not prove by hand that $2x\neq$ a class of filtration 6, 12 or 22 for the element $x$ with $H(x)=\bar\sigma$ on $S^{24}$. **One program and a partial second reading**; the other two groups and the orders do not depend on this.
 
-**The second reader** (another instance of Claude, asked to refute all six claims) refuted none. It found no input that depends on a claimed cell, the lower bounds unchanged without the inputs by hand of the propagation, and $(13,48)$ and $(5,50)$ already from the stable groups and the stems $\le32$. It did not check Baer's data or the pages.
+**The second reader** (another instance of Claude, asked to refute these claims) refuted none. It found no input that depends on a claimed cell, the lower bounds unchanged without the inputs by hand of the propagation, and $(5,50)$ already from the stable groups and the stems $\le32$. It did not check Baer's data or the pages.
 
 ### What is still open in the stems 33 to 50
 
