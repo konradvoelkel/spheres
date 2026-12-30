@@ -42795,7 +42795,7 @@ tables:
     citations:
       - {ref: Bredon1968, locator: 'pp. 286–287', note: 'the exact sequence of the fixed point map'}
       - {ref: Toda1962, locator: 'Lemma 5.7, Propositions 5.1 to 5.11 and (5.3) to (5.11) (pp. 39–47)', note: 'the 2-primary groups, generators, composites and the Whitehead squares of ι_4, ι_5 and ι_6'}
-      - {ref: Toda1962, locator: 'Propositions 5.11 and 5.15, Theorem 7.1, Lemmas 5.13, 5.14 and 6.2 (pp. 46, 48–50, 53, 61)', note: 'the 2-primary groups in the stems 6 to 8, their generators and Hopf invariants'}
+      - {ref: Toda1962, locator: 'Propositions 5.8, 5.9, 5.11 and 5.15, Theorem 7.1, Lemmas 5.13, 5.14 and 6.2 (pp. 43, 44, 46, 48–50, 53, 61)', note: 'the 2-primary groups in the stems 4 to 8, their generators and Hopf invariants'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
