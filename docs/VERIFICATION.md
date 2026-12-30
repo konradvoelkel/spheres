@@ -1411,3 +1411,8 @@ The field `unit_images` of 69 generators (rows with `basis: true`) in the four t
 ## Log, 2026-12-29 (Claude, further stems over ℝ)
 
 - **`r_stems_adams_further`.** Belmont–Isaksen, arXiv 2001.03606v1, abstract and Theorems 8.6, 8.13, 9.3, 9.8 with the statement of Proposition 9.1, read again in the text layer (pp. 1, 20–23): the ranges are bounds on the coweight only. Guillou–Isaksen, arXiv 1510.01283v2, Theorem 1.1 (p. 2), statement read in the text layer. The tables were not read again.
+
+## Erratum `miller_1981_corollary_4_10`, a second reading (2026-12-30, Claude, Sonnet 5.6)
+
+- The counterexample $b_{1,0}$ works at every odd prime, not only at 3: stem $2p^2-2p-2\leq3(p^2-p-1)$, and no monomial $q_1^ah_{1,0}^e$ has this stem. Read: Ravenel, green book 2nd edition, Theorem 1.1.14 (text layer).
+- Miller's paper was **not** reread (no copy at hand); the formula and the range are as the entry quotes them from the reading of 2026-12-26.

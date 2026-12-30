@@ -85407,8 +85407,8 @@ errata:
     kind: error
     title: 'Miller 1981, Corollary 4.10: the range is too large'
     statement: >-
-      Let $V$ be the mod $p$ Moore spectrum, $p$ odd. The corollary says that $E_\infty(V)=\mathbb{F}_p[q_1]\otimes E[h_{1,0}]$ in all bidegrees with $t-s\leq(p^2-p-1)(s+1)$. For $p=3$ the class $b_{1,0}$ in filtration 2 and stem $10\leq15$ contradicts this.
-      It detects the image of $\beta_1\in\pi^s_{10}$, which is not zero because $\beta_1$ is not divisible by 3. The formula has only $q_1^2$ and $q_1h_{1,0}$ in filtration 2, in the stems 8 and 7.
+      Let $V$ be the mod $p$ Moore spectrum, $p$ odd. The corollary says that $E_\infty(V)=\mathbb{F}_p[q_1]\otimes E[h_{1,0}]$ in all bidegrees with $t-s\leq(p^2-p-1)(s+1)$. For every odd $p$ the class $b_{1,0}$ in filtration 2 and stem $2p^2-2p-2\leq3(p^2-p-1)$ contradicts this.
+      It detects the image of $\beta_1$, which is not zero because $\beta_1$, of order $p$ and outside the image of J, is not divisible by $p$. The formula has no class at all in this stem: $q_1$ and $h_{1,0}$ have the stems $2p-2$ and $2p-3$.
     correction:
       ref: Miller1981Relations
       place: 'Corollary 4.10 (p. 294)'
@@ -85425,10 +85425,10 @@ errata:
         The $E_2$-term (4.7) has the class $b_{1,0}$, and no differential removes it. The differentials (4.9) remove only its multiples by $q_1$. Theorem 4.11 is not affected: it needs the statement only after multiplication by powers of $q_1$.
       by:
         - {ref: Miller1981Relations, locator: '(4.7) and (4.9) (p. 294)'}
-        - {ref: Ravenel2003, locator: 'Theorem 1.1.14: at the prime 3 the first element outside the image of J is $\beta_1$ in stem 10'}
+        - {ref: Ravenel2003, locator: 'Theorem 1.1.14: for $p\geq3$ the first generator of the $p$-part of the cokernel of J is $\beta_1$, of order $p$, in stem $2p^2-2p-2$'}
       basis: atlas
     atlas_choice: 'No value changes. The atlas uses the paper for Theorems 4.11 and 8.10.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'pp. 293–295 read on the page image; the counterexample and the smaller range are ours'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'pp. 293–295 read on the page image; the counterexample and the smaller range are ours. The counterexample was stated for $p=3$ first; a second reading (2026-12-30) saw that it holds at every odd prime, from the formula as quoted here and Ravenel’s Theorem 1.1.14, without rereading Miller’s paper'}
     added: '2026-12-26'
   - id: miller_1981_lemma_6_7
     kind: error

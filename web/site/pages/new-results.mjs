@@ -133,7 +133,7 @@ const NAMED = [
     "behrens_shah_thm_7_4_period",
     "Behrens and Shah: the period of the $a$-torsion of the $C_2$-equivariant stems is too small in most stems up to 12; Bredon and Guillou and Isaksen state the right one",
   ],
-  ["miller_1981_corollary_4_10", "Miller 1981: Corollary 4.10 fails at the prime 3"],
+  ["miller_1981_corollary_4_10", "Miller 1981: Corollary 4.10 fails at every odd prime"],
   [
     "burklund_senger_2020_coker_j_23",
     "Burklund and Senger 2020: a summand $\\mathbb{Z}/3$ is missing in the cokernel of J in stem 23",
