@@ -270,7 +270,7 @@ class Family:
     opens: str
     title: str
     text: str
-    lemma: Callable[[Candidate, str], Lemma]
+    lemma: Callable[[Engine, Candidate, str], Lemma]
 
 
 def _numbers(E: Engine, c: Candidate) -> str:
@@ -287,7 +287,7 @@ def _zero(c: Candidate) -> None:
         raise ValueError(f"{c.origin_id}: {c.plain!r} is not 0")
 
 
-def _one_element(c: Candidate, at: str) -> Lemma:
+def _one_element(E: Engine, c: Candidate, at: str) -> Lemma:
     _zero(c)
     a, b = c.source["a"], c.source["b"]
     by = f"by at_numbers {c.origin_id} {at}"
@@ -305,6 +305,53 @@ def _one_element(c: Candidate, at: str) -> Lemma:
         f"s{p}_{q}_a{a}_b{b}",
         f"C2OneElement {p} {q} {a} {b}",
         f"⟨by decide, by decide, {by}⟩",
+        c.origin_id,
+    )
+
+
+def _value(E: Engine, c: Candidate) -> str:
+    term = E.plain_term(c.plain)
+    if term is None:
+        raise ValueError(f"{c.origin_id}: {c.plain!r} is not a term")
+    v = lean_value(term)
+    return f"({v})" if " " in v else v
+
+
+def _nonzero(E: Engine, c: Candidate, at: str) -> Lemma:
+    by = f"by at_numbers {c.origin_id} {at}"
+    if c.atlas == "classical_so":
+        n, i = c.target["n"], c.source["i"]
+        claim = f"SOHasValue {n} {i} {_value(E, c)}"
+        return Lemma(
+            f"so{n}_i{i}", claim, f"⟨inferInstance, {by}⟩", c.origin_id
+        )
+    a, b = c.source["a"], c.source["b"]
+    if "n" in c.target:
+        group = {"c2_su": "SU", "c2_sp": "Sp"}[c.atlas]
+        n = c.target["n"]
+        return Lemma(
+            f"{group.lower()}{n}_a{a}_b{b}",
+            f"{group}HasValue {n} {a} {b} {_value(E, c)}",
+            f"⟨by decide, inferInstance, {by}⟩",
+            c.origin_id,
+        )
+    p, q = c.target["p"], c.target["q"]
+    name = f"s{p}_{q}_a{a}_b{b}"
+    symbol = re.fullmatch(r"pi_(\d+)\(S\^(\d+)\)", c.plain)
+    if symbol:
+        # the value is named: it must be π_a(S^p) of this very cell
+        if (int(symbol[1]), int(symbol[2]), q, b) != (a, p, 0, 2):
+            raise ValueError(f"{c.origin_id}: {c.plain!r} at {name}")
+        return Lemma(
+            name,
+            f"C2IsSphereGroup {p} {a}",
+            f"⟨by decide, inferInstance, inferInstance, {by}⟩",
+            c.origin_id,
+        )
+    return Lemma(
+        name,
+        f"C2HasValue {p} {q} {a} {b} {_value(E, c)}",
+        f"⟨by decide, by decide, inferInstance, {by}⟩",
         c.origin_id,
     )
 
@@ -331,6 +378,29 @@ FAMILIES = (
         "`s2_1_a2_b2` is $`\\pi^{C_2}_{2,2}(S^{2,1})`, `su3_a1_b1` is $`\\pi^{C_2}_{1,1}(\\operatorname{SU}(3))`",
         _one_element,
     ),
+    Family(
+        ROOT / "lean/AtlasOfSpheres/Derived/NonzeroValues.lean",
+        (
+            "c2_equivariant_degree",
+            "c2_sign_suspended_self_maps",
+            "c2_trivial_target_two_sign_row",
+            "c2sp_pi1",
+            "c2su_pi1",
+            "so2_circle",
+        ),
+        (
+            "C2SU.Families",
+            "C2Sp.Families",
+            "C2Unstable.Families",
+            "ClassicalSO.Families",
+            "Theory.Derivations.NonzeroValues",
+        ),
+        "NonzeroValues",
+        "C2Unstable C2SU C2Sp ClassicalSO",
+        "nonzero groups over $`C_2`, and of $`\\operatorname{SO}(2)`",
+        "`s4_2_a4_b2` is $`\\pi^{C_2}_{4,2}(S^{4,2})`, `so2_i1` is $`\\pi_1(\\operatorname{SO}(2))`",
+        _nonzero,
+    ),
 )
 
 
@@ -345,7 +415,7 @@ def lemmas(E: Engine, f: Family) -> tuple[Lemma, ...]:
             continue
         if c.localization:
             raise ValueError(f"{c.origin_id}: a localized value")
-        x = f.lemma(c, _numbers(E, c))
+        x = f.lemma(E, c, _numbers(E, c))
         if found.setdefault(x.name, x).claim != x.claim:
             raise ValueError(f"two claims named {x.name}")
     return tuple(found[k] for k in sorted(found, key=_natural))
