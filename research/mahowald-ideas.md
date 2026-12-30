@@ -167,20 +167,14 @@ The six items with our groups (`near_stable_groups_stems_35_87` and the five `me
 
 Of the other 40 cells ($n<40$, or $k$ beyond the printed range), 9 are printed in Table 4.2.
 
-**The three orders.**
+**All differences that bear on a value of ours are settled, and in each ours stands** (2026-12-30; a second instance rederived the groups without seeing the memoir). Chapter V (pp. 74–79) gives no written proof for these places: it omits the details, and leans in part on an unproved conjecture on Ext (V.2.4).
 
-- $\pi_{145}(S^{66})$ (stem 79): Table 4.1 prints $(\mathbb{Z}/2)^2$ at $k=14$, $n\equiv2$; we have $(\mathbb{Z}/2)^3$. This is our correction `mahowald_1967_table_4_1_extensions` (c).
-- $\pi_{126}(S^{62})$ (stem 64): Table 4.4 (row $i=0$, from $k=2$) takes $h_1h_6$ out of $\pi^s_{64}$. We keep it: $\eta_6$ comes from $S^{62}$. So the table's range is one place too long here, or we are wrong.
-- $\pi_{124}(S^{58})$ (stem 66): row $i=2$ (from $k=8$) takes a class out of $\pi^s_{66}$ (printed $h_1^2h_j$, which lies in stem 65; $h_1^3h_j$ must be meant). Our groups keep all of $\pi^s_{66}$ on $S^{58}$, not on $S^{57}$.
-
-The first is settled. The other two are places where the boundary of a range decides, and where our groups rest on Baer's data; neither is a correction yet.
-
-**The 23 other groups.**
-
-- 9 are places where we have corrected Table 4.1 or differ in an extension that is already recorded: $k=11$, $n\equiv12$; $k=14$, $n\equiv10$; $k=15$, $n\equiv5,13$ (mod 16).
-- 9 are stem 62, $n=55$ to $63$: the memoir's sum $\pi^s_{62}\oplus\pi_{63}(P_n)$ against a non-split extension. It comes from $\theta_5$, with $2\theta_5\neq0$ on these spheres.
-- 3 are $\pi_{123}(S^{58})$, $\pi_{124}(S^{59})$ and $\pi_{124}(S^{55})$ (stems 65 and 69), where one larger cyclic summand of ours stands for two or three of the formula after its quotient.
-- **2 are new: $\pi_{94}(S^{40})$ and $\pi_{158}(S^{72})$.** Table 4.1 prints $\mathbb{Z}/32\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/2)^2$ at $k=15$, $n\equiv8$; our groups have $\mathbb{Z}/64\oplus\mathbb{Z}/8$ in place of $\mathbb{Z}/32\oplus\mathbb{Z}/16$. The argument of `proofs/stunted-projective-groups.md`, step 5, gives for $n\equiv8$ an extension group $\mathbb{Z}/8\oplus\mathbb{Z}/64$ in $K$-theory, of the right order $2^9$. That the $e$-invariant maps the image of J part onto it is not proved here. This is a candidate for a correction; it has had no second reader.
+- $\pi_{126}(S^{62})$ and $\pi_{124}(S^{58})$: $\eta_6$ comes from $S^{62}$ and $h_0^2h_2h_6=\eta^2\eta_6$ from $S^{58}$, so two ranges of Table 4.4 begin one sphere too early (correction `mahowald_1967_table_4_4_ranges`; the permanence uses the stable differentials of Lin, Wang and Xu, not Baer).
+- $\pi_{145}(S^{66})$: Table 4.1 at $k=14$, $n\equiv2$, already `mahowald_1967_table_4_1_extensions` (c).
+- Stem 62, $n=55$ to $63$: $h_0\theta_5\neq0$ on $S^{54}$ to $S^{63}$ and is hit on $S^{64}$: one argument for all nine (`mahowald_1967_table_4_3_stem_62`).
+- $\pi_{123}(S^{58})$, $\pi_{124}(S^{59})$, $\pi_{124}(S^{55})$: the sums do not split (`mahowald_1967_table_4_4_extensions`).
+- $\pi_{94}(S^{40})$, $\pi_{158}(S^{72})$: Table 4.1 at $k=15$, $n\equiv8$ has $\mathbb{Z}/32\oplus\mathbb{Z}/16$ for $\mathbb{Z}/64\oplus\mathbb{Z}/8$ (`mahowald_1967_table_4_1_k15_n8`; checked at $n=40$). Step 5 of `proofs/stunted-projective-groups.md` does not give this alone: the image of $\sigma$ on the cell $n+8$ is not all that it needs.
+- The other 9 of the 23 are places of Table 4.1 that the atlas had corrected or disputed before.
 
 **What this means for the items.** For 380 cells our part is to put in later stable stems and, in stems 62 to 66, to settle extensions; the splitting itself is in the memoir, stated without detailed proof. The items' statements and the page on new results should say so.
 

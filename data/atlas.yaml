@@ -81156,6 +81156,115 @@ errata:
     atlas_choice: 'The atlas has the groups of `unstable_groups_stems_33_50`, whose orders are Baer''s and the exact sequences''.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-29', note: 'the two tables read on rendered pages of a scan, row 36 also by a second instance that had not seen our groups; the upper bounds by a run of `unadams` to stem + filtration 60'}
     added: '2026-12-29'
+  - id: mahowald_1967_table_4_4_ranges
+    kind: error
+    title: 'Mahowald 1967, Table 4.4: two ranges begin one sphere too early ($\eta_6$ on $S^{62}$, $\eta^2\eta_6$ on $S^{58}$)'
+    statement: >-
+      For stems $s=2^j+i$ Table 4.4 takes a class out of $\pi^s_s$ where it does not come from $S^{s-k}$. As the ranges are drawn, this happens for $h_1h_j$ from $k=2$ and, in row $i=2$, from $k=8$. For $j=6$ both are one sphere too early: $\eta_6$ comes from $S^{62}$, and $h_1^3h_6=h_0^2h_2h_6$ comes from $S^{58}$. In row $i=2$ the class is printed $h_1^2h_j$, which lies in the stem $2^j+1$; $h_1^3h_j$ is meant.
+    correction:
+      ref: Mahowald1967Metastable
+      place: 'Table 4.4, rows i = 0 and i = 2 (p. 11)'
+      printed: '$\pi_{n+k}/\{h_1h_j\}$ from $k=2$; $\pi_{n+k}/\{h_1^2h_j\}$ from $k=8$'
+      correct: 'for $j=6$: from $k=3$; $\pi_{n+k}/\{h_1^3h_j\}$ from $k=9$'
+    sources:
+      - {ref: Mahowald1967Metastable, locator: 'Table 4.4 (p. 11); Chapter V (pp. 74–79), which gives no proof for these rows', says: 'the ranges, drawn as lines between the column labels'}
+    about:
+      - {atlas: classical_unstable, target: {n: 62}, source: {i: 126}}
+      - {atlas: classical_unstable, target: {n: 58}, source: {i: 124}}
+    resolution:
+      state: resolved
+      text: >-
+        In the unstable Adams spectral sequence (`programs/unadams`) the class $h_1h_6$ lives on $S^{62}$ and $h_0^2h_2h_6$ on $S^{58}$, both survive through $d_8$, and no class is left that a later differential of theirs could reach, given that the two classes are permanent stably. Neither comes from a smaller sphere already on the $E_2$ page. A second instance of Claude found the same.
+      by:
+        - {ref: LinWangXu2024Dataset, locator: 'S0_AdamsE2_ss.csv, the stable differentials from which ours follow'}
+      basis: atlas
+    atlas_choice: 'The atlas keeps $\pi^s_{64}$ in $\pi_{126}(S^{62})$ and $\pi^s_{66}$ in $\pi_{124}(S^{58})$.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-30', note: 'Table 4.4 read on rendered pages of a scan, its captions and ranges by two instances'}
+    added: '2026-12-30'
+  - id: mahowald_1967_table_4_3_stem_62
+    kind: error
+    title: 'Mahowald 1967, Table 4.3: the sum does not split in the stem 62'
+    statement: >-
+      Table 4.3 gives $\pi_{n+62}(S^n)=\pi^s_{62}\oplus\pi_{63}(P_n)$ at 2 for $n\geq40$. For $55\leq n\leq63$ it is not a direct sum: $\theta_5$ comes from $S^n$, and $2\theta_5$, which is 0 stably, is not 0 there.
+    correction:
+      ref: Mahowald1967Metastable
+      place: 'Table 4.3, stem n + k = 62 (p. 10)'
+      printed: '$\pi_{n+k}\oplus\pi_{n+k+1}(P_n)$'
+      correct: 'a non-split extension of $\pi^s_{62}$ by $\pi_{63}(P_n)$, $55\leq n\leq63$'
+    sources:
+      - {ref: Mahowald1967Metastable, locator: 'Table 4.3 (p. 10)', says: 'the direct sum'}
+    about:
+      - {atlas: classical_unstable, target: {n: 55}, source: {i: 117}}
+      - {atlas: classical_unstable, target: {n: 56}, source: {i: 118}}
+      - {atlas: classical_unstable, target: {n: 57}, source: {i: 119}}
+      - {atlas: classical_unstable, target: {n: 58}, source: {i: 120}}
+      - {atlas: classical_unstable, target: {n: 59}, source: {i: 121}}
+      - {atlas: classical_unstable, target: {n: 60}, source: {i: 122}}
+      - {atlas: classical_unstable, target: {n: 61}, source: {i: 123}}
+      - {atlas: classical_unstable, target: {n: 62}, source: {i: 124}}
+      - {atlas: classical_unstable, target: {n: 63}, source: {i: 125}}
+    resolution:
+      state: resolved
+      text: >-
+        In the unstable Adams spectral sequence (`programs/unadams`), $h_0$ times the class of $h_5^2$ is not 0 and not hit on the spheres $S^{54}$ to $S^{63}$, and it is hit on $S^{64}$. The groups are those of `metastable_groups_stems_61_67` and of the near-stable entries, found there by other means.
+      by:
+        - {ref: LinWangXu2024Dataset, locator: 'S0_AdamsE2_ss.csv, the stable differentials from which ours follow'}
+      basis: atlas
+    atlas_choice: 'The atlas has the non-split groups.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-30', note: 'the table read on a rendered page of a scan; the groups had a second reading with their items'}
+    added: '2026-12-30'
+  - id: mahowald_1967_table_4_4_extensions
+    kind: error
+    title: 'Mahowald 1967, Table 4.4: three sums that do not split, in the stems 65 and 69'
+    statement: >-
+      Table 4.4 writes $\pi_{123}(S^{58})$, $\pi_{124}(S^{59})$ and $\pi_{124}(S^{55})$ as sums of a part of the stable stem and a part of $\pi_{s+1}(P_n)$. In each a cyclic summand of the group is larger than any such sum allows.
+    correction:
+      ref: Mahowald1967Metastable
+      place: 'Table 4.4, rows i = 1 and i = 5 (p. 11), with Table 4.1'
+      printed: 'sums with exponent 4 for $\pi_{123}(S^{58})$, with one summand $\mathbb{Z}/4$ for $\pi_{124}(S^{59})$, and with none for $\pi_{124}(S^{55})$'
+      correct: 'at 2: $\pi_{123}(S^{58})=(\mathbb{Z}/2)^7\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$; $\pi_{124}(S^{59})=(\mathbb{Z}/2)^7\oplus(\mathbb{Z}/4)^2$; $\pi_{124}(S^{55})=(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$'
+    sources:
+      - {ref: Mahowald1967Metastable, locator: 'Table 4.4 (p. 11) and Table 4.1 (pp. 6–7)', says: 'the sums'}
+    about:
+      - {atlas: classical_unstable, target: {n: 58}, source: {i: 123}}
+      - {atlas: classical_unstable, target: {n: 59}, source: {i: 124}}
+      - {atlas: classical_unstable, target: {n: 55}, source: {i: 124}}
+    resolution:
+      state: resolved
+      text: >-
+        On $S^{58}$ and $S^{59}$ the class $h_2h_5^2$ has a non-zero multiple by 4, or by 2, in the unstable Adams spectral sequence, beside the stable $\mathbb{Z}/4$ of the stem 65; on $S^{55}$ twice the lift of $p^\prime$ is not 0. A second instance of Claude, which did not see the table, found the same summands from the program output, with the stable group put in.
+      by:
+        - {ref: LinWangXu2024Dataset, locator: 'S0_AdamsE2_ss.csv, the stable differentials from which ours follow'}
+      basis: atlas
+    atlas_choice: 'The atlas has the larger summands.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-30', note: 'the tables read on rendered pages of a scan; the groups rederived by a second instance'}
+    added: '2026-12-30'
+  - id: mahowald_1967_table_4_1_k15_n8
+    kind: error
+    title: 'Mahowald 1967, Table 4.1: $\pi_{n+15}(P_n)$ for $n\equiv8$ (16) has an element of order 64'
+    statement: >-
+      For $k=15$ and $n\equiv8$ mod 16 the table prints $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/32$ for the 2-primary part of $\pi_{n+15}(P_n)$. For $n=40$ there is an element of order 64.
+    correction:
+      ref: Mahowald1967Metastable
+      place: 'Table 4.1, row k = 15, column 8 (p. 7)'
+      printed: '$(\mathbb{Z}/2)^2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/32$'
+      correct: '$(\mathbb{Z}/2)^2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/64$'
+    sources:
+      - {ref: Mahowald1967Metastable, locator: 'Table 4.1 (p. 7), row k = 15, column 8', says: 'the printed group'}
+      - {ref: Adams1966, locator: '§1 and §7', says: 'the e-invariant is injective on the image of J in the stem 15'}
+    about:
+      - {atlas: classical_unstable, target: {n: 40}, source: {i: 94}}
+      - {atlas: classical_unstable, target: {n: 72}, source: {i: 158}}
+    resolution:
+      state: resolved
+      text: >-
+        On $S^{40}$ the unstable Adams spectral sequence has a class $x$ in stem 54 and filtration 5 whose products by $h_0^j$, $j\leq5$, are not 0 on $E_2$, and $h_0^5x$ is the image of $16\rho_{15}$ on the bottom cell of $P_{40}$. That element is not 0, by the $e$-invariant; it dies stably, as $\mathrm{Ext}(P_{40})$ vanishes in this stem above filtration 8; and no element of filtration 11 or more dies stably. So $h_0^5x$ is not 0 in $E_\infty$ and $32x\neq0$. Since $\pi^s_{54}$ has exponent 4, the part that dies stably, $\pi_{55}(P_{40})$, has a summand $\mathbb{Z}/64$; the order $2^{11}$ of the group is the printed one. This argument is a second instance of Claude’s, which did not see the table. For $n=72$ the group in the atlas is of the same form; the argument was not repeated there.
+      by:
+        - {ref: LinWangXu2024Dataset, locator: 'S0_AdamsE2_ss.csv, the stable differentials from which ours follow'}
+      basis: atlas
+    atlas_choice: 'The atlas keeps its groups.'
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-30', note: 'Table 4.1 read on a rendered page of a scan by two instances; the argument by the second'}
+    added: '2026-12-30'
   - id: mahowald_1967_table_4_1_extensions
     kind: error
     title: 'Mahowald 1967, Table 4.1: $k=15$, $n\equiv5,13$; $k=11$, $n\equiv12$; $k=14$, $n\equiv2$ (16)'
