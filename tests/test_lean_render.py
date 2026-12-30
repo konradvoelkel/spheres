@@ -770,7 +770,7 @@ def test_the_sheaves_of_motivic_cohomology() -> None:
     assert "ModN (MotivicCohomologyGroup k (1 - w) (2 - w)) 24" in kernel
     names = ("HSheaf k", "HModSheaf k", "MotivicCohomologyGroup k")
     used = [b for b in blocks if any(n in b.statement for n in names)]
-    assert len(used) == 129 + 2  # and the two of the test below
+    assert len(used) == 130 + 2  # and the two of the test below
 
 
 def test_rational_and_completed_values_that_are_symbols() -> None:
