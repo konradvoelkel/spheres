@@ -847,6 +847,12 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `TwoPart.lean` | 2-primary parts of maps and products, and counting along an exact sequence |
 | `UnstableStems.lean` | *Conditional:* six known unstable groups at 2, from `π₆(S³)` to `π₁₀(S⁶)`, by the EHP sequence; what Lean knows about spheres is used and proved (`known_spheres`) |
 | `UnstableStemsModel.lean` | These hypotheses do not contradict each other |
+| `UnstableCells.lean` | *Conditional:* a group from the last page of its spectral sequence: the order (`card_eq`), and the group if the first class of each chain `c, h0 c, …` is killed by the right power of 2 (`nonempty_addEquiv`); such classes come from the degrees, from maps or from a known group |
+| `UnstableCertificate.lean` | *Conditional:* many cells at once: data with a certificate of which classes are killed by which power of 2, a program that checks it, and the proof that the program is right |
+| `UnstableCellsData.lean` | *Conditional:* the 2-primary parts of 414 groups of spheres in the stems 33 to 50 (`sphere_groups`), 109 without an assumed extension; generated |
+| `UnstableCellsOrders.lean` | *Conditional:* the orders of 552 such groups from the last page alone; generated |
+| `UnstableCellsModel.lean` | The hypotheses on many cells do not contradict each other if a check passes (`exists_model`); the groups of the model have no hidden extensions |
+| `UnstableCellsDataModel.lean` | That check for the data (`exists_model`); generated |
 
 ### Prepared for mathlib and TauCeti
 

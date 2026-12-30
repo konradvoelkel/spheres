@@ -757,3 +757,31 @@ The stems without a theorem on the group, and 104, 123 and 124, with the range o
 
 **Model.** In the stems 110 and 109 one spectral sequence has `PageInputs`, converges in TauCeti's sense and has the maps with their classes (`exists_killedMap_110`, `exists_killedMaps_109`); the maps are made up.
 
+## 28. Unstable groups, many at once
+
+`UnstableCells.lean`, `UnstableCertificate.lean` and the generated `UnstableCells{Data,DataModel,Orders}.lean` (`scripts/conditional_unstable.py`, from the last pages in `tests/fixtures/unstable_propagation.json`). At 2, stems 33 to 50. No entry of the atlas changes its status by this.
+
+**Design.** A *cell* is a group with the last page of its unstable Adams spectral sequence: the dimensions of the layers and $h_0$ (`Page`). A class is *killed by* $2^k$ if it has a representative $x$ with $2^kx=0$. Three theorems give such classes:
+
+1. *degrees:* $h_0^kc=0$ and every layer of filtration $\ge f+k+1$ is $h_0^k$ of one above $f$;
+2. *maps:* a homomorphism ($E$, $H$, $P$, composition) takes them to such classes, whatever it does elsewhere;
+3. *a known group*, if it has as many elements killed by $2^k$ as the page allows.
+
+A fourth theorem reads off the group: if chains $c,h_0c,\dots,h_0^{k-1}c$ form a basis of the layers and each $c$ is killed by $2^k$, the group is $\bigoplus\mathbb Z/2^k$. What the three do not give is an assumed statement. A certificate lists the steps; a program in Lean checks it, and is proved right once.
+
+**What comes out.**
+
+| | cells |
+|---|---|
+| order from the page alone, as in the atlas | 552 |
+| group, the atlas's (`sphere_groups`) | 414 |
+| of these with no assumed statement | 109 |
+
+The data have 569 cells, 999 maps, 90 known groups of the stems $\le32$ and 454 assumed statements. Where the atlas has a group and the last page is known, $h_0$ on the page gives the group of the atlas in 414 cells; in 100 it gives another one, so there is a hidden extension, and those cells are not treated. In no cell does the atlas have an order that is not the size of the page.
+
+**What is assumed, and how strong it is.** The pages are ours (§§21 to 23 of the unstable proofs) with stable differentials of Lin, Wang and Xu; that they are the last pages is part of the hypothesis. That no differential longer than $d_8$ occurs is not shown for every cell: the orders of $(10,46)$, $(18,48)$, $(28,49)$, $(28,50)$, $(32,50)$ and $(33,50)$ (sphere, stem) are given in the atlas only on that condition. None of the 414 groups is among the flagged cells. A fresh reader (a language model) tried to refute the four hypotheses and refuted none; it did not rerun the programs or read the hand arguments behind the assumed statements. The maps are matrices from the same programs. A theorem with no assumed statement is as strong as these; one with an assumed statement says only that the group follows once the listed extensions are excluded, which is most of the difficulty in these cells.
+
+**Model.** The split groups, without hidden extensions, carry all pages, maps and known groups at once (`exists_model`, checked in the kernel). It shows that the hypotheses do not contradict each other, and nothing about spheres.
+
+**Not done.** Hidden extensions in the chains (the 100 cells); the pages from the rows of the $E_2$ page and the differentials (`Rows.lean` does this for any spectral sequence, but the data have only the last page, and producing the others is a run of about 25 minutes); deriving more of the 454 statements (the propagation of `proofs/unstable-groups.md` §10 has further rules: counting, splittings, exact sequences).
+

@@ -4326,3 +4326,32 @@ inputs:
     claim: '3 kills the image of the map: by exactness of the homotopy groups for a boundary map from S/3, or because 3 kills the class that is multiplied.'
     sources:
       - {ref: 'Ravenel, Complex cobordism, 2nd ed.', locator: 'the long exact sequence of a cofibre'}
+  - id: unstable-page
+    lean: UnstableCells.lean#Page
+    used_in: [sphere_groups, groups, card_of_page]
+    kind: ours
+    claim: 'For each of 569 cells: the unstable Adams spectral sequence at 2 converges to the 2-primary part of the group with a last page of these dimensions, and multiplication by 2 is h0 on it. For the cells (sphere, stem) = (10,46), (18,48), (28,49), (28,50), (32,50) and (33,50) this includes that no differential longer than d8 occurs, which is not shown.'
+    sources:
+      - {ref: 'our programs programs/unadams; proofs/unstable-groups.md', locator: '§§21 to 23 and, for the condition on d8, the table exact_orders_stems_34_50 of data/atlas.yaml; the data of tests/fixtures/unstable_propagation.json'}
+      - {ref: 'Lin, Wang, Xu, Zenodo 14875701', locator: 'the stable differentials that the programs start from'}
+  - id: unstable-maps
+    lean: UnstableCertificate.lean#Hypotheses.maps
+    used_in: [sphere_groups, groups]
+    kind: ours
+    claim: 'For each map in the data there is a homomorphism of the groups (E, H, P, or a composition) that takes the one filtration to the other and induces on the last page the matrix given.'
+    sources:
+      - {ref: 'proofs/unstable-groups.md', locator: '§10, rules 1 and 2 (which maps are homomorphisms); §25 for compositions'}
+  - id: unstable-known
+    lean: UnstableCertificate.lean#Hypotheses.groups
+    used_in: [sphere_groups, groups]
+    kind: print
+    claim: '90 groups in the stems up to 32 that are known.'
+    sources:
+      - {ref: 'the tables of the atlas for these stems, with their citations', locator: 'data/atlas.yaml'}
+  - id: unstable-assumed
+    lean: UnstableCertificate.lean#Hypotheses.assumed
+    used_in: [sphere_groups, groups]
+    kind: ours
+    claim: '454 statements that a class of the last page has a representative of the order its chain says: the hidden extensions that are excluded. Neither the degrees nor the maps give them in the data; the atlas has them from the arguments of proofs/unstable-groups.md, or from the sources of its tables.'
+    sources:
+      - {ref: 'proofs/unstable-groups.md', locator: '§§7 to 17, 23 and 24; some are read off groups of the printed sources of the atlas tables'}

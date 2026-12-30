@@ -143,6 +143,12 @@ import AtlasOfSpheres.Theory.Conditional.TwoPrimary96
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary96Model
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary98
 import AtlasOfSpheres.Theory.Conditional.TwoPrimary98Model
+import AtlasOfSpheres.Theory.Conditional.UnstableCells
+import AtlasOfSpheres.Theory.Conditional.UnstableCellsData
+import AtlasOfSpheres.Theory.Conditional.UnstableCellsDataModel
+import AtlasOfSpheres.Theory.Conditional.UnstableCellsModel
+import AtlasOfSpheres.Theory.Conditional.UnstableCellsOrders
+import AtlasOfSpheres.Theory.Conditional.UnstableCertificate
 import AtlasOfSpheres.Theory.Conditional.UnstableStems
 import AtlasOfSpheres.Theory.Conditional.UnstableStemsModel
 import AtlasOfSpheres.Theory.Conditional.WholeStems
