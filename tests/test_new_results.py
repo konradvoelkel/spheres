@@ -8,7 +8,7 @@ from typing import Any
 
 from conftest import ROOT, real_plain
 
-KINDS = {"own", "order", "assembled", "small", "elsewhere"}
+KINDS = {"own", "order", "worked", "elsewhere"}
 GROUPS: list[dict[str, Any]] = json.loads(
     (ROOT / "web/content/new-results.json").read_text(encoding="utf-8")
 )["groups"]
