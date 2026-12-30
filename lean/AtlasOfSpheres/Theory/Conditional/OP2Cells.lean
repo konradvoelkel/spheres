@@ -22,6 +22,11 @@ notions that the repository does not define, so they are variables: the theorem 
 predicates that satisfy the laws, and the intended ones are those of A¹-homology, of
 `P¹`-spectra and of effective `S¹`-spectra. Lean cannot test that they do.
 
+The three predicates separate nothing inside Lean: `stable`, `effective` and `conservativity`
+together have exactly the strength of `HomologyIso (undMap (zToU _))` (take `P1Stable` to be
+`HomologyIso` and `TwoEffective` anything). So Lean records that sections 2 and 3 of the note
+are two arguments, and cannot notice if one of them were wrong.
+
 What is proved and no longer a hypothesis: the algebra of section 0; `Z ≅ Q₈` (`zIsoQuadric`);
 that every point of `U` over every field is joined to `Z` by lines in `U`
 (`OP2.exists_chain_inZ`); that the map to the fibrant replacement is an A¹-equivalence
@@ -156,8 +161,10 @@ structure OP2Inputs (k : Type u) [Field k] [CharZero k] where
       ∃ z, InZ z ∧ Chain x z) →
     (∀ V, Subsingleton ((motivicPiSet (zSpace (Spec (CommRingCat.of k))) 0 0).obj.obj V)) →
     ∀ V, Subsingleton ((motivicPiSet (uSpace (Spec (CommRingCat.of k))) 0 0).obj.obj V)
-  /-- Published, for this pair (Asok–Doran, excision): `OP²` is A¹-connected, `k` is infinite and
-  `A` has codimension `8 ≥ 3`, so `π₁` does not change when it is removed. -/
+  /-- Published tools, for this pair (the note, section 4): `π₁` of `U` is strongly A¹-invariant,
+  and `H¹` with coefficients in it does not change when the closed `A` of codimension `8 ≥ 3` is
+  removed (Morel), so `U` has no fundamental group once `OP²` has none. Asok–Doran excision is
+  another route; neither source was reopened for this file. -/
   excision : IsA1SimplyConnected (op2Space (Spec (CommRingCat.of k))) →
     ∀ V, Subsingleton ((motivicPiGrp (uSpace (Spec (CommRingCat.of k))) 0 0).obj.obj V)
   /-- Published (Morel, A¹-van Kampen): the cone of a map from a motivic sphere of simplicial
@@ -185,8 +192,9 @@ structure OP2Inputs (k : Type u) [Field k] [CharZero k] where
   /-- Published (Asok–Doran–Fasel; Morel, Corollary 6.38): `Q_{2n}` is A¹-`(n-1)`-connected. -/
   quadric_simplyConnected : ∀ n : ℕ, 3 ≤ n →
     IsA1SimplyConnected (quadricSpace (Spec (CommRingCat.of k)) n)
-  /-- Published, general (Morel–Voevodsky, _A¹-homotopy theory of schemes_, Proposition 3.2.17:
-  the Thom space of the trivial bundle of rank `n` over `𝔸^m` is `(ℙ¹)^{∧n}`): the cofibre of
+  /-- Published, general (Morel–Voevodsky, _A¹-homotopy theory of schemes_, Proposition 3.2.17 and
+  Lemma 3.2.15, cited and not reopened): the Thom space of the trivial bundle of rank `n` over
+  `𝔸^m` is `(𝔸^m)₊ ∧ T^{∧n}`, where `𝔸^m` is contractible and `T ≃ ℙ¹`; so the cofibre of
   `𝔸^{n+m} ∖ 𝔸^m ⟶ 𝔸^{n+m}` is `S^{2n,n}`. -/
   linear : ∀ n m : ℕ, 1 ≤ n →
     A1Iso (cofib (linearIncl k (Fin n) (Fin m))) (und (MotSphere k (2 * n) n))
