@@ -756,7 +756,7 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 
 | File | What it is |
 |---|---|
-| `OP2Cells.lean` | **The motivic cells of `OP²`** from published theorems and three steps of the note: `OP²` is the cone of a map from `S^{15,8}` to `Q₈ ≃ S^{8,4}`, over a field of characteristic `0` |
+| `OP2Cells.lean` | **The motivic cells of `OP²`** from published theorems and four steps of the note: `OP²` is the cone of a map from `S^{15,8}` to `Q₈ ≃ S^{8,4}`, over a field of characteristic `0` |
 | `FilteredGroups.lean` | A finite filtration of an abelian group: its order from the quotients, and when elements of order `p` exclude a hidden extension. The control: `ℤ/9` has the same quotients as `(ℤ/3)²` |
 | `PageElements.lean` | Two ways to see that a differential is zero: its target injects into a page where it is, or its source goes to a class that is hit |
 | `PageOrders.lean` | Orders of groups on the pages of a spectral sequence of abelian groups, indexed by stem and filtration (`card_next`: `|E_{r+1}|·|im d_r| = |ker d_r|`), and convergence to a group |

@@ -5,7 +5,7 @@ import AtlasOfSpheres.Theory.Motivic.SplitCayleyPlaneSpaces
 # The motivic cell structure of `OP²`, from named hypotheses
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
-TauCeti only, no `sorry`, no axioms beyond the standard three. **Conditional**: the theorem has
+TauCeti only, no `sorry`, no axioms beyond the standard three. *Conditional*: the theorem has
 hypotheses that Lean does not prove.
 
 `OP2Inputs.cells`: over a field `k` of characteristic `0`, given `OP2Inputs k`, the line
@@ -13,9 +13,10 @@ hypotheses that Lean does not prove.
 and `OP²` is the cone of a map `α : S^{15,8} ⟶ R Z`, with `R Z` the fibrant replacement of `Z`.
 This is the theorem of `proofs/motivic-op2-cells.md`.
 
-The fields of `OP2Inputs` are of two kinds, marked in their docstrings. **Published**: a theorem of
+The fields of `OP2Inputs` are of two kinds, marked in their docstrings. *Published*: a theorem of
 the literature, for all spaces of the kind it is stated for, or its application to this pair.
-**Ours**: a step of the note, not refereed. `HomologyIso`, `P1Stable` and `TwoEffective` are
+*Ours*: a step of the note, not refereed. Four are ours: `stable` (§2), `effective` (§3),
+`op2_simplyConnected` (§4) and `attaching` (§5). `HomologyIso`, `P1Stable` and `TwoEffective` are
 notions that the repository does not define, so they are variables: the theorem holds for any
 predicates that satisfy the laws, and the intended ones are those of A¹-homology, of
 `P¹`-spectra and of effective `S¹`-spectra. Lean cannot test that they do.
@@ -153,18 +154,20 @@ structure OP2Inputs (k : Type u) [Field k] [CharZero k] where
       ∃ z, InZ z ∧ Chain x z) →
     (∀ V, Subsingleton ((motivicPiSet (zSpace (Spec (CommRingCat.of k))) 0 0).obj.obj V)) →
     ∀ V, Subsingleton ((motivicPiSet (uSpace (Spec (CommRingCat.of k))) 0 0).obj.obj V)
-  /-- Published, for this pair (Asok–Doran, excision): `A` has codimension `8 ≥ 3` in `OP²`, so
-  `π₁` does not change when it is removed. -/
-  excision : (∀ V, Subsingleton ((motivicPiGrp (op2Space (Spec (CommRingCat.of k))) 0 0).obj.obj V)) →
+  /-- Published, for this pair (Asok–Doran, excision): `OP²` is A¹-connected, `k` is infinite and
+  `A` has codimension `8 ≥ 3`, so `π₁` does not change when it is removed. -/
+  excision : IsA1SimplyConnected (op2Space (Spec (CommRingCat.of k))) →
     ∀ V, Subsingleton ((motivicPiGrp (uSpace (Spec (CommRingCat.of k))) 0 0).obj.obj V)
   /-- Published (Morel, A¹-van Kampen): the cone of a map from a motivic sphere of simplicial
   dimension at least `1` to an A¹-simply connected space is A¹-simply connected. -/
   cone_simplyConnected : ∀ (p q : ℕ), q + 1 ≤ p → ∀ (T : MotSpace k), IsA1SimplyConnected T →
     ∀ α : MotSphere k p q ⟶ T, IsA1SimplyConnected (conePointed (MotSphere k p q) (undMap α))
-  /-- Published (Morel's relative Hurewicz theorem, applied): if `i : Z ⟶ X` is a map of
-  A¹-simply connected spaces whose cone is the sphere `S^{p,q}` with `p - q ≥ 3`, then the
-  generator of `π_{p,q}(X, Z)` has a boundary `α : S^{p-1,q} ⟶ R Z`, and the induced map of
-  cofibres is an A¹-equivalence. Stated on fibrant replacements. -/
+  /-- *Ours* (the note, section 5, put generally), from Morel's relative Hurewicz theorem: if
+  `i : Z ⟶ X` is a map of A¹-simply connected spaces whose cone is the sphere `S^{p,q}` with
+  `p - q ≥ 3`, then the generator of `π_{p,q}(X, Z)` has a boundary `α : S^{p-1,q} ⟶ R Z`, and the
+  induced map of cofibres is an A¹-equivalence. No source states it in this form: besides relative
+  Hurewicz it uses the contraction `π_n(X, Z)_{-q}(k)`, strict representatives in `R Z` and `R X`,
+  and Morel's degree of self-maps of a sphere. Stated on fibrant replacements. -/
   attaching : ∀ (Z X : MotSpace k) (i : Z ⟶ X), IsA1SimplyConnected Z → IsA1SimplyConnected X →
     ∀ p q : ℕ, q + 3 ≤ p → A1Iso (cone Z (undMap i)) (und (MotSphere k p q)) →
     ∃ (α : MotSphere k (p - 1) q ⟶ Z.fibrantReplacement)
@@ -184,11 +187,11 @@ structure OP2Inputs (k : Type u) [Field k] [CharZero k] where
   bundle of `A ≅ 𝔸⁸` is trivial by Quillen and Suslin): `OP² / (OP² ∖ A) ≃ (P¹)^{∧8}`. -/
   purity : A1Iso (cone (uSpace (Spec (CommRingCat.of k))) (undMap (uToOP2 _)))
     (und (MotSphere k 16 8))
-  /-- **Ours** (the note, section 2): `Z ⟶ U` is a `P¹`-stable equivalence. -/
+  /-- *Ours* (the note, section 2): `Z ⟶ U` is a `P¹`-stable equivalence. -/
   stable : P1Stable (undMap (zToU (Spec (CommRingCat.of k))))
-  /-- **Ours** (the note, section 3): the cofibre of `Z ⟶ U` is 2-effective. -/
+  /-- *Ours* (the note, section 3): the cofibre of `Z ⟶ U` is 2-effective. -/
   effective : TwoEffective (undMap (zToU (Spec (CommRingCat.of k))))
-  /-- **Ours** (the note, section 4, first paragraph, with Asok–Hoyois–Wendt): `OP²` is
+  /-- *Ours* (the note, section 4, first paragraph, with Asok–Hoyois–Wendt): `OP²` is
   A¹-simply connected. -/
   op2_simplyConnected : IsA1SimplyConnected (op2Space (Spec (CommRingCat.of k)))
 
@@ -209,7 +212,7 @@ lemma z_simplyConnected : IsA1SimplyConnected (zSpace (Spec (CommRingCat.of k)))
 /-- `U` is A¹-simply connected: connected by the lines, `π₁` by excision. -/
 lemma u_simplyConnected : IsA1SimplyConnected (uSpace (Spec (CommRingCat.of k))) :=
   ⟨H.connected_of_chains (fun _ _ _ h hU ↦ exists_chain_inZ h hU) H.z_simplyConnected.zero,
-    H.excision H.op2_simplyConnected.one⟩
+    H.excision H.op2_simplyConnected⟩
 
 /-- *`Z ⟶ U` is an A¹-equivalence.* -/
 theorem isA1Equiv_zToU : IsA1Equiv (undMap (zToU (Spec (CommRingCat.of k)))) :=
