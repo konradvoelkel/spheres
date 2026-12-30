@@ -733,3 +733,23 @@ $x$ is not visibly a composite with a suspension of order 2, else the propagatio
 | 50 | 28 | 14 | — | a differential (d9 or later, or one open in Baer) |
 | 50 | 32 | 13 | 5 | extensions by 2 |
 | 50 | 33 | 9 | 8·4·2^4, 8·2^6 | extensions by 2 |
+
+## 27. The three open extensions of §26, class by class (2026-12-30; read off Baer's pages, ours, unrefereed)
+
+**None of the three is decided.** A class is named by its leading monomial in the lambda algebra, $[i_1\,i_2\dots]=\lambda_{i_1}\lambda_{i_2}\cdots$; "dies on $S^m$" means that its image there is zero in the spectral sequence. By the filtrations of §26, $x$ and $y$ are among:
+
+| $s$ | $x$ | $y$, and where it dies |
+|---|---|---|
+| 40 | $[11\,15\,7\,7]$, $[19\,7\,7\,7]$ (from $S^{20}$); $[21\,5\,7\,7]$ (from $S^{22}$, dies on $S^{36}$); $[23\,11\,3\,3]$ (on $S^{24}$, dies on $S^{26}$) | on $S^{20}$: $[17\,13\,1\,2\,4\,1\,1\,1]$, dies on $S^{21}$. On $S^{22}$ to $S^{24}$: $[20\,2\,4\,5\,3\,3\,3]$, dies on $S^{25}$. Also $[5\,6\,5\,2\,3\,5\,7\,7]$, which is stable |
+| 47 | $[7\,11\,15\,7\,7]$ (stable); $[15\,13\,5\,7\,7]$ (from $S^{18}$, dies on $S^{30}$) | $[7\,5\,6\,5\,2\,3\,5\,7\,7]$ (dies on $S^{14}$), $[13\,5\,6\,2\,3\,5\,7\,3\,3]$ (on $S^{20}$), $[19\,4\,2\,2\,2\,4\,5\,3\,3\,3]$ (on $S^{21}$). Also $[4\,3\,5\,6\,5\,2\,3\,5\,7\,7]$, stable |
+| 48 | $[9\,7\,13\,5\,7\,7]$ (stable); on single spheres further classes of filtrations 4 to 6 that die | $[9\,3\,5\,9\,3\,5\,7\,7]$ (dies on $S^{20}$); on $S^{28}$, $[25\,13\,1\,2\,4\,1\,1\,1]$ (on $S^{29}$). Also $[4\,6\,3\,5\,9\,7\,7\,7]$, stable |
+
+**What this says.** For a stable $x$ and a stable $y$ the extension is decided by the stable group, and the programs of §10 use that. What is left to them is a $y$ that dies: such a $y$ lies in the image of $P$ on the last sphere before. So each open question has the form
+$$2x\overset?=P(z)\quad\text{on }S^m,$$
+with $m=20$ or $24$ in the stem 40, $m=13$, $19$ or $20$ in the stem 47, and $m=19$ or $28$ in the stem 48. Exactness then says only that $2Ex=0$ on $S^{m+1}$, which holds either way.
+
+**Looked at, without a result.** Table 4.2 of Mahowald's memoir has a row for the stem 40, but it is built on the stable stems of 1967, which are wrong there (§2.9 of `research/mahowald-ideas.md` on its branch), and it leaves $\pi_{41}(P_n)$ unevaluated. For $x=[21\,5\,7\,7]$, with $H(x)=\bar\sigma$, a Toda bracket $\{\tau,\eta,\bar\sigma\}$ with $[\iota_{21},\iota_{21}]=\tau\eta$ would give $2x\in\tau\circ\{\eta,\bar\sigma,2\}$. We have not checked that factorisation in this degree, nor the value of the bracket, so it is only a route to try.
+
+**Missing:** for one $m$ in each stem, a way to compute $2x$: a formula from $H(x)$, or a bracket with its value.
+
+**$(25,42)$** was not looked at again.
