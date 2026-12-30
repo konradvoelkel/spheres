@@ -14,7 +14,7 @@ For pointed presheaves of sets `A` and `B` on smooth schemes:
   `(a, b, s)` of `A × B × Δ[1]` with `b` the base point at one end of `Δ[1]` and `a` the base point
   at the other;
 * `join.collapse A B : join A B ⟶ S¹ ∧ (A ∧ B)` is `(a, b, s) ↦ (s, a ∧ b)`;
-* `join.isA1Equiv_collapse`: **the collapse is an A¹-equivalence.**
+* `join.isA1Equiv_collapse`: *the collapse is an A¹-equivalence.*
 
 The proof: the collapse pushes out the subpresheaf `{a = * or b = *}` to the point. That
 subpresheaf is the union of two cones, on `A` and on `B`, glued along an interval, so it is
@@ -134,7 +134,7 @@ def obj (V : (SmFtSite S)ᵒᵖ) : SSet.{u} where
     · dsimp only [mk]
       split_ifs with h h' <;> first | rfl | exact (h (isAt_map η h')).elim
 
-/-- **The join** of two pointed presheaves of sets, as a simplicial presheaf. -/
+/-- *The join* of two pointed presheaves of sets, as a simplicial presheaf. -/
 def join : SPsh S where
   obj V := obj A B V
   map {V W} f :=
@@ -245,7 +245,7 @@ lemma stable_either : IsStable A B fun V _ x ↦
 def disc (C : (SmFtSite S)ᵒᵖ ⥤ Pointed.{u}) : SPsh S :=
   C ⋙ CategoryTheory.forget Pointed.{u} ⋙ Functor.const SimplexCategoryᵒᵖ
 
-/-- **A cone is contractible**: if the cylinder on `F`, with one end collapsed to the point, is
+/-- *A cone is contractible*: if the cylinder on `F`, with one end collapsed to the point, is
 `P`, then `P ⟶ *` is an A¹-equivalence. -/
 lemma isA1Equiv_of_cone {F P : SPsh S} (i : Fin 2) {φ : cyl F ⟶ P} {base : 𝟙_ (SPsh S) ⟶ P}
     (sq : IsPushout (cylι F i) (CartesianMonoidalCategory.toUnit F) φ base) (t : P ⟶ 𝟙_ (SPsh S)) : IsA1Equiv t := by
@@ -552,7 +552,7 @@ lemma collapseFun_mk {V n} (a : (A.obj V).X) (b : (B.obj V).X)
     rw [collapseFun, ea, eb]
     rfl
 
-/-- **The collapse** of the join onto `S¹ ∧ (A ∧ B)`. -/
+/-- *The collapse* of the join onto `S¹ ∧ (A ∧ B)`. -/
 def collapse : join A B ⟶ suspSmashU A B where
   app V :=
     { app := fun n ↦ TypeCat.ofHom fun x : Simplices A B V n ↦ collapseFun A B x
@@ -592,7 +592,7 @@ lemma collapse_app_mk_point (V : (SmFtSite S)ᵒᵖ) (n : SimplexCategoryᵒᵖ)
     dsimp only [mk]
     split_ifs <;> rfl))
 
-/-- **The collapse of the join onto `S¹ ∧ (A ∧ B)` is an A¹-equivalence.** -/
+/-- *The collapse of the join onto `S¹ ∧ (A ∧ B)` is an A¹-equivalence.* -/
 theorem isA1Equiv_collapse : IsA1Equiv (collapse A B) := by
   let kI := stable_both A B
   let kL := stable_left A B

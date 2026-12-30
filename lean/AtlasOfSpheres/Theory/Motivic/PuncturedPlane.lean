@@ -205,7 +205,7 @@ def unitMap (X : SmFtSite S) (f : (Fun X)ˣ) : (rep S).obj X ⟶ disc (A S) wher
 
 /-! ## The two opens are `𝔾ₘ × 𝔸¹` -/
 
-/-- **The projection of the affine line is an A¹-equivalence**, on representatives. -/
+/-- *The projection of the affine line is an A¹-equivalence*, on representatives. -/
 lemma isA1Equiv_affineLine (U₀ : SmFtSite.Sk S) :
     IsA1Equiv ((rep S).map ((SmFtSite.sk S).obj U₀).affineLineπ) := by
   let s := (rep S).map ((SmFtSite.sk S).obj U₀).affineLineπ
@@ -221,7 +221,7 @@ lemma isA1Equiv_affineLine (U₀ : SmFtSite.Sk S) :
   exact (isA1Equiv_of_llp llp).comp
     (isA1Equiv_of_objectwise _ (isWeakHomotopyEquivalence_mapCylπ _))
 
-/-- **A coordinate is an A¹-equivalence** from the open where it is invertible to `𝔾ₘ`: the open
+/-- *A coordinate is an A¹-equivalence* from the open where it is invertible to `𝔾ₘ`: the open
 is `𝔾ₘ × 𝔸¹`. -/
 theorem isA1Equiv_unitMap (i j : Fin 2) (hij : i ≠ j) (f : (Fun (away (P S) (x S i)))ˣ)
     (hf : (f : Fun (away (P S) (x S i))) = pull (awayι (P S) (x S i)) (x S i)) :
@@ -388,7 +388,7 @@ lemma U_ext {V : SmFtSite S} {g g' : V ⟶ (square S).U}
     (h : ∀ i, pull (g ≫ (square S).j) (x S i) = pull (g' ≫ (square S).j) (x S i)) : g = g' :=
   away_ext (X := P S) (f := x S 0) (P_ext h)
 
-/-- **On the intersection, the two coordinates are all there is**: it is `𝔾ₘ × 𝔾ₘ`. -/
+/-- *On the intersection, the two coordinates are all there is*: it is `𝔾ₘ × 𝔾ₘ`. -/
 lemma bijective_q (V : (SmFtSite S)ᵒᵖ) (n : SimplexCategoryᵒᵖ) :
     Function.Bijective fun h : V.unop ⟶ (square S).W ↦
       ((((q₁ S).app V).app n h : ((A S).obj V).X),
@@ -529,7 +529,7 @@ def mapCylToJoin : mapCyl (q₁ S) ⟶ join (A S) (A S) :=
       exact (ite_eq_left (show IsAt (end' 0 n) 0 from rfl)).trans
         (ite_eq_left (show IsAt (end' 0 n) 0 from rfl)).symm)
 
-/-- **The join is the double mapping cylinder** of `𝔾ₘ ← D.W ⟶ 𝔾ₘ`. -/
+/-- *The join is the double mapping cylinder* of `𝔾ₘ ← D.W ⟶ 𝔾ₘ`. -/
 lemma isPushout_join : IsPushout (mapCylι (q₁ S)) (q₂ S) (mapCylToJoin S) (rightEnd S) := by
   refine (IsPushout.flip (isPushout_of_app fun V n ↦ ?_))
   have cylPO := (isPushout_mapCyl (q₁ S)).map
@@ -709,7 +709,7 @@ def sphereIso : motSphereFt S 1 2 ≅ suspSmash (A S) (A S) :=
 
 set_option maxHeartbeats 1000000 in
 variable (S) in
-/-- **The punctured plane is the motivic sphere `S^{3,2}`**: a pointed space maps to both by
+/-- *The punctured plane is the motivic sphere `S^{3,2}`*: a pointed space maps to both by
 A¹-equivalences. -/
 theorem exists_isA1Equiv_puncturedPlane :
     ∃ (M : MotSpaceFtOn S) (l : M ⟶ puncturedSpace S (0 : Fin 2)) (r : M ⟶ motSphereFt S 1 2),
@@ -805,7 +805,7 @@ theorem exists_isA1Equiv_puncturedPlane :
   exact ⟨M, MotSpaceFtOn.homOfUnderlying M _ L pL, r ≫ (sphereIso S).inv, hL, hr⟩
 
 variable (S) in
-/-- **The punctured plane and `S^{3,2}` have the same motivic homotopy sheaves**, of sets and of
+/-- *The punctured plane and `S^{3,2}` have the same motivic homotopy sheaves*, of sets and of
 groups, through a zigzag of π-equivalences. -/
 theorem nonempty_piZigzag_puncturedPlane :
     Nonempty (PiZigzag (puncturedSpace S (0 : Fin 2)) (motSphereFt S 1 2)) := by
