@@ -634,7 +634,27 @@ table above is mainly a second, independent reason. No group of the atlas change
 **Checks.** No contradiction in any run. The blind test against the charts of IWX to stem 90 (4,971 degrees compared) has no violation, neither for the full engine nor for the run without the cofibres; with mmf 4,834 degrees are decided, 4,819 without. For the run without the cofibres all 294,799 facts to stem 95 follow from their premises alone; for the full run
 (1,267,659 facts) this was not repeated. `tests/test_ext_mmf.py` makes the map anew to $t=36$ from a resolution of our own, and compares ℂ with ℝ.
 
-**Not done.** The Adams differentials of mmf on τ-torsion classes; the product by $g$ and the hidden extensions of tmf as inputs of the engine; stems beyond 96, for which the resolution over $A(2)$ in Python becomes the slow part (92 seconds to $t=140$).
+**The range beyond stem 96.** The resolution over $A(2)$ is not the limit. $A(2)$ has 64 elements, so all its products fit in a table and the rest is addition of short bit vectors. A prototype in C++ (not yet in the repository) makes the same choices as `ext_motivic.py`; its save file is byte for byte that of the Python resolution at $t=60$, $100$ and $140$. Higher degrees are not compared.
+
+Measured on 30 December 2026, one thread, AMD Ryzen 7 5700X, under load (8 to 18), so an idle machine is likely faster:
+
+| $t$ | generators | time | memory | save file |
+|---|---|---|---|---|
+| 140 | 26,666 | 1.7 s (Python: 94 s) | | 9 MB |
+| 200 | 96,023 | 6 to 14 s | 54 MB | 44 MB |
+| 260 | 252,750 | 35 s | 160 MB | 147 MB |
+| 360 | 859,445 | 156 s | 0.7 GB | not written |
+
+Extrapolated, not measured: $t=500$ takes about 20 minutes, 3 GB of memory and 3 GB of disk. The Python that follows (reading, classes, products with $h_i$) takes 2 s at $t=140$ and 15 s and 120 MB at $t=200$. The lifts that give the products with the 15 named generators take 41 s at $t=140$ and 205 s at $t=200$ with two threads; with the products of $A(2)$ in a table in `cmot_resolution.hpp` they take 13 s and 118 s, with the same output.
+
+What limits the range is elsewhere.
+
+- *The map φ.* `unit_map_mmf.cpp` eliminates densely in the resolution over $A$. It was not timed here: its input is a save file of `cmot`, which was not opened. An estimate from the dimensions in `motivic-c-large.csv.gz`, an upper bound for dense elimination and no timing: the largest matrix has 0.2 GB at $t=140$ (stem 96), 4 GB at $t=170$ (stem 126) and 33 GB at $t=200$ (stem 150), and the work grows about a hundredfold from 140 to 170. So the present program is expected to reach a stem near 120, not 150. Further needs a lift that uses a faster elimination, for example inside `cmot`'s library.
+- *Its input* is the stored resolution of `cmot` up to the same $t$ (16 GB at $t=232$). The program holds exponents in bytes, so $t\le254$.
+- *The engine* takes 9 minutes and 4.7 GB to stem 96 and 37 minutes and 7.9 GB to stem 112, without mmf.
+- *tmf.* The ring of Lin, Wang and Xu is a presentation and does not end at a stem; how far their differentials go is to be checked before a longer run.
+
+**Not done.** The Adams differentials of mmf on τ-torsion classes; the product by $g$ and the hidden extensions of tmf as inputs of the engine; stems beyond 96 (see above).
 
 ```bash
 uv run python scripts/tables/ext_mmf.py CMOT_SAVE_FILE --top 140 --stem 96 --out DIR     # about four minutes, nearly all in Python
