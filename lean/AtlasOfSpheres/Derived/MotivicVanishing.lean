@@ -8,7 +8,7 @@ import AtlasOfSpheres.Unstable.Families
 
 The atlas shows these 409 values $`0` because a statement about a whole family of motivic
 spheres says so. Each lemma is that statement at its numbers, over every perfect field:
-`s3_1_d2_b0` is $`\boldsymbol{\pi}_{2,0}(S^{3,1}) = 0`. All statements used are proved, so
+`s2_2_d1_b0` is $`\boldsymbol{\pi}_{1,0}(S^{2,2}) = 0`. All statements used are proved, so
 no lemma rests on a `sorry`:
 `gm_discrete_vanishing`,
 `gm_higher_contractions`,
