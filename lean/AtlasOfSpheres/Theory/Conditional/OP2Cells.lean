@@ -1,3 +1,4 @@
+import AtlasOfSpheres.Theory.Motivic.SplitCayleyPlaneCofibre
 import AtlasOfSpheres.Theory.Motivic.SplitCayleyPlaneLines
 import AtlasOfSpheres.Theory.Motivic.SplitCayleyPlaneSpaces
 
@@ -25,11 +26,13 @@ What is proved and no longer a hypothesis: the algebra of section 0; `Z ≅ Q₈
 that every point of `U` over every field is joined to `Z` by lines in `U`
 (`OP2.exists_chain_inZ`); that the map to the fibrant replacement is an A¹-equivalence
 (`SPsh.isA1Equiv_toFibrantReplacement`) and that cones preserve A¹-equivalences
-(`isA1Equiv_coneMap`); the whole deduction.
+(`isA1Equiv_coneMap`); the two Zariski excisions that reduce the cofibre of `U ⟶ OP²` to that of
+`𝔸¹⁶ ∖ 𝔸⁸ ⟶ 𝔸¹⁶` (`OP2.a1Iso_cone_uToOP2`), so homotopy purity is not used; the whole
+deduction.
 
 ## Generality
 
-Fields of characteristic `0`, as the note; the hypotheses `purity`, `quadric` are true over any
+Fields of characteristic `0`, as the note; the hypotheses `linear`, `quadric` are true over any
 base, and no step of the deduction uses the characteristic.
 
 ## References
@@ -39,8 +42,8 @@ base, and no step of the deduction uses the characteristic.
 * A. Asok, T. Bachmann, M. Hopkins, _On P¹-stabilization in unstable motivic homotopy theory_,
   arXiv:2306.04631v3, Theorem 2.2.30.
 * F. Morel, _A¹-algebraic topology over a field_ (relative Hurewicz, van Kampen, connectivity);
-  F. Morel, V. Voevodsky, _A¹-homotopy theory of schemes_, Theorem 3.2.23 (purity); cited from the
-  note and the other sources, not reopened.
+  F. Morel, V. Voevodsky, _A¹-homotopy theory of schemes_, Proposition 3.2.17 (Thom spaces of
+  trivial bundles); cited from the note and the other sources, not reopened.
 -/
 
 universe u
@@ -182,10 +185,11 @@ structure OP2Inputs (k : Type u) [Field k] [CharZero k] where
   /-- Published (Asok–Doran–Fasel; Morel, Corollary 6.38): `Q_{2n}` is A¹-`(n-1)`-connected. -/
   quadric_simplyConnected : ∀ n : ℕ, 3 ≤ n →
     IsA1SimplyConnected (quadricSpace (Spec (CommRingCat.of k)) n)
-  /-- Published, for this pair (Morel–Voevodsky, homotopy purity, Theorem 3.2.23; the normal
-  bundle of `A ≅ 𝔸⁸` is trivial by Quillen and Suslin): `OP² / (OP² ∖ A) ≃ (P¹)^{∧8}`. -/
-  purity : A1Iso (cone (uSpace (Spec (CommRingCat.of k))) (undMap (uToOP2 _)))
-    (und (MotSphere k 16 8))
+  /-- Published, general (Morel–Voevodsky, _A¹-homotopy theory of schemes_, Proposition 3.2.17:
+  the Thom space of the trivial bundle of rank `n` over `𝔸^m` is `(ℙ¹)^{∧n}`): the cofibre of
+  `𝔸^{n+m} ∖ 𝔸^m ⟶ 𝔸^{n+m}` is `S^{2n,n}`. -/
+  linear : ∀ n m : ℕ, 1 ≤ n →
+    A1Iso (cofib (linearIncl k (Fin n) (Fin m))) (und (MotSphere k (2 * n) n))
   /-- *Ours* (the note, section 2): `Z ⟶ U` is a `P¹`-stable equivalence. -/
   stable : P1Stable (undMap (zToU (Spec (CommRingCat.of k))))
   /-- *Ours* (the note, section 3): the cofibre of `Z ⟶ U` is 2-effective. -/
@@ -212,6 +216,11 @@ lemma z_simplyConnected : IsA1SimplyConnected (zSpace (Spec (CommRingCat.of k)))
 lemma u_simplyConnected : IsA1SimplyConnected (uSpace (Spec (CommRingCat.of k))) :=
   ⟨H.connected_of_chains (fun _ _ _ h hU ↦ exists_chain_inZ h hU) H.z_simplyConnected.zero,
     H.excision H.op2_simplyConnected⟩
+
+/-- *The cofibre of `U ⟶ OP²` is `S^{16,8}`*: two Zariski excisions and the linear case. -/
+theorem purity : A1Iso (cone (uSpace (Spec (CommRingCat.of k))) (undMap (uToOP2 _)))
+    (und (MotSphere k 16 8)) :=
+  (a1Iso_cone_uToOP2 (k := k)).trans (H.linear 8 8 (by omega))
 
 /-- *`Z ⟶ U` is an A¹-equivalence.* -/
 theorem isA1Equiv_zToU : IsA1Equiv (undMap (zToU (Spec (CommRingCat.of k)))) :=

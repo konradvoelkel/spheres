@@ -58,6 +58,10 @@ import AtlasOfSpheres.Theory.Steenrod.MotivicExt
 import AtlasOfSpheres.Theory.Steenrod.MotivicExtPairs
 import AtlasOfSpheres.Theory.Steenrod.NovikovFiltration
 import AtlasOfSpheres.Theory.Motivic.SplitCayleyPlane
+import AtlasOfSpheres.Theory.Motivic.SplitCayleyPlaneCofibre
+import AtlasOfSpheres.Theory.Motivic.SplitCayleyPlaneExcision
+import AtlasOfSpheres.Theory.Motivic.SplitCayleyPlaneModel
+import AtlasOfSpheres.Theory.Motivic.SplitCayleyPlaneSchemes
 import AtlasOfSpheres.Theory.Motivic.SplitCayleyPlaneLines
 import AtlasOfSpheres.Theory.Motivic.SplitCayleyPlaneSpaces
 import AtlasOfSpheres.Theory.Conditional.OP2Cells

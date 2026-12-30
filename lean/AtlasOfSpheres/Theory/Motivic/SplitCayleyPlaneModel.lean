@@ -1,3 +1,4 @@
+import AtlasOfSpheres.Theory.Motivic.SplitCayleyPlaneLines
 import AtlasOfSpheres.Theory.Motivic.SplitCayleyPlaneSchemes
 
 /-!
@@ -189,26 +190,6 @@ lemma map_homCoord [Algebra k R] [Algebra k T] (g : R →ₐ[k] T) (f : Coord k 
   exact rfl
 
 /-! ## The charts, and smoothness -/
-
-lemma map_chart (f : R →+* T) (y₁ y₂ : Octonion R) (t : R) :
-    OP2.map f (chart y₁ y₂ t) = chart (Octonion.map f y₁) (Octonion.map f y₂) (f t) := by
-  refine AlbertAlgebra.ext (funext fun i ↦ ?_) (funext fun i ↦ ?_)
-  · fin_cases i
-    · rfl
-    · change f (t * Octonion.norm y₂) = f t * Octonion.norm (Octonion.map f y₂)
-      rw [norm_map, f.map_mul]
-    · change f (t * Octonion.norm y₁) = f t * Octonion.norm (Octonion.map f y₁)
-      rw [norm_map, f.map_mul]
-  · fin_cases i
-    · change Octonion.map f (t • Octonion.conj (y₁ * y₂)) =
-        f t • Octonion.conj (Octonion.map f y₁ * Octonion.map f y₂)
-      have h : Octonion.conj (Octonion.map f y₁ * Octonion.map f y₂) =
-          Octonion.map f (Octonion.conj (y₁ * y₂)) := by
-        rw [← _root_.map_mul (Octonion.map f), conj_map]
-      rw [h]
-      exact Octonion.map_smul f _ _
-    · exact Octonion.map_smul f _ _
-    · exact Octonion.map_smul f _ _
 
 variable (k)
 

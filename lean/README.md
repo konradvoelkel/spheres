@@ -598,6 +598,10 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `SplitCayleyPlane.lean` | The points of `OP² = F₄/Spin₉` over a commutative ring, on TauCeti's split octonions and Albert algebra: rank one and trace one (the idempotents, where `2` is invertible), the charts, the line `Z` as the quadric `Q₈`, the closed `𝔸⁸` called `A` and its complement `U` |
 | `SplitCayleyPlaneLines.lean` | Over every field every point of `U = OP² ∖ A` is joined to `Z` by affine lines in `U`, by explicit paths |
 | `SplitCayleyPlaneSpaces.lean` | `OP²`, `Z`, `U`, `Q_{2n}` as pointed motivic spaces; isomorphism in the A¹-homotopy category, reduced mapping cones and their invariance under A¹-equivalences |
+| `SplitCayleyPlaneSchemes.lean` | Smooth algebras and the opens cut out by functions as objects of the smooth site over `Spec k`, with their points |
+| `SplitCayleyPlaneModel.lean` | The algebra of the equations of `OP²`; its three charts `𝔸¹⁶ ∖ {1 + q = 0}`; it is smooth |
+| `SplitCayleyPlaneExcision.lean` | The two Zariski squares, on `OP²` and on `𝔸¹⁶`, with the same chart and corner |
+| `SplitCayleyPlaneCofibre.lean` | *The cofibre of `OP² ∖ A ⟶ OP²` is that of `𝔸¹⁶ ∖ 𝔸⁸ ⟶ 𝔸¹⁶`*, without homotopy purity; reduced cones of monomorphisms are cofibres |
 | `SmFtSite.lean` | The site of smooth separated schemes of finite type, essentially small |
 | `SmoothNisnevich.lean` | Nisnevich sheaves of abelian groups on smooth schemes |
 | `StronglyA1Invariant.lean` | Strongly `𝔸¹`-invariant sheaves of groups (Morel), and the free one on a pointed sheaf of sets by its universal property |
