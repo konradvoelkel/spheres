@@ -1411,3 +1411,8 @@ The field `unit_images` of 69 generators (rows with `basis: true`) in the four t
 ## Log, 2026-12-29 (Claude, further stems over ℝ)
 
 - **`r_stems_adams_further`.** Belmont–Isaksen, arXiv 2001.03606v1, abstract and Theorems 8.6, 8.13, 9.3, 9.8 with the statement of Proposition 9.1, read again in the text layer (pp. 1, 20–23): the ranges are bounds on the coweight only. Guillou–Isaksen, arXiv 1510.01283v2, Theorem 1.1 (p. 2), statement read in the text layer. The tables were not read again.
+
+## Log, 2026-12-30 (Claude, Opus 5.6): Tables 4.3 and 4.4 of Mahowald's memoir against our groups near the stable range
+
+- **Mahowald 1967**, pp. 1–6 and 9–13 and Tables 4.1 (p. 7), 4.3 (p. 10) and 4.4 (p. 11), rendered pages of a scan. A second instance, without our groups, read the captions and ranges of Tables 4.3 and 4.4 and the disputed entries of Table 4.1. Chapter V was not read.
+- The 463 cells of `near_stable_groups_stems_35_87` and the five `metastable_groups_*` items were compared by a script: the stable group of the atlas, plus Table 4.1 (rows 0 to 14 as in `tests/test_mahowald_so_table.py`, rows 15 to 19 read on p. 7), less the classes of Table 4.4. Counts and differences: `research/mahowald-ideas.md` §2.10.

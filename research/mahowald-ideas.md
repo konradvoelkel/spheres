@@ -152,6 +152,40 @@ Table 4.2 of the memoir gives $\pi_{n+k}(S^n)$ at 2 for $23\leq k\leq40$ and $n\
 
 Compared on 2026-12-27 with our 2-primary groups in the stems 33 to 40, $n\geq12$ (table read on the page images, the summands $\pi_{k+1}(P_n)$ from Table 4.1). Of the 147 cells of `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49` and `unstable_last_page_groups_stems_36_45` 69 agree: 12, 14, 15, 11, 1, 2, 14 and 0 in the stems 33 to 40. In 7 the order agrees and the group does not, in 53 the order differs, and in 18 the table has no entry, or it or Table 4.1 has a blank or a letter. Of `near_stable_groups_stems_35_87` the 2-primary parts of 6 cells agree and 3 differ, all in stem 38. The orders in the cells $(20,35)$ and $(16,36)$ of `exact_orders_stems_34_50` agree too. `/new-results/` does not count the cells that agree. All of these are cited since 2026-12-29, after a second reading, and the stem 38 is entered as a correction. So are the groups of row 36 in the columns 14 and 15, which are too large.
 
+### 2.10 What the memoir says about our groups near the stable range (stems 35 to 89)
+
+**The memoir states most of them.** Tables 4.3 and 4.4 (pp. 10–11) give $\pi_{2n+k}(S^n)$ at 2 for $n\geq40$: in general $\pi^s_{n+k}\oplus\pi_{n+k+1}(P_n)$, where the second summand stands in Table 4.1 (row $k+1$, column $n$ mod 16). Table 4.3 is for stems $s=n+k$ with $s-i$ not a power of 2, where $i$ is the residue of $s$ mod 16 from $-1$ to $14$. Table 4.4 is for $s=2^j+i$: there one stable class (near $h_1h_j$, $h_1^2h_j$, $h_2^2h_j$) is taken out of $\pi^s_s$, or its image $I_n$ out of $\pi_{s+1}(P_n)$, or both. The stable stems to 89 were not known in 1967. So the memoir determines these groups once today's stable stems are put in; it does not print them. It prints the groups only in Table 4.2, to stem 40.
+
+The six items with our groups (`near_stable_groups_stems_35_87` and the five `metastable_groups_*`) have 463 cells. In 423 of them $n\geq40$ (or more) and $k=s-n$ is inside the range that the two tables draw:
+
+| Cells | Compared with the memoir |
+|---|---|
+| 380 | the same group |
+| 17 | Table 4.1 has one of its letters $A$, $B$ there; what is printed beside it agrees, the letter was not evaluated |
+| 23 | the same order, another group |
+| 3 | another order |
+
+Of the other 40 cells ($n<40$, or $k$ beyond the printed range), 9 are printed in Table 4.2.
+
+**The three orders.**
+
+- $\pi_{145}(S^{66})$ (stem 79): Table 4.1 prints $(\mathbb{Z}/2)^2$ at $k=14$, $n\equiv2$; we have $(\mathbb{Z}/2)^3$. This is our correction `mahowald_1967_table_4_1_extensions` (c).
+- $\pi_{126}(S^{62})$ (stem 64): Table 4.4 (row $i=0$, from $k=2$) takes $h_1h_6$ out of $\pi^s_{64}$. We keep it: $\eta_6$ comes from $S^{62}$. So the table's range is one place too long here, or we are wrong.
+- $\pi_{124}(S^{58})$ (stem 66): row $i=2$ (from $k=8$) takes a class out of $\pi^s_{66}$ (printed $h_1^2h_j$, which lies in stem 65; $h_1^3h_j$ must be meant). Our groups keep all of $\pi^s_{66}$ on $S^{58}$, not on $S^{57}$.
+
+The first is settled. The other two are places where the boundary of a range decides, and where our groups rest on Baer's data; neither is a correction yet.
+
+**The 23 other groups.**
+
+- 9 are places where we have corrected Table 4.1 or differ in an extension that is already recorded: $k=11$, $n\equiv12$; $k=14$, $n\equiv10$; $k=15$, $n\equiv5,13$ (mod 16).
+- 9 are stem 62, $n=55$ to $63$: the memoir's sum $\pi^s_{62}\oplus\pi_{63}(P_n)$ against a non-split extension. It comes from $\theta_5$, with $2\theta_5\neq0$ on these spheres.
+- 3 are $\pi_{123}(S^{58})$, $\pi_{124}(S^{59})$ and $\pi_{124}(S^{55})$ (stems 65 and 69), where one larger cyclic summand of ours stands for two or three of the formula after its quotient.
+- **2 are new: $\pi_{94}(S^{40})$ and $\pi_{158}(S^{72})$.** Table 4.1 prints $\mathbb{Z}/32\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/2)^2$ at $k=15$, $n\equiv8$; our groups have $\mathbb{Z}/64\oplus\mathbb{Z}/8$ in place of $\mathbb{Z}/32\oplus\mathbb{Z}/16$. The argument of `proofs/stunted-projective-groups.md`, step 5, gives for $n\equiv8$ an extension group $\mathbb{Z}/8\oplus\mathbb{Z}/64$ in $K$-theory, of the right order $2^9$. That the $e$-invariant maps the image of J part onto it is not proved here. This is a candidate for a correction; it has had no second reader.
+
+**What this means for the items.** For 380 cells our part is to put in later stable stems and, in stems 62 to 66, to settle extensions; the splitting itself is in the memoir, stated without detailed proof. The items' statements and the page on new results should say so.
+
+Read on rendered pages of a scan; a second instance, without our groups, read the captions, the ranges of Tables 4.3 and 4.4 and the disputed entries of Table 4.1 again. The ends of the ranges in Tables 4.3 and 4.4 are vertical lines between column labels, so the last $k$ of a range can be off by one. Chapter V, where the propositions behind the two tables stand, was not read.
+
 ## 3. Other candidates
 
 | Candidate | Where | Sure? | Note |
