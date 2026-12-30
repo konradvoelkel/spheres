@@ -1578,6 +1578,7 @@ be read without JavaScript, few pinned dependencies.
 | `/lean/`, `/lean/statements/…`, `/lean/definitions/`, `/lean/elsewhere/` | what is proved, and which stems follow from named hypotheses (`#conditional`; these count nowhere as proved); every statement by atlas and of the maps, with the items skipped and why; the notions and companions; formalizations in other projects (§8.9, §9.15) |
 | `/progress/`, `/news/` | §9.16; what is new |
 | `/new-results/` | what the atlas concludes itself (§9.18) |
+| `/how-known/` | which values rest on a computer calculation and which on argument alone (§9.18a) |
 | `/conventions/`, `/about/`, `/about/ai/`, `/impressum/`, `/privacy/` | texts in `web/content/*.md`; `/conventions/` is §2 for readers |
 | `/contribute/`, `/submissions/` | the write path (§11.4); built with `SPHERES_WRITE=0` they say that it opens soon |
 | `/data/` and the files below it, `/data/atlas.json`, `/data/atlas.schema.json` | the data, their schemas and a page that explains them (§10.3, §10.2) |
@@ -1825,6 +1826,15 @@ offered only on atlases with a base that fixes its characteristic. In a view oth
 - `web/content/new-results.json` places every item with `conclusion: atlas` in one group of one kind: `own` (class 3), `order` (class 3, only an order or a bound), `worked` (class 2), `elsewhere` (class 1; the page gives only the number). In a group of class 3 the class-2 part is given by `worked_items` (whole items), `combined` (cells that only combine published theorems) and `worked` (a number of cells). `printed` gives the cells of class 1 that stay listed, not counted: those that an older table already prints.
 - An item without a place, a place without an item, or stems other than those the prose names stop the build; `tests/test_new_results.py` checks the same against `data/atlas.yaml`. A new conclusion of the atlas therefore needs a line there, or an atlas that has a default group.
 - "New" on this page means class 3: no source we read states the value or determines it. The page never says that nobody has done something.
+
+### 9.18a How the values are known
+
+`/how-known/` counts, for each atlas, which values rest on a computer calculation and which on argument alone. It is not in the menu; `/about/`, `/new-results/`, `/tools/` and `/tools/others/` link to it.
+
+- **Classes:** `lean`; `printed` (a source states the value and no work it rests on names a program that its results use), `printed_program`; for our own conclusions `ours` (by argument), `ours_from_program` (from programs of others), `ours_program` (needs the output of ours); `not_recorded`. "No program named" is said of a text that was searched; the page never turns it into "proved by hand".
+- **Counting** (`scripts/how_known.py`): a cell counts once, with its first value, a whole group before a localized one. Where equal values come from several entries, the class that needs least counts. Citations with the role `confirmation` or `exposition` do not count. One work that uses a program makes a value rest on a program; otherwise one work without a record makes it `not_recorded`.
+- **Records by hand** (`web/content/how-known.json`): `works` says of a cited work whether its text names a program its results use, and where (`where`), or which text was searched (`searched`); `not_at` lists locators at which a work with a program does not need it. `items` has every conclusion of ours whose text names a program and that decides a value: whether the value needs it, and what it was compared with (`checked`). `beside` names works that an item cites for a statement another cited work has too. A work gets a record only from its text, never from its year or subject.
+- An item of ours whose text names a program and that has no record stops the build, and so does an example that is no longer in its class. `tests/test_how_known.py` checks the sorting and that the records name existing works and items.
 
 ### 9.19 The signs of the atlases: rails and board
 

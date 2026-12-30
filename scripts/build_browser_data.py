@@ -35,6 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import deal
 import export_cells
 import export_pages
+import how_known
 from atlas import domain, homotopy_spheres, lean_report, progress
 from atlas import lean as leanmod
 from atlas import terms as T
@@ -1113,6 +1114,20 @@ def write_data_files(
     # for the pages of the works (web/site/pages/refs.mjs), not served
     out.with_name("resting.json").write_text(
         json.dumps(export_cells.resting(every), sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    # for /how-known/ (web/site/pages/how-known.mjs), not served
+    out.with_name("how-known.json").write_text(
+        json.dumps(
+            how_known.report(
+                every,
+                cells[export_cells.ALL_NAME][0]["atlases"],
+                items,
+                how_known.records(),
+            ),
+            sort_keys=True,
+        )
+        + "\n",
         encoding="utf-8",
     )
 

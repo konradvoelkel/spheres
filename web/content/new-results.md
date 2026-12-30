@@ -16,7 +16,7 @@ This page collects what the atlas concludes itself, area by area: what was known
 
 **The least certain:** $\pi_{96}^s$; everything that rests on [Baer's preprint](/refs/#ref-Baer2026), which is most of the unstable stems 33 to 50; the few unstable groups near the stable range with $s-n\geq17$, $s$ the stem.
 
-{{lean}} The programs have [a page of their own](/tools/).
+{{lean}} The programs have [a page of their own](/tools/), and [another page](/how-known/) counts which values of the atlas need a program and which do not.
 
 ## Stable stems
 
