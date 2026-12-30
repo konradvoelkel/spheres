@@ -592,3 +592,25 @@ So this candidate is what one expects $d_9(h_3x_{93,8})=D$ of the sphere to look
 *Also looked at.* Weights exclude none of the three. Whether $D$ itself survives would settle the group (then $2u=0$); $D=\kappa\bar\kappa\{Mg\}$, and we found nothing that detects it.
 
 *Weak points.* All rows are LWX's machine data, read with a reader of ours. No second instance has read this section; no value rests on it.
+
+## 28. Stems 104 and 123: the two open factors of 2 (2026-12-30; computed, readings ours, unrefereed)
+
+**Neither is decided.** $(n,s)$ is stem and filtration; rows and products are read from LWX's tables.
+
+| Stem | Order at 2 | Depends on | Over $\mathbb{C}$ |
+|---|---|---|---|
+| 104 | $2^6$ or $2^7$ | $d_6(x)=e_0g\,x_{66,7}$? with $x=h_0h_3x_{97,7}$ (104,9) | weight 56 to 58: the value would be $\tau^2$ times the target |
+| 123 | $2^5$ or $2^6$ | $d_{12}(x)=h_0^2d_0e_0x_{91,11}$? with $x=x_{123,9}+h_0x_{123,8}$ (123,9) | weight 64 to 67: $\tau^3$ times the target |
+
+The long differentials into the image of $J$ are excluded (§6).
+
+**Stem 104: products do not reach it.** $x$ is $h_2x_{101,8}$ and also $h_3\cdot h_0x_{97,7}$, but $x_{101,8}$ and $h_0x_{97,7}$ both support a $d_2$. So neither way of writing $x$ gives its $d_6$.
+
+**Stem 123.** $x$ is a sum for a reason: $x_{123,9}$ and $h_0x_{123,8}$ both support a $d_3$, with the same value $h_0\,d_3(x_{123,8})$.
+
+- We multiplied source and target by 154 permanent classes of stem at most 60 and filtration at most 14. Every product of the target is zero or hit before page 12, so none of them gives a condition.
+- (123,9) is beyond our tables for the cofibre of τ and for Massey products. The estimate of an earlier attempt for the brackets there is some hours of computing; we did not start it.
+
+**What had been tried before**, without a result: natural maps between all of LWX's complexes, the products in stems to 49 (104), Massey products and Moss's theorem, the engine with one assumption at a time (104), tmf, weights, power operations (§§6, 24; `stem-bounds.md`).
+
+**What is missing:** for 104 a complex or a bracket that sees $d_6(x)$; for 123 the same, or a computation in that range that LWX have not made.
