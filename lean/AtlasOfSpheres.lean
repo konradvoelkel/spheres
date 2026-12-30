@@ -422,6 +422,7 @@ import AtlasOfSpheres.C2Stable.Entries
 import AtlasOfSpheres.C2Stable.Families
 import AtlasOfSpheres.C2Stable.Rules
 import AtlasOfSpheres.C2Stable.Tables
+import AtlasOfSpheres.C2Unstable.Entries
 import AtlasOfSpheres.C2Unstable.Families
 import AtlasOfSpheres.C2Unstable.Rules
 import AtlasOfSpheres.C2Unstable.Tables

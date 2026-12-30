@@ -164,7 +164,7 @@ over finite fields until after v1.0.
 
 - [ ] Motivic nilpotence (`proofs/motivic-nilpotence.md`): the question off the line $s=2w$ over fields other than $\mathbb{C}$.
 - [ ] The motivic spectra $kgl$ and $kq$ (SPEC §2.9; `research/ext-and-spectra-plan.md` §7, W7 and W8): sources for the open cells, that is kgl in the weights $w\leq-3$ over a general field, kq over ℝ and in odd weights over $\mathbb{F}_q$. Rows or pages for the covers of $KQ$ (K3) wait for Konrad. Elements over ℂ and in the stems 61 to 90: §6 there, W9 and W10.
-- [ ] $C_2$-unstable atlas: 79 cells of the window with $b\geq q\geq1$ are open, all with $p\geq4$ (`proofs/c2-unstable-splitting.md` §§23 and 24).
+- [ ] $C_2$-unstable atlas: 13 cells of the window with $b\geq q\geq1$ are open, all with $p=7,8$ (the end of §25 of `proofs/c2-unstable-splitting.md` says what is missing).
 - [ ] Stable-range imports (M4): over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
   (`abh_p1_freudenthal_iso`) holds in characteristic 0; over 𝔽_q ABH hold only after inverting the characteristic
   (Remark 2), for which there is no rule yet.
