@@ -340,7 +340,7 @@ def repToPunctured :
       Subtype.ext (funext fun i ↦ ?_))
     exact pull_comp h.unop g (x S i)
 
-instance : IsIso (repToPunctured S) := by
+instance isIso_repToPunctured : IsIso (repToPunctured S) := by
   have : ∀ V, IsIso ((repToPunctured S).app V) := fun V ↦ by
     have : ∀ n, IsIso (((repToPunctured S).app V).app n) := fun n ↦ by
       refine (isIso_iff_bijective _).2 ⟨fun g g' h ↦ P_ext fun i ↦ ?_, fun f ↦ ?_⟩
@@ -639,6 +639,177 @@ lemma isPushout_join : IsPushout (mapCylι (q₁ S)) (q₂ S) (mapCylToJoin S) (
         ((ite_eq_right hs1).symm.trans (ha.trans (ite_eq_right hs1)))
         ((ite_eq_right hs0).symm.trans (hb.trans (ite_eq_right hs0))))
       rw [hh]
+
+/-! ## The base point -/
+
+variable (S) in
+/-- The functions `(1, 0)` on `V`. -/
+abbrev oneZero (V : SmFtSite S) : Fin 2 → Fun V := Pi.single 0 1
+
+lemma sup_oneZero (V : SmFtSite S) :
+    V.scheme.basicOpen (oneZero S V 0) ⊔ V.scheme.basicOpen (oneZero S V 1) = ⊤ := by
+  have h : V.scheme.basicOpen (oneZero S V 0) = ⊤ :=
+    Scheme.basicOpen_of_isUnit _ (by simp)
+  rw [h, top_sup_eq]
+
+variable (S) in
+/-- The point `(1, 0)`, in the open where `x` is invertible. -/
+def basePt (V : SmFtSite S) : V ⟶ (square S).U :=
+  awayLift (pt (oneZero S V) (sup_oneZero V)) (x S 0) (by
+    rw [pull_pt]
+    simp)
+
+lemma pull_basePt (V : SmFtSite S) (i : Fin 2) :
+    pull (basePt S V ≫ (square S).j) (x S i) = oneZero S V i := by
+  have h : basePt S V ≫ (square S).j = pt (oneZero S V) (sup_oneZero V) := awayLift_ι _ _ _
+  rw [h]
+  exact pull_pt _ _ _
+
+lemma comp_basePt {V W : SmFtSite S} (g : W ⟶ V) : g ≫ basePt S V = basePt S W := by
+  refine U_ext fun i ↦ ?_
+  refine (congrArg (fun m ↦ pull m (x S i)) (Category.assoc _ _ _)).trans
+    ((pull_comp g (basePt S V ≫ (square S).j) (x S i)).trans
+      ((congrArg (pull g) (pull_basePt V i)).trans (Eq.trans ?_ (pull_basePt W i).symm)))
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by omega
+  · exact map_one (pull g)
+  · exact map_zero (pull g)
+
+variable (S) in
+/-- The base point of the representable presheaf of the first open. -/
+def baseU : ((rep S).obj (square S).U).BasePoint where
+  pt V := basePt S V.unop
+  map_pt f := comp_basePt f.unop
+
+variable (S) in
+/-- The first open, in the homotopy pushout of the square. -/
+def uToHoPushout : (rep S).obj (square S).U ⟶ hoPushout (square S) :=
+  pushout.inr (cylι ((rep S).obj (square S).W) 1) ((rep S).map (square S).wu) ≫
+    pushout.inl (mapCylι ((rep S).map (square S).wu)) ((rep S).map (square S).wv)
+
+/-! ## The theorem -/
+
+/-- Removing the two units of `S¹ ∧ 𝔾ₘ^{∧2}` is natural. -/
+lemma unit_naturality {C : Type*} [Category C] [MonoidalCategory C] (K : C) {X X' Y Y' : C}
+    (u : X ⟶ X') (v : Y ⟶ Y') :
+    (𝟙 (K ⊗ 𝟙_ C) ⊗ₘ ((𝟙 (𝟙_ C) ⊗ₘ u) ⊗ₘ v)) ≫ ((ρ_ K).hom ⊗ₘ ((λ_ X').hom ⊗ₘ 𝟙 Y')) =
+      ((ρ_ K).hom ⊗ₘ ((λ_ X).hom ⊗ₘ 𝟙 Y)) ≫ (𝟙 K ⊗ₘ (u ⊗ₘ v)) := by
+  simp only [tensorHom_comp_tensorHom, Category.id_comp, Category.comp_id]
+  rw [id_tensorHom, leftUnitor_naturality]
+
+variable (S) in
+/-- `S¹ ∧ 𝔾ₘ^{∧2}`, as the atlas writes it, is `S¹ ∧ (𝔾ₘ ∧ 𝔾ₘ)`. -/
+def sphereIso : motSphereFt S 1 2 ≅ suspSmash (A S) (A S) :=
+  NatIso.ofComponents (fun V ↦
+    MonoidalCategory.tensorIso (ρ_ PtSSet.circle.{u})
+      (MonoidalCategory.tensorIso (λ_ (discretePointedSSet.obj ((A S).obj V)))
+        (Iso.refl (discretePointedSSet.obj ((A S).obj V)))))
+    fun {V W} f ↦ unit_naturality PtSSet.circle.{u}
+      (discretePointedSSet.map ((A S).map f)) (discretePointedSSet.map ((A S).map f))
+
+set_option maxHeartbeats 1000000 in
+variable (S) in
+/-- **The punctured plane is the motivic sphere `S^{3,2}`**: a pointed space maps to both by
+A¹-equivalences. -/
+theorem exists_isA1Equiv_puncturedPlane :
+    ∃ (M : MotSpaceFtOn S) (l : M ⟶ puncturedSpace S (0 : Fin 2)) (r : M ⟶ motSphereFt S 1 2),
+      IsA1Equiv ((MotSpaceFtOn.forget S).map l) ∧ IsA1Equiv ((MotSpaceFtOn.forget S).map r) := by
+  let D := square S
+  let wu := (rep S).map D.wu
+  let wv := (rep S).map D.wv
+  have hmX : IsA1Equiv (mX S) :=
+    isA1Equiv_unitMap 0 1 (by decide) (uX S) (IsUnit.unit_spec _)
+  have hmY : IsA1Equiv (mY S) :=
+    isA1Equiv_unitMap 1 0 (by decide) (uY S) (IsUnit.unit_spec _)
+  -- the homotopy pushout of the square maps to the join
+  let b : mapCyl wu ⟶ mapCyl (q₁ S) :=
+    pushout.desc (pushout.inl (cylι ((rep S).obj D.W) 1) (q₁ S))
+      (mX S ≫ pushout.inr (cylι ((rep S).obj D.W) 1) (q₁ S))
+      (pushout.condition.trans (Category.assoc _ _ _))
+  have bl : pushout.inl (cylι ((rep S).obj D.W) 1) wu ≫ b =
+      pushout.inl (cylι ((rep S).obj D.W) 1) (q₁ S) := pushout.inl_desc _ _ _
+  have br : pushout.inr (cylι ((rep S).obj D.W) 1) wu ≫ b =
+      mX S ≫ pushout.inr (cylι ((rep S).obj D.W) 1) (q₁ S) := pushout.inr_desc _ _ _
+  have wi : mapCylι wu ≫ b = mapCylι (q₁ S) :=
+    (Category.assoc _ _ _).trans (congrArg (cylι ((rep S).obj D.W) 0 ≫ ·) bl)
+  have bπ : b ≫ mapCylπ (q₁ S) = mapCylπ wu ≫ mX S := by
+    refine pushout.hom_ext ?_ ?_
+    · exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ mapCylπ (q₁ S)) bl).trans
+        ((pushout.inl_desc _ _ _).trans ((Category.assoc _ _ _).symm.trans
+          ((congrArg (· ≫ mX S) (pushout.inl_desc _ _ _)).symm.trans (Category.assoc _ _ _)))))
+    · exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ mapCylπ (q₁ S)) br).trans
+        ((Category.assoc _ _ _).trans ((congrArg (mX S ≫ ·) (pushout.inr_desc _ _ _)).trans
+          ((Category.comp_id _).trans ((Category.id_comp _).symm.trans
+            ((congrArg (· ≫ mX S) (pushout.inr_desc _ _ _)).symm.trans
+              (Category.assoc _ _ _)))))))
+  have hb : IsA1Equiv b :=
+    IsA1Equiv.of_postcomp (isA1Equiv_of_objectwise _ (isWeakHomotopyEquivalence_mapCylπ _)) (by
+      rw [bπ]
+      exact (isA1Equiv_of_objectwise _ (isWeakHomotopyEquivalence_mapCylπ _)).comp hmX)
+  have hpo : IsPushout (mapCylι wu) wv (pushout.inl (mapCylι wu) wv)
+      (pushout.inr (mapCylι wu) wv) := IsPushout.of_hasPushout _ _
+  let f : hoPushout D ⟶ join (A S) (A S) :=
+    pushout.desc (b ≫ mapCylToJoin S) (mY S ≫ rightEnd S) (by
+      rw [← Category.assoc, wi, (isPushout_join (S := S)).w]
+      exact Category.assoc _ _ _)
+  have wl : pushout.inl (mapCylι wu) wv ≫ f = b ≫ mapCylToJoin S := pushout.inl_desc _ _ _
+  have wr : pushout.inr (mapCylι wu) wv ≫ f = mY S ≫ rightEnd S := pushout.inr_desc _ _ _
+  have hf : IsA1Equiv f :=
+    isA1Equiv_of_isPushout_of_isPushout hpo (isPushout_join (S := S)) (mono_mapCylι_app _)
+      (mono_mapCylι_app _) (a := 𝟙 _) (b := b) (c := mY S) (isA1Equiv_of_isIso _) hb hmY
+      (wi.trans (Category.id_comp _).symm) (Category.id_comp _).symm wl wr
+  -- the two maps
+  let L : hoPushout D ⟶ (MotSpaceFtOn.forget S).obj (puncturedSpace S (0 : Fin 2)) :=
+    hoPushoutπ D ≫ repToPunctured S
+  let R : hoPushout D ⟶ (MotSpaceFtOn.forget S).obj (suspSmash (A S) (A S)) :=
+    f ≫ collapse (A S) (A S)
+  have hL : IsA1Equiv L :=
+    (isA1Equiv_hoPushoutπ D).comp
+      (@isA1Equiv_of_isIso _ _ _ (repToPunctured S) isIso_repToPunctured)
+  have hR : IsA1Equiv R := hf.comp (isA1Equiv_collapse (A S) (A S))
+  -- the base points
+  let y := (baseU S).map (uToHoPushout S)
+  let M : MotSpaceFtOn S := y.toPointed
+  have hM : M.basePoint = y := BasePoint.basePoint_toPointed _
+  have kπ : uToHoPushout S ≫ hoPushoutπ D = (rep S).map D.j := by
+    exact (Category.assoc _ _ _).trans
+      ((congrArg (pushout.inr (cylι ((rep S).obj D.W) 1) wu ≫ ·) (pushout.inl_desc _ _ _)).trans
+        ((Category.assoc _ _ _).symm.trans
+          ((congrArg (· ≫ (rep S).map D.j) (pushout.inr_desc _ _ _)).trans (Category.id_comp _))))
+  have kf : uToHoPushout S ≫ f = mX S ≫ leftEnd S := by
+    exact (Category.assoc _ _ _).trans
+      ((congrArg (pushout.inr (cylι ((rep S).obj D.W) 1) wu ≫ ·) wl).trans
+        ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ mapCylToJoin S) br).trans
+          ((Category.assoc _ _ _).trans (congrArg (mX S ≫ ·) (pushout.inr_desc _ _ _))))))
+  have pL : M.basePoint.map L = (puncturedSpace S (0 : Fin 2)).basePoint := by
+    rw [hM]
+    ext V
+    have h := ConcreteCategory.congr_hom (NatTrans.congr_app (NatTrans.congr_app kπ V)
+      (op ⦋0⦌)) (basePt S V.unop)
+    refine (congrArg (((repToPunctured S).app V).app (op ⦋0⦌)) h).trans ?_
+    exact Subtype.ext (funext fun i ↦ pull_basePt V.unop i)
+  have pR : M.basePoint.map R =
+      MotSpaceFtOn.basePoint (S := S) (suspSmash (A S) (A S)) := by
+    rw [hM]
+    ext V
+    have h := ConcreteCategory.congr_hom (NatTrans.congr_app (NatTrans.congr_app kf V)
+      (op ⦋0⦌)) (basePt S V.unop)
+    exact (congrArg (((collapse (A S) (A S)).app V).app (op ⦋0⦌)) h).trans
+      (collapse_app_mk_point (A S) (A S) V (op ⦋0⦌)
+        (((mX S).app V).app (op ⦋0⦌) (basePt S V.unop)) (end' 0 (op ⦋0⦌)))
+  let r : M ⟶ suspSmash (A S) (A S) := MotSpaceFtOn.homOfUnderlying M _ R pR
+  have hr : IsA1Equiv ((MotSpaceFtOn.forget S).map (r ≫ (sphereIso S).inv)) := by
+    rw [Functor.map_comp]
+    exact IsA1Equiv.comp hR
+      (isA1Equiv_of_isIso ((MotSpaceFtOn.forget S).mapIso (sphereIso S).symm).hom)
+  exact ⟨M, MotSpaceFtOn.homOfUnderlying M _ L pL, r ≫ (sphereIso S).inv, hL, hr⟩
+
+variable (S) in
+/-- **The punctured plane and `S^{3,2}` have the same motivic homotopy sheaves**, of sets and of
+groups, through a zigzag of π-equivalences. -/
+theorem nonempty_piZigzag_puncturedPlane :
+    Nonempty (PiZigzag (puncturedSpace S (0 : Fin 2)) (motSphereFt S 1 2)) := by
+  obtain ⟨M, l, r, hl, hr⟩ := exists_isA1Equiv_puncturedPlane S
+  exact ⟨⟨M, l, r, .of_isA1Equiv l hl, .of_isA1Equiv r hr⟩⟩
 
 end PuncturedPlane
 

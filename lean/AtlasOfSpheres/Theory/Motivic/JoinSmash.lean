@@ -583,6 +583,15 @@ def baseSusp : 𝟙_ (SPsh S) ⟶ suspSmashU A B where
     refine NatTrans.ext (funext fun n ↦ ConcreteCategory.hom_ext _ _ fun _ ↦ ?_)
     exact (PointedSSet.app_point ((suspSmash A B).map f) n).symm
 
+/-- The collapse takes the simplices with trivial `b` to the base point. -/
+lemma collapse_app_mk_point (V : (SmFtSite S)ᵒᵖ) (n : SimplexCategoryᵒᵖ) (a : (A.obj V).X)
+    (s : (Δ[1] : SSet.{u}).obj n) :
+    ((collapse A B).app V).app n (mk a (B.obj V).point s : Simplices A B V n) =
+      (baseSusp A B |>.app V).app n PUnit.unit :=
+  (collapseFun_eq_point_iff A B _).2 (.inr (by
+    dsimp only [mk]
+    split_ifs <;> rfl))
+
 /-- **The collapse of the join onto `S¹ ∧ (A ∧ B)` is an A¹-equivalence.** -/
 theorem isA1Equiv_collapse : IsA1Equiv (collapse A B) := by
   let kI := stable_both A B
