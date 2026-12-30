@@ -1462,3 +1462,12 @@ Cell $\pi_{67}(S^{25})$ of `unstable_groups_stems_36_to_45_all_inputs` is remove
 
 - **`c2_unstable_seven_eight_groups`**, eleven cells: ours (`proofs/c2-unstable-splitting.md` §25), nothing new read; Toda's statements are those of the earlier logs. A second instance of Claude derived the groups again, one of them only after the correction that the text gives, and computed the stable groups at 2 with its own minimal resolution. No value was wrong. The torsion of $(7,4;14,8)$ rests on the isomorphism of §25.2 alone.
 - **`c2_unstable_beyond_range_groups`**, 55 more cells: ours (`proofs/c2-unstable-splitting.md` §26), unrefereed. Read on page images: Toda 1962, pp. 43, 44, 46, 48–50, 53 and 61 (Propositions 5.8, 5.9 and 5.11, Lemmas 5.13 and 5.14, Proposition 5.15, Lemma 6.2, Theorem 7.1). Two fresh instances of Claude, asked to refute the section, derived the 2-primary groups again and computed stable groups with their own minimal resolutions. One value was wrong, $(6,3;13,7)$, and is corrected with two proofs, one of them from §25.7; the reason for one step of $(5,3;10,5)$ was wrong and is replaced. A third instance derived the ranks and the parts at 3, 5 and 7 from the classical groups of the atlas alone, without seeing our values, and proved the splitting again: all 55 agree. A fourth read every correction and found no wrong value; it closed a gap in the second proof of $(6,3;13,7)$, and the count in $(5,2;12,5)$ was written out and read again.
+
+## Log, 2026-12-30 (Claude, Sonnet 5.6): mmf over $\mathbb C$, a differential and the hidden extensions
+
+- **`proofs/c-motivic-d4-stem-88.md`** (ours) and `research/stems-procedure.md` §14. Text layers, not page images. No value of the atlas changes.
+- **Isaksen, Kong, Li, Ruan, Zhu**, arXiv 2302.09123v1: pp. 6–13 (§2, with Remark 2.10), Table 4 (p. 16), Table 6, Theorem 4.1, Proposition 4.2, Tables 5 and 7 to 9 (pp. 23–32). The charts were not read, and the proofs only in part.
+- **Bruner–Rognes** (preliminary version): Propositions 5.21 and 5.22 (pp. 204–205), Theorems 9.8 (p. 315, with the case (110) of its proof), 9.14 (p. 323) and 9.16 (pp. 325–326). The proofs were not checked.
+- **Behrens, Mahowald, Quigley**, arXiv 2011.08956v4: Theorem 1.2 (p. 4) and the introduction.
+- **Lin, Wang, Xu**, files `tmf_AdamsE2_*` of Zenodo 14272279: the differentials on the classes named in the proof, read by program.
+

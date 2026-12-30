@@ -88,7 +88,7 @@ targets; the last ones are done by hand with the two theorems (§7 there). The c
 | M (cofibres of 2, η, ν) | their Ext, differentials mod τ | $d_r$ on classes killed by $h$ | yes | the lift is known only up to a coset | have it |
 | **F** (pairing of the cofibres) | M's input, products | $d_r(ya)$, both factors arbitrary | yes, for 30 factors $y$ | §5 | **new** |
 | C (tmf) | published classical data | deaths | yes | it is not our computation | have it, classically |
-| mmf | Ext over motivic $A(2)$, the map φ, differentials of mmf | deaths | yes | names of classes under φ | have φ, and tmf as a table (§14); differentials of mmf on τ-torsion classes are missing |
+| mmf | Ext over motivic $A(2)$, the map φ, differentials of mmf | deaths | yes | names of classes under φ | have φ, and tmf as a table (§14); differentials of mmf on τ-torsion classes are not in the engine |
 | E, hidden extensions through $C\tau$ | $\pi(C\tau)$ with 2, η, ν | extensions; deaths | yes, to stem 83 | crossing; the target is known up to higher filtration | have it for generators, not for τ-multiples as sources |
 | Exactness for τ | $E_\infty$ of $S$ and $C\tau$ | hidden τ extensions, orders | yes, if few classes are open in the stem | one open class spoils the count in its degree | have it (`proofs/tau-extensions.md`), not for orders |
 | Transfer of extensions across τ | the last line, extensions | extensions | yes | crossing in both filtrations | have it (`proofs/tau-extensions.md`) |
@@ -266,7 +266,7 @@ An estimate, not a measurement: with the rules of §7, up to 98 % of the differe
 | 2 | *Done, but not for orders of stems:* exactness for τ, then extensions across τ | hoped for up to 41 of the 103 missing to stem 80; it brought 18 | medium; needs stems where little is open |
 | 3 | *Done, §11 and §12:* full Leibniz rule for one class of degree at most 60; all classical $d_2$ as a table; products by permanent classes on the cofibres | hoped for up to 8 of 23 differentials; §11 has what it brought | done |
 | 4 | Differentials from hidden extensions in $C\tau$, for τ-multiples too | 4 of 23 differentials, 15 of the missing extensions | medium |
-| 5 | mmf over $\mathbb C$: *φ and Ext over the motivic $A(2)$ are done, §14* | still open: 1 of 23 differentials, which needs $\mathrm{mmf}/\tau$; the extensions, which need those of tmf as an input | medium |
+| 5 | mmf over $\mathbb C$: *φ and Ext over the motivic $A(2)$ are done, §14* | done by hand for the last differential (§14); the engine lacks the product by $g$ on mmf and the extensions of tmf | medium |
 | 6 | Generalized Leibniz rule with the test for crossings; Moss's theorem: *the test of its hypotheses is built, §13* | brackets as facts, the basis for shuffles | large: here a general engine pays |
 
 One small improvement of rule F is left: a lift that may die on a class that is already hit in the sphere need not count.
@@ -596,8 +596,9 @@ on φ with the input `mmf` and what rests on the published tmf with `tmf`. Witho
 
 One of the $d_2$ is the statement $d_2=0$, at (71,12,37); there the engine proves that all classes are permanent. "Found" means: some class of that degree supports a differential of exactly this length, the values are compared only by the blind test below. For φ and tmf in 71 rows the image in mmf supports one too; at (84,15,44) φ is zero on the source, and $C\tau$ decides. All columns are from runs to stem 95 without the cofibres of 2, η and ν and without the published classical $d_2$.
 
-*The one that is missing* is $d_4(\Delta^2h_0g^2)=\tau\Delta h_1d_0^2e_0^2$ at (88,17,48), the only one that §6 expects from mmf. φ maps the source to a class that $\tau^2$ kills, so tmf does not see it, and in mmf it is open from $E_4$ on. It needs a differential of mmf itself. The natural source is $\mathrm{mmf}/\tau$, whose Adams spectral sequence is the algebraic Novikov spectral
-sequence of tmf: the rules for $C\tau$ would apply to mmf word for word. We have no such table.
+*The one that the engine does not find* is $d_4(\Delta^2h_0g^2)=\tau\Delta h_1d_0^2e_0^2$ at (88,17,48), the only one that §6 expects from mmf. It follows by hand (`proofs/c-motivic-d4-stem-88.md`): $\Delta^2h_0$ has $d_4=\tau Pd_0\Delta h_1$ in
+mmf, which tmf shows; $g$ is a permanent cycle of mmf; and the product with $g^2$ is the printed value. The engine has no product by $g$ on mmf (and none on the sphere), and the source is $\tau$-torsion, so tmf does not see it. No table of
+the algebraic Novikov spectral sequence of tmf is needed.
 
 **Hidden extensions.** Let $a\in\pi_*$ be detected by $x$, and let $\alpha$ be 2, η or ν. If $\varphi(x)\neq0$ in $E_\infty$ of mmf and $\alpha$ times every element detected by $\varphi(x)$ is detected by $\varphi(y)$, then $\alpha a$ is not zero, and its filtration is at most that of $y$. If no class of a filtration between can live to $E_\infty$, then $\alpha a$ is
 detected in the filtration of $y$, by a class with the image $\varphi(y)$.
@@ -608,7 +609,20 @@ detected in the filtration of $y$, by a class with the image $\varphi(y)$.
 | φ is zero on the source, though the unit map is not: (32,6,17) and (57,10,30), two rows of IWX's Table 2 of hidden values | 2 |
 | φ sees both, but the source is still open in the engine: (70,14,37) | 1 |
 
-What is missing for the 13 is only the input: a table of the hidden extensions by 2, η and ν in tmf (Bruner and Rognes have them), and for these weights the step from tmf to mmf.
+**The input, as stated in two sources.** Classically, Bruner and Rognes list all hidden extensions of tmf (preliminary version: Theorem 9.8, p. 315, by 2; Theorem 9.14, p. 323, by ν; Theorem 9.16, pp. 325–326, by η; each with its
+$w_1$- or $w_2^4$-multiples as said there). Over $\mathbb C$, Isaksen, Kong, Li, Ruan and Zhu (arXiv 2302.09123v1, Theorem 4.1, Tables 7 to 9, pp. 31–32) list those of mmf by 2, η and ν in the Adams–Novikov spectral sequence, up to multiples of
+$g$ and $\Delta^8$. For all 16 rows their tables have an entry whose source, times a power of $g$ and of τ, has the stem and weight of the row, with a target that fits too. This is a match of degrees (*ours*): the classes of the two spectral
+sequences correspond by their Table 4 only for some of the factors ($h_0\leftrightarrow2$, $h_1$, $h_2$, $d$, $g$, $\Delta h_1$, $an\leftrightarrow2\Delta h_2$). The 13 rows were not written out one by one; they are in print, and no value depends on it.
+
+**Stems 90 to 127.** For an extension in $\pi_*\mathrm{tmf}$ to say something about the sphere, its source has to be in the image of the unit map (Behrens, Mahowald and Quigley, arXiv 2011.08956v4, Theorem 1.2: the elements of $\pi_{\leq3}$,
+$c_4^i\eta^{1,2}$, and the $c_4$-power torsion outside the stems $24k+3$). Classically, by the lists above:
+
+- *by 2:* only $2\kappa_4\neq0$ in stem 110, apart from multiples by powers of $c_4$, which are not in the image. So $\pi_{110}$ has an element of order at least 4, which the atlas's $(\mathbb Z/2)^8\oplus(\mathbb Z/4)^2$ has, and its entry
+  for the 2-primary part already uses $2\kappa_4$;
+- *by η and ν:* $\nu\eta_4$ (97 to 100) and $\eta\nu_4$ (from 99, which is not in the image), both detected by $g^5$, that is $\bar\kappa^5$; $\nu\cdot\nu\nu_4$ (102 to 105), $\eta\cdot\eta_4\bar\kappa$ (117 to 118), $\nu\cdot\eta_1\eta_4$ (122 to 125), and $\eta\nu_5$
+  (from 123, not in the image). Each says that a product in the sphere is not zero; none says anything about the order of a group.
+
+So no group and no bound of the atlas changes. Nothing is missing among the sources for this.
 
 **IWX's Table 2** lists 30 values of the unit map that are hidden, that is, of higher filtration than φ says. In 28 rows this fits: φ is zero on a class that lives, and mmf has a class that lives in the filtration of the value. Two rows have a misprinted degree. $\tau^3h_1e_0^2$ lies in (35,9,18), not (35,8,18): $e_0^2$ is in filtration 8. And
 $Ph_2h_5j$ lies in (68,13,36), not (68,13,37), as their own Table 21 has it. With the corrected degrees both rows fit. (Read in arXiv 2001.04511v3, p. 98. In the atlas: `isaksen_wang_xu_2023_table_2_degrees`.)
@@ -620,7 +634,7 @@ table above is mainly a second, independent reason. No group of the atlas change
 **Checks.** No contradiction in any run. The blind test against the charts of IWX to stem 90 (4,971 degrees compared) has no violation, neither for the full engine nor for the run without the cofibres; with mmf 4,834 degrees are decided, 4,819 without. For the run without the cofibres all 294,799 facts to stem 95 follow from their premises alone; for the full run
 (1,267,659 facts) this was not repeated. `tests/test_ext_mmf.py` makes the map anew to $t=36$ from a resolution of our own, and compares ℂ with ℝ.
 
-**Not done.** The Adams differentials of mmf on τ-torsion classes; hidden extensions in tmf as an input; stems beyond 96, for which the resolution over $A(2)$ in Python becomes the slow part (92 seconds to $t=140$).
+**Not done.** The Adams differentials of mmf on τ-torsion classes; the product by $g$ and the hidden extensions of tmf as inputs of the engine; stems beyond 96, for which the resolution over $A(2)$ in Python becomes the slow part (92 seconds to $t=140$).
 
 ```bash
 uv run python scripts/tables/ext_mmf.py CMOT_SAVE_FILE --top 140 --stem 96 --out DIR     # about four minutes, nearly all in Python
