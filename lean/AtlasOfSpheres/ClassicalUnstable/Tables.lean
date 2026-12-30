@@ -41082,8 +41082,8 @@ theorem integral_unstable_stems_43_50.n21_i66 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_43_50.n21_i66
 
--- ATLAS-STUB-BEGIN: unstable_groups_stems_36_to_45_all_inputs.n16_i52  sha256:3a7f19af919e8369
-/-- Atlas table cell `unstable_groups_stems_36_to_45_all_inputs.n16_i52`: Three 2-primary groups of $`S^{16}`, $`S^{21}`, $`S^{25}`.
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_36_to_45_all_inputs.n16_i52  sha256:73492e4d0e2237d9
+/-- Atlas table cell `unstable_groups_stems_36_to_45_all_inputs.n16_i52`: Two 2-primary groups of $`S^{16}` and $`S^{21}`.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^7; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_36_to_45_all_inputs/). -/
 theorem unstable_groups_stems_36_to_45_all_inputs.n16_i52 :
@@ -41092,8 +41092,8 @@ theorem unstable_groups_stems_36_to_45_all_inputs.n16_i52 :
   sorry
 -- ATLAS-STUB-END: unstable_groups_stems_36_to_45_all_inputs.n16_i52
 
--- ATLAS-STUB-BEGIN: unstable_groups_stems_36_to_45_all_inputs.n21_i66  sha256:df61b0f0f11d0cd7
-/-- Atlas table cell `unstable_groups_stems_36_to_45_all_inputs.n21_i66`: Three 2-primary groups of $`S^{16}`, $`S^{21}`, $`S^{25}`.
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_36_to_45_all_inputs.n21_i66  sha256:926dc2862468ad06
+/-- Atlas table cell `unstable_groups_stems_36_to_45_all_inputs.n21_i66`: Two 2-primary groups of $`S^{16}` and $`S^{21}`.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^7 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_36_to_45_all_inputs/). -/
 theorem unstable_groups_stems_36_to_45_all_inputs.n21_i66 :
@@ -41102,14 +41102,24 @@ theorem unstable_groups_stems_36_to_45_all_inputs.n21_i66 :
   sorry
 -- ATLAS-STUB-END: unstable_groups_stems_36_to_45_all_inputs.n21_i66
 
--- ATLAS-STUB-BEGIN: unstable_groups_stems_36_to_45_all_inputs.n25_i67  sha256:051c60938a42229f
-/-- Atlas table cell `unstable_groups_stems_36_to_45_all_inputs.n25_i67`: Three 2-primary groups of $`S^{16}`, $`S^{21}`, $`S^{25}`.
-Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: (Z/2)^5 + (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_36_to_45_all_inputs/). -/
-theorem unstable_groups_stems_36_to_45_all_inputs.n25_i67 :
-    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 67)) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-STUB-BEGIN: baer_orders_stems_33_50.n25_i67  sha256:a87057919fae12e5
+/-- Atlas table cell `baer_orders_stems_33_50.n25_i67`: Orders of the 2-primary groups in the stems 33 to 50 (Baer).
+Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: ? (2-primary torsion of order 2^10 to 2^11); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/baer_orders_stems_33_50/). -/
+theorem baer_orders_stems_33_50.n25_i67 :
+    ∃ e : ℕ, 10 ≤ e ∧ e ≤ 11 ∧ Nat.card (TensorProduct ℤ (Additive (SpherePi 25 67)) ℤ_[2]) = 2 ^ e := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
--- ATLAS-STUB-END: unstable_groups_stems_36_to_45_all_inputs.n25_i67
+-- ATLAS-STUB-END: baer_orders_stems_33_50.n25_i67
+
+-- ATLAS-STUB-BEGIN: exact_orders_stems_34_50.n25_i67  sha256:6e02edcabe6ec041
+/-- Atlas table cell `exact_orders_stems_34_50.n25_i67`: Exact orders of open 2-primary groups in the stems 34 to 50.
+Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: ? (2-primary torsion of order 2^11); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/exact_orders_stems_34_50/). -/
+theorem exact_orders_stems_34_50.n25_i67 :
+    Nat.card (TensorProduct ℤ (Additive (SpherePi 25 67)) ℤ_[2]) = 2 ^ 11 := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: exact_orders_stems_34_50.n25_i67
 
 end AtlasOfSpheres.ClassicalUnstable

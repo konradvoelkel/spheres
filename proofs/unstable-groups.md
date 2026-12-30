@@ -590,13 +590,13 @@ $\sigma$ the suspension. Example 3.3 applies it to the accelerated $p$-lower cen
 
 ## 26. Every group of the atlas as input (2026-12-30)
 
-The earlier runs of the propagation (§10) started from the published groups; the groups read off Baer's pages were its output, not its input. A run with **all** of them as input, the arguments of §§14 to 20 included, and with the exact orders of §17, gives three more groups and two more exact orders. Ours and unrefereed; at 2; on Baer's pages; cells are $(n,s)$.
+The earlier runs of the propagation (§10) started from the published groups; the groups read off Baer's pages were its output, not its input. A run with **all** of them as input, the arguments of §§14 to 20 included, and with the exact orders of §17, gives two more groups, a short list for a third cell, and two more exact orders. Ours and unrefereed; at 2; on Baer's pages; cells are $(n,s)$.
 
 | $(n,s)$ | $\pi_{n+s}(S^n)$ at 2 |
 |---|---|
 | $(16,36)$ | $(\mathbb{Z}/2)^7$ |
 | $(21,45)$ | $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^7$ |
-| $(25,42)$ | $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^5$ |
+| $(25,42)$ | one of $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^5$, $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$; order $2^{11}$ |
 
 Orders: $2^8$ for $(5,50)$ and $2^{11}$ for $(9,48)$, where Baer has ranges (the run also gives $2^8$ for $(13,48)$, which the atlas had). **$(9,48)$ rests on our own groups $(9,49)$, $(8,50)$, $(9,50)$ of §23**, and so on what §24 lists; without one of them the order is again $2^{10}$ or $2^{11}$.
 
@@ -604,7 +604,7 @@ Orders: $2^8$ for $(5,50)$ and $2^{11}$ for $(9,48)$, where Baer has ranges (the
 
 **$(21,45)$ by hand** (second reader). The order is $2^{11}$, the size of the page. $E^2(19,45)$ is $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^5$. The two remaining classes are $P$ of an element of $\pi_*(S^{43})$, in filtration 15 and of order 2, and $z$ in filtration 7, with $H\neq0$ on $S^{20}$. $z=Ez'$, $H(z')\in\pi^s_{26}=(\mathbb{Z}/2)^2$, so $2z\in E^2(19,45)$; by the filtrations it is $0$ or $8x$ with $x$ a generator of $\mathbb{Z}/16$, and $z$ may be changed to have order 2. The second program (§10, `unstable_neighbours.py`) finds this group too.
 
-**$(25,42)$** comes from the propagation. The second reader checked the order, the two chains of three classes and two of the extensions by other maps. A third reader, looking for a second argument, excluded the rest of the open classes but two: with $x$ the element with $H(x)=\bar\sigma$ on $S^{24}$ and $w$ the class of filtration 6 that dies on $S^{26}$, what is **not proved by hand is that $2x$ is neither $w$ nor $P(\eta\mu_{17})$** (filtration 12), alone or together. Every other class of filtrations 6, 12 and 22 is excluded stably: $2\pi^s_{42}$ is detected in filtrations 7 and 8 only. If one of the two survived, the group would be $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$. **One program and two partial readings**; the other two groups and the orders do not depend on this.
+**$(25,42)$ is not entered as a group.** The propagation gives $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^5$. The second reader checked the order, the two chains of three classes and two of the extensions by other maps. A third reader, looking for a second argument, excluded the rest of the open classes but two: with $x$ the element with $H(x)=\bar\sigma$ on $S^{24}$ and $w$ the class of filtration 6 that dies on $S^{26}$, what is **not proved by hand is that $2x$ is neither $w$ nor $P(\eta\mu_{17})$** (filtration 12), alone or together. Every other class of filtrations 6, 12 and 22 is excluded stably: $2\pi^s_{42}$ is detected in filtrations 7 and 8 only. If one of the two survived, the group would be $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$. **One program and two partial readings**, so the atlas has the order and names both candidates; a further short attempt at a proof on 2026-12-30 gave nothing. The other two groups and the orders do not depend on this.
 
 **The second reader** (another instance of Claude, asked to refute these claims) refuted none. It found no input that depends on a claimed cell, the lower bounds unchanged without the inputs by hand of the propagation, and $(5,50)$ already from the stable groups and the stems $\le32$. It did not check Baer's data or the pages.
 
@@ -752,4 +752,4 @@ with $m=20$ or $24$ in the stem 40, $m=13$, $19$ or $20$ in the stem 47, and $m=
 
 **Missing:** for one $m$ in each stem, a way to compute $2x$: a formula from $H(x)$, or a bracket with its value.
 
-**$(25,42)$** was not looked at again.
+**$(25,42)$:** one short further attempt, without a proof; the cell has its order and two candidates (§26).

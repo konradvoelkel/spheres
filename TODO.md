@@ -162,6 +162,7 @@ over finite fields until after v1.0.
 
 ### Motivic and $C_2$-equivariant
 
+- [ ] Over $\mathbb{C}$, 31 cells in the weights 19 to 25 to the stem 40 have no value: the Ext page has the last page for each, the step to the groups needs an argument.
 - [ ] Motivic nilpotence (`proofs/motivic-nilpotence.md`): the question off the line $s=2w$ over fields other than $\mathbb{C}$.
 - [ ] The motivic spectra $kgl$ and $kq$ (SPEC §2.9; `research/ext-and-spectra-plan.md` §7, W7 and W8): sources for the open cells, that is kgl in the weights $w\leq-3$ over a general field, kq over ℝ and in odd weights over $\mathbb{F}_q$. Rows or pages for the covers of $KQ$ (K3) wait for Konrad. Elements over ℂ and in the stems 61 to 90: §6 there, W9 and W10.
 - [ ] $C_2$-unstable atlas: 79 cells of the window with $b\geq q\geq1$ are open, all with $p\geq4$ (`proofs/c2-unstable-splitting.md` §§23 and 24).
@@ -176,7 +177,7 @@ over finite fields until after v1.0.
 - [ ] More spectral sequence computations, for later (Konrad, 2026-12-26), by what they would give; every long run is to be asked for:
   1. *mmf over ℂ* (`research/stems-procedure.md` §14): the hidden extensions of tmf as an input, the differential on $\Delta^2h_0g^2$ in (88,17,48), and a faster resolution over $A(2)$ for stems above 96.
   2. *`cmot` beyond stem + filtration 280*: needs a new format of the save file, and an option to open it read-only for the tables.
-  3. *Ext over ℝ* beyond the stem 30: stems to 36 need classes to stem + filtration about 65 and a filtration check again. 36 groups above weight 18 are computed (`motivic-r-adams-long-2.json`) but lie outside the window of the atlas.
+  3. *Ext over ℝ* beyond the stem 30: stems to 36 need classes to stem + filtration about 65 and a filtration check again.
   4. *The prime 3* from stem 321 to about 400: `oddnov` with numbers of two words, more than 5 hours and 60 GB (`proofs/odd-primes.md` §6). $E_2$ only; the differentials are the bottleneck. A second program for the range beyond stem + s = 184.
 - [ ] The general engine for several spectra (`research/several-spectra-plan.md`): stages 0 to 3 built, the engine is the reference; of stage 4 the cofibre of σ is computed and left out of the standard run for now (§12). The rest waits for Konrad.
 - [ ] Pages for the steps of a computation (`research/ext-and-spectra-plan.md` §5). In: Ext classical, over $\mathbb{C}$, $\mathbb{R}$ and $C_2$.

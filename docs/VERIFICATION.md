@@ -1411,3 +1411,7 @@ The field `unit_images` of 69 generators (rows with `basis: true`) in the four t
 ## Log, 2026-12-29 (Claude, further stems over ℝ)
 
 - **`r_stems_adams_further`.** Belmont–Isaksen, arXiv 2001.03606v1, abstract and Theorems 8.6, 8.13, 9.3, 9.8 with the statement of Proposition 9.1, read again in the text layer (pp. 1, 20–23): the ranges are bounds on the coweight only. Guillou–Isaksen, arXiv 1510.01283v2, Theorem 1.1 (p. 2), statement read in the text layer. The tables were not read again.
+
+## 2026-12-30: $\pi_{67}(S^{25})$ at 2 taken back to order and candidates
+
+Cell $\pi_{67}(S^{25})$ of `unstable_groups_stems_36_to_45_all_inputs` is removed; its rows in `baer_orders_stems_33_50` and `exact_orders_stems_34_50` are back, the second naming the two candidates. No source was read anew. The group rested on one program; a short attempt to prove it by hand gave nothing (`proofs/unstable-groups.md`, §26).

@@ -20,7 +20,7 @@ atlases:
     path: motivic-stable
     description: Stable homotopy groups and sheaves $\pi_{s,w}(\mathbb{1})$ of the motivic sphere spectrum.
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, p_adic_field, F_q, char2_field, Spec_Z, Spec_Z_p]
-    display: {m_min: -1, m_max: 77, w_min: -5, w_max: 18}
+    display: {m_min: -1, m_max: 77, w_min: -5, w_max: 26}
     default_base: C
   - id: eta_periodic
     label: Motivic, η inverted
@@ -41432,7 +41432,7 @@ tables:
       at: 2
   - id: r_stems_adams_further
     atlas: motivic_stable
-    title: Further stable stems over ℝ, Milnor–Witt degrees 4 to 11
+    title: Stable stems to 30 over ℝ, Milnor–Witt degrees 4 to 11
     base: {id: R}
     level: sections
     group_kind: abelian
@@ -41440,9 +41440,9 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      $\hat\pi_{s,w}$ over $\mathbb{R}$, 2-completed, to the stem $30$ and the weight $w=18$, where the window of this atlas ends: in Milnor–Witt degrees $s-w=4$ to $7$ from the stem $15$, $17$ or $19$ on, and in degrees $8$ to $11$ from the stem $25$ or $27$ on. In degrees $4$ to $6$ and $8$ to $10$ they are $0$ and in degree $7$ they are $\mathbb{Z}/16$. Belmont and Isaksen give the differentials and the hidden extensions in tables; they do not list these groups. That the tables determine them is our conclusion.
+      $\hat\pi_{s,w}$ over $\mathbb{R}$, 2-completed, to the stem $30$: in Milnor–Witt degrees $s-w=4$ to $7$ from the stem $15$, $17$ or $19$ on, and in degrees $8$ to $11$ from the stem $25$ or $27$ on. In degrees $4$ to $6$ and $8$ to $10$ they are $0$ and in degree $7$ they are $\mathbb{Z}/16$. Belmont and Isaksen give the differentials and the hidden extensions in tables; they do not list these groups. That the tables determine them is our conclusion.
     sketch: >-
-      As `r_stems_adams_8_11`, with $\operatorname{Ext}$ and its products computed to stem + filtration $65$ by our program `rmot`. The printed values of $d_2$ and $d_3$ speak of all multiplicative generators; we find the same ones as to stem + filtration $39$. That no class is cut off is checked by counting: in the degrees used, each class over $\mathbb{C}$ is the source or the target of a $\rho$-Bockstein differential, or is free, and no target lies beyond the classes that are kept. Real realization is not known to be onto the classical stem in degree $11$ from the stem $28$ on, and only its vanishing on $2^nM$ is used there. The bounds leave one group in every cell. The same computation gives the groups of higher weight to the stem $30$; they are in our data file.
+      As `r_stems_adams_8_11`, with $\operatorname{Ext}$ and its products computed to stem + filtration $65$ by our program `rmot`. The printed values of $d_2$ and $d_3$ speak of all multiplicative generators; we find the same ones as to stem + filtration $39$. That no class is cut off is checked by counting: in the degrees used, each class over $\mathbb{C}$ is the source or the target of a $\rho$-Bockstein differential, or is free, and no target lies beyond the classes that are kept. Real realization is not known to be onto the classical stem in degree $11$ from the stem $28$ on, and only its vanishing on $2^nM$ is used there. The bounds leave one group in every cell. The last stems have the groups of the $\eta$-inverted sphere, which the computation does not use.
     techniques: [{id: motivic_adams_spectral_sequence, role: primary}]
     citations:
       - {ref: BelmontIsaksen2022, locator: 'Theorem 8.6 with Table 12 (v1, pp. 20, 34); Theorem 8.13 with Table 13 (pp. 21, 35)', note: 'the Adams differentials over R to coweight 12, on all multiplicative generators; $E_4=E_\infty$'}
@@ -41450,12 +41450,13 @@ tables:
       - {ref: BelmontIsaksen2022, locator: 'Table 10 (v1, p. 33); Table 11 (p. 34); Corollaries 3.5 and 3.8 (p. 7)', note: 'the brackets; the kernel of the map to ℂ consists of the multiples of ρ'}
       - {ref: Bachmann2018, locator: 'Corollary 38 (v3, p. 22)', note: 'after inverting ρ, $\pi_{s,w}$ over ℝ becomes the classical stem $s-w$'}
       - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574)', note: 'over R the completion at 2 and η is the 2-completion'}
+      - {ref: GuillouIsaksen2016EtaInvertedR, locator: 'Theorem 1.1 (v2, p. 2)', role: confirmation, note: 'with η inverted the Milnor–Witt 7- and 11-stems are $\mathbb{Z}/16$ and $\mathbb{Z}/8$, and the stems 4–6 and 8–10 are $0$: the values at the stem 30'}
     verification:
       level: citation_checked
       by: claude-sonnet-5-6
       date: '2026-12-29'
       note: >-
-        Abstract, Theorems 8.6, 8.13, 9.3 and 9.8 and the statement of Proposition 9.1 of Belmont and Isaksen (arXiv 2001.03606v1) were read again in the text layer: their ranges are bounds on the coweight, with none on the stem. The tables are as read for `r_stems_adams_8_11`. The step to the groups is the atlas's; nobody has refereed it. A second reader, also Claude, asked to refute it, found no cell or step wrong, one bound that the written argument had not stated (now stated and checked), and derived the groups of a sample of cells by hand. The orders agree with those over ℂ through the exact sequence of ρ wherever it applies.
+        Abstract, Theorems 8.6, 8.13, 9.3 and 9.8 and the statement of Proposition 9.1 of Belmont and Isaksen (arXiv 2001.03606v1) were read again in the text layer: their ranges are bounds on the coweight, with none on the stem. The tables are as read for `r_stems_adams_8_11`. Theorem 1.1 of Guillou and Isaksen (arXiv 1510.01283v2) was read for its statement. The step to the groups is the atlas's; nobody has refereed it. A second reader, also Claude, asked to refute it, found no cell or step wrong, one bound that the written argument had not stated (now stated and checked), and derived the groups of a sample of cells by hand. The orders agree with those over ℂ through the exact sequence of ρ wherever it applies.
     added: '2026-12-29'
     cells:
       - {source: {s: 15, w: 11}, value: {latex: '0', plain: '0'}}
@@ -41466,6 +41467,14 @@ tables:
       - {source: {s: 20, w: 16}, value: {latex: '0', plain: '0'}}
       - {source: {s: 21, w: 17}, value: {latex: '0', plain: '0'}}
       - {source: {s: 22, w: 18}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 23, w: 19}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 24, w: 20}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 25, w: 21}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 26, w: 22}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 27, w: 23}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 28, w: 24}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 29, w: 25}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 30, w: 26}, value: {latex: '0', plain: '0'}}
       - {source: {s: 15, w: 10}, value: {latex: '0', plain: '0'}}
       - {source: {s: 16, w: 11}, value: {latex: '0', plain: '0'}}
       - {source: {s: 17, w: 12}, value: {latex: '0', plain: '0'}}
@@ -41475,6 +41484,13 @@ tables:
       - {source: {s: 21, w: 16}, value: {latex: '0', plain: '0'}}
       - {source: {s: 22, w: 17}, value: {latex: '0', plain: '0'}}
       - {source: {s: 23, w: 18}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 24, w: 19}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 25, w: 20}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 26, w: 21}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 27, w: 22}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 28, w: 23}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 29, w: 24}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 30, w: 25}, value: {latex: '0', plain: '0'}}
       - {source: {s: 17, w: 11}, value: {latex: '0', plain: '0'}}
       - {source: {s: 18, w: 12}, value: {latex: '0', plain: '0'}}
       - {source: {s: 19, w: 13}, value: {latex: '0', plain: '0'}}
@@ -41483,6 +41499,12 @@ tables:
       - {source: {s: 22, w: 16}, value: {latex: '0', plain: '0'}}
       - {source: {s: 23, w: 17}, value: {latex: '0', plain: '0'}}
       - {source: {s: 24, w: 18}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 25, w: 19}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 26, w: 20}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 27, w: 21}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 28, w: 22}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 29, w: 23}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 30, w: 24}, value: {latex: '0', plain: '0'}}
       - {source: {s: 19, w: 12}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
       - {source: {s: 20, w: 13}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
       - {source: {s: 21, w: 14}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
@@ -41490,18 +41512,33 @@ tables:
       - {source: {s: 23, w: 16}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
       - {source: {s: 24, w: 17}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
       - {source: {s: 25, w: 18}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {source: {s: 26, w: 19}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {source: {s: 27, w: 20}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {source: {s: 28, w: 21}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {source: {s: 29, w: 22}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
+      - {source: {s: 30, w: 23}, value: {latex: '\mathbb{Z}/16', plain: 'Z/16'}}
       - {source: {s: 25, w: 17}, value: {latex: '0', plain: '0'}}
       - {source: {s: 26, w: 18}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 27, w: 19}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 28, w: 20}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 29, w: 21}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 30, w: 22}, value: {latex: '0', plain: '0'}}
       - {source: {s: 25, w: 16}, value: {latex: '0', plain: '0'}}
       - {source: {s: 26, w: 17}, value: {latex: '0', plain: '0'}}
       - {source: {s: 27, w: 18}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 28, w: 19}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 29, w: 20}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 30, w: 21}, value: {latex: '0', plain: '0'}}
       - {source: {s: 27, w: 17}, value: {latex: '0', plain: '0'}}
       - {source: {s: 28, w: 18}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 29, w: 19}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 30, w: 20}, value: {latex: '0', plain: '0'}}
       - {source: {s: 25, w: 14}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
       - {source: {s: 26, w: 15}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}}
       - {source: {s: 27, w: 16}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4', plain: 'Z/8 + Z/4'}}
       - {source: {s: 28, w: 17}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4', plain: 'Z/8 + Z/4'}}
       - {source: {s: 29, w: 18}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {source: {s: 30, w: 19}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}}
     localization: {kind: completion, at: 2}
   - id: ormsby_ostvaer_finite_field_first_stem
     atlas: motivic_stable
@@ -45050,7 +45087,7 @@ tables:
       - {target: {n: 10}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^5 + (Z/8)^2'}, note: 'Baer: order between $2^{11}$ and $2^{12}$'}
   - id: unstable_groups_stems_36_to_45_all_inputs
     atlas: classical_unstable
-    title: Three 2-primary groups of $S^{16}$, $S^{21}$, $S^{25}$
+    title: Two 2-primary groups of $S^{16}$ and $S^{21}$
     base: {id: two_primary}
     level: sections
     group_kind: abelian
@@ -45058,7 +45095,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      **2-primary components, not the integral groups:** $\pi_{52}(S^{16})$, $\pi_{66}(S^{21})$ and $\pi_{67}(S^{25})$ at 2. Baer gives the orders and not the groups. This is our conclusion, and nobody outside has refereed it.
+      **2-primary components, not the integral groups:** $\pi_{52}(S^{16})$ and $\pi_{66}(S^{21})$ at 2. Baer gives the orders and not the groups. This is our conclusion, and nobody outside has refereed it.
     sketch: >-
       A program carries bounds for the extensions by 2 from cell to cell along the suspension, the Hopf invariant, the Whitehead map and compositions, on the last page of Baer's unstable Adams spectral sequence. Here its input is every group of the atlas, those found by earlier runs included. For $\pi_{52}(S^{16})$ there is an argument by hand: in the EHP sequence $H$ is onto $\pi^s_{21}$ with lifts of order 2 and $P$ vanishes on $\pi^s_{22}$, so the group is $\pi_{51}(S^{15})\oplus(\mathbb{Z}/2)^2$. For $\pi_{66}(S^{21})$ there is one too: $E^2$ of $\pi_{64}(S^{19})$ and two elements of order 2.
     techniques:
@@ -45072,12 +45109,11 @@ tables:
       by: claude-sonnet-5-6
       date: '2026-12-30'
       note: >-
-        Another instance of Claude, asked to refute the three groups, did not (`proofs/unstable-groups.md`, §26). It proved the first two by hand from the groups next to them, with facts of Toda (Lemma 12.14) and one Hopf invariant taken from the data; the second program of ours finds $\pi_{66}(S^{21})$ too. For $\pi_{67}(S^{25})$ it checked the order and part of the extensions, so this group rests on one program.
+        Another instance of Claude, asked to refute these groups, did not (`proofs/unstable-groups.md`, §26). It proved both by hand from the groups next to them, with facts of Toda (Lemma 12.14) and one Hopf invariant taken from the data; the second program of ours finds $\pi_{66}(S^{21})$ too.
     added: '2026-12-30'
     cells:
       - {target: {n: 16}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
       - {target: {n: 21}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/16', plain: '(Z/2)^7 + Z/16'}}
-      - {target: {n: 25}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^5 + (Z/8)^2'}, note: 'one program, partly checked by two more readers: not proved by hand that $2x\neq P(\eta\mu_{17})$ and one further class; then the group would be $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$'}
   - id: exact_orders_stems_48_50_all_inputs
     atlas: classical_unstable
     title: Orders of two 2-primary groups in the stems 48 and 50
@@ -45273,6 +45309,7 @@ tables:
       - {target: {n: 20}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{9}$ and $2^{10}$'}}}
       - {target: {n: 20}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 16}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{14}$ and $2^{16}$'}}}
       - {target: {n: 24}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 15}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{12}$ and $2^{15}$'}}}
+      - {target: {n: 25}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{10}$ and $2^{11}$. Two groups remain: $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^5$, which one program of ours gives, or $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$ (`proofs/unstable-groups.md`, §26)'}}}
       - {target: {n: 22}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 10}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{9}$ and $2^{11}$'}}}
       - {target: {n: 23}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 6, log_max: 6}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{5}$ and $2^{6}$'}}}
       - {target: {n: 24}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}, note: 'by counting in the exact sequences, with orders of Whitehead products (Mukai); Baer: between $2^{7}$ and $2^{8}$'}}}
@@ -45353,6 +45390,7 @@ tables:
       - {target: {n: 10}, source: {i: 52}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 9, log_max: 10}}}}
       - {target: {n: 20}, source: {i: 62}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 14, log_max: 16}}}}
       - {target: {n: 24}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 12, log_max: 15}}}}
+      - {target: {n: 25}, source: {i: 67}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}}}}
       - {target: {n: 26}, source: {i: 68}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
       - {target: {n: 4}, source: {i: 47}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 16, log_max: 17}}}}
       - {target: {n: 12}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 12}}}}
