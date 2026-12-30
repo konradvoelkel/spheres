@@ -1015,4 +1015,24 @@ theorem sp3_degree_29_two_part_order.n3_i29 :
   sorry
 -- ATLAS-STUB-END: sp3_degree_29_two_part_order.n3_i29
 
+-- ATLAS-STUB-BEGIN: morisugi_1986_sp3_two_part_summands.n3_i30  sha256:c273f4fe69f0f487
+/-- Atlas table cell `morisugi_1986_sp3_two_part_summands.n3_i30`: Summands of $`\pi_{30}(\operatorname{Sp}(3))` and $`\pi_{34}(\operatorname{Sp}(3))` at 2 (Morisugi).
+Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/32); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/morisugi_1986_sp3_two_part_summands/). -/
+theorem morisugi_1986_sp3_two_part_summands.n3_i30 :
+    ∃ f : ZMod 32 →+ TensorProduct ℤ (Additive (CompactSpPi 3 30)) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: morisugi_1986_sp3_two_part_summands.n3_i30
+
+-- ATLAS-STUB-BEGIN: morisugi_1986_sp3_two_part_summands.n3_i34  sha256:698cd16fe891f0f5
+/-- Atlas table cell `morisugi_1986_sp3_two_part_summands.n3_i34`: Summands of $`\pi_{30}(\operatorname{Sp}(3))` and $`\pi_{34}(\operatorname{Sp}(3))` at 2 (Morisugi).
+Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/16); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/morisugi_1986_sp3_two_part_summands/). -/
+theorem morisugi_1986_sp3_two_part_summands.n3_i34 :
+    ∃ f : ZMod 16 →+ TensorProduct ℤ (Additive (CompactSpPi 3 34)) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: morisugi_1986_sp3_two_part_summands.n3_i34
+
 end AtlasOfSpheres.ClassicalSp

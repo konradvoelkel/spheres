@@ -1483,3 +1483,9 @@ Cell $\pi_{67}(S^{25})$ of `unstable_groups_stems_36_to_45_all_inputs` is remove
 - **Behrens, Mahowald, Quigley**, arXiv 2011.08956v4: Theorem 1.2 (p. 4) and the introduction.
 - **Lin, Wang, Xu**, files `tmf_AdamsE2_*` of Zenodo 14272279: the differentials on the classes named in the proof, read by program.
 
+
+## Log, 2026-12-30 (Claude, Sonnet 5.6): three claims from newly read papers
+
+- **Morisugi**, Osaka J. Math. 23 (1986) 867–880: pp. 867–869, Theorem I, and pp. 877–878 with Proposition 4.2, on the rendered pages; the proofs not checked. Entry `morisugi_1986_sp3_two_part_summands`, bounds only: the torsion of $\pi_{4n-1}(\operatorname{Sp}/\operatorname{Sp}(3))$ is not computed there.
+- **Ravenel**, Amer. J. Math. 106 (1984): pp. 392–393, Theorem 8.15, on the rendered pages. **Hovey, Sadofsky**, preprint "Invertible spectra in the E(n)-local stable homotopy category": §6, pp. 17–18, rendered. Erratum `ravenel_1984_8_15_pairing_kernel`; the proof in it is ours.
+- **Mahowald, Thompson**, LNM 1286, pp. 298–304: p. 298 and the discussion of Theorem 1.5 (p. 303, rendered). It restates the clause $j\geq2n+1$, $j\not\equiv-2$ mod 8, for the same composite and indexing as Mahowald (1982), Theorem 1.5.
