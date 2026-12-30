@@ -218,7 +218,7 @@ On other even spheres this fails at the prime 2 but holds after 2 is inverted, w
 
 The last complex in the first table has a version in algebraic geometry. Over any field there are split octonions, and their projective plane is a smooth variety, $\mathbb{OP}^2=F_4/\operatorname{Spin}_9$. Its complex points are $\mathbb{OP}^2$ up to homotopy, its real points are $\mathbb{HP}^2$. Is it also built from motivic spheres, as the topological plane is built from $S^8$ and a cell of dimension 16?
 
-In 2018 Konrad Voelkel gave its suspension $\Sigma\mathbb{OP}^2$ a motivic cell structure [@Voelkel2018Cells, Theorem 35 and Example 38], and conjectured that for this variety, and others like it, the suspension is not needed [@Voelkel2018Cells, Conjecture in the introduction]. Over fields of characteristic 0 we have [a proof for $\mathbb{OP}^2$](https://github.com/konradvoelkel/spheres/blob/main/proofs/motivic-op2-cells.md): in the $\mathbb{A}^1$-homotopy category
+In 2018 Konrad Voelkel gave its suspension $\Sigma\mathbb{OP}^2$ a motivic cell structure [@Voelkel2018Cells, Theorem 35 and Example 38], and conjectured that for this variety, and others like it, the suspension is not needed [@Voelkel2018Cells, Conjecture in the introduction]. Over fields of characteristic 0 we have {{op2proof}} for $\mathbb{OP}^2$: in the $\mathbb{A}^1$-homotopy category
 
 $$
 \mathbb{OP}^2\simeq\operatorname{cofib}\bigl(\alpha\colon S^{15,8}\to S^{8,4}\bigr).

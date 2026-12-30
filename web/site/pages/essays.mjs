@@ -5,7 +5,7 @@ import { blocks, esc, inline, slug, tex } from "../../lib/md.mjs";
 import { citeVars, numbering, workLine } from "../../lib/essay-cite.mjs";
 import { closedBraid } from "../../lib/braid.mjs";
 import { exponentInJ, factorsOfJ, orderOfJ } from "../../lib/image-of-j.mjs";
-import { ROOT } from "../config.mjs";
+import { REPO, ROOT } from "../config.mjs";
 import { NOTES_BY_ID, refs } from "../bundle.mjs";
 import { fileDate } from "../dates.mjs";
 import { ESSAYS, HISTORY, HISTORY_CHAPTERS, essayUrl, nextInGroup } from "../essays.mjs";
@@ -93,6 +93,10 @@ const signedPoints = () => {
   );
 };
 const vars = {
+  // a proof in the repository: a link only where the repository is public
+  op2proof: {
+    html: REPO ? `<a href="${REPO}/blob/main/proofs/motivic-op2-cells.md">a proof</a>` : "a proof",
+  },
   signedpoints: { html: signedPoints() },
   etabraid: { html: etaBraid() },
   orders: { html: ordersTable() },
