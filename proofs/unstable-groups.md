@@ -588,3 +588,168 @@ $\sigma$ the suspension. Example 3.3 applies it to the accelerated $p$-lower cen
 - *$y\circ-$ and $-\circ Ez$ on groups* (§10) are homomorphisms of homotopy theory and use no spectral sequence.
 - *The differentials by hand* (the 104 zeros that the second program of §10 takes as input, on which 53 of its groups rest): from naturality, from $J$ and $K(1)$, and from composites. The 16 relations for compositions named one by one in the report of that work have the form of the theorem. The 922 relations in its list do not record which rule gave them; they were not checked one by one.
 
+## 26. Every group of the atlas as input (2026-12-30)
+
+The earlier runs of the propagation (§10) started from the published groups; the groups read off Baer's pages were its output, not its input. A run with **all** of them as input, the arguments of §§14 to 20 included, and with the exact orders of §17, gives two more groups, a short list for a third cell, and two more exact orders. Ours and unrefereed; at 2; on Baer's pages; cells are $(n,s)$.
+
+| $(n,s)$ | $\pi_{n+s}(S^n)$ at 2 |
+|---|---|
+| $(16,36)$ | $(\mathbb{Z}/2)^7$ |
+| $(21,45)$ | $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^7$ |
+| $(25,42)$ | one of $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^5$, $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$; order $2^{11}$ |
+
+Orders: $2^8$ for $(5,50)$ and $2^{11}$ for $(9,48)$, where Baer has ranges (the run also gives $2^8$ for $(13,48)$, which the atlas had). **$(9,48)$ rests on our own groups $(9,49)$, $(8,50)$, $(9,50)$ of §23**, and so on what §24 lists; without one of them the order is again $2^{10}$ or $2^{11}$.
+
+**$(16,36)$ by hand** (second reader). In $\pi_{n+s}$ the sequence $(31,22)\xrightarrow{P}(15,36)\xrightarrow{E}(16,36)\xrightarrow{H}(31,21)\xrightarrow{P}(15,35)$ is exact. $\pi^s_{21}=\langle\sigma^3,\eta\bar\kappa\rangle$, and $\sigma^3=H(\sigma^*_{16}\circ\sigma^2)$, $\eta\bar\kappa=H(\eta^*_{16}\circ\bar\kappa)$: so $H$ is onto, and both lifts have order 2 (the second as $2\eta^*_{16}=0$). $\pi^s_{22}=\langle\nu\bar\sigma,\eta^2\bar\kappa\rangle=H\langle\nu^*_{16}\circ\bar\sigma,\ \eta^*_{16}\circ\eta\bar\kappa\rangle$, so $P=0$ on it. Hence $(16,36)\cong(15,36)\oplus(\mathbb{Z}/2)^2$, and $(15,36)=(\mathbb{Z}/2)^5$ (§10). $H(\eta^*_{16})=\eta_{31}$, $H(\nu^*_{16})\equiv\nu_{31}$ mod $2\nu_{31}$ and $2\eta^*_{16}=0$ are Toda, Lemma 12.14 (p. 154), read on the page image. $\sigma^*_{16}$ is in the stem 22, beyond Toda's book: that its Hopf invariant is an odd multiple of $\sigma_{31}$ is read here off Baer's map $H$, not off a printed source; the lifts have order 2 as their second factors are suspensions of elements of order 2.
+
+**$(21,45)$ by hand** (second reader). The order is $2^{11}$, the size of the page. $E^2(19,45)$ is $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^5$. The two remaining classes are $P$ of an element of $\pi_*(S^{43})$, in filtration 15 and of order 2, and $z$ in filtration 7, with $H\neq0$ on $S^{20}$. $z=Ez'$, $H(z')\in\pi^s_{26}=(\mathbb{Z}/2)^2$, so $2z\in E^2(19,45)$; by the filtrations it is $0$ or $8x$ with $x$ a generator of $\mathbb{Z}/16$, and $z$ may be changed to have order 2. The second program (§10, `unstable_neighbours.py`) finds this group too.
+
+**$(25,42)$ is not entered as a group.** The propagation gives $(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^5$. The second reader checked the order, the two chains of three classes and two of the extensions by other maps. A third reader, looking for a second argument, excluded the rest of the open classes but two: with $x$ the element with $H(x)=\bar\sigma$ on $S^{24}$ and $w$ the class of filtration 6 that dies on $S^{26}$, what is **not proved by hand is that $2x$ is neither $w$ nor $P(\eta\mu_{17})$** (filtration 12), alone or together. Every other class of filtrations 6, 12 and 22 is excluded stably: $2\pi^s_{42}$ is detected in filtrations 7 and 8 only. If one of the two survived, the group would be $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$. **One program and two partial readings**, so the atlas has the order and names both candidates; a further short attempt at a proof on 2026-12-30 gave nothing. The other two groups and the orders do not depend on this.
+
+**The second reader** (another instance of Claude, asked to refute these claims) refuted none. It found no input that depends on a claimed cell, the lower bounds unchanged without the inputs by hand of the propagation, and $(5,50)$ already from the stable groups and the stems $\le32$. It did not check Baer's data or the pages.
+
+### What is still open in the stems 33 to 50
+
+105 cells of `baer_orders_stems_33_50` have no group here (64 with $s>3n-4$). For **54** the order is exact and only extensions by 2 are open; the list of candidates is what the bounds of the propagation and, where it applies, the neighbour program leave. **It is information, not a value.** A second reader found none missing and none wrongly excluded by a removal test: with all groups of the stems above 32 taken out of the input and only their orders given, neither program struck out a true group (625 cells for the bounds, 464 for the neighbour program). That tests consistency, on the same data, and is no proof that the filters are sound; the table was computed with the three new groups as input. For **51** a differential is missing: one of $d_9$ or longer that no map excludes, or one that Baer's data leave open.
+
+**One extension for many cells.** In a stem, the cells whose lists differ by one extension share it: on each page one question of the form $2x=y$ is open, with $x$ of filtration 4 to 6 and $y$ of filtration 7 to 10.
+
+| $s$ | cells | $x$, $y$ in filtrations |
+|---|---|---|
+| 40 | $n=20,22,23,24$ | $4\to8$ on $S^{20}$, $4\to7$ on $S^{22}$ (two places on $S^{23}$, $S^{24}$) |
+| 47 | $n=13,15,18,19,20$ | $5\to9$ on $S^{13}$, $5\to10$ on $S^{20}$ |
+| 48 | $n=11$ to 15, 20, 21, 28 | $6\to8$ on $S^{11}$, $4\to8$ on $S^{28}$ |
+
+$x$ is not visibly a composite with a suspension of order 2, else the propagation would have used it. The next tool would be Toda brackets or a formula for $2x$ from $H(x)$; we have not found one that applies.
+
+**$(18,40)$.** $\mathbb{Z}/32\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^2$ or $\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. The class of filtration 19, $P^4c_0$, is stably $\eta\rho_{39}$ and no double. Left open is whether some $16y$ has the class of filtration 14. That needs more than the page: for instance $J_{40}(P^{17})$ and the value of that class in it.
+
+**The five questions about $\pi^s_*(P_n)$** (§20). The program of `stunted-projective-groups.md` leaves the same two candidates, so each needs an argument by hand as in step 27 there.
+
+| $s$ | $n$ | $\log_2$ order | candidates, or their number | missing |
+|---|---|---|---|---|
+| 33 | 12 | 7–8 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 34 | 12 | 12–14 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 35 | 10 | 10 | 8^2·4·2^2, 8^2·2^4 | extensions by 2 |
+| 38 | 12 | 13 | 4 | extensions by 2 |
+| 38 | 16 | 18 | 32·16·8^2·2^3, 16^3·8·2^3, 16^2·8^2·2^4 | extensions by 2 |
+| 40 | 7 | 9–10 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 40 | 8 | 17–19 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 40 | 18 | 11 | 32·4^2·2^2, 16·8·4·2^2 | extensions by 2 |
+| 40 | 20 | 9 | 4^2·2^5, 4·2^7 | extensions by 2 |
+| 40 | 22 | 12 | 8·4^2·2^5, 8·4·2^7 | extensions by 2 |
+| 40 | 23 | 12 | 4^2·2^8, 4·2^10 | extensions by 2 |
+| 40 | 24 | 16 | 4^2·2^12, 4·2^14 | extensions by 2 |
+| 41 | 7 | 8–9 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 41 | 8 | 16–18 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 41 | 10 | 8–9 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 41 | 20 | 10 | 5 | extensions by 2 |
+| 42 | 6 | 11 | 8·4·2^6, 8·2^8 | extensions by 2 |
+| 42 | 10 | 9–10 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 42 | 20 | 16 | 4 | extensions by 2 |
+| 42 | 24 | 15 | 5 | extensions by 2 |
+| 42 | 26 | 11 | 16·8·2^4, 16·4^2·2^3, 8^2·4·2^3 | extensions by 2 |
+| 43 | 4 | 16–17 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 43 | 12 | 10–12 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 43 | 14 | 7–8 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 43 | 18 | 5 | 8·4, 8·2^2 | extensions by 2 |
+| 44 | 4 | 12–14 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 44 | 10 | 10–12 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 44 | 11 | 4–5 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 44 | 12 | 9–10 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 44 | 13 | 5 | 8·2^2, 4·2^3 | extensions by 2 |
+| 44 | 14 | 8–9 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 44 | 22 | 10 | — | a differential (d9 or later, or one open in Baer) |
+| 44 | 23 | 6 | 8·4·2, 8·2^3 | extensions by 2 |
+| 44 | 24 | 8 | 8·4·2^3, 8·2^5 | extensions by 2 |
+| 45 | 10 | 6–7 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 45 | 11 | 4–5 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 45 | 12 | 8–10 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 45 | 13 | 6 | 6 | extensions by 2 |
+| 45 | 14 | 6 | 16·2^2, 8·4·2, 8·2^3 | extensions by 2 |
+| 45 | 20 | 12 | 16·4·2^6, 16·2^8 | extensions by 2 |
+| 46 | 10 | 12 | 16 | extensions by 2 |
+| 46 | 12 | 11–13 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 46 | 13 | 11 | 36 | extensions by 2 |
+| 46 | 14 | 13 | 49 | extensions by 2 |
+| 46 | 15 | 13 | 26 | extensions by 2 |
+| 46 | 16 | 19–21 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 46 | 17 | 13 | 13 | extensions by 2 |
+| 46 | 18 | 12 | 13 | extensions by 2 |
+| 46 | 19 | 13 | 21 | extensions by 2 |
+| 46 | 20 | 16 | 45 | extensions by 2 |
+| 46 | 21 | 14 | 11 | extensions by 2 |
+| 46 | 22 | 14 | 11 | extensions by 2 |
+| 46 | 23 | 15 | 6 | extensions by 2 |
+| 46 | 24 | 23 | 65 | extensions by 2 |
+| 47 | 12 | 9–12 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 47 | 13 | 13 | 32·4^3·2^2, 32·4^2·2^4, 32·4·2^6 | extensions by 2 |
+| 47 | 14 | 19 | 8 | extensions by 2 |
+| 47 | 15 | 17 | 32·4^2·2^8, 32·4·2^10 | extensions by 2 |
+| 47 | 16 | 20–22 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 47 | 17 | 17 | 5 | extensions by 2 |
+| 47 | 18 | 15 | 32·4^2·2^6, 32·4·2^8 | extensions by 2 |
+| 47 | 19 | 14 | 32·4^2·2^5, 32·4·2^7 | extensions by 2 |
+| 47 | 20 | 15 | 32·4^2·2^6, 32·4·2^8 | extensions by 2 |
+| 48 | 9 | 11 | 5 | extensions by 2 |
+| 48 | 10 | 10–12 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 48 | 11 | 8 | 4^2·2^4, 4·2^6 | extensions by 2 |
+| 48 | 12 | 11 | 4^3·2^5, 4^2·2^7 | extensions by 2 |
+| 48 | 13 | 8 | 4^3·2^2, 4^2·2^4, 4·2^6 | extensions by 2 |
+| 48 | 14 | 15 | 8·4^3·2^6, 8·4^2·2^8, 8·4·2^10 | extensions by 2 |
+| 48 | 15 | 14 | 4^3·2^8, 4^2·2^10, 4·2^12 | extensions by 2 |
+| 48 | 16 | 19–20 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 48 | 17 | 14 | 5 | extensions by 2 |
+| 48 | 18 | 16 | — | a differential (d9 or later, or one open in Baer) |
+| 48 | 19 | 8–9 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 48 | 20 | 8 | 4^3·2^2, 4^2·2^4, 4·2^6 | extensions by 2 |
+| 48 | 21 | 8 | 4^2·2^4, 4·2^6 | extensions by 2 |
+| 48 | 28 | 10 | 4^2·2^6, 4·2^8 | extensions by 2 |
+| 49 | 6 | 10–13 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 49 | 10 | 5–8 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 49 | 11 | 5–8 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 49 | 12 | 12–16 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 49 | 13 | 7–9 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 49 | 14 | 8–11 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 49 | 15 | 9–12 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 49 | 16 | 15–20 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 49 | 17 | 9–12 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 49 | 18 | 8–10 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 49 | 19 | 6–7 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 49 | 28 | 8 | 4 | extensions by 2 |
+| 50 | 5 | 8 | 5 | extensions by 2 |
+| 50 | 6 | 7–12 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 50 | 10 | 8–10 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 50 | 11 | 9–11 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 50 | 12 | 14–23 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 50 | 13 | 11–13 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 50 | 14 | 12–15 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 50 | 15 | 9–12 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 50 | 16 | 13–18 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 50 | 17 | 9–12 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 50 | 18 | 9–10 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 50 | 19 | 9 | 16·2^5, 8·4·2^4, 8·2^6 | extensions by 2 |
+| 50 | 20 | 13–16 | — | the order: a differential (d9 or later, or one open in Baer) |
+| 50 | 28 | 14 | — | a differential (d9 or later, or one open in Baer) |
+| 50 | 32 | 13 | 5 | extensions by 2 |
+| 50 | 33 | 9 | 8·4·2^4, 8·2^6 | extensions by 2 |
+
+## 27. The three open extensions of §26, class by class (2026-12-30; read off Baer's pages, ours, unrefereed)
+
+**None of the three is decided.** A class is named by its leading monomial in the lambda algebra, $[i_1\,i_2\dots]=\lambda_{i_1}\lambda_{i_2}\cdots$; "dies on $S^m$" means that its image there is zero in the spectral sequence. By the filtrations of §26, $x$ and $y$ are among:
+
+| $s$ | $x$ | $y$, and where it dies |
+|---|---|---|
+| 40 | $[11\,15\,7\,7]$, $[19\,7\,7\,7]$ (from $S^{20}$); $[21\,5\,7\,7]$ (from $S^{22}$, dies on $S^{36}$); $[23\,11\,3\,3]$ (on $S^{24}$, dies on $S^{26}$) | on $S^{20}$: $[17\,13\,1\,2\,4\,1\,1\,1]$, dies on $S^{21}$. On $S^{22}$ to $S^{24}$: $[20\,2\,4\,5\,3\,3\,3]$, dies on $S^{25}$. Also $[5\,6\,5\,2\,3\,5\,7\,7]$, which is stable |
+| 47 | $[7\,11\,15\,7\,7]$ (stable); $[15\,13\,5\,7\,7]$ (from $S^{18}$, dies on $S^{30}$) | $[7\,5\,6\,5\,2\,3\,5\,7\,7]$ (dies on $S^{14}$), $[13\,5\,6\,2\,3\,5\,7\,3\,3]$ (on $S^{20}$), $[19\,4\,2\,2\,2\,4\,5\,3\,3\,3]$ (on $S^{21}$). Also $[4\,3\,5\,6\,5\,2\,3\,5\,7\,7]$, stable |
+| 48 | $[9\,7\,13\,5\,7\,7]$ (stable); on single spheres further classes of filtrations 4 to 6 that die | $[9\,3\,5\,9\,3\,5\,7\,7]$ (dies on $S^{20}$); on $S^{28}$, $[25\,13\,1\,2\,4\,1\,1\,1]$ (on $S^{29}$). Also $[4\,6\,3\,5\,9\,7\,7\,7]$, stable |
+
+**What this says.** For a stable $x$ and a stable $y$ the extension is decided by the stable group, and the programs of §10 use that. What is left to them is a $y$ that dies: such a $y$ lies in the image of $P$ on the last sphere before. So each open question has the form
+$$2x\overset?=P(z)\quad\text{on }S^m,$$
+with $m=20$ or $24$ in the stem 40, $m=13$, $19$ or $20$ in the stem 47, and $m=19$ or $28$ in the stem 48. Exactness then says only that $2Ex=0$ on $S^{m+1}$, which holds either way.
+
+**Looked at, without a result.** Table 4.2 of Mahowald's memoir has a row for the stem 40, but it is built on the stable stems of 1967, which are wrong there (§2.9 of `research/mahowald-ideas.md` on its branch), and it leaves $\pi_{41}(P_n)$ unevaluated. For $x=[21\,5\,7\,7]$, with $H(x)=\bar\sigma$, a Toda bracket $\{\tau,\eta,\bar\sigma\}$ with $[\iota_{21},\iota_{21}]=\tau\eta$ would give $2x\in\tau\circ\{\eta,\bar\sigma,2\}$. We have not checked that factorisation in this degree, nor the value of the bracket, so it is only a route to try.
+
+**Missing:** for one $m$ in each stem, a way to compute $2x$: a formula from $H(x)$, or a bracket with its value.
+
+**$(25,42)$:** one short further attempt, without a proof; the cell has its order and two candidates (§26).

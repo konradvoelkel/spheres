@@ -1445,3 +1445,6 @@ A new instance, asked to refute the argument: it holds, and all 18 groups. It re
 ## Log, 2026-12-30 (Claude, further C-motivic stems in high weights)
 
 - **`c_motivic_stems_30_to_40_higher_weights`** (31 groups): Isaksen–Wang–Xu, arXiv 2001.04511v3, Tables 4, 6, 7, 15, 17 and Theorems 5.1, 5.7, 5.37, 5.58, 5.68, 7.14. Read on the rendered pages for the neighbouring items on 2026-12-27; a second reader read them again in the text layer on 2026-12-30 and derived all 31 groups before opening our argument.
+## 2026-12-30: $\pi_{67}(S^{25})$ at 2 taken back to order and candidates
+
+Cell $\pi_{67}(S^{25})$ of `unstable_groups_stems_36_to_45_all_inputs` is removed; its rows in `baer_orders_stems_33_50` and `exact_orders_stems_34_50` are back, the second naming the two candidates. No source was read anew. The group rested on one program; a short attempt to prove it by hand gave nothing (`proofs/unstable-groups.md`, §26).
