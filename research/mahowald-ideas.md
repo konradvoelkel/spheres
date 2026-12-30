@@ -152,6 +152,34 @@ Table 4.2 of the memoir gives $\pi_{n+k}(S^n)$ at 2 for $23\leq k\leq40$ and $n\
 
 Compared on 2026-12-27 with our 2-primary groups in the stems 33 to 40, $n\geq12$ (table read on the page images, the summands $\pi_{k+1}(P_n)$ from Table 4.1). Of the 147 cells of `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49` and `unstable_last_page_groups_stems_36_45` 69 agree: 12, 14, 15, 11, 1, 2, 14 and 0 in the stems 33 to 40. In 7 the order agrees and the group does not, in 53 the order differs, and in 18 the table has no entry, or it or Table 4.1 has a blank or a letter. Of `near_stable_groups_stems_35_87` the 2-primary parts of 6 cells agree and 3 differ, all in stem 38. The orders in the cells $(20,35)$ and $(16,36)$ of `exact_orders_stems_34_50` agree too. `/new-results/` does not count the cells that agree. All of these are cited since 2026-12-29, after a second reading, and the stem 38 is entered as a correction. So are the groups of row 36 in the columns 14 and 15, which are too large.
 
+### 2.10 What the memoir says about our groups near the stable range (stems 35 to 89)
+
+**The memoir states most of them.** Tables 4.3 and 4.4 (pp. 10–11) give $\pi_{2n+k}(S^n)$ at 2 for $n\geq40$: in general $\pi^s_{n+k}\oplus\pi_{n+k+1}(P_n)$, where the second summand stands in Table 4.1 (row $k+1$, column $n$ mod 16). Table 4.3 is for stems $s=n+k$ with $s-i$ not a power of 2, where $i$ is the residue of $s$ mod 16 from $-1$ to $14$. Table 4.4 is for $s=2^j+i$: there one stable class (near $h_1h_j$, $h_1^2h_j$, $h_2^2h_j$) is taken out of $\pi^s_s$, or its image $I_n$ out of $\pi_{s+1}(P_n)$, or both. The stable stems to 89 were not known in 1967. So the memoir determines these groups once today's stable stems are put in; it does not print them. It prints the groups only in Table 4.2, to stem 40.
+
+The six items with our groups (`near_stable_groups_stems_35_87` and the five `metastable_groups_*`) have 463 cells. In 423 of them $n\geq40$ (or more) and $k=s-n$ is inside the range that the two tables draw:
+
+| Cells | Compared with the memoir |
+|---|---|
+| 380 | the same group |
+| 17 | Table 4.1 has one of its letters $A$, $B$ there; what is printed beside it agrees, the letter was not evaluated |
+| 23 | the same order, another group |
+| 3 | another order |
+
+Of the other 40 cells ($n<40$, or $k$ beyond the printed range), 9 are printed in Table 4.2.
+
+**All differences that bear on a value of ours are settled, and in each ours stands** (2026-12-30; a second instance rederived the groups without seeing the memoir). Chapter V (pp. 74–79) gives no written proof for these places: it omits the details, and leans in part on an unproved conjecture on Ext (V.2.4).
+
+- $\pi_{126}(S^{62})$ and $\pi_{124}(S^{58})$: $\eta_6$ comes from $S^{62}$ and $h_0^2h_2h_6=\eta^2\eta_6$ from $S^{58}$, so two ranges of Table 4.4 begin one sphere too early (correction `mahowald_1967_table_4_4_ranges`; the permanence uses the stable differentials of Lin, Wang and Xu, not Baer).
+- $\pi_{145}(S^{66})$: Table 4.1 at $k=14$, $n\equiv2$, already `mahowald_1967_table_4_1_extensions` (c).
+- Stem 62, $n=55$ to $63$: $h_0\theta_5\neq0$ on $S^{54}$ to $S^{63}$ and is hit on $S^{64}$: one argument for all nine (`mahowald_1967_table_4_3_stem_62`).
+- $\pi_{123}(S^{58})$, $\pi_{124}(S^{59})$, $\pi_{124}(S^{55})$: the sums do not split (`mahowald_1967_table_4_4_extensions`).
+- $\pi_{94}(S^{40})$, $\pi_{158}(S^{72})$: Table 4.1 at $k=15$, $n\equiv8$ has $\mathbb{Z}/32\oplus\mathbb{Z}/16$ for $\mathbb{Z}/64\oplus\mathbb{Z}/8$ (`mahowald_1967_table_4_1_k15_n8`; for all $n\equiv8$ mod 16 from the program of `proofs/stunted-projective-groups.md`, step 28, which computes $P_{n+32}$ from the same Ext). Step 5 of `proofs/stunted-projective-groups.md` does not give this alone: the image of $\sigma$ on the cell $n+8$ is not all that it needs.
+- The other 9 of the 23 are places of Table 4.1 that the atlas had corrected or disputed before.
+
+**What this means for the items.** For 380 cells our part is to put in later stable stems and, in stems 62 to 66, to settle extensions; the splitting itself is in the memoir, stated without detailed proof. The items' statements and the page on new results should say so.
+
+Read on rendered pages of a scan; a second instance, without our groups, read the captions, the ranges of Tables 4.3 and 4.4 and the disputed entries of Table 4.1 again. The ends of the ranges in Tables 4.3 and 4.4 are vertical lines between column labels, so the last $k$ of a range can be off by one. Chapter V, where the propositions behind the two tables stand, was not read.
+
 ## 3. Other candidates
 
 | Candidate | Where | Sure? | Note |

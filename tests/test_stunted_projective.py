@@ -416,3 +416,24 @@ def sum_of(columns: list[int], x: int) -> int:
     for i, c in enumerate(columns):
         out ^= c if x >> i & 1 else 0
     return out
+
+
+def test_step_28_larger_n() -> None:
+    """P_(n+32) from the same Ext: one group for k = 15, and the last pages of step 27 for k = 16."""
+    far = P.Computation(range(P.FIRST, P.LAST + 1), P.Ext(), 32)
+    for n in (24, 40):  # n = 56, 72
+        assert far.possible(n, 15)[15] == [(6, 3, 1, 1)]
+
+    def page(c: P.Computation, name: str, k: int) -> list[tuple[int, ...]]:
+        sp = c.en.spectra[name]
+        return [
+            (f, x, sp.state((k, f, 0), x).life, sp.state((k, f, 0), x).end)
+            for f in range(P.FILTRATIONS)
+            for x in range(1, 1 << (sp.dim((k, f, 0)) or 0))
+        ]
+
+    for c in (P.computation(), far):  # n = 41, 57, 73 against 25
+        for name, k in (("41", 16), ("41", 17), ("Q41", 16), ("Q41", 17)):
+            assert page(c, name, k) == page(
+                P.computation(), name.replace("41", "25"), k
+            )

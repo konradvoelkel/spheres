@@ -120,6 +120,11 @@ The program of section 2, for $15\leq n\leq42$. In the 92 places $n+k-1=i$, $30\
     - *The end.* Left was one differential, from stem 17, filtration 2, of $P_n/2$ to $j(Pc_0)$ in filtration 7. If it were not 0, the image of $y$ in $P_n/2$ would be 0 or that of $z$, so $y$ or $y+z$ would be divisible by 2 (up to a multiple of 2). So it is 0, the order of $\pi_{n+16}(P_n/2)$ is the larger one, and by step 7 every summand has order 2.
     - *Check.* The atlas has $\pi_{81}(S^{33})$ by another way, and it needs $(\mathbb{Z}/2)^6$. A second reader (Claude) went through the step, with the numbers of the program run again, and found no error; two sentences were added. The Ext groups and the differentials were not derived again.
 
+28. *Larger $n$: $n+32m$.* Ext of $P_n$, its products and maps to stem 24 depend on $n$ modulo 32 only, and of the other inputs only the vector-field bound of step 4 looks at $n$ itself. So `Computation(…, far)` with `far` a multiple of 32 computes $P_{n+\mathrm{far}}$. This is not James periodicity: the spectra $P_n$ and $P_{n+32}$ are not identified, their spectral sequences have the same data.
+    - *$k=15$, $n\equiv8$ mod 16, $n\geq24$:* the program leaves one group, $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$.
+    - *$k=16$, $n=41$, 57, 73:* the program leaves $(\mathbb{Z}/2)^5$ and $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$, and step 27 applies word for word. Its K-theory holds for every $n=8a+1$, and the last pages of $P_{41}$, $P_{57}$, $P_{73}$ in the stems 16 and 17 are those of $P_{25}$. So the group is $(\mathbb{Z}/2)^5$.
+    - A second reader (Claude) went through both, built Ext for $n=47$ to 74 again, which is that of $n=15$ to 42 line for line, and found no error.
+
 ## 7. What it rests on
 
-The program and the engine (steps 1 to 9; the engine is the one of the atlas's stable stems), the literature of section 1, and the steps 10 to 13, 20, 21, 24 and 27, which are by hand. The proofs of the cited theorems were not read. `tests/test_stunted_projective.py` runs the program and tests the comparisons and what the steps 10 to 13 use of the last pages, for $n=-12$ too.
+The program and the engine (steps 1 to 9; the engine is the one of the atlas's stable stems), the literature of section 1, and the steps 10 to 13, 20, 21, 24, 27 and 28, which are by hand. The proofs of the cited theorems were not read. `tests/test_stunted_projective.py` runs the program and tests the comparisons and what the steps 10 to 13 use of the last pages, for $n=-12$ too.
