@@ -593,6 +593,9 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `LocalizedSheaves.lean` | `F ⊗ A` for a sheaf `F` and a group `A` (`F[1/n]`, `F ⊗ ℚ`), and the `n`-torsion of `F` |
 | `LocallyTorsion.lean` | Locally torsion sheaves of groups, every section locally of finite order: the present reading of "rationally 0" on a sheaf of groups (decision 36); on abelian sheaves it is `F ⊗ ℚ = 0` (proved) |
 | `SheafProducts.lean` | Products of sheaves of sets and of groups, their sections; homomorphisms from a sheaf of groups onto an abelian sheaf |
+| `SplitCayleyPlane.lean` | The points of `OP² = F₄/Spin₉` over a commutative ring, on TauCeti's split octonions and Albert algebra: rank one and trace one (the idempotents, where `2` is invertible), the charts, the line `Z` as the quadric `Q₈`, the closed `𝔸⁸` called `A` and its complement `U` |
+| `SplitCayleyPlaneLines.lean` | Over every field every point of `U = OP² ∖ A` is joined to `Z` by affine lines in `U`, by explicit paths |
+| `SplitCayleyPlaneSpaces.lean` | `OP²`, `Z`, `U`, `Q_{2n}` as pointed motivic spaces; A¹-equivalences (by fibrant replacement), isomorphism in the A¹-homotopy category, reduced mapping cones |
 | `SmFtSite.lean` | The site of smooth separated schemes of finite type, essentially small |
 | `SmoothNisnevich.lean` | Nisnevich sheaves of abelian groups on smooth schemes |
 | `StronglyA1Invariant.lean` | Strongly `𝔸¹`-invariant sheaves of groups (Morel), and the free one on a pointed sheaf of sets by its universal property |
@@ -745,13 +748,15 @@ Values that no source states: the engine derives them from cited ones and writes
 |---|---|
 | `IsomorphismRule.lean` | The check of a certificate for a rule $\pi_i(S^m)\cong\pi_i(S^n)$, and its proof: if the cited claims hold, the derived ones hold (`IsoRule.holds_of_check`); certificates that it refuses |
 
-### `Theory/Conditional/`: stems from named hypotheses
+### `Theory/Conditional/`: stems and cells from named hypotheses
 
 No statement of the atlas uses these files, and none of them proves a stem: an exploration ([`research/conditional-stems.md`](../research/conditional-stems.md)).
 The theorems have hypotheses (printed theorems, rows of tables, steps of ours) that are not proved in Lean.
+`OP2Cells.lean` is the conditional form of [`proofs/motivic-op2-cells.md`](../proofs/motivic-op2-cells.md); its hypotheses are not tested by a model.
 
 | File | What it is |
 |---|---|
+| `OP2Cells.lean` | **The motivic cells of `OP²`** from published theorems and three steps of the note: `OP²` is the cone of a map from `S^{15,8}` to `Q₈ ≃ S^{8,4}`, over a field of characteristic `0` |
 | `FilteredGroups.lean` | A finite filtration of an abelian group: its order from the quotients, and when elements of order `p` exclude a hidden extension. The control: `ℤ/9` has the same quotients as `(ℤ/3)²` |
 | `PageElements.lean` | Two ways to see that a differential is zero: its target injects into a page where it is, or its source goes to a class that is hit |
 | `PageOrders.lean` | Orders of groups on the pages of a spectral sequence of abelian groups, indexed by stem and filtration (`card_next`: `|E_{r+1}|·|im d_r| = |ker d_r|`), and convergence to a group |

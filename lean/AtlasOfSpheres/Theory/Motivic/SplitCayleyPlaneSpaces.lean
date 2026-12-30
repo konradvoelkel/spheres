@@ -296,21 +296,20 @@ def quadricMap (f : R →+* T) {n : ℕ} (p : Quadric R n) : Quadric T n :=
   ⟨(f ∘ p.1.1, f ∘ p.1.2.1, f p.1.2.2), by
     rw [← RingHom.map_dotProduct, p.2, map_mul, map_add, map_one]⟩
 
+/-- The presheaf of pointed sets of the points of `Q_{2n}`. -/
+def quadricPre (n : ℕ) : (SmFtSite S)ᵒᵖ ⥤ Pointed.{u} where
+  obj V := Pointed.of (quadricPoint (Fun V.unop) n)
+  map g := ⟨quadricMap (pull g.unop), Subtype.ext
+    (Prod.ext (funext fun _ ↦ map_zero _) (Prod.ext (funext fun _ ↦ map_zero _)
+      ((map_neg _ _).trans (congrArg _ (map_one _)))))⟩
+  map_id V := Pointed.Hom.ext (funext fun p ↦ Subtype.ext
+    (Prod.ext (funext fun i ↦ pull_id _) (Prod.ext (funext fun i ↦ pull_id _) (pull_id _))))
+  map_comp g h := Pointed.Hom.ext (funext fun p ↦ Subtype.ext
+    (Prod.ext (funext fun i ↦ pull_comp h.unop g.unop _)
+      (Prod.ext (funext fun i ↦ pull_comp h.unop g.unop _) (pull_comp h.unop g.unop _))))
+
 /-- The quadric `Q_{2n}` as a motivic space. -/
-def quadricSpace (n : ℕ) : MotSpaceFtOn S :=
-  ({ obj := fun V ↦ ⟨Quadric (Fun V.unop) n, quadricPoint _ _⟩
-     map := fun g ↦ ⟨quadricMap (pull g.unop), by
-       refine Subtype.ext (Prod.ext (funext fun i ↦ ?_) (Prod.ext (funext fun i ↦ ?_) ?_))
-       · exact map_zero _
-       · exact map_zero _
-       · change pull g.unop (-1) = -1
-         rw [map_neg, map_one]⟩
-     map_id := fun V ↦ Pointed.Hom.ext (funext fun p ↦ Subtype.ext
-       (Prod.ext (funext fun i ↦ pull_id _) (Prod.ext (funext fun i ↦ pull_id _) (pull_id _))))
-     map_comp := fun g h ↦ Pointed.Hom.ext (funext fun p ↦ Subtype.ext
-       (Prod.ext (funext fun i ↦ pull_comp h.unop g.unop _)
-         (Prod.ext (funext fun i ↦ pull_comp h.unop g.unop _) (pull_comp h.unop g.unop _)))) } :
-      (SmFtSite S)ᵒᵖ ⥤ Pointed.{u}) ⋙ discretePointedSSet
+def quadricSpace (n : ℕ) : MotSpaceFtOn S := quadricPre S n ⋙ discretePointedSSet
 
 end OP2
 
