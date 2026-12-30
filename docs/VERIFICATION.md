@@ -1377,6 +1377,10 @@ No item of the atlas changes; this is for [`proofs/motivic-op2-cells.md`](../pro
 - **Second reading** by a separate session asked to refute it: the core held; one sentence on real fields was wrong and one hypothesis on the characteristic too weak, both corrected before the entries were made.
 - **Test by hand:** the same splitting one degree lower agrees with the 3-parts of every row of the second unstable sheaf, which was found by cells.
 
+## Log, 2026-12-30 (Claude, Sonnet 5.6): critical reading of the $\mathbb{OP}^2$ note
+
+No item of the atlas changes. A fresh session opened, to check the citations of [`proofs/motivic-op2-cells.md`](../proofs/motivic-op2-cells.md): arXiv 2306.04631v3 (2.2.11, 2.2.30, 2.3.12, 6.3.3), 1408.0413v3 (2.2.5), 1306.5250v2 (4.2.1), 0810.0324v5 (2.2.7), 1507.08020v4 (2.2.5, 2.4.2, 3.3.7), 1207.2364v2 (statements), 2104.06273v1 (3.6 and 3.7, which quote Raghunathan–Ramanathan). What was not checked is listed at the end of the note.
+
 ## Log, 2026-12-30 (Claude, Sonnet 5.6): the attaching map of $\mathbb{OP}^2$
 
 No item of the atlas changes. §7 and §8 of [`proofs/motivic-op2-cells.md`](../proofs/motivic-op2-cells.md) rest on §6 of `proofs/motivic-groups-small-rank.md` and on the motivic Blakers–Massey theorem of Asok and Fasel, cited by name and not reopened. A second session was asked to refute them.
