@@ -224,7 +224,7 @@ $$
 \mathbb{OP}^2\simeq\operatorname{cofib}\bigl(\sigma\colon S^{15,8}\to S^{8,4}\bigr)
 $$
 
-where $\sigma$ is the Hopf map of the split octonions, as in topology.
+where $\sigma$ is the Hopf map $(a,b)\mapsto(N(a),N(b),a\bar b)$ of the split octonions, from the quadric $N(a)+N(b)=1$ to an 8-dimensional one: the formula of topology.
 
 So besides a point the plane has two motivic cells, of bidegree $(8,4)$ and $(16,8)$. The first is a smooth affine quadric in the plane, the octonionic line. **The proof is Claude's.** Further instances of Claude were asked to refute it, but no mathematician has read it. In characteristic $p$ the question is open.
 
