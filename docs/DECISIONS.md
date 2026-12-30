@@ -54,7 +54,7 @@ Konrad Völkel, who is responsible for the atlas, decided what is here, except w
 - **Corrections.** One that our own argument settles is marked as concluded by the atlas, not as open: in the end Lean shows what is true.
 - **The page of new results** opens with a large caveat: not refereed, no claim of originality, only an indicator for researchers of what to look at more closely (SPEC §9.18).
 - **The groups over ℝ with $s-w\leq11$ are not new.** Belmont and Isaksen determine them by charts and tables, so our lists of them, and their images over $C_2$, stand under "What we do not count".
-- **Long computations** may run, one at a time.
+- **Long computations** run one at a time, each on Konrad's word.
 
 ## 3. How values are recorded and shown
 
@@ -94,7 +94,7 @@ The decisions about single definitions, proofs and TauCeti are in [`research/lea
 
 - **Static, without a framework**; formulas are rendered at build time with KaTeX, simple values as plain HTML in KaTeX's font; plain JavaScript modules in the browser; no request to another server.
 - **The data are static files** in `/data/`: no REST service, no MCP server, and no write path for programs beside the form (SPEC §10.2).
-- **The data of a grid** are one JSON per atlas; zoom and pan draw only the cells in view; the plain table gets its own page `/<atlas>/table/` (the last two are not built, `TODO.md`).
+- **The data of a grid** are JavaScript modules in several files (SPEC §9.13), not JSON: while the write path is off, the server lets a page load scripts but no data. Zoom and pan draw only the cells in view; the plain table gets its own page `/<atlas>/table/` (the last two are not built, `TODO.md`).
 - **"Download PDF"** is the browser's print dialog; no PDF files on the server.
 
 ### The explorer
@@ -132,7 +132,7 @@ The decisions about single definitions, proofs and TauCeti are in [`research/lea
 
 - **Public, with its whole history.** The early commits contain notes on the server and paths of one computer; nothing in them is secret (a scan with gitleaks over all refs found nothing).
 - **Licences.** Code is under the Apache License 2.0, the licence of mathlib and TauCeti, so that Lean files can move in both directions; everything up to `v0.5.0` also stays available under MIT. Data, texts and pictures are under CC BY 4.0; what a pull request adds to them is given under CC0 1.0.
-- **Credit.** `CITATION.cff` names Konrad alone; Claude is in the README's acknowledgements.
+- **Credit.** `CITATION.cff` and the README name Konrad and "The Atlas of Spheres Contributors"; Claude is in the README's acknowledgements.
 - **`SPEC.md`** becomes a consolidated document for `v1.0.0`: twelve chapters by subject, rewritten one at a time. What the Lean definitions say is in `lean/DEFINITIONS.md`. It does not say who decided a rule or when.
 - **CI** is cut into parallel jobs, Lean is built only when its inputs changed, and every night everything is built from scratch; no more work on its speed (`research/fast-ci.md`).
 - **CI runs on GitHub's own runners**, never on ours, and never with `pull_request_target`: the code of anyone's pull request would run with our rights *(implementation)*.
