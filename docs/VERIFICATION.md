@@ -1420,3 +1420,7 @@ The field `unit_images` of 69 generators (rows with `basis: true`) in the four t
 ## Log, 2026-12-30 (Claude, Sonnet 5.6): `c2_stems_adams` against Mahowald 1967
 
 Table 4.1 (pp. 6–7), read on the page images. (19,15) and (20,16): printed. (20,15): a group of which ours is the quotient. (14,15): a letter entry, not compared. The other stems of the table of the atlas have a nonzero classical stem beside $\pi_s(P_{-w})$ that the printed entry does not settle.
+
+## Log, 2026-12-30 (Claude, Sonnet 5.6): second reading of `metastable_groups_by_splitting`
+
+A new instance, asked to refute the argument: it holds, and all 18 groups. It reassembled them, compared $\pi^s_*(P_n)$ with Mahowald 1967, Table 4.1 (pp. 6–7, page images), and computed Ext where they differ. **Not checked:** the groups of the source spheres, the program's differentials beyond those places. **Open, not entered:** it also finds that Table 4.1 prints $\mathbb{Z}/2\oplus\mathbb{Z}/4$ for $k=18$, $n\equiv14$ mod 16, where the group is $\mathbb{Z}/8$ (tower $h_0^ia$, $i\le2$; the other two classes of the stem die by $d_2(h_0b)=i_*(h_0^2e_0)$); to be read once more before it joins `mahowald_1967_table_4_1_extensions`.

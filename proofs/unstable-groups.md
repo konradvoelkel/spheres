@@ -381,7 +381,7 @@ For odd $n$ the theorem gives a surjection of $\pi_{n+s}(S^n)$ onto $J_s(P^{n-1}
 
 If the program leaves more than one group for $\pi^s_{s+1}(P_m)$, all must have the same order, and only the one in the sum may be isomorphic to a subgroup of $\pi_{m+s}(S^m)$; so it is on $S^{34}$ for $s=51$ and on $S^{42}$ for $s=59$.
 
-The rule needs $\pi^s_{n+k}(P_n)$, not only its order. The program of `stunted-projective-groups.md` was run for $15\le n\le85$, $k\le19$. With $k=s+1-n$ the rule applies to 770 places where the atlas has the group, and gives it each time. It gives 17 new groups: `metastable_groups_by_splitting`. In particular $\pi^s_{n+17}(P_n)=\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$ for $n=19,27,35,43,51,59,67$, the question that §16 left open; the known $\pi_{70}(S^{27})$ needs the same.
+The rule needs $\pi^s_{n+k}(P_n)$, not only its order. The program of `stunted-projective-groups.md` was run for $15\le n\le85$, $k\le19$. With $k=s+1-n$ the rule applies to 770 places where the atlas has the group, and gives it each time. It gives 17 new groups, and §20 one more: `metastable_groups_by_splitting`. In particular $\pi^s_{n+17}(P_n)=\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$ for $n=19,27,35,43,51,59,67$, the question that §16 left open; the known $\pi_{70}(S^{27})$ needs the same.
 
 **Not decided:** $\pi_{138}(S^{64})$, where $\pi^s_{75}(P_{64})$ is $(\mathbb{Z}/8)^2$ or $\mathbb{Z}/16\oplus\mathbb{Z}/4$, and $\pi_{143}(S^{64})$. Everywhere else the smaller spheres have no group of this form yet. In $\pi_{118}(S^{51})$, $\pi_{134}(S^{59})$ and $\pi_{150}(S^{67})$ the lifts are open.
 
