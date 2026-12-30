@@ -165,7 +165,7 @@ The six items with our groups (`near_stable_groups_stems_35_87` and the five `me
 | 23 | the same order, another group |
 | 3 | another order |
 
-Of the other 40 cells ($n<40$, or $k$ beyond the printed range), 9 are printed in Table 4.2.
+Of the other 40 cells ($n<40$, or $k$ beyond the printed range), Table 4.2 has seven with the group that we have. The comparison cell by cell is `scripts/tables/mahowald_metastable_comparison.py`.
 
 **All differences that bear on a value of ours are settled, and in each ours stands** (2026-12-30; a second instance rederived the groups without seeing the memoir). Chapter V (pp. 74–79) gives no written proof for these places: it omits the details, and leans in part on an unproved conjecture on Ext (V.2.4).
 

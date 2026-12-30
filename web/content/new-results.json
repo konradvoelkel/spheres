@@ -1,25 +1,307 @@
 {
-  "about": "Every item with conclusion: atlas, sorted for /new-results/ (SPEC §9.18). kind: own = no source found that states the value; order = only the order or a bound is ours; assembled = published parts put together; small = a short step from a stated result; elsewhere = a source states it after all, so the page leaves it out. 'combined' counts the cells of a table that only combine published theorems, 'printed' those that an older table already prints (at 2: Mahowald 1967, Table 4.2, compared cell by cell in research/mahowald-ideas.md 2.9); neither are counted. A group with 'atlases' takes every item of these atlases that no other group names. tests/test_new_results.py checks that each item has exactly one place.",
+  "about": "Every item with conclusion: atlas, sorted for /new-results/ into the three classes of SPEC §9.18. Class 1, stated in a source: 'printed' counts the cells of a table that an older table already prints (at 2: Mahowald 1967, Table 4.2; research/mahowald-ideas.md 2.9); they are listed and not counted. Class 2, worked out from the literature: a group of kind 'worked'; in another group the items of 'worked_items', the cells of 'combined' (only combine published theorems) and 'worked' cells (the number, with no list of which). Class 3, computed or derived by the atlas, the only one called new: the rest, of kind 'own', or 'order' where only an order or a bound is ours. A group with 'atlases' takes every item of these atlases that no other group names. tests/test_new_results.py checks that each item has exactly one place.",
   "groups": [
-    {"key": "stems", "area": "stems", "kind": "own", "title": "The stable stems", "atlases": ["classical_stable"]},
-    {"key": "stems_three", "area": "stems", "kind": "order", "title": "3-primary parts of the stems 107 to 126", "items": ["three_primary_stems_107_124_settled", "classical_stable_pi_114_three_primary_beta_9_7", "three_primary_stems_111_126_bounds"]},
-    {"key": "near", "area": "spheres", "kind": "own", "title": "Near the stable range, stems 35 to 89", "printed": {"near_stable_groups_stems_35_87": 6}, "items": ["near_stable_groups_stems_35_87", "metastable_groups_stems_51_89", "metastable_groups_stems_69_87", "metastable_groups_stems_51_89_wider", "metastable_groups_by_splitting", "metastable_groups_stems_61_67"]},
-    {"key": "baer", "area": "spheres", "kind": "own", "title": "2-primary parts in the stems 33 to 50", "printed": {"unstable_groups_stems_33_50": 65, "unstable_last_page_groups_stems_36_45": 4}, "items": ["unstable_groups_stems_33_50", "unstable_compared_groups_stems_34_49", "unstable_last_page_groups_stems_36_45", "unstable_group_pi_53_s10", "unstable_groups_s7_s8_s9_stems_49_50", "unstable_groups_stems_36_to_45_all_inputs"]},
-    {"key": "whole", "area": "spheres", "kind": "own", "title": "Whole groups in the stems 33 to 50", "items": ["integral_unstable_stems_33_42", "integral_unstable_stems_43_50"]},
-    {"key": "orders", "area": "spheres", "kind": "order", "title": "Orders in the stems 34 to 50", "printed": {"exact_orders_stems_34_50": 2}, "items": ["exact_orders_stems_34_50", "baer_orders_narrowed_stems_36_50", "exact_orders_stems_48_50_all_inputs"]},
-    {"key": "three", "area": "spheres", "kind": "own", "title": "3-primary parts in the stems 56 to 79", "combined": {"toda_2003_3_primary_stems_58_79": 193, "toda_2003_3_primary_stems_76_77": 32}, "items": ["toda_pi_65_s_9_three_primary", "toda_2003_3_primary_stems_58_79", "toda_2003_3_primary_stems_76_77", "toda_2003_3_primary_s17_s18_stem_77", "toda_2003_3_primary_s5_to_s8_stems_76_77", "toda_2003_3_primary_s4_to_s6_stem_79"]},
-    {"key": "lie", "area": "groups", "kind": "own", "title": "Classical and exceptional groups", "combined": {"so_degrees_30_to_36_odd_part": 49, "so_degrees_28_29_odd_part": 7}, "items": ["f4_degree_23", "su_6_7_odd_part_by_harris", "su_5_6_degrees_31_35_odd_part", "su_6_to_10_degrees_31_36_odd_part", "sp3_degree_29_odd_part", "sp3_degrees_30_to_35_odd_part", "sp3_degree_29_two_part_order", "sp_3_4_degrees_33_34_odd_part", "sp_3_4_degrees_35_36_odd_part", "sp_4n_plus_15_integral", "so_degrees_28_29_odd_part", "so_degrees_30_to_36_odd_part", "so_7_to_10_degrees_33_34_odd_part"]},
-    {"key": "c2_stable", "area": "c2", "kind": "own", "title": "Stable, with an action of $C_2$", "atlases": ["c2_stable"]},
-    {"key": "c2_unstable", "area": "c2", "kind": "own", "title": "Unstable, with an action of $C_2$", "atlases": ["c2_unstable"]},
-    {"key": "motivic_spheres", "area": "motivic", "kind": "own", "title": "Motivic spheres", "atlases": ["motivic_unstable"]},
-    {"key": "motivic_groups", "area": "motivic", "kind": "own", "title": "Split groups", "atlases": ["motivic_sl", "motivic_sp", "motivic_spin", "motivic_exceptional"]},
-    {"key": "motivic_away", "area": "motivic", "kind": "own", "title": "Away from small primes (unverified)", "items": ["s32_away_from_2_char0", "s32_away_from_6_char0", "s32_away_from_6_char_p", "msl_away_from_2_char0", "msl_away_from_6_char0", "msl_away_from_6_char_p", "msp_away_from_6_char0", "mspin_away_from_6_char0", "mexc_g2_away_from_2_char0", "mexc_away_from_6_char0", "mexc_away_from_6_char_p", "mexc_e8_away_from_30_char_p"]},
-    {"key": "motivic_stems", "area": "motivic", "kind": "own", "title": "Motivic stable stems over $\\mathbb{C}$", "atlases": ["motivic_stable"]},
-    {"key": "assembled_spheres", "area": "rest", "kind": "assembled", "title": "Spheres and tmf", "items": ["integral_unstable_stems_23_24", "integral_unstable_stems_25_31", "tmf_integral"]},
-    {"key": "assembled_lie", "area": "rest", "kind": "assembled", "title": "Classical and exceptional groups", "items": ["g2_degree_25", "g2_degrees_26_28_integral", "e6_integral_from_primary_parts", "e7_integral_from_primary_parts", "e8_integral_from_primary_parts", "mimura_nishida_toda_1977_e7_p_geq_5", "mimura_nishida_toda_1977_e8_p_geq_7", "su_2n_plus_9_from_next", "su_5_6_degrees_20_to_22_integral", "oka_1969_su_5_odd_part", "su3_degrees_28_to_36_integral", "su4_degree_28_integral", "su4_degree_29_integral", "su4_degrees_30_to_36_integral", "sp2_degree_28_integral", "sp2_degree_29_integral", "sp2_degrees_30_to_36_integral", "sp_4n_plus_13_integral", "hirato_kachi_mukai_2006_so", "so_degrees_26_to_29_integral", "mahowald_1967_so_metastable", "so_metastable_stunted_projective"]},
-    {"key": "assembled_real", "area": "rest", "kind": "assembled", "title": "Stems over $\\mathbb{R}$, carried over from $C_2$", "items": ["r_stems_by_realization", "r_stems_12_13_by_realization"]},
-    {"key": "small_real", "area": "rest", "kind": "small", "title": "Stems over $\\mathbb{R}$ that Belmont and Isaksen determine, and their images over $C_2$", "items": ["r_stems_adams_8_11", "r_stems_adams_further", "c2_stems_adams_8_11"]},
-    {"key": "small_involution", "area": "rest", "kind": "small", "title": "The groups with an involution", "atlases": ["c2_su", "c2_spin", "c2_sp", "c2_exceptional"]},
-    {"key": "small_motivic", "area": "rest", "kind": "small", "title": "Motivic values", "items": ["motivic_stable_pi_15_8_r", "gm_smash_discrete_vanishing", "gm_smash_higher_contractions", "pi1_s1_gm_far_contractions_odd", "kmxz_ko_image_z2_r", "kmxz_ko_image_z2_squared_r", "dugger_isaksen_r_motivic_negative_stems", "msp_first_unstable_contracted", "mexc_g2_pi2_weight_1", "mexc_g2_pi2_weight_1_rondigs", "mexc_g2_pi2_contracted", "mspin_stable", "mspin_stable_contracted", "mspin_stable_weight_gw", "mspin_stable_weight_z2", "mspin_stable_weight_z", "mspin_stable_weight_zero", "mspin_stable_witt", "mspin_stable_witt_zero", "mspin_first_unstable", "mspin_first_unstable_contracted", "mspin_first_unstable_witt", "mspin_first_unstable_witt_extension", "mspin_first_unstable_weight_m", "mspin_first_unstable_witt_mod_2", "kq_gw_shift", "kq_witt_shift", "kq_first_line_mu2", "kq_first_line_weight_zero", "kgl_c_even", "kq_z_shift", "kgl_zero_line_negative", "kgl_weights_minus_one_two", "kgl_fq_odd_negative", "kgl_c_even_negative"]}
+    {
+      "key": "stems",
+      "worked_items": [
+        "classical_stable_pi_84_lwx",
+        "classical_stable_pi_90_lwx",
+        "classical_stable_pi_91_lwx",
+        "classical_stable_pi_92_lwx",
+        "classical_stable_pi_97_lwx"
+      ],
+      "area": "stems",
+      "kind": "own",
+      "title": "The stable stems",
+      "atlases": ["classical_stable"]
+    },
+    {
+      "key": "stems_three",
+      "area": "stems",
+      "kind": "order",
+      "title": "3-primary parts of the stems 107 to 126",
+      "items": [
+        "three_primary_stems_107_124_settled",
+        "classical_stable_pi_114_three_primary_beta_9_7",
+        "three_primary_stems_111_126_bounds"
+      ]
+    },
+    {
+      "key": "near",
+      "worked": 397,
+      "area": "spheres",
+      "kind": "own",
+      "title": "Near the stable range, stems 35 to 89",
+      "printed": { "near_stable_groups_stems_35_87": 6,
+    "metastable_groups_by_splitting": 1 },
+      "items": [
+        "near_stable_groups_stems_35_87",
+        "metastable_groups_stems_51_89",
+        "metastable_groups_stems_69_87",
+        "metastable_groups_stems_51_89_wider",
+        "metastable_groups_by_splitting",
+        "metastable_groups_stems_61_67"
+      ]
+    },
+    {
+      "key": "baer",
+      "worked": 28,
+      "area": "spheres",
+      "kind": "own",
+      "title": "2-primary parts in the stems 33 to 50",
+      "printed": { "unstable_groups_stems_33_50": 65, "unstable_last_page_groups_stems_36_45": 4 },
+      "items": [
+        "unstable_groups_stems_33_50",
+        "unstable_compared_groups_stems_34_49",
+        "unstable_last_page_groups_stems_36_45",
+        "unstable_group_pi_53_s10",
+        "unstable_groups_s7_s8_s9_stems_49_50",
+        "unstable_groups_stems_36_to_45_all_inputs"
+      ]
+    },
+    {
+      "key": "whole",
+      "worked": 104,
+      "area": "spheres",
+      "kind": "own",
+      "title": "Whole groups in the stems 33 to 50",
+      "items": ["integral_unstable_stems_33_42", "integral_unstable_stems_43_50"]
+    },
+    {
+      "key": "orders",
+      "area": "spheres",
+      "kind": "order",
+      "title": "Orders in the stems 34 to 50",
+      "printed": { "exact_orders_stems_34_50": 2 },
+      "items": ["exact_orders_stems_34_50", "baer_orders_narrowed_stems_36_50", "exact_orders_stems_48_50_all_inputs"]
+    },
+    {
+      "key": "three",
+      "worked": 22,
+      "area": "spheres",
+      "kind": "own",
+      "title": "3-primary parts in the stems 56 to 79",
+      "combined": { "toda_2003_3_primary_stems_58_79": 193, "toda_2003_3_primary_stems_76_77": 32 },
+      "items": [
+        "toda_pi_65_s_9_three_primary",
+        "toda_2003_3_primary_stems_58_79",
+        "toda_2003_3_primary_stems_76_77",
+        "toda_2003_3_primary_s17_s18_stem_77",
+        "toda_2003_3_primary_s5_to_s8_stems_76_77",
+        "toda_2003_3_primary_s4_to_s6_stem_79"
+      ]
+    },
+    {
+      "key": "lie",
+      "area": "groups",
+      "kind": "own",
+      "title": "Classical and exceptional groups",
+      "items": [
+        "f4_degree_23",
+        "su_6_7_odd_part_by_harris",
+        "su_5_6_degrees_31_35_odd_part",
+        "su_6_to_10_degrees_31_36_odd_part",
+        "sp3_degree_29_odd_part",
+        "sp3_degrees_30_to_35_odd_part",
+        "sp3_degree_29_two_part_order",
+        "sp_3_4_degrees_33_34_odd_part",
+        "sp_3_4_degrees_35_36_odd_part",
+        "sp_4n_plus_15_integral",
+        "so_degrees_28_29_odd_part",
+        "so_degrees_30_to_36_odd_part",
+        "so_7_to_10_degrees_33_34_odd_part"
+      ],
+      "worked_items": [
+        "su_6_7_odd_part_by_harris",
+        "sp3_degree_29_odd_part",
+        "sp3_degrees_30_to_35_odd_part",
+        "sp_3_4_degrees_35_36_odd_part",
+        "sp_4n_plus_15_integral",
+        "so_degrees_28_29_odd_part",
+        "so_degrees_30_to_36_odd_part"
+      ]
+    },
+    {
+      "key": "c2_stable_adams",
+      "area": "rest",
+      "kind": "worked",
+      "title": "Stems over $C_2$ from the charts of Guillou and Isaksen",
+      "items": ["c2_stems_adams"]
+    },
+    {
+      "key": "c2_stable",
+      "area": "c2",
+      "kind": "own",
+      "title": "Stable, with an action of $C_2$",
+      "atlases": ["c2_stable"],
+      "worked_items": ["c2_stable_pi_15_12", "c2_stable_pi_16_12", "c2_stable_pi_17_12", "c2_stems_on_cells"]
+    },
+    {
+      "key": "c2_unstable",
+      "area": "c2",
+      "kind": "own",
+      "title": "Unstable, with an action of $C_2$",
+      "atlases": ["c2_unstable"],
+      "worked_items": [
+        "c2_degree_fixed_circle",
+        "c2_unstable_split_groups",
+        "c2_unstable_projective_groups",
+        "c2_unstable_above_groups"
+      ]
+    },
+    {
+      "key": "motivic_spheres",
+      "area": "motivic",
+      "kind": "own",
+      "title": "Motivic spheres",
+      "atlases": ["motivic_unstable"],
+      "worked_items": ["fasel_first_stem_p1_wedge_2"]
+    },
+    {
+      "key": "motivic_groups",
+      "area": "motivic",
+      "kind": "own",
+      "title": "Split groups",
+      "atlases": ["motivic_sl", "motivic_sp", "motivic_spin", "motivic_exceptional"],
+      "worked_items": [
+        "msl_first_unstable_odd_away_from_2",
+        "msp_4_first_unstable_high_witt",
+        "mspin_first_unstable_contracted_odd",
+        "mspin_first_unstable_contracted_odd_high",
+        "mspin_first_unstable_contracted_odd_z",
+        "mspin_7_9_pi3",
+        "mspin_7_pi3_witt",
+        "mexc_pi2",
+        "mexc_pi2_contracted"
+      ]
+    },
+    {
+      "key": "motivic_away",
+      "area": "motivic",
+      "kind": "worked",
+      "title": "Away from small primes (unverified)",
+      "items": [
+        "s32_away_from_2_char0",
+        "s32_away_from_6_char0",
+        "s32_away_from_6_char_p",
+        "msl_away_from_2_char0",
+        "msl_away_from_6_char0",
+        "msl_away_from_6_char_p",
+        "msp_away_from_6_char0",
+        "mspin_away_from_6_char0",
+        "mexc_g2_away_from_2_char0",
+        "mexc_away_from_6_char0",
+        "mexc_away_from_6_char_p",
+        "mexc_e8_away_from_30_char_p"
+      ]
+    },
+    {
+      "key": "motivic_stems",
+      "area": "motivic",
+      "kind": "worked",
+      "title": "Motivic stable stems over $\\mathbb{C}$",
+      "atlases": ["motivic_stable"]
+    },
+    {
+      "key": "assembled_spheres",
+      "area": "rest",
+      "kind": "worked",
+      "title": "Spheres and tmf",
+      "items": ["integral_unstable_stems_23_24", "integral_unstable_stems_25_31", "tmf_integral"]
+    },
+    {
+      "key": "assembled_lie",
+      "area": "rest",
+      "kind": "worked",
+      "title": "Classical and exceptional groups",
+      "items": [
+        "g2_degree_25",
+        "g2_degrees_26_28_integral",
+        "e6_integral_from_primary_parts",
+        "e7_integral_from_primary_parts",
+        "e8_integral_from_primary_parts",
+        "mimura_nishida_toda_1977_e7_p_geq_5",
+        "mimura_nishida_toda_1977_e8_p_geq_7",
+        "su_2n_plus_9_from_next",
+        "su_5_6_degrees_20_to_22_integral",
+        "oka_1969_su_5_odd_part",
+        "su3_degrees_28_to_36_integral",
+        "su4_degree_28_integral",
+        "su4_degree_29_integral",
+        "su4_degrees_30_to_36_integral",
+        "sp2_degree_28_integral",
+        "sp2_degree_29_integral",
+        "sp2_degrees_30_to_36_integral",
+        "sp_4n_plus_13_integral",
+        "hirato_kachi_mukai_2006_so",
+        "so_degrees_26_to_29_integral",
+        "mahowald_1967_so_metastable",
+        "so_metastable_stunted_projective"
+      ]
+    },
+    {
+      "key": "assembled_real",
+      "area": "rest",
+      "kind": "worked",
+      "title": "Stems over $\\mathbb{R}$, carried over from $C_2$",
+      "items": ["r_stems_by_realization", "r_stems_12_13_by_realization"]
+    },
+    {
+      "key": "small_real",
+      "area": "rest",
+      "kind": "worked",
+      "title": "Stems over $\\mathbb{R}$ that Belmont and Isaksen determine, and their images over $C_2$",
+      "items": ["r_stems_adams_8_11", "r_stems_adams_further", "c2_stems_adams_8_11"]
+    },
+    {
+      "key": "small_involution",
+      "area": "rest",
+      "kind": "worked",
+      "title": "The groups with an involution",
+      "atlases": ["c2_su", "c2_spin", "c2_sp", "c2_exceptional"]
+    },
+    {
+      "key": "small_motivic",
+      "area": "rest",
+      "kind": "worked",
+      "title": "Motivic values",
+      "items": [
+        "motivic_stable_pi_15_8_r",
+        "gm_smash_discrete_vanishing",
+        "gm_smash_higher_contractions",
+        "pi1_s1_gm_far_contractions_odd",
+        "kmxz_ko_image_z2_r",
+        "kmxz_ko_image_z2_squared_r",
+        "dugger_isaksen_r_motivic_negative_stems",
+        "msp_first_unstable_contracted",
+        "mexc_g2_pi2_weight_1",
+        "mexc_g2_pi2_weight_1_rondigs",
+        "mexc_g2_pi2_contracted",
+        "mspin_stable",
+        "mspin_stable_contracted",
+        "mspin_stable_weight_gw",
+        "mspin_stable_weight_z2",
+        "mspin_stable_weight_z",
+        "mspin_stable_weight_zero",
+        "mspin_stable_witt",
+        "mspin_stable_witt_zero",
+        "mspin_first_unstable",
+        "mspin_first_unstable_contracted",
+        "mspin_first_unstable_witt",
+        "mspin_first_unstable_witt_extension",
+        "mspin_first_unstable_weight_m",
+        "mspin_first_unstable_witt_mod_2",
+        "kq_gw_shift",
+        "kq_witt_shift",
+        "kq_first_line_mu2",
+        "kq_first_line_weight_zero",
+        "kgl_c_even",
+        "kq_z_shift",
+        "kgl_zero_line_negative",
+        "kgl_weights_minus_one_two",
+        "kgl_fq_odd_negative",
+        "kgl_c_even_negative"
+      ]
+    }
   ]
 }

@@ -53,7 +53,7 @@ Konrad Völkel, who is responsible for the atlas, decided what is here, except w
 - **The stable stems after 90** (`proofs/stems-push.md` §§18 to 21). Entered as concluded here: the group in stem 105, a $\mathbb{Z}/4$ in 106, short lists for 95, 98 and 101; and as ranges those from the weight rule for the stems 116, 119, 120 ($2^4$ to $2^7$), 127 and 128, with narrower ones in 112, 113, 121, 127 (from $2^{16}$) and 128 (from $2^9$).
 - **Corrections.** One that our own argument settles is marked as concluded by the atlas, not as open: in the end Lean shows what is true.
 - **The page of new results** opens with a large caveat: not refereed, no claim of originality, only an indicator for researchers of what to look at more closely (SPEC §9.18).
-- **The groups over ℝ with $s-w\leq11$ are not new.** Belmont and Isaksen determine them by charts and tables, so our lists of them, and their images over $C_2$, stand under "What we do not count".
+- **New results are sorted in three classes** (SPEC §9.18): stated in a source; worked out from the literature, in a section of its own and not called new; computed or derived by the atlas, the only one called new. A doubtful case gets the weaker class. What a specialist reads off a chart is not a new result.
 - **Long computations** may run, one at a time.
 
 ## 3. How values are recorded and shown

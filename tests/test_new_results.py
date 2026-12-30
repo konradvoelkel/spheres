@@ -6,9 +6,10 @@ import json
 from collections import Counter
 from typing import Any
 
+import yaml
 from conftest import ROOT, real_plain
 
-KINDS = {"own", "order", "assembled", "small", "elsewhere"}
+KINDS = {"own", "order", "worked", "elsewhere"}
 GROUPS: list[dict[str, Any]] = json.loads(
     (ROOT / "web/content/new-results.json").read_text(encoding="utf-8")
 )["groups"]
@@ -45,3 +46,40 @@ def test_the_groups_are_on_the_page() -> None:
         if g["kind"] in ("own", "order"):
             assert f"{{{{list_{g['key']}}}}}" in PAGE, g["key"]
     assert "list_elsewhere" not in PAGE
+
+
+def test_the_baer_groups_that_are_worked_out() -> None:
+    """The class 2 cells of this group are those of S^2 and S^3, which Table 4.2 of 1967 does not have."""
+    group = next(g for g in GROUPS if g["key"] == "baer")
+    atlas = yaml.load(
+        (ROOT / "data" / "atlas.yaml").read_text(), Loader=yaml.CSafeLoader
+    )
+    tables = {t["id"]: t for t in atlas["tables"]}
+    cells = {
+        (c["target"]["n"], c["source"]["i"])
+        for i in group["items"]
+        if i in tables
+        for c in tables[i]["cells"]
+        if c["target"]["n"] in (2, 3)
+    }
+    assert len(cells) == group["worked"]
+
+
+def test_the_near_stable_groups_by_the_memoir() -> None:
+    """The counts of this group are those of the comparison with Mahowald's tables, cell by cell."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts" / "tables"))
+    import mahowald_metastable_comparison as memoir
+
+    atlas = yaml.load(
+        (ROOT / "data" / "atlas.yaml").read_text(), Loader=yaml.CSafeLoader
+    )
+    group = next(g for g in GROUPS if g["key"] == "near")
+    found = memoir.classify(atlas)
+    printed = memoir.PRINTED_IN_TABLE_4_2
+    assert len(found) == 463
+    assert all(found[n, s] == "outside" for n, s in printed)
+    assert len(memoir.worked_out(atlas)) == group["worked"]
+    assert len(printed) == sum(group["printed"].values())
+    assert found[62, 79] == "outside"  # so it is counted as new

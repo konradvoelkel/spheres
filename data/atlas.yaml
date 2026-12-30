@@ -15260,6 +15260,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Bachmann–Hopkins (arXiv v3); Asok–Fasel, spheres (arXiv 1204.4538v3); Adams 1966 (scan of the journal; the values are quoted there from Toda’s tables); Déglise–Fasel (arXiv, HTML version). Used in the arXiv version, and not compared with a published one: Asok–Bachmann–Hopkins, Déglise–Fasel. The argument was written in one session and gone through step by step in another. The proof: `proofs/motivic-groups-proofs.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that the top one does not split for $n\equiv4\pmod8$.'
     added: '2026-12-26'
   - id: msl_second_unstable_w0_3_mod_4
     atlas: motivic_sl
@@ -15728,6 +15729,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-27'
 
   - id: msl_second_unstable_wm1_even_not_8
@@ -15793,6 +15795,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-27'
 
   - id: msl_second_unstable_wm2_even_not_8
@@ -15924,6 +15927,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-27'
 
   - id: msl_second_unstable_wm1_5_mod_8
@@ -15989,6 +15993,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-27'
 
   - id: msl_second_unstable_wm2_5_mod_8
@@ -17130,6 +17135,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-27'
 
   - id: msp_second_unstable_even_wm2
@@ -17195,6 +17201,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-27'
 
   - id: msp_second_unstable_even_wm3
@@ -17260,6 +17267,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-27'
 
   - id: msp_second_unstable_odd_wm1
@@ -17325,6 +17333,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-27'
 
   - id: msp_second_unstable_odd_wm2
@@ -17390,6 +17399,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-27'
 
   - id: msp_second_unstable_odd_wm3
@@ -17455,6 +17465,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-27'
 
   - id: msp_second_unstable_even_wm4
@@ -19100,6 +19111,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-e6-f4-next.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split, nor the generators $\lambda$, $\kappa$ and their relations.'
     added: '2026-12-28'
 
   - id: mexc_f4_pi5_weight_3
@@ -19164,6 +19176,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-e6-f4-next.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-28'
 
   - id: mexc_f4_pi5_weight_4
@@ -19953,6 +19966,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-exceptional-lower.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-27'
     localization:
       kind: inversion
@@ -20235,6 +20249,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-exceptional-lower.md`. That the extension does not split: `proofs/motivic-groups-spin-second.md`, §9 (2026-12-28).'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split, nor that the whole sheaf is also the direct sum of $\mathbf{GW}$ and the kernel of the map to it.'
     added: '2026-12-27'
 
   - id: mspin_7_9_pi4_weight_4
@@ -20293,6 +20308,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-exceptional-lower.md`. That the extension does not split: `proofs/motivic-groups-spin-second.md`, §9 (2026-12-28).'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split, nor that the whole sheaf is also the direct sum of $\mathbf{GW}$ and the kernel of the map to it.'
     added: '2026-12-27'
 
   - id: mspin_7_9_pi4_weight_5
@@ -20630,6 +20646,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-exceptional-lower.md`. That the extension does not split: `proofs/motivic-groups-spin-second.md`, §9 (2026-12-28).'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split, nor that the whole sheaf is also the direct sum of $\mathbf{GW}$ and the kernel of the map to it.'
     added: '2026-12-27'
 
   - id: mspin_unstable_odd_rank_even_m
@@ -21105,6 +21122,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-spin.md`. The splitting of the last extension: `proofs/motivic-groups-spin.md`, §7 (2026-12-28), written in one session of Claude and gone through in another.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-27'
   - id: mspin_unstable_odd_m_weight_m
     atlas: motivic_spin
@@ -21904,6 +21922,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-spin-second.md`. The splitting of the last extension: §9 there (2026-12-28), written later in the same session and gone through by the other.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-28'
   - id: mspin_second_unstable_odd_rank_3_mod_4_wm1
     atlas: motivic_spin
@@ -21972,6 +21991,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-spin-second.md`. The splitting of the last extension: §9 there (2026-12-28), written later in the same session and gone through by the other.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-28'
   - id: mspin_second_unstable_odd_rank_3_mod_4_w0
     atlas: motivic_spin
@@ -22040,6 +22060,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-spin-second.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-28'
   - id: mspin_second_unstable_odd_rank_3_mod_4_w1
     atlas: motivic_spin
@@ -22530,6 +22551,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-spin-second.md`. The splitting of the last extension: §9 there (2026-12-28), written later in the same session and gone through by the other.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-28'
   - id: mspin_second_unstable_even_rank_0_mod_4_w0
     atlas: motivic_spin
@@ -22598,6 +22620,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-spin-second.md`. The splitting of the last extension: §9 there (2026-12-28), written later in the same session and gone through by the other.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-28'
   - id: mspin_second_unstable_even_rank_0_mod_4_w1
     atlas: motivic_spin
@@ -23232,6 +23255,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-spin-second.md`. The splitting of the last extension: §9 there (2026-12-28), written later in the same session and gone through by the other.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-28'
   - id: mspin_second_unstable_even_rank_6_w0
     atlas: motivic_spin
@@ -23303,6 +23327,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-spin-second.md`. The splitting of the last extension: §9 there (2026-12-28), written later in the same session and gone through by the other.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-28'
   - id: mspin_second_unstable_even_rank_6_w1
     atlas: motivic_spin
@@ -23374,6 +23399,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-28'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-spin-second.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-28'
   - id: mspin_second_unstable_even_rank_6_w2
     atlas: motivic_spin
@@ -24688,6 +24714,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-metastable.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-26'
   - id: msl_third_unstable_w2_2_mod_4
     atlas: motivic_sl
@@ -25048,6 +25075,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through in another, which found an error in one case, corrected since; no mathematician has read it. The proof: `proofs/motivic-groups-next-weight.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-26'
 
   - id: msl_third_unstable_w0_0_mod_4
@@ -25340,6 +25368,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-next-weight.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-26'
 
   - id: msl_third_unstable_wm1_4_mod_8
@@ -25424,6 +25453,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-next-weight.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-26'
 
   - id: msl_third_unstable_wm1_2_mod_4
@@ -25508,6 +25538,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-next-weight.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-26'
 
   - id: msl_third_unstable_wm1_5_mod_8
@@ -25592,6 +25623,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-next-weight.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-26'
 
   - id: msl_third_unstable_wm1_7_mod_8
@@ -25676,6 +25708,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-next-weight.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-26'
 
   - id: msl_third_unstable_wm2_4_mod_8
@@ -25744,6 +25777,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-27'
 
   - id: msl_third_unstable_wm2_2_mod_4
@@ -25812,6 +25846,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-27'
 
   - id: msl_third_unstable_wm2_5_mod_8
@@ -25880,6 +25915,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-27'
 
   - id: msl_third_unstable_wm2_7_mod_8
@@ -25948,6 +25984,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-27'
 
   - id: msl_third_unstable_wm3_4_mod_8
@@ -26758,6 +26795,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-next-weight.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split, nor that $(\mathbb{Z}/2)^2$ is a direct summand of the whole.'
     added: '2026-12-26'
   - id: msp_third_unstable_even_w1
     atlas: motivic_sp
@@ -27058,6 +27096,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-27'
 
   - id: msp_third_unstable_odd_wm2
@@ -27126,6 +27165,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-27'
 
   - id: msp_third_unstable_even_wm2
@@ -27194,6 +27234,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-27'
 
   - id: msp_third_unstable_odd_wm3
@@ -27330,6 +27371,7 @@ families:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-27'
 
   - id: msp_second_unstable_even_wm5
@@ -27401,6 +27443,7 @@ families:
       by: claude-sonnet-5-6
       date: '2026-12-29'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
 
   - id: msp_second_unstable_odd_wm5
@@ -27472,6 +27515,7 @@ families:
       by: claude-sonnet-5-6
       date: '2026-12-29'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
 
   - id: msp_third_unstable_even_wm4
@@ -27543,6 +27587,7 @@ families:
       by: claude-sonnet-5-6
       date: '2026-12-29'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
 
   - id: msp_third_unstable_odd_wm4
@@ -27614,6 +27659,7 @@ families:
       by: claude-sonnet-5-6
       date: '2026-12-29'
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
 
   - id: msp_6_third_unstable_high
@@ -30304,6 +30350,7 @@ families:
       date: '2026-12-22'
       note: >-
         Theorem C read on the page image of p. 3 and in the text layer. The proofs (§§7–8) were not read; single-author preprint whose methods section names ChatGPT for arguments and drafting.
+    lean_weaker: 'It gives the exact sequence, not that it does not split, nor the order of the extension class.'
     added: '2026-12-22'
   - id: pi2_sl2_contraction_3
     atlas: motivic_unstable
@@ -64023,6 +64070,7 @@ entries:
         its proof (Sections 7–8) not read. That $\mathbf{GW}^2_3$ is the atlas's $\mathbf{K}^{\mathrm{Sp}}_3$ is the standard
         identification of symplectic K-theory with the 2-shifted Grothendieck–Witt sheaf.
     lean: {status: none}
+    lean_weaker: 'It gives the extension, not that it does not split.'
     added: 2026-12-04
   - id: spec_z_pi_2_2_of_s_3_2
     atlas: motivic_unstable
@@ -64361,6 +64409,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-27'
 
   - id: pi_4_s_3_2_weight_1
@@ -64495,6 +64544,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-27'
 
   - id: pi_5_3_of_s_3_2_c
@@ -64695,6 +64745,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in others; no mathematician has read it. The proof: `proofs/motivic-groups-lower-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-27'
 
   - id: pi_6_4_of_s_3_2_c
@@ -67305,6 +67356,7 @@ entries:
         it agrees with Röndigs. Computed with the motivic Adams–Novikov spectral sequence one prime at a time and
         arithmetic fracture; the atlas has no technique entry for the motivic Adams–Novikov spectral sequence.
     lean: {status: none}
+    lean_weaker: 'It gives the short exact sequence only: not which subgroup and which map they are, not that the summand $\mathbb{Z}/2$ of $\eta_s$ splits, and not the relation.'
     added: '2026-12-04'
     localization: {kind: inversion, at: char}
   - id: motivic_stable_pi_1_0_low_dim_2_complete
@@ -72434,6 +72486,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
   - id: msp_8_pi10_weight_0
     atlas: motivic_sp
@@ -72503,6 +72556,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
   - id: msp_8_pi9_weight_1
     atlas: motivic_sp
@@ -72572,6 +72626,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
   - id: msp_8_pi10_weight_1
     atlas: motivic_sp
@@ -72641,6 +72696,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
   - id: msp_8_pi9_weight_2
     atlas: motivic_sp
@@ -72710,6 +72766,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
   - id: msp_8_pi10_weight_2
     atlas: motivic_sp
@@ -72779,6 +72836,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
   - id: msp_8_pi9_weight_3
     atlas: motivic_sp
@@ -72848,6 +72906,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
   - id: msp_8_pi10_weight_3
     atlas: motivic_sp
@@ -72917,6 +72976,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
   - id: msp_8_pi9_weight_4
     atlas: motivic_sp
@@ -72986,6 +73046,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
   - id: msp_8_pi10_weight_4
     atlas: motivic_sp
@@ -73055,6 +73116,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
   - id: msp_8_pi10_weight_5
     atlas: motivic_sp
@@ -73124,6 +73186,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators in earlier sessions (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through by another; no mathematician has read it. The proof: `proofs/motivic-groups-sp-all-weights.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives extensions with the named layers, not that they do not split.'
     added: '2026-12-29'
 
   - id: mspin_4_pi2
@@ -73489,6 +73552,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-exceptional-lower.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-27'
 
   - id: mexc_g2_pi4_integral_weight_2
@@ -73561,6 +73625,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-exceptional-lower.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-27'
 
   - id: mexc_g2_pi3_weight_3
@@ -73726,6 +73791,7 @@ entries:
       note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-exceptional-lower.md`.'
     lean:
       status: none
+    lean_weaker: 'It gives an extension with the named layers, not that it does not split.'
     added: '2026-12-27'
 
   - id: mexc_g2_pi3_weight_4
@@ -81621,7 +81687,7 @@ errata:
     added: '2026-12-30'
   - id: mahowald_1967_table_4_1_extensions
     kind: error
-    title: 'Mahowald 1967, Table 4.1: $k=15$, $n\equiv5,13$; $k=11$, $n\equiv12$; $k=14$, $n\equiv2$ (16)'
+    title: 'Mahowald 1967, Table 4.1: $k=15$, $n\equiv5,13$; $k=11$, $n\equiv12$; $k=14$, $n\equiv2$ (16); $k=18$, $n\equiv30$ (32)'
     statement: >-
       Table 4.1 gives the 2-primary part of $\pi_{n+k}(P_n)$. **(a)** For $k=15$ and $n\equiv5$, $13$ mod $16$ it prints $(\mathbb{Z}/2)^4$. But for odd $n$ the two lowest cells form a Moore space $M=S^n\cup_2e^{n+1}$, where $2$ is the composite $M\to S^{n+1}\xrightarrow{\eta}S^n\to M$. As $2\kappa=0$, there is a $\tilde\kappa\in\pi_{n+15}(M)$ over $\kappa$, and $2\tilde\kappa=i\eta\kappa$. This is not zero in $P_n$ for these $n$. For $n=21$ the group is $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$, of the printed order.
 
@@ -81630,14 +81696,18 @@ errata:
 
 
       **(c)** For $k=14$ and $n\equiv2$ it prints $(\mathbb{Z}/2)^2$. For $n=18$ the sequence $\pi^s_{14}\to\pi_{32}(P_{18})\to\pi_{32}(P_{19})\to\pi^s_{13}$ has $\pi^s_{13}=0$ at $2$, $\pi_{32}(P_{19})=\mathbb{Z}/2$, as printed and as we compute it, and $\pi^s_{14}=(\mathbb{Z}/2)^2$, generated by $\sigma^2$ and $\kappa$. The first map is injective: in the Adams spectral sequence no differential reaches the images of $h_3^2$ and $d_0$. So the order is $2^3$, and the group is $(\mathbb{Z}/2)^3$.
+
+
+      **(d)** For $k=18$ and $n\equiv14$ it prints $\mathbb{Z}/2\oplus\mathbb{Z}/4$. For $n\equiv30$ mod $32$ the group is $\mathbb{Z}/8$: there is a tower $a$, $h_0a$, $h_0^2a$ in $\mathrm{Ext}$, $a$ is a permanent cycle, and nothing else in the stem survives (`proofs/unstable-groups.md`, §16). Nothing is said here about $n\equiv14$ mod $32$.
     sources:
       - ref: Mahowald1967Metastable
-        locator: Table 4.1 (pp. 6–7), row $k=15$, columns $5$ and $13$; row $k=11$, column $12$; row $k=14$, column $2$
+        locator: Table 4.1 (pp. 6–7), row $k=15$, columns $5$ and $13$; row $k=11$, column $12$; row $k=14$, column $2$; row $k=18$, column $14$
         says: the printed groups
       - ref: Mahowald1967Metastable
         locator: §4 (pp. 5, 12)
         says: how to read the table; not all group extensions are settled
     about:
+      - {atlas: classical_unstable, target: {n: 62}, source: {i: 141}}
       - {atlas: classical_so, target: {n: 21}, source: {i: 35}}
       - {atlas: classical_so, target: {n: 18}, source: {i: 31}}
       - {atlas: c2_stable, source: {s: 15, w: 11}}
@@ -81655,7 +81725,7 @@ errata:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-27'
-      note: The table read on the rendered pages of a scan. The two equivariant groups are the atlas's (`gi_c2_stable_stems`, `araki_iriye_wide_stems`), read there earlier. Tests for (a) and (c) in `tests/test_stunted_projective.py`; (b) is a run of the same program for $15\leq n\leq42$. A second reader, also Claude, read the three entries on the page again and confirmed the Ext groups for $n=13$, $18$, $21$, $28$ and $29$ by another program.
+      note: The table read on the rendered pages of a scan. The two equivariant groups are the atlas's (`gi_c2_stable_stems`, `araki_iriye_wide_stems`), read there earlier. Tests for (a) and (c) in `tests/test_stunted_projective.py`; (b) is a run of the same program for $15\leq n\leq42$; (d) rests on `test_the_d3_at_62_79` and a proof with a second reader, also Claude. A second reader, also Claude, read the three entries on the page again and confirmed the Ext groups for $n=13$, $18$, $21$, $28$ and $29$ by another program.
     added: '2026-12-27'
   - id: iriye_1982_theorem_1_9_x
     kind: misprint

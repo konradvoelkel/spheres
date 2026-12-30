@@ -437,3 +437,26 @@ def test_step_28_larger_n() -> None:
             assert page(c, name, k) == page(
                 P.computation(), name.replace("41", "25"), k
             )
+
+
+def test_the_d3_at_62_79() -> None:
+    """proofs/unstable-groups.md §16: the facts of Ext behind d3(a) = 0 in degree 18 of P_30 and P_62."""
+    ext = P.Ext()
+    iota = ext.product("30", (18, 2))[0, 0]  # h2h4 times the bottom class
+    h0 = ext.product("30", (0, 1))
+    p = ext.map("p 30", "30", "S")
+    # a matrix has one column for each basis class of its degree
+    assert iota == [1]  # h0 a = iota(h2h4)
+    assert h0[18, 1] == [1]
+    assert h0[18, 2] == [2]  # h0^2 a is the second class of (18, 3)
+    assert p[18, 1] == [1]
+    assert h0[17, 4] == [1, 2]  # injective
+    assert p[17, 4] == [1, 0]  # b is the second class
+    assert p[18, 3] == [3, 2]  # y, the first class, has f0 in its image
+    assert p[17, 5] == [1, 0]  # so p(h0 b) = 0
+    assert h0[17, 3] == [2]  # h0 z = b
+    # h0^k b is not 0 up to k = 5
+    assert h0[17, 5] == [1, 2]
+    assert h0[17, 6] == [0, 1]
+    assert h0[17, 7] == h0[17, 8] == [1]
+    assert not ext.dims["30"].get((19, 0)) and not ext.dims["30"].get((19, 1))

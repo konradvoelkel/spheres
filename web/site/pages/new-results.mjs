@@ -51,8 +51,22 @@ const left = (key, why) => Object.values(SORTED.find((g) => g.key === key)?.[why
 for (const g of SORTED)
   for (const id of Object.keys({ ...g.combined, ...g.printed }))
     if (placeOf.get(id) !== g.key) fail(`${id} is not in the group ${g.key}`);
-const n = (key) => fmtN(count(inGroups(key)) - left(key, "combined") - left(key, "printed"));
+// cells of a group that are worked out from the literature (class 2) and so are not called new
+const group = (key) => SORTED.find((g) => g.key === key) ?? fail(`no group ${key}`);
+const workedItems = (key) => (group(key).worked_items ?? []).map((id) => item(id));
+for (const g of SORTED)
+  for (const id of g.worked_items ?? [])
+    if (placeOf.get(id) !== g.key && defaultOf.get(byId.get(id)?.atlas) !== g.key)
+      fail(`${id} is not in the group ${g.key}`);
+const workedIn = (g) =>
+  g.kind === "worked"
+    ? count(members.get(g.key)) - left(g.key, "printed")
+    : (g.worked ?? 0) + count(workedItems(g.key)) + left(g.key, "combined");
+const newIn = (key) => count(inGroups(key)) - left(key, "printed") - workedIn(group(key));
+const n = (key) => fmtN(newIn(key));
 const item = (id) => byId.get(id) ?? fail(`no item ${id}`);
+const newItems = (...keys) =>
+  keys.flatMap((k) => inGroups(k).filter((x) => !(SORTED.find((g) => g.key === k).worked_items ?? []).includes(x.id)));
 
 const same = (a, b) => Object.keys(b).every((k) => a?.[k] === b[k]);
 /** The value of one cell of a table, as LaTeX. */
@@ -75,6 +89,8 @@ if (
   fail(
     `the stems are now ${wholeStems}; at 2 ${atTwo.map((x) => x.coords.k)}; open ${open.map((x) => x.coords.k)}. Rewrite the page`,
   );
+const workedStems = new Set(workedItems("stems").map((x) => x.coords?.k ?? x.source.k));
+const newStems = wholeStems.filter((k) => !workedStems.has(k));
 const gap = [...STEM_CELLS.keys()].sort((a, b) => a - b).find((k) => k > 90 && !whole.has(k));
 const runs = (ks) => {
   const out = [];
@@ -84,7 +100,7 @@ const runs = (ks) => {
 };
 const stemsTable =
   '<div class="tablewrap"><table><thead><tr><th scope="col">Stem</th><th scope="col">Group</th></tr></thead><tbody>' +
-  wholeStems
+  newStems
     .map(
       (k) =>
         `<tr><td><a href="${stemUrl(k)}">${k}</a></td><td>${inline(`$${whole.get(k).value.latex}$`, PATH)}</td></tr>`,
@@ -96,7 +112,8 @@ const stemsTable =
 const itemRow = (x) => `<li>${itemLink(x.id)}${isTable.has(x.id) ? `: ${plural(x.cells.length, "group")}` : ""}</li>`;
 const list = (key) => {
   const g = SORTED.find((x) => x.key === key) ?? fail(`no group ${key}`);
-  const items = members.get(key);
+  const worked = new Set(g.worked_items ?? []);
+  const items = members.get(key).filter((x) => !worked.has(x.id));
   return foldRow({
     id: `list-${key.replaceAll("_", "-")}`,
     title: `The entries: ${inline(g.title, PATH)}`,
@@ -152,7 +169,7 @@ const own = SORTED.filter((g) => g.kind === "own" || g.kind === "order").flatMap
 const proved = own.filter((x) => leanProved(x.id)).length;
 
 const ids = (re) => [...OURS].filter((x) => re.test(x.id) && !replaced.has(x.id));
-const rest = SORTED.filter((g) => g.kind === "assembled" || g.kind === "small");
+const rest = SORTED.filter((g) => g.kind === "worked");
 // Konrad, 2026-12-27: first on the page, and not to be overlooked
 const caveat =
   '<div class="caveat" role="note" aria-label="Caveat">' +
@@ -164,8 +181,10 @@ const caveat =
 
 const vars = {
   caveat: { html: caveat },
-  stems_n: wholeStems.length,
-  stems: runs(wholeStems),
+  stems_n: newStems.length,
+  stems: runs(newStems),
+  worked_stems: runs([...workedStems].sort((a, b) => a - b)),
+  worked_stems_n: workedStems.size,
   lists: "95 and 98",
   g85: whole.get(85).value.latex,
   gap,
@@ -187,28 +206,23 @@ const vars = {
   near_printed: left("near", "printed"),
   orders_printed: left("orders", "printed"),
   s4_50: cell("integral_unstable_stems_43_50", { n: 4 }, { i: 50 }),
-  s3_50: cell("integral_unstable_stems_43_50", { n: 3 }, { i: 50 }),
   s63_125: cell("near_stable_groups_stems_35_87", { n: 63 }, { i: 125 }),
-  s81_170: cell("metastable_groups_stems_51_89", { n: 81 }, { i: 170 }),
   s9_65: item("toda_pi_65_s_9_three_primary").value.latex,
   lie_n: n("lie"),
   sp3_29: cell("sp3_degree_29_two_part_order", { n: 3 }, { i: 29 }).includes("\\mathbb{Z}/8 \\oplus")
     ? "\\mathbb{Z}/72 \\oplus (\\mathbb{Z}/2)^{2}"
     : fail("the 2-primary part of pi_29(Sp(3)) changed. Rewrite the page"),
-  so_odd_n: count(inGroups("lie").filter((x) => x.atlas === "classical_so")) - left("lie", "combined"),
-  combined_n: left("lie", "combined"),
+  so_odd_n: count(item("so_7_to_10_degrees_33_34_odd_part")),
   f4_23: item("f4_degree_23").value?.latex ?? item("f4_degree_23").cells[0].value.latex,
   so_meta_n: count(item("so_metastable_stunted_projective")),
   su5_31: cell("su_5_6_degrees_31_35_odd_part", { n: 5 }, { i: 31 }),
-  c2u_n: fmtN(count(inGroups("c2_unstable").filter((x) => isTable.has(x.id)))), // without the family of the degrees
-  c2s_n: n("c2_stable"),
-  c2_23_16: cell("c2_stems_on_cells", {}, { s: 23, w: 16 }),
-  motivic_items: inGroups("motivic_groups", "motivic_spheres").length,
-  du_n: inGroups("motivic_groups", "motivic_spheres").filter((x) =>
+  c2u_n: n("c2_unstable"),
+  c2_15_8: item("c2_stable_pi_15_8").value.latex,
+  motivic_items: newItems("motivic_groups", "motivic_spheres").length,
+  du_n: newItems("motivic_groups", "motivic_spheres").filter((x) =>
     x.citations.some((c) => c.ref === "Du2026SheavesSimplicialDimensionOne"),
   ).length,
   away_n: inGroups("motivic_away").length,
-  cmot_n: count(ids(/^c_motivic_stems_/)),
   rmot_n: count(ids(/^r_stems_adams_(8_11|further)$/)), // not counted as new
   c2_real_n: count(item("c2_stems_adams_8_11")), // the same groups over C_2, not counted either
   ext_max: LARGE.tmax,
@@ -229,9 +243,21 @@ const vars = {
   lean: proved
     ? `${plural(proved, "item")} counted here ${proved === 1 ? "is" : "are"} proved in [Lean](/lean/), the others are not.`
     : "None of the values counted here is proved in [Lean](/lean/).",
-  unmarked_n: rest.flatMap((g) => members.get(g.key)).length,
+  worked_n: fmtN(SORTED.reduce((a, g) => a + workedIn(g), 0)),
+  near_worked: fmtN(group("near").worked),
+  baer_worked: group("baer").worked,
+  whole_worked: group("whole").worked,
+  three_worked: group("three").worked,
+  cmot_worked: fmtN(workedIn(group("motivic_stems"))),
+  c2s_worked: workedIn(group("c2_stable_adams")),
   int_n: fmtN(count(item("integral_unstable_stems_23_24"), item("integral_unstable_stems_25_31"))),
-  list_rest: { html: rest.map((g) => list(g.key)).join("") },
+  list_rest: {
+    html:
+      rest.map((g) => list(g.key)).join("") +
+      `<ul>${SORTED.flatMap((g) => workedItems(g.key))
+        .map(itemRow)
+        .join("")}</ul>`,
+  },
   lit_judged: fmtN(LIT_NUMBERS.judged),
   lit_read: fmtN(LIT_NUMBERS.read),
   lit_date: LIT_NUMBERS.as_of,
