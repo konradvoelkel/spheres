@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **New results in three classes:** what a specialist gets from the sources without a new idea now stands under "Worked out from the literature" and is not called new (2026-12-30).
 - **The motivic cells of the octonionic plane** now stand on the site, in [Hopf fibrations](https://spheres.konradvoelkel.com/notes/hopf-fibrations/#the-octonionic-plane-over-a-field) and among the new results (2026-12-30).
 - **The stable groups over ℝ no longer count as [new results](https://spheres.konradvoelkel.com/new-results/#what-we-do-not-count)**, nor do their 24 images over $C_2$: Belmont and Isaksen determine them for $s-w\leq11$ by charts and tables, we only wrote the groups out (2026-12-30).
 - **New results, near the stable range:** Mahowald's Tables 4.3 and 4.4 of 1967 state the form of most of these groups; the page said that we had found no source, and now says what our part is (2026-12-30).
