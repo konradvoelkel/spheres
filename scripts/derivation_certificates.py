@@ -356,6 +356,28 @@ def _nonzero(E: Engine, c: Candidate, at: str) -> Lemma:
     )
 
 
+def _zero_group(E: Engine, c: Candidate, at: str) -> Lemma:
+    _zero(c)
+    by = f"by at_numbers {c.origin_id} {at}"
+    if c.atlas == "classical_so":
+        n, i = c.target["n"], c.source["i"]
+        return Lemma(
+            f"so{n}_i{i}",
+            f"SOZero {n} {i}",
+            f"⟨inferInstance, {by}⟩",
+            c.origin_id,
+        )
+    # the stems: integers, negative ones among them
+    numbers = list(c.source.values())
+    args = " ".join(str(v) if v >= 0 else f"({v})" for v in numbers)
+    text = "_".join(
+        f"{k}{v}" if v >= 0 else f"{k}m{-v}" for k, v in c.source.items()
+    )
+    if c.atlas == "c2_stable":
+        return Lemma(f"c2_{text}", f"C2StableZero {args}", by, c.origin_id)
+    return Lemma(f"stem_{text}", f"StableZero {args}", by, c.origin_id)
+
+
 FAMILIES = (
     Family(
         ROOT / "lean/AtlasOfSpheres/Derived/OneElement.lean",
@@ -400,6 +422,25 @@ FAMILIES = (
         "nonzero groups over $`C_2`, and of $`\\operatorname{SO}(2)`",
         "`s4_2_a4_b2` is $`\\pi^{C_2}_{4,2}(S^{4,2})`, `so2_i1` is $`\\pi_1(\\operatorname{SO}(2))`",
         _nonzero,
+    ),
+    Family(
+        ROOT / "lean/AtlasOfSpheres/Derived/ZeroGroups.lean",
+        (
+            "c2_stable_negative_vanishing",
+            "classical_stable_vanishing",
+            "so2_circle_zero",
+        ),
+        (
+            "C2Stable.Rules",
+            "ClassicalSO.Rules",
+            "ClassicalStable.Rules",
+            "Theory.Derivations.ZeroGroups",
+        ),
+        "ZeroGroups",
+        "C2Stable ClassicalSO ClassicalStable",
+        "stems and groups of $`\\operatorname{SO}(2)` that are zero",
+        "`c2_sm12_wm9` is $`\\pi^{C_2}_{-12,-9} = 0`, `so2_i2` is $`\\pi_2(\\operatorname{SO}(2)) = 0`",
+        _zero_group,
     ),
 )
 
@@ -576,13 +617,18 @@ def render_vanishing(found: tuple[Vanishing, ...]) -> str:
     return f"{head}{body}\nend AtlasOfSpheres.Derivation.MotivicVanishing\n"
 
 
+def _lemma(x: Lemma) -> str:
+    head = f"\nlemma {x.name} : {x.claim} :="
+    if x.proof.startswith("by "):
+        return f"{head} by\n  {x.proof[3:]}\n"
+    return f"{head}\n  {x.proof}\n"
+
+
 def render_family(f: Family, found: tuple[Lemma, ...]) -> str:
     """The Lean file of one `Family`."""
     imports = "".join(f"import AtlasOfSpheres.{m}\n" for m in f.imports)
     items = ",\n".join(f"`{x}`" for x in sorted({x.item for x in found}))
-    body = "".join(
-        f"\nlemma {x.name} : {x.claim} :=\n  {x.proof}\n" for x in found
-    )
+    body = "".join(_lemma(x) for x in found)
     about = textwrap.fill(
         f"Each lemma is a statement of the atlas at its numbers, about {len(found)} cells on which the atlas shows what "
         f"that statement says: {f.text}. All statements used are proved, so no lemma rests on a `sorry`:",

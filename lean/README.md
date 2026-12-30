@@ -757,6 +757,7 @@ Values that no source states: the engine derives them from cited ones and writes
 | `SheafVanishing.lean` | The claim that a homotopy sheaf of a motivic sphere vanishes over every perfect field (`SheafClaim`); the lemmas about single cells are generated |
 | `OneElement.lean` | The claims that a $C_2$-equivariant homotopy set of a sphere, of $\operatorname{SU}(n)$ or $\operatorname{Sp}(n)$ has one element; the lemmas about single cells are generated |
 | `NonzeroValues.lean` | The claims that a group over $C_2$, or of $\operatorname{SO}(2)$, is a given group or the group of a classical sphere; the lemmas about single cells are generated |
+| `ZeroGroups.lean` | The claims that a stable stem (over $C_2$ or classical) or a group of $\operatorname{SO}(n)$ is zero; the lemmas about single cells are generated |
 
 ### `Theory/Conditional/`: stems and cells from named hypotheses
 
