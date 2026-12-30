@@ -63,3 +63,23 @@ def test_the_baer_groups_that_are_worked_out() -> None:
         if c["target"]["n"] in (2, 3)
     }
     assert len(cells) == group["worked"]
+
+
+def test_the_near_stable_groups_by_the_memoir() -> None:
+    """The counts of this group are those of the comparison with Mahowald's tables, cell by cell."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts" / "tables"))
+    import mahowald_metastable_comparison as memoir
+
+    atlas = yaml.load(
+        (ROOT / "data" / "atlas.yaml").read_text(), Loader=yaml.CSafeLoader
+    )
+    group = next(g for g in GROUPS if g["key"] == "near")
+    found = memoir.classify(atlas)
+    printed = memoir.PRINTED_IN_TABLE_4_2
+    assert len(found) == 463
+    assert all(found[n, s] == "outside" for n, s in printed)
+    assert len(memoir.worked_out(atlas)) == group["worked"]
+    assert len(printed) == sum(group["printed"].values())
+    assert found[62, 79] == "outside"  # so it is counted as new

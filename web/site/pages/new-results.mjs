@@ -49,7 +49,7 @@ const inGroups = (...keys) => keys.flatMap((k) => members.get(k) ?? fail(`no gro
 // cells that only combine published theorems, or that an older table already prints, are listed but not counted
 const left = (key, why) => Object.values(SORTED.find((g) => g.key === key)?.[why] ?? {}).reduce((a, b) => a + b, 0);
 for (const g of SORTED)
-  for (const id of Object.keys({ ...g.combined, ...g.printed, ...g.open }))
+  for (const id of Object.keys({ ...g.combined, ...g.printed }))
     if (placeOf.get(id) !== g.key) fail(`${id} is not in the group ${g.key}`);
 // cells of a group that are worked out from the literature (class 2) and so are not called new
 const group = (key) => SORTED.find((g) => g.key === key) ?? fail(`no group ${key}`);
@@ -62,7 +62,7 @@ const workedIn = (g) =>
   g.kind === "worked"
     ? count(members.get(g.key)) - left(g.key, "printed")
     : (g.worked ?? 0) + count(workedItems(g.key)) + left(g.key, "combined");
-const newIn = (key) => count(inGroups(key)) - left(key, "printed") - left(key, "open") - workedIn(group(key));
+const newIn = (key) => count(inGroups(key)) - left(key, "printed") - workedIn(group(key));
 const n = (key) => fmtN(newIn(key));
 const item = (id) => byId.get(id) ?? fail(`no item ${id}`);
 const newItems = (...keys) =>
