@@ -9543,6 +9543,42 @@ references:
     read: >-
       Read: pp. 99–100.
     proofs_unchecked: true
+  - id: Morisugi1986
+    type: article
+    authors: [Kaoru Morisugi]
+    title: Homotopy groups of symplectic groups and the quaternionic James numbers
+    year: 1986
+    venue: Osaka Journal of Mathematics
+    volume: '23'
+    pages: 867–880
+    contains: >-
+      The 2-primary component of $\pi_{4n-2}(\operatorname{Sp}(m))$, $m\leq3$, as $\mathbb{Z}/2^{d}$ plus the torsion of $\pi_{4n-1}(\operatorname{Sp}/\operatorname{Sp}(m))$ (Theorem I).
+    read: 'Read: pp. 867–869 and 877–878 on the rendered pages; the proofs not checked.'
+    proofs_unchecked: true
+  - id: HoveySadofsky1999
+    type: article
+    authors: [Mark Hovey, Hal Sadofsky]
+    title: Invertible spectra in the $E(n)$-local stable homotopy category
+    year: 1999
+    venue: Journal of the London Mathematical Society
+    volume: '60'
+    pages: 284–302
+    contains: >-
+      Two corrections to the statement of Theorem 8.15 of Ravenel's paper of 1984 (§6).
+    read: 'Read: §6, pp. 17–18 of the authors'' preprint, not the pages of the journal.'
+    proofs_unchecked: true
+  - id: MahowaldThompson1987
+    type: incollection
+    authors: [Mark Mahowald, Robert Thompson]
+    title: A commentary on “The image of J in the EHP sequence”
+    year: 1987
+    venue: Algebraic Topology (Seattle 1985), Lecture Notes in Mathematics
+    volume: '1286'
+    pages: 298–304
+    contains: >-
+      Completions of two arguments of Mahowald (1982), among them that of Theorem 1.5, which it restates.
+    read: 'Read: pp. 298 and 302–304; p. 303 on the rendered page. The proofs not checked.'
+    proofs_unchecked: true
   - id: Morisugi1987
     type: article
     authors: [Kaoru Morisugi]
@@ -52520,6 +52556,35 @@ tables:
     added: '2026-12-27'
     cells:
       - {target: {n: 3}, source: {i: 29}, value: {latex: '\mathbb{Z}/8 \oplus (\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+  - id: morisugi_1986_sp3_two_part_summands
+    atlas: classical_sp
+    title: 'Summands of $\pi_{30}(\operatorname{Sp}(3))$ and $\pi_{34}(\operatorname{Sp}(3))$ at 2 (Morisugi)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    statement: >-
+      The 2-primary component of $\pi_{30}(\operatorname{Sp}(3))$ has a direct summand $\mathbb{Z}/32$, and that of
+      $\pi_{34}(\operatorname{Sp}(3))$ a direct summand $\mathbb{Z}/16$. The other summand in each is the torsion of
+      $\pi_{31}$, $\pi_{35}$ of $\operatorname{Sp}/\operatorname{Sp}(3)$, which the paper does not compute. For $\pi_{30}$ it shows that this summand has exponent at most $8$. So neither group is determined.
+    sketch: >-
+      Theorem I for $m=3$ and $n=8$, $9$: $\pi_{4n-2}(\operatorname{Sp}(3))\cong\mathrm{Tor}(\pi_{4n-1}(\operatorname{Sp}/\operatorname{Sp}(3)))\oplus\mathbb{Z}/2^{d}$ at 2, with $d=5$ for even $n$ and $d=4$ for $n\equiv1$ mod $4$. The same formula for $m=2$, $3$ gives the order of the cyclic summand in the groups of the atlas in the degrees $4n-2$ that are smaller (for $n=7$, $\mathbb{Z}/128$ in $\pi_{26}(\operatorname{Sp}(3))$). Proposition 4.2, with $n=8$ and its $m=5$, gives $2^3\,\mathrm{Tor}(\pi_{31}(\operatorname{Sp}/\operatorname{Sp}(3));2)=0$; its $m$ does not reach $n=9$.
+    techniques: []
+    citations:
+      - {ref: Morisugi1986, locator: 'Theorem I, 0) and 2) (p. 868)', note: 'the summand and its order'}
+      - {ref: Morisugi1986, locator: 'Proposition 4.2 (p. 878)', note: 'exponent at most 8 of the other summand of π_30'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: >-
+        Theorem I and Proposition 4.2 read on the rendered pages; the value of $d_2(n,3)$ for $n\equiv3$ mod $8$ is misprinted in Theorem I as "mod 3". The proofs were not checked. A second instance of Claude read the pages and recomputed the values of $d_2$ (2026-12-30).
+    lean_weaker: 'It says only that each group contains the named one; that it is a direct summand is missing.'
+    added: '2026-12-30'
+    cells:
+      - {target: {n: 3}, source: {i: 30}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/32']}}}
+      - {target: {n: 3}, source: {i: 34}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/16']}}}
   - id: sp3_degrees_30_to_35_odd_part
     atlas: classical_sp
     title: 'The odd parts of $\pi_i(\operatorname{Sp}(3))$, $i=30,31,32,35$'
@@ -85317,6 +85382,43 @@ errata:
       note: >-
         Ravenel p. 393 read on the page image. The comparison with the stems 0 to 2 of the sphere is ours.
     added: '2026-12-26'
+  - id: ravenel_1984_8_15_pairing_kernel
+    kind: error
+    title: 'Ravenel 1984, Theorem 8.15(d): the pairing $\pi_{8s+3}\otimes\pi_{-8s-5}\to\pi_{-2}$ has kernel $\mathbb{Z}/4$, not $\mathbb{Z}/2$'
+    statement: >-
+      Theorem 8.15(d) says that for $p=2$ the multiplication $\pi_{8s+3}\otimes\pi_{-8s-5}\to\pi_{-2}$ of $L_1S^0$ has kernel $\mathbb{Z}/2$. Both factors are $\mathbb{Z}/8$. Hovey and Sadofsky say that the kernel is $\mathbb{Z}/4$; it follows from the relations of the $E_2$-term that they state without proof (p. 17 of the preprint).
+
+
+      A proof: in these degrees the factors are those of $L_{K(1)}S$, the fibre of $\psi^3-1$ on $KO$ completed at 2, and are
+      $\partial g$, $\partial h$ for generators $g$ of $\pi_{8s+4}KO$ and $h$ of $\pi_{-8s-4}KO$. The group $\pi_{-2}L_1S^0=\mathbb{Q}_2/\mathbb{Z}_2$ is
+      $\pi_{-1}(L_{K(1)}S;\mathbb{Q}_2/\mathbb{Z}_2)$ (with torsion coefficients the two localizations agree), and the product is $\partial g\cdot\tilde y$ for a $\tilde y$ whose Bockstein is $\partial h$; in $KO$ it is $h/8$
+      up to a unit. So the product is $\partial(gh/8)$. The generators of $KO$ in the degrees $\pm4$ mod $8$ have the product $4$ times a generator, so
+      $gh=\pm4$ and the product is $\partial(1/2)$, of order 2. The image of $\mathbb{Z}/8\otimes\mathbb{Z}/8\cong\mathbb{Z}/8$ is $\mathbb{Z}/2$. (In the degrees $8s-1$ and
+      $-8s-1$ the two generators of $KO$ multiply to a generator, and the pairing is one-to-one, as the theorem says.)
+    correction:
+      ref: Ravenel1984
+      place: 'Theorem 8.15(d) (p. 393)'
+      printed: '$\pi_{8s+3}\otimes\pi_{-8s-5}\to\pi_{-2}$ has kernel $\mathbb{Z}/2$'
+      correct: 'has kernel $\mathbb{Z}/4$'
+    sources:
+      - {ref: Ravenel1984, locator: 'Theorem 8.15(d) (p. 393)', says: '$\pi_{8s+3}\otimes\pi_{-8s-5}\to\pi_{-2}$ "has kernel $Z/2$"'}
+      - {ref: Ravenel1984, locator: 'Theorem 8.15(b) (p. 393)', says: '$\mathbb{Z}/8$ in the degrees $8s+3$ and $\mathbb{Q}/\mathbb{Z}_{(2)}$ in degree $-2$'}
+      - {ref: HoveySadofsky1999, locator: '§6 (p. 18 of the preprint)', says: 'the map "has kernel $\mathbf{Z}/4$, not $\mathbf{Z}/2$"'}
+    resolution:
+      state: resolved
+      text: >-
+        Concluded by the argument above, which agrees with Hovey and Sadofsky. Nobody has refereed it.
+      by:
+        - {ref: HoveySadofsky1999, locator: '§6 (p. 18 of the preprint)'}
+      basis: atlas
+    atlas_choice: 'None: no value of the atlas is taken from this sentence.'
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: >-
+        Ravenel p. 393 and Hovey–Sadofsky pp. 17–18 read on the rendered pages; the argument is ours. A second instance of Claude found $\mathbb{Z}/4$ by its own computation and checked the steps (2026-12-30).
+    added: '2026-12-30'
   - id: ravenel_1984_8_10_exponent_j
     kind: misprint
     title: 'Ravenel 1984, Theorem 8.10(b): the exponent $j$ in $\mathbb{Z}/(p^j)$ should be $k+1$'
@@ -86384,13 +86486,14 @@ errata:
       - {ref: Mahowald1982, locator: 'Theorem 7.10 (p. 99)', says: 'the cokernel of $\pi_j(S^0)\to J_j(P)$ is $\mathbb{Z}/2$ for $j\equiv4$ mod $8$ and for $j\equiv0$ mod $8$, $j\neq2^i$'}
       - {ref: Mahowald1982, locator: 'Theorem 7.18 (p. 106) and Proposition 7.19 (p. 108)', says: '7.18 has $j\geq2n+8$; by 7.19 the cokernel for $n\leq3$ is $\mathbb{Z}/2$ in one degree and zero in the others'}
       - {ref: Toda1962, locator: 'Ch. XIV, Tables I and II (pp. 186–187)', says: '$\pi_7(S^3)=\mathbb{Z}/2$ and $\pi_{23}(S^{11})=\mathbb{Z}/2$'}
+      - {ref: MahowaldThompson1987, locator: 'the discussion of Theorem 1.5 (p. 303)', says: 'restates it: the composite is surjective "if $j\geq2n+1$ and $j\not\equiv-2$ (8)"; what it proves there concerns $j\equiv-2$'}
     about:
       - {atlas: classical_unstable, target: {n: 3}, source: {i: 7}}
       - {atlas: classical_unstable, target: {n: 11}, source: {i: 23}}
     resolution:
       state: resolved
       text: >-
-        The two groups settle that the printed range is too large. Where it should begin is not settled: in all groups of odd spheres that the atlas has at 2, the group is large enough from $j=2n+3$ on; at $j=2n+2$ only $S^3$, $S^{11}$ and $S^{55}$ ($j=56$) have too small a group (`tests/test_su_v1_periodic.py`). The comparison is ours, and nobody has refereed it. As we read the printed end of the proof (p. 107), it reaches the $j$ for which some $k$ has $8k+2n+8\leq j\leq16k$, for $n\geq3$: on $S^7$ all $j\geq38$, on $S^9$ all $j\geq40$, with the condition of 7.18 if $j\equiv6$ mod 8. The author's correction of 1984 does not name the theorem.
+        The two groups settle that the printed range is too large. Where it should begin is not settled: in all groups of odd spheres that the atlas has at 2, the group is large enough from $j=2n+3$ on; at $j=2n+2$ only $S^3$, $S^{11}$ and $S^{55}$ ($j=56$) have too small a group (`tests/test_su_v1_periodic.py`). The comparison is ours, and nobody has refereed it. As we read the printed end of the proof (p. 107), it reaches the $j$ for which some $k$ has $8k+2n+8\leq j\leq16k$, for $n\geq3$: on $S^7$ all $j\geq38$, on $S^9$ all $j\geq40$, with the condition of 7.18 if $j\equiv6$ mod 8. The author's correction of 1984 does not name the theorem. The commentary of Mahowald and Thompson of 1987 restates the same range for the same composite, $\pi_{j+2n+1}(S^{2n+1})\to J_j(P^{2n})$, and does not notice these cases.
       by:
         - {ref: Toda1962, locator: 'Ch. XIV, Tables I and II (pp. 186–187)'}
       basis: atlas
