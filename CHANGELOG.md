@@ -5,7 +5,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
-- **New results, near the stable range:** Mahowald's Tables 4.3 and 4.4 of 1967 state the form of most of these groups; the page said that we had found no source. They are not yet compared one by one (2026-12-30).
+- **The stable groups over ℝ no longer count as [new results](https://spheres.konradvoelkel.com/new-results/#what-we-do-not-count)**, nor do their 24 images over $C_2$: Belmont and Isaksen determine them for $s-w\leq11$ by charts and tables, we only wrote the groups out (2026-12-30).
+- **New results, near the stable range:** Mahowald's Tables 4.3 and 4.4 of 1967 state the form of most of these groups; the page said that we had found no source, and now says what our part is (2026-12-30).
 - **One more correction**: Ravenel's Table A3.4 lists two dependent elements at 3 in stem 107 (2026-12-30).
 - **The correction to Miller 1981, Corollary 4.10, is wider**: the corollary fails at every odd prime, not only at 3 (2026-12-30).
 - **[New results](https://spheres.konradvoelkel.com/new-results/) was read a second time against its proofs**, by further instances of Claude. No group changed. Several sentences claimed more than the record allows (what Lean checks, which arguments had a second reader, how much of the $C_2$ stems an older table already has: at least 28 of 48, not 17) and are corrected; $\pi_{29}(\operatorname{Sp}(3))$ is now named there (2026-12-30).
