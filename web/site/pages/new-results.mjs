@@ -115,7 +115,7 @@ const NAMED = [
   ],
   [
     "thomeier_1966_4_2",
-    "Thomeier 1966: the second of two formulas for $\\pi_{8l+4}(S^{4l+2})$ fails in the stems 6, 14, 30 and 62",
+    "Thomeier 1966: the second of two formulas for $\\pi_{8l+4}(S^{4l+2})$ fails in the stems 6, 14, 30 and 62 (the last by a group of ours)",
   ],
   [
     "mimura_toda_1991_pi_23_e8",
@@ -131,7 +131,7 @@ const NAMED = [
   ],
   [
     "behrens_shah_thm_7_4_period",
-    "Behrens and Shah: the period of the $a$-torsion of the $C_2$-equivariant stems is too small in most stems up to 12",
+    "Behrens and Shah: the period of the $a$-torsion of the $C_2$-equivariant stems is too small in most stems up to 12; Bredon and Guillou and Isaksen state the right one",
   ],
   ["miller_1981_corollary_4_10", "Miller 1981: Corollary 4.10 fails at the prime 3"],
   [
@@ -178,6 +178,7 @@ const vars = {
   near_stems: "35 to 89",
   theta_n: fmtN(count(item("metastable_groups_stems_61_67"))),
   three_n: n("three"),
+  split_n: count(item("metastable_groups_by_splitting")),
   three_toda: left("three", "combined"),
   baer_printed: left("baer", "printed"),
   near_printed: left("near", "printed"),
@@ -188,6 +189,10 @@ const vars = {
   s81_170: cell("metastable_groups_stems_51_89", { n: 81 }, { i: 170 }),
   s9_65: item("toda_pi_65_s_9_three_primary").value.latex,
   lie_n: n("lie"),
+  sp3_29: cell("sp3_degree_29_two_part_order", { n: 3 }, { i: 29 }).includes("\\mathbb{Z}/8 \\oplus")
+    ? "\\mathbb{Z}/72 \\oplus (\\mathbb{Z}/2)^{2}"
+    : fail("the 2-primary part of pi_29(Sp(3)) changed. Rewrite the page"),
+  so_odd_n: count(inGroups("lie").filter((x) => x.atlas === "classical_so")) - left("lie", "combined"),
   combined_n: left("lie", "combined"),
   f4_23: item("f4_degree_23").value?.latex ?? item("f4_degree_23").cells[0].value.latex,
   so_meta_n: count(item("so_metastable_stunted_projective")),
