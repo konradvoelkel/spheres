@@ -41122,4 +41122,14 @@ theorem exact_orders_stems_34_50.n25_i67 :
   sorry
 -- ATLAS-STUB-END: exact_orders_stems_34_50.n25_i67
 
+-- ATLAS-STUB-BEGIN: exact_orders_stems_34_50.n14_i64  sha256:00265d25f645b4c9
+/-- Atlas table cell `exact_orders_stems_34_50.n14_i64`: Exact orders of open 2-primary groups in the stems 34 to 50.
+Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: ? (2-primary torsion of order 2^14); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/exact_orders_stems_34_50/). -/
+theorem exact_orders_stems_34_50.n14_i64 :
+    Nat.card (TensorProduct ℤ (Additive (SpherePi 14 64)) ℤ_[2]) = 2 ^ 14 := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: exact_orders_stems_34_50.n14_i64
+
 end AtlasOfSpheres.ClassicalUnstable
