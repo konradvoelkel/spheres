@@ -35,7 +35,7 @@ Lean checks only the last deduction: it [proves these groups from named hypothes
 
 {{list_stems}}
 
-**At the prime 3, stems 107 to 126.** Our table of the Adams–Novikov spectral sequence, with eight published differentials, leaves the 3-primary part $\mathbb{Z}/81\oplus\mathbb{Z}/3$ in stem 107, $\mathbb{Z}/3$ in 108 and 114, and $0$ in 124. In the other stems from 111 to 126 it gives upper bounds for the order. In stem 107 Ravenel's Table A3.4 lists one element more, which we think depends on the other. No second program computed all of the products that this uses, and no second reader has gone through the argument for stem 107.
+**At the prime 3, stems 107 to 126.** Our table of the Adams–Novikov spectral sequence, with eight published differentials, leaves the 3-primary part $\mathbb{Z}/81\oplus\mathbb{Z}/3$ in stem 107, $\mathbb{Z}/3$ in 108 and 114, and $0$ in 124. In the other stems from 111 to 126 it gives upper bounds for the order. In stem 107 Ravenel's Table A3.4 lists one element more, [which depends on the other](/corrections/ravenel_2003_table_a3_4_stem_107/). No second program computed all of the products that this uses, the argument for stem 107 had a second reading, which computed them again there.
 
 {{list_stems_three}}
 

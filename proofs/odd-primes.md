@@ -67,10 +67,11 @@ This is a test of $E_2$ and of the products, not a new proof of the differential
 is consistent with the products; at $p=3$ the sign of $d_5(x_{96})$ is forced by that of $d_5(\eta_3)$.
 
 **Stem 107 at $p=3$.** Table A3.4 (p. 369, read on the page image) lists two elements of order 3, $\gamma_2\beta_2$ and $\beta_2x_{81}$. Both have filtration at least 5. $E_2$ has $\mathbb Z/3$ in filtration 5, one in 13 and one in 17
-(Belmont–Wang's data have the same one class in filtration 5). The class in 13 is $\beta_1^5x_{57}$, and $d_5$ of it is $\beta_1^8\beta_2\neq0$; the class in 17 is $\alpha_1\beta_1^7\beta_{3/3}=\pm d_5(\beta_1^5\beta_4)$.
-So **coker $J$ at 3 in stem 107 has order at most 3**, and the two elements of the table are dependent (ours; it rests on $d_5(x_{57})$ and $d_5(\beta_4)$, Ravenel p. 280, and on the computed products).
-The class in filtration 5 is $\beta_2$ times a class of stem 81, filtration 3, where all classes are permanent by the same table, and nothing can hit it (a source would have filtration 0). So the order is 3. Theorem 7.5.3 ends before this stem. Wan uses the order $3^2$ from the table to conclude that the class in filtration 13
+(Belmont–Wang's data have the same one class in filtration 5). The class in 13 is $\beta_1^5\eta_1$ ($\eta_1$ in stem 57, Theorem 7.5.3), and $d_5$ of it is $\beta_1^8\beta_2\neq0$; the class in 17 is $\alpha_1\beta_1^7\beta_{3/3}=\pm d_5(\beta_1^5\beta_4)$.
+So **coker $J$ at 3 in stem 107 has order at most 3**, and the two elements of the table are dependent (ours; it rests on $d_5(\eta_1)$ and $d_5(\beta_4)$, Ravenel p. 280, and on the computed products).
+The class in filtration 5 is $\beta_2$ times a class of stem 81, filtration 3, which are permanent (the only possible target of a $d_5$ supports a $d_5$ itself, and $\beta_1^8$ is gone after $d_9$), and nothing can hit it (a source would have filtration 0). So the order is 3. Theorem 7.5.3 ends before this stem. Wan uses the order $3^2$ from the table to conclude that the class in filtration 13
 survives (v3, p. 10 f.); that step does not hold. Whether anything else there depends on it was not examined.
+A second reading (2026-12-30) confirmed the argument with a resolution of its own; the correction is entered (`ravenel_2003_table_a3_4_stem_107`).
 
 **Stem 101.** Table A3.4 has two elements of order 3, Theorem 7.5.3 leaves one of them out. The computation leaves $(\mathbb Z/3)^2$ there, all in filtration 7, and 3 in stem 100. Nakamura (1975, Table B) has $(\mathbb Z/3)^2$ too, and the atlas enters it from there.
 
@@ -109,14 +110,14 @@ Settled by this, as far as the inputs hold:
 2. **A page** `/ext/odd/`: one chart per prime. One statement at its top: why there is no motivic page at odd primes.
 3. **Bounds** for the 3-primary part in the stems 109 to 158, as for the 2-primary part, and the values of §3 with the mark of SPEC §5.6. This is the open item in `TODO.md`.
 4. **Table A3.5 to stem 1000** as entries from Ravenel, compared with the program first.
-5. **Two entries for `/corrections/`**, after a second reading: Table A3.4, stem 107, and Theorem 4.4.20 at $p=3$ in its last degree (§6).
+5. **One entry for `/corrections/`**, after a second reading: Theorem 4.4.20 at $p=3$ in its last degree (§6). (Table A3.4, stem 107, is entered.)
 6. The program: published beside `algnov`, or a folder there.
 
 ## 5. Open
 
 - The differentials at 3 beyond stem 108, one by one, as was done at 2: Belmont–Shimomura's three, the families of Davies, comparison with tmf at 3. This is the actual mathematics, and would sharpen the table of §3.
 - Hidden extensions by 3: the bounds are orders, not groups.
-- A second reading of the argument for stem 107. The papers of Davies and Wan were read in part only.
+- The papers of Davies and Wan were read in part only.
 - Older computations: Tangora's at 3 and Oka's were not read. Nakamura (1975) agrees in stem 101, order $3^2$, and in every stem to 103 but 75, where an extension is missing. Aubry (1984) agrees at 5 with §2 to stem 404, and from there to 759 with Ravenel's table but for the stems 724 and 728 and those that have a question mark in Aubry's table (684, 685, 722, 723: whether $\gamma_3$ exists; Ravenel, Theorem 7.6.1, says no). In 583 Ravenel's table has a misprint for 584.
 - Which of the points 4 to 6 of §4 to build is Konrad's decision.
 

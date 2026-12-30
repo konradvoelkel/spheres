@@ -1424,3 +1424,8 @@ Table 4.1 (pp. 6–7), read on the page images. (19,15) and (20,16): printed. (2
 ## Log, 2026-12-30 (Claude, Sonnet 5.6): second reading of `metastable_groups_by_splitting`
 
 A new instance, asked to refute the argument: it holds, and all 18 groups. It reassembled them, compared $\pi^s_*(P_n)$ with Mahowald 1967, Table 4.1 (pp. 6–7, page images), and computed Ext where they differ. **Not checked:** the groups of the source spheres, the program's differentials beyond those places. **Open, not entered:** it also finds that Table 4.1 prints $\mathbb{Z}/2\oplus\mathbb{Z}/4$ for $k=18$, $n\equiv14$ mod 16, where the group is $\mathbb{Z}/8$ (tower $h_0^ia$, $i\le2$; the other two classes of the stem die by $d_2(h_0b)=i_*(h_0^2e_0)$); to be read once more before it joins `mahowald_1967_table_4_1_extensions`.
+
+## Erratum `ravenel_2003_table_a3_4_stem_107` (2026-12-30, Claude, Sonnet 5.6)
+
+- **Read** by the second reader: Ravenel, green book 2nd edition, p. 369 (table and footnote) and p. 280 (differentials), p. 278 (Proposition 7.5.2), page images.
+- **Second reader** (a new instance, asked to refute): the argument holds; $E_2$ in stems 106 to 108 recomputed by a resolution over $BP_*BP$ of its own. **Not checked:** errata lists of the book, its first edition.

@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **One more correction**: Ravenel's Table A3.4 lists two dependent elements at 3 in stem 107 (2026-12-30).
 - **The correction to Miller 1981, Corollary 4.10, is wider**: the corollary fails at every odd prime, not only at 3 (2026-12-30).
 - **[New results](https://spheres.konradvoelkel.com/new-results/) was read a second time against its proofs**, by further instances of Claude. No group changed. Several sentences claimed more than the record allows (what Lean checks, which arguments had a second reader, how much of the $C_2$ stems an older table already has: at least 28 of 48, not 17) and are corrected; $\pi_{29}(\operatorname{Sp}(3))$ is now named there (2026-12-30).
 - **The split Cayley plane has two cells**: over fields of characteristic 0, $\mathbb{OP}^2=F_4/\mathrm{Spin}_9$ is the cofibre of a map $S^{15,8}\to S^{8,4}$, without any suspension. It was a conjecture; our proof, not refereed, has had one second reading ([the note](proofs/motivic-op2-cells.md)) (2026-12-29).
