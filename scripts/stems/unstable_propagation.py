@@ -1625,6 +1625,7 @@ DERIVED = {
     "unstable_last_page_groups_stems_36_45",
     "baer_order_two_stems_36_48",
     "unstable_groups_stems_33_50",
+    "unstable_groups_stems_36_to_45_all_inputs",
     "unstable_compared_groups_stems_34_49",
     "integral_unstable_stems_33_42",
     "integral_unstable_stems_43_50",

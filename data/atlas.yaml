@@ -45048,6 +45048,66 @@ tables:
     added: '2026-12-29'
     cells:
       - {target: {n: 10}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^5 + (Z/8)^2'}, note: 'Baer: order between $2^{11}$ and $2^{12}$'}
+  - id: unstable_groups_stems_36_to_45_all_inputs
+    atlas: classical_unstable
+    title: 2-primary groups of $S^{16}$, $S^{21}$ and $S^{25}$ in the stems 36, 45 and 42
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      **2-primary components, not the integral groups:** $\pi_{52}(S^{16})$, $\pi_{66}(S^{21})$ and $\pi_{67}(S^{25})$ at 2. Baer gives the orders and not the groups. This is our conclusion, and nobody outside has refereed it.
+    sketch: >-
+      A program carries bounds for the extensions by 2 from cell to cell along the suspension, the Hopf invariant, the Whitehead map and compositions, on the last page of Baer's unstable Adams spectral sequence. Here its input is every group of the atlas, those found by earlier runs included. For $\pi_{52}(S^{16})$ there is an argument by hand: in the EHP sequence $H$ is onto $\pi^s_{21}$ with lifts of order 2 and $P$ vanishes on $\pi^s_{22}$, so the group is $\pi_{51}(S^{15})\oplus(\mathbb{Z}/2)^2$. For $\pi_{66}(S^{21})$ there is one too: $E^2$ of $\pi_{64}(S^{19})$ and two elements of order 2.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+      - {id: ehp_spectral_sequence, role: primary}
+    citations:
+      - {ref: Baer2026, locator: 'data set (Zenodo 10.5281/zenodo.22820890, v1.0.0)', note: 'the last page with $h_0$, the maps and compositions'}
+      - {ref: Baer2026, locator: 'Tables 2 to 5 (v1, pp. 14–17)', note: 'the orders'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: >-
+        Another instance of Claude, asked to refute the three groups, did not (`proofs/unstable-groups.md`, §26). It proved the first two by hand from the groups next to them, with facts of Toda that it did not look up again; the second program of ours finds $\pi_{66}(S^{21})$ too. For $\pi_{67}(S^{25})$ it checked the order and part of the extensions, so this group rests on one program.
+    added: '2026-12-30'
+    cells:
+      - {target: {n: 16}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {n: 21}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/16', plain: '(Z/2)^7 + Z/16'}}
+      - {target: {n: 25}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^5 + (Z/8)^2'}, note: 'one program, partly checked by a second reader'}
+  - id: exact_orders_stems_48_50_all_inputs
+    atlas: classical_unstable
+    title: Orders of three 2-primary groups in the stems 48 and 50
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      The orders of the 2-primary components of $\pi_{61}(S^{13})$ and $\pi_{55}(S^{5})$ are $2^8$, and that of $\pi_{57}(S^{9})$ is $2^{11}$. Baer gives ranges. The groups are not determined here. This is our conclusion, and nobody outside has refereed it.
+    sketch: >-
+      The size of Baer's last page is the upper bound. The lower bound follows from the exact sequences with the groups next to each cell. That of $\pi_{57}(S^{9})$ needs our own groups $\pi_{58}(S^{9})$, $\pi_{58}(S^{8})$ and $\pi_{59}(S^{9})$, and so what they rest on.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+      - {id: ehp_spectral_sequence, role: primary}
+    citations:
+      - {ref: Baer2026, locator: 'Tables 2 to 5 (v1, pp. 14–17)', note: 'the ranges'}
+      - {ref: Baer2026, locator: 'data set (Zenodo 10.5281/zenodo.22820890, v1.0.0)', note: 'the last page and the maps'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: >-
+        Another instance of Claude, asked to refute the three orders, did not (`proofs/unstable-groups.md`, §26); it ran the same program for the lower bounds with inputs taken away.
+    added: '2026-12-30'
+    cells:
+      - {target: {n: 13}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
+      - {target: {n: 9}, source: {i: 57}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 11, log_max: 11}}}}
+      - {target: {n: 5}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}}}}
   - id: unstable_groups_s7_s8_s9_stems_49_50
     atlas: classical_unstable
     title: 2-primary groups of $S^7$, $S^8$ and $S^9$ in the stems 49 and 50
@@ -46728,7 +46788,7 @@ tables:
     status: proved
     conclusion: atlas
     statement: >-
-      The integral groups $\pi_{n+k}(S^n)$ for 230 pairs $(n,k)$ with $43\le k\le50$, put together by the atlas from their primary parts: the 2-primary parts of the tables `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49`, `unstable_last_page_groups_stems_36_45` and `baer_order_two_stems_36_48`, and Toda's $p$-primary parts for odd $p$, for even $n$ through Serre's isomorphism $\pi_{i-1}(S^{n-1})_{(p)}\oplus\pi_i(S^{2n-1})_{(p)}\cong\pi_i(S^n)_{(p)}$. All the 2-primary parts rest on the data of an unrefereed preprint, most of them through a conclusion of ours, as said there. No source read prints these integral groups.
+      The integral groups $\pi_{n+k}(S^n)$ for 231 pairs $(n,k)$ with $43\le k\le50$, put together by the atlas from their primary parts: the 2-primary parts of the tables `unstable_groups_stems_33_50`, `unstable_compared_groups_stems_34_49`, `unstable_last_page_groups_stems_36_45` and `baer_order_two_stems_36_48`, and Toda's $p$-primary parts for odd $p$, for even $n$ through Serre's isomorphism $\pi_{i-1}(S^{n-1})_{(p)}\oplus\pi_i(S^{2n-1})_{(p)}\cong\pi_i(S^n)_{(p)}$. All the 2-primary parts rest on the data of an unrefereed preprint, most of them through a conclusion of ours, as said there. No source read prints these integral groups.
     techniques:
       - {id: ehp_spectral_sequence, role: contributory}
       - {id: adams_spectral_sequence, role: contributory}
@@ -46818,6 +46878,7 @@ tables:
       - {target: {n: 17}, source: {i: 62}, value: {latex: '\mathbb{Z}/720\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/720 + Z/6 + (Z/2)^3'}}
       - {target: {n: 18}, source: {i: 63}, value: {latex: '\mathbb{Z}/720\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/720 + Z/6 + (Z/2)^4'}}
       - {target: {n: 19}, source: {i: 64}, value: {latex: '\mathbb{Z}/720\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/720 + Z/6 + (Z/2)^5'}}
+      - {target: {n: 21}, source: {i: 66}, value: {latex: '\mathbb{Z}/720\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/720 + Z/6 + (Z/2)^6'}}
       - {target: {n: 22}, source: {i: 67}, value: {latex: '\mathbb{Z}/720\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/720 + Z/12 + (Z/2)^5'}}
       - {target: {n: 23}, source: {i: 68}, value: {latex: '\mathbb{Z}/720\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/720 + Z/8 + (Z/2)^6'}}
       - {target: {n: 24}, source: {i: 69}, value: {latex: '\mathbb{Z}/720\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{8}', plain: 'Z/720 + Z/8 + (Z/2)^8'}}

@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Three more unstable 2-primary groups and three exact orders**, ours and not refereed: $\pi_{52}(S^{16})=(\mathbb{Z}/2)^7$, $\pi_{66}(S^{21})$, $\pi_{67}(S^{25})$, and the orders of $\pi_{55}(S^5)$, $\pi_{57}(S^9)$, $\pi_{61}(S^{13})$. They come from running the propagation with every group of the atlas as input ([§26](https://github.com/konradvoelkel/spheres/blob/main/proofs/unstable-groups.md)), which also lists what stays open in the stems 33 to 50.
 - **The split Cayley plane has two cells**: over fields of characteristic 0, $\mathbb{OP}^2=F_4/\mathrm{Spin}_9$ is the cofibre of a map $S^{15,8}\to S^{8,4}$, without any suspension. It was a conjecture; our proof, not refereed, has had one second reading ([the note](proofs/motivic-op2-cells.md)) (2026-12-29).
 - **A [correction](https://spheres.konradvoelkel.com/corrections/mahowald_1967_table_4_2_row_36_columns_14_15/) to Mahowald's table of 1967**: two groups in row 36 are too large, by our own computation of the unstable Adams spectral sequence (2026-12-29).
 - **$\pi_{29}(\operatorname{Sp}(3))$ is $\mathbb{Z}/72\oplus(\mathbb{Z}/2)^2$**: the 2-primary part $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$ was open between two groups ([the proof](https://github.com/konradvoelkel/spheres/blob/main/proofs/sp3-degree-29.md); ours, not refereed) (2026-12-29).
