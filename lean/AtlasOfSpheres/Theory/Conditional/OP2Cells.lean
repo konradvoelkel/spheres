@@ -110,6 +110,11 @@ abbrev und (X : MotSpaceFtOn S) : SPsh S := (MotSpaceFtOn.forget S).obj X
 /-- A map of pointed spaces on underlying presheaves. -/
 abbrev undMap {X Y : MotSpaceFtOn S} (f : X ⟶ Y) : und X ⟶ und Y := (MotSpaceFtOn.forget S).map f
 
+/-- The map of a pointed space to its fibrant replacement is an A¹-equivalence. -/
+lemma isA1Equiv_und {S : Scheme.{u}} (X : MotSpaceFtOn S) :
+    IsA1Equiv (undMap X.toFibrantReplacement) :=
+  SPsh.isA1Equiv_toFibrantReplacement (und X)
+
 /-- *The hypotheses* of the cell structure over a field `k`. -/
 structure OP2Inputs (k : Type u) [Field k] [CharZero k] where
   /-- "induces an isomorphism on A¹-homology" (a notion of Morel). -/
@@ -118,14 +123,6 @@ structure OP2Inputs (k : Type u) [Field k] [CharZero k] where
   P1Stable : ∀ {X Y : SPsh (Spec (CommRingCat.of k))}, (X ⟶ Y) → Prop
   /-- "the `S¹`-cofibre is 2-effective", in `SH^{S¹}(k)(2)`. -/
   TwoEffective : ∀ {X Y : SPsh (Spec (CommRingCat.of k))}, (X ⟶ Y) → Prop
-  /-- Published. The map `X ⟶ R X` to the fibrant replacement is an A¹-equivalence (Hirschhorn
-  4.3.1; the repository has this only as a remark). -/
-  replacement : ∀ X : MotSpace k, IsA1Equiv (undMap X.toFibrantReplacement)
-  /-- Published. The gluing lemma: an A¹-equivalence of sources and of targets gives one of cones
-  (left properness, Hirschhorn 13.5.4). -/
-  gluing : ∀ (A A' : MotSpace k) (B B' : SPsh (Spec (CommRingCat.of k))) (f : und A ⟶ B)
-    (f' : und A' ⟶ B') (a : A ⟶ A') (b : B ⟶ B') (h : undMap a ≫ f' = f ≫ b),
-    IsA1Equiv (undMap a) → IsA1Equiv b → IsA1Equiv (coneMap a b h (pointMap_comp a))
   /-- Published. Being A¹-simply connected is invariant under A¹-equivalences of pointed
   spaces. -/
   simplyConnected_iff : ∀ {X Y : MotSpace k} (f : X ⟶ Y), IsA1Equiv (undMap f) →
@@ -224,7 +221,7 @@ theorem cone_line :
     A1Iso (cone (zSpace (Spec (CommRingCat.of k)))
       (undMap (zToU (Spec (CommRingCat.of k)) ≫ uToOP2 _))) (und (MotSphere k 16 8)) := by
   refine .trans (.of_equiv (coneMap (zToU _) (𝟙 _) ?_ (pointMap_comp _))
-    (H.gluing _ _ _ _ _ _ _ _ _ H.isA1Equiv_zToU (isA1Equiv_of_isIso _))) H.purity
+    (isA1Equiv_coneMap _ _ _ _ H.isA1Equiv_zToU (isA1Equiv_of_isIso _))) H.purity
   rw [Category.comp_id, undMap, undMap, ← Functor.map_comp]
 
 /-- *`OP²` is a cofibre of a map `S^{15,8} ⟶ Q₈`*, the theorem of
@@ -247,16 +244,16 @@ theorem cells :
     16 8 (by norm_num) H.cone_line
   refine ⟨α, ?_⟩
   have hRZ : IsA1SimplyConnected Z.fibrantReplacement :=
-    (H.simplyConnected_iff _ (H.replacement Z)).1 H.z_simplyConnected
+    (H.simplyConnected_iff _ (isA1Equiv_und Z)).1 H.z_simplyConnected
   have hRX : IsA1SimplyConnected X.fibrantReplacement :=
-    (H.simplyConnected_iff _ (H.replacement X)).1 H.op2_simplyConnected
+    (H.simplyConnected_iff _ (isA1Equiv_und X)).1 H.op2_simplyConnected
   have hC := H.cone_simplyConnected 15 8 (by norm_num) _ hRZ α
   have hH : H.HomologyIso (undMap g) :=
     H.homology_of_cone _ _ _ _ _ _ (𝟙 _) (undMap g) h
       (H.homology_of_equiv _ (isA1Equiv_of_isIso (undMap (𝟙 Z.fibrantReplacement))))
       (H.homology_of_equiv _ hg)
   have hge : IsA1Equiv (undMap g) := H.whitehead g hC hRX hH
-  exact .trans (.of_equiv (undMap g) hge) (.symm (.of_equiv _ (H.replacement X)))
+  exact .trans (.of_equiv (undMap g) hge) (.symm (.of_equiv _ (isA1Equiv_und X)))
 
 end OP2Inputs
 

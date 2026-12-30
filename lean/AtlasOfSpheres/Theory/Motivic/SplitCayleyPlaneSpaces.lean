@@ -1,3 +1,4 @@
+import AtlasOfSpheres.Theory.Motivic.MotivicLeftProper
 import AtlasOfSpheres.Theory.Motivic.SplitCayleyPlane
 import AtlasOfSpheres.Theory.Motivic.AffinePoints
 import AtlasOfSpheres.Theory.Motivic.MotivicSuspension
@@ -39,12 +40,7 @@ namespace AtlasOfSpheres
 
 variable {S : Scheme.{u}}
 
-/-! ## A¹-equivalences and mapping cones -/
-
-/-- A map of simplicial presheaves is an *A¹-equivalence* when the map of motivically fibrant
-replacements is a weak homotopy equivalence on every scheme. -/
-def IsA1Equiv {X Y : SPsh S} (f : X ⟶ Y) : Prop :=
-  ∀ V, IsWeakHomotopyEquivalence (((SPsh.fibrantReplacement S).map f).app V)
+/-! ## Zigzags of A¹-equivalences and mapping cones -/
 
 /-- Isomorphic in the A¹-homotopy category: joined by a zigzag of A¹-equivalences. -/
 def A1Iso (X Y : SPsh S) : Prop := Relation.EqvGen (fun X Y ↦ ∃ f : X ⟶ Y, IsA1Equiv f) X Y
@@ -56,11 +52,6 @@ lemma A1Iso.symm {X Y : SPsh S} (h : A1Iso X Y) : A1Iso Y X := Relation.EqvGen.s
 
 lemma A1Iso.trans {X Y Z : SPsh S} (h : A1Iso X Y) (h' : A1Iso Y Z) : A1Iso X Z :=
   Relation.EqvGen.trans _ _ _ h h'
-
-/-- An isomorphism of simplicial presheaves is an A¹-equivalence. -/
-lemma isA1Equiv_of_isIso {X Y : SPsh S} (f : X ⟶ Y) [IsIso f] : IsA1Equiv f := fun V ↦
-  inferInstanceAs (IsWeakHomotopyEquivalence
-    ((((SPsh.fibrantReplacement S).mapIso (asIso f)).app V).hom))
 
 /-- The base point of a pointed space, as a map from the point. -/
 def pointMap (A : MotSpaceFtOn S) : (SPsh.const S).obj Δ[0] ⟶ (MotSpaceFtOn.forget S).obj A where
@@ -155,6 +146,231 @@ def coneMap {A A' : MotSpaceFtOn S} {B B' : SPsh S} {f : (MotSpaceFtOn.forget S)
     exact congrArg (· ≫ pushout.inr _ _) (terminal.hom_ext _ _)
   refine pushout.desc (c ≫ pushout.inl _ _) (pushout.inr _ _) ?_
   exact (Category.assoc _ _ _).symm.trans (col _ rfl)
+
+/-! ## Cones of A¹-equivalences -/
+
+section ConeEquiv
+
+variable (A : MotSpaceFtOn S)
+
+/-- The base point as a map is a monomorphism. -/
+lemma mono_pointMap_app (V : (SmFtSite S)ᵒᵖ) : Mono ((pointMap A).app V) := by
+  let r : (MotSpaceFtOn.forget S).obj A ⟶ (SPsh.const S).obj Δ[0] :=
+    { app := fun _ ↦ SSet.stdSimplex.isTerminalObj₀.from _
+      naturality := fun _ _ _ ↦ SSet.stdSimplex.isTerminalObj₀.hom_ext _ _ }
+  have : IsSplitMono (pointMap A) := .mk' ⟨r, NatTrans.ext (funext fun _ ↦
+    SSet.stdSimplex.isTerminalObj₀.hom_ext _ _)⟩
+  exact inferInstanceAs (Mono (((evaluation _ _).obj V).map (pointMap A)))
+
+/-- The collapsed part of the cylinder as a presheaf: `A` at the end `1`, joined to the interval
+over the base point. -/
+def coneBase : SPsh S :=
+  pushout (pointMap A) (SPsh.cylι ((SPsh.const S).obj Δ[0]) 1)
+
+/-- The inclusion of the collapsed part into the cylinder of `f`. -/
+def coneBaseι {B : SPsh S} (f : (MotSpaceFtOn.forget S).obj A ⟶ B) : coneBase A ⟶ coneCyl A f :=
+  pushout.desc (SPsh.cylι _ 1 ≫ pushout.inl _ _) ((pointMap A ▷ _) ≫ pushout.inl _ _)
+    ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ pushout.inl _ _)
+      (cylι_naturality (pointMap A) 1)).trans (Category.assoc _ _ _)))
+
+/-- The cone is the cylinder of `f` with the collapsed part pushed to a point. -/
+lemma isPushout_cone {B : SPsh S} (f : (MotSpaceFtOn.forget S).obj A ⟶ B) :
+    IsPushout (coneBaseι A f) (terminal.from _) (pushout.inl (coneCollapse A f) (terminal.from _))
+      (pushout.inr (coneCollapse A f) (terminal.from _)) := by
+  let e : (MotSpaceFtOn.forget S).obj A ⨿ SPsh.cyl ((SPsh.const S).obj Δ[0]) ⟶ coneBase A :=
+    coprod.desc (pushout.inl _ _) (pushout.inr _ _)
+  have he : e ≫ coneBaseι A f = coneCollapse A f :=
+    (coprod.desc_comp _ _ _).trans (congrArg₂ coprod.desc (pushout.inl_desc _ _ _)
+      (pushout.inr_desc _ _ _))
+  have : Epi e := ⟨fun x y h ↦ pushout.hom_ext
+    ((coprod.inl_desc_assoc _ _ _).symm.trans ((congrArg (coprod.inl ≫ ·) h).trans
+      (coprod.inl_desc_assoc _ _ _)))
+    ((coprod.inr_desc_assoc _ _ _).symm.trans ((congrArg (coprod.inr ≫ ·) h).trans
+      (coprod.inr_desc_assoc _ _ _)))⟩
+  have ht : e ≫ terminal.from (coneBase A) = terminal.from _ := terminal.hom_ext _ _
+  refine IsPushout.of_isColimit' ⟨?_⟩ (PushoutCocone.IsColimit.mk _ (fun c ↦
+    pushout.desc c.inl c.inr (by
+      rw [← he, ← ht, Category.assoc, Category.assoc, c.condition]))
+    (fun c ↦ pushout.inl_desc _ _ _) (fun c ↦ pushout.inr_desc _ _ _)
+    (fun c m h₁ h₂ ↦ pushout.hom_ext (by rw [pushout.inl_desc, h₁])
+      (by rw [pushout.inr_desc, h₂])))
+  rw [← cancel_epi e, ← Category.assoc, he, pushout.condition, ← Category.assoc, ht]
+
+/-- The inclusion of the collapsed part is a monomorphism: each level has a retraction, which
+sends the end `0` of the cylinder and `B` to the base point. -/
+lemma mono_coneBaseι_app {B : SPsh S} (f : (MotSpaceFtOn.forget S).obj A ⟶ B)
+    (V : (SmFtSite S)ᵒᵖ) : Mono ((coneBaseι A f).app V) := by
+  rw [NatTrans.mono_iff_mono_app]
+  intro n
+  rw [mono_iff_injective]
+  classical
+  have sqD := (IsPushout.of_hasPushout (pointMap A)
+    (SPsh.cylι ((SPsh.const S).obj Δ[0]) 1)).map ((evaluation _ _).obj V ⋙ (evaluation _ _).obj n)
+  have sqC := (IsPushout.of_hasPushout (SPsh.cylι ((MotSpaceFtOn.forget S).obj A) 0) f).map
+    ((evaluation _ _).obj V ⋙ (evaluation _ _).obj n)
+  -- the `n`-simplices of `Δ[1]` at the two vertices
+  let pt : (Δ[0] : SSet.{u}).obj n :=
+    SSet.stdSimplex.objEquiv.symm (SimplexCategory.const _ _ 0)
+  have pts (x y : (Δ[0] : SSet.{u}).obj n) : x = y :=
+    SSet.stdSimplex.objEquiv.injective (by ext i : 3; exact Subsingleton.elim (α := Fin 1) _ _)
+  let vert (e : Fin 2) : (Δ[1] : SSet.{u}).obj n :=
+    (SSet.stdSimplex.δ e : (Δ[0] : SSet.{u}) ⟶ Δ[1]).app n pt
+  have hv : vert 0 ≠ vert 1 := by
+    intro h
+    have h' := congrArg (fun t ↦ SSet.stdSimplex.objEquiv t) h
+    have h'' := congrArg (fun g ↦ g.toOrderHom (0 : Fin (n.unop.len + 1))) h'
+    exact absurd h'' (show (1 : Fin 2) ≠ 0 by decide)
+  have hcyl (X : SPsh S) (e : Fin 2) (z : (X.obj V).obj n) :
+      (((SPsh.cylι X e).app V).app n) z = (z, vert e) :=
+    Prod.ext rfl (congrArg ((SSet.stdSimplex.δ e).app n) (pts _ _))
+  -- the retraction of this level
+  let inA : (((MotSpaceFtOn.forget S).obj A).obj V).obj n → ((coneBase A).obj V).obj n :=
+    fun z ↦ (((pushout.inl _ _ : _ ⟶ coneBase A).app V).app n) z
+  let pt' : (((SPsh.const S).obj Δ[0]).obj V).obj n := pt
+  let inI : (Δ[1] : SSet.{u}).obj n → ((coneBase A).obj V).obj n :=
+    fun t ↦ (((pushout.inr _ _ : _ ⟶ coneBase A).app V).app n) (pt', t)
+  have glue : inA ((((pointMap A).app V).app n) pt') = inI (vert 1) := by
+    have h := ConcreteCategory.congr_hom sqD.w pt'
+    refine h.trans (congrArg (((pushout.inr _ _ : _ ⟶ coneBase A).app V).app n) ?_)
+    exact hcyl _ 1 pt'
+  let rA : ((SPsh.cyl ((MotSpaceFtOn.forget S).obj A)).obj V).obj n ⟶ ((coneBase A).obj V).obj n :=
+    TypeCat.ofHom fun q ↦ if q.2 = vert 1 then inA q.1 else inI q.2
+  let rB : (B.obj V).obj n ⟶ ((coneBase A).obj V).obj n := TypeCat.ofHom fun _ ↦ inI (vert 0)
+  have hr : ((SPsh.cylι ((MotSpaceFtOn.forget S).obj A) 0).app V).app n ≫ rA =
+      (f.app V).app n ≫ rB := by
+    refine ConcreteCategory.hom_ext _ _ fun z ↦ ?_
+    change (if ((((SPsh.cylι _ 0).app V).app n) z).2 = vert 1 then
+      inA ((((SPsh.cylι _ 0).app V).app n) z).1
+        else inI ((((SPsh.cylι _ 0).app V).app n) z).2) = inI (vert 0)
+    rw [hcyl, ite_eq_right hv]
+  let r : ((coneCyl A f).obj V).obj n ⟶ ((coneBase A).obj V).obj n := sqC.desc rA rB hr
+  have key : (((coneBaseι A f).app V).app n) ≫ r = 𝟙 _ := by
+    refine sqD.hom_ext ?_ ?_
+    · refine ConcreteCategory.hom_ext _ _ fun z ↦ ?_
+      have d : (pushout.inl _ _ : (MotSpaceFtOn.forget S).obj A ⟶ coneBase A) ≫ coneBaseι A f =
+          SPsh.cylι ((MotSpaceFtOn.forget S).obj A) 1 ≫
+            (pushout.inl _ _ : SPsh.cyl ((MotSpaceFtOn.forget S).obj A) ⟶ coneCyl A f) :=
+        pushout.inl_desc _ _ _
+      have e₁ : (((coneBaseι A f).app V).app n) (inA z) =
+          (((pushout.inl _ _ : SPsh.cyl ((MotSpaceFtOn.forget S).obj A) ⟶ coneCyl A f).app V).app
+            n) ((((SPsh.cylι ((MotSpaceFtOn.forget S).obj A) 1).app V).app n) z) :=
+        ConcreteCategory.congr_hom (congrArg
+          (fun m : (MotSpaceFtOn.forget S).obj A ⟶ coneCyl A f ↦ (m.app V).app n) d) z
+      have e₂ := ConcreteCategory.congr_hom (sqC.inl_desc rA rB hr)
+        ((((SPsh.cylι _ 1).app V).app n) z)
+      change r ((((coneBaseι A f).app V).app n) (inA z)) = inA z
+      rw [e₁]
+      refine e₂.trans ?_
+      change (if ((((SPsh.cylι _ 1).app V).app n) z).2 = vert 1 then
+        inA ((((SPsh.cylι _ 1).app V).app n) z).1
+          else inI ((((SPsh.cylι _ 1).app V).app n) z).2) = inA z
+      rw [hcyl, ite_eq_left rfl]
+    · refine ConcreteCategory.hom_ext _ _ fun q ↦ ?_
+      obtain ⟨z, t⟩ := q
+      obtain rfl : z = pt' := pts _ _
+      have d : (pushout.inr _ _ : SPsh.cyl ((SPsh.const S).obj Δ[0]) ⟶ coneBase A) ≫
+          coneBaseι A f = (pointMap A ▷ (SPsh.const S).obj Δ[1]) ≫
+            (pushout.inl _ _ : SPsh.cyl ((MotSpaceFtOn.forget S).obj A) ⟶ coneCyl A f) :=
+        pushout.inr_desc _ _ _
+      let q : ((SPsh.cyl ((SPsh.const S).obj Δ[0])).obj V).obj n := (pt', t)
+      let q' : ((SPsh.cyl ((MotSpaceFtOn.forget S).obj A)).obj V).obj n :=
+        (((pointMap A ▷ (SPsh.const S).obj Δ[1]).app V).app n) q
+      have e₁ : (((coneBaseι A f).app V).app n) (inI t) =
+          (((pushout.inl _ _ : SPsh.cyl ((MotSpaceFtOn.forget S).obj A) ⟶ coneCyl A f).app V).app
+            n) q' :=
+        ConcreteCategory.congr_hom (congrArg
+          (fun m : SPsh.cyl ((SPsh.const S).obj Δ[0]) ⟶ coneCyl A f ↦ (m.app V).app n) d) q
+      have e₂ := ConcreteCategory.congr_hom (sqC.inl_desc rA rB hr) q'
+      change r ((((coneBaseι A f).app V).app n) (inI t)) = inI t
+      rw [e₁]
+      refine e₂.trans ?_
+      change (if t = vert 1 then inA ((((pointMap A).app V).app n) pt') else inI t) = inI t
+      split
+      · next h => rw [h]; exact glue
+      · rfl
+  intro x y hxy
+  have hx := ConcreteCategory.congr_hom key x
+  have hy := ConcreteCategory.congr_hom key y
+  exact hx.symm.trans ((congrArg r hxy).trans hy)
+
+/-- *The cone of a commutative square of A¹-equivalences is an A¹-equivalence.* -/
+theorem isA1Equiv_coneMap {A A' : MotSpaceFtOn S} {B B' : SPsh S}
+    {f : (MotSpaceFtOn.forget S).obj A ⟶ B} {f' : (MotSpaceFtOn.forget S).obj A' ⟶ B'}
+    (a : A ⟶ A') (b : B ⟶ B') (h : (MotSpaceFtOn.forget S).map a ≫ f' = f ≫ b)
+    (hp : pointMap A ≫ (MotSpaceFtOn.forget S).map a = pointMap A')
+    (ha : IsA1Equiv ((MotSpaceFtOn.forget S).map a)) (hb : IsA1Equiv b) :
+    IsA1Equiv (coneMap a b h hp) := by
+  let α := (MotSpaceFtOn.forget S).map a
+  have mono_cylι (X : SPsh S) (i : Fin 2) (V : (SmFtSite S)ᵒᵖ) : Mono ((SPsh.cylι X i).app V) := by
+    have : IsSplitMono (SPsh.cylι X i) := .mk' ⟨SPsh.cylπ X, SPsh.cylι_π X i⟩
+    exact inferInstanceAs (Mono (((evaluation _ _).obj V).map (SPsh.cylι X i)))
+  have cylι_equiv (X : SPsh S) (i : Fin 2) : IsA1Equiv (SPsh.cylι X i) :=
+    SPsh.isA1Equiv_of_objectwise _ (SPsh.isWeakHomotopyEquivalence_cylι X i)
+  -- the cylinder of `A`
+  have hα : IsA1Equiv (α ▷ (SPsh.const S).obj Δ[1]) :=
+    (cylι_equiv _ 0).of_precomp (by rw [← cylι_naturality]; exact ha.comp (cylι_equiv _ 0))
+  -- the cylinder of `f`
+  let γ : coneCyl A f ⟶ coneCyl A' f' :=
+    pushout.desc (α ▷ (SPsh.const S).obj Δ[1] ≫ pushout.inl _ _) (b ≫ pushout.inr _ _)
+      ((Category.assoc _ _ _).symm.trans <|
+        (congrArg (· ≫ pushout.inl _ _) (cylι_naturality α 0).symm).trans <|
+        (Category.assoc _ _ _).trans <| (congrArg (α ≫ ·) pushout.condition).trans <|
+        (Category.assoc _ _ _).symm.trans <| (congrArg (· ≫ pushout.inr _ _) h).trans
+          (Category.assoc _ _ _))
+  have hγ : IsA1Equiv γ :=
+    SPsh.isA1Equiv_of_isPushout_of_isPushout (IsPushout.of_hasPushout _ _)
+      (IsPushout.of_hasPushout _ _) (mono_cylι _ 0) (mono_cylι _ 0) ha hα hb
+      (cylι_naturality α 0) h.symm (pushout.inl_desc _ _ _) (pushout.inr_desc _ _ _)
+  -- the collapsed part
+  let β : coneBase A ⟶ coneBase A' :=
+    pushout.desc (α ≫ pushout.inl _ _) (pushout.inr _ _)
+      ((Category.assoc _ _ _).symm.trans <| (congrArg (· ≫ pushout.inl _ _) hp).trans
+        pushout.condition)
+  have hβ : IsA1Equiv β :=
+    SPsh.isA1Equiv_of_isPushout_of_isPushout (IsPushout.of_hasPushout _ _).flip
+      (IsPushout.of_hasPushout _ _).flip (mono_cylι _ 1) (mono_cylι _ 1)
+      (isA1Equiv_of_isIso (𝟙 _)) (isA1Equiv_of_isIso (𝟙 _)) ha
+      (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.id_comp, hp])
+      ((pushout.inr_desc _ _ _).trans (Category.id_comp _).symm) (pushout.inl_desc _ _ _)
+  have hβγ : coneBaseι A f ≫ γ = β ≫ coneBaseι A' f' := by
+    have ι₁ (C : MotSpaceFtOn S) {D : SPsh S} (g : (MotSpaceFtOn.forget S).obj C ⟶ D) :
+        (pushout.inl _ _ : _ ⟶ coneBase C) ≫ coneBaseι C g =
+          SPsh.cylι ((MotSpaceFtOn.forget S).obj C) 1 ≫
+            (pushout.inl _ _ : _ ⟶ coneCyl C g) := pushout.inl_desc _ _ _
+    have ι₂ (C : MotSpaceFtOn S) {D : SPsh S} (g : (MotSpaceFtOn.forget S).obj C ⟶ D) :
+        (pushout.inr _ _ : _ ⟶ coneBase C) ≫ coneBaseι C g =
+          (pointMap C ▷ (SPsh.const S).obj Δ[1]) ≫
+            (pushout.inl _ _ : _ ⟶ coneCyl C g) := pushout.inr_desc _ _ _
+    have γ₁ : (pushout.inl _ _ : _ ⟶ coneCyl A f) ≫ γ =
+        α ▷ (SPsh.const S).obj Δ[1] ≫ (pushout.inl _ _ : _ ⟶ coneCyl A' f') :=
+      pushout.inl_desc _ _ _
+    have β₁ : (pushout.inl _ _ : _ ⟶ coneBase A) ≫ β = α ≫ pushout.inl _ _ := pushout.inl_desc _ _ _
+    have β₂ : (pushout.inr _ _ : _ ⟶ coneBase A) ≫ β = pushout.inr _ _ := pushout.inr_desc _ _ _
+    have w : pointMap A ▷ (SPsh.const S).obj Δ[1] ≫ α ▷ (SPsh.const S).obj Δ[1] =
+        pointMap A' ▷ (SPsh.const S).obj Δ[1] :=
+      (comp_whiskerRight _ _ _).symm.trans (congrArg (· ▷ _) hp)
+    refine pushout.hom_ext ?_ ?_
+    · exact (Category.assoc _ _ _).symm.trans <| (congrArg (· ≫ γ) (ι₁ A f)).trans <|
+        (Category.assoc _ _ _).trans <| (congrArg (_ ≫ ·) γ₁).trans <|
+        (Category.assoc _ _ _).symm.trans <|
+        (congrArg (· ≫ _) (cylι_naturality α 1).symm).trans <|
+        (Category.assoc _ _ _).trans <| (congrArg (α ≫ ·) (ι₁ A' f')).symm.trans <|
+        (Category.assoc _ _ _).symm.trans <| (congrArg (· ≫ coneBaseι A' f') β₁).symm.trans
+          (Category.assoc _ _ _)
+    · exact (Category.assoc _ _ _).symm.trans <| (congrArg (· ≫ γ) (ι₂ A f)).trans <|
+        (Category.assoc _ _ _).trans <| (congrArg (_ ≫ ·) γ₁).trans <|
+        (Category.assoc _ _ _).symm.trans <| (congrArg (· ≫ _) w).trans <|
+        (ι₂ A' f').symm.trans <| (congrArg (· ≫ coneBaseι A' f') β₂).symm.trans
+          (Category.assoc _ _ _)
+  have h₁ : (pushout.inl _ _ : _ ⟶ cone A f) ≫ coneMap a b h hp =
+      γ ≫ (pushout.inl _ _ : _ ⟶ cone A' f') := pushout.inl_desc _ _ _
+  have h₂ : (pushout.inr _ _ : _ ⟶ cone A f) ≫ coneMap a b h hp =
+      (pushout.inr _ _ : _ ⟶ cone A' f') := pushout.inr_desc _ _ _
+  exact SPsh.isA1Equiv_of_isPushout_of_isPushout (isPushout_cone A f) (isPushout_cone A' f')
+    (mono_coneBaseι_app A f) (mono_coneBaseι_app A' f') hβ hγ (isA1Equiv_of_isIso (𝟙 _)) hβγ
+    (terminal.hom_ext _ _) h₁ (h₂.trans (Category.id_comp _).symm)
+
+end ConeEquiv
 
 /-! ## The spaces -/
 
