@@ -67,6 +67,30 @@ def vector(s: str) -> int:
     return sum(int(x) << i for i, x in enumerate(re.findall(r"\d", s)))
 
 
+class Degrees(dict[Bideg, int]):
+    """The dimensions of E_2 by (stem, filtration). A degree that the table does
+    not reach is an error, not an empty one: stems beyond `stems`, and stem +
+    filtration beyond `total` where Adams' vanishing does not give 0."""
+
+    def __init__(self, stems: int) -> None:
+        super().__init__()
+        self.stems, self.total = stems, 0
+
+    def reach(self, k: Bideg) -> None:
+        n, f = k
+        if n > self.stems or (sum(k) > self.total and n > 0 and n >= 2 * f - 3):
+            raise LookupError(f"E_2 is not known in (stem, filtration) {k}")
+
+    def __missing__(self, k: Bideg) -> int:
+        self.reach(k)
+        return 0
+
+    def get(self, k: Bideg, default: Any = 0) -> Any:
+        if k not in self:
+            self.reach(k)
+        return super().get(k, default)
+
+
 class Span:
     """A subspace of F_2^n in reduced echelon form; vectors are integers."""
 
@@ -162,9 +186,10 @@ class Bounds:
     def load(self, ref: Path) -> None:
         N = self.N
         a, b, c = ref / "8021736", ref / "6987157", ref / "6987227"
-        self.dim: dict[Bideg, int] = defaultdict(int)
+        self.dim = Degrees(N + 1)
         for r in rows(a / "rank.csv"):
             k = int(r["stem"]), int(r["Adams_filtration"])
+            self.dim.total = max(self.dim.total, sum(k))
             if k[0] <= N + 1 and int(r["rank"]):
                 self.dim[k] = int(r["rank"])
         self.d2: dict[Bideg, dict[int, int]] = defaultdict(dict)

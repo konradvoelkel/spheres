@@ -45558,6 +45558,34 @@ tables:
       - {target: {n: 4}, source: {i: 48}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 13, log_max: 14}, note: 'by counting in the isomorphism with $\pi_{47}(S^3)\oplus\pi_{48}(S^7)$; Baer: between $2^{12}$ and $2^{14}$'}}}
       - {target: {n: 13}, source: {i: 61}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 8, log_max: 8}, note: 'by counting in the exact sequence $\pi_{61}(S^{13})\to\pi_{62}(S^{14})\to\pi_{62}(S^{27})$; Baer: between $2^{7}$ and $2^{8}$'}}}
       - {target: {n: 6}, source: {i: 55}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 12}, note: 'by counting in the exact sequence $\pi_{54}(S^5)\to\pi_{55}(S^6)\to\pi_{55}(S^{11})$; Baer: between $2^{10}$ and $2^{13}$'}}}
+  - id: own_page_orders_stem_50
+    atlas: classical_unstable
+    title: Two narrower orders of 2-primary groups in the stem 50
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    conclusion: atlas
+    statement: >-
+      The order of the 2-primary component of $\pi_{65}(S^{15})$ is $2^{10}$ or $2^{11}$, and that of $\pi_{66}(S^{16})$ lies between $2^{15}$ and $2^{17}$. This narrows Baer's ranges (table `baer_orders_stems_33_50`). The groups are not determined. No text read here states these ranges: they are the atlas's own conclusion, and nobody outside has refereed it.
+    sketch: >-
+      The differentials $d_2$ to $d_8$ of all spheres are computed by programs of our own, with $d_3$ on three classes of the stems 50 to 58 derived from three further $d_3$ by the Leibniz rule. The orders are then counted in the EHP sequences, for all spheres at once.
+    techniques:
+      - {id: ehp_spectral_sequence, role: primary}
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: Baer2026, locator: 'Tables 2 to 4 (v1, pp. 14–16)', note: 'the ranges that are narrowed'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: >-
+        Ours and unrefereed (proofs/unstable-groups.md, §28). Counted by one program; a second reader ran it again and found the same ranges, also without any known group as input.
+    added: '2026-12-30'
+    cells:
+      - {target: {n: 15}, source: {i: 65}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 10, log_max: 11}, note: 'by counting in the exact sequences on the pages of our own programs; Baer: between $2^{9}$ and $2^{12}$'}}}
+      - {target: {n: 16}, source: {i: 66}, value: {latex: '?', plain: '?', bounds: {order: {p: 2, log_min: 15, log_max: 17}, note: 'by counting in the exact sequences on the pages of our own programs; Baer: between $2^{13}$ and $2^{18}$'}}}
   - id: exact_orders_stems_34_50
     atlas: classical_unstable
     title: Exact orders of open 2-primary groups in the stems 34 to 50

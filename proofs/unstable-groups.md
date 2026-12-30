@@ -791,7 +791,7 @@ The comparison of the last pages stops below $S^{40}$, while some sequences reac
 
 ### One order more, and two ranges
 
-With the three derived differentials the exact sequences give on our pages: the 2-primary part of $\pi_{64}(S^{14})$ has order $2^{14}$, that of $\pi_{65}(S^{15})$ $2^{10}$ or $2^{11}$, that of $\pi_{66}(S^{16})$ between $2^{15}$ and $2^{17}$. Baer prints $2^{12}$ to $2^{15}$, $2^9$ to $2^{12}$ and $2^{13}$ to $2^{18}$. The groups that the scripts find are unchanged, and nothing contradicts. The order of $\pi_{64}(S^{14})$ is in the atlas; the two ranges are not yet entered.
+With the three derived differentials the exact sequences give on our pages: the 2-primary part of $\pi_{64}(S^{14})$ has order $2^{14}$, that of $\pi_{65}(S^{15})$ $2^{10}$ or $2^{11}$, that of $\pi_{66}(S^{16})$ between $2^{15}$ and $2^{17}$. Baer prints $2^{12}$ to $2^{15}$, $2^9$ to $2^{12}$ and $2^{13}$ to $2^{18}$. The groups that the scripts find are unchanged, and nothing contradicts. All three are in the atlas, the ranges in table `own_page_orders_stem_50`.
 
 ### What is still taken from others
 
