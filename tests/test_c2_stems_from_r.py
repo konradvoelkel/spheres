@@ -163,3 +163,16 @@ def test_a_printed_order_that_does_not_fit_its_neighbours() -> None:
     group = ours()[11, 23]
     assert sum(group) - sum(STEMS[11]) == 11
     assert fits(ranks(four | {23: 11}))
+
+
+def test_the_groups_that_the_table_of_1967_already_has() -> None:
+    """In coweight 4 the group is pi_s(P_{-w}), as pi_4 = pi_5 = 0; in coweight 5 it is a quotient of it, as pi_5 = 0.
+    Table 4.1 (p. 7): k = 19, n = 1 mod 16; k = 20, n = 16; k = 20, n = 1."""
+    printed = {(19, 15): (3, 1), (20, 16): (3, 3, 1), (20, 15): (1,) * 5}
+    entered = atlas_groups(("c2_stems_adams",))  # by coweight and stem
+    for (s, w), group in printed.items():
+        ours = tuple(entered[s - w, s])
+        if s - w == 4:
+            assert ours == group
+        else:
+            assert sum(ours) == sum(group) - 1 and len(ours) == len(group) - 1

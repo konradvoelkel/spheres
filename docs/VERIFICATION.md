@@ -1411,3 +1411,28 @@ The field `unit_images` of 69 generators (rows with `basis: true`) in the four t
 ## Log, 2026-12-29 (Claude, further stems over ℝ)
 
 - **`r_stems_adams_further`.** Belmont–Isaksen, arXiv 2001.03606v1, abstract and Theorems 8.6, 8.13, 9.3, 9.8 with the statement of Proposition 9.1, read again in the text layer (pp. 1, 20–23): the ranges are bounds on the coweight only. Guillou–Isaksen, arXiv 1510.01283v2, Theorem 1.1 (p. 2), statement read in the text layer. The tables were not read again.
+
+## Erratum `miller_1981_corollary_4_10`, a second reading (2026-12-30, Claude, Sonnet 5.6)
+
+- The counterexample $b_{1,0}$ works at every odd prime, not only at 3: stem $2p^2-2p-2\leq3(p^2-p-1)$, and no monomial $q_1^ah_{1,0}^e$ has this stem. Read: Ravenel, green book 2nd edition, Theorem 1.1.14 (text layer).
+- Miller's paper was **not** reread (no copy at hand); the formula and the range are as the entry quotes them from the reading of 2026-12-26.
+
+## Log, 2026-12-30 (Claude, Sonnet 5.6): `c2_stems_adams` against Mahowald 1967
+
+Table 4.1 (pp. 6–7), read on the page images. (19,15) and (20,16): printed. (20,15): a group of which ours is the quotient. (14,15): a letter entry, not compared. The other stems of the table of the atlas have a nonzero classical stem beside $\pi_s(P_{-w})$ that the printed entry does not settle.
+
+## Log, 2026-12-30 (Claude, Sonnet 5.6): second reading of `metastable_groups_by_splitting`
+
+A new instance, asked to refute the argument: it holds, and all 18 groups. It reassembled them, compared $\pi^s_*(P_n)$ with Mahowald 1967, Table 4.1 (pp. 6–7, page images), and computed Ext where they differ. **Not checked:** the groups of the source spheres, the program's differentials beyond those places. **Open, not entered:** it also finds that Table 4.1 prints $\mathbb{Z}/2\oplus\mathbb{Z}/4$ for $k=18$, $n\equiv14$ mod 16, where the group is $\mathbb{Z}/8$ (tower $h_0^ia$, $i\le2$; the other two classes of the stem die by $d_2(h_0b)=i_*(h_0^2e_0)$); to be read once more before it joins `mahowald_1967_table_4_1_extensions`.
+
+## Erratum `ravenel_2003_table_a3_4_stem_107` (2026-12-30, Claude, Sonnet 5.6)
+
+- **Read** by the second reader: Ravenel, green book 2nd edition, p. 369 (table and footnote) and p. 280 (differentials), p. 278 (Proposition 7.5.2), page images.
+- **Second reader** (a new instance, asked to refute): the argument holds; $E_2$ in stems 106 to 108 recomputed by a resolution over $BP_*BP$ of its own. **Not checked:** errata lists of the book, its first edition.
+
+## Log, 2026-12-30 (Claude, Sonnet 5.6): bounds, four groups over ℂ, and the "Before" paragraphs of /new-results/
+
+- **Bounds, stems 91 to 177:** a second reader computed all of them again with its own program: the same. Five stale sentences of `proofs/stem-bounds.md` replaced.
+- **`c_motivic_stems_31_to_33_high_weights`:** derived again by a second reader (Tables 4, 6, 7 of Isaksen–Wang–Xu on rendered pages): the same four groups.
+- **Mahowald 1967, p. 5 and Table 4.3 (p. 10), page images:** Tables 4.3 and 4.4 treat $\pi_{2n+k}(S^n)$ for stems above 40 and $-1\leq k\leq28$. **Not compared** with `near_stable_groups_*` and `metastable_groups_*`; many cells of these may be stated there. Table 4.4 was not read.
+- **Not seen:** Curtis and Mahowald, Contemp. Math. 96 (1989), which Baer cites for $S^3$ to stem 52; Krause's thesis; Nakamura for this page.

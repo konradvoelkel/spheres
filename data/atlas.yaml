@@ -41023,7 +41023,7 @@ tables:
       - {ref: IsaksenWangXu2023, locator: '§8, Tables 4, 6 and 7 (v3, pp. 101, 102, 110, 113)', note: 'the Adams differentials d₂, d₃ and d₄ from the stems up to 41'}
       - {ref: IsaksenWangXu2023, locator: 'Theorems 5.1, 5.7, 5.37, 5.58 and 5.68 (v3, pp. 35, 36, 43, 47, 50)', note: 'on the generators not listed the differentials are zero'}
       - {ref: IsaksenWangXu2023, locator: '§8, Table 15 (v3, p. 125); Theorem 7.14 with Table 17 (v3, pp. 68, 126)', note: 'the hidden extensions by 2, and that none before stem 59 is undecided'}
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the tables read on the rendered pages. The groups are ours. Their orders fit the exact sequence with the homotopy of the cofibre of $\tau$, which another program computed (tests/test_ext_motivic_c_adams.py). No second reading'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'the tables read on the rendered pages. The groups are ours. Their orders fit the exact sequence with the homotopy of the cofibre of $\tau$, which another program computed (tests/test_ext_motivic_c_adams.py). A second reader, also Claude (2026-12-30), derived the four groups again, from the same Ext and the printed differentials, and agreed'}
     added: '2026-12-27'
     cells:
       - {source: {s: 31, w: 18}, value: {latex: '0', plain: '0'}}
@@ -41727,6 +41727,7 @@ tables:
       Our program computes $\operatorname{Ext}$ over $C_2$ and all differentials as linear maps that commute with $\rho$, the underlying map, the transfer and the products with $\operatorname{Ext}$ over $\mathbb{R}$; two printed values and three printed theorems fix what this leaves open. For the group we use $2=\mathsf h-\rho\eta$. The complete lists of hidden extensions bound, for every $n$, the subgroups $2^nM$ and $M[2^n]$ of each group $M$: both are ideals in the ring of all stable groups; a multiple can be subtracted if it is visible; and a product with an element of a negative coweight is killed by $2^n$ if the other factor is. In coweight $0$ the fixed point map splits off a $\mathbb{Z}_2$, whose generator Landweber's theorem gives. In $(21,13)$ and $(22,14)$ the last page is empty. The proofs, as numbered steps: `proofs/ext-c2-groups.md`.
     techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
+      - {ref: Mahowald1967Metastable, locator: 'Table 4.1 (p. 7), rows k = 19 and 20, columns n ≡ 1 and 16 (mod 16)', note: 'prints the groups in (19,15) and (20,16), and a group with ours as quotient in (20,15), for the stunted projective spectrum P_{-w}; read on the page image'}
       - {ref: GuillouIsaksen2024, locator: 'Theorem 11.7 with Table 11.3 (v1, pp. 46–48); Theorem 11.10 with Table 11.4 (pp. 49–50); Theorem 11.14 (p. 51)', note: 'the Adams differentials on the part of the negative cone, stems < 27, coweights −1 to 8'}
       - {ref: GuillouIsaksen2024, locator: 'Theorem 12.6 with Table 12.1 (v1, pp. 54–55); Theorem 13.1 with Table 13.1 (pp. 57–58); Theorem 13.11 with Table 13.2 (p. 60); §12 (p. 52)', note: 'all hidden extensions by ρ, h and η, stems < 26 (η: sources in stems < 25), coweights −1 to 7; $\mathsf h=2+\rho\eta$'}
       - {ref: GuillouIsaksen2024, locator: 'Propositions 3.6 and 3.7 (v1, p. 10); Proposition 11.4 (p. 45)', note: 'the spectral sequence of $C_{2+}$ is the classical one; the classes in stems < 8, coweights −9 to −2 are permanent'}
@@ -41738,7 +41739,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-26'
       note: >-
-        The theorems and tables were read on the pages for their statements, not their proofs. The groups are the atlas's conclusion by `scripts/tables/ext_c2_adams.py` and `scripts/tables/ext_c2_groups.py`; nobody has refereed it. It takes Tables 12.1, 13.1 and 13.2 as complete, as the theorems state, with one misprint corrected (`guillou_isaksen_table_12_1_c_0`). A second reading, also by Claude, tried to refute the 15 groups and proved them again without these three tables; there $(20,15)$, $(21,15)$ and $(22,16)$ rest on an element of order 2 over $\mathbb{R}$, which is our own argument too (`proofs/ext-r-groups.md`, step (d)). A later argument proves these three without it (`proofs/ext-c2-groups.md`, §8 E), and a second reader found no fault in it. Of the groups that the atlas has from elsewhere in stems 1 to 25 and coweights −1 to 7, 143 are the only possibility that the argument leaves, 5 are among several, and none is excluded; those in stems 12 and higher mostly rest on the same paper.
+        The theorems and tables were read on the pages for their statements, not their proofs. The groups are the atlas's conclusion by `scripts/tables/ext_c2_adams.py` and `scripts/tables/ext_c2_groups.py`; nobody has refereed it. It takes Tables 12.1, 13.1 and 13.2 as complete, as the theorems state, with one misprint corrected (`guillou_isaksen_table_12_1_c_0`). In (19,15) and (20,16) the group is $\pi_s(P_{-w})$, since $\pi^s_4=\pi^s_5=0$, and Mahowald printed it in 1967; in (20,15), where $\pi^s_5=0$, it is a quotient of his group. A second reading, also by Claude, tried to refute the 15 groups and proved them again without these three tables; there $(20,15)$, $(21,15)$ and $(22,16)$ rest on an element of order 2 over $\mathbb{R}$, which is our own argument too (`proofs/ext-r-groups.md`, step (d)). A later argument proves these three without it (`proofs/ext-c2-groups.md`, §8 E), and a second reader found no fault in it. Of the groups that the atlas has from elsewhere in stems 1 to 25 and coweights −1 to 7, 143 are the only possibility that the argument leaves, 5 are among several, and none is excluded; those in stems 12 and higher mostly rest on the same paper.
     added: '2026-12-26'
     cells:
       - {source: {s: 14, w: 15}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
@@ -44268,7 +44269,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        The argument is ours, without a second reader. It rests on the group of $S^m$, which is itself a conclusion of the atlas in every case, and on the stable stems. Where the atlas has the group of a larger sphere already, the rule gives the same: 770 places, among them groups of Mimura, Toda, Oda and Thomeier, no contradiction; many of the others were found by a similar argument. In the stems 35, 45, 46 and 47 the group is among those that Baer's last page allows. For seven of the others an earlier computation of $\pi^s_*(P_n)$ by another program had left lists of two to four, and the group is on each. `tests/test_metastable_splitting.py` computes $\pi^s_*(P_n)$ and the comparison again.
+        The argument is ours. A second reader, also Claude (2026-12-30), asked to refute it, found no false sentence and no wrong group: it reassembled the 18 groups, compared $\pi^s_*(P_n)$ with Mahowald's Table 4.1 and computed Ext itself where the two differ. It rests on the group of $S^m$, which is itself a conclusion of the atlas in every case, and on the stable stems. Where the atlas has the group of a larger sphere already, the rule gives the same: 770 places, among them groups of Mimura, Toda, Oda and Thomeier, no contradiction; many of the others were found by a similar argument. In the stems 35, 45, 46 and 47 the group is among those that Baer's last page allows. For seven of the others an earlier computation of $\pi^s_*(P_n)$ by another program had left lists of two to four, and the group is on each. `tests/test_metastable_splitting.py` computes $\pi^s_*(P_n)$ and the comparison again.
     added: '2026-12-27'
     cells:
       - {target: {n: 20}, source: {i: 55}, value: {latex: '\mathbb{Z}/28728\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: 'Z/28728 + Z/4 + (Z/2)^6'}, note: 'from $S^{19}$'}
@@ -45974,7 +45975,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        The differentials were read in the sources when the table `adams-novikov-3` was made (2026-12-23); its $E_2$ term agrees with the independent data of Belmont and Wang, and the lengths it leaves agree with Ravenel's Table A3.4 in every stem to 108 but 107 (erratum for that stem). `tests/test_three_primary_bounds.py` computes every cell again from the table. The conclusion is ours, with no outside referee.
+        The differentials were read in the sources when the table `adams-novikov-3` was made (2026-12-23); its $E_2$ term agrees with the independent data of Belmont and Wang, and the lengths it leaves agree with Ravenel's Table A3.4 in every stem to 108 but 107 (for that stem see `proofs/odd-primes.md` §2; a second reading, 2026-12-30, confirmed it; erratum `ravenel_2003_table_a3_4_stem_107`). `tests/test_three_primary_bounds.py` computes every cell again from the table. The conclusion is ours, with no outside referee.
     added: '2026-12-27'
     cells:
       - {source: {k: 107}, value: {latex: '\mathbb{Z}/81\oplus\mathbb{Z}/3', plain: 'Z/81 + Z/3'}, note: '3-primary component only. coker J of order 3, generated by β₂x₈₁; im J Z/81 (t = 27)'}
@@ -46007,7 +46008,7 @@ tables:
       by: claude-opus-5-6
       date: '2026-12-27'
       note: >-
-        The differentials were read in the sources when the table `adams-novikov-3` was made (2026-12-23); its $E_2$ term agrees with the independent data of Belmont and Wang, and the lengths it leaves agree with Ravenel's Table A3.4 in every stem to 108 but 107 (erratum for that stem). `tests/test_three_primary_bounds.py` computes every cell again from the table. The conclusion is ours, with no outside referee.
+        The differentials were read in the sources when the table `adams-novikov-3` was made (2026-12-23); its $E_2$ term agrees with the independent data of Belmont and Wang, and the lengths it leaves agree with Ravenel's Table A3.4 in every stem to 108 but 107 (for that stem see `proofs/odd-primes.md` §2; a second reading, 2026-12-30, confirmed it; erratum `ravenel_2003_table_a3_4_stem_107`). `tests/test_three_primary_bounds.py` computes every cell again from the table. The conclusion is ours, with no outside referee.
     lean_weaker: 'It has the bounds for the order and a cyclic subgroup, not that this subgroup is the image of $J$.'
     added: '2026-12-27'
     cells:
@@ -85407,8 +85408,8 @@ errata:
     kind: error
     title: 'Miller 1981, Corollary 4.10: the range is too large'
     statement: >-
-      Let $V$ be the mod $p$ Moore spectrum, $p$ odd. The corollary says that $E_\infty(V)=\mathbb{F}_p[q_1]\otimes E[h_{1,0}]$ in all bidegrees with $t-s\leq(p^2-p-1)(s+1)$. For $p=3$ the class $b_{1,0}$ in filtration 2 and stem $10\leq15$ contradicts this.
-      It detects the image of $\beta_1\in\pi^s_{10}$, which is not zero because $\beta_1$ is not divisible by 3. The formula has only $q_1^2$ and $q_1h_{1,0}$ in filtration 2, in the stems 8 and 7.
+      Let $V$ be the mod $p$ Moore spectrum, $p$ odd. The corollary says that $E_\infty(V)=\mathbb{F}_p[q_1]\otimes E[h_{1,0}]$ in all bidegrees with $t-s\leq(p^2-p-1)(s+1)$. For every odd $p$ the class $b_{1,0}$ in filtration 2 and stem $2p^2-2p-2\leq3(p^2-p-1)$ contradicts this.
+      It detects the image of $\beta_1$, which is not zero because $\beta_1$, of order $p$ and outside the image of J, is not divisible by $p$. The formula has no class at all in this stem: $q_1$ and $h_{1,0}$ have the stems $2p-2$ and $2p-3$.
     correction:
       ref: Miller1981Relations
       place: 'Corollary 4.10 (p. 294)'
@@ -85425,10 +85426,10 @@ errata:
         The $E_2$-term (4.7) has the class $b_{1,0}$, and no differential removes it. The differentials (4.9) remove only its multiples by $q_1$. Theorem 4.11 is not affected: it needs the statement only after multiplication by powers of $q_1$.
       by:
         - {ref: Miller1981Relations, locator: '(4.7) and (4.9) (p. 294)'}
-        - {ref: Ravenel2003, locator: 'Theorem 1.1.14: at the prime 3 the first element outside the image of J is $\beta_1$ in stem 10'}
+        - {ref: Ravenel2003, locator: 'Theorem 1.1.14: for $p\geq3$ the first generator of the $p$-part of the cokernel of J is $\beta_1$, of order $p$, in stem $2p^2-2p-2$'}
       basis: atlas
     atlas_choice: 'No value changes. The atlas uses the paper for Theorems 4.11 and 8.10.'
-    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'pp. 293–295 read on the page image; the counterexample and the smaller range are ours'}
+    verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'pp. 293–295 read on the page image; the counterexample and the smaller range are ours. The counterexample was stated for $p=3$ first; a second reading (2026-12-30) saw that it holds at every odd prime, from the formula as quoted here and Ravenel’s Theorem 1.1.14, without rereading Miller’s paper'}
     added: '2026-12-26'
   - id: miller_1981_lemma_6_7
     kind: error
@@ -85631,6 +85632,37 @@ errata:
       note: >-
         Both pages read on the page images of the second edition (online).
     added: '2026-12-27'
+  - id: ravenel_2003_table_a3_4_stem_107
+    kind: error
+    title: 'Ravenel 2003, Table A3.4: two dependent elements in stem 107'
+    statement: >-
+      At the prime 3 the table lists $\gamma_2\beta_2$ and $\beta_2x_{81}$ on two lines in stem 107, each of order 3 by the convention of the table. The two are not independent: the cokernel of J at 3 in this stem is $\mathbb{Z}/3$.
+    correction:
+      ref: Ravenel2003
+      place: 'Table A3.4 (p. 369), stem 107'
+      printed: '$\gamma_2\beta_2$ and $\beta_2x_{81}$, on two lines'
+      correct: 'one element of order 3; which name to keep, or how the two are related, we did not determine'
+    sources:
+      - {ref: Ravenel2003, locator: 'Table A3.4 (p. 369)', says: 'the two lines as printed; elements have order 3 unless otherwise indicated'}
+      - {ref: Ravenel2003, locator: 'the differentials on p. 280 (Theorem 7.5.3, stems 56 and 57)', says: 'the two $d_5$ that the argument uses'}
+    about:
+      - {atlas: classical_stable, source: {k: 107}}
+    resolution:
+      state: resolved
+      text: >-
+        Beside the image of J the $E_2$ term has one class in filtration 5 and one each in filtrations 13 and 17 in stem 107. The one in 13 supports a nonzero $d_5$ and the one in 17 is hit by a $d_5$, so the cokernel of J has order at most 3; both listed elements have filtration at least 5.
+        Our argument, with our own computation of the $E_2$ term (`proofs/odd-primes.md` §2).
+      by:
+        - {ref: Ravenel2003, locator: 'p. 280'}
+      basis: atlas
+    atlas_choice: 'The atlas has $\mathbb{Z}/81\oplus\mathbb{Z}/3$ in stem 107 at 3.'
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: >-
+        Ours, unrefereed. The table and p. 280 read on the page images. A second reader, also Claude, asked to refute it, computed the $E_2$ term by a resolution of its own and found the argument correct. No list of errata of the book was consulted, nor its first edition.
+    added: '2026-12-30'
   - id: ravenel_2003_table_a3_5_degrees
     kind: misprint
     title: 'Ravenel 2003, Table A3.5: entries whose degree does not fit'
