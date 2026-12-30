@@ -250,6 +250,8 @@ import AtlasOfSpheres.Theory.Simplicial.WeakEquivalenceBijective
 import AtlasOfSpheres.Theory.Motivic.CircleModel
 import AtlasOfSpheres.Theory.Motivic.MotivicTrivialFibration
 import AtlasOfSpheres.Theory.Motivic.MotivicWeakComparison
+import AtlasOfSpheres.Theory.Motivic.MotivicLeftProper
+import AtlasOfSpheres.Theory.Motivic.MotivicExcision
 import AtlasOfSpheres.Theory.Motivic.MotivicFibrantCoproduct
 import AtlasOfSpheres.Theory.Motivic.AffinePoints
 import AtlasOfSpheres.Theory.Motivic.MotivicMayerVietoris

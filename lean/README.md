@@ -553,6 +553,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `MotivicTrivialFibration.lean` | The generating maps of the motivic model lift against objectwise trivial fibrations |
 | `MotivicWeakComparison.lean` | Two maps out of a fibrant replacement `R` of `A` that agree on `A`: if one is an objectwise weak equivalence, so is the other |
 | `MotivicLeftProper.lean` | A¹-equivalences: the map to the fibrant replacement, objectwise weak equivalences, pushouts along monomorphisms, and the gluing lemma for pushouts |
+| `MotivicExcision.lean` | Zariski excision: for two open subschemes that cover, the maps from the homotopy pushout and from the strict pushout to the scheme, and the map of cofibres, are A¹-equivalences |
 | `MotivicFibrantCoproduct.lean` | A motivically fibrant presheaf takes finite disjoint unions to products, up to weak equivalence |
 | `AffinePoints.lean` | Maps to basic opens, affine spaces and `𝔾ₘ × 𝔾ₘ`, written by coordinates |
 | `MotivicMayerVietoris.lean` | The boundary, exactness at the corner and gluing of the Mayer–Vietoris sequence of a distinguished square, for the homotopy groups of the values of a presheaf that satisfies descent for it |
