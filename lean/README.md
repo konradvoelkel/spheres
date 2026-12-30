@@ -754,6 +754,7 @@ Values that no source states: the engine derives them from cited ones and writes
 | File | What it is |
 |---|---|
 | `IsomorphismRule.lean` | The check of a certificate for a rule $\pi_i(S^m)\cong\pi_i(S^n)$, and its proof: if the cited claims hold, the derived ones hold (`IsoRule.holds_of_check`); certificates that it refuses |
+| `SheafVanishing.lean` | The claim that a homotopy sheaf of a motivic sphere vanishes over every perfect field (`SheafClaim`); the lemmas about single cells are generated |
 
 ### `Theory/Conditional/`: stems and cells from named hypotheses
 

@@ -172,6 +172,80 @@ def test_lean_refuses_wrong_values(engine: Engine, tmp_path: Path) -> None:
         assert code != 0 and places(text, out) == {at}, out
 
 
+# ---- the vanishing sheaves -------------------------------------------------------------------------
+
+
+@pytest.fixture(scope="module")
+def sheaves(engine: Engine) -> tuple[D.Vanishing, ...]:
+    return D.vanishing(engine)
+
+
+def test_the_vanishing_sheaves_are_what_the_atlas_shows(
+    engine: Engine, sheaves: tuple[D.Vanishing, ...]
+) -> None:
+    assert D.SHEAVES.read_text(encoding="utf-8") == D.render_vanishing(
+        sheaves
+    ), "run scripts/derivation_certificates.py --write"
+    proved = set((D.ROOT / "lean/proved.txt").read_text("utf-8").split())
+    assert set(D.SHEAF_BATCH) == {
+        c.origin_id
+        for c in engine.base_candidates()
+        if c.atlas == "motivic_unstable"
+        and c.origin == "family"
+        and c.origin_id in proved
+        and c.plain == "0"
+        and c.level == "sheaf"
+    }
+    # every claim is a cell of the atlas at which every value is 0
+    at: dict[tuple[int, int, int, int], set[str]] = {}
+    for c in engine.candidates():
+        if c.atlas == "motivic_unstable" and c.level == "sheaf":
+            a, b = c.source["a"], c.source["b"]
+            key = (c.target["p"], c.target["q"], a - b, b)
+            at.setdefault(key, set()).add(c.plain)
+    for x in sheaves:
+        assert at[x.p, x.q, x.d, x.b] == {"0"}, x
+
+
+@pytest.mark.skipif(
+    os.environ.get("LEAN") != "1"
+    or not BUILT.exists()
+    or not shutil.which("lake"),
+    reason="needs the built Lean library; runs with LEAN=1",
+)
+def test_lean_refuses_wrong_vanishing_claims(
+    sheaves: tuple[D.Vanishing, ...], tmp_path: Path
+) -> None:
+    """A proof for one cell under the claim of another, and a sheaf that does not vanish."""
+    x = next(
+        v
+        for v in sheaves
+        if v.item == "simplicial_sphere_contracted" and v.d == 3
+    )
+    wrong = [
+        replace(x, d=x.d + 1),
+        replace(x, b=x.b + 1),
+        replace(x, p=x.p + 1),
+        # π_{1,0}(S^{1,0}) is not 0
+        D.Vanishing(
+            1,
+            0,
+            1,
+            0,
+            "group",
+            "simplicial_circle_contracted",
+            "⟨by decide, fun k _ _ ↦ by at_numbers simplicial_circle_contracted k 0⟩",
+        ),
+    ]
+    texts = [D.render_vanishing((w,)) for w in wrong]
+    files = [tmp_path / f"s{k}.lean" for k in range(len(texts))]
+    with ThreadPoolExecutor(2) as pool:
+        results = list(pool.map(run_lean, texts, files))
+    for w, text, (code, out) in zip(wrong, texts, results, strict=True):
+        name = f"s{w.p}_{w.q}_d{w.d}_b{w.b}"
+        assert code != 0 and places(text, out) == {name}, out
+
+
 # ---- Lean refuses a wrong certificate -----------------------------------------------------------
 
 FOUR = T.Quot(T.Int(), 4)

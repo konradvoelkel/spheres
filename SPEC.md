@@ -1499,6 +1499,8 @@ The cited claims are hypotheses of that theorem. A second theorem takes them fro
   engine, and with `LEAN=1` gives Lean certificates with one thing wrong, which it must refuse.
 - **Built**: one lemma for each value of the items in the program's `BATCH` (the proved families and vanishing rules over the classical spheres with integral values), in `Derived/ClassicalValues.lean`: the statement of the item at its numbers, without `sorry`.
   $\pi_0$ is not a group and has none.
+- **Built**: one lemma for each value of the proved families of vanishing motivic homotopy sheaves (`SHEAF_BATCH`), in `Derived/MotivicVanishing.lean`, over every perfect field. The claim (`Theory/Derivations/SheafVanishing.lean`) records whether
+  it is about the sheaf of sets, of groups or of abelian groups: it is what the family states.
 - **Not built**: the other values. `research/derivation-certificates.md` has the kinds, what each needs and the order; `--counts` counts them.
 - **What a certificate does not say**: that a cited claim is true; that the Lean statement says what the source says; that the site shows the right one of several values (`resolve`), or its
   status and verification level. These are not statements about homotopy groups, and tests cover them (§7.7). Open values with bounds have no certificate.
