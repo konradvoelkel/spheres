@@ -41082,8 +41082,8 @@ theorem integral_unstable_stems_43_50.n21_i66 :
   sorry
 -- ATLAS-STUB-END: integral_unstable_stems_43_50.n21_i66
 
--- ATLAS-STUB-BEGIN: unstable_groups_stems_36_to_45_all_inputs.n16_i52  sha256:b9b85a2ac8025990
-/-- Atlas table cell `unstable_groups_stems_36_to_45_all_inputs.n16_i52`: 2-primary groups of $`S^{16}`, $`S^{21}` and $`S^{25}` in the stems 36, 45 and 42.
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_36_to_45_all_inputs.n16_i52  sha256:3a7f19af919e8369
+/-- Atlas table cell `unstable_groups_stems_36_to_45_all_inputs.n16_i52`: Three 2-primary groups of $`S^{16}`, $`S^{21}`, $`S^{25}`.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^7; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_36_to_45_all_inputs/). -/
 theorem unstable_groups_stems_36_to_45_all_inputs.n16_i52 :
@@ -41092,8 +41092,8 @@ theorem unstable_groups_stems_36_to_45_all_inputs.n16_i52 :
   sorry
 -- ATLAS-STUB-END: unstable_groups_stems_36_to_45_all_inputs.n16_i52
 
--- ATLAS-STUB-BEGIN: unstable_groups_stems_36_to_45_all_inputs.n21_i66  sha256:4f4b22532fda4ff8
-/-- Atlas table cell `unstable_groups_stems_36_to_45_all_inputs.n21_i66`: 2-primary groups of $`S^{16}`, $`S^{21}` and $`S^{25}` in the stems 36, 45 and 42.
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_36_to_45_all_inputs.n21_i66  sha256:df61b0f0f11d0cd7
+/-- Atlas table cell `unstable_groups_stems_36_to_45_all_inputs.n21_i66`: Three 2-primary groups of $`S^{16}`, $`S^{21}`, $`S^{25}`.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^7 + Z/16; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_36_to_45_all_inputs/). -/
 theorem unstable_groups_stems_36_to_45_all_inputs.n21_i66 :
@@ -41102,8 +41102,8 @@ theorem unstable_groups_stems_36_to_45_all_inputs.n21_i66 :
   sorry
 -- ATLAS-STUB-END: unstable_groups_stems_36_to_45_all_inputs.n21_i66
 
--- ATLAS-STUB-BEGIN: unstable_groups_stems_36_to_45_all_inputs.n25_i67  sha256:b95c0ef0f6c51741
-/-- Atlas table cell `unstable_groups_stems_36_to_45_all_inputs.n25_i67`: 2-primary groups of $`S^{16}`, $`S^{21}` and $`S^{25}` in the stems 36, 45 and 42.
+-- ATLAS-STUB-BEGIN: unstable_groups_stems_36_to_45_all_inputs.n25_i67  sha256:051c60938a42229f
+/-- Atlas table cell `unstable_groups_stems_36_to_45_all_inputs.n25_i67`: Three 2-primary groups of $`S^{16}`, $`S^{21}`, $`S^{25}`.
 Status `proved`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
 Value: (Z/2)^5 + (Z/8)^2; completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/unstable_groups_stems_36_to_45_all_inputs/). -/
 theorem unstable_groups_stems_36_to_45_all_inputs.n25_i67 :

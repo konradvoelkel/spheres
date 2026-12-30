@@ -45050,7 +45050,7 @@ tables:
       - {target: {n: 10}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}', plain: '(Z/2)^5 + (Z/8)^2'}, note: 'Baer: order between $2^{11}$ and $2^{12}$'}
   - id: unstable_groups_stems_36_to_45_all_inputs
     atlas: classical_unstable
-    title: 2-primary groups of $S^{16}$, $S^{21}$ and $S^{25}$ in the stems 36, 45 and 42
+    title: Three 2-primary groups of $S^{16}$, $S^{21}$, $S^{25}$
     base: {id: two_primary}
     level: sections
     group_kind: abelian
