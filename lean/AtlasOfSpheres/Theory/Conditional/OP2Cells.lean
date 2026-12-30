@@ -146,9 +146,9 @@ structure OP2Inputs (k : Type u) [Field k] [CharZero k] where
   `P¹`-stable equivalence is a homology isomorphism. -/
   conservativity : ∀ {X Y : SPsh (Spec (CommRingCat.of k))} (f : X ⟶ Y),
     P1Stable f → TwoEffective f → HomologyIso f
-  /-- Published, for this pair (Asok–Morel: `π₀` of a smooth variety is seen by the points over
-  fields and affine lines). If every point of `U` over every field is joined to `Z` by lines in
-  `U`, and `Z` is A¹-connected, then `U` is. The first premise is proved
+  /-- Published, for this pair (Asok–Morel, arXiv 0810.0324v5, Proposition 2.2.7: an A¹-chain
+  connected smooth variety is A¹-connected). If every point of `U` over every field is joined to
+  `Z` by lines in `U`, and `Z` is A¹-connected, then `U` is. The first premise is proved
   (`OP2.exists_chain_inZ`). -/
   connected_of_chains : (∀ (K : Type u) [Field K] (x : AlbertAlgebra K), IsRankOne x → InU x →
       ∃ z, InZ z ∧ Chain x z) →
