@@ -28,9 +28,7 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
   (about $3.50), then `spheres_leads_pr: true`.
 - [ ] Decisions before `v1.0.0`, where `docs/DECISIONS.md` contradicts itself, the SPEC or the code:
   1. What does `v1.0.0` promise (section "Ideas, undecided")?
-  2. Long computations: "may run, one at a time" there, "need Konrad's word" in `CLAUDE.md`.
-  3. The data of a grid: "one JSON per atlas" there, JavaScript modules in several files in the code and SPEC §9.13 (see also "the grid's data as JSON" below).
-  4. The lines marked *(implementation)* there: confirm or change.
+  2. The lines marked *(implementation)* there: confirm or change.
 - [ ] Four open decisions on Lean statements (`research/lean-plan.md` §2): 23 (the name `complete`), 26 (the form of the statement on
   $\pi_1(\mathbb{P}^1)$), 27 (locators of `pi_1_0_of_s_2_1`), 31 (the characteristic map over ℂ and ℍ).
 - [ ] Lean statements that say less than their item (`research/lean-weaker-statements.md`): the faithful statements that need no new notion
