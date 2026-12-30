@@ -1,4 +1,4 @@
-"""Cards for the hypotheses of the conditional theorems on stable stems, so that they can be read without Lean.
+"""Cards for the hypotheses of the conditional theorems, so that they can be read without Lean.
 
     uv run python scripts/conditional_cards.py [--write | --reader FILE]
 

@@ -2,12 +2,12 @@
 
 *Written by `scripts/conditional_cards.py` from `conditional-inputs.yaml` and the Lean files; do not edit.*
 
-The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 275 statements hold. None is proved in Lean, so what the
+The theorems in `lean/AtlasOfSpheres/Theory/Conditional/` say what follows if these 279 statements hold. None is proved in Lean, so what the
 theorems are worth is decided here. What such a theorem gives and does not give: [`conditional-stems.md`](conditional-stems.md).
 
 "Read again" means: by a reader who saw the claim, the Lean statement and the source, but not our notes. The readers so far are language models; no expert has
 read this. *confirmed*: the source says it. *partly*: the source says less, or a step is missing; the note says which. *not checked*: the source was not at hand.
-State: 247 confirmed, 2 not read again, 26 partly.
+State: 247 confirmed, 6 not read again, 26 partly.
 
 ## `rows-110`
 
@@ -7342,5 +7342,115 @@ In Lean (`KilledClasses.lean`, `KilledMap.killed`, fingerprint `6ca943523a66`):
 <details><summary>The comment in Lean</summary>
 
 $`p` kills the image.
+
+</details>
+
+## `unstable-page`
+
+For each of 569 cells: the unstable Adams spectral sequence at 2 converges to the 2-primary part of the group with a last page of these dimensions, and multiplication by 2 is h0 on it. For the cells (sphere, stem) = (10,46), (18,48), (28,49), (28,50), (32,50) and (33,50) this includes that no differential longer than d8 occurs, which is not shown.
+
+- Kind: ours
+- Used in: `sphere_groups`, `groups`, `card_of_page`
+- Source: our programs programs/unadams; proofs/unstable-groups.md, §§21 to 23 and, for the condition on d8, the table exact_orders_stems_34_50 of data/atlas.yaml; the data of tests/fixtures/unstable_propagation.json
+- Source: Lin, Wang, Xu, Zenodo 14875701, the stable differentials that the programs start from
+- **Not read again yet**
+
+In Lean (`UnstableCells.lean`, `Page`, fingerprint `0fd9a2a2a46a`):
+
+```lean
+structure Page (G : Type*) [AddCommGroup G] (C : Cell) where
+  /-- The filtration. -/
+  stage : ℕ → AddSubgroup G
+  /-- It decreases. -/
+  anti : Antitone stage
+  /-- It begins with the whole group. -/
+  stage_zero : stage 0 = ⊤
+  /-- It ends with zero. -/
+  stage_top : stage C.layers.length = ⊥
+  /-- The class of an element of filtration `f` on the last page. -/
+  symb : ∀ f, stage f →+ (Fin (C.dim f) → ZMod 2)
+  /-- Each class has a representative. -/
+  surj : ∀ f, Function.Surjective (symb f)
+  /-- The elements of class zero are those of higher filtration. -/
+  symb_eq_zero : ∀ f (x : stage f), symb f x = 0 ↔ (x : G) ∈ stage (f + 1)
+  /-- $`2` raises the filtration. -/
+  two_mem : ∀ f, ∀ x ∈ stage f, 2 • x ∈ stage (f + 1)
+  /-- On classes it is `h0`. -/
+  symb_two : ∀ f (x : stage f),
+    symb (f + 1) ⟨2 • (x : G), two_mem f x x.2⟩ = C.h0 f (symb f x)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The group `G` has the last page `C`*: convergence, and multiplication by $`2`.
+
+</details>
+
+## `unstable-maps`
+
+For each map in the data there is a homomorphism of the groups (E, H, P, or a composition) that takes the one filtration to the other and induces on the last page the matrix given.
+
+- Kind: ours
+- Used in: `sphere_groups`, `groups`
+- Source: proofs/unstable-groups.md, §10, rules 1 and 2 (which maps are homomorphisms); §25 for compositions
+- **Not read again yet**
+
+In Lean (`UnstableCertificate.lean`, `Hypotheses.maps`, fingerprint `bec4c6868e03`):
+
+```lean
+  maps : ∀ m ∈ W.maps.toList, ∃ φ : G m.source →+ G m.target,
+    ∃ h : ∀ x ∈ (page m.source).stage m.sourceFiltration, φ x ∈ (page m.target).stage m.targetFiltration,
+      ∀ x : (page m.source).stage m.sourceFiltration, (page m.target).symb m.targetFiltration ⟨φ x, h x x.2⟩ =
+        linear _ _ m.columns ((page m.source).symb m.sourceFiltration x)
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The maps*: there is a homomorphism that does on these layers what the data say.
+
+</details>
+
+## `unstable-known`
+
+90 groups in the stems up to 32 that are known.
+
+- Kind: print
+- Used in: `sphere_groups`, `groups`
+- Source: the tables of the atlas for these stems, with their citations, data/atlas.yaml
+- **Not read again yet**
+
+In Lean (`UnstableCertificate.lean`, `Hypotheses.groups`, fingerprint `4a83229335d7`):
+
+```lean
+  groups : ∀ g ∈ W.groups.toList,
+    Nonempty (G g.1 ≃+ ∀ j : Fin g.2.length, ZMod (2 ^ g.2.get j))
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The known groups.*
+
+</details>
+
+## `unstable-assumed`
+
+454 statements that a class of the last page has a representative of the order its chain says: the hidden extensions that are excluded. Neither the degrees nor the maps give them in the data; the atlas has them from the arguments of proofs/unstable-groups.md, or from the sources of its tables.
+
+- Kind: ours
+- Used in: `sphere_groups`, `groups`
+- Source: proofs/unstable-groups.md, §§7 to 17, 23 and 24; some are read off groups of the printed sources of the atlas tables
+- **Not read again yet**
+
+In Lean (`UnstableCertificate.lean`, `Hypotheses.assumed`, fingerprint `5dc363e4c07a`):
+
+```lean
+  assumed : ∀ s ∈ W.steps.toList, s.why = .assumed →
+    vec ((W.cell s.cell).dim s.tower.filtration) s.tower.gen ∈
+      (page s.cell).killed s.tower.length s.tower.filtration
+```
+
+<details><summary>The comment in Lean</summary>
+
+*The extensions that are not derived.*
 
 </details>
