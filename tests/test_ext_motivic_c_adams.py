@@ -201,6 +201,7 @@ OURS = {
     "c_motivic_stems_10_to_22_high_weights",
     "c_motivic_stems_23_to_30_high_weights",
     "c_motivic_stems_31_to_33_high_weights",
+    "c_motivic_stems_30_to_40_higher_weights",
 }
 
 

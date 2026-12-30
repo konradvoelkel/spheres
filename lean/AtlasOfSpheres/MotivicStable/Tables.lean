@@ -3531,4 +3531,314 @@ theorem r_stems_adams_further.s30_w26 (S_ℝ : SphereCompletion ℝ 2) :
   sorry
 -- ATLAS-STUB-END: r_stems_adams_further.s30_w26
 
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s30_w19  sha256:34b1095b6d48e32c
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s30_w19`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s30_w19 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 30 19).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s30_w19
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s31_w19  sha256:fa431c5cabd3e498
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s31_w19`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s31_w19 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 31 19).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s31_w19
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s32_w19  sha256:b072efaaa5e1a09e
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s32_w19`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s32_w19 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 32 19).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s32_w19
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s32_w20  sha256:5ae1bf55f8571eed
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s32_w20`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s32_w20 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 32 20).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s32_w20
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s33_w19  sha256:db886c4e922eb77f
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s33_w19`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s33_w19 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 33 19).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s33_w19
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s33_w20  sha256:94be8ffc5793fb7f
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s33_w20`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s33_w20 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 33 20).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s33_w20
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s34_w19  sha256:3f3ca2fab5e4ad2e
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s34_w19`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s34_w19 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 34 19).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s34_w19
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s34_w20  sha256:1dd72ffa635d61be
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s34_w20`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s34_w20 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 34 20).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s34_w20
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s34_w21  sha256:6e1a683783ba4bc6
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s34_w21`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s34_w21 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 34 21).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s34_w21
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s35_w19  sha256:793998dff563c892
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s35_w19`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s35_w19 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 35 19).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s35_w19
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s35_w20  sha256:6450e8e41cebc639
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s35_w20`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s35_w20 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 35 20).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s35_w20
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s35_w21  sha256:8df9895d68e3b158
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s35_w21`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s35_w21 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 35 21).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s35_w21
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s35_w22  sha256:e0f113d12068191c
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s35_w22`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s35_w22 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 35 22).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s35_w22
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s36_w20  sha256:8751a9ee83f2f2e5
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s36_w20`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s36_w20 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 36 20).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s36_w20
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s36_w21  sha256:f670db189837a23d
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s36_w21`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s36_w21 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 36 21).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s36_w21
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s36_w22  sha256:47102f886531c010
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s36_w22`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s36_w22 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 36 22).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s36_w22
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s37_w20  sha256:6ebfc47e6e4e7977
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s37_w20`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s37_w20 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 37 20).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s37_w20
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s37_w21  sha256:183e8a8356e4f593
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s37_w21`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s37_w21 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 37 21).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s37_w21
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s37_w22  sha256:c78d4a3a5eeaf68b
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s37_w22`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s37_w22 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 37 22).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s37_w22
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s37_w23  sha256:1a18a542501ec9a7
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s37_w23`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: 0; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s37_w23 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 37 23).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s37_w23
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s38_w21  sha256:a853b882dd6582ff
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s38_w21`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s38_w21 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 38 21).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s38_w21
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s38_w22  sha256:eab535ea596a6091
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s38_w22`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s38_w22 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 38 22).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s38_w22
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s38_w23  sha256:1cd5e916e59cee8a
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s38_w23`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s38_w23 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 38 23).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s38_w23
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s39_w21  sha256:4341356dca884476
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s39_w21`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s39_w21 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 39 21).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s39_w21
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s39_w22  sha256:0c9b4be708d5202f
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s39_w22`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s39_w22 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 39 22).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s39_w22
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s39_w23  sha256:fa5f55139b26d1fa
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s39_w23`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s39_w23 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 39 23).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s39_w23
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s39_w24  sha256:1fbb04870e53438a
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s39_w24`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s39_w24 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 39 24).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s39_w24
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s40_w22  sha256:0fe1ef6cfa8e684f
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s40_w22`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/4 + (Z/2)^3; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s40_w22 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 40 22).sections ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s40_w22
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s40_w23  sha256:4c0adac0cfdbb2c9
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s40_w23`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/8 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s40_w23 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 40 23).sections ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s40_w23
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s40_w24  sha256:1f15b3e55ce2842d
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s40_w24`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/4 + Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s40_w24 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 40 24).sections ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s40_w24
+
+-- ATLAS-STUB-BEGIN: c_motivic_stems_30_to_40_higher_weights.s40_w25  sha256:0f6997aa089e34e3
+/-- Atlas table cell `c_motivic_stems_30_to_40_higher_weights.s40_w25`: Stems 30 to 40 over $`\mathbb{C}`, in the weights 19 to 25.
+Status `proved`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/c_motivic_stems_30_to_40_higher_weights/). -/
+theorem c_motivic_stems_30_to_40_higher_weights.s40_w25 (S_ℂ : SphereCompletion ℂ 2) :
+    Nonempty ((CompletedStablePi ℂ S_ℂ 40 25).sections ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c_motivic_stems_30_to_40_higher_weights.s40_w25
+
 end AtlasOfSpheres.MotivicStable

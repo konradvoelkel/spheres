@@ -41031,6 +41031,64 @@ tables:
       - {source: {s: 32, w: 18}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2', generators: [latex: '\kappa_1']}}
       - {source: {s: 33, w: 18}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4', generators: [latex: '\eta\eta_5', latex: '\{p\}', latex: '\eta\{q\}', latex: '\eta^2\rho_{31}']}}
     localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
+  - id: c_motivic_stems_30_to_40_higher_weights
+    atlas: motivic_stable
+    title: Stems 30 to 40 over $\mathbb{C}$, in the weights 19 to 25
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{s,w}$ of the 2-completed motivic sphere over $\mathbb{C}$ in 31 degrees with $30\leq s\leq40$ and $19\leq w\leq25$, where realization need not be an isomorphism. The Adams differentials and the hidden extensions are in the tables of Isaksen, Wang and Xu; they do not list the groups. That the tables determine these is our conclusion, and nobody has refereed it.
+    sketch: >-
+      The printed differentials and their multiples by $\tau$, $h_0$, $h_1$, $h_2$ give the last page, and so the order of each group. One hidden extension by $2$ reaches these degrees, $\tau^2g^2\to\Delta h_1^2d_0$ in $(40,22)$; on the other classes with $h_0b=0$ some element has order $2$. So the groups are sums of $\mathbb{Z}/2$ except in stem $40$.
+    techniques: [{id: motivic_adams_spectral_sequence, role: primary}]
+    citations:
+      - {ref: IsaksenWangXu2023, locator: '§8, Tables 4, 6 and 7 (v3, pp. 101, 102, 110, 113)', note: 'the Adams differentials d₂, d₃ and d₄ from the stems up to 41'}
+      - {ref: IsaksenWangXu2023, locator: 'Theorems 5.1, 5.7, 5.37, 5.58 and 5.68 (v3, pp. 35, 36, 43, 47, 50)', note: 'on the generators not listed the differentials are zero'}
+      - {ref: IsaksenWangXu2023, locator: '§8, Table 15 (v3, p. 125); Theorem 7.14 with Table 17 (v3, pp. 68, 126)', note: 'the hidden extensions by 2, and that none before stem 59 is undecided'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: >-
+        The tables as read for the neighbouring items on their rendered pages (2026-12-27), and again in the text layer by a second reader. That reader, also Claude, derived all 31 groups from the table of Ext and the printed differentials before opening the argument, and agreed with each. Nobody has refereed it. The argument is in proofs/c-motivic-stems-23-to-30.md, steps 20 to 22.
+    added: '2026-12-30'
+    cells:
+      - {source: {s: 30, w: 19}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 31, w: 19}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 32, w: 19}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 32, w: 20}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 33, w: 19}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 33, w: 20}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 34, w: 19}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {source: {s: 34, w: 20}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 34, w: 21}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 35, w: 19}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 35, w: 20}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {source: {s: 35, w: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 35, w: 22}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 36, w: 20}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 36, w: 21}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 36, w: 22}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 37, w: 20}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 37, w: 21}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 37, w: 22}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 37, w: 23}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 38, w: 21}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 38, w: 22}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 38, w: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 39, w: 21}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {source: {s: 39, w: 22}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 39, w: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 39, w: 24}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {source: {s: 40, w: 22}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}}
+      - {source: {s: 40, w: 23}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {source: {s: 40, w: 24}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {source: {s: 40, w: 25}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+    localization: {kind: completion, at: 2, note: 'the 2-complete motivic stable homotopy ring over $\mathbb{C}$ (Isaksen, §1.7 (7))'}
   - id: dugger_isaksen_r_motivic_mw_stems_0_3
     atlas: motivic_stable
     title: Milnor–Witt stems 0 to 3 over $\mathbb{R}$, 2-completed, from the motivic Adams spectral sequence
