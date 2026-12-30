@@ -17,6 +17,7 @@ from atlas import domain
 from atlas import terms as T
 from atlas.candidates import valueless
 from atlas.engine import Engine
+from atlas.kinds import INFTY
 from conftest import minimal, real_atlas
 
 LEAN = D.ROOT / "lean"
@@ -244,6 +245,55 @@ def test_lean_refuses_wrong_vanishing_claims(
     for w, text, (code, out) in zip(wrong, texts, results, strict=True):
         name = f"s{w.p}_{w.q}_d{w.d}_b{w.b}"
         assert code != 0 and places(text, out) == {name}, out
+
+
+# ---- single cells over C_2 and of other groups --------------------------------------------------
+
+
+@pytest.mark.parametrize("family", D.FAMILIES, ids=lambda f: f.namespace)
+def test_single_cells_are_what_the_engine_derived(
+    engine: Engine, family: D.Family
+) -> None:
+    found = D.lemmas(engine, family)
+    assert family.path.read_text(encoding="utf-8") == D.render_family(
+        family, found
+    ), "run scripts/derivation_certificates.py --write"
+    proved = set((D.ROOT / "lean/proved.txt").read_text("utf-8").split())
+    assert set(family.items) <= proved
+    assert {x.item for x in found} == set(family.items)
+    # one lemma for every cell of these items
+    cells = {
+        (c.atlas, *c.target.values(), *c.source.values())
+        for c in engine.base_candidates()
+        if c.origin_id in family.items
+        and not valueless(c)
+        # the stable groups SU(∞), Sp(∞) have no statement
+        and c.target.get("n") != INFTY
+    }
+    assert len(found) == len(cells)
+    assert not [x for x in found if str(INFTY) in x.claim]
+
+
+@pytest.mark.parametrize("family", D.FAMILIES, ids=lambda f: f.namespace)
+@pytest.mark.skipif(
+    os.environ.get("LEAN") != "1"
+    or not BUILT.exists()
+    or not shutil.which("lake"),
+    reason="needs the built Lean library; runs with LEAN=1",
+)
+def test_lean_refuses_a_proof_under_another_claim(
+    engine: Engine, family: D.Family, tmp_path: Path
+) -> None:
+    """For each item, the claim of one of its cells with the proof of another."""
+    found = D.lemmas(engine, family)
+    wrong = []
+    for item in family.items:
+        of = [x for x in found if x.item == item]
+        other = next((y for y in found if y.claim != of[0].claim), of[0])
+        wrong.append(replace(of[0], claim=other.claim))
+    text = D.render_family(family, tuple(wrong))
+    code, out = run_lean(text, tmp_path / "w.lean")
+    assert code != 0 and places(text, out) == {x.name for x in wrong}, out
 
 
 # ---- Lean refuses a wrong certificate -----------------------------------------------------------
