@@ -77,7 +77,7 @@ def test_the_numbers_add_up() -> None:
     assert n("lean.statements") == n("lean.proved") + n("lean.unproved")
     assert NUMBERS["lean.statements"] == f"{n('lean.statements'):,}"
     # the values without any bound; an order has a Lean statement
-    assert n("lean.open") == 4
+    assert n("lean.open") == 6
     assert 0 < n("lean.completed.items") <= n("lean.completed.statements")
     # the table has a row for every atlas, one for the maps, and the same totals
     rows = TABLES["lean-by-atlas"].splitlines()
