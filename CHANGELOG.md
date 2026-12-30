@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **"The Lean statement says less than the text"** now also stands where the text says that an extension does not split and the statement only that there is one (2026-12-30).
 - **New results in three classes:** what a specialist gets from the sources without a new idea now stands under "Worked out from the literature" and is not called new (2026-12-30).
 - **The motivic cells of the octonionic plane** now stand on the site, in [Hopf fibrations](https://spheres.konradvoelkel.com/notes/hopf-fibrations/#the-octonionic-plane-over-a-field) and among the new results (2026-12-30).
 - **The stable groups over ℝ no longer count as [new results](https://spheres.konradvoelkel.com/new-results/#what-we-do-not-count)**, nor do their 24 images over $C_2$: Belmont and Isaksen determine them for $s-w\leq11$ by charts and tables, we only wrote the groups out (2026-12-30).
