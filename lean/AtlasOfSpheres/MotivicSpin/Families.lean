@@ -881,4 +881,24 @@ theorem mspin_second_unstable_even_rank_6_low (k : Type*) [Field k] [CharZero k]
   sorry
 -- ATLAS-STUB-END: mspin_second_unstable_even_rank_6_low
 
+-- ATLAS-STUB-BEGIN: mspin_third_unstable_even_rank_away_from_2  sha256:faa23a13cbd79ce9
+/-- Atlas family `mspin_third_unstable_even_rank_away_from_2`: $`\pi_{m+1+b,b}(\operatorname{Spin}_{2m})`, $`m\geq5`, $`2` inverted.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `GW^@{-b}_@{m+2-b} + Hsh^{@{m+1-b},@{m+2-b}}/3 . Hsh^{@{m-2-b},@{m-b}}`; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_third_unstable_even_rank_away_from_2/). -/
+theorem mspin_third_unstable_even_rank_away_from_2 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m b : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ b ≥ 0 ∧ b ≤ m + 2) (h1 : 0 ≤ 2 * m) (h2 : 0 ≤ (m + 1) + b) (h3 : 0 ≤ b) :
+    ∃ (X1 : AbSheaf k), AbSheaf.IsExtension (AbSheaf.tensor (AbSheaf.modN (HSheaf k ((m + 1) - b) ((m + 2) - b)) 3) (Localization.Away (2 : ℤ))) X1 (AbSheaf.tensor (HSheaf k ((m - 2) - b) (m - b)) (Localization.Away (2 : ℤ))) ∧ AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSpin k (Int.toNat (2 * m))) (Int.toNat ((m + 1) + b)) b.toNat) (Localization.Away (2 : ℤ))) (AbSheaf.sum (AbSheaf.tensor (GWSheaf k (-b) ((m + 2) - b)) (Localization.Away (2 : ℤ))) (X1)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_third_unstable_even_rank_away_from_2
+
+-- ATLAS-STUB-BEGIN: mspin_third_unstable_odd_rank_away_from_2  sha256:579e8f5dfa3b41a0
+/-- Atlas family `mspin_third_unstable_odd_rank_away_from_2`: $`\pi_{m+b,b}(\operatorname{Spin}_{2m-1})`, $`m\geq5`, $`2` inverted.
+Status `proved`; verification `citation_checked`; base field $`k` of characteristic $`0` (requires: `contains_alg_closed`).
+Value: `GW^@{-b}_@{m+1-b}`; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_third_unstable_odd_rank_away_from_2/). -/
+theorem mspin_third_unstable_odd_rank_away_from_2 (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClosedSubfield k) (m b : ℤ) (h : m ≥ 5 ∧ m < 1000 ∧ b ≥ 0 ∧ b ≤ m + 1) (h1 : 0 ≤ (2 * m) - 1) (h2 : 0 ≤ m + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSpin k (Int.toNat ((2 * m) - 1))) (Int.toNat (m + b)) b.toNat) (Localization.Away (2 : ℤ))) (AbSheaf.tensor (GWSheaf k (-b) ((m + 1) - b)) (Localization.Away (2 : ℤ))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mspin_third_unstable_odd_rank_away_from_2
+
 end AtlasOfSpheres.MotivicSpin

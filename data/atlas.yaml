@@ -21175,6 +21175,112 @@ families:
 
 
 
+  - id: mspin_third_unstable_odd_rank_away_from_2
+    atlas: motivic_spin
+    title: '$\pi_{m+b,b}(\operatorname{Spin}_{2m-1})$, $m\geq5$, $2$ inverted'
+    params:
+      - m
+      - b
+    where: m >= 5 and m < 1000 and b >= 0 and b <= m + 1
+    target:
+      n: 2*m - 1
+    source:
+      a: m + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\GWsh^{@{-b}}_{@{m+1-b}}'
+      plain: 'GW^@{-b}_@{m+1-b}'
+    statement: 'With $2$ inverted, for $m\geq5$ and $0\leq b\leq m+1$: the third unstable sheaf $\pi_{m+b,b}(\operatorname{Spin}_{2m-1})$ is the stable one, $\GWsh^{-b}_{m+1-b}$.'
+    sketch: '$\operatorname{Spin}_{2j+1}/\operatorname{Spin}_{2j-1}$ has, with $2$ inverted, the motive of one cell $S^{4j-1,2j}$, as the boundary of degree $h$ between its two quadrics is invertible. So $\operatorname{Spin}/\operatorname{Spin}_{2m-1}$ is $(2m-2)$-connected away from $2$.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Proposition 3.3 (v1, p. 13)'
+        note: 'the boundary of degree h between the two quadrics of Spin_(2j+1)/Spin_(2j−1)'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 2.2.30 (v3)'
+        note: 'stabilisation of effective S¹-spectra, used through the Whitehead theorem at odd primes; a preprint'
+      - ref: BachmannHopkins2026Characteristic
+        locator: 'Lemma 2.7, Corollaries 2.17 and 2.35 (v1)'
+        note: 'used through the p-local tower of the proof of the values away from small primes; a preprint'
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: 'Our own conclusion; no source states it. It is the value with 2 inverted; at the prime 2 nothing is claimed. Argument: `proofs/motivic-groups-spin-third-odd.md`, written in one session of Claude and read by a second one asked to refute it; no mathematician has read it. The cited statements were read at their locators earlier, their proofs in general not.'
+    added: '2026-12-30'
+    localization:
+      kind: inversion
+      at:
+        - 2
+  - id: mspin_third_unstable_even_rank_away_from_2
+    atlas: motivic_spin
+    title: '$\pi_{m+1+b,b}(\operatorname{Spin}_{2m})$, $m\geq5$, $2$ inverted'
+    params:
+      - m
+      - b
+    where: m >= 5 and m < 1000 and b >= 0 and b <= m + 2
+    target:
+      n: 2*m
+    source:
+      a: m + 1 + b
+      b: b
+    base:
+      id: char0_field
+      requires:
+        - contains_alg_closed
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    value:
+      latex: '\GWsh^{@{-b}}_{@{m+2-b}}\oplus(\mathbf{H}^{@{m+1-b},@{m+2-b}}/3\mathbin{.}\mathbf{H}^{@{m-2-b},@{m-b}})'
+      plain: 'GW^@{-b}_@{m+2-b} + Hsh^{@{m+1-b},@{m+2-b}}/3 . Hsh^{@{m-2-b},@{m-b}}'
+    statement: 'With $2$ inverted, for $m\geq5$ and $0\leq b\leq m+2$: the third unstable sheaf $\pi_{m+1+b,b}(\operatorname{Spin}_{2m})$ is the direct sum of the stable sheaf $\GWsh^{-b}_{m+2-b}$ and of $\pi_{m+1+b,b}(\mathbb{A}^m\smallsetminus0)$, which has the subsheaf $\mathbf{H}^{m+1-b,m+2-b}/3$ and the quotient $\mathbf{H}^{m-2-b,m-b}$.'
+    sketch: '$\operatorname{Spin}_{2m-1}$ is stable through this degree away from $2$, so $\operatorname{Spin}_{2m-1}\to\operatorname{Spin}_{2m}\to\mathbb{A}^m\smallsetminus0$ splits on homotopy sheaves; the second stem of the sphere with $2$ inverted comes from the $3$-local tower.'
+    techniques:
+      - id: p1_freudenthal
+        role: primary
+      - id: hermitian_k_theory
+        role: contributory
+      - id: contractions
+        role: contributory
+    citations:
+      - ref: Wendt2018WittCancellation
+        locator: 'Proposition 3.3 (v1, p. 13)'
+        note: 'the boundary of degree h between the two quadrics of Spin_(2j+1)/Spin_(2j−1)'
+      - ref: AsokBachmannHopkins2023
+        locator: 'Theorem 2.2.30 (v3)'
+        note: 'stabilisation of effective S¹-spectra, used through the Whitehead theorem at odd primes; a preprint'
+      - ref: BachmannHopkins2026Characteristic
+        locator: 'Lemma 2.7, Corollaries 2.17 and 2.35 (v1)'
+        note: 'used through the p-local tower of the proof of the values away from small primes; a preprint'
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: 'Our own conclusion; no source states it. It is the value with 2 inverted; at the prime 2 nothing is claimed. Argument: `proofs/motivic-groups-spin-third-odd.md`, written in one session of Claude and read by a second one asked to refute it; no mathematician has read it. The cited statements were read at their locators earlier, their proofs in general not.'
+    added: '2026-12-30'
+    localization:
+      kind: inversion
+      at:
+        - 2
   - id: mspin_second_unstable_odd_rank_0_mod_4_low
     atlas: motivic_spin
     title: '$\pi_{m-1+b,b}(\operatorname{Spin}_{2m-1})$, $m\equiv0\pmod4$, $m\geq8$, $0\leq b\leq m-2$'
