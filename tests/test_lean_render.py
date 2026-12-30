@@ -1399,3 +1399,11 @@ def test_the_summand_k_low_is_a_bound_sheaf() -> None:
     s = by["msl_third_unstable_low_4_mod_8"]
     assert "(D1 : AbSheaf k)" in s and "IsKLow k ((n + 2) - b) D1" in s
     assert s.rstrip(")").endswith("(D1")
+
+
+def test_the_motivic_spectra_of_an_item_are_the_ones_it_fixes() -> None:
+    """A rule names its spectrum only in its hypotheses; an item about both has no statement."""
+    assert LT.fixed_spectrum("e", ["e = 1", "s - w < 0"]) == 1
+    assert LT.fixed_spectrum("e", ["e = 2 ∧ s % 2 = 0"]) == 2
+    assert LT.fixed_spectrum("e", ["e ≥ 1", "e ≤ 2"]) is None
+    assert LT.fixed_spectrum("e", ["s ≥ 0"]) is None

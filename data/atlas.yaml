@@ -36972,6 +36972,7 @@ families:
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Theorem 4.2 (v1, p. 12)', note: 'the unit induces K^MW_* ≅ ⊕ π_{n,n}kq over a field of characteristic ≠ 2'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image; stated for the groups over a field'}
+    lean_weaker: 'It gives an isomorphism of sheaves and does not say that the unit map induces it.'
     added: '2026-12-27'
   - id: kq_gw_shift
     atlas: motivic_spectra
@@ -37020,6 +37021,7 @@ families:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Theorem 4.2 (v1, p. 12)', note: 'the unit induces K^MW_* ≅ ⊕ π_{n,n}kq over a field of characteristic ≠ 2'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page images; the shift is our step'}
+    lean_weaker: 'It gives an isomorphism of sheaves and does not say that powers of η and the periodicity induce it.'
     added: '2026-12-27'
   - id: kq_first_line_mu2
     atlas: motivic_spectra
@@ -37265,6 +37267,7 @@ families:
       - {ref: IsaksenShkembi2011, locator: 'Proposition 4.1 (v1, p. 12)', note: 'π(KGL) = Z₂[τ, β^{±1}] after 2-completion, |τ| = (0,−1), |β| = (2,1)'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Lemma 2.4 (v1, p. 4)', note: 'in weights ≥ 0 the groups of kgl are those of KGL'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'both read; that the two together give this is our step'}
+    lean_weaker: 'It gives the group and does not name the class that generates it.'
     added: '2026-12-27'
     localization: {kind: completion, at: 2}
   - id: kgl_c_even_negative
@@ -37289,6 +37292,7 @@ families:
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Lemma 2.4 (v1, p. 4), and p. 8 with (2.3) and Theorem 3.1', note: 'kgl = f₀KGL; the same comparison for w = −1, with π_{−1,−1}kgl = F^×; the slices of kgl are those of KGL in degrees ≥ 0, and 0 below'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; the computation with slices is ours; the 2-complete motivic cohomology of ℂ is used without a page'}
+    lean_weaker: 'It gives the group and does not name the class that generates it.'
     added: '2026-12-28'
     localization: {kind: completion, at: 2}
   - id: kq_c_free
@@ -37310,6 +37314,7 @@ families:
     citations:
       - {ref: BelmontIsaksenKong2024, locator: 'Theorem 3.3 and Remark 3.4 (v1, pp. 12–13)', note: 'the ring, completed at 2; no hidden extensions'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    lean_weaker: 'It gives the group and does not name the class that generates it.'
     added: '2026-12-27'
     localization: {kind: completion, at: 2}
   - id: kq_c_eta_tau
@@ -37331,6 +37336,7 @@ families:
     citations:
       - {ref: BelmontIsaksenKong2024, locator: 'Theorem 3.3 and Remark 3.4 (v1, pp. 12–13)', note: 'the ring, completed at 2; no hidden extensions'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    lean_weaker: 'It gives the group and does not name the class that generates it.'
     added: '2026-12-27'
     localization: {kind: completion, at: 2}
   - id: kq_c_eta_towers
@@ -37352,6 +37358,7 @@ families:
     citations:
       - {ref: BelmontIsaksenKong2024, locator: 'Theorem 3.3 and Remark 3.4 (v1, pp. 12–13)', note: 'the ring, completed at 2; no hidden extensions'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
+    lean_weaker: 'It gives the group; it names no generator and does not say that multiplication by τ kills it.'
     added: '2026-12-27'
     localization: {kind: completion, at: 2}
   - id: kq_fq_cyclic

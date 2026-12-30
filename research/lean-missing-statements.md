@@ -119,6 +119,27 @@ Built on 2026-12-29; SPEC §8.1 and §2.8 have the readings. No statement got a 
 - **Done:** `rondigs_eta_periodic_char2`, by a Witt sheaf of symmetric bilinear forms that needs no assumption on $2$; `dfjk_rational_stems_fields`, since the vocabulary defines `KadamsQ` as rational motivic cohomology; `dfjk_rational_stems_spec_z`; `ormsby_padic_stem_minus_two`, with the motivic cohomology group completed $2$-adically.
 - **Left:** `rondigs_spec_z_first_stem`, `rondigs_char2_first_stem`. Their $\mathbf{kq}$ is built on homotopy symmetric forms (Calmès–Harpaz–Nardin), which Lean does not have. A named hypothesis does not help: it would have to say which spectrum is meant.
 
+### 12. The motivic spectra $\mathbf{kgl}$ and $\mathbf{kq}$ (38)
+
+**Items.** $\mathbf{kgl}$: 11 families (general field 5, $\mathbb{F}_q$ 2, $\mathbb{C}$ completed at 2 2, one of them the open cells) and 6 vanishing rules. $\mathbf{kq}$: 16 families (general field 7, one known only up to extensions; $\mathbb{F}_q$ 6; $\mathbb{C}$ completed 3), 7 vanishing rules and the map rule `forgetful_kq_rank`.
+
+**Notions.**
+
+| Notion | In `Theory/` | To do |
+|---|---|---|
+| $\mathbf{KQ}$ | `HermitianKSpectrum.lean` (for $2$ invertible) | nothing |
+| very effective cover | `VeryEffectiveCover.lean`, any spectrum; $\mathbf{kq}$ is `PiKQ` | nothing |
+| $\mathbf{KGL}$ | none | the same construction without forms: levels $U\mapsto K(\mathcal{O}(U)[\Delta^\bullet])$ (complexes of based free modules, Waldhausen's $wS_\bullet$), bonding by the Bott complex |
+| $\mathbf{K}^{\mathrm{Q}}$, $\mathbf{K}^{\mathrm{M}}$, $\mathbf{K}^{\mathrm{MW}}$, $\mathbf{GW}$, $\mathbf{W}$, $K$ of $\mathbb{F}_q$ | real definitions | nothing |
+| completion at 2 of a spectrum | `IsCompletion` of `MotivicCompletion.lean`, used so far for the sphere | the same for $\mathbf{kq}$, $\mathbf{kgl}$ |
+| homotopy symmetric forms, slices | none | not needed for any of these items over fields of characteristic $\neq2$ |
+
+**No definition contains a hard theorem.** $\mathbf{KGL}$ and $\mathbf{KQ}$ are constructions with a bonding map; that they are the spectra of the literature (that they are $\Omega$-spectra, that the $K$-theory of free modules over the algebraic simplices is the right one) is our argument, as the file headers say, and no statement assumes it. The covers are built from cells; that they are the covers of Spitzweck and Østvær is our argument too. All the content is in the statements. $\mathbf{kq}$ in characteristic $2$ (`rondigs_char2_first_stem`) and over $\mathbb{Z}$ would need the forms of Calmès, Harpaz and Nardin; no item of this package is there.
+
+**Order.** (1) $\mathbf{KGL}$; (2) the generator: cells of the two spectra, the items over fields; (3) $\mathbb{F}_q$; (4) completed items over $\mathbb{C}$; (5) the forgetful map $\mathbf{kq}\to\mathbf{kgl}$.
+
+**Done 2026-12-30.** 35 items stated (`MotivicSpectra/Families.lean`, `Rules.lean`); `AlgebraicKSpectrum.lean` is new, completions of a spectrum are `SpectrumCompletion` in `Interface/Motivic.lean`. Without a statement: `forgetful_kq_rank`, and `unit_kq_zero_line` of the map `unit_kq` (not in the 38). `kgl_negative_weights_open` and `kq_first_line_negative` are open values. The forgetful map needs a duality on the realization of $wS_\bullet$, or a second model of $\mathbf{KGL}$ built from the forms $R_\bullet$; the unit map needs the unit of $\mathbf{KQ}$. Neither was built. Seven items carry `lean_weaker`: they name generators or a map.
+
 ## What stays without a statement (206)
 
 - **Topological modular forms (199):** `tmf_integral` (192 cells), `tmf_two_primary`, `tmf_three_primary`, `unit_tmf_*` (4), `tmf_to_ko_onto`. The definition of $tmf$ rests on the theorem of Goerss, Hopkins and Miller. To name a spectrum "tmf" without that construction would be a placeholder.

@@ -41,12 +41,14 @@ test("Lean roadmap: the summary, what it counts, item pages have a Lean section"
     await page.goto("about:blank");
   }
   // an atlas with hardly any statement has a line among the atlases; its old address leads there
+  await page.goto("/lean/statements/etale/");
+  await expect(page).toHaveURL(/\/lean\/statements\/#atlas-etale$/);
+  await expect(page.locator("#atlas-etale")).toBeInViewport();
+  await expect(page.locator("#atlas-etale")).toContainText("a statement for");
+  // the two motivic spectra have statements, so a page of their own
   await page.goto("/lean/statements/motivic-spectra/");
-  await expect(page).toHaveURL(/\/lean\/statements\/#atlas-motivic_spectra$/);
-  await expect(page.locator("#atlas-motivic_spectra")).toBeInViewport();
-  await expect(page.locator("#atlas-motivic_spectra")).toContainText(
-    /no statement; \d+ values or rules without one, \d+ because the spectra/,
-  );
+  await expect(page).toHaveURL(/\/lean\/statements\/motivic-spectra\/$/);
+  await expect(page.locator("main table").first()).toContainText("MotivicSpectra/Families.lean");
   await page.goto("/lean/statements/");
   // an open value without a bound has nothing to state: listed apart, not among the missing statements (Konrad, 2026-12-18)
   await expect(page.locator("#open-values")).toHaveText("Open values");

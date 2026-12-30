@@ -27,6 +27,7 @@ import AtlasOfSpheres.Theory.Morel.SmKTheoryMaps
 import AtlasOfSpheres.Theory.KTheory.GrothendieckWittHigher
 import AtlasOfSpheres.Theory.KTheory.AsokFaselSheaves
 import AtlasOfSpheres.Theory.Motivic.EtaMotivic
+import AtlasOfSpheres.Theory.KTheory.AlgebraicKSpectrum
 import AtlasOfSpheres.Theory.KTheory.HermitianKSpectrum
 import AtlasOfSpheres.Theory.Stable.Motivic.VeryEffectiveCover
 
@@ -271,6 +272,41 @@ comparison with the literature. A real definition since 2026-12-17. -/
 noncomputable def PiKQ (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k :=
   ((MotSpectrumOn.veryEffectiveCover (AlgebraicGeometry.Spec (CommRingCat.of k))).obj
     (KQ (AlgebraicGeometry.Spec (CommRingCat.of k)))).stablePi s w
+
+/-- *Very effective algebraic K-theory* `𝐤𝐠𝐥` over `Spec k`: the very effective cover
+(`MotSpectrumOn.veryEffectiveCover`) of the spectrum `KGL`
+(`AtlasOfSpheres/Theory/KTheory/AlgebraicKSpectrum.lean`). The headers of the two files say what is
+not formalized about the comparison with the literature. -/
+noncomputable def kglSpectrum (k : Type u) [CommRing k] :
+    MotSpectrumOn (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
+  (MotSpectrumOn.veryEffectiveCover (AlgebraicGeometry.Spec (CommRingCat.of k))).obj
+    (KGL (AlgebraicGeometry.Spec (CommRingCat.of k)))
+
+/-- *Very effective hermitian K-theory* `𝐤𝐪` over `Spec k`, the spectrum behind `PiKQ`. -/
+noncomputable def kqSpectrum (k : Type u) [CommRing k] :
+    MotSpectrumOn (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
+  (MotSpectrumOn.veryEffectiveCover (AlgebraicGeometry.Spec (CommRingCat.of k))).obj
+    (KQ (AlgebraicGeometry.Spec (CommRingCat.of k)))
+
+/-- The homotopy sheaves `π_{s,w} 𝐤𝐠𝐥`. -/
+noncomputable def PiKGL (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k :=
+  (kglSpectrum k).stablePi s w
+
+/-- *An `ℓ`-completion of a motivic spectrum `E`* over `Spec k`: an `ℓ`-complete object of `SH(k)`
+with a map from `E` that is initial among the maps to such objects. That one exists is not proved
+here; a statement about it is stated for every one. -/
+abbrev SpectrumCompletion (k : Type u) [CommRing k]
+    (E : MotSpectrumOn (AlgebraicGeometry.Spec (CommRingCat.of k))) (ℓ : ℕ) :=
+  ((MotSpectrumOn.stableFrame (AlgebraicGeometry.Spec (CommRingCat.of k))).IsLocalAway
+    ℓ).complete.Reflection
+    ((MotSpectrumOn.stableFrame (AlgebraicGeometry.Spec (CommRingCat.of k))).toStable.obj E)
+
+/-- The homotopy sheaf `π_{s,w}` of a completion of a spectrum. -/
+noncomputable def SpectrumCompletion.pi {k : Type u} [CommRing k]
+    {E : MotSpectrumOn (AlgebraicGeometry.Spec (CommRingCat.of k))} {ℓ : ℕ}
+    (C : SpectrumCompletion k E ℓ) (s w : ℤ) : AbSheaf k :=
+  ((MotSpectrumOn.stableFrame (AlgebraicGeometry.Spec (CommRingCat.of k))).stablePiLocalized
+    s w).obj C.obj
 
 /-- `-1` is a sum of four squares in `k` (the level of `k` is at most 4), and `k` has finite
 cohomological dimension: TauCeti's `cohomologicalDimension` of the absolute Galois group of `k`,

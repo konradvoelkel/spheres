@@ -202,7 +202,7 @@ TORSION_PART_KINDS = frozenset({"motivic_unstable"})
 # the atlases whose items completed at a prime are stated on a completion of the sphere spectrum, an object of
 # SH with the universal property (`SphereCompletion`, MotivicCompletion.lean): the statement holds for every
 # completion, and that one exists is not proved (SPEC §4.13)
-SPHERE_KINDS = frozenset({"motivic_stable"})
+SPHERE_KINDS = frozenset({"motivic_stable", "motivic_spectra"})
 TWO_NOT_INVERTIBLE = frozenset({"Spec_Z", "char2_field"})
 # Morel's F^{𝔸¹}(1), the free strongly 𝔸¹-invariant sheaf of groups on 𝔾ₘ: in Lean a structure with the universal
 # property (`FA1Gm`, Interface/Motivic.lean), not a sheaf with a name. A cell whose value is this symbol states
@@ -218,6 +218,8 @@ KQ_SYMBOLS = frozenset({"pi_kq", "pi_f0KQ"})
 # symbols that are a group defined for every commutative ring, with no sheaf behind them: the naive Milnor–Witt
 # K-theory of the base ring is the degree-n part of Morel's presentation over it (MilnorWitt.lean)
 RING_GROUP_LEAN = {
+    # K_{2i-1}(F_q) of Quillen, over the finite field the statement binds
+    "CyclicFq": "ZMod (Fintype.card {k} ^ nat#0 - 1)",
     # the motivic cohomology of the base field (Interface/MotivicCohomology.lean)
     "Hmot": "MotivicCohomologyGroup {k} #0 #1",
     "KMW_naive": "↥(MilnorWittK.degree {k} #0)",
@@ -370,7 +372,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "exceptional": "an exceptional group has no Lean definition",
     "c2_group": "the compact groups with an involution have no Lean definition",
     "spin": "the split spin groups have no Lean definition",
-    "spectrum": "the spectra tmf, kq and kgl have no Lean definition",
+    "spectrum": "the spectrum tmf has no Lean definition",
     "other": "other",
 }
 
@@ -410,6 +412,8 @@ class Ctx:
     # the localization is a completion of the sphere spectrum (`SPHERE_KINDS`): the cell is the homotopy of a
     # completed sphere, which the statement binds, and the value is read as a completed one
     sphere: bool = False
+    # which of kq and kgl the completion that the statement binds is of
+    completed_spectrum: str | None = None
     # the completion of the sphere is at a prime and at η (`SphereCompletionAtPrimeEta`); only the value 0 and the
     # comparison of two cells are read in it (`iso`)
     eta: bool = False
@@ -823,9 +827,61 @@ def _classical_spectra(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
     return f"L.Pi {k}", True
 
 
-def _no_spectrum(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
-    """π_{s,w} of kq or kgl, which has no Lean definition yet (SPEC §2.9)."""
-    raise Unexpressible("this spectrum has no Lean definition", "spectrum")
+# the two motivic spectra by their number (`Interface/Motivic.lean`)
+MOTIVIC_SPECTRA = {1: "kq", 2: "kgl"}
+
+
+def fixed_spectrum(e: str, facts: list[str]) -> int | None:
+    """The number of the motivic spectrum that the hypotheses of a rule fix: the one of 1 and 2 with which
+    they hold at some point of a box; None when both do, or neither."""
+    src = [_py(f"({x})") for x in facts]
+    names = {
+        n.id
+        for x in src
+        for n in ast.walk(ast.parse(x, mode="eval"))
+        if isinstance(n, ast.Name)
+    }
+    if e not in names or len(names) > 5:
+        return None
+    others = sorted(names - {e})
+    f = eval(  # comparisons over the indices only (checked above)
+        f"lambda {', '.join([e, *others])}: ({' and '.join(src)})",
+        {"__builtins__": {}},
+    )
+    box = range(-12, 13) if len(others) <= 3 else range(-8, 9)
+    found = [
+        n
+        for n in MOTIVIC_SPECTRA
+        if any(f(n, *pt) for pt in itertools.product(box, repeat=len(others)))
+    ]
+    return found[0] if len(found) == 1 else None
+
+
+def _motivic_spectra(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    """π_{s,w} of very effective hermitian K-theory 𝐤𝐪 or algebraic K-theory 𝐤𝐠𝐥; completed at a prime,
+    of a completion of the spectrum, which the statement binds (`SpectrumCompletion`)."""
+    k = need_field(ctx, "the motivic atlas")
+    spectrum = t["e"]
+    e: int | None = None
+    if isinstance(spectrum, int):
+        e = spectrum
+    elif isinstance(spectrum, Z) and spectrum.e.isdigit():
+        e = int(spectrum.e)
+    elif isinstance(spectrum, Z):
+        e = fixed_spectrum(spectrum.e, [*ctx.facts, *ctx.hyps])
+    if e is None or e not in MOTIVIC_SPECTRA:
+        raise Unexpressible("a statement about two spectra at once", "spectrum")
+    name = MOTIVIC_SPECTRA[e]
+    degrees = f"{zexpr(s['s'])} {zexpr(s['w'])}"
+    if ctx.sphere:
+        assert ctx.loc is not None
+        ctx.completed_spectrum = name
+        c = f"C_{k}" if re.fullmatch(r"\w+", k) else "C_c"
+        ctx.inst(
+            f"({c} : SpectrumCompletion {k} ({name}Spectrum {k}) {ctx.loc[1]})"
+        )
+        return f"{c}.pi {degrees}", True
+    return f"Pi{name.upper()} {k} {degrees}", True
 
 
 def _motivic_stable(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
@@ -982,7 +1038,7 @@ SHEAF_CELLS: dict[str, Cell] = {
     "motivic_sp": _split_group("MotSp"),
     "motivic_spin": _split_group("MotSpin"),
     "motivic_exceptional": _split_exceptional,
-    "motivic_spectra": _no_spectrum,
+    "motivic_spectra": _motivic_spectra,
 }
 GROUP_CELLS: dict[str, Cell] = {
     "classical_unstable": _classical_unstable,

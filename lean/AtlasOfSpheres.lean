@@ -473,6 +473,8 @@ import AtlasOfSpheres.MotivicSp.Entries
 import AtlasOfSpheres.MotivicSp.Families
 import AtlasOfSpheres.MotivicSp.Rules
 import AtlasOfSpheres.MotivicSp.Tables
+import AtlasOfSpheres.MotivicSpectra.Families
+import AtlasOfSpheres.MotivicSpectra.Rules
 import AtlasOfSpheres.MotivicSpin.Entries
 import AtlasOfSpheres.MotivicSpin.Families
 import AtlasOfSpheres.MotivicSpin.Rules
