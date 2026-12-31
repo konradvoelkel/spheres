@@ -203,6 +203,7 @@ over finite fields until after v1.0.
   produce certificates for them; then a page beside `/lean/`.
 - [ ] For later (Konrad, 2026-12-26): a daily run of `scripts/tauceti_pin.py` that only reports what is new in TauCeti. Until then it is run on request.
 - [ ] If Lean pushes stay above 5 minutes: toolchain, TauCeti and mathlib side by side in place of lean-action.
+- [ ] `atlas.schema.json` describes only part of its fields (`satisfied_by`, `regime`, an entry's `source` and `target` have no description); a reader of the data has to guess them.
 
 ### Ideas, undecided (study of 2026-12-23)
 
