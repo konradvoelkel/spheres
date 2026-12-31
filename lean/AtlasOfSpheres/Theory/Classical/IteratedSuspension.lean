@@ -66,7 +66,7 @@ lemma bijective_map_loopMap {X : Type u} {Y : Type v} [TopologicalSpace X] [Topo
   exact h.comp (HomotopyGroup.pathLoopSpaceMulEquiv k).bijective
 
 /-- The map `σ` is bijective on `π_{k+1}` in Freudenthal's range. -/
-lemma bijective_map_suspensionLoop {n k : ℕ} [NeZero n] (hn : 2 ≤ n) (hk : k + 2 < 2 * n) :
+lemma bijective_map_suspensionLoop {n k : ℕ} [NeZero n] (hk : k + 2 < 2 * n) :
     Function.Bijective (HomotopyGroup.map (N := Fin (k + 1)) (suspensionLoop n)
       (suspensionLoop_pt n)) := by
   rw [← (HomotopyGroup.pathLoopSpaceMulEquiv k).bijective.of_comp_iff']
@@ -95,7 +95,7 @@ theorem exists_iteratedSuspension (c : ℕ) : ∀ (m p : ℕ), 2 ≤ m → m + c
     · rw [ContinuousMap.comp_apply, ContinuousMap.comp_apply, suspensionLoop_pt,
         ContinuousMap.loopMap_refl]
       exact loopIteratedHomeomorph_refl _ _ c
-    · have h1 := bijective_map_suspensionLoop hm hk
+    · have h1 := bijective_map_suspensionLoop hk
       have h2 := bijective_map_loopMap g hg k (hb (k + 1) (by omega))
       have h3 := (HomotopyGroup.homeomorphEquivOfEq (N := Fin (k + 1)) e
         (loopIteratedHomeomorph_refl _ _ c)).bijective
