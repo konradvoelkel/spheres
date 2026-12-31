@@ -189,12 +189,13 @@ over finite fields until after v1.0.
 ### Code and CI
 
 - [ ] Sphere stories (second step): a Lean statement for "S⁷ ≃ the unit octonions" (and S³ ≃ unit quaternions, S¹ ≃ unit
-  complex numbers) as a `formalization_target`; more stories (S⁶: almost complex structure from the octonions, Borel–Serre, and the open question
-  of a complex structure, no source in the library yet; S⁵ = SU(3)/SU(2); S⁹ and others only with a source worth
-  citing; other constructions of S³ and S⁷); a checklist of which spheres have a story, and a build warning for classical sphere pages
-  without one; stories on the motivic and C₂ sphere pages (`about` with a target already validates, the paged pages do not
-  render it yet); the two unverified notes (S¹, S⁷) wait for the Hopf-fibration and Hopf-construction passages; an
-  octonion reference (Baez, "The octonions") is not in the library.
+  complex numbers) as a `formalization_target`; more stories (S⁹ and others only with a source worth citing; other
+  constructions of S³ and S⁷); for S⁶, to fetch and read: LeBrun 1987 (orthogonal complex structures), Atiyah's preprint
+  (arXiv 1610.09366) and chapter, any claim of a complex structure, and whether the gap reported in
+  Campana–Demailly–Peternell touches Huckleberry–Kebekus–Peternell, Theorem 1.1; a checklist of which spheres have a story, and a
+  build warning for classical sphere pages without one; stories on the motivic and C₂ sphere pages (`about` with a target
+  already validates, the paged pages do not render it yet); an octonion reference (Baez, "The octonions") is not in the
+  library.
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
 - [ ] SPEC §8.5: more derivations as Lean certificates (`research/derivation-certificates.md`). All values that rest only on proved items through a family or a vanishing region are done, except the 10 of the stable $C_2$ groups SU(∞) and Sp(∞), which no Lean statement can express yet. Open: the other derivations (transport, rules, base change, completion); the values whose family or region is stated but not proved; and a lemma that a trivial motivic sheaf of groups is the trivial sheaf of abelian groups (210 certificates state the former).
