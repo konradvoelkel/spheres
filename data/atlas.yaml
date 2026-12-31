@@ -358,14 +358,14 @@ vocabularies:
   requirements:
     - {id: perfect, label: $k$ perfect, satisfied_by: [perfect]}
     - {id: infinite, label: $k$ infinite, satisfied_by: [infinite]}
-    - {id: char_ne_2, label: '$\operatorname{char} k \neq 2$', satisfied_by: [char_0, char_odd]}
-    - {id: char_0, label: '$\operatorname{char} k = 0$', satisfied_by: [char_0]}
+    - {id: char_ne_2, label: '$\operatorname{char} k \neq 2$', satisfied_by: [char_0, char_odd], excluded_on: [char2_field, Spec_Z]}
+    - {id: char_0, label: '$\operatorname{char} k = 0$', satisfied_by: [char_0], excluded_on: [F_q, char2_field, Spec_Z, Spec_Z_p]}
     - {id: nonreal, label: '$k$ nonreal ($-1$ a sum of squares)', satisfied_by: [alg_closed, finite, p_adic, char_odd, char_2], excluded_on: [R]}
     - {id: finite_cd_level_4, label: '$\operatorname{cd} k<\infty$ and $-1$ a sum of four squares in $k$', satisfied_by: [alg_closed, p_adic]}
     - {id: char_ne_3, label: '$\operatorname{char} k \neq 3$', satisfied_by: [char_0]}
     - {id: contains_quad_closed, label: '$k$ contains a quadratically closed subfield', satisfied_by: [alg_closed], excluded_on: [R, number_field, p_adic_field, F_q]}
     - {id: contains_alg_closed, label: '$k$ contains an algebraically closed subfield', satisfied_by: [alg_closed], excluded_on: [R, number_field, p_adic_field, F_q]}
-    - {id: char_pos, label: '$\operatorname{char} k = p > 0$', satisfied_by: [finite, char_odd, char_2]}
+    - {id: char_pos, label: '$\operatorname{char} k = p > 0$', satisfied_by: [finite, char_odd, char_2], excluded_on: [char0_field, C, R, number_field, p_adic_field]}
     - {id: cd_le_2, label: '$k$ low-dimensional ($\operatorname{cd} k\leq2$)', satisfied_by: [alg_closed, finite, p_adic]}
     - {id: q_1_mod_4, label: '$q\equiv1\pmod4$', satisfied_by: [q_1_mod_4]}
     - {id: q_3_mod_4, label: '$q\equiv3\pmod4$', satisfied_by: [q_3_mod_4]}

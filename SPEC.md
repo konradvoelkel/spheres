@@ -1625,7 +1625,9 @@ ticks in the form ("I agree …") keep theirs: there the reader speaks.
   $\mathbb{Z}/2$. A guess never contradicts what the atlas knows of the same group (`web/lib/guess.mjs`): proved values at a prime, also
   those of the 2-primary base, the rank, the bounds (*contains*, *surjects onto*, *nonzero*, *order*), exponent rules and proved suspensions. The first link
   that fits is the guess; if none does, the best one is corrected prime by prime, and the reason says so. Where a known fact cannot be compared (a sheaf, a
-  K-group), the guess is the one known bound, or there is none. The build stops on a guess that contradicts a fact. A guess is drawn muted and
+  K-group), the guess is the one known bound, or there is none. The build stops on a guess that contradicts a fact. A linked value that needs more of the field than its base gives (§4.13) is
+  no fact; as a guess, the reason names what is needed, between two equally good links the other one comes first, and where the
+  guess's base is one under `excluded_on` it is not used. A guess is drawn muted and
   italic in a dashed outline with ⚂ (a die; not "?", which means open) and the words "not mathematics", as on `/open/` (§9.12).
 
 ### 9.5 Implications

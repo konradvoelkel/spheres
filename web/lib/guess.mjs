@@ -141,6 +141,7 @@ export function factsOf(cell, base, primeAt) {
       l.at_base !== base ||
       !l.value ||
       l.value === "?" ||
+      l.requires ||
       l.value_localization ||
       l.value_status !== "proved"
     )
