@@ -830,6 +830,12 @@ The comparison of the last pages stops below $S^{40}$, while some sequences reac
 
 With the three derived differentials the exact sequences give on our pages: the 2-primary part of $\pi_{64}(S^{14})$ has order $2^{14}$, that of $\pi_{65}(S^{15})$ $2^{10}$ or $2^{11}$, that of $\pi_{66}(S^{16})$ between $2^{15}$ and $2^{17}$. Baer prints $2^{12}$ to $2^{15}$, $2^9$ to $2^{12}$ and $2^{13}$ to $2^{18}$. The groups that the scripts find are unchanged, and nothing contradicts. All three are in the atlas, the ranges in table `own_page_orders_stem_50`.
 
+### The results and lists of §26 (2026-12-31)
+
+**The four results of §26 hold on our pages** (computed; no second reading). The propagation on the tables of our programs gives $(16,36)=(\mathbb{Z}/2)^7$ and $(21,45)=\mathbb{Z}/16\oplus(\mathbb{Z}/2)^7$, with and without the other groups of §26 as input. The orders $2^8$ of $(5,50)$ and $2^{11}$ of $(9,48)$ follow from the exact sequences alone (`Late`), with the groups of the atlas as input; $(9,48)$ rests on the groups of §23 as before.
+
+**The candidate lists too.** `unstable_case_split.py`, run on both sets of pages for the cells of §26 that are printed there only with a number of candidates: ten lists are the same, that of $(5,50)$ has 3 candidates on our pages and 4 on Baer's, all among those four. $(24,46)$, above the program's limit, has the same 65 candidates before the split. With the 42 lists compared in §29, every candidate list on our pages is contained in the one on Baer's.
+
 ### What is still taken from others
 
 The stable differentials of the sphere and of $S/2$ (Lin, Wang and Xu), two stable extensions by 2 (Isaksen, Wang and Xu), the known groups and Whitehead products of the literature, and the arguments by hand. The table of Baer's printed ranges stays a citation.
@@ -868,7 +874,7 @@ In the last row the targets are the tops of towers under $h_0$. §30 decides the
 
 **A second reading** (another instance of Claude, asked to refute) refuted neither claim and named the arguments that four of the six orders use. A third (2026-12-31) checked those arguments and the step for $(6,49)$ by hand, given the pages, and confirmed all seven orders; the step for $(6,49)$ does not need the rule on the image of $J$. It did not check the pages themselves, nor the stable $d_3$ on $(67,9)$ of Lin, Wang and Xu.
 
-**The case split of §26 without Baer's archive.** `unstable_case_split.py` also runs on the tables of our programs (computed; no second reading). It runs without a contradiction of its own and cuts 416 candidates in 56 cells to 190. Against the lists printed above: of 42 cells with a full list, 41 have the same list and $(19,50)$ a shorter one; none has a candidate that is not printed. Of the 12 cells for which only a number is printed, $(13,46)$, $(14,46)$, $(15,46)$, $(17,46)$, $(18,46)$ and $(20,46)$ have 4 instead of 8 and $(5,50)$ has 3 instead of 4; whether these lists are contained in those of Baer's pages was not compared. $(24,46)$ is above the program's limit. The printed lists are not changed.
+**The case split of §26 without Baer's archive.** `unstable_case_split.py` also runs on the tables of our programs (computed; no second reading). It runs without a contradiction of its own and cuts 416 candidates in 56 cells to 190. Against the lists printed above: of 42 cells with a full list, 41 have the same list and $(19,50)$ a shorter one; none has a candidate that is not printed. The other 12 cells are compared in §28: nothing there is longer. An earlier version of this paragraph said that six of them have 4 candidates instead of 8; the comparison had read only the first four survivors of each and rounded the printed numbers.
 
 
 ## 30. The towers of stem 46 (2026-12-31; ours, unrefereed)
