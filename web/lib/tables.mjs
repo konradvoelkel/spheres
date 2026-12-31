@@ -264,9 +264,11 @@ export function fitTables(html, budget = 69) {
         (c, t, attrs) => `<${t}${attrs} style="--cw:${w[i++]}">${c.slice(t.length + attrs.length + 2)}`,
       );
       const sum = w.reduce((s, x) => s + x, 0);
-      // pin: the first column stays in view where the table scrolls (not under a head of two rows: the second begins with
-      // another column); wide: set smaller on paper
-      const cls = [w[0] <= 9 && w.length > 2 && row === rows[0] && "pin", sum > 44 && "wide"].filter(Boolean).join(" ");
+      // pin: the first column stays in view where the table scrolls; on a phone it is narrowed for that (04-tables.css). No
+      // wide one where a cell spans rows, since the first cell of a row below it belongs to another column; under a head of
+      // two rows the CSS pins the first cell of the first row only. wide: set smaller on paper
+      const pin = w.length > 2 && (w[0] <= 9 || !/<tbody[\s\S]*rowspan=/.test(rest));
+      const cls = [pin && "pin", sum > 44 && "wide"].filter(Boolean).join(" ");
       const open = !cls
         ? tag
         : /class="/.test(tag)
