@@ -10,7 +10,9 @@ Let `ℓ` be the first basis vector. The *pole* is the locus `n = 0`, `A ℓ = �
 complement is the part where at every point a coordinate of `n` or of `ℓ - A ℓ` is invertible. In
 the chart we take the part over the projections `e` with `e ℓ ≠ ℓ` at every point.
 
-Main result: `locSquare_pole`, the analogue of `locSquare_plane` for the complement of the pole.
+Main results: `locSquare_pole`, the analogue of `locSquare_plane` for the complement of the pole,
+and `pole_equiv_glued`. From the hypothesis `NisnevichLocal S`, the complement of the pole is
+A¹-equivalent to the homotopy pushout of `𝔸⁶ ∖ 0` and the part `e ℓ ≠ ℓ` of the bundle.
 -/
 
 universe u
@@ -75,6 +77,46 @@ theorem LocSquare.shrink (sq : LocSquare i q p j) (R : Part Y) (B₀ : Part B)
       change B₀.mem _ _
       rw [ha]
       exact B₀.map _ _ b.2
+
+/-- *A locally cocartesian square, restricted* to a part of `Y`. -/
+theorem LocSquare.restrict (sq : LocSquare i q p j) (R : Part Y) :
+    LocSquare (Part.restr i (R.comap p))
+      (Part.lift (((R.comap p).comap i).ι ≫ q) (R.comap j) fun V a ↦ by
+        change R.mem V ((q ≫ j).app V a.1)
+        rw [← sq.w]
+        exact a.2) (Part.restr p R) (Part.restr j R) where
+  w := NatTrans.ext (funext fun V ↦ typ_ext fun x ↦ Subtype.ext (by
+    change (i ≫ p).app V x.1 = (q ≫ j).app V x.1
+    rw [sq.w]))
+  inj_i V x y h := Subtype.ext (sq.inj_i V (congrArg (fun t ↦ t.1) h))
+  inj_j V x y h := Subtype.ext (sq.inj_j V (congrArg (fun t ↦ t.1) h))
+  pull V b c h := by
+    obtain ⟨a, ha⟩ := sq.pull V b.1 c.1 (congrArg (fun t ↦ t.1) h)
+    refine ⟨⟨a, ?_⟩, Subtype.ext ha⟩
+    change (R.comap p).mem V _
+    rw [ha]
+    exact b.2
+  cover V y := by
+    obtain ⟨T, hT, h⟩ := sq.cover V y.1
+    refine ⟨T, hT, fun W g hg ↦ ?_⟩
+    rcases h g hg with ⟨c, hc⟩ | ⟨b, hb⟩
+    · refine .inl ⟨⟨c, ?_⟩, Subtype.ext hc⟩
+      change R.mem _ _
+      rw [hc]
+      exact R.map _ _ y.2
+    · refine .inr ⟨⟨b, ?_⟩, Subtype.ext hb⟩
+      change R.mem _ _
+      rw [hb]
+      exact R.map _ _ y.2
+  glue V b b' h := by
+    obtain ⟨T, hT, k⟩ := sq.glue V b.1 b'.1 (congrArg (fun t ↦ t.1) h)
+    refine ⟨T, hT, fun W g hg ↦ ?_⟩
+    rcases k g hg with e | ⟨a, ha⟩
+    · exact .inl (Subtype.ext e)
+    · refine .inr ⟨⟨a, ?_⟩, Subtype.ext ha⟩
+      change (R.comap p).mem _ _
+      rw [ha]
+      exact (R.comap p).map _ _ b.2
 
 end Shrink
 
@@ -279,6 +321,72 @@ theorem locSquare_pole : LocSquare (Part.restr (chartIncl S) (chartPart S))
     change IsUnit ((off z.1).crd i)
     rw [e']
     exact u
+
+/-! ## The complement of the pole as a homotopy pushout -/
+
+/-- The part of the bundle where `e ℓ ≠ ℓ` at every point. -/
+def bundlePart : Part (bundleP S) := ⟨fun _ y ↦ (off y.1.1).Nonzero, fun g y h ↦ by
+  change (off (y.1.1.map (pull g.unop))).Nonzero
+  rw [← map_off]
+  exact Vec.Nonzero.map h g.unop⟩
+
+/-- The inclusion of the part of the chart in that of the bundle, where `n ≠ 0`. -/
+def chartPartToBundleN : ((chartPart S).comap (chartIncl S)).pts ⟶
+    ((bundlePart S).comap (bundleIncl S)).pts :=
+  Part.lift (((chartPart S).comap (chartIncl S)).ι ≫ chartToBundleN S)
+    ((bundlePart S).comap (bundleIncl S)) fun _ a ↦ a.2
+
+/-- The inclusion of the part of the chart in that of the bundle. -/
+def chartPartToBundle : (chartPart S).pts ⟶ (bundlePart S).pts :=
+  Part.restr (chartToBundle S) (bundlePart S)
+
+/-- The square of the bundle over the part `e ℓ ≠ ℓ`. -/
+theorem locSquare_bundlePart : LocSquare (Part.restr (chartIncl S) (chartPart S))
+    (chartPartToBundleN S) (chartPartToBundle S) (Part.restr (bundleIncl S) (bundlePart S)) :=
+  (locSquare_bundle S).restrict (bundlePart S)
+
+/-- The map `(e, n, w') ↦ n` on the part of the bundle. -/
+def nBundlePart : ((bundlePart S).comap (bundleIncl S)).pts ⟶ punctP S :=
+  ((bundlePart S).comap (bundleIncl S)).ι ≫ nBundle S
+
+/-- The *glued space without the pole*. -/
+def gluedPart : Pts S := pushout (Part.restr (bundleIncl S) (bundlePart S)) (nBundlePart S)
+
+/-- The attaching map of the chart. -/
+def chartPartToPlaneN : ((chartPart S).comap (chartIncl S)).pts ⟶ planeNP S :=
+  ((chartPart S).comap (chartIncl S)).ι ≫ chartToPlaneN S
+
+/-- The pushout of the part of the chart and the locus `n ≠ 0` of the plane. -/
+def poleCover : Pts S := pushout (Part.restr (chartIncl S) (chartPart S)) (chartPartToPlaneN S)
+
+/-- The pushout of the part of the chart and `𝔸⁶ ∖ 0`. -/
+def poleMiddle : Pts S :=
+  pushout (Part.restr (chartIncl S) (chartPart S)) (chartPartToPlaneN S ≫ nMap S)
+
+/-- The map to the complement of the pole. -/
+def coverToPole : poleCover S ⟶ (polePart S).pts :=
+  pushout.desc _ _ (locSquare_pole S).w
+
+/-- The map that forgets all but `n`. -/
+def poleCoverToMiddle : poleCover S ⟶ poleMiddle S :=
+  pushout.map _ _ _ _ (𝟙 _) (nMap S) (𝟙 _) rfl rfl
+
+/-- The map to the glued space without the pole. -/
+def poleMiddleToGlued : poleMiddle S ⟶ gluedPart S :=
+  pushout.map _ _ _ _ (chartPartToBundle S) (𝟙 _) (chartPartToBundleN S)
+    (locSquare_bundlePart S).w.symm (Category.comp_id _).symm
+
+variable {S}
+
+/-- *The complement of the pole is A¹-equivalent to the glued space without the pole.* -/
+theorem pole_equiv_glued (H : NisnevichLocal S) :
+    IsA1Equiv (dis.map (coverToPole S)) ∧ IsA1Equiv (dis.map (poleCoverToMiddle S)) ∧
+      IsA1Equiv (dis.map (poleMiddleToGlued S)) :=
+  ⟨H _ (locSquare_pole S).isLocBij,
+    isA1Equiv_pushoutMap (locSquare_pole S).inj_i (locSquare_pole S).inj_i
+      (isA1Equiv_of_isIso (dis.map (𝟙 _))) (isA1Equiv_of_isIso (dis.map (𝟙 _)))
+      (isA1Equiv_nMap H) rfl rfl,
+    isA1Equiv_pushout_excision H (locSquare_bundlePart S) (nBundlePart S)⟩
 
 end OP2.Symplectic
 
