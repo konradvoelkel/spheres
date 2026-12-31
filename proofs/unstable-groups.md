@@ -625,6 +625,20 @@ Orders: $2^8$ for $(5,50)$ and $2^{11}$ for $(9,48)$, where Baer has ranges (the
 
 105 cells of `baer_orders_stems_33_50` have no group here (64 with $s>3n-4$). For **54** the order is exact and only extensions by 2 are open; the list of candidates is what the bounds of the propagation and, where it applies, the neighbour program leave. **It is information, not a value.** A second reader found none missing and none wrongly excluded by a removal test: with all groups of the stems above 32 taken out of the input and only their orders given, neither program struck out a true group (625 cells for the bounds, 464 for the neighbour program). That tests consistency, on the same data, and is no proof that the filters are sound; the table was computed with the three new groups as input. For **51** a differential is missing: one of $d_9$ or longer that no map excludes, or one that Baer's data leave open.
 
+**Each candidate assumed in turn** (2026-12-31). The lists in the table are now shorter in 30 cells, together 238 candidates instead of 442. Each candidate is assumed to be the group, the whole propagation is run with it as one more known group, and the candidate is rejected if the run ends in a contradiction. This reaches along chains of maps, further than the neighbour program, which looks one step away. $(24,46)$, with 65 candidates, is above the program's limit of 60 and was left as it was. No list came down to one, so no group is new.
+
+```bash
+uv run python scripts/stems/unstable_case_split.py DIR --jobs 7
+```
+
+with `DIR` Baer's unpacked archive; about 20 minutes. The inputs are the groups and the exact orders of the atlas, without the group at $(25,42)$.
+
+- **No list depends on $(25,42)$**: with that cell taken out of the pages altogether (`--drop 25,42`) the lists are the same. The runs that keep it find its one group themselves, from the same one program.
+- **No list rests on the neighbour program.** The command does not use it, and intersecting its lists with these removes nothing.
+- **An unknown $h_0$** (a product $y\circ h_0$ that the tables do not give) used to be read as $h_0=0$, which the rules would have taken as a constraint. It now constrains nothing. Baer's tables have no such case in these stems (they list every non-zero composition up to stem + filtration 76, and no page class lies beyond), so no list and no group changed.
+- **Control** (`tests/test_unstable_case_split.py` has a part of it): with half of the known groups of the stems 33 to 47 withheld, on the pages of the test fixture, 66 cells had a choice, the split cut 245 candidates to 191 and never rejected the true group. A second pass, rejecting a candidate if some neighbouring open cell then has none left, rejected nothing more.
+- **Second reading** (another instance of Claude, asked to refute): it could not refute a rejection by the propagation; it read that an assumed group enters only through the orders of $2^jG$, that the rules are consequences and that their shortcuts can only miss a contradiction. It traced two rejections, at $(14,45)$ and $(26,42)$. It did not check the page data and maps, which classes are taken as permanent, or the other rejections.
+
 **One extension for many cells.** In a stem, the cells whose lists differ by one extension share it: on each page one question of the form $2x=y$ is open, with $x$ of filtration 4 to 6 and $y$ of filtration 7 to 10.
 
 | $s$ | cells | $x$, $y$ in filtrations |
@@ -644,7 +658,7 @@ $x$ is not visibly a composite with a suspension of order 2, else the propagatio
 | 33 | 12 | 7–8 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 34 | 12 | 12–14 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 35 | 10 | 10 | 8^2·4·2^2, 8^2·2^4 | extensions by 2 |
-| 38 | 12 | 13 | 4 | extensions by 2 |
+| 38 | 12 | 13 | 32·8·4·2^3, 32·4^3·2^2, 32·4^2·2^4 | extensions by 2 |
 | 38 | 16 | 18 | 32·16·8^2·2^3, 16^3·8·2^3, 16^2·8^2·2^4 | extensions by 2 |
 | 40 | 7 | 9–10 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 40 | 8 | 17–19 | — | the order: a differential (d9 or later, or one open in Baer) |
@@ -656,12 +670,12 @@ $x$ is not visibly a composite with a suspension of order 2, else the propagatio
 | 41 | 7 | 8–9 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 41 | 8 | 16–18 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 41 | 10 | 8–9 | — | the order: a differential (d9 or later, or one open in Baer) |
-| 41 | 20 | 10 | 5 | extensions by 2 |
+| 41 | 20 | 10 | 8·2^7, 4^2·2^6, 4·2^8 | extensions by 2 |
 | 42 | 6 | 11 | 8·4·2^6, 8·2^8 | extensions by 2 |
 | 42 | 10 | 9–10 | — | the order: a differential (d9 or later, or one open in Baer) |
-| 42 | 20 | 16 | 4 | extensions by 2 |
-| 42 | 24 | 15 | 5 | extensions by 2 |
-| 42 | 26 | 11 | 16·8·2^4, 16·4^2·2^3, 8^2·4·2^3 | extensions by 2 |
+| 42 | 20 | 16 | 32·8^2·4·2^3, 32·8·4^3·2^2, 32·8·4^2·2^4 | extensions by 2 |
+| 42 | 24 | 15 | 16·8^2·2^5, 8^3·2^6 | extensions by 2 |
+| 42 | 26 | 11 | 16·8·2^4, 8^2·4·2^3 | extensions by 2 |
 | 43 | 4 | 16–17 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 43 | 12 | 10–12 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 43 | 14 | 7–8 | — | the order: a differential (d9 or later, or one open in Baer) |
@@ -678,44 +692,44 @@ $x$ is not visibly a composite with a suspension of order 2, else the propagatio
 | 45 | 10 | 6–7 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 45 | 11 | 4–5 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 45 | 12 | 8–10 | — | the order: a differential (d9 or later, or one open in Baer) |
-| 45 | 13 | 6 | 6 | extensions by 2 |
-| 45 | 14 | 6 | 16·2^2, 8·4·2, 8·2^3 | extensions by 2 |
+| 45 | 13 | 6 | 5 | extensions by 2 |
+| 45 | 14 | 6 | 16·2^2, 8·2^3 | extensions by 2 |
 | 45 | 20 | 12 | 16·4·2^6, 16·2^8 | extensions by 2 |
-| 46 | 10 | 12 | 16 | extensions by 2 |
+| 46 | 10 | 12 | 16·8·4·2^3, 16·8·2^5 | extensions by 2 |
 | 46 | 12 | 11–13 | — | the order: a differential (d9 or later, or one open in Baer) |
-| 46 | 13 | 11 | 36 | extensions by 2 |
-| 46 | 14 | 13 | 49 | extensions by 2 |
-| 46 | 15 | 13 | 26 | extensions by 2 |
+| 46 | 13 | 11 | 12 | extensions by 2 |
+| 46 | 14 | 13 | 13 | extensions by 2 |
+| 46 | 15 | 13 | 8 | extensions by 2 |
 | 46 | 16 | 19–21 | — | the order: a differential (d9 or later, or one open in Baer) |
-| 46 | 17 | 13 | 13 | extensions by 2 |
-| 46 | 18 | 12 | 13 | extensions by 2 |
-| 46 | 19 | 13 | 21 | extensions by 2 |
-| 46 | 20 | 16 | 45 | extensions by 2 |
-| 46 | 21 | 14 | 11 | extensions by 2 |
-| 46 | 22 | 14 | 11 | extensions by 2 |
-| 46 | 23 | 15 | 6 | extensions by 2 |
+| 46 | 17 | 13 | 8 | extensions by 2 |
+| 46 | 18 | 12 | 8 | extensions by 2 |
+| 46 | 19 | 13 | 5 | extensions by 2 |
+| 46 | 20 | 16 | 8 | extensions by 2 |
+| 46 | 21 | 14 | 32·8·2^6, 16·8·2^7, 8^2·4·2^6 | extensions by 2 |
+| 46 | 22 | 14 | 32·8·2^6, 16·8·2^7, 8^2·4·2^6 | extensions by 2 |
+| 46 | 23 | 15 | 32·8·2^7, 16·8·2^8 | extensions by 2 |
 | 46 | 24 | 23 | 65 | extensions by 2 |
 | 47 | 12 | 9–12 | — | the order: a differential (d9 or later, or one open in Baer) |
-| 47 | 13 | 13 | 32·4^3·2^2, 32·4^2·2^4, 32·4·2^6 | extensions by 2 |
-| 47 | 14 | 19 | 8 | extensions by 2 |
+| 47 | 13 | 13 | 32·4^2·2^4, 32·4·2^6 | extensions by 2 |
+| 47 | 14 | 19 | 32·8^2·4·2^6, 32·8·4^3·2^5, 32·8·4^2·2^7 | extensions by 2 |
 | 47 | 15 | 17 | 32·4^2·2^8, 32·4·2^10 | extensions by 2 |
 | 47 | 16 | 20–22 | — | the order: a differential (d9 or later, or one open in Baer) |
-| 47 | 17 | 17 | 5 | extensions by 2 |
+| 47 | 17 | 17 | 32·4^3·2^6, 32·4^2·2^8, 32·4·2^10 | extensions by 2 |
 | 47 | 18 | 15 | 32·4^2·2^6, 32·4·2^8 | extensions by 2 |
 | 47 | 19 | 14 | 32·4^2·2^5, 32·4·2^7 | extensions by 2 |
 | 47 | 20 | 15 | 32·4^2·2^6, 32·4·2^8 | extensions by 2 |
-| 48 | 9 | 11 | 5 | extensions by 2 |
+| 48 | 9 | 11 | 4 | extensions by 2 |
 | 48 | 10 | 10–12 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 48 | 11 | 8 | 4^2·2^4, 4·2^6 | extensions by 2 |
 | 48 | 12 | 11 | 4^3·2^5, 4^2·2^7 | extensions by 2 |
-| 48 | 13 | 8 | 4^3·2^2, 4^2·2^4, 4·2^6 | extensions by 2 |
-| 48 | 14 | 15 | 8·4^3·2^6, 8·4^2·2^8, 8·4·2^10 | extensions by 2 |
-| 48 | 15 | 14 | 4^3·2^8, 4^2·2^10, 4·2^12 | extensions by 2 |
+| 48 | 13 | 8 | 4^2·2^4, 4·2^6 | extensions by 2 |
+| 48 | 14 | 15 | 8·4^2·2^8, 8·4·2^10 | extensions by 2 |
+| 48 | 15 | 14 | 4^2·2^10, 4·2^12 | extensions by 2 |
 | 48 | 16 | 19–20 | — | the order: a differential (d9 or later, or one open in Baer) |
-| 48 | 17 | 14 | 5 | extensions by 2 |
+| 48 | 17 | 14 | 4 | extensions by 2 |
 | 48 | 18 | 16 | — | a differential (d9 or later, or one open in Baer) |
 | 48 | 19 | 8–9 | — | the order: a differential (d9 or later, or one open in Baer) |
-| 48 | 20 | 8 | 4^3·2^2, 4^2·2^4, 4·2^6 | extensions by 2 |
+| 48 | 20 | 8 | 4^2·2^4, 4·2^6 | extensions by 2 |
 | 48 | 21 | 8 | 4^2·2^4, 4·2^6 | extensions by 2 |
 | 48 | 28 | 10 | 4^2·2^6, 4·2^8 | extensions by 2 |
 | 49 | 6 | 10–13 | — | the order: a differential (d9 or later, or one open in Baer) |
@@ -729,8 +743,8 @@ $x$ is not visibly a composite with a suspension of order 2, else the propagatio
 | 49 | 17 | 9–12 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 49 | 18 | 8–10 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 49 | 19 | 6–7 | — | the order: a differential (d9 or later, or one open in Baer) |
-| 49 | 28 | 8 | 4 | extensions by 2 |
-| 50 | 5 | 8 | 5 | extensions by 2 |
+| 49 | 28 | 8 | 8·4·2^3, 4^2·2^4 | extensions by 2 |
+| 50 | 5 | 8 | 4 | extensions by 2 |
 | 50 | 6 | 7–12 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 50 | 10 | 8–10 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 50 | 11 | 9–11 | — | the order: a differential (d9 or later, or one open in Baer) |
@@ -744,7 +758,7 @@ $x$ is not visibly a composite with a suspension of order 2, else the propagatio
 | 50 | 19 | 9 | 16·2^5, 8·4·2^4, 8·2^6 | extensions by 2 |
 | 50 | 20 | 13–16 | — | the order: a differential (d9 or later, or one open in Baer) |
 | 50 | 28 | 14 | — | a differential (d9 or later, or one open in Baer) |
-| 50 | 32 | 13 | 5 | extensions by 2 |
+| 50 | 32 | 13 | 16·8·2^6, 8^2·4·2^5, 8^2·2^7 | extensions by 2 |
 | 50 | 33 | 9 | 8·4·2^4, 8·2^6 | extensions by 2 |
 
 ## 27. The three open extensions of §26, class by class (2026-12-30; read off Baer's pages, ours, unrefereed)
