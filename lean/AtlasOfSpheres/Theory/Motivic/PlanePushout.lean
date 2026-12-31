@@ -108,12 +108,13 @@ def chartIncl : chartNP S ⟶ chartP S := triIncl fun _ _ h ↦ h.1
 
 variable {S}
 
-/-- A point of the plane with an eigenvalue lifts to the chart. -/
-lemma exists_chart {R : Type u} [CommRing R] {y : Tri R} (h : IsPlane y.1 y.2.1 y.2.2) {c : R}
-    (hc : c * (1 - c) = Vec.form y.2.1 y.2.2) (hu : IsUnit (c * (2 * c - 1))) :
-    ∃ z : Tri R, IsChart z ∧ z.toPlane = y := by
+/-- A point of the plane with an eigenvalue `c` lifts to the chart; `d` is the inverse of
+`c (2c - 1)`. -/
+lemma exists_chart_of {R : Type u} [CommRing R] {y : Tri R} (h : IsPlane y.1 y.2.1 y.2.2) {c d : R}
+    (hc : c * (1 - c) = Vec.form y.2.1 y.2.2) (hd : d * (c * (2 * c - 1)) = 1) :
+    ∃ z : Tri R, IsChart z ∧ z.toPlane = y ∧ z.1 = proj y.1 y.2.1 y.2.2 c d := by
   obtain ⟨A, n, w⟩ := y
-  obtain ⟨d, hd⟩ := hu.exists_left_inv
+  have hu : IsUnit (c * (2 * c - 1)) := IsUnit.of_mul_eq_one_right d hd
   let z : Tri R := (proj A n w c d, n, Vec.smul (d * (2 * c - 1)) w)
   have hz : z.c = c := by
     have e : Vec.form n (Vec.smul (d * (2 * c - 1)) w) = d * (2 * c - 1) * Vec.form n w := by
@@ -122,7 +123,7 @@ lemma exists_chart {R : Type u} [CommRing R] {y : Tri R} (h : IsPlane y.1 y.2.1 
     change 1 - Vec.form n (Vec.smul (d * (2 * c - 1)) w) = c
     rw [e, ← hc]
     linear_combination -(1 - c) * hd
-  refine ⟨z, ⟨h.isProj_proj hc hd, h.act_proj_n c d, ?_, by rw [hz]; exact hu⟩, ?_⟩
+  refine ⟨z, ⟨h.isProj_proj hc hd, h.act_proj_n c d, ?_, by rw [hz]; exact hu⟩, ?_, rfl⟩
   · change Biv.act (proj A n w c d) (Vec.smul (d * (2 * c - 1)) w) = _
     rw [act_smul, h.act_proj_w]
     ext <;> simp only [Vec.smul, Vec.zero, mul_zero]
@@ -139,6 +140,14 @@ lemma exists_chart {R : Type u} [CommRing R] {y : Tri R} (h : IsPlane y.1 y.2.1 
       · linear_combination w.x4 * hd
       · linear_combination w.x5 * hd
       · linear_combination w.x6 * hd
+
+/-- A point of the plane with an eigenvalue lifts to the chart. -/
+lemma exists_chart {R : Type u} [CommRing R] {y : Tri R} (h : IsPlane y.1 y.2.1 y.2.2) {c : R}
+    (hc : c * (1 - c) = Vec.form y.2.1 y.2.2) (hu : IsUnit (c * (2 * c - 1))) :
+    ∃ z : Tri R, IsChart z ∧ z.toPlane = y := by
+  obtain ⟨d, hd⟩ := hu.exists_left_inv
+  obtain ⟨z, h₁, h₂, -⟩ := exists_chart_of h hc hd
+  exact ⟨z, h₁, h₂⟩
 
 /-- `c (1 - c) = ω(n, w)` on the chart. -/
 lemma Tri.c_mul {R : Type u} [CommRing R] (z : Tri R) :

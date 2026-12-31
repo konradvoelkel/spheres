@@ -94,37 +94,49 @@ lemma exists_etSite_point (x : V.scheme) (ψ : E →+* V.scheme.residueField x)
   exact ⟨_, Scheme.Hom.isIso_residueFieldMap_of_lift (etπ V E).hom.left φ hφ
     (pullback.lift _ _ w) (pullback.lift_fst _ _ w)⟩
 
-/-- *A cover from opens and an étale algebra.* -/
-theorem nisCover_of_etale {ι : Type*} (a : ι → Fun V)
+end Etale
+
+/-- *A cover from opens and a family of étale algebras.* -/
+theorem nisCover_of_etaleFamily (V : SmFtSite S) {ι κ : Type*} (a : ι → Fun V) (E : κ → Type u)
+    [∀ k, CommRing (E k)] [∀ k, Algebra (Fun V) (E k)] [∀ k, Algebra.Etale (Fun V) (E k)]
     (h : ∀ x : V.scheme, (∃ i, x ∈ V.scheme.basicOpen (a i)) ∨
-      ∃ ψ : E →+* V.scheme.residueField x, ψ.comp (algebraMap (Fun V) E) = valAt x)
+      ∃ k, ∃ ψ : E k →+* V.scheme.residueField x, ψ.comp (algebraMap (Fun V) (E k)) = valAt x)
     (T : Sieve V) (h₁ : ∀ ⦃W⦄ (g : W ⟶ V) i, IsUnit (pull g (a i)) → T g)
-    (h₂ : ∀ ⦃W⦄ (g : W ⟶ V) (φ : E →+* Fun W), φ.comp (algebraMap (Fun V) E) = pull g → T g) :
-    NisCover T := by
-  let part : ι ⊕ Unit → SmFtSite S := Sum.elim (fun i ↦ away V (a i)) fun _ ↦ etSite V E
-  let f : ∀ i, part i ⟶ V := Sum.rec (fun i ↦ awayι V (a i)) fun _ ↦ etπ V E
+    (h₂ : ∀ ⦃W⦄ (g : W ⟶ V) k (φ : E k →+* Fun W),
+      φ.comp (algebraMap (Fun V) (E k)) = pull g → T g) : NisCover T := by
+  let part : ι ⊕ κ → SmFtSite S := Sum.elim (fun i ↦ away V (a i)) fun k ↦ etSite V (E k)
+  let f : ∀ i, part i ⟶ V := Sum.rec (fun i ↦ awayι V (a i)) fun k ↦ etπ V (E k)
   have hf : TauCeti.AlgebraicGeometry.Scheme.IsNisnevichCovering
       fun i ↦ ((SmFtSite.toSm S).map (f i)).left := by
     constructor
-    · rintro (i | _)
+    · rintro (i | k)
       · exact inferInstanceAs (Etale (awayι V (a i)).hom.left)
-      · exact inferInstanceAs (Etale (etπ V E).hom.left)
+      · exact inferInstanceAs (Etale (etπ V (E k)).hom.left)
     · intro x
-      rcases h x with ⟨i, hi⟩ | ⟨ψ, hψ⟩
+      rcases h x with ⟨i, hi⟩ | ⟨k, ψ, hψ⟩
       · obtain ⟨y, hy⟩ : x ∈ Set.range (awayι V (a i)).hom.left := by
           rw [range_awayι]
           exact hi
         exact ⟨.inl i, y, hy, inferInstanceAs (IsIso ((awayι V (a i)).hom.left.residueFieldMap y))⟩
-      · obtain ⟨y, hy⟩ := exists_etSite_point V E x ψ hψ
-        exact ⟨.inr (), y, hy⟩
+      · obtain ⟨y, hy⟩ := exists_etSite_point V (E k) x ψ hψ
+        exact ⟨.inr k, y, hy⟩
   refine GrothendieckTopology.superset_covering _ ?_ (ofArrows_mem_smNisnevichTopology _ hf)
   rintro Z r ⟨_, b, c, ⟨i⟩, rfl⟩
   refine ⟨part i, f i, b, ?_, rfl⟩
-  rcases i with i | _
+  rcases i with i | k
   · exact h₁ _ i (isUnit_pull_awayι _ _)
-  · exact h₂ _ _ (etSec_comp V E)
+  · exact h₂ _ k _ (etSec_comp V (E k))
 
-end Etale
+/-- *A cover from opens and an étale algebra.* -/
+theorem nisCover_of_etale (V : SmFtSite S) (E : Type u) [CommRing E] [Algebra (Fun V) E]
+    [Algebra.Etale (Fun V) E] {ι : Type*} (a : ι → Fun V)
+    (h : ∀ x : V.scheme, (∃ i, x ∈ V.scheme.basicOpen (a i)) ∨
+      ∃ ψ : E →+* V.scheme.residueField x, ψ.comp (algebraMap (Fun V) E) = valAt x)
+    (T : Sieve V) (h₁ : ∀ ⦃W⦄ (g : W ⟶ V) i, IsUnit (pull g (a i)) → T g)
+    (h₂ : ∀ ⦃W⦄ (g : W ⟶ V) (φ : E →+* Fun W), φ.comp (algebraMap (Fun V) E) = pull g → T g) :
+    NisCover T :=
+  nisCover_of_etaleFamily V a (fun _ : Unit ↦ E) (fun x ↦ (h x).imp id fun k ↦ ⟨(), k⟩) T h₁
+    fun _ g _ φ hφ ↦ h₂ g φ hφ
 
 /-- *A cover from opens.* -/
 theorem nisCover_of_isUnit {V : SmFtSite S} {ι : Type*} (a : ι → Fun V)
