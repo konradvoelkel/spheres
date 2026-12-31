@@ -118,6 +118,23 @@ def test_a_cell_counts_once_by_the_way_that_needs_least() -> None:
     assert got["programs"] == {"Machine": 1}
 
 
+def test_what_lean_checks_is_counted_apart() -> None:
+    def proved(**over: Any) -> dict[str, Any]:
+        return {**value("table", HAND), "lean": "a theorem", **over}
+
+    got = how_known.report(
+        [
+            cell(proved()),
+            cell(proved(zero=True, plain="0")),
+            cell(proved(zero=True, localization={"kind": "rationalization"})),
+        ],
+        [ATLAS],
+        ITEMS,
+        KNOWN,
+    )
+    assert got["lean"] == {"nonzero": 1, "zero": 1, "localized": 1}
+
+
 def test_the_records_are_about_the_data() -> None:
     known, plain = how_known.records(), real_plain()
     works = {r["id"] for r in plain["references"]}

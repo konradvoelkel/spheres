@@ -169,6 +169,8 @@ def report(
     the examples of the records with the class that the data give them."""
     header = {a["id"]: a for a in atlases}
     counts = {a: dict.fromkeys(CLASSES, 0) for a in header}
+    # what Lean checks: a group that is not 0, a group that is 0 (or a set with one element), or a localization only
+    lean = {"nonzero": 0, "zero": 0, "localized": 0}
     open_cells = dict.fromkeys(header, 0)
     missing: dict[str, int] = {}
     programs: dict[str, int] = {}
@@ -182,6 +184,9 @@ def report(
             continue
         key, v = got
         counts[c["atlas"]][key] += 1
+        if key == "lean":
+            kind = "zero" if v.get("zero") else "nonzero"
+            lean["localized" if v["localization"] else kind] += 1
         if (c["atlas"], c["id"]) in wanted:
             examples[f"{c['atlas']} {c['id']}"] = {
                 "class": key,
@@ -205,6 +210,7 @@ def report(
                     programs[i] = programs.get(i, 0) + 1
     return {
         "counts": counts,
+        "lean": lean,
         "open": open_cells,
         "missing": missing,
         "programs": programs,
