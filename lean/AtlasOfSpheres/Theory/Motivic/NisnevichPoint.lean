@@ -16,8 +16,8 @@ Let `p : V ⟶ X` be étale. A point `c` of `X` is *clean* for `p` (`Clean`) if 
 * `exists_nhds_disjoint_of_generic_scheme`: a generic point `x` of a closed subset `Z` that is not
   in a quasi-compact open subset `W` has a neighbourhood in which `Z` and `W` do not meet.
 
-Together: if `V` is quasi-compact and separated, `X` separated, and a generic point of `Z` clean, then
-all points of `Z` near it are. `goodSieve_of_nisCover` in `NisnevichSieves.lean` uses this.
+Together: if `V` is quasi-compact and separated, `X` separated, and a generic point of `Z` clean,
+then all points of `Z` near it are. `goodSieve_of_nisCover` in `NisnevichSieves.lean` uses this.
 -/
 
 universe u

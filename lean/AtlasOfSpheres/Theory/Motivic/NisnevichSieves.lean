@@ -16,8 +16,8 @@ hypothesis on `S`; as everywhere on this site, separated means separated over `S
 a base that is not separated is not the relative condition.
 
 The heart is `goodSieve_of_nisCover`: every covering sieve `T` of `X` is good. By Zorn's lemma there
-is a maximal open `O ⊆ X` over which `T` is good. If `O ≠ X`, take a generic point `x` of `X ∖ O` and
-an étale `p : V ⟶ X` in `T` with a single point over `x`, of the same residue field. Near `x`
+is a maximal open `O ⊆ X` over which `T` is good. If `O ≠ X`, take a generic point `x` of `X ∖ O`
+and an étale `p : V ⟶ X` in `T` with a single point over `x`, of the same residue field. Near `x`
 all points outside `O` are clean for `p`, so over a quasi-compact scheme mapping to a slightly
 larger open set, `p` and a quasi-compact open mapping to `O` form a distinguished square.
 -/

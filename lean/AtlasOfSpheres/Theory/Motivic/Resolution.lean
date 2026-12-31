@@ -78,8 +78,8 @@ instance : (cells S).IsCardinalForSmallObjectArgument Cardinal.aleph0.{u} where
       infer_instance
     infer_instance
 
-/-- *Resolution by cells*: a cell complex of countable length with an objectwise trivial fibration to a
-given simplicial presheaf. -/
+/-- *Resolution by cells*: a cell complex of countable length with an objectwise trivial fibration
+to a given simplicial presheaf. -/
 theorem exists_resolution (G : SPsh S) : ∃ (Z : SPsh S) (z : Z ⟶ G),
     objectwiseTrivialFibrations S z ∧ Nonempty
       ((MorphismProperty.coproducts.{u} (cells S)).pushouts.TransfiniteCompositionOfShape ℕ
