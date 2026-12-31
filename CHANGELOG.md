@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **The split octonionic plane over every base scheme, in Lean without a hypothesis**: the octonionic line is $\mathbb{A}^1$-equivalent to the complement of the pole, and the plane is the homotopy pushout of an $\mathbb{A}^8$ and that complement along $\mathbb{A}^8\smallsetminus0$ (`octonionicPlane_cells`). For it, a map of presheaves of sets that is bijective locally for the Nisnevich topology is an $\mathbb{A}^1$-equivalence, over every $S$ (`nisnevichLocal`). Not part of it: that the pieces are motivic spheres, that the attaching map is the Hopf map, that the plane is $F_4/\operatorname{Spin}_9$ (2026-12-31).
 - The grids open at their starting cell, also when the font arrives after the first measuring; before, the first rows could lie below the map (2026-12-31).
 
 ## 2026-12-31 — v0.12.0: homotopy spheres, unstable groups from our own programs, a statement on AI
