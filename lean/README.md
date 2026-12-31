@@ -614,6 +614,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `QuaternionicLineNbhd.lean` | The homotopy `κ_t` and the two locally cocartesian squares of the neighbourhood `1 - ω(g,x)` invertible, for pairs `(e, n)` with `n` arbitrary or nonzero |
 | `QuaternionicLineFibre.lean` | The fibres over `ē` in standard position, by free coordinates, and the isometry of `K` that carries the first basis vector to `ē` |
 | `QuaternionicLine.lean` | From the hypothesis `NisnevichLocal S`: the inclusion of the pairs `(e, n)` over the quaternionic line into those over the quaternionic plane without `e ℓ = ℓ` is an A¹-equivalence, for `n` arbitrary and for `n ≠ 0` |
+| `QuaternionicJoin.lean` | From the hypothesis `NisnevichLocal S`: the pairs `(e, n)` over the quaternionic line with `n_K ≠ 0` are A¹-equivalent to the vectors `n`; scaling of `n_K`; the cover of `n ≠ 0` by `n_K ≠ 0` and `n_H ≠ 0` |
 | `SplitCayleyPlane.lean` | The points of `OP² = F₄/Spin₉` over a commutative ring, on TauCeti's split octonions and Albert algebra: rank one and trace one (the idempotents, where `2` is invertible), the charts, the line `Z` as the quadric `Q₈`, the closed `𝔸⁸` called `A` and its complement `U` |
 | `SplitCayleyPlaneLines.lean` | Over every field every point of `U = OP² ∖ A` is joined to `Z` by affine lines in `U`, by explicit paths |
 | `SplitCayleyPlaneSpaces.lean` | `OP²`, `Z`, `U`, `Q_{2n}` as pointed motivic spaces; isomorphism in the A¹-homotopy category, reduced mapping cones and their invariance under A¹-equivalences |
