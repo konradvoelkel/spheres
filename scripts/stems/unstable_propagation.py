@@ -900,7 +900,9 @@ class Maps:
         self.h0: dict[Tri, Matrix] = {}
         # y with a product y∘h0 that the tables do not give: not zero, unknown
         self.unknown_h0: set[Tri] = {
-            y for y in reps if (y[0] + y[1], 0, 1) not in reps and self._raises(y)
+            y
+            for y in reps
+            if (y[0] + y[1], 0, 1) not in reps and self._raises(y)
         }
         for (y, z), table in self.a.products().items():
             t = (y[0], y[1] + z[1], y[2] + z[2])
@@ -1727,7 +1729,7 @@ def run(
     maps = Maps(archive)
     late = Late(archive, maps, given)
     out = late.unsure()
-    pages: dict[Cell, dict[int, tuple[int, Matrix]]] = defaultdict(dict)
+    pages: dict[Cell, dict[int, tuple[int, Matrix | None]]] = defaultdict(dict)
     for t, v in archive.reps.items():
         c = cell(t)
         if (
@@ -1794,7 +1796,7 @@ def fixture(
         "maps": [[m.name, m.source, m.target, m.matrix] for m in maps],
         "cells": {
             f"{n},{s}": [
-                [f, d, h if any(h) else 0]
+                [f, d, h if h is None or any(h) else 0]
                 for f, (d, h) in sorted(p.states[n, s].rows.items())
             ]
             for n, s in sorted(cells)

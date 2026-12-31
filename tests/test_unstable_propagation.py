@@ -152,7 +152,10 @@ def fresh() -> dict[up.Cell, up.State]:
     given = groups("given")
     out = {}
     for c, page in cells("cells").items():
-        rows = {f: (d, tuple(h) if h else (0,) * d) for f, d, h in page}
+        rows = {
+            f: (d, None if h is None else tuple(h) if h else (0,) * d)
+            for f, d, h in page
+        }
         out[c] = up.State(rows, up.known_ranks(c, rows, given), name=c)
     for c, (start, end) in cells("doubles").items():
         up.double(out[c], start, end)

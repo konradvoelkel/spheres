@@ -4,12 +4,14 @@ pages of tests/fixtures/unstable_propagation.json with known groups withheld."""
 import json
 import random
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 
 import unstable_case_split as split
 import unstable_propagation as up
 
-FIXTURE = Path(__file__).resolve().parent / "fixtures" / "unstable_propagation.json"
+FIXTURE = (
+    Path(__file__).resolve().parent / "fixtures" / "unstable_propagation.json"
+)
 
 Z4, TWICE_Z2 = (2,), (1, 1)
 
@@ -34,7 +36,7 @@ class Undefined:
     """Pages with y ∘ h0 listed, its value not on the last page."""
 
     y, z, t = (10, 40, 1), (50, 0, 1), (10, 40, 2)
-    reps = {y: [1], z: [1], t: [1]}
+    reps: ClassVar[dict[up.Tri, list[int]]] = {y: [1], z: [1], t: [1]}
 
     def table(self, name: str) -> dict[Any, Any]:
         return {}
@@ -60,7 +62,10 @@ def fixture_run(stems: range, hide: tuple[up.Cell, ...]) -> split.Run:
         return int(n), int(s)
 
     pages = {
-        cell(k): {f: (d, tuple(h) if h else (0,) * d) for f, d, h in v}
+        cell(k): {
+            f: (d, None if h is None else tuple(h) if h else (0,) * d)
+            for f, d, h in v
+        }
         for k, v in data["cells"].items()
         if cell(k)[1] in stems
     }
@@ -82,7 +87,6 @@ def fixture_run(stems: range, hide: tuple[up.Cell, ...]) -> split.Run:
     return pages, given, maps, doubles
 
 
-
 def test_no_true_group_is_rejected_when_groups_are_withheld() -> None:
     """The stems 36 to 38, with half of the known groups not given."""
     full = fixture_run(range(33, 51), ())[1]
@@ -100,5 +104,9 @@ def test_no_true_group_is_rejected_when_groups_are_withheld() -> None:
         if 2 <= len(groups) <= 6:
             alive = split.survivors(run, c, groups)
             assert full[c] in alive, c
-            tried, before, after = tried + 1, before + len(groups), after + len(alive)
+            tried, before, after = (
+                tried + 1,
+                before + len(groups),
+                after + len(alive),
+            )
     assert tried >= 8 and after < before
