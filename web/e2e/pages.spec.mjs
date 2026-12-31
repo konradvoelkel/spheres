@@ -886,8 +886,10 @@ test("sphere pages tell the story of the sphere and link the other atlases (S^1,
   expect(s2).toContain("the complex projective line");
   expect(await (await request.get("/classical-unstable/s/4/")).text()).toContain("the quaternionic projective line");
   expect(await (await request.get("/classical-unstable/s/8/")).text()).toContain("the octonionic projective line");
-  const s5 = await (await request.get("/classical-unstable/s/5/")).text();
-  expect(s5).not.toContain('id="about-sphere"');
+  expect(await (await request.get("/classical-unstable/s/5/")).text()).toContain("a circle bundle over");
+  expect(await (await request.get("/classical-unstable/s/6/")).text()).toContain("is it complex?");
+  const s9 = await (await request.get("/classical-unstable/s/9/")).text();
+  expect(s9).not.toContain('id="about-sphere"'); // no story yet
 });
 
 // A page per note and per map (SPEC §9.15): the list keeps a line with the old address, a rule's old address arrives on its map's page.
