@@ -299,16 +299,19 @@ test("the new results: a summary by area, the lists folded, and links to it", as
   await expect(entry).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  // on /news/ the introduction and the entry of the release that brought the page
   for (const [path, links] of [
     ["/", 1],
     ["/about/", 1],
-    ["/news/", 2],
     ["/first-unknown-stable-stem/", 1],
   ]) {
     await page.goto(path);
     await expect(page.locator('main a[href^="/new-results/"]:not(nav a)'), path).toHaveCount(links);
   }
+  // on /news/ once in the introduction, before the first release, and in the entries that name it
+  await page.goto("/news/");
+  const news = 'a[href^="/new-results/"]';
+  await expect(page.locator(`main p:not(h2 ~ p) ${news}`)).toHaveCount(1);
+  await expect(page.locator(`main h2 ~ p ${news}`).first()).toBeAttached();
   expect(w.errors).toEqual([]);
 });
 
