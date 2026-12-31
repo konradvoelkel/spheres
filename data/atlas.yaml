@@ -8412,8 +8412,10 @@ references:
     pages: 109–139
     doi: 10.1017/S0027763000026611
     read: >-
-      Read: §1 (pp. 109–110), the tables of the 2-primary groups. The proofs (§2 on, killing homotopy) were not
-      read.
+      Read: §1 (pp. 109–110), the tables of the 2-primary groups. The proofs (§2 on, killing homotopy): they
+      give the three tables. For $\pi_{17}(E_6)$ the splitting of the extension is
+      not argued in the paper; a short bracket argument gives it. The inputs the paper quotes were not
+      checked against their sources.
   - id: BottSamelson1958
     type: article
     authors: [Raoul Bott, Hans Samelson]
@@ -50044,6 +50046,66 @@ tables:
     cells:
       - {target: {n: 2}, source: {i: 26}, value: {latex: '\mathbb{Z}/43680\oplus\mathbb{Z}/6', plain: 'Z/43680 + Z/6'}}
       - {target: {n: 2}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+  - id: g2_degrees_24_27_from_spin7
+    atlas: classical_exceptional
+    title: '$\pi_{24}(G_2)$ and $\pi_{27}(G_2)$, from $\operatorname{Spin}(7)$'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{24}(G_2)\cong\mathbb{Z}/6\oplus(\mathbb{Z}/2)^2$ and $\pi_{27}(G_2)\cong\mathbb{Z}/6$. No source at hand states these groups; they follow from published ones.
+    sketch: >-
+      At $2$ the bundle $G_2\to\operatorname{Spin}(7)\to S^7$ splits, so $\pi_i(\operatorname{Spin}(7))\cong\pi_i(G_2)\oplus\pi_i(S^7)$, and finite abelian groups cancel: $(\mathbb{Z}/2)^7$ against $(\mathbb{Z}/2)^4$ in degree $24$, $\mathbb{Z}/8\oplus\mathbb{Z}/2$ against $\mathbb{Z}/8$ in degree $27$. The $3$-components are Kachi–Mimura's, and there is nothing at $p\geq5$. Written out in `proofs/exceptional-g2-f4-above-23.md`.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'the display after Proposition 9.3.1 for π_24(Spin(7)) (v4, chapter 9), Proposition 12.2.5 for π_27(SO(7)), (15.11) for the splitting', note: 'the groups of Spin(7)'}
+      - {ref: MimuraToda1963, locator: 'the stem-20 group π_27(S^7), as entered', note: 'π_27(S^7)'}
+      - {ref: Toda1962, locator: 'the groups of stem 17, as entered', note: 'π_24(S^7)'}
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table (pp. 47–48)', note: 'the 3-primary components (`kachi_mimura_1999_three_primary`)'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Yang et al. read in the text layer; the sphere groups and the 3-components are the atlas's cells, read earlier. The cancellation is ours.
+    added: '2026-12-31'
+    cells:
+      - {target: {n: 2}, source: {i: 24}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/6 + (Z/2)^2'}}
+      - {target: {n: 2}, source: {i: 27}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+  - id: f4_degrees_24_to_28
+    atlas: classical_exceptional
+    title: '$\pi_i(F_4)$ for $i=24,25,27,28$'
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    conclusion: atlas
+    statement: >-
+      $\pi_{24}(F_4)\cong(\mathbb{Z}/2)^3$, $\pi_{25}(F_4)\cong\pi_{27}(F_4)\cong\mathbb{Z}/2$ and $\pi_{28}(F_4)\cong\mathbb{Z}/6\oplus\mathbb{Z}/3$. No source at hand states these groups.
+    sketch: >-
+      At $2$ there is a bundle $G_2\to F_4\to F_4/G_2$, and $F_4/G_2$ is $S^{15}\cup_\sigma e^{23}$ below dimension $38$ (Mimura). The boundary on its homotopy is computed from Mimura's formula for $\Delta\iota_{15}$ and from relations of Yang et al. The odd parts are Kachi–Mimura's and Mimura–Toda's. Written out in `proofs/exceptional-g2-f4-above-23.md`.
+    techniques: []
+    citations:
+      - {ref: Mimura1967, locator: 'Lemma 5.1 (p. 154), (8.3) (pp. 170–171)', note: 'X₁₅ and the boundary of ι₁₅'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Lemma 7.1.5(2), Lemmas 10.3.3 and 10.3.4, (10.13), (10.15), the proof of Proposition 10.5.2, Proposition 13.3.11 (v4)', note: 'π_25 and π_28 of G₂ with generators, and the relations'}
+      - {ref: KachiMimura1999, locator: 'Theorem 1, the table (pp. 47–48)', note: 'the 3-primary components'}
+      - {ref: MimuraToda1970, locator: 'Table 1 (p. 328), Tables 2 and 4 (p. 329)', note: 'the components at p ≥ 5 vanish in these degrees'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Yang et al. read in the text layer; Mimura's formulas as quoted in `f4_degree_23` and by Yang et al., read earlier. The argument is ours.
+    added: '2026-12-31'
+    cells:
+      - {target: {n: 4}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 4}, source: {i: 25}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 4}, source: {i: 27}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 4}, source: {i: 28}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/3', plain: 'Z/6 + Z/3'}}
   - id: f4_degree_23
     atlas: classical_exceptional
     title: '$\pi_{23}(F_4)$, from Mimura and the extension for $G_2$'

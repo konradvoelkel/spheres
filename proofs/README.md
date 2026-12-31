@@ -59,3 +59,4 @@ How the tables of Ext were made, with commands: [`data/ext/README.md`](../data/e
 | [`motivic-groups-grassmannian.md`](motivic-groups-grassmannian.md) | $\pi_i(E_8)$ for $i\leq7$ (the last in positive weights), $\pi_i(E_7)$ for $i\leq5$ $\pi_4(E_6)$, and in positive weights $\pi_6(E_7)$ and $\pi_5(E_6)$, by the affine Grassmannian |
 | [`motivic-groups-e6-f4-next.md`](motivic-groups-e6-f4-next.md) | $\pi_6(E_6)$ and $\pi_5(F_4)$ in positive weights, over fields of characteristic $0$ that contain an algebraically closed field |
 | [`motivic-groups-next-weight.md`](motivic-groups-next-weight.md) | programme 1: $\pi_{n+1}(\operatorname{SL}_n)$ in weights $n+2$ to $n$, and $\pi_{2m+2}(\operatorname{Sp}_{2m})$ in weight $2m+2$ |
+| [`exceptional-g2-f4-above-23.md`](exceptional-g2-f4-above-23.md) | $\pi_{24}$, $\pi_{27}$ of $G_2$ from $\operatorname{Spin}(7)$, and $\pi_{24}$, $\pi_{25}$, $\pi_{27}$, $\pi_{28}$ of $F_4$ from Mimura's bundle |
