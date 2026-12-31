@@ -595,6 +595,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `LocalizedSheaves.lean` | `F ⊗ A` for a sheaf `F` and a group `A` (`F[1/n]`, `F ⊗ ℚ`), and the `n`-torsion of `F` |
 | `LocallyTorsion.lean` | Locally torsion sheaves of groups, every section locally of finite order: the present reading of "rationally 0" on a sheaf of groups (decision 36); on abelian sheaves it is `F ⊗ ℚ = 0` (proved) |
 | `SheafProducts.lean` | Products of sheaves of sets and of groups, their sections; homomorphisms from a sheaf of groups onto an abelian sheaf |
+| `SymplecticPlane.lean` | `OP²` in symplectic coordinates, over a commutative ring: bivectors of a module of rank six with trace, adjoint and Pfaffian; the plane as `A♯ = n ∧ w`, `An = Aw = 0`, `tr A = 1`; near `n = 0` a point with an eigenvalue of `A` is the same as a nondegenerate plane with two orthogonal vectors |
 | `SplitCayleyPlane.lean` | The points of `OP² = F₄/Spin₉` over a commutative ring, on TauCeti's split octonions and Albert algebra: rank one and trace one (the idempotents, where `2` is invertible), the charts, the line `Z` as the quadric `Q₈`, the closed `𝔸⁸` called `A` and its complement `U` |
 | `SplitCayleyPlaneLines.lean` | Over every field every point of `U = OP² ∖ A` is joined to `Z` by affine lines in `U`, by explicit paths |
 | `SplitCayleyPlaneSpaces.lean` | `OP²`, `Z`, `U`, `Q_{2n}` as pointed motivic spaces; isomorphism in the A¹-homotopy category, reduced mapping cones and their invariance under A¹-equivalences |
