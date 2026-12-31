@@ -41152,4 +41152,44 @@ theorem own_page_orders_stem_50.n16_i66 :
   sorry
 -- ATLAS-STUB-END: own_page_orders_stem_50.n16_i66
 
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_69_87.n69_i150  sha256:10a28be13d208194
+/-- Atlas table cell `metastable_groups_stems_69_87.n69_i150`: More groups near the stable range, stems 69 to 87.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + (Z/8)^2 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_69_87/). -/
+theorem metastable_groups_stems_69_87.n69_i150 :
+    Nonempty (Additive (SpherePi 69 150) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 8 × ZMod 8) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_69_87.n69_i150
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_69_87.n70_i151  sha256:058b9e5e9416402b
+/-- Atlas table cell `metastable_groups_stems_69_87.n70_i151`: More groups near the stable range, stems 69 to 87.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + (Z/8)^2 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_69_87/). -/
+theorem metastable_groups_stems_69_87.n70_i151 :
+    Nonempty (Additive (SpherePi 70 151) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 8 × ZMod 8) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_69_87.n70_i151
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_69_87.n71_i152  sha256:bb805301cd719010
+/-- Atlas table cell `metastable_groups_stems_69_87.n71_i152`: More groups near the stable range, stems 69 to 87.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + (Z/8)^2 + (Z/3)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_69_87/). -/
+theorem metastable_groups_stems_69_87.n71_i152 :
+    Nonempty (Additive (SpherePi 71 152) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 8 × ZMod 8) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_69_87.n71_i152
+
+-- ATLAS-STUB-BEGIN: metastable_groups_stems_69_87.n72_i153  sha256:4e4bd61e9ca4efe4
+/-- Atlas table cell `metastable_groups_stems_69_87.n72_i153`: More groups near the stable range, stems 69 to 87.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + (Z/8)^2 + (Z/3)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/metastable_groups_stems_69_87/). -/
+theorem metastable_groups_stems_69_87.n72_i153 :
+    Nonempty (Additive (SpherePi 72 153) ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × (ZMod 8 × ZMod 8) × (ZMod 3 × ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: metastable_groups_stems_69_87.n72_i153
+
 end AtlasOfSpheres.ClassicalUnstable

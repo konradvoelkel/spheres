@@ -72,7 +72,7 @@ def test_each_group_is_the_stable_one_plus_k() -> None:
         got = orders(cell["value"]["plain"])
         assert any(got == g + extra for g in stable[s]), (n, s)
         checked += 1
-    assert checked == 236
+    assert checked == 240
 
 
 # s - n: {n: exponent of the order of K}, from Adams spectral sequences of P_n

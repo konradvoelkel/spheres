@@ -78,7 +78,7 @@ def test_the_near_stable_groups_by_the_memoir() -> None:
     group = next(g for g in GROUPS if g["key"] == "near")
     found = memoir.classify(atlas)
     printed = memoir.PRINTED_IN_TABLE_4_2
-    assert len(found) == 463
+    assert len(found) == 467
     assert all(found[n, s] == "outside" for n, s in printed)
     assert len(memoir.worked_out(atlas)) == group["worked"]
     assert len(printed) == sum(group["printed"].values())
