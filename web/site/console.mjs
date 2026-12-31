@@ -325,16 +325,26 @@ export const ATLAS_TECHS = new Map(
     ),
   ]),
 );
+const REQUIREMENT = Object.fromEntries(V.requirements.map((r) => [r.id, r]));
+// Of what a linked value requires (`requires`: what the base it is read on does not meet), the part the base of the
+// guess does not meet either.
+const stillNeeded = (l, base) =>
+  (l.requires || []).filter((r) => !REQUIREMENT[r].satisfied_by.some((p) => bases[base].properties.includes(p)));
+// whether no field of the base's kind can meet it: such a value says nothing there, not even as a guess
+const neverMet = (l, base) => (l.requires || []).some((r) => (REQUIREMENT[r].excluded_on || []).includes(base));
+
 /** [TeX, reason], or null where what is known cannot be compared with any guess (a sheaf, a K-group). */
 export function guessFor(c, base, aid) {
   const f = factsOf(CELL_OF.get(`${aid}#${cellId(c.target, c.source, atlases[aid])}`) || c, base, primeAtBase);
+  // of two links that are equally good, the one whose value needs no more of the field than the base gives
   const rank = (l) =>
+    (stillNeeded(l, base).length ? 0.25 : 0) +
     (l.value_status === "conjecture" ? 0 : 100) +
     (l.at_base === base || (l.bases || []).includes(base) ? 0 : 10) +
     MAP_RANK(l.map) +
     (l.dir === "out" ? 0 : 0.5);
   const g = guessOf(
-    (c.links || []).filter((l) => l.value && l.value !== "?").sort((x, y) => rank(x) - rank(y)),
+    (c.links || []).filter((l) => l.value && l.value !== "?" && !neverMet(l, base)).sort((x, y) => rank(x) - rank(y)),
     f,
   );
   if (!g) return null;
@@ -345,11 +355,13 @@ export function guessFor(c, base, aid) {
   if (g.how === "known") return [g.latex, "only what is known of this group, as if there were nothing else"];
   if (g.how === "bound") return [g.latex, "the known bound, as if it were the whole group"];
   const l = g.link;
+  const needs = stillNeeded(l, base).map((r) => plainLabel(REQUIREMENT[r].label));
   return [
     g.latex,
     (l.value_status === "conjecture"
       ? `conjectured in ${plainLabel(atlases[l.atlas].label)}`
       : `as if ${plainLabel(l.label).replace(/^\w/, (ch) => ch.toLowerCase())} were an isomorphism here`) +
-      (g.how === "corrected" ? ", corrected by what is known of this group" : ""),
+      (g.how === "corrected" ? ", corrected by what is known of this group" : "") +
+      (needs.length ? `; that value is known only with: ${needs.join(", ")}` : ""),
   ];
 }

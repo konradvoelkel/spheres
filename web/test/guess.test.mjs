@@ -141,3 +141,11 @@ test("a guess has an order that the atlas knows", () => {
         assert.equal(contradiction(corrected([0, t], f), f), null, `${t} ${lo} ${hi}`);
       }
 });
+
+test("a linked value under a condition is not a fact about the group", () => {
+  const cell = { cands: [], links: [link(Z(8), { props: [{ property: "iso", status: "proved" }] })] };
+  assert.equal(factsOf(cell, "integral", primeAt).onto.length, 1);
+  cell.links[0].requires = ["contains_alg_closed"];
+  const f = factsOf(cell, "integral", primeAt);
+  assert.deepEqual([f.onto, f.contains], [[], []]);
+});
