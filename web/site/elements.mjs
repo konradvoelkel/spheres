@@ -1,6 +1,7 @@
 // The named elements of a stable stem and how they multiply (SPEC §3.13, §6.4). At the prime 2 the classes and orders are the
 // atlas's own computation (data/ext/low-stems-2.json); names and hidden products are read in the sources cited.
 import { esc, inline, tex } from "../lib/md.mjs";
+import { liftedGenerators } from "../lib/over-c.mjs";
 import { B } from "./bundle.mjs";
 import { dataDate } from "./dates.mjs";
 import { className, EXT } from "./ext.mjs";
@@ -104,16 +105,13 @@ const orderIn = (e, w) => {
 const tauTimes = (k, name) =>
   k ? (name === "\\iota" ? "" : `\\,${name}`).replace(/^/, k === 1 ? "\\tau" : `\\tau^{${k}}`) : name;
 
-// The rows over ℂ end in a stem. Above it the atlas has a group only where complex realization is an isomorphism onto the
-// classical stem completed at 2 (s > 0 and 2w ≤ s + 2, rule `gheorghe_isaksen_tau_local_betti`), and the generators are
-// the lifts of the classical ones at 2.
+// Above the last stem of the rows over ℂ (web/lib/over-c.mjs).
 const LAST_OVER_C = Math.max(...OVER_C.flatMap((t) => t.elements.map((e) => e.source.s)));
-const powerOfTwo = (n) => Number.isInteger(n) && (n & (n - 1)) === 0;
 function realizationLine(s, w) {
-  const mine = 2 * w <= s + 2 ? generators(s).filter((e) => powerOfTwo(e.order)) : [];
+  const mine = liftedGenerators(s, w, LAST_OVER_C, generators(s));
   if (!mine.length) return "";
   const list = mine.map((e) => `${tex(e.name)} (order ${e.order})`).join(", ");
-  return `the lifts under complex realization of ${list}, for the group completed at 2. <a href="${stemUrl(s)}#generators">What they are</a>`;
+  return `the ${mine.length > 1 ? "lifts" : "lift"} under complex realization of ${list}, for the group completed at 2. <a href="${stemUrl(s)}#generators">What they are</a>`;
 }
 
 /** One line for the drawer: the generators of a stem over ℂ in one weight. */
