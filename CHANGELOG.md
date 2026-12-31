@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **The data files, used as an outsider would:** the 90 classical sphere pages have their data file; `spheres.bib` compiles in LaTeX; the files of the techniques follow their schema; the data page no longer gives an example that is false (π₄₉(S⁴)) and says what the files lack (2026-12-31).
 - **Outgoing links tested:** a DOI with a wrong check digit (Harper–Miller 1982) and the moved address of a LaTeX package corrected (2026-12-31).
 - 2026-12-31: Twelve more 2-primary orders in the stems 46 and 47, on $S^{13}$ to $S^{20}$, no longer assume that no differential longer than $d_8$ occurs (`proofs/unstable-groups.md`, §30; ours, unrefereed). Four keep the condition.
 - **Carried values, second reading:** 322 values over $\mathbb{R}$ and number fields are removed; they came from maps that need an algebraically closed subfield, which these fields do not have. Links to other cells now mark a value that needs more of the field (†) (2026-12-31).
