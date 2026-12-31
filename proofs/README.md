@@ -11,6 +11,7 @@ How the tables of Ext were made, with commands: [`data/ext/README.md`](../data/e
 |---|---|
 | [`stem-bounds.md`](stem-bounds.md) | upper bounds for the 2-primary stable stems 91 to 177 |
 | [`tmf-lower-bounds.md`](tmf-lower-bounds.md) | lower bounds for the 2-primary stable stems from tmf and the image of J |
+| [`unexplained-generators.md`](unexplained-generators.md) | the 2-primary generators without a bracket: the threefold Massey products that give their classes, and why none gives a bracket |
 | [`stems-push.md`](stems-push.md) | a push for new stems (2026-12-26): 85, 86, 93, 94, 96, 102, 105, 108, 109, 110 concluded here, 101 at 2, orders and short lists at 2 in 95 and 98, and narrower ranges in 112 to 116, 119 to 121 and 124 to 128; the full LWX data and how to read them |
 | [`stems-second-reading-116-128.md`](stems-second-reading-116-128.md) | a second reading of narrower ranges for the stems 116, 119, 120, 127 and 128: the weight rule with its proof, the verdicts, the weak points |
 | [`c-motivic-stems-23-to-30.md`](c-motivic-stems-23-to-30.md) | the $\mathbb{C}$-motivic stems 23 to 40 at 2: from the published differentials and hidden extensions to 23 groups, their generators and four equations, as numbered steps |
