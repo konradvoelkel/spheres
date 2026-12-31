@@ -222,7 +222,7 @@ theorem c2SuspensionsBijectiveOn_fixedRange : C2SuspensionsBijectiveOn C2FixedRa
         fun y ↦ ⟨⟦GenLoop.const⟧, Subsingleton.elim _ _⟩⟩
     · obtain ⟨m, hm⟩ : ∃ m, a - b = m + 1 := ⟨a - b - 1, by omega⟩
       have : NeZero (p - q) := ⟨by omega⟩
-      have hsusp := Freudenthal.bijective_sphereSuspensionHom (n := p - q) (k := m) (by omega) (by omega)
+      have hsusp := TauCeti.bijective_sphereSuspensionHom (n := p - q) (m := m) (by omega)
       have key : SpherePi.cast (by omega : p + 1 - q = p - q + 1) (by omega : a + 1 - b = m + 2) ∘
           c2FixedPoints (p + 1) q (a + 1) b ∘ c2Suspension p q a b hq hb =
           TauCeti.sphereSuspensionHom (p - q) m ∘ SpherePi.cast rfl hm ∘ c2FixedPoints p q a b :=

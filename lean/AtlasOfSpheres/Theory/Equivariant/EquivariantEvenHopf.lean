@@ -419,7 +419,7 @@ lemma surjective_map_smashMapLeft :
   let e := HomotopyGroup.homeomorphEquivOfEq (N := Fin (2 + 2)) (repToSphere (stepIndex 1 0 β))
     (repToSphere_pt _)
   let e' := HomotopyGroup.homeomorphEquivOfEq (N := Fin (2 + 1)) (repToSphere β) (repToSphere_pt _)
-  obtain ⟨w, hw⟩ := surjective_sphereSuspensionHom (n := 2) (k := 2) (by norm_num) (e y)
+  obtain ⟨w, hw⟩ := surjective_sphereSuspensionHom (n := 2) (m := 2) (by norm_num) (e y)
   obtain ⟨z, hz⟩ := (bijective_map_hopfRep (N := Fin (2 + 1)) evenIn evenOut (by simp)
     hopfEven_pt).2 (e'.symm w)
   obtain ⟨γ, rfl⟩ := Quotient.exists_rep z

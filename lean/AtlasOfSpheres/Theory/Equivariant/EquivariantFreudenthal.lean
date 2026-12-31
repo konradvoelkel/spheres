@@ -174,8 +174,8 @@ theorem isNConnected_trivLoopMaps_zero (h : 1 ≤ p - q) :
         (by omega : m + 1 + 1 - 0 = m + 2) ∘
         c2FixedPoints (p + 1) q (m + 1 + 1) 0 ∘ c2Suspension p q (m + 1) 0 hq (Nat.zero_le _)) := by
       rw [key m]
-      exact (Freudenthal.bijective_sphereSuspensionHom (n := p - q) (k := m) (by omega)
-        (by omega)).1.comp ((SpherePi.cast_bijective _ _).comp (hφ m)).1
+      exact (TauCeti.bijective_sphereSuspensionHom (n := p - q) (m := m) (by omega)).1.comp
+        ((SpherePi.cast_bijective _ _).comp (hφ m)).1
     have h1 : Function.Injective (c2Suspension p q (m + 1) 0 hq (Nat.zero_le _)) :=
       Function.Injective.of_comp (Function.Injective.of_comp hall)
     rw [c2Suspension_eq_comp] at h1
@@ -184,7 +184,7 @@ theorem isNConnected_trivLoopMaps_zero (h : 1 ≤ p - q) :
         (by omega : m + 1 + 1 - 0 = m + 2) ∘
         c2FixedPoints (p + 1) q (m + 1 + 1) 0 ∘ c2Suspension p q (m + 1) 0 hq (Nat.zero_le _)) := by
       rw [key m]
-      exact (Freudenthal.surjective_sphereSuspensionHom (n := p - q) (k := m) (by omega)).comp
+      exact (TauCeti.surjective_sphereSuspensionHom (n := p - q) (m := m) (by omega)).comp
         ((SpherePi.cast_bijective _ _).comp (hφ m)).2
     have h1 : Function.Surjective (c2Suspension p q (m + 1) 0 hq (Nat.zero_le _)) :=
       (Function.Surjective.of_comp_iff' ((SpherePi.cast_bijective _ _).comp (hφ' m)) _).1 hall

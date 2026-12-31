@@ -510,7 +510,7 @@ theorem c2StablePi_two_two : Nonempty (C2StablePi 2 2 ≃+ ℤ) := by
   obtain ⟨e⟩ := c2StablePi_one_one
   obtain ⟨E⟩ := nonempty_mulEquiv_int_of_mulExact (A := C2Pi 4 2 6 4) (B := C2Pi 4 2 5 3) r j hr he
     (B.trans e) fun c ↦ by
-      obtain ⟨b, rfl⟩ := surjective_sphereSuspensionHom (n := 3) (k := 3) (by norm_num) c
+      obtain ⟨b, rfl⟩ := surjective_sphereSuspensionHom (n := 3) (m := 3) (by norm_num) c
       rw [← map_mul, FirstStem.mul_self_eq_one_pi_four, map_one]
   exact ⟨A.symm.trans E⟩
 
@@ -556,8 +556,8 @@ lemma card_fibre (M : Type) [Fintype M] [DecidableEq M] [Nonempty M] (k : ℕ) [
 
 /-- The first fibre: $`\pi_6(S^5)` has two elements. -/
 lemma card_fibre_one : Nat.card (F (Fin 1)) = 2 := by
-  have b1 := bijective_sphereSuspensionHom (n := 3) (k := 3) (by norm_num) (by norm_num)
-  have b2 := bijective_sphereSuspensionHom (n := 4) (k := 4) (by norm_num) (by norm_num)
+  have b1 := bijective_sphereSuspensionHom (n := 3) (m := 3) (by norm_num)
+  have b2 := bijective_sphereSuspensionHom (n := 4) (m := 4) (by norm_num)
   refine (card_fibre _ 6 (by simp)).trans ?_
   rw [← Nat.card_congr (Equiv.ofBijective _ b2), ← Nat.card_congr (Equiv.ofBijective _ b1)]
   exact card_eq_two (G := Additive (SpherePi 3 4)) FirstStem.spherePi_three_four

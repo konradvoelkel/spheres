@@ -1,4 +1,4 @@
-import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.Commutative
+import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.AbelianHomotopyGroup
 import AtlasOfSpheres.Theory.Motivic.MotivicNaturality
 import AtlasOfSpheres.Theory.Motivic.MotivicStable
 
@@ -22,7 +22,7 @@ spheres,
   is trivial along the unit section, and is a homomorphism because `P` is commutative.
 * `isCommPresheaf_motivicPiPresheaf`: the presheaves behind `π_{n+1+w, w}(X)` are commutative for
   `n ≥ 1`, by the commutativity of `π_{n+1}` of a Kan complex
-  (`ForTauCeti/AlgebraicTopology/KanComplex/Commutative.lean`).
+  (TauCeti's `SSet.KanComplex.π.commGroup`).
 * `MotSpaceFtOn.motivicEta`: `η : π_{a,b}(X) ⟶ π_{a+1,b+1}(X)` for `b ≥ 1` and `a ≥ b + 2`, on the
   presheaves: `etaMap` in the outermost `𝔾ₘ`-coordinate (`etaIter`, `etaIter_eq`). It is natural in
   `X` (`motivicPiPresheafMap_motivicEta`) and *commutes with the suspension map*
@@ -203,7 +203,7 @@ lemma IsCommPresheaf.gmLoops_iterate : ∀ (w : ℕ) {P : (SmFtSite S)ᵒᵖ ⥤
 lemma isCommPresheaf_piGrp (Y : SPsh S) [∀ V, SSet.KanComplex (Y.obj V)] (y : Y.BasePoint) {n : ℕ}
     (hn : 1 ≤ n) : IsCommPresheaf (SPsh.piGrp Y y n) := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le' hn
-  exact fun V a b ↦ SSet.KanComplex.π.mul_comm' (X := Y.obj V) (x := y.pt V) a b
+  exact fun V a b ↦ mul_comm (G := SSet.KanComplex.π _ (Y.obj V) (y.pt V)) a b
 
 /-- The presheaf behind `π_{n+1+w, w}(X)` is commutative for `n ≥ 1`. -/
 theorem isCommPresheaf_motivicPiPresheaf (X : MotSpaceFtOn S) {n : ℕ} (hn : 1 ≤ n) (w : ℕ) :

@@ -206,7 +206,7 @@ Rezk's "$n$-connected map" is `IsNConnected f (n+1)` in TauCeti; Freudenthal for
 - **F3**: $S^n\vee S^n\to S^n\times S^n$ is $(2n-1)$-connected: one $2n$-cell is attached (S).
 - **F4**: the homotopy pushout of $G\leftarrow G\times X\to G$ is contractible: pull the path fibration back along the two open cones of $\Sigma X$. Rezk gives this
   in one sentence (M). **F5**: the right square of (2.2) does not commute strictly for ordinary loops; use Moore loops or the open-cover form of F4.
-- **F7**: connectivity of joins (Rezk 1.9, 1.10) by CW approximation, then Freudenthal for $n$-connected spaces. `isNConnected_succ` in `Freudenthal.lean` holds for
+- **F7**: connectivity of joins (Rezk 1.9, 1.10) by CW approximation, then Freudenthal for $n$-connected spaces. `isNConnected_succ` in `ConnectedMapHomology.lean` holds for
   every map to a simply connected space and may shorten it.
 - **F8**: Blakers–Massey: reduce to a contractible pushout (his §3.2), diagram (3.3), Lemmas 3.4, 3.5, 3.7, then 4K.1 again (L).
 
@@ -378,7 +378,7 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
   `EquivariantSmash.lean`, `EquivariantHomotopy.lean`, `EquivariantSuspension.lean` and `EquivariantStable.lean` to TauCeti, later to mathlib; first their conventions (file layout, naming, `module`, docs) and whether the based
   equivariant mapping space belongs in `Topology/Homotopy/Equivariant`.
 - TauCeti (SPEC §8.8): move the nightly tag when TauCeti's
-  HomotopySpheres roadmap lands the stems 1–6 (9.1–9.4) or the seventh stem (9A.1), and prove the matching cells. Freudenthal (3A.4) is there (TauCeti#75415, in our pin; by the James construction, for the same `sphereSuspensionHom` and `stableStem`): take theirs and drop our proof in `Freudenthal.lean`, keeping what the atlas adds (`bijective_stabClassical`, the connectivity of `σ` where it is used).
+  HomotopySpheres roadmap lands the stems 1–6 (9.1–9.4) or the seventh stem (9A.1), and prove the matching cells. Freudenthal (3A.4) is TauCeti's (TauCeti#75415).
 - The formalized Stacks project: not a dependency; re-check when
   it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
 - Mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.

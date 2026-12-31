@@ -70,7 +70,7 @@ lemma bijective_map_suspensionLoop {n k : ℕ} [NeZero n] (hn : 2 ≤ n) (hk : k
     Function.Bijective (HomotopyGroup.map (N := Fin (k + 1)) (suspensionLoop n)
       (suspensionLoop_pt n)) := by
   rw [← (HomotopyGroup.pathLoopSpaceMulEquiv k).bijective.of_comp_iff']
-  convert bijective_sphereSuspensionHom hn hk using 1
+  convert bijective_sphereSuspensionHom (n := n) (m := k) (by omega) using 1
   exact funext fun a ↦ (sphereSuspensionHom_eq n k a).symm
 
 /-- *The iterated suspension* as a based map $`S^m \to \Omega^c S^p`, $`p = m + c`: it is bijective

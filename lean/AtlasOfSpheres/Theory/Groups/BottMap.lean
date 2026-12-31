@@ -832,7 +832,7 @@ theorem subsingleton_suPi_three_four : Subsingleton (SUPi 3 4) := by
   obtain ⟨b, rfl⟩ := key 1 (suBlock_one 2) a
   obtain ⟨c, rfl⟩ := (bijective_map_bottSLift (Fin 4)).2 b
   obtain ⟨d, rfl⟩ := surjective_suspension_of 2
-    (Freudenthal.surjective_sphereSuspensionHom (n := 2) (k := 2) (by omega)) c
+    (TauCeti.surjective_sphereSuspensionHom (n := 2) (m := 2) (by omega)) c
   obtain ⟨x, rfl⟩ := (bijective_map_hopfPt (Fin 3) (by simp)).2 d
   exact map_suBlock_bottSLift_suspension 2 (by norm_num) x
 
@@ -849,7 +849,7 @@ theorem map_suBlock_five (b : SUPi 2 5) :
 theorem mul_self_suPi_two_four (b : SUPi 2 4) : b * b = 1 := by
   obtain ⟨c, rfl⟩ := (bijective_map_bottSLift (Fin 4)).2 b
   obtain ⟨d, rfl⟩ := surjective_suspension_of 2
-    (Freudenthal.surjective_sphereSuspensionHom (n := 2) (k := 2) (by omega)) c
+    (TauCeti.surjective_sphereSuspensionHom (n := 2) (m := 2) (by omega)) c
   let hφ := (HomotopyGroup.homeomorphMulEquivOfEq (N := Fin 4)
     (sphereReducedSuspensionHomeomorph 2)
     (sphereReducedSuspensionHomeomorph_basepoint (n := 2)))

@@ -142,7 +142,6 @@ files is in "Since the pin of 2026-12-20", "Since the pin of 2026-12-24", "Since
 | `Algebra/Homology/SpectralSequence/TwoRowsApart.lean` | the exact sequence of a converging spectral sequence with two nonzero rows `d` apart, and its splice (C3.1, the algebra of the Gysin sequence) | generalises TauCeti's `TwoRows.lean` (adjacent rows); a candidate beside it |
 | `Algebra/Homology/SpectralSequence/ShiftFiltration.lean` | renumbering the filtration of a filtered object by an integer, and a converging spectral sequence converging after a shift of the filtration degree by a function of the total degree (C3.2a, what a reindexing leaves to be done) | completes TauCeti's `Convergence/Basic.lean` and its `reindex`; a candidate beside them |
 | `AlgebraicTopology/KanComplex/GroupOne.lean` | the class of the constant simplex is the unit of the group `π (n + 1) X x` | not to be offered: since Lean v4.38 the two elements `1` are equal by `rfl` outside of module files. Our module files (`Commutative.lean`, `PathHomotopy.lean`, `Fibration.lean`) still need the lemma |
-| `AlgebraicTopology/KanComplex/Commutative.lean` | `π_n` of a Kan complex is commutative for `n ≥ 2` | none |
 | `AlgebraicTopology/KanComplex/Fibration.lean` | the connecting map is natural, and bijective for a total space with trivial homotopy groups; base change | none. The degree-0 complement belongs here: `δ` from `π_1` of the base to `π_0` of the fibre is bijective when the total space has trivial `π_0` and `π_1` (`KanDegreeZero.δ_zero_injective`, `δ_zero_surjective`, `δEquivZero`, `subsingleton_π_zero_of_rlp` in `Theory/Simplicial/PointedLoopsZero.lean`, to move first); TauCeti's `HomotopySequence.lean` defines `δ` there without it |
 | `AlgebraicTopology/KanComplex/MayerVietoris.lean` | the boundary, exactness at the base and gluing of the Mayer–Vietoris sequence of a pullback along a Kan fibration, down to degree 0; two classes with the same image under the connecting map differ by a class of the total space | none found in TauCeti's `HomotopySequence.lean`, which it extends; not searched for further |
 | `AlgebraicTopology/Quasicategory/NerveLocalization.lean` | the localization of the nerve of a category at a class of morphisms has the localization of the category as its homotopy category; the equivalence `C ⥤ ho (N C)` that sends a morphism to the class of its edge | none found; TauCeti has the statement for simplicial sets (`IsLocalization.isLocalization_mapHomotopyCategory`), and this is the step to categories |
@@ -235,6 +234,44 @@ headers of the new files near the atlas. A duplicate under another name can have
 | `Theory/Steenrod/DualSteenrod.lean` (`DualSteenrod`: `𝔽₂[ξ₁, ξ₂, …]` with Milnor's coproduct, a bialgebra) | `Algebra/HopfAlgebra/Milnor.lean` (`MilnorHopfAlgebra R p`, [5869b26](https://github.com/TauCetiProject/TauCeti/commit/5869b26fab)): the same formula for every ring of exponential characteristic `p`, with the antipode | the same object. `MilnorHopfAlgebra (ZMod 2) 2` can replace ours; it is a structure around the polynomial ring where ours is a type synonym, so the files on grading, weights and primitives, which see through ours, have to follow. A package of its own (S to M): the Ext statements rest on it |
 | `cubeLeftHalf_update` (`ForTauCeti/AlgebraicTopology/Sphere/ReflectionMap.lean`) | a lemma of the same name in `Topology/Homotopy/Cube/Basic.lean`, for an update of any point | ours was the case of a point's own coordinate, doubled. **Dropped**; `ReflectionMap.lean` uses TauCeti's |
 | `realizationPoint` (`Theory/Simplicial/BousfieldKan.lean`) | `PointedSSet.realizationPoint` (`AlgebraicTopology/SimplicialSet/Pointed/HomotopyGroup.lean`, [219d2ce](https://github.com/TauCetiProject/TauCeti/commit/219d2ce9ac)), with the homotopy groups of a pointed simplicial set as functors | the point for a pointed simplicial set, ours for a vertex; kept |
+
+What an open item could use: the James reduced product as a CW complex, the connectivity of its stages and their relative homology
+([7761895](https://github.com/TauCetiProject/TauCeti/commit/7761895112), [9884e91](https://github.com/TauCetiProject/TauCeti/commit/9884e912a5), [41c8218](https://github.com/TauCetiProject/TauCeti/commit/41c8218308)). They are steps towards `J(Sⁿ) ≃ ΩSⁿ⁺¹` and an EHP sequence, which is still not there.
+
+## Since the pin of 2026-12-25
+
+Read on 2026-12-26 in TauCeti `main-2026-12-25` (rev `f4d86a5`; mathlib and Lean unchanged) with `scripts/tauceti_pin.py`: 2,191 commits, 34 of the
+229 modules we import changed, none deleted or renamed. 85 new names agree with one of ours in the last two components. One is a
+duplicate: `continuous_comp_curry` (`Theory/Equivariant/EquivariantMapping.lean`), which TauCeti has for every locally compact family of maps
+(`ContinuousMap.continuous_comp_curry`, `Topology/CompactOpen.lean`); ours was the case of a homotopy. **Dropped**. What an open item could use:
+
+- the mod $p$ Steenrod algebra at an odd prime with its Adem relations ([366605a](https://github.com/TauCetiProject/TauCeti/commit/366605aa93b)), and finite quotients of the Milnor Hopf
+  algebra ([0ab21d4](https://github.com/TauCetiProject/TauCeti/commit/0ab21d49244));
+- Whitehead's theorem for abelian spaces ([7deb510](https://github.com/TauCetiProject/TauCeti/commit/7deb51067ca));
+- $K_2$ of a finite field is trivial ([41b5440](https://github.com/TauCetiProject/TauCeti/commit/41b54405d11));
+- the group schemes $\operatorname{GPin}(q)$ and $\operatorname{GSpin}(q)$ ([5bafd70](https://github.com/TauCetiProject/TauCeti/commit/5bafd70dcab)).
+
+## Since the pin of 2026-12-26
+
+Read on 2026-12-27 in TauCeti `main-2026-12-26` (rev `7e5df54`; mathlib and Lean unchanged) with `scripts/tauceti_pin.py`: 2,023 commits, 45 of the
+241 modules we import changed, none deleted or renamed. 80 new names agree with one of ours. Those in files near the atlas were compared: other objects, or the same
+construction for other spaces (`homotopyFiberMap` is for topological pairs, ours for simplicial presheaves; `boundaryHom` for quasifibrations, ours for Serre
+fibrations), so nothing was dropped; the rest were judged by their file only. What an open item could use:
+
+- Whitehead's theorem for Kan complexes ([d088840](https://github.com/TauCetiProject/TauCeti/commit/d0888401e)): perhaps for `simplicial_sphere_degree` (V6 in `lean-plan.md` §3.6);
+- the admissible basis of the mod 2 Steenrod algebra and its Milnor dual ([eeb6a03](https://github.com/TauCetiProject/TauCeti/commit/eeb6a0363));
+- the Hopf invariant of a map followed by a map of spheres ([4255fba](https://github.com/TauCetiProject/TauCeti/commit/4255fba10));
+- the homology of the loops on a suspension ([ba6b803](https://github.com/TauCetiProject/TauCeti/commit/ba6b8037f)), quasifibrations ([6f7dc9d](https://github.com/TauCetiProject/TauCeti/commit/6f7dc9d6c));
+- the affine quadric is homotopy equivalent to a sphere ([60aa5d3](https://github.com/TauCetiProject/TauCeti/commit/60aa5d34a)).
+
+## Since the pin of 2026-12-30
+
+Read on 2026-12-31 in TauCeti `main-2026-12-30` (rev `301569e`; mathlib and Lean unchanged) with `scripts/tauceti_pin.py`: 6,464 commits, 88 of the
+267 modules we import changed, none deleted or renamed. 181 new names agree with one of ours; they are not compared yet. Two duplicates are dropped:
+
+- Freudenthal's theorem, by the James construction ([TauCeti#75415](https://github.com/TauCetiProject/TauCeti/pull/75415)): `bijective_sphereSuspensionHom`, `surjective_sphereSuspensionHom` and `stableStem.isIso_ι`.
+  `Theory/Classical/Freudenthal.lean` keeps the connectivity of `σ : Sⁿ → ΩSⁿ⁺¹` and the stabilization of the atlas;
+- the homotopy groups of a Kan complex are commutative from the second on (TauCeti#23910), `SSet.KanComplex.π.commGroup`.
 
 What an open item could use: the James reduced product as a CW complex, the connectivity of its stages and their relative homology
 ([7761895](https://github.com/TauCetiProject/TauCeti/commit/7761895112), [9884e91](https://github.com/TauCetiProject/TauCeti/commit/9884e912a5), [41c8218](https://github.com/TauCetiProject/TauCeti/commit/41c8218308)). They are steps towards `J(Sⁿ) ≃ ΩSⁿ⁺¹` and an EHP sequence, which is still not there.

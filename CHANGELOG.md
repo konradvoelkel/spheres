@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Lean: Freudenthal's theorem from TauCeti.** Our own proof is dropped for theirs, by the James construction; so is our proof that the higher homotopy groups of a Kan complex are commutative. No statement of the atlas changed (2026-12-31).
 - **Lean: TauCeti `main-2026-12-30`** (before: `main-2026-12-26`), the same mathlib and Lean; five proofs of ours follow renamed lemmas, no statement changed (2026-12-31).
 - **Lean, the stable categories and TauCeti's ∞-categories:** our stable homotopy categories, classical, $C_2$-equivariant and motivic, are the homotopy categories of localizations of spectra as quasicategories; if such a quasicategory is stable, our category is additive. That it is stable is not proved (2026-12-31).
 - **Three values are back over finite fields:** $\pi_2^{\mathbb{A}^1}(G_2)$, its first contraction and $\pi_4^{\mathbb{A}^1}((\mathbb{P}^1)^{\wedge3})$ had vanished there because the entries that replace them need more of the field. A second reading confirmed the 322 removals (2026-12-31).

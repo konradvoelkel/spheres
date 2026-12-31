@@ -184,7 +184,6 @@ import AtlasOfSpheres.ForMathlib.Topology.LocalHomeomorphSection
 import AtlasOfSpheres.ForTauCeti.Algebra.Homology.SpectralSequence.ShiftFiltration
 import AtlasOfSpheres.ForTauCeti.Algebra.Homology.SpectralSequence.TwoRowsApart
 import AtlasOfSpheres.ForTauCeti.AlgebraicGeometry.FiniteTypeSmall
-import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.Commutative
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.Fibration
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.MayerVietoris
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.GroupOne
