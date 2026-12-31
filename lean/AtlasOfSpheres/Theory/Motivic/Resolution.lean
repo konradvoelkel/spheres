@@ -8,7 +8,7 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Main result: `exists_resolution`. Every simplicial presheaf `G` receives an objectwise trivial
-fibration from a countable cell complex, whose cells are the maps
+fibration from a cell complex of countable length, whose cells are the maps
 `y U ⊗ ∂Δ[n] ⟶ y U ⊗ Δ[n]` with `U` in a small set of representatives of the site. This is the small
 object argument.
 -/
@@ -78,7 +78,7 @@ instance : (cells S).IsCardinalForSmallObjectArgument Cardinal.aleph0.{u} where
       infer_instance
     infer_instance
 
-/-- *Resolution by cells*: a countable cell complex with an objectwise trivial fibration to a
+/-- *Resolution by cells*: a cell complex of countable length with an objectwise trivial fibration to a
 given simplicial presheaf. -/
 theorem exists_resolution (G : SPsh S) : ∃ (Z : SPsh S) (z : Z ⟶ G),
     objectwiseTrivialFibrations S z ∧ Nonempty

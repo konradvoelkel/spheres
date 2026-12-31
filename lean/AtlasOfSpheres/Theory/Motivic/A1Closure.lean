@@ -10,7 +10,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 * `isA1Equiv_sigmaMap`: a small coproduct of A¹-equivalences is an A¹-equivalence.
 * `isA1Equiv_tensor`: the tensor of an A¹-equivalence with a simplicial set is an A¹-equivalence.
 
-Both follow from one description of A¹-equivalences (`exists_zigzag`): an A¹-equivalence is joined
+Both follow from one description of A¹-equivalences (`nonempty_zigzag`): an A¹-equivalence is joined
 to maps of two kinds, those with the left lifting property of `J` and the objectwise anodyne
 ones, and each kind is stable under coproducts and tensors.
 -/

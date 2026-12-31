@@ -620,16 +620,16 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `OctonionicLine.lean` | `isA1Equiv_lineToPole`: over every `S` with `NisnevichLocal S`, the inclusion of the octonionic line in the complement of the pole of the split octonionic plane is an A¹-equivalence |
 | `HomotopyExcision.lean` | `HoCart f P`: `G` is the homotopy pushout of `F` and the part `P` along the preimage of `P`; from locally cocartesian squares, from equivalences, and by pasting |
 | `PoleCell.lean` | Coordinates near the pole, and `hoCart_topCell`: over every `S` with `NisnevichLocal S`, the split octonionic plane is the homotopy pushout of an `𝔸⁸` and the complement of the pole along `𝔸⁸ ∖ 0` |
-| `OctonionicPlaneCells.lean` | `octonionicPlane_cells`: both statements together, the cells of the split octonionic plane over every base scheme, without suspension and without hypothesis |
-| `EtaleExcision.lean` | Excision for distinguished squares whose étale map is not an open immersion: a pushout along the square maps to `y X` by an A¹-equivalence |
+| `OctonionicPlaneCells.lean` | `octonionicPlane_cells`: both statements together, the cells of the split octonionic plane over every base scheme, without suspension and without hypothesis; not proved: that the plane, a presheaf of points, is represented by `F₄/Spin₉`, and that the line and `𝔸⁸ ∖ 0` are motivic spheres |
+| `EtaleExcision.lean` | Excision for distinguished squares whose étale map need not be an open immersion: a pushout along the square maps to `y X` by an A¹-equivalence |
 | `SequentialUnion.lean` | A countable union of monomorphic A¹-equivalences is an A¹-equivalence, and factorizations by countable unions |
 | `A1Closure.lean` | Coproducts of A¹-equivalences and their products with a simplicial set are A¹-equivalences |
 | `Exhaustion.lean` | A map is an A¹-equivalence if it is one over the members of an exhaustion of its target |
 | `Resolution.lean` | Resolutions of simplicial presheaves by cells `y U × Δ[n]` |
 | `RepDescent.lean` | `isA1Equiv_of_rep`: a map of presheaves of sets is an A¹-equivalence if all its base changes to representable presheaves are |
 | `SquareSieve.lean` | Sieves whose inclusion is universally an A¹-equivalence; they glue along distinguished squares; if all Nisnevich covering sieves are such, locally bijective maps are A¹-equivalences |
-| `NisnevichPoint.lean` | An étale map near a generic point of a closed subset: where it has one point with the same residue field over a generic point, it is an isomorphism over a neighbourhood in the closed subset |
-| `NisnevichSieves.lean` | `nisnevichLocal`: over every base scheme, a Nisnevich-locally bijective map of presheaves of sets is an A¹-equivalence |
+| `NisnevichPoint.lean` | The steps to show that an étale map with a single point over a generic point of a closed subset, of the same residue field, is an isomorphism over a neighbourhood in that subset; assembled in `NisnevichSieves.lean` |
+| `NisnevichSieves.lean` | `nisnevichLocal`: over every base scheme, a Nisnevich-locally bijective map of presheaves of sets on the smooth schemes that are quasi-compact and separated over `Spec ℤ` is an A¹-equivalence |
 | `SplitCayleyPlane.lean` | The points of `OP² = F₄/Spin₉` over a commutative ring, on TauCeti's split octonions and Albert algebra: rank one and trace one (the idempotents, where `2` is invertible), the charts, the line `Z` as the quadric `Q₈`, the closed `𝔸⁸` called `A` and its complement `U` |
 | `SplitCayleyPlaneLines.lean` | Over every field every point of `U = OP² ∖ A` is joined to `Z` by affine lines in `U`, by explicit paths |
 | `SplitCayleyPlaneSpaces.lean` | `OP²`, `Z`, `U`, `Q_{2n}` as pointed motivic spaces; isomorphism in the A¹-homotopy category, reduced mapping cones and their invariance under A¹-equivalences |

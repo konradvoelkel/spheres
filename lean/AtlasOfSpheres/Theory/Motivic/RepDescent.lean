@@ -11,7 +11,7 @@ Main result: `isA1Equiv_of_rep`. Let `m : M ⟶ G` be a map of presheaves of set
 scheme `U` of the site and every point `y U ⟶ G` the base change `M ×_G y U ⟶ y U` is an
 A¹-equivalence, then `m` is an A¹-equivalence.
 
-The proof resolves `G` by a countable cell complex `Z` (`exists_resolution`). The base change to a
+The proof resolves `G` by a cell complex `Z` (`exists_resolution`). The base change to a
 cell is a base change to a representable presheaf, tensored with a simplicial set. The base
 change to `Z` is then an A¹-equivalence by gluing, coproducts and exhaustion.
 -/

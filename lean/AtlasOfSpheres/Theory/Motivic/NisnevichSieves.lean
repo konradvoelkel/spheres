@@ -10,8 +10,10 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 `nisnevichLocal`: over every base scheme `S`, a map of presheaves of sets on the smooth,
 quasi-compact, separated `S`-schemes that is bijective locally for the Nisnevich topology is an
 A¹-equivalence. The localization inverts only the maps of the elementary distinguished squares, of
-the empty scheme and of the affine lines, so this says that the squares suffice for the topology.
-There is no hypothesis on `S`.
+the empty scheme and of the affine lines; so for presheaves of sets the squares suffice for the
+topology. Nothing is said about locally weak equivalences of simplicial presheaves. There is no
+hypothesis on `S`; as everywhere on this site, separated means separated over `Spec ℤ`, which over
+a base that is not separated is not the relative condition.
 
 The heart is `goodSieve_of_nisCover`: every covering sieve `T` of `X` is good. By Zorn's lemma there
 is a maximal open `O ⊆ X` over which `T` is good. If `O ≠ X`, take a generic point `x` of `X ∖ O` and
