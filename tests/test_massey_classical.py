@@ -14,7 +14,7 @@ from massey_unexplained import Ext
 
 
 @pytest.mark.skipif(shutil.which("g++") is None, reason="needs g++")
-def test_massey_products(tmp_path):
+def test_massey_products(tmp_path: Path) -> None:
     ext = Ext(tmp_path, top=50, height=5)
     h0, h1, h2 = (0, 1), (1, 1), (3, 1)
     h3h5 = (38, 2)
