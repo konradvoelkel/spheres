@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Finite fields, four more:** the odd-primary splitting and Suslin form for $\operatorname{SL}_n$ and the two Röndigs variants of $\pi_2(G_2)$ no longer ask for an infinite field (our step, by transfers) (2026-12-31).
 - **Levels:** three of the sixteen items marked unverified are now citation checked (the $\eta$-periodic stems over $\\mathbb{R}$ and the negative stems of Dugger–Isaksen); the others say what is missing. The values away from 6 in characteristic $p$ have no written proof for the prime $p$ itself (2026-12-31).
 
 - 2026-12-31: Twelve more 2-primary orders in the stems 46 and 47, on $S^{13}$ to $S^{20}$, no longer assume that no differential longer than $d_8$ occurs (`proofs/unstable-groups.md`, §30; ours, unrefereed). Four keep the condition.

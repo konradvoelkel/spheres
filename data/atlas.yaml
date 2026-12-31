@@ -27964,7 +27964,6 @@ families:
     base:
       id: perfect_field
       requires:
-        - infinite
         - char_ne_2
     level: sheaf
     group_kind: abelian
@@ -27974,7 +27973,7 @@ families:
     value:
       latex: \KM_{@{n+1-b}}/@{factorial(n)}\oplus\mathbf{K}^{\mathrm{Q}}_{@{n-b}}
       plain: K^M_@{n+1-b}/@{factorial(n)} + K^Q_@{n-b}
-    statement: 'The extension $0\to\mathbf{S}_{n+1}\to\pi_{n-1}(\operatorname{SL}_n)\to\mathbf{K}^{\mathrm{Q}}_n\to0$ splits after inverting $2$, for every $n\geq3$: the quotient of $\KM_{n+1}$ by the odd part of $n!$ is a direct summand of $\pi_{n-1}(\operatorname{SL}_n)$. Integrally the class is 2-primary and not zero. The table writes $\KM/n!$; after inverting $2$ this is $\KM$ modulo the odd part of $n!$.'
+    statement: 'The extension $0\to\mathbf{S}_{n+1}\to\pi_{n-1}(\operatorname{SL}_n)\to\mathbf{K}^{\mathrm{Q}}_n\to0$ splits after inverting $2$, for every $n\geq3$: the quotient of $\KM_{n+1}$ by the odd part of $n!$ is a direct summand of $\pi_{n-1}(\operatorname{SL}_n)$. Integrally the class is 2-primary; that it is not zero is known to us for $n=3$ (Asok–Hoyois–Wendt, octonions, Remark 3.4.7). The table writes $\KM/n!$; after inverting $2$ this is $\KM$ modulo the odd part of $n!$.'
     techniques:
       - id: contractions
         role: contributory
@@ -27995,7 +27994,8 @@ families:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. The proof: §5 of `proofs/motivic-groups-odd-primes.md`. The cited statements were read at their locators; their proofs, in general, were not.'
+      note: >-
+        Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. The proof: §5 of `proofs/motivic-groups-odd-primes.md`. The cited statements were read at their locators; their proofs, in general, were not. Finite fields (2026-12-31): the sources state $\mathbf{S}_{n+1}=\mathbf{K}^{\mathrm{M}}_{n+1}/n!$ over infinite fields. Over a finite field it follows by base change to two infinite algebraic extensions of prime-power degrees and the transfer (our step, gone through by a second reader; `proofs/motivic-groups-proofs.md` §17), so no infinite field is asked.
     added: '2026-12-26'
     localization:
       kind: inversion
@@ -28112,7 +28112,6 @@ families:
     base:
       id: perfect_field
       requires:
-        - infinite
         - char_ne_2
     level: sheaf
     group_kind: abelian
@@ -28125,7 +28124,7 @@ families:
         sub: \KM_{@{n+1-b}}/@{factorial(n)}
         quotient: \mathbf{K}^{\mathrm{Q}}_{@{n-b}}
         split: unknown
-    statement: Over an infinite perfect field of characteristic $\neq2$ the sheaf $\mathbf{S}_{n+1}$ is $\KM_{n+1}/n!$, so for $n$ odd there is a short exact sequence $0\to\KM_{n+1-b}/n!\to\pi_{n-1+b,b}(\operatorname{SL}_n)\to\mathbf{K}^{\mathrm{Q}}_{n-b}\to0$. For $n=3$ (characteristic $\neq3$) this is Röndigs’s theorem; in general it is a preprint of Feng, Yang and Yin.
+    statement: Over an perfect field of characteristic $\neq2$ the sheaf $\mathbf{S}_{n+1}$ is $\KM_{n+1}/n!$, so for $n$ odd there is a short exact sequence $0\to\KM_{n+1-b}/n!\to\pi_{n-1+b,b}(\operatorname{SL}_n)\to\mathbf{K}^{\mathrm{Q}}_{n-b}\to0$. For $n=3$ (characteristic $\neq3$) this is Röndigs’s theorem; in general it is a preprint of Feng, Yang and Yin.
     techniques:
       - id: contractions
         role: contributory
@@ -28146,7 +28145,8 @@ families:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: Read in the versions named. The contracted form is contraction applied to the sequence.
+      note: >-
+        Read in the versions named. The contracted form is contraction applied to the sequence. Finite fields (2026-12-31): the sources state $\mathbf{S}_{n+1}=\mathbf{K}^{\mathrm{M}}_{n+1}/n!$ over infinite fields. Over a finite field it follows by base change to two infinite algebraic extensions of prime-power degrees and the transfer (our step, gone through by a second reader; `proofs/motivic-groups-proofs.md` §17), so no infinite field is asked.
     added: '2026-12-26'
   - id: etale_s1_aspherical
     atlas: etale
@@ -73832,7 +73832,6 @@ entries:
     base:
       id: perfect_field
       requires:
-        - infinite
         - char_ne_2
     level: sheaf
     group_kind: abelian
@@ -73853,7 +73852,7 @@ entries:
         note: with S_4/3
       - ref: FengYangYin2026
         locator: Corollary 6.1
-        note: S_4 = K^M_4/6 over every infinite perfect field
+        note: S_4 = K^M_4/6 over every perfect field
       - ref: Rondigs2022ProjectivePlane
         locator: Theorem 4.8 (v3, pp. 21–23)
         note: the same in characteristic ≠ 2, 3
@@ -73862,7 +73861,8 @@ entries:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: Read in the versions named; the two results are put together here.
+      note: >-
+        Read in the versions named; the two results are put together here. Finite fields (2026-12-31): the sources state $\mathbf{S}_{n+1}=\mathbf{K}^{\mathrm{M}}_{n+1}/n!$ over infinite fields. Over a finite field it follows by base change to two infinite algebraic extensions of prime-power degrees and the transfer (our step, gone through by a second reader; `proofs/motivic-groups-proofs.md` §17), so no infinite field is asked.
     lean:
       status: none
     added: '2026-12-26'
@@ -73970,7 +73970,6 @@ entries:
     base:
       id: perfect_field
       requires:
-        - infinite
         - char_ne_2
     level: sheaf
     group_kind: abelian
@@ -73990,7 +73989,7 @@ entries:
         note: with S_4/3
       - ref: FengYangYin2026
         locator: Corollary 6.1
-        note: S_4 = K^M_4/6 over every infinite perfect field
+        note: S_4 = K^M_4/6 over every perfect field
       - ref: Rondigs2022ProjectivePlane
         locator: Theorem 4.8 (v3, pp. 21–23)
         note: the same in characteristic ≠ 2, 3
@@ -74002,7 +74001,8 @@ entries:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'Read in the versions named. Our step: contraction is exact, applied to the sequence of Theorem 3.4.6 with the value of $\mathbf{S}_4$.'
+      note: >-
+        Read in the versions named. Our step: contraction is exact, applied to the sequence of Theorem 3.4.6 with the value of $\mathbf{S}_4$. Finite fields (2026-12-31): the sources state $\mathbf{S}_{n+1}=\mathbf{K}^{\mathrm{M}}_{n+1}/n!$ over infinite fields. Over a finite field it follows by base change to two infinite algebraic extensions of prime-power degrees and the transfer (our step, gone through by a second reader; `proofs/motivic-groups-proofs.md` §17), so no infinite field is asked.
     lean:
       status: none
     added: '2026-12-26'

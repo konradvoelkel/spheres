@@ -73,7 +73,7 @@ What the test does not see: everything at the prime 2, the layers on which ⟨�
 
 ## 5. The first unstable extension splits at odd primes
 
-**Theorem.** k infinite perfect, char ≠ 2, l odd, n ≥ 3, m the l-part of n!, A = K^M_{n+1}/m. The push-out of 0 → S_{n+1} or T_{n+1} → π_{n−1}(SL_n) → K^Q_n → 0 to A splits.
+**Theorem.** k perfect (finite fields by [`motivic-groups-proofs.md`](motivic-groups-proofs.md) §17), char ≠ 2, l odd, n ≥ 3, m the l-part of n!, A = K^M_{n+1}/m. The push-out of 0 → S_{n+1} or T_{n+1} → π_{n−1}(SL_n) → K^Q_n → 0 to A splits.
 *Proof.* (0) S_{n+1}/m = A by Suslin's conjecture at l (AFW, Thm 2.3.8, and Feng–Yang–Yin or our second proof). For B strictly 𝔸¹-invariant and a ≥ 1, Ext¹(K^MW_a,B) = 0, as H^{i+1}(S^i∧𝔾_m^a,B) = H¹(k,B_{−a}) = 0; hence, if η = 0 and 2 is invertible on B, Ext¹(K^M_a,B) = 0 and Ext¹(K^M_a/m,B) is a quotient of a subgroup of B_{−a}(k).
 (1) Let c = c_{n+1}: BSL → K(A,n+1), X its fibre. Homotopy with coefficients Z/m gives 0 → A → π_n(X;Z/m) → P_n → 0, P_n = K_n(−;Z/m), since c_{n+1} is divisible by n! on K_{n+1}(−;Z/m). (Products of Chern classes vanish: on suspensions, and on P²(m) because x₁² = 0 for m odd; this also makes the group abelian for n = 3.) BSL_n → X shows that the extension of the theorem is the pull-back of this class c̃ ∈ Ext¹(P_n,A). ψ^κ, κ a generator of (Z/l²)^×, acts on c_{n+1} by κ^{n+1} up to products, so ψ^{κ*}c̃ = κ^{n+1}c̃.
 (2) If μ_m ⊂ k₁, k₁ algebraic over its prime field, P_n = ⊕_jβ^jK^M_{n−2j}/m, and Ext¹ of the j-th summand is a quotient of a subgroup of K^M_{2j+1}(k₁)/m = 0 for j ≥ 1 (cd_l ≤ 2). On the summand j = 0 the operation is κ^n ≠ κ^{n+1} mod l. So c̃ = 0.
