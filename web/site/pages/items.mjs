@@ -47,6 +47,7 @@ import { minus } from "../about-values.mjs";
 import { byRow, groupName, tableScope } from "../table-scope.mjs";
 import { coordsOf } from "../grid-data.mjs";
 import { alsoWritten, baseFacts, boundsHtml, itemTitle, relatedList, valueBlock } from "../item-parts.mjs";
+import { shortWhere } from "../../lib/where.mjs";
 import { crumb, itemDate, itemH1, itemMeta, LOC_WORD, overBase, supersededBanner, verifNote } from "../item-search.mjs";
 import { ADAPTER, adapterLine, GLOSSARY_PAGE, stmtBlock } from "../lean-blocks.mjs";
 import { LEAN_LEGEND, leanFacts, leanSection, leanTitle, provedOf, weakerHtml } from "../efforts.mjs";
@@ -288,7 +289,7 @@ for (const f of B.families) {
     `${crumb(f, "family")}<h1>${itemH1(f, "parameterized result")}</h1>\n` +
     `${statementAnswer(f)}\n` +
     `<p>${itemBadge(f)} ${verifBadge(f.verification)}${leanBadge(f.id)}${levelBadge(f)}</p>\n` +
-    `<dl class="facts"><dt>Parameters</dt><dd><code>${esc(f.params.join(", "))}</code> with <code>${esc(f.where)}` +
+    `<dl class="facts"><dt>Parameters</dt><dd><code>${esc(f.params.join(", "))}</code> with <code>${esc(shortWhere(f.where))}` +
     "</code></dd>\n" +
     "<dt>Cells</dt><dd>" +
     (f.target ? `target <code>${esc(exprs(f.target))}</code>, ` : "") +
