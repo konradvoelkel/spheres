@@ -432,9 +432,9 @@
       "text": "It needs a stable group of a stunted projective space that our program computes. Mahowald’s table of 1967, made with “a large computer”, has another group there."
     },
     "not_recorded": {
-      "atlas": "classical_so",
-      "cell": "10_17",
-      "text": "It cites a paper of Kachi and Mukai of 1999 of which we had no text to search. Nothing suggests a program; we just have no record."
+      "atlas": "motivic_sl",
+      "cell": "5_12.7",
+      "text": "We derived it, and one of the works used is a paper of Suslin of 1977 of which we read only some pages. Nothing suggests a program; we just have no record."
     }
   }
 }
