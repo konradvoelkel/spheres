@@ -41,9 +41,9 @@ theorem bh_eta_periodic_stem_0 (k : Type*) [Field k] [PerfectField k] (hchar : r
   sorry
 -- ATLAS-STUB-END: bh_eta_periodic_stem_0
 
--- ATLAS-STUB-BEGIN: bh_eta_periodic_over_r_4n_minus_1  sha256:681ada07eb14a711
+-- ATLAS-STUB-BEGIN: bh_eta_periodic_over_r_4n_minus_1  sha256:e986acbe40f2fe5e
 /-- Atlas family `bh_eta_periodic_over_r_4n_minus_1`: Over $`\mathbb{R}`, stems $`4n-1` — the image of J.
-Status `proved`; verification `unverified`; base $`\mathbb{R}` (requires: none).
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: `pi^s_@{4*n-1}[1/2] + Z/@{two_part(8*n)}`. See [the atlas](https://spheres.konradvoelkel.com/eta-periodic/f/bh_eta_periodic_over_r_4n_minus_1/). -/
 theorem bh_eta_periodic_over_r_4n_minus_1 (n : ℤ) (h : n ≥ 1) :
     Nonempty ((EtaPeriodicPi ℝ ((4 * n) - 1)).sections ≃+ TensorProduct ℤ (StableStem ((4 * n) - 1)) (Localization.Away (2 : ℤ)) × ZMod (twoPart (8 * n))) := by
@@ -51,9 +51,9 @@ theorem bh_eta_periodic_over_r_4n_minus_1 (n : ℤ) (h : n ≥ 1) :
   sorry
 -- ATLAS-STUB-END: bh_eta_periodic_over_r_4n_minus_1
 
--- ATLAS-STUB-BEGIN: bh_eta_periodic_over_r_other  sha256:c3a9519688cc5c5a
+-- ATLAS-STUB-BEGIN: bh_eta_periodic_over_r_other  sha256:7ef0920f8953488f
 /-- Atlas family `bh_eta_periodic_over_r_other`: Over $`\mathbb{R}`, the other positive stems — the odd part of $`\pi^s_m`.
-Status `proved`; verification `unverified`; base $`\mathbb{R}` (requires: none).
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: `pi^s_@{m}[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/eta-periodic/f/bh_eta_periodic_over_r_other/). -/
 theorem bh_eta_periodic_over_r_other (m : ℤ) (h : m ≥ 1 ∧ m % 4 ≠ 3) :
     Nonempty ((EtaPeriodicPi ℝ m).sections ≃+ TensorProduct ℤ (StableStem m) (Localization.Away (2 : ℤ))) := by

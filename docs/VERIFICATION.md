@@ -1540,6 +1540,14 @@ Read, in the text layer: Asok–Hoyois–Wendt, octonions (1704.03657v1), Theore
 - **The `msl_*` items on Asok–Fasel, spheres (1204.4538v3)**, which ask for no infinite field although p. 3 does. Read: the introduction; Theorem 3.2 with its proof; Lemmas 3.7–3.11 and Theorem 3.14, statements and the opening of their arguments. The reason given for every point but Section 4 is Morel's use of Gabber's presentation lemma (Morel, Lemma 1.15), which Hogadi and Kulkarni prove over finite fields. So the items stay without the condition. This is our reading; Morel's book and Suslin's papers were not reread.
 - A fresh reader, given the question and not our answer, found no step of Theorem 3.2, Lemmas 3.5 and 3.7–3.11, Theorem 3.14 or Propositions 2.9 and 3.15 that needs an infinite field. Conditional on sources it did not read: Fasel 2012, Proposition 3.2 (Lemma 3.5, n even), Suslin 1982, Theorem 2.3 (Lemma 3.8), and the Gersten results behind Proposition 2.9. The fibre sequences for SL over finite fields it takes from affine representability III rather than from Morel, whose Chapter 8 leaves out rank 2.
 
+## Log, 2026-12-31 (Claude, Sonnet 5.6): the entries marked unverified
+
+- **Raised, three items.** `bh_eta_periodic_over_r_4n_minus_1`, `_other`: Bachmann–Hopkins (2005.06778v4), Theorem 8.1; Milnor–Husemoller, Chapter III, Corollary (2.7), p. 63. `dugger_isaksen_r_motivic_negative_stems`: Dugger–Isaksen (1502.01007v1), Table 7, Proposition 7.1, §8 with §8.7; Hu–Kriz–Ormsby, Theorem 1. A second reader checked each against the sources.
+- **The twelve tables `*_away_from_*` stay unverified**, each with what is missing in its note. Read now for them: Voevodsky, *Reduced power operations* (math/0107109v1), Theorem 10.3 (p. 42); Hoyois–Kelly–Østvær (1305.5690v2), Theorem 1.1; Williams (1105.4233v1), Theorems 19 and 21; Asok–Fasel–Hopkins (1909.05185v3), Theorem 4.2.2 and Corollary 4.3.10; (2008.03363v3), Lemma 2.2.10; Asok–Bachmann–Hopkins (2306.04631v3), Proposition 3.3.10. The Adem relations are therefore no longer what holds the level back. A second reader found that the positive-characteristic proof does not cover p = char k.
+- **`spec_z_pi_3_2_of_s_3_2` stays unverified**: Bouis–Kundu (2512.10712), Theorem 3.9, is not among our texts. Morel (manuscript), Remark 19, and Röndigs (2610.03069v2), Theorem 5.2, read.
+- **Four more lifted from the infinite field** (`msl_first_unstable_odd_suslin`, `_away_from_2`, `mexc_g2_pi2_rondigs`, `_weight_1_rondigs`): read Asok–Fasel–Williams (1804.05030v2), Theorem 2.3.8, stated over infinite fields; the finite case is ours, `proofs/motivic-groups-proofs.md` §17, and a second reader reached the same argument on their own. Feng–Yang–Yin was not reread (no text here). The second reader found that "the integral class is not zero" is sourced for n = 3 only; the item now says so.
+- **Still asking for an infinite field:** `pi_3_0_of_s_5_3`, `pi_8_5_of_s_5_3`, `aww_a3_witt_line` (the long proof of Asok–Fasel, 1209.5631, not gone through) and `aww_punctured_first_stem_conjecture` (the authors' hypothesis of a conjecture).
+
 
 ## Log, 2026-12-31 (Claude, Opus 5.6): two locators for the fundamental group of the projective line
 
@@ -1554,4 +1562,7 @@ Read: Hatcher, *Algebraic Topology*, Examples 4.44 and 4.45 (p. 377) and 4.47; H
 ## 2026-12-31: the results of §26 on our own pages
 
 `proofs/unstable-groups.md`, §28; ours, computed by `unstable_propagation.py` and `unstable_case_split.py` on the tables of our programs and, for the lists, on Baer's data set v1.0.0 (Zenodo 22820890). Nothing read in the literature. No second reading.
+## Log, 2026-12-31 (Claude, Sonnet 5.6): the characteristic-p tables away from 6 and 30
+
+Read: Bachmann–Hopkins (arXiv 2611.02320v1), Theorems 7.7 and 7.8 and the two-line proofs. Geisser–Levine is used as quoted there and was not opened. The argument for the prime p equal to the characteristic (`proofs/motivic-groups-odd-primes.md` §3a) covers π_3 of S^{3,2} and SL_3; a second reader confirmed it. Not checked: the convergence results the proof of Theorem 7.8 cites, over imperfect fields in particular. The π_3 cells of G_2 and F_4 (12) were removed. The four tables stay `unverified`: they rest on our own argument.
 

@@ -179,6 +179,12 @@ The lemma (octonions, arXiv v1, pp. 23–24) says that the bundle on Q_6 classif
 
 **The multiple is ±1.** Spin_7, Spin_6 and the quotient Q_6 are defined over Z[1/2], so the class c of the bundle is in K̃_0(Q_6) over Z[1/2]. As Q_6 ≃ (P^1)^{∧3} (Asok–Doran–Fasel), this group is K_0(Z[1/2]) = Z, and base change to any field k of characteristic ≠ 2 is an isomorphism, K_0(Z[1/2]) → K_0(k) being one (the rank). So c has the same multiple over k as over C, where the lemma's proof by complex realization gives ±1. ∎
 
+## 17. S_{n+1} = K^M_{n+1}/n! over finite fields
+
+Feng–Yang–Yin prove Suslin's conjecture over infinite fields; Asok–Fasel–Williams, Theorem 2.3.8, turns it into the statement about the sheaf over an infinite field. Let k be finite of odd characteristic, and let N be the kernel of the surjection K^M_{n+1}/n! → S_{n+1} (Asok–Fasel, Corollary 3.11 and Definition 3.6, whose §3 holds over finite fields). For a prime ℓ let k_ℓ be the union of the extensions of k of degree ℓ^r; it is infinite and perfect, and the sheaves commute with this base change. So N vanishes over k_ℓ: an x in N(F), F finitely generated over k, dies over a finite stage, and restriction followed by the norm of Milnor K-theory is multiplication by the degree, so ℓ^r x = 0. Two primes ℓ give x = 0. N is strictly 𝔸¹-invariant, so N = 0. ∎
+
+The same holds for S_4 (the sheaf in π_2 of G_2). In §5 of [`motivic-groups-odd-primes.md`](motivic-groups-odd-primes.md) this is the only step that needs an infinite field; in its step (3), for k finite, vanishing over k·k₀ descends to k because A = K^M_{n+1}/m has transfers, so restriction on Ext¹ is injective.
+
 ## 15. What is open
 
 - π_{8,4}(F_4): the extensions between its three layers. For −1 not a square, weight 3: §12 gives d_2(ι) = ρ²z_9, so the layer K_2/2·z_9 is not to be expected there.

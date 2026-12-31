@@ -101,11 +101,11 @@ theorem msl_stable (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k �
   sorry
 -- ATLAS-STUB-END: msl_stable
 
--- ATLAS-STUB-BEGIN: msl_first_unstable_odd_suslin  sha256:19d5e240a594ed23
+-- ATLAS-STUB-BEGIN: msl_first_unstable_odd_suslin  sha256:a8aeeedebb90f511
 /-- Atlas family `msl_first_unstable_odd_suslin`: $`\pi_{n-1}(\operatorname{SL}_n)`, $`n` odd, by Suslin’s conjecture.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: `K^M_@{n+1-b}/@{factorial(n)} . K^Q_@{n-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_first_unstable_odd_suslin/). -/
-theorem msl_first_unstable_odd_suslin (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n b : ℤ) (h : n ≥ 3 ∧ n < 1000 ∧ n % 2 = 1 ∧ b ≥ 0 ∧ b ≤ n - 2) (h1 : 0 ≤ n) (h2 : 0 ≤ (n - 1) + b) (h3 : 0 ≤ b) :
+theorem msl_first_unstable_odd_suslin (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n b : ℤ) (h : n ≥ 3 ∧ n < 1000 ∧ n % 2 = 1 ∧ b ≥ 0 ∧ b ≤ n - 2) (h1 : 0 ≤ n) (h2 : 0 ≤ (n - 1) + b) (h3 : 0 ≤ b) :
     AbSheaf.IsExtension (AbSheaf.modN (KMSm k ((n + 1) - b)) (factorialZ n)) (UnstablePi k (MotSL k n.toNat) (Int.toNat ((n - 1) + b)) b.toNat) (KQSheaf k (n - b)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
@@ -481,11 +481,11 @@ theorem msl_3_pi4_high (k : Type*) [Field k] [CharZero k] (b : ℤ) (h : b ≥ 8
   sorry
 -- ATLAS-STUB-END: msl_3_pi4_high
 
--- ATLAS-STUB-BEGIN: msl_first_unstable_odd_away_from_2  sha256:35080020a2a2dc3e
+-- ATLAS-STUB-BEGIN: msl_first_unstable_odd_away_from_2  sha256:4c2047be7be3d269
 /-- Atlas family `msl_first_unstable_odd_away_from_2`: $`\pi_{n-1}(\operatorname{SL}_n)`, $`n` odd, splits away from 2.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: `K^M_@{n+1-b}/@{factorial(n)} + K^Q_@{n-b}`; primes inverted: cell and value are tensored with `ℤ[1/2]`. See [the atlas](https://spheres.konradvoelkel.com/motivic-sl/f/msl_first_unstable_odd_away_from_2/). -/
-theorem msl_first_unstable_odd_away_from_2 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n b : ℤ) (h : n ≥ 3 ∧ n < 1000 ∧ n % 2 = 1 ∧ b ≥ 0 ∧ b ≤ n) (h1 : 0 ≤ n) (h2 : 0 ≤ (n - 1) + b) (h3 : 0 ≤ b) :
+theorem msl_first_unstable_odd_away_from_2 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n b : ℤ) (h : n ≥ 3 ∧ n < 1000 ∧ n % 2 = 1 ∧ b ≥ 0 ∧ b ≤ n) (h1 : 0 ≤ n) (h2 : 0 ≤ (n - 1) + b) (h3 : 0 ≤ b) :
     AbSheaf.Iso (AbSheaf.tensor (UnstablePi k (MotSL k n.toNat) (Int.toNat ((n - 1) + b)) b.toNat) (Localization.Away (2 : ℤ))) (AbSheaf.tensor (AbSheaf.sum (AbSheaf.modN (KMSm k ((n + 1) - b)) (factorialZ n)) (KQSheaf k (n - b))) (Localization.Away (2 : ℤ))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

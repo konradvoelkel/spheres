@@ -441,9 +441,9 @@ theorem dugger_isaksen_r_motivic_mw_stems_0_3.sm5_wm5 (S_ℝ : SphereCompletion 
   sorry
 -- ATLAS-STUB-END: dugger_isaksen_r_motivic_mw_stems_0_3.sm5_wm5
 
--- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm1_wm2  sha256:af81e55eeb18376a
+-- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm1_wm2  sha256:31ae194f74366820
 /-- Atlas table cell `dugger_isaksen_r_motivic_negative_stems.sm1_wm2`: Negative topological stems of Milnor–Witt stems 1 to 3 over $`\mathbb{R}`, 2-completed.
-Status `proved`; verification `unverified`; base $`\mathbb{R}` (requires: none).
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/dugger_isaksen_r_motivic_negative_stems/). -/
 theorem dugger_isaksen_r_motivic_negative_stems.sm1_wm2 (S_ℝ : SphereCompletion ℝ 2) :
     Nonempty ((CompletedStablePi ℝ S_ℝ (-1) (-2)).sections ≃+ ZMod 2) := by
@@ -451,9 +451,9 @@ theorem dugger_isaksen_r_motivic_negative_stems.sm1_wm2 (S_ℝ : SphereCompletio
   sorry
 -- ATLAS-STUB-END: dugger_isaksen_r_motivic_negative_stems.sm1_wm2
 
--- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm1_wm3  sha256:6d12c81099336015
+-- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm1_wm3  sha256:77ff68830453fc15
 /-- Atlas table cell `dugger_isaksen_r_motivic_negative_stems.sm1_wm3`: Negative topological stems of Milnor–Witt stems 1 to 3 over $`\mathbb{R}`, 2-completed.
-Status `proved`; verification `unverified`; base $`\mathbb{R}` (requires: none).
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/dugger_isaksen_r_motivic_negative_stems/). -/
 theorem dugger_isaksen_r_motivic_negative_stems.sm1_wm3 (S_ℝ : SphereCompletion ℝ 2) :
     Nonempty ((CompletedStablePi ℝ S_ℝ (-1) (-3)).sections ≃+ ZMod 2) := by
@@ -461,9 +461,9 @@ theorem dugger_isaksen_r_motivic_negative_stems.sm1_wm3 (S_ℝ : SphereCompletio
   sorry
 -- ATLAS-STUB-END: dugger_isaksen_r_motivic_negative_stems.sm1_wm3
 
--- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm1_wm4  sha256:912abff4b90b73d6
+-- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm1_wm4  sha256:24cd4872be436367
 /-- Atlas table cell `dugger_isaksen_r_motivic_negative_stems.sm1_wm4`: Negative topological stems of Milnor–Witt stems 1 to 3 over $`\mathbb{R}`, 2-completed.
-Status `proved`; verification `unverified`; base $`\mathbb{R}` (requires: none).
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/8; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/dugger_isaksen_r_motivic_negative_stems/). -/
 theorem dugger_isaksen_r_motivic_negative_stems.sm1_wm4 (S_ℝ : SphereCompletion ℝ 2) :
     Nonempty ((CompletedStablePi ℝ S_ℝ (-1) (-4)).sections ≃+ ZMod 8) := by
@@ -471,9 +471,9 @@ theorem dugger_isaksen_r_motivic_negative_stems.sm1_wm4 (S_ℝ : SphereCompletio
   sorry
 -- ATLAS-STUB-END: dugger_isaksen_r_motivic_negative_stems.sm1_wm4
 
--- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm2_wm3  sha256:bfe7beae7c301026
+-- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm2_wm3  sha256:90de8699d80120d7
 /-- Atlas table cell `dugger_isaksen_r_motivic_negative_stems.sm2_wm3`: Negative topological stems of Milnor–Witt stems 1 to 3 over $`\mathbb{R}`, 2-completed.
-Status `proved`; verification `unverified`; base $`\mathbb{R}` (requires: none).
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/dugger_isaksen_r_motivic_negative_stems/). -/
 theorem dugger_isaksen_r_motivic_negative_stems.sm2_wm3 (S_ℝ : SphereCompletion ℝ 2) :
     Nonempty ((CompletedStablePi ℝ S_ℝ (-2) (-3)).sections ≃+ ZMod 2) := by
@@ -481,9 +481,9 @@ theorem dugger_isaksen_r_motivic_negative_stems.sm2_wm3 (S_ℝ : SphereCompletio
   sorry
 -- ATLAS-STUB-END: dugger_isaksen_r_motivic_negative_stems.sm2_wm3
 
--- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm2_wm4  sha256:608e0ceff6af5855
+-- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm2_wm4  sha256:78bdb3f81793bdb5
 /-- Atlas table cell `dugger_isaksen_r_motivic_negative_stems.sm2_wm4`: Negative topological stems of Milnor–Witt stems 1 to 3 over $`\mathbb{R}`, 2-completed.
-Status `proved`; verification `unverified`; base $`\mathbb{R}` (requires: none).
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/dugger_isaksen_r_motivic_negative_stems/). -/
 theorem dugger_isaksen_r_motivic_negative_stems.sm2_wm4 (S_ℝ : SphereCompletion ℝ 2) :
     Nonempty ((CompletedStablePi ℝ S_ℝ (-2) (-4)).sections ≃+ ZMod 2) := by
@@ -491,9 +491,9 @@ theorem dugger_isaksen_r_motivic_negative_stems.sm2_wm4 (S_ℝ : SphereCompletio
   sorry
 -- ATLAS-STUB-END: dugger_isaksen_r_motivic_negative_stems.sm2_wm4
 
--- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm2_wm5  sha256:68c65553db2970b9
+-- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm2_wm5  sha256:b4421535830bf0d2
 /-- Atlas table cell `dugger_isaksen_r_motivic_negative_stems.sm2_wm5`: Negative topological stems of Milnor–Witt stems 1 to 3 over $`\mathbb{R}`, 2-completed.
-Status `proved`; verification `unverified`; base $`\mathbb{R}` (requires: none).
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/8; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/dugger_isaksen_r_motivic_negative_stems/). -/
 theorem dugger_isaksen_r_motivic_negative_stems.sm2_wm5 (S_ℝ : SphereCompletion ℝ 2) :
     Nonempty ((CompletedStablePi ℝ S_ℝ (-2) (-5)).sections ≃+ ZMod 8) := by
@@ -501,9 +501,9 @@ theorem dugger_isaksen_r_motivic_negative_stems.sm2_wm5 (S_ℝ : SphereCompletio
   sorry
 -- ATLAS-STUB-END: dugger_isaksen_r_motivic_negative_stems.sm2_wm5
 
--- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm3_wm4  sha256:35696ab37d11a36d
+-- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm3_wm4  sha256:718f5ef83d283fd3
 /-- Atlas table cell `dugger_isaksen_r_motivic_negative_stems.sm3_wm4`: Negative topological stems of Milnor–Witt stems 1 to 3 over $`\mathbb{R}`, 2-completed.
-Status `proved`; verification `unverified`; base $`\mathbb{R}` (requires: none).
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/dugger_isaksen_r_motivic_negative_stems/). -/
 theorem dugger_isaksen_r_motivic_negative_stems.sm3_wm4 (S_ℝ : SphereCompletion ℝ 2) :
     Nonempty ((CompletedStablePi ℝ S_ℝ (-3) (-4)).sections ≃+ ZMod 2) := by
@@ -511,9 +511,9 @@ theorem dugger_isaksen_r_motivic_negative_stems.sm3_wm4 (S_ℝ : SphereCompletio
   sorry
 -- ATLAS-STUB-END: dugger_isaksen_r_motivic_negative_stems.sm3_wm4
 
--- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm3_wm5  sha256:efb4f9f523b2f720
+-- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm3_wm5  sha256:e3e32dc367625b9e
 /-- Atlas table cell `dugger_isaksen_r_motivic_negative_stems.sm3_wm5`: Negative topological stems of Milnor–Witt stems 1 to 3 over $`\mathbb{R}`, 2-completed.
-Status `proved`; verification `unverified`; base $`\mathbb{R}` (requires: none).
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/dugger_isaksen_r_motivic_negative_stems/). -/
 theorem dugger_isaksen_r_motivic_negative_stems.sm3_wm5 (S_ℝ : SphereCompletion ℝ 2) :
     Nonempty ((CompletedStablePi ℝ S_ℝ (-3) (-5)).sections ≃+ ZMod 2) := by
@@ -521,9 +521,9 @@ theorem dugger_isaksen_r_motivic_negative_stems.sm3_wm5 (S_ℝ : SphereCompletio
   sorry
 -- ATLAS-STUB-END: dugger_isaksen_r_motivic_negative_stems.sm3_wm5
 
--- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm4_wm5  sha256:806926b92d567f52
+-- ATLAS-STUB-BEGIN: dugger_isaksen_r_motivic_negative_stems.sm4_wm5  sha256:fdd7f1e8855c2425
 /-- Atlas table cell `dugger_isaksen_r_motivic_negative_stems.sm4_wm5`: Negative topological stems of Milnor–Witt stems 1 to 3 over $`\mathbb{R}`, 2-completed.
-Status `proved`; verification `unverified`; base $`\mathbb{R}` (requires: none).
+Status `proved`; verification `citation_checked`; base $`\mathbb{R}` (requires: none).
 Value: Z/2; completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/t/dugger_isaksen_r_motivic_negative_stems/). -/
 theorem dugger_isaksen_r_motivic_negative_stems.sm4_wm5 (S_ℝ : SphereCompletion ℝ 2) :
     Nonempty ((CompletedStablePi ℝ S_ℝ (-4) (-5)).sections ≃+ ZMod 2) := by
