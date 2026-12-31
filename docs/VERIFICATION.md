@@ -1377,6 +1377,10 @@ No item of the atlas changes; this is for [`proofs/motivic-op2-cells.md`](../pro
 - **Second reading** by a separate session asked to refute it: the core held; one sentence on real fields was wrong and one hypothesis on the characteristic too weak, both corrected before the entries were made.
 - **Test by hand:** the same splitting one degree lower agrees with the 3-parts of every row of the second unstable sheaf, which was found by cells.
 
+## Log, 2026-12-30 (Claude, Sonnet 5.6): finite fields in the stable range of Spin_n
+
+`stab_mspin_edge` cites Asok–Hoyois–Wendt, *Generically split octonion algebras* (1704.03657v1), Proposition 3.1.3, which assumes an infinite field of characteristic $\neq 2$. Read: the proposition and the proof of 3.1.1 that it repeats (affine representability II, Theorems 2.1.5, 3.3.1, 3.3.6); representability II (1507.08020v4), Lemma 3.1.7 (the torsor of $\mathrm{SO}_n$ is Zariski-locally trivial over every ring with $1/2$); representability III (1807.03365v1), Theorems 2.4 to 2.6, which remove the infinite field. So the rule holds over finite fields; both Spin rules of the stable range now cite III, Theorem 2.5. No value and no condition changes. Elsewhere the atlas asks for an infinite field where it rests on the same papers (the sheaves $\pi_2$ of $G_2$ and $\mathrm{Spin}_n$ and what is built on them): that may be more than is needed; left as it is, since the sources there are stated so and were not gone through for this.
+
 ## Log, 2026-12-30 (Claude, Sonnet 5.6): critical reading of the $\mathbb{OP}^2$ note
 
 No item of the atlas changes. A fresh session opened, to check the citations of [`proofs/motivic-op2-cells.md`](../proofs/motivic-op2-cells.md): arXiv 2306.04631v3 (2.2.11, 2.2.30, 2.3.12, 6.3.3), 1408.0413v3 (2.2.5), 1306.5250v2 (4.2.1), 0810.0324v5 (2.2.7), 1507.08020v4 (2.2.5, 2.4.2, 3.3.7), 1207.2364v2 (statements), 2104.06273v1 (3.6 and 3.7, which quote Raghunathan–Ramanathan). What was not checked is listed at the end of the note.
