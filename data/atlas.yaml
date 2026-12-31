@@ -2852,13 +2852,6 @@ references:
     year: 2018
     arxiv: '1807.03365'
     read: 'Read as arXiv v1: Theorems 2.6 and 2.13, Lemma 2.9, Example 2.10. The published version was not compared.'
-  - id: WeibelKBook
-    type: book
-    authors:
-      - Charles A. Weibel
-    title: 'The K-book: an introduction to algebraic K-theory'
-    year: 2013
-    read: Chapter VI, Proposition 4.3.2, and Chapter III, 7.2(d), in the version on the author’s page.
   - id: BerrickKaroubi2005
     type: preprint
     authors:
@@ -9164,7 +9157,7 @@ references:
     volume: '145'
     url: https://sites.math.rutgers.edu/~weibel/Kbook.html
     read: >-
-      Read in the author's file of Chapter IV (dated 17 August 2012): pp. 12, 13, 51 and 52; of Chapter VI (dated 18 September 2012): pp. 7, 15 to 18, 23, 24, 55, 60 and 61. The printed book was not compared.
+      Read in the author's file of Chapter IV (dated 17 August 2012): pp. 12, 13, 51 and 52; of Chapter VI (dated 18 September 2012): pp. 7, 15 to 18, 23, 24, 55, 60 and 61. On the author's page also: Chapter III, 7.2(d), and Chapter VI, Proposition 4.3.2. The printed book was not compared.
   - id: Dupont2024MixedTate
     type: preprint
     authors: [Clément Dupont]
@@ -19807,7 +19800,7 @@ families:
       - ref: AsokFasel2014Spheres
         locator: Lemma 3.5 (v3, p. 14)
         note: q_(n−1) ∘ δ_n is η for n even and 0 for n odd
-      - ref: WeibelKBook
+      - ref: Weibel2013KBook
         locator: Chapter VI, Proposition 4.3.2
         note: K^M_3(F) → K_3(F) is injective, for every field F
     verification:

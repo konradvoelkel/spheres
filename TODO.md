@@ -8,7 +8,7 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 - [ ] The logo improved by a diffusion model (Konrad), from the SVG; then redraw the raster icons from it
   (`web/icons.mjs`). No diffusion model is installed here: a model download needs Konrad's approval.
-- [ ] Konrad: `web/assets/logo-1024.png` as the repository's avatar and social preview (GitHub settings).
+- [ ] Konrad: upload `docs/images/github-social-preview.png` as the repository's social preview (GitHub: Settings, General, Social preview).
 - [ ] Konrad, in Search Console: "Validate fix" for the Dataset error (357 pages without `description`); submit the sitemap again; "Request indexing" for
   `/new-results/`, `/orders-of-stable-stems/`, `/classical-exceptional/`, then the classical spheres S¹ to S⁵, the stems 1, 2, 7, 8, 10, and `/motivic-spin/`, `/c2-su/`, `/c2-spin/`,
   `/c2-sp/`, `/c2-exceptional/`, `/progress/`. Look at the numbers again in mid-January 2027. On 2026-12-27: 24,495 impressions and 19 clicks in 24 days, 40 of the 127
@@ -61,10 +61,6 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
   moves to its own page `/<atlas>/table/`, linked from the map, for readers without JavaScript and for language
   models, beside `atlas.json`.
 
-### Faults
-
-- [ ] Server repo: a redirect for `//about/` (answers 200).
-
 ### Accessibility (Google's Modern Web Guidance at `64a6d70`, read 2026-12-21; the quick fixes are in)
 
 - [ ] Smaller: the global `*` reset (`02-base.css`); five font preloads on grid pages (two or three advised).
@@ -109,8 +105,6 @@ over finite fields until after v1.0.
   2026-12-28) and hand what is relevant to the literature campaign.
 - [ ] Claims from `openai/math` (chromatic splitting, Curtis, Kervaire classes at 3, the Lean proofs on the 4-sphere): look now and then for a check by people outside OpenAI, then change the status. None found by 2026-12-27.
 - [ ] A second check of our $d_2$, products and Massey products over the classical Steenrod algebra against Chua's data set (Zenodo 6329875), and of the $C_2$ tables against Ma's charts (Zenodo 15833252). Only if wanted.
-- [ ] `stab_mspin_edge` holds here over every perfect field of characteristic not 2, but the cited Proposition 3.1.3 of Asok, Hoyois and Wendt is said to assume an infinite field (not read again): a source for finite fields, or the condition `infinite` in the rule.
-- [ ] `WeibelKBook` has no publisher in `data/atlas.yaml`.
 - [ ] Reading list over all areas (`research/literature/reading-list-2026-12-23.md`, local): what to read further, to read for the first time and to obtain, each with what it would give. Its top says what has been read since.
 - [ ] zbMATH reviews (lists A to H read through on 2026-12-29; local `research/literature/zbmath/`): read the papers they moved up, at
   the top of `research/literature/reading-list-2026-12-23.md`. When papers join the lists, run `zbmath/extra.py`, then `zbmath/report.py`,
