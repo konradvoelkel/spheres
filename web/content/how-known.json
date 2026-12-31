@@ -1,207 +1,426 @@
 {
   "note": "What cited works and our own items say about computer programs, sorted by hand (SPEC §9.18a). works: program false means that the text named in `searched` was searched for computer, program, machine, software and algorithm and names no program that its results use; program true says where. items: only those whose text names a program; program true means that the value needs its output, false that it only evaluates a formula or checks the result (why). beside: works that an item cites for a statement which another work cited there has too, so that the value does not need them.",
   "works": {
-    "Adams1966": {"program": false, "searched": "the text layer, 51 pages"},
-    "AnanyevskiyRondigsOstvaer2017": {"program": false, "searched": "arXiv 1712.01349v1"},
-    "ArakiIriye1982": {"program": false, "searched": "the text layer, 56 pages"},
-    "AsokBachmannElmantoHopkins2025": {"program": false, "searched": "arXiv 2501.15651v1"},
-    "AsokBachmannHopkins2023": {"program": false, "searched": "arXiv 2306.04631v3"},
-    "AsokBachmannHopkins2025Whitehead": {"program": false, "searched": "arXiv 2210.05933v3"},
-    "AsokFasel2013OWR": {"program": false, "searched": "the text layer, 4 pages"},
-    "AsokFasel2014Duke": {"program": false, "searched": "arXiv 1204.0770v5"},
-    "AsokFasel2014Spheres": {"program": false, "searched": "arXiv 1204.4538v3"},
-    "AsokFasel2015JAMS": {"program": false, "searched": "arXiv 1209.5631v4"},
-    "AsokFasel2017KOdegree": {"program": false, "searched": "arXiv 1403.4588v2"},
-    "AsokFaselHopkins2022Localization": {"program": false, "searched": "arXiv 1909.05185v3"},
-    "AsokFaselHopkins2025": {"program": false, "searched": "arXiv 2008.03363v3"},
-    "AsokFaselWilliams2020": {"program": false, "searched": "arXiv 1804.05030v2"},
-    "AsokHoyoisWendt2019Octonions": {"program": false, "searched": "arXiv 1704.03657v1"},
-    "AsokWickelgrenWilliams2017": {"program": false, "searched": "arXiv 1507.05152v2"},
-    "Bachmann2017Slices": {"program": false, "searched": "arXiv 1610.01346v3"},
-    "BachmannEngelmannMattis2025": {"program": false, "searched": "arXiv 2511.07064v1"},
-    "BachmannHopkins2020EtaPeriodic": {"program": false, "searched": "arXiv 2005.06778v4"},
-    "BachmannHopkins2026Characteristic": {"program": false, "searched": "arXiv 2611.02320v1"},
-    "Baer2026": {"program": true, "where": "the title and §1: automated proofs, by the program `adams_ehp`"},
-    "Balderrama2021K1Local": {"program": false, "searched": "arXiv 2103.13895v3"},
-    "BarthelBeaudry2019": {"program": false, "searched": "arXiv 1901.09004v2"},
-    "BeaudryEtAl2022ExoticPicard": {"program": false, "searched": "arXiv 2212.07858v3"},
-    "Behrens2012EHP": {"program": false, "searched": "arXiv 1009.1125"},
-    "BelmontGuillouIsaksen2020": {"program": false, "searched": "arXiv 2001.02251"},
-    "BelmontIsaksen2022": {"program": false, "searched": "arXiv 2001.03606v1"},
-    "BelmontIsaksenKong2024": {"program": false, "searched": "arXiv 2204.05937v1"},
-    "BelmontShimomura2022": {"program": true, "where": "abstract: “We use a computer program by Wang”"},
-    "Bott1958": {"program": false, "searched": "our text recognition of the scan, 28 pages"},
-    "Bott1959": {"program": false, "searched": "the text layer, 26 pages"},
-    "BottSamelson1958": {"program": false, "searched": "the text layer, 67 pages"},
-    "BousfieldKan1972": {"program": false, "searched": "the text layer, 185 pages"},
-    "Bredon1967": {"program": false, "searched": "the text layer, 72 pages"},
-    "Bredon1968": {"program": false, "searched": "the text layer, pp. 281–292 of the volume"},
-    "BrunerRognes2021": {"program": true, "where": "preface: “in conjunction with the computer software package ext”; the introduction names a machine computation for t ≤ 200", "not_at": ["Example 2.30 (p. 114)", "Example 2.33 (p. 121)", "Example 3.15 (p. 131)", "Introduction (p. 2)", "Lemma 11.46 (p. 435)"], "not_at_why": "ko, ku and the image-of-J spectrum: no program is named there"},
-    "BurklundIsaksenXu2024": {"program": true, "where": "p. 4: a companion to Isaksen–Wang–Xu; p. 5: for the stems 70 and 71 it uses the machine computations of Lin, Wang and Xu"},
-    "DavisTheriault2008": {"program": false, "searched": "arXiv math/0601441"},
-    "DegliseFaselKhanJin2021": {"program": false, "searched": "arXiv 2005.10147v3"},
-    "Druzhinin2021KMW": {"program": false, "searched": "arXiv 1809.00087v6"},
-    "Du2026SheavesSimplicialDimensionOne": {"program": false, "searched": "arXiv 2612.28733v1"},
-    "DuggerIsaksen2017": {"program": false, "searched": "arXiv 1603.09305v1"},
-    "Freudenthal1938": {"program": false, "searched": "not needed: printed in 1938, before there were computer programs"},
-    "Furukawa1978": {"program": false, "searched": "the text layer, 9 pages"},
-    "GheorgheIsaksen2016": {"program": false, "searched": "arXiv 1505.01476v1"},
-    "Greenlees2017Four": {"program": false, "searched": "arXiv 1705.09365v3"},
-    "GritschacherHausmann2018": {"program": false, "searched": "arXiv 1807.06864v2"},
-    "GuillouIsaksen2024": {"program": false, "searched": "arXiv 2404.14627v1", "says": "machine computation would help to go further (p. 4)"},
-    "Harris1961": {"program": false, "searched": "the text layer, 8 pages"},
-    "Harris1962": {"program": false, "searched": "the text layer, 12 pages"},
-    "Harris1963": {"program": false, "searched": "the text layer, 11 pages"},
-    "Hatcher2002": {"program": false, "searched": "the text layer, 559 pages"},
-    "Hauschild1977Zerspaltung": {"program": false, "searched": "our text recognition of the scan, 15 pages"},
-    "HellerOrmsby2014Galois": {"program": false, "searched": "arXiv 1401.4728v3"},
-    "HillHopkinsRavenel2016": {"program": false, "searched": "arXiv 0908.3724v4"},
-    "HiratoKachiMukai2006": {"program": false, "searched": "the text layer, 28 pages"},
-    "Hopf1926": {"program": false, "searched": "the text layer, 16 pages"},
-    "Hopf1931": {"program": false, "searched": "the text layer, 30 pages"},
-    "Hopf1935": {"program": false, "searched": "the text layer, 8 pages"},
-    "Hornbostel2017": {"program": false, "searched": "arXiv 1511.07292v4"},
-    "HuKrizOrmsby2011": {"program": false, "searched": "the text layer, 24 pages"},
-    "Imanishi1967": {"program": false, "searched": "the text layer, 23 pages"},
-    "Iriye1982": {"program": false, "searched": "the text layer, 13 pages"},
-    "Isaksen2004Etale": {"program": false, "searched": "arXiv math/0106158v2"},
-    "IsaksenShkembi2011": {"program": false, "searched": "arXiv 1002.2368v1"},
-    "IsaksenWangXu2020PNAS": {"program": true, "where": "abstract, p. 1: “relies more heavily on machine computations than previous methods”"},
-    "IsaksenWangXu2022AlgebraicNovikovData": {"program": true, "where": "data computed by a program; one of its tables is `algNovikov-machine.csv`"},
-    "IsaksenWangXu2023": {"program": true, "where": "introduction: machine-generated homological algebra is an input; p. 4 names the computer grid"},
-    "Jannsen2010": {"program": false, "searched": "the text layer, 27 pages"},
-    "Kachi1968": {"program": false, "searched": "the text layer, 21 pages"},
-    "KachiMimura1999": {"program": false, "searched": "the text layer, 4 pages"},
-    "KachiMukai2000": {"program": false, "searched": "the text layer, 25 pages"},
-    "KachiNagoya1968": {"program": false, "searched": "the text layer, 31 pages"},
-    "Kervaire1960": {"program": false, "searched": "the text layer, 9 pages"},
-    "KochmanMahowald1995": {"program": true, "where": "p. 1: it corrects and continues Kochman’s “computer-assisted approach”"},
-    "Landweber1969": {"program": false, "searched": "the text layer, 14 pages"},
-    "Levine1989": {"program": false, "searched": "the text layer, 91 pages"},
-    "Levine2014": {"program": false, "searched": "arXiv 1201.0283v4"},
-    "LinWangXu2024Dataset": {"program": true, "where": "the output of the programs of Lin, Wang and Xu"},
-    "LinWangXu2024Machine": {"program": true, "where": "the title: “Machine proofs for Adams differentials”"},
-    "Lundell1992": {"program": false, "searched": "the text layer, pp. 250–272 of the volume"},
-    "Mahowald1967Metastable": {"program": true, "where": "p. 2: “The use of a large computer was important in this work”", "not_at": ["Theorem I (p. 1)"], "not_at_why": "a theorem with a proof"},
-    "Mahowald1968On": {"program": false, "searched": "the text layer, 3 pages"},
-    "May1996": {"program": false, "searched": "the text layer of the printed book, 366 pages"},
-    "Mimura1965": {"program": false, "searched": "the text layer, 26 pages"},
-    "Mimura1967": {"program": false, "searched": "the text layer, 46 pages"},
-    "MimuraMoriOda1975": {"program": false, "searched": "our text recognition of the scan, 42 pages"},
-    "MimuraNishidaToda1977": {"program": false, "searched": "the text layer, 54 pages"},
-    "MimuraToda1963": {"program": false, "searched": "the text layer, 22 pages"},
-    "MimuraToda1964": {"program": false, "searched": "the text layer, 34 pages"},
-    "MimuraToda1964Sp": {"program": false, "searched": "the text layer, 23 pages"},
-    "MimuraToda1970": {"program": false, "searched": "the text layer, 20 pages"},
-    "MimuraToda1991": {"program": false, "searched": "the text layer, 227 pages"},
-    "Morel2004Pi0": {"program": false, "searched": "the text layer, 48 pages"},
-    "Morel2012": {"program": false, "searched": "the text layer, 296 pages"},
-    "MorelSawant2023Cellular": {"program": false, "searched": "arXiv 2007.14770v3"},
-    "Morisugi1987": {"program": false, "searched": "the text layer, 14 pages"},
-    "Morris2025Cooperations": {"program": false, "searched": "arXiv 2509.02786v2"},
-    "Oda1977II": {"program": false, "searched": "the text layer, 4 pages"},
-    "Oda1978": {"program": false, "searched": "the text layer, 13 pages"},
-    "Oguchi1964": {"program": false, "searched": "the text layer, 47 pages"},
-    "Oka1969": {"program": false, "searched": "the text layer, 36 pages"},
-    "OrmsbyOstvaer2014": {"program": false, "searched": "arXiv 1310.2970v2"},
-    "OrmsbyRondigs2020": {"program": false, "searched": "arXiv 1906.11670v2"},
-    "OrmsbyRondigsOstvaer2017": {"program": false, "searched": "arXiv 1704.04744v1"},
-    "Ravenel2003": {"program": false, "searched": "the text layer of the second edition, 418 pages", "says": "names computer programs of Tangora and Wellington for the lambda algebra (Section 3.3), not as the source of its tables of stable stems"},
-    "Riou2010": {"program": false, "searched": "arXiv 0907.2710v2"},
-    "Rondigs2019Moore": {"program": false, "searched": "arXiv 1910.00834v1"},
-    "Rondigs2022ProjectivePlane": {"program": false, "searched": "arXiv 2103.11831v3"},
-    "RondigsOstvaer2016": {"program": false, "searched": "arXiv 1311.5833v2"},
-    "RondigsSpitzweckOstvaer2019": {"program": false, "searched": "arXiv 1604.00365v2"},
-    "RondigsSpitzweckOstvaer2024": {"program": false, "searched": "arXiv 2103.17116v1"},
-    "Scharlau1985": {"program": false, "searched": "the text layer, 430 pages"},
-    "Selick1978": {"program": false, "searched": "the text layer, 6 pages"},
-    "Serre1951": {"program": false, "searched": "the text layer, 82 pages"},
-    "Serre1952": {"program": false, "searched": "the text layer, 4 pages"},
-    "Serre1953": {"program": false, "searched": "the text layer, 38 pages"},
-    "Serre1953CMH": {"program": false, "searched": "our text recognition of the scan, pp. 195–237 of the volume"},
-    "Thomeier1966": {"program": false, "searched": "the text layer, 26 pages"},
-    "Thompson1990": {"program": false, "searched": "the text layer, 25 pages"},
-    "Toda1952": {"program": false, "searched": "the text layer, 42 pages"},
-    "Toda1962": {"program": false, "searched": "the text layer, 203 pages"},
-    "Toda1966": {"program": false, "searched": "the text layer, 42 pages"},
-    "Toda1967": {"program": false, "searched": "the text layer, 4 pages"},
-    "Toda1968": {"program": false, "searched": "the text layer, 30 pages"},
-    "Toda1968PJA": {"program": false, "searched": "the text layer, 6 pages"},
-    "Toda2003": {"program": false, "searched": "the text layer, 86 pages"},
-    "Wendt2017SpinTorsors": {"program": false, "searched": "arXiv 1704.07768v1"},
-    "Wendt2018WittCancellation": {"program": false, "searched": "arXiv 1810.04228v1"},
-    "WhiteheadG1953": {"program": false, "searched": "the text layer, 21 pages"},
-    "WickelgrenWilliams2018EHP": {"program": false, "searched": "arXiv 1411.5306v3"},
-    "YangHiratoLeeMiyauchiMukaiOhara2026": {"program": false, "searched": "arXiv 2610.28447v4"},
-    "tomDieck1987": {"program": false, "searched": "the text layer, 324 pages"}
+    "Adams1966": { "program": false, "searched": "the text layer, 51 pages" },
+    "AnanyevskiyRondigsOstvaer2017": { "program": false, "searched": "arXiv 1712.01349v1" },
+    "ArakiIriye1982": { "program": false, "searched": "the text layer, 56 pages" },
+    "AsokBachmannElmantoHopkins2025": { "program": false, "searched": "arXiv 2501.15651v1" },
+    "AsokBachmannHopkins2023": { "program": false, "searched": "arXiv 2306.04631v3" },
+    "AsokBachmannHopkins2025Whitehead": { "program": false, "searched": "arXiv 2210.05933v3" },
+    "AsokFasel2013OWR": { "program": false, "searched": "the text layer, 4 pages" },
+    "AsokFasel2014Duke": { "program": false, "searched": "arXiv 1204.0770v5" },
+    "AsokFasel2014Spheres": { "program": false, "searched": "arXiv 1204.4538v3" },
+    "AsokFasel2015JAMS": { "program": false, "searched": "arXiv 1209.5631v4" },
+    "AsokFasel2017KOdegree": { "program": false, "searched": "arXiv 1403.4588v2" },
+    "AsokFaselHopkins2022Localization": { "program": false, "searched": "arXiv 1909.05185v3" },
+    "AsokFaselHopkins2025": { "program": false, "searched": "arXiv 2008.03363v3" },
+    "AsokFaselWilliams2020": { "program": false, "searched": "arXiv 1804.05030v2" },
+    "AsokHoyoisWendt2018AffineIII": { "program": false, "searched": "arXiv 1807.03365v1" },
+    "AsokHoyoisWendt2019Octonions": { "program": false, "searched": "arXiv 1704.03657v1" },
+    "AsokWickelgrenWilliams2017": { "program": false, "searched": "arXiv 1507.05152v2" },
+    "Bachmann2017Slices": { "program": false, "searched": "arXiv 1610.01346v3" },
+    "BachmannEngelmannMattis2025": { "program": false, "searched": "arXiv 2511.07064v1" },
+    "BachmannHopkins2020EtaPeriodic": { "program": false, "searched": "arXiv 2005.06778v4" },
+    "BachmannHopkins2026Characteristic": { "program": false, "searched": "arXiv 2611.02320v1" },
+    "Baer2026": { "program": true, "where": "the title and §1: automated proofs, by the program `adams_ehp`" },
+    "Balderrama2021K1Local": { "program": false, "searched": "arXiv 2103.13895v3" },
+    "BarthelBeaudry2019": { "program": false, "searched": "arXiv 1901.09004v2" },
+    "BeaudryEtAl2022ExoticPicard": { "program": false, "searched": "arXiv 2212.07858v3" },
+    "Behrens2012EHP": { "program": false, "searched": "arXiv 1009.1125" },
+    "BelmontGuillouIsaksen2020": { "program": false, "searched": "arXiv 2001.02251" },
+    "BelmontIsaksen2022": { "program": false, "searched": "arXiv 2001.03606v1" },
+    "BelmontIsaksenKong2024": { "program": false, "searched": "arXiv 2204.05937v1" },
+    "BelmontShimomura2022": { "program": true, "where": "abstract: “We use a computer program by Wang”" },
+    "Bott1958": { "program": false, "searched": "our text recognition of the scan, 28 pages" },
+    "Bott1959": { "program": false, "searched": "the text layer, 26 pages" },
+    "BottSamelson1958": { "program": false, "searched": "the text layer, 67 pages" },
+    "BousfieldKan1972": { "program": false, "searched": "the text layer, 185 pages" },
+    "Bredon1967": { "program": false, "searched": "the text layer, 72 pages" },
+    "Bredon1968": { "program": false, "searched": "the text layer, pp. 281–292 of the volume" },
+    "BrunerRognes2021": {
+      "program": true,
+      "where": "preface: “in conjunction with the computer software package ext”; the introduction names a machine computation for t ≤ 200",
+      "not_at": [
+        "Example 2.30 (p. 114)",
+        "Example 2.33 (p. 121)",
+        "Example 3.15 (p. 131)",
+        "Introduction (p. 2)",
+        "Lemma 11.46 (p. 435)"
+      ],
+      "not_at_why": "ko, ku and the image-of-J spectrum: no program is named there"
+    },
+    "BurklundIsaksenXu2024": {
+      "program": true,
+      "where": "p. 4: a companion to Isaksen–Wang–Xu; p. 5: for the stems 70 and 71 it uses the machine computations of Lin, Wang and Xu"
+    },
+    "DavisTheriault2008": { "program": false, "searched": "arXiv math/0601441" },
+    "DegliseFaselKhanJin2021": { "program": false, "searched": "arXiv 2005.10147v3" },
+    "Druzhinin2021KMW": { "program": false, "searched": "arXiv 1809.00087v6" },
+    "Du2026SheavesSimplicialDimensionOne": { "program": false, "searched": "arXiv 2612.28733v1" },
+    "DuggerIsaksen2017": { "program": false, "searched": "arXiv 1603.09305v1" },
+    "Freudenthal1938": {
+      "program": false,
+      "searched": "not needed: printed in 1938, before there were computer programs"
+    },
+    "Furukawa1978": { "program": false, "searched": "the text layer, 9 pages" },
+    "GheorgheIsaksen2016": { "program": false, "searched": "arXiv 1505.01476v1" },
+    "Greenlees2017Four": { "program": false, "searched": "arXiv 1705.09365v3" },
+    "GritschacherHausmann2018": { "program": false, "searched": "arXiv 1807.06864v2" },
+    "GuillouIsaksen2024": {
+      "program": false,
+      "searched": "arXiv 2404.14627v1",
+      "says": "machine computation would help to go further (p. 4)"
+    },
+    "Harris1961": { "program": false, "searched": "the text layer, 8 pages" },
+    "Harris1962": { "program": false, "searched": "the text layer, 12 pages" },
+    "Harris1963": { "program": false, "searched": "the text layer, 11 pages" },
+    "Hatcher2002": { "program": false, "searched": "the text layer, 559 pages" },
+    "Hauschild1977Zerspaltung": { "program": false, "searched": "our text recognition of the scan, 15 pages" },
+    "HellerOrmsby2014Galois": { "program": false, "searched": "arXiv 1401.4728v3" },
+    "HillHopkinsRavenel2016": { "program": false, "searched": "arXiv 0908.3724v4" },
+    "HiratoKachiMukai2006": { "program": false, "searched": "the text layer, 28 pages" },
+    "HogadiKulkarni2018": { "program": false, "searched": "arXiv 1612.09393v3" },
+    "Hopf1926": { "program": false, "searched": "the text layer, 16 pages" },
+    "Hopf1931": { "program": false, "searched": "the text layer, 30 pages" },
+    "Hopf1935": { "program": false, "searched": "the text layer, 8 pages" },
+    "Hornbostel2017": { "program": false, "searched": "arXiv 1511.07292v4" },
+    "HuKrizOrmsby2011": { "program": false, "searched": "the text layer, 24 pages" },
+    "Imanishi1967": { "program": false, "searched": "the text layer, 23 pages" },
+    "Iriye1982": { "program": false, "searched": "the text layer, 13 pages" },
+    "Isaksen2004Etale": { "program": false, "searched": "arXiv math/0106158v2" },
+    "IsaksenShkembi2011": { "program": false, "searched": "arXiv 1002.2368v1" },
+    "IsaksenWangXu2020PNAS": {
+      "program": true,
+      "where": "abstract, p. 1: “relies more heavily on machine computations than previous methods”"
+    },
+    "IsaksenWangXu2022AlgebraicNovikovData": {
+      "program": true,
+      "where": "data computed by a program; one of its tables is `algNovikov-machine.csv`"
+    },
+    "IsaksenWangXu2023": {
+      "program": true,
+      "where": "introduction: machine-generated homological algebra is an input; p. 4 names the computer grid"
+    },
+    "Jannsen2010": { "program": false, "searched": "the text layer, 27 pages" },
+    "Kachi1968": { "program": false, "searched": "the text layer, 21 pages" },
+    "KachiMimura1999": { "program": false, "searched": "the text layer, 4 pages" },
+    "KachiMukai2000": { "program": false, "searched": "the text layer, 25 pages" },
+    "KachiNagoya1968": { "program": false, "searched": "the text layer, 31 pages" },
+    "Kervaire1960": { "program": false, "searched": "the text layer, 9 pages" },
+    "KochmanMahowald1995": {
+      "program": true,
+      "where": "p. 1: it corrects and continues Kochman’s “computer-assisted approach”"
+    },
+    "Landweber1969": { "program": false, "searched": "the text layer, 14 pages" },
+    "Levine1989": { "program": false, "searched": "the text layer, 91 pages" },
+    "Levine2014": { "program": false, "searched": "arXiv 1201.0283v4" },
+    "LinWangXu2024Dataset": { "program": true, "where": "the output of the programs of Lin, Wang and Xu" },
+    "LinWangXu2024Machine": { "program": true, "where": "the title: “Machine proofs for Adams differentials”" },
+    "Lundell1992": { "program": false, "searched": "the text layer, pp. 250–272 of the volume" },
+    "Mahowald1967Metastable": {
+      "program": true,
+      "where": "p. 2: “The use of a large computer was important in this work”",
+      "not_at": ["Theorem I (p. 1)"],
+      "not_at_why": "a theorem with a proof"
+    },
+    "Mahowald1968On": { "program": false, "searched": "the text layer, 3 pages" },
+    "May1996": { "program": false, "searched": "the text layer of the printed book, 366 pages" },
+    "Mimura1965": { "program": false, "searched": "the text layer, 26 pages" },
+    "Mimura1967": { "program": false, "searched": "the text layer, 46 pages" },
+    "MimuraMoriOda1975": { "program": false, "searched": "our text recognition of the scan, 42 pages" },
+    "MimuraNishidaToda1977": { "program": false, "searched": "the text layer, 54 pages" },
+    "MimuraToda1963": { "program": false, "searched": "the text layer, 22 pages" },
+    "MimuraToda1964": { "program": false, "searched": "the text layer, 34 pages" },
+    "MimuraToda1964Sp": { "program": false, "searched": "the text layer, 23 pages" },
+    "MimuraToda1970": { "program": false, "searched": "the text layer, 20 pages" },
+    "MimuraToda1991": { "program": false, "searched": "the text layer, 227 pages" },
+    "Morel2004Pi0": { "program": false, "searched": "the text layer, 48 pages" },
+    "Morel2012": { "program": false, "searched": "the text layer, 296 pages" },
+    "MorelSawant2023Cellular": { "program": false, "searched": "arXiv 2007.14770v3" },
+    "Morisugi1987": { "program": false, "searched": "the text layer, 14 pages" },
+    "Morris2025Cooperations": { "program": false, "searched": "arXiv 2509.02786v2" },
+    "Oda1977II": { "program": false, "searched": "the text layer, 4 pages" },
+    "Oda1978": { "program": false, "searched": "the text layer, 13 pages" },
+    "Oguchi1964": { "program": false, "searched": "the text layer, 47 pages" },
+    "Oka1969": { "program": false, "searched": "the text layer, 36 pages" },
+    "OrmsbyOstvaer2014": { "program": false, "searched": "arXiv 1310.2970v2" },
+    "OrmsbyRondigs2020": { "program": false, "searched": "arXiv 1906.11670v2" },
+    "OrmsbyRondigsOstvaer2017": { "program": false, "searched": "arXiv 1704.04744v1" },
+    "Ravenel2003": {
+      "program": false,
+      "searched": "the text layer of the second edition, 418 pages",
+      "says": "names computer programs of Tangora and Wellington for the lambda algebra (Section 3.3), not as the source of its tables of stable stems"
+    },
+    "Riou2010": { "program": false, "searched": "arXiv 0907.2710v2" },
+    "Rondigs2019Moore": { "program": false, "searched": "arXiv 1910.00834v1" },
+    "Rondigs2022ProjectivePlane": { "program": false, "searched": "arXiv 2103.11831v3" },
+    "RondigsOstvaer2016": { "program": false, "searched": "arXiv 1311.5833v2" },
+    "RondigsSpitzweckOstvaer2019": { "program": false, "searched": "arXiv 1604.00365v2" },
+    "RondigsSpitzweckOstvaer2024": { "program": false, "searched": "arXiv 2103.17116v1" },
+    "Scharlau1985": { "program": false, "searched": "the text layer, 430 pages" },
+    "Selick1978": { "program": false, "searched": "the text layer, 6 pages" },
+    "Serre1951": { "program": false, "searched": "the text layer, 82 pages" },
+    "Serre1952": { "program": false, "searched": "the text layer, 4 pages" },
+    "Serre1953": { "program": false, "searched": "the text layer, 38 pages" },
+    "Serre1953CMH": { "program": false, "searched": "our text recognition of the scan, pp. 195–237 of the volume" },
+    "Thomeier1966": { "program": false, "searched": "the text layer, 26 pages" },
+    "Thompson1990": { "program": false, "searched": "the text layer, 25 pages" },
+    "Toda1952": { "program": false, "searched": "the text layer, 42 pages" },
+    "Toda1962": { "program": false, "searched": "the text layer, 203 pages" },
+    "Toda1966": { "program": false, "searched": "the text layer, 42 pages" },
+    "Toda1967": { "program": false, "searched": "the text layer, 4 pages" },
+    "Toda1968": { "program": false, "searched": "the text layer, 30 pages" },
+    "Toda1968PJA": { "program": false, "searched": "the text layer, 6 pages" },
+    "Toda2003": { "program": false, "searched": "the text layer, 86 pages" },
+    "Wendt2017SpinTorsors": { "program": false, "searched": "arXiv 1704.07768v1" },
+    "Wendt2018WittCancellation": { "program": false, "searched": "arXiv 1810.04228v1" },
+    "WhiteheadG1953": { "program": false, "searched": "the text layer, 21 pages" },
+    "WickelgrenWilliams2018EHP": { "program": false, "searched": "arXiv 1411.5306v3" },
+    "YangHiratoLeeMiyauchiMukaiOhara2026": { "program": false, "searched": "arXiv 2610.28447v4" },
+    "tomDieck1987": { "program": false, "searched": "the text layer, 324 pages" }
   },
   "items": {
-    "c2_stable_pi_15_12": {"program": true, "why": "the stable groups of a stunted projective space", "checked": "the C₂-equivariant Adams spectral sequence, by another program"},
-    "c2_stable_pi_15_8": {"program": false, "why": "filtrations on a printed chart and a printed e-invariant; our tables are a check"},
-    "c2_stable_pi_16_12": {"program": true, "why": "the stable groups of a stunted projective space", "checked": "the C₂-equivariant Adams spectral sequence, by another program"},
-    "c2_stable_pi_17_12": {"program": true, "why": "the stable groups of a stunted projective space", "checked": "the C₂-equivariant Adams spectral sequence, by another program"},
-    "c2_stems_adams": {"program": true, "why": "Ext over C₂ and all differentials", "checked": "programs of a second reader"},
-    "c2_stems_adams_8_11": {"program": true, "why": "the same groups over $\\mathbb{R}$, which need our Ext and differentials"},
-    "c2_stems_on_cells": {"program": false, "why": "brackets on projective spaces; the program is a check"},
-    "c2_unstable_above_groups": {"program": false, "why": "the groups are given by proved formulas; the program evaluates them for each cell"},
-    "c2_unstable_beyond_range_groups": {"program": false, "why": "the groups are given by proved formulas; the program evaluates them for each cell"},
-    "c2_unstable_seven_eight_groups": {"program": false, "why": "the groups are given by proved formulas; the program evaluates them for each cell"},
-    "c2_unstable_split_groups": {"program": false, "why": "the groups are given by proved formulas; the program evaluates them for each cell"},
-    "c2_unstable_three_sphere_groups": {"program": false, "why": "the groups are given by proved formulas; the program evaluates them for each cell"},
-    "classical_stable_pi_102": {"program": false, "why": "an argument on printed data of Lin, Wang and Xu and of Isaksen, Wang and Xu"},
-    "classical_stable_pi_105": {"program": false, "why": "an argument on printed data of Lin, Wang and Xu and of Isaksen, Wang and Xu"},
-    "classical_stable_pi_108": {"program": false, "why": "an argument on printed data of Lin, Wang and Xu and of Isaksen, Wang and Xu"},
-    "classical_stable_pi_109": {"program": true, "why": "at the prime 3 it uses our table of the Adams–Novikov spectral sequence, beside the data of others", "checked": "the published data of Belmont and Wang at the prime 3"},
-    "classical_stable_pi_110": {"program": true, "why": "at the prime 3 it uses our table of the Adams–Novikov spectral sequence, beside the data of others", "checked": "the published data of Belmont and Wang at the prime 3"},
-    "classical_stable_pi_84_lwx": {"program": false, "why": "read from the dataset of Lin, Wang and Xu"},
-    "classical_stable_pi_85": {"program": false, "why": "an argument on printed data of Lin, Wang and Xu and of Isaksen, Wang and Xu"},
-    "classical_stable_pi_86": {"program": false, "why": "an argument on printed data of Lin, Wang and Xu and of Isaksen, Wang and Xu"},
-    "classical_stable_pi_90_lwx": {"program": false, "why": "read from the dataset of Lin, Wang and Xu"},
-    "classical_stable_pi_91_lwx": {"program": false, "why": "read from the dataset of Lin, Wang and Xu"},
-    "classical_stable_pi_92_lwx": {"program": false, "why": "read from the dataset of Lin, Wang and Xu"},
-    "classical_stable_pi_93": {"program": true, "why": "uses groups of the cofibre of τ from our program `algnov`, beside the data of others", "checked": "two derivations by separate readers, each with its own code"},
-    "classical_stable_pi_94": {"program": false, "why": "an argument on printed data of Lin, Wang and Xu and of Isaksen, Wang and Xu"},
-    "classical_stable_pi_96": {"program": true, "why": "its ℤ/8 rests on one value that we computed, beside the data of others", "checked": "two of our programs, which use the same method"},
-    "classical_stable_pi_97_lwx": {"program": false, "why": "read from the dataset of Lin, Wang and Xu"},
-    "integral_unstable_stems_33_42": {"program": false, "why": "a script adds up the primary parts, which are printed; the parts at 2 are Baer’s"},
-    "integral_unstable_stems_43_50": {"program": false, "why": "a script adds up the primary parts, which are printed; the parts at 2 are Baer’s"},
-    "mahowald_1967_so_metastable": {"program": true, "why": "Ext and the differentials of the stunted projective spaces", "checked": "a second program for Ext, and Mahowald’s table of 1967"},
-    "metastable_groups_by_splitting": {"program": true, "why": "the stable groups of the stunted projective spaces", "checked": "Mahowald’s table of 1967, and a second program where the two differ"},
-    "metastable_groups_stems_51_89": {"program": true, "why": "the stable groups of the stunted projective spaces, beside the data of others", "checked": "programs of a second reader"},
-    "metastable_groups_stems_51_89_wider": {"program": true, "why": "the Adams spectral sequence of the stunted projective spaces, beside the data of others", "checked": "the orders from Baer’s data, but for three places"},
-    "metastable_groups_stems_61_67": {"program": true, "why": "the stable groups of the stunted projective spaces, beside Baer’s data", "checked": "programs of a second reader"},
-    "metastable_groups_stems_69_87": {"program": true, "why": "the stable groups of the stunted projective spaces, beside the data of others", "checked": "programs of a second reader"},
-    "mimura_nishida_toda_1977_e8_p_geq_7": {"program": false, "why": "exact sequences; the computation of the periodic groups is a check"},
-    "msl_away_from_6_char0": {"program": false, "why": "a proved rule in the odd primes; the script evaluates it for each cell"},
-    "msp_away_from_6_char0": {"program": false, "why": "a proved rule in the odd primes; the script evaluates it for each cell"},
-    "mspin_away_from_6_char0": {"program": false, "why": "a proved rule in the odd primes; the script evaluates it for each cell"},
-    "near_stable_groups_stems_35_87": {"program": false, "why": "Thomeier’s theorems and three arguments; the programs are checks"},
-    "oka_1969_su_5_odd_part": {"program": false, "why": "Oka’s Theorem 0.6; the program evaluates its definitions"},
-    "r_stems_adams_8_11": {"program": true, "why": "the groups over ℝ are left over by rules that our program applies to the printed tables of Belmont and Isaksen"},
-    "r_stems_adams_further": {"program": true, "why": "the groups over ℝ are left over by rules that our program applies to the printed tables of Belmont and Isaksen"},
-    "so_degrees_28_29_odd_part": {"program": false, "why": "Harris’s splittings; the program is a check"},
-    "so_degrees_30_to_36_odd_part": {"program": false, "why": "Harris’s splittings and printed groups; the program evaluates them"},
-    "so_metastable_stunted_projective": {"program": true, "why": "Ext and the differentials of the stunted projective spaces", "checked": "a second program for Ext, and Mahowald’s table where it has the group"},
-    "sp2_degrees_30_to_36_integral": {"program": false, "why": "Toda’s exact sequences; the programs are checks"},
-    "sp_4n_plus_13_integral": {"program": false, "why": "exact sequences and J-homology; the programs are checks"},
-    "su_5_6_degrees_20_to_22_integral": {"program": false, "why": "Harris’s splittings; the program is a check"},
-    "su_5_6_degrees_31_35_odd_part": {"program": false, "why": "exact sequences and K-theory; the programs are checks"},
-    "su_6_to_10_degrees_31_36_odd_part": {"program": false, "why": "exact sequences and K-theory; the programs are checks"}
+    "c2_stable_pi_15_12": {
+      "program": true,
+      "why": "the stable groups of a stunted projective space",
+      "checked": "the C₂-equivariant Adams spectral sequence, by another program"
+    },
+    "c2_stable_pi_15_8": {
+      "program": false,
+      "why": "filtrations on a printed chart and a printed e-invariant; our tables are a check"
+    },
+    "c2_stable_pi_16_12": {
+      "program": true,
+      "why": "the stable groups of a stunted projective space",
+      "checked": "the C₂-equivariant Adams spectral sequence, by another program"
+    },
+    "c2_stable_pi_17_12": {
+      "program": true,
+      "why": "the stable groups of a stunted projective space",
+      "checked": "the C₂-equivariant Adams spectral sequence, by another program"
+    },
+    "c2_stems_adams": {
+      "program": true,
+      "why": "Ext over C₂ and all differentials",
+      "checked": "programs of a second reader"
+    },
+    "c2_stems_adams_8_11": {
+      "program": true,
+      "why": "the same groups over $\\mathbb{R}$, which need our Ext and differentials"
+    },
+    "c2_stems_on_cells": { "program": false, "why": "brackets on projective spaces; the program is a check" },
+    "c2_unstable_above_groups": {
+      "program": false,
+      "why": "the groups are given by proved formulas; the program evaluates them for each cell"
+    },
+    "c2_unstable_beyond_range_groups": {
+      "program": false,
+      "why": "the groups are given by proved formulas; the program evaluates them for each cell"
+    },
+    "c2_unstable_seven_eight_groups": {
+      "program": false,
+      "why": "the groups are given by proved formulas; the program evaluates them for each cell"
+    },
+    "c2_unstable_split_groups": {
+      "program": false,
+      "why": "the groups are given by proved formulas; the program evaluates them for each cell"
+    },
+    "c2_unstable_three_sphere_groups": {
+      "program": false,
+      "why": "the groups are given by proved formulas; the program evaluates them for each cell"
+    },
+    "classical_stable_pi_102": {
+      "program": false,
+      "why": "an argument on printed data of Lin, Wang and Xu and of Isaksen, Wang and Xu"
+    },
+    "classical_stable_pi_105": {
+      "program": false,
+      "why": "an argument on printed data of Lin, Wang and Xu and of Isaksen, Wang and Xu"
+    },
+    "classical_stable_pi_108": {
+      "program": false,
+      "why": "an argument on printed data of Lin, Wang and Xu and of Isaksen, Wang and Xu"
+    },
+    "classical_stable_pi_109": {
+      "program": true,
+      "why": "at the prime 3 it uses our table of the Adams–Novikov spectral sequence, beside the data of others",
+      "checked": "the published data of Belmont and Wang at the prime 3"
+    },
+    "classical_stable_pi_110": {
+      "program": true,
+      "why": "at the prime 3 it uses our table of the Adams–Novikov spectral sequence, beside the data of others",
+      "checked": "the published data of Belmont and Wang at the prime 3"
+    },
+    "classical_stable_pi_84_lwx": { "program": false, "why": "read from the dataset of Lin, Wang and Xu" },
+    "classical_stable_pi_85": {
+      "program": false,
+      "why": "an argument on printed data of Lin, Wang and Xu and of Isaksen, Wang and Xu"
+    },
+    "classical_stable_pi_86": {
+      "program": false,
+      "why": "an argument on printed data of Lin, Wang and Xu and of Isaksen, Wang and Xu"
+    },
+    "classical_stable_pi_90_lwx": { "program": false, "why": "read from the dataset of Lin, Wang and Xu" },
+    "classical_stable_pi_91_lwx": { "program": false, "why": "read from the dataset of Lin, Wang and Xu" },
+    "classical_stable_pi_92_lwx": { "program": false, "why": "read from the dataset of Lin, Wang and Xu" },
+    "classical_stable_pi_93": {
+      "program": true,
+      "why": "uses groups of the cofibre of τ from our program `algnov`, beside the data of others",
+      "checked": "two derivations by separate readers, each with its own code"
+    },
+    "classical_stable_pi_94": {
+      "program": false,
+      "why": "an argument on printed data of Lin, Wang and Xu and of Isaksen, Wang and Xu"
+    },
+    "classical_stable_pi_96": {
+      "program": true,
+      "why": "its ℤ/8 rests on one value that we computed, beside the data of others",
+      "checked": "two of our programs, which use the same method"
+    },
+    "classical_stable_pi_97_lwx": { "program": false, "why": "read from the dataset of Lin, Wang and Xu" },
+    "integral_unstable_stems_33_42": {
+      "program": false,
+      "why": "a script adds up the primary parts, which are printed; the parts at 2 are Baer’s"
+    },
+    "integral_unstable_stems_43_50": {
+      "program": false,
+      "why": "a script adds up the primary parts, which are printed; the parts at 2 are Baer’s"
+    },
+    "mahowald_1967_so_metastable": {
+      "program": true,
+      "why": "Ext and the differentials of the stunted projective spaces",
+      "checked": "a second program for Ext, and Mahowald’s table of 1967"
+    },
+    "metastable_groups_by_splitting": {
+      "program": true,
+      "why": "the stable groups of the stunted projective spaces",
+      "checked": "Mahowald’s table of 1967, and a second program where the two differ"
+    },
+    "metastable_groups_stems_51_89": {
+      "program": true,
+      "why": "the stable groups of the stunted projective spaces, beside the data of others",
+      "checked": "programs of a second reader"
+    },
+    "metastable_groups_stems_51_89_wider": {
+      "program": true,
+      "why": "the Adams spectral sequence of the stunted projective spaces, beside the data of others",
+      "checked": "the orders from Baer’s data, but for three places"
+    },
+    "metastable_groups_stems_61_67": {
+      "program": true,
+      "why": "the stable groups of the stunted projective spaces, beside Baer’s data",
+      "checked": "programs of a second reader"
+    },
+    "metastable_groups_stems_69_87": {
+      "program": true,
+      "why": "the stable groups of the stunted projective spaces, beside the data of others",
+      "checked": "programs of a second reader"
+    },
+    "mimura_nishida_toda_1977_e8_p_geq_7": {
+      "program": false,
+      "why": "exact sequences; the computation of the periodic groups is a check"
+    },
+    "msl_away_from_6_char0": {
+      "program": false,
+      "why": "a proved rule in the odd primes; the script evaluates it for each cell"
+    },
+    "msp_away_from_6_char0": {
+      "program": false,
+      "why": "a proved rule in the odd primes; the script evaluates it for each cell"
+    },
+    "mspin_away_from_6_char0": {
+      "program": false,
+      "why": "a proved rule in the odd primes; the script evaluates it for each cell"
+    },
+    "near_stable_groups_stems_35_87": {
+      "program": false,
+      "why": "Thomeier’s theorems and three arguments; the programs are checks"
+    },
+    "oka_1969_su_5_odd_part": { "program": false, "why": "Oka’s Theorem 0.6; the program evaluates its definitions" },
+    "r_stems_adams_8_11": {
+      "program": true,
+      "why": "the groups over ℝ are left over by rules that our program applies to the printed tables of Belmont and Isaksen"
+    },
+    "r_stems_adams_further": {
+      "program": true,
+      "why": "the groups over ℝ are left over by rules that our program applies to the printed tables of Belmont and Isaksen"
+    },
+    "so_degrees_28_29_odd_part": { "program": false, "why": "Harris’s splittings; the program is a check" },
+    "so_degrees_30_to_36_odd_part": {
+      "program": false,
+      "why": "Harris’s splittings and printed groups; the program evaluates them"
+    },
+    "so_metastable_stunted_projective": {
+      "program": true,
+      "why": "Ext and the differentials of the stunted projective spaces",
+      "checked": "a second program for Ext, and Mahowald’s table where it has the group"
+    },
+    "sp2_degrees_30_to_36_integral": { "program": false, "why": "Toda’s exact sequences; the programs are checks" },
+    "sp_4n_plus_13_integral": { "program": false, "why": "exact sequences and J-homology; the programs are checks" },
+    "su_5_6_degrees_20_to_22_integral": { "program": false, "why": "Harris’s splittings; the program is a check" },
+    "su_5_6_degrees_31_35_odd_part": {
+      "program": false,
+      "why": "exact sequences and K-theory; the programs are checks"
+    },
+    "su_6_to_10_degrees_31_36_odd_part": {
+      "program": false,
+      "why": "exact sequences and K-theory; the programs are checks"
+    }
   },
   "beside": {
-    "freudenthal_iso": {"works": ["Brunerie2016"], "why": "proves the same theorem again in homotopy type theory; the other works cited have it"},
-    "classical_hopf_iso": {"works": ["Brunerie2016"], "why": "proves the same theorem again in homotopy type theory; Hatcher has it"},
-    "classical_vanishing": {"works": ["Brunerie2016"], "why": "proves the same theorem again in homotopy type theory; the other works cited have it"},
-    "c2_freudenthal_iso": {"works": ["Hauschild1977", "Yavuz2024", "Szymik2007"], "why": "state the same theorem; May and tom Dieck have it"},
-    "c2_fixed_points_trivial_source": {"works": ["Yavuz2024"], "why": "quotes the same statement; May has it"}
+    "freudenthal_iso": {
+      "works": ["Brunerie2016"],
+      "why": "proves the same theorem again in homotopy type theory; the other works cited have it"
+    },
+    "classical_hopf_iso": {
+      "works": ["Brunerie2016"],
+      "why": "proves the same theorem again in homotopy type theory; Hatcher has it"
+    },
+    "classical_vanishing": {
+      "works": ["Brunerie2016"],
+      "why": "proves the same theorem again in homotopy type theory; the other works cited have it"
+    },
+    "c2_freudenthal_iso": {
+      "works": ["Hauschild1977", "Yavuz2024", "Szymik2007"],
+      "why": "state the same theorem; May and tom Dieck have it"
+    },
+    "c2_fixed_points_trivial_source": { "works": ["Yavuz2024"], "why": "quotes the same statement; May has it" }
   },
   "examples": {
-    "lean": {"atlas": "classical_unstable", "cell": "2_3", "text": "The atlas has a Lean proof of this group without `sorry`."},
-    "printed": {"atlas": "classical_unstable", "cell": "4_10", "text": "It stands in Toda’s book of 1962, whose text names no program."},
-    "printed_program": {"atlas": "classical_stable", "cell": "_.60", "text": "Isaksen, Wang and Xu list it. They write that their method relies more heavily on machine computations than earlier ones."},
-    "ours": {"atlas": "c2_unstable", "cell": "2.1_5.3", "text": "A splitting and Toda’s groups give it; a script of ours only puts the numbers into the proved formula."},
-    "ours_from_program": {"atlas": "classical_stable", "cell": "_.85", "text": "The last step is an argument of ours; it uses differentials that Lin, Wang and Xu found by machine."},
-    "ours_program": {"atlas": "classical_so", "cell": "18_31", "text": "It needs a stable group of a stunted projective space that our program computes. Mahowald’s table of 1967, made with “a large computer”, has another group there."},
-    "not_recorded": {"atlas": "classical_so", "cell": "10_17", "text": "It cites a paper of Kachi and Mukai of 1999 of which we had no text to search. Nothing suggests a program; we just have no record."}
+    "lean": {
+      "atlas": "classical_unstable",
+      "cell": "2_3",
+      "text": "The atlas has a Lean proof of this group without `sorry`."
+    },
+    "printed": {
+      "atlas": "classical_unstable",
+      "cell": "4_10",
+      "text": "It stands in Toda’s book of 1962, whose text names no program."
+    },
+    "printed_program": {
+      "atlas": "classical_stable",
+      "cell": "_.60",
+      "text": "Isaksen, Wang and Xu list it. They write that their method relies more heavily on machine computations than earlier ones."
+    },
+    "ours": {
+      "atlas": "c2_unstable",
+      "cell": "2.1_5.3",
+      "text": "A splitting and Toda’s groups give it; a script of ours only puts the numbers into the proved formula."
+    },
+    "ours_from_program": {
+      "atlas": "classical_stable",
+      "cell": "_.85",
+      "text": "The last step is an argument of ours; it uses differentials that Lin, Wang and Xu found by machine."
+    },
+    "ours_program": {
+      "atlas": "classical_so",
+      "cell": "18_31",
+      "text": "It needs a stable group of a stunted projective space that our program computes. Mahowald’s table of 1967, made with “a large computer”, has another group there."
+    },
+    "not_recorded": {
+      "atlas": "classical_so",
+      "cell": "10_17",
+      "text": "It cites a paper of Kachi and Mukai of 1999 of which we had no text to search. Nothing suggests a program; we just have no record."
+    }
   }
 }
