@@ -2,11 +2,12 @@
 // each cell is the value that the grid of the motivic K-theory spectra shows for that base, linked to its item.
 // K_n is pi_{n,0}(kgl), KQ_n is pi_{n,0}(kq), and KW_n is pi_{n+w,w}(kq) with w = n + 1, where eta acts invertibly.
 import { inline, tex } from "../../lib/md.mjs";
-import { atlases, CELL_OF, cellId } from "../bundle.mjs";
+import { atlases, CELL_OF, cellId, V } from "../bundle.mjs";
 import { locMark } from "../console.mjs";
 import { page } from "../frame.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { atlasPath, baseLabel, itemUrl } from "../links.mjs";
+import { plainLabel } from "../text.mjs";
 
 const PATH = "/k-kq-kw/";
 const A = atlases.motivic_spectra;
@@ -23,7 +24,7 @@ const found = (base, [e, s, w]) => {
   const c = CELL_OF.get(`motivic_spectra#${cellId({ e }, { s, w }, A)}`);
   if (!c) throw new Error(`k-groups: no cell (${e}, ${s}, ${w}) in the grid`);
   // For a class of fields the value of the sheaf, which holds for all of them: a value on its groups of sections can rest on
-  // a further hypothesis (the residue field of a p-adic field) that the grid's cell does not show.
+  // a further hypothesis (the residue field of a p-adic field).
   const views = GENERAL.has(base) ? [c.view.sheaf, c.view.sections] : [c.view.sections, c.view.sheaf];
   const v = views.map((x) => x?.[base]).find(Boolean);
   return v ? { v, cand: c.cands[v.c] } : null;
@@ -34,7 +35,9 @@ const value = (hit) => {
   const { v, cand } = hit;
   const mark = locMark(cand.localization);
   const sub = mark ? `<sup title="${mark.note ?? ""}">${mark.m}</sup>` : "";
-  return `<td><a href="${itemUrl(cand.origin_id)}">${tex(v.latex)}</a>${sub}</td>`;
+  const needs = (v.requires ?? []).map((r) => plainLabel(V.requirements.find((q) => q.id === r).label)).join(", ");
+  const dagger = needs ? `<sup title="only with: ${needs}">†</sup>` : "";
+  return `<td><a href="${itemUrl(cand.origin_id)}">${tex(v.latex)}</a>${sub}${dagger}</td>`;
 };
 
 const empty = [];
@@ -65,7 +68,7 @@ const body =
     "k-groups",
   )}</p>` +
   `<p>${inline(
-    "$\\mathrm{K}_n=\\pi_{n,0}(\\mathbf{kgl})$ and $\\mathrm{KQ}_n=\\pi_{n,0}(\\mathbf{kq})$. $\\mathrm{KW}_n$ is read off as $\\pi_{2n+1,n+1}(\\mathbf{kq})$, where $\\eta$ is invertible. Each value links to the item it comes from, with its hypotheses and sources. A $?$ is a group that an item calls open. A dash means that the atlas has no value there; it does not say that the group is unknown or zero.",
+    "$\\mathrm{K}_n=\\pi_{n,0}(\\mathbf{kgl})$ and $\\mathrm{KQ}_n=\\pi_{n,0}(\\mathbf{kq})$. $\\mathrm{KW}_n$ is read off as $\\pi_{2n+1,n+1}(\\mathbf{kq})$, where $\\eta$ is invertible. Each value links to the item it comes from, with its hypotheses and sources. A $?$ is a group that an item calls open. A † marks a value that needs more of the field than its row says; the mark names it. A dash means that the atlas has no value there; it does not say that the group is unknown or zero.",
     "k-groups",
   )}</p>` +
   `<div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col">Base</th><th></th>${N.map((n) => `<th scope="col">${tex(`n=${n}`)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>` +

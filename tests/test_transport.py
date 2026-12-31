@@ -8,7 +8,7 @@ from typing import Any
 from atlas.candidates import Candidate
 from atlas.kinds import cell_key
 from atlas.model import Atlas
-from conftest import CHECKED, minimal
+from conftest import CHECKED, minimal, real_atlas
 
 UNCHECKED = {"level": "unverified"}
 
@@ -256,3 +256,27 @@ def test_a_value_naming_the_cell_is_not_carried_there() -> None:
     assert A.names_cell("Z/2 + pi^s_2", "cls", cell_key({}, {"k": 2}))
     assert not A.names_cell("pi^s_3", "cls", cell_key({}, {"k": 2}))
     assert found(A, "cls", {}, {"k": 2}) == []
+
+
+def test_a_carried_value_keeps_what_its_source_and_the_map_require() -> None:
+    """What the value read and what carries it require, and the base does not meet, is named on the
+    carried value (found 2026-12-31: (Z/2)^4 for q ≡ 1 mod 4 stood over every p-adic field)."""
+    A = real_atlas()
+    d = A.dom
+    items = (d.entries, d.tables, d.families, d.map_rules)
+    checked = 0
+    for c in A.candidates():
+        # a base rule or a map that changes the base reads where a requirement may be met
+        maps = [d.maps[m] for m in c.chain if m in d.maps]
+        if c.origin != "transport" or len(maps) != len(c.chain):
+            continue
+        if any(m.to_base != "same" for m in maps):
+            continue
+        for held in items:
+            for i in (c.root, c.origin_id):
+                if i and i in held:
+                    for b in c.bases:
+                        lost = set(A.unmet(held[i].base.requires, b))
+                        assert lost <= set(c.hypotheses), (i, b, c.pos)
+                        checked += bool(lost)
+    assert checked > 500

@@ -243,6 +243,10 @@ class Engine:
                 return False
         return True
 
+    def unmet(self, requires: Iterable[str], base: str) -> list[str]:
+        """Those of `requires` that the base does not meet by itself."""
+        return [r for r in requires if not self.satisfies(base, [r])]
+
     def atlas_bases(self, atlas_id: str) -> list[str]:
         a = self.dom.atlases.get(atlas_id)
         return list(a.bases) if a else []
@@ -1362,7 +1366,7 @@ class Engine:
                     r.from_base or "",
                     "carried to another base",
                 )
-                c.hypotheses = list(r.base.requires)
+                c.hypotheses = sorted(set(c.hypotheses) | set(r.base.requires))
                 out.append(c)
         return out
 
@@ -1498,7 +1502,14 @@ class Engine:
                         bases=[b],
                         specificity={b: app[b]},
                         techniques=used(r.techniques),
-                        hypotheses=list(r.base.requires),
+                        hypotheses=sorted(
+                            set(r.base.requires).union(
+                                *(
+                                    self.unmet(gv["cand"].hypotheses, b)
+                                    for gv in d["parts"]
+                                )
+                            )
+                        ),
                         note="the direct sum of the cells "
                         + " and ".join(
                             "("
@@ -1589,6 +1600,18 @@ class Engine:
         root = c.root or c.origin_id
         chain = (*c.chain, mid)
         start = c.trail or ((c.atlas, c.key, from_base),)
+        # What a value and what carries it require stays with it (SPEC §4.13): of a value read on its
+        # own base, what that base does not meet; of the map rule or entry, the same.
+        kept = (
+            list(c.hypotheses)
+            if c.origin == "transport"
+            else self.unmet(c.hypotheses, from_base)
+        )
+        by = self.dom.map_rules.get(prop["by"]) or self.dom.entries.get(
+            prop["by"]
+        )
+        if by:
+            kept += self.unmet(by.base.requires, from_base)
         same = level == "sheaf" and gv["plain"] == c.plain
         return Candidate(
             atlas=atlas_id,
@@ -1611,8 +1634,7 @@ class Engine:
             bases=bases,
             specificity=dict.fromkeys(bases, 0),
             techniques=list(c.techniques),
-            # a value a base rule carried keeps the hypotheses of the rule's target base (SPEC §4.13)
-            hypotheses=list(c.hypotheses) if c.origin == "transport" else [],
+            hypotheses=sorted(set(kept)),
             note=f"{how} from {root} along {', then '.join(chain)}",
             term=self.plain_term(str(gv["plain"])),
             # along an isomorphism after completion the value arrives completed (SPEC §4.10)

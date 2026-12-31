@@ -337,7 +337,17 @@ class Sequences:
         c: Candidate = self.A.carry(
             frm.gv, atlas, t, s, [base], seq.id, prop, base, how
         )
-        c.hypotheses = list(it.base.requires)
+        # with what the values read require and the base does not meet, the zeros' too
+        c.hypotheses = sorted(
+            set(c.hypotheses).union(
+                it.base.requires,
+                *(
+                    self.A.unmet(z.cand.hypotheses, base)
+                    for z in zeros
+                    if z.cand
+                ),
+            )
+        )
         yield c
 
     # ---- what it says about a cell without a value
