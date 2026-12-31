@@ -26,8 +26,6 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 - [ ] Decisions before `v1.0.0`, where `docs/DECISIONS.md` contradicts itself, the SPEC or the code:
   1. What does `v1.0.0` promise (section "Ideas, undecided")?
   2. The lines marked *(implementation)* there: confirm or change.
-- [ ] Four open decisions on Lean statements (`research/lean-plan.md` §2): 23 (the name `complete`), 26 (the form of the statement on
-  $\pi_1(\mathbb{P}^1)$), 27 (locators of `pi_1_0_of_s_2_1`), 31 (the characteristic map over ℂ and ℍ).
 - [ ] Lean statements that say less than their item (`research/lean-weaker-statements.md`): the faithful statements that need no new notion
   ($\theta_5$, the 2-primary parts, the image of $J$).
 - [ ] formal-conjectures (efforts `formal_conjectures_*`): contributing needs a Google CLA signed by Konrad and an issue first. Candidates: a referencing PR for `Millennium/Poincare.lean` (Behrens–Hill–Hopkins–Mahowald 2020, Isaksen–Wang–Xu 2023 as sources of `smooth_known_cases`); a new file for the Barratt–Mahowald exponents of odd spheres; the open stable stems as `@[question value]` items (ask on the #Formal-conjectures Zulip channel first whether they want value questions). Konrad talks to the maintainers of both first. Tau Ceti's roadmap job board could take "Toda's stable stems through 19, cell by cell" with atlas ids as the acceptance list.

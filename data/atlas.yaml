@@ -64361,6 +64361,7 @@ entries:
     citations:
       - {ref: Morel2012, locator: 'ms Thm 6.29(2) and (6.4)', note: central extension}
       - {ref: Morel2012, locator: ms Remark 6.31, note: never abelian}
+      - {ref: Morel2012, locator: 'ms Lemma 6.23 (p. 219) and Introduction, Definition 7 (p. 8)', note: 'the free strongly A¹-invariant sheaf of groups on a pointed sheaf of sets, and strong A¹-invariance'}
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     lean: {status: none}
     added: 2026-12-04

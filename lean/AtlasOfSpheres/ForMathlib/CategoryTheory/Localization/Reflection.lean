@@ -21,26 +21,26 @@ morphism `c` (`isReflection_iff_exists_corepresentableBy`), which is the form in
 localization or a completion of one object is given.
 
 The second notion is the class of objects that receive at most one morphism from every object
-satisfying a property `P` (`ObjectProperty.complete P`): the right orthogonal of `P`, stated
-without zero morphisms. A reflection to it is called a `P`-completion.
+satisfying a property `P` (`ObjectProperty.rightOrthogonal' P`): the right orthogonal of `P`, stated
+without zero morphisms. With zero morphisms it is Mathlib's `ObjectProperty.rightOrthogonal`
+(`rightOrthogonal'_eq_rightOrthogonal`).
 
-*Where the word "complete" fits.* In a stable setting, with `P` the acyclic objects of a
-homology theory (closed under all shifts), the orthogonal of `P` is the class of local objects,
-and for the homology theory of a Moore spectrum `𝟙/ℓ` these are the `ℓ`-complete objects. That
-is the use this file is written for. In other categories `complete P` is only the orthogonal and
-a `P`-completion only the reflection to it: in abelian groups, for `P` the groups on which `ℓ` is
-invertible, `ℤ` is in the orthogonal (it has no `ℓ`-divisible subgroup but `0`) and is not
-`ℓ`-adically complete, and its `P`-completion is the identity, not `ℤ ⟶ ℤ_ℓ`. Unstably the same
-happens (the circle and the `𝔽_p`-acyclic spaces): there a completion is a reflection to the local
-objects of a class of maps, `IsReflection` for `Q := W.isLocal`.
+*Local and complete objects.* In a stable setting, with `P` the acyclic objects of a homology theory
+(closed under all shifts), the right orthogonal of `P` is the class of local objects, and for the
+homology theory of a Moore spectrum `𝟙/ℓ` these are the `ℓ`-complete objects, and the reflection to
+them is the `ℓ`-completion. That is the use this file is written for; the words are used only
+there. In other categories the right orthogonal is no notion of completeness: in abelian groups,
+for `P` the groups on which `ℓ` is invertible, `ℤ` is in it (it has no `ℓ`-divisible subgroup but
+`0`) and is not `ℓ`-adically complete, and the reflection of `ℤ` is the identity, not `ℤ ⟶ ℤ_ℓ`.
+Unstably the same happens (the circle and the `𝔽_p`-acyclic spaces): there a completion is a
+reflection to the local objects of a class of maps, `IsReflection` for `Q := W.isLocal`.
 
 ## Main definitions
 
 * `ObjectProperty.IsReflection Q c`: the morphism `c : X ⟶ E` is a `Q`-reflection of `X`.
 * `ObjectProperty.Reflection Q X`: a `Q`-reflection of `X`, as data (the object and the map).
-* `ObjectProperty.complete P`: the objects that receive at most one morphism from every object
-  satisfying `P`.
-* `ObjectProperty.IsCompletion P c`: the morphism `c : X ⟶ E` is a reflection of `X` to them.
+* `ObjectProperty.rightOrthogonal' P`: the objects that receive at most one morphism from every
+  object satisfying `P`.
 
 ## Main results
 
@@ -55,13 +55,13 @@ objects of a class of maps, `IsReflection` for `Q := W.isLocal`.
   of `W ↦ (X ⟶ W)` on the objects satisfying `Q`*, in Mathlib's sense.
 * `ObjectProperty.isReflection_unit_app`: if the inclusion of the objects satisfying `Q` has a left
   adjoint, the unit of the adjunction is a reflection of every object.
-* `ObjectProperty.complete_iSup`, `ObjectProperty.complete_sup`: *an object is in the orthogonal
-  of a union of classes if and only if it is in the orthogonal of each.*
-* `ObjectProperty.complete_eq_rightOrthogonal`: in a category with zero morphisms `complete P` is
-  the right orthogonal of `P`.
-* `ObjectProperty.complete_obj_of_adjunction`: *a right adjoint whose left adjoint maps `P` into
-  `P'` maps the orthogonal of `P'` into the orthogonal of `P`.* With `IsReflection.desc` it gives
-  the map from the completion of an object into the right adjoint of a complete object, as a
+* `ObjectProperty.rightOrthogonal'_iSup`, `ObjectProperty.rightOrthogonal'_sup`: *an object is in
+  the orthogonal of a union of classes if and only if it is in the orthogonal of each.*
+* `ObjectProperty.rightOrthogonal'_eq_rightOrthogonal`: in a category with zero morphisms it is
+  Mathlib's right orthogonal of `P`.
+* `ObjectProperty.rightOrthogonal'_obj_of_adjunction`: *a right adjoint whose left adjoint maps `P`
+  into `P'` maps the orthogonal of `P'` into the orthogonal of `P`.* With `IsReflection.desc` it
+  gives the map from the completion of an object into the right adjoint of a complete object, as a
   realization of a completed sphere needs.
 
 ## What is used from Mathlib, and what does not fit
@@ -76,20 +76,19 @@ category) `StructuredArrow.IsUniversal`; its uniqueness is `CorepresentableBy.un
 bridge is `isReflection_iff_exists_corepresentableBy`, so that this file is a way to speak about
 the morphism `c`, not a second notion. For the unit of a reflective subcategory Mathlib has
 `ObjectProperty.isLocal_adj_unit_app`, used in `isReflection_unit_app`. In a category with zero
-morphisms `complete P` is Mathlib's `ObjectProperty.rightOrthogonal`.
+morphisms `rightOrthogonal' P` is Mathlib's `ObjectProperty.rightOrthogonal`.
 
-Two notions of Mathlib do not fit `complete P` in general. `rightOrthogonal` needs zero morphisms,
-which the categories this file is written for do not have in Lean (a localization of a category of
-spectra, with no additive structure formalized). `MorphismProperty.isLocal`, the local objects of
-a class of morphisms, expresses "exactly one morphism from `Z`" (as locality for a map from an
-initial object to `Z`), not "at most one"; the two agree when there are zero morphisms.
+Two notions of Mathlib do not fit `rightOrthogonal' P` in general. `rightOrthogonal` needs zero
+morphisms, which the categories this file is written for do not have in Lean (a localization of a
+category of spectra, with no additive structure formalized). `MorphismProperty.isLocal`, the local
+objects of a class of morphisms, expresses "exactly one morphism from `Z`" (as locality for a map
+from an initial object to `Z`), not "at most one"; the two agree when there are zero morphisms.
 
 ## Generality
 
 Any category; no limits, no additive or triangulated structure, no smallness. The statements hold
-in this generality; the word "complete" has its usual meaning only in the stable setting described
-above. Existence of reflections is not addressed: it needs hypotheses (a left adjoint of the
-inclusion, or Mathlib's small object argument in a locally presentable category).
+in this generality. Existence of reflections is not addressed: it needs hypotheses (a left adjoint
+of the inclusion, or Mathlib's small object argument in a locally presentable category).
 
 ## References
 
@@ -249,64 +248,62 @@ lemma isReflection_unit_app (Q : ObjectProperty C) {L : C ⥤ Q.FullSubcategory}
     (X : C) : Q.IsReflection (adj.unit.app X) :=
   ⟨(L.obj X).property, fun Z hZ ↦ isLocal_adj_unit_app adj X Z ⟨⟨Z, hZ⟩, rfl⟩⟩
 
-/-! ### Complete objects and completions -/
+/-! ### The right orthogonal without zero morphisms -/
 
 variable (P P' : ObjectProperty C)
 
 /-- *The objects that receive at most one morphism from every object satisfying `P`*: the right
-orthogonal of `P`, stated without zero morphisms. In a stable setting, for `P` the acyclic objects
-of a homology theory, these are the local objects, the complete ones for a Moore spectrum; in
-other categories the name says more than the definition (in abelian groups `ℤ` has the property
-for "`ℓ` acts invertibly"). -/
-def complete : ObjectProperty C := fun E ↦ ∀ ⦃Z : C⦄, P Z → Subsingleton (Z ⟶ E)
+orthogonal of `P`, stated without zero morphisms. With zero morphisms it is Mathlib's
+`ObjectProperty.rightOrthogonal` (`rightOrthogonal'_eq_rightOrthogonal`). In a stable setting, for
+`P` the acyclic objects of a homology theory, these are the local objects. -/
+def rightOrthogonal' : ObjectProperty C := fun E ↦ ∀ ⦃Z : C⦄, P Z → Subsingleton (Z ⟶ E)
 
-/-- An object is `P`-complete if it receives at most one morphism from every object satisfying
-`P`. -/
-lemma complete_iff (E : C) : P.complete E ↔ ∀ ⦃Z : C⦄, P Z → Subsingleton (Z ⟶ E) := Iff.rfl
+/-- An object is in the right orthogonal of `P` if and only if it receives at most one morphism from
+every object satisfying `P`. -/
+lemma rightOrthogonal'_iff (E : C) :
+    P.rightOrthogonal' E ↔ ∀ ⦃Z : C⦄, P Z → Subsingleton (Z ⟶ E) := Iff.rfl
 
-/-- A larger property has fewer complete objects. -/
-lemma antitone_complete : Antitone (complete (C := C)) :=
+/-- A larger property has a smaller right orthogonal. -/
+lemma antitone_rightOrthogonal' : Antitone (rightOrthogonal' (C := C)) :=
   fun _ _ h _ hE _ hZ ↦ hE (h _ hZ)
 
-/-- *An object is complete for a union of properties if and only if it is complete for each.* -/
-theorem complete_iSup {ι : Sort*} (P : ι → ObjectProperty C) :
-    (⨆ i, P i).complete = ⨅ i, (P i).complete := by
+/-- *An object is in the right orthogonal of a union of properties if and only if it is in that of
+each.* -/
+theorem rightOrthogonal'_iSup {ι : Sort*} (P : ι → ObjectProperty C) :
+    (⨆ i, P i).rightOrthogonal' = ⨅ i, (P i).rightOrthogonal' := by
   ext E
-  simp only [complete_iff, iSup_apply, iSup_Prop_eq, iInf_apply, iInf_Prop_eq]
+  simp only [rightOrthogonal'_iff, iSup_apply, iSup_Prop_eq, iInf_apply, iInf_Prop_eq]
   exact ⟨fun h i _ hZ ↦ h ⟨i, hZ⟩, fun h _ ⟨i, hZ⟩ ↦ h i hZ⟩
 
-/-- *An object is complete for `P ⊔ P'` if and only if it is complete for `P` and for `P'`.* -/
-theorem complete_sup : (P ⊔ P').complete = P.complete ⊓ P'.complete := by
+/-- *The right orthogonal of `P ⊔ P'` is the meet of those of `P` and of `P'`.* -/
+theorem rightOrthogonal'_sup :
+    (P ⊔ P').rightOrthogonal' = P.rightOrthogonal' ⊓ P'.rightOrthogonal' := by
   ext E
   exact ⟨fun h ↦ ⟨fun _ hZ ↦ h (Or.inl hZ), fun _ hZ ↦ h (Or.inr hZ)⟩,
     fun h _ hZ ↦ hZ.elim (fun hZ ↦ h.1 hZ) fun hZ ↦ h.2 hZ⟩
 
-/-- The property of being `P`-complete is closed under isomorphisms. -/
-instance : P.complete.IsClosedUnderIsomorphisms where
+/-- The right orthogonal is closed under isomorphisms. -/
+instance : P.rightOrthogonal'.IsClosedUnderIsomorphisms where
   of_iso e h _ hZ :=
     have := h hZ
     ⟨fun f g ↦ (cancel_mono e.inv).1 (Subsingleton.elim (f ≫ e.inv) (g ≫ e.inv))⟩
 
 /-- *A right adjoint whose left adjoint maps `P` into `P'` maps the orthogonal of `P'` into the
 orthogonal of `P`*: maps `Z ⟶ R E` are maps `L Z ⟶ E`. -/
-lemma complete_obj_of_adjunction {D : Type*} [Category D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
-    {P' : ObjectProperty D} (hP : ∀ ⦃Z : C⦄, P Z → P' (L.obj Z)) {E : D} (hE : P'.complete E) :
-    P.complete (R.obj E) := fun Z hZ ↦
+lemma rightOrthogonal'_obj_of_adjunction {D : Type*} [Category D] {L : C ⥤ D} {R : D ⥤ C}
+    (adj : L ⊣ R) {P' : ObjectProperty D} (hP : ∀ ⦃Z : C⦄, P Z → P' (L.obj Z)) {E : D}
+    (hE : P'.rightOrthogonal' E) :
+    P.rightOrthogonal' (R.obj E) := fun Z hZ ↦
   have := hE (hP hZ)
   (adj.homEquiv Z E).symm.subsingleton
 
-/-- In a category with zero morphisms the `P`-complete objects are the right orthogonal of `P`:
-the objects to which every morphism from an object satisfying `P` is zero. -/
-lemma complete_eq_rightOrthogonal [HasZeroMorphisms C] : P.complete = P.rightOrthogonal := by
+/-- In a category with zero morphisms `rightOrthogonal'` is Mathlib's right orthogonal of `P`: the
+objects to which every morphism from an object satisfying `P` is zero. -/
+lemma rightOrthogonal'_eq_rightOrthogonal [HasZeroMorphisms C] :
+    P.rightOrthogonal' = P.rightOrthogonal := by
   ext E
   exact ⟨fun h _ f hZ ↦ (h hZ).elim f 0,
     fun h _ hZ ↦ ⟨fun f g ↦ (h f hZ).trans (h g hZ).symm⟩⟩
-
-/-- *A `P`-completion of `X`*: a morphism `c : X ⟶ E` to an object of `P.complete` through which
-every morphism from `X` to such an object factors in exactly one way; a reflection of `X` to
-`P.complete`. A completion in the usual sense where `P.complete` is the class of complete objects
-(see `complete`). -/
-abbrev IsCompletion {X E : C} (c : X ⟶ E) : Prop := P.complete.IsReflection c
 
 end ObjectProperty
 
