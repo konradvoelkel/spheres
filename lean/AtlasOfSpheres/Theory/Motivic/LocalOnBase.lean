@@ -126,11 +126,11 @@ lemma mem_somePart {l : List (PtsFun G)} {a : PtsFun G} (ha : a ∈ l) (V x)
 end PtsFun
 
 open PtsFun in
-/-- *Locality on the base*, relative to a part `P`. -/
-theorem isA1Equiv_restr_of_list (H : NisnevichLocal S) {F G : Pts S} (f : F ⟶ G)
-    (l : List (PtsFun G)) (h : ∀ a ∈ l, ∀ P : Part G, (∀ V x, P.mem V x → a.unitPart.mem V x) →
-      IsA1Equiv (dis.map (Part.restr f P))) (P : Part G) :
-    IsA1Equiv (dis.map (Part.restr f (P.inter (somePart l)))) := by
+/-- *Locality on a base* `T`, relative to a part `P`. -/
+theorem isA1Equiv_restr_of_list (H : NisnevichLocal S) {F G T : Pts S} (f : F ⟶ G) (q : G ⟶ T)
+    (l : List (PtsFun T)) (h : ∀ a ∈ l, ∀ P : Part T, (∀ V x, P.mem V x → a.unitPart.mem V x) →
+      IsA1Equiv (dis.map (Part.restr f (P.comap q)))) (P : Part T) :
+    IsA1Equiv (dis.map (Part.restr f ((P.inter (somePart l)).comap q))) := by
   induction l with
   | nil =>
     refine H _ ⟨fun V x y _ ↦ ⟨⊥, ?_, fun _ _ h ↦ h.elim⟩, fun V y ↦ ⟨⊥, ?_, fun _ _ h ↦ h.elim⟩⟩
@@ -140,76 +140,86 @@ theorem isA1Equiv_restr_of_list (H : NisnevichLocal S) {F G : Pts S} (f : F ⟶ 
         (fun p ↦ by obtain ⟨a, ha, -⟩ := y.2.2 p; cases ha) _ fun _ _ i ↦ i.elim
   | cons a l ih =>
     -- the part of the longer list is covered by `a ≠ 0` and the part of `l`
-    let B : Part G := P.inter a.unitPart
-    let C : Part G := P.inter (somePart l)
-    let Y : Part G := P.inter (somePart (a :: l))
+    let B : Part T := P.inter a.unitPart
+    let C : Part T := P.inter (somePart l)
+    let Y : Part T := P.inter (somePart (a :: l))
     have hB : ∀ V x, B.mem V x → Y.mem V x := fun V x k ↦
       ⟨k.1, mem_somePart List.mem_cons_self V x k.2⟩
     have hC : ∀ V x, C.mem V x → Y.mem V x := fun V x k ↦ ⟨k.1, fun p ↦ by
       obtain ⟨b, hb, hp⟩ := k.2 p
       exact ⟨b, List.mem_cons_of_mem _ hb, hp⟩⟩
-    have hY : ∀ (V : SmFtSite S) (x : G.obj (op V)), Y.mem _ x → ∃ T : Sieve V, NisCover T ∧
-        ∀ ⦃W⦄ (g : W ⟶ V), T g → B.mem _ (G.map g.op x) ∨ C.mem _ (G.map g.op x) := by
+    have hY : ∀ (V : SmFtSite S) (x : T.obj (op V)), Y.mem _ x → ∃ Z : Sieve V, NisCover Z ∧
+        ∀ ⦃W⦄ (g : W ⟶ V), Z g → B.mem _ (T.map g.op x) ∨ C.mem _ (T.map g.op x) := by
       intro V x k
-      let T : Sieve V :=
-        { arrows := fun W g ↦ B.mem _ (G.map g.op x) ∨ C.mem _ (G.map g.op x)
+      let Z : Sieve V :=
+        { arrows := fun W g ↦ B.mem _ (T.map g.op x) ∨ C.mem _ (T.map g.op x)
           downward_closed := by
             intro W Z g hg h
             rw [op_comp, Functor.map_comp_apply]
             exact hg.imp (B.map _ _) (C.map _ _) }
-      refine ⟨T, ?_, fun W g hg ↦ hg⟩
-      refine nisCover_of_isUnit (ι := {b // b ∈ a :: l}) (fun b ↦ b.1.val V x) (fun p ↦ ?_) T
+      refine ⟨Z, ?_, fun W g hg ↦ hg⟩
+      refine nisCover_of_isUnit (ι := {b // b ∈ a :: l}) (fun b ↦ b.1.val V x) (fun p ↦ ?_) Z
         fun W g b hb ↦ ?_
       · obtain ⟨b, hb, hp⟩ := k.2 p
         exact ⟨⟨b, hb⟩, hp⟩
-      · have u : b.1.unitPart.mem _ (G.map g.op x) := by
+      · have u : b.1.unitPart.mem _ (T.map g.op x) := by
           change IsUnit (b.1.val W _)
           rw [b.1.map]
           exact hb
         rcases List.mem_cons.1 b.2 with e | hl
         · exact .inl ⟨P.map _ _ k.1, by rw [← e]; exact u⟩
         · exact .inr ⟨P.map _ _ k.1, mem_somePart hl _ _ u⟩
-    have sq := Part.locSquare hB hC hY
-    have sq' := Part.locSquare (P := B.comap f) (Q := C.comap f) (R := Y.comap f)
-      (fun V x ↦ hB V _) (fun V x ↦ hC V _) fun V x k ↦ by
-        obtain ⟨T, hT, t⟩ := hY V (f.app _ x) k
-        refine ⟨T, hT, fun W g hg ↦ ?_⟩
-        have e : f.app _ (F.map g.op x) = G.map g.op (f.app _ x) := NatTrans.naturality_apply f _ _
-        change B.mem _ (f.app _ _) ∨ C.mem _ (f.app _ _)
+    have key {E : Pts S} (t : E ⟶ T) := Part.locSquare (P := B.comap t) (Q := C.comap t)
+      (R := Y.comap t) (fun V x ↦ hB V _) (fun V x ↦ hC V _) fun V x k ↦ by
+        obtain ⟨Z, hZ, z⟩ := hY V (t.app _ x) k
+        refine ⟨Z, hZ, fun W g hg ↦ ?_⟩
+        have e : t.app _ (E.map g.op x) = T.map g.op (t.app _ x) := NatTrans.naturality_apply t _ _
+        change B.mem _ (t.app _ _) ∨ C.mem _ (t.app _ _)
         rw [e]
-        exact t g hg
-    exact isA1Equiv_of_locSquare H sq' sq
-      (a := Part.restr f (B.inter C)) (b := Part.restr f B) (c := Part.restr f C)
+        exact z g hg
+    exact isA1Equiv_of_locSquare H (key (f ≫ q)) (key q)
+      (a := Part.restr f ((B.inter C).comap q)) (b := Part.restr f (B.comap q))
+      (c := Part.restr f (C.comap q))
       (h a List.mem_cons_self _ fun V x k ↦ k.1.2)
       (h a List.mem_cons_self _ fun V x k ↦ k.2)
       (ih fun b hb ↦ h b (List.mem_cons_of_mem _ hb)) rfl rfl rfl rfl
 
 open PtsFun in
-/-- *Locality on the base*: if at every point of `G` one of the functions is invertible, and `f` is
-an A¹-equivalence over every part of `G` where one of them is invertible, then `f` is one. -/
-theorem isA1Equiv_of_local (H : NisnevichLocal S) {F G : Pts S} (f : F ⟶ G)
-    (l : List (PtsFun G)) (hl : ∀ V x, (somePart l).mem V x)
-    (h : ∀ a ∈ l, ∀ P : Part G, (∀ V x, P.mem V x → a.unitPart.mem V x) →
-      IsA1Equiv (dis.map (Part.restr f P))) : IsA1Equiv (dis.map f) := by
-  let P : Part G := ⟨fun _ _ ↦ True, fun _ _ _ ↦ trivial⟩
-  have k := isA1Equiv_restr_of_list H f l h P
-  let i : F ⟶ ((P.inter (somePart l)).comap f).pts :=
+/-- *Locality on a base*: let `f : F ⟶ G` be a map over `T`. If at every point of `T` one of the
+functions is invertible, and `f` is an A¹-equivalence over every part of `T` where one of them is
+invertible, then `f` is one. -/
+theorem isA1Equiv_of_local_over (H : NisnevichLocal S) {F G T : Pts S} (f : F ⟶ G) (q : G ⟶ T)
+    (l : List (PtsFun T)) (hl : ∀ V x, (somePart l).mem V x)
+    (h : ∀ a ∈ l, ∀ P : Part T, (∀ V x, P.mem V x → a.unitPart.mem V x) →
+      IsA1Equiv (dis.map (Part.restr f (P.comap q)))) : IsA1Equiv (dis.map f) := by
+  let P : Part T := ⟨fun _ _ ↦ True, fun _ _ _ ↦ trivial⟩
+  let R : Part G := (P.inter (somePart l)).comap q
+  have k : IsA1Equiv (dis.map (Part.restr f R)) := isA1Equiv_restr_of_list H f q l h P
+  let i : F ⟶ (R.comap f).pts :=
     { app := fun V ↦ TypeCat.ofHom fun x ↦ ⟨x, trivial, hl V _⟩
       naturality := fun _ _ _ ↦ rfl }
-  let i' : ((P.inter (somePart l)).comap f).pts ⟶ F :=
+  let i' : (R.comap f).pts ⟶ F :=
     { app := fun V ↦ TypeCat.ofHom fun x ↦ x.1
       naturality := fun _ _ _ ↦ rfl }
-  let j : G ⟶ (P.inter (somePart l)).pts :=
+  let j : G ⟶ R.pts :=
     { app := fun V ↦ TypeCat.ofHom fun x ↦ ⟨x, trivial, hl V _⟩
       naturality := fun _ _ _ ↦ rfl }
-  let j' : (P.inter (somePart l)).pts ⟶ G :=
+  let j' : R.pts ⟶ G :=
     { app := fun V ↦ TypeCat.ofHom fun x ↦ x.1
       naturality := fun _ _ _ ↦ rfl }
   have hi : IsIso i := ⟨i', rfl, rfl⟩
   have hj : IsIso j' := ⟨j, rfl, rfl⟩
-  have e : f = i ≫ Part.restr f (P.inter (somePart l)) ≫ j' := rfl
+  have e : f = i ≫ Part.restr f R ≫ j' := rfl
   rw [e, Functor.map_comp, Functor.map_comp]
   exact (isA1Equiv_of_isIso _).comp (k.comp (isA1Equiv_of_isIso _))
+
+open PtsFun in
+/-- *Locality on the target.* -/
+theorem isA1Equiv_of_local (H : NisnevichLocal S) {F G : Pts S} (f : F ⟶ G)
+    (l : List (PtsFun G)) (hl : ∀ V x, (somePart l).mem V x)
+    (h : ∀ a ∈ l, ∀ P : Part G, (∀ V x, P.mem V x → a.unitPart.mem V x) →
+      IsA1Equiv (dis.map (Part.restr f P))) : IsA1Equiv (dis.map f) :=
+  isA1Equiv_of_local_over H f (𝟙 G) l hl h
 
 end AtlasOfSpheres
 
