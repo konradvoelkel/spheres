@@ -75,7 +75,8 @@ type Partition = tuple[int, ...]
 type Matrix = tuple[int, ...]  # the images of the basis, as bit sets
 # ("K" or "D", j, filtration of the class, bound); see `CellState`
 type Key = tuple[str, int, int, int]
-type Rows = Mapping[int, tuple[int, Matrix]]  # f -> dimension, h0
+# f -> dimension, h0; None: h0 is not known there, so it says nothing
+type Rows = Mapping[int, tuple[int, Matrix | None]]
 
 NEVER = 99  # the filtration of 0
 MANY = 51  # more than any other filtration here
@@ -204,7 +205,7 @@ class State:
     def full(self, f: int) -> int:
         return (1 << (1 << self.rows[f][0])) - 1
 
-    def h0(self, f: int) -> Matrix:
+    def h0(self, f: int) -> Matrix | None:
         d, h = self.rows[f]
         return h if f + 1 in self.rows else (0,) * d
 
@@ -212,7 +213,7 @@ class State:
         for f in self.fs:
             for j in range(1, self.top + 1):
                 power = self._power(f, j)
-                kernel = preimage(power, 1)
+                kernel = self.full(f) if power is None else preimage(power, 1)
                 for g in self.ends:
                     if g <= f:
                         continue
@@ -220,24 +221,29 @@ class State:
                     self.low[key] = self.high[key] = self.full(f)
                     if g > f + j:
                         self.high[key] = kernel
-                        self.low[key] = kernel if g == self.up(f + j + 1) else 1
+                        known = power is not None and g == self.up(f + j + 1)
+                        self.low[key] = kernel if known else 1
                 for g in self.fs:
                     if g <= f:
                         continue
                     key = ("D", j, g, f)
                     self.low[key] = 1
                     self.high[key] = 1 if g < f + j else self.full(g)
-                    if g == f + j:
+                    if g == f + j and power is not None:
                         self.low[key] = self.high[key] = image(
                             power, self.full(f)
                         )
 
-    def _power(self, f: int, j: int) -> Matrix:
+    def _power(self, f: int, j: int) -> Matrix | None:
+        """h0^j on E^f, or None if a step is not known."""
         out = tuple(1 << i for i in range(self.rows[f][0]))
         for i in range(j):
             if f + i not in self.rows:
                 return (0,) * len(out)
-            out = tuple(times(self.h0(f + i), v) for v in out)
+            step = self.h0(f + i)
+            if step is None:
+                return None
+            out = tuple(times(step, v) for v in out)
         return out
 
     def lower(self, key: Key) -> int:
@@ -322,11 +328,11 @@ class State:
                 after = self.up(g + 1)
                 if g > f:
                     yield ("K", j, f, g), None, ("K", j + 1, f, after)
-                    if f + 1 in self.rows and g > f + 1:
+                    if h0 is not None and f + 1 in self.rows and g > f + 1:
                         yield ("K", j + 1, f, g), h0, ("K", j, f + 1, g)
                 if g < f:
                     yield ("D", j + 1, f, g), None, ("D", j, f, after)
-                    if f + 1 in self.rows:
+                    if h0 is not None and f + 1 in self.rows:
                         yield ("D", j, f, g), h0, ("D", j + 1, f + 1, g)
 
     def _balance(self, terms: Sequence[tuple[Key, int]], total: int) -> None:
@@ -892,6 +898,10 @@ class Maps:
     def _compositions(self) -> None:
         reps = self.a.reps
         self.h0: dict[Tri, Matrix] = {}
+        # y with a product y∘h0 that the tables do not give: not zero, unknown
+        self.unknown_h0: set[Tri] = {
+            y for y in reps if (y[0] + y[1], 0, 1) not in reps and self._raises(y)
+        }
         for (y, z), table in self.a.products().items():
             t = (y[0], y[1] + z[1], y[2] + z[2])
             if t not in reps:
@@ -906,12 +916,24 @@ class Maps:
                     (self._left(y, i), z) for i in range(len(rows))
                 }
                 self.unclear.add(y)
+                if z[1] == 0 and z[2] == 1:
+                    self.unknown_h0.add(y)
                 continue
             if z[1] == 0:
                 if z[2] == 1 and rows:
                     self.h0[y] = tuple(row[0] for row in rows)
             elif self._inside(y) and self._inside(z) and t[0] <= t[1] + 2:
                 self._composition(y, z, t, rows)
+
+    def _raises(self, y: Tri) -> bool:
+        """There is a class that h0 y could be."""
+        return bool(self.a.reps.get((y[0], y[1], y[2] + 1)))
+
+    def h0_of(self, t: Tri, dimension: int) -> Matrix | None:
+        """The row of a page: h0 on t, zero if no product is listed."""
+        if t in self.unknown_h0:
+            return None
+        return self.h0.get(t, (0,) * dimension)
 
     def _product(
         self, t: Tri, table: Mapping[tuple[int, int], int], v: int, w: int
@@ -1715,7 +1737,7 @@ def run(
             and not infinite(c)
             and c not in out
         ):
-            pages[c][t[2]] = len(v), maps.h0.get(t, (0,) * len(v))
+            pages[c][t[2]] = len(v), maps.h0_of(t, len(v))
     used = [
         m
         for m in maps.maps
