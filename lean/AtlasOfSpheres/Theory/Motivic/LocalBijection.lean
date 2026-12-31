@@ -138,7 +138,8 @@ lemma isPushout_dis {A B C P : Pts S} {i : A ⟶ B} {q : A ⟶ C} {l : B ⟶ P} 
 
 lemma mono_dis {A B : Pts S} {i : A ⟶ B} (h : ∀ V, Function.Injective (i.app V)) (V) :
     Mono ((dis.map i).app V) := by
-  have (n : SimplexCategoryᵒᵖ) : Mono (((dis.map i).app V).app n) := (mono_iff_injective (i.app V)).2 (h V)
+  have (n : SimplexCategoryᵒᵖ) : Mono (((dis.map i).app V).app n) :=
+    (mono_iff_injective (i.app V)).2 (h V)
   exact NatTrans.mono_of_mono_app _
 
 /-- *Gluing*: a map between two locally cocartesian squares is an A¹-equivalence if it is one on

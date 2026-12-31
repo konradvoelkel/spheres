@@ -191,7 +191,8 @@ theorem isA1Equiv_of_lineRetract {F G : Pts S} (i : F ⟶ G) (r : G ⟶ F) (hr :
   have h : IsA1Equiv (dis.map r ≫ dis.map i) := by
     rw [← Functor.map_comp, ← h₀, isA1Equiv_homotopy_iff H 0 1, h₁]
     exact isA1Equiv_of_isIso _
-  have hr' : dis.map i ≫ dis.map r = 𝟙 _ := by rw [← Functor.map_comp, hr, CategoryTheory.Functor.map_id]
+  have hr' : dis.map i ≫ dis.map r = 𝟙 _ := by rw [← Functor.map_comp, hr,
+    CategoryTheory.Functor.map_id]
   have k : IsA1Equiv (dis.map r) := fun V ↦ by
     have a := h V
     have b := isA1Equiv_of_isIso (𝟙 (dis.obj F)) V
