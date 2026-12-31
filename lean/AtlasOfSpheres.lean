@@ -262,6 +262,9 @@ import AtlasOfSpheres.Theory.Motivic.MotivicTrivialFibration
 import AtlasOfSpheres.Theory.Motivic.MotivicWeakComparison
 import AtlasOfSpheres.Theory.Motivic.MotivicLeftProper
 import AtlasOfSpheres.Theory.Motivic.MotivicExcision
+import AtlasOfSpheres.Theory.Motivic.A1PiEquivalence
+import AtlasOfSpheres.Theory.Motivic.JoinSmash
+import AtlasOfSpheres.Theory.Motivic.PuncturedPlane
 import AtlasOfSpheres.Theory.Motivic.MotivicFibrantCoproduct
 import AtlasOfSpheres.Theory.Motivic.AffinePoints
 import AtlasOfSpheres.Theory.Motivic.MotivicMayerVietoris
