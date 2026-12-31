@@ -155,7 +155,17 @@ In the other cells the targets are nonzero in the stable stem, except these. Und
 
 **Two readings.** The second reader wrote own programs, found all groups again, and repaired two steps (the bracket with $\kappa$; the class of order 2 in the stem 71). In three places of a list of two candidates, which is not in the atlas, it found the order wrong by a factor 2.
 
-**Open next to this.** (The classes $p_1$ (70) and $x_1$ (79) lift to $S^{57}$ and $S^{62}$, so to all larger spheres: §16 and §19.) The classes $h_2h_4h_6$ (81), $gh_6+h_2e_2$ (83), $h_1f_2$ (85) and $h_1^2c_3$ (87): does each lift to the spheres with $s-n\le12$? A second source for $\theta_5$ on $S^{55}$ and $S^{56}$.
+**Open next to this: closed (2026-12-31).** (The classes $p_1$ (70) and $x_1$ (79) lift to $S^{57}$ and $S^{62}$, so to all larger spheres: §16 and §19.) The classes $gh_6+h_2e_2$ (83), $h_1f_2$ (85) and $h_1^2c_3$ (87) go to 0 in the $K(1)$-local sphere, so §12 lifts them for $s-n\le12$; its table has the groups. $h_2h_4h_6$ (81) and $\theta_5$ are below.
+
+**$\theta_5$ comes from $S^{55}$, and $h_2h_4h_6$ from $S^{69}$** (ours). Notation: $\Lambda$ the lambda algebra, $\Lambda(n)$ the admissible words with first index below $n$ ($E_2$ for $S^n$), and $0\to\Lambda(n)\to\Lambda\to\Lambda/\Lambda(n)\to0$, the quotient being $E_1$ for $P_n$ with the filtration lowered by one. The obstruction to lifting a permanent stable $x$ is $J(x)\in\pi^s_s(P_n)$; if $x$ is detected by a word of $\Lambda(n)$, then $J(x)$ has a higher filtration than usual, and a class $c$ of $\mathrm{Ext}(P_n)$ that detects $J(x)$ has boundary detected by the differential of that word in the spectral sequence of $S^n$ (geometric boundary theorem, used without reading a source for this note). The homologies were computed with `scripts/stems/metastable_groups.py`; the differentials of composites with the Leibniz rule of §25.
+
+- $\theta_5$, $n=55$. $h_5^2=\lambda_{31}\lambda_{31}$ lies in $\Lambda(32)$. In stem 62 the homology of $\Lambda/\Lambda(55)$ above the filtration of $h_5^2$ is one class, $c$ of length 3 with leading word $(56,3,3)$. Its boundary is not 0 in $\mathrm{Ext}$ of $\Lambda(55)$. But $d_2(h_5\circ h_5)=d_2h_5\circ h_5+h_5\circ d_2h_5$ with $d_2h_5=h_0h_4^2$ is a boundary in $\Lambda(n)$ for $n\ge48$, and no other class can hit the boundary of $c$. So $J(\theta_5)\ne c$, hence $J(\theta_5)=0$. This agrees with what Baer's page shows (table `metastable_groups_stems_61_67`).
+- $h_2h_4h_6$, $n=69$. The composite $\lambda_{63}\lambda_{15}\lambda_3$ lies in $\Lambda(64)$. In stem 81 the homology of $\Lambda/\Lambda(69)$ above filtration 3 is one class $c$ of length 4, leading word $(72,3,3,3)$, with boundary not 0. The differential $d_2(h_2\circ h_4\circ h_6)$, from $d_2h_4=h_0h_3^2$ and $d_2h_6=h_0h_5^2$, is 0 in $\mathrm{Ext}$ of $\Lambda(69)$, and nothing else can hit the boundary of $c$. So $\{h_2h_4h_6\}$ lifts to $S^{69}$.
+- The other classes of $\pi^s_{81}$ have filtration at least 7 and lie above everything in $\mathrm{Ext}(P_{69})$ in that stem. In $\pi^s_{82}$, $h_6c_1$ (filtration 4) is born on $S^{64}$, so its obstruction has filtration at least 5, where $\mathrm{Ext}(P_{69})$ is 0 in stem 82; the rest have filtration at least 6. So all of $\pi^s_{81}$ and $\pi^s_{82}$ lift to $S^{69}$.
+
+**The groups.** $0\to K\to\pi_{n+81}(S^n)\to\pi^s_{81}\to0$ at 2 for $n\ge69$, with $K=\pi^s_{82}(P_n)$, which is $8$, $8$, $(8,2)$, $(8,2,2)$ for $n=69,\dots,72$ (also Table 4.1 of Mahowald's memoir). It splits on $S^{69}$: a lift of $\{h_2h_4h_6\}$, of order 8, can be chosen with $8x=0$, because $8x$ has filtration at least 6 and $K$ lies in lower filtration. So $\pi_{150}(S^{69})$ to $\pi_{153}(S^{72})$ are the four cells added to `metastable_groups_stems_69_87`, the odd primes as in §9. Mahowald's Table 4.3 states these up to an alternative that it leaves undecided (whether $\pi^s_{82}$ maps to 0 in $\pi^s_{82}(P_n)$); we count them as worked out from the literature.
+
+A second reader (another instance of Claude), given the claims and not the route, found the same, with the obstruction argument above. Not compared: the stable stems 81 and 82 with the paper of Isaksen, Wang and Xu (taken from the atlas).
 
 ## 10. All spheres at once, stems 33 to 50 (2026-12-27)
 
@@ -242,7 +252,7 @@ The orders are in Baer's ranges. Five of the first eleven are settled by a progr
 
 ## 12. An obstruction that vanishes after K(1)-localization (2026-12-27)
 
-56 more integral groups in the stems 69 to 87, table `metastable_groups_stems_69_87`. Ours and unrefereed. Notation of §9: $s=n+k$, $K$ is the part that dies stably, and everything is at 2.
+56 more integral groups in the stems 69 to 87 (and four in the stem 81 added later, §9), table `metastable_groups_stems_69_87`. Ours and unrefereed. Notation of §9: $s=n+k$, $K$ is the part that dies stably, and everything is at 2.
 
 **Theorem.** Let $s\ge1$, let $x\in\pi^s_s$ go to $0$ in $\pi_sL_{K(1)}\mathbb{S}$, and let $\varphi\colon\pi^s_s\to\pi^s_s(P_n)$ be the obstruction to a lift to $S^n$. Then $\varphi(x)$ goes to $0$ in $\pi_sL_{K(1)}P_n$.
 
