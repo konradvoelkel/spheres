@@ -86,7 +86,11 @@ def test_the_twelve_narrowed_orders() -> None:
 
     # (8, 44) was left between 2^3 and 2^4; its group has order 2^4
     assert got.pop((8, 44)) == (3, 4) and settled.pop((8, 44)) == (4, 4)
-    assert got == settled | orders("baer_orders_narrowed_stems_36_50")
+    narrowed_orders = orders("baer_orders_narrowed_stems_36_50")
+    # pi_55(S^6) is sharper than this counting: our own pages fix it at its
+    # lower end (proofs/unstable-groups.md, 29)
+    assert got[6, 55] == (10, 12) and narrowed_orders.pop((6, 55)) == (10, 10)
+    assert got == settled | narrowed_orders | {(6, 55): (10, 12)}
     for key, (lo, hi) in got.items():
         assert (lo, hi) != e[key]
     # each note names Baer's range
