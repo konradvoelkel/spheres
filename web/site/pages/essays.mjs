@@ -99,7 +99,7 @@ const vars = {
   },
   op2lean: {
     html: REPO
-      ? `<a href="${REPO}/blob/main/lean/AtlasOfSpheres/Theory/Motivic/OctonionicPlaneCells.lean">proved in Lean</a>`
+      ? `<a href="${REPO}/blob/main/lean/AtlasOfSpheres/Theory/Motivic/OctonionicHopf.lean">proved in Lean</a>`
       : "proved in Lean",
   },
   signedpoints: { html: signedPoints() },

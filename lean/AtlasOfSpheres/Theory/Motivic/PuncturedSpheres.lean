@@ -241,7 +241,7 @@ theorem ptA1Iso_step : PtA1Iso (ptSpace (nz S (n + 1))) (suspSmash (nz S n) (gmP
     simp
   · exact Subtype.ext ((nz S (n + 1)).map g).map_point
 
-/-! ### The induction -/
+/-! ## The induction -/
 
 variable {S} in
 /-- The coordinate of a point of `𝔸¹ ∖ 0` is invertible. -/

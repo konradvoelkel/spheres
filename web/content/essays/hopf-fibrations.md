@@ -228,12 +228,13 @@ where $\sigma$ is the Hopf map $(a,b)\mapsto(N(a),N(b),a\bar b)$ of the split oc
 
 So besides a point the plane has two motivic cells, of bidegree $(8,4)$ and $(16,8)$. The first is a smooth affine quadric in the plane, the octonionic line. **The proof is Claude's.** Further instances of Claude were asked to refute it, but no mathematician has read it. It uses real and complex points, and so does not cover characteristic $p$.
 
-How the plane is glued is {{op2lean}} over any base scheme $S$, so also over $\operatorname{Spec}(\mathbb{Z})$ and in characteristic $p$, and without a suspension. The plane is given there by equations, as the elements of rank one and trace one in the split Albert algebra. Then
+The same cofibre sequence is {{op2lean}} over any base scheme $S$, so also over $\operatorname{Spec}(\mathbb{Z})$ and in characteristic $p$, and without a suspension. The plane is given there by equations, as the elements of rank one and trace one in the split Albert algebra. Then
 
-- the inclusion of the octonionic line, a split quadric, into the complement of a closed subscheme, the pole, is an $\mathbb{A}^1$-equivalence;
-- the plane is the homotopy pushout of an explicit $\mathbb{A}^8$ and that complement, along $\mathbb{A}^8\smallsetminus0$, and this $\mathbb{A}^8$ contracts to its origin.
+- $\mathbb{A}^8\smallsetminus0$ is the motivic sphere $S^{15,8}$ and the octonionic line, a split quadric, is $S^{8,4}$, by chains of pointed $\mathbb{A}^1$-equivalences;
+- the inclusion of the line into the complement of a closed subscheme, the pole, is an $\mathbb{A}^1$-equivalence, and the plane is the homotopy pushout of an explicit $\mathbb{A}^8$ and that complement, along $\mathbb{A}^8\smallsetminus0$;
+- the attaching map is homotopic to the Hopf map $(u,v)\mapsto(\overline{uv},-N(v))$ from the quadric $N(u)+N(v)=1$ to the quadric $N(x)=-z(1+z)$, by an explicit polynomial formula. So the plane is the homotopy cofibre of this map.
 
-Lean does not show that the line and $\mathbb{A}^8\smallsetminus0$ are the motivic spheres $S^{8,4}$ and $S^{15,8}$, that the attaching map is the Hopf map, or that the plane given by these equations is $F_4/\operatorname{Spin}_9$ over $S$. The statement and the proof were written by Claude; other instances of Claude read the statement and looked for errors in the last step, and found none. No mathematician has read it.
+This Hopf map is written with $\overline{uv}$ where the formula above has $a\bar b$. Lean does not compare orientations: which element the map is between the two spheres depends on how the quadrics are identified with them, the cofibre does not. Lean also does not show that the plane given by these equations is $F_4/\operatorname{Spin}_9$ over $S$. The statement and the proof were written by Claude; other instances of Claude looked for errors and found none in the mathematics. No mathematician has read it.
 
 ## Stably
 
