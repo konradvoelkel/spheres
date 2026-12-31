@@ -33,7 +33,7 @@ it states, the conclusion first, in `snake_case` (`Function.Bijective f` gives `
 `lowerCamelCase`, a type or structure `UpperCamelCase`; lines have at most 100 characters; `:= by` ends the line of the
 statement; hypotheses that do not fit are indented by four spaces, the proof by two.
 
-- Keeps it: `Freudenthal.bijective_sphereSuspensionHom` (`Freudenthal.lean:277`),
+- Keeps it: `Freudenthal.bijective_stabClassical` (`Freudenthal.lean:181`),
   `FirstStem.nonempty_addEquiv_zmod_two` (`FirstStem.lean:375`).
 - Breaks it: `FirstStem.spherePi_three_four` (`FirstStem.lean:403`) is named by its object; its statement is
   `Nonempty (Additive (SpherePi 3 4) ≃+ ZMod 2)`, and TauCeti calls the like statement
@@ -82,7 +82,7 @@ Keeps it, `FirstStem.spherePi_three_four` (`FirstStem.lean:403`):
 /-- *$`\pi_4(S^3) \cong \mathbb{Z}/2`.*
 
 Proof: the suspension $`E \colon \pi_3(S^2) \to \pi_4(S^3)` is onto (the edge of Freudenthal's
-theorem, `Freudenthal.surjective_sphereSuspensionHom`) and $`\pi_3(S^2) \cong \mathbb{Z}`
+theorem, `TauCeti.surjective_sphereSuspensionHom`) and $`\pi_3(S^2) \cong \mathbb{Z}`
 (`spherePi_two_three`), so $`\pi_4(S^3)` is a quotient of $`\mathbb{Z}`. It is not zero
 (`not_subsingleton_pi_four`), and each of its elements has order two (`mul_self_eq_one_pi_four`).
 Such a group is $`\mathbb{Z}/2` (`nonempty_addEquiv_zmod_two`). -/

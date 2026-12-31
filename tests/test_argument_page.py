@@ -386,7 +386,9 @@ def test_the_exporter_on_the_first_stem(tmp_path: Path) -> None:
     ds = A.steps(ex, name)
     names = {d.display for d in ds}
     assert "AtlasOfSpheres.FirstStem.spherePi_three_four" in names
-    assert "AtlasOfSpheres.Freudenthal.bijective_sphereSuspensionHom" in names
+    # a theorem of TauCeti is a leaf: cited, not a step
+    assert "TauCeti.bijective_sphereSuspensionHom" in ex.leaves
+    assert "TauCeti.bijective_sphereSuspensionHom" not in names
     # nothing the elaborator made is a step, and every step is ours
     assert not [n for n in names if "._" in n or ".match_" in n]
     assert all(d.module.startswith("AtlasOfSpheres") for d in ds)
