@@ -606,6 +606,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `PlanePoints.lean` | Presheaves of points of the plane in symplectic coordinates and of its chart at the locus `n = 0`; base change of the coordinates |
 | `PlanePushout.lean` | The plane is, locally for the Nisnevich topology, the pushout of its locus `n ≠ 0` and the chart at `n = 0`; over every base scheme, no hypothesis |
 | `PlaneBundle.lean` | The bundle over the quaternionic plane that contains the chart: a second locally cocartesian square, and the contractions to the zero section, from a general scaling principle for presheaves of points |
+| `PlaneNonzero.lean` | From the hypothesis `NisnevichLocal S`: the locus `n ≠ 0` of the plane is A¹-equivalent to `𝔸⁶ ∖ 0`, by a contraction of the fibres that is natural in `n` |
 | `SplitCayleyPlane.lean` | The points of `OP² = F₄/Spin₉` over a commutative ring, on TauCeti's split octonions and Albert algebra: rank one and trace one (the idempotents, where `2` is invertible), the charts, the line `Z` as the quadric `Q₈`, the closed `𝔸⁸` called `A` and its complement `U` |
 | `SplitCayleyPlaneLines.lean` | Over every field every point of `U = OP² ∖ A` is joined to `Z` by affine lines in `U`, by explicit paths |
 | `SplitCayleyPlaneSpaces.lean` | `OP²`, `Z`, `U`, `Q_{2n}` as pointed motivic spaces; isomorphism in the A¹-homotopy category, reduced mapping cones and their invariance under A¹-equivalences |
