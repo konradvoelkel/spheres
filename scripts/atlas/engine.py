@@ -247,6 +247,40 @@ class Engine:
         """Those of `requires` that the base does not meet by itself."""
         return [r for r in requires if not self.satisfies(base, [r])]
 
+    def _requires_of(self, by: str) -> tuple[str, ...]:
+        """What the map rule or entry `by` requires of the base."""
+        item = self.dom.map_rules.get(by) or self.dom.entries.get(by)
+        return item.base.requires if item else ()
+
+    def impossible(self, requires: Iterable[str], base: str) -> bool:
+        """Whether the base, or a field of this kind, can never meet one of `requires` (ℝ contains
+        no algebraically closed field): what needs it says nothing there."""
+        return any(
+            base in req.excluded_on
+            for r in requires
+            if (req := self.dom.requirements.get(r)) is not None
+        )
+
+    def usable(
+        self, props: list[dict[str, Any]], base: str
+    ) -> list[dict[str, Any]]:
+        """The properties of an edge (`proved_props`) that may carry a value read on `base`: stated
+        over it or over a base it specializes, under no condition it cannot meet; of those, the ones
+        without a localization first, then the ones that ask the least."""
+        over = self.ancestors(base)
+        return sorted(
+            (
+                p
+                for p in props
+                if p["base"] in over
+                and not self.impossible(self._requires_of(p["by"]), base)
+            ),
+            key=lambda p: (
+                bool(p.get("localization")),
+                len(self.unmet(self._requires_of(p["by"]), base)),
+            ),
+        )
+
     def atlas_bases(self, atlas_id: str) -> list[str]:
         a = self.dom.atlases.get(atlas_id)
         return list(a.bases) if a else []
@@ -1115,7 +1149,7 @@ class Engine:
             (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
             k0, k1 = cell_key(t0, s0), cell_key(t1, s1)
             for base in ed["bases"]:
-                hits = [p for p in iso if p["base"] in self.ancestors(base)]
+                hits = self.usable(iso, base)
                 if not hits:
                     continue
                 tb = base if ed["to_base"] == "same" else ed["to_base"]
@@ -1541,7 +1575,7 @@ class Engine:
                 continue
             (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
             for base in ed["bases"]:
-                hits = [p for p in comp if p["base"] in self.ancestors(base)]
+                hits = self.usable(comp, base)
                 if not hits:
                     continue
                 tb = base if ed["to_base"] == "same" else ed["to_base"]
@@ -1607,11 +1641,7 @@ class Engine:
             if c.origin == "transport"
             else self.unmet(c.hypotheses, from_base)
         )
-        by = self.dom.map_rules.get(prop["by"]) or self.dom.entries.get(
-            prop["by"]
-        )
-        if by:
-            kept += self.unmet(by.base.requires, from_base)
+        kept += self.unmet(self._requires_of(prop["by"]), from_base)
         same = level == "sheaf" and gv["plain"] == c.plain
         return Candidate(
             atlas=atlas_id,

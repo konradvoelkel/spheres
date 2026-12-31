@@ -6,6 +6,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 ## Unreleased
 
 - 2026-12-31: Twelve more 2-primary orders in the stems 46 and 47, on $S^{13}$ to $S^{20}$, no longer assume that no differential longer than $d_8$ occurs (`proofs/unstable-groups.md`, §30; ours, unrefereed). Four keep the condition.
+- **Carried values, second reading:** 322 values over $\mathbb{R}$ and number fields are removed; they came from maps that need an algebraically closed subfield, which these fields do not have. Links to other cells now mark a value that needs more of the field (†) (2026-12-31).
 - **[Elsewhere](https://spheres.konradvoelkel.com/lean/elsewhere/) read again:** TauCeti now has the James theorem, the James–Hopf splitting and Freudenthal's suspension theorem (2026-12-31).
 - **Fonts preloaded:** three at most on a page, not five, and the layout shifts less while they load; the style sheet has no rule on `*` any more, the elements are named (2026-12-31).
 - **Four unstable groups in the stem 81**, $\pi_{150}(S^{69})$ to $\pi_{153}(S^{72})$: $h_2h_4h_6$ lifts to $S^{69}$, by our own differential. And that $\theta_5$ comes from $S^{55}$ no longer rests on one preprint. Ours and unrefereed (2026-12-31).

@@ -258,6 +258,22 @@ def test_a_value_naming_the_cell_is_not_carried_there() -> None:
     assert found(A, "cls", {}, {"k": 2}) == []
 
 
+def test_no_value_is_carried_under_a_condition_its_base_cannot_meet() -> None:
+    """The maps of the second and third stem need an algebraically closed subfield, which ℝ, number
+    fields, p-adic and finite fields do not have (second reading, 2026-12-31)."""
+    A = real_atlas()
+    for r in A.dom.requirements.values():
+        assert set(r.excluded_on) <= set(A.dom.bases), r.id
+    for c in A.candidates():
+        if c.origin in ("transport", "rule_sum"):
+            for b in c.bases:
+                assert not A.impossible(c.hypotheses, b), (
+                    c.origin_id,
+                    b,
+                    c.pos,
+                )
+
+
 def test_a_carried_value_keeps_what_its_source_and_the_map_require() -> None:
     """What the value read and what carries it require, and the base does not meet, is named on the
     carried value (found 2026-12-31: (Z/2)^4 for q ≡ 1 mod 4 stood over every p-adic field)."""
@@ -279,4 +295,4 @@ def test_a_carried_value_keeps_what_its_source_and_the_map_require() -> None:
                         lost = set(A.unmet(held[i].base.requires, b))
                         assert lost <= set(c.hypotheses), (i, b, c.pos)
                         checked += bool(lost)
-    assert checked > 500
+    assert checked > 300

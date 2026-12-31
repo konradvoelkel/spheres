@@ -501,7 +501,12 @@ def link_value(
         "verification": gv["verification"],
     }
     display_form(A, gv["cand"], d, base, table)
-    return {**gv, "latex": d["latex"], "plain": d["plain"]}
+    return {
+        **gv,
+        "latex": d["latex"],
+        "plain": d["plain"],
+        "requires": A.unmet(gv["cand"].hypotheses, base),
+    }
 
 
 def cell_links(A: Atlas, edges: list[dict[str, Any]], table: Table) -> Links:
@@ -534,6 +539,12 @@ def cell_links(A: Atlas, edges: list[dict[str, Any]], table: Table) -> Links:
                     # a localized value (UX review 2026-12-06: a rationalized one read as the group)
                     "value_localization": cand.localization if cand else None,
                     "at_base": at_base,
+                    # the conditions of the value that the base it is read on does not meet
+                    **(
+                        {"requires": value["requires"]}
+                        if value and value["requires"]
+                        else {}
+                    ),
                     "props": ed["props"],
                     "bases": ed["bases"],
                 }

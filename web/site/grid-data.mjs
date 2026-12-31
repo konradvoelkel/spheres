@@ -349,6 +349,7 @@ class Details {
       val: l.value ? h(l.value, "link value") : null,
       // a localized value says so before it ("⊗ℚ: …"), so that it is not read as the group (UX review 2026-12-06)
       ...(l.value && l.value_localization ? { vl: locMark(l.value_localization) } : {}),
+      ...(l.requires ? { rq: l.requires } : {}),
       base: l.at_base ? plainLabel(bases[l.at_base].label) : null,
       // for the corresponding cell when the reader switches atlas (grid-core.js correspond): target atlas, map rank,
       // the base of this atlas the map starts from

@@ -1,7 +1,7 @@
 // The links of a cell along the maps to other atlases, as the drawer shows them.
 import { el, esc, groupBy, typeset } from "./dom.js";
 import { mergePrimes } from "./grid-core.js";
-import { valueMark } from "./words.js";
+import { hypWords, valueMark } from "./words.js";
 
 /** A link's URL, over the base shown here when the map starts from it and the other atlas has it (stabilization
  *  over ℂ opens the stable atlas over ℂ); otherwise as built (the base the link is evaluated at). */
@@ -77,6 +77,11 @@ function linkItem(view, c, l) {
     const value = typeset("span", null, (l.vl ? ` ${esc(valueMark(l.vl))}: ` : " = ") + D.html[l.val]);
     if (l.vl) value.title = l.vl.w;
     li.append(value);
+    if (l.rq) {
+      const dagger = el("sup", null, "†");
+      dagger.title = `only with: ${hypWords(D, l)}`;
+      li.append(dagger);
+    }
   }
   if (l.props.length) {
     const main = l.props.length - (l.more ?? 0);
