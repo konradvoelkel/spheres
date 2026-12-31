@@ -299,7 +299,8 @@ def test_a_carried_value_keeps_what_its_source_and_the_map_require() -> None:
 
 
 def test_a_superseded_entry_stays_where_its_successor_needs_more() -> None:
-    """The later sequence for π₂(G₂) needs an infinite field; the earlier one holds over F_q."""
+    """The later sequence for π₄(S^{6,3}) asks char ≠ 3, the one for π₂(G₂) no more than the earlier one."""
     A = real_atlas()
-    for eid in ("mexc_g2_pi2", "mexc_g2_pi2_weight_1", "pi_4_0_of_s_6_3"):
-        assert A.entry_candidate(A.dom.entries[eid]).bases == ["F_q"], eid
+    assert A.entry_candidate(A.dom.entries["pi_4_0_of_s_6_3"]).bases == ["F_q"]
+    for eid in ("mexc_g2_pi2", "mexc_g2_pi2_weight_1"):
+        assert A.entry_candidate(A.dom.entries[eid]).bases == [], eid

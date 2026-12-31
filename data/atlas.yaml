@@ -38142,11 +38142,15 @@ tables:
     regime: unstable
     status: proved
     conclusion: atlas
-    statement: '**Away from 6, not the integral groups.** For $k$ of positive characteristic, the characteristic itself allowed as a prime, the homotopy sheaves of $S^{3,2}\simeq\operatorname{SL}_2$ are given by motivic cohomology alone: one layer $\mathbf{H}^{2d-1-i-b,d-b}$ for each degree $d$ of the group. In this range ($i\leq p-2$ for every prime $p$ that is not inverted) no other layer occurs. The Witt sheaf is 2-primary torsion there. $\mathbf{H}^{s,w}$ is the sheaf of motivic cohomology $H^s(-;\mathbb{Z}(w))$, $\mathbf{H}^{s,w}_{\mathbb{Z}/p}$ that with coefficients $\mathbb{Z}/p$; a dot separates the layers of a filtration, the lowest first, and says nothing about splitting. Cells with a layer $\mathbf{H}^{s,w}$, $s\leq0<w$, are left out.'
+    statement: >-
+      **Away from 6, not the integral groups.** For $k$ of positive characteristic, the characteristic itself allowed as a prime, the homotopy sheaves of $S^{3,2}\simeq\operatorname{SL}_2$ are given by motivic cohomology alone: one layer $\mathbf{H}^{2d-1-i-b,d-b}$ for each degree $d$ of the group. In this range ($i\leq p-2$ for every prime $p$ that is not inverted) no other layer occurs. The Witt sheaf is 2-primary torsion there. $\mathbf{H}^{s,w}$ is the sheaf of motivic cohomology $H^s(-;\mathbb{Z}(w))$, $\mathbf{H}^{s,w}_{\mathbb{Z}/p}$ that with coefficients $\mathbb{Z}/p$; a dot separates the layers of a filtration, the lowest first, and says nothing about splitting. Cells with a layer $\mathbf{H}^{s,w}$, $s\leq0<w$, are left out.
     techniques:
       - id: contractions
         role: contributory
     citations:
+      - ref: BachmannHopkins2026Characteristic
+        locator: Theorems 7.7 and 7.8 (v1)
+        note: the p-completed motivic stems at p equal to the characteristic; Geisser–Levine as used there, not opened by us
       - ref: BachmannHopkins2026Characteristic
         locator: Lemma 2.7 (v1)
         note: 'p-local, −1 a sum of squares: a map of nilpotent spaces that ℤ_(p)-homology inverts is an equivalence'
@@ -38164,7 +38168,7 @@ tables:
       by: claude-sonnet-5-6
       date: '2026-12-31'
       note: >-
-        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the proof does not cover the prime p equal to the characteristic, which the table allows: its steps 5 to 7 use the reduced power operations, which the sources give only for p different from the characteristic.
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. For primes other than the characteristic: the rule and its proof in §1 to §3 of `proofs/motivic-groups-odd-primes.md`. For the prime equal to the characteristic, where the reduced power operations of that proof are not at hand: §3a, which uses Theorem 7.8 of the same preprint and covers these degrees only. The cells are the output of `scripts/odd_prime_rule.py`. Not citation checked: our own argument.
     added: '2026-12-26'
     cells:
       - target:
@@ -38729,11 +38733,15 @@ tables:
     regime: unstable
     status: proved
     conclusion: atlas
-    statement: '**Away from 6, not the integral groups.** For $k$ of positive characteristic, the characteristic itself allowed as a prime, the homotopy sheaves of $\operatorname{SL}_n$ are given by motivic cohomology alone: one layer $\mathbf{H}^{2d-1-i-b,d-b}$ for each degree $d$ of the group. In this range ($i\leq p-2$ for every prime $p$ that is not inverted) no other layer occurs. The Witt sheaf is 2-primary torsion there. $\mathbf{H}^{s,w}$ is the sheaf of motivic cohomology $H^s(-;\mathbb{Z}(w))$, $\mathbf{H}^{s,w}_{\mathbb{Z}/p}$ that with coefficients $\mathbb{Z}/p$; a dot separates the layers of a filtration, the lowest first, and says nothing about splitting. Cells with a layer $\mathbf{H}^{s,w}$, $s\leq0<w$, are left out.'
+    statement: >-
+      **Away from 6, not the integral groups.** For $k$ of positive characteristic, the characteristic itself allowed as a prime, the homotopy sheaves of $\operatorname{SL}_n$ are given by motivic cohomology alone: one layer $\mathbf{H}^{2d-1-i-b,d-b}$ for each degree $d$ of the group. In this range ($i\leq p-2$ for every prime $p$ that is not inverted) no other layer occurs. The Witt sheaf is 2-primary torsion there. $\mathbf{H}^{s,w}$ is the sheaf of motivic cohomology $H^s(-;\mathbb{Z}(w))$, $\mathbf{H}^{s,w}_{\mathbb{Z}/p}$ that with coefficients $\mathbb{Z}/p$; a dot separates the layers of a filtration, the lowest first, and says nothing about splitting. Cells with a layer $\mathbf{H}^{s,w}$, $s\leq0<w$, are left out.
     techniques:
       - id: contractions
         role: contributory
     citations:
+      - ref: BachmannHopkins2026Characteristic
+        locator: Theorems 7.7 and 7.8 (v1)
+        note: the p-completed motivic stems at p equal to the characteristic; Geisser–Levine as used there, not opened by us
       - ref: BachmannHopkins2026Characteristic
         locator: Lemma 2.7 (v1)
         note: 'p-local, −1 a sum of squares: a map of nilpotent spaces that ℤ_(p)-homology inverts is an equivalence'
@@ -38751,7 +38759,7 @@ tables:
       by: claude-sonnet-5-6
       date: '2026-12-31'
       note: >-
-        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the proof does not cover the prime p equal to the characteristic, which the table allows: its steps 5 to 7 use the reduced power operations, which the sources give only for p different from the characteristic.
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. For primes other than the characteristic: the rule and its proof in §1 to §3 of `proofs/motivic-groups-odd-primes.md`. For the prime equal to the characteristic, where the reduced power operations of that proof are not at hand: §3a, which uses Theorem 7.8 of the same preprint and covers these degrees only. The cells are the output of `scripts/odd_prime_rule.py`. Not citation checked: our own argument.
     added: '2026-12-26'
     cells:
       - target:
@@ -40280,7 +40288,7 @@ tables:
         - 3
   - id: mexc_away_from_6_char_p
     atlas: motivic_exceptional
-    title: $G_2$, $F_4$, $E_6$, $E_7$ away from 6, positive characteristic
+    title: $F_4$, $E_6$, $E_7$ away from 6, positive characteristic
     base:
       id: perfect_field
       requires:
@@ -40290,7 +40298,8 @@ tables:
     regime: unstable
     status: proved
     conclusion: atlas
-    statement: '**Away from 6, not the integral groups.** For $k$ of positive characteristic, the characteristic itself allowed as a prime, the homotopy sheaves of the split exceptional groups are given by motivic cohomology alone: one layer $\mathbf{H}^{2d-1-i-b,d-b}$ for each degree $d$ of the group. In this range ($i\leq p-2$ for every prime $p$ that is not inverted) no other layer occurs. The Witt sheaf is 2-primary torsion there. $\mathbf{H}^{s,w}$ is the sheaf of motivic cohomology $H^s(-;\mathbb{Z}(w))$, $\mathbf{H}^{s,w}_{\mathbb{Z}/p}$ that with coefficients $\mathbb{Z}/p$; a dot separates the layers of a filtration, the lowest first, and says nothing about splitting. Cells with a layer $\mathbf{H}^{s,w}$, $s\leq0<w$, are left out.'
+    statement: >-
+      **Away from 6, not the integral groups.** For $k$ of positive characteristic, the characteristic itself allowed as a prime, the homotopy sheaves of the split groups $F_4$, $E_6$, $E_7$ are given by motivic cohomology alone: one layer $\mathbf{H}^{2d-1-i-b,d-b}$ for each degree $d$ of the group. In this range ($i\leq p-2$ for every prime $p$ that is not inverted) no other layer occurs. The Witt sheaf is 2-primary torsion there. $\mathbf{H}^{s,w}$ is the sheaf of motivic cohomology $H^s(-;\mathbb{Z}(w))$, $\mathbf{H}^{s,w}_{\mathbb{Z}/p}$ that with coefficients $\mathbb{Z}/p$; a dot separates the layers of a filtration, the lowest first, and says nothing about splitting. Cells with a layer $\mathbf{H}^{s,w}$, $s\leq0<w$, are left out. The cells are those of $\pi_2$, where the value is also known integrally. For the prime $p$ equal to the characteristic nothing is claimed here for $\pi_3$ or higher.
     techniques:
       - id: contractions
         role: contributory
@@ -40312,57 +40321,9 @@ tables:
       by: claude-sonnet-5-6
       date: '2026-12-31'
       note: >-
-        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the proof does not cover the prime p equal to the characteristic, which the table allows: its steps 5 to 7 use the reduced power operations, which the sources give only for p different from the characteristic. No source is named for the motivic cohomology of the exceptional groups used in step 7, and the program that computed which degrees are linked was not kept.
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The cells are π_2 only; for the prime equal to the characteristic, and in fact for every prime, they follow from the integral values (`proofs/motivic-groups-grassmannian.md` for E_6, E_7, E_8; `proofs/motivic-groups-proofs.md` §8 for F_4). The π_3 cells were taken out, since the proof does not cover the prime equal to the characteristic there. The cells are the output of `scripts/odd_prime_rule.py`. Not citation checked: it rests on our own integral statements.
     added: '2026-12-26'
     cells:
-      - target:
-          n: 2
-        source:
-          a: 4
-          b: 1
-        value:
-          latex: '0'
-          plain: '0'
-      - target:
-          n: 2
-        source:
-          a: 5
-          b: 2
-        value:
-          latex: '0'
-          plain: '0'
-      - target:
-          n: 2
-        source:
-          a: 6
-          b: 3
-        value:
-          latex: '0'
-          plain: '0'
-      - target:
-          n: 2
-        source:
-          a: 7
-          b: 4
-        value:
-          latex: '0'
-          plain: '0'
-      - target:
-          n: 2
-        source:
-          a: 8
-          b: 5
-        value:
-          latex: '0'
-          plain: '0'
-      - target:
-          n: 2
-        source:
-          a: 9
-          b: 6
-        value:
-          latex: '0'
-          plain: '0'
       - target:
           n: 4
         source:
@@ -40415,54 +40376,6 @@ tables:
           n: 4
         source:
           a: 8
-          b: 6
-        value:
-          latex: '0'
-          plain: '0'
-      - target:
-          n: 4
-        source:
-          a: 4
-          b: 1
-        value:
-          latex: '0'
-          plain: '0'
-      - target:
-          n: 4
-        source:
-          a: 5
-          b: 2
-        value:
-          latex: '0'
-          plain: '0'
-      - target:
-          n: 4
-        source:
-          a: 6
-          b: 3
-        value:
-          latex: '0'
-          plain: '0'
-      - target:
-          n: 4
-        source:
-          a: 7
-          b: 4
-        value:
-          latex: '0'
-          plain: '0'
-      - target:
-          n: 4
-        source:
-          a: 8
-          b: 5
-        value:
-          latex: '0'
-          plain: '0'
-      - target:
-          n: 4
-        source:
-          a: 9
           b: 6
         value:
           latex: '0'
@@ -40596,7 +40509,8 @@ tables:
     regime: unstable
     status: proved
     conclusion: atlas
-    statement: '**Away from 30, not the integral groups.** For $k$ of positive characteristic, the characteristic itself allowed as a prime, the homotopy sheaves of $E_8$ are given by motivic cohomology alone: one layer $\mathbf{H}^{2d-1-i-b,d-b}$ for each degree $d$ of the group. In this range ($i\leq p-2$ for every prime $p$ that is not inverted) no other layer occurs. The Witt sheaf is 2-primary torsion there. $\mathbf{H}^{s,w}$ is the sheaf of motivic cohomology $H^s(-;\mathbb{Z}(w))$, $\mathbf{H}^{s,w}_{\mathbb{Z}/p}$ that with coefficients $\mathbb{Z}/p$; a dot separates the layers of a filtration, the lowest first, and says nothing about splitting. Cells with a layer $\mathbf{H}^{s,w}$, $s\leq0<w$, are left out.'
+    statement: >-
+      **Away from 30, not the integral groups.** For $k$ of positive characteristic, the characteristic itself allowed as a prime, the homotopy sheaves of $E_8$ are given by motivic cohomology alone: one layer $\mathbf{H}^{2d-1-i-b,d-b}$ for each degree $d$ of the group. In this range ($i\leq p-2$ for every prime $p$ that is not inverted) no other layer occurs. The Witt sheaf is 2-primary torsion there. $\mathbf{H}^{s,w}$ is the sheaf of motivic cohomology $H^s(-;\mathbb{Z}(w))$, $\mathbf{H}^{s,w}_{\mathbb{Z}/p}$ that with coefficients $\mathbb{Z}/p$; a dot separates the layers of a filtration, the lowest first, and says nothing about splitting. Cells with a layer $\mathbf{H}^{s,w}$, $s\leq0<w$, are left out. The cells are those of $\pi_2$, where the value is also known integrally. For the prime $p$ equal to the characteristic nothing is claimed here for $\pi_3$ or higher.
     techniques:
       - id: contractions
         role: contributory
@@ -40618,7 +40532,7 @@ tables:
       by: claude-sonnet-5-6
       date: '2026-12-31'
       note: >-
-        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the proof does not cover the prime p equal to the characteristic, which the table allows: its steps 5 to 7 use the reduced power operations, which the sources give only for p different from the characteristic. No source is named for the motivic cohomology of the exceptional groups used in step 7, and the program that computed which degrees are linked was not kept.
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The cells are π_2 only; for the prime equal to the characteristic, and in fact for every prime, they follow from the integral values (`proofs/motivic-groups-grassmannian.md` for E_6, E_7, E_8; `proofs/motivic-groups-proofs.md` §8 for F_4). The π_3 cells were taken out, since the proof does not cover the prime equal to the characteristic there. The cells are the output of `scripts/odd_prime_rule.py`. Not citation checked: it rests on our own integral statements.
     added: '2026-12-26'
     cells:
       - target:

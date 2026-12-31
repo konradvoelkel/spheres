@@ -1559,3 +1559,7 @@ Read: Hatcher, *Algebraic Topology*, Examples 4.44 and 4.45 (p. 377) and 4.47; H
 
 `proofs/unstable-groups.md`, §30; ours. **Read:** Mahowald, p. 65, for the maps $\Omega^nS^n\to QP^{n-1}$ on all spheres; Toda, Propositions 2.2, 2.5 and 2.7, in the text layer, by the second reader of the argument for $\pi_{50}(S^{12})$. **Changed:** notes of four cells of `exact_orders_stems_34_50`. Each new argument read by another instance, asked to refute.
 
+## Log, 2026-12-31 (Claude, Sonnet 5.6): the characteristic-p tables away from 6 and 30
+
+Read: Bachmann–Hopkins (arXiv 2611.02320v1), Theorems 7.7 and 7.8 and the two-line proofs. Geisser–Levine is used as quoted there and was not opened. The argument for the prime p equal to the characteristic (`proofs/motivic-groups-odd-primes.md` §3a) covers π_3 of S^{3,2} and SL_3; a second reader confirmed it. Not checked: the convergence results the proof of Theorem 7.8 cites, over imperfect fields in particular. The π_3 cells of G_2 and F_4 (12) were removed. The four tables stay `unverified`: they rest on our own argument.
+

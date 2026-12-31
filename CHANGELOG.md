@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Restricted:** in positive characteristic the values away from 6 had no proof at the prime equal to the characteristic. $\pi_3$ of $S^{3,2}$ and $\operatorname{SL}_3$ now has one; the $\pi_3$ cells of $G_2$ and $F_4$ are withdrawn (2026-12-31).
 - **Finite fields, four more:** the odd-primary splitting and Suslin form for $\operatorname{SL}_n$ and the two Röndigs variants of $\pi_2(G_2)$ no longer ask for an infinite field (our step, by transfers) (2026-12-31).
 - **Levels:** three of the sixteen items marked unverified are now citation checked (the $\eta$-periodic stems over $\\mathbb{R}$ and the negative stems of Dugger–Isaksen); the others say what is missing. The values away from 6 in characteristic $p$ have no written proof for the prime $p$ itself (2026-12-31).
 
