@@ -68,7 +68,7 @@ const body =
     "$\\mathrm{K}_n=\\pi_{n,0}(\\mathbf{kgl})$ and $\\mathrm{KQ}_n=\\pi_{n,0}(\\mathbf{kq})$. $\\mathrm{KW}_n$ is read off as $\\pi_{2n+1,n+1}(\\mathbf{kq})$, where $\\eta$ is invertible. Each value links to the item it comes from, with its hypotheses and sources. A $?$ is a group that an item calls open. A dash means that the atlas has no value there; it does not say that the group is unknown or zero.",
     "k-groups",
   )}</p>` +
-  `<div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col">Base</th><th></th>${N.map((n) => `<th scope="col">${tex(`n=${n}`)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>` +
+  `<div class="tablewrap"><table class="pg-numbers"><thead><tr><th scope="col">Base</th><th></th>${N.map((n) => `<th scope="col">${tex(`{n=${n}}`)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>` +
   (empty.length ? `<p>No value yet over: ${empty.map(baseLabel).join(", ")}.</p>` : "");
 
 page(PATH, {
