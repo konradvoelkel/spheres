@@ -228,6 +228,13 @@ where $\sigma$ is the Hopf map $(a,b)\mapsto(N(a),N(b),a\bar b)$ of the split oc
 
 So besides a point the plane has two motivic cells, of bidegree $(8,4)$ and $(16,8)$. The first is a smooth affine quadric in the plane, the octonionic line. **The proof is Claude's.** Further instances of Claude were asked to refute it, but no mathematician has read it. It uses real and complex points, and so does not cover characteristic $p$.
 
+Lean proves {{op2lean}} over any base scheme $S$, also without a suspension. Its one hypothesis is that a map of presheaves of sets on smooth $S$-schemes which is bijective locally for the Nisnevich topology is an $\mathbb{A}^1$-equivalence. The plane is given there by equations, as the elements of rank one and trace one in the split Albert algebra. Then
+
+- the inclusion of the octonionic line, a split quadric, into the complement of a closed subscheme, the pole, is an $\mathbb{A}^1$-equivalence;
+- the plane is the homotopy pushout of an explicit $\mathbb{A}^8$ and that complement, along $\mathbb{A}^8\smallsetminus0$, and this $\mathbb{A}^8$ contracts to its origin.
+
+The hypothesis is not proved in Lean for any $S$. Lean also does not show that the line and $\mathbb{A}^8\smallsetminus0$ are the motivic spheres $S^{8,4}$ and $S^{15,8}$, that the attaching map is the Hopf map, or that the plane given by these equations is $F_4/\operatorname{Spin}_9$ over $S$. The statement and the proof were written by Claude; other instances of Claude read the statement and found no fatal error.
+
 ## Stably
 
 The suspensions of the last three maps generate the stems 1, 3 and 7, which are $\mathbb{Z}/2$, $\mathbb{Z}/24$ and $\mathbb{Z}/240$. All of them lie in the [image of J](/notes/image-of-j/), which is the whole stem in these three cases

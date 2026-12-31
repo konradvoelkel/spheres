@@ -97,6 +97,11 @@ const vars = {
   op2proof: {
     html: REPO ? `<a href="${REPO}/blob/main/proofs/motivic-op2-cells.md">a proof</a>` : "a proof",
   },
+  op2lean: {
+    html: REPO
+      ? `<a href="${REPO}/blob/main/lean/AtlasOfSpheres/Theory/Motivic/OctonionicPlaneCells.lean">a conditional statement</a>`
+      : "a conditional statement",
+  },
   signedpoints: { html: signedPoints() },
   etabraid: { html: etaBraid() },
   orders: { html: ordersTable() },
