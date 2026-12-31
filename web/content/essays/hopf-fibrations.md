@@ -234,7 +234,11 @@ The same cofibre sequence is {{op2lean}} over any base scheme $S$, so also over 
 - the inclusion of the line into the complement of a closed subscheme, the pole, is an $\mathbb{A}^1$-equivalence, and the plane is the homotopy pushout of an explicit $\mathbb{A}^8$ and that complement, along $\mathbb{A}^8\smallsetminus0$;
 - the attaching map is homotopic to the Hopf map $(u,v)\mapsto(\overline{uv},-N(v))$ from the quadric $N(u)+N(v)=1$ to the quadric $N(x)=-z(1+z)$, by an explicit polynomial formula. So the plane is the homotopy cofibre of this map.
 
-This Hopf map is written with $\overline{uv}$ where the formula above has $a\bar b$. Lean does not compare orientations: which element the map is between the two spheres depends on how the quadrics are identified with them, the cofibre does not. Lean also does not show that the plane given by these equations is $F_4/\operatorname{Spin}_9$ over $S$. The statement and the proof were written by Claude; other instances of Claude looked for errors and found none in the mathematics. No mathematician has read it.
+This Hopf map is written with $\overline{uv}$ where the formula above has $a\bar b$. Lean does not compare orientations: which element the map is between the two spheres depends on how the quadrics are identified with them, the cofibre does not.
+
+As for $F_4/\operatorname{Spin}_9$: Lean shows, again over any $S$, that the plane given by these equations is the quotient, as a Nisnevich sheaf, of the group of automorphisms of the split Albert algebra by the stabilizer of a point. These automorphisms are the linear bijections that preserve $1$ and the adjoint $x\mapsto x^\sharp$, so nothing is divided by 2 or 3. Not shown in Lean is that this group is the split group scheme of type $F_4$, and that the stabilizer is $\operatorname{Spin}_9$.
+
+The statements and the proofs were written by Claude; other instances of Claude looked for errors and found none in the mathematics. No mathematician has read them.
 
 ## Stably
 
