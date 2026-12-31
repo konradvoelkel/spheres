@@ -16,10 +16,11 @@ from __future__ import annotations
 
 import argparse
 import itertools
+import re
 import sys
 import textwrap
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -31,6 +32,7 @@ from atlas import terms as T
 from atlas.candidates import Candidate, valueless
 from atlas.engine import Engine
 from atlas.expr import compile_expr
+from atlas.kinds import INFTY
 from atlas.loader import load_plain
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -183,7 +185,12 @@ def parameters(f: domain.Family, c: Candidate) -> tuple[int, ...]:
         k: compile_expr(v, names) for k, v in {**f.target, **f.source}.items()
     }
     box = range(-max(cell.values()), max(cell.values()) + 1)
-    for values in itertools.product(box, repeat=len(f.params)):
+    # a parameter that is itself an index of the cell is read off it; only the others are searched
+    given = {
+        v: cell[k] for k, v in {**f.target, **f.source}.items() if v in names
+    }
+    ranges = [[given[x]] if x in given else box for x in f.params]
+    for values in itertools.product(*ranges):
         env = dict(zip(f.params, values, strict=True))
         if where(env) and all(fn(env) == cell[k] for k, fn in indices.items()):
             return values
@@ -237,6 +244,226 @@ def vanishing(E: Engine) -> tuple[Vanishing, ...]:
             p, q, a - b, b, SHEAF_BATCH[c.origin_id], c.origin_id, term
         )
     return tuple(found[at] for at in sorted(found))
+
+
+# ---- single cells over C_2 and of other groups ----------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Lemma:
+    """A generated lemma: its name, the claim it proves and the proof."""
+
+    name: str
+    claim: str
+    proof: str
+    item: str
+
+
+@dataclass(frozen=True)
+class Family:
+    """A generated file of single cells: its items, what it imports, and how a candidate becomes a lemma."""
+
+    path: Path
+    items: tuple[str, ...]
+    imports: tuple[str, ...]
+    namespace: str
+    opens: str
+    title: str
+    text: str
+    lemma: Callable[[Engine, Candidate, str], Lemma]
+
+
+def _numbers(E: Engine, c: Candidate) -> str:
+    """The arguments of the item's Lean statement at the candidate's cell."""
+    if c.origin == "family":
+        numbers = parameters(E.dom.families[c.origin_id], c)
+    else:
+        numbers = (*c.target.values(), *c.source.values())
+    return " ".join(str(v) if v >= 0 else f"({v})" for v in numbers)
+
+
+def _zero(c: Candidate) -> None:
+    if c.plain != "0":
+        raise ValueError(f"{c.origin_id}: {c.plain!r} is not 0")
+
+
+def _one_element(E: Engine, c: Candidate, at: str) -> Lemma:
+    _zero(c)
+    a, b = c.source["a"], c.source["b"]
+    by = f"by at_numbers {c.origin_id} {at}"
+    if "n" in c.target:
+        group = {"c2_su": "SU", "c2_sp": "Sp"}[c.atlas]
+        n = c.target["n"]
+        return Lemma(
+            f"{group.lower()}{n}_a{a}_b{b}",
+            f"{group}OneElement {n} {a} {b}",
+            f"⟨by decide, {by}⟩",
+            c.origin_id,
+        )
+    p, q = c.target["p"], c.target["q"]
+    return Lemma(
+        f"s{p}_{q}_a{a}_b{b}",
+        f"C2OneElement {p} {q} {a} {b}",
+        f"⟨by decide, by decide, {by}⟩",
+        c.origin_id,
+    )
+
+
+def _value(E: Engine, c: Candidate) -> str:
+    term = E.plain_term(c.plain)
+    if term is None:
+        raise ValueError(f"{c.origin_id}: {c.plain!r} is not a term")
+    v = lean_value(term)
+    return f"({v})" if " " in v else v
+
+
+def _nonzero(E: Engine, c: Candidate, at: str) -> Lemma:
+    by = f"by at_numbers {c.origin_id} {at}"
+    if c.atlas == "classical_so":
+        n, i = c.target["n"], c.source["i"]
+        claim = f"SOHasValue {n} {i} {_value(E, c)}"
+        return Lemma(
+            f"so{n}_i{i}", claim, f"⟨inferInstance, {by}⟩", c.origin_id
+        )
+    a, b = c.source["a"], c.source["b"]
+    if "n" in c.target:
+        group = {"c2_su": "SU", "c2_sp": "Sp"}[c.atlas]
+        n = c.target["n"]
+        return Lemma(
+            f"{group.lower()}{n}_a{a}_b{b}",
+            f"{group}HasValue {n} {a} {b} {_value(E, c)}",
+            f"⟨by decide, inferInstance, {by}⟩",
+            c.origin_id,
+        )
+    p, q = c.target["p"], c.target["q"]
+    name = f"s{p}_{q}_a{a}_b{b}"
+    symbol = re.fullmatch(r"pi_(\d+)\(S\^(\d+)\)", c.plain)
+    if symbol:
+        # the value is named: it must be π_a(S^p) of this very cell
+        if (int(symbol[1]), int(symbol[2]), q, b) != (a, p, 0, 2):
+            raise ValueError(f"{c.origin_id}: {c.plain!r} at {name}")
+        return Lemma(
+            name,
+            f"C2IsSphereGroup {p} {a}",
+            f"⟨by decide, inferInstance, inferInstance, {by}⟩",
+            c.origin_id,
+        )
+    return Lemma(
+        name,
+        f"C2HasValue {p} {q} {a} {b} {_value(E, c)}",
+        f"⟨by decide, by decide, inferInstance, {by}⟩",
+        c.origin_id,
+    )
+
+
+def _zero_group(E: Engine, c: Candidate, at: str) -> Lemma:
+    _zero(c)
+    by = f"by at_numbers {c.origin_id} {at}"
+    if c.atlas == "classical_so":
+        n, i = c.target["n"], c.source["i"]
+        return Lemma(
+            f"so{n}_i{i}",
+            f"SOZero {n} {i}",
+            f"⟨inferInstance, {by}⟩",
+            c.origin_id,
+        )
+    # the stems: integers, negative ones among them
+    numbers = list(c.source.values())
+    args = " ".join(str(v) if v >= 0 else f"({v})" for v in numbers)
+    text = "_".join(
+        f"{k}{v}" if v >= 0 else f"{k}m{-v}" for k, v in c.source.items()
+    )
+    if c.atlas == "c2_stable":
+        return Lemma(f"c2_{text}", f"C2StableZero {args}", by, c.origin_id)
+    return Lemma(f"stem_{text}", f"StableZero {args}", by, c.origin_id)
+
+
+FAMILIES = (
+    Family(
+        ROOT / "lean/AtlasOfSpheres/Derived/OneElement.lean",
+        (
+            "c2_trivial_target_sign_row",
+            "c2_unstable_sign_target_vanishing",
+            "c2_unstable_vanishing",
+            "c2sp_connected",
+            "c2su_connected",
+        ),
+        (
+            "C2SU.Families",
+            "C2Sp.Families",
+            "C2Unstable.Rules",
+            "Theory.Derivations.OneElement",
+        ),
+        "OneElement",
+        "C2Unstable C2SU C2Sp",
+        "$`C_2`-equivariant homotopy sets with one element",
+        "`s2_1_a2_b2` is $`\\pi^{C_2}_{2,2}(S^{2,1})`, `su3_a1_b1` is $`\\pi^{C_2}_{1,1}(\\operatorname{SU}(3))`",
+        _one_element,
+    ),
+    Family(
+        ROOT / "lean/AtlasOfSpheres/Derived/NonzeroValues.lean",
+        (
+            "c2_equivariant_degree",
+            "c2_sign_suspended_self_maps",
+            "c2_trivial_target_two_sign_row",
+            "c2sp_pi1",
+            "c2su_pi1",
+            "so2_circle",
+        ),
+        (
+            "C2SU.Families",
+            "C2Sp.Families",
+            "C2Unstable.Families",
+            "ClassicalSO.Families",
+            "Theory.Derivations.NonzeroValues",
+        ),
+        "NonzeroValues",
+        "C2Unstable C2SU C2Sp ClassicalSO",
+        "nonzero groups over $`C_2`, and of $`\\operatorname{SO}(2)`",
+        "`s4_2_a4_b2` is $`\\pi^{C_2}_{4,2}(S^{4,2})`, `so2_i1` is $`\\pi_1(\\operatorname{SO}(2))`",
+        _nonzero,
+    ),
+    Family(
+        ROOT / "lean/AtlasOfSpheres/Derived/ZeroGroups.lean",
+        (
+            "c2_stable_negative_vanishing",
+            "classical_stable_vanishing",
+            "so2_circle_zero",
+        ),
+        (
+            "C2Stable.Rules",
+            "ClassicalSO.Rules",
+            "ClassicalStable.Rules",
+            "Theory.Derivations.ZeroGroups",
+        ),
+        "ZeroGroups",
+        "C2Stable ClassicalSO ClassicalStable",
+        "stems and groups of $`\\operatorname{SO}(2)` that are zero",
+        "`c2_sm12_wm9` is $`\\pi^{C_2}_{-12,-9} = 0`, `so2_i2` is $`\\pi_2(\\operatorname{SO}(2)) = 0`",
+        _zero_group,
+    ),
+)
+
+
+def lemmas(E: Engine, f: Family) -> tuple[Lemma, ...]:
+    """The lemmas of one generated file, one for each cell, by name."""
+    found: dict[str, Lemma] = {}
+    for c in E.base_candidates():
+        if c.origin_id not in f.items or valueless(c):
+            continue
+        # n = INFTY is the stable group, which the statements do not speak of (Lean has no SU(∞) here)
+        if c.target.get("n") == INFTY:
+            continue
+        if c.localization:
+            raise ValueError(f"{c.origin_id}: a localized value")
+        x = f.lemma(E, c, _numbers(E, c))
+        if found.setdefault(x.name, x).claim != x.claim:
+            raise ValueError(f"two claims named {x.name}")
+    return tuple(found[k] for k in sorted(found, key=_natural))
+
+
+def _natural(name: str) -> list[Any]:
+    return [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", name)]
 
 
 # ---- in Lean -----------------------------------------------------------------------------------
@@ -390,6 +617,45 @@ def render_vanishing(found: tuple[Vanishing, ...]) -> str:
     return f"{head}{body}\nend AtlasOfSpheres.Derivation.MotivicVanishing\n"
 
 
+def _lemma(x: Lemma) -> str:
+    head = f"\nlemma {x.name} : {x.claim} :="
+    if x.proof.startswith("by "):
+        return f"{head} by\n  {x.proof[3:]}\n"
+    return f"{head}\n  {x.proof}\n"
+
+
+def render_family(f: Family, found: tuple[Lemma, ...]) -> str:
+    """The Lean file of one `Family`."""
+    imports = "".join(f"import AtlasOfSpheres.{m}\n" for m in f.imports)
+    items = ",\n".join(f"`{x}`" for x in sorted({x.item for x in found}))
+    body = "".join(_lemma(x) for x in found)
+    about = textwrap.fill(
+        f"Each lemma is a statement of the atlas at its numbers, about {len(found)} cells on which the atlas shows what "
+        f"that statement says: {f.text}. All statements used are proved, so no lemma rests on a `sorry`:",
+        WIDTH,
+        break_long_words=False,
+        break_on_hyphens=False,
+    )
+    return f"""{imports}
+/-!
+# Derived values: {f.title}
+
+*Generated by `scripts/derivation_certificates.py` from what the engine derived; do not edit.*
+
+{about}
+{items}.
+-/
+
+namespace AtlasOfSpheres.Derivation.{f.namespace}
+
+open {f.opens}
+
+{AT_NUMBERS}
+{body}
+end AtlasOfSpheres.Derivation.{f.namespace}
+"""
+
+
 def render_values(found: tuple[Cited, ...]) -> str:
     """The Lean file with one lemma for each value."""
     head = VALUES_HEAD.replace("\\\\", "\\")
@@ -533,6 +799,7 @@ def main(argv: list[str] | None = None) -> int:
         (OUT, render(certificate(E))),
         (VALUES, render_values(values(E))),
         (SHEAVES, render_vanishing(vanishing(E))),
+        *((f.path, render_family(f, lemmas(E, f))) for f in FAMILIES),
     ):
         if args.write:
             path.parent.mkdir(exist_ok=True)

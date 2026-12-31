@@ -209,7 +209,7 @@ over finite fields until after v1.0.
   octonion reference (Baez, "The octonions") is not in the library.
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
-- [ ] SPEC §8.5: more derivations as Lean certificates (`research/derivation-certificates.md`). The 444 classical values that rest only on proved items and the 409 zero motivic sheaves are done. Next: 192 values over $C_2$ that a group has one element, then 93 values that are not zero and 69 other zeros.
+- [ ] SPEC §8.5: more derivations as Lean certificates (`research/derivation-certificates.md`). All values that rest only on proved items through a family or a vanishing region are done, except the 10 of the stable $C_2$ groups SU(∞) and Sp(∞), which no Lean statement can express yet. Open: the other derivations (transport, rules, base change, completion); the values whose family or region is stated but not proved; and a lemma that a trivial motivic sheaf of groups is the trivial sheaf of abelian groups (210 certificates state the former).
 - [ ] Efforts (SPEC §3.16): refresh the open pull requests now and then; `resolution_lean_2026` stays partly unconfirmed while its authors and its release page are known only second hand.
 - [ ] Computational roadmap (named on the about page, not started): mark which items rest on a machine computation
   (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could
