@@ -80719,12 +80719,12 @@ errata:
           b: 0
     resolution:
       state: resolved
-      basis: atlas
       text: >-
         The step fails, by the example above; a second reader, the same model, found no reading of the sentence that rescues it. The theorem itself does not fall with it: Feng, Yang and Yin prove it by another argument
         (a preprint). The author has not been asked.
       by:
         - {ref: FengYangYin2026, locator: '§7'}
+      basis: atlas
     atlas_choice: The atlas takes $\mathbf{S}_4=\KM_4/6$ and cites both papers.
     verification:
       level: citation_checked
@@ -83366,12 +83366,12 @@ errata:
       - {ref: Morel2012, locator: 'Axiom (B4) (ii) (book p. 39); ms Theorem 2.27 (ii) (p. 77)', says: 'assumes that $\mathcal{O}_{D_P,Q}$ is a discrete valuation ring with $\pi$ as uniformizing element'}
     resolution:
       state: resolved
-      basis: atlas
       text: >-
         The lemma holds as stated, for every perfect field, by our own argument (`proofs/morel-lemma-1-43.md`). A second reader, the same model, could not break it; no mathematician has refereed it, and the author has
         not been asked.
       by:
         - {ref: Morel2012, locator: 'ms Corollary 1.40 and the axioms (HA) and (D4) (iii), which the argument uses'}
+      basis: atlas
     atlas_choice: >-
       Our Lean files prove the first case with the added condition that $\overline{y_0}$ is unramified over $U$, and reach Axiom (A4) for Milnor and Milnor–Witt K-theory by another way, without this lemma. No value of
       the atlas depends on it.
