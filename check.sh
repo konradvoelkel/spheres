@@ -105,7 +105,8 @@ if [ "${LEAN:-auto}" = 1 ] || { [ "${LEAN:-auto}" = auto ] && lean_changed; }; t
   start lean lean
   finish
 else
-  echo "check.sh: Lean build skipped (lean/ unchanged against origin/main; LEAN=1 forces it)"
+  if [ "${LEAN:-auto}" = auto ]; then why="lean/ unchanged against origin/main"; else why="LEAN=${LEAN}"; fi
+  echo "check.sh: Lean build skipped (${why}; LEAN=1 forces it)"
 fi
 
 # pytest after the Lean build: with LEAN=1 a test runs the Lean exporter on the built library, and before the

@@ -14,7 +14,7 @@ A push to `main`, a deploy and a release need the word of the person responsible
 ## A normal change
 
 1. Work on a branch. After a change of the data, run the commands under "The checks" in `CONTRIBUTING.md`.
-2. `./check.sh` runs everything that CI runs (about two minutes; with the Lean build about ten, and the first Lean build in a checkout about an hour). Switch it on as a hook before each push, once per checkout: `git config core.hooksPath .githooks`.
+2. `./check.sh` runs everything that CI runs (about eight minutes on 16 cores without the Lean build; the first Lean build in a checkout takes about an hour). Switch it on as a hook before each push, once per checkout: `git config core.hooksPath .githooks`.
 3. Merge into `main` and push. The hook takes minutes, and GitHub closes an idle connection meanwhile, so keep it alive:
 
    ```bash

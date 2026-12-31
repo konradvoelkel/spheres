@@ -51,10 +51,11 @@ node web/build.mjs                                   # writes dist/
 uv run python -m http.server -d dist 8000            # then open http://localhost:8000
 ```
 
-With the form and the moderation page, and a fake Claude: `uv run python -m service.dev` instead of the last line.
+With the form and the moderation page, and a fake Claude: `uv run python -m service.dev` instead of the last line,
+then open <http://127.0.0.1:8796>.
 To check a change as CI does: `./check.sh` ([`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
-The Lean library is not needed for the site. `cd lean && lake exe cache get && lake build` downloads mathlib (several GB)
+The Lean library is not needed for the site. With [elan](https://github.com/leanprover/elan) installed, `cd lean && lake exe cache get && lake build` downloads mathlib (several GB)
 and builds TauCeti from source, which took an hour on GitHub's machines.
 
 ## Documents
