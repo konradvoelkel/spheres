@@ -18,6 +18,30 @@ What v1.0.0 will contain, counted on this build:
 - the first [proofs in Lean](/lean/), of classical, $C_2$-equivariant and motivic values and of values of the groups;
 - the whole dataset as [atlas.json](/data/atlas.json) and every cell as [data files](/data/), under CC BY 4.0.
 
+## v0.12.0 — 31 December 2026, a preview
+
+**Homotopy spheres.** A new page gives [the groups of homotopy spheres](/groups-of-homotopy-spheres/) $\Theta_n$ for $n\leq126$, computed from our stable stems: the group wherever the stem is known, otherwise bounds.
+
+**Unstable groups.** Our groups at the prime 2 in the stems 33 to 50 no longer need Baer's data. We computed the unstable Adams spectral sequence with [a program of our own](/tools/#unstable), and our arguments hold on its pages. Still taken from others are the rules of Baer's preprint, the stable differentials of Lin, Wang and Xu, and published groups. A few groups at 2 are new since the last version, for example $\pi_{53}(S^{10})$, and so is the order of $\pi_{55}(S^6)$ at 2. Two of the orders, those of $\pi_{59}(S^{14})$ and $\pi_{60}(S^{14})$, still assume that one differential $d_4$ vanishes. Six more groups of [$G_2$ and $F_4$](/classical-exceptional/) are worked out from the literature.
+
+**With an involution, and motivic.** 66 more [unstable $C_2$-equivariant groups](/c2-unstable/). The second unstable homotopy sheaf of [$\operatorname{Spin}_n$](/motivic-spin/) for $n\geq10$, and the second and third of [$\operatorname{Sp}_{2n}$](/motivic-sp/), now also in the lower weights, both over fields of characteristic 0 that contain an algebraically closed field. Over $\mathbb{R}$ the table of [stable groups](/motivic-stable/) has 80 more places, 62 of them zero, worked out from the tables of Belmont and Isaksen. The [motivic cells of the octonionic plane](/notes/hopf-fibrations/#the-octonionic-plane-over-a-field) are described in the essay on Hopf fibrations. Over any base scheme Lean proves how the plane is glued from the octonionic line and an $\mathbb{A}^8$, from one hypothesis on the Nisnevich topology that is not proved there.
+
+**Two more tables.** [K-groups, hermitian K-groups and Witt groups](/k-kq-kw/) of the bases side by side, and [lower bounds for the stable stems from tmf](/classical-stable/f/bmq_stems_with_image_in_tmf/).
+
+**What is new, and how it is known.** [New results](/new-results/) now counts only what we computed or derived ourselves. What a specialist gets from the sources without a new idea stands apart, with credit to them. Two tables of Mahowald's memoir of 1967, which we had not compared before, already give the form of most of our groups near the stable range, so these are no longer counted. None of our own results is refereed. Another new page says [how the values are known](/how-known/): whether a source or an argument of ours names a computer program, whether Lean checks the value, or whether we have no record.
+
+**Mistakes of ours, corrected.** 801 motivic values that were carried from one place to another did not show a condition they need (a value counts once for each kind of base field). For example, a group proved only for some $p$-adic fields stood over all of them. 322 of them, 161 over $\mathbb{R}$ and the same 161 over number fields, are not proved there at all and are removed; at the others the condition is now marked with †. And in positive characteristic our values away from 6 were given at the prime equal to the characteristic too, where we had no proof. For $\pi_3$ of $S^{3,2}$ and $\operatorname{SL}_3$ we now have one; the values of $\pi_3$ of $G_2$ and $F_4$ are withdrawn.
+
+**Lean.** For 2,376 of the groups in our tables Lean checks the value shown: 420 are not zero, 863 are zero, and for 1,093 it checks only the group after tensoring with $\mathbb{Q}$. New proofs in Lean: the punctured plane $\mathbb{A}^2\smallsetminus0$ is the motivic sphere $S^{3,2}$, and $\mathbf{K}^{MW}_1/h\cong\mathbf{I}^1$ where 2 is invertible. Many more results have a [Lean statement](/lean/), among them those on motivic cohomology and on kq and kgl; these are statements only, not proofs. Our stable homotopy categories are now compared with the ∞-categories of [TauCeti](/lean/elsewhere/), and Freudenthal's theorem is taken from there.
+
+**Corrections.** 26 more entries on the page of [corrections](/corrections/) to papers, seven of them on Mahowald's memoir. Ten of the 26 are misprints, and one is still open.
+
+**On AI.** Konrad Völkel's statement [on AI and the atlas](/about/ai/) says what the atlas is for, how it uses a language model and how it gives credit.
+
+**New addresses.** The atlases of the classical groups moved, for example from `/su/` to [`/classical-su/`](/classical-su/), and all data files are below [`/data/`](/data/). Old links still work.
+
+**Easier to use.** The grids load in pieces, so the home page starts with 0.4 MB of data instead of 21 MB. They are easier to use by touch and without colours, and wide tables keep their first column in view on a phone. The filter by technique now covers about five sixths of the values. There are two new essays, on [polynomial maps between spheres](/notes/polynomial-maps/) and on [combing a sphere over a field](/notes/combing-spheres/), and the pages of $S^5$ and $S^6$ tell their story, with the open question whether $S^6$ is a complex manifold.
+
 ## v0.11.0 — 27 December 2026, a preview
 
 **What the atlas adds.** A new page, [New results](/new-results/), collects what we conclude ourselves: what was known before, what we add, how, and how far to trust it. No expert has refereed these results, and some rest on data that we did not compute again; the page says which are the least certain.
