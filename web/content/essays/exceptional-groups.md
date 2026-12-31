@@ -72,13 +72,13 @@ $$
 
 [@MorelSawant2023Cellular, Theorem 1, p. 2]. In [weight](/notes/what-a-weight-is/) 2 this is $\mathbf{K}^M_0=\mathbb{Z}$, so $\pi_{3,2}(G)=\mathbb{Z}$ over a perfect field. For $G_2$ over $\mathbb{C}$, taking complex points maps this group isomorphically to $\pi_3(G_2)$ [@AsokHoyoisWendt2019Octonions, Theorem 3.4.9, v1, p. 29].
 
-The next sheaf is known to us for $G_2$ only, over an infinite field of characteristic $\neq2$:
+The next sheaf is known to us for $G_2$ only, over a perfect field of characteristic $\neq2$:
 
 $$
 0\to\mathbf{S}_4/3\to\pi_2^{\mathbb{A}^1}(G_2)\to\mathbf{K}^{\mathrm{ind}}_3\to0
 $$
 
-[@AsokHoyoisWendt2019Octonions, Theorem 3.4.6, v1, p. 28] (stated there for $\pi_3$ of the classifying space). Here $\mathbf{K}^{\mathrm{ind}}_3$ is Quillen's $\mathbf{K}_3$ modulo Milnor's, and $\mathbf{S}_4/3$ is a quotient of $\mathbf{K}^M_4/3$, equal to it in weights $\geq2$. $\mathbf{K}^{\mathrm{ind}}_3$ vanishes in positive weights
+[@AsokHoyoisWendt2019Octonions, Theorem 3.4.6, v1, p. 28] (stated there for $\pi_3$ of the classifying space, and over an infinite field; that finite fields are included is [our step](/motivic-exceptional/e/mexc_g2_pi2/)). Here $\mathbf{K}^{\mathrm{ind}}_3$ is Quillen's $\mathbf{K}_3$ modulo Milnor's, and $\mathbf{S}_4/3$ is a quotient of $\mathbf{K}^M_4/3$, equal to it in weights $\geq2$. $\mathbf{K}^{\mathrm{ind}}_3$ vanishes in positive weights
 [@AsokHoyoisWendt2019Octonions, Lemma 3.2.1, v1, p. 20], so in weight 4 only $\mathbb{Z}/3$ is left. Over $\mathbb{C}$ this [cell $\pi_{6,4}$](/motivic-exceptional/e/mexc_g2_pi2_weight_4/) maps
 isomorphically to $\pi_6(G_2)$ [@AsokHoyoisWendt2019Octonions, Theorem 3.4.9, v1, p. 29].
 

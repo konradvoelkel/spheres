@@ -21,11 +21,11 @@ theorem mexc_connected (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h :
   sorry
 -- ATLAS-STUB-END: mexc_connected
 
--- ATLAS-STUB-BEGIN: mexc_g2_pi2_vanishing  sha256:7e4b4dce5e9f95b7
+-- ATLAS-STUB-BEGIN: mexc_g2_pi2_vanishing  sha256:83ff0aa57d979789
 /-- Atlas vanishing rule `mexc_g2_pi2_vanishing`: $`\pi_2(G_2)` vanishes in weights above $`4`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/r/mexc_g2_pi2_vanishing/). -/
-theorem mexc_g2_pi2_vanishing (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n a b : ℤ) (h : n = 2 ∧ a - b = 2 ∧ b ≥ 5) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : n = 2 ∨ n = 4 ∨ n = 6 ∨ n = 7 ∨ n = 8) (h5 : 0 ≤ a) :
+theorem mexc_g2_pi2_vanishing (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n a b : ℤ) (h : n = 2 ∧ a - b = 2 ∧ b ≥ 5) (h1 : 1 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : n = 2 ∨ n = 4 ∨ n = 6 ∨ n = 7 ∨ n = 8) (h5 : 0 ≤ a) :
     AbSheaf.Iso (UnstablePi k (MotExceptional k n.toNat) a.toNat b.toNat) (ZeroSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

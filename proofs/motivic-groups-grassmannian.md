@@ -1,10 +1,10 @@
 # E_6, E_7 and E_8 by the affine Grassmannian
 
-**Ours, and not refereed.** Written in one session of Claude on 2026-12-27 and gone through step by step in another, which confirmed both theorems, replaced the argument for π_6(E_8/E_7) and supplied the steps marked (*). No mathematician has read it. Notation of [`motivic-groups-proofs.md`](motivic-groups-proofs.md). k is an infinite perfect field, G a split, simple, simply connected group with a simply laced root system of rank ≥ 2. H^{i,2} = H^i(–; Z(2)).
+**Ours, and not refereed.** Written in one session of Claude on 2026-12-27 and gone through step by step in another, which confirmed both theorems, replaced the argument for π_6(E_8/E_7) and supplied the steps marked (*). No mathematician has read it. Notation of [`motivic-groups-proofs.md`](motivic-groups-proofs.md). k is a perfect field (finite ones included: Bachmann asks for an infinite field only for affine representability, which Asok–Hoyois–Wendt III, Theorem 2.4, gives over every field), G a split, simple, simply connected group with a simply laced root system of rank ≥ 2. H^{i,2} = H^i(–; Z(2)).
 
 ## 1. The results
 
-**Theorem 1.** For i ≤ 6: π_i(E_8) = H^{3−i,2}, over every infinite perfect field. That is π_1 = K_2 (K^M_2), π_2 = K_3^ind, and H^{0,2}, H^{−1,2}, H^{−2,2}, H^{−3,2} for i = 3, …, 6. In weight 1 only K_1 in degree 1 is left, in weight 2 only Z, and all higher contractions are 0.
+**Theorem 1.** For i ≤ 6: π_i(E_8) = H^{3−i,2}, over every perfect field. That is π_1 = K_2 (K^M_2), π_2 = K_3^ind, and H^{0,2}, H^{−1,2}, H^{−2,2}, H^{−3,2} for i = 3, …, 6. In weight 1 only K_1 in degree 1 is left, in weight 2 only Z, and all higher contractions are 0.
 
 **Theorem 2.** π_i(E_7) = H^{3−i,2} for i ≤ 4, over the same fields, and π_5(E_7)_{−b} = K^MW_{6−b} for b ≥ 1. In characteristic 0 there is an exact sequence 0 → K^MW_6 → π_5(E_7) → H^{−2,2} → 0.
 
@@ -44,7 +44,7 @@ The sequence is π_6(E_8) → π_6(E_8/E_7) → π_5(E_7) → π_5(E_8) → 0, t
 
 *Weight 0, characteristic 0.* Let N be the image of the first map. H^{−3,2} is uniquely divisible, as H^{−4} and H^{−3} with coefficients in Z/n(2) are 0, so N is divisible. The representation E_7 → SL_56 and the Chern class c_6 give K^MW_6 → π_5(E_7) → K^Q_6 → K_6, a multiple d of the projection. d ≠ 0 (*): on SL_8 → E_7 (kernel μ_2) the representation is Λ² + Λ²*, whose ch_6 has the primitive coefficient 2(8 − 2^5) = −48, so tr x^6 is indecomposable; and the generator realizes to one of π_12(E_8/E_7(C)) = π_11(E_7(C)) = Z. Let N̄ be the image of N in K_6. N goes to 0 in π_5(E_7), so dN̄ = 0; N̄ is divisible, so N̄ = dN̄ = 0. So N ⊂ I^7, and it is divisible; as 2I^n ⊂ I^{n+1}, N ⊂ ∩I^n = 0. ∎
 
-*Tests.* Over C: π_11(E_7) = Z in weight 6, π_10(E_7) = 0 in weight 5 modulo K_1(C). Weight 1 by the method of §3: T has for E_7 two cells of dimension 5, which leaves K^MW_5 in π_5(T), up to K^MW_6-terms that the cells of dimension 6 kill; that is the contraction of K^MW_6. π_3 and π_4 agree with `motivic-groups-proofs.md` §8 and `motivic-groups-exceptional-lower.md` §6, which used Spin groups, GW^4_4 and the slices of KQ, and needed (Q̄) for π_4. In particular coker(K^MW_4 → GW^4_4) = H^{0,2} over every infinite perfect field of characteristic ≠ 2, where π_3(E_8) is this cokernel.
+*Tests.* Over C: π_11(E_7) = Z in weight 6, π_10(E_7) = 0 in weight 5 modulo K_1(C). Weight 1 by the method of §3: T has for E_7 two cells of dimension 5, which leaves K^MW_5 in π_5(T), up to K^MW_6-terms that the cells of dimension 6 kill; that is the contraction of K^MW_6. π_3 and π_4 agree with `motivic-groups-proofs.md` §8 and `motivic-groups-exceptional-lower.md` §6, which used Spin groups, GW^4_4 and the slices of KQ, and needed (Q̄) for π_4. In particular coker(K^MW_4 → GW^4_4) = H^{0,2} over every perfect field of characteristic ≠ 2, where π_3(E_8) is this cokernel.
 
 ## 5. π_4(E_6)
 
@@ -60,7 +60,7 @@ So C is a quotient of K^MW_5/η = K_5. As (H^{−2,2})_{−1} = 0, C_{−b} = K_
 
 ## 6. π_7(E_8)
 
-**Theorem 3.** Over an infinite perfect field π_7(E_8)_{−b} = K^MW_{8−b} for b ≥ 1. Over C weight 8 is π_15(E_8) = Z.
+**Theorem 3.** Over a perfect field π_7(E_8)_{−b} = K^MW_{8−b} for b ≥ 1. Over C weight 8 is π_15(E_8) = Z.
 
 *Proof.* Call the nodes of the affine diagram of E_8 along the long arm 0, 1, 2, 3, 4, then the branch node c, then b on the arm of length 1 and d, d' on the arm of length 2. In length 7 there are the two elements v_b and v_d, that end with b or d; in length 8 also two, v_{bd} and v_{dd'}. Let W be the union of the strata of length ≤ 6, of v_d and of v_{dd'}. Its complement in U_8 consists of the strata of v_b and v_{bd}; it is closed in U_8, since v_{bd} covers v_b and v_d and v_{dd'} covers only v_d. The path 0, …, c, d, d' has 8 nodes and gives P^8 ⊂ Gr, the Schubert variety of v_{dd'}, which meets only this chain, so P^8 ⊂ W, and as in §3 P^8 → W is an equivalence, so T|W ≃ A^9∖0 is 7-connected.
 

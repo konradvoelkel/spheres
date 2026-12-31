@@ -31,11 +31,11 @@ theorem mspin_pi1_vanishing (k : Type*) [Field k] [PerfectField k] (n a b : ℤ)
   sorry
 -- ATLAS-STUB-END: mspin_pi1_vanishing
 
--- ATLAS-STUB-BEGIN: mspin_pi2_vanishing  sha256:f50732b4833cbcbe
+-- ATLAS-STUB-BEGIN: mspin_pi2_vanishing  sha256:4d14e4df15cedd59
 /-- Atlas vanishing rule `mspin_pi2_vanishing`: $`\pi_2` of $`\operatorname{Spin}_n`, $`n\geq7`, vanishes in positive weight.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/r/mspin_pi2_vanishing/). -/
-theorem mspin_pi2_vanishing (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n a b : ℤ) (h : n ≥ 7 ∧ a - b = 2 ∧ b ≥ 1) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+theorem mspin_pi2_vanishing (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n a b : ℤ) (h : n ≥ 7 ∧ a - b = 2 ∧ b ≥ 1) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
     AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) a.toNat b.toNat) (ZeroSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

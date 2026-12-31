@@ -173,6 +173,12 @@ The consequence for A_a needs π_a and π_{a+1} of the compact group finite; so 
 
 For j > n, γ^j lifts to K_0(BSL,BSL_n) and gives g_j: π_k(SL/SL_n) → K^Q_{k+1}. Products vanish on relative homotopy, H^{2*,\*}(BSL) is torsion-free, and modulo products c_{k+1}(γ^j) = ±(j−1)!S(k+1,j)c_{k+1}. So with θ = c_{k+1} on π_k(SL/SL_n), ψ_{k+1}g_j = ±(j−1)!S(k+1,j)θ. The gcd over n < j ≤ k+1 is D(n,k). Hence D(n,k) kills the image A(n,k) of ker(π_{k−1}(SL_n) → K^Q_k) in S_{k+1}, for k perfect of char ≠ 2, before any contraction. For k = n+2 the attaching map of the top cell has order 48/(24,n) in ranks (n even: the class is a unit in W, so only multiples of h kill it) or 24/(24,n+3) (n odd), by Lemma C; this is D2. ∎
 
+## 16. A step of Asok–Hoyois–Wendt, Lemma 3.3.5, in characteristic p
+
+The lemma (octonions, arXiv v1, pp. 23–24) says that the bundle on Q_6 classifying Spin_7 → Spin_7/Spin_6 generates K̃_0(Q_6) = Z, over every field. π_2 of Spin_n, n ≥ 7, and of G_2 use it, through Proposition 3.4.2. In characteristic p > 0 the proof compares with ℓ-adic realization for ℓ ≠ p and concludes that a generator goes to a generator. The square with vertical maps into Z_ℓ shows only that the multiple is a unit in Z_ℓ for every ℓ ≠ p, that is ±p^a.
+
+**The multiple is ±1.** Spin_7, Spin_6 and the quotient Q_6 are defined over Z[1/2], so the class c of the bundle is in K̃_0(Q_6) over Z[1/2]. As Q_6 ≃ (P^1)^{∧3} (Asok–Doran–Fasel), this group is K_0(Z[1/2]) = Z, and base change to any field k of characteristic ≠ 2 is an isomorphism, K_0(Z[1/2]) → K_0(k) being one (the rank). So c has the same multiple over k as over C, where the lemma's proof by complex realization gives ±1. ∎
+
 ## 15. What is open
 
 - π_{8,4}(F_4): the extensions between its three layers. For −1 not a square, weight 3: §12 gives d_2(ι) = ρ²z_9, so the layer K_2/2·z_9 is not to be expected there.

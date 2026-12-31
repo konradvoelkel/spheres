@@ -821,11 +821,11 @@ theorem mspin_first_unstable_even_contracted_split (k : Type*) [Field k] [Perfec
   sorry
 -- ATLAS-STUB-END: mspin_first_unstable_even_contracted_split
 
--- ATLAS-STUB-BEGIN: mspin_pi2  sha256:2f9a17b507de8e69
+-- ATLAS-STUB-BEGIN: mspin_pi2  sha256:c0997ec6f1dcf5db
 /-- Atlas family `mspin_pi2`: $`\pi_2` of $`\operatorname{Spin}_n`, $`n\geq7`: indecomposable K-theory.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: `K^ind_3`. See [the atlas](https://spheres.konradvoelkel.com/motivic-spin/f/mspin_pi2/). -/
-theorem mspin_pi2 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n : ℤ) (h : n ≥ 7) :
+theorem mspin_pi2 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n : ℤ) (h : n ≥ 7) :
     AbSheaf.Iso (UnstablePi k (MotSpin k n.toNat) 2 0) (KIndSheaf k 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
