@@ -80,3 +80,20 @@ The common frame: G/H with an open Borel orbit has finitely many Borel orbits, s
 ## 8. Order
 
 1. Programme 1, as above. 2. OP² and E_6/F_4, because they test the values of F_4 and E_6 we have. 3. Gr_{SL_2} as an experiment over C, where the answer is known in many weights. 4. X(n), if 3 works.
+
+## π_7(OP²), and F_4 against Spin_9 (2026-12-30)
+
+Characteristic 0, with the cells of [`motivic-op2-cells.md`](../proofs/motivic-op2-cells.md).
+
+**π_7(OP²) ≅ π_6(S^{7,4})**, the third stem of S^{7,4}. The atlas has no value for that stem, so there is none to enter for π_7.
+
+**The fibre sequence Spin_9 → F_4 → OP²**, with π_i(OP²) ≅ π_{i−1}(S^{7,4}), against the values of the atlas, weight by weight:
+
+| i | what the sequence asks | the values |
+|---|---|---|
+| 3 | π_3(Spin_9) ≅ π_3(F_4) ⊕ K^MW_{4−b}, the second summand from π_4(OP²) | agree in every weight that has a value: b = 0 (I^5 ⊕ K^MW_4 ⊕ H^{0,2}), 1 to 4 (I^{5−b} ⊕ K^MW_{4−b}), b ≥ 5 (W ⊕ W) |
+| 4 | π_4(Spin_9) maps onto π_4(F_4), with kernel a quotient of π_4(S^{7,4}) | agree: the kernel in the values is π_4(S^{7,4}) modulo K_{6−b}/3; b = 6 gives Z/8 out of Z/24, b ≥ 8 gives 0 |
+| 5 | π_5(F_4) maps onto the K_{6−b}/3 that is left over | each value of π_5(F_4) in the weights 1 to 6 has a K^M_{6−b} or Z that could map onto it; in the weights 7 and more K_{6−b}/3 = 0. The map itself is not checked |
+
+No disagreement. The first two lines are not independent tests: the values for Spin_9 were derived from those of F_4 and of the sphere. π_5(Spin_9) would need the map π_6(F_4) → π_5(S^{7,4}), and π_6(F_4) is not in the atlas.
+
