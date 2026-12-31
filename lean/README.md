@@ -611,6 +611,8 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `PlanePole.lean` | The complement of the pole `n = 0`, `A ℓ = ℓ` of the plane is locally the pushout of the part `e ℓ ≠ ℓ` of the chart and the locus `n ≠ 0`; from the hypothesis `NisnevichLocal S` it is A¹-equivalent to the homotopy pushout of `𝔸⁶ ∖ 0` and the part `e ℓ ≠ ℓ` of the bundle |
 | `HomotopySquare.lean` | Homotopic squares of presheaves of points are homotopy cocartesian together; an excision square moved by a homotopy |
 | `SymplecticIsometry.lean` | Products of symplectic transvections on vectors and bivectors; the map `κ(e', g, x) = u_x h_g e'` with its explicit formula |
+| `QuaternionicLineNbhd.lean` | The homotopy `κ_t` and the two locally cocartesian squares of the neighbourhood `1 - ω(g,x)` invertible, for pairs `(e, n)` with `n` arbitrary or nonzero |
+| `QuaternionicLineFibre.lean` | The fibres over `ē` in standard position, by free coordinates, and the isometry of `K` that carries the first basis vector to `ē` |
 | `SplitCayleyPlane.lean` | The points of `OP² = F₄/Spin₉` over a commutative ring, on TauCeti's split octonions and Albert algebra: rank one and trace one (the idempotents, where `2` is invertible), the charts, the line `Z` as the quadric `Q₈`, the closed `𝔸⁸` called `A` and its complement `U` |
 | `SplitCayleyPlaneLines.lean` | Over every field every point of `U = OP² ∖ A` is joined to `Z` by affine lines in `U`, by explicit paths |
 | `SplitCayleyPlaneSpaces.lean` | `OP²`, `Z`, `U`, `Q_{2n}` as pointed motivic spaces; isomorphism in the A¹-homotopy category, reduced mapping cones and their invariance under A¹-equivalences |
