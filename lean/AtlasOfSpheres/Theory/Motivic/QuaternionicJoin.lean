@@ -9,7 +9,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 We compare the pairs `(e, n)`, with the plane of `e` inside `K` and `n` orthogonal to it, with the
 vectors `n`, under a condition on `n`.
 
-Main results: `isA1Equiv_toVec`, from the hypothesis `NisnevichLocal S`: where the component of `n`
+Main results: `isA1Equiv_toVec`, from `NisnevichLocal S`: where the component of `n`
 in `K` is nonzero, the pairs are equivalent to the vectors. `isA1Equiv_pairs_inH` and
 `isA1Equiv_vecs_inH`: the component in `K` can be scaled to zero. `locSquare_tri` and `cover_nz`:
 the nonzero vectors are covered by those with a nonzero component in `K`, respectively in `H`.

@@ -8,7 +8,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Let `N` be the bundle of `PlaneBundle.lean` and `N₀` its locus `n ≠ 0`. The *glued space* is the
 pushout of `N ⟵ N₀ ⟶ 𝔸⁶ ∖ 0`, the second map being `n`. As `N₀ ⟶ N` is injective, it is a homotopy
-pushout. Main result: `plane_equiv_glued`. From the hypothesis `NisnevichLocal S`, the plane and
+pushout. Main result: `plane_equiv_glued`. From `NisnevichLocal S`, the plane and
 the glued space receive A¹-equivalences from one presheaf, the pushout of the chart, its locus
 `n ≠ 0` and `𝔸⁶ ∖ 0`, respectively of the chart and the locus `n ≠ 0` of the plane.
 -/

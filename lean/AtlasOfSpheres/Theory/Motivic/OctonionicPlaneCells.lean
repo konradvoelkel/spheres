@@ -1,3 +1,4 @@
+import AtlasOfSpheres.Theory.Motivic.NisnevichSieves
 import AtlasOfSpheres.Theory.Motivic.PoleCell
 
 /-!
@@ -6,9 +7,8 @@ import AtlasOfSpheres.Theory.Motivic.PoleCell
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Main result: `octonionicPlane_cells`. Let `S` be a scheme with the property `NisnevichLocal S`: maps
-of presheaves of sets that are bijective locally for the Nisnevich topology are A¹-equivalences.
-Then, without any suspension,
+Main result: `octonionicPlane_cells`. Over every scheme `S`, so over `Spec ℤ` and in every
+characteristic, without any suspension and without a hypothesis,
 
 * the inclusion of the octonionic line `linePart S`, a split affine quadric of dimension eight, in
   the complement `polePart S` of the pole is an A¹-equivalence;
@@ -17,8 +17,8 @@ Then, without any suspension,
   `polePart S` in `sliceP S`, which is the complement of the origin (`topCell_mem_iff`).
 
 So the plane is the homotopy cofibre of a map from `𝔸⁸ ∖ 0` to a space that is A¹-equivalent to the
-line. The hypothesis is not proved here. Not proved here either: that the line and `𝔸⁸ ∖ 0` are
-motivic spheres, and that the map is the octonionic Hopf map.
+line. Not proved here: that the line and `𝔸⁸ ∖ 0` are motivic spheres, that the map is the
+octonionic Hopf map, and that the presheaf of points `planeP S` is represented by `F₄/Spin₉`.
 -/
 
 universe u
@@ -66,13 +66,16 @@ theorem isA1Equiv_originIncl : IsA1Equiv (dis.map (originIncl S)) := by
     change Biv.comb t y.1 0 y.1 0 y.1 = Biv.zero
     rw [l.2]
     ext <;> simp only [Biv.comb, Biv.zero] <;> ring
-  · exact Prod.ext (congrArg (fun z : Tri _ ↦ z.1) (scaleG_one y) :) (Prod.ext (smul_one' _) (smul_one' _))
+  · exact Prod.ext (congrArg (fun z : Tri _ ↦ z.1) (scaleG_one y) :)
+      (Prod.ext (smul_one' _) (smul_one' _))
 
-/-- *The cells of the split octonionic plane*, over every scheme `S` with `NisnevichLocal S`. -/
-theorem octonionicPlane_cells (H : NisnevichLocal S) :
+variable (S) in
+/-- *The cells of the split octonionic plane*, over every scheme `S`. -/
+theorem octonionicPlane_cells :
     IsA1Equiv (dis.map (lineToPole S)) ∧ IsA1Equiv (dis.map (originIncl S)) ∧
       HoCart (topCell S) (polePart S) :=
-  ⟨isA1Equiv_lineToPole H, isA1Equiv_originIncl, hoCart_topCell H⟩
+  ⟨isA1Equiv_lineToPole (nisnevichLocal S), isA1Equiv_originIncl,
+    hoCart_topCell (nisnevichLocal S)⟩
 
 end AtlasOfSpheres.OP2.Symplectic
 

@@ -12,7 +12,7 @@ and `κ_0` is a map over `K ∖ 0`. Over the part where a coordinate is invertib
 same presheaf, by explicit A¹-homotopies. So `κ_0` is an A¹-equivalence there, and by the homotopy
 of squares it is one everywhere.
 
-Main result: `isA1Equiv_lineToY`, from the hypothesis `NisnevichLocal S`. The inclusion of the pairs
+Main result: `isA1Equiv_lineToY`, from `NisnevichLocal S`. The inclusion of the pairs
 `(e, n)` with the plane of `e` inside `K` into all pairs with `e ℓ ≠ ℓ` is an A¹-equivalence, for
 arbitrary `n` and for `n ≠ 0`.
 -/

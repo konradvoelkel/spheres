@@ -10,7 +10,7 @@ Let `A` be the presheaf of pairs `(e, n)` with the plane of `e` inside `K` and `
 it, and `A₀` the part with `n` in `H`. The square with corners `A₀`, `A`, `H ∖ 0` and `𝔸⁶ ∖ 0` is
 homotopy cocartesian (`isA1Equiv_joinMap`).
 
-Main result: `isA1Equiv_joinGlued`, from the hypothesis `NisnevichLocal S`. The homotopy pushout of
+Main result: `isA1Equiv_joinGlued`, from `NisnevichLocal S`. The homotopy pushout of
 the pairs with `n` in `H` and of `H ∖ 0` is equivalent to that of all pairs and of `𝔸⁶ ∖ 0`.
 -/
 

@@ -7,7 +7,7 @@ import AtlasOfSpheres.Theory.Motivic.QuaternionicJoinSquare
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Main result: `isA1Equiv_lineToPole`. Over every scheme `S` that satisfies the hypothesis
+Main result: `isA1Equiv_lineToPole`. Over every scheme `S` with
 `NisnevichLocal S`, the inclusion of the octonionic line `linePart S` in the complement
 `polePart S` of the pole of the split octonionic plane is an A¹-equivalence.
 
