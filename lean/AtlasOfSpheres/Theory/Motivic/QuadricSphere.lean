@@ -10,14 +10,14 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 Main result: `ptA1Iso_quadric`. Over every scheme `S` and for `n ≥ 1`, the quadric
 `Q₂ₙ = {∑ xᵢ yᵢ = z (1 + z)}` (`OP2.quadricSpace`), pointed at `(0, 0, -1)`, is joined to
 `S^{2n,n} = S^n ∧ 𝔾ₘ^{∧n}` by a zigzag of pointed A¹-equivalences. The statement is
-Theorem 2.2.5 of A. Asok, B. Doran and J. Fasel (arXiv:1408.0413); the proof here was written without
-theirs.
+Theorem 2.2.5 of A. Asok, B. Doran and J. Fasel (arXiv:1408.0413); the proof here was written
+without theirs.
 
 The quadric is covered by the parts `(x, z) ≠ 0` and `(x, 1 + z) ≠ 0`, which are exchanged by
 `z ↦ -1 - z`. They meet in the part `x ≠ 0`, a bundle of affine spaces over `𝔸ⁿ ∖ 0`. Each part is
 contractible: `(x, 1 + z) ≠ 0` is glued from `x ≠ 0` and from `1 + z` invertible, where
-`y = (1 + z) y'` gives the coordinates `(x, y')` with `1 + x · y'` invertible; the space `𝔸ⁿ × 𝔸ⁿ` of
-all `(x, y')` is glued in the same way. So the quadric is the suspension of `𝔸ⁿ ∖ 0`
+`y = (1 + z) y'` gives the coordinates `(x, y')` with `1 + x · y'` invertible; the space `𝔸ⁿ × 𝔸ⁿ`
+of all `(x, y')` is glued in the same way. So the quadric is the suspension of `𝔸ⁿ ∖ 0`
 (`SuspensionCover.lean`).
 -/
 
@@ -195,7 +195,9 @@ theorem isA1Equiv_xMap : IsA1Equiv (dis.map (xMap S n)) := by
             a.1.1.2⟩, a.1.2⟩
         naturality := fun V W g ↦ typ_ext fun a ↦ Subtype.ext (Subtype.ext (q_ext rfl (by
           refine Eq.symm ((map_contrY (pull g.unop) i _ a.2 _ _).trans ?_)
-          exact congrArg (fun q ↦ contrY i q _ _ _) (OP2.Symplectic.map_ringInverse (pull g.unop) (hu a.1))) (map_mul (pull g.unop) _ _).symm)) }
+          exact congrArg (fun q ↦ contrY i q _ _ _)
+            (OP2.Symplectic.map_ringInverse (pull g.unop) (hu a.1)))
+          (map_mul (pull g.unop) _ _).symm)) }
     refine (isA1Equiv_of_lineRetract s (Part.restr (xMap S n) P) rfl K ?_ ?_).2
     · refine NatTrans.ext (funext fun V ↦ typ_ext fun a ↦ Subtype.ext (Subtype.ext
         (q_ext rfl ?_ ?_)))
@@ -349,7 +351,7 @@ variable (S n) in
 /-- The chart on the pairs with `x ≠ 0`. -/
 def chartX : ((pairU S n).inter (pairX S n)).pts ⟶ (partX S n).pts where
   app V := TypeCat.ofHom fun a ↦ ⟨((chart S n).app V ⟨a.1, a.2.1⟩).1, a.2.2⟩
-  naturality V W g := typ_ext fun a ↦ Subtype.ext (congrArg (fun t ↦ t.1)
+  naturality _ _ g := typ_ext fun a ↦ Subtype.ext (congrArg (fun t ↦ t.1)
     (NatTrans.naturality_apply (chart S n) g ⟨a.1, a.2.1⟩))
 
 lemma chart_injective (V) : Function.Injective ((chart S n).app V) := fun a b h ↦ by

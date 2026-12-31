@@ -8,7 +8,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Main result: `ptA1Iso_susp`. Let a pointed presheaf of sets `Y` be covered, locally for the
 Nisnevich topology, by two parts `P` and `Q`, both A¹-equivalent to the point. Then `Y` is joined
-to `S¹ ∧ (P ∩ Q)` by a zigzag of pointed A¹-equivalences, for every base point of `P ∩ Q`.
+to `S¹ ∧ (P ∩ Q)` by a zigzag of pointed A¹-equivalences, for every base point of `P ∩ Q`;
+the base point of `Y` has to lie in `P`.
 
 It is the theorem on joins (`JoinCover.lean`) for the cover of `Y` by the disjoint union of `P` and
 `Q` and by `P ∩ Q`: the suspension is the join with two points.

@@ -275,8 +275,9 @@ The small object argument needs a set of maps, so `J` is indexed by a small cate
 representatives of the site (`SmFtSite.Sk`, mathlib's small model): the horns and `𝔸¹`-projections
 over its objects, and the distinguished squares `O ⟶ X ⟵ V` with `X` and `V` among its objects
 and `O` an open subscheme of `X`. Every distinguished square of the site is isomorphic to one of
-these (its open immersion to the inclusion of its image), so the injective objects are the same
-as for all of `SPsh.gen`; that comparison is not formalized. -/
+these (its open immersion to the inclusion of its image; `exists_smallDistSquare_iso'` in
+`EtaleExcision.lean`), so the injective objects are the same as for all of `SPsh.gen`; this last
+step is not formalized. -/
 
 /-- A small category of representatives of the smooth `S`-schemes of finite type. -/
 abbrev SmFtSite.Sk (S : Scheme.{u}) : Type u := SmallModel.{u} (SmFtSite S)

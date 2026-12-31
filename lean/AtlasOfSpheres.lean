@@ -99,6 +99,12 @@ import AtlasOfSpheres.Theory.Motivic.SquareSieve
 import AtlasOfSpheres.Theory.Motivic.NisnevichPoint
 import AtlasOfSpheres.Theory.Motivic.NisnevichSieves
 import AtlasOfSpheres.Theory.Motivic.OctonionicPlaneCells
+import AtlasOfSpheres.Theory.Motivic.SmashEquivalence
+import AtlasOfSpheres.Theory.Motivic.JoinCover
+import AtlasOfSpheres.Theory.Motivic.PuncturedSpheres
+import AtlasOfSpheres.Theory.Motivic.SuspensionCover
+import AtlasOfSpheres.Theory.Motivic.QuadricSphere
+import AtlasOfSpheres.Theory.Motivic.OctonionicPlaneSpheres
 import AtlasOfSpheres.Theory.Conditional.OP2Cells
 import AtlasOfSpheres.Theory.Conditional.FilteredGroups
 import AtlasOfSpheres.Theory.Conditional.GroupInvariants

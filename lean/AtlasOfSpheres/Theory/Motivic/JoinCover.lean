@@ -9,7 +9,8 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Main result: `ptA1Iso_join`. Let a pointed presheaf of sets `Y` be, locally for the Nisnevich
-topology, the pushout of `P ⟵ W ⟶ Q` with `W ⟶ P` injective. Let `P ⟶ A` and `Q ⟶ B` be
+topology, the pushout of `P ⟵ W ⟶ Q` with `W ⟶ P` and `Q ⟶ Y` injective and `W = P ×_Y Q`
+(`LocSquare`), and let the base point of `Y` lie in `P`. Let `P ⟶ A` and `Q ⟶ B` be
 A¹-equivalences such that `W ⟶ A × B` is bijective. Then `Y` is joined to `S¹ ∧ (A ∧ B)` by a
 zigzag of pointed A¹-equivalences. The hypothesis `NisnevichLocal S` holds for every scheme `S`.
 

@@ -623,7 +623,13 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `OctonionicLine.lean` | `isA1Equiv_lineToPole`: over every `S` with `NisnevichLocal S`, the inclusion of the octonionic line in the complement of the pole of the split octonionic plane is an A¹-equivalence |
 | `HomotopyExcision.lean` | `HoCart f P`: `G` is the homotopy pushout of `F` and the part `P` along the preimage of `P`; from locally cocartesian squares, from equivalences, and by pasting |
 | `PoleCell.lean` | Coordinates near the pole, and `hoCart_topCell`: over every `S` with `NisnevichLocal S`, the split octonionic plane is the homotopy pushout of an `𝔸⁸` and the complement of the pole along `𝔸⁸ ∖ 0` |
-| `OctonionicPlaneCells.lean` | `octonionicPlane_cells`: both statements together, the cells of the split octonionic plane over every base scheme, without suspension and without hypothesis; not proved: that the plane, a presheaf of points, is represented by `F₄/Spin₉`, and that the line and `𝔸⁸ ∖ 0` are motivic spheres |
+| `OctonionicPlaneCells.lean` | `octonionicPlane_cells`: both statements together, the cells of the split octonionic plane over every base scheme, without suspension and without hypothesis; not proved: that the plane, a presheaf of points, is represented by `F₄/Spin₉`, and, in this file, that the line and `𝔸⁸ ∖ 0` are motivic spheres (see `OctonionicPlaneSpheres.lean`) |
+| `SmashEquivalence.lean` | `PtA1Iso`, zigzags of pointed A¹-equivalences; the smash product with `𝔾ₘ` or with a constant pointed simplicial set preserves them |
+| `JoinCover.lean` | `ptA1Iso_join`: a pointed presheaf of sets covered by two parts that are equivalent to `A` and `B` and meet in `A × B` is `S¹ ∧ (A ∧ B)` |
+| `PuncturedSpheres.lean` | `ptA1Iso_punctured`: `𝔸ⁿ ∖ 0` is `S^{2n-1,n}` for `n ≥ 1`, over every base scheme, by a zigzag of pointed A¹-equivalences |
+| `SuspensionCover.lean` | `ptA1Iso_susp`: a pointed presheaf of sets covered by two contractible parts is the suspension of their intersection |
+| `QuadricSphere.lean` | `ptA1Iso_quadric`: the split quadric `Q₂ₙ` is `S^{2n,n}` for `n ≥ 1`, over every base scheme, by a zigzag of pointed A¹-equivalences |
+| `OctonionicPlaneSpheres.lean` | `octonionicPlane_spheres`: over every base scheme, the split octonionic plane is the homotopy cofibre of a map from `𝔸⁸ ∖ 0 ≃ S^{15,8}` to a space that is A¹-equivalent to `Q₈ ≃ S^{8,4}`; not proved: that this map is the Hopf map |
 | `EtaleExcision.lean` | Excision for distinguished squares whose étale map need not be an open immersion: a pushout along the square maps to `y X` by an A¹-equivalence |
 | `SequentialUnion.lean` | A countable union of monomorphic A¹-equivalences is an A¹-equivalence, and factorizations by countable unions |
 | `A1Closure.lean` | Coproducts of A¹-equivalences and their products with a simplicial set are A¹-equivalences |
