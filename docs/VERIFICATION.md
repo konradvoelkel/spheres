@@ -1551,3 +1551,7 @@ Read: Hatcher, *Algebraic Topology*, Examples 4.44 and 4.45 (p. 377) and 4.47; H
 
 `proofs/unstable-groups.md`, §30; ours. **Read:** Mahowald, p. 65, for the maps $\Omega^nS^n\to QP^{n-1}$ on all spheres; Toda, Propositions 2.2, 2.5 and 2.7, in the text layer, by the second reader of the argument for $\pi_{50}(S^{12})$. **Changed:** notes of four cells of `exact_orders_stems_34_50`. Each new argument read by another instance, asked to refute.
 
+## 2026-12-31: the results of §26 on our own pages
+
+`proofs/unstable-groups.md`, §28; ours, computed by `unstable_propagation.py` and `unstable_case_split.py` on the tables of our programs and, for the lists, on Baer's data set v1.0.0 (Zenodo 22820890). Nothing read in the literature. No second reading.
+
