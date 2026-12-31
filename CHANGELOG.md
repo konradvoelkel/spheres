@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **[Corrections](https://spheres.konradvoelkel.com/corrections/):** two open entries are resolved by the atlas's own arguments: Morel's Lemma 1.43 holds as stated over every perfect field, and a sentence in Röndigs's proof of Theorem 4.8 is false over ℝ. The other four open ones now say what would decide them or already did (2026-12-31).
 - **[How the values are known](https://spheres.konradvoelkel.com/how-known/):** fourteen more cited works are searched for computer programs, so that only 29 groups stay without a record, down from about 1,100 (2026-12-31).
 - 2026-12-31: Twelve more 2-primary orders in the stems 46 and 47, on $S^{13}$ to $S^{20}$, no longer assume that no differential longer than $d_8$ occurs (`proofs/unstable-groups.md`, §30; ours, unrefereed). Four keep the condition.
 - **Carried values, second reading:** 322 values over $\mathbb{R}$ and number fields are removed; they came from maps that need an algebraically closed subfield, which these fields do not have. Links to other cells now mark a value that needs more of the field (†) (2026-12-31).
