@@ -5,6 +5,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- The grids open at their starting cell, also when the font arrives after the first measuring; before, the first rows could lie below the map (2026-12-31).
+
 ## 2026-12-31 — v0.12.0: homotopy spheres, unstable groups from our own programs, a statement on AI
 
 **Stable stems and homotopy spheres**

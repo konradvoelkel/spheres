@@ -688,6 +688,29 @@ test("on a phone a large grid starts with a corner and grows in two steps", asyn
   await ctx.close();
 });
 
+test("a font that arrives after the grid is measured does not leave the start cell outside the map", async ({
+  browser,
+  baseURL,
+}) => {
+  const ctx = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true });
+  const page = await ctx.newPage();
+  let release;
+  const held = new Promise((r) => (release = r));
+  await page.route(/\.woff2$/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/classical-unstable/", { waitUntil: "commit" });
+  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  const height = () => page.locator("#grid").evaluate((t) => t.offsetHeight);
+  const before = await height();
+  release();
+  await expect.poll(height).not.toBe(before);
+  await page.locator(".gridwrap.map").scrollIntoViewIfNeeded();
+  await expect(page.locator("#grid td[data-start]")).toBeInViewport();
+  await ctx.close();
+});
+
 test("on a phone the home page loads one small file of the grid; a cell, a filter and the whole grid load what they need", async ({
   browser,
   baseURL,
