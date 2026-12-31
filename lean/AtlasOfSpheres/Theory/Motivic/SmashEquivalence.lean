@@ -80,7 +80,8 @@ end PtA1Iso
 abbrev gmPts (S : Scheme.{u}) : Pts S := (SmFtSite.toSm S).op ⋙ yoneda.obj (gmSm S)
 
 /-- The section `(g, 1)` of `𝔾ₘ × V` over `V`. -/
-def gmSect {V : SmFtSite S} (g : (SmFtSite.toSm S).obj V ⟶ gmSm S) : V ⟶ (SmFtSite.gmProd S).obj V :=
+def gmSect {V : SmFtSite S} (g : (SmFtSite.toSm S).obj V ⟶ gmSm S) :
+    V ⟶ (SmFtSite.gmProd S).obj V :=
   SmFtSite.homMk (pullback.lift g.left (𝟙 _) ((MorphismProperty.Over.w g).trans
     (Category.id_comp _).symm)) ((pullback.lift_snd_assoc _ _ _ _).trans (Category.id_comp _))
 
@@ -152,7 +153,8 @@ def gmCurry {X R : SPsh S} (σ : X ⊗ dis.obj (gmPts S) ⟶ R) : X ⟶ (SPsh.gm
     refine Eq.trans ?_ h
     refine congrArg ((σ.app _).app n) (Prod.ext ?_ ?_)
     · have e : X.map f ≫ X.map ((SmFtSite.gmProj S).app W.unop).op =
-          X.map ((SmFtSite.gmProj S).app V.unop).op ≫ X.map ((SmFtSite.gmProd S).map f.unop).op := by
+          X.map ((SmFtSite.gmProj S).app V.unop).op ≫
+            X.map ((SmFtSite.gmProd S).map f.unop).op := by
         rw [← Functor.map_comp, ← Functor.map_comp, ← op_comp, (SmFtSite.gmProj S).naturality]
         rfl
       exact ConcreteCategory.congr_hom (NatTrans.congr_app e n) x

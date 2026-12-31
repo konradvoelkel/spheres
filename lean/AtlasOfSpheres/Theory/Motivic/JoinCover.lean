@@ -39,7 +39,8 @@ def JointlyBij (μ : D ⟶ A ⋙ CategoryTheory.forget Pointed.{u})
     ((μ.app V h : (A.obj V).X), (ν.app V h : (B.obj V).X))
 
 /-- The cylinder part of the join. -/
-def cylToJoin (μ : D ⟶ A ⋙ CategoryTheory.forget Pointed.{u}) (ν : D ⟶ B ⋙ CategoryTheory.forget Pointed.{u}) : cyl (dis.obj D) ⟶ join A B where
+def cylToJoin (μ : D ⟶ A ⋙ CategoryTheory.forget Pointed.{u})
+    (ν : D ⟶ B ⋙ CategoryTheory.forget Pointed.{u}) : cyl (dis.obj D) ⟶ join A B where
   app V :=
     { app := fun n ↦ TypeCat.ofHom
         fun z : (D.obj V) × (Δ[1] : SSet.{u}).obj n ↦
@@ -100,7 +101,8 @@ def rightEnd : disc B ⟶ join A B where
       rfl
 
 /-- The mapping cylinder of `μ`, in the join. -/
-def mapCylToJoin (μ : D ⟶ A ⋙ CategoryTheory.forget Pointed.{u}) (ν : D ⟶ B ⋙ CategoryTheory.forget Pointed.{u}) : mapCyl (dis.map μ) ⟶ join A B :=
+def mapCylToJoin (μ : D ⟶ A ⋙ CategoryTheory.forget Pointed.{u})
+    (ν : D ⟶ B ⋙ CategoryTheory.forget Pointed.{u}) : mapCyl (dis.map μ) ⟶ join A B :=
   pushout.desc (cylToJoin μ ν) (leftEnd A B) (by
     refine NatTrans.ext (funext fun V ↦ NatTrans.ext (funext fun n ↦
       ConcreteCategory.hom_ext _ _ fun h : D.obj V ↦ ?_))
@@ -113,7 +115,8 @@ def mapCylToJoin (μ : D ⟶ A ⋙ CategoryTheory.forget Pointed.{u}) (ν : D �
 
 /-- *The join is the double mapping cylinder* of `A ← A × B ⟶ B`. -/
 lemma isPushout_join {μ : D ⟶ A ⋙ CategoryTheory.forget Pointed.{u}}
-    {ν : D ⟶ B ⋙ CategoryTheory.forget Pointed.{u}} (hab : JointlyBij μ ν) : IsPushout (mapCylι (dis.map μ)) (dis.map ν) (mapCylToJoin μ ν) (rightEnd A B) := by
+    {ν : D ⟶ B ⋙ CategoryTheory.forget Pointed.{u}} (hab : JointlyBij μ ν) :
+    IsPushout (mapCylι (dis.map μ)) (dis.map ν) (mapCylToJoin μ ν) (rightEnd A B) := by
   refine (IsPushout.flip (isPushout_of_app fun V n ↦ ?_))
   have cylPO := (isPushout_mapCyl (dis.map μ)).map
     ((evaluation _ _).obj V ⋙ (evaluation _ _).obj n)
