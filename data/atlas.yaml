@@ -77524,6 +77524,29 @@ notes:
       - {ref: CarrickDavies2025, locator: 'Lemmas 4.18 and 4.20 (v2, pp. 19–20)', note: 'the element x₇₁, its image κ̄[νΔ²] and its filtration'}
       - {ref: IsaksenWangXu2023, locator: 'Table 21, row (68, 13, 36) (v3, p. 131)', note: 'the hidden extension by ν from Ph₂h₅j to Δ²h₀²h₂g'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-26', note: 'the pages cited read as rendered. That $x_{71}$ is an odd multiple of $x$, up to the image of J and elements killed by 4, is our conclusion. In their proof $4x_{71}$ differs from $\nu^2$ times an element of stem 65 only in Adams–Novikov filtration 7 and higher, so it has filtration 5 and is not in the image of J, which has filtration 1. Outside the image of J only one summand has elements of order 8, and $x$ generates it. They fix $x_{71}$ and its image only up to an odd factor. That $\pi_{71}(\mathrm{tmf})=0$ is compared with the atlas in tests/test_two_primary_notes.py. A second reading by Claude on 2026-12-26 went over the note.'}
+  - id: two_primary_generators_without_a_bracket
+    kind: numerology
+    title: 'Generators without a bracket — how far Ext explains them'
+    text: >-
+      For $\{R\}$, $\{Q_3\}$, $\{x_{76,9}\}$, $\{h_1h_4D_3\}$ and $\{h_0^6h_4h_6\}$, and for $\theta_{4.5}$, we know no bracket. We searched the threefold Massey products in $\mathrm{Ext}$, on the second page; by Moss's theorem they can give brackets.
+      Some classes are such products: $h_3^2h_5=\langle h_2,h_3h_5,h_2\rangle$, $h_2h_4h_6=\langle h_5,h_2h_4,h_5\rangle$ and $x_{87,7}=\langle h_4,Ph_1,h_5^2\rangle$. But $h_3h_5$, $h_5$ and $h_4$ support differentials, so no bracket follows.
+      $h_1h_4D_3=\langle c_0,h_2^2,h_5^2\rangle$ has entries that survive, yet $\langle\varepsilon,\nu^2,\theta_5\rangle$ is not defined, as $\nu^2\theta_5\neq0$.
+      $B_5+D_2'=\langle h_2,h_0^8,h_5^2\rangle$, but a differential crosses, so Moss's theorem does not apply. For $R$, $Q_3$, $x_{76,9}$ and $h_0^6h_4h_6$ no product with surviving entries gives the class modulo its indeterminacy. The bracket $\langle\theta_4,2,\sigma^2\rangle$, in stem 45, lies in the class of $h_0h_3^2h_5$, not of $h_3^2h_5$.
+    about:
+      - {atlas: classical_stable, source: {k: 45}}
+      - {atlas: classical_stable, source: {k: 62}}
+      - {atlas: classical_stable, source: {k: 66}}
+      - {atlas: classical_stable, source: {k: 67}}
+      - {atlas: classical_stable, source: {k: 76}}
+      - {atlas: classical_stable, source: {k: 77}}
+      - {atlas: classical_stable, source: {k: 78}}
+      - {atlas: classical_stable, source: {k: 81}}
+      - {atlas: classical_stable, source: {k: 87}}
+    citations:
+      - {ref: IsaksenWangXu2023, locator: 'Theorem 2.16 and Figure 2 (v3, p. 19); Table 21 (p. 131); Lemma 5.61 (p. 48)', note: 'Moss''s theorem and crossing differentials; ν²θ₅ is detected by h₁Q₃; the differential on the classes of degree (70, 4)'}
+      - {ref: LinWangXu2024Dataset, locator: 'S0_AdamsE2_basis.csv, S0_AdamsE2_ss.csv', note: 'which classes of Ext survive'}
+      - {ref: Isaksen2019StableStems, locator: 'Lemma 4.2.91 (v2, p. 71)', note: '⟨θ₄, 2, σ²⟩'}
+    verification: {level: citation_checked, by: claude-sonnet-5-6, date: '2026-12-31', note: 'the pages cited read as rendered; the files read by a program. The Massey products are computed by our program `scripts/tables/massey_unexplained.py`; how they are read is in `proofs/unexplained-generators.md`. Not searched are Massey products on later pages, fourfold products and matric brackets. A second instance of Claude recomputed the four identities with its own program and found the case of B₅ + D₂′, which we had missed.'}
   - id: two_primary_small_complexes_63_to_92
     kind: numerology
     title: 'Stems 63 to 92 at the prime 2 — brackets through small complexes'
