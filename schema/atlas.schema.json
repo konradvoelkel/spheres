@@ -805,6 +805,15 @@
             "maxLength": 80
           },
           "minItems": 1
+        },
+        "excluded_on": {
+          "type": "array",
+          "description": "Bases no field of which can meet the requirement.",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]+$",
+            "maxLength": 80
+          }
         }
       }
     },

@@ -423,6 +423,8 @@ class Base:
 class Requirement:
     id: str
     satisfied_by: tuple[str, ...]
+    # bases no field of which can meet it
+    excluded_on: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -904,7 +906,11 @@ def _base(b: Mapping[str, Any]) -> Base:
 
 
 def _requirement(r: Mapping[str, Any]) -> Requirement:
-    return Requirement(r["id"], tuple(r.get("satisfied_by") or ()))
+    return Requirement(
+        r["id"],
+        tuple(r.get("satisfied_by") or ()),
+        tuple(r.get("excluded_on") or ()),
+    )
 
 
 def _sheaf(s: Mapping[str, Any]) -> Sheaf:

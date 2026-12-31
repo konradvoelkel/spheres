@@ -3,6 +3,7 @@ import { mergePrimes } from "../assets/grid-core.js";
 import { strongest } from "../lib/map-props.mjs";
 import { esc, tex } from "../lib/md.mjs";
 import { plainLabel, plural } from "./text.mjs";
+import { V } from "./bundle.mjs";
 import { atlasTag, baseLabel, cellUrl, itemUrl, kindOf, titlePlain } from "./links.mjs";
 import { afterText, propLabel, propWords } from "./badges.mjs";
 import { locMark } from "./console.mjs";
@@ -44,6 +45,12 @@ function propsText(props) {
  *  its mark, as in the drawer ("⊗ℚ 0", "∧₃ ℤ/3"). As in the drawer, the links about whose map nothing is recorded wait
  *  behind a fold. */
 export function linksHtml(links, where) {
+  // a value that needs more of the field than the base it is read on gives
+  const dagger = (x) => {
+    if (!x.requires) return "";
+    const needs = x.requires.map((r) => plainLabel(V.requirements.find((q) => q.id === r).label)).join(", ");
+    return `<sup title="only with: ${esc(needs)}">†</sup>`;
+  };
   if (!links || !links.length) return "<p>No link to another atlas carries a value or a recorded property yet.</p>";
   // On /open/ the values are plain Unicode text (ℤ/32⊕ℤ/4⊕…): 1,300 such lines in KaTeX's markup were half of the
   // page and took it over the 2 MB a page may have (2026-12-07, after the first-stem families).
@@ -67,7 +74,7 @@ export function linksHtml(links, where) {
     const base = l.at_base ? ` (over ${baseLabel(l.at_base)})` : "";
     const byVal = new Map();
     for (const x of ls) {
-      const v = JSON.stringify([x.value || "", locMark(x.value_localization)?.m || ""]);
+      const v = JSON.stringify([x.value || "", locMark(x.value_localization)?.m || "", x.requires || []]);
       if (!byVal.has(v)) byVal.set(v, []);
       byVal.get(v).push(x);
     }
@@ -79,7 +86,8 @@ export function linksHtml(links, where) {
         (lm
           ? `<span class="legend" title="${esc(lm.w)}">${lm.k === "rationalization" ? "⊗ℚ" : esc(lm.m)}</span> `
           : "") +
-        `${fm(x.value)}`
+        `${fm(x.value)}` +
+        dagger(x)
       );
     };
     const cells = [...byVal.values()]
