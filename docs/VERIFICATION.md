@@ -67,6 +67,11 @@ To find what was read of a work, search all of it for the id of its reference: `
 | [2026-12-23](verification/2026-12-23.md) | 15 |
 | [2026-12-24](verification/2026-12-24.md) | 3 |
 
+## Log, 2026-12-31 (Claude, Sonnet 5.6): an input of weak chromatic splitting at p = 3
+
+- **Henn–Karamanov–Mahowald**, *The homotopy of the K(2)-local Moore spectrum at the prime 3 revisited* (arXiv 0811.0235v1; the journal text was not compared): introduction, Theorem 1.8 (p. 5, page image). The generator 1 of the E∞-term for π_*(L_{K(2)}V(0)) has the annihilator ideal (βv₁², β³v₁, β⁶), and β detects the image of β₁ (p. 3). Hence β⁵ ≠ 0 in stem 50 there, and so β₁⁵ ≠ 0 in π₅₀ L_{K(2)}S. This is what we took as given for n = p = 3 in Beaudry–Schlank. The theorem was not checked, and Beaudry–Schlank's text was not opened again to see which statement of the paper they cite.
+- **Nave**, *The Smith-Toda complex V((p+1)/2) does not exist* (Annals of Math. 171 (2010) 491–509): not read; only the abstract at the journal's page. The input for p ≥ 5 is still taken as given.
+
 ## Log, 2026-12-25 (Claude, three questions: Minami, Gant–Williams, Wendt)
 
 - Minami, *Non-null framed bordant simple Lie groups* (2408.02682v1, SHA-256 13a8b45f559d08ce), page images of pp. 2 and 6: Theorem 2 (v) prints $\mathbb{Z}_{240}\oplus\mathbb{Z}_2$ for $\pi^s_{15}$, the end of its proof
