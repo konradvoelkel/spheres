@@ -9,7 +9,7 @@ Which definition stands for each notion, in which file, what is proved about it,
   theorem (`stableStem_subsingleton_of_neg`), not a convention.
 - **Stabilization**: `stabClassical n i k` is the inclusion into the colimit, for $n=1$ or $i=1$ after one suspension, and $0$ where it is not that
   map ($k\neq i-n$, or $n=0$).
-- **Proved**: the vanishing below the diagonal, $\pi_n(S^n)$, the circle, $\pi_3(S^2)$, Freudenthal's theorem (`Theory/Classical/Freudenthal.lean`, one step
+- **Proved**: the vanishing below the diagonal, $\pi_n(S^n)$, the circle, $\pi_3(S^2)$, Freudenthal's theorem (TauCeti's; `Theory/Classical/Freudenthal.lean`, one step
   further for even spheres in `FreudenthalEven.lean`), the splittings of $\pi_i(S^4)$ and $\pi_i(S^8)$ (`HopfSplitting.lean`) and the first
   two stems (`FirstStem.lean`, `SecondStemValue.lean`).
 - **$\theta_6$** (`classical_stable_pi_126_theta6`, by `lean.statement`): the statement is

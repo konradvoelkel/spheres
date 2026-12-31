@@ -229,7 +229,7 @@ theorem bijective_boundary_comp_suspension (hp : serreFibrations p)
     refine (hH _).surjective.comp fun b ↦ ?_
     obtain ⟨c, rfl⟩ := surjective_fibrationBoundary_of_subsingleton hp b
     obtain ⟨c, rfl⟩ := (HomotopyGroup.congrEquiv finSuccEquivLast).surjective c
-    obtain ⟨a, rfl⟩ := surjective_sphereSuspensionHom_top (m + 1) c
+    obtain ⟨a, rfl⟩ := surjective_sphereSuspensionHom (n := m + 2) (m := m + 1) (by omega) c
     exact ⟨a, (key _ a).symm⟩
   have hb := bijective_of_surjective _ _ hsurj (k + 1)
   rw [hcomp] at hb

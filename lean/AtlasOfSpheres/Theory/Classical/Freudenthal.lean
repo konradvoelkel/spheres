@@ -3,8 +3,9 @@ module
 public import AtlasOfSpheres.Theory.Foundations.ConnectedMapHomology
 public import AtlasOfSpheres.TauCeti
 public import AtlasOfSpheres.ForTauCeti.Topology.Homotopy.HomotopyGroup.Cast
-public import AtlasOfSpheres.ForTauCeti.CategoryTheory.Limits.Constructions.EventuallyConstant
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Absolute
+public import TauCeti.AlgebraicTopology.StableHomotopy.Freudenthal
+public import TauCeti.AlgebraicTopology.Sphere.Freudenthal
 public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sphere.Basic
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.ConnectedMap
 public import TauCeti.Topology.Homotopy.HomotopyGroup.ConnectedMap.Loop
@@ -18,22 +19,19 @@ public import TauCeti.Topology.Homotopy.SerreFibration.MappingPath
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti, no `sorry`, no axioms beyond the standard three.
 
-For `n ≥ 2` the suspension `πₖ(Sⁿ) → πₖ₊₁(Sⁿ⁺¹)` is the map induced on `πₖ` by
-`σ : Sⁿ → ΩSⁿ⁺¹`, which sends a point to the meridian through it. The homology of `ΩSⁿ⁺¹` vanishes
-in the degrees `n + 1, …, 2n - 1`, so `σ` is an isomorphism on homology below degree `2n`. A map to
-a simply connected space whose fibres are `(m - 1)`-connected, injective on `Hₘ` and onto on `Hₘ₊₁`,
-has `m`-connected fibres (`FibreHomology.isZero_fibre` and Hurewicz's theorem). So `σ` is
-`(2n - 1)`-connected.
+The theorem is TauCeti's: `TauCeti.bijective_sphereSuspensionHom` and
+`TauCeti.surjective_sphereSuspensionHom` for `πₖ(Sⁿ) → πₖ₊₁(Sⁿ⁺¹)`, `TauCeti.stableStem.isIso_ι` and
+`TauCeti.stableStem.surjective_ι` for the stable stem. This file states what the atlas uses besides:
 
-* `isNConnected_succ` (in `Theory/Foundations/ConnectedMapHomology.lean`): the step from
-  `m`-connected to `(m + 1)`-connected, for any map;
-* `isNConnected_suspensionLoop`: `σ` is `(2n - 1)`-connected;
-* `bijective_sphereSuspensionHom`, `surjective_sphereSuspensionHom`: *Freudenthal's theorem*;
-* `bijective_stabClassical`, `surjective_stabClassical`: the same for the stabilization
+* `suspensionLoop`: the map `σ : Sⁿ → ΩSⁿ⁺¹` to the loops of the next sphere, which sends a point to
+  the meridian through it; it induces the suspension (`sphereSuspensionHom_eq`) and is
+  `(2n - 1)`-connected (`isNConnected_suspensionLoop`, from TauCeti's statement for the reduced
+  suspension);
+* `bijective_stabClassical`, `surjective_stabClassical`: Freudenthal's theorem for the stabilization
   `πᵢ(Sⁿ) → πˢᵢ₋ₙ` of the atlas.
 
 Source of the statement: H. Freudenthal, _Über die Klassen der Sphärenabbildungen I_, Compositio
-Math. 5 (1938). The proof by the fibre of `σ` is the usual one with the homology of the loop space.
+Math. 5 (1938).
 -/
 
 @[expose] public section
@@ -107,18 +105,6 @@ theorem exists_zpow_sphereGenLoopClass (n : ℕ) (a : SpherePi (n + 2) (n + 2)) 
   rw [ofMul_zpow, map_zsmul, ← hk, sphereGenLoopClass_def]
   exact congrArg (k • ·) (HomotopyGroup.hurewiczAddEquiv_ofMul_mk _ _)
 
-/-- The suspension $`\pi_n(S^n) \to \pi_{n+1}(S^{n+1})` is onto for $`n \geq 1`: it sends $`\iota_n`
-to $`\iota_{n+1}`, which generates (`exists_zpow_sphereGenLoopClass`). -/
-theorem surjective_sphereSuspensionHom_top (n : ℕ) :
-    Function.Surjective (sphereSuspensionHom (n + 1) n) := fun b ↦ by
-  obtain ⟨k, rfl⟩ := exists_zpow_sphereGenLoopClass n b
-  exact ⟨sphereGenLoopClass (n + 1) ^ k, by rw [map_zpow, sphereSuspensionHom_sphereGenLoopClass]⟩
-
-/-- The dimension of the Euclidean space around $`S^{n+1}` is $`n + 2`, in the form in which
-TauCeti's statements on the loop space of a sphere ask for it. -/
-lemma finrank_sphere (n : ℕ) :
-    Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1 + 1))) = (n + 1) + 1 := by simp
-
 /-- $`\Omega S^n` is path-connected for $`n \geq 2`, because $`\pi_1(S^n) = 0`. -/
 instance pathConnectedSpace_loopSphere (m : ℕ) : PathConnectedSpace (LoopSphere (m + 1)) :=
   (pathConnectedSpace_loopSpace_iff_subsingleton_pi1 _).2 (subsingleton_spherePi (by omega) _)
@@ -129,39 +115,6 @@ instance simplyConnectedSpace_loopSphere (m : ℕ) : SimplyConnectedSpace (LoopS
     (subsingleton_homotopyGroup_loopSpace_iff _ 1).2 (subsingleton_spherePi (by omega) _)
   have := HomotopyGroup.pi1EquivFundamentalGroup.subsingleton_congr.1 this
   exact simplyConnectedSpace_of_subsingleton_fundamentalGroup (Path.refl (Sphere.pt (m + 2 + 1)))
-
-/-- $`\sigma \colon S^n \to \Omega S^{n+1}` is $`n`-connected, for $`n = m + 2 \geq 2`.
-
-Proof: for $`k < n` both $`\pi_k(S^n)` and $`\pi_k(\Omega S^{n+1}) \cong \pi_{k+1}(S^{n+1})` vanish.
-On $`\pi_n` the map is the suspension $`\pi_n(S^n) \to \pi_{n+1}(S^{n+1})`
-(`sphereSuspensionHom_eq`), which is onto (`surjective_sphereSuspensionHom_top`). -/
-theorem isNConnected_suspensionLoop_base (m : ℕ) :
-    (suspensionLoop (m + 2)).IsNConnected (m + 2) := by
-  refine ⟨fun y ↦ ⟨Sphere.pt _, PathConnectedSpace.joined _ _⟩, fun k hk x ↦ ?_, fun k hk x ↦ ?_⟩
-  · have := subsingleton_spherePi hk x
-    exact Function.injective_of_subsingleton _
-  · have : PathConnectedSpace (Sphere (m + 2)) :=
-      (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero (Sphere.pt (m + 2))).2
-        (subsingleton_spherePi (k := 0) (by omega) _)
-    refine (ContinuousMap.surjective_map_iff_of_path _
-      (PathConnectedSpace.somePath (Sphere.pt (m + 2)) x)).1 ?_
-    suffices h : Function.Surjective (HomotopyGroup.map (N := Fin k) (suspensionLoop (m + 2))
-        (suspensionLoop_pt (m + 2))) by
-      have aux : ∀ y (hy : suspensionLoop (m + 2) (Sphere.pt (m + 2)) = y),
-          Function.Surjective (HomotopyGroup.map (N := Fin k) (suspensionLoop (m + 2)) hy) →
-          Function.Surjective (HomotopyGroup.map (N := Fin k) (suspensionLoop (m + 2))
-            (rfl : _ = suspensionLoop (m + 2) (Sphere.pt (m + 2)))) := by
-        rintro _ rfl h; exact h
-      exact aux _ _ h
-    rcases hk.lt_or_eq with hk | rfl
-    · have : Subsingleton (π_ k (LoopSphere (m + 2)) (Path.refl _)) :=
-        (subsingleton_homotopyGroup_loopSpace_iff _ k).2 (subsingleton_spherePi (by omega) _)
-      exact fun b ↦ ⟨⟦GenLoop.const⟧, Subsingleton.elim _ _⟩
-    · intro b
-      obtain ⟨a, ha⟩ := surjective_sphereSuspensionHom_top (m + 1)
-        (HomotopyGroup.pathLoopSpaceMulEquiv (m + 1) b)
-      exact ⟨a, (HomotopyGroup.pathLoopSpaceMulEquiv (m + 1)).injective
-        ((sphereSuspensionHom_eq _ _ a).symm.trans ha)⟩
 
 /-- An epimorphism between modules isomorphic to $`\mathbb{Z}` is a monomorphism: a surjective
 endomorphism of a finitely generated module is injective. -/
@@ -175,110 +128,29 @@ lemma mono_of_epi_int {M N : ModuleCat.{0} ℤ} (e : M ≅ ModuleCat.of ℤ ℤ)
   rw [this]
   infer_instance
 
-/-- $`\sigma` is injective on $`H_n(-; \mathbb{Z})`, for $`n = m + 2 \geq 2`: it is $`n`-connected
-(`isNConnected_suspensionLoop_base`), hence onto on $`H_n`, and both $`H_n(S^n)` and
-$`H_n(\Omega S^{n+1})` are isomorphic to $`\mathbb{Z}` (TauCeti), so `mono_of_epi_int` applies. -/
-theorem mono_homology_suspensionLoop (m : ℕ) :
-    Mono ((H ℤ (m + 2)).map (TopCat.ofHom (suspensionLoop (m + 2)))) := by
-  have := (isNConnected_suspensionLoop_base m).epi_singularHomologyMap ℤ le_rfl
-  have e' := singularHomologyLoopSpaceSphereIso (finrank_sphere (m + 2)) (by omega)
-    (Sphere.pt (m + 2 + 1)) ℤ 1
-  rw [show 1 * (m + 2 + 1 - 1) = m + 2 by omega] at e'
-  exact mono_of_epi_int ((ContinuousMap.HomotopyEquiv.refl _).singularHomologySphereIso
-    (ModuleCat.of ℤ ℤ) (by simp) (by omega)) e' _
-
 /-- *$`\sigma \colon S^n \to \Omega S^{n+1}` is $`(2n - 1)`-connected*, for $`n = m + 2 \geq 2`:
 it is $`(n + j)`-connected for every $`j \leq n - 1`.
 
-Proof: by induction on $`j`, from `isNConnected_suspensionLoop_base` with the step
-`isNConnected_succ`. The step asks that $`\sigma` is injective on $`H_{n+j}` and onto on
-$`H_{n+j+1}`. For $`j = 0` the first is `mono_homology_suspensionLoop`; for $`j > 0` the group
-$`H_{n+j}(S^n)` is zero. The second holds because $`H_q(\Omega S^{n+1}) = 0` unless $`n` divides
-$`q` (TauCeti), and $`n < n + j + 1 < 2n`. -/
-theorem isNConnected_suspensionLoop (m : ℕ) : ∀ j ≤ m + 1,
-    (suspensionLoop (m + 2)).IsNConnected (m + j + 2)
-  | 0, _ => isNConnected_suspensionLoop_base m
-  | j + 1, hj => by
-    refine isNConnected_succ (m := m + j) (isNConnected_suspensionLoop m j (by omega)) ?_ ?_
-    · rcases eq_or_ne j 0 with rfl | hj0
-      · exact mono_homology_suspensionLoop m
-      · have h0 : IsZero ((H ℤ (m + j + 2)).obj (TopCat.of (Sphere (m + 2)))) :=
-          (ContinuousMap.HomotopyEquiv.refl _).isZero_singularHomology_of_sphere_of_ne
-            (ModuleCat.of ℤ ℤ) (n := m + 2) (by simp) (by omega) (by omega)
-        exact ⟨fun _ _ _ ↦ h0.eq_of_tgt _ _⟩
-    · have h0 : IsZero ((H ℤ (m + j + 3)).obj (TopCat.of (LoopSphere (m + 2)))) := by
-        refine isZero_singularHomology_loopSpace_sphere (finrank_sphere (m + 2)) (by omega)
-          (Sphere.pt (m + 2 + 1)) ℤ ?_
-        rintro ⟨c, hc⟩
-        rw [show m + 2 + 1 - 1 = m + 2 by omega] at hc
-        have h1 : 1 < c := by by_contra h; interval_cases c <;> omega
-        nlinarith
-      exact ⟨fun _ _ _ ↦ h0.eq_of_src _ _⟩
-
-/-! ## Freudenthal's theorem -/
-
-/-- *Freudenthal's suspension theorem*: the suspension
-$`E \colon \pi_{k+1}(S^n) \to \pi_{k+2}(S^{n+1})` is bijective for $`k + 1 < 2n - 1` and
-$`n \geq 2`.
-
-Proof: $`E` is induced by $`\sigma \colon S^n \to \Omega S^{n+1}` (`sphereSuspensionHom_eq`), and
-$`\sigma` is $`(2n - 1)`-connected (`isNConnected_suspensionLoop`). -/
-theorem bijective_sphereSuspensionHom {n k : ℕ} [NeZero n] (hn : 2 ≤ n) (hk : k + 2 < 2 * n) :
-    Function.Bijective (sphereSuspensionHom n k) := by
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
-  have h := isNConnected_suspensionLoop m (m + 1) le_rfl
-  have aux : ∀ y (hy : suspensionLoop (m + 2) (Sphere.pt (m + 2)) = y),
-      Function.Bijective (HomotopyGroup.map (N := Fin (k + 1)) (suspensionLoop (m + 2)) hy) := by
-    rintro _ rfl
-    exact ⟨h.injective _ (by omega) _, h.surjective _ (by omega) _⟩
-  rw [show ⇑(sphereSuspensionHom (m + 2) k) = _ from funext (sphereSuspensionHom_eq (m + 2) k)]
-  exact (HomotopyGroup.pathLoopSpaceMulEquiv k).bijective.comp (aux _ (suspensionLoop_pt _))
-
-/-- *Freudenthal's suspension theorem, the edge*: the suspension
-$`E \colon \pi_{k+1}(S^n) \to \pi_{k+2}(S^{n+1})` is onto for $`k + 1 \leq 2n - 1` and $`n \geq 1`.
-
-Proof: for $`n \geq 2` as in `bijective_sphereSuspensionHom`, a $`(2n - 1)`-connected map being onto
-on $`\pi_{2n-1}`. For $`n = 1` it is the case $`\pi_1(S^1) \to \pi_2(S^2)` of
-`surjective_sphereSuspensionHom_top`. -/
-theorem surjective_sphereSuspensionHom {n k : ℕ} [NeZero n] (hk : k + 2 ≤ 2 * n) :
-    Function.Surjective (sphereSuspensionHom n k) := by
-  rcases Nat.lt_or_ge n 2 with hn | hn
-  · have := NeZero.ne n
-    obtain rfl : n = 1 := by omega
-    obtain rfl : k = 0 := by omega
-    exact surjective_sphereSuspensionHom_top 0
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
-  have h := isNConnected_suspensionLoop m (m + 1) le_rfl
-  have aux : ∀ y (hy : suspensionLoop (m + 2) (Sphere.pt (m + 2)) = y),
-      Function.Surjective (HomotopyGroup.map (N := Fin (k + 1)) (suspensionLoop (m + 2)) hy) := by
-    rintro _ rfl
-    exact h.surjective _ (by omega) _
-  rw [show ⇑(sphereSuspensionHom (m + 2) k) = _ from funext (sphereSuspensionHom_eq (m + 2) k)]
-  exact (HomotopyGroup.pathLoopSpaceMulEquiv k).surjective.comp (aux _ (suspensionLoop_pt _))
+Proof: $`\sigma` is the map of meridians $`S^n \to \Omega \Sigma S^n`, which is
+$`(2n - 1)`-connected (TauCeti), followed by the loops of the homeomorphism
+$`\Sigma S^n \cong S^{n+1}`. -/
+theorem isNConnected_suspensionLoop (m j : ℕ) (hj : j ≤ m + 1) :
+    (suspensionLoop (m + 2)).IsNConnected (m + j + 2) :=
+  (((cubeSphereReducedSuspensionHomeomorph (m + 2)).isWeakHomotopyEquivalence.loopMap
+    cubeSphereReducedSuspensionHomeomorph_basepoint).isNConnected_comp_iff.2
+      (ReducedSuspension.isNConnected_meridian_sphere (n := m + 2) (Fintype.card_fin _) _
+        (by omega))).mono (by omega)
 
 /-! ## The stabilization -/
 
-/-- *The stabilization $`\pi_{k+j+2}(S^{j+2}) \to \pi^s_k` is bijective for $`k \leq j`.*
-
-Proof: the stable stem is the colimit of the sequence of the suspensions
-$`\pi_{k+i+2}(S^{i+2}) \to \pi_{k+i+3}(S^{i+3})`, which are bijective for $`i \geq j` by
-Freudenthal's theorem (`bijective_sphereSuspensionHom`); the map from a term to the colimit of a
-sequence that is bijective from that term on is bijective
-(`CategoryTheory.Functor.bijective_ι_ofSequence`). -/
+/-- *The stabilization $`\pi_{k+j+2}(S^{j+2}) \to \pi^s_k` is bijective for $`k \leq j`*
+(TauCeti's `stableStem.isIso_ι`, for the homomorphism `stableStemι` of the atlas). -/
 theorem bijective_stableStemι {k j : ℕ} (h : k ≤ j) : Function.Bijective (stableStemι k j) :=
-  Functor.bijective_ι_ofSequence _ (isColimitStableStemCocone k) fun i hi ↦
-    (ConcreteCategory.isIso_iff_bijective _).1 ((ConcreteCategory.isIso_iff_bijective
-      (AddCommGrpCat.ofHom (sphereSuspensionHom (i + 2) (k + i + 1)).toAdditive)).2
-        (bijective_sphereSuspensionHom (by omega) (by omega)))
+  (ConcreteCategory.isIso_iff_bijective _).1 (stableStem.isIso_ι h)
 
-/-- `πₖ₊ⱼ₊₂(Sʲ⁺²) → πˢₖ` is onto for `k ≤ j + 1`. -/
-theorem surjective_stableStemι {k j : ℕ} (h : k ≤ j + 1) :
-    Function.Surjective (stableStemι k j) := fun b ↦ by
-  obtain ⟨c, rfl⟩ := (bijective_stableStemι h).surjective b
-  obtain ⟨a, ha⟩ := surjective_sphereSuspensionHom (n := j + 2) (k := k + j + 1) (by omega)
-    (Additive.toMul c)
-  exact ⟨Additive.ofMul a, (stableStem.ι_sphereSuspensionHom k j a).symm.trans
-    (congrArg (stableStemι k (j + 1)) (congrArg Additive.ofMul ha))⟩
+/-- `πₖ₊ⱼ₊₂(Sʲ⁺²) → πˢₖ` is onto for `k ≤ j + 1` (TauCeti's `stableStem.surjective_ι`). -/
+theorem surjective_stableStemι {k j : ℕ} (h : k ≤ j + 1) : Function.Surjective (stableStemι k j) :=
+  stableStem.surjective_ι h
 
 /-- *The cast of `πᵢ(Sⁿ)` along an equality of degrees is the general one.* The homomorphism
 `SpherePi.castHom`, which the stabilization maps of the atlas are written with, is
@@ -329,7 +201,7 @@ theorem surjective_stabClassical {n i : ℕ} [NeZero i] {k : ℤ} (hk : k = (i :
     rw [stabClassical, dite_eq_left (by simpa using hk)]
     exact (bijective_stableStemCastHom _).surjective.comp
       ((surjective_stableStemι (by omega)).comp
-        ((surjective_sphereSuspensionHom (n := 1) (k := 0) (by omega)).comp
+        ((surjective_sphereSuspensionHom (n := 1) (m := 0) (by omega)).comp
           (bijective_spherePiCastHom (i' := 0 + 1) rfl).surjective))
   | j + 2, h, hk =>
     rw [stabClassical, dite_eq_left ⟨by omega, hk⟩]

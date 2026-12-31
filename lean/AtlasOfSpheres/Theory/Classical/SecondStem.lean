@@ -20,7 +20,7 @@ $`\pi_5(S^3) \neq 0` (equivalently $`\eta_3 \circ \eta_4 \neq 0`) is
 * $`\pi_6(S^4) \cong \pi_5(S^3)`: the quaternionic Hopf fibration splits
   $`\pi_6(S^4) \cong \pi_5(S^3) \times \pi_6(S^7)` (`HopfSplitting.nonempty_splitting_four'`), and
   $`\pi_6(S^7) = 0`.
-* From $`S^4` on the suspension is bijective (`Freudenthal.bijective_sphereSuspensionHom`).
+* From $`S^4` on the suspension is bijective (`TauCeti.bijective_sphereSuspensionHom`).
 
 ## Main results
 
@@ -95,7 +95,7 @@ theorem nonempty_spherePi_four_six_addEquiv :
 Proof: by induction on $`m`. For $`m = 0` there is nothing to show, and $`m = 1` is
 `nonempty_spherePi_four_six_addEquiv`. For $`m \geq 2` the suspension
 $`\pi_{m+4}(S^{m+2}) \to \pi_{m+5}(S^{m+3})` is bijective by Freudenthal's theorem
-(`Freudenthal.bijective_sphereSuspensionHom`), because $`m + 4 < 2(m + 2) - 1`. -/
+(`TauCeti.bijective_sphereSuspensionHom`), because $`m + 4 < 2(m + 2) - 1`. -/
 theorem nonempty_spherePi_add_two_addEquiv :
     ∀ m : ℕ, Nonempty (Additive (SpherePi (m + 3) (m + 5)) ≃+ Additive (SpherePi 3 5))
   | 0 => ⟨AddEquiv.refl _⟩
@@ -103,7 +103,7 @@ theorem nonempty_spherePi_add_two_addEquiv :
   | m + 2 => by
     obtain ⟨e⟩ := nonempty_spherePi_add_two_addEquiv (m + 1)
     exact ⟨(MulEquiv.ofBijective (sphereSuspensionHom (m + 4) (m + 5))
-      (bijective_sphereSuspensionHom (by omega) (by omega))).toAdditive.symm.trans e⟩
+      (bijective_sphereSuspensionHom (by omega))).toAdditive.symm.trans e⟩
 
 /-- $`\pi_i(S^n) \cong \pi_5(S^3)` for $`n \geq 3` and $`i = n + 2`:
 `nonempty_spherePi_add_two_addEquiv` with the two indices free, in the form the statements of the

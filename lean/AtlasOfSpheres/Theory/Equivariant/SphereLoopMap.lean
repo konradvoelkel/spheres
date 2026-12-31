@@ -164,15 +164,14 @@ theorem isNConnected_sphereLoopMap (hk : 1 ≤ d + q) :
   have hsurj (m : ℕ) (hm : m + 2 ≤ 2 * (d + q)) : Function.Surjective
       (HomotopyGroup.map (N := Fin (m + 1)) (sphereLoopMap κ hκ₀ d q)
         (sphereLoopMap_pt κ hκ₀ d q)) := by
-    have h := (Freudenthal.surjective_sphereSuspensionHom (n := q + d) (k := m) (by omega)).comp
+    have h := (TauCeti.surjective_sphereSuspensionHom (n := q + d) (m := m) (by omega)).comp
       (Equiv.surjective (HomotopyGroup.homeomorphEquivOfEq (repToSphere β) (repToSphere_pt β)))
     rw [hsq m] at h
     exact (Function.Surjective.of_comp_iff' (hbij m) _).1 h
   have hinj (m : ℕ) (hm : m + 2 < 2 * (d + q)) : Function.Injective
       (HomotopyGroup.map (N := Fin (m + 1)) (sphereLoopMap κ hκ₀ d q)
         (sphereLoopMap_pt κ hκ₀ d q)) := by
-    have h := (Freudenthal.bijective_sphereSuspensionHom (n := q + d) (k := m) (by omega)
-      (by omega)).1.comp
+    have h := (TauCeti.bijective_sphereSuspensionHom (n := q + d) (m := m) (by omega)).1.comp
       (Equiv.injective (HomotopyGroup.homeomorphEquivOfEq (repToSphere β) (repToSphere_pt β)))
     rw [hsq m] at h
     exact Function.Injective.of_comp h

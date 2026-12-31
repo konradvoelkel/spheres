@@ -546,8 +546,8 @@ theorem known_spheres : Known Pi susp ν₄ where
     (LoopPowers.isMulTorsion_spherePi_odd 0 4 (by norm_num) x.toMul))).ne'
   ν_span := exists_hopf_four.choose_spec.1
   ν_free := exists_hopf_four.choose_spec.2
-  surjective_4 := Freudenthal.surjective_sphereSuspensionHom (by norm_num)
-  surjective_5 := Freudenthal.surjective_sphereSuspensionHom (by norm_num)
+  surjective_4 := TauCeti.surjective_sphereSuspensionHom (by norm_num)
+  surjective_5 := TauCeti.surjective_sphereSuspensionHom (by norm_num)
 
 /-- *Conditional: the 2-primary parts of six groups of the stems $`3` and $`4`*, if the hypotheses
 hold: $`\pi_6(S^3)`, $`\pi_8(S^5)`, $`\pi_7(S^3)`, $`\pi_8(S^4)`, $`\pi_9(S^5)` and

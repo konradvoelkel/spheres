@@ -258,7 +258,7 @@ Maps of cubes relative to their boundary (extension, lifting, compression, subdi
 | `SerreAcyclic.lean` | For a Serre fibration over a simply connected space whose fibres have the homology of `Sᵈ` over a field: if `p_* = 0` in positive degrees and `H_{n+d+1}(B)`, `H_n(B)` have the same finite dimension, then `H_m(E) = 0` for `m ≥ d + 1` |
 | `RationalSphere.lean` | Spaces with the homology of `Sᵈ` over a field; all `K(ℤ, 1)` have it, and one `K(ℤ, d)` decides for all; a map with an acyclic homotopy fibre is a homology isomorphism |
 | `RationalLine.lean` | Commutative groups of rational rank one, stated by elements: from the target to the source of a homomorphism with torsion kernel, and `A ⊗ ℚ ≅ ℚ` |
-| `ConnectedMapHomology.lean` | The step from `m`-connected to `(m + 1)`-connected for a map to a simply connected space, by the homology of the fibres of its mapping-path fibration and Hurewicz's theorem (`Freudenthal.isNConnected_succ`); the general part of the proof of Freudenthal's theorem |
+| `ConnectedMapHomology.lean` | The step from `m`-connected to `(m + 1)`-connected for a map to a simply connected space, by the homology of the fibres of its mapping-path fibration and Hurewicz's theorem (`Freudenthal.isNConnected_succ`) |
 | `FlipFirst.lean` | The reflection of `ℝⁿ⁺¹` in its first coordinate, its coordinates and its determinant `-1` (`flipFirst`, `det_flipFirst`) |
 | `DivisionAlgebraMatrices.lean` | Left multiplication by a quaternion and by an octonion as `4 × 4` and `8 × 8` matrices, orthogonal for a unit vector (`quaternionMat`, `octonionMat`) |
 
@@ -268,7 +268,7 @@ Freudenthal's theorem, the Hopf fibrations and the splitting they give, the firs
 
 | File | What it is |
 |---|---|
-| `Freudenthal.lean` | Freudenthal's suspension theorem for the spheres and the stable stems |
+| `Freudenthal.lean` | Freudenthal's suspension theorem, which TauCeti proves, for the stabilization of the atlas; the map `Sⁿ → ΩSⁿ⁺¹` is `(2n − 1)`-connected |
 | `IteratedSuspension.lean` | The iterated suspension as a map `S^m → Ω^c S^{m+c}`, bijective on `π_k` for `1 ≤ k ≤ 2m - 2`; a map to a space with such a comparison map that is onto on `π_m` has a section on these homotopy groups |
 | `AdamsFiltration.lean` | The mod $p$ Adams filtration of an element of a homotopy group or a stable stem, by factorization through maps that are zero on homology (`StableStem.AdamsFiltrationAtLeast`), for the statement that $\theta_6$ exists; $0$ has every filtration, the identity of a sphere does not. Why the statement says that $h_6^2$ survives is in the file, in words |
 | `HopfBundle.lean` | The Hopf map of a normed multiplication on `V` (bilinear, `‖ab‖ = ‖a‖‖b‖`, not associative) is locally trivial, so a Serre fibration |

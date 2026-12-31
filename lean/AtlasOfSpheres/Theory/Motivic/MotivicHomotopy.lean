@@ -47,8 +47,8 @@ statements, the first two not formalized:
   `[S^s ∧ 𝔾ₘ ∧ V₊, X]` is the kernel of `π_s(R X(𝔾ₘ × V)) ⟶ π_s(R X(V))`, for `s ≥ 1`. For
   `s = 0` this fails in general (away from the base component the map on `π₁` need not be
   surjective). The sheaves of sets, `π_{b,b}` included, are in `MotivicHomotopySet.lean`.
-* `π_s` of a Kan complex is commutative for `s ≥ 2` (proved,
-  `ForTauCeti/AlgebraicTopology/KanComplex/Commutative.lean`). The abelian level is defined as the
+* `π_s` of a Kan complex is commutative for `s ≥ 2` (TauCeti's
+  `SSet.KanComplex.π.commGroup`). The abelian level is defined as the
   sheaf of the abelianizations (`motivicPiAb`): for `n ≥ 1` the groups of the presheaf are
   commutative already (`isCommPresheaf_motivicPiPresheaf`, `EtaMotivic.lean`), for `n = 0` it is the
   abelianization.

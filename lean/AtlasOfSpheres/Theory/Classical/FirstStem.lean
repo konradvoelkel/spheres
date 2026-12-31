@@ -376,10 +376,10 @@ theorem not_subsingleton_pi_four : ¬ Subsingleton (SpherePi 3 4) := by
     (LoopCup.singularCup_self_eq_zero k (by decide) 0 x) f
 
 /-- Every element of $`\pi_4(S^3)` has order two: the suspension $`\pi_3(S^2) \to \pi_4(S^3)` is
-onto (`Freudenthal.surjective_sphereSuspensionHom`) and its values have order two
+onto (`TauCeti.surjective_sphereSuspensionHom`) and its values have order two
 (`sphereSuspensionHom_mul_self`). -/
 theorem mul_self_eq_one_pi_four (a : SpherePi 3 4) : a * a = 1 := by
-  obtain ⟨b, rfl⟩ := surjective_sphereSuspensionHom (n := 2) (k := 2) (by omega) a
+  obtain ⟨b, rfl⟩ := surjective_sphereSuspensionHom (n := 2) (m := 2) (by omega) a
   exact sphereSuspensionHom_mul_self b
 
 /-- A nontrivial abelian group $`A` that is a quotient of $`\mathbb{Z}` and in which $`a + a = 0`
@@ -408,7 +408,7 @@ theorem nonempty_addEquiv_zmod_two {A : Type} [AddCommGroup A] [Nontrivial A] (f
 /-- *$`\pi_4(S^3) \cong \mathbb{Z}/2`.*
 
 Proof: the suspension $`E \colon \pi_3(S^2) \to \pi_4(S^3)` is onto (the edge of the
-Freudenthal theorem, `Freudenthal.surjective_sphereSuspensionHom`) and
+Freudenthal theorem, `TauCeti.surjective_sphereSuspensionHom`) and
 $`\pi_3(S^2) \cong \mathbb{Z}` (`spherePi_two_three`), so $`\pi_4(S^3)` is a quotient of
 $`\mathbb{Z}`. It is not zero (`not_subsingleton_pi_four`), and each of its elements has order two
 (`mul_self_eq_one_pi_four`). Such a group is $`\mathbb{Z}/2` (`nonempty_addEquiv_zmod_two`). -/
@@ -418,20 +418,20 @@ theorem spherePi_three_four : Nonempty (Additive (SpherePi 3 4) ≃+ ZMod 2) := 
   obtain ⟨e⟩ := spherePi_two_three
   exact nonempty_addEquiv_zmod_two
     ((sphereSuspensionHom 2 2).toAdditive.comp e.symm.toAddMonoidHom)
-    ((surjective_sphereSuspensionHom (n := 2) (k := 2) (by omega)).comp e.symm.surjective)
+    ((surjective_sphereSuspensionHom (n := 2) (m := 2) (by omega)).comp e.symm.surjective)
     mul_self_eq_one_pi_four
 
 /-- *$`\pi_{n+1}(S^n) \cong \mathbb{Z}/2` for $`n \geq 3`*, written with $`n = m + 3`.
 
 Proof: by induction on $`m`. The case $`m = 0` is `spherePi_three_four`. The suspension
 $`\pi_{m+4}(S^{m+3}) \to \pi_{m+5}(S^{m+4})` is bijective by Freudenthal's theorem
-(`Freudenthal.bijective_sphereSuspensionHom`), because $`m + 4 < 2(m + 3) - 1`. -/
+(`TauCeti.bijective_sphereSuspensionHom`), because $`m + 4 < 2(m + 3) - 1`. -/
 theorem spherePi_succ : ∀ m : ℕ, Nonempty (Additive (SpherePi (m + 3) (m + 4)) ≃+ ZMod 2)
   | 0 => spherePi_three_four
   | m + 1 => by
     obtain ⟨e⟩ := spherePi_succ m
     exact ⟨(MulEquiv.ofBijective (sphereSuspensionHom (m + 3) (m + 3))
-      (bijective_sphereSuspensionHom (by omega) (by omega))).toAdditive.symm.trans e⟩
+      (bijective_sphereSuspensionHom (by omega))).toAdditive.symm.trans e⟩
 
 /-- $`\pi_i(S^n) \cong \mathbb{Z}/2` for $`n \geq 3` and $`i = n + 1`: `spherePi_succ` with the two
 indices free, in the form the statements of the atlas have. -/
