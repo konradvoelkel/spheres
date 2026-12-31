@@ -860,7 +860,7 @@ On the pages of our programs, with the program of the sequences (`Late`); places
 | $(14,45)$ | $d_r$ on $(14,46,5)$, $r\ge4$ |
 | $(13..20,46)$, $(13..15,47)$, $(17..20,47)$ | a differential from stem 47, filtration 3 to 8, into the one class of filtration 18 or 22 of $(n,46)$ |
 
-In the last row the targets are the tops of towers under $h_0$. We have not decided them. Theorem 1.5 of Mahowald (Ann. of Math. 116 (1982), p. 68) has a second clause for stems like 46, but it concerns odd spheres only, and its proof reaches $S^{13}$ and $S^{15}$, not $S^{17}$ and $S^{19}$ (§18); we have not matched the classes it gives with those of the page. What would decide it: the order of the $v_1$-periodic group of $S^{13}$ to $S^{20}$ in stem 46, with the classes of the page matched to it.
+In the last row the targets are the tops of towers under $h_0$. §30 decides them; of this row only $(14,46)$ and $(14,47)$ stay open. Theorem 1.5 of Mahowald (Ann. of Math. 116 (1982), p. 68) has a second clause for stems like 46, but it concerns odd spheres only, and its proof reaches $S^{13}$ and $S^{15}$, not $S^{17}$ and $S^{19}$ (§18); we have not matched the classes it gives with those of the page. What would decide it: the order of the $v_1$-periodic group of $S^{13}$ to $S^{20}$ in stem 46, with the classes of the page matched to it.
 
 **Places with more than 8 classes.** To stem + filtration 84 there are eight; all lie in stems above 51, so none bears on the groups of the atlas. The program still leaves them out.
 
@@ -870,3 +870,26 @@ In the last row the targets are the tops of towers under $h_0$. We have not deci
 
 **The case split of §26 without Baer's archive.** `unstable_case_split.py` also runs on the tables of our programs (computed; no second reading). It runs without a contradiction of its own and cuts 416 candidates in 56 cells to 190. Against the lists printed above: of 42 cells with a full list, 41 have the same list and $(19,50)$ a shorter one; none has a candidate that is not printed. Of the 12 cells for which only a number is printed, $(13,46)$, $(14,46)$, $(15,46)$, $(17,46)$, $(18,46)$ and $(20,46)$ have 4 instead of 8 and $(5,50)$ has 3 instead of 4; whether these lists are contained in those of Baer's pages was not compared. $(24,46)$ is above the program's limit. The printed lists are not changed.
 
+
+## 30. The towers of stem 46 (2026-12-31; ours, unrefereed)
+
+This decides the question that §29 left about the tops of the towers of $(n,46)$. At 2; places are (sphere, stem, filtration).
+
+**The element.** $D\in\pi_{57}(S^{11})$ of the theorem of §15: of order 16, detected by $(11,46,18)$, with $2D$, $4D$, $8D$ detected by $(11,46,20)$, $(11,46,21)$, $(11,46,22)$, and with $v(D)$ a generator $a$ of $J_{46}(P^{10})=\mathbb{Z}/16$. Here $v$ is the map to the $J$-homology of $P^{n-1}$ on odd spheres, natural for $E^2$.
+
+**Its values higher up.** $J_{46}(P^m)$ is the cokernel of $\psi^3-1$ on $KO_7(P^m)$; for $m=10,12,13,14,16,18,20$ this group is cyclic of order $2^4,2^5,2^6,2^7,2^8,2^8,2^9$, and the cokernel has order $2^4$ for $m=10$ and $2^5$ else (§§14, 15). The maps induced by the inclusions are injective on $KO_7$ for $m\le18$. So a generator of $KO_7(P^{10})$ goes to $2,8,16,16,32$ times a generator of $KO_7(P^m)$ for $m=12,14,16,18,20$, and
+$$v(E^{n-11}D)\ \text{has order}\ 16,\ 4,\ 2,\ 2,\ 1\quad\text{for}\ n=13,15,17,19,21 .$$
+The page says the same: $E$ kills the classes of $8D$, $4D$, $2D$ on the way, and that of $D$ on $S^{20}$. **Theorem 1.5 of Mahowald is not used**, only the map $v$; surjectivity is not needed for any sphere above $S^{11}$.
+
+**Not hit.** A class is not hit if it detects an element that is not 0.
+
+- *$S^{13}$.* Put $x=E^2D$. $v(8x)=8v(x)\neq0$, so $8x\neq0$; it has filtration $\ge22$, and $(13,46,22)$ is the only class there. So $(13,46,22)$ is not hit. For $(13,46,18)$: were it hit, $x$ would have filtration $\ge19$, hence $\ge20$. The elements of filtration $\ge20$ are the multiples of $y=E^2(2D)$: $y$ has filtration exactly 20, as $4y=E^2(8D)\neq0$ and nothing lies above 22, and $y$, $2y$, $4y$ are detected by 20, 21, 22. So $x$ would be a multiple of $2x$, hence 0. Its value is not.
+- *$S^{15}$.* Put $x=E^4D$: $v(x)$ has order 4, so $2x\neq0$. Now $2x$ has filtration $\ge19$, and above 18 there is $(15,46,20)$ only: that class is not hit. Were $(15,46,18)$ hit, $x$ would have filtration $\ge20$, where $2\cdot$ anything is 0.
+- *$S^{17}$, $S^{19}$.* $v(E^{n-11}D)\ne0$, the class has filtration $\ge18$, and nothing lies above 18: so $(17,46,18)$ and $(19,46,18)$ are not hit.
+- *$S^{18}$.* $E$ of $E^7D$ has the value of $E^8D$, so $E^7D\ne0$, and $(18,46,18)$ is not hit.
+
+**What follows.** With these seven places in `NOT_HIT` of `unstable_propagation.py` the exact sequences give the orders of $(13,46)$, $(15,46)$, $(17,46)$, $(18,46)$, $(19,46)$, $(20,46)$, $(13,47)$, $(15,47)$, $(17,47)$, $(18,47)$, $(19,47)$ and $(20,47)$ as lower and upper bound, the values of `exact_orders_stems_34_50`. So the condition "no differential longer than $d_8$" falls for these 12 orders. It stays for four: $(12,38)$, $(14,45)$, $(14,46)$ and $(14,47)$. On $S^{14}$ the map $v$ gives $2E^3D\neq0$ (from $S^{15}$) but says nothing about the class in filtration 21, which dies on $S^{15}$.
+
+*A second reading* (another instance of Claude, asked to refute) refuted none of the seven; it computed the groups $KO_7(P^m)$ and $J_{46}(P^m)$ again and checked the classes on the page. It did not check that $v$ commutes with $E$ and $H$ (§§13, 14), the page itself, or the orders that follow.
+
+*Weak points.* $D$ and its value come from §15, proved there on Baer's page and transferred by §28. The groups $KO_7(P^m)$ and the injectivity are a computation with the cofibre sequences of one cell at a time.

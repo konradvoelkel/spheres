@@ -1525,3 +1525,7 @@ Read in the text layer of arXiv:2610.28447v4: the display of π_24(Spin(7)) afte
 ## 2026-12-31: unstable orders, longer differentials
 
 `proofs/unstable-groups.md`, §29; ours. **Read:** Mahowald, *The image of J in the EHP sequence* (Ann. of Math. 116), Theorems 1.3 to 1.5 and the correction of 1984 (vol. 120, pp. 399–400), for what stays open. **Changed:** the condition on longer differentials dropped in six notes of `exact_orders_stems_34_50`; $\pi_{55}(S^6)$ in `baer_orders_narrowed_stems_36_50`. Read a second time by another instance.
+
+## 2026-12-31: unstable orders, the towers of stem 46
+
+`proofs/unstable-groups.md`, §30; ours. **Read:** Mahowald, *The image of J in the EHP sequence* (Ann. of Math. 116), Theorem 1.5 with its second clause (p. 68) and the end of its proof (p. 107), as rendered; the argument does not use the theorem. **Changed:** the condition on longer differentials dropped in twelve notes of `exact_orders_stems_34_50`. Read a second time by another instance, asked to refute.

@@ -498,11 +498,19 @@ PERMANENT = {"5_47_10": "5_46_22"}
 # 8(σ_9∘r) ≠ 0 for a generator r of the image of J in the stem 39; so 9_46_22
 # survives, and 9_46_18, for a hit would raise the filtration of 8(σ_9∘r) too
 # far. 27_50_14 detects E^3 V ≠ 0, V ∈ π_74(S^24) detected by 24_50_14. For the
-# others see proofs/unstable-groups.md, sections 10, 13 and 15.
+# others see proofs/unstable-groups.md, sections 10, 13 and 15. The tops of the
+# towers of stem 46 on S^13 to S^19 are in section 30.
 NOT_HIT = (
     "6_35_16",
     "9_46_18",
     "9_46_22",
+    "13_46_18",
+    "13_46_22",
+    "15_46_18",
+    "15_46_20",
+    "17_46_18",
+    "18_46_18",
+    "19_46_18",
     "20_44_14",
     "21_46_17",
     "22_38_11",
