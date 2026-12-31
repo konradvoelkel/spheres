@@ -858,3 +858,5 @@ In the last row the targets are the tops of towers under $h_0$. They lie far abo
 
 **A second reading** (another instance of Claude, asked to refute) refuted neither claim and named the arguments that four of the six orders use.
 
+**The case split of §26 without Baer's archive.** `unstable_case_split.py` also runs on the tables of our programs (computed; no second reading). It runs without a contradiction of its own and cuts 416 candidates in 56 cells to 190. Against the lists printed above: of 42 cells with a full list, 41 have the same list and $(19,50)$ a shorter one; none has a candidate that is not printed. Of the 12 cells for which only a number is printed, $(13,46)$, $(14,46)$, $(15,46)$, $(17,46)$, $(18,46)$ and $(20,46)$ have 4 instead of 8 and $(5,50)$ has 3 instead of 4; whether these lists are contained in those of Baer's pages was not compared. $(24,46)$ is above the program's limit. The printed lists are not changed.
+
