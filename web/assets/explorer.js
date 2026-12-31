@@ -69,9 +69,6 @@ class Explorer {
     Object.assign(this, { table, D });
     this.parts = [...D.corners, null];
     if (D.corners.length && !matchMedia("(max-width: 48rem)").matches) this.part = D.corners.length - 1;
-    this.map = mountMap(table.closest(".gridwrap"), table, this.drawer); // zoom and pan: the grid's box becomes a map
-    this.map.grow = () => this.grow();
-    this.map.whole = () => this.whole;
     this.st = parseState(location.search, D);
   }
 
@@ -105,6 +102,16 @@ class Explorer {
   }
 
   start() {
+    // Zoom and pan: the grid's box becomes a map. Only here, with the data loaded and in the same task as the first
+    // drawing: a mounted map that is not yet drawn has no height, and the page below it jumped up and down again.
+    this.map = mountMap(this.table.closest(".gridwrap"), this.table, this.drawer);
+    this.map.grow = () => this.grow();
+    this.map.whole = () => this.whole;
+    // New boxes for the table: its way from the static grid to its place in the map is else counted as a layout shift
+    // of the whole page whenever anything else moves in the same frame.
+    this.table.style.display = "none";
+    void this.table.offsetHeight;
+    this.table.style.display = "";
     this.form.hidden = false;
     document.querySelectorAll(".nojs").forEach((n) => n.remove());
     this.writeForm();

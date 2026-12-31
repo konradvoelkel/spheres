@@ -146,6 +146,15 @@ a.badge.lean_proved:focus-visible {
     --cw-unit: 1rem;
     --cw-max: 13rem;
   }
+  /* The first column stays in view (pin), so it takes less than half of the screen; a table of two columns fits it. */
+  .tablewrap table.pin > :is(tbody, tfoot) > tr > :first-child:not([colspan]),
+  .tablewrap table.pin > thead > tr:first-child > :first-child:not([colspan]) {
+    --cw-max: 9rem;
+  }
+  .tablewrap tr > :first-child:nth-last-child(2),
+  .tablewrap tr > :first-child:nth-last-child(2) ~ * {
+    --cw-max: 10rem;
+  }
 }
 .tablewrap caption {
   text-align: left;
@@ -158,7 +167,10 @@ a.badge.lean_proved:focus-visible {
   }
 }
 @media screen {
-  :where(.tablewrap table.pin > * > tr > :first-child:not([colspan])) {
+  :where(
+    .tablewrap table.pin > :is(tbody, tfoot) > tr > :first-child:not([colspan]),
+    .tablewrap table.pin > thead > tr:first-child > :first-child:not([colspan])
+  ) {
     position: sticky;
     left: 0;
     background: var(--bg);
@@ -205,6 +217,9 @@ table.plain td {
   :is(.groups.values, .problem-table, .open-cells) > thead {
     position: absolute;
     clip-path: inset(50%);
+    /* or its columns' widths make the cards scroll sideways into nothing */
+    width: 1px;
+    overflow: hidden;
   }
   :is(.groups.values, .problem-table, .open-cells) > caption,
   :is(.groups.values, .problem-table, .open-cells) > tbody,

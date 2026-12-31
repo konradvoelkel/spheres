@@ -100,6 +100,28 @@ test("raster icons: the apple-touch icon linked from every page, served as a 180
   for (const f of ["icon-512.png", "logo-1024.png"]) expect((await request.get(`/assets/${f}`)).status()).toBe(200);
 });
 
+test("tables on a phone: the first column stays in view, and no card table scrolls sideways", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  for (const path of ["/how-known/", "/conventions/", "/tools/speed/", "/open/", "/classical-unstable/s/12/"]) {
+    await page.goto(path);
+    const bad = await page.evaluate(() =>
+      [...document.querySelectorAll(".tablewrap")].flatMap((w) => {
+        if (w.scrollWidth <= w.clientWidth + 1) return [];
+        w.scrollLeft = w.scrollWidth;
+        const cell = w.querySelector("tbody > tr > :first-child:not([colspan])");
+        const table = w.querySelector("table");
+        if (getComputedStyle(table).display === "block") return ["cards scroll: " + table.className];
+        if (!cell) return [];
+        const x = cell.getBoundingClientRect().left - w.getBoundingClientRect().left;
+        return Math.abs(x) < 2 ? [] : [`first column gone: ${table.className} ${Math.round(x)}`];
+      }),
+    );
+    expect([path, bad]).toEqual([path, []]);
+  }
+  await ctx.close();
+});
+
 test("tables: no column of short words is squeezed, at desktop and phone width", async ({ browser }) => {
   for (const width of [1280, 390]) {
     const ctx = await browser.newContext({ viewport: { width, height: 800 } });

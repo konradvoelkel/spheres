@@ -76,7 +76,15 @@ test("fitTables: a wrapper with a second class, and a head whose cells span colu
   const h = fitTables(`<div class="tablewrap"><table>${spans}</div>`);
   assert.match(h, /<td style="--cw:[\d.]+">12<\/td><td style="--cw:[\d.]+">3.4 s</);
   assert.equal((h.match(/--cw:/g) || []).length, 3);
-  assert.doesNotMatch(h, /pin/);
+  // the head spans rows, the body does not: the first column is pinned (the CSS takes the head's first row only)
+  assert.match(h, /<table class="pin">/);
+});
+
+test("fitTables: no wide first column is pinned where a cell of the body spans rows", () => {
+  const body =
+    `<thead>${row(["Work and its title in words", "Value", "Note"], "th")}</thead><tbody>` +
+    `<tr><th rowspan="2">${PROSE}</th><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></tbody></table>`;
+  assert.doesNotMatch(fitTables(`<div class="tablewrap"><table>${body}</div>`), /pin/);
 });
 
 test("a table is named by the heading above it, unless it has a name", () => {

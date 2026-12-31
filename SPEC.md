@@ -1764,6 +1764,9 @@ offered only on atlases with a base that fixes its characteristic. In a view oth
   - A filter or an address of a cell that is not here yet loads the steps it needs. A file that does not load is named where its content would stand; the rest of the page goes on.
   - Modules and not JSON: while the write path is off, the server's CSP says `connect-src 'none'`, and `import()` needs only `script-src 'self'`.
 - **What the drawer copies in a module of its own**, `…-cards.<hash>.js` (`data-cards`): the statements, notes and corrections of the page's cells as templates. It loads when the first cell is opened. If it does not load, the drawer has the value, its source and the link to the entry's page.
+- **The grid's box becomes a map** only when its data are there, in the task that draws it (`explorer.js`): a mounted map that
+  is not yet drawn has no height, and the page below it jumped. The table gets new boxes then, so that its way to its place in
+  the map is not a layout shift.
 - **Files kept for good** (`web/site/assets.mjs`). The scripts and the style sheet are in `assets/data/site.<hash>/`, the fonts and KaTeX's style sheet in `assets/data/fonts.<hash>/`. The server lets a browser keep everything below
   `/assets/data/` without asking again, so a second page loads none of them. `/assets/style.css` stays for the pages of the submission service. A deploy sends the new files before the pages and removes the old ones last.
 - **Long tables** (more than 40 rows, `tablewrap long`) are laid out when they come near the screen (`content-visibility`), not in print.
@@ -1774,7 +1777,8 @@ offered only on atlases with a base that fixes its characteristic. In a view oth
 - **The check**: `web/build.mjs` fails on an HTML page above 2 MB and on a `data-src`, `data-next` or `data-cards` without its module.
 - **On a phone** the tables of values on the pages of spheres and stems, the open problems and the open cells stand with the cells of a row under one another (`04-tables.css`), so that no column is off the screen.
 - **The normal case once.** The table of a sphere has ✓ for a value that is proved in the literature with its citation checked by Claude, and says above the table what ✓ means; every other status is written out.
-- **Column widths** (`fitTables` in `web/lib/tables.mjs`, for every page) are set by the build as `--cw` on the cells of the first row with one cell in every column, so that no URL or Lean name widens the page. On a phone a wide table scrolls.
+- **Column widths** (`fitTables` in `web/lib/tables.mjs`, for every page) are set by the build as `--cw` on the cells of the first row with one cell in every column, so that no URL or Lean name widens the page. On a phone a wide table scrolls, and its first column stays in view (`table.pin`, three
+  columns or more), narrowed to leave the others room; a table of two columns fits the screen. Not pinned: a wide first column whose cells span rows.
 - **Without a mouse** (`web/assets/reach.js`, on every page). A box that scrolls sideways is a stop for the Tab key while it does. A
   badge for the verification is a button that shows what was checked, and when; the build writes it as text with a title, so the pages stay small. On
   a screen of 34rem or less the page under the open drawer is `inert`. No heading skips a level. What can be pressed is 24 px high. With forced

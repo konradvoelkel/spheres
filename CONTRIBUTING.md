@@ -54,7 +54,8 @@ when it meets the rules every entry meets (`SPEC.md` has them in full):
   ```
 
   If you would rather not run anything, open a "Data" issue with the contribution file in it; a maintainer applies
-  it. `tests/fixtures/contribution_ok.yaml` is a small example.
+  it. `tests/fixtures/contribution_ok.yaml` is a small example. After `--write`, the commands under "The checks"
+  apply as for an edit by hand.
 
 ## Code
 
@@ -75,6 +76,7 @@ own.
 ```bash
 uv sync --frozen
 npm ci --ignore-scripts
+npx playwright install --only-shell chromium   # once, for the browser tests; goes to ~/.cache/ms-playwright
 ./check.sh
 ```
 
@@ -83,9 +85,10 @@ sync, the Node tests, the site build and the browser tests (Playwright with Chro
 `build/check/`. Other browsers by hand, after a site build:
 `E2E_WAIT=60000 npx playwright test --browser=firefox --workers=1 --timeout=180000`, or `--browser=webkit`
 (once: `npx playwright install firefox webkit`).
-The Lean build runs only
-when `lean/` changed and needs the mathlib cache (several GB). For a data change the first steps are the ones that
-matter:
+The Lean build runs when anything under `lean/` differs from `origin/main`,
+including the statements that the commands below generate for a data change. It needs [elan](https://github.com/leanprover/elan),
+a download of several GB and 17 to 18 GB of disk; to leave it to CI, run `LEAN=0 ./check.sh`. The browser tests serve on
+port 8795 (`E2E_PORT` chooses another). For a data change the first steps are the ones that matter:
 
 ```bash
 uv run python scripts/fmt_atlas.py data/atlas.yaml
@@ -97,6 +100,11 @@ uv run pytest -q -n auto
 ```
 
 The third to fifth write files that belong in the same commit. Without them CI fails ("Lean stubs in sync") or the tests about the counts do.
+
+If `--generate` stops with "statement drifted but the proof is human-edited", the item has a Lean proof (lowering the
+level of a checked item is enough to get there: the level is in the statement's comment). Run it again with
+`--force-statement`: it rewrites the comment and the statement, never the proof. Look at the difference under `lean/`,
+and if the theorem itself changed, say so in the pull request.
 
 CI runs all of it on every pull request; a first-time contributor's run starts once a maintainer approves it.
 
