@@ -8,11 +8,8 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 - [ ] The logo improved by a diffusion model (Konrad), from the SVG; then redraw the raster icons from it
   (`web/icons.mjs`). No diffusion model is installed here: a model download needs Konrad's approval.
-- [ ] Konrad: upload `docs/images/github-social-preview.png` as the repository's social preview (GitHub: Settings, General, Social preview).
-- [ ] Konrad, in Search Console: "Validate fix" for the Dataset error (357 pages without `description`); submit the sitemap again; "Request indexing" for
-  `/new-results/`, `/orders-of-stable-stems/`, `/classical-exceptional/`, then the classical spheres S¹ to S⁵, the stems 1, 2, 7, 8, 10, and `/motivic-spin/`, `/c2-su/`, `/c2-spin/`,
-  `/c2-sp/`, `/c2-exceptional/`, `/progress/`. Look at the numbers again in mid-January 2027. On 2026-12-27: 24,495 impressions and 19 clicks in 24 days, 40 of the 127
-  stable stems in the index, 113 table pages shown 5,373 times without a click (new descriptions since then).
+- [ ] Search Console: "Request indexing" for the stems 1, 2 and 7, `/classical-unstable/s/1/`, `/c2-spin/`, `/c2-sp/` and `/c2-exceptional/`, which were not in the index on 2026-12-31 (about ten requests a day are allowed).
+  Look at the numbers again in mid-January 2027. On 2026-12-27: 24,495 impressions and 19 clicks in 24 days, 40 of the 127 stable stems in the index, 113 table pages shown 5,373 times without a click (new descriptions since then).
 - [ ] Konrad: links to the atlas: Wikidata; the nLab pages on stable and motivic homotopy groups of spheres,
   Wikipedia's "Homotopy groups of spheres", Lean Zulip (`#maths`), the TauCeti and mathlib project lists, an arXiv or survey citation.
 - [ ] The privacy page (`web/content/privacy.md`) could be revised: 38 suggestions from a comparison with the code
@@ -37,8 +34,6 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 - [ ] Papers to fetch by hand, which the sites refuse to a program: the local lists in `research/literature/` (from 2027-01-03 on, Konrad).
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 - [ ] The history (`web/content/essays/history.md`, `research/history-lens.md`): Konrad reads the reworked draft; sources still to get for it are listed in the lens.
-- [ ] Konrad: the GitHub settings still missing on 2026-12-28: a ruleset on `main` (no force push, no deletion; no required checks), push protection for secrets, SHA pinning
-  for actions, the label `data` that the "Data" issue template sets, more topics (two so far); approval of fork workflows was missing on 2026-12-16 and was not looked at again.
 - [ ] Konrad: the announcement (where, when).
 - [ ] Strike what will never be done in `research/site-wishes.md`.
 - [ ] Three questions of the maintenance of December 2026, left open by Konrad on 2026-12-27, each with our recommendation:
