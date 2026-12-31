@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Three values are back over finite fields:** $\pi_2^{\mathbb{A}^1}(G_2)$, its first contraction and $\pi_4^{\mathbb{A}^1}((\mathbb{P}^1)^{\wedge3})$ had vanished there because the entries that replace them need more of the field. A second reading confirmed the 322 removals (2026-12-31).
 - **Wild guesses name their condition:** a guess read from a linked value that needs more of the field now says what it needs, and is not made where the base can never have it; $\operatorname{char}k=0$, $\neq2$ and $>0$ name such bases too (2026-12-31).
 - 2026-12-31: Twelve more 2-primary orders in the stems 46 and 47, on $S^{13}$ to $S^{20}$, no longer assume that no differential longer than $d_8$ occurs (`proofs/unstable-groups.md`, §30; ours, unrefereed). Four keep the condition.
 - **Carried values, second reading:** 322 values over $\mathbb{R}$ and number fields are removed; they came from maps that need an algebraically closed subfield, which these fields do not have. Links to other cells now mark a value that needs more of the field (†) (2026-12-31).
