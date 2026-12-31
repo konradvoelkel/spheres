@@ -618,6 +618,9 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `QuaternionicJoinSquare.lean` | From the hypothesis `NisnevichLocal S`: the square of the pairs `(e, n)` over the quaternionic line and the vectors `n ≠ 0`, with `n` in `H` and arbitrary, is homotopy cocartesian; formal lemmas on pushouts |
 | `LinePoints.lean` | The octonionic line `linePart S` as a part of the plane, its equations, its chart, and the map `n` on its part `n ≠ 0` |
 | `OctonionicLine.lean` | `isA1Equiv_lineToPole`: over every `S` with `NisnevichLocal S`, the inclusion of the octonionic line in the complement of the pole of the split octonionic plane is an A¹-equivalence |
+| `HomotopyExcision.lean` | `HoCart f P`: `G` is the homotopy pushout of `F` and the part `P` along the preimage of `P`; from locally cocartesian squares, from equivalences, and by pasting |
+| `PoleCell.lean` | Coordinates near the pole, and `hoCart_topCell`: over every `S` with `NisnevichLocal S`, the split octonionic plane is the homotopy pushout of an `𝔸⁸` and the complement of the pole along `𝔸⁸ ∖ 0` |
+| `OctonionicPlaneCells.lean` | `octonionicPlane_cells`: both statements together, the cells of the split octonionic plane over every `S` with `NisnevichLocal S`, without suspension |
 | `SplitCayleyPlane.lean` | The points of `OP² = F₄/Spin₉` over a commutative ring, on TauCeti's split octonions and Albert algebra: rank one and trace one (the idempotents, where `2` is invertible), the charts, the line `Z` as the quadric `Q₈`, the closed `𝔸⁸` called `A` and its complement `U` |
 | `SplitCayleyPlaneLines.lean` | Over every field every point of `U = OP² ∖ A` is joined to `Z` by affine lines in `U`, by explicit paths |
 | `SplitCayleyPlaneSpaces.lean` | `OP²`, `Z`, `U`, `Q_{2n}` as pointed motivic spaces; isomorphism in the A¹-homotopy category, reduced mapping cones and their invariance under A¹-equivalences |
