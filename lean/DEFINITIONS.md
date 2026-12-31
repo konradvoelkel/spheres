@@ -22,7 +22,7 @@ Which definition stands for each notion, in which file, what is proved about it,
   codegeneracies and does not use them); that its groups are $\pi_i\otimes\mathbb{Z}_\ell$ (the map rule `bousfield_kan_completion` states it); any link to the étale
   homotopy type of schemes.
 
-- **Classical spectra** (`Theory/Stable/Classical/ClassicalSpectrum.lean`): sequential spectra of based spaces for TauCeti's reduced suspension, their homotopy groups for every integer, and `ClassicalSpectrum.SH`, the localization
+- **Classical spectra** (`Theory/Stable/Classical/ClassicalSpectrum.lean`): sequential spectra of based spaces for TauCeti's reduced suspension, their homotopy groups for every integer, and `ClassicalSpectrum.SH`, the localization **Proved** for this category, for $\operatorname{SH}(S)$ and for the $C_2$-equivariant one at once: it is the homotopy category of the localization of spectra as a quasicategory, in TauCeti's sense (`ForTauCeti/CategoryTheory/SequentialSpectrumQuasicategory.lean`). Not proved: that this quasicategory is stable.
   at the maps that are isomorphisms on all of them. **Proved**: the homotopy groups of the sphere spectrum are the stable stems (`stemToSphere_bijective`).
 - **ko and ku** (`ConnectiveK.lean`): the $n$-th space is the space of star homomorphisms from $C(S^n,\mathbb{R})$ to the $n\times n$ matrices over $\mathbb{R}$ or $\mathbb{C}$, that is, of $n$ dimensions split into orthogonal lines with labels in $S^n$ (after Segal). The unit
   maps and complexification are explicit. **Not proved**: that these are the connective covers of $KO$ and $KU$; any homotopy group.

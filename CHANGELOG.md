@@ -5,6 +5,8 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Lean: TauCeti `main-2026-12-30`** (before: `main-2026-12-26`), the same mathlib and Lean; five proofs of ours follow renamed lemmas, no statement changed (2026-12-31).
+- **Lean, the stable categories and TauCeti's ∞-categories:** our stable homotopy categories, classical, $C_2$-equivariant and motivic, are the homotopy categories of localizations of spectra as quasicategories; if such a quasicategory is stable, our category is additive. That it is stable is not proved (2026-12-31).
 - **Wild guesses name their condition:** a guess read from a linked value that needs more of the field now says what it needs, and is not made where the base can never have it; $\operatorname{char}k=0$, $\neq2$ and $>0$ name such bases too (2026-12-31).
 - **Stories for $S^5$ and $S^6$**, with the open question of a complex structure on $S^6$; the stories of $S^1$ and $S^7$ are now checked against their sources (2026-12-31).
 - **[Corrections](https://spheres.konradvoelkel.com/corrections/):** two open entries are resolved by the atlas's own arguments: Morel's Lemma 1.43 holds as stated over every perfect field, and a sentence in Röndigs's proof of Theorem 4.8 is false over ℝ. The other four open ones now say what would decide them or already did (2026-12-31).

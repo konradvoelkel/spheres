@@ -128,9 +128,9 @@ theorem shortExact_map_pullback_of_projective {X Y : Scheme.{u}} (f : X ⟶ Y)
       funext t
       have ht := congr($(TauCeti.SheafOfModules.pullbackStalkEquiv_naturality φ S.X₁ y S.f)
         ((TauCeti.SheafOfModules.pullbackStalkEquiv φ S.X₁ y).symm t))
-      simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
-        Function.comp_apply] at ht ⊢
-      exact (ht.trans (congrArg _ (LinearEquiv.apply_symm_apply _ t))).symm
+      exact (ht.trans (congrArg (PresheafOfModules.stalkMapCommRing (S := X.sheaf.obj) y
+        ((Scheme.Modules.pullback f).map S.f).val) (LinearEquiv.apply_symm_apply
+          (TauCeti.SheafOfModules.pullbackStalkEquiv φ S.X₁ y) t))).symm
     rw [h]
     exact (LinearEquiv.injective _).comp (hbc.comp (LinearEquiv.injective _))
   exact

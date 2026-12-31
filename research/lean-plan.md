@@ -378,7 +378,7 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
   `EquivariantSmash.lean`, `EquivariantHomotopy.lean`, `EquivariantSuspension.lean` and `EquivariantStable.lean` to TauCeti, later to mathlib; first their conventions (file layout, naming, `module`, docs) and whether the based
   equivariant mapping space belongs in `Topology/Homotopy/Equivariant`.
 - TauCeti (SPEC §8.8): move the nightly tag when TauCeti's
-  HomotopySpheres roadmap lands the stems 1–6 (9.1–9.4) or the seventh stem (9A.1), and prove the matching cells. Freudenthal (3A.4) is there (TauCeti#75415, merged after our pin; by the James construction, for the same `sphereSuspensionHom` and `stableStem`): with the next pin, take theirs and drop our proof in `Freudenthal.lean`, keeping what the atlas adds (`bijective_stabClassical`, the connectivity of `σ` where it is used).
+  HomotopySpheres roadmap lands the stems 1–6 (9.1–9.4) or the seventh stem (9A.1), and prove the matching cells. Freudenthal (3A.4) is there (TauCeti#75415, in our pin; by the James construction, for the same `sphereSuspensionHom` and `stableStem`): take theirs and drop our proof in `Freudenthal.lean`, keeping what the atlas adds (`bijective_stabClassical`, the connectivity of `σ` where it is used).
 - The formalized Stacks project: not a dependency; re-check when
   it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
 - Mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
@@ -417,6 +417,7 @@ build them one by one the same way.
 | 2026-12-25, to `main-2026-12-24` (Lean v4.38.0-rc2), one file | an import missing in `ReflectionMap.lean`; `cubeLeftHalf_update` exists in TauCeti | import added, ours dropped |
 | 2026-12-26, to `main-2026-12-25` (mathlib and Lean unchanged), no file | nothing; `continuous_comp_curry` exists in TauCeti, more general | ours dropped |
 | 2026-12-27, to `main-2026-12-26` (mathlib and Lean unchanged), two files | `Ideal.exists_mem_notMem_maximalIdeal_sq_of_quotient` asks for a finitely generated ideal and no longer for a Noetherian ring; `FiniteLocallyFreeSheaf.projective_stalk` is now `free_stalk` | the argument; projective because free |
+| 2026-12-31, to `main-2026-12-30` (mathlib and Lean unchanged), five files | `TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso` is now an equivalence, `…_iff`; `GrothendieckAddGroup.lift_apply_of` is now `lift_of`; in `VectorBundleExact.lean` a `simp` no longer unfolds a composition | the new names; the term written out |
 
 After a raise, look for what TauCeti now has (`research/lean-upstream.md` records the searches) and drop ours. Names can collide with another meaning:
 our `Action.OrbitCategory` and TauCeti's `CategoryTheory.Shift.OrbitCategory`.

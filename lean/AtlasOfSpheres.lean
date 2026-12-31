@@ -189,6 +189,8 @@ import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.Fibration
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.MayerVietoris
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.GroupOne
 import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.PathHomotopy
+import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.Quasicategory.NerveLocalization
+import AtlasOfSpheres.ForTauCeti.CategoryTheory.SequentialSpectrumQuasicategory
 import AtlasOfSpheres.ForTauCeti.RingTheory.MilnorK.RatFuncResidueAtX
 import AtlasOfSpheres.ForTauCeti.RingTheory.RegularLocalRing.EtaleCoordinates
 import AtlasOfSpheres.ForTauCeti.RingTheory.RegularLocalRing.Parameters
