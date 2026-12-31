@@ -845,3 +845,28 @@ cargo run --release --bin unadams-pages -- 84 DIR STABLE_AND_DECIDED DIR/pages.c
 ```
 
 where `STABLE_AND_DECIDED` is the output of `unstable_input.py` followed by `programs/unadams/decided.csv`; `DIR` as in `programs/unadams/README.md`.
+
+## 29. Longer differentials, wide places, and three orders (2026-12-31; ours, unrefereed)
+
+On the pages of our programs, with the program of the sequences (`Late`); places are (sphere, stem, filtration), groups are (sphere, stem). Nothing below uses a value of Baer's, and none of it changes if only the groups of tables without `conclusion: atlas` are given.
+
+**Six orders need no condition.** `exact_orders_stems_34_50` gives 22 orders "if no differential longer than $d_8$ occurs". For $(10,46)$, $(18,48)$, $(28,49)$, $(28,50)$, $(32,50)$ and $(33,50)$ the lower bound of `Late`, which holds against differentials of every length, is the size of the page. So the condition is dropped. $(18,48)$ and $(28,49)$ use nothing but the pages and the sequences; $(28,50)$, $(32,50)$ and $(33,50)$ use also the rule that keeps Whitehead products with the image of $J$ (`image_of_j_survives`, from the $K(1)$-local homotopy); $(10,46)$ uses two classes excluded from being hit by arguments of the same kind (`NOT_HIT`, `9_46_18` and `9_46_22`). The second reader did not check those arguments again.
+
+**What the others rest on.** For the other sixteen the exact sequences leave a range, and `Late` names the differentials that would have to vanish:
+
+| groups | open |
+|---|---|
+| $(12,38)$ | a $d_3$ on $(12,38,13)$, not a long one; the atlas argues it by a Whitehead product |
+| $(14,45)$ | $d_r$ on $(14,46,5)$, $r\ge4$ |
+| $(13..20,46)$, $(13..15,47)$, $(17..20,47)$ | a differential from stem 47, filtration 3 to 8, into the one class of filtration 18 or 22 of $(n,46)$ |
+
+In the last row the targets are the tops of towers under $h_0$. They lie far above the line of slope $1/5$, where the homotopy is $v_1$-periodic (Mahowald, Ann. of Math. 116 (1982), with the correction of 1984). We have not decided them: Theorem 1.5 there gives surjectivity onto the $J$-homology of projective space except in stems $\equiv-2$ mod 8, and 46 is such a stem. What would decide it: the order of the $v_1$-periodic group of $S^{13}$ to $S^{20}$ in stem 46, with the classes of the page matched to it.
+
+**Places with more than 8 classes.** To stem + filtration 84 there are eight; all lie in stems above 51, so none bears on the groups of the atlas. The program still leaves them out.
+
+**Three orders.** The narrowed table argues from Baer's orders; our pages give its three ranges without them: $(4,44)$ is $2^{13}$ or $2^{14}$, $(13,48)$ is $2^8$, and $(6,49)$ is $2^9$ or $2^{10}$. For $(6,49)$ one step more: of stem 50 only the class of $(6,50,6)$ can hit the two places $(6,49,8)$ and $(6,49,9)$ where something is undecided, and it supports $d_2$ or $d_3$. So exactly one of their classes dies, and **$\pi_{55}(S^6)$ has order $2^{10}$ at 2**. That $(6,50,6)$ dies is derived by the program with the Leibniz rule of §25; with naturality alone only the bound $2^{11}$ remains.
+
+**A second reading** (another instance of Claude, asked to refute) refuted neither claim and named the arguments that four of the six orders use.
+
+**The case split of §26 without Baer's archive.** `unstable_case_split.py` also runs on the tables of our programs (computed; no second reading). It runs without a contradiction of its own and cuts 416 candidates in 56 cells to 190. Against the lists printed above: of 42 cells with a full list, 41 have the same list and $(19,50)$ a shorter one; none has a candidate that is not printed. Of the 12 cells for which only a number is printed, $(13,46)$, $(14,46)$, $(15,46)$, $(17,46)$, $(18,46)$ and $(20,46)$ have 4 instead of 8 and $(5,50)$ has 3 instead of 4; whether these lists are contained in those of Baer's pages was not compared. $(24,46)$ is above the program's limit. The printed lists are not changed.
+

@@ -39202,12 +39202,12 @@ theorem baer_orders_narrowed_stems_36_50.n4_i48 :
   sorry
 -- ATLAS-STUB-END: baer_orders_narrowed_stems_36_50.n4_i48
 
--- ATLAS-STUB-BEGIN: baer_orders_narrowed_stems_36_50.n6_i55  sha256:49e9d2af74cec46e
+-- ATLAS-STUB-BEGIN: baer_orders_narrowed_stems_36_50.n6_i55  sha256:ba35dd06d1c6eca6
 /-- Atlas table cell `baer_orders_narrowed_stems_36_50.n6_i55`: Three narrower orders of 2-primary groups in the stems 44 to 50.
 Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
-Value: ? (2-primary torsion of order 2^10 to 2^12); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/baer_orders_narrowed_stems_36_50/). -/
+Value: ? (2-primary torsion of order 2^10); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-unstable/t/baer_orders_narrowed_stems_36_50/). -/
 theorem baer_orders_narrowed_stems_36_50.n6_i55 :
-    ∃ e : ℕ, 10 ≤ e ∧ e ≤ 12 ∧ Nat.card (TensorProduct ℤ (Additive (SpherePi 6 55)) ℤ_[2]) = 2 ^ e := by
+    Nat.card (TensorProduct ℤ (Additive (SpherePi 6 55)) ℤ_[2]) = 2 ^ 10 := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: baer_orders_narrowed_stems_36_50.n6_i55
