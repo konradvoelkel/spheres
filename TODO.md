@@ -219,7 +219,7 @@ over finite fields until after v1.0.
 
 - [ ] `v1.0.0` as a promise: addresses and cell names stay, a changed value leaves a dated trace, the data files of each release can be downloaded. Konrad decides what the number means.
 - [ ] A field `covers` on a citation (the ranges are in prose now), so that a cell shows the one locator that applies.
-- [ ] The filter by technique: one label per table, or drop the filter. On 2026-12-23, 996 of 7,653 values of the classical unstable atlas had a label and none of the 1,918 of the group atlases.
+- [ ] The filter by technique: 6,407 of 37,439 values shown have no label (2026-12-31), most of them in the motivic stable (2,156), classical spectra (854), motivic spectra (831), motivic unstable (564) and classical SO (510) atlases. Their method is not stated in the items: it needs the sources read for it. Lie group tables of this kind: Mimura–Toda, Lundell, Oda, Furukawa, Kachi–Mukai.
 - [ ] The étale atlas into the classical one: 300 of its 332 values were the classical ones carried over by completion (2026-12-23).
 - [ ] K, KQ and KW of the atlas's bases as one table.
 

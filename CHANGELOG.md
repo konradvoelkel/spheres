@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Filter by technique:** 31,032 of the 37,439 values shown now carry a label (24,918 before), only where the item or its source states the method; ten techniques are new in the list, among them exact sequences of fibre bundles, splittings of Lie groups at odd primes and rationalization (2026-12-31).
 - **344 more certificates in Lean:** 186 groups over $C_2$ with one element, 89 values that are not zero and 69 other zeros are now checked by Lean from proved families. Left out are 10 values of the stable groups $\operatorname{SU}(\infty)$ and $\operatorname{Sp}(\infty)$, which no Lean statement can express yet (2026-12-31).
 - **Shorter lists for open unstable groups:** in 30 cells of the stems 33 to 50 some candidates are excluded, 442 to 238 in all; no group is new. Each candidate is assumed in turn and rejected if that ends in a contradiction ([§26](https://github.com/konradvoelkel/spheres/blob/main/proofs/unstable-groups.md); ours, not refereed) (2026-12-31).
 - **The stable range of $\operatorname{Spin}_n$ over finite fields** has its source: the proposition we cited assumes an infinite field, and the third paper on affine representability removes that. No value changes (2026-12-31).
