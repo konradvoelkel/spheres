@@ -116,6 +116,7 @@ class GridMap {
   #drawnZ = null;
   #marksFor = null;
   #started = false;
+  #home = null; // the view it started with
   #path = []; // the two ends of a flight
   #owed = { x: 0, y: 0 }; // how far the reader moved past the edge while the next part of the grid was loading
   /** Draws the next part of a large grid, and says whether there was any, at once or as a promise (set by the explorer). */
@@ -168,9 +169,21 @@ class GridMap {
   /** After the table was rendered anew: measure again, keep the view (the start view the first time). */
   refresh() {
     this.measure();
-    if (!this.#started) this.view = this.start();
+    if (!this.#started) this.view = this.#home = this.start();
     this.#started = true;
     this.#fillKey();
+    this.draw();
+  }
+
+  /** The table changed its size by itself: a font that arrived after the first measuring makes the rows higher. */
+  resized() {
+    const { table, world, view } = this;
+    if (!this.#started || !table.offsetHeight) return;
+    if (table.offsetWidth === world.w && table.offsetHeight === world.h) return;
+    const unmoved = ["z", "tx", "ty"].every((k) => view[k] === this.#home[k]);
+    if (!unmoved) return this.grown();
+    this.measure();
+    this.view = this.#home = this.start();
     this.draw();
   }
 
@@ -422,5 +435,6 @@ export function mountMap(wrap, table, cover = null) {
     map.measure();
     map.draw();
   });
+  new ResizeObserver(() => map.resized()).observe(table);
   return map;
 }
