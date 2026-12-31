@@ -45488,7 +45488,7 @@ tables:
         Another instance of Claude, asked to refute these groups, did not (`proofs/unstable-groups.md`, §26). It proved both by hand from the groups next to them, with facts of Toda (Lemma 12.14) and one Hopf invariant taken from the data; the second program of ours finds $\pi_{66}(S^{21})$ too.
     added: '2026-12-30'
     cells:
-      - {target: {n: 16}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {n: 16}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}, citations: [{ref: Mahowald1967Metastable, locator: 'Table 4.2, row k = 36 (p. 8)', role: confirmation}]}
       - {target: {n: 21}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/16', plain: '(Z/2)^7 + Z/16'}}
   - id: exact_orders_stems_48_50_all_inputs
     atlas: classical_unstable
