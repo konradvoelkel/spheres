@@ -106,6 +106,10 @@ import AtlasOfSpheres.Theory.Motivic.SuspensionCover
 import AtlasOfSpheres.Theory.Motivic.QuadricSphere
 import AtlasOfSpheres.Theory.Motivic.OctonionicPlaneSpheres
 import AtlasOfSpheres.Theory.Motivic.OctonionicHopf
+import AtlasOfSpheres.Theory.Motivic.SplitAlbertAutomorphisms
+import AtlasOfSpheres.Theory.Motivic.AlbertTransitive
+import AtlasOfSpheres.Theory.Motivic.OctonionicPlaneQuotient
+import AtlasOfSpheres.Theory.Motivic.OctonionicPlaneSheaf
 import AtlasOfSpheres.Theory.Conditional.OP2Cells
 import AtlasOfSpheres.Theory.Conditional.FilteredGroups
 import AtlasOfSpheres.Theory.Conditional.GroupInvariants
