@@ -116,7 +116,6 @@ over finite fields until after v1.0.
   the top of `research/literature/reading-list-2026-12-23.md`. When papers join the lists, run `zbmath/extra.py`, then `zbmath/report.py`,
   and read the new reviews. Reviews come only from `api.zbmath.org`; MathSciNet shuts out Claude.
 - [ ] What stays undecided from the works of single authors: the first table of each `research/*-ideas.md`.
-- [ ] Weak chromatic splitting: read Nave (Annals 171, free; needs a download), the input of Beaudry and Schlank at height $p-1$ for $p\ge5$. Low priority.
 
 ### Stable stems
 
