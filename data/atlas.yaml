@@ -1264,6 +1264,55 @@ vocabularies:
           date: '2026-12-25'
           note: >-
             Written by Claude from the cited passages, read 2026-12-25. The comparison with Toda’s table is the atlas’s.
+    - id: fibre_sequences
+      label: Exact homotopy sequences of fibre bundles
+      category: geometric
+      description: >-
+        The long exact sequence of homotopy groups of a fibre bundle such as $\operatorname{SO}(n)\to\operatorname{SO}(n+1)\to S^n$,
+        with its boundary map; the groups of a Lie group follow from those of smaller groups and of spheres, up to extensions.
+    - id: odd_primary_splittings
+      label: Splittings of Lie groups away from 2
+      category: localization
+      description: >-
+        After localization at an odd prime many compact Lie groups split, up to homotopy, into spheres, smaller groups and
+        sphere bundles over spheres (Serre, Harris, Mimura and Toda), so their groups are sums of the groups of the factors.
+    - id: forgetful_exact_sequence
+      label: Forgetful and fixed-point exact sequences
+      category: comparison
+      description: >-
+        For $C_2$: exact sequences in which the forgetful and the fixed-point map compare the equivariant stems with the
+        classical stems and with the groups of projective spaces (Araki and Iriye).
+    - id: atiyah_hirzebruch_spectral_sequence
+      label: Atiyah–Hirzebruch spectral sequence
+      category: spectral_sequence
+      description: >-
+        The spectral sequence of the cellular filtration; Kochman runs $H_*(BP;\pi^s_*)\Rightarrow\pi_*BP$ backwards to find
+        the stable stems.
+    - id: rationalization
+      label: Rationalization
+      category: localization
+      description: >-
+        Tensoring with $\mathbb{Q}$: rationally the equivariant and motivic stems are given by fixed points, Beilinson motivic cohomology and Witt groups.
+    - id: eta_localization
+      label: Inverting η
+      category: localization
+      description: >-
+        Passing to the $\eta$-periodic sphere, whose homotopy sheaves are computed from Witt groups and the spectrum kw.
+    - id: adams_operations
+      label: Adams operations and the K(1)-local sphere
+      category: comparison
+      description: >-
+        The fibre sequence $L_{K(1)}\mathbb{S}\to\mathrm{KO}\xrightarrow{\psi-1}\mathrm{KO}$, which gives the image of J.
+    - id: tmf_detection
+      label: Detection in topological modular forms
+      category: comparison
+      description: >-
+        A class is non-zero because its image under the unit map, or the image of a related class, is non-zero in $\pi_*\mathrm{tmf}$.
+    - id: periodic_self_maps
+      label: Periodic self-maps of Moore spectra
+      category: operations
+      description: >-
+        Families such as $\beta_{k/j}$ built as composites through generalized Moore spectra with $v_2$-self-maps.
     - id: ehp_spectral_sequence
       label: EHP sequence (classical)
       category: spectral_sequence
@@ -30486,7 +30535,7 @@ families:
       $\pi^{\mathbb{A}^1}_{2+m,m}(S^{i+1,i})$ contains $\KM_{i+2-m}/3\oplus\KM_{2i+2-m}/3$ as a split summand for every $m\geq0$: the
       first from the commutator on $\mathrm{SL}_2$ (the Hopf construction represents $\nu$), the second from a quadratic map on
       $S^1\times S^2$. The sheaves themselves are not known.
-    techniques: []
+    techniques: [{id: motivic_j_homomorphism, role: primary}]
     citations:
       - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem 7.1 and (7.1) (v1, p. 29); the standing assumption char ≠ 2, 3 of §7 (p. 29); Introduction (p. 3)', role: original}
     verification:
@@ -30516,7 +30565,7 @@ families:
     statement: >-
       Du's Theorem 7.1: over a perfect field of characteristic $\neq2,3$ and for every $i\geq2$ there is a split monomorphism
       $\KM_{i+2}/3\to\pi^{\mathbb{A}^1}_2(S^{i+1,i})$. For $i=2$ see `pi_2_0_of_s_3_2`, for odd $i$ `pi2_s1_gm_odd_summands`.
-    techniques: []
+    techniques: [{id: motivic_j_homomorphism, role: primary}]
     citations:
       - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem 7.1 (v1, p. 29); the standing assumption char ≠ 2, 3 of §7 (p. 29)', role: original}
     verification:
@@ -30979,7 +31028,7 @@ families:
     sketch: >-
       The image is Theorem 1.2 of Behrens–Mahowald–Quigley; the groups of tmf are Bruner–Rognes’s. The bound is ours: the kernel of $\pi^s_n\to A_n$ maps to a
       subgroup of $h_n$ whose quotient is also a quotient of $A_n$ (`proofs/tmf-lower-bounds.md`).
-    techniques: []
+    techniques: [{id: tmf_detection, role: primary}]
     citations:
       - {ref: BehrensMahowaldQuigley2020, locator: 'Theorem 1.2 (v4, p. 4)', role: original, note: 'the 2-primary Hurewicz image of tmf'}
       - {ref: BrunerRognes2021, locator: 'Theorems 9.26 and 9.27 (pp. 337–338) with Table 9.4 (pp. 338–341)', note: 'the groups, and their period 192'}
@@ -31021,7 +31070,7 @@ families:
       to $8\Delta,4\Delta^2,8\Delta^3,(\eta\Delta)^3,2\Delta^4,8\Delta^5,8\Delta^7$, which are not in the Hurewicz
       image; so the composite to $\pi_*\mathbb{S}$ is nonzero, of order 2 because it factors through the mod 2 Moore
       spectrum. The $v_2^{32}$-self-map of $A_1$ (detected by $\Delta^8$) makes each family 192-periodic.
-    techniques: []
+    techniques: [{id: tmf_detection, role: primary}]
     citations:
       - {ref: BhattacharyaBobkovaQuigley2026, locator: 'Theorem 1 (v3, p. 2)'}
       - {ref: BhattacharyaBobkovaQuigley2026, locator: 'Theorem 2 (v3, p. 3) = Theorems 3.11, 3.14', note: 'nonzero in the T(2)- and K(2)-local stable stems at p = 2'}
@@ -31060,7 +31109,7 @@ families:
     sketch: >-
       The elements in the image of $p_1$ from the mod 2 Moore spectrum are simple 2-torsion; Table 2 of the paper places
       these Hurewicz images there.
-    techniques: []
+    techniques: [{id: tmf_detection, role: primary}]
     citations:
       - {ref: BhattacharyaBobkovaQuigley2026, locator: 'Theorem 3 and the paragraph before it (v3, p. 5)'}
       - {ref: BhattacharyaBobkovaQuigley2026, locator: 'Remark 1.3 (v3, p. 5)', note: 'for κν and κ̄²η² also by factorization'}
@@ -31100,7 +31149,7 @@ families:
       Corollary 5.3.7 evaluates $\pi_i(K(\mathbb{Z}(n),2n-1))(L)=H^{2n-1-i,n}(L,\mathbb{Z})$ for a field $L/k$; with $L=k$,
       and $\otimes\mathbb{Q}$ commuting with sections over a field (a Nisnevich stalk), this is the value. The atlas's
       steps: the simple connectivity of both sides and the passage to sections.
-    techniques: []
+    techniques: [{id: rationalization, role: primary}]
     citations:
       - {ref: AsokFaselHopkins2022Localization, locator: 'Theorem 5.3.3 and its proof (v3, p. 57)', note: 'k not formally real, n > 1: Q_{2n−1} → K(Z(n), 2n − 1) of (5.2) is a Q-A¹-weak equivalence'}
       - {ref: AsokFaselHopkins2022Localization, locator: 'Corollary 5.3.7 and its proof (v3, p. 58)', note: 'π_i^{A¹}(K(Z(n), 2n − 1))(L) = H^{2n−1−i,n}(Spec L, Z); Beilinson–Soulé in weight n ⇔ π_i^{A¹}(A^n ∖ 0)_Q(L) = 0 for i ≥ 2n − 1'}
@@ -31242,7 +31291,7 @@ families:
       latex: \mathbb{Q}\oplus\mathbb{Q}
       plain: Q + Q
     statement: '**Rationalized.** $\pi^{C_2}_{0,0}\otimes\mathbb{Q}\cong\mathbb{Q}\oplus\mathbb{Q}$.'
-    techniques: []
+    techniques: [{id: rationalization, role: primary}]
     citations:
       - ref: HellerOrmsby2014Galois
         locator: Proposition 2.12 (v3, p. 10)
@@ -31275,7 +31324,7 @@ families:
     statement: >-
       **Rationalized.** $\pi^{C_2}_{s,0}\otimes\mathbb{Q}=0$ for every integer $s\neq0$: in the integer grading the
       rational $C_2$-sphere has homotopy only in degree $0$. Other weights are not covered by the source.
-    techniques: []
+    techniques: [{id: rationalization, role: primary}]
     citations:
       - {ref: HellerOrmsby2014Galois, locator: 'Proposition 2.12 (v3, p. 10)', note: 'π_0(S_{C2})_Q = Q ⊕ Q, π_n(S_{C2})_Q = 0 for every integer n ≠ 0; X_Q the Bousfield localization at MQ, [Y, X_Q] = [Y, X] ⊗ Q for compact Y'}
     verification:
@@ -31515,7 +31564,7 @@ families:
     statement: >-
       **The 3-primary component** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral group) is $0$ for odd $n$ in
       the rows "$n\ge19$" of $k=33,34$ (case (I)) and "$n\ge23$" of $k=41$ of Toda's table: from there on the 3-primary group no longer changes with $n$.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1968, locator: 'table after Theorem 15.2 (pp. 124–125)', note: 'rows n ≥ 19 and n ≥ 23 (n odd)'}
     verification:
@@ -31546,7 +31595,7 @@ families:
     statement: >-
       **The 3-primary component** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral group) is $\mathbb{Z}/3$ for odd $n$ in
       the rows "$n\ge19$" of $k=36,37$ and "$n\ge23$" of $k=38,40,42$ of Toda's table: from there on the 3-primary group no longer changes with $n$.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1968, locator: 'table after Theorem 15.2 (pp. 124–125)', note: 'rows n ≥ 19 and n ≥ 23 (n odd)'}
     verification:
@@ -31577,7 +31626,7 @@ families:
     statement: >-
       **The 3-primary component** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral group) is $\mathbb{Z}/27$ for odd $n$ in
       the row "$n\ge19$" of $k=35$ ($\alpha''_9$) of Toda's table: from there on the 3-primary group no longer changes with $n$.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1968, locator: 'table after Theorem 15.2 (pp. 124–125)', note: 'rows n ≥ 19 and n ≥ 23 (n odd)'}
     verification:
@@ -31608,7 +31657,7 @@ families:
     statement: >-
       **The 3-primary component** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral group) is $(\mathbb{Z}/3)^{2}$ for odd $n$ in
       the row "$n\ge23$" of $k=39$ of Toda's table: from there on the 3-primary group no longer changes with $n$.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1968, locator: 'table after Theorem 15.2 (pp. 124–125)', note: 'rows n ≥ 19 and n ≥ 23 (n odd)'}
     verification:
@@ -31689,7 +31738,7 @@ families:
       $\pi_0(\mathbb{1}_k[\eta^{-1}])\cong W$, the sheaf of unramified Witt rings; its sections over $k$ are $W(k)$.
     sketch: >-
       Morel: $\pi_0(\mathbb{1})_*\cong K^{MW}_*$, and inverting $\eta$ turns $K^{MW}_*$ into $W[\eta^{\pm1}]$.
-    techniques: []
+    techniques: [{id: milnor_witt_k_theory, role: primary}]
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'π_*(1_k[η⁻¹]) ≅ W for * = 0'}
       - {ref: BachmannHopkins2020EtaPeriodic, locator: '§2.4.6 (v4, p. 10)', note: 'π_0(1)_* ≅ K^MW_* [Mor04a, Thm 6.2.1], hence π_0(1[η⁻¹])_* ≅ W[η^±1] [Mor12, Lemma 3.10]'}
@@ -31721,7 +31770,7 @@ families:
       $\mathbb{1}[\eta^{-1}]$ is the fibre of $\varphi\colon\mathrm{kw}\to\Sigma^4\mathrm{kw}$ lifting $\psi^3-1$; on
       $\pi_{4n}\mathrm{kw}=W$ it is multiplication by $9^n-1$, which has the 2-adic valuation of $8n$. As classically
       for the K(1)-local sphere, the cokernel sits in stem $4n-1$ and the kernel in stem $4n$.
-    techniques: []
+    techniques: [{id: eta_localization, role: primary}]
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'W[1/2] ⊗ π^s_* ⊕ coker(8n : W_(2) → W_(2)) for * = 4n − 1 > 0'}
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 1.1 and Corollary 1.3 (1) (v4, p. 3)', note: '2-locally: the fibre sequence 1[η⁻¹]_(2) → kw_(2) → Σ⁴kw_(2); coker(8n) in degree 4n − 1'}
@@ -31752,7 +31801,7 @@ families:
       For $n\geq1$, $\pi_{4n}(\mathbb{1}_k[\eta^{-1}])\cong W[1/2]\otimes\pi^s_{4n}\oplus\ker(8n\colon W_{(2)}\to W_{(2)})$,
       and the kernel is the $2^{\nu_2(8n)}$-torsion of $W$.
     sketch: See `bh_eta_periodic_stems_4n_minus_1`; the kernel of $9^n-1$ on $\pi_{4n}\mathrm{kw}=W$ lands in stem $4n$.
-    techniques: []
+    techniques: [{id: eta_localization, role: primary}]
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'W[1/2] ⊗ π^s_* ⊕ ker(8n : W_(2) → W_(2)) for * = 4n > 0'}
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Corollary 1.3 (1) (v4, p. 3)', note: '2-locally: ker(8n) in degree 4n'}
@@ -31782,7 +31831,7 @@ families:
     statement: >-
       For $m>0$ with $m\equiv1,2\pmod4$, $\pi_m(\mathbb{1}_k[\eta^{-1}])\cong W[1/2]\otimes\pi^s_m$; it vanishes when $k$
       has no ordering, and 2-locally always.
-    techniques: []
+    techniques: [{id: eta_localization, role: primary}]
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'W[1/2] ⊗ π^s_* in the degrees not 0, 4n − 1, 4n'}
       - ref: OrmsbyRondigs2020
@@ -31808,7 +31857,7 @@ families:
       Over a field $F$ of characteristic $2$ the $\eta$-periodic homotopy sheaves form the ring $W[\eta^{\pm1},\tilde\alpha,\sigma]/(\sigma^2)$ with $\tilde\alpha$ in stem 2 and $\sigma$ in stem 3. So $\pi_m(\mathbb{1}_F[\eta^{-1}])\cong W$ for $m=0$ and for every $m\geq2$. Here $W$ is the sheaf of Witt rings of symmetric bilinear forms.
     sketch: >-
       The stem $m=2a$ has the generator $\tilde\alpha^a$, the stem $m=2a+3$ the generator $\tilde\alpha^a\sigma$. Together these are all $m\geq0$ except 1, each once.
-    techniques: []
+    techniques: [{id: eta_localization, role: primary}]
     citations:
       - {ref: Rondigs2026Integers, locator: 'Theorem 5.7 (v2, p. 20)', note: 'the ring W[η^±1, α̃, σ]/(σ²), with α̃ in π_(2+(2)) and σ in π_(3+(4))'}
     verification:
@@ -31836,7 +31885,7 @@ families:
       Over a field $F$ of characteristic $2$, $\pi_m(\mathbb{1}_F[\eta^{-1}])=0$ for $m=1$.
     sketch: >-
       The ring $W[\eta^{\pm1},\tilde\alpha,\sigma]/(\sigma^2)$ has no monomial in stem 1.
-    techniques: []
+    techniques: [{id: eta_localization, role: primary}]
     citations:
       - {ref: Rondigs2026Integers, locator: 'Theorem 5.7 (v2, p. 20)', note: 'the ring W[η^±1, α̃, σ]/(σ²), with α̃ in π_(2+(2)) and σ in π_(3+(4))'}
     verification:
@@ -31866,7 +31915,7 @@ families:
       Bachmann–Hopkins' Theorem 8.1 with $W(\mathbb{C})=\mathbb{Z}/2$: $W[1/2]=0$, and multiplication by $8n$ on
       $\mathbb{Z}/2$ is zero, so its cokernel and its kernel are both $\mathbb{Z}/2$. This is the pattern
       $\mathbb{F}_2[\eta^{\pm1},\sigma,\mu_9]/(\eta\sigma^2)$ found 2-completed by Guillou–Isaksen and Andrews–Miller.
-    techniques: []
+    techniques: [{id: eta_localization, role: primary}]
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'over every field of characteristic ≠ 2; here specialized to C'}
       - {ref: AsokFasel2014Duke, locator: 'proof of Theorem 7.5 ("W(C) = Z/2")'}
@@ -31906,7 +31955,7 @@ families:
     value: {latex: '0', plain: '0'}
     statement: Over $\mathbb{C}$, $\pi_m(\mathbb{1}[\eta^{-1}])=0$ for $m>0$, $m\equiv1,2\pmod4$.
     sketch: $W(\mathbb{C})[1/2]=0$ in Bachmann–Hopkins' Theorem 8.1.
-    techniques: []
+    techniques: [{id: eta_localization, role: primary}]
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'W[1/2] ⊗ π^s_* in these degrees'}
       - {ref: AsokFasel2014Duke, locator: 'proof of Theorem 7.5 ("W(C) = Z/2")'}
@@ -31944,7 +31993,7 @@ families:
       of the classical stem and the 2-primary image of J ($\mathbb{Z}/8$, $\mathbb{Z}/16$, $\mathbb{Z}/8$, $\mathbb{Z}/32$ in
       stems 3, 7, 11, 15).
     sketch: Bachmann–Hopkins' Theorem 8.1 with $W(\mathbb{R})=\mathbb{Z}$ (the signature), so $W[1/2]=\mathbb{Z}[1/2]$ and $W_{(2)}=\mathbb{Z}_{(2)}$.
-    techniques: []
+    techniques: [{id: eta_localization, role: primary}]
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'over every field of characteristic ≠ 2; here specialized to R'}
     verification:
@@ -31967,7 +32016,7 @@ families:
       Over $\mathbb{R}$, $\pi_m(\mathbb{1}[\eta^{-1}])\cong\pi^s_m[1/2]$ for $m>0$, $m\not\equiv3\pmod4$: in stems $4n$ the
       kernel of $8n$ on $\mathbb{Z}_{(2)}$ is $0$.
     sketch: Bachmann–Hopkins' Theorem 8.1 with $W(\mathbb{R})=\mathbb{Z}$.
-    techniques: []
+    techniques: [{id: eta_localization, role: primary}]
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'over every field of characteristic ≠ 2; here specialized to R'}
     verification:
@@ -32798,7 +32847,7 @@ families:
       nonzero element of $\pi_{k-6}S$ in the image of the pinch $C\to\Sigma^2S$ with trivial Hurewicz image
       (Theorem 2.1(1)); 192-periodicity of $\mathit{tmf}$ makes it a family. The classes are $y_{26,4}$, $y_{76,10}$,
       $y_{98,4}$, $y_{123,11}$, $y_{148,18}$ of $\mathit{tmf}_*Y$ (proof of Theorem A).
-    techniques: []
+    techniques: [{id: tmf_detection, role: primary}]
     citations:
       - {ref: BobkovaQuigley2024, locator: 'Theorem A (v3, p. 2)'}
       - {ref: BobkovaQuigley2024, locator: 'Theorem 2.1 and its proof (v3, pp. 5–6)', note: 'the family {s̄_{k−6+192i} : i ∈ N} starts at i = 0'}
@@ -32947,7 +32996,7 @@ families:
     sketch: >-
       The unit $\mathbb{1}_S\otimes\mathbb{Q}\to\mathbf{H}_{\mathrm{MW}}\mathbb{Q}_S=\mathbf{H}_{\mathrm{M}}\mathbb{Q}_S\oplus\mathbf{H}_{\mathrm{W}}\mathbb{Q}_S$ is an isomorphism (Corollary 6.2): the plus part is Beilinson motivic cohomology, rational K-theory in one Adams
       weight; the minus part is the Witt spectrum (Theorem 5.13), which by the Key Lemma only sees the characteristic-zero fibre. With $w=-n$ the K-theory degree $m+n$ is $2n-1$ exactly for $m=n-1$, that is $s=-1$.
-    techniques: []
+    techniques: [{id: rationalization, role: primary}]
     citations:
       - {ref: DegliseFaselKhanJin2021, locator: 'Corollary 6.2 (v3, p. 24)', note: 'Hom_{SH(S)_Q}(1_S, 1_S(i)[n]) ≅ K^{(i)}_{2i−n}(S) ⊕ H^{n−i}_Zar(S_Q, W) ⊗ Q, S regular'}
       - {ref: DegliseFaselKhanJin2021, locator: 'Introduction, (V) Comparison (v3, p. 9)', note: 'the same formula, written [1_S, 1_S(i)[n]] ⊗_Z Q; the intro prints the Adams weight as (n), Corollary 6.2 as (i)'}
@@ -32980,7 +33029,7 @@ families:
     statement: >-
       **Rationalized.** $\pi_{s,w}(\mathbb{1}_{\mathbb{Z}})\otimes\mathbb{Q}=0$ for Milnor–Witt stem $m=s-w\geq1$ and weight $w\leq-1$, except for $s=-1$ and $w=-3,-5,-7,\dots$, where the group is $\mathbb{Q}$ (`dfjk_rational_stems_spec_z`). The group is
       $K^{(-w)}_{m-w}(\mathbb{Z})\otimes\mathbb{Q}$, and by Borel this is $0$ unless $m-w=2(-w)-1$ and $-w\geq3$ is odd.
-    techniques: []
+    techniques: [{id: rationalization, role: primary}]
     citations:
       - {ref: DegliseFaselKhanJin2021, locator: 'Corollary 6.2 (v3, p. 24)', note: 'Hom_{SH(S)_Q}(1_S, 1_S(i)[n]) ≅ K^{(i)}_{2i−n}(S) ⊕ H^{n−i}_Zar(S_Q, W) ⊗ Q, S regular'}
       - {ref: DegliseFaselKhanJin2021, locator: 'Introduction, (V) Comparison (v3, p. 9)', note: 'the same formula, written [1_S, 1_S(i)[n]] ⊗_Z Q; the intro prints the Adams weight as (n), Corollary 6.2 as (i)'}
@@ -33023,7 +33072,7 @@ families:
       Corollary 6.2 for $S=\operatorname{Spec}k$, a regular scheme: the rational sphere is
       $\mathbf{H}_{\mathrm{M}}\mathbb{Q}\oplus\mathbf{H}_{\mathrm{W}}\mathbb{Q}$. It generalizes Ananyevskiy–Levine–Panin's
       Remark 4.5 over a field.
-    techniques: []
+    techniques: [{id: rationalization, role: primary}]
     citations:
       - {ref: DegliseFaselKhanJin2021, locator: 'Corollary 6.2 (v3, p. 24)', note: 'S regular; here S = Spec k'}
       - {ref: DegliseFaselKhanJin2021, locator: 'Introduction, (V) Comparison (v3, p. 9)', note: 'generalizes [ALP17, Remark 4.5]; over a field it recovers Morel''s stable stems'}
@@ -33265,7 +33314,7 @@ families:
       $\{\alpha_1(3),p\iota,E^{2p-3}\alpha_j(3)\}$ with $p\alpha_{j+1}(3)=0$ (Lemma 1). To see that $\alpha_j(n)\neq0$, Toda
       maps it into the homotopy of the stunted complex projective spaces that build $SU(m)$: there it hits $(m!/p)$ times
       the boundary of a generator, which has order $p$ (Lemma 3, Theorem 2).
-    techniques: []
+    techniques: [{id: toda_brackets, role: primary}]
     citations:
       - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
       - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
@@ -33303,7 +33352,7 @@ families:
       For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=8j-1$ contains $\mathbb{Z}/5$: Toda's element $\alpha_j(n)$
       at the prime $5$, of order $5$, the $(n-3)$-fold suspension of an element born on $S^3$ (stems 7, 15, …, 71 in
       the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
-    techniques: []
+    techniques: [{id: toda_brackets, role: primary}]
     citations:
       - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
       - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
@@ -33341,7 +33390,7 @@ families:
       For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=12j-1$ contains $\mathbb{Z}/7$: Toda's element $\alpha_j(n)$
       at the prime $7$, of order $7$, the $(n-3)$-fold suspension of an element born on $S^3$ (stems 11, 23, …, 71 in
       the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
-    techniques: []
+    techniques: [{id: toda_brackets, role: primary}]
     citations:
       - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
       - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
@@ -33379,7 +33428,7 @@ families:
       For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=20j-1$ contains $\mathbb{Z}/11$: Toda's element $\alpha_j(n)$
       at the prime $11$, of order $11$, the $(n-3)$-fold suspension of an element born on $S^3$ (stems 19, 39, 59 in
       the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
-    techniques: []
+    techniques: [{id: toda_brackets, role: primary}]
     citations:
       - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
       - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
@@ -33417,7 +33466,7 @@ families:
       For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=24j-1$ contains $\mathbb{Z}/13$: Toda's element $\alpha_j(n)$
       at the prime $13$, of order $13$, the $(n-3)$-fold suspension of an element born on $S^3$ (stems 23, 47, 71 in
       the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
-    techniques: []
+    techniques: [{id: toda_brackets, role: primary}]
     citations:
       - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
       - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
@@ -33455,7 +33504,7 @@ families:
       For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=32j-1$ contains $\mathbb{Z}/17$: Toda's element $\alpha_j(n)$
       at the prime $17$, of order $17$, the $(n-3)$-fold suspension of an element born on $S^3$ (stems 31, 63 in
       the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
-    techniques: []
+    techniques: [{id: toda_brackets, role: primary}]
     citations:
       - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
       - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
@@ -33493,7 +33542,7 @@ families:
       For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=36j-1$ contains $\mathbb{Z}/19$: Toda's element $\alpha_j(n)$
       at the prime $19$, of order $19$, the $(n-3)$-fold suspension of an element born on $S^3$ (stems 35, 71 in
       the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
-    techniques: []
+    techniques: [{id: toda_brackets, role: primary}]
     citations:
       - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
       - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
@@ -33531,7 +33580,7 @@ families:
       For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=44j-1$ contains $\mathbb{Z}/23$: Toda's element $\alpha_j(n)$
       at the prime $23$, of order $23$, the $(n-3)$-fold suspension of an element born on $S^3$ (stem 43 in
       the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
-    techniques: []
+    techniques: [{id: toda_brackets, role: primary}]
     citations:
       - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
       - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
@@ -33569,7 +33618,7 @@ families:
       For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=56j-1$ contains $\mathbb{Z}/29$: Toda's element $\alpha_j(n)$
       at the prime $29$, of order $29$, the $(n-3)$-fold suspension of an element born on $S^3$ (stem 55 in
       the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
-    techniques: []
+    techniques: [{id: toda_brackets, role: primary}]
     citations:
       - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
       - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
@@ -33607,7 +33656,7 @@ families:
       For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=60j-1$ contains $\mathbb{Z}/31$: Toda's element $\alpha_j(n)$
       at the prime $31$, of order $31$, the $(n-3)$-fold suspension of an element born on $S^3$ (stem 59 in
       the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
-    techniques: []
+    techniques: [{id: toda_brackets, role: primary}]
     citations:
       - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
       - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
@@ -33645,7 +33694,7 @@ families:
       For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=72j-1$ contains $\mathbb{Z}/37$: Toda's element $\alpha_j(n)$
       at the prime $37$, of order $37$, the $(n-3)$-fold suspension of an element born on $S^3$ (stem 71 in
       the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
-    techniques: []
+    techniques: [{id: toda_brackets, role: primary}]
     citations:
       - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
       - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
@@ -33687,7 +33736,7 @@ families:
       Theorem 11.1 makes a class periodic when its Adams representative maps to a nonzero cycle in
       $\mathrm{Ext}_{A(2)}$; for $\bar\kappa$, of order 8, the argument is redone with the Moore spectra $M(2,4)$ and $M(2)$
       and the map to $EO_2$ (Proposition 11.3).
-    techniques: []
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
       - {ref: HopkinsMahowald1998, locator: 'Proposition 11.3 and its proof (pp. 24–25)', note: '"κ̄ is v_2^32-periodic"; "κ̄ as an element of order 8 is v_2^32-periodic"; "4κ̄ = ν²κ is v_2^32-periodic"'}
       - {ref: HopkinsMahowald1998, locator: 'Theorem 11.1 (p. 24)', note: 'v_2^{32k}α ≠ 0 for α detected in Ext_{A(2)}; the self map of degree 192'}
@@ -33721,7 +33770,7 @@ families:
       latex: '0'
       plain: '0'
     statement: '**Rationalized.** $\pi^{C_2}_{s,w}\otimes\mathbb{Q}=0$ whenever $s\neq0$ and $s\neq w$: there the group is finite. On the line $w=0$ this is also `heller_ormsby_rational_c2_integer_degrees`. For a finite group $G$ Segal shows that the stable maps $\{S^V;S^W\}_G$ form a finitely generated group, finite unless $\dim V^H=\dim W^H$ for some subgroup $H$. For $G=C_2$ the subgroup $e$ compares the underlying dimensions, which differ by the stem $s$, and $C_2$ the fixed dimensions, which differ by $s-w$.'
-    techniques: []
+    techniques: [{id: rationalization, role: primary}]
     citations:
       - ref: Segal1971
         locator: Corollary after Proposition 5 (p. 61)
@@ -34219,7 +34268,7 @@ families:
       latex: \mathbb{Q}
       plain: Q
     statement: '**Rationalized.** $\pi^{C_2}_{s,s}\otimes\mathbb{Q}\cong\mathbb{Q}$ for every $s\neq0$: the integral group has rank 1. The geometric fixed point map to $\pi^s_0=\mathbb{Z}$ sees the summand. A generator modulo torsion is $\rho^{-s}$ for $s<0$ and $\eta^s$ divided by a power of 2 for $s>0$ (note `c2_stems_modulo_nilpotents`).'
-    techniques: []
+    techniques: [{id: rationalization, role: primary}]
     citations:
       - ref: GreenleesQuigley2022
         locator: Proposition 6.1 (v2, p. 6); Theorem 2.3 (p. 4)
@@ -34261,7 +34310,7 @@ families:
       latex: \mathbb{Q}
       plain: Q
     statement: '**Rationalized.** $\pi^{C_2}_{0,w}\otimes\mathbb{Q}\cong\mathbb{Q}$ for every even $w\neq0$: the integral group has rank 1. The underlying map to $\pi^s_0=\mathbb{Z}$ sees the summand; its image is $2\mathbb{Z}$ (note `c2_stems_modulo_nilpotents`).'
-    techniques: []
+    techniques: [{id: rationalization, role: primary}]
     citations:
       - ref: GreenleesQuigley2022
         locator: Proposition 6.1 (v2, p. 6); Theorem 2.3 (p. 4)
@@ -34303,7 +34352,7 @@ families:
       latex: '0'
       plain: '0'
     statement: '**Rationalized.** $\pi^{C_2}_{0,w}\otimes\mathbb{Q}=0$ for every odd $w$: the integral group is finite. The sphere $S^{w\sigma}$ has the right underlying dimension, but for odd $w$ the group $C_2$ reverses its orientation, so no map of nonzero underlying degree is equivariant.'
-    techniques: []
+    techniques: [{id: rationalization, role: primary}]
     citations:
       - ref: GreenleesQuigley2022
         locator: Proposition 6.1 (v2, p. 6); Theorem 2.3 (p. 4)
@@ -34336,7 +34385,7 @@ families:
     value: {latex: '\mathbb{Z}', plain: Z}
     statement: >-
       $\pi_i(\operatorname{SU}(n))\cong\mathbb{Z}$ for $1\leq i<2n$ and $i\geq3$ odd. The stable group, $n=\infty$, is included.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (pp. 212–213); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
@@ -34362,7 +34411,7 @@ families:
     value: {latex: '\mathbb{Z}', plain: Z}
     statement: >-
       $\pi_i(\operatorname{SO}(n))\cong\mathbb{Z}$ for $1\leq i<n-1$ and $i\equiv3\pmod4$. The stable group, $n=\infty$, is included.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (pp. 212–213); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
@@ -34388,7 +34437,7 @@ families:
     value: {latex: '\mathbb{Z}/2', plain: Z/2}
     statement: >-
       $\pi_i(\operatorname{SO}(n))\cong\mathbb{Z}/2$ for $1\leq i<n-1$ and $i\equiv0,1\pmod8$. The stable group, $n=\infty$, is included.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (pp. 212–213); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
@@ -34414,7 +34463,7 @@ families:
     value: {latex: '\mathbb{Z}', plain: Z}
     statement: >-
       $\pi_i(\operatorname{Sp}(n))\cong\mathbb{Z}$ for $1\leq i<4n+2$ and $i\equiv3\pmod4$. The stable group, $n=\infty$, is included.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (pp. 212–213); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
@@ -34440,7 +34489,7 @@ families:
     value: {latex: '\mathbb{Z}/2', plain: Z/2}
     statement: >-
       $\pi_i(\operatorname{Sp}(n))\cong\mathbb{Z}/2$ for $1\leq i<4n+2$ and $i\equiv4,5\pmod8$. The stable group, $n=\infty$, is included.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: Bott1959, locator: 'Corollary to Theorem II, (1.5) and the paragraph after it (pp. 314–315)', role: original, note: 'the periods of π_*(U), π_*(O), π_*(Sp)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.2 with Table 4.1 (pp. 212–213); (6.11) (p. 216)', note: 'the stable groups modulo 8; π_k(G(n)) is stable for k < d(n + 1) − 2'}
@@ -34491,7 +34540,7 @@ families:
     value: {latex: '\mathbb{Z}/@{factorial(n)}', plain: 'Z/@{factorial(n)}'}
     statement: >-
       $\pi_{2n}(\operatorname{SU}(n))\cong\mathbb{Z}/n!$.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: Bott1958, locator: 'Theorem 5, (8.2), proved on p. 56', role: original, note: 'π_2n(U(n)) = Z/n!Z'}
       - {ref: Toda1960, locator: p. 1103 (before Lemma 2), role: confirmation, note: 'another proof'}
@@ -34938,7 +34987,7 @@ families:
     value: {latex: '(\mathbb{Z}/2)^2', plain: '(Z/2)^2'}
     statement: >-
       $\pi_{4n+4}(\operatorname{Sp}(n))\cong(\mathbb{Z}/2)^2$ for even $n$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: MimuraToda1964Sp, locator: 'Theorem 2.2 (p. 256), proof p. 255', role: original, note: 'with proof'}
       - {ref: MimuraHandbook1995, locator: '§3.2 (p. 971)', note: 'stated without proof; the chapter refers to Mimura (C. R. Acad. Sci. Paris 262, 1966) for these groups'}
@@ -35402,7 +35451,7 @@ families:
     value: {latex: '\mathbf{T}_{@{n+1}}\mathbin{.}\mathbf{K}^{\mathrm{Q}}_{@{n}}', plain: "T_@{n+1} . K^Q_@{n}", extension: {sub: '\mathbf{T}_{@{n+1}}', quotient: '\mathbf{K}^{\mathrm{Q}}_{@{n}}', split: unknown}}
     statement: >-
       For $n=2m$ there is a short exact sequence $0\to\mathbf{T}_{n+1}\to\pi_{n-1}^{\mathbb{A}^1}(\operatorname{SL}_n)\to\mathbf{K}^{\mathrm{Q}}_n\to0$, where $\mathbf{T}_{n+1}$ is the fibre product of $\mathbf{I}^{n+1}$ and $\mathbf{S}_{n+1}$ over $\KM_{n+1}/2$. For $n=2$ see the page of $S^{3,2}$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 3.14 (v3, p. 20)', note: 'π_i(SL_n) is π_(i+1)(BSL_n), Lemma 3.1 (p. 10)'}
     verification:
@@ -35428,7 +35477,7 @@ families:
     value: {latex: '\mathbf{S}_{@{n+1}}\mathbin{.}\mathbf{K}^{\mathrm{Q}}_{@{n}}', plain: "S_@{n+1} . K^Q_@{n}", extension: {sub: '\mathbf{S}_{@{n+1}}', quotient: '\mathbf{K}^{\mathrm{Q}}_{@{n}}', split: unknown}}
     statement: >-
       For $n=2m+1$ there is a short exact sequence $0\to\mathbf{S}_{n+1}\to\pi_{n-1}^{\mathbb{A}^1}(\operatorname{SL}_n)\to\mathbf{K}^{\mathrm{Q}}_n\to0$, and $\mathbf{S}_{n+1}$ is a quotient of $\KM_{n+1}/n!$. For $n=3$ the sequence does not split.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 3.14 (v3, p. 20)', note: 'π_i(SL_n) is π_(i+1)(BSL_n), Lemma 3.1 (p. 10)'}
       - {ref: AsokFasel2014Spheres, locator: 'Corollary 3.11 (v3, p. 17)', note: 'K^M_n/(n−1)! → S_n is an isomorphism after m ≥ n − 2 contractions'}
@@ -35931,7 +35980,7 @@ families:
     value: {latex: '\mathbf{K}^{\mathrm{ind}}_3', plain: 'K^ind_3'}
     statement: >-
       $\pi_2^{\mathbb{A}^1}(\operatorname{Spin}_n)\cong\mathbf{K}^{\mathrm{ind}}_3$ for $n\geq7$ over an infinite field of characteristic $\neq2$, the quotient of $\mathbf{K}^{\mathrm{Q}}_3$ by $\KM_3$. The groups for $n\leq6$ are those of $\operatorname{SL}_2$, its square, $\operatorname{Sp}_4$ and $\operatorname{SL}_4$. The stable group is included.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 3.4.2 (v1, p. 25)', note: 'n = 7'}
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Corollary 3.4.3 (v1, p. 27)', note: 'stated for π₃ of the classifying space'}
@@ -36851,7 +36900,7 @@ families:
     value: {latex: '\mathbb{Z}', plain: 'Z'}
     statement: >-
       $\pi_{8j}(\mathrm{ko})$ is generated by $B^j$ and $\pi_{8j+4}(\mathrm{ko})$ by $AB^j$, where $A^2=4B$.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: BrunerRognes2021, locator: 'Example 2.30 (p. 114)', note: 'π_*(ko) = ℤ[η, A, B]/(2η, η³, ηA, A² − 4B), before 2-completion; η, A, B in degrees 1, 4, 8'}
     verification:
@@ -36876,7 +36925,7 @@ families:
     value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
     statement: >-
       $\pi_{8j+1}(\mathrm{ko})$ is generated by $\eta B^j$ and $\pi_{8j+2}(\mathrm{ko})$ by $\eta^2B^j$.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: BrunerRognes2021, locator: 'Example 2.30 (p. 114)', note: 'π_*(ko) = ℤ[η, A, B]/(2η, η³, ηA, A² − 4B), before 2-completion; η, A, B in degrees 1, 4, 8'}
     verification:
@@ -36901,7 +36950,7 @@ families:
     value: {latex: '\mathbb{Z}', plain: 'Z'}
     statement: >-
       $\pi_{2j}(\mathrm{ku})$ is generated by $u^j$, where $u$ is the Bott class in degree $2$.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: BrunerRognes2021, locator: 'Example 2.33 (p. 121)', note: 'π_*(ku) = ℤ[u] integrally, u in degree 2'}
     verification:
@@ -36926,7 +36975,7 @@ families:
     value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
     statement: >-
       At the prime $2$, $\pi_k(L_{K(1)}\mathbb{S})\cong\mathbb{Z}/2$ for $k\equiv0\pmod8$, $k\neq0$, and for $k\equiv2\pmod8$, in positive and in negative degrees.
-    techniques: []
+    techniques: [{id: adams_operations, role: primary}]
     citations:
       - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
       - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)', role: confirmation, note: 'the same finite groups, for the localization at K'}
@@ -36952,7 +37001,7 @@ families:
     value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}
     statement: >-
       At the prime $2$, $\pi_k(L_{K(1)}\mathbb{S})\cong(\mathbb{Z}/2)^2$ for $k\equiv1\pmod8$. In positive degrees $k\geq9$ the two summands are the image of $J$ and the element $\mu_k$.
-    techniques: []
+    techniques: [{id: adams_operations, role: primary}]
     citations:
       - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
       - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)', role: confirmation, note: 'the same finite groups, for the localization at K'}
@@ -36979,7 +37028,7 @@ families:
     value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}
     statement: >-
       At the prime $2$, $\pi_k(L_{K(1)}\mathbb{S})\cong\mathbb{Z}/8$ for $k\equiv3\pmod8$, the cokernel of $\psi^3-1$ on $\pi_{k+1}(\mathrm{KO})$.
-    techniques: []
+    techniques: [{id: adams_operations, role: primary}]
     citations:
       - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
       - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)', role: confirmation, note: 'the same finite groups, for the localization at K'}
@@ -37005,7 +37054,7 @@ families:
     value: {latex: '\mathbb{Z}/@{16*prime_part(2, j)}', plain: 'Z/@{16*prime_part(2, j)}'}
     statement: >-
       At the prime $2$, $\pi_{8j-1}(L_{K(1)}\mathbb{S})\cong\mathbb{Z}/2^{\nu_2(j)+4}$ for every integer $j\neq0$, the $2$-primary part of $\mathbb{Z}/16j$.
-    techniques: []
+    techniques: [{id: adams_operations, role: primary}]
     citations:
       - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
       - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)', role: confirmation, note: 'the same finite groups, for the localization at K'}
@@ -37031,7 +37080,7 @@ families:
     value: {latex: '\mathbb{Z}/@{p*prime_part(p, j)}', plain: 'Z/@{p*prime_part(p, j)}'}
     statement: >-
       At an odd prime $p$, $\pi_{2(p-1)j-1}(L_{K(1)}\mathbb{S})\cong\mathbb{Z}/p^{\nu_p(j)+1}$ for every integer $j\neq0$.
-    techniques: []
+    techniques: [{id: adams_operations, role: primary}]
     citations:
       - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
       - {ref: Bousfield1979, locator: 'Corollary 4.5 (p. 269)', role: confirmation, note: 'the same finite groups, for the localization at K'}
@@ -37058,7 +37107,7 @@ families:
     value: {sheaf: KMW, index: -w}
     statement: >-
       The unit map $\mathbb{1}\to\mathbf{kq}$ is an isomorphism on the 0-line: $\pi_{w,w}(\mathbf{kq})\cong\KMW_{-w}$.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Theorem 4.2 (v1, p. 12)', note: 'the unit induces K^MW_* ≅ ⊕ π_{n,n}kq over a field of characteristic ≠ 2'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image; stated for the groups over a field'}
@@ -37082,7 +37131,7 @@ families:
       $\pi_{8j,4j}(\mathbf{kq})\cong\GW$ for $j\geq1$, by the periodicity of $\mathbf{KQ}$.
     sketch: >-
       For $s\geq w\geq0$ the sheaves of $\mathbf{kq}$ are those of $\mathbf{KQ}$, by the definition of the two covers, and those have the period $(8,4)$.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Theorem 4.2 (v1, p. 12)', note: 'the unit induces K^MW_* ≅ ⊕ π_{n,n}kq over a field of characteristic ≠ 2'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
@@ -37106,7 +37155,7 @@ families:
       $\pi_{8j+n,4j+n}(\mathbf{kq})\cong\W$ for $j,n\geq1$: multiples of a power of $\eta$, shifted by the periodicity of $\mathbf{KQ}$.
     sketch: >-
       For $s\geq w\geq0$ the sheaves of $\mathbf{kq}$ are those of $\mathbf{KQ}$, by the definition of the two covers, and those have the period $(8,4)$.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Theorem 4.2 (v1, p. 12)', note: 'the unit induces K^MW_* ≅ ⊕ π_{n,n}kq over a field of characteristic ≠ 2'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
@@ -37131,7 +37180,7 @@ families:
       $\pi_{2,1}(\mathbf{kq})\cong\mu_2(k)\cong\mathbb{Z}/2$, and the same after a shift by $(8j,4j)$.
     sketch: >-
       For $s\geq w\geq0$ the sheaves of $\mathbf{kq}$ are those of $\mathbf{KQ}$, by the definition of the two covers, and those have the period $(8,4)$.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Proposition 4.4 (v1, p. 13)', note: 'π_{2,1}kq ≅ μ₂(F) ≅ Z/2'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
@@ -37155,7 +37204,7 @@ families:
       $\pi_{8j+4,4j+2}(\mathbf{kq})\cong\mathbb{Z}$ for $j\geq0$: the Grothendieck group of symplectic forms.
     sketch: >-
       For $s\geq w\geq0$ the sheaves of $\mathbf{kq}$ are those of $\mathbf{KQ}$, and $\pi_{2w,w}(\mathbf{KQ})=\pi_0(GW^{[-w]})$. The index counts modulo $4$, and for $-w\equiv2$ the sheaf is $\mathbb{Z}$.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: Bachmann2017Slices, locator: '§5 with Table 1 (arXiv v3, p. 16)', note: 'the sheaves π₀(GW^{[n]}) are GW, 0, ℤ, ℤ/2 for n = 0, 1, 2, 3'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
@@ -37179,7 +37228,7 @@ families:
       $\pi_{1,0}(\mathbf{kq})\cong k^\times/2\oplus\mu_2(k)$, and the same after a shift by $(8j,4j)$.
     sketch: >-
       For $s\geq w\geq0$ the sheaves of $\mathbf{kq}$ are those of $\mathbf{KQ}$, by the definition of the two covers, and those have the period $(8,4)$.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Proposition 4.4 (v1, p. 13)', note: 'π_{1,0}kq ≅ π_{1,0}KQ ≅ F^×/2 ⊕ μ₂(F)'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
@@ -37200,7 +37249,7 @@ families:
     value: {latex: '?', plain: '?'}
     statement: >-
       Known up to extensions. For $w=-1$ there is an exact sequence $0\to h^{2,3}/\operatorname{Sq}^2(h^{0,2})\to\pi_{0,-1}(\mathbf{kq})\to h^{1,2}\to0$ in mod-2 motivic cohomology. For $w\leq-2$ the group $\pi_{w+1,w}(\mathbf{kq})$ maps onto the integral motivic cohomology group $H^{-w-1,-w}$, with a kernel that has two known subquotients.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Proposition 4.4 (v1, p. 13)', note: 'the E^∞ terms, (4.6), and the surjection for n ≤ −2'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
@@ -37220,7 +37269,7 @@ families:
     value: {latex: '\mathbf{K}^{\mathrm{Q}}_{@{n}}', plain: 'K^Q_@{n}'}
     statement: >-
       $\pi_{n+2w,w}(\mathbf{kgl})\cong\mathbf{K}^{\mathrm{Q}}_n$ for $n,w\geq0$: over a field $k$ the group is $K_n(k)$.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Lemma 2.4 (v1, p. 4)', note: 'for t ≥ 0 the presheaf [Σ^{s,t}X₊, f₀KGL] is K_{s−2t}(X)'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
@@ -37243,7 +37292,7 @@ families:
       $\pi_{w,w}(\mathbf{kgl})\cong\KM_{-w}$ for $w\leq-1$, in characteristic $\neq2$: Milnor $K$-theory, and not Quillen $K$-theory for $w\leq-3$.
     sketch: >-
       In the cofibre sequence $\Sigma^{1,1}\mathbf{kq}\to\mathbf{kq}\to\mathbf{kgl}\to\Sigma^{2,1}\mathbf{kq}$, whose first map is $\eta$, the group $\pi_{w,w}(\Sigma^{2,1}\mathbf{kq})=\pi_{w-2,w-1}(\mathbf{kq})$ is zero. So $\pi_{w,w}(\mathbf{kgl})$ is the cokernel of $\eta\colon\KMW_{-w+1}\to\KMW_{-w}$, which is $\KM_{-w}$.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Proposition 2.11 with its proof (v1, pp. 6–7) and Theorem 4.2 (p. 12)', note: 'the cofibre sequence of η; the 0-line of kq is Milnor–Witt K-theory'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; the source states the case w = −1 (p. 8); the step for all w is ours, found by a second reader'}
@@ -37266,7 +37315,7 @@ families:
       $\pi_{s,w}(\mathbf{kgl})\cong\mathbf{K}^{\mathrm{Q}}_{s-2w}$ for $w=-1,-2$ and $s>w$.
     sketch: >-
       Let $w=-1$ or $-2$. The effective cover $f_w\mathbf{KGL}$ has the groups of $\mathbf{KGL}$ in weight $w$, and between it and $\mathbf{kgl}=f_0\mathbf{KGL}$ lie the slices $\Sigma^{2q,q}\mathbf{M}\mathbb{Z}$ with $w\leq q\leq-1$. Their groups in degree $(s,w)$ are $H^{2q-s,q-w}(k)$: for $q=w$ this is $\mathbb{Z}$ at $s=2w$, and for $w=-2$, $q=-1$ it is $k^\times$ at $s=-3$. All of these have $s<w$, so nothing changes for $s\geq w$. For $w=-1$ this is the argument of the source in degree $(-1,-1)$.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Lemma 2.4 (v1, p. 4), and p. 8 with (2.3) and Theorem 3.1', note: 'kgl = f₀KGL; the same comparison for w = −1, with π_{−1,−1}kgl = F^×; the slices of kgl are those of KGL in degrees ≥ 0, and 0 below'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; the source has this argument for the degree (−1,−1); the other degrees are ours, found by a second reader'}
@@ -37286,7 +37335,7 @@ families:
     value: {latex: '?', plain: '?'}
     statement: >-
       Not known in general for $w\leq-3$ and $s>w$. In these degrees $\mathbf{kgl}$ and $\mathbf{KGL}$ differ: the slice spectral sequence of $\mathbf{kgl}$ has only the part of $K_{s-2w}(k)$ that comes from the motivic cohomology of weights $\geq-w$. For $s\geq-2$ that is all of $K_{s-2w}(k)$ if the vanishing conjectured by Beilinson and Soulé holds for $k$. The 0-line is `kgl_zero_line_negative`.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Lemma 2.4 (v1, p. 4), and p. 8 with (2.3) and Theorem 3.1', note: 'kgl = f₀KGL; the same comparison for w = −1, with π_{−1,−1}kgl = F^×; the slices of kgl are those of KGL in degrees ≥ 0, and 0 below'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; the rest is our remark. Until 2026-12-28 this item covered all weights below 0 and said that no source was found; the paper cited gives the group in degree (−1,−1).'}
@@ -37306,7 +37355,7 @@ families:
     value: {latex: '\mathbb{Z}/(q^{@{i}}-1)', plain: 'Z/(q^@{i}-1)'}
     statement: >-
       $\pi_{2i-1+2w,w}(\mathbf{kgl})(\mathbb{F}_q)=K_{2i-1}(\mathbb{F}_q)\cong\mathbb{Z}/(q^i-1)$ for $i\geq1$ and $w\geq0$.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'proof of Lemma 2.4 (v1, p. 4)', note: 'the groups are K_{s−2w} for w ≥ 0'}
       - {ref: Quillen1971Cohomology, locator: 'Theorem 1 (p. 51)', note: 'K_{2i−1}(𝔽_q) = Z/(q^i − 1)'}
@@ -37330,7 +37379,7 @@ families:
       $\pi_{2i-1,w}(\mathbf{kgl})(\mathbb{F}_q)\cong\mathbb{Z}/(q^{i-w}-1)$ for $i\geq0$ and $w\leq-1$. This is $K_{s-2w}(\mathbb{F}_q)$ with $s=2i-1$.
     sketch: >-
       The slices of $\mathbf{kgl}$ are $\Sigma^{2j,j}\mathbf{M}\mathbb{Z}$ with $j\geq0$: $\pi_{s,w}$ of the $j$-th is $H^{2j-s,j-w}(\mathbb{F}_q)$. As $j-w>0$, this is zero except for $s=2j-1$, where it is $H^{1,j-w}(\mathbb{F}_q)=\mathbb{Z}/(q^{j-w}-1)$. So there is one group in each odd stem $s\geq-1$, and no differential or extension.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Lemma 2.4 (v1, p. 4), and p. 8 with (2.3) and Theorem 3.1', note: 'kgl = f₀KGL; the same comparison for w = −1, with π_{−1,−1}kgl = F^×; the slices of kgl are those of KGL in degrees ≥ 0, and 0 below'}
       - {ref: Quillen1971Cohomology, locator: 'Theorem 1 (p. 51)', note: 'the K-groups of 𝔽_q'}
@@ -37378,7 +37427,7 @@ families:
       After completion at $2$, $\pi_{s,w}(\mathbf{kgl}_{\mathbb{C}})\cong\mathbb{Z}_2$ for $w<0$ and even $s\geq0$, generated by $\tau^{s/2-w}\beta^{s/2}$.
     sketch: >-
       The slices of $\mathbf{kgl}$ are $\Sigma^{2j,j}\mathbf{M}\mathbb{Z}$ with $j\geq0$. The 2-complete motivic cohomology of $\mathbb{C}$ is $\mathbb{Z}_2[\tau]$, in degree $0$, so $\pi_{s,w}$ of the $j$-th slice is $\mathbb{Z}_2$ for $s=2j$, $w\leq j$, and zero otherwise. All of it is in even stems, one group in each.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: 'Lemma 2.4 (v1, p. 4), and p. 8 with (2.3) and Theorem 3.1', note: 'kgl = f₀KGL; the same comparison for w = −1, with π_{−1,−1}kgl = F^×; the slices of kgl are those of KGL in degrees ≥ 0, and 0 below'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; the computation with slices is ours; the 2-complete motivic cohomology of ℂ is used without a page'}
@@ -37400,7 +37449,7 @@ families:
     value: {latex: '\mathbb{Z}_2', plain: 'Z_2'}
     statement: >-
       After completion at $2$, $\pi_{4j,2j-a}(\mathbf{kq}_{\mathbb{C}})\cong\mathbb{Z}_2$ for $j,a\geq0$, generated by $\tau^av_1^{2j}$ for even $j$ and by $\tau^av_1^{2j-2}\cdot2v_1^2$ for odd $j$.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: BelmontIsaksenKong2024, locator: 'Theorem 3.3 and Remark 3.4 (v1, pp. 12–13)', note: 'the ring, completed at 2; no hidden extensions'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
@@ -37422,7 +37471,7 @@ families:
     value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
     statement: >-
       After completion at $2$, $\pi_{8j+r,4j+r-a}(\mathbf{kq}_{\mathbb{C}})\cong\mathbb{Z}/2$ for $r=1,2$ and $j,a\geq0$, generated by $\tau^ah_1^rv_1^{4j}$.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: BelmontIsaksenKong2024, locator: 'Theorem 3.3 and Remark 3.4 (v1, pp. 12–13)', note: 'the ring, completed at 2; no hidden extensions'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
@@ -37444,7 +37493,7 @@ families:
     value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
     statement: >-
       After completion at $2$, $\pi_{8j+r,4j+r}(\mathbf{kq}_{\mathbb{C}})\cong\mathbb{Z}/2$ for $r\geq3$ and $j\geq0$, generated by $h_1^rv_1^{4j}$; these classes are killed by $\tau$.
-    techniques: []
+    techniques: [{id: slice_spectral_sequence, role: primary}]
     citations:
       - {ref: BelmontIsaksenKong2024, locator: 'Theorem 3.3 and Remark 3.4 (v1, pp. 12–13)', note: 'the ring, completed at 2; no hidden extensions'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image'}
@@ -37466,7 +37515,7 @@ families:
     value: {latex: '\mathbb{Z}/(q^{@{(n+1)//2}}-1)', plain: 'Z/(q^@{(n+1)//2}-1)'}
     statement: >-
       $\pi_{n+2w,w}(\mathbf{kq})(\mathbb{F}_q)=KO_n(\mathbb{F}_q)\cong\mathbb{Z}/(q^{(n+1)/2}-1)$ for $n\equiv3$ modulo $4$ and $w\geq0$ divisible by $4$.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KO_n(𝔽_q) after Friedlander, n > 0; π_{s,w}(KQ) = KO_{s−2w} for w ≡ 0 mod 4'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
@@ -37487,7 +37536,7 @@ families:
     value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
     statement: >-
       $\pi_{n+2w,w}(\mathbf{kq})(\mathbb{F}_q)=KO_n(\mathbb{F}_q)\cong\mathbb{Z}/2$ for $n>0$, $n\equiv0,2$ modulo $8$, and $w\geq0$ divisible by $4$.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KO_n(𝔽_q) after Friedlander, n > 0'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
@@ -37508,7 +37557,7 @@ families:
     value: {latex: '(\mathbb{Z}/2)^2', plain: '(Z/2)^2'}
     statement: >-
       $\pi_{n+2w,w}(\mathbf{kq})(\mathbb{F}_q)=KO_n(\mathbb{F}_q)\cong(\mathbb{Z}/2)^2$ for $n\equiv1$ modulo $8$ and $w\geq0$ divisible by $4$. For $n=1$ this is $k^\times/2\oplus\mu_2(k)$.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KO_n(𝔽_q) after Friedlander, n > 0'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
@@ -37529,7 +37578,7 @@ families:
     value: {latex: '\mathbb{Z}/(q^{@{(n+1)//2}}-1)', plain: 'Z/(q^@{(n+1)//2}-1)'}
     statement: >-
       $\pi_{n+2w,w}(\mathbf{kq})(\mathbb{F}_q)=KSp_n(\mathbb{F}_q)\cong\mathbb{Z}/(q^{(n+1)/2}-1)$ for $n\equiv3$ modulo $4$ and $w>0$, $w\equiv2$ modulo $4$.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KSp_n(𝔽_q) after Friedlander, n > 0; π_{s,w}(KQ) = KSp_{s−2w} for w ≡ 2 mod 4'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
@@ -37551,7 +37600,7 @@ families:
     value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
     statement: >-
       $\pi_{n+2w,w}(\mathbf{kq})(\mathbb{F}_q)=KSp_n(\mathbb{F}_q)\cong\mathbb{Z}/2$ for $n>0$, $n\equiv4,6$ modulo $8$, and $w>0$, $w\equiv2$ modulo $4$.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KSp_n(𝔽_q) after Friedlander, n > 0'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
@@ -37573,7 +37622,7 @@ families:
     value: {latex: '(\mathbb{Z}/2)^2', plain: '(Z/2)^2'}
     statement: >-
       $\pi_{n+2w,w}(\mathbf{kq})(\mathbb{F}_q)=KSp_n(\mathbb{F}_q)\cong(\mathbb{Z}/2)^2$ for $n\equiv5$ modulo $8$, $n>0$, and $w>0$, $w\equiv2$ modulo $4$.
-    techniques: []
+    techniques: [{id: hermitian_k_theory, role: primary}]
     citations:
       - {ref: Morris2025Cooperations, locator: 'Table 1 (v2, p. 7) and §2.1 (p. 6)', note: 'KSp_n(𝔽_q) after Friedlander, n > 0'}
       - {ref: AnanyevskiyRondigsOstvaer2017, locator: '(1.1) (v1, p. 1) and Remark 2.2 (p. 4)', note: 'the period (8,4) of KQ; kq is the effective cover of the connective cover of KQ'}
@@ -40896,7 +40945,7 @@ tables:
       which summarizes Araki–Iriye; every cell is stated in Araki–Iriye's Part I, whose $\pi^S_{p,q}$ is
       $\pi^{C_2}_{s,w}$ with $s=p+q$, $w=p$. $\pi^s_k$ marks a summand split off by the fixed point map; groups are
       not completed.
-    techniques: []
+    techniques: [{id: forgetful_exact_sequence, role: primary}]
     citations:
       - {ref: DuggerIsaksen2017, locator: Table 1, role: transcribed_from, note: summarizing Araki–Iriye 1982 and Iriye 1982}
       - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22); Theorems 7.6 (p. 23), 8.7 (p. 25), 9.6 (pp. 27–28), 10.11 (p. 31), 11.3 (p. 32), 12.4 (p. 34), 13.12 (p. 38)', role: original, note: 'one statement per stem p + q; each cell names its item and n'}
@@ -41218,7 +41267,7 @@ tables:
       summarizes Araki–Iriye (the low part is `araki_iriye_low_stems`). $\pi^s_k$ marks a summand split off by the fixed point map; groups are not completed.
       The stems $7\leq s\leq11$ beyond Part I are computed in Iriye's Part II (Theorems 1.9, 2.2, 3.16); the stems
       $s=12,13$, given there with one sentence of proof, are in `iriye_stems_12_13`.
-    techniques: []
+    techniques: [{id: forgetful_exact_sequence, role: primary}]
     citations:
       - {ref: DuggerIsaksen2017, locator: 'Table 1 (v1, p. 10)', note: 'summarizing Araki–Iriye 1982 and Iriye 1982; columns the stem s, rows the Milnor–Witt degree s − w'}
       - {ref: DuggerIsaksen2017, locator: '§5 (v1, p. 9)', note: 'notation: ∞ = Z, n = Z/n, n·m = Z/n ⊕ Z/m, n^k = (Z/n)^k; π_k a split classical summand; red entries are exceptions to periodicity'}
@@ -41673,7 +41722,7 @@ tables:
     sketch: >-
       Realization from $\mathbb{R}$ to $C_2$ is an isomorphism in this range between the targets of the two Adams spectral sequences (`bgi_iso`). Both are the 2-completions: over $\mathbb{R}$ by Hu, Kriz and Ormsby, over $C_2$ by Hu and Kriz, as Heller and Ormsby quote and prove it (their Lemma 2.9). The
       groups over $C_2$ are finitely generated, so completing them means tensoring with $\mathbb{Z}_2$. The five cells on the edge $2w-s=4$ of the range are $(10,7)$, $(12,8)$, $(14,9)$, $(16,10)$ and $(18,11)$.
-    techniques: []
+    techniques: [{id: real_realization, role: primary}]
     citations:
       - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)', note: 'realization is an isomorphism for 2w − s < 5, (s,w) ≠ (0,2)'}
       - {ref: Iriye1982, locator: 'Table 2 (p. 743)', role: original, note: 'λ^S_{p,q} by the stem p + q and the residue of q = s − w, mod 8 and finer for q ≡ 6, 7'}
@@ -41816,7 +41865,7 @@ tables:
     statement: >-
       $\hat\pi_{s,w}$ over $\mathbb{R}$, 2-completed, for $s=12,13$ and $8\leq s-w\leq18$ in the window: the 2-completions of the $C_2$-equivariant groups, carried over by realization as in `r_stems_by_realization`. The $C_2$-equivariant values
       are announced only: for $s-w\leq12$ see `iriye_c2_stems_12_13_high_degree`, for $13$ to $18$ they come straight from Iriye's Table 2 and Proposition 4.8.
-    techniques: []
+    techniques: [{id: real_realization, role: primary}]
     citations:
       - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)', note: 'realization is an isomorphism for 2w − s < 5, (s,w) ≠ (0,2)'}
       - {ref: Iriye1982, locator: 'Table 2 (p. 743)', role: original, note: 'λ^S_{p,q} by the stem p + q and the residue of q = s − w, mod 8 and finer for q ≡ 6, 7'}
@@ -42144,7 +42193,7 @@ tables:
       ρ-, $h$- and η-extensions, which the paper lists completely in this range. Read the same way, every group in
       stems $0\leq s\leq11$, coweights $-1\leq c\leq7$, agrees with the 2-primary part of Araki–Iriye's value
       (`araki_iriye_low_stems`, `araki_iriye_more_stems`).
-    techniques: []
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
       - {ref: GuillouIsaksen2024, locator: 'Figure 14.5 (v1, pp. 91–99)', note: 'the E∞-page in coweights −1 to 7, stems ≤ 30; key in §14.5 (p. 64)'}
       - {ref: GuillouIsaksen2024, locator: '§1, p. 3; §1.3, p. 5', note: 'the groups are determined for s ≤ 25 and −1 ≤ c ≤ 7; they "can be read from these charts in the usual way"'}
@@ -42305,7 +42354,7 @@ tables:
       that lies outside `araki_iriye_low_stems` and `araki_iriye_more_stems`. $\pi^s_k$ marks a summand split off by the
       fixed point map; groups are not completed. The stems $9\leq s\leq11$ are computed in Iriye's Part II; the stems
       $s=12,13$, given there with one sentence of proof, are in `iriye_stems_12_13`.
-    techniques: []
+    techniques: [{id: forgetful_exact_sequence, role: primary}]
     citations:
       - {ref: DuggerIsaksen2017, locator: 'Table 1 (v1, p. 10)', note: 'summarizing Araki–Iriye 1982 and Iriye 1982; columns the stem s, rows the Milnor–Witt degree s − w'}
       - {ref: DuggerIsaksen2017, locator: '§5 (v1, p. 9)', note: 'notation: ∞ = Z, n = Z/n, n·m = Z/n ⊕ Z/m, n^k = (Z/n)^k; π_k a split classical summand; red entries are exceptions to periodicity'}
@@ -42393,7 +42442,7 @@ tables:
       $\pi^s_{13}=\mathbb{Z}/3$, and follow from the forgetful exact sequence), and Dugger–Isaksen call them announced
       without proof, so they are entered as announced. Their 2-primary parts agree with Guillou–Isaksen's 2-completed
       groups, which have proofs, at all 18 cells where both are known (`gi_c2_stable_stems`).
-    techniques: []
+    techniques: [{id: forgetful_exact_sequence, role: primary}]
     citations:
       - {ref: Iriye1982, locator: 'Table 1 (p. 742), rows p + q = 12, 13', role: transcribed_from, note: 'rows the stem s, columns q = s − w from −1 to 6; ∞ = Z, n = Z/n, n^k = (Z/n)^k, + the direct sum (p. 742, above the table)'}
       - {ref: Iriye1982, locator: 'Introduction (p. 733)', role: original, note: 'the stems 12 and 13 are like the stems 4 and 5 since π^s_12 = 0 and π^s_13 = Z/3, and follow from the forgetful exact sequence; no further proof'}
@@ -42483,7 +42532,7 @@ tables:
       $\pi^{C_2}_{s,w}$ for the stems $0\leq s\leq11$ in Milnor–Witt degree $8\leq s-w\leq12$. There $\pi^{C_2}_{s,w}\cong\lambda_{s,w}\oplus\pi^s_{s-w}$ by Araki–Iriye's
       Proposition 4.8, and Iriye's Table 2 lists $\lambda$ by the stem and the residue of $s-w$. $\pi^s_k$ marks the summand split off by the
       fixed point map; groups are not completed.
-    techniques: []
+    techniques: [{id: forgetful_exact_sequence, role: primary}]
     citations:
       - {ref: Iriye1982, locator: 'Table 2 (p. 743)', role: transcribed_from, note: 'λ^S_{p,q} by the stem p + q and the residue of q = s − w, mod 8 and finer for q ≡ 6, 7'}
       - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'π_{p,q} ≅ λ_{p,q} ⊕ π_q for p < q or q < −1'}
@@ -42801,7 +42850,7 @@ tables:
       $S^{b\sigma}/C_2$ is the unreduced suspension of $\mathbb{RP}^{b-1}$. After two suspensions the top cell of $\mathbb{RP}^3$ splits off,
       because $Sq^2=0$ on $H^1$. Twice the identity of a suspended $\mathbb{RP}^2$ is $\eta$ between its two cells, so twice a lift of $x$ is
       $x\circ\eta$; the composites are in Toda's Chapter V. Numbered proofs: `proofs/c2-unstable-splitting.md`, §§4 and 5.
-    techniques: []
+    techniques: [{id: toda_brackets, role: primary}]
     citations:
       - {ref: May1996, locator: 'I §2, (2.3) (ms p. 15)', note: 'GT(X, K) ≅ T(X/G, K) for a based space K and a based G-space X'}
       - {ref: Toda1962, locator: 'Propositions 5.1, 5.3, 5.6, 5.8, 5.9, 5.11, 5.15 and (5.3), (5.5), (5.9) (pp. 39–50)', note: 'the 2-primary groups to k = 7, generators, and their composites with η'}
@@ -42908,7 +42957,7 @@ tables:
     statement: >-
       $\pi^{C_2}_{s,w}\cong\lambda_{s,w}\oplus\pi^s_{s-w}$ for $s=12,13$ and $8\leq s-w\leq12$, with $\lambda$ from Iriye's Table 2. Iriye proves these two stems in one sentence only
       (`iriye_stems_12_13`), so they are entered as announced. $\pi^s_k$ marks the summand split off by the fixed point map; groups are not completed.
-    techniques: []
+    techniques: [{id: forgetful_exact_sequence, role: primary}]
     citations:
       - {ref: Iriye1982, locator: 'Table 2 (p. 743)', role: transcribed_from, note: 'λ^S_{p,q} by the stem p + q and the residue of q = s − w, mod 8 and finer for q ≡ 6, 7'}
       - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'π_{p,q} ≅ λ_{p,q} ⊕ π_q for p < q or q < −1'}
@@ -43485,7 +43534,7 @@ tables:
       $\hat\pi^{C_2}_{s,w}$, 2-completed, at the 24 places of the window with $8\leq s-w\leq11$, $15\leq s\leq24$ and $2w-s<5$ that no other source of the atlas reaches. The groups are those over $\mathbb{R}$ in `r_stems_adams_8_11`, carried over by realization. That table is our own conclusion, and nobody has refereed it. As the groups over $C_2$ are finite here, each value is the 2-primary part of the integral group.
     sketch: >-
       (1) For $2w-s<5$ and $(s,w)\neq(0,2)$ realization is an isomorphism between the targets of the Adams spectral sequences over $\mathbb{R}$ and over $C_2$ (Belmont, Guillou and Isaksen; rule `bgi_iso`). (2) Both targets are homotopy groups of the 2-completed sphere: over $\mathbb{R}$ by Hu, Kriz and Ormsby, over $C_2$ by Lemma 2.9 of Heller and Ormsby. (3) So the 24 groups of `r_stems_adams_8_11` are $\hat\pi^{C_2}_{s,w}$. (4) The groups $\pi^{C_2}_{s,w}$ are finitely generated, and finite for $s\neq0$, $s\neq w$; completing one gives its 2-primary part. Our step is (2) to (4) and the table over $\mathbb{R}$.
-    techniques: []
+    techniques: [{id: real_realization, role: primary}]
     citations:
       - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)', note: 'realization is an isomorphism for 2w − s < 5, (s,w) ≠ (0,2); both sides are the targets of the Adams spectral sequences (p. 1)'}
       - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574)', note: 'over R the target is the 2-completion'}
@@ -46824,7 +46873,7 @@ tables:
     sketch: >-
       Kochman computes the Atiyah–Hirzebruch spectral sequence $H_*(BP;\pi^s_*)\Rightarrow\pi_*BP$ inductively by
       computer, using that $\pi_*BP\to H_*BP$ is injective, and solves extensions with Toda brackets.
-    techniques: []
+    techniques: [{id: atiyah_hirzebruch_spectral_sequence, role: primary}]
     citations:
       - {ref: Kochman1990, locator: 'Appendix 1 (pp. 295–296)', note: 'transcribed from here, read on the page images of the scan; each group is written as a sum of cyclic groups with named generators'}
       - {ref: Kochman1990, locator: 'Preface (pp. iii–iv)', note: 'works exclusively at the prime two; the method through the Atiyah–Hirzebruch spectral sequence for BP'}
@@ -47743,7 +47792,7 @@ tables:
       For each cell the atlas lists the generators of Toda's clauses that land in $(m,k)$: $\alpha_r$ and $\alpha'_{sp}$
       (stems $2r(p-1)-1$), $\beta_1^r\beta_s$ and $\alpha_1\beta_1^r\beta_s$ with their conditions on $m$, the unstable
       $u_3,\bar u_3,u_4$, $\gamma_s$ (order $p^2$ for $2\le m<sp-1$) and the four families of $U_1$; the group is their direct sum.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1966, locator: 'Theorem 11.1 and (11.3), (11.4) (pp. 236–238)', note: 'the decomposition and the stable summands A, B'}
       - {ref: Toda1966, locator: '(11.6)–(11.9) (pp. 239–240)', note: 'the unstable summands U_4, U_3, U_2, U_1'}
@@ -47950,7 +47999,7 @@ tables:
       For each cell the atlas lists the generators of Toda's clauses that land in $(m,k)$: $\alpha_r$ and $\alpha'_{sp}$
       (stems $2r(p-1)-1$), $\beta_1^r\beta_s$ and $\alpha_1\beta_1^r\beta_s$ with their conditions on $m$, the unstable
       $u_3,\bar u_3,u_4$, $\gamma_s$ (order $p^2$ for $2\le m<sp-1$) and the four families of $U_1$; the group is their direct sum.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1966, locator: 'Theorem 11.1 and (11.3), (11.4) (pp. 236–238)', note: 'the decomposition and the stable summands A, B'}
       - {ref: Toda1966, locator: '(11.6)–(11.9) (pp. 239–240)', note: 'the unstable summands U_4, U_3, U_2, U_1'}
@@ -48051,7 +48100,7 @@ tables:
       For each cell the atlas lists the generators of Toda's clauses that land in $(m,k)$: $\alpha_r$ and $\alpha'_{sp}$
       (stems $2r(p-1)-1$), $\beta_1^r\beta_s$ and $\alpha_1\beta_1^r\beta_s$ with their conditions on $m$, the unstable
       $u_3,\bar u_3,u_4$, $\gamma_s$ (order $p^2$ for $2\le m<sp-1$) and the four families of $U_1$; the group is their direct sum.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1966, locator: 'Theorem 11.1 and (11.3), (11.4) (pp. 236–238)', note: 'the decomposition and the stable summands A, B'}
       - {ref: Toda1966, locator: '(11.6)–(11.9) (pp. 239–240)', note: 'the unstable summands U_4, U_3, U_2, U_1'}
@@ -48117,7 +48166,7 @@ tables:
       For each cell the atlas lists the generators of Toda's clauses that land in $(m,k)$: $\alpha_r$ and $\alpha'_{sp}$
       (stems $2r(p-1)-1$), $\beta_1^r\beta_s$ and $\alpha_1\beta_1^r\beta_s$ with their conditions on $m$, the unstable
       $u_3,\bar u_3,u_4$, $\gamma_s$ (order $p^2$ for $2\le m<sp-1$) and the four families of $U_1$; the group is their direct sum.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1966, locator: 'Theorem 11.1 and (11.3), (11.4) (pp. 236–238)', note: 'the decomposition and the stable summands A, B'}
       - {ref: Toda1966, locator: '(11.6)–(11.9) (pp. 239–240)', note: 'the unstable summands U_4, U_3, U_2, U_1'}
@@ -48169,7 +48218,7 @@ tables:
       For each cell the atlas lists the generators of Toda's clauses that land in $(m,k)$: $\alpha_r$ and $\alpha'_{sp}$
       (stems $2r(p-1)-1$), $\beta_1^r\beta_s$ and $\alpha_1\beta_1^r\beta_s$ with their conditions on $m$, the unstable
       $u_3,\bar u_3,u_4$, $\gamma_s$ (order $p^2$ for $2\le m<sp-1$) and the four families of $U_1$; the group is their direct sum.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1966, locator: 'Theorem 11.1 and (11.3), (11.4) (pp. 236–238)', note: 'the decomposition and the stable summands A, B'}
       - {ref: Toda1966, locator: '(11.6)–(11.9) (pp. 239–240)', note: 'the unstable summands U_4, U_3, U_2, U_1'}
@@ -48215,7 +48264,7 @@ tables:
       For each cell the atlas lists the generators of Toda's clauses that land in $(m,k)$: $\alpha_r$ and $\alpha'_{sp}$
       (stems $2r(p-1)-1$), $\beta_1^r\beta_s$ and $\alpha_1\beta_1^r\beta_s$ with their conditions on $m$, the unstable
       $u_3,\bar u_3,u_4$, $\gamma_s$ (order $p^2$ for $2\le m<sp-1$) and the four families of $U_1$; the group is their direct sum.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1966, locator: 'Theorem 11.1 and (11.3), (11.4) (pp. 236–238)', note: 'the decomposition and the stable summands A, B'}
       - {ref: Toda1966, locator: '(11.6)–(11.9) (pp. 239–240)', note: 'the unstable summands U_4, U_3, U_2, U_1'}
@@ -48265,7 +48314,7 @@ tables:
       For each cell the atlas lists the generators of Toda's clauses that land in $(m,k)$: $\alpha_r$ and $\alpha'_{sp}$
       (stems $2r(p-1)-1$), $\beta_1^r\beta_s$ and $\alpha_1\beta_1^r\beta_s$ with their conditions on $m$, the unstable
       $u_3,\bar u_3,u_4$, $\gamma_s$ (order $p^2$ for $2\le m<sp-1$) and the four families of $U_1$; the group is their direct sum.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1966, locator: 'Theorem 11.1 and (11.3), (11.4) (pp. 236–238)', note: 'the decomposition and the stable summands A, B'}
       - {ref: Toda1966, locator: '(11.6)–(11.9) (pp. 239–240)', note: 'the unstable summands U_4, U_3, U_2, U_1'}
@@ -48311,7 +48360,7 @@ tables:
       **The 5-primary components** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(5)}$ (not the integral groups) for odd $n$, $3\le n\le35$, $43\le k\le50$, from Toda's Theorem 11.1, which holds for $k<2p^2(p-1)-3$ (197 for $p=5$): $\mathbb{Z}/5$ on $\alpha_1\beta_1$ in stem 45 and on $\alpha_6$ in stem 47, on every sphere from $S^3$ on, and the unstable $\mathbb{Z}/5$ in stem 46 on $S^3$ to $S^{11}$. Only the cells with a nonzero component are listed; by the same theorem it is $0$ in every other cell of this range, and from $S^{35}$ on the component is the stable one. Of the primes from 5 on only 5, 7, 13 and 23 have torsion in the stems 43 to 50 of odd spheres.
     sketch: >-
       For each cell the atlas lists the generators of Toda's clauses that land in $(m,k)$, $n=2m+1$: here $\alpha_r$ (stem $2r(p-1)-1$), $\alpha_1\beta_1$ (stem $2(p+1)(p-1)-3$), and the element $p_*\bar Q^{m+1}(\alpha_{r-m-1})$, or $p_*Q^{m+1}(\iota)$ for $m=r-1$, in stem $2r(p-1)-2$ for $1\le m<r$.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1966, locator: 'Theorem 11.1 and (11.3), (11.4) (pp. 236–238)', note: 'the decomposition and the stable summands A, B'}
       - {ref: Toda1966, locator: '(11.6)–(11.9) (pp. 239–240)', note: 'the unstable summands U_4, U_3, U_2, U_1'}
@@ -48375,7 +48424,7 @@ tables:
       **The 7-primary components** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(7)}$ (not the integral groups) for odd $n$, $3\le n\le35$, $43\le k\le50$, from Toda's Theorem 11.1, which holds for $k<2p^2(p-1)-3$ (585 for $p=7$): $\mathbb{Z}/7$ on $\alpha_4$ in stem 47, on every sphere from $S^3$ on, and the unstable $\mathbb{Z}/7$ in stem 46 on $S^3$, $S^5$ and $S^7$. Only the cells with a nonzero component are listed; by the same theorem it is $0$ in every other cell of this range, and from $S^{35}$ on the component is the stable one. Of the primes from 5 on only 5, 7, 13 and 23 have torsion in the stems 43 to 50 of odd spheres.
     sketch: >-
       For each cell the atlas lists the generators of Toda's clauses that land in $(m,k)$, $n=2m+1$: here $\alpha_r$ (stem $2r(p-1)-1$), and the element $p_*\bar Q^{m+1}(\alpha_{r-m-1})$, or $p_*Q^{m+1}(\iota)$ for $m=r-1$, in stem $2r(p-1)-2$ for $1\le m<r$.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1966, locator: 'Theorem 11.1 and (11.3), (11.4) (pp. 236–238)', note: 'the decomposition and the stable summands A, B'}
       - {ref: Toda1966, locator: '(11.6)–(11.9) (pp. 239–240)', note: 'the unstable summands U_4, U_3, U_2, U_1'}
@@ -48420,7 +48469,7 @@ tables:
       **The 13-primary components** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(13)}$ (not the integral groups) for odd $n$, $3\le n\le35$, $43\le k\le50$, from Toda's Theorem 11.1, which holds for $k<2p^2(p-1)-3$ (4053 for $p=13$): $\mathbb{Z}/13$ on $\alpha_2$ in stem 47, on every sphere from $S^3$ on, and the unstable $\mathbb{Z}/13$ in stem 46 on $S^3$. Only the cells with a nonzero component are listed; by the same theorem it is $0$ in every other cell of this range, and from $S^{35}$ on the component is the stable one. Of the primes from 5 on only 5, 7, 13 and 23 have torsion in the stems 43 to 50 of odd spheres.
     sketch: >-
       For each cell the atlas lists the generators of Toda's clauses that land in $(m,k)$, $n=2m+1$: here $\alpha_r$ (stem $2r(p-1)-1$), and the element $p_*\bar Q^{m+1}(\alpha_{r-m-1})$, or $p_*Q^{m+1}(\iota)$ for $m=r-1$, in stem $2r(p-1)-2$ for $1\le m<r$.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1966, locator: 'Theorem 11.1 and (11.3), (11.4) (pp. 236–238)', note: 'the decomposition and the stable summands A, B'}
       - {ref: Toda1966, locator: '(11.6)–(11.9) (pp. 239–240)', note: 'the unstable summands U_4, U_3, U_2, U_1'}
@@ -48463,7 +48512,7 @@ tables:
       **The 23-primary components** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(23)}$ (not the integral groups) for odd $n$, $3\le n\le35$, $43\le k\le50$, from Toda's Theorem 11.1, which holds for $k<2p^2(p-1)-3$ (23273 for $p=23$): $\mathbb{Z}/23$ on $\alpha_1$ in stem 43, on every sphere from $S^3$ on; it is the first 23-torsion. Only the cells with a nonzero component are listed; by the same theorem it is $0$ in every other cell of this range, and from $S^{35}$ on the component is the stable one. Of the primes from 5 on only 5, 7, 13 and 23 have torsion in the stems 43 to 50 of odd spheres.
     sketch: >-
       For each cell the atlas lists the generators of Toda's clauses that land in $(m,k)$, $n=2m+1$: here $\alpha_r$ (stem $2r(p-1)-1$), and nothing else: the unstable elements in stem $2r(p-1)-2$ need $1\le m<r$.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1966, locator: 'Theorem 11.1 and (11.3), (11.4) (pp. 236–238)', note: 'the decomposition and the stable summands A, B'}
       - {ref: Toda1966, locator: '(11.6)–(11.9) (pp. 239–240)', note: 'the unstable summands U_4, U_3, U_2, U_1'}
@@ -48509,7 +48558,7 @@ tables:
       `toda_1968_3_primary_*`. Two printed cells are not read from Toda's table: $k=40$, $n=3$ is printed $Z_2$ (a misprint in a
       3-primary table) and $k=42$, $n=15$ has a damaged second summand; these two cells are taken from Toda's later table
       (`Toda2003`, table 5.6), which agrees with this table at every other cell.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - {ref: Toda1968, locator: 'table after Theorem 15.2 (pp. 124–125)', note: 'transcribed from here; * marks case (I)'}
       - {ref: Toda1968, locator: 'Introduction (p. 101); Theorem 15.1 (p. 119)', note: 'the two cases (I), (II); case (II) is negative by Toda''s note in Proc. Japan Acad.'}
@@ -49898,7 +49947,7 @@ tables:
     status: proved
     statement: >-
       The integral groups. Mimura computes the 2-primary components from the bundles $G_2\to S^6$ and $F_4\to F_4/G_2$, and the odd ones from 3-connective covers. Three groups of his table stay open there: $\pi_{22}(F_4)$ (`mimura_1967_f4_22`; settled as $\mathbb{Z}/27$ by Kachi–Mimura 1999 in `kachi_mimura_1999_f4_22`), and $\pi_{23}$ of both groups, each up to an extension of order 4 (`g2_degree_23`, `f4_degree_23`).
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Mimura1967, locator: '§1, the table (p. 132)', role: original, note: 'n is Z/n, ∞ is Z, (2)^k is (Z/2)^k'}
       - {ref: Mimura1967, locator: 'Theorems 6.1 (pp. 159–160) and 8.1 (pp. 171–172)', note: 'the 2-primary components'}
@@ -49998,7 +50047,7 @@ tables:
       $\alpha_2(11)\in\pi_{26}(S^{11};5)$; so $\pi_{25}(S^3;5)\to\pi_{25}(G_2;5)$ is zero, and $\pi_{25}(S^{11};5)=0$ (stem $14$, Theorem 13.4) leaves
       $\pi_{25}(G_2;5)=0$, as Mimura–Toda's Table 2 prints. At $p\geq11$, $G_2\simeq_pS^3\times S^{11}$, and by Theorem 13.4 and (13.6)$'$ neither
       $\pi_{25}(S^3;p)$ (stem $22$) nor $\pi_{25}(S^{11};p)$ (stem $14<2p-3$) has $p$-torsion.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Lemma 10.3.4 (v4, p. 114)', note: 'the 2-primary component (`yang_2026_g2`)'}
       - {ref: KachiMimura1999, locator: 'Theorem 1, the table (pp. 47–48)', note: 'the 3-primary component (`kachi_mimura_1999_three_primary`)'}
@@ -50028,7 +50077,7 @@ tables:
       $\pi_{26}(G_2)\cong\mathbb{Z}/43680\oplus\mathbb{Z}/6$ and $\pi_{28}(G_2)\cong(\mathbb{Z}/2)^3$: at $2$ by Yang et al., at $3$ by Kachi–Mimura ($(\mathbb{Z}/3)^2$ and $0$), and at the primes $p\geq5$ by our argument, $\mathbb{Z}/455$ and $0$. No source at hand states the integral groups.
     sketch: >-
       We use $G_2\to\operatorname{Spin}(7)\to S^7$ at the primes $p\geq5$. In degree $26$: $\pi_{27}(S^7)$ is $0$ there, $\pi_{26}(\operatorname{Spin}(7))$ is $\mathbb{Z}/5005$ (`so_degrees_26_to_29_integral`), $\pi_{26}(S^7)$ is $\mathbb{Z}/11$ and $\pi_{25}(G_2)$ is $\mathbb{Z}/7$, so the map to $S^7$ is onto and its kernel is $\mathbb{Z}/455$. In degree $28$: $\pi_{29}(S^7)$ and $\pi_{28}(\operatorname{Spin}(7))$ have no $p$-torsion.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Proposition 11.2.4 (v4, p. 136), Proposition 13.3.11 (p. 184)', note: 'the 2-primary components (`yang_2026_g2`)'}
       - {ref: KachiMimura1999, locator: 'Theorem 1, the table (pp. 47–48)', note: 'the 3-primary components (`kachi_mimura_1999_three_primary`)'}
@@ -50118,7 +50167,7 @@ tables:
       At 2 the sequence $\pi_{24}(X_{15})\xrightarrow{\Delta}\pi_{23}(G_2)\to\pi_{23}(F_4)\to\pi_{23}(X_{15})\xrightarrow{\Delta}\pi_{22}(G_2)$ is exact, where $X_{15}=S^{15}\cup_{\sigma}e^{23}$. Its last map sends $\mathbb{Z}\oplus\mathbb{Z}/2$ onto $\mathbb{Z}/8\oplus\mathbb{Z}/2$ and is not zero on the torsion, so its kernel is $\mathbb{Z}$ and the torsion of $\pi_{23}(F_4)$ is the cokernel of the first map, of order $4$ by Mimura. By `g2_degree_23`, $\pi_{23}(G_2)=\mathbb{Z}/4\{a\}\oplus\mathbb{Z}/2\{b\}$ with $2a=i_*[\nu_5\bar\varepsilon_8]$, which the projection $p\colon G_2\to S^6$ sends to $0$. The image of the first $\Delta$ has order $2$.
 
       It contains $\Delta(\mu_{15})=\Delta(\iota_{15})\circ\mu_{14}$, and $p_*\Delta(\iota_{15})=\bar\nu_6+\varepsilon_6$. The eighth suspension of $(\bar\nu_6+\varepsilon_6)\circ\mu_{14}$ is $(\bar\nu_{14}+\varepsilon_{14})\circ\mu_{22}=\sigma_{14}\circ\eta_{21}\circ\mu_{22}\neq0$. So $p_*\Delta(\mu_{15})\neq0$, and the image of $\Delta$ is generated by an element of order $2$ other than $2a$, that is by $b$ or $b+2a$. In both cases the cokernel is $\mathbb{Z}/4$, generated by $a$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Mimura1967, locator: '(8.1)′, (8.3), (8.5) and the case i = 22 (pp. 170–171); Lemma 5.1 (p. 154) for X₁₅', note: 'the exact sequence, Δι₁₅ = ⟨ν̄₆ + ε₆⟩ + a i_*[ν₅²]ν₁₁, the cokernel of order 4, and Δ on π_23(X₁₅)'}
       - {ref: Mimura1967, locator: '§1, the table (p. 132); (3.4)–(3.6), (3.11) (pp. 145–149)', note: 'Z + G; no odd torsion in degree 23'}
@@ -50212,7 +50261,7 @@ tables:
     status: proved
     statement: >-
       **2-primary components, not the integral groups:** $\pi_{25}(G_2)$, $\pi_{26}(G_2)$ and $\pi_{28}(G_2)$, computed from the bundle $\operatorname{SU}(3)\to G_2\to S^6$. The book states no group in degree $27$, and leaves degree $29$ open (§14.4).
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Lemma 10.3.4 (v4, p. 114), Proposition 11.2.4 (p. 136), Proposition 13.3.11 (p. 184)', role: original, note: 'with generators'}
     verification:
@@ -50278,7 +50327,7 @@ tables:
     status: proved
     statement: >-
       $\pi_i(\operatorname{Sp}(3))$ for $17\leq i\leq23$ and $\pi_i(\operatorname{Sp}(4))$ for $21\leq i\leq24$, the groups that the paper computes beyond its general formulas, from the exact sequences of $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$. Generators at the prime 2: `sp_3_to_5_elements_to_24`.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: MimuraToda1964Sp, locator: 'the table (p. 252); §3 (pp. 256–260), with Lemmas 3.1 to 3.5 and 5.3', role: original}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 4 to 10 (p. 256)', role: confirmation, note: 'the same groups, as formulas in n'}
@@ -50311,7 +50360,7 @@ tables:
     status: proved
     statement: >-
       $\pi_{n+r}(\operatorname{SO}(n))$ for $-1\leq r\leq4$. For $n\geq8$ the group depends on $r$ and on $n$ modulo $8$ only; the cells here are those with $n+r\leq23$. Three of the $48$ classes are known there only up to an undetermined $d\in\{1,2\}$, which may depend on $n$, and have no cell here: $\pi_{n+2}$ for $n\equiv4$ is $\mathbb{Z}/4\oplus\mathbb{Z}/24d$, and $\pi_{n+3}$ for $n\equiv3$ and $\pi_{n+4}$ for $n\equiv2\pmod8$ are $\mathbb{Z}/8d$. In degree $14$ the fibre sequences give $d=1$ (`so_degree_14`).
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Kervaire1960, locator: 'the tables on pp. 161 (m ≥ 8) and 162 (m = 3, …, 7)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV, Corollary 6.14 (1) (p. 217)', role: confirmation, note: 'r = −1'}
@@ -50500,7 +50549,7 @@ tables:
     status: proved
     statement: >-
       **2-primary components, not the integral groups:** $\pi_i(\operatorname{SU}(n))$ for $5\leq n\leq11$ and $i\leq22$, beyond the range of Mimura–Toda's $\operatorname{SU}(3)$ and $\operatorname{SU}(4)$. The paper writes $Z$ for an infinite cyclic group; the atlas writes $\mathbb{Z}_2$, the group completed at 2.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Oguchi1964, locator: 'Theorems (6.6) (pp. 95–96), (6.11) (p. 98), (7.2) (p. 100), (7.6) (pp. 101–102), (7.10) (p. 103)', note: 'π_k(U_n), which is π_k(SU(n)) for k ≥ 2; π_17(U_5) corrects the author’s earlier formula (6.1), as a footnote says'}
     verification:
@@ -50618,7 +50667,7 @@ tables:
       $\pi_{19}(\operatorname{SU}(5))\cong\mathbb{Z}/6$, $\pi_{25}(\operatorname{SU}(8))\cong\mathbb{Z}/48\oplus(\mathbb{Z}/2)^3$ and $\pi_{31}(\operatorname{SU}(11))\cong\mathbb{Z}/24$. The 2-primary components are Lundell’s. His odd part fails here (erratum `lundell_1992_su_k10_odd_part`); ours comes from his own line for $\operatorname{SU}(n+1)$.
     sketch: >-
       In $\operatorname{SU}(n)\to\operatorname{SU}(n+1)\to S^{2n+1}$ the groups $\pi_{2n+10}(S^{2n+1})$ and $\pi_{2n+9}(S^{2n+1})$ lie in the stable stems $9$ and $8$ and are 2-primary. So $\pi_{2n+9}(\operatorname{SU}(n))$ and $\pi_{2n+9}(\operatorname{SU}(n+1))$ have the same odd part. The second is Lundell’s line $k=8$ for $n+1$: the 3-part is $\gcd(n+1,3)\gcd(n+6,9)$, the 5-part $\gcd(n+1,5)$, and there is no 7-part. For $n=5,8,11$ this is $\mathbb{Z}/3$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Lundell1992, locator: 'the table of π_{2n−1+k}(SU(n)), k = 8 and 10 (pp. 254–255)', note: 'the 2-primary components for n, and the odd ones for n + 1'}
       - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
@@ -50647,7 +50696,7 @@ tables:
     sketch: >-
       All groups are tensored with $\mathbb{Z}[1/2]$. (1) On $\pi_i(\operatorname{SU}(2m+1))$ complex conjugation has order $2$, so the group is the sum of the part it fixes and the part where it is $-1$; $\pi_i(\operatorname{Sp}(m))$ maps isomorphically onto the first (Harris, pp. 411 and 413). So the sequence of $\operatorname{Sp}(m)\to\operatorname{SU}(2m+1)\to\operatorname{SU}(2m+1)/\operatorname{Sp}(m)$ splits: $\pi_i(\operatorname{SU}(2m+1))\cong\pi_i(\operatorname{Sp}(m))\oplus\pi_i(\operatorname{SU}(2m+1)/\operatorname{Sp}(m))$.
       (2) $\operatorname{Sp}(m+1)$ is transitive on $S^{4m+3}=\operatorname{SU}(2m+2)/\operatorname{SU}(2m+1)$, so $\operatorname{SU}(2m+1)$ is transitive on $\operatorname{SU}(2m+2)/\operatorname{Sp}(m+1)$, with stabilizer $\operatorname{Sp}(m)$: the two quotients are one space $X$. (3) By Harris (1), $\pi_i(\operatorname{SU}(2m+2))\cong\pi_i(\operatorname{Sp}(m+1))\oplus\pi_i(X)$. (4) Finitely generated modules over $\mathbb{Z}[1/2]$ can be cancelled in sums, so $\pi_i(\operatorname{SU}(2m+2))$ and $\pi_i(\operatorname{Sp}(m+1))$ determine $\pi_i(X)$, and with $\pi_i(\operatorname{Sp}(m))$ they determine $\pi_i(\operatorname{SU}(2m+1))$. (5) Take $m=2$. In degree $20$ this gives $\pi_{20}(X)=\mathbb{Z}/945$ and in degree $21$ it gives $\pi_{21}(X)=0$; $\pi_{20}(\operatorname{Sp}(2))$ and $\pi_{21}(\operatorname{Sp}(2))$ have no odd torsion. (6) In degree $22$ use $S^5=\operatorname{SU}(4)/\operatorname{Sp}(2)\to X=\operatorname{SU}(5)/\operatorname{Sp}(2)\to S^9$: $\pi_{22}(S^5)$ and $\pi_{21}(S^5)$ have no odd torsion, so $\pi_{22}(X)\cong\pi_{22}(S^9)=\mathbb{Z}/3$. Adding $\pi_{22}(\operatorname{Sp}(2))=\mathbb{Z}/165$ and $\pi_{22}(\operatorname{Sp}(3))=\mathbb{Z}/10395$ gives $\operatorname{SU}(5)$ and $\operatorname{SU}(6)$. (7) The groups are finite, and $\mathbb{Z}[1/2]$ keeps every odd prime at once, so no prime is left out.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: Oguchi1964, locator: 'Theorems (6.6) (p. 96) and (6.11) (p. 98)', note: 'the 2-primary components (oguchi_1964_unitary)'}
       - {ref: Harris1961, locator: '§4, the proof of (3) (p. 411)', note: 'Sp(m) × SU(2m+1)/SO(2m+1) → SU(2m+1) is an isomorphism in cohomology away from 2, so π_i(Sp(m)) is a direct summand of π_i(SU(2m+1)) there'}
@@ -50681,7 +50730,7 @@ tables:
     sketch: >-
       All groups are tensored with $\mathbb{Z}[1/2]$. (1) On $\pi_i(\operatorname{SU}(2m+1))$ complex conjugation has order $2$, so the group is the sum of the part it fixes and the part where it is $-1$; $\pi_i(\operatorname{Sp}(m))$ maps isomorphically onto the first (Harris, pp. 411 and 413). So the sequence of $\operatorname{Sp}(m)\to\operatorname{SU}(2m+1)\to\operatorname{SU}(2m+1)/\operatorname{Sp}(m)$ splits: $\pi_i(\operatorname{SU}(2m+1))\cong\pi_i(\operatorname{Sp}(m))\oplus\pi_i(\operatorname{SU}(2m+1)/\operatorname{Sp}(m))$.
       (2) $\operatorname{Sp}(m+1)$ is transitive on $S^{4m+3}=\operatorname{SU}(2m+2)/\operatorname{SU}(2m+1)$, so $\operatorname{SU}(2m+1)$ is transitive on $\operatorname{SU}(2m+2)/\operatorname{Sp}(m+1)$, with stabilizer $\operatorname{Sp}(m)$: the two quotients are one space $X$. (3) By Harris (1), $\pi_i(\operatorname{SU}(2m+2))\cong\pi_i(\operatorname{Sp}(m+1))\oplus\pi_i(X)$. (4) Finitely generated modules over $\mathbb{Z}[1/2]$ can be cancelled in sums, so $\pi_i(\operatorname{SU}(2m+2))$ and $\pi_i(\operatorname{Sp}(m+1))$ determine $\pi_i(X)$, and with $\pi_i(\operatorname{Sp}(m))$ they determine $\pi_i(\operatorname{SU}(2m+1))$. Here $m=3,4,5$, and the groups on the right are the atlas's integral groups, from Lundell's tables.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: Harris1961, locator: '§4, the proof of (3) (p. 411)', note: 'Sp(m) × SU(2m+1)/SO(2m+1) → SU(2m+1) is an isomorphism in cohomology away from 2, so π_i(Sp(m)) is a direct summand of π_i(SU(2m+1)) there'}
       - {ref: Harris1961, locator: '§6, the proof of (4), case k = n (p. 413)', note: 'away from 2, π_i(Sp(m)) maps isomorphically onto the part of π_i(SU(2m+1)) that complex conjugation fixes'}
@@ -50767,7 +50816,7 @@ tables:
       **The odd components, not the integral groups:** $\pi_i(\operatorname{SU}(5))\otimes\mathbb{Z}[1/2]$ for $25\leq i\leq36$ without $31$ and $35$. The components at $3$ are Oka's, those at the primes from $5$ on Imanishi's. In the degrees $31$ and $35$ Oka leaves an extension at $3$ open; `su_5_6_degrees_31_35_odd_part` decides it.
     sketch: >-
       At $3$, $\pi_i(\operatorname{SU}(5))\cong\pi_i(B_1(3))\oplus\pi_i(B_2(3))$ for all $i$ (Oka, (0.3) with $p=3$, $n=2$), where $B_n(3)$ is a bundle over $S^{2n+5}$ with fibre $S^{2n+1}$. Theorem 0.6 there gives the 3-primary components of $\pi_{2n+1+k}(B_n(3))$ for $k<43$. At $p\geq5$ the degrees up to $36$ lie in the range of Imanishi's Theorem 1.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: Oka1969, locator: 'Theorem 0.1 (p. 161), Theorem 0.6 with (6.4)–(6.10) (pp. 187–192)', note: 'the 3-primary components of SU(5): the sum of those of B₁(3) and B₂(3)'}
       - {ref: Imanishi1967, locator: 'Theorem 1, (0.2) and (0.3), with the definitions of N and N′ (pp. 221–222)', note: 'the p-primary components of SU(n) for every odd p, in this range'}
@@ -50805,7 +50854,7 @@ tables:
       Only the components at $3$ need an argument; at $p\geq5$ these are Imanishi's groups. (1) Away from $2$, $\pi_i(\operatorname{SU}(2m+1))\cong\pi_i(\operatorname{Sp}(m))\oplus\pi_i(X)$ and $\pi_i(\operatorname{SU}(2m+2))\cong\pi_i(\operatorname{Sp}(m+1))\oplus\pi_i(X)$ with one space $X$: steps (1) to (3) in `su_7_9_11_odd_part`.
       (2) $m=2$: at $3$, $\pi_i(\operatorname{SU}(5))$ is the sum of the groups of $B_1(3)$ and $B_2(3)$ (Oka), and $\pi_i(\operatorname{Sp}(2))$ is that of $B_1(3)$. Finite groups can be cancelled, so $\pi_i(X)\cong\pi_i(B_2(3))$. Adding $\pi_i(\operatorname{Sp}(3))$ gives $\operatorname{SU}(6)$.
       (3) $m=3$: $\pi_i(\operatorname{SU}(7))\oplus\pi_i(\operatorname{Sp}(4))\cong\pi_i(\operatorname{SU}(8))\oplus\pi_i(\operatorname{Sp}(3))$. At $3$ the other three groups are $\mathbb{Z}/9$ in degree $29$, and $\mathbb{Z}/81$, $\mathbb{Z}/81$, $\mathbb{Z}/27$ for $\operatorname{Sp}(4)$, $\operatorname{SU}(8)$, $\operatorname{Sp}(3)$ in degree $30$.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: Harris1961, locator: '(1) (p. 407); §6, the proof of (4), case k = n (p. 413)', note: 'the splittings of SU(2m) and SU(2m+1) away from 2'}
       - {ref: Oka1969, locator: 'Theorem 0.1 (p. 161), Theorem 0.6 with (6.4)–(6.10) (pp. 187–192)', note: 'SU(5) and Sp(2) at 3, and the groups of B₂(3)'}
@@ -50845,7 +50894,7 @@ tables:
       (4) Complex conjugation splits $T_n$ at $3$ into $T_n^+$ and $T_n^-$, with the cells of dimension $2j+1$ for $j$ even and $j$ odd. So $\pi_{31}(\operatorname{SU}(6))$ and $\pi_{35}(\operatorname{SU}(6))$ map onto $\pi_{32}^s(T_6^+)$ and $\pi_{36}^s(T_6^+)$.
       (5) Let $j$ be the connective image-of-J theory at $3$, the fibre of $\psi^2-1:\ell\to\Sigma^4\ell$. Up to stem $25$, $\pi_*^s\to j_*$ is onto, with kernel $\beta_1,\alpha_1\beta_1,\beta_1^2,\alpha_1\beta_1^2$ in the stems $10,13,20,23$. Add the cells $13,17,21,\dots$ one by one. In the degrees $31$ and $35$ a class $\beta_1$ occurs, on the cells $21$ and $25$; it goes to $\pm\alpha_1\beta_1\neq0$ on the cell below, since $P^1x^j=jx^{j+2}$ is not zero for $j=8,10$. So the group one degree lower is $0$ at each step, and $\pi_{32}^s(T_6^+)\to j_{32}(T_6^+)$ and $\pi_{36}^s(T_6^+)\to j_{36}(T_6^+)$ are onto (five lemma).
       (6) $j_{2m}(T_n^\pm)$ is the cokernel of $f(w)\mapsto2^mf(w/2)-f(w)$, from the polynomials of degree $\leq m$ with values in $\mathbb{Z}_{(3)}$ at the integers and with the parity of $m$, to those of degree $\leq m-2$, both modulo degree $<n$. Elementary divisors give $j_{32}(T_6^+)=\mathbb{Z}/27$ and $j_{36}(T_6^+)=\mathbb{Z}/9$. (7) So $\pi_{31}(X)\oplus\mathbb{Z}/3$ has an element of order $27$ and $\pi_{35}(X)$ one of order $9$. By (2), $\pi_{31}(X)=\mathbb{Z}/27$ and $\pi_{35}(X)=\mathbb{Z}/9\oplus\mathbb{Z}/3$.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: Oka1969, locator: 'Theorem 0.6 (p. 163), (6.5) (p. 188), (6.7) (p. 188), (6.8)(iii) and (vii) (pp. 189–190)', note: 'the two candidates in each degree'}
       - {ref: Imanishi1967, locator: '(1.1), (1.2) (p. 223); Theorem 1 (p. 222)', note: 'the reduction to a stable group, after James; the components at p ≥ 5'}
@@ -50880,7 +50929,7 @@ tables:
       (3) *Degrees $32$ and $36$ of $\operatorname{SU}/\operatorname{SU}(n)$.* With $T_n^+$ and $j$ as in `su_5_6_degrees_31_35_odd_part`, steps (3) to (6): $\pi_{2m-1}$ of $Y$ or $Z$ is $\pi_{2m}^s(T_n^+)$ for $(m,n)=(16,7)$, $(18,7)$ and $(18,9)$. The only class outside the image of $J$ near these degrees is $\beta_1$ one degree lower, on the cell $21$ or $25$, and it goes to $\alpha_1\beta_1\neq0$ on the cell below. No cell contributes to the degree $2m$. So $\pi_{2m}^s(T_n^+)\cong j_{2m}(T_n^+)$, and elementary divisors give $\pi_{31}(Y)=\mathbb{Z}/9$, $\pi_{35}(Y)=\mathbb{Z}/3$, $\pi_{35}(Z)=\mathbb{Z}/3$.
       (4) *Even degrees.* In $0\to\pi_{36}(Z)\to\pi_{36}(W)=\mathbb{Z}/243\to\pi_{36}(S^{21})=\mathbb{Z}/3\to\pi_{35}(Z)\to\pi_{35}(W)=\mathbb{Z}/3\to0$ the two groups in degree $35$ have the same order, so $\pi_{36}(Z)=\mathbb{Z}/81$. In $0\to\pi_{36}(X)\to\pi_{36}(Y)\to\pi_{36}(S^{13})\to\pi_{35}(X)\to\pi_{35}(Y)\to0$ the orders are $9$, $?$, $27$, $27$, $3$, so $\pi_{36}(Y)$ has order $27$. Counting in the sequence of $Y\to Z\to S^{17}$ shows that it is a subgroup of $\pi_{36}(Z)$, so cyclic. In degree $32$: $\pi_{33}(S^{17})=0$, so $\pi_{32}(Y)$ is a subgroup of $\pi_{32}(Z)=\mathbb{Z}/81$, and $\pi_{32}(S^{17})=\mathbb{Z}/3\to\pi_{31}(Y)=\mathbb{Z}/9\to\pi_{31}(Z)=\mathbb{Z}/9\to0$ shows that its index is $3$.
       (5) *A check of the orders.* The largest cyclic summand of $\pi_{2k}(\operatorname{SU}(n))$ at $p$ has exponent $\min_{n\leq j\leq k}\nu_p(j!\,S(k,j))$ in every group the atlas has. With this number the exact sequences give $\pi_{31}(Y)$ and $\pi_{35}(Z)$ of (3) again. For $\pi_{35}(Y)$ they do not: the number is the order of $\pi_{36}(Y)$ only if this group is cyclic, which (4) takes from (3), and the orders $81$ for $\pi_{36}(Y)$ and $9$ for $\pi_{35}(Y)$ fit the sequences too.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: Harris1961, locator: '(1) (p. 407); §6, the proof of (4), case k = n (p. 413)', note: 'the splittings of SU(2m) and SU(2m+1) away from 2'}
       - {ref: Imanishi1967, locator: '(1.1), (1.2) (p. 223); Theorem 1 (p. 222)', note: 'the reduction to a stable group, after James; the components at p ≥ 5; SU(9) to SU(12) up to degree 2n + 14 at 3'}
@@ -50966,7 +51015,7 @@ tables:
       Take $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$ in degree $4n+13$, $n=4,5$, at $p\geq5$. The group $\pi_{4n+14}(S^{4n+3})$ is $\mathbb{Z}/7$ at $7$ and $0$ at the other such primes. By Lundell’s line $k=13$ for $n$ and $k=9$ for $n+1$, the group $\pi_{4n+14}(\operatorname{Sp}(n+1))$ has at $7$ order $49$ and $\pi_{4n+14}(\operatorname{Sp}(n))$ order $7$. So $\pi_{4n+14}(\operatorname{Sp}(n+1))\to\pi_{4n+14}(S^{4n+3})$ is onto at $7$, and at every $p\geq5$ the map $\pi_{4n+13}(\operatorname{Sp}(n))\to\pi_{4n+13}(\operatorname{Sp}(n+1))$ is one-to-one. The target has no such torsion by the line $k=8$ for $n+1$.
 
       *$\pi_{29}(\operatorname{Sp}(4))$ at $2$.* (1) It is $\mathbb{Z}/2\oplus\pi_{30}(\operatorname{Sp}/\operatorname{Sp}(4))$ (Morisugi, Proposition 3.1), and the second summand is the stable group of the quasi-projective space with cells in the dimensions $19,23,27,31$. (2) In degree $30$ these cells carry the stems $11$, $7$, $3$ and $0$. The first three are image of $J$, so the group embeds in the $J$-homology, which is $\mathbb{Z}/8\oplus\mathbb{Z}/8$ by $KO$-theory with $\psi^3$. (3) On the cell in dimension $27$ only the even multiples of $\nu$ survive, since it is attached to the one below by an odd multiple of $\nu$ and $\nu^2\neq0$, which $J$ does not see. That is a subgroup of index $2$, and it is $\mathbb{Z}/8\oplus\mathbb{Z}/4$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 8 and 12 to 15 (pp. 256–257)', note: 'the 2-primary components, and the 3-primary ones for k = 12; the footnote puts the 3-components for k = 14, 15 outside the range computed'}
       - {ref: Morisugi1987, locator: 'Proposition 3.1 and the text after Theorem 3.2 (p. 372); §5 (p. 379)', note: 'the splitting off of Z/2, the reduction to the quasi-projective space, and his determination of the same group'}
@@ -51024,7 +51073,7 @@ tables:
       $\pi_{31}(\operatorname{Sp}(4))\cong\mathbb{Z}/6\oplus(\mathbb{Z}/2)^2$, $\pi_{32}(\operatorname{Sp}(4))\cong(\mathbb{Z}/2)^4$, $\pi_{35}(\operatorname{Sp}(5))\cong(\mathbb{Z}/2)^2$ and $\pi_{36}(\operatorname{Sp}(5))\cong(\mathbb{Z}/2)^4$. The 2-primary components are Lundell’s (`lundell_1992_sp_two_primary`). He leaves the 3-primary ones open; the odd parts here are our argument.
     sketch: >-
       All groups at odd primes, in $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$. The stable stems $13$ and $14$ are $\mathbb{Z}/3$, generated by $\alpha_1\beta_1$, and $0$; for $p\geq5$ both have no $p$-torsion, and by Lundell's lines $k=10,11$ neither have the neighbouring groups. At $3$, for $n=4$: $\pi_{31}$ and $\pi_{32}$ of $\operatorname{Sp}(5)$ vanish by Lundell’s lines $k=10,11$, so $\pi_{31}(\operatorname{Sp}(4))\cong\pi_{32}(S^{19})=\mathbb{Z}/3$ and $\pi_{32}(\operatorname{Sp}(4))$ is a quotient of $\pi_{33}(S^{19})=0$. For $n=5$: $\pi_{35}(\operatorname{Sp}(6))=0$, $\pi_{36}(\operatorname{Sp}(6))=\mathbb{Z}/3$ and $\pi_{37}(S^{23})=0$. So both groups of $\operatorname{Sp}(5)$ vanish if $\pi_{36}(\operatorname{Sp}(6))\to\pi_{36}(S^{23})=\mathbb{Z}/3$ is not zero. Since $\pi_{36}(\operatorname{Sp}(7))=0$, the source is generated by $\gamma\circ\beta_1$ with $\gamma$ the boundary of the class of $S^{27}$. This $\gamma$ generates $\pi_{26}(\operatorname{Sp}(6))$, because $\pi_{26}(\operatorname{Sp}(7))=0$, and $\pi_{26}(\operatorname{Sp}(6))\to\pi_{26}(S^{23})$ is onto, because $\pi_{25}(\operatorname{Sp}(5))=0$. So $\gamma$ goes to $\pm\alpha_1$ and $\gamma\circ\beta_1$ to $\pm\alpha_1\beta_1\neq0$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 4, 7, 10, 11, 14, 15 (pp. 256–257)', note: 'the 2-primary components, and the odd parts of the neighbouring groups that the argument uses'}
       - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
@@ -51050,7 +51099,7 @@ tables:
     status: proved
     statement: >-
       $\pi_{14}(\operatorname{SO}(10))\cong\pi_{14}(\operatorname{SO}(11))\cong\mathbb{Z}/8$ and $\pi_{14}(\operatorname{SO}(12))\cong\mathbb{Z}/4\oplus\mathbb{Z}/24$. Kervaire has them as $\mathbb{Z}/8d$ and $\mathbb{Z}/4\oplus\mathbb{Z}/24d$ with $d\in\{1,2\}$; the atlas settles $d=1$ by the fibre sequences `so_fibration`. Since $\pi_{14}(S^9)=0$, $\pi_{14}(\operatorname{SO}(10))$ is a quotient of $\pi_{14}(\operatorname{SO}(9))=\mathbb{Z}/8\oplus\mathbb{Z}/2$, so cyclic only with order at most $8$. Since $\pi_{15}(S^{10})=\pi_{14}(S^{10})=0$, $\pi_{14}(\operatorname{SO}(11))$ is the same group. For $n=12$, $\pi_{15}(S^{11})=0$, and counting orders from $\pi_{14}(\operatorname{SO}(11))$ down to $\pi_{12}(S^{11})$ shows that $\pi_{14}(\operatorname{SO}(12))\to\pi_{14}(S^{11})=\mathbb{Z}/24$ has image of index $2$, so the order is $8\cdot12=96$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Kervaire1960, locator: 'p. 161, the table, r = 2, 3, 4', note: 'the three groups up to d; also π_12 and π_13 of SO(11) and SO(12)'}
       - {ref: Mimura1967, locator: '§1, the table (p. 132)', note: 'π_14(Spin(9)) = Z/8 + Z/2'}
@@ -51076,7 +51125,7 @@ tables:
     status: proved
     statement: >-
       $\pi_{15}(\operatorname{SO}(10))\cong\mathbb{Z}\oplus(\mathbb{Z}/2)^2$. The atlas derives it from the groups of $\operatorname{SO}(9)$ (Mimura) and $\operatorname{SO}(11)$ (Kervaire) by the fibre sequences `so_fibration`. From below: $\pi_{14}(\operatorname{SO}(9))=\mathbb{Z}/8\oplus\mathbb{Z}/2\to\pi_{14}(\operatorname{SO}(10))=\mathbb{Z}/8$ is onto, since $\pi_{14}(S^9)=0$, so its kernel has order $2$ and $\pi_{15}(S^9)=\mathbb{Z}/2\to\pi_{14}(\operatorname{SO}(9))$ is injective. Hence $\pi_{15}(\operatorname{SO}(10))$ is the quotient of $\pi_{15}(\operatorname{SO}(9))=\mathbb{Z}\oplus(\mathbb{Z}/2)^3$ by the image of $\pi_{16}(S^9)=\mathbb{Z}/240$, which is cyclic and lies in $(\mathbb{Z}/2)^3$: it is $\mathbb{Z}\oplus(\mathbb{Z}/2)^3$ or $\mathbb{Z}\oplus(\mathbb{Z}/2)^2$. From above: $\pi_{15}(\operatorname{SO}(10))\to\pi_{15}(\operatorname{SO}(11))=\mathbb{Z}\oplus\mathbb{Z}/2$ is onto, since $\pi_{15}(S^{10})=0$, and its kernel is a quotient of $\pi_{16}(S^{10})=\mathbb{Z}/2$; so the torsion has order at most $4$, which leaves the second group.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Mimura1967, locator: '§1, the table (p. 132)', note: 'π_14(Spin(9)) = Z/8 + Z/2 and π_15(Spin(9)) = Z + (Z/2)³'}
       - {ref: Kervaire1960, locator: 'p. 161, the table, r = 4, m = 8s + 3', note: 'π_15(SO(11)) = Z + Z/2'}
@@ -51217,7 +51266,7 @@ tables:
     status: proved
     statement: >-
       **2-primary components, not the integral groups:** $\pi_{23}(\operatorname{SO}(n))$ for $3\leq n\leq25$. The paper localizes at 2; the atlas writes $\mathbb{Z}_2$, the group completed at 2, for $\mathbb{Z}_{(2)}$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}, {id: toda_brackets, role: contributory}]
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 8.1.1 (v4, pp. 66–67)', note: 'with generators; degrees 24 to 29 are in the chapters after it'}
     verification:
@@ -51261,7 +51310,7 @@ tables:
     status: proved
     statement: >-
       $\pi_{23}(\operatorname{SO}(n))$ for $n=3,5,6$ and $10\leq n\leq18$, the cases not in other tables (for $n=4,8$ the splittings give the group, for $n=7,9$ and $n\geq19$ other tables have it). The 2-primary components are those of the table `yang_2026_so_23`, with $\mathbb{Z}_{(2)}$ read as $\mathbb{Z}$: the rank is that of the rational homotopy of $\operatorname{SO}(n)$, one for $13\leq n\leq23$. The odd component is $\mathbb{Z}/3$ for $n=6,14$ and $0$ otherwise, Proposition 8.6.1.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 8.1.1 (v4, pp. 66–67)', role: original, note: 'the 2-primary components, as in the table `yang_2026_so_23`'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Proposition 8.6.1 (v4, p. 89)', role: original, note: 'the odd components, with the proof from Sp(m) and spheres, relations (7.25), (7.26)'}
@@ -51297,7 +51346,7 @@ tables:
     status: proved
     statement: >-
       $\pi_{24}(\operatorname{SO}(n))$ for $3\leq n\leq25$ except $n=4,8$, where the splittings of $\operatorname{SO}(4)$ and $\operatorname{SO}(8)$ give the group. The groups are finite. For $n\geq26$ the group is the stable one, $\mathbb{Z}/2$. The 2-primary components are Theorem 9.1.1, the odd components Proposition 9.7.1: $\mathbb{Z}/33$ for $n=6$, $\mathbb{Z}/3$ for $n=7,8,12,22$, $\mathbb{Z}/15$ for $n=10,18$, $\mathbb{Z}/63$ for $n=14$, $0$ otherwise.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}, {id: toda_brackets, role: contributory}]
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 9.1.1 (v4, pp. 90–91)', role: original, note: '2-primary components with generators; for n ≥ 20 the paper writes the groups as π_24(SO(20 + n))'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Proposition 9.7.1 (v4, pp. 105–106)', role: original, note: 'odd components'}
@@ -51340,7 +51389,7 @@ tables:
     status: proved
     statement: >-
       $\pi_{25}(\operatorname{SO}(n))$ for $3\leq n\leq26$ except $n=4,8$, where the splittings of $\operatorname{SO}(4)$ and $\operatorname{SO}(8)$ give the group. The group is finite except for $n=26$, where the Euler class gives a free summand: $\mathbb{Z}\oplus\mathbb{Z}/2$ (the paper's $\mathbb{Z}_{(2)}\oplus\mathbb{Z}/2$). For $n\geq27$ it is the stable group $\mathbb{Z}/2$. The 2-primary components are Theorem 10.1.1, the odd components Proposition 10.8.1: $\mathbb{Z}/105$ for $n=3,5$, $(\mathbb{Z}/3)^2\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7$ for $n=6$, $\mathbb{Z}/21$ for $n=7$, $\mathbb{Z}/3$ for $n=9,10,16$, $0$ otherwise.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}, {id: toda_brackets, role: contributory}]
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 10.1.1 (v4, pp. 107–108)', role: original, note: '2-primary components with generators'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Proposition 10.8.1 (v4, p. 132)', role: original, note: 'odd components, with the list of the groups of Sp(m), spheres and SO(n−1) it rests on'}
@@ -51384,7 +51433,7 @@ tables:
     status: proved
     statement: >-
       **2-primary components, not the integral groups:** $\pi_{26}(\operatorname{SO}(n))$ for $3\leq n\leq27$; for $n\geq28$ the group is $0$ (the stable group $\pi_{26}(\operatorname{SO})=0$ has no 2-primary part). The paper localizes at 2. The groups are finite. The odd components are not in the paper (its odd-primary sections stop at degree 25); the integral groups we conclude are in the table `so_degrees_26_to_29_integral`.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}, {id: toda_brackets, role: contributory}]
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 11.1.1 (v4, pp. 133–134)', note: 'with generators and relations; the groups are written π_26(SO(m))'}
     verification:
@@ -51430,7 +51479,7 @@ tables:
     status: proved
     statement: >-
       **2-primary components, not the integral groups:** $\pi_i(E_6)$ for $i\leq22$, $\pi_i(E_7)$ for $i\leq25$ (degree 23 from Proposition 4.4, see the erratum `kachi_1968_e7_degree_23`), $\pi_i(E_8)$ for $i\leq28$. Kachi writes $\pi_i(G:2)$ for the group made of the 2-component and a free part of index prime to 2; the atlas writes $\mathbb{Z}_2$ for $\mathbb{Z}_{(2)}$. The groups for $i\leq3$ are classical.
-    techniques: []
+    techniques: [{id: serre_method, role: primary}]
     citations:
       - {ref: KachiNagoya1968, locator: '§1, the three tables (pp. 109–110)', role: original, note: 'the groups of $E_8$ are on p. 109, those of $E_7$ and $E_6$ on p. 110; the first table is headed $E_8$'}
       - {ref: KachiNagoya1968, locator: 'Proposition 4.4 (p. 132)', role: original, note: 'the table of $\pi_j(E_7:2)$ for $j\leq25$; degree 23 is $Z+Z_2+Z_2$, misprinted in the table of §1'}
@@ -51627,7 +51676,7 @@ tables:
     status: proved
     statement: >-
       $\pi_{22}(F_4)\cong\mathbb{Z}/27$. Mimura (1967) has the group as $\mathbb{Z}/9$ or $\mathbb{Z}/27$ and nothing else, with no 2-primary part; Kachi and Mimura (1999) find the 3-primary component to be $\mathbb{Z}/27$.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: KachiMimura1999, locator: 'Theorem 1, the table, the row of F₄ at the prime 3, column 22 (p. 48)', role: original, note: 'the 3-primary component is 27, computed from Harper''s splitting of F₄ at 3'}
       - {ref: Harper1974, locator: 'the Theorem (p. 58)', role: confirmation, note: 'F₄ is mod 3 equivalent to K × B₅(3), the S¹¹-bundle over S¹⁵ classified by α₁, as Kachi–Mimura use it; the homotopy groups of K are not in this paper'}
@@ -51843,7 +51892,7 @@ tables:
       tables is $\mathbb{Z}/p^2$ (Theorem 3.2). That the primes $p\geq17$, absent from the tables, contribute nothing in this range is the
       atlas's step: there both groups are $p$-equivalent to products of spheres $S^3\times\cdots$ (p. 334), whose first $p$-torsion is
       $\alpha_1$ on $S^3$ in degree $2p\geq34$.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: MimuraToda1970, locator: 'Tables 3 and 4 (p. 329)', role: original, note: 'the p-torsion of π_i(K_p(F₄)) for i < 34 and of π_i(K_p(E₆)) for i < 32, rows p = 5, 7, 11, 13'}
       - {ref: MimuraToda1970, locator: 'Table 1 and Lemma 4.3 (p. 328); p. 330; Theorem 4.5 and the regular primes (p. 334)', note: 'the factors of K_p(G), the free summands, K_p(G) ≃_p G'}
@@ -51944,7 +51993,7 @@ tables:
       $\mathbb{Z}_{p^2}$ at $p=19$ where the group is $\mathbb{Z}/19$ (erratum `mimura_toda_1970_table_6_e8_degree_74`). That the primes
       above the tables' rows contribute nothing in this range is the atlas's step: there both groups are $p$-equivalent to products of
       spheres $S^3\times\cdots$ (p. 334), whose first $p$-torsion is $\alpha_1$ on $S^3$ in degree $2p\geq46$, respectively $\geq82$.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: MimuraToda1970, locator: 'Tables 5 and 6 (p. 329)', role: original, note: 'the p-torsion of π_i(K_p(E₇)) for i < 42 and of π_i(K_p(E₈)) for i < 82, rows p = 11 to 19, respectively 11 to 37'}
       - {ref: MimuraToda1970, locator: 'Theorem 4.2 (pp. 317–318); Table 1 and Lemma 4.3 (p. 328); p. 330; Theorem 4.5 and the regular primes (p. 334)', note: 'quasi p-regular for p ≥ 11; the factors of K_p(G), the free summands, K_p(G) ≃_p G'}
@@ -52099,7 +52148,7 @@ tables:
       Of $B_1^k(p)$ the source gives the degrees with torsion here, not the groups. (1) $B_1^3(7)$ is the only factor of $\operatorname{SU}(19)$ at $7$
       that can have torsion in degree $38$, since the classes $\alpha_i$ of $S^{2j+1}$ lie in degree $2j+12i$. (2) $\pi_{38}(\operatorname{SU}(19))\cong\mathbb{Z}/19!$ by
       Borel–Hirzebruch, and $7^2$ is the $7$-part of $19!$. Step (1) is ours; Davis–Theriault use the same argument.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: MimuraNishidaToda1977, locator: 'Theorem 8.1 (p. 668)', role: original, note: 'the decompositions of $E_7$ at $5$ and $7$'}
       - {ref: MimuraNishidaToda1977, locator: 'Proposition 6.3 (p. 650) and Proposition 6.6 (p. 654)', role: original, note: 'the groups of $B_m^k(p)$ for $m\geq2$, and the degrees with torsion for $m=1$'}
@@ -52174,7 +52223,7 @@ tables:
       $B^4$, $B^5$, $B^6$ for $N=25$, $31$, $37$; so $\pi_{50}(B^4)$, $\pi_{62}(B^5)$, $\pi_{74}(B^6)$ are cyclic of order $7^3$, $7^4$, $7^5$. (2) The fibration $B^4\to B^5\to S^{51}$, with
       $\pi_{63}(S^{51})_{(7)}=0$, $\pi_{62}(S^{51})_{(7)}=\mathbb{Z}/7$ and $\pi_{61}(B^4)=0$ (Proposition 6.6), gives $\pi_{62}(B^4)=\mathbb{Z}/7^3$. (3) In the same way, over $S^{63}$ and then
       $S^{51}$, $\pi_{74}(B^5)=\mathbb{Z}/7^4$ and $\pi_{74}(B^4)=\mathbb{Z}/7^3$. Steps (1) to (3) are ours.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: MimuraNishidaToda1977, locator: 'Theorem 8.1 (p. 668)', role: original, note: 'the decomposition of $E_8$ at $7$'}
       - {ref: MimuraNishidaToda1977, locator: 'Proposition 6.3 (p. 650) and Proposition 6.6 (p. 654)', role: original, note: 'the groups of $B_{11}^4(7)$, and the degrees with torsion of $B_1^k(7)$'}
@@ -52323,7 +52372,7 @@ tables:
       At $5$: (1) $H^*(\tilde E_8;\mathbb{Z}/5)$ is exterior on classes of degree $15,23,27,35,39,47$ in degrees below $50$ (Mimura–Toda 1991), so localized at $5$ the
       cover has cells of dimension $15,23,27$ and then from $35$ on. (2) Its groups in the degrees $23$ to $28$ are built from the $5$-primary stems $8$ to $13$ of $S^{15}$, $0$ to $5$ of $S^{23}$, $0$ and $1$ of $S^{27}$; the cover is 14-connected, so these degrees are stable.
       These have no torsion, as the first stems with torsion at $5$ are $7$ and $15$. (3) The groups are therefore free at $5$. Steps (2) and (3) are ours.
-    techniques: []
+    techniques: [{id: serre_method, role: primary}]
     citations:
       - {ref: KachiNagoya1968, locator: '§1, the table of $E_8$ (p. 109)', note: 'the 2-primary components (`kachi_1968_e678_two_primary`)'}
       - {ref: KachiMimura1999, locator: 'Theorem 1, the table (pp. 47–48)', note: 'the 3-primary components (`kachi_mimura_1999_three_primary`)'}
@@ -52354,7 +52403,7 @@ tables:
     status: proved
     statement: >-
       **2-primary components, not the integral groups:** $\pi_{27}(\operatorname{SO}(n))$ for $3\leq n\leq27$ with the free summands $\mathbb{Z}_2$ for $n\geq15$ (the rank is 1 from $n=15$ on; $n=28$, where it is 2, lies outside the window; $\pi_{27}(\operatorname{SO}(n))$ for $n\geq29$ is $\mathbb{Z}$). The paper localizes at 2: its $\mathbb{Z}_{(2)}$ is written $\mathbb{Z}_2$ here. The odd components are not in the paper (its odd-primary sections stop at degree 25); the integral groups we conclude are in the table `so_degrees_26_to_29_integral`.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}, {id: toda_brackets, role: contributory}]
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 12.1.1 (v4, pp. 162–163)', note: 'with generators and relations; the groups are written π_27(SO(m))'}
     verification:
@@ -52400,7 +52449,7 @@ tables:
     status: proved
     statement: >-
       **2-primary components, not the integral groups:** $\pi_{28}(\operatorname{SO}(n))$ for $3\leq n\leq27$ except $n=11$, where the paper leaves two groups, $(\mathbb{Z}/2)^5$ or $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$ (open entry `yang_2026_so_28_n11`); $\pi_{28}(\operatorname{SO}(12))$ is given there without generators (as $(\mathbb{Z}/2)^6$). For $n\geq30$ the group is $0$. The paper localizes at 2: its $\mathbb{Z}_{(2)}$ is written $\mathbb{Z}_2$ here. The odd components are not in the paper (its odd-primary sections stop at degree 25); the integral groups we conclude are in the table `so_degrees_26_to_29_integral`.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}, {id: toda_brackets, role: contributory}]
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 13.1.1 (v4, pp. 172–173)', note: 'with generators and relations; the groups are written π_28(SO(m))'}
     verification:
@@ -52445,7 +52494,7 @@ tables:
     status: open_unknown
     statement: >-
       Yang et al. (Theorem 13.1.1, v4 p. 172) determine the generators of $\pi_{28}(\operatorname{SO}(11))$ but not the extension: the group is $(\mathbb{Z}/2)^5$ or $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$, according to whether the element $4t\xi''+(\xi''\pm\lambda'')$ ($t\in\mathbb{Z}$, $\operatorname{ord}(\xi''\pm\lambda'')=2$) has order 2 or 4. The image of $\pi_{28}(\operatorname{SO}(10))$ is $(\mathbb{Z}/2)^3$ and the image in $\pi_{28}(S^{10})$ is $(\mathbb{Z}/2)^2$. The cell stays empty.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}, {id: toda_brackets, role: contributory}]
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 13.1.1 (v4, p. 172)', note: 'the two remaining possibilities'}
     verification:
@@ -52571,7 +52620,7 @@ tables:
       $\pi_{28}(\operatorname{SU}(4))$: the odd component is that of $\pi_{28}(S^5)$, $\mathbb{Z}/4095\oplus\mathbb{Z}/3$. No source at hand states the integral group.
     sketch: >-
       In $\operatorname{Sp}(2)\to\operatorname{SU}(4)\to S^5$ the groups $\pi_{28}(\operatorname{Sp}(2))$ and $\pi_{27}(\operatorname{Sp}(2))$ have no odd torsion (`sp2_degree_28_integral`), so $\pi_{28}(\operatorname{SU}(4))\to\pi_{28}(S^5)$ is an isomorphism at odd primes.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', note: 'the 2-primary component (`oda_1978_su`)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
@@ -52595,7 +52644,7 @@ tables:
     conclusion: atlas
     statement: >-
       The integral groups $\pi_i(\operatorname{SU}(3))$ for $28\leq i\leq36$. Away from $2$ they are $\pi_i(S^3)\oplus\pi_i(S^5)$, by Harris's splitting: $\operatorname{SU}(3)/\operatorname{SO}(3)$ is $S^5$ there. The 2-primary components are Oda's. No source at hand states these integral groups.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', note: 'the 2-primary components (`oda_1978_su`)'}
       - {ref: Harris1961, locator: '(2) (p. 407)', role: original, note: 'up to 2-primary groups, π_i(SU(2n+1)) ≅ π_i(SO(2n+1)) ⊕ π_i(SU(2n+1)/SO(2n+1))'}
@@ -52627,7 +52676,7 @@ tables:
     conclusion: atlas
     statement: >-
       $\pi_{29}(\operatorname{SU}(4))\cong\mathbb{Z}/144\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^3$. Away from $2$ it is $\pi_{29}(\operatorname{Sp}(2))\oplus\pi_{29}(S^5)$ by Harris, that is $\mathbb{Z}/9\oplus\mathbb{Z}/3$ (`sp2_degree_29_integral`). No source at hand states the integral group.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', note: 'the 2-primary components (`oda_1978_su`)'}
       - {ref: Harris1961, locator: '(1) (p. 407)', role: original, note: 'up to 2-primary groups, π_i(SU(2n)) ≅ π_i(Sp(n)) ⊕ π_i(SU(2n)/Sp(n))'}
@@ -52653,7 +52702,7 @@ tables:
       The integral groups $\pi_i(\operatorname{SU}(4))$ for $30\leq i\leq36$. Away from $2$ they are $\pi_i(\operatorname{Sp}(2))\oplus\pi_i(S^5)$, by Harris's splitting: $\operatorname{SU}(4)/\operatorname{Sp}(2)$ is $S^5$. The 2-primary components are Oda's. No source at hand states these integral groups.
     sketch: >-
       (1) Harris's theorem holds in every degree and up to 2-primary groups, so it covers all odd primes at once. (2) The odd components of $\pi_i(\operatorname{Sp}(2))$ are those of `sp2_degrees_30_to_36_integral`: $\mathbb{Z}/4095$, $0$, $0$, $\mathbb{Z}/15$, $\mathbb{Z}/255$, $0$, $\mathbb{Z}/3$. (3) The odd components of $\pi_i(S^5)$ are $0$, $\mathbb{Z}/3$, $\mathbb{Z}/3$, $0$, $\mathbb{Z}/3$, $\mathbb{Z}/15\oplus\mathbb{Z}/3$, $\mathbb{Z}/255\oplus\mathbb{Z}/3$. (4) Add the two and Oda's component.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', note: 'the 2-primary components (`oda_1978_su`)'}
       - {ref: Harris1961, locator: '(1) (p. 407)', role: original, note: 'up to 2-primary groups, π_i(SU(2n)) ≅ π_i(Sp(n)) ⊕ π_i(SU(2n)/Sp(n))'}
@@ -52719,7 +52768,7 @@ tables:
       $\pi_{28}(\operatorname{Sp}(2))$ has no odd torsion, so it is its 2-primary component $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$. No source at hand states the integral group.
     sketch: >-
       In $S^3\to\operatorname{Sp}(2)\to S^7$, at odd primes, $\pi_{28}(S^3)=0$, $\pi_{28}(S^7)=\mathbb{Z}/3$, $\pi_{27}(S^3)=\mathbb{Z}/3$ and $\pi_{27}(\operatorname{Sp}(2))=0$. So $\pi_{28}(S^7)\to\pi_{27}(S^3)$ is onto, hence an isomorphism, and $\pi_{28}(\operatorname{Sp}(2))=0$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', note: 'the 2-primary component (`oda_1978_sp`)'}
       - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
@@ -52747,7 +52796,7 @@ tables:
       In $S^3\to\operatorname{Sp}(2)\to S^7$ the boundary map sends $E^2\xi$ to $\pm\alpha_1(3)\circ E\xi$ for $\xi\in\pi_{28}(S^5;3)$. This is the map $G$ of Toda's sequence $\pi_{30}(S^7)\xrightarrow{\Delta}\pi_{28}(S^5)\xrightarrow{G}\pi_{29}(S^3)$, exact at $3$.
       Here $\pi_{28}(S^5;3)=\mathbb{Z}/9\oplus\mathbb{Z}/3$, its double suspension to $\pi_{30}(S^7;3)$ is an isomorphism and $\Delta E^2$ is multiplication by $3$, so the image of $G$ has order $9$, the order of $\pi_{29}(S^3;3)$, and $G$ is onto. Hence $\pi_{29}(\operatorname{Sp}(2);3)$
       is the kernel of $\pi_{29}(S^7;3)=\mathbb{Z}/9\to\pi_{28}(S^3;3)=0$. At $p\geq5$ the groups of both spheres are $0$ in degree $29$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', note: 'the 2-primary components (`oda_1978_sp`)'}
       - {ref: Toda2003, locator: 'Theorem 2.4 (p. 10)', note: 'the sequence, exact at p, and G(ξ) = α₁(3)∘E(ξ)'}
@@ -52782,7 +52831,7 @@ tables:
       (7) $i=36$: the group is $\pi_{36}(S^7)=\mathbb{Z}/3\{\alpha_1\beta_2(7)\}$ modulo $\beta_1(7)\alpha_5(17)$. Stably $\beta_1\alpha_5=0$: $\alpha_5=J(x)$ with $x\in\pi_{19}(\operatorname{SO})$, and $x\circ\beta_1\in\pi_{29}(\operatorname{SO})=0$. The group $\pi_{36}(S^7)$ maps one-to-one to the stable stem, so $\beta_1(7)\alpha_5(17)=0$ and the group is $\mathbb{Z}/3$.
       (8) $i=31$: $\varphi$ is one-to-one on $\pi_{29}(Q)$, as $\pi_{32}(\operatorname{Sp}(2))=0$, and so onto $\pi_{31}(S^7)=\mathbb{Z}/3$. On $\pi_{28}(Q)$ its image is generated by $\beta_1(7)\alpha_1\beta_1(17)$, which is $\pm\alpha_1\beta_1^2(7)\neq0$, since $\pi_{30}(S^7)$ maps one-to-one to the stable stem. So the group is $0$.
       (9) $i=30$: by (5) and (8) the group contains $\pi_{30}(S^7)=\mathbb{Z}/9\{\alpha_6'(7)\}\oplus\mathbb{Z}/3\{\alpha_1\beta_1^2(7)\}$ modulo the second summand, a $\mathbb{Z}/9$. Its order is $9$: $\partial$ maps $\pi_{30}(S^7)$, of order $27$, onto $\pi_{29}(S^3)$, of order $9$, because $G$ does, with kernel $\Delta(\pi_{30}(S^7))=3\pi_{28}(S^5)$ of order $3$; and by (8) $\partial$ maps $\pi_{31}(S^7)=\mathbb{Z}/3$ one-to-one into $\pi_{30}(S^3)$, of order $9$. So the group is $\mathbb{Z}/9$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Oda1978, locator: 'the table (p. 77); Theorems 4.1, 5.1 and 6.1 (pp. 82–88)', note: 'the 2-primary components (`oda_1978_sp`)'}
       - {ref: MimuraToda1964, locator: 'Lemma 2.3 (p. 220) and the statement after (5.1) (p. 239)', note: 'the splitting at every p ≥ 5, in all degrees; (5.2) has the odd components in degrees ≤ 23'}
@@ -52818,7 +52867,7 @@ tables:
       **The odd components, not the integral group:** $\pi_{29}(\operatorname{Sp}(3))\otimes\mathbb{Z}[1/2]\cong\mathbb{Z}/9$. No source at hand states it.
     sketch: >-
       All groups are tensored with $\mathbb{Z}[1/2]$. (1) $\pi_{29}(\operatorname{Sp}(2))=\mathbb{Z}/9$ (`sp2_degree_29_integral`) and $\pi_{29}(\operatorname{Sp}(4))=\mathbb{Z}/9$ (`sp_4n_plus_13_integral`). (2) $\pi_{29}(S^{11})=0$, so $\pi_{29}(\operatorname{Sp}(2))\to\pi_{29}(\operatorname{Sp}(3))$ is onto and $\pi_{29}(\operatorname{Sp}(3))$ is a quotient of $\mathbb{Z}/9$. (3) $\pi_{29}(S^{15})=0$, so $\pi_{29}(\operatorname{Sp}(3))\to\pi_{29}(\operatorname{Sp}(4))=\mathbb{Z}/9$ is onto. (4) A quotient of $\mathbb{Z}/9$ that maps onto $\mathbb{Z}/9$ is $\mathbb{Z}/9$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 12 (p. 256)', note: 'the 3-primary component of π_29(Sp(4))'}
@@ -52850,7 +52899,7 @@ tables:
       (3) Let $X=\operatorname{Sp}/\operatorname{Sp}(3)$, up to dimension $33$ a complex with cells in dimension $15,19,23,27,31$. As $\pi_{30}(\operatorname{Sp})=0$, $\pi_{30}(X)$ embeds in $\pi_{29}(\operatorname{Sp}(3))$, and $\Delta\rho_{15}$ is $\rho$ on the bottom cell. $\pi_{30}(X)$ embeds in the stable group: the kernel comes from the quadratic part, whose cells $S^{30}\cup_2e^{31}\cup_\eta e^{32}$ have no homotopy in degree $31$. (4) In the homology theory $J$, from $KO$ and $\psi^3$, that element has order $4$. (5) The stable group of the cells up to $27$ maps to its $J$-homology with kernel at most $\{\eta\kappa\}$ on the bottom cell. So $4\rho$ is a multiple of the attaching map of the $31$-cell, up to $\eta\kappa$, and with (2) $4\Delta\rho_{15}=0$.
       **The group.** $\pi_{29}(\operatorname{Sp}(3))\cong\mathbb{Z}/2\oplus\pi_{30}(X)$ (Morisugi), and $\pi_{30}(X)$ is an extension of the kernel of the boundary $\pi_{30}(\operatorname{Sp}/\operatorname{Sp}(4))\to\pi_{29}(S^{15})$, of order $4$, by $\langle\Delta\rho_{15}\rangle\cong\mathbb{Z}/4$.
       (6) Take $\tilde\sigma$ over $\sigma$ on the cell $23$ and $w$ over $2\nu$ on the cell $27$ with Hurewicz images the $KO$-generators of these cells. On the cells $23$ and $27$ alone $4w=4\sigma$, of Adams filtration $3$, so $w$ has filtration $1$, like $\tilde\sigma$, and $w-\tilde\sigma$ has filtration at least $2$. The boundary raises filtration, so it has no odd multiple of $\sigma^2$ on $w-\tilde\sigma$, and $z=2w-2\tilde\sigma$ lies in its kernel. (7) $z$ has order $4$ in $J$-homology, and every $x$ over $z$ has $4x=2\,\Delta\rho_{15}$. So $\pi_{30}(X)\cong\mathbb{Z}/8\oplus\mathbb{Z}/2$. The full proof is in `proofs/sp3-degree-29.md`.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 11, 12, 15 (pp. 256–257)', note: 'π_28(Sp(4)), the order of π_29(Sp(4)), π_28(Sp(3))'}
@@ -52880,7 +52929,7 @@ tables:
       $\pi_{31}$, $\pi_{35}$ of $\operatorname{Sp}/\operatorname{Sp}(3)$, which the paper does not compute. For $\pi_{30}$ it shows that this summand has exponent at most $8$. So neither group is determined.
     sketch: >-
       Theorem I for $m=3$ and $n=8$, $9$: $\pi_{4n-2}(\operatorname{Sp}(3))\cong\mathrm{Tor}(\pi_{4n-1}(\operatorname{Sp}/\operatorname{Sp}(3)))\oplus\mathbb{Z}/2^{d}$ at 2, with $d=5$ for even $n$ and $d=4$ for $n\equiv1$ mod $4$. The same formula for $m=2$, $3$ gives the order of the cyclic summand in the groups of the atlas in the degrees $4n-2$ that are smaller (for $n=7$, $\mathbb{Z}/128$ in $\pi_{26}(\operatorname{Sp}(3))$). Proposition 4.2, with $n=8$ and its $m=5$, gives $2^3\,\mathrm{Tor}(\pi_{31}(\operatorname{Sp}/\operatorname{Sp}(3));2)=0$; its $m$ does not reach $n=9$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Morisugi1986, locator: 'Theorem I, 0) and 2) (p. 868)', note: 'the summand and its order'}
       - {ref: Morisugi1986, locator: 'Proposition 4.2 (p. 878)', note: 'exponent at most 8 of the other summand of π_30'}
@@ -52908,7 +52957,7 @@ tables:
       **The odd components, not the integral groups:** $\pi_i(\operatorname{Sp}(3))\otimes\mathbb{Z}[1/2]$ is $\mathbb{Z}/135135$, $\mathbb{Z}/3$, $0$ and $0$ for $i=30,31,32,35$. No source at hand states them.
     sketch: >-
       All groups are tensored with $\mathbb{Z}[1/2]$. (1) $\pi_i(\operatorname{Sp}(2))$ is $\mathbb{Z}/4095$, $0$, $0$, $0$ for $i=30,31,32,35$ (`sp2_degrees_30_to_36_integral`). (2) $i=32,35$: $\pi_i(S^{11})=0$ too, so the group is $0$. (3) $i=30$, from above: $\pi_{30}(S^{11})=\mathbb{Z}/33$, so the order divides $4095\cdot33=135135$. (4) From below: $\pi_{31}(S^{15})=0$, so $\pi_{30}(\operatorname{Sp}(3))$ embeds in $\pi_{30}(\operatorname{Sp}(4))=\mathbb{Z}/2027025$ (`lundell_1992_sp`), with index dividing the order $15$ of $\pi_{30}(S^{15})$. So it is cyclic, of order $135135$. (5) $i=31$: by (3) and (4), $\pi_{30}(\operatorname{Sp}(2))\to\pi_{30}(\operatorname{Sp}(3))$ is one-to-one, so $\pi_{31}(\operatorname{Sp}(3))\cong\pi_{31}(S^{11})=\mathbb{Z}/3$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: MimuraToda1991, locator: 'Ch. IV §6, (6.12) (p. 216), and the sequence in the proof of Corollary 6.14 (p. 218)', note: 'the homotopy sequences of the bundles over spheres'}
       - {ref: Lundell1992, locator: 'the table of π_{4n+1+k}(Sp(n)), k = 13 (pp. 256–257)', note: 'π_30(Sp(4))'}
@@ -52939,7 +52988,7 @@ tables:
     sketch: >-
       (1) At $p\geq5$ this is Imanishi's Theorem 2. The rest is at $3$, in the exact sequences of $\operatorname{Sp}(n)\to\operatorname{Sp}(n+1)\to S^{4n+3}$. (2) $n=4$: $\pi_{36}(S^{19})$ and $\pi_{37}(S^{19})$ are the stable stems $17$ and $18$ and vanish, so $\pi_i(\operatorname{Sp}(4))$ embeds in $\pi_i(\operatorname{Sp}(5))$ for $i=35,36$, and these are $0$ (`sp_4n_plus_15_integral`).
       (3) $n=3$: $\pi_{37}(S^{15})=0$ (stem $22$), so $\pi_{36}(\operatorname{Sp}(3))$ embeds in $\pi_{36}(\operatorname{Sp}(4))=0$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Imanishi1967, locator: 'Theorem 2 (p. 222)', note: 'no p-torsion at p ≥ 5 in these degrees'}
       - {ref: Toda1962, locator: 'Ch. XIV, table of G_k with generators, p. 189', note: 'the stable stems 17 and 18 have no odd torsion'}
@@ -52977,7 +53026,7 @@ tables:
       By Harris $\pi_{33}(\operatorname{SU}(7))\cong\pi_{33}(\operatorname{Sp}(3))\oplus\pi_{33}(Y)$ and $\pi_{33}(\operatorname{SU}(8))\cong\pi_{33}(\operatorname{Sp}(4))\oplus\pi_{33}(Y)$ with one space $Y$. By (3) $\pi_{33}(Y)=0$, so $\pi_{33}(\operatorname{Sp}(4))=(\mathbb{Z}/3)^2$.
       (5) $\pi_{34}(\operatorname{Sp}(4))$. $\pi_{35}(S^{19})=\pi_{33}(S^{19})=0$, $\pi_{34}(S^{19})=\mathbb{Z}/3$, $\pi_{34}(\operatorname{Sp}(5))=\mathbb{Z}/81$ and $\pi_{33}(\operatorname{Sp}(5))=\mathbb{Z}/3$. By (4) the boundary $\pi_{34}(S^{19})\to\pi_{33}(\operatorname{Sp}(4))$ is one-to-one, so $\pi_{34}(\operatorname{Sp}(4))\cong\pi_{34}(\operatorname{Sp}(5))$.
       (6) $\pi_{34}(\operatorname{Sp}(3))$. $\pi_{33}(\operatorname{Sp}(3))\to\pi_{33}(\operatorname{Sp}(4))$ is onto, as $\pi_{33}(S^{15})=0$, so by (3) and (4) an isomorphism. With $\pi_{35}(\operatorname{Sp}(4))=0$ and $\pi_{35}(S^{15})=\pi_{34}(S^{15})=\mathbb{Z}/3$ this gives $0\to\mathbb{Z}/3\to\pi_{34}(\operatorname{Sp}(3))\to\mathbb{Z}/27\to0$. By (2) the group maps onto $\pi_{34}(S^{11})=\mathbb{Z}/9\oplus\mathbb{Z}/3$, so it is not cyclic: it is $\mathbb{Z}/27\oplus\mathbb{Z}/3$.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: Imanishi1967, locator: '(1.1), (1.2) (p. 223); Theorem 2 (p. 222)', note: 'the reduction to a stable group, after James; the components at p ≥ 5, and Sp(5)'}
       - {ref: Harris1961, locator: '(1) (p. 407); §6, the proof of (4), case k = n (p. 413)', note: 'the splittings of SU(2m) and SU(2m+1) away from 2'}
@@ -53007,7 +53056,7 @@ tables:
     status: proved
     statement: >-
       **2-primary components, not the integral groups:** $\pi_{29}(\operatorname{SO}(n))$ for $3\leq n\leq6$ and $15\leq n\leq27$. The cases $7\leq n\leq14$ are not determined in the book ("remain under investigation"): no cell. Free summands do not occur in this range (rank 0 for $n\leq29$). The odd components are not in the paper; we conclude them in `so_degrees_26_to_29_integral` and `so_degrees_28_29_odd_part`.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}, {id: toda_brackets, role: contributory}]
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 14.1.1 (v4, pp. 197–198)', note: 'with generators and relations; the groups are written π_29(SO(m))'}
     verification:
@@ -53048,7 +53097,7 @@ tables:
       $\pi_{26}$, $\pi_{27}$ and $\pi_{28}$ of $\operatorname{SO}(n)$ for $7\leq n\leq27$, except $\pi_{28}(\operatorname{SO}(11))$, and $\pi_{29}$ for $15\leq n\leq27$. The 2-primary components are those of Yang et al.; the odd ones are our argument, from the sphere groups and exact sequences. No source at hand states these integral groups.
     sketch: >-
       At odd primes $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$ and $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$. For $m\geq7$ the group $\pi_i(\operatorname{Sp}(m))$ is stable, without odd torsion. Below that we go down along $\operatorname{Sp}(m-1)\to\operatorname{Sp}(m)\to S^{4m-1}$ from $\pi_{26}(\operatorname{Sp}(6))=\mathbb{Z}/13!$, all groups at odd primes. $\pi_{27}(S^{4m-1})=0$ for $m=4,5,6$, so each $\pi_{26}(\operatorname{Sp}(m-1))$ is a subgroup of the next and cyclic; the known groups in degree $25$ fix the index: $3$ in $\operatorname{Sp}(6)$, $5$ in $\operatorname{Sp}(5)$, $9$ in $\operatorname{Sp}(4)$. The orders are $2027025$, $405405$ and $45045$ for $m=5,4,3$. In degrees $27$ and $28$ everything vanishes except $\pi_{28}(\operatorname{Sp}(4))\cong\pi_{28}(S^{15})=\mathbb{Z}/3$. In degree $29$, for $n\leq14$, the 2-primary components are open; the odd ones are in `so_degrees_28_29_odd_part`.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Theorem 11.1.1 (v4, pp. 133–134), Theorem 12.1.1 (pp. 162–163), Theorem 13.1.1 (pp. 172–173), Theorem 14.1.1 (pp. 197–198)', note: 'the 2-primary components'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: '(7.25), (7.26) (v4, p. 65)', note: 'the odd-primary comparison with Sp(m) and spheres, after Harris 1961'}
@@ -53149,7 +53198,7 @@ tables:
       **The odd components, not the integral groups:** $\pi_{29}(\operatorname{SO}(n))\otimes\mathbb{Z}[1/2]$ for $7\leq n\leq14$, and $\pi_{28}(\operatorname{SO}(11))\otimes\mathbb{Z}[1/2]=0$. In these nine groups the 2-primary component is open (Yang et al. 2026); for $\pi_{28}(\operatorname{SO}(11))$ it is one of two groups (`yang_2026_so_28_n11`), and so is the integral group.
     sketch: >-
       Away from $2$, $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$ and $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$, for all $i\geq2$ (Harris). In degree $29$ the groups of $\operatorname{Sp}(3)$ and $\operatorname{Sp}(4)$ are $\mathbb{Z}/9$ there (`sp3_degree_29_odd_part`, `sp_4n_plus_13_integral`) and those of $\operatorname{Sp}(5)$ and $\operatorname{Sp}(6)$ vanish; $\pi_{29}(S^7)$ is $\mathbb{Z}/9$, $\pi_{29}(S^9)$ is $\mathbb{Z}/3$, and $\pi_{29}(S^{11})$ and $\pi_{29}(S^{13})$ vanish. $\pi_{28}(\operatorname{Sp}(5))$ vanishes too.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: Harris1961, locator: '(3) (p. 407)', note: 'π_i(Sp(m)) ≅ π_i(SO(2m+1)) up to 2-primary groups, for all i'}
       - {ref: Harris1962, locator: 'Theorem 1 and the pairs after it (p. 295)', note: 'away from 2, π_i(Spin(2m+2)) ≅ π_i(Spin(2m+1)) ⊕ π_i(S^(2m+1))'}
@@ -53190,7 +53239,7 @@ tables:
       Away from $2$, $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$ and $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$, for all $i\geq2$ (Harris). For $m\geq6$, for $m=5$ and $i\leq34$ and for $m=4$, $i=30$ the group of $\operatorname{Sp}(m)$ is Imanishi's Theorem 2 at every odd prime.
       The others are in the atlas: $\operatorname{Sp}(5)$ and $\operatorname{Sp}(4)$ in the degrees $31$, $32$, $35$, $36$ (`sp_4n_plus_15_integral`, `sp_3_4_degrees_35_36_odd_part`) and $\operatorname{Sp}(3)$ (`sp3_degrees_30_to_35_odd_part`, `sp_3_4_degrees_35_36_odd_part`). The groups of the spheres are the atlas's.
       So 22 cells rest on arguments of ours at $3$: all of $\operatorname{SO}(7)$ and $\operatorname{SO}(8)$; $\operatorname{SO}(9)$ and $\operatorname{SO}(10)$ in the degrees $31$, $32$, $35$, $36$; $\operatorname{SO}(11)$ and $\operatorname{SO}(12)$ in $35$, $36$.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: Imanishi1967, locator: 'Theorem 2 (p. 222)', note: 'the p-primary components of Sp(m) for every odd p, in this range'}
       - {ref: Harris1961, locator: '(3) (p. 407)', note: 'π_i(Sp(m)) ≅ π_i(SO(2m+1)) up to 2-primary groups, for all i'}
@@ -53288,7 +53337,7 @@ tables:
       **The odd components, not the integral groups:** $\pi_{33}(\operatorname{SO}(n))\otimes\mathbb{Z}[1/2]$ and $\pi_{34}(\operatorname{SO}(n))\otimes\mathbb{Z}[1/2]$ for $7\leq n\leq10$. No source at hand states them at $3$.
     sketch: >-
       Away from $2$, $\pi_i(\operatorname{SO}(2m+1))\cong\pi_i(\operatorname{Sp}(m))$ and $\pi_i(\operatorname{SO}(2m+2))\cong\pi_i(\operatorname{SO}(2m+1))\oplus\pi_i(S^{2m+1})$ (Harris). The groups of $\operatorname{Sp}(3)$ and $\operatorname{Sp}(4)$ are in `sp_3_4_degrees_33_34_odd_part`. $\pi_{33}(S^7)$ and $\pi_{34}(S^7)$ are $\mathbb{Z}/3$ away from $2$, $\pi_{33}(S^9)$ and $\pi_{34}(S^9)$ vanish there.
-    techniques: []
+    techniques: [{id: odd_primary_splittings, role: primary}]
     citations:
       - {ref: Harris1961, locator: '(3) (p. 407)', note: 'π_i(Sp(m)) ≅ π_i(SO(2m+1)) up to 2-primary groups, for all i'}
       - {ref: Harris1962, locator: 'Theorem 1 and the pairs after it (p. 295)', note: 'away from 2, π_i(Spin(2m+2)) ≅ π_i(Spin(2m+1)) ⊕ π_i(S^(2m+1))'}
@@ -53492,7 +53541,7 @@ tables:
     conclusion: atlas
     statement: >-
       The integral groups, put together from the groups at the primes $2$ (`tmf_two_primary`) and $3$ (`tmf_three_primary`). Every $\pi_k(\mathrm{tmf})$ is finitely generated, and after inverting $6$ the groups are $\mathbb{Z}[1/6][c_4,c_6]$, with $c_4$ in degree $8$ and $c_6$ in degree $12$, so there is no torsion at the primes $p\geq5$. The book states the parts and we put them together.
-    techniques: []
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
       - {ref: BrunerRognes2021, locator: 'Introduction (p. 2)', note: 'each π_n(tmf) is finitely generated'}
       - {ref: BrunerRognes2021, locator: 'Chapter 13, first paragraph (p. 575)', note: 'π_*(tmf)[1/6] ≅ ℤ[1/6][c₄, c₆]'}
@@ -53708,7 +53757,7 @@ tables:
     status: proved
     statement: >-
       **The groups of the 2-completed spectrum, not the integral ones.** In degrees $0\leq k<192$ the group is the sum of the $B$-power torsion, listed in Table 9.4, and of the summands $ko[0],\dots,ko[7]$ of Theorem 9.26; the extension is split. The theorem says that the $B$-power torsion lies in degrees $3$ to $164$, so a degree which the table leaves out has none. Multiplication by $M$, of degree $192$, repeats all groups (Theorem 9.27): $\pi_*(\mathrm{tmf})=N_*\otimes\mathbb{Z}[M]$, where $N_*$ is the $\mathbb{Z}[B]$-submodule generated in these degrees. The names of the generators are those of the book; $B$, $C$, $D_j$ lie in degrees $8$, $12$, $24j$, and $B_j$, $C_j$ in $8+24j$, $12+24j$.
-    techniques: []
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
       - {ref: BrunerRognes2021, locator: 'Definition 9.25 and Theorem 9.26 (p. 337)', note: 'the split extension, the eight ℤ[B]-modules ko[k], and the range 3 ≤ * ≤ 164 of the B-power torsion'}
       - {ref: BrunerRognes2021, locator: 'Table 9.4 (pp. 338–341)', note: 'the B-power torsion with generators, for 0 ≤ n < 192'}
@@ -53923,7 +53972,7 @@ tables:
     status: proved
     statement: >-
       **The groups of the 3-completed spectrum, not the integral ones.** $\pi_*(\mathrm{tmf})=N_*\otimes\mathbb{Z}[H]$ with $H$ in degree $72$, where $N_*$ is generated over $\mathbb{Z}[B]$ in degrees below $72$ and is the split sum of its torsion, eight groups $\mathbb{Z}/3$ in degrees $3,10,13,20,27,30,37,40$, and of the free modules $ko[0]$, $ko[1]$, $ko[2]$. The table is written out through the degree at which the period at the prime 2 ends. The classes $B$, $C$, $D_j$, $B_j$, $C_j$, $\nu_1$ are those chosen at the prime 3.
-    techniques: []
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
       - {ref: BrunerRognes2021, locator: 'Lemma 13.16 and Lemma 13.17 (p. 587)', note: 'the periodicity by H; the 3-power torsion Γ₃N_*'}
       - {ref: BrunerRognes2021, locator: 'Theorem 13.18 (p. 587)', note: 'the split extension and the free modules ko[0], ko[1], ko[2]'}
@@ -54137,7 +54186,7 @@ tables:
     status: proved
     statement: >-
       $\pi_{-1}(L_{K(1)}\mathbb{S})\cong\mathbb{Z}_p$ for every prime $p$, $\pi_0(L_{K(1)}\mathbb{S})\cong\mathbb{Z}_p$ for odd $p$ and $\mathbb{Z}_2\oplus\mathbb{Z}/2$ for $p=2$. These are the only infinite groups. The summand in degree $-1$ comes from the fibre sequence $L_{K(1)}\mathbb{S}\to\mathrm{KO}^\wedge_p\to\mathrm{KO}^\wedge_p$, whose second map $\psi-1$ is zero on $\pi_0$. The groups are $p$-complete because the spectrum is; nothing is completed afterwards.
-    techniques: []
+    techniques: [{id: adams_operations, role: primary}]
     citations:
       - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', note: 'the homotopy groups of the K(1)-local sphere at odd p and at p = 2'}
       - {ref: Ravenel1984, locator: 'Remark 8.12 (p. 392)', role: confirmation, note: 'p odd: π₀ = π₋₁ = ℤ_p'}
@@ -68294,7 +68343,7 @@ entries:
     sketch: >-
       Betti realization $\pi^{\mathbb{R}}_{s,w}\to\pi^{C_2}_{s,w}$ of the completed stems is an isomorphism for $2w-s<5$
       (Belmont–Guillou–Isaksen, rule `bgi_iso`), and here $2w-s=1$.
-    techniques: []
+    techniques: [{id: real_realization, role: primary}]
     citations:
       - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)', note: 'realization is an isomorphism for 2w − s < 5, (s,w) ≠ (0,2)'}
       - {ref: BelmontIsaksen2022, locator: 'Table 9 (v1, p. 31); Tables 14, 16, row (15,4,8) (p. 35)', note: 'ρ₁₅ in (15,8) detected by h₀³h₄; its hidden ρ- and η-extensions'}
@@ -68446,7 +68495,7 @@ entries:
       plain: (Z/3)^3
     statement: "**The 3-primary component** $\\pi_{65}(S^9)\\otimes\\mathbb{Z}_{(3)}\\cong(\\mathbb{Z}/3)^3$, not the integral group. This is the atlas's conclusion from Toda's 2003 report, against its printed value: table 6.5 and Theorem 6.1 have $(\\mathbb{Z}/3)^2$, without the summand that Proposition 5.1 of the same report gives (erratum `toda_2003_cell_9_56`). No source read states the group with three summands."
     sketch: Theorem 6.1(3) gives two summands $\mathbb{Z}/3$, both double suspensions from $S^7$. By Proposition 5.1 with $m=4$ the element $P(E')$, of order $3$, lies in this group and has $HP(E')=B^4\neq0$, so it is not a double suspension. $B^4$ generates the group $Q^7_{62}$ into which $H$ maps, so these three summands are everything, and the group splits, since $P(E')$ has order $3$ and $H(P(E'))$ generates the image of $H$; the orders in Toda's exact sequence (5.1.3) then fit at $S^7$, $S^9$ and $S^{11}$.
-    techniques: []
+    techniques: [{id: ehp_spectral_sequence, role: primary}]
     citations:
       - ref: Toda2003
         locator: Proposition 5.1 (p. 45)
@@ -68536,7 +68585,7 @@ entries:
     statement: >-
       The 2-primary part of $\pi^s_{33}$ is $(\mathbb{Z}/2)^5$ (Barratt–Mahowald–Tangora, as quoted by Yang and Wu); the
       stable images of $\mu_{6,6}$ and $\eta_6\mu_{3,7}\sigma_{32}$ span a direct summand $(\mathbb{Z}/2)^2$.
-    techniques: []
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
       - {ref: YangWu2024, locator: 'proof of Lemma 2.4 (v5, p. 4); paragraph after Lemma 2.6 and Table 1, n = 35 (v5, p. 5)', note: '"In fact, π^S_33(S^0) ≈ (Z/2)^5, (see [6, pp. 315])"; the direct summand is quoted there from Oda'}
       - {ref: BarrattMahowaldTangora1970, locator: '§4, stem (33) (p. 315)', role: original, note: 'five generators, each of order 2 ("All groups are Z₂ unless explicitly stated otherwise"); read on the page image'}
@@ -70733,7 +70782,7 @@ entries:
     sketch: >-
       Belmont–Shimomura construct a $v_2^9$ self map on the generalized Moore spectrum $S/(3,v_1^8)$; the families
       $\beta_{9t+9/j}$ built with it are permanent cycles, and $t=0$ gives $\beta_{9/j}$.
-    techniques: []
+    techniques: [{id: periodic_self_maps, role: primary}]
     citations:
       - {ref: BelmontShimomura2022, locator: 'Theorem 5.1 (v2, p. 2) and (1.1) (p. 1)', note: 'β_{9t+9/j}, j ≤ 8, are permanent cycles; t = 0 gives β_{9/j}'}
     verification:
@@ -70815,7 +70864,7 @@ entries:
     sketch: >-
       The classes $\beta_{k/j}$ are the $v_2$-periodic composites through generalized Moore spectra, nonzero by
       Miller–Ravenel–Wilson; the paper adds that its 3-primary classes are 144-periodic, citing Behrens–Pemmaraju.
-    techniques: []
+    techniques: [{id: periodic_self_maps, role: primary}]
     citations:
       - {ref: BehrensHillHopkinsMahowald2020, locator: 'Table 1, row 112, column p = 3 (v4, p. 44)'}
       - {ref: BehrensHillHopkinsMahowald2020, locator: 'Section 3, the elements β_{k/j,i} (v4, p. 12); Section 12, the paragraph on v_2-periodic elements (p. 43)', note: 'the 3- and 5-primary classes of the tables are v_2-periodic'}
@@ -70888,7 +70937,7 @@ entries:
     sketch: >-
       Belmont–Shimomura construct a $v_2^9$ self map on the generalized Moore spectrum $S/(3,v_1^8)$; the families
       $\beta_{9t+9/j}$ built with it are permanent cycles, and $t=0$ gives $\beta_{9/j}$.
-    techniques: []
+    techniques: [{id: periodic_self_maps, role: primary}]
     citations:
       - {ref: BelmontShimomura2022, locator: 'Theorem 5.1 (v2, p. 2) and (1.1) (p. 1)', note: 'β_{9t+9/j}, j ≤ 8, are permanent cycles; t = 0 gives β_{9/j}'}
     verification:
@@ -70926,7 +70975,7 @@ entries:
     sketch: >-
       Belmont–Shimomura construct a $v_2^9$ self map on the generalized Moore spectrum $S/(3,v_1^8)$; the families
       $\beta_{9t+9/j}$ built with it are permanent cycles, and $t=0$ gives $\beta_{9/j}$.
-    techniques: []
+    techniques: [{id: periodic_self_maps, role: primary}]
     citations:
       - {ref: BelmontShimomura2022, locator: 'Theorem 5.1 (v2, p. 2) and (1.1) (p. 1)', note: 'β_{9t+9/j}, j ≤ 8, are permanent cycles; t = 0 gives β_{9/j}'}
     verification:
@@ -70962,7 +71011,7 @@ entries:
     sketch: >-
       Both $\bar\kappa$ and $\{w\}$ are detected by the unit map $\pi_*S^0\to\pi_*\mathit{tmf}$, and
       $\bar\kappa^4\{w\}\neq0$ in $\pi_{125}\mathit{tmf}$; so the class is nonzero and lies in the cokernel of $J$.
-    techniques: []
+    techniques: [{id: tmf_detection, role: primary}]
     citations:
       - {ref: WangXu2017, locator: 'Proposition 1.12 and its proof (v4, p. 4)'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
@@ -71030,7 +71079,7 @@ entries:
     sketch: >-
       Belmont–Shimomura construct a $v_2^9$ self map on the generalized Moore spectrum $S/(3,v_1^8)$; the families
       $\beta_{9t+9/j}$ built with it are permanent cycles, and $t=0$ gives $\beta_{9/j}$.
-    techniques: []
+    techniques: [{id: periodic_self_maps, role: primary}]
     citations:
       - {ref: BelmontShimomura2022, locator: 'Theorem 5.1 (v2, p. 2) and (1.1) (p. 1)', note: 'β_{9t+9/j}, j ≤ 8, are permanent cycles; t = 0 gives β_{9/j}'}
     verification:
@@ -71155,7 +71204,7 @@ entries:
       plain: Z/64 + (Z/8)^2 + (Z/2)^2
     statement: $\pi^{C_2}_{15,8}\cong\mathbb{Z}/64\oplus(\mathbb{Z}/8)^{2}\oplus(\mathbb{Z}/2)^{2}$, for the **2-completed** $C_2$-equivariant sphere, and the class $\rho_{15}$ detected by $h_0^3h_4$ has order $64$. It is the atlas's conclusion from Guillou–Isaksen's charts and Balderrama's computation of the $K(1)$-local $C_2$-equivariant stems; no source read states the group. Mahowald's table gives another group for the kernel of the fixed point map (erratum `gi_bi_two_extension_stem_15_coweight_7`).
     sketch: "Guillou–Isaksen's $E_\\infty$-page has 14 classes in this degree, so the order is $2^{14}$. Localized at $KU_{C_2}/2$, the group is $J\\cong\\mathbb{Z}/64\\oplus\\mathbb{Z}/8$ (Balderrama), and every element of $J$ whose underlying class generates the image of J has order $64$. $\\rho_{15}$ goes to such an element, and $\\rho_{15}$ and $\\rho\\eta\\rho_{15}$ to generators of $J$. The filtrations allow these two at most $2^9$ elements, so they generate a direct summand $\\mathbb{Z}/64\\oplus\\mathbb{Z}/8$, which contains everything of filtration at least $8$. The complement, of order $2^5$, is generated by $\\rho\\eta_4$, for a suitable choice of $\\eta_4$, and by $\\eta_{top}\\kappa$ and $\\rho\\eta\\,\\eta_{top}\\kappa$, the last two corrected by the summand and of order $2$, with $\\eta_{top}$ the classical $\\eta$ with trivial action. The first has order $8$: $4\\rho\\eta_4$ is detected by $\\rho^3h_1^3h_4$, and $8\\rho\\eta_4=\\pm\\rho^3\\cdot\\rho\\eta^3\\eta_4$ has filtration at least $8$, because in stem 18 the chart has no class of filtration 5 to 7. The full proof, which is ours and unrefereed, is in `proofs/c2-stem-15-8.md`."
-    techniques: []
+    techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
       - ref: GuillouIsaksen2024
         locator: Figure 14.5, coweight 7, stems 15 and 18 (v1, p. 99)
@@ -73638,7 +73687,7 @@ entries:
     value: {latex: '\mathbf{S}_4/3\mathbin{.}\mathbf{K}^{\mathrm{ind}}_3', plain: "S_4/3 . K^ind_3", extension: {sub: '\mathbf{S}_4/3', quotient: '\mathbf{K}^{\mathrm{ind}}_3', split: unknown}}
     statement: >-
       Over an infinite field of characteristic $\neq2$ there is a short exact sequence $0\to\mathbf{S}_4/3\to\pi_2^{\mathbb{A}^1}(G_2)\to\mathbf{K}^{\mathrm{ind}}_3\to0$, with an epimorphism $\KM_4/3\to\mathbf{S}_4/3$ that becomes an isomorphism after two contractions.
-    techniques: []
+    techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 3.4.6 (v1, p. 28)', note: 'stated for π₃ of the classifying space'}
     verification:
