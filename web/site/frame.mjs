@@ -97,16 +97,12 @@ const groupOf = (path) => GROUPS.find(([, ps]) => ps.some(([p]) => p === path));
 const preloadFont = (url) => `<link rel="preload" href="${url}" as="font" type="font/woff2" crossorigin>\n`;
 // The site's text font in the two weights every page starts with (the others follow with the style sheet).
 const TEXT_PRELOAD = ["Regular", "Bold"].map((w) => preloadFont(`${FONT_DIR}/NotoSans-${w}.woff2`)).join("");
-// The two KaTeX fonts nearly every formula uses; preloaded where formulas are, so that the fallback font katex.min.css
-// shows meanwhile (font-display: swap, rewritten when it is copied below) is seldom seen.
-// Formulas written as plain HTML (plainmath.mjs) have the class "katex ktx"; ℤ and its kin are in KaTeX_AMS.
+// The KaTeX font nearly every formula uses; preloaded where formulas are, so that the fallback font katex.min.css
+// shows meanwhile (font-display: swap, rewritten when it is copied below) is seldom seen. Three font preloads at most
+// (Modern Web Guidance): of the choices measured, the two text weights and this one shift the layout least.
+// Formulas written as plain HTML (plainmath.mjs) have the class "katex ktx".
 const KATEX_PRELOAD = (body) =>
-  (/class="katex[ "]/.test(body)
-    ? ["KaTeX_Main-Regular", "KaTeX_Math-Italic", ...(body.includes("mathbb") ? ["KaTeX_AMS-Regular"] : [])]
-    : []
-  )
-    .map((f) => preloadFont(`${FONT_DIR}/katex/fonts/${f}.woff2`))
-    .join("");
+  /class="katex[ "]/.test(body) ? preloadFont(`${FONT_DIR}/katex/fonts/KaTeX_Main-Regular.woff2`) : "";
 
 /**
  * title: the page's own title; " · Atlas of Spheres" is appended unless fullTitle.

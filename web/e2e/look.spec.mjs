@@ -11,6 +11,15 @@ test("KaTeX's fonts: font-display swap, never block", async ({ request }) => {
   expect(css).not.toMatch(/font-display:\s*block/);
 });
 
+test("no page preloads more than three fonts", async ({ request }) => {
+  for (const path of ["/", "/classical-unstable/", "/ext/", "/about/"]) {
+    const html = await (await request.get(path)).text();
+    const fonts = html.match(/<link rel="preload"[^>]*as="font"/g) ?? [];
+    expect(fonts.length, path).toBeGreaterThanOrEqual(2);
+    expect(fonts.length, path).toBeLessThanOrEqual(3);
+  }
+});
+
 // The site ships its text font (web/assets/fonts/), so that line breaks do not depend on the reader's system: four runs of
 // GitHub's checks failed on 2026-12-17 because DejaVu Sans is wider than Noto Sans.
 test("the text is set in the site's own font, signs and marks too", async ({ page, browserName }) => {
