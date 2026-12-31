@@ -1540,3 +1540,7 @@ Read, in the text layer: Asok–Hoyois–Wendt, octonions (1704.03657v1), Theore
 - **The `msl_*` items on Asok–Fasel, spheres (1204.4538v3)**, which ask for no infinite field although p. 3 does. Read: the introduction; Theorem 3.2 with its proof; Lemmas 3.7–3.11 and Theorem 3.14, statements and the opening of their arguments. The reason given for every point but Section 4 is Morel's use of Gabber's presentation lemma (Morel, Lemma 1.15), which Hogadi and Kulkarni prove over finite fields. So the items stay without the condition. This is our reading; Morel's book and Suslin's papers were not reread.
 - A fresh reader, given the question and not our answer, found no step of Theorem 3.2, Lemmas 3.5 and 3.7–3.11, Theorem 3.14 or Propositions 2.9 and 3.15 that needs an infinite field. Conditional on sources it did not read: Fasel 2012, Proposition 3.2 (Lemma 3.5, n even), Suslin 1982, Theorem 2.3 (Lemma 3.8), and the Gersten results behind Proposition 2.9. The fibre sequences for SL over finite fields it takes from affine representability III rather than from Morel, whose Chapter 8 leaves out rank 2.
 
+## 2026-12-31: the last four conditional orders
+
+`proofs/unstable-groups.md`, §30; ours. **Read:** Mahowald, p. 65, for the maps $\Omega^nS^n\to QP^{n-1}$ on all spheres; Toda, Propositions 2.2, 2.5 and 2.7, in the text layer, by the second reader of the argument for $\pi_{50}(S^{12})$. **Changed:** notes of four cells of `exact_orders_stems_34_50`. Each new argument read by another instance, asked to refute.
+
