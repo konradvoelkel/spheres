@@ -531,4 +531,64 @@ theorem ormsby_padic_stem_minus_two (p : ℕ) [Fact p.Prime] (k : Type*) [Field 
   sorry
 -- ATLAS-STUB-END: ormsby_padic_stem_minus_two
 
+-- ATLAS-STUB-BEGIN: hko_2011_alpha_family_4k_c  sha256:16ac1ed1b26c0545
+/-- Atlas family `hko_2011_alpha_family_4k_c`: $`\eta^m a_{4k}\neq0` over $`\mathbb{C}`, $`2`-completed.
+Status `open_unknown`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/hko_2011_alpha_family_4k_c/). -/
+theorem hko_2011_alpha_family_4k_c (k m : ℤ) (h : k ≥ 1 ∧ m ≥ 0) (S_ℂ : SphereCompletion ℂ 2) :
+    Nontrivial ((CompletedStablePi ℂ S_ℂ (((8 * k) - 1) + m) ((4 * k) + m)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: hko_2011_alpha_family_4k_c
+
+-- ATLAS-STUB-BEGIN: hko_2011_alpha_family_4k_plus_1_c  sha256:eaca857833b4ca0a
+/-- Atlas family `hko_2011_alpha_family_4k_plus_1_c`: $`\eta^m a_{4k+1}\neq0` over $`\mathbb{C}`, $`2`-completed.
+Status `open_unknown`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/hko_2011_alpha_family_4k_plus_1_c/). -/
+theorem hko_2011_alpha_family_4k_plus_1_c (k m : ℤ) (h : k ≥ 1 ∧ m ≥ 0) (S_ℂ : SphereCompletion ℂ 2) :
+    Nontrivial ((CompletedStablePi ℂ S_ℂ (((8 * k) + 1) + m) (((4 * k) + 1) + m)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: hko_2011_alpha_family_4k_plus_1_c
+
+-- ATLAS-STUB-BEGIN: isaksen_et_al_2025_delta_family_c  sha256:7da59da81e771371
+/-- Atlas family `isaksen_et_al_2025_delta_family_c`: $`\alpha_n` and $`\delta_n=\eta\alpha_n` are non-zero over $`\mathbb{C}`, $`2`-completed.
+Status `open_unknown`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/isaksen_et_al_2025_delta_family_c/). -/
+theorem isaksen_et_al_2025_delta_family_c (n a : ℤ) (h : n ≥ 1 ∧ a ≥ 0 ∧ a ≤ 1) (S_ℂ : SphereCompletion ℂ 2) :
+    Nontrivial ((CompletedStablePi ℂ S_ℂ (((20 * n) + 8) + a) (((12 * n) + 5) + a)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: isaksen_et_al_2025_delta_family_c
+
+-- ATLAS-STUB-BEGIN: isaksen_et_al_2025_eta_4_multiples_c  sha256:63cb52a7fbd58156
+/-- Atlas family `isaksen_et_al_2025_eta_4_multiples_c`: $`\eta^a\eta_{4}\neq0` for $`a\leq2` over $`\mathbb{C}`, $`2`-completed.
+Status `open_unknown`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/isaksen_et_al_2025_eta_4_multiples_c/). -/
+theorem isaksen_et_al_2025_eta_4_multiples_c (a : ℤ) (h : a ≥ 0 ∧ a ≤ 2) (S_ℂ : SphereCompletion ℂ 2) :
+    Nontrivial ((CompletedStablePi ℂ S_ℂ (16 + a) (9 + a)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: isaksen_et_al_2025_eta_4_multiples_c
+
+-- ATLAS-STUB-BEGIN: isaksen_et_al_2025_eta_5_multiples_c  sha256:0b90ade9aebb17fa
+/-- Atlas family `isaksen_et_al_2025_eta_5_multiples_c`: $`\eta^a\eta_{5}\neq0` for $`a\leq6` over $`\mathbb{C}`, $`2`-completed.
+Status `open_unknown`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/isaksen_et_al_2025_eta_5_multiples_c/). -/
+theorem isaksen_et_al_2025_eta_5_multiples_c (a : ℤ) (h : a ≥ 0 ∧ a ≤ 6) (S_ℂ : SphereCompletion ℂ 2) :
+    Nontrivial ((CompletedStablePi ℂ S_ℂ (32 + a) (17 + a)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: isaksen_et_al_2025_eta_5_multiples_c
+
+-- ATLAS-STUB-BEGIN: isaksen_et_al_2025_gamma_family_c  sha256:a5b28c3c848cac9d
+/-- Atlas family `isaksen_et_al_2025_gamma_family_c`: $`\gamma_n\neq0` over $`\mathbb{C}`, $`2`-completed.
+Status `open_unknown`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: ? (nonzero); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/isaksen_et_al_2025_gamma_family_c/). -/
+theorem isaksen_et_al_2025_gamma_family_c (n : ℤ) (h : n ≥ 1) (S_ℂ : SphereCompletion ℂ 2) :
+    Nontrivial ((CompletedStablePi ℂ S_ℂ ((20 * n) - 2) ((12 * n) - 1)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: isaksen_et_al_2025_gamma_family_c
+
 end AtlasOfSpheres.MotivicStable

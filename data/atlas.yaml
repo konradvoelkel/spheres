@@ -4214,6 +4214,25 @@ references:
       stem $m$.
     read: >-
       Read as arXiv v3 (2 Jan 2020). The published version was not compared.
+  - id: HuKrizOrmsby2011AlgClosed
+    type: preprint
+    authors: [Po Hu, Igor Kriz, Kyle Ormsby]
+    title: Remarks on motivic homotopy theory over algebraically closed fields
+    year: 2011
+    contains: >-
+      Classes of the $\alpha$-family over algebraically closed fields and their $\eta$-multiples (Theorem 1), and the image of the complex $J$-homomorphism (Theorem 3).
+    read: 'Read: pp. 2–3 of the preprint on the rendered pages, not the journal pages.'
+    proofs_unchecked: true
+  - id: IsaksenKongLiRuanZhu2025
+    type: preprint
+    authors: [Daniel C. Isaksen, Hana Jia Kong, Guchuan Li, Yangyang Ruan, Heyi Zhu]
+    title: Exotic periodic phenomena in the cohomology of the $\mathbb{C}$-motivic Steenrod algebra
+    year: 2025
+    arxiv: '2504.14383'
+    contains: >-
+      Families of non-zero classes over $\mathbb{C}$ at the prime 2 (Theorems 4.7 and 4.11, Table 3).
+    read: 'Read as arXiv v2: pp. 22 and 24 on the rendered pages.'
+    proofs_unchecked: true
   - id: HuKrizOrmsby2011
     type: article
     authors: [Po Hu, Igor Kriz, Kyle Ormsby]
@@ -37526,6 +37545,198 @@ families:
       - {ref: Bachmann2017Slices, locator: '§5 (arXiv v3, pp. 16–18)', note: 'KQ is made of the spaces GW^{[n]} with period 4, and GW^{[2]} is symplectic K-theory, integrally (after Panin and Walter)'}
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-28', note: 'read on the page images; Friedlander 1976 was read before (research/spectra-reading.md)'}
     added: '2026-12-27'
+  - id: hko_2011_alpha_family_4k_c
+    atlas: motivic_stable
+    title: '$\eta^m a_{4k}\neq0$ over $\mathbb{C}$, $2$-completed'
+    params: [k, m]
+    where: k >= 1 and m >= 0
+    source: {s: 8*k - 1 + m, w: 4*k + m}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {nonzero: true, note: 'nonzero: contains $\eta^m a_{4k}$ (Hu–Kriz–Ormsby, Theorem 1); 2-completed'}
+    statement: >-
+      **2-completed.** Over an algebraically closed field of characteristic 0 the class $a_{4k}$ of the $\alpha$-family is a permanent cycle of the motivic Adams–Novikov spectral sequence at $2$, and $a_{4k}\eta^m\neq0$ for all positive $k$ and $m$ (Hu–Kriz–Ormsby, Theorem 1). So these groups of the 2-completed sphere are not zero; the groups themselves are not determined there.
+    sketch: >-
+      Theorem 1. The case $m=0$ follows: $a_{4k}\neq0$ since $a_{4k}\eta\neq0$.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: HuKrizOrmsby2011AlgClosed, locator: 'Theorem 1 (preprint, p. 2)', note: 'the classes, their degrees and the non-vanishing of the η-multiples'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: >-
+        Theorem 1 read on the rendered page of the preprint, not of the journal; the proof not checked. Their $\pi_{m+n\alpha}$ is the atlas's $\pi_{m+n,n}$.
+    lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
+    added: '2026-12-30'
+    localization: {kind: completion, at: 2, note: 'the source works with 2-completed groups over an algebraically closed field of characteristic 0'}
+  - id: hko_2011_alpha_family_4k_plus_1_c
+    atlas: motivic_stable
+    title: '$\eta^m a_{4k+1}\neq0$ over $\mathbb{C}$, $2$-completed'
+    params: [k, m]
+    where: k >= 1 and m >= 0
+    source: {s: 8*k + 1 + m, w: 4*k + 1 + m}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {nonzero: true, note: 'nonzero: contains $\eta^m a_{4k+1}$ (Hu–Kriz–Ormsby, Theorem 1); 2-completed'}
+    statement: >-
+      **2-completed.** Over an algebraically closed field of characteristic 0 the class $a_{4k+1}$ of the $\alpha$-family is a permanent cycle of the motivic Adams–Novikov spectral sequence at $2$, and $a_{4k+1}\eta^m\neq0$ for all positive $k$ and $m$ (Hu–Kriz–Ormsby, Theorem 1). So these groups of the 2-completed sphere are not zero; the groups themselves are not determined there.
+    sketch: >-
+      Theorem 1. The case $m=0$ follows: $a_{4k+1}\neq0$ since $a_{4k+1}\eta\neq0$.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: HuKrizOrmsby2011AlgClosed, locator: 'Theorem 1 (preprint, p. 2)', note: 'the classes, their degrees and the non-vanishing of the η-multiples'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: >-
+        Theorem 1 read on the rendered page of the preprint, not of the journal; the proof not checked. Their $\pi_{m+n\alpha}$ is the atlas's $\pi_{m+n,n}$.
+    lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
+    added: '2026-12-30'
+    localization: {kind: completion, at: 2, note: 'the source works with 2-completed groups over an algebraically closed field of characteristic 0'}
+  - id: isaksen_et_al_2025_gamma_family_c
+    atlas: motivic_stable
+    title: '$\gamma_n\neq0$ over $\mathbb{C}$, $2$-completed'
+    params: [n]
+    where: n >= 1
+    source: {s: 20*n - 2, w: 12*n - 1}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {nonzero: true, note: 'nonzero: contains $\gamma_n$ (Isaksen–Kong–Li–Ruan–Zhu, Theorem 4.7); 2-completed'}
+    statement: >-
+      **2-completed.** Over $\mathbb{C}$ there are non-zero classes $\gamma_n\in\pi_{20n-2,12n-1}$, $n\geq1$, detected by $\overline{w_1^{4n}/h_1}$, annihilated by $\eta$, with $\gamma_{n+1}\in\langle\gamma_n,\eta,\gamma_1\rangle$, and $\gamma_{2^j}=\eta^{2^{j+2}-2}\eta_{j+4}$ (Isaksen–Kong–Li–Ruan–Zhu, Theorem 4.7). Andrews had parts of this earlier.
+    sketch: >-
+      Theorem 4.7.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenKongLiRuanZhu2025, locator: 'Theorem 4.7 (v2, p. 22)', note: 'the classes and their degrees'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: >-
+        Read on the rendered pages of arXiv v2; the proofs not checked.
+    lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
+    added: '2026-12-30'
+    localization: {kind: completion, at: 2, note: 'the source works with 2-completed groups over an algebraically closed field of characteristic 0'}
+  - id: isaksen_et_al_2025_delta_family_c
+    atlas: motivic_stable
+    title: '$\alpha_n$ and $\delta_n=\eta\alpha_n$ are non-zero over $\mathbb{C}$, $2$-completed'
+    params: [n, a]
+    where: n >= 1 and a >= 0 and a <= 1
+    source: {s: 20*n + 8 + a, w: 12*n + 5 + a}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {nonzero: true, note: 'nonzero: contains $\eta^a\alpha_n$, $a=0,1$ (Isaksen–Kong–Li–Ruan–Zhu, Theorem 4.11 and Table 3); 2-completed'}
+    statement: >-
+      **2-completed.** Over $\mathbb{C}$ there are non-zero classes $\delta_n\in\pi_{20n+9,12n+6}$, $n\geq1$, annihilated by $\eta$, with $\delta_{n+1}\in\langle\delta_n,\eta,\gamma_1\rangle$ (Isaksen–Kong–Li–Ruan–Zhu, Theorem 4.11). Each is $\eta$ times a class detected by $h_1h_3g^n$ (Table 3), here called $\alpha_n$.
+    sketch: >-
+      Theorem 4.11 for $\delta_n$; Table 3 for the generator one step below.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenKongLiRuanZhu2025, locator: 'Theorem 4.11 and Table 3 (v2, p. 24)', note: 'the classes δ_n, their degrees, and the generators of their η-submodules'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: >-
+        Read on the rendered pages of arXiv v2; the proofs not checked.
+    lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
+    added: '2026-12-30'
+    localization: {kind: completion, at: 2, note: 'the source works with 2-completed groups over an algebraically closed field of characteristic 0'}
+  - id: isaksen_et_al_2025_eta_4_multiples_c
+    atlas: motivic_stable
+    title: '$\eta^a\eta_{4}\neq0$ for $a\leq2$ over $\mathbb{C}$, $2$-completed'
+    params: [a]
+    where: a >= 0 and a <= 2
+    source: {s: 16 + a, w: 9 + a}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {nonzero: true, note: 'nonzero: contains $\eta^a\eta_{4}$ (Isaksen–Kong–Li–Ruan–Zhu, Theorem 4.7 and Table 3); 2-completed'}
+    statement: >-
+      **2-completed.** Over $\mathbb{C}$ the $\eta$-submodule generated by Mahowald's element $\eta_{4}$ has $\eta$-coexponent $3$, with cogenerator $\gamma_{1}\neq0$ (Isaksen–Kong–Li–Ruan–Zhu, Theorem 4.7 and Table 3). So $\eta^a\eta_{4}\neq0$ for $0\leq a\leq2$.
+    sketch: >-
+      Theorem 4.7 (4): $\gamma_{1}=\eta^{2}\eta_{4}$, and $\gamma_{1}\neq0$.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenKongLiRuanZhu2025, locator: 'Theorem 4.7 (v2, p. 22); Table 3 (p. 24)', note: 'γ_{2^j} = η^{2^{j+2}-2} η_{j+4}'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: >-
+        Read on the rendered pages of arXiv v2; the proofs not checked.
+    lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
+    added: '2026-12-30'
+    localization: {kind: completion, at: 2, note: 'the source works with 2-completed groups over an algebraically closed field of characteristic 0'}
+  - id: isaksen_et_al_2025_eta_5_multiples_c
+    atlas: motivic_stable
+    title: '$\eta^a\eta_{5}\neq0$ for $a\leq6$ over $\mathbb{C}$, $2$-completed'
+    params: [a]
+    where: a >= 0 and a <= 6
+    source: {s: 32 + a, w: 17 + a}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {nonzero: true, note: 'nonzero: contains $\eta^a\eta_{5}$ (Isaksen–Kong–Li–Ruan–Zhu, Theorem 4.7 and Table 3); 2-completed'}
+    statement: >-
+      **2-completed.** Over $\mathbb{C}$ the $\eta$-submodule generated by Mahowald's element $\eta_{5}$ has $\eta$-coexponent $7$, with cogenerator $\gamma_{2}\neq0$ (Isaksen–Kong–Li–Ruan–Zhu, Theorem 4.7 and Table 3). So $\eta^a\eta_{5}\neq0$ for $0\leq a\leq6$.
+    sketch: >-
+      Theorem 4.7 (4): $\gamma_{2}=\eta^{6}\eta_{5}$, and $\gamma_{2}\neq0$.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenKongLiRuanZhu2025, locator: 'Theorem 4.7 (v2, p. 22); Table 3 (p. 24)', note: 'γ_{2^j} = η^{2^{j+2}-2} η_{j+4}'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-30'
+      note: >-
+        Read on the rendered pages of arXiv v2; the proofs not checked.
+    lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
+    added: '2026-12-30'
+    localization: {kind: completion, at: 2, note: 'the source works with 2-completed groups over an algebraically closed field of characteristic 0'}
 tables:
   - id: s32_away_from_2_char0
     atlas: motivic_unstable
