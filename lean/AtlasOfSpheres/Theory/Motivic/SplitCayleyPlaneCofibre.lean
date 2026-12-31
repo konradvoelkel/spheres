@@ -193,6 +193,23 @@ end Points
 
 namespace OP2
 
+section
+
+variable (k : Type u) [CommRing k]
+
+/-- The plane represents the points of `OP²`, over every commutative ring. -/
+def planeIso : (rep (specBase k)).obj (plane k) ≅
+    (MotSpaceFtOn.forget (specBase k)).obj (op2Space (specBase k)) :=
+  NatIso.ofComponents (fun V ↦ (Functor.const SimplexCategoryᵒᵖ).mapIso (Equiv.toIso
+    (show (V.unop ⟶ plane k) ≃ {A : AlbertAlgebra (Fun V.unop) // IsRankOne A} from
+      { toFun := fun h ↦ ⟨planePt h, isRankOne_planePt h⟩
+        invFun := fun A ↦ planeLift A.1 A.2
+        left_inv := fun _ ↦ planePt_injective (planePt_planeLift _ _)
+        right_inv := fun _ ↦ Subtype.ext (planePt_planeLift _ _) })))
+    fun _ ↦ rfl
+
+end
+
 variable {k : Type u} [Field k]
 
 /-- The index of the sixteen coordinates: first those that cut out `A`. -/
@@ -246,17 +263,6 @@ lemma punctIso_linearIncl :
     (rep (specBase k)).map (square₂ k).j ≫ (spaceIso k).hom =
       (punctIso k).hom ≫ linearIncl k (Fin 8) (Fin 8) :=
   rfl
-
-/-- The plane represents the points of `OP²`. -/
-def planeIso : (rep (specBase k)).obj (plane k) ≅
-    (MotSpaceFtOn.forget (specBase k)).obj (op2Space (specBase k)) :=
-  NatIso.ofComponents (fun V ↦ (Functor.const SimplexCategoryᵒᵖ).mapIso (Equiv.toIso
-    (show (V.unop ⟶ plane k) ≃ {A : AlbertAlgebra (Fun V.unop) // IsRankOne A} from
-      { toFun := fun h ↦ ⟨planePt h, isRankOne_planePt h⟩
-        invFun := fun A ↦ planeLift A.1 A.2
-        left_inv := fun h ↦ planePt_injective (planePt_planeLift _ _)
-        right_inv := fun A ↦ Subtype.ext (planePt_planeLift _ _) })))
-    fun _ ↦ rfl
 
 lemma inUOn_iff {V : SmFtSite (specBase k)} (g : V ⟶ plane k) :
     (∀ x : V.scheme, ∃ i, x ∈ V.scheme.basicOpen (pull g (fnU k i))) ↔

@@ -21,8 +21,8 @@ Main result: `octonionicPlane_spheres`. Over every scheme `S`:
 `planeIsoOP2`: the plane `planeP S` is the motivic space `op2Space S` of the rank-one elements of
 trace one in the split Albert algebra.
 
-The file does not compare `attach S` with the Hopf map, and it does not say which base point of
-`polePart S` it preserves: the cofibre is that of an unpointed map.
+`OctonionicHopf.lean` compares `attach S` with the Hopf map. The cofibre here is that of an
+unpointed map: no base point of `polePart S` is chosen.
 -/
 
 universe u

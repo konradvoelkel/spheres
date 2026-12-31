@@ -14,7 +14,7 @@ chart. Homotopy purity is not used.
 
 ## Generality
 
-Every field.
+Every field; the points of the plane and of `𝔸¹⁶` over every commutative ring.
 
 ## References
 
@@ -96,6 +96,10 @@ namespace OP2
 
 /-! ## The points of the plane and of `𝔸¹⁶` -/
 
+section Points
+
+variable {k : Type u} [CommRing k]
+
 variable (k) in
 /-- The plane, as an object of the site. -/
 abbrev plane : SmFtSite (specBase k) := specSite k (Coord k)
@@ -158,6 +162,10 @@ lemma spacePt_injective {h h' : V ⟶ space16 k} (e : spacePt h = spacePt h') : 
     fun p ↦ congrFun e p))
   exact (RingHom.congr_fun (homSpecSite V h).2 r).trans
     (RingHom.congr_fun (homSpecSite V h').2 r).symm
+
+end Points
+
+variable {V W : SmFtSite (specBase k)}
 
 /-- The two octonions of a point of `𝔸¹⁶`. -/
 def octs {R : Type*} [CommRing R] (v : Fin 2 × Fin 8 → R) (i : Fin 2) : Octonion R :=

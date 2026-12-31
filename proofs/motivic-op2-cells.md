@@ -114,7 +114,7 @@ On the compact core of the complex points, π on the hemisphere λ ≥ 0 is the 
 
 ## 10. Characteristic p
 
-§0, §1, §3 and the map π of §9 need only char ≠ 2 (and a perfect field where Morel is used). What fails is **§2**: over a field of characteristic p there are no complex or real points, and the statements relating motives to P¹-spectra hold with p inverted. So the first thing missing in this proof is a proof that Z → U is a P¹-stable equivalence there, p included. A direct unstable argument that Z → U is an equivalence (for instance a structure of affine bundle on U, or a chain of elementary pieces) would replace §2–§4 and give the theorem over every field of characteristic ≠ 2; this note has none. §7 also uses characteristic 0 (the splitting and the realizations).
+§0, §1, §3 and the map π of §9 need only char ≠ 2 (and a perfect field where Morel is used). What fails is **§2**: over a field of characteristic p there are no complex or real points, and the statements relating motives to P¹-spectra hold with p inverted. So the first thing missing in this proof is a proof that Z → U is a P¹-stable equivalence there, p included. A direct unstable argument that Z → U is an equivalence (for instance a structure of affine bundle on U, or a chain of elementary pieces) would replace §2–§4 and give the theorem over every field of characteristic ≠ 2; this note has none. Such an argument, without suspension and over every base scheme, is now proved in Lean, with the Hopf map as attaching map: `octonionicPlane_hopf` in `lean/AtlasOfSpheres/Theory/Motivic/OctonionicHopf.lean`. §7 also uses characteristic 0 (the splitting and the realizations).
 
 ## What it rests on
 

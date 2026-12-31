@@ -17,8 +17,9 @@ characteristic, without any suspension and without a hypothesis,
   `polePart S` in `sliceP S`, which is the complement of the origin (`topCell_mem_iff`).
 
 So the plane is the homotopy cofibre of a map from `𝔸⁸ ∖ 0` to a space that is A¹-equivalent to the
-line. That the line and `𝔸⁸ ∖ 0` are motivic spheres is proved in `OctonionicPlaneSpheres.lean`. Not
-proved here: that the map is the octonionic Hopf map, and that the presheaf of points `planeP S` is represented by `F₄/Spin₉`.
+line. That the line and `𝔸⁸ ∖ 0` are motivic spheres is proved in `OctonionicPlaneSpheres.lean`, and
+that the map is the octonionic Hopf map in `OctonionicHopf.lean`. Not proved: that the presheaf of
+points `planeP S` is represented by `F₄/Spin₉`.
 -/
 
 universe u

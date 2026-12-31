@@ -105,6 +105,7 @@ import AtlasOfSpheres.Theory.Motivic.PuncturedSpheres
 import AtlasOfSpheres.Theory.Motivic.SuspensionCover
 import AtlasOfSpheres.Theory.Motivic.QuadricSphere
 import AtlasOfSpheres.Theory.Motivic.OctonionicPlaneSpheres
+import AtlasOfSpheres.Theory.Motivic.OctonionicHopf
 import AtlasOfSpheres.Theory.Conditional.OP2Cells
 import AtlasOfSpheres.Theory.Conditional.FilteredGroups
 import AtlasOfSpheres.Theory.Conditional.GroupInvariants
