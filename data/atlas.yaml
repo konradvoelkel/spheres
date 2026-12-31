@@ -2228,7 +2228,7 @@ vocabularies:
       to_base: same
       description: >-
         $G_2\to G_2/\operatorname{SL}_3\cong Q_6\simeq S^{6,3}$, for $G_2$ only.
-      citations: [{ref: AsokHoyoisWendt2019Octonions, locator: 'after Theorem 2.3.5 (v1, p. 15); proof of Proposition 3.3.1 (p. 23)', note: 'G₂/SL₃ ≅ Q₆ over a field; Q₆ ≅ S³ ∧ G_m^∧3'}]
+      citations: [{ref: AsokHoyoisWendt2019Octonions, locator: 'after Theorem 2.3.5 (v1, p. 15); Q_2n (p. 6)', note: 'G₂/SL₃ ≅ Q₆ over a field; Q₆ ≅ S³ ∧ G_m^∧3'}]
       verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-24'}
     - id: stab_msl
       label: Inclusion into the stable group
@@ -3302,6 +3302,33 @@ references:
       $p$-adic integers.
     read: >-
       Read as a scan of the 1972 printing; page numbers are the printed ones.
+  - id: BorelSerre1953
+    type: article
+    authors: [Armand Borel, Jean-Pierre Serre]
+    title: Groupes de Lie et puissances réduites de Steenrod
+    year: 1953
+    venue: American Journal of Mathematics
+    volume: '75'
+    pages: 409–448
+    read: >-
+      Read: §15 (almost complex spheres and division algebras) and Proposition 17.1 with the remark after its proof.
+  - id: HuckleberryKebekusPeternell1998
+    type: preprint
+    authors: [Alan T. Huckleberry, Stefan Kebekus, Thomas Peternell]
+    title: Group actions on $S^6$ and complex structures on $\mathbb{P}_3$
+    year: 1998
+    arxiv: math/9812076
+    read: >-
+      Read as arXiv v1: the abstract and the introduction with Theorem 1.1.
+  - id: Atiyah2018
+    type: article
+    authors: [Michael Atiyah]
+    title: Understanding the 6-dimensional sphere
+    year: 2018
+    venue: Foundations of mathematics and physics one century after Hilbert (ed. J. Kouneiher), Springer
+    pages: 129–133
+    read: >-
+      The chapter itself is not read. Its zbMATH review by Gábor Etesi (Zbl 1425.53088) is read, for what the reviewer says of the claim.
   - id: Hatcher2002
     type: book
     authors: [Allen Hatcher]
@@ -75519,20 +75546,21 @@ notes:
     title: $S^1$ — the unit complex numbers, a group
     text: >-
       $S^1=\{z\in\mathbb{C}:|z|=1\}$ is the unit sphere of the complex numbers. Since $|ab|=|a||b|$, multiplication in
-      $\mathbb{C}$ restricts to it; since $\mathbb{C}$ is associative and $a\bar a=|a|^2=1$ provides inverses, $S^1$ is
-      a Lie group, the circle group. It is also the group $SO(2)$ of rotations of the plane, which is homeomorphic to
-      $S^1$ and isomorphic to it as a group. The Hopf fibration $S^1\to S^3\to S^2$ has this group as its fibre.
+      $\mathbb{C}$ restricts to it; since $\mathbb{C}$ is associative and $a\bar a=|a|^2=1$ provides inverses, $S^1$
+      is a Lie group. It is also the group $SO(2)$ of rotations of the plane, which is homeomorphic to $S^1$ and
+      isomorphic to it as a group. The Hopf fibration $S^1\to S^3\to S^2$ has this group as its fibre.
     about:
       - {atlas: classical_unstable, target: {n: 1}}
     citations:
       - {ref: Hatcher2002, locator: '§3.C (pp. 281–282): S^1 in C is an H-space and a Lie group; inverses from a·ā = |a|^2', role: exposition}
       - {ref: Hatcher2002, locator: '§3.D (p. 293): SO(2) is homeomorphic and isomorphic as a group to S^1, the unit complex numbers', role: exposition}
-      - {ref: Hatcher2002, locator: 'Example 4.45 or Example 3.14 (p. 296): the bundle S^1 → S^3 → S^2 (not read)', role: exposition}
+      - {ref: Hatcher2002, locator: 'Examples 4.44 and 4.45 (p. 377): the bundle S^1 → S^{2n+1} → CP^n, S^1 the unit circle in C; for n = 1 the Hopf bundle S^1 → S^3 → S^2', role: exposition}
     verification:
-      level: unverified
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
       note: >-
-        The first two passages were read in Hatcher2002 (online edition), text layer, 2026-12-10. The sentence on the Hopf fibration cites a passage not yet
-        read (the fibre is the group of unit complex numbers acting on S^3 in C^2): that keeps the note unverified.
+        The passages on S^1 as a Lie group and on SO(2) were read in Hatcher2002 (online edition) on 2026-12-10, Examples 4.44 and 4.45 on 2026-12-31.
   - id: sphere_s3_unit_quaternions
     kind: interpretation
     title: $S^3$ — the unit quaternions, a group that covers $SO(3)$
@@ -75555,27 +75583,80 @@ notes:
       note: >-
         The passages on the unit quaternions and on the coverings of SO(3) and SO(4) were read in Hatcher2002 (online edition),
         text layer, 2026-12-10; the log of docs/VERIFICATION.md names the passages.
+  - id: sphere_s5_su3_modulo_su2
+    kind: interpretation
+    title: $S^5$ — a quotient of $SU(3)$ and a circle bundle over $\mathbb{C}P^2$
+    text: >-
+      $S^5$ is the unit sphere of $\mathbb{C}^3$. The unit complex numbers act on it, with quotient $\mathbb{C}P^2$: a
+      bundle $S^1\to S^5\to\mathbb{C}P^2$. The group $SU(3)$ acts on it too, and the stabiliser of a point is
+      $SU(2)=S^3$. This gives a bundle $S^3\to SU(3)\to S^5$. It has no section: its class in
+      $\pi_4(S^3)=\mathbb{Z}/2$ is not zero, which Pontryagin showed first. The tangent bundle of $S^5$ is not
+      trivial, although all its characteristic classes vanish.
+    about:
+      - {atlas: classical_unstable, target: {n: 5}}
+    citations:
+      - {ref: Hatcher2002, locator: 'Example 4.44 (p. 377): the bundle S^1 → S^{2n+1} → CP^n', role: exposition}
+      - {ref: BorelSerre1953, locator: 'Proposition 17.1 (a) and the remark after the proof: SU(n)/SU(n-1) = S^{2n-1} has no section for n ≥ 3; for n = 3 the class in π_4(S^3) is non-zero, first shown by Pontryagin', role: original}
+      - {ref: HatcherVBKT, locator: 'introduction of chapter 3 (p. 74): the tangent bundle of S^5 is non-trivial although its characteristic classes vanish', role: exposition}
+      - {ref: Hatcher2002, locator: '§4.D (p. 434): SU(2) = S^3; §4.K (p. 475): π_4(S^3) ≈ Z_2', role: exposition}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Example 4.44 of Hatcher2002, Proposition 17.1 (a) of Borel and Serre with the remark, and the passage of
+        HatcherVBKT were read on 2026-12-31. So were the passages on SU(2) and π_4(S^3).
+  - id: sphere_s6_g2_modulo_su3
+    kind: interpretation
+    title: $S^6$ — almost complex, and is it complex?
+    text: >-
+      $S^6$ is the unit sphere of the imaginary octonions. The automorphisms of the octonions form the group $G_2$,
+      and $S^6\cong G_2/SU(3)$ (Borel). Octonion multiplication gives it an almost complex structure. Borel and Serre
+      proved that $S^{2n}$ has none for $n\ge4$; $S^4$ has none either, so among the spheres of positive dimension
+      only $S^2$ and $S^6$ do. Whether $S^6$ is a complex manifold is open. Atiyah claimed that it is not; according
+      to the zbMATH review, the proof is so far regarded as incomplete. If $S^6$ were complex, its group of
+      holomorphic automorphisms would have no open orbit (Huckleberry, Kebekus, Peternell). In algebraic geometry, for
+      the split group $G_2$, the quotient $G_2/SL_3$ is a quadric, a motivic sphere $S^3\wedge\mathbb{G}_m^{\wedge3}$.
+    about:
+      - {atlas: classical_unstable, target: {n: 6}}
+    citations:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 2.2.1 (v1, p. 10): the automorphisms of an octonion algebra form a group scheme of type G_2', role: exposition}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: '§2.3, before Theorem 2.3.5 (v1, p. 13): G_2/SU(3) is diffeomorphic to S^6 (Borel)', role: exposition}
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'after Theorem 2.3.5 (v1, p. 15); Q_{2n} (p. 6): G_2/SL_3 ≅ Q_6 over a field; Q_6 is A^1-weakly equivalent to S^3 ∧ G_m^∧3', role: exposition}
+      - {ref: BorelSerre1953, locator: '§15, Proposition 15.1, the remark after it on S^4, and the paragraph before Proposition 15.2: S^6 has an almost complex structure defined by the Cayley octaves (after Steenrod 41.21); in the proof of 15.2, the sphere of unit imaginary elements', role: exposition}
+      - {ref: HuckleberryKebekusPeternell1998, locator: 'abstract, introduction and Theorem 1.1 (v1, pp. 1–2): S^2n other than S^2 and S^6 has no almost complex structure; a complex structure on S^6 is not almost homogeneous', role: original}
+      - {ref: Atiyah2018, locator: 'zbMATH review Zbl 1425.53088: the reviewer''s impression that the proof is so far regarded as incomplete; the question is still open', role: exposition}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Read on 2026-12-31: the two passages of the octonion paper (arXiv v1), §15 of Borel and Serre, the
+        introduction of Huckleberry, Kebekus and Peternell (arXiv v1) and the zbMATH review. Not read: Atiyah's
+        chapter and preprint, and any later claim in either direction. The proof of
+        Theorem 1.1 uses a result of Campana, Demailly and Peternell on meromorphic functions, not checked by us.
   - id: sphere_s7_unit_octonions
     kind: interpretation
     title: $S^7$ — the unit octonions, an H-space that is not a group
     text: >-
       $S^7$ is the unit sphere of the octonions $\mathbb{O}=\mathbb{R}^8$. Octonion multiplication is continuous and
       satisfies $|ab|=|a||b|$, so it restricts to $S^7$, and the identity of $\mathbb{O}$ lies on the sphere: $S^7$ is
-      an H-space. It is not a group, because octonion multiplication is not associative. Using the octonions as one uses
-      the quaternions for $SO(4)$, one builds a homeomorphism $SO(8)\approx S^7\times SO(7)$. By Adams's theorem
-      $S^0,S^1,S^3,S^7$ are the only spheres that are H-spaces; for $S^7$, this multiplication is what the Hopf
-      construction needs to build the Hopf map $S^{15}\to S^8$.
+      an H-space. Under this multiplication it is not a group, because octonion multiplication is not associative.
+      Using the octonions as one uses the quaternions for $SO(4)$, one builds a homeomorphism $SO(8)\approx S^7\times
+      SO(7)$. By Adams's theorem $S^0,S^1,S^3,S^7$ are the only spheres that are H-spaces. The multiplication on $S^7$
+      gives a map $S^{15}\to S^8$ of Hopf invariant $\pm1$.
     about:
       - {atlas: classical_unstable, target: {n: 7}}
     citations:
       - {ref: Hatcher2002, locator: '§3.C (pp. 281–282): S^7 in O is an H-space, not a group since octonion multiplication is not associative; Adams: only S^0, S^1, S^3, S^7', role: exposition}
       - {ref: Hatcher2002, locator: '§3.D (p. 294): using octonions, a homeomorphism SO(8) ≈ S^7 × SO(7)', role: exposition}
-      - {ref: Hatcher2002, locator: 'Example 4.47 (the octonionic projective plane) and §4.B (the Hopf construction): not read for this note', role: exposition}
+      - {ref: HatcherVBKT, locator: '§2.3, the construction of ĝ and Lemma 2.18 (pp. 61–62): an H-space multiplication on S^{2n-1} gives a map S^{4n-1} → S^{2n} of Hopf invariant ±1', role: exposition}
     verification:
-      level: unverified
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
       note: >-
-        The first two passages were read in Hatcher2002 (online edition), text layer, 2026-12-10. The last sentence (the Hopf construction on S^7 gives
-        S^15 → S^8) cites a passage not read for this note: that keeps it unverified.
+        The passages on S^7 and SO(8) were read in Hatcher2002 (online edition) on 2026-12-10, the construction of ĝ and Lemma 2.18 in HatcherVBKT (version 2.2) on 2026-12-31.
   - id: sphere_s2_complex_projective_line
     kind: interpretation
     title: $S^2$ — the complex projective line, base of the first Hopf bundle
