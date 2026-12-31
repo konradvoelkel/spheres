@@ -30950,7 +30950,6 @@ families:
     group_kind: abelian
     regime: stable
     status: open_unknown
-    conclusion: atlas
     value:
       latex: '?'
       plain: '?'
