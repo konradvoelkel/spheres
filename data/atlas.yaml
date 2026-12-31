@@ -3538,7 +3538,7 @@ references:
     venue: Transactions of the American Mathematical Society
     volume: '273'
     pages: 319–331
-    doi: 10.1090/S0002-9947-1982-0664045-3
+    doi: 10.1090/S0002-9947-1982-0664045-2
     read: >-
       Read: pp. 319–321.
   - id: Miller1983SullivanTalk
@@ -89996,7 +89996,7 @@ efforts:
     status: available
     what: Draws spectral sequence charts (TikZ); no computation.
     where:
-      - url: https://github.com/hoodmane/spectralsequences
+      - url: https://github.com/SpectralSequences/latex
     people:
       - Hood Chatham
     about:
