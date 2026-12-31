@@ -199,7 +199,7 @@ atlases:
     kind: motivic_spectra
     path: motivic-spectra
     description: >-
-      Homotopy groups and sheaves $\pi_{s,w}(E)$ of two motivic spectra over a field: very effective hermitian $K$-theory $\mathbf{kq}$, the motivic form of $\mathrm{ko}$, and very effective algebraic $K$-theory $\mathbf{kgl}$, the motivic form of $\mathrm{ku}$. Empty cells are not known to be zero.
+      Homotopy groups and sheaves $\pi_{s,w}(E)$ of two motivic spectra over a field: very effective hermitian $K$-theory $\mathbf{kq}$, the motivic form of $\mathrm{ko}$, and very effective algebraic $K$-theory $\mathbf{kgl}$, the motivic form of $\mathrm{ku}$. Empty cells are not known to be zero. The groups $\mathrm{K}_n$, $\mathrm{KQ}_n$ and $\mathrm{KW}_n$ of the bases are [in one table](/k-kq-kw/).
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, p_adic_field, F_q, char2_field]
     display: {m_min: -1, m_max: 24, w_min: -6, w_max: 18}
     default_target: {e: 1}

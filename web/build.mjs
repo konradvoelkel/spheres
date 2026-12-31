@@ -42,6 +42,7 @@ import "./site/pages/essays.mjs";
 import "./site/pages/history-works.mjs";
 import "./site/pages/corrections.mjs";
 import "./site/pages/how-known.mjs";
+import "./site/pages/k-groups.mjs";
 import "./site/pages/new-results.mjs";
 import "./site/pages/retired.mjs";
 import "./site/pages/refs.mjs";

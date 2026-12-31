@@ -92,6 +92,7 @@ const DATES = {
   "/about/ai/": () => content("about-ai.md"),
   "/new-results/": () => newest(content("new-results.md"), content("new-results.json")),
   "/how-known/": () => newest(content("how-known.md"), content("how-known.json"), all),
+  "/k-kq-kw/": () => all,
   "/progress/": () => newest(content("progress.md"), all),
   "/real-forms/": () => code("real-forms"),
   "/first-unknown-stable-stem/": () => [atlasDate("classical_stable"), code("first-unknown")],
