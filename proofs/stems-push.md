@@ -572,6 +572,10 @@ A second instance of Claude read the rows and tried to refute this section. It f
 
 *Weak points.* The row of LWX for $\tilde\nu\beta$ and their $E_\infty$ pages for $S$ and $C\eta$, all machine-made, carry the argument. The corrected text has not been read again. No new rule was used, so there was nothing to blind-test.
 
+**Tried once more (2026-12-31), without an answer; this paragraph has had no second reading and nothing rests on it.** In $C\eta$ too, $x_{93,8}[0]$ supports $d_3$ onto $\Delta h_2^2[H_1][0]$ (92,11) (LWX). By the synthetic Leibniz rule the boundary of the lift of $h_2x_{93,8}[0]$ is then ν times the boundary of a lift of $x_{93,8}[0]$.
+So the $d_{10}$ asks for one hidden extension by ν, from filtration 11 to filtration 19, on a class of $C\eta$ over $\Delta h_2^2[H_1][0]$ that $\lambda^2$ kills. This is the same question in another form: its first step, $d_4(h_2x_{93,8})=h_2x_{92,12}$ of the sphere, is visible, and the step that matters is not.
+We know no published value of this extension, and no product or complex of ours that sees it.
+
 ## 27. Stem 98: the three differentials of §21 once more (2026-12-29; rows computed, readings ours, unrefereed)
 
 **Nothing is settled.** $\pi_{98}$ at 2 stays $(\mathbb{Z}/2)^6$ or $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$. Here $Y$ is LWX's CW_sigma_nu_eta, the cofibre of a map $\Sigma^7Q\to S$ extending σ, with $Q$ the complex on cells 0, 4, 6 (CW_nu_eta). $D=d_0gMg$ (99,18), and $(n,s)$ is stem and filtration.
