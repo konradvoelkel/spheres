@@ -1,6 +1,6 @@
 # Lower bounds for the 2-primary stable stems from tmf and the image of J
 
-Status (2026-12-31): our own step, three lines on top of two theorems; read by a second reader (Claude). No person has refereed it. Program:
+Status (2026-12-31): our own step, three lines on top of two theorems; read by a second reader (Claude). No person has refereed it. The second reader also found that the even residues of the program are those of Corollary 1.5 of the same paper. Program:
 `scripts/tables/tmf_lower_bounds.py`, test `tests/test_tmf_lower_bounds.py`. The atlas's entry is the family `bmq_stems_with_image_in_tmf`.
 
 **What is taken from the literature.** All groups are 2-completed.
