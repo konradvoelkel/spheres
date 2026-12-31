@@ -139,6 +139,7 @@ These have no form in the data yet, so the atlas does not show them.
 
 ## 8. What is open
 
+- **p = char k is not covered** by §1 case (a) as written, although Theorem R allows it: §3 step 5 (Lemma S) assumes char k ≠ p, step 6 rests on it, and step 7 uses P¹, which the sources give only for p ≠ char k. The values are expected to hold, since no layer in Z/p comes from the degrees concerned for i ≤ 3, but no proof is written here. Found by a second reading on 2026-12-31.
 - T′_{2n+2} over fields that contain √−1 but not all roots of unity of 2-power order.
 - The extensions between the layers of §1; only their order is known.
 - The primes 3 ≤ p < (i+3)/2, and the torsion of the Witt part at 3 for F₄ and at 3 and 5 for E₆, E₇, E₈.

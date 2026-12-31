@@ -18,7 +18,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Rules | 89 |
 | Maps | 73 |
 | Map rules | 125 |
-| References | 516 (4 not yet seen) |
+| References | 517 (4 not yet seen) |
 | Techniques | 43 |
 | Notes | 106 (numerology 49, interpretation 31, beyond 26) |
 | Problems | 40 (open 19, partly 9, proved 9, refuted 3) |
@@ -32,8 +32,8 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Section | `citation_checked` | `unverified` |
 |---|---:|---:|
 | Entries | 223 | 1 |
-| Families | 512 | 2 |
-| Tables | 175 | 13 |
+| Families | 514 | 0 |
+| Tables | 176 | 12 |
 | Rules | 89 | 0 |
 | Map rules | 124 | 1 |
 | Exact sequences | 8 | 0 |

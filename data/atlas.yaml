@@ -3003,6 +3003,18 @@ references:
     contains: 'Suslin''s conjecture in every degree: over every infinite field the image of $K^{\mathrm{Q}}_n\to K^{\mathrm{M}}_n$ is $(n-1)!\,K^{\mathrm{M}}_n$; over an infinite perfect field $\mathbf{S}_n=\KM_n/(n-1)!$; the first unstable homotopy sheaves of $B\operatorname{SL}_n$.'
     read: Version 2 (4 Dec 2026), the LaTeX source, §2, Corollaries 6.1 and 6.3 and the proof of the main theorem read once; no gap found. Not on arXiv when read.
     proofs_unchecked: true
+  - id: MilnorHusemoller1973
+    type: book
+    authors: [John Milnor, Dale Husemoller]
+    title: Symmetric bilinear forms
+    year: 1973
+    venue: Ergebnisse der Mathematik und ihrer Grenzgebiete
+    volume: '73'
+    doi: 10.1007/978-3-642-88330-9
+    contains: >-
+      Chapter III, Corollary (2.7): for an ordered field in which every positive element is a square, the signature $W(F)\to\mathbb{Z}$ is an isomorphism.
+    read: >-
+      Read: Chapter III, §2, from Lemma (2.6) to Corollary (2.7).
   - id: Morel2012
     type: book
     authors: [Fabien Morel]
@@ -32065,9 +32077,13 @@ families:
     techniques: [{id: eta_localization, role: primary}]
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'over every field of characteristic ≠ 2; here specialized to R'}
+      - {ref: MilnorHusemoller1973, locator: 'Chapter III, Corollary (2.7) (p. 63)', note: 'the signature W(ℝ) → ℤ is an isomorphism'}
     verification:
-      level: unverified
-      note: 'the atlas''s specialization of Theorem 8.1 to W(R) = Z; W(R) = Z is a textbook fact (Lam) whose locator is not yet read'
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Theorem 8.1 of Bachmann–Hopkins read in arXiv v4, and Corollary (2.7) of Milnor–Husemoller on the page. The specialization to W(ℝ) = ℤ is our step, gone through by a second reader.
     added: '2026-12-05'
   - id: bh_eta_periodic_over_r_other
     atlas: eta_periodic
@@ -32088,9 +32104,13 @@ families:
     techniques: [{id: eta_localization, role: primary}]
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'over every field of characteristic ≠ 2; here specialized to R'}
+      - {ref: MilnorHusemoller1973, locator: 'Chapter III, Corollary (2.7) (p. 63)', note: 'the signature W(ℝ) → ℤ is an isomorphism'}
     verification:
-      level: unverified
-      note: 'the atlas''s specialization of Theorem 8.1 to W(R) = Z; W(R) = Z is a textbook fact (Lam) whose locator is not yet read'
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Theorem 8.1 of Bachmann–Hopkins read in arXiv v4, and Corollary (2.7) of Milnor–Husemoller on the page. The specialization to W(ℝ) = ℤ is our step, gone through by a second reader.
     added: '2026-12-05'
   - id: imw_s2_s3_nonvanishing
     atlas: classical_unstable
@@ -37946,9 +37966,10 @@ tables:
         note: π_{i,j} is the j-fold contraction of π_i, after Morel
     verification:
       level: unverified
-      by: claude-opus-5-6
-      date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the Witt part (§4) uses Blomquist–Harper, arXiv 1612.08623, Theorem 3.20, whose text we do not have, and statements of Asok–Bachmann–Hopkins and Levine that are not yet logged.
     added: '2026-12-26'
     cells:
       - target:
@@ -38017,9 +38038,10 @@ tables:
         note: π_{i,j} is the j-fold contraction of π_i, after Morel
     verification:
       level: unverified
-      by: claude-opus-5-6
-      date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the Witt part (§4) uses Blomquist–Harper, arXiv 1612.08623, Theorem 3.20, whose text we do not have, and statements of Asok–Bachmann–Hopkins and Levine that are not yet logged.
     added: '2026-12-26'
     cells:
       - target:
@@ -38112,9 +38134,10 @@ tables:
         note: π_{i,j} is the j-fold contraction of π_i, after Morel
     verification:
       level: unverified
-      by: claude-opus-5-6
-      date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the proof does not cover the prime p equal to the characteristic, which the table allows: its steps 5 to 7 use the reduced power operations, which the sources give only for p different from the characteristic.
     added: '2026-12-26'
     cells:
       - target:
@@ -38211,9 +38234,10 @@ tables:
         note: π_{i,j} is the j-fold contraction of π_i, after Morel
     verification:
       level: unverified
-      by: claude-opus-5-6
-      date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the Witt part (§4) uses Blomquist–Harper, arXiv 1612.08623, Theorem 3.20, whose text we do not have, and statements of Asok–Bachmann–Hopkins and Levine that are not yet logged.
     added: '2026-12-26'
     cells:
       - target:
@@ -38271,9 +38295,10 @@ tables:
         note: π_{i,j} is the j-fold contraction of π_i, after Morel
     verification:
       level: unverified
-      by: claude-opus-5-6
-      date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the Witt part (§4) uses Blomquist–Harper, arXiv 1612.08623, Theorem 3.20, whose text we do not have, and statements of Asok–Bachmann–Hopkins and Levine that are not yet logged.
     added: '2026-12-26'
     cells:
       - target:
@@ -38696,9 +38721,10 @@ tables:
         note: π_{i,j} is the j-fold contraction of π_i, after Morel
     verification:
       level: unverified
-      by: claude-opus-5-6
-      date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the proof does not cover the prime p equal to the characteristic, which the table allows: its steps 5 to 7 use the reduced power operations, which the sources give only for p different from the characteristic.
     added: '2026-12-26'
     cells:
       - target:
@@ -38805,9 +38831,10 @@ tables:
         note: π_{i,j} is the j-fold contraction of π_i, after Morel
     verification:
       level: unverified
-      by: claude-opus-5-6
-      date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the Witt part (§4) uses Blomquist–Harper, arXiv 1612.08623, Theorem 3.20, whose text we do not have, and statements of Asok–Bachmann–Hopkins and Levine that are not yet logged. No source is named for the motivic cohomology of the group used in step 7.
     added: '2026-12-26'
     cells:
       - target:
@@ -39042,9 +39069,10 @@ tables:
         note: π_{i,j} is the j-fold contraction of π_i, after Morel
     verification:
       level: unverified
-      by: claude-opus-5-6
-      date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the Witt part (§4) uses Blomquist–Harper, arXiv 1612.08623, Theorem 3.20, whose text we do not have, and statements of Asok–Bachmann–Hopkins and Levine that are not yet logged. No source is named for the motivic cohomology of the group used in step 7.
     added: '2026-12-26'
     cells:
       - target:
@@ -40063,9 +40091,10 @@ tables:
         note: π_{i,j} is the j-fold contraction of π_i, after Morel
     verification:
       level: unverified
-      by: claude-opus-5-6
-      date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the Witt part (§4) uses Blomquist–Harper, arXiv 1612.08623, Theorem 3.20, whose text we do not have, and statements of Asok–Bachmann–Hopkins and Levine that are not yet logged. No source is named for the motivic cohomology of the exceptional groups used in step 7, and the program that computed which degrees are linked was not kept.
     added: '2026-12-26'
     cells:
       - target:
@@ -40155,9 +40184,10 @@ tables:
         note: π_{i,j} is the j-fold contraction of π_i, after Morel
     verification:
       level: unverified
-      by: claude-opus-5-6
-      date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the Witt part (§4) uses Blomquist–Harper, arXiv 1612.08623, Theorem 3.20, whose text we do not have, and statements of Asok–Bachmann–Hopkins and Levine that are not yet logged. No source is named for the motivic cohomology of the exceptional groups used in step 7, and the program that computed which degrees are linked was not kept.
     added: '2026-12-26'
     cells:
       - target:
@@ -40252,9 +40282,10 @@ tables:
         note: π_{i,j} is the j-fold contraction of π_i, after Morel
     verification:
       level: unverified
-      by: claude-opus-5-6
-      date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the proof does not cover the prime p equal to the characteristic, which the table allows: its steps 5 to 7 use the reduced power operations, which the sources give only for p different from the characteristic. No source is named for the motivic cohomology of the exceptional groups used in step 7, and the program that computed which degrees are linked was not kept.
     added: '2026-12-26'
     cells:
       - target:
@@ -40557,9 +40588,10 @@ tables:
         note: π_{i,j} is the j-fold contraction of π_i, after Morel
     verification:
       level: unverified
-      by: claude-opus-5-6
-      date: '2026-12-26'
-      note: 'Our own conclusion. The proof was written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. The level stays below “citation checked” because the proof also uses the Adem relations of the motivic Steenrod algebra, for which no source was opened.'
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
+      note: >-
+        Our own conclusion, written in one session of Claude and read step by step in another; no mathematician has read it. It uses statements of the preprint arXiv 2611.02320; we read these statements and did not check their proofs. The rule and its proof: §1 of `proofs/motivic-groups-odd-primes.md`; the cells are the output of `scripts/odd_prime_rule.py`. Not citation checked, because the proof does not cover the prime p equal to the characteristic, which the table allows: its steps 5 to 7 use the reduced power operations, which the sources give only for p different from the characteristic. No source is named for the motivic cohomology of the exceptional groups used in step 7, and the program that computed which degrees are linked was not kept.
     added: '2026-12-26'
     cells:
       - target:
@@ -41774,13 +41806,11 @@ tables:
       - {ref: DuggerIsaksen2017MW, locator: '§8, Definition 8.1 and the paragraph after it (v1, p. 19); §8.7 (v1, p. 21)', note: '2 is detected by h0 + ρh1; ρ⁴σ generates Z/8, detected by ρ⁴h3, ρ⁵h1h3, ρ⁶h1²h3'}
       - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574)', note: 'over R the HZ/2-nilpotent completion of the sphere is its 2-completion'}
     verification:
-      level: unverified
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
       note: >-
-        No sentence or picture of the source gives these groups: Figure 4 shows only an arrow. The values are the
-        atlas's deduction from Table 7, Proposition 7.1 and the extension in §8.7 (read 2026-12-04 in arXiv
-        1502.01007v1 by claude-opus-5-5). They agree with the 2-parts of the atlas's $C_2$-equivariant values
-        ($\pi^s_1$, $\pi^s_2$, $\pi^s_3$ and $\mathbb{Z}/2$ from `fixed_points_negative`), which `bgi_iso` identifies
-        with them.
+        The values are our deduction from Table 7, Proposition 7.1 and the extension of §8.7 (arXiv 1502.01007v1), with Theorem 1 of Hu–Kriz–Ormsby; a second reader checked it against the sources. No sentence of the source states these groups; Figure 4 shows the arrows. They agree with the 2-parts of our $C_2$-equivariant values ($\pi^s_1$, $\pi^s_2$, $\pi^s_3$ and $\mathbb{Z}/2$ from `fixed_points_negative`), which `bgi_iso` identifies with them.
     added: '2026-12-04'
     cells:
       - {source: {s: -4, w: -5}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'Π1: ρ⁷ν'}
@@ -64752,10 +64782,10 @@ entries:
       - {ref: BouisKundu2025, locator: 'Theorem 3.9 (v2, p. 5)', note: shifted unstable connectivity}
     verification:
       level: unverified
+      by: claude-sonnet-5-6
+      date: '2026-12-31'
       note: >-
-        Open in the sources read. A Freudenthal-type theorem over $\mathbb{Z}$ searched for on arXiv on 2026-12-08 (queries in docs/VERIFICATION.md): Bachmann's degree-zero $\mathbb{G}_m$-Freudenthal theorem (arXiv
-        2003.12021) is over fields, Asok–Bachmann–Hopkins's $\mathbb{P}^1$-stabilization (2306.04631) over fields, Röndigs's
-        stable $\pi_{0,0}$ over $\mathbb{Z}$ (2610.03069) stable only; none reaches this unstable group.
+        Open in the sources read. A Freudenthal-type theorem over $\mathbb{Z}$ searched for on arXiv on 2026-12-08 (queries in docs/VERIFICATION.md): Bachmann's degree-zero $\mathbb{G}_m$-Freudenthal theorem (arXiv 2003.12021) is over fields, Asok–Bachmann–Hopkins's $\mathbb{P}^1$-stabilization (2306.04631) over fields, Röndigs's stable $\pi_{0,0}$ over $\mathbb{Z}$ (2610.03069) stable only; none reaches this unstable group. Morel, Remark 19, and Röndigs, Theorem 5.2, were read. Not citation checked, because Theorem 3.9 of Bouis–Kundu (arXiv 2512.10712) was not read: we do not have its text.
     lean: {status: none}
     added: 2026-12-04
   - id: pi_3_2_of_s_3_2_sections

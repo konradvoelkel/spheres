@@ -1,6 +1,7 @@
 {
   "note": "What cited works and our own items say about computer programs, sorted by hand (SPEC §9.18a). works: program false means that the text named in `searched` was searched for computer, program, machine, software and algorithm and names no program that its results use; program true says where. items: only those whose text names a program; program true means that the value needs its output, false that it only evaluates a formula or checks the result (why). beside: works that an item cites for a statement which another work cited there has too, so that the value does not need them.",
   "works": {
+    "MilnorHusemoller1973": { "program": false, "searched": "the text layer of the whole book" },
     "Adams1966": { "program": false, "searched": "the text layer, 51 pages" },
     "AnanyevskiyRondigsOstvaer2017": { "program": false, "searched": "arXiv 1712.01349v1" },
     "ArakiIriye1982": { "program": false, "searched": "the text layer, 56 pages" },
