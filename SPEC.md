@@ -402,7 +402,7 @@ One group, one item. An example with the optional parts:
   `open_unknown` (E042).
 - **`conditional_on`** names entries, or efforts (§5.4); it is non-empty exactly when the status is `conditional` (E040).
 - **`derived_from`** items name one of `entry`, `family`, `rule`, `table`, and `via`: contraction, specialization, hopf_iso, fiber_sequence,
-  suspension, realization or other. **`supersedes`** names the entry this one replaces on its cell.
+  suspension, realization or other. **`supersedes`** names the entry this one replaces on its cell. The replaced entry stays on the bases where the new one needs more of the field than they give.
 - **`implications`**: `via` (a map id) and `property` (iso, injective, surjective, split_surjective, nonzero, zero, unknown), optional
   `at_base`, `qualifier`, `localization` (§4.10), `note`, `citations`. The target cell is computed (§4.4).
 - **`citations`**: `ref`, `locator`, `note`, `role` (transcribed_from, original, exposition, confirmation), `second_hand` (§3.10).
