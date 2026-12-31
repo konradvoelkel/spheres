@@ -11,12 +11,12 @@ namespace AtlasOfSpheres.MotivicExceptional
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: mexc_g2_pi2_weight_4  sha256:5e058508f3b7a395
+-- ATLAS-STUB-BEGIN: mexc_g2_pi2_weight_4  sha256:8f6b50e26bf5e427
 /-- Atlas `mexc_g2_pi2_weight_4`: $`\pi_{6,4}(G_2)=\mathbb{Z}/3`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: Z/3.
 See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi2_weight_4/). -/
-theorem mexc_g2_pi2_weight_4 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) :
+theorem mexc_g2_pi2_weight_4 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) :
     AbSheaf.Iso (UnstablePi k (MotG2 k) 6 4) (AbSheaf.const k (ZMod 3)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
@@ -242,23 +242,23 @@ theorem mexc_f4_pi4_weight_7 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: mexc_f4_pi4_weight_7
 
--- ATLAS-STUB-BEGIN: mexc_g2_pi2_weight_1  sha256:63c93cfc28040952
+-- ATLAS-STUB-BEGIN: mexc_g2_pi2_weight_1  sha256:5e1a5c2cb09f57e6
 /-- Atlas `mexc_g2_pi2_weight_1`: $`\pi_{3,1}(G_2)`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: `S_4^(-1)/3`.
 See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi2_weight_1/). -/
-theorem mexc_g2_pi2_weight_1 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) :
+theorem mexc_g2_pi2_weight_1 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) :
     AbSheaf.Iso (UnstablePi k (MotG2 k) 3 1) (AbSheaf.modN (AbSheaf.contracted (AsokFaselS k 4) 1) 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mexc_g2_pi2_weight_1
 
--- ATLAS-STUB-BEGIN: mexc_g2_pi2  sha256:55d61b2ed12fd8eb
+-- ATLAS-STUB-BEGIN: mexc_g2_pi2  sha256:eb007b87a3ccfbaa
 /-- Atlas `mexc_g2_pi2`: $`\pi_2(G_2)`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: `S_4/3 . K^ind_3`.
 See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/e/mexc_g2_pi2/). -/
-theorem mexc_g2_pi2 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) :
+theorem mexc_g2_pi2 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) :
     AbSheaf.IsExtension (AbSheaf.modN (AsokFaselS k 4) 3) (UnstablePi k (MotG2 k) 2 0) (KIndSheaf k 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

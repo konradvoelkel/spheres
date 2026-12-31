@@ -659,21 +659,21 @@ theorem eval_mspin_split (k : Type*) [Field k] [PerfectField k] (n a b : ℤ) (h
   sorry
 -- ATLAS-STUB-END: eval_mspin_split
 
--- ATLAS-STUB-BEGIN: mg2_in_mspin_iso  sha256:af45ed86ee9be5ce
+-- ATLAS-STUB-BEGIN: mg2_in_mspin_iso  sha256:882e7e2569e8da77
 /-- Atlas map rule `mg2_in_mspin_iso`: $`G_2\to\operatorname{Spin}_7` on $`\pi_1`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
-theorem mg2_in_mspin_iso (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (a b : ℤ) (h : a - b ≤ 1) (h1 : b ≤ a) (h2 : 0 ≤ b) (h3 : 0 ≤ a) :
+theorem mg2_in_mspin_iso (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (a b : ℤ) (h : a - b ≤ 1) (h1 : b ≤ a) (h2 : 0 ≤ b) (h3 : 0 ≤ a) :
     Function.Bijective (motG2InSpin k a.toNat b.toNat (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mg2_in_mspin_iso
 
--- ATLAS-STUB-BEGIN: mg2_in_mspin_onto  sha256:4340119db51157ed
+-- ATLAS-STUB-BEGIN: mg2_in_mspin_onto  sha256:766b1275dc4514dd
 /-- Atlas map rule `mg2_in_mspin_onto`: $`G_2\to\operatorname{Spin}_7` on $`\pi_2`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: surjective. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
-theorem mg2_in_mspin_onto (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (a b : ℤ) (h : a - b = 2) (h1 : b ≤ a) (h2 : 0 ≤ b) (h3 : 0 ≤ a) :
+theorem mg2_in_mspin_onto (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (a b : ℤ) (h : a - b = 2) (h1 : b ≤ a) (h2 : 0 ≤ b) (h3 : 0 ≤ a) :
     Function.Surjective (motG2InSpin k a.toNat b.toNat (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
@@ -709,11 +709,11 @@ theorem stab_mspin_iso (k : Type*) [Field k] [PerfectField k] (hchar : ringChar 
   sorry
 -- ATLAS-STUB-END: stab_mspin_iso
 
--- ATLAS-STUB-BEGIN: stab_mspin_pi2  sha256:1ddd8e6427c3d85c
+-- ATLAS-STUB-BEGIN: stab_mspin_pi2  sha256:a3bd0798497d83be
 /-- Atlas map rule `stab_mspin_pi2`: $`\pi_2(\operatorname{Spin}_7)` is stable.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: iso. See [the atlas](https://spheres.konradvoelkel.com/maps/). -/
-theorem stab_mspin_pi2 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n a b : ℤ) (h : n ≥ 7 ∧ a - b = 2) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
+theorem stab_mspin_pi2 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n a b : ℤ) (h : n ≥ 7 ∧ a - b = 2) (h1 : 3 ≤ n) (h2 : b ≤ a) (h3 : 0 ≤ b) (h4 : 0 ≤ a) :
     Function.Bijective (stabMotSpin k n.toNat a.toNat b.toNat (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

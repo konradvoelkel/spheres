@@ -11,11 +11,11 @@ namespace AtlasOfSpheres.MotivicExceptional
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: mexc_g2_pi2_contracted  sha256:9d706b0060655af6
+-- ATLAS-STUB-BEGIN: mexc_g2_pi2_contracted  sha256:912c486840ff7568
 /-- Atlas family `mexc_g2_pi2_contracted`: Contractions of $`\pi_2(G_2)`, weights $`2` and $`3`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: `K^M_@{4-b}/3`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_g2_pi2_contracted/). -/
-theorem mexc_g2_pi2_contracted (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (b : ℤ) (h : b ≥ 2 ∧ b ≤ 3) (h1 : 0 ≤ 2 + b) (h2 : 0 ≤ b) :
+theorem mexc_g2_pi2_contracted (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (b : ℤ) (h : b ≥ 2 ∧ b ≤ 3) (h1 : 0 ≤ 2 + b) (h2 : 0 ≤ b) :
     AbSheaf.Iso (UnstablePi k (MotG2 k) (Int.toNat (2 + b)) b.toNat) (AbSheaf.modN (KMSm k (4 - b)) 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
@@ -161,31 +161,31 @@ theorem mexc_e7_e8_pi4_contracted (k : Type*) [Field k] [PerfectField k] (hchar 
   sorry
 -- ATLAS-STUB-END: mexc_e7_e8_pi4_contracted
 
--- ATLAS-STUB-BEGIN: mexc_e7_pi5_contracted  sha256:b9546a839ce76a3c
+-- ATLAS-STUB-BEGIN: mexc_e7_pi5_contracted  sha256:3f4fca3514418665
 /-- Atlas family `mexc_e7_pi5_contracted`: $`\pi_{5+b,b}(E_7)`, $`1\leq b\leq5`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
 Value: `K^MW_@{6-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e7_pi5_contracted/). -/
-theorem mexc_e7_pi5_contracted (k : Type*) [Field k] [PerfectField k] [Infinite k] (b : ℤ) (h : b ≥ 1 ∧ b ≤ 5) (h1 : 0 ≤ 5 + b) (h2 : 0 ≤ b) :
+theorem mexc_e7_pi5_contracted (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 1 ∧ b ≤ 5) (h1 : 0 ≤ 5 + b) (h2 : 0 ≤ b) :
     AbSheaf.Iso (UnstablePi k (MotE7 k) (Int.toNat (5 + b)) b.toNat) (KMWSm k (6 - b)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mexc_e7_pi5_contracted
 
--- ATLAS-STUB-BEGIN: mexc_e7_pi5_high  sha256:a1af49571c6a0039
+-- ATLAS-STUB-BEGIN: mexc_e7_pi5_high  sha256:ae4968d73815677e
 /-- Atlas family `mexc_e7_pi5_high`: $`\pi_{5+b,b}(E_7)`, $`b\geq7`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
 Value: W. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e7_pi5_high/). -/
-theorem mexc_e7_pi5_high (k : Type*) [Field k] [PerfectField k] [Infinite k] (b : ℤ) (h : b ≥ 7) (h1 : 0 ≤ 5 + b) :
+theorem mexc_e7_pi5_high (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 7) (h1 : 0 ≤ 5 + b) :
     AbSheaf.Iso (UnstablePi k (MotE7 k) (Int.toNat (5 + b)) b.toNat) (WittSheafSm k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mexc_e7_pi5_high
 
--- ATLAS-STUB-BEGIN: mexc_e7_pi5_weight_6  sha256:18aab17cc60d641d
+-- ATLAS-STUB-BEGIN: mexc_e7_pi5_weight_6  sha256:d2c51915f295e5fd
 /-- Atlas family `mexc_e7_pi5_weight_6`: $`\pi_{11,6}(E_7)`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
 Value: GW. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e7_pi5_weight_6/). -/
-theorem mexc_e7_pi5_weight_6 (k : Type*) [Field k] [PerfectField k] [Infinite k] (b : ℤ) (h : b = 6) (h1 : 0 ≤ 5 + b) (h2 : 0 ≤ b) :
+theorem mexc_e7_pi5_weight_6 (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b = 6) (h1 : 0 ≤ 5 + b) (h2 : 0 ≤ b) :
     AbSheaf.Iso (UnstablePi k (MotE7 k) (Int.toNat (5 + b)) b.toNat) (GWSm k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
@@ -211,31 +211,31 @@ theorem mexc_e7_pi6_high (k : Type*) [Field k] [CharZero k] (b : ℤ) (h : b ≥
   sorry
 -- ATLAS-STUB-END: mexc_e7_pi6_high
 
--- ATLAS-STUB-BEGIN: mexc_e8_pi7_contracted  sha256:fbb12e469872614b
+-- ATLAS-STUB-BEGIN: mexc_e8_pi7_contracted  sha256:512b60dd4ce64656
 /-- Atlas family `mexc_e8_pi7_contracted`: $`\pi_{7+b,b}(E_8)`, $`1\leq b\leq7`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
 Value: `K^MW_@{8-b}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e8_pi7_contracted/). -/
-theorem mexc_e8_pi7_contracted (k : Type*) [Field k] [PerfectField k] [Infinite k] (b : ℤ) (h : b ≥ 1 ∧ b ≤ 7) (h1 : 0 ≤ 7 + b) (h2 : 0 ≤ b) :
+theorem mexc_e8_pi7_contracted (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 1 ∧ b ≤ 7) (h1 : 0 ≤ 7 + b) (h2 : 0 ≤ b) :
     AbSheaf.Iso (UnstablePi k (MotE8 k) (Int.toNat (7 + b)) b.toNat) (KMWSm k (8 - b)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mexc_e8_pi7_contracted
 
--- ATLAS-STUB-BEGIN: mexc_e8_pi7_weight_8  sha256:708908cc5c8119e4
+-- ATLAS-STUB-BEGIN: mexc_e8_pi7_weight_8  sha256:2331d49e88295b52
 /-- Atlas family `mexc_e8_pi7_weight_8`: $`\pi_{15,8}(E_8)`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
 Value: GW. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e8_pi7_weight_8/). -/
-theorem mexc_e8_pi7_weight_8 (k : Type*) [Field k] [PerfectField k] [Infinite k] (b : ℤ) (h : b = 8) (h1 : 0 ≤ 7 + b) (h2 : 0 ≤ b) :
+theorem mexc_e8_pi7_weight_8 (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b = 8) (h1 : 0 ≤ 7 + b) (h2 : 0 ≤ b) :
     AbSheaf.Iso (UnstablePi k (MotE8 k) (Int.toNat (7 + b)) b.toNat) (GWSm k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: mexc_e8_pi7_weight_8
 
--- ATLAS-STUB-BEGIN: mexc_e_low_degrees_contracted  sha256:491b07b1b04d79d7
+-- ATLAS-STUB-BEGIN: mexc_e_low_degrees_contracted  sha256:a6e25dc9361421b4
 /-- Atlas family `mexc_e_low_degrees_contracted`: Contractions of $`\pi_i` of $`E_6`, $`E_7`, $`E_8` in low degrees.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e_low_degrees_contracted/). -/
-theorem mexc_e_low_degrees_contracted (k : Type*) [Field k] [PerfectField k] [Infinite k] (n i b : ℤ) (h : ((n = 8 ∧ i ≤ 6) ∨ (n = 7 ∧ i ≤ 4) ∨ (n = 6 ∧ i = 3)) ∧ i ≥ 3 ∧ b ≥ 1) (h1 : 0 ≤ n) (h2 : 0 ≤ i + b) (h3 : 0 ≤ b) :
+theorem mexc_e_low_degrees_contracted (k : Type*) [Field k] [PerfectField k] (n i b : ℤ) (h : ((n = 8 ∧ i ≤ 6) ∨ (n = 7 ∧ i ≤ 4) ∨ (n = 6 ∧ i = 3)) ∧ i ≥ 3 ∧ b ≥ 1) (h1 : 0 ≤ n) (h2 : 0 ≤ i + b) (h3 : 0 ≤ b) :
     AbSheaf.Iso (UnstablePi k (MotExceptional k n.toNat) (Int.toNat (i + b)) b.toNat) (ZeroSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
@@ -311,11 +311,11 @@ theorem mexc_pi1_weight_2 (k : Type*) [Field k] [PerfectField k] (n : ℤ) (h : 
   sorry
 -- ATLAS-STUB-END: mexc_pi1_weight_2
 
--- ATLAS-STUB-BEGIN: mexc_pi2_contracted  sha256:194228f93199decf
+-- ATLAS-STUB-BEGIN: mexc_pi2_contracted  sha256:a3a68a4a6bbe7f0a
 /-- Atlas family `mexc_pi2_contracted`: Contractions of $`\pi_2` of $`F_4`, $`E_6`, $`E_7`, $`E_8`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: 0. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_pi2_contracted/). -/
-theorem mexc_pi2_contracted (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n b : ℤ) (h : (n = 4 ∨ n = 6 ∨ n = 7 ∨ n = 8) ∧ b ≥ 1) (h1 : 0 ≤ n) (h2 : 0 ≤ 2 + b) (h3 : 0 ≤ b) :
+theorem mexc_pi2_contracted (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n b : ℤ) (h : (n = 4 ∨ n = 6 ∨ n = 7 ∨ n = 8) ∧ b ≥ 1) (h1 : 0 ≤ n) (h2 : 0 ≤ 2 + b) (h3 : 0 ≤ b) :
     AbSheaf.Iso (UnstablePi k (MotExceptional k n.toNat) (Int.toNat (2 + b)) b.toNat) (ZeroSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
@@ -421,11 +421,11 @@ theorem mexc_f4_pi5_weight_6 (k : Type*) [Field k] [CharZero k] (hac : ContainsA
   sorry
 -- ATLAS-STUB-END: mexc_f4_pi5_weight_6
 
--- ATLAS-STUB-BEGIN: mexc_pi2  sha256:73dd34130f856489
+-- ATLAS-STUB-BEGIN: mexc_pi2  sha256:dfa86a539798b814
 /-- Atlas family `mexc_pi2`: $`\pi_2` of $`F_4`, $`E_6`, $`E_7`, $`E_8`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite, `char_ne_2`).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`).
 Value: `K^ind_3`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_pi2/). -/
-theorem mexc_pi2 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n : ℤ) (h : n = 4 ∨ n = 6 ∨ n = 7 ∨ n = 8) (h1 : 0 ≤ n) :
+theorem mexc_pi2 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n : ℤ) (h : n = 4 ∨ n = 6 ∨ n = 7 ∨ n = 8) (h1 : 0 ≤ n) :
     AbSheaf.Iso (UnstablePi k (MotExceptional k n.toNat) 2 0) (KIndSheaf k 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
@@ -461,11 +461,11 @@ theorem mexc_e7_pi6_low (k : Type*) [Field k] [CharZero k] (hac : ContainsAlgClo
   sorry
 -- ATLAS-STUB-END: mexc_e7_pi6_low
 
--- ATLAS-STUB-BEGIN: mexc_e_low_degrees  sha256:a738ea5f4fdce87a
+-- ATLAS-STUB-BEGIN: mexc_e_low_degrees  sha256:e9baae0581877bdb
 /-- Atlas family `mexc_e_low_degrees`: $`\pi_i` of $`E_6`, $`E_7`, $`E_8` as motivic cohomology of weight $`2`.
-Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: infinite).
+Status `proved`; verification `citation_checked`; base perfect field $`k` (requires: none).
 Value: `Hsh^{@{3-i},2}`. See [the atlas](https://spheres.konradvoelkel.com/motivic-exceptional/f/mexc_e_low_degrees/). -/
-theorem mexc_e_low_degrees (k : Type*) [Field k] [PerfectField k] [Infinite k] (n i : ℤ) (h : ((n = 8 ∧ i ≤ 6) ∨ (n = 7 ∧ i ≤ 4) ∨ (n = 6 ∧ i = 3)) ∧ i ≥ 3) (h1 : 0 ≤ n) (h2 : 0 ≤ i) :
+theorem mexc_e_low_degrees (k : Type*) [Field k] [PerfectField k] (n i : ℤ) (h : ((n = 8 ∧ i ≤ 6) ∨ (n = 7 ∧ i ≤ 4) ∨ (n = 6 ∧ i = 3)) ∧ i ≥ 3) (h1 : 0 ≤ n) (h2 : 0 ≤ i) :
     AbSheaf.Iso (UnstablePi k (MotExceptional k n.toNat) i.toNat 0) (HSheaf k (3 - i) 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

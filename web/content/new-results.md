@@ -121,7 +121,7 @@ We also computed {{so_meta_n}} groups $\pi_i(\operatorname{SO}(n))$ with $17\leq
 - the second and third unstable sheaves of $\operatorname{SL}_n$, except for some residue classes of $n$ mod 8 in low weights;
 - those of $\operatorname{Sp}_4$ and $\operatorname{Sp}_6$, and for larger $m$ those of $\operatorname{Sp}_{2m}$ in high weights only (from $2m-2$ and $2m-1$ on);
 - the first unstable sheaf of $\operatorname{Spin}_n$ for even $n$ as well, the second one for all $n\geq10$, and the third with 2 inverted for $n\geq9$; for some residue classes of $n$ and $m$ a value of these lists stands only in the text of a neighbouring entry, in no table;
-- for $E_6$, $E_7$ and $E_8$ over infinite perfect fields: $\pi_i(E_8)$ is the motivic cohomology sheaf $\mathbf{H}^{3-i,2}$ for $2\leq i\leq6$, and likewise for $E_7$ up to $i=4$ and $E_6$ up to $i=3$; further sheaves of $G_2$ to $E_8$ up to $\pi_7$;
+- for $E_6$, $E_7$ and $E_8$ over perfect fields: $\pi_i(E_8)$ is the motivic cohomology sheaf $\mathbf{H}^{3-i,2}$ for $2\leq i\leq6$, and likewise for $E_7$ up to $i=4$ and $E_6$ up to $i=3$; further sheaves of $G_2$ to $E_8$ up to $\pi_7$;
 - $\pi_3$ and $\pi_4$ of $S^{3,2}=\mathbb{A}^2\smallsetminus0$ in every weight, for example $\pi_{9,6}(S^{3,2})\cong\mathbb{Z}/3$, and low sheaves of $S^{5,2}$, $S^{5,3}$ and $S^{6,3}$.
 
 **Stably** we conclude nothing new over $\mathbb{C}$ or $\mathbb{R}$: the groups that we wrote out there are [worked out from the literature](#worked-out-from-the-literature).

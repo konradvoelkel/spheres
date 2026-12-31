@@ -10767,12 +10767,13 @@ rules:
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 3.2 (v3, p. 11)'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
       - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
-        Read in the arXiv version named, in the text layer. 
+        Read in the arXiv version named, in the text layer. Finite fields (2026-12-31): p. 3 of Asok–Fasel asks for an infinite field at several points, because Morel uses Gabber’s presentation lemma, and in Section 4. The statements used here are in Section 3; Hogadi and Kulkarni prove the lemma over finite fields, so no infinite field is asked.
     added: '2026-12-24'
   - id: msl_first_unstable_odd_vanishing
     atlas: motivic_sl
@@ -10790,19 +10791,20 @@ rules:
       - {ref: AsokFasel2014Spheres, locator: 'Proposition 3.15 (v3, p. 20)', note: 'the j-fold contractions; printed for “nm ≥ 1”, read as m ≥ 1'}
       - {ref: AsokFasel2014Spheres, locator: 'Corollary 3.11 (v3, p. 17)', note: 'K^M_n/(n−1)! → S_n is an isomorphism after m ≥ n − 2 contractions'}
       - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
-        Read in the arXiv version named, in the text layer. 
+        Read in the arXiv version named, in the text layer. Finite fields (2026-12-31): p. 3 of Asok–Fasel asks for an infinite field at several points, because Morel uses Gabber’s presentation lemma, and in Section 4. The statements used here are in Section 3; Hogadi and Kulkarni prove the lemma over finite fields, so no infinite field is asked.
     added: '2026-12-24'
   - id: mexc_g2_pi2_vanishing
     atlas: motivic_exceptional
     title: '$\pi_2(G_2)$ vanishes in weights above $4$'
     kind: vanishing
     where: n == 2 and a - b == 2 and b >= 5
-    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    base: {id: perfect_field, requires: [char_ne_2]}
     level: sheaf
     status: proved
     statement: >-
@@ -10814,12 +10816,15 @@ rules:
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Lemma 3.2.1 (v1, p. 20)', note: 'the contractions of K^ind_3 vanish'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
       - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+      - {ref: AsokHoyoisWendt2018AffineIII, locator: 'Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)', note: 'affine representability for isotropic groups over every field, finite ones too'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. Our step: contraction is exact, applied to the sequence of Theorem 3.4.6.
+        Finite fields (2026-12-31): the source asks for an infinite field through affine representability II, which III, Theorem 2.4, gives over every field, and through Morel, whose presentation lemma Hogadi and Kulkarni prove over finite fields; so the atlas does not ask for it.
     added: '2026-12-24'
   - id: mspin_connected
     atlas: motivic_spin
@@ -10871,7 +10876,7 @@ rules:
     title: '$\pi_2$ of $\operatorname{Spin}_n$, $n\geq7$, vanishes in positive weight'
     kind: vanishing
     where: n >= 7 and a - b == 2 and b >= 1
-    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    base: {id: perfect_field, requires: [char_ne_2]}
     level: sheaf
     status: proved
     statement: >-
@@ -10882,12 +10887,14 @@ rules:
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Corollary 3.4.3 (v1, p. 27)', note: 'stated for π₃ of the classifying space'}
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Lemma 3.2.1 (v1, p. 20)', note: 'the contractions of K^ind_3 vanish'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
+      - {ref: AsokHoyoisWendt2018AffineIII, locator: 'Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)', note: 'affine representability for isotropic groups over every field, finite ones too'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
-        Read in the arXiv version named, in the text layer. 
+        Read in the arXiv version named, in the text layer. Finite fields (2026-12-31): the source asks for an infinite field through affine representability II, which III, Theorem 2.4, gives over every field, and through Morel, whose presentation lemma Hogadi and Kulkarni prove over finite fields; so the atlas does not ask for it.
     added: '2026-12-24'
   - id: mspin_4_splitting
     atlas: motivic_spin
@@ -14006,7 +14013,7 @@ map_rules:
     map: mg2_in_mspin
     where: n == 2 and a - b <= 1
     property: iso
-    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    base: {id: perfect_field, requires: [char_ne_2]}
     level: sheaf
     status: proved
     statement: >-
@@ -14014,31 +14021,37 @@ map_rules:
     citations:
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 2.3.5 (v1, p. 13)', note: 'Spin₇/G₂ ≅ Q₇'}
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 3.4.1 (v1, p. 25)'}
+      - {ref: AsokHoyoisWendt2018AffineIII, locator: 'Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)', note: 'affine representability for isotropic groups over every field, finite ones too'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. The connectivity of the sphere is Morel’s.
+        Finite fields (2026-12-31): the source asks for an infinite field through affine representability II, which III, Theorem 2.4, gives over every field, and through Morel, whose presentation lemma Hogadi and Kulkarni prove over finite fields; so the atlas does not ask for it.
     added: '2026-12-24'
   - id: mg2_in_mspin_onto
     title: '$G_2\to\operatorname{Spin}_7$ on $\pi_2$'
     map: mg2_in_mspin
     where: n == 2 and a - b == 2
     property: surjective
-    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    base: {id: perfect_field, requires: [char_ne_2]}
     status: proved
     statement: >-
       $\pi_2(G_2)\to\pi_2(\operatorname{Spin}_7)=\mathbf{K}^{\mathrm{ind}}_3$ is onto: it is the quotient map of the extension that computes $\pi_2(G_2)$ (`mexc_g2_pi2`).
     citations:
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 2.3.5 (v1, p. 13)', note: 'Spin₇/G₂ ≅ Q₇'}
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 3.4.6 (v1, p. 28)'}
+      - {ref: AsokHoyoisWendt2018AffineIII, locator: 'Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)', note: 'affine representability for isotropic groups over every field, finite ones too'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. $S^{7,4}$ is $2$-connected; an epimorphism of Nisnevich sheaves is onto on the sections over a field.
+        Finite fields (2026-12-31): the source asks for an infinite field through affine representability II, which III, Theorem 2.4, gives over every field, and through Morel, whose presentation lemma Hogadi and Kulkarni prove over finite fields; so the atlas does not ask for it.
     added: '2026-12-24'
   - id: stab_mspin_iso
     title: 'Stable range of $\operatorname{Spin}_n$'
@@ -14086,19 +14099,21 @@ map_rules:
     map: stab_mspin
     where: n >= 7 and a - b == 2
     property: iso
-    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    base: {id: perfect_field, requires: [char_ne_2]}
     level: sheaf
     status: proved
     statement: >-
       $\pi_2(\operatorname{Spin}_n)\to\pi_2(\operatorname{Spin})$ is an isomorphism already for $n=7$, one step before the general range.
     citations:
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Corollary 3.4.3 (v1, p. 27)', note: 'stated for π₃ of the classifying space'}
+      - {ref: AsokHoyoisWendt2018AffineIII, locator: 'Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)', note: 'affine representability for isotropic groups over every field, finite ones too'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
-        Read in the arXiv version named, in the text layer. 
+        Read in the arXiv version named, in the text layer. Finite fields (2026-12-31): the source asks for an infinite field through affine representability II, which III, Theorem 2.4, gives over every field, and through Morel, whose presentation lemma Hogadi and Kulkarni prove over finite fields; so the atlas does not ask for it.
     added: '2026-12-24'
   - id: eval_mspin_split
     title: '$\operatorname{Spin}_4$ and $\operatorname{Spin}_8$ split'
@@ -18161,7 +18176,6 @@ families:
     base:
       id: perfect_field
       requires:
-        - infinite
         - char_ne_2
     level: sheaf
     group_kind: abelian
@@ -18171,7 +18185,7 @@ families:
     value:
       latex: \mathbf{K}^{\mathrm{ind}}_3
       plain: K^ind_3
-    statement: $\pi_2(G)\cong\mathbf{K}^{\mathrm{ind}}_3$ for $G=F_4,E_6,E_7,E_8$ over an infinite perfect field of characteristic $\neq2$.
+    statement: $\pi_2(G)\cong\mathbf{K}^{\mathrm{ind}}_3$ for $G=F_4,E_6,E_7,E_8$ over a perfect field of characteristic $\neq2$.
     sketch: 'For $H$ the derived group of a Levi subgroup $L$ of $G$, the torsor $G\to G/H$ is Zariski-locally trivial: $G\to G/L$ has a section over the big cell and $L=H\rtimes\mathbb{G}_m$. The quotients $F_4/\operatorname{Spin}_7$, $E_6/\operatorname{Spin}_{10}$, $E_7/\operatorname{Spin}_{12}$, $E_8/\operatorname{Spin}_{14}$ are $3$-connected, by a filtration by root subgroup orbits, so $\pi_2$ is that of the spin group.'
     techniques:
       - id: unstable_connectivity
@@ -18179,15 +18193,22 @@ families:
     citations:
       - ref: AsokHoyoisWendt2019Octonions
         locator: Corollary 3.4.3 and Lemma 3.2.1 (v1, pp. 20, 28)
-        note: π_2 of Spin_n, n ≥ 7, is K^ind_3 over an infinite field; its contractions vanish
+        note: π_2 of Spin_n, n ≥ 7, is K^ind_3 over a field; its contractions vanish
       - ref: AsokHoyoisWendt2018AffineIII
         locator: Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)
         note: A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)
+        note: affine representability for isotropic groups over every field, finite ones too
+      - ref: HogadiKulkarni2018
+        locator: Theorem 1.1 (arXiv v3)
+        note: the presentation lemma over finite fields, which Morel's results use
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Hoyois–Wendt, octonions (arXiv 1704.03657v1); Asok–Hoyois–Wendt III (arXiv v1). Used in the arXiv version, and not compared with a published one: Asok–Hoyois–Wendt III. The argument was written in one session and gone through step by step in another. The proof: `proofs/motivic-groups-proofs.md`.'
+      note: >-
+        The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Hoyois–Wendt, octonions (arXiv 1704.03657v1); Asok–Hoyois–Wendt III (arXiv v1). Used in the arXiv version, and not compared with a published one: Asok–Hoyois–Wendt III. The argument was written in one session and gone through step by step in another. The proof: `proofs/motivic-groups-proofs.md`. Finite fields (2026-12-31): the source asks for an infinite field through affine representability II, which III, Theorem 2.4, gives over every field, and through Morel, whose presentation lemma Hogadi and Kulkarni prove over finite fields; so the atlas does not ask for it.
     added: '2026-12-26'
   - id: mexc_pi2_contracted
     atlas: motivic_exceptional
@@ -18204,7 +18225,6 @@ families:
     base:
       id: perfect_field
       requires:
-        - infinite
         - char_ne_2
     level: sheaf
     group_kind: abelian
@@ -18222,15 +18242,22 @@ families:
     citations:
       - ref: AsokHoyoisWendt2019Octonions
         locator: Corollary 3.4.3 and Lemma 3.2.1 (v1, pp. 20, 28)
-        note: π_2 of Spin_n, n ≥ 7, is K^ind_3 over an infinite field; its contractions vanish
+        note: π_2 of Spin_n, n ≥ 7, is K^ind_3 over a field; its contractions vanish
       - ref: AsokHoyoisWendt2018AffineIII
         locator: Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)
         note: A¹-fibre sequences for Nisnevich-locally split torsors; F_4/Spin_9
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)
+        note: affine representability for isotropic groups over every field, finite ones too
+      - ref: HogadiKulkarni2018
+        locator: Theorem 1.1 (arXiv v3)
+        note: the presentation lemma over finite fields, which Morel's results use
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-26'
-      note: 'The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Hoyois–Wendt, octonions (arXiv 1704.03657v1); Asok–Hoyois–Wendt III (arXiv v1). Used in the arXiv version, and not compared with a published one: Asok–Hoyois–Wendt III. The argument was written in one session and gone through step by step in another. The proof: `proofs/motivic-groups-proofs.md`.'
+      note: >-
+        The statement is our own conclusion; no source states it for these fields. The cited statements (in general not their proofs) were read at their locators on 2026-12-26 in: Asok–Hoyois–Wendt, octonions (arXiv 1704.03657v1); Asok–Hoyois–Wendt III (arXiv v1). Used in the arXiv version, and not compared with a published one: Asok–Hoyois–Wendt III. The argument was written in one session and gone through step by step in another. The proof: `proofs/motivic-groups-proofs.md`. Finite fields (2026-12-31): the source asks for an infinite field through affine representability II, which III, Theorem 2.4, gives over every field, and through Morel, whose presentation lemma Hogadi and Kulkarni prove over finite fields; so the atlas does not ask for it.
     added: '2026-12-26'
   - id: mexc_e_pi3
     atlas: motivic_exceptional
@@ -18339,8 +18366,7 @@ families:
       b: 0
     base:
       id: perfect_field
-      requires:
-        - infinite
+      requires: []
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -18349,7 +18375,7 @@ families:
     value:
       latex: '\mathbf{H}^{@{3-i},2}'
       plain: 'Hsh^{@{3-i},2}'
-    statement: 'Over an infinite perfect field $\pi_i(E_n)\cong\mathbf{H}^{3-i,2}$, the sheaf of $H^{3-i}(-;\mathbb{Z}(2))$, for $i\leq6$ if $n=8$, for $i\leq4$ if $n=7$ and for $i\leq3$ if $n=6$: up to these degrees the map $E_n\to K(\mathbb{Z}(2),3)$ is an equivalence. For $i=1$, $2$ this is $\KM_2$ and $\mathbf{K}^{\mathrm{ind}}_3$. For $i\geq4$ the sheaf is uniquely divisible; whether $H^{j,2}$ is $0$ for $j\leq0$ is a case of the conjecture of Beilinson and Soulé. Classically $E_8\to K(\mathbb{Z},3)$ is an equivalence up to degree $14$.'
+    statement: 'Over a perfect field $\pi_i(E_n)\cong\mathbf{H}^{3-i,2}$, the sheaf of $H^{3-i}(-;\mathbb{Z}(2))$, for $i\leq6$ if $n=8$, for $i\leq4$ if $n=7$ and for $i\leq3$ if $n=6$: up to these degrees the map $E_n\to K(\mathbb{Z}(2),3)$ is an equivalence. For $i=1$, $2$ this is $\KM_2$ and $\mathbf{K}^{\mathrm{ind}}_3$. For $i\geq4$ the sheaf is uniquely divisible; whether $H^{j,2}$ is $0$ for $j\leq0$ is a case of the conjecture of Beilinson and Soulé. Classically $E_8\to K(\mathbb{Z},3)$ is an equivalence up to degree $14$.'
     sketch: 'The $\mathbb{G}_m$-loops on $G$ are the affine Grassmannian $\mathrm{Gr}_G$. Its low cells form a projective space $\mathbb{P}^r$, from a path of type $A_r$ in the affine Dynkin diagram, $r=6,4,3$ for $E_8$, $E_7$, $E_6$. So the fibre of $G\to K(\mathbb{Z}(2),3)$ has contraction $0$ up to degree $r$. A sheaf $\mathbf{M}$ with $\mathbf{M}_{-1}=0$ has no cohomology on $BG$ and on $K(\mathbb{Z}(2),4)$, so the fibre itself is $r$-connected. The proof: `proofs/motivic-groups-grassmannian.md`, §2 and §3.'
     techniques:
       - id: affine_grassmannians
@@ -18361,18 +18387,25 @@ families:
     citations:
       - ref: Bachmann2019AffineGrassmannians
         locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
-        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over a field'
       - ref: AsokBachmannHopkins2023
         locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
         note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
       - ref: AsokHoyoisWendt2018AffineIII
         locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
         note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)
+        note: affine representability for isotropic groups over every field, finite ones too
+      - ref: HogadiKulkarni2018
+        locator: Theorem 1.1 (arXiv v3)
+        note: the presentation lemma over finite fields, which Morel's results use
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-grassmannian.md`.'
+      note: >-
+        The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-grassmannian.md`. Finite fields (2026-12-31): Bachmann states Theorem 20 for an infinite field and says that this is only because of affine representability; III, Theorem 2.4, gives that over every field, so the atlas does not ask for it. His Proposition 19 also uses the Grothendieck–Serre conjecture, which over finite fields we take from his citation of Panin, not read.
     lean_weaker: 'It is only about $i\geq3$, not about $i=1$, $2$, where the text names the sheaf. It does not say that the sheaf is uniquely divisible for $i\geq4$, nor that the isomorphisms come from one map $E_n\to K(\mathbb{Z}(2),3)$.'
     added: '2026-12-27'
   - id: mexc_e_low_degrees_contracted
@@ -18390,8 +18423,7 @@ families:
       b: b
     base:
       id: perfect_field
-      requires:
-        - infinite
+      requires: []
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -18400,7 +18432,7 @@ families:
     value:
       latex: '0'
       plain: '0'
-    statement: 'Over an infinite perfect field $\pi_{i+b,b}(E_n)=0$ for $b\geq1$ and $3\leq i\leq6$ if $n=8$, $3\leq i\leq4$ if $n=7$, $i=3$ if $n=6$: the contraction of $\mathbf{H}^{3-i,2}$ is $\mathbf{H}^{2-i,1}=0$ (`mexc_e_low_degrees`).'
+    statement: 'Over a perfect field $\pi_{i+b,b}(E_n)=0$ for $b\geq1$ and $3\leq i\leq6$ if $n=8$, $3\leq i\leq4$ if $n=7$, $i=3$ if $n=6$: the contraction of $\mathbf{H}^{3-i,2}$ is $\mathbf{H}^{2-i,1}=0$ (`mexc_e_low_degrees`).'
     sketch: 'The $\mathbb{G}_m$-loops on $G$ are the affine Grassmannian $\mathrm{Gr}_G$. Its low cells form a projective space $\mathbb{P}^r$, from a path of type $A_r$ in the affine Dynkin diagram, $r=6,4,3$ for $E_8$, $E_7$, $E_6$. So the fibre of $G\to K(\mathbb{Z}(2),3)$ has contraction $0$ up to degree $r$. A sheaf $\mathbf{M}$ with $\mathbf{M}_{-1}=0$ has no cohomology on $BG$ and on $K(\mathbb{Z}(2),4)$, so the fibre itself is $r$-connected. The proof: `proofs/motivic-groups-grassmannian.md`, §2 and §3.'
     techniques:
       - id: affine_grassmannians
@@ -18412,18 +18444,25 @@ families:
     citations:
       - ref: Bachmann2019AffineGrassmannians
         locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
-        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over a field'
       - ref: AsokBachmannHopkins2023
         locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
         note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
       - ref: AsokHoyoisWendt2018AffineIII
         locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
         note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)
+        note: affine representability for isotropic groups over every field, finite ones too
+      - ref: HogadiKulkarni2018
+        locator: Theorem 1.1 (arXiv v3)
+        note: the presentation lemma over finite fields, which Morel's results use
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-grassmannian.md`.'
+      note: >-
+        The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-grassmannian.md`. Finite fields (2026-12-31): Bachmann states Theorem 20 for an infinite field and says that this is only because of affine representability; III, Theorem 2.4, gives that over every field, so the atlas does not ask for it. His Proposition 19 also uses the Grothendieck–Serre conjecture, which over finite fields we take from his citation of Panin, not read.
     added: '2026-12-27'
   - id: mexc_e7_pi5_contracted
     atlas: motivic_exceptional
@@ -18438,8 +18477,7 @@ families:
       b: b
     base:
       id: perfect_field
-      requires:
-        - infinite
+      requires: []
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -18448,7 +18486,7 @@ families:
     value:
       latex: '\KMW_{@{6-b}}'
       plain: 'K^MW_@{6-b}'
-    statement: 'Over an infinite perfect field $\pi_{5+b,b}(E_7)\cong\KMW_{6-b}$ for all $b\geq1$, that is $\GWsh$ for $b=6$ and $\W$ for $b\geq7$. In weight $6$ over $\mathbb{C}$ this is $\pi_{11}(E_7)=\mathbb{Z}$.'
+    statement: 'Over a perfect field $\pi_{5+b,b}(E_7)\cong\KMW_{6-b}$ for all $b\geq1$, that is $\GWsh$ for $b=6$ and $\W$ for $b\geq7$. In weight $6$ over $\mathbb{C}$ this is $\pi_{11}(E_7)=\mathbb{Z}$.'
     sketch: 'In the sequence of $E_7\to E_8\to E_8/E_7$ the quotient is $5$-connected with $\pi_6=\KMW_6$, and $\pi_i(E_8)=\mathbf{H}^{3-i,2}$ for $i\leq6$, a sheaf whose contraction is $0$. The proof: `proofs/motivic-groups-grassmannian.md`, §4.'
     techniques:
       - id: affine_grassmannians
@@ -18460,18 +18498,25 @@ families:
     citations:
       - ref: Bachmann2019AffineGrassmannians
         locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
-        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over a field'
       - ref: AsokBachmannHopkins2023
         locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
         note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
       - ref: AsokHoyoisWendt2018AffineIII
         locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
         note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)
+        note: affine representability for isotropic groups over every field, finite ones too
+      - ref: HogadiKulkarni2018
+        locator: Theorem 1.1 (arXiv v3)
+        note: the presentation lemma over finite fields, which Morel's results use
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-grassmannian.md`.'
+      note: >-
+        The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-grassmannian.md`. Finite fields (2026-12-31): Bachmann states Theorem 20 for an infinite field and says that this is only because of affine representability; III, Theorem 2.4, gives that over every field, so the atlas does not ask for it. His Proposition 19 also uses the Grothendieck–Serre conjecture, which over finite fields we take from his citation of Panin, not read.
     added: '2026-12-27'
   - id: mexc_e7_pi5_weight_6
     atlas: motivic_exceptional
@@ -18486,8 +18531,7 @@ families:
       b: b
     base:
       id: perfect_field
-      requires:
-        - infinite
+      requires: []
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -18496,7 +18540,7 @@ families:
     value:
       latex: '\GWsh'
       plain: 'GW'
-    statement: 'Over an infinite perfect field $\pi_{11,6}(E_7)\cong\KMW_0=\GWsh$. Over $\mathbb{C}$ it is $\pi_{11}(E_7)=\mathbb{Z}$.'
+    statement: 'Over a perfect field $\pi_{11,6}(E_7)\cong\KMW_0=\GWsh$. Over $\mathbb{C}$ it is $\pi_{11}(E_7)=\mathbb{Z}$.'
     sketch: 'In the sequence of $E_7\to E_8\to E_8/E_7$ the quotient is $5$-connected with $\pi_6=\KMW_6$, and $\pi_i(E_8)=\mathbf{H}^{3-i,2}$ for $i\leq6$, a sheaf whose contraction is $0$. The proof: `proofs/motivic-groups-grassmannian.md`, §4.'
     techniques:
       - id: affine_grassmannians
@@ -18508,18 +18552,25 @@ families:
     citations:
       - ref: Bachmann2019AffineGrassmannians
         locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
-        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over a field'
       - ref: AsokBachmannHopkins2023
         locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
         note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
       - ref: AsokHoyoisWendt2018AffineIII
         locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
         note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)
+        note: affine representability for isotropic groups over every field, finite ones too
+      - ref: HogadiKulkarni2018
+        locator: Theorem 1.1 (arXiv v3)
+        note: the presentation lemma over finite fields, which Morel's results use
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-grassmannian.md`.'
+      note: >-
+        The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-grassmannian.md`. Finite fields (2026-12-31): Bachmann states Theorem 20 for an infinite field and says that this is only because of affine representability; III, Theorem 2.4, gives that over every field, so the atlas does not ask for it. His Proposition 19 also uses the Grothendieck–Serre conjecture, which over finite fields we take from his citation of Panin, not read.
     added: '2026-12-27'
   - id: mexc_e7_pi5_high
     atlas: motivic_exceptional
@@ -18534,8 +18585,7 @@ families:
       b: b
     base:
       id: perfect_field
-      requires:
-        - infinite
+      requires: []
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -18544,7 +18594,7 @@ families:
     value:
       latex: '\W'
       plain: 'W'
-    statement: 'Over an infinite perfect field $\pi_{5+b,b}(E_7)\cong\KMW_{6-b}=\W$ for $b\geq7$.'
+    statement: 'Over a perfect field $\pi_{5+b,b}(E_7)\cong\KMW_{6-b}=\W$ for $b\geq7$.'
     sketch: 'In the sequence of $E_7\to E_8\to E_8/E_7$ the quotient is $5$-connected with $\pi_6=\KMW_6$, and $\pi_i(E_8)=\mathbf{H}^{3-i,2}$ for $i\leq6$, a sheaf whose contraction is $0$. The proof: `proofs/motivic-groups-grassmannian.md`, §4.'
     techniques:
       - id: affine_grassmannians
@@ -18556,18 +18606,25 @@ families:
     citations:
       - ref: Bachmann2019AffineGrassmannians
         locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
-        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over a field'
       - ref: AsokBachmannHopkins2023
         locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
         note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
       - ref: AsokHoyoisWendt2018AffineIII
         locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
         note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)
+        note: affine representability for isotropic groups over every field, finite ones too
+      - ref: HogadiKulkarni2018
+        locator: Theorem 1.1 (arXiv v3)
+        note: the presentation lemma over finite fields, which Morel's results use
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-grassmannian.md`.'
+      note: >-
+        The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-grassmannian.md`. Finite fields (2026-12-31): Bachmann states Theorem 20 for an infinite field and says that this is only because of affine representability; III, Theorem 2.4, gives that over every field, so the atlas does not ask for it. His Proposition 19 also uses the Grothendieck–Serre conjecture, which over finite fields we take from his citation of Panin, not read.
     added: '2026-12-27'
   - id: mexc_e7_pi5
     atlas: motivic_exceptional
@@ -18629,8 +18686,7 @@ families:
       b: b
     base:
       id: perfect_field
-      requires:
-        - infinite
+      requires: []
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -18639,7 +18695,7 @@ families:
     value:
       latex: '\KMW_{@{8-b}}'
       plain: 'K^MW_@{8-b}'
-    statement: 'Over an infinite perfect field $\pi_{7+b,b}(E_8)\cong\KMW_{8-b}$ for all $b\geq1$, that is $\GWsh$ for $b=8$ and $\W$ for $b\geq9$, outside the table. In weight $8$ over $\mathbb{C}$ this is $\pi_{15}(E_8)=\mathbb{Z}$.'
+    statement: 'Over a perfect field $\pi_{7+b,b}(E_8)\cong\KMW_{8-b}$ for all $b\geq1$, that is $\GWsh$ for $b=8$ and $\W$ for $b\geq9$, outside the table. In weight $8$ over $\mathbb{C}$ this is $\pi_{15}(E_8)=\mathbb{Z}$.'
     sketch: 'The fibre $E$ of $E_8\to K(\mathbb{Z}(2),3)$ is $6$-connected. The next cells of the affine Grassmannian of $E_8$ give $\pi_7(E)_{-1}=\KMW_7$: outside an open set equivalent to $\mathbb{P}^8$ there is one more cell of dimension $7$, whose first relation is a unit times the cell of $\mathbb{P}^1$. The proof: `proofs/motivic-groups-grassmannian.md`, §6.'
     techniques:
       - id: affine_grassmannians
@@ -18651,18 +18707,25 @@ families:
     citations:
       - ref: Bachmann2019AffineGrassmannians
         locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
-        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over a field'
       - ref: AsokBachmannHopkins2023
         locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
         note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
       - ref: AsokHoyoisWendt2018AffineIII
         locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
         note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)
+        note: affine representability for isotropic groups over every field, finite ones too
+      - ref: HogadiKulkarni2018
+        locator: Theorem 1.1 (arXiv v3)
+        note: the presentation lemma over finite fields, which Morel's results use
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-grassmannian.md`.'
+      note: >-
+        The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-grassmannian.md`. Finite fields (2026-12-31): Bachmann states Theorem 20 for an infinite field and says that this is only because of affine representability; III, Theorem 2.4, gives that over every field, so the atlas does not ask for it. His Proposition 19 also uses the Grothendieck–Serre conjecture, which over finite fields we take from his citation of Panin, not read.
     added: '2026-12-27'
   - id: mexc_e8_pi7_weight_8
     atlas: motivic_exceptional
@@ -18677,8 +18740,7 @@ families:
       b: b
     base:
       id: perfect_field
-      requires:
-        - infinite
+      requires: []
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -18687,7 +18749,7 @@ families:
     value:
       latex: '\GWsh'
       plain: 'GW'
-    statement: 'Over an infinite perfect field $\pi_{15,8}(E_8)\cong\KMW_0=\GWsh$. Over $\mathbb{C}$ it is $\pi_{15}(E_8)=\mathbb{Z}$. In weights $b\geq9$, outside the table, the sheaf is $\W$.'
+    statement: 'Over a perfect field $\pi_{15,8}(E_8)\cong\KMW_0=\GWsh$. Over $\mathbb{C}$ it is $\pi_{15}(E_8)=\mathbb{Z}$. In weights $b\geq9$, outside the table, the sheaf is $\W$.'
     sketch: 'The fibre $E$ of $E_8\to K(\mathbb{Z}(2),3)$ is $6$-connected. The next cells of the affine Grassmannian of $E_8$ give $\pi_7(E)_{-1}=\KMW_7$: outside an open set equivalent to $\mathbb{P}^8$ there is one more cell of dimension $7$, whose first relation is a unit times the cell of $\mathbb{P}^1$. The proof: `proofs/motivic-groups-grassmannian.md`, §6.'
     techniques:
       - id: affine_grassmannians
@@ -18699,18 +18761,25 @@ families:
     citations:
       - ref: Bachmann2019AffineGrassmannians
         locator: 'Theorem 20 (arXiv 1801.08471v3, p. 8)'
-        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over an infinite field'
+        note: 'Ω_{G_m}G ≃ Gr_G for isotropic reductive G over a field'
       - ref: AsokBachmannHopkins2023
         locator: 'Remark 3.3.9 and Example 3.3.8 (v3)'
         note: 'K(Z(n),2n) is built from S^{2n,n}, over a perfect field; a preprint'
       - ref: AsokHoyoisWendt2018AffineIII
         locator: 'Theorem 2.6, Lemma 2.9, Example 2.10 (arXiv 1807.03365v1)'
         note: 'A¹-fibre sequences for Nisnevich-locally split torsors'
+      - ref: AsokHoyoisWendt2018AffineIII
+        locator: Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)
+        note: affine representability for isotropic groups over every field, finite ones too
+      - ref: HogadiKulkarni2018
+        locator: Theorem 1.1 (arXiv v3)
+        note: the presentation lemma over finite fields, which Morel's results use
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-27'
-      note: 'The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-grassmannian.md`.'
+      note: >-
+        The statement is our own conclusion; no source states it. The cited statements (in general not their proofs) were read at their locators (arXiv versions; the published ones were not compared). The argument was written in one session of Claude and gone through step by step in another; no mathematician has read it. The proof: `proofs/motivic-groups-grassmannian.md`. Finite fields (2026-12-31): Bachmann states Theorem 20 for an infinite field and says that this is only because of affine representability; III, Theorem 2.4, gives that over every field, so the atlas does not ask for it. His Proposition 19 also uses the Grothendieck–Serre conjecture, which over finite fields we take from his citation of Panin, not read.
     added: '2026-12-27'
   - id: mexc_e7_pi6_low
     atlas: motivic_exceptional
@@ -35372,12 +35441,14 @@ families:
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 3.2 (v3, p. 11)'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
       - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. The field is perfect of characteristic $\neq2$ throughout the paper (p. 3).
+        Finite fields (2026-12-31): p. 3 of Asok–Fasel asks for an infinite field at several points, because Morel uses Gabber’s presentation lemma, and in Section 4. The statements used here are in Section 3; Hogadi and Kulkarni prove the lemma over finite fields, so no infinite field is asked.
     added: '2026-12-24'
   - id: msl_stable_milnor
     atlas: motivic_sl
@@ -35401,12 +35472,13 @@ families:
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
       - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'proof of Lemma 3.2.1 (v1, p. 20)', note: 'K^M_2 → K^Q_2 is an isomorphism (Matsumoto)'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
-        Read in the arXiv version named, in the text layer. 
+        Read in the arXiv version named, in the text layer. Finite fields (2026-12-31): p. 3 of Asok–Fasel asks for an infinite field at several points, because Morel uses Gabber’s presentation lemma, and in Section 4. The statements used here are in Section 3; Hogadi and Kulkarni prove the lemma over finite fields, so no infinite field is asked.
     added: '2026-12-24'
   - id: msl_stable_integers
     atlas: motivic_sl
@@ -35429,12 +35501,13 @@ families:
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 3.2 (v3, p. 11)'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
       - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
-        Read in the arXiv version named, in the text layer. 
+        Read in the arXiv version named, in the text layer. Finite fields (2026-12-31): p. 3 of Asok–Fasel asks for an infinite field at several points, because Morel uses Gabber’s presentation lemma, and in Section 4. The statements used here are in Section 3; Hogadi and Kulkarni prove the lemma over finite fields, so no infinite field is asked.
     added: '2026-12-24'
   - id: msl_first_unstable_even
     atlas: motivic_sl
@@ -35454,12 +35527,14 @@ families:
     techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 3.14 (v3, p. 20)', note: 'π_i(SL_n) is π_(i+1)(BSL_n), Lemma 3.1 (p. 10)'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. The source gives no extension class.
+        Finite fields (2026-12-31): p. 3 of Asok–Fasel asks for an infinite field at several points, because Morel uses Gabber’s presentation lemma, and in Section 4. The statements used here are in Section 3; Hogadi and Kulkarni prove the lemma over finite fields, so no infinite field is asked.
     lean_weaker: 'It has $\mathbf{T}_{n+1}$ only as a cokernel of a map of homotopy sheaves and does not say that this is the fibre product.'
     added: '2026-12-24'
   - id: msl_first_unstable_odd
@@ -35482,12 +35557,14 @@ families:
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 3.14 (v3, p. 20)', note: 'π_i(SL_n) is π_(i+1)(BSL_n), Lemma 3.1 (p. 10)'}
       - {ref: AsokFasel2014Spheres, locator: 'Corollary 3.11 (v3, p. 17)', note: 'K^M_n/(n−1)! → S_n is an isomorphism after m ≥ n − 2 contractions'}
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Remark 3.4.7 (v1, p. 29)', note: 'SL₃: the extension does not split'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. For $n>3$ no source read gives the extension class.
+        Finite fields (2026-12-31): p. 3 of Asok–Fasel asks for an infinite field at several points, because Morel uses Gabber’s presentation lemma, and in Section 4. The statements used here are in Section 3; Hogadi and Kulkarni prove the lemma over finite fields, so no infinite field is asked.
     lean_weaker: 'It has $\mathbf{S}_{n+1}$ only as a cokernel of a map of homotopy sheaves and does not say that this is a quotient of $\KM_{n+1}/n!$, nor that the sequence does not split for $n=3$.'
     added: '2026-12-24'
   - id: msl_first_unstable_even_contracted
@@ -35509,12 +35586,13 @@ families:
       - {id: contractions, role: contributory}
     citations:
       - {ref: AsokFasel2014Spheres, locator: 'Proposition 3.15 (v3, p. 20)', note: 'the j-fold contractions; printed for “nm ≥ 1”, read as m ≥ 1'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
-        Read in the arXiv version named, in the text layer. 
+        Read in the arXiv version named, in the text layer. Finite fields (2026-12-31): p. 3 of Asok–Fasel asks for an infinite field at several points, because Morel uses Gabber’s presentation lemma, and in Section 4. The statements used here are in Section 3; Hogadi and Kulkarni prove the lemma over finite fields, so no infinite field is asked.
     lean_weaker: 'It has $\mathbf{T}_{n+1}$ only as a cokernel of a map of homotopy sheaves and does not say that this is the fibre product.'
     added: '2026-12-24'
   - id: msl_first_unstable_odd_contracted
@@ -35536,12 +35614,13 @@ families:
       - {id: contractions, role: contributory}
     citations:
       - {ref: AsokFasel2014Spheres, locator: 'Proposition 3.15 (v3, p. 20)', note: 'the j-fold contractions; printed for “nm ≥ 1”, read as m ≥ 1'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
-        Read in the arXiv version named, in the text layer. 
+        Read in the arXiv version named, in the text layer. Finite fields (2026-12-31): p. 3 of Asok–Fasel asks for an infinite field at several points, because Morel uses Gabber’s presentation lemma, and in Section 4. The statements used here are in Section 3; Hogadi and Kulkarni prove the lemma over finite fields, so no infinite field is asked.
     lean_weaker: 'It has $\mathbf{S}_{n+1}$ only as a cokernel of a map of homotopy sheaves and does not say that this is a quotient of $\KM_{n+1}/n!$.'
     added: '2026-12-24'
   - id: msl_first_unstable_odd_milnor
@@ -35565,12 +35644,14 @@ families:
       - {ref: AsokFasel2014Spheres, locator: 'Proposition 3.15 (v3, p. 20)', note: 'the j-fold contractions; printed for “nm ≥ 1”, read as m ≥ 1'}
       - {ref: AsokFasel2014Spheres, locator: 'Corollary 3.11 (v3, p. 17)', note: 'K^M_n/(n−1)! → S_n is an isomorphism after m ≥ n − 2 contractions'}
       - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. The two statements are put together here.
+        Finite fields (2026-12-31): p. 3 of Asok–Fasel asks for an infinite field at several points, because Morel uses Gabber’s presentation lemma, and in Section 4. The statements used here are in Section 3; Hogadi and Kulkarni prove the lemma over finite fields, so no infinite field is asked.
     added: '2026-12-24'
   - id: msl_first_unstable_odd_factorial
     atlas: motivic_sl
@@ -35593,12 +35674,14 @@ families:
       - {ref: AsokFasel2014Spheres, locator: 'Proposition 3.15 (v3, p. 20)', note: 'the j-fold contractions; printed for “nm ≥ 1”, read as m ≥ 1'}
       - {ref: AsokFasel2014Spheres, locator: 'Corollary 3.11 (v3, p. 17)', note: 'K^M_n/(n−1)! → S_n is an isomorphism after m ≥ n − 2 contractions'}
       - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. The statements are put together here.
+        Finite fields (2026-12-31): p. 3 of Asok–Fasel asks for an infinite field at several points, because Morel uses Gabber’s presentation lemma, and in Section 4. The statements used here are in Section 3; Hogadi and Kulkarni prove the lemma over finite fields, so no infinite field is asked.
     added: '2026-12-24'
   - id: msl_unitary_z
     atlas: motivic_sl
@@ -35856,7 +35939,7 @@ families:
     where: b >= 2 and b <= 3
     target: {n: 2}
     source: {a: 2 + b, b: b}
-    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    base: {id: perfect_field, requires: [char_ne_2]}
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -35872,12 +35955,15 @@ families:
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Lemma 3.2.1 (v1, p. 20)', note: 'the contractions of K^ind_3 vanish'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
       - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+      - {ref: AsokHoyoisWendt2018AffineIII, locator: 'Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)', note: 'affine representability for isotropic groups over every field, finite ones too'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. Our step: contraction is exact, applied to the sequence of Theorem 3.4.6.
+        Finite fields (2026-12-31): the source asks for an infinite field through affine representability II, which III, Theorem 2.4, gives over every field, and through Morel, whose presentation lemma Hogadi and Kulkarni prove over finite fields; so the atlas does not ask for it.
     added: '2026-12-24'
   - id: mspin_pi1
     atlas: motivic_spin
@@ -35972,24 +36058,27 @@ families:
     where: n >= 7
     target: {n: n}
     source: {a: 2, b: 0}
-    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    base: {id: perfect_field, requires: [char_ne_2]}
     level: sheaf
     group_kind: abelian
     regime: unstable
     status: proved
     value: {latex: '\mathbf{K}^{\mathrm{ind}}_3', plain: 'K^ind_3'}
     statement: >-
-      $\pi_2^{\mathbb{A}^1}(\operatorname{Spin}_n)\cong\mathbf{K}^{\mathrm{ind}}_3$ for $n\geq7$ over an infinite field of characteristic $\neq2$, the quotient of $\mathbf{K}^{\mathrm{Q}}_3$ by $\KM_3$. The groups for $n\leq6$ are those of $\operatorname{SL}_2$, its square, $\operatorname{Sp}_4$ and $\operatorname{SL}_4$. The stable group is included.
+      $\pi_2^{\mathbb{A}^1}(\operatorname{Spin}_n)\cong\mathbf{K}^{\mathrm{ind}}_3$ for $n\geq7$ over a field of characteristic $\neq2$, the quotient of $\mathbf{K}^{\mathrm{Q}}_3$ by $\KM_3$. The groups for $n\leq6$ are those of $\operatorname{SL}_2$, its square, $\operatorname{Sp}_4$ and $\operatorname{SL}_4$. The stable group is included.
     techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Proposition 3.4.2 (v1, p. 25)', note: 'n = 7'}
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Corollary 3.4.3 (v1, p. 27)', note: 'stated for π₃ of the classifying space'}
+      - {ref: AsokHoyoisWendt2018AffineIII, locator: 'Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)', note: 'affine representability for isotropic groups over every field, finite ones too'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. The source allows every infinite field of characteristic $\neq2$; the base is perfect. The stable group is the union.
+        Finite fields (2026-12-31): the source asks for an infinite field through affine representability II, which III, Theorem 2.4, gives over every field, and through Morel, whose presentation lemma Hogadi and Kulkarni prove over finite fields; so the atlas does not ask for it.
     lean_weaker: 'It is about $\operatorname{Spin}_n$ for finite $n$, not about the stable group.'
     added: '2026-12-24'
   - id: mspin_stable
@@ -73679,23 +73768,26 @@ entries:
     title: '$\pi_2(G_2)$'
     target: {n: 2}
     source: {a: 2, b: 0}
-    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    base: {id: perfect_field, requires: [char_ne_2]}
     level: sheaf
     group_kind: abelian
     regime: unstable
     status: proved
     value: {latex: '\mathbf{S}_4/3\mathbin{.}\mathbf{K}^{\mathrm{ind}}_3', plain: "S_4/3 . K^ind_3", extension: {sub: '\mathbf{S}_4/3', quotient: '\mathbf{K}^{\mathrm{ind}}_3', split: unknown}}
     statement: >-
-      Over an infinite field of characteristic $\neq2$ there is a short exact sequence $0\to\mathbf{S}_4/3\to\pi_2^{\mathbb{A}^1}(G_2)\to\mathbf{K}^{\mathrm{ind}}_3\to0$, with an epimorphism $\KM_4/3\to\mathbf{S}_4/3$ that becomes an isomorphism after two contractions.
+      Over a field of characteristic $\neq2$ there is a short exact sequence $0\to\mathbf{S}_4/3\to\pi_2^{\mathbb{A}^1}(G_2)\to\mathbf{K}^{\mathrm{ind}}_3\to0$, with an epimorphism $\KM_4/3\to\mathbf{S}_4/3$ that becomes an isomorphism after two contractions.
     techniques: [{id: fibre_sequences, role: primary}]
     citations:
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Theorem 3.4.6 (v1, p. 28)', note: 'stated for π₃ of the classifying space'}
+      - {ref: AsokHoyoisWendt2018AffineIII, locator: 'Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)', note: 'affine representability for isotropic groups over every field, finite ones too'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. The source allows every infinite field of characteristic $\neq2$; the base is perfect.
+        Finite fields (2026-12-31): the source asks for an infinite field through affine representability II, which III, Theorem 2.4, gives over every field, and through Morel, whose presentation lemma Hogadi and Kulkarni prove over finite fields; so the atlas does not ask for it.
     lean: {status: none}
     lean_weaker: 'It has $\mathbf{S}_4$ only as a cokernel of a map of homotopy sheaves and leaves out the epimorphism $\KM_4/3\to\mathbf{S}_4/3$.'
     added: '2026-12-24'
@@ -73810,7 +73902,7 @@ entries:
     title: '$\pi_{3,1}(G_2)$'
     target: {n: 2}
     source: {a: 3, b: 1}
-    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    base: {id: perfect_field, requires: [char_ne_2]}
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -73826,12 +73918,15 @@ entries:
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Lemma 3.2.1 (v1, p. 20)', note: 'the contractions of K^ind_3 vanish'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
       - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+      - {ref: AsokHoyoisWendt2018AffineIII, locator: 'Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)', note: 'affine representability for isotropic groups over every field, finite ones too'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. Our step: contraction is exact, applied to the sequence of Theorem 3.4.6.
+        Finite fields (2026-12-31): the source asks for an infinite field through affine representability II, which III, Theorem 2.4, gives over every field, and through Morel, whose presentation lemma Hogadi and Kulkarni prove over finite fields; so the atlas does not ask for it.
     lean: {status: none}
     added: '2026-12-24'
   - id: mexc_g2_pi2_weight_1_rondigs
@@ -74157,7 +74252,7 @@ entries:
     title: '$\pi_{6,4}(G_2)=\mathbb{Z}/3$'
     target: {n: 2}
     source: {a: 6, b: 4}
-    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    base: {id: perfect_field, requires: [char_ne_2]}
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -74173,12 +74268,15 @@ entries:
       - {ref: AsokHoyoisWendt2019Octonions, locator: 'Lemma 3.2.1 (v1, p. 20)', note: 'the contractions of K^ind_3 vanish'}
       - {ref: AsokFasel2014Spheres, locator: 'Theorem 2.2 (v3, p. 7)', note: 'π_{i,j} is the j-fold contraction of π_i, after Morel'}
       - {ref: AsokFasel2014Spheres, locator: 'Lemma 2.7 and Remark 2.8 (v3, p. 9)', note: 'the contractions of K^M_n and K^Q_n; contraction is exact'}
+      - {ref: AsokHoyoisWendt2018AffineIII, locator: 'Theorems 2.4 and 2.5 (arXiv 1807.03365v1, pp. 4–5)', note: 'affine representability for isotropic groups over every field, finite ones too'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (arXiv v3)', note: 'the presentation lemma over finite fields, which Morel''s results use'}
     verification:
       level: citation_checked
       by: claude-opus-5-6
       date: '2026-12-24'
       note: >-
         Read in the arXiv version named, in the text layer. Theorem 3.4.9 states the group over a separably closed field; over the other fields it follows from Theorem 3.4.6 by contraction, our step.
+        Finite fields (2026-12-31): the source asks for an infinite field through affine representability II, which III, Theorem 2.4, gives over every field, and through Morel, whose presentation lemma Hogadi and Kulkarni prove over finite fields; so the atlas does not ask for it.
     lean: {status: none}
     added: '2026-12-24'
   - id: mexc_g2_pi4_integral_weight_3
@@ -79312,6 +79410,23 @@ problems:
         pp. 1 and 2 of arXiv v1 read on the page images.
     added: '2026-12-27'
 errata:
+  - id: ahw_2019_octonions_lemma_3_3_5_char_p
+    kind: gap
+    title: 'Asok–Hoyois–Wendt, octonions, Lemma 3.3.5: the generator in positive characteristic'
+    statement: >-
+      The lemma says that a certain bundle on $Q_6$ generates $\tilde K_0(Q_6)\cong\mathbb{Z}$. In characteristic $p>0$ the proof compares with $\ell$-adic realization for $\ell\neq p$, which shows only that the class is $\pm p^a$ times a generator.
+    sources:
+      - {ref: AsokHoyoisWendt2019Octonions, locator: 'proof of Lemma 3.3.5 (arXiv v1, pp. 23–24)', says: 'the top horizontal map must send a generator to a generator'}
+    resolution:
+      state: resolved
+      text: >-
+        The torsor is defined over $\mathbb{Z}[1/2]$, where $\tilde K_0(Q_6)\cong K_0(\mathbb{Z}[1/2])\cong\mathbb{Z}$, and base change to any field of characteristic $\neq2$ is an isomorphism. So the multiple is the same as over $\mathbb{C}$, namely $\pm1$. The lemma holds.
+      by:
+        - {ref: AsokHoyoisWendt2019Octonions, locator: 'proof of Lemma 3.3.5, the case of characteristic 0 (arXiv v1, p. 23)'}
+      basis: atlas
+    atlas_choice: 'The atlas uses the lemma as stated.'
+    verification: {level: citation_checked, by: claude-sonnet-5-6, date: '2026-12-31', note: 'Lemma 3.3.5 and its proof read in arXiv v1; the published version not compared. The gap was found by one reader and the repair checked by another session.'}
+    added: '2026-12-31'
   - id: kro_2020_zeta_sign
     kind: error
     title: 'Kylling–Röndigs–Østvær 2020: the sign of a zeta value'
