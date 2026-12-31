@@ -235,8 +235,31 @@ of the build before stating 1,864 and 5,100 classes.
 
 - **V6**, `simplicial_sphere_degree`: $\pi_{s,0}(S^{s,0})=\mathbb{Z}$. The other items on simplicial spheres are proved (`SphereContraction.lean`, `CircleContraction.lean`): the fibrant
   replacement $R$ of $S^s$ maps to the locally constant functions $C(-,K)$ into a Kan complex $K\simeq S^s$, injectively on homotopy groups, and over a connected scheme this is a
-  weak equivalence $R(V)\to K$. Open: from there to the sheaf $\pi_s(K)$ (S–M), and that $\pi_s(K)=\mathbb{Z}$, which needs $\pi_n(K)\cong\pi_n(\mathrm{Sing}|K|)$, not in TauCeti (L); for $s=1$
+  weak equivalence $R(V)\to K$. Open: from there to the sheaf $\pi_s(K)$ (S–M), and that $\pi_s(K)=\mathbb{Z}$, which needs $\pi_n(K)\cong\pi_n(\mathrm{Sing}|K|)$ (below); for $s=1$
   one can take $K=B\mathbb{Z}$.
+- **$\pi_n(K)\cong\pi_n|K|$ for a Kan complex $K$** (the route; nothing proved). The statement, for $\eta:K\to\mathrm{Sing}|K|$ the unit (typechecked with `sorry` at TauCeti `7e5df54`):
+  `Function.Bijective (KanComplex.π.map (n := n + 1) (sSetTopAdj.unit.app K) rfl)`, for every vertex. It is the same as `anodyneExtensions (sSetTopAdj.unit.app K)`
+  (`anodyneExtensions_iff_isWeakHomotopyEquivalence`; $\eta$ is mono and $\mathrm{Sing}|K|$ Kan).
+  **There already** (TauCeti; names and module headers read, proofs not): $\pi_{n+1}(\mathrm{Sing}X)\cong\pi_{n+1}X$ (`TopCat.toSSetPiEquivHomotopyGroup`), so the statement gives
+  $\pi_{n+1}K\cong\pi_{n+1}|K|$ at once; $\pi_0$ (`bijective_mapπ₀_unit`); the long exact sequence of a Kan fibration (`KanComplex/HomotopySequence`); $p$ is a Serre fibration if and only if
+  $\mathrm{Sing}\,p$ is a Kan fibration (`SerreFibration.lean`); $|X\times Y|\to|X|\times|Y|$ bijective, a homeomorphism if one is locally compact (`Realization/Prod`); Whitehead for Kan complexes;
+  anodyne maps and combinatorial weak equivalences realize to homotopy equivalences. **Not found** in mathlib or TauCeti (by search): the statement, minimal fibrations, $|p|$ for a Kan fibration $p$.
+  **Route (recommended): Quillen's theorem, $|p|$ is a Serre fibration, then loops.** Sizes are guesses.
+  1. $|p|$ is a Serre fibration if $p$ has the right lifting property against all monomorphisms (S, 60 to 100 lines). $p$ is a retract over $B$ of the projection
+     $B\times E\to B$; a map from a cube into $|B|\times|E|$ lands in finite subcomplexes, where `prodComparison` has a continuous inverse.
+  2. A Kan fibration has a minimal subfibration that is a deformation retract over the base, with $p=q\circ r$, $r$ as in 1 (missing, M–L, 500 to 700 lines).
+  3. A minimal fibration over $\Delta^n$ is a product (missing, M, about 300).
+  4. $|q|$ is a Serre fibration for minimal $q$: local triviality over the CW complex $|B|$ (missing, the hardest, 300 to 600).
+  5. The fibre: $|p^{-1}x|$ is the fibre of $|p|$ (missing, S, about 80: a point has one representative in the interior of a nondegenerate simplex).
+  6. Induction on $n$ over all Kan complexes: the path fibration $PK\to K$ with fibre $\Omega K$ (`Fun(Δ[1], K)`), $PK$ contractible; compare its sequence with that of
+     $\mathrm{Sing}|PK|\to\mathrm{Sing}|K|$, a Kan fibration by 4, whose fibre is $\mathrm{Sing}$ of the fibre; five lemma, with care for the pointed sets in degree 0 (S–M, 200 to 300).
+
+  About 1,500 to 2,100 lines in all. The mathematics of 2 to 4 is the textbook one (Gabriel–Zisman; Goerss–Jardine, chapter I), **recalled, not read**: read it first.
+  **First lemma: step 1.** It is independent of the rest, and 2 to 5 give a theorem TauCeti may want by itself; look there before starting.
+  **Alternatives.** (a) Simplicial approximation: deform every $(\Delta^n,\partial)\to(|K|,K)$ into $K$, with $K\to\mathrm{Ex}^\infty K$. In `openai/math` (local copy of selected files,
+  statements only) there is $\mathrm{Ex}^\infty$ (`SimplicialSet/KanQuillen.lean`, `weakEquiv_unit`), approximation into nerves of finite posets, and a reduction of the unit for all
+  simplicial sets to such posets through excision-like gluing; the theorem itself was not found. Several times longer. (b) Only what V6 needs: $s=1$ with $K=B\mathbb{Z}$. No shortcut
+  was found for $s\ge2$: taking $K=\mathrm{Sing}\,S^s$ needs the unit of the simplicial sphere, the same theorem.
 - **M5–M9**, packages for missing statements. M5, the completed sphere, exists by its universal property (D4); a construction as $\operatorname{holim}\mathbb{1}/\ell^n$ needs
   cofibres. What M6 (completed values), M7 (completed map rules) and M9 (`Hmot`) left is in §3.1; M8 (stabilization on sheaves of sets) is done. In `lean-track-plan.md` M5 and
   M6 meant the two points of D12.
