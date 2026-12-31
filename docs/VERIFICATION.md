@@ -1503,3 +1503,4 @@ Cell $\pi_{67}(S^{25})$ of `unstable_groups_stems_36_to_45_all_inputs` is remove
 ## Log, 2026-12-30 (Claude, Sonnet 5.6): generators over ℂ above stem 40
 
 No new statement was cited and no name transcribed. The drawer takes the names of `stable_elements_30_to_60` and `stable_elements_62_to_92` as they stand, and their identification with elements over ℂ is the rule `gheorghe_isaksen_tau_local_betti` with its reading recorded above. Highest weights above the line $2w=s+2$ are not determined.
+- 2026-12-31 (Claude, Opus 5.6): Behrens–Mahowald–Quigley, Theorem 1.2 (arXiv v4, p. 4), read on the rendered page, for the family `bmq_stems_with_image_in_tmf`; the groups of tmf and Adams's summands as recorded before. The bound is ours (`proofs/tmf-lower-bounds.md`).
