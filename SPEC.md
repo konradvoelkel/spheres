@@ -1223,6 +1223,8 @@ The tables of Ext, the bounds they give, and what may be concluded from them.
   $\mathrm{tmf}$, a hidden extension. Where no source gives one, the note says that we know only the Adams spectral sequence. Two notes follow one reason through the stems from 61 to 90, the brackets $\langle x,2,\theta_5\rangle$ and what $\mathrm{tmf}$ sees. A third, `two_primary_small_complexes_63_to_92`, says how the tables of Lin, Wang and Xu give brackets through complexes with few cells. `tests/test_two_primary_notes.py`
   compares every group and element in them with the atlas and with the groups of $\mathrm{tmf}$. From stem 81 on it also checks the stem of the brackets and products and the filtration of the products. An image of order $2^k$ in $\mathrm{tmf}$ is only used for a lower bound of the order.
 - **One copy.** The drawer of a cell and the page of Toda's table take their line of generators from the element tables.
+- **Over ℂ above the last stem of the element tables** there are no rows. Where $s>0$ and $2w\leq s+2$, realization is an isomorphism onto the classical stem completed at 2 (`gheorghe_isaksen_tau_local_betti`), and the drawer
+  shows the classical generators of 2-power order as what they lift to. Above that line the atlas has no group and shows nothing.
 
 ### 6.5 The unstable groups: generators
 

@@ -1499,3 +1499,7 @@ Cell $\pi_{67}(S^{25})$ of `unstable_groups_stems_36_to_45_all_inputs` is remove
 
 - **Hu, Kriz, Ormsby**, "Remarks on motivic homotopy theory over algebraically closed fields", preprint (not the journal pages): pp. 2–3, Theorems 1 and 3, rendered. Theorem 1 entered; its class $x\in\pi_{25,15}$ agrees with the $\mathbb{Z}/2$ the atlas already has. Theorem 3 (the image of the complex $J$) is not entered: which classes its image contains is a step that the paper does not write out.
 - **Isaksen, Kong, Li, Ruan, Zhu**, arXiv 2504.14383v2: p. 22 (Proposition 4.5, Theorem 4.7) and p. 24 (Table 3, Theorem 4.11), rendered. Not read: Propositions 7.5, 7.8, 7.26 and the computer data they rest on. The proofs were not checked. Table 3 also gives the $\eta$-submodules on $\eta_{j+4}$, $j\geq2$, on $[g^{2k}i_1]$ and on $[g^{4k}\Delta_1h_1^2i_1]$; they have no cell in the window and are not entered.
+
+## Log, 2026-12-30 (Claude, Sonnet 5.6): generators over ℂ above stem 40
+
+No new statement was cited and no name transcribed. The drawer takes the names of `stable_elements_30_to_60` and `stable_elements_62_to_92` as they stand, and their identification with elements over ℂ is the rule `gheorghe_isaksen_tau_local_betti` with its reading recorded above. Highest weights above the line $2w=s+2$ are not determined.
