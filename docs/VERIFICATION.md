@@ -1513,3 +1513,12 @@ Cell $\pi_{67}(S^{25})$ of `unstable_groups_stems_36_to_45_all_inputs` is remove
 
 No new statement was cited and no name transcribed. The drawer takes the names of `stable_elements_30_to_60` and `stable_elements_62_to_92` as they stand, and their identification with elements over ℂ is the rule `gheorghe_isaksen_tau_local_betti` with its reading recorded above. Highest weights above the line $2w=s+2$ are not determined.
 - 2026-12-31 (Claude, Opus 5.6): Behrens–Mahowald–Quigley, Theorem 1.2 (arXiv v4, p. 4), read on the rendered page, for the family `bmq_stems_with_image_in_tmf`; the groups of tmf and Adams's summands as recorded before. The bound is ours (`proofs/tmf-lower-bounds.md`).
+
+## Log, 2026-12-31 (Claude, Sonnet 5.6): G_2 in degrees 24 and 27, F_4 in degrees 24 to 28
+
+Read in the text layer of arXiv:2610.28447v4: the display of π_24(Spin(7)) after Proposition 9.3.1, Proposition 12.2.5, (15.11), Lemmas 7.1.5, 10.3.3 and 10.3.4, (10.13), (10.15), the proof of Proposition 10.5.2, Lemma 11.2.3 and Proposition 13.3.11, and π_24(S^6) with its boundary in chapter 8. The arguments are in [`proofs/exceptional-g2-f4-above-23.md`](../proofs/exceptional-g2-f4-above-23.md), with a second reader. Toda's and Mimura's originals were not reopened.
+
+## Log, 2026-12-31 (Claude): the proofs of Kachi's paper on $E_6$, $E_7$, $E_8$
+
+`KachiNagoya1968`, all of pp. 109–139 on page images, mostly at 90 dpi, by a second instance. §4 (Propositions 4.1, 4.4, 4.7) gives the entered groups of $E_6$ to degree 22, $E_7$ to 25, $E_8$ to 28; no wrong group found, and the erratum `kachi_1968_e7_degree_23` is right. Only followed, not redone: the Serre spectral sequences. Not checked: the quoted inputs (Toda, Mimura, Araki–Shikata) against their sources. In degree 17 of $E_6$ the paper gives $0\to\mathbb{Z}\to\pi_{17}\to\mathbb{Z}/2\to0$ and states $\mathbb{Z}+\mathbb{Z}/2$ without argument; the splitting: for a lift $y$ of $\tilde\eta\circ\eta$, $2y$ lies in the image of a bracket which contains $i_*\{\nu_9^2,\eta,2\iota\}$, and the torsion of $i_*\pi_{17}(S^9)$ is hit by the boundary (table (4.21)), so $y$ can be chosen of order 2. That argument is ours and was not read a second time.
+

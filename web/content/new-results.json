@@ -220,7 +220,7 @@
       "title": "Classical and exceptional groups",
       "items": [
         "g2_degree_25",
-        "g2_degrees_26_28_integral",
+        "g2_degrees_26_28_integral", "g2_degrees_24_27_from_spin7", "f4_degrees_24_to_28",
         "e6_integral_from_primary_parts",
         "e7_integral_from_primary_parts",
         "e8_integral_from_primary_parts",

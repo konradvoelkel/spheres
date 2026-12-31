@@ -6611,4 +6611,64 @@ theorem mimura_nishida_toda_1977_e8_p_geq_7.n8_i74 :
   sorry
 -- ATLAS-STUB-END: mimura_nishida_toda_1977_e8_p_geq_7.n8_i74
 
+-- ATLAS-STUB-BEGIN: f4_degrees_24_to_28.n4_i24  sha256:f91832e98ef39234
+/-- Atlas table cell `f4_degrees_24_to_28.n4_i24`: $`\pi_i(F_4)` for $`i=24,25,27,28`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/f4_degrees_24_to_28/). -/
+theorem f4_degrees_24_to_28.n4_i24 :
+    Nonempty (Additive (F4Pi 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: f4_degrees_24_to_28.n4_i24
+
+-- ATLAS-STUB-BEGIN: f4_degrees_24_to_28.n4_i25  sha256:eb4b0f5e9b710be7
+/-- Atlas table cell `f4_degrees_24_to_28.n4_i25`: $`\pi_i(F_4)` for $`i=24,25,27,28`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/f4_degrees_24_to_28/). -/
+theorem f4_degrees_24_to_28.n4_i25 :
+    Nonempty (Additive (F4Pi 25) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: f4_degrees_24_to_28.n4_i25
+
+-- ATLAS-STUB-BEGIN: f4_degrees_24_to_28.n4_i27  sha256:22ceca8ab9effc4a
+/-- Atlas table cell `f4_degrees_24_to_28.n4_i27`: $`\pi_i(F_4)` for $`i=24,25,27,28`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/f4_degrees_24_to_28/). -/
+theorem f4_degrees_24_to_28.n4_i27 :
+    Nonempty (Additive (F4Pi 27) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: f4_degrees_24_to_28.n4_i27
+
+-- ATLAS-STUB-BEGIN: f4_degrees_24_to_28.n4_i28  sha256:0cefa4a67b2bd840
+/-- Atlas table cell `f4_degrees_24_to_28.n4_i28`: $`\pi_i(F_4)` for $`i=24,25,27,28`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + Z/3. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/f4_degrees_24_to_28/). -/
+theorem f4_degrees_24_to_28.n4_i28 :
+    Nonempty (Additive (F4Pi 28) ≃+ ZMod 6 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: f4_degrees_24_to_28.n4_i28
+
+-- ATLAS-STUB-BEGIN: g2_degrees_24_27_from_spin7.n2_i24  sha256:b6857510355d9b06
+/-- Atlas table cell `g2_degrees_24_27_from_spin7.n2_i24`: $`\pi_{24}(G_2)` and $`\pi_{27}(G_2)`, from $`\operatorname{Spin}(7)`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^2. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/g2_degrees_24_27_from_spin7/). -/
+theorem g2_degrees_24_27_from_spin7.n2_i24 :
+    Nonempty (Additive (G2Pi 24) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: g2_degrees_24_27_from_spin7.n2_i24
+
+-- ATLAS-STUB-BEGIN: g2_degrees_24_27_from_spin7.n2_i27  sha256:270a31ca20776419
+/-- Atlas table cell `g2_degrees_24_27_from_spin7.n2_i27`: $`\pi_{24}(G_2)` and $`\pi_{27}(G_2)`, from $`\operatorname{Spin}(7)`.
+Status `proved`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: Z/6. See [the atlas](https://spheres.konradvoelkel.com/classical-exceptional/t/g2_degrees_24_27_from_spin7/). -/
+theorem g2_degrees_24_27_from_spin7.n2_i27 :
+    Nonempty (Additive (G2Pi 27) ≃+ ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: g2_degrees_24_27_from_spin7.n2_i27
+
 end AtlasOfSpheres.Exceptional
