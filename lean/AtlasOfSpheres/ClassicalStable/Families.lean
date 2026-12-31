@@ -152,4 +152,14 @@ theorem davies_144_periodic_3_primary (m j : ℤ) (h : j ≥ 0 ∧ (m = 10 ∨ m
   sorry
 -- ATLAS-STUB-END: davies_144_periodic_3_primary
 
+-- ATLAS-STUB-BEGIN: bmq_stems_with_image_in_tmf  sha256:49b5314fd9724751
+/-- Atlas family `bmq_stems_with_image_in_tmf`: Stems with a nonzero image in $`\mathrm{tmf}` at 2, from stem 91 on (Behrens–Mahowald–Quigley).
+Status `open_unknown`; verification `citation_checked`; base spaces (integral) (requires: none).
+Value: ? (nonzero). See [the atlas](https://spheres.konradvoelkel.com/classical-stable/f/bmq_stems_with_image_in_tmf/). -/
+theorem bmq_stems_with_image_in_tmf (n : ℤ) (h : n ≥ 91 ∧ (n % 192 = 1 ∨ n % 192 = 2 ∨ n % 192 = 6 ∨ n % 192 = 8 ∨ n % 192 = 9 ∨ n % 192 = 10 ∨ n % 192 = 14 ∨ n % 192 = 15 ∨ n % 192 = 17 ∨ n % 192 = 18 ∨ n % 192 = 20 ∨ n % 192 = 21 ∨ n % 192 = 22 ∨ n % 192 = 25 ∨ n % 192 = 26 ∨ n % 192 = 28 ∨ n % 192 = 32 ∨ n % 192 = 33 ∨ n % 192 = 34 ∨ n % 192 = 35 ∨ n % 192 = 39 ∨ n % 192 = 40 ∨ n % 192 = 41 ∨ n % 192 = 42 ∨ n % 192 = 45 ∨ n % 192 = 46 ∨ n % 192 = 49 ∨ n % 192 = 50 ∨ n % 192 = 52 ∨ n % 192 = 53 ∨ n % 192 = 54 ∨ n % 192 = 57 ∨ n % 192 = 58 ∨ n % 192 = 59 ∨ n % 192 = 60 ∨ n % 192 = 65 ∨ n % 192 = 66 ∨ n % 192 = 68 ∨ n % 192 = 70 ∨ n % 192 = 73 ∨ n % 192 = 74 ∨ n % 192 = 80 ∨ n % 192 = 81 ∨ n % 192 = 82 ∨ n % 192 = 85 ∨ n % 192 = 89 ∨ n % 192 = 90 ∨ n % 192 = 97 ∨ n % 192 = 98 ∨ n % 192 = 100 ∨ n % 192 = 102 ∨ n % 192 = 104 ∨ n % 192 = 105 ∨ n % 192 = 106 ∨ n % 192 = 110 ∨ n % 192 = 111 ∨ n % 192 = 113 ∨ n % 192 = 114 ∨ n % 192 = 116 ∨ n % 192 = 117 ∨ n % 192 = 118 ∨ n % 192 = 121 ∨ n % 192 = 122 ∨ n % 192 = 124 ∨ n % 192 = 125 ∨ n % 192 = 128 ∨ n % 192 = 129 ∨ n % 192 = 130 ∨ n % 192 = 131 ∨ n % 192 = 135 ∨ n % 192 = 136 ∨ n % 192 = 137 ∨ n % 192 = 138 ∨ n % 192 = 142 ∨ n % 192 = 145 ∨ n % 192 = 146 ∨ n % 192 = 148 ∨ n % 192 = 149 ∨ n % 192 = 150 ∨ n % 192 = 153 ∨ n % 192 = 154 ∨ n % 192 = 155 ∨ n % 192 = 156 ∨ n % 192 = 161 ∨ n % 192 = 162 ∨ n % 192 = 164 ∨ n % 192 = 169 ∨ n % 192 = 170 ∨ n % 192 = 177 ∨ n % 192 = 178 ∨ n % 192 = 185 ∨ n % 192 = 186)) :
+    Nontrivial (StableStem n) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bmq_stems_with_image_in_tmf
+
 end AtlasOfSpheres.ClassicalStable

@@ -131,7 +131,7 @@ These are the $K(n)$-local groups. The case $n=p=2$ is later work by others and 
 
 **Where.** Behrens–Mahowald–Quigley, *The 2-primary Hurewicz image of tmf*, Theorem 1.2, p. 4 (read).
 
-**In the atlas.** We cite the paper for a figure and in the history. With the 192-periodicity of $\pi_*tmf$ the theorem bounds the stable stems from below in infinitely many degrees. It would also support the entry on the family of $\bar\kappa$ of order 8, which
+**In the atlas.** We cite the paper for a figure and in the history, for the degrees below 192 in the rules of the unit map, and since 2026-12-31 for lower bounds on the stems (`proofs/tmf-lower-bounds.md`). It would also support the entry on the family of $\bar\kappa$ of order 8, which
 rests on a sketch of 1998; that $\Delta^{8j}\bar\kappa$ has order 8 in $\pi_*tmf$ needs its own source.
 
 ### 2.7 Eilenberg–MacLane spectra are Thom spectra (theorem)
