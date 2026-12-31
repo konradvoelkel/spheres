@@ -3,6 +3,23 @@ import { test, expect } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import { FIRST_SCREEN, LIVE, ONLY_CHROMIUM, watch } from "./common.mjs";
 
+test("the grid's box keeps its height while the data are fetched", async ({ page }) => {
+  let release;
+  const held = new Promise((r) => (release = r));
+  await page.route(/\/classical-unstable\.[0-9a-f]+\.js$/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  const fetched = page.waitForRequest(/\/classical-unstable\.[0-9a-f]+\.js$/);
+  await page.goto("/classical-unstable/", { waitUntil: "commit" });
+  await fetched;
+  const height = () => page.locator(".gridwrap").evaluate((e) => e.getBoundingClientRect().height);
+  expect(await height()).toBeGreaterThan(200);
+  release();
+  await expect(page.locator("html[data-grid=ready]")).toBeAttached();
+  expect(await height()).toBeGreaterThan(200);
+});
+
 test("home opens on the classical unstable atlas and lists every atlas", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/");

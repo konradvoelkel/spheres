@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Pages move less while they load:** the grid no longer collapses while its data are fetched; on a wide screen the home page and the unstable classical grid now stay nearly still (2026-12-31).
 - **Tables on a phone:** where a table scrolls sideways its first column stays in view, and the cards of values and open cells no longer scroll (2026-12-31).
 - **[Elsewhere](https://spheres.konradvoelkel.com/lean/elsewhere/) read again:** TauCeti now has the James theorem, the James–Hopf splitting and Freudenthal's suspension theorem (2026-12-31).
 - **Fonts preloaded:** three at most on a page, not five, and the layout shifts less while they load; the style sheet has no rule on `*` any more, the elements are named (2026-12-31).

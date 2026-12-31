@@ -60,6 +60,10 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 - [ ] A test with a real screen reader and a real phone: the badges' texts (`reach.js`), the open drawer, the hidden TeX marks (`u.tx`,
   `font-size: 0`), Windows' high contrast (so far only Chromium's emulation).
+- [ ] Text still moves when the text font arrives, at the widths where one line break differs from the reader's system font:
+  layout shift above 0.1 on the motivic stable grid at 390 px (0.18) and 768 px (0.105), a stem page at 768 px (0.19) and
+  the unstable classical grid at 360 px (0.12). A local fallback face scaled to Noto Sans made it worse on a machine whose
+  system font is Noto Sans; try on Windows and Android before deciding.
 
 ## M12 — Submissions
 

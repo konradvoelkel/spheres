@@ -1764,6 +1764,9 @@ offered only on atlases with a base that fixes its characteristic. In a view oth
   - A filter or an address of a cell that is not here yet loads the steps it needs. A file that does not load is named where its content would stand; the rest of the page goes on.
   - Modules and not JSON: while the write path is off, the server's CSP says `connect-src 'none'`, and `import()` needs only `script-src 'self'`.
 - **What the drawer copies in a module of its own**, `…-cards.<hash>.js` (`data-cards`): the statements, notes and corrections of the page's cells as templates. It loads when the first cell is opened. If it does not load, the drawer has the value, its source and the link to the entry's page.
+- **The grid's box becomes a map** only when its data are there, in the task that draws it (`explorer.js`): a mounted map that
+  is not yet drawn has no height, and the page below it jumped. The table gets new boxes then, so that its way to its place in
+  the map is not a layout shift.
 - **Files kept for good** (`web/site/assets.mjs`). The scripts and the style sheet are in `assets/data/site.<hash>/`, the fonts and KaTeX's style sheet in `assets/data/fonts.<hash>/`. The server lets a browser keep everything below
   `/assets/data/` without asking again, so a second page loads none of them. `/assets/style.css` stays for the pages of the submission service. A deploy sends the new files before the pages and removes the old ones last.
 - **Long tables** (more than 40 rows, `tablewrap long`) are laid out when they come near the screen (`content-visibility`), not in print.
