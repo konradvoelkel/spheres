@@ -602,8 +602,10 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `LineHomotopy.lean` | Homotopies along `𝔸¹` between maps of presheaves of points: A¹-homotopic maps are A¹-equivalences together, and deformation retracts along `𝔸¹` are A¹-equivalences; no hypothesis |
 | `LocalBijection.lean` | The hypothesis `NisnevichLocal S` (a Nisnevich-locally bijective map of presheaves of sets is an A¹-equivalence), not proved, and the gluing theorem that follows from it for squares that are locally pushouts |
 | `NisnevichCover.lean` | Sieves that are Nisnevich covers because of opens where a function is invertible and an étale algebra with a point over the residue field at the other points |
+| `LocalOnBase.lean` | From the hypothesis `NisnevichLocal S`: a map of presheaves of points over a base is an A¹-equivalence if it is one over the parts of finitely many opens that cover the base |
 | `PlanePoints.lean` | Presheaves of points of the plane in symplectic coordinates and of its chart at the locus `n = 0`; base change of the coordinates |
 | `PlanePushout.lean` | The plane is, locally for the Nisnevich topology, the pushout of its locus `n ≠ 0` and the chart at `n = 0`; over every base scheme, no hypothesis |
+| `PlaneBundle.lean` | The bundle over the quaternionic plane that contains the chart: a second locally cocartesian square, and the contractions to the zero section, from a general scaling principle for presheaves of points |
 | `SplitCayleyPlane.lean` | The points of `OP² = F₄/Spin₉` over a commutative ring, on TauCeti's split octonions and Albert algebra: rank one and trace one (the idempotents, where `2` is invertible), the charts, the line `Z` as the quadric `Q₈`, the closed `𝔸⁸` called `A` and its complement `U` |
 | `SplitCayleyPlaneLines.lean` | Over every field every point of `U = OP² ∖ A` is joined to `Z` by affine lines in `U`, by explicit paths |
 | `SplitCayleyPlaneSpaces.lean` | `OP²`, `Z`, `U`, `Q_{2n}` as pointed motivic spaces; isomorphism in the A¹-homotopy category, reduced mapping cones and their invariance under A¹-equivalences |
