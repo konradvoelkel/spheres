@@ -49,7 +49,8 @@ def test_the_groups_are_on_the_page() -> None:
 
 
 def test_the_baer_groups_that_are_worked_out() -> None:
-    """The class 2 cells of this group are those of S^2 and S^3, which Table 4.2 of 1967 does not have."""
+    """Class 2 here: S^2 and S^3, which Table 4.2 of 1967 does not have, and pi_38, pi_39 of S^4, which are sums
+    of a group of S^3 and a published one of S^7."""
     group = next(g for g in GROUPS if g["key"] == "baer")
     atlas = yaml.load(
         (ROOT / "data" / "atlas.yaml").read_text(), Loader=yaml.CSafeLoader
@@ -61,6 +62,7 @@ def test_the_baer_groups_that_are_worked_out() -> None:
         if i in tables
         for c in tables[i]["cells"]
         if c["target"]["n"] in (2, 3)
+        or (c["target"]["n"], c["source"]["i"]) in ((4, 38), (4, 39))
     }
     assert len(cells) == group["worked"]
 

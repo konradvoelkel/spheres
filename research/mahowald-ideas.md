@@ -156,11 +156,11 @@ Compared on 2026-12-27 with our 2-primary groups in the stems 33 to 40, $n\geq12
 
 **The memoir states most of them.** Tables 4.3 and 4.4 (pp. 10–11) give $\pi_{2n+k}(S^n)$ at 2 for $n\geq40$: in general $\pi^s_{n+k}\oplus\pi_{n+k+1}(P_n)$, where the second summand stands in Table 4.1 (row $k+1$, column $n$ mod 16). Table 4.3 is for stems $s=n+k$ with $s-i$ not a power of 2, where $i$ is the residue of $s$ mod 16 from $-1$ to $14$. Table 4.4 is for $s=2^j+i$: there one stable class (near $h_1h_j$, $h_1^2h_j$, $h_2^2h_j$) is taken out of $\pi^s_s$, or its image $I_n$ out of $\pi_{s+1}(P_n)$, or both. The stable stems to 89 were not known in 1967. So the memoir determines these groups once today's stable stems are put in; it does not print them. It prints the groups only in Table 4.2, to stem 40.
 
-The six items with our groups (`near_stable_groups_stems_35_87` and the five `metastable_groups_*`) have 463 cells. In 423 of them $n\geq40$ (or more) and $k=s-n$ is inside the range that the two tables draw:
+The six items with our groups (`near_stable_groups_stems_35_87` and the five `metastable_groups_*`) have 467 cells. In 427 of them $n\geq40$ (or more) and $k=s-n$ is inside the range that the two tables draw:
 
 | Cells | Compared with the memoir |
 |---|---|
-| 380 | the same group |
+| 384 | the same group |
 | 17 | Table 4.1 has one of its letters $A$, $B$ there; what is printed beside it agrees, the letter was not evaluated |
 | 23 | the same order, another group |
 | 3 | another order |
@@ -176,7 +176,7 @@ Of the other 40 cells ($n<40$, or $k$ beyond the printed range), Table 4.2 has s
 - $\pi_{94}(S^{40})$, $\pi_{158}(S^{72})$: Table 4.1 at $k=15$, $n\equiv8$ has $\mathbb{Z}/32\oplus\mathbb{Z}/16$ for $\mathbb{Z}/64\oplus\mathbb{Z}/8$ (`mahowald_1967_table_4_1_k15_n8`; for all $n\equiv8$ mod 16 from the program of `proofs/stunted-projective-groups.md`, step 28, which computes $P_{n+32}$ from the same Ext). Step 5 of `proofs/stunted-projective-groups.md` does not give this alone: the image of $\sigma$ on the cell $n+8$ is not all that it needs.
 - The other 9 of the 23 are places of Table 4.1 that the atlas had corrected or disputed before.
 
-**What this means for the items.** For 380 cells our part is to put in later stable stems and, in stems 62 to 66, to settle extensions; the splitting itself is in the memoir, stated without detailed proof. The items' statements and the page on new results should say so.
+**What this means for the items.** For 384 cells our part is to put in later stable stems and, in stems 62 to 66, to settle extensions; the splitting itself is in the memoir, stated without detailed proof. The items' statements and the page on new results should say so.
 
 Read on rendered pages of a scan; a second instance, without our groups, read the captions, the ranges of Tables 4.3 and 4.4 and the disputed entries of Table 4.1 again. The ends of the ranges in Tables 4.3 and 4.4 are vertical lines between column labels, so the last $k$ of a range can be off by one. Chapter V, where the propositions behind the two tables stand, was not read.
 

@@ -194,7 +194,7 @@ const vars = {
   whole_n: n("whole"),
   orders_n: n("orders"),
   near_n: n("near"),
-  near_stems: "35 to 89",
+  near_stems: "38 to 87",
   theta_n: fmtN(count(item("metastable_groups_stems_61_67"))),
   three_n: n("three"),
   split_n: count(item("metastable_groups_by_splitting")),
