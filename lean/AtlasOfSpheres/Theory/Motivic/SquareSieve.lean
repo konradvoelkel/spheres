@@ -8,8 +8,8 @@ import AtlasOfSpheres.Theory.Motivic.LocalBijection
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-A sieve `T` on a scheme `X` of the site is *good* (`GoodSieve`) if the inclusion `T ⟶ y X` and all its
-base changes to representable presheaves are A¹-equivalences.
+A sieve `T` on a scheme `X` of the site is *good* (`GoodSieve`) if the inclusion `T ⟶ y X` and all
+its base changes to representable presheaves are A¹-equivalences.
 
 * `repEquiv_squareMap`: for a distinguished square `U ⟶ X ⟵ V` the map `y U ∪_{y W} y V ⟶ y X` and
   its base changes are A¹-equivalences.

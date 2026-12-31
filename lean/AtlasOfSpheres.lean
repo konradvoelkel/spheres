@@ -89,6 +89,15 @@ import AtlasOfSpheres.Theory.Motivic.LinePoints
 import AtlasOfSpheres.Theory.Motivic.OctonionicLine
 import AtlasOfSpheres.Theory.Motivic.HomotopyExcision
 import AtlasOfSpheres.Theory.Motivic.PoleCell
+import AtlasOfSpheres.Theory.Motivic.EtaleExcision
+import AtlasOfSpheres.Theory.Motivic.SequentialUnion
+import AtlasOfSpheres.Theory.Motivic.A1Closure
+import AtlasOfSpheres.Theory.Motivic.Exhaustion
+import AtlasOfSpheres.Theory.Motivic.Resolution
+import AtlasOfSpheres.Theory.Motivic.RepDescent
+import AtlasOfSpheres.Theory.Motivic.SquareSieve
+import AtlasOfSpheres.Theory.Motivic.NisnevichPoint
+import AtlasOfSpheres.Theory.Motivic.NisnevichSieves
 import AtlasOfSpheres.Theory.Motivic.OctonionicPlaneCells
 import AtlasOfSpheres.Theory.Conditional.OP2Cells
 import AtlasOfSpheres.Theory.Conditional.FilteredGroups

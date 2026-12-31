@@ -83,7 +83,8 @@ lemma exists_smallDistSquare_iso' (D : SmFtSite.DistSquare S) :
     obtain ⟨w, rfl⟩ := x.hom.hom.left.surjective z
     obtain ⟨t, ht, uniq⟩ := D.Q.existsUnique_p_eq w (out w hz)
     obtain ⟨t₀, rfl⟩ := hvs t
-    exact ⟨t₀, (hpt t₀).trans (congrArg _ ht), fun t' h' ↦ hvi (uniq _ (hx ((hpt t').symm.trans h')))⟩
+    exact ⟨t₀, (hpt t₀).trans (congrArg _ ht),
+      fun t' h' ↦ hvi (uniq _ (hx ((hpt t').symm.trans h')))⟩
   have h₂ : ∀ t, p₀.hom.left t ∉ Set.range O.ι → IsIso (p₀.hom.left.residueFieldMap t) := by
     intro t ht
     have := D.Q.isIso_residueFieldMap_p (v.inv.hom.left t) (out _ ht)
@@ -158,7 +159,8 @@ theorem isA1Equiv_of_isPushout_etaleSquare (D : SmFtSite.DistSquare S) {P : SPsh
 theorem isA1Equiv_initial_empty : IsA1Equiv (initial.to ((rep S).obj (SmFtSite.empty S))) := by
   have h : (motivicJ S).rlp.llp (mapCylι (initial.to ((rep S).obj (SmFtSite.empty S)))) := by
     intro X Y p hp
-    have gen : HasLiftingProperty (SPsh.gen (SmallGenIndex.empty 0 : SmallGenIndex S).toGenIndex).hom
+    have gen : HasLiftingProperty
+        (SPsh.gen (SmallGenIndex.empty 0 : SmallGenIndex S).toGenIndex).hom
         p := (motivicJBase_le S).trans (MorphismProperty.le_llp_rlp (motivicJ S))
       _ (MorphismProperty.ofHoms.mk (f := fun g : (motivicFrame S).Gen ↦
         ((motivicFrame S).gen g).hom) (SmallGenIndex.empty 0)) _ hp

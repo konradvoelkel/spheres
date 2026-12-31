@@ -11,7 +11,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 The map `(A, n, w) ↦ n` from the locus `n ≠ 0` of the plane to `𝔸⁶ ∖ 0` has affine spaces of
 dimension ten as fibres. Where a coordinate of `n` is invertible, two transvections carry the fibre
 over the first basis vector to the fibre over `n`, so the scaling of that fibre gives a contraction
-that is natural in `n`. Main result: `isA1Equiv_nMap`, from the hypothesis `NisnevichLocal S`.
+that is natural in `n`. Main result: `isA1Equiv_nMap`, from `NisnevichLocal S`.
 -/
 
 universe u

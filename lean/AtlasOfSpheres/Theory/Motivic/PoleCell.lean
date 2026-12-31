@@ -12,7 +12,7 @@ plane of `e` is spanned by `(1 - ω(x, g)) ℓ + x` and `m + g`, and `n` is
 neighbourhood of the pole. For `g = 0` they give the cell `topCell S`, a map from an affine space of
 dimension eight.
 
-Main result: `hoCart_topCell`, from the hypothesis `NisnevichLocal S`: the plane is the homotopy
+Main result: `hoCart_topCell`, from `NisnevichLocal S`: the plane is the homotopy
 pushout of this cell and of the complement of the pole. By `topCell_mem_iff` the cell meets that
 complement in the complement of the origin.
 -/

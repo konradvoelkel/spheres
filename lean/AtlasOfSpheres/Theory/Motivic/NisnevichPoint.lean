@@ -7,11 +7,16 @@ import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-Let `p : V ⟶ X` be étale with `V` quasi-compact and separated, and `Z ⊆ X` closed. A point `c` of `X` is *clean*
-for `p` (`Clean`) if it is in the image of `p` and every point of `V ×_X V` over `c` is on the
-diagonal. Over a scheme mapping to clean points, `p` is an isomorphism (`isIso_pullback_snd_of_clean`).
-If a generic point `x` of `Z` has a single preimage, with the same residue field, then all points of
-`Z` near `x` are clean (`exists_clean_nhds`).
+Let `p : V ⟶ X` be étale. A point `c` of `X` is *clean* for `p` (`Clean`) if it is in the image of
+`p` and every point of `V ×_X V` over `c` is on the diagonal.
+
+* `isIso_pullback_snd_of_clean`: over a scheme mapping to clean points, `p` is an isomorphism.
+* `clean_of_unique`: a point with a single preimage, of the same residue field, is clean.
+* `exists_unclean`: the clean points are the image of `p` without a quasi-compact open subset.
+* `exists_nhds_disjoint_of_generic_scheme`: a generic point `x` of a closed subset `Z` that is not
+  in a quasi-compact open subset `W` has a neighbourhood in which `Z` and `W` do not meet.
+
+So if a generic point of `Z` is clean, all points of `Z` near it are.
 -/
 
 universe u
@@ -127,7 +132,7 @@ lemma isIso_pullback_snd_of_clean [Etale p] {Y : Scheme.{u}} (h : Y ⟶ X)
   have := (hc y).1
   rwa [← Set.mem_range, Scheme.Pullback.range_snd]
 
-/-- The points that are not clean, among those in the image, form a quasi-compact open set. -/
+/-- The clean points are the points of the image outside a quasi-compact open set. -/
 lemma exists_unclean [Etale p] [CompactSpace V] [V.IsSeparated] [X.IsSeparated] :
     ∃ W : Set X, IsOpen W ∧ IsCompact W ∧ ∀ c, Clean p c ↔ c ∈ Set.range p ∧ c ∉ W := by
   have : QuasiCompact p := quasiCompact_of_compactSpace _
@@ -157,8 +162,8 @@ lemma clean_of_unique (y : V) (hy : ∀ v, p v = p y → v = y) [IsIso (p.residu
   · rw [h₁, ← Scheme.Hom.comp_apply, pullback.diagonal_fst]; rfl
   · rw [h₂, ← Scheme.Hom.comp_apply, pullback.diagonal_snd]; rfl
 
-/-- An étale map can be shrunk to an affine open neighbourhood of a point `y` that contains no other point
-of the fibre. -/
+/-- An étale map can be shrunk to an affine open neighbourhood of a point `y` that contains no
+other point of the fibre. -/
 lemma exists_affine_unique [Etale p] (y : V) :
     ∃ A : V.Opens, IsAffineOpen A ∧ y ∈ A ∧ ∀ v ∈ A, p v = p y → v = y := by
   have hd := p.isDiscrete_preimage_singleton (p y)

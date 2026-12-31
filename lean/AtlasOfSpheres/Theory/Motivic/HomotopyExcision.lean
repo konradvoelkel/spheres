@@ -10,7 +10,7 @@ For a map `f : F ⟶ G` of presheaves of points and a part `P` of `G` let `HoCar
 the homotopy pushout of `F` and `P` along the preimage of `P` in `F`. If `P` is the complement of a
 closed subscheme, this says that `f` is a neighbourhood of it for the A¹-homotopy type.
 
-Main results: `HoCart.of_locSquare`, a locally cocartesian square gives this, by the hypothesis
+Main results: `HoCart.of_locSquare`, a locally cocartesian square gives this, by
 `NisnevichLocal S`; `hoCart_comp_iff`, pasting; `HoCart.of_equiv`, equivalences give this.
 -/
 

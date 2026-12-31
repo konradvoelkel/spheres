@@ -189,7 +189,8 @@ lemma BaseEquiv.of_isPushout {A B C D : SPsh S} {i : A ⟶ B} {q : A ⟶ C} {l :
   have sA' := sA.paste_horiz sP
   rw [Category.assoc] at sA'
   exact isA1Equiv_of_isPushout_of_isPushout h₃ sq mf mi (a := αW) (b := pullback.snd b l)
-    (c := pullback.snd b r) (hA _ _ sA') (hB _ _ (sB.paste_horiz sP)) (hC _ _ (sC.paste_horiz sP)) h₁.w h₂.w
+    (c := pullback.snd b r) (hA _ _ sA') (hB _ _ (sB.paste_horiz sP)) (hC _ _ (sC.paste_horiz sP))
+    h₁.w h₂.w
     sB.w sC.w
 
 /-! ## Base changes to cells -/
@@ -260,7 +261,8 @@ lemma RepEquiv.baseEquiv_fst (h : RepEquiv m) (U : SmFtSite S) (K : SSet.{u})
     (a := CartesianMonoidalCategory.fst _ _ ≫ dis.map (pullback.fst m t))
     (b := dis.map (pullback.snd m t) ▷ (const S).obj K) (isPullback_of_sec ?_ ?_ ?_)
     (isA1Equiv_whiskerRight_const (h U t _ _ sq) K)
-  · exact NatTrans.ext (funext fun V ↦ NatTrans.ext (funext fun n ↦ ConcreteCategory.hom_ext _ _ fun x ↦ e V x.1))
+  · exact NatTrans.ext (funext fun V ↦ NatTrans.ext (funext fun n ↦
+      ConcreteCategory.hom_ext _ _ fun x ↦ e V x.1))
   · intro V n x y h₁ h₂
     have h₃ : (((pullback.snd m t).app V x.1, x.2) : (yoneda.obj U).obj V × K.obj n) =
         ((pullback.snd m t).app V y.1, y.2) := h₂
@@ -378,7 +380,8 @@ theorem isA1Equiv_of_rep (h : RepEquiv m) : IsA1Equiv (dis.map m) := by
       exact ⟨n, x, hx⟩
     · let r : c.F.obj n ⟶ (H n).pre :=
         { app V := Subcomplex.toRange ((c.incl.app n).app V)
-          naturality V V' f := NatTrans.ext (funext fun k ↦ ConcreteCategory.hom_ext _ _ fun x ↦ Subtype.ext
+          naturality V V' f := NatTrans.ext (funext fun k ↦
+            ConcreteCategory.hom_ext _ _ fun x ↦ Subtype.ext
             (ConcreteCategory.congr_hom
               (NatTrans.congr_app ((c.incl.app n).naturality f) k) x)) }
       have hr : IsIso r := isIso_of_bijective r fun V k ↦ by

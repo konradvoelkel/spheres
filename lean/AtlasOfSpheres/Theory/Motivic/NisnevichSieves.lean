@@ -8,13 +8,13 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 `nisnevichLocal`: over every base scheme `S`, a map of presheaves of sets on the smooth,
-quasi-compact, separated `S`-schemes that is bijective locally for the Nisnevich topology is an A¹-equivalence.
-The model structure inverts only the elementary distinguished squares, so this is the statement
-that they generate the topology up to homotopy (Morel–Voevodsky §3.1, Proposition 1.4, over a
-noetherian base of finite dimension); here without any hypothesis on `S`.
+quasi-compact, separated `S`-schemes that is bijective locally for the Nisnevich topology is an
+A¹-equivalence. The localization inverts only the maps of the elementary distinguished squares, of
+the empty scheme and of the affine lines, so this says that the squares suffice for the topology.
+There is no hypothesis on `S`.
 
-The heart is `goodSieve_of_nisCover`: every covering sieve `T` of `X` is good. By Zorn's lemma there is a
-largest open `O ⊆ X` over which `T` is good. If `O ≠ X`, take a generic point `x` of `X ∖ O` and
+The heart is `goodSieve_of_nisCover`: every covering sieve `T` of `X` is good. By Zorn's lemma there
+is a maximal open `O ⊆ X` over which `T` is good. If `O ≠ X`, take a generic point `x` of `X ∖ O` and
 an étale `p : V ⟶ X` in `T` with a single point over `x`, of the same residue field. Near `x`
 all points outside `O` are clean for `p`, so over a quasi-compact scheme mapping to a slightly
 larger open set, `p` and a quasi-compact open mapping to `O` form a distinguished square.
@@ -99,7 +99,7 @@ def cleanSquare {X V Y : SmFtSite S} (p : V ⟶ X) [Etale p.hom.left] (f : Y ⟶
           rw [← pullbackLeftPullbackSndIso_hom_snd]
           refine IsIso.comp_isIso' inferInstance (isIso_pullback_snd_of_clean _ _ fun z ↦ ?_)
           refine hc _ fun hz ↦ ?_
-          have := (AlgebraicGeometry.Scheme.IdealSheafData.mem_range_subschemeι_vanishingIdeal_opensRange_compl_iff
+          have := (Scheme.IdealSheafData.mem_range_subschemeι_vanishingIdeal_opensRange_compl_iff
             U.ι _).1 ⟨z, rfl⟩
           rw [Scheme.Opens.range_ι] at this
           exact this hz }

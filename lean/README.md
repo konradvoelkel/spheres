@@ -600,27 +600,36 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `SymplecticPlaneFibre.lean` | The part `n ≠ 0` of `OP²` in symplectic coordinates: transvections act on the plane, the fibre over `n` is the fibre over a basis vector `u` when `ω(n,u)` is a unit, and that one is `R¹⁰` |
 | `SymplecticPlaneLine.lean` | The quaternionic line in the quaternionic plane: the map `κ`, which moves the slice through the line by isometries, is an open immersion onto the projections `e` with `1 - e₁₂` a unit, on points over every commutative ring |
 | `LineHomotopy.lean` | Homotopies along `𝔸¹` between maps of presheaves of points: A¹-homotopic maps are A¹-equivalences together, and deformation retracts along `𝔸¹` are A¹-equivalences; no hypothesis |
-| `LocalBijection.lean` | The hypothesis `NisnevichLocal S` (a Nisnevich-locally bijective map of presheaves of sets is an A¹-equivalence), not proved, and the gluing theorem that follows from it for squares that are locally pushouts |
+| `LocalBijection.lean` | The property `NisnevichLocal S` (a Nisnevich-locally bijective map of presheaves of sets is an A¹-equivalence), proved in `NisnevichSieves.lean`, and the gluing theorem that follows from it for squares that are locally pushouts |
 | `NisnevichCover.lean` | Sieves that are Nisnevich covers because of opens where a function is invertible and an étale algebra with a point over the residue field at the other points |
-| `LocalOnBase.lean` | From the hypothesis `NisnevichLocal S`: a map of presheaves of points over a base is an A¹-equivalence if it is one over the parts of finitely many opens that cover the base |
+| `LocalOnBase.lean` | From `NisnevichLocal S`: a map of presheaves of points over a base is an A¹-equivalence if it is one over the parts of finitely many opens that cover the base |
 | `PlanePoints.lean` | Presheaves of points of the plane in symplectic coordinates and of its chart at the locus `n = 0`; base change of the coordinates |
 | `PlanePushout.lean` | The plane is, locally for the Nisnevich topology, the pushout of its locus `n ≠ 0` and the chart at `n = 0`; over every base scheme, no hypothesis |
 | `PlaneBundle.lean` | The bundle over the quaternionic plane that contains the chart: a second locally cocartesian square, and the contractions to the zero section, from a general scaling principle for presheaves of points |
-| `PlaneNonzero.lean` | From the hypothesis `NisnevichLocal S`: the locus `n ≠ 0` of the plane is A¹-equivalent to `𝔸⁶ ∖ 0`, by a contraction of the fibres that is natural in `n` |
-| `PlaneGlued.lean` | From the hypothesis `NisnevichLocal S`: the plane is A¹-equivalent to the homotopy pushout of `𝔸⁶ ∖ 0` and the bundle over the quaternionic plane, along the locus `n ≠ 0`; excision for pushouts of presheaves of points |
-| `PlanePole.lean` | The complement of the pole `n = 0`, `A ℓ = ℓ` of the plane is locally the pushout of the part `e ℓ ≠ ℓ` of the chart and the locus `n ≠ 0`; from the hypothesis `NisnevichLocal S` it is A¹-equivalent to the homotopy pushout of `𝔸⁶ ∖ 0` and the part `e ℓ ≠ ℓ` of the bundle |
+| `PlaneNonzero.lean` | From `NisnevichLocal S`: the locus `n ≠ 0` of the plane is A¹-equivalent to `𝔸⁶ ∖ 0`, by a contraction of the fibres that is natural in `n` |
+| `PlaneGlued.lean` | From `NisnevichLocal S`: the plane is A¹-equivalent to the homotopy pushout of `𝔸⁶ ∖ 0` and the bundle over the quaternionic plane, along the locus `n ≠ 0`; excision for pushouts of presheaves of points |
+| `PlanePole.lean` | The complement of the pole `n = 0`, `A ℓ = ℓ` of the plane is locally the pushout of the part `e ℓ ≠ ℓ` of the chart and the locus `n ≠ 0`; from `NisnevichLocal S` it is A¹-equivalent to the homotopy pushout of `𝔸⁶ ∖ 0` and the part `e ℓ ≠ ℓ` of the bundle |
 | `HomotopySquare.lean` | Homotopic squares of presheaves of points are homotopy cocartesian together; an excision square moved by a homotopy |
 | `SymplecticIsometry.lean` | Products of symplectic transvections on vectors and bivectors; the map `κ(e', g, x) = u_x h_g e'` with its explicit formula |
 | `QuaternionicLineNbhd.lean` | The homotopy `κ_t` and the two locally cocartesian squares of the neighbourhood `1 - ω(g,x)` invertible, for pairs `(e, n)` with `n` arbitrary or nonzero |
 | `QuaternionicLineFibre.lean` | The fibres over `ē` in standard position, by free coordinates, and the isometry of `K` that carries the first basis vector to `ē` |
-| `QuaternionicLine.lean` | From the hypothesis `NisnevichLocal S`: the inclusion of the pairs `(e, n)` over the quaternionic line into those over the quaternionic plane without `e ℓ = ℓ` is an A¹-equivalence, for `n` arbitrary and for `n ≠ 0` |
-| `QuaternionicJoin.lean` | From the hypothesis `NisnevichLocal S`: the pairs `(e, n)` over the quaternionic line with `n_K ≠ 0` are A¹-equivalent to the vectors `n`; scaling of `n_K`; the cover of `n ≠ 0` by `n_K ≠ 0` and `n_H ≠ 0` |
-| `QuaternionicJoinSquare.lean` | From the hypothesis `NisnevichLocal S`: the square of the pairs `(e, n)` over the quaternionic line and the vectors `n ≠ 0`, with `n` in `H` and arbitrary, is homotopy cocartesian; formal lemmas on pushouts |
+| `QuaternionicLine.lean` | From `NisnevichLocal S`: the inclusion of the pairs `(e, n)` over the quaternionic line into those over the quaternionic plane without `e ℓ = ℓ` is an A¹-equivalence, for `n` arbitrary and for `n ≠ 0` |
+| `QuaternionicJoin.lean` | From `NisnevichLocal S`: the pairs `(e, n)` over the quaternionic line with `n_K ≠ 0` are A¹-equivalent to the vectors `n`; scaling of `n_K`; the cover of `n ≠ 0` by `n_K ≠ 0` and `n_H ≠ 0` |
+| `QuaternionicJoinSquare.lean` | From `NisnevichLocal S`: the square of the pairs `(e, n)` over the quaternionic line and the vectors `n ≠ 0`, with `n` in `H` and arbitrary, is homotopy cocartesian; formal lemmas on pushouts |
 | `LinePoints.lean` | The octonionic line `linePart S` as a part of the plane, its equations, its chart, and the map `n` on its part `n ≠ 0` |
 | `OctonionicLine.lean` | `isA1Equiv_lineToPole`: over every `S` with `NisnevichLocal S`, the inclusion of the octonionic line in the complement of the pole of the split octonionic plane is an A¹-equivalence |
 | `HomotopyExcision.lean` | `HoCart f P`: `G` is the homotopy pushout of `F` and the part `P` along the preimage of `P`; from locally cocartesian squares, from equivalences, and by pasting |
 | `PoleCell.lean` | Coordinates near the pole, and `hoCart_topCell`: over every `S` with `NisnevichLocal S`, the split octonionic plane is the homotopy pushout of an `𝔸⁸` and the complement of the pole along `𝔸⁸ ∖ 0` |
-| `OctonionicPlaneCells.lean` | `octonionicPlane_cells`: both statements together, the cells of the split octonionic plane over every `S` with `NisnevichLocal S`, without suspension |
+| `OctonionicPlaneCells.lean` | `octonionicPlane_cells`: both statements together, the cells of the split octonionic plane over every base scheme, without suspension and without hypothesis |
+| `EtaleExcision.lean` | Excision for distinguished squares whose étale map is not an open immersion: a pushout along the square maps to `y X` by an A¹-equivalence |
+| `SequentialUnion.lean` | A countable union of monomorphic A¹-equivalences is an A¹-equivalence, and factorizations by countable unions |
+| `A1Closure.lean` | Coproducts of A¹-equivalences and their products with a simplicial set are A¹-equivalences |
+| `Exhaustion.lean` | A map is an A¹-equivalence if it is one over the members of an exhaustion of its target |
+| `Resolution.lean` | Resolutions of simplicial presheaves by cells `y U × Δ[n]` |
+| `RepDescent.lean` | `isA1Equiv_of_rep`: a map of presheaves of sets is an A¹-equivalence if all its base changes to representable presheaves are |
+| `SquareSieve.lean` | Sieves whose inclusion is universally an A¹-equivalence; they glue along distinguished squares; if all Nisnevich covering sieves are such, locally bijective maps are A¹-equivalences |
+| `NisnevichPoint.lean` | An étale map near a generic point of a closed subset: where it has one point with the same residue field over a generic point, it is an isomorphism over a neighbourhood in the closed subset |
+| `NisnevichSieves.lean` | `nisnevichLocal`: over every base scheme, a Nisnevich-locally bijective map of presheaves of sets is an A¹-equivalence |
 | `SplitCayleyPlane.lean` | The points of `OP² = F₄/Spin₉` over a commutative ring, on TauCeti's split octonions and Albert algebra: rank one and trace one (the idempotents, where `2` is invertible), the charts, the line `Z` as the quadric `Q₈`, the closed `𝔸⁸` called `A` and its complement `U` |
 | `SplitCayleyPlaneLines.lean` | Over every field every point of `U = OP² ∖ A` is joined to `Z` by affine lines in `U`, by explicit paths |
 | `SplitCayleyPlaneSpaces.lean` | `OP²`, `Z`, `U`, `Q_{2n}` as pointed motivic spaces; isomorphism in the A¹-homotopy category, reduced mapping cones and their invariance under A¹-equivalences |

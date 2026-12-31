@@ -12,7 +12,7 @@ points `((a₃₄, …, a₅₆), n, w)` of the split affine quadric of dimensio
 `a₃₄ + a₅₆ = 1` and `a₃₄ a₅₆ - a₃₅ a₄₆ + a₃₆ a₄₅ = ω(n, w)`.
 
 Main results: `chart_line_iff`, the chart carries the triples `(e, n, w')` with `e e₁ = e e₂ = 0`
-and `n`, `w'` in `H` onto this part; `isA1Equiv_nMapLine`, from the hypothesis `NisnevichLocal S`:
+and `n`, `w'` in `H` onto this part; `isA1Equiv_nMapLine`, from `NisnevichLocal S`:
 over the part `n ≠ 0` of the line, `n` is an A¹-equivalence to `H ∖ 0`.
 -/
 

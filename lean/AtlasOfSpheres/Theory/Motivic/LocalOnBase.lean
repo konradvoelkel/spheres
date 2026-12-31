@@ -8,7 +8,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Let `f : F ⟶ G` be a map of presheaves of sets and `a₁, …, a_r` functions on `G`, one of which is
 invertible at every point. If `f` is an A¹-equivalence over every part of `G` on which some `a_i`
-is invertible, then `f` is one (`isA1Equiv_of_local`). This uses the hypothesis `NisnevichLocal S`.
+is invertible, then `f` is one (`isA1Equiv_of_local`). This uses `NisnevichLocal S`.
 -/
 
 universe u

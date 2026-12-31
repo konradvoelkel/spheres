@@ -11,7 +11,7 @@ complement is the part where at every point a coordinate of `n` or of `ℓ - A �
 the chart we take the part over the projections `e` with `e ℓ ≠ ℓ` at every point.
 
 Main results: `locSquare_pole`, the analogue of `locSquare_plane` for the complement of the pole,
-and `pole_equiv_glued`. From the hypothesis `NisnevichLocal S`, the complement of the pole is
+and `pole_equiv_glued`. From `NisnevichLocal S`, the complement of the pole is
 A¹-equivalent to the homotopy pushout of `𝔸⁶ ∖ 0` and the part `e ℓ ≠ ℓ` of the bundle.
 -/
 

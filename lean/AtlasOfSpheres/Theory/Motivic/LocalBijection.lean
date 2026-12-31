@@ -2,17 +2,15 @@ import AtlasOfSpheres.Theory.Motivic.LineHomotopy
 import AtlasOfSpheres.Theory.Motivic.SmoothNisnevich
 
 /-!
-# Gluing presheaves of points along Nisnevich squares, from one hypothesis
+# Gluing presheaves of points along Nisnevich squares
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 A map of presheaves of sets is *locally bijective* (`IsLocBij`) when it is injective and surjective
-up to Nisnevich covers. The hypothesis `NisnevichLocal S` says that such a map is an
-A¹-equivalence. For noetherian `S` of finite dimension this is expected from the comparison of
-Nisnevich descent with excision for distinguished squares (Morel–Voevodsky); it is not proved here
-and no statement of the literature was compared with it. Every theorem that uses it says so in
-its statement.
+up to Nisnevich covers. The property `NisnevichLocal S` says that such a map is an
+A¹-equivalence. It holds for every scheme `S`: `nisnevichLocal` in `NisnevichSieves.lean`. The files
+in between take it as an argument, so that they do not depend on that proof.
 
 From it: a map between two squares that are pushouts locally for the Nisnevich topology is an
 A¹-equivalence when it is one on the three corners (`isA1Equiv_of_locSquare`).
@@ -47,7 +45,8 @@ structure IsLocBij {F G : Pts S} (f : F ⟶ G) : Prop where
     ∃ T : Sieve V, NisCover T ∧ ∀ ⦃W⦄ (g : W ⟶ V), T g → ∃ x, f.app _ x = G.map g.op y
 
 variable (S) in
-/-- *The hypothesis*: a locally bijective map of presheaves of sets is an A¹-equivalence. -/
+/-- *Nisnevich descent for sets*: a locally bijective map of presheaves of sets is an
+A¹-equivalence. -/
 def NisnevichLocal : Prop := ∀ ⦃F G : Pts S⦄ (f : F ⟶ G), IsLocBij f → IsA1Equiv (dis.map f)
 
 /-- A square of presheaves of sets that is a pullback, and locally a pushout, with injective
