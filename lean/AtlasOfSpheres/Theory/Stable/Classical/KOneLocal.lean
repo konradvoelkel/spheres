@@ -1,5 +1,5 @@
 import AtlasOfSpheres.Theory.Stable.Classical.ClassicalSpectrum
-import AtlasOfSpheres.ForMathlib.CategoryTheory.Localization.Completion
+import AtlasOfSpheres.ForMathlib.CategoryTheory.Localization.Reflection
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.LinearAlgebra.UnitaryGroup
@@ -385,7 +385,7 @@ end KOne
 to an object that receives at most one map from every `KU/p`-acyclic object, universal among these
 maps (`ObjectProperty.Reflection`). -/
 abbrev KOneLocalSphere (p : ℕ) : Type 1 :=
-  (KOne.IsAcyclic p).complete.Reflection
+  (KOne.IsAcyclic p).rightOrthogonal'.Reflection
     (ClassicalSpectrum.toSH.obj ClassicalSpectrum.sphere)
 
 namespace KOneLocalSphere

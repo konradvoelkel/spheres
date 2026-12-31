@@ -28,11 +28,21 @@ const TEX_SYMBOLS = [
   [/∖/g, "$\\smallsetminus$"],
   [/η/g, "$\\eta$"],
   [/ℓ/g, "$\\ell$"],
+  [/β/g, "$\\beta$"],
+  [/π/g, "$\\pi$"],
+  [/ℝ/g, "$\\mathbb{R}$"],
+  [/₁/g, "$_1$"],
+  [/₂/g, "$_2$"],
+  [/₃/g, "$_3$"],
+  // a bare & stops BibTeX's output in LaTeX
+  [/(?<!\\)&/g, "\\&"],
 ];
 /** Text for a BibTeX field: accents as TeX commands, the few Unicode symbols the atlas uses as math. */
 export function bibText(s) {
   let out = String(s);
-  for (const [re, to] of TEX_SYMBOLS) out = out.replace(re, to);
+  for (const [re, to] of TEX_SYMBOLS) out = out.replace(re, () => to);
+  // two formulas side by side are one: "$$" would open a display
+  out = out.replaceAll("$$", "");
   return out.replace(/[äöüÄÖÜßéÉèøØå–—]/g, (c) => TEX_ACCENTS[c]);
 }
 

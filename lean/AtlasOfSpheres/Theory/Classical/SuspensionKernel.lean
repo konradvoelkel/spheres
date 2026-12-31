@@ -459,7 +459,7 @@ theorem homologyMap_innerToTotal_mem_span (n : ℕ)
   have : IsIso (TopPair.singularHomologyMap (cellsToInner hskel) (ModuleCat.of k k) n) := by
     rw [TopPair.singularHomologyMap_comp, TopPair.singularHomologyMap_comp]
     infer_instance
-  have := TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso (k := k) (cellsToInner hskel) n
+  have := (TopPair.isIso_homologyMap_cubicalChainComplexMap_iff k (cellsToInner hskel) n).2 this
   obtain ⟨w, rfl⟩ := (ConcreteCategory.bijective_of_isIso (homologyMap
     (TopPair.cubicalChainComplexMap k (cellsToInner hskel)) n)).2 y
   set S := Submodule.span k (⋃ j, Set.range (homologyMap (TopPair.cubicalChainComplexMap k
@@ -588,8 +588,8 @@ theorem injective_outerEndpoint
   have := IsIso.of_isIso_comp_right (TopPair.singularHomologyMap (outerEndpoint X b _ hbA)
     (ModuleCat.of k k) (q + (m + 1 + 1))) (TopPair.singularHomologyMap
       (baseToPreimage (X := X) (D := D) (m := m)) (ModuleCat.of k k) (q + (m + 1 + 1)))
-  have := TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso (k := k)
-    (outerEndpoint X b _ hbA) (q + (m + 1 + 1))
+  have := (TopPair.isIso_homologyMap_cubicalChainComplexMap_iff k
+    (outerEndpoint X b _ hbA) (q + (m + 1 + 1))).2 this
   exact (ConcreteCategory.bijective_of_isIso _).1
 
 end Skeleta
@@ -735,7 +735,7 @@ theorem isIso_loopPairMap (he : φ.IsWeakHomotopyEquivalence) (k : Type) [CommRi
     TopPair.isIso_singularHomologyMap_of_isWeakHomotopyEquivalence _
       (ContinuousMap.isWeakHomotopyEquivalence_of_contractibleSpace _)
       (he.mooreLoopSpaceMap hφ) _ n
-  exact TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso _ n
+  exact (TopPair.isIso_homologyMap_cubicalChainComplexMap_iff _ _ n).2 this
 
 /-- If `φ` is a weak homotopy equivalence, `(W, w) ⟶ (X, b)` is injective on homology. -/
 theorem injective_pointPairMap (he : φ.IsWeakHomotopyEquivalence) (k : Type) [CommRing k]
@@ -746,7 +746,7 @@ theorem injective_pointPairMap (he : φ.IsWeakHomotopyEquivalence) (k : Type) [C
     TopPair.isIso_singularHomologyMap_of_isWeakHomotopyEquivalence _ he
       (ContinuousMap.isWeakHomotopyEquivalence_of_contractibleSpace
         (X := ({w} : Set (TopCat.of W))) (Y := ({b} : Set (TopCat.of X))) _) _ n
-  have := TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso (k := k) (pointPairMap φ hφ) n
+  have := (TopPair.isIso_homologyMap_cubicalChainComplexMap_iff k (pointPairMap φ hφ) n).2 this
   exact (ConcreteCategory.bijective_of_isIso _).1
 
 variable {m : ℕ} {J : Type*} {f : J → C(Fin (m + 1) → I, W)}

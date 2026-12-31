@@ -6,7 +6,7 @@ Authors: Konrad Völkel, Claude (Anthropic)
 module
 
 public import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrumFrame
-public import AtlasOfSpheres.ForMathlib.CategoryTheory.Localization.Completion
+public import AtlasOfSpheres.ForMathlib.CategoryTheory.Localization.Reflection
 public import Mathlib.CategoryTheory.Preadditive.Basic
 
 /-!
@@ -15,13 +15,13 @@ public import Mathlib.CategoryTheory.Preadditive.Basic
 For homotopy data `D` of sequential spectra whose stable homotopy objects lie in a preadditive
 category (`ForMathlib/CategoryTheory/SequentialSpectrumHomotopy.lean`), an object `Z` of the stable
 homotopy category is _local away from `ℓ`_ if multiplication by `ℓ` is invertible on all its
-homotopy objects `π_{s,w}(Z)`. The `ℓ`-complete objects and the `ℓ`-completions are then those of
-this property in the sense of `ForMathlib/CategoryTheory/Localization/Completion.lean`: an
-`ℓ`-complete object receives at most one map from every object local away from `ℓ`, and an
-`ℓ`-completion is a reflection to the `ℓ`-complete objects.
+homotopy objects `π_{s,w}(Z)`. The `ℓ`-complete objects are then the right orthogonal of this
+property (`ForMathlib/CategoryTheory/Localization/Reflection.lean`): an `ℓ`-complete object receives
+at most one map from every object local away from `ℓ`, and an `ℓ`-completion is a reflection to the
+`ℓ`-complete objects.
 
 For a stable frame, a completion of the sphere at a property `P` is a reflection of the sphere to
-the `P`-complete objects, and its homotopy objects do not depend on the choice.
+the right orthogonal of `P`, and its homotopy objects do not depend on the choice.
 
 ## Main definitions
 
@@ -91,13 +91,13 @@ instance (ℓ : ℕ) : (D.IsLocalAway ℓ).IsClosedUnderIsomorphisms where
     infer_instance
 
 /-- *`E` is `ℓ`-complete*: an object that receives at most one map from every object on whose
-homotopy objects `ℓ` acts invertibly (`ObjectProperty.complete`). -/
-abbrev IsComplete (ℓ : ℕ) (E : D.StableCategory) : Prop := (D.IsLocalAway ℓ).complete E
+homotopy objects `ℓ` acts invertibly (`ObjectProperty.rightOrthogonal'`). -/
+abbrev IsComplete (ℓ : ℕ) (E : D.StableCategory) : Prop := (D.IsLocalAway ℓ).rightOrthogonal' E
 
 /-- *`c : X ⟶ E` is an `ℓ`-completion of `X`*: `E` is `ℓ`-complete, and every map from `X` to an
-`ℓ`-complete object factors through `c` in exactly one way (`ObjectProperty.IsCompletion`). -/
+`ℓ`-complete object factors through `c` in exactly one way (`ObjectProperty.IsReflection`). -/
 abbrev IsCompletion (ℓ : ℕ) {X E : D.StableCategory} (c : X ⟶ E) : Prop :=
-  (D.IsLocalAway ℓ).IsCompletion c
+  (D.IsLocalAway ℓ).rightOrthogonal'.IsReflection c
 
 /-- An `ℓ`-completion of an object that is itself `ℓ`-complete is an isomorphism. -/
 theorem isIso_of_isComplete (ℓ : ℕ) {X E : D.StableCategory} {c : X ⟶ E}
@@ -111,10 +111,11 @@ namespace StableFrame
 variable [MonoidalCategory M] (F : StableFrame T A B)
 
 /-- *A completion of the sphere at a property `P` of objects*: an object of the stable homotopy
-category with a map from the sphere that is a `P`-completion (`ObjectProperty.Reflection` of the
-sphere to `P.complete`). The type may be empty. -/
+category with a map from the sphere that is a reflection to the right orthogonal of `P`
+(`ObjectProperty.Reflection`); the completion at `ℓ` for `P` the objects local away from `ℓ`. The
+type may be empty. -/
 abbrev SphereCompletionAt (P : ObjectProperty F.StableCategory) :=
-  P.complete.Reflection F.stableSphere
+  P.rightOrthogonal'.Reflection F.stableSphere
 
 variable {F}
 

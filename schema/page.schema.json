@@ -26,12 +26,12 @@
       "description": "technique: the items that use it, with the technique's role there.",
       "items": {
         "type": "object",
-        "required": ["id", "kind", "atlas", "role"],
+        "required": ["id", "kind", "role"],
         "additionalProperties": false,
         "properties": {
           "id": { "type": "string" },
-          "kind": { "enum": ["entry", "family", "table", "rule"] },
-          "atlas": { "type": "string" },
+          "kind": { "enum": ["entry", "family", "table", "rule", "map_rule", "sequence"] },
+          "atlas": { "type": "string", "description": "Not for a map_rule or a sequence, which join atlases." },
           "role": { "type": "string" }
         }
       }

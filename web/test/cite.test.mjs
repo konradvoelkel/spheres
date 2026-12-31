@@ -84,3 +84,9 @@ test("a backslash in a URL does not escape the escapes of the BibTeX field", () 
   );
   assert.ok(t.includes("\\url{https://x.org/a\\%5C\\#b}"), t);
 });
+
+test("BibTeX fields: a bare & is escaped, and two formulas side by side are one", () => {
+  assert.equal(bibText("Geometry & Topology"), "Geometry \\& Topology");
+  assert.equal(bibText("Algebra \\& Number Theory"), "Algebra \\& Number Theory");
+  assert.equal(bibText("Stable motivic π₁"), "Stable motivic $\\pi_1$");
+});

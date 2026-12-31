@@ -279,7 +279,7 @@
         },
         "id": {
           "type": "string",
-          "description": "Unique within its atlas: the target indices, then _ , then the source indices, joined by dots (3.2_6.4 is π_{6,4}(S^{3,2}))."
+          "description": "Unique within its atlas: the target indices joined by dots, then _ , then the source indices joined by dots (3.2_6.4 is π_{6,4}(S^{3,2})). An atlas of spectra has no target index, so its ids begin with _ (_.14)."
         },
         "group": {
           "type": "string",
@@ -392,7 +392,7 @@
             "id"
           ],
           "additionalProperties": false,
-          "description": "The item the value comes from (id in /data/atlas.json): an entry, a family, a table, a rule, or for a transported value the map rule or base rule (SPEC §4.13) that carried it.",
+          "description": "The item the value comes from (id in /data/atlas.json): an entry, a family, a table, a rule, or for a transported value what carried it (SPEC §4.13): a map rule, a sequence or a rule (the lists map_rules, sequences and rules of atlas.json).",
           "properties": {
             "kind": {
               "enum": [

@@ -111,7 +111,7 @@ theorem isIso_homologyMap_cellsToInner (n : ℕ) :
   have : IsIso (TopPair.singularHomologyMap (cellsToInner hskel) (ModuleCat.of k k) n) := by
     rw [TopPair.singularHomologyMap_comp, TopPair.singularHomologyMap_comp]
     infer_instance
-  exact TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso (k := k) (cellsToInner hskel) n
+  exact (TopPair.isIso_homologyMap_cubicalChainComplexMap_iff k (cellsToInner hskel) n).2 this
 
 /-- *The relative homology of the paths into the `(m + 2)`-skeleton vanishes where that of the
 cubes of the cells does*: `H_n(P_b X|_{X^{(m+2)}}, Ω_b X)` is a sum of the homologies of the

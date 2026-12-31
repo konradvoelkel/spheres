@@ -10,7 +10,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 The `C₂` half of the completion at a prime `p` (`research/lean-plan.md` §3.1), in `SH(C₂)`
 (`C2HomotopyData.lean`), in the same form as the motivic completion of `MotivicCompletion.lean`:
 the reflection to the orthogonal of a property of objects
-(`ForMathlib/CategoryTheory/Localization/Completion.lean`), here of "`p` acts invertibly on all
+(`ForMathlib/CategoryTheory/Localization/Reflection.lean`), here of "`p` acts invertibly on all
 homotopy groups". It is stated by its universal property, with no construction.
 
 The general part, `p`-local objects, `p`-complete objects, completions and the homotopy objects of
@@ -102,9 +102,9 @@ end C2Spectrum
 open C2Spectrum
 
 /-- *A completion of the sphere of `SH(C₂)` at a property `P` of its objects*: an object with a
-map from the sphere that is a `P`-completion (`SequentialSpectrum.StableFrame.SphereCompletionAt`).
-*The type may be empty*: that a completion exists is not proved. Any two are isomorphic under the
-sphere (`ObjectProperty.Reflection.iso`). -/
+map from the sphere that is a completion at `P`
+(`SequentialSpectrum.StableFrame.SphereCompletionAt`). *The type may be empty*: that a completion
+exists is not proved. Any two are isomorphic under the sphere (`ObjectProperty.Reflection.iso`). -/
 abbrev C2SphereCompletionAt (P : ObjectProperty SH) : Type 1 := stableFrame.SphereCompletionAt P
 
 /-- *A `p`-completion of the sphere of `SH(C₂)`*, `𝟙^∧_p`: an object with a map from the sphere

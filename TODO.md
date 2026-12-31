@@ -26,8 +26,6 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 - [ ] Decisions before `v1.0.0`, where `docs/DECISIONS.md` contradicts itself, the SPEC or the code:
   1. What does `v1.0.0` promise (section "Ideas, undecided")?
   2. The lines marked *(implementation)* there: confirm or change.
-- [ ] Four open decisions on Lean statements (`research/lean-plan.md` §2): 23 (the name `complete`), 26 (the form of the statement on
-  $\pi_1(\mathbb{P}^1)$), 27 (locators of `pi_1_0_of_s_2_1`), 31 (the characteristic map over ℂ and ℍ).
 - [ ] Lean statements that say less than their item (`research/lean-weaker-statements.md`): the faithful statements that need no new notion
   ($\theta_5$, the 2-primary parts, the image of $J$).
 - [ ] formal-conjectures (efforts `formal_conjectures_*`): contributing needs a Google CLA signed by Konrad and an issue first. Candidates: a referencing PR for `Millennium/Poincare.lean` (Behrens–Hill–Hopkins–Mahowald 2020, Isaksen–Wang–Xu 2023 as sources of `smooth_known_cases`); a new file for the Barratt–Mahowald exponents of odd spheres; the open stable stems as `@[question value]` items (ask on the #Formal-conjectures Zulip channel first whether they want value questions). Konrad talks to the maintainers of both first. Tau Ceti's roadmap job board could take "Toda's stable stems through 19, cell by cell" with atlas ids as the acceptance list.
@@ -123,7 +121,7 @@ over finite fields until after v1.0.
 
 ### Unstable groups of spheres
 
-- [ ] A fast program of our own that reproduces Baer's data for the unstable Adams spectral sequence (Konrad, 2026-12-27; the goal behind it is in `docs/DECISIONS.md` §1). `programs/unadams` gives $E_2$ with its maps and the differentials $d_2$ to $d_8$ for all spheres to $s+f=76$, and no value of Baer's is needed any more for the 37 groups, 22 orders and 11 differentials that were open (`proofs/unstable-groups.md` §§21, 22 and 28). Open (§§28, 29): the stable differentials, which are those of Lin, Wang and Xu, and two stable extensions of Isaksen, Wang and Xu; the condition "no differential longer than $d_8$" of $(14,46)$ and $(14,47)$, for which the class of $(14,46)$ in filtration 21 has to be shown not hit (§30); $d_r$ on $(14,46,5)$; places with more than 8 classes, none in the stems to 51; the arguments of §§14 to 17 are transferred by an isomorphism and not written again in our bases.
+- [ ] A fast program of our own that reproduces Baer's data for the unstable Adams spectral sequence (Konrad, 2026-12-27; the goal behind it is in `docs/DECISIONS.md` §1). `programs/unadams` gives $E_2$ with its maps and the differentials $d_2$ to $d_8$ for all spheres to $s+f=76$, and no value of Baer's is needed any more for the 37 groups, 22 orders and 11 differentials that were open (`proofs/unstable-groups.md` §§21, 22 and 28). Open (§§28, 29): the stable differentials, which are those of Lin, Wang and Xu, and two stable extensions of Isaksen, Wang and Xu; the $d_4$ on $(14,46,5)$, that is one Whitehead product in $\pi_{58}(S^{13})$, on which the orders of $(14,45)$ and $(14,46)$ rest (§30); $d_r$ on $(14,46,5)$; places with more than 8 classes, none in the stems to 51; the arguments of §§14 to 17 are transferred by an isomorphism and not written again in our bases.
 - [ ] Unstable groups in the stems 33 to 50 (`proofs/unstable-groups.md`): from the published orders to the groups, 122 of them outside the metastable range. In the atlas are the groups of §7, §8, §10, §13 to §15, §17, §19, §20 and §26. Open: 105 cells, listed with orders and candidates in §26: in 54 only extensions by 2, in 51 a differential. Among them $(18,40)$ with two candidates and five questions about $\pi^s_*(P_n)$ alone (§20). Not proved by hand: one extension of $(25,42)$. The Leibniz rule for unstable compositions is read with its proof (§25); not read is that its pairing is at $p=2$ the composition we compute (Bousfield and Kan, Trans. AMS 177, 1973), and the published version is not compared. Of the 104 differentials decided by hand, 99 agree with a second program, which cannot prove them; it confirms 53 groups only when it is given them. After new 2-primary groups in the stems 43 to 50: `scripts/tables/integral_unstable.py --write`.
 - [ ] Unstable groups in the stems 51 to 89, 13 to 18 below the stable range (`proofs/unstable-groups.md` §16): 23 groups with a list of candidates, 84 open; a second source for the groups with $s-n\ge17$.
 - [ ] Baer 2026 (arXiv 2609.23984; SPEC §3.5), what is left: the groups behind the orders, where a source gives them (first the joint work with Balderrama, Belmont and Isaksen that the paper announces for the metastable groups).
@@ -189,12 +187,13 @@ over finite fields until after v1.0.
 ### Code and CI
 
 - [ ] Sphere stories (second step): a Lean statement for "S⁷ ≃ the unit octonions" (and S³ ≃ unit quaternions, S¹ ≃ unit
-  complex numbers) as a `formalization_target`; more stories (S⁶: almost complex structure from the octonions, Borel–Serre, and the open question
-  of a complex structure, no source in the library yet; S⁵ = SU(3)/SU(2); S⁹ and others only with a source worth
-  citing; other constructions of S³ and S⁷); a checklist of which spheres have a story, and a build warning for classical sphere pages
-  without one; stories on the motivic and C₂ sphere pages (`about` with a target already validates, the paged pages do not
-  render it yet); the two unverified notes (S¹, S⁷) wait for the Hopf-fibration and Hopf-construction passages; an
-  octonion reference (Baez, "The octonions") is not in the library.
+  complex numbers) as a `formalization_target`; more stories (S⁹ and others only with a source worth citing; other
+  constructions of S³ and S⁷); for S⁶, to fetch and read: LeBrun 1987 (orthogonal complex structures), Atiyah's preprint
+  (arXiv 1610.09366) and chapter, any claim of a complex structure, and whether the gap reported in
+  Campana–Demailly–Peternell touches Huckleberry–Kebekus–Peternell, Theorem 1.1; a checklist of which spheres have a story, and a
+  build warning for classical sphere pages without one; stories on the motivic and C₂ sphere pages (`about` with a target
+  already validates, the paged pages do not render it yet); an octonion reference (Baez, "The octonions") is not in the
+  library.
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
 - [ ] SPEC §8.5: more derivations as Lean certificates (`research/derivation-certificates.md`). All values that rest only on proved items through a family or a vanishing region are done, except the 10 of the stable $C_2$ groups SU(∞) and Sp(∞), which no Lean statement can express yet. Open: the other derivations (transport, rules, base change, completion); the values whose family or region is stated but not proved; and a lemma that a trivial motivic sheaf of groups is the trivial sheaf of abelian groups (210 certificates state the former).
@@ -204,6 +203,7 @@ over finite fields until after v1.0.
   produce certificates for them; then a page beside `/lean/`.
 - [ ] For later (Konrad, 2026-12-26): a daily run of `scripts/tauceti_pin.py` that only reports what is new in TauCeti. Until then it is run on request.
 - [ ] If Lean pushes stay above 5 minutes: toolchain, TauCeti and mathlib side by side in place of lean-action.
+- [ ] `atlas.schema.json` describes only part of its fields (`satisfied_by`, `regime`, an entry's `source` and `target` have no description); a reader of the data has to guess them.
 
 ### Ideas, undecided (study of 2026-12-23)
 

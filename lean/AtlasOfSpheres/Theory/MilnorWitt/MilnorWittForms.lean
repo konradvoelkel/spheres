@@ -340,7 +340,7 @@ theorem gwToMW_toWittGrothendieck (x : RegularFormClass F) :
     gwToMW (toWittGrothendieck x) = formClassHom x := by
   change Algebra.GrothendieckAddGroup.lift formClassHom
     (WittGrothendieckRing.equivGrothendieck (toWittGrothendieck x)) = _
-  rw [toWittGrothendieck_apply, Algebra.GrothendieckAddGroup.lift_apply_of]
+  rw [toWittGrothendieck_apply, Algebra.GrothendieckAddGroup.lift_of]
 
 omit [Invertible (2 : F)] in
 /-- `⟨a⟩ + ⟨b⟩ = 1 + ⟨ab⟩` in the Grothendieck–Witt group for `a + b = 1`. -/

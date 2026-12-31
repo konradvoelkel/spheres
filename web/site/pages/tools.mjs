@@ -313,7 +313,7 @@ const UNSTABLE =
   '<h3 id="unstable-differentials">The differentials</h3><p><code>unadams-pages</code> takes the stable Adams differentials of the sphere and of the mod 2 Moore spectrum that ' +
   '<a href="https://doi.org/10.5281/zenodo.14875701">Lin, Wang and Xu</a> published, and finds from them d₂ to d₈ on all spheres up to stem + filtration 76. It uses two rules: differentials commute with ' +
   "E, H, P and a map to the Moore spectrum, and the Leibniz rule holds for compositions. For each class it keeps the set of all values that its differential can still have, and the rules make these sets " +
-  "smaller until nothing changes. What the rules do not decide stays open; longer differentials are not studied. The method is Baer’s. Of the 439 groups in the stems 33 to 50 that the atlas concluded from Baer’s data, 402 also follow from ours.</p>" +
+  "smaller until nothing changes. What the rules do not decide stays open; longer differentials are not studied. The method is Baer’s. The 439 groups in the stems 33 to 50 that the atlas first concluded from Baer’s data hold on our pages too: our program finds 402 of them again, and for the other 37 the arguments carry over, since the two pages agree there.</p>" +
   '<h3 id="unstable-checks">What was checked</h3><p>Jake Baer published the same data up to stem + filtration 76 in 2026 ' +
   `(${arxiv("2609.23984")}, <a href="https://doi.org/10.5281/zenodo.22820890">Zenodo 22820890</a>), computed with the lambda algebra. The two programs choose different bases, so only what does not depend on a ` +
   "basis was compared:</p><ul>" +

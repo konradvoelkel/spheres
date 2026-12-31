@@ -8,7 +8,7 @@ We count every group in our tables that has a value, once. Of these {{all}} grou
 
 ## What the classes mean
 
-- **Checked by Lean.** The atlas has a [Lean proof](/lean/) of this value without `sorry`.
+- **Checked by Lean.** The atlas has a [Lean proof](/lean/) of the value shown, without `sorry`. {{lean_nonzero}} of these groups are not zero, and {{lean_zero}} are zero or a set with one element. For the other {{lean_localized}} Lean checks only the group after tensoring with $\mathbb{Q}$, which the grid shows where no whole group is known.
 - **In the literature, no program named.** A source states the value, and we searched the text of every work it rests on: none names a computer program that its results use. That is less than "proved by hand". A paper may use a result of another paper and not say that a program stands behind it, and a scan can hide a word from the search.
 - **In the literature, with a program.** A source states the value, and at least one work it rests on says that its results use a program. [The list of these works](#the-programs-of-others) is below. For part of these groups an older proof without a program exists in work that we do not cite there.
 - **Concluded by the atlas, by argument.** We conclude the value ourselves from works that name no program. In some tables a script of ours puts numbers into a proved formula or adds up the parts at each prime; we do not count that as a computation.
@@ -36,7 +36,7 @@ These works say that their results use a program, at the place named here. The n
 
 {{others}}
 
-What the programs are and where to get them is on the page of [other tools](/tools/others/). For the unstable groups that rest on Baer's data we wrote a program of our own, which [finds most of the data again](/tools/#unstable-checks).
+What the programs are and where to get them is on the page of [other tools](/tools/others/). For the unstable groups in the stems 33 to 50, first concluded from Baer's data, a program of our own [computes the same pages](/tools/#unstable-checks); the entries still cite Baer's preprint, so they are counted here.
 
 ## Our own programs
 

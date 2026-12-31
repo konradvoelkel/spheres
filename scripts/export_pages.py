@@ -149,6 +149,25 @@ def _list_pages(
     }
 
 
+def _classical_spheres(
+    bundle: dict[str, Any],
+    header: dict[str, Any],
+    pages: dict[str, dict[str, list[dict[str, Any]]]],
+) -> Iterator[tuple[str, str]]:
+    """The classical unstable atlas is one grid, and each of its spheres has a page of its own all the same."""
+    for a in bundle["atlases"]:
+        if a["id"] != "classical_unstable":
+            continue
+        spheres: dict[int, list[dict[str, Any]]] = {}
+        for cells in pages[a["id"]].values():
+            for c in cells:
+                spheres.setdefault(c["target"]["n"], []).append(c)
+        for n, cells in sorted(spheres.items()):
+            title = f"cells of $S^{{{n}}}$, {a['label']}"
+            doc = C.cells_head(bundle, header, [a], cells, title)
+            yield f"{a['path']}/s/{n}.json", C.render(doc, cells)
+
+
 def documents(
     bundle: dict[str, Any],
     plain: dict[str, Any],
@@ -208,6 +227,8 @@ def documents(
                 f"cells of ${sphere[key]}$, {a['label']}",
             )
             yield path.strip("/") + ".json", C.render(doc, cells)
+
+    yield from _classical_spheres(bundle, header, pages)
 
     # items with a page of their own
     every = [c for per in pages.values() for cs in per.values() for c in cs]

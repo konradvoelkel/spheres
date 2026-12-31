@@ -12,7 +12,7 @@ sphere completed at a prime `ℓ`, or at `ℓ` and the Hopf map `η`. In the lit
 the Bousfield localization of `SH(S)` at the Moore spectrum `𝟙/ℓ`, or at `𝟙/(ℓ, η)`. This file
 states it by its universal property, in `SH(S)` (`MotivicSpectrum.lean`), with no construction. It
 is the reflection to the orthogonal of a property of objects, in any category
-(`ForMathlib/CategoryTheory/Localization/Completion.lean`), for three properties of the objects of
+(`ForMathlib/CategoryTheory/Localization/Reflection.lean`), for three properties of the objects of
 `SH(S)`:
 
 ```
@@ -27,11 +27,11 @@ In the first two rows `P` is meant to be the class of acyclic objects of `𝟙/�
 formalized, see below). In the third row it is not the class of acyclic objects of `𝟙/(ℓ, η)`,
 which is larger (`Z/(ℓ, η) = 0`); it is meant to have the same orthogonal (not formalized).
 
-An object is `P`-complete if it receives at most one map from every object satisfying `P`
-(`ObjectProperty.complete`), and a `P`-completion of `X` is a map `X ⟶ E` to a `P`-complete object
-that is initial among such maps (`ObjectProperty.IsCompletion`). The general file says where the
-word "complete" fits this definition: in a stable setting, for a class closed under all shifts, as
-here.
+An object is complete at `P` if it receives at most one map from every object satisfying `P`, that
+is, if it is in the right orthogonal of `P` (`ObjectProperty.rightOrthogonal'`), and a completion of
+`X` at `P` is a map `X ⟶ E` to such an object that is initial among such maps
+(`ObjectProperty.IsReflection`). We call this a completion only here, in a stable setting and for a
+class closed under all shifts; the general file says why.
 
 The completion at `ℓ`, the completed sphere and its homotopy sheaves are the general construction
 for the stable frame `MotSpectrumOn.stableFrame S`
@@ -45,8 +45,8 @@ for the stable frame `MotSpectrumOn.stableFrame S`
   invertibly, the `ℓ`-complete objects and the `ℓ`-completions.
 * `SH.IsCompleteAtEta E`, `SH.IsCompletionAtEta c`: the same for `η`.
 * `SH.IsCompleteAtPrimeEta ℓ E`, `SH.IsCompletionAtPrimeEta ℓ c`: the same for `ℓ` and `η`.
-* `SphereCompletionAt k P`: a `P`-completion of the sphere over `Spec k`, for any property `P`
-  (`ObjectProperty.Reflection` of the sphere to `P.complete`); `SphereCompletion k ℓ`,
+* `SphereCompletionAt k P`: a completion of the sphere over `Spec k` at a property `P`
+  (`ObjectProperty.Reflection` of the sphere to `P.rightOrthogonal'`); `SphereCompletion k ℓ`,
   `SphereCompletionAtEta k` and `SphereCompletionAtPrimeEta k ℓ` are the three cases `𝟙^∧_ℓ`,
   `𝟙^∧_η` and `𝟙^∧_{ℓ,η}`.
 * `CompletedStablePi k C s w`: the homotopy sheaf `π_{s,w}` of the completed sphere `C`.
@@ -54,7 +54,7 @@ for the stable frame `MotSpectrumOn.stableFrame S`
 ## Main results
 
 * `SH.isCompleteAtPrimeEta_iff`: *an object is complete at `ℓ` and `η` if and only if it is
-  `ℓ`-complete and `η`-complete* (`ObjectProperty.complete_sup`).
+  `ℓ`-complete and `η`-complete* (`ObjectProperty.rightOrthogonal'_sup`).
 * `CompletedStablePi.iso`: *the homotopy sheaves of a completed sphere do not depend on the
   completion*, because two completions are isomorphic under the sphere
   (`SequentialSpectrum.StableFrame.completedStablePiIso`).
@@ -134,26 +134,28 @@ abbrev IsCompletion (ℓ : ℕ) {X E : SH S} (c : X ⟶ E) : Prop := (stableFram
 
 /-- *`E` is `η`-complete*: an object of `SH(S)` that receives at most one map from every object on
 whose homotopy sheaves `η` acts invertibly. -/
-abbrev IsCompleteAtEta (E : SH S) : Prop := IsEtaPeriodic.complete E
+abbrev IsCompleteAtEta (E : SH S) : Prop := IsEtaPeriodic.rightOrthogonal' E
 
 /-- *`c : X ⟶ E` is an `η`-completion of `X`*: `E` is `η`-complete and `c` is initial among the
 maps from `X` to `η`-complete objects. -/
-abbrev IsCompletionAtEta {X E : SH S} (c : X ⟶ E) : Prop := IsEtaPeriodic.IsCompletion c
+abbrev IsCompletionAtEta {X E : SH S} (c : X ⟶ E) : Prop :=
+  IsEtaPeriodic.rightOrthogonal'.IsReflection c
 
 /-- *`E` is complete at `ℓ` and `η`*: an object of `SH(S)` that receives at most one map from
 every object on whose homotopy sheaves `ℓ` acts invertibly or `η` acts invertibly. -/
 abbrev IsCompleteAtPrimeEta (ℓ : ℕ) (E : SH S) : Prop :=
-  ((stableFrame S).IsLocalAway ℓ ⊔ IsEtaPeriodic).complete E
+  ((stableFrame S).IsLocalAway ℓ ⊔ IsEtaPeriodic).rightOrthogonal' E
 
 /-- *`c : X ⟶ E` is a completion of `X` at `ℓ` and `η`*: `E` is complete at `ℓ` and `η`, and `c`
 is initial among the maps from `X` to such objects. -/
 abbrev IsCompletionAtPrimeEta (ℓ : ℕ) {X E : SH S} (c : X ⟶ E) : Prop :=
-  ((stableFrame S).IsLocalAway ℓ ⊔ IsEtaPeriodic).IsCompletion c
+  ((stableFrame S).IsLocalAway ℓ ⊔ IsEtaPeriodic).rightOrthogonal'.IsReflection c
 
 /-- *An object is complete at `ℓ` and `η` if and only if it is `ℓ`-complete and `η`-complete.* -/
 theorem isCompleteAtPrimeEta_iff (ℓ : ℕ) (E : SH S) :
     IsCompleteAtPrimeEta ℓ E ↔ (stableFrame S).IsComplete ℓ E ∧ IsCompleteAtEta E :=
-  iff_of_eq (congrFun (ObjectProperty.complete_sup ((stableFrame S).IsLocalAway ℓ) IsEtaPeriodic) E)
+  iff_of_eq (congrFun
+    (ObjectProperty.rightOrthogonal'_sup ((stableFrame S).IsLocalAway ℓ) IsEtaPeriodic) E)
 
 end SH
 
@@ -162,9 +164,9 @@ end MotSpectrumOn
 open MotSpectrumOn
 
 /-- *A completion of the motivic sphere spectrum over `Spec k` at a property `P` of the objects of
-`SH(k)`*: an object `obj` of `SH(k)` with a map `map` from the sphere that is a `P`-completion
-(`isReflection`; `ObjectProperty.Reflection` of the sphere to `P.complete`). *The type may be
-empty*: that a completion exists is not proved, so a statement about every completion is a
+`SH(k)`*: an object `obj` of `SH(k)` with a map `map` from the sphere that is a completion at
+`P` (`isReflection`; `ObjectProperty.Reflection` of the sphere to `P.rightOrthogonal'`). *The type
+may be empty*: that a completion exists is not proved, so a statement about every completion is a
 statement only as far as one exists. Any two are isomorphic under the sphere
 (`ObjectProperty.Reflection.iso`). -/
 abbrev SphereCompletionAt (k : Type u) [CommRing k]

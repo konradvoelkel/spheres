@@ -299,7 +299,7 @@ theorem formSymHom_toWittGrothendieck (x : RegularFormClass F) :
     formSymHom (toWittGrothendieck x) = symClassHom x := by
   change Algebra.GrothendieckAddGroup.lift symClassHom
     (WittGrothendieckRing.equivGrothendieck (toWittGrothendieck x)) = _
-  rw [toWittGrothendieck_apply, Algebra.GrothendieckAddGroup.lift_apply_of]
+  rw [toWittGrothendieck_apply, Algebra.GrothendieckAddGroup.lift_of]
 
 /-- *For `x` of degree one, $`\eta x` is the image of a class of $`GW(F)` which `formSymHom` sends
 back to the class of `x`.* -/

@@ -92,12 +92,12 @@ Numbers used without a letter:
 | No. | Decision | Reason, or what is open |
 |---|---|---|
 | 22 | "Complete at ℓ and η": at most one map from every object on which ℓ, or η, acts invertibly (choice) | that this is the localization at $\mathbb{1}/(\ell,\eta)$, and that our η is the Hopf map, is not formalized |
-| 23 | `ObjectProperty.complete` is the orthogonal of a class; it is a completion only in a stable setting (choice) | ℤ is "complete" in this sense and not ℓ-complete. **Open:** the name, or mathlib's `rightOrthogonal` once `SH(S)` has zero morphisms |
+| 23 | The orthogonal of a class of objects, stated without zero morphisms, is `ObjectProperty.rightOrthogonal'`, after mathlib's `rightOrthogonal`; "complete" is used for completions only | `ℤ` is in the orthogonal and not ℓ-complete. Mathlib's own notion replaces ours once `SH(S)` has zero morphisms |
 | 24 | $\mathbf{kq}$ where 2 is not invertible has no statement by a definition of ours. Since 2026-12-21: a symbol whose definition would hide a theorem may be stated with that theorem as an explicit hypothesis | the source uses homotopy symmetric forms (Calmès–Harpaz–Nardin), ours is Schlichting's spectrum |
-| 26 | $\pi_1(\mathbb{P}^1)$ is stated as "there is a free strongly $\mathbb{A}^1$-invariant sheaf of groups on $\mathbb{G}_m$ with this sheaf of groups" (choice) | **Konrad's, open:** Čech classes (taken) or TauCeti's `NonabelianH1`; the abstract isomorphism (taken) or "θ is universal" |
-| 27 | **Konrad's, open:** add the locators Lemma 6.23 and Definition 7 of the introduction of Morel's manuscript to `pi_1_0_of_s_2_1` | the item cites Theorem 6.29 (2), (6.4) and Remark 6.31; the Lean statement formalizes the former |
+| 26 | $\pi_1(\mathbb{P}^1)$ is stated as "there is a free strongly $\mathbb{A}^1$-invariant sheaf of groups on $\mathbb{G}_m$ with this sheaf of groups" (choice) | kept for now, with Čech classes. Stronger would be "θ is universal", or TauCeti's `NonabelianH1` instead of the classes |
+| 27 | `pi_1_0_of_s_2_1` cites Lemma 6.23 and Definition 7 of the introduction of Morel's manuscript too | they define the free strongly $\mathbb{A}^1$-invariant sheaf of groups that the Lean statement speaks of |
 | 28 | The degree of the characteristic map is stated with a generator at each base point | the sign between the base points is not proved |
-| 31 | **Konrad's, open:** restrict the statements on the characteristic map to ℝ, or keep them with a warning | over ℂ and ℍ the cone loop is null-homotopic, so they say nothing there |
+| 31 | The statements on the characteristic map are over ℝ only | over ℂ and ℍ the cone loop is null-homotopic, so they would say nothing |
 | 32 (a) | "Completed at $p$" on an unstable sheaf of abelian groups: $F\otimes\mathbb{Z}_p\cong V\otimes\mathbb{Z}_p$, only for a finite $p$-group $V$ (2026-12-19) | $\otimes\,\mathbb{Z}_p$ is the completion only for finitely generated groups; here it still gives the $p$-primary part. A completion of sheaves may replace it, with this reading as a lemma |
 | 33, 34 (b) | `SH(C₂)` is built first; $C_2$-spaces are presheaves of pointed simplicial sets on the orbit category (2026-12-19) | as on the motivic side |
 | 35 (b) | A rule whose range contains cells of different kinds is cut in the data, one rule per range (2026-12-19) | the generator does not split ranges |
@@ -378,7 +378,7 @@ Moved here from `TODO.md` on 2026-12-26. What a definition rests on and what abo
   `EquivariantSmash.lean`, `EquivariantHomotopy.lean`, `EquivariantSuspension.lean` and `EquivariantStable.lean` to TauCeti, later to mathlib; first their conventions (file layout, naming, `module`, docs) and whether the based
   equivariant mapping space belongs in `Topology/Homotopy/Equivariant`.
 - TauCeti (SPEC §8.8): move the nightly tag when TauCeti's
-  HomotopySpheres roadmap lands the stems 1–6 (9.1–9.4) or the seventh stem (9A.1), and prove the matching cells. If it lands Freudenthal (3A.4), compare with `Freudenthal.lean` and keep one proof.
+  HomotopySpheres roadmap lands the stems 1–6 (9.1–9.4) or the seventh stem (9A.1), and prove the matching cells. Freudenthal (3A.4) is there (TauCeti#75415, in our pin; by the James construction, for the same `sphereSuspensionHom` and `stableStem`): take theirs and drop our proof in `Freudenthal.lean`, keeping what the atlas adds (`bijective_stabClassical`, the connectivity of `σ` where it is used).
 - The formalized Stacks project: not a dependency; re-check when
   it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
 - Mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
@@ -417,6 +417,7 @@ build them one by one the same way.
 | 2026-12-25, to `main-2026-12-24` (Lean v4.38.0-rc2), one file | an import missing in `ReflectionMap.lean`; `cubeLeftHalf_update` exists in TauCeti | import added, ours dropped |
 | 2026-12-26, to `main-2026-12-25` (mathlib and Lean unchanged), no file | nothing; `continuous_comp_curry` exists in TauCeti, more general | ours dropped |
 | 2026-12-27, to `main-2026-12-26` (mathlib and Lean unchanged), two files | `Ideal.exists_mem_notMem_maximalIdeal_sq_of_quotient` asks for a finitely generated ideal and no longer for a Noetherian ring; `FiniteLocallyFreeSheaf.projective_stalk` is now `free_stalk` | the argument; projective because free |
+| 2026-12-31, to `main-2026-12-30` (mathlib and Lean unchanged), five files | `TopPair.isIso_homologyMap_cubicalChainComplexMap_of_isIso` is now an equivalence, `…_iff`; `GrothendieckAddGroup.lift_apply_of` is now `lift_of`; in `VectorBundleExact.lean` a `simp` no longer unfolds a composition | the new names; the term written out |
 
 After a raise, look for what TauCeti now has (`research/lean-upstream.md` records the searches) and drop ours. Names can collide with another meaning:
 our `Action.OrbitCategory` and TauCeti's `CategoryTheory.Shift.OrbitCategory`.

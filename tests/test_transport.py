@@ -296,3 +296,10 @@ def test_a_carried_value_keeps_what_its_source_and_the_map_require() -> None:
                         assert lost <= set(c.hypotheses), (i, b, c.pos)
                         checked += bool(lost)
     assert checked > 300
+
+
+def test_a_superseded_entry_stays_where_its_successor_needs_more() -> None:
+    """The later sequence for π₂(G₂) needs an infinite field; the earlier one holds over F_q."""
+    A = real_atlas()
+    for eid in ("mexc_g2_pi2", "mexc_g2_pi2_weight_1", "pi_4_0_of_s_6_3"):
+        assert A.entry_candidate(A.dom.entries[eid]).bases == ["F_q"], eid

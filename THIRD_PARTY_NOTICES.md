@@ -22,7 +22,7 @@ authors, DOI and licence.
 
 | File | Source | Licence |
 |---|---|---|
-| iwx-classical-e2-2.json, iwx-motivic-c-e2-2.json, iwx-classical-einfty-2.json, motivic-r-generators-2.json, motivic-r-adams-2.json, motivic-c-adams-2.json and c2-2.json (names) | Isaksen, Wang, Xu, *Classical and C-motivic Adams charts*, doi:10.5281/zenodo.6987156 | CC BY 4.0 |
+| iwx-classical-e2-2.json, iwx-motivic-c-e2-2.json, iwx-classical-einfty-2.json, motivic-r-generators-2.json, motivic-r-adams-2.json, motivic-r-adams-long-2.json, motivic-c-adams-2.json and c2-2.json (names) | Isaksen, Wang, Xu, *Classical and C-motivic Adams charts*, doi:10.5281/zenodo.6987156 | CC BY 4.0 |
 | lin-classical-e2-rank-2.json | Lin, *Cohomology of the Mod 2 Steenrod algebra*, version t261.2, doi:10.5281/zenodo.7786289 | CC BY 4.0 |
 | bcc-classical-e2-rank-2.json, and the part `published` of `tests/fixtures/d2-stems-0-40.json` | Beauvais-Feisthauer, Chatham, Chua, *The E2 page of the 2-primary Adams spectral sequence in a large range*, version 1.0.1, doi:10.5281/zenodo.7339847 | CC BY 4.0 |
 
@@ -91,7 +91,7 @@ The statements in `lean/` import mathlib; nothing of it is copied.
 
 | Package | Version | Licence | Repository |
 |---|---|---|---|
-| `TauCeti` | main-2026-12-26 (7e5df5431275) | Apache-2.0 | https://github.com/TauCetiProject/TauCeti |
+| `TauCeti` | main-2026-12-30 (301569e5a470) | Apache-2.0 | https://github.com/TauCetiProject/TauCeti |
 | `mathlib` | master (3b556f815b81) | Apache-2.0 | https://github.com/leanprover-community/mathlib4 |
 | `plausible` | main (727982a6e442) | Apache-2.0 | https://github.com/leanprover-community/plausible |
 | `LeanSearchClient` | main (a80446b3b976) | Apache-2.0 | https://github.com/leanprover-community/LeanSearchClient |

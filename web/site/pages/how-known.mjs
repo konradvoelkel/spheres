@@ -118,6 +118,9 @@ page(PATH, {
   ld: pageGraph({ path: PATH, title: TITLE, description: DESCRIPTION, trail: [[TITLE, null]] }),
   body: blocks(readFileSync(join(ROOT, "web/content/how-known.md"), "utf8"), "how-known", {
     all: fmtN(all),
+    lean_nonzero: fmtN(COUNTED.lean.nonzero),
+    lean_zero: fmtN(COUNTED.lean.zero),
+    lean_localized: fmtN(COUNTED.lean.localized),
     not_recorded: fmtN(total.not_recorded),
     open: fmtN(sum(Object.values(COUNTED.open))),
     works_n: fmtN(Object.keys(KNOWN.works).length),

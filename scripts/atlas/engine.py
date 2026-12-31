@@ -601,6 +601,17 @@ class Engine:
     def entry_candidate(self, e: Entry) -> Candidate:
         rv = self.render_value(e.value)
         app = self.applicable_bases(e.base, e.atlas)
+        for new in self.dom.entries.values():
+            # a superseded entry stays where the one that replaces it needs more than the base gives
+            if new.supersedes == e.id:
+                there = self.applicable_bases(new.base, new.atlas)
+                app = {
+                    b: d
+                    for b, d in app.items()
+                    if b not in there
+                    and set(self.unmet(new.base.requires, b))
+                    - set(e.base.requires)
+                }
         return self._cand(
             e.atlas,
             dict(e.target),
@@ -832,7 +843,11 @@ class Engine:
         return [e for e in self.dom.entries.values() if e.id not in gone]
 
     def base_candidates(self) -> list[Candidate]:
-        cands = [self.entry_candidate(e) for e in self._active()]
+        cands = [
+            c
+            for e in self.dom.entries.values()
+            if (c := self.entry_candidate(e)).bases
+        ]
         for tb in self.dom.tables.values():
             cands += self.table_candidates(tb)
         for f in self.dom.families.values():
