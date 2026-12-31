@@ -1,3 +1,14 @@
+/* Widths and heights count padding and border. Named by element and not for "*" (Modern Web Guidance, no global resets);
+   :where keeps the weight at nothing, so that any rule overrides it. */
+/* prettier-ignore */
+:where(
+  a, abbr, article, aside, b, blockquote, body, button, caption, cite, code, dd, details, dialog, div, dl, dt, em,
+  fieldset, figcaption, figure, footer, form, h1, h2, h3, h4, h5, h6, header, hr, html, i, iframe, img, input, kbd,
+  label, legend, li, main, mark, menu, nav, noscript, ol, option, output, p, pre, section, select, small, span,
+  strong, sub, summary, sup, svg, table, tbody, td, textarea, tfoot, th, thead, time, tr, u, ul
+) {
+  box-sizing: border-box;
+}
 /* ≠ from KaTeX's own font: several system fonts draw it as "=" with a detached slash, read as "=/" (UX review 2026-12-07).
    unicode-range: the font is fetched only on pages with a ≠, and only that glyph is taken from it. */
 @font-face {

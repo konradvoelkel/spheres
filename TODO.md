@@ -58,7 +58,6 @@ After Konrad's list, the sections follow the order of work: M10 (the site), M12 
 
 ### Accessibility (Google's Modern Web Guidance at `64a6d70`, read 2026-12-21; the quick fixes are in)
 
-- [ ] Smaller: the global `*` reset (`02-base.css`); five font preloads on grid pages (two or three advised).
 - [ ] A test with a real screen reader and a real phone: the badges' texts (`reach.js`), the open drawer, the hidden TeX marks (`u.tx`,
   `font-size: 0`), Windows' high contrast (so far only Chromium's emulation).
 
