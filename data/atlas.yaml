@@ -87492,8 +87492,8 @@ efforts:
       - classical_hopf_iso
       - classical_vanishing
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/leanprover-community/mathlib4/pull/42435
         - https://github.com/leanprover-community/mathlib4/pull/41735
@@ -87507,7 +87507,7 @@ efforts:
         - https://github.com/leanprover-community/mathlib4/pull/42587
         - https://github.com/leanprover-community/mathlib4/pull/41318
         - https://github.com/leanprover-community/mathlib4/pull/46171
-    note: 'OPEN, last updated 2026-12-23; a draft, labels WIP and blocked-by-other-PR. Riou''s other open PRs in the same programme: #41735 homotopy cartesian squares, #41744 proper model categories, #41750/#41772 trivial bundles, #44464/#45532 subdivision, #45533 horns, #42495/#42587 fundamental groupoid, #41318 LES of a triple, #46171 spectral sequence convergence (updated 2026-12-20). All open on 2026-12-26.'
+    note: "OPEN, last updated 2026-12-23; a draft, labels WIP and blocked-by-other-PR. Riou's other open PRs in the same programme: #41735 homotopy cartesian squares, #41744 proper model categories, #41750/#41772 trivial bundles, #44464/#45532 subdivision, #45533 horns, #42495/#42587 fundamental groupoid, #41318 LES of a triple, #46171 spectral sequence convergence (updated 2026-12-20). All open on 2026-12-26. Read again 2026-12-31: #42435 and the other pull requests named here are open (#42435 updated 2026-12-29, #46171 on 2026-12-30)."
   - id: mathlib_pr_28246_sphere_simply_connected
     kind: formalization
     title: The n-sphere is simply connected for n > 1
@@ -87524,11 +87524,11 @@ efforts:
       - toda_unstable_table
       - classical_vanishing
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/leanprover-community/mathlib4/pull/28246
-    note: 'Cells: toda_unstable_table n2_i1, toda_unstable_table n3_i2. OPEN on 2026-12-26, last updated 2026-09-02; labels awaiting-author, merge-conflict and new-contributor. TauCeti has a self-contained proof (tauceti_spheres_homotopy). The program is the Fields Undergraduate Summer Research Program at the University of Western Ontario, per the text of the PR.'
+    note: "Cells: toda_unstable_table n2_i1, toda_unstable_table n3_i2. OPEN on 2026-12-26, last updated 2026-09-02; labels awaiting-author, merge-conflict and new-contributor. TauCeti has a self-contained proof (tauceti_spheres_homotopy). The program is the Fields Undergraduate Summer Research Program at the University of Western Ontario, per the text of the PR. Read again 2026-12-31: open, awaiting author, merge conflict."
   - id: mathlib_pr_kummer_congruence
     kind: formalization
     title: Kummer's congruence; Bernoulli denominators are squarefree
@@ -87546,12 +87546,12 @@ efforts:
       - image_of_j_orders
       - adams_image_of_j_stems_91_124
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/leanprover-community/mathlib4/pull/42304
         - https://github.com/leanprover-community/mathlib4/pull/43625
-    note: 'Both OPEN on 2026-12-26 as drafts, updated 2026-12-07; #42304 has the labels WIP and merge-conflict. The p-integrality of B_k/k for (p−1)∤k, needed for bernoulli_denominators, is a consequence of Kummer/Voronoi-type congruences.'
+    note: "Both OPEN on 2026-12-26 as drafts, updated 2026-12-07; #42304 has the labels WIP and merge-conflict. The p-integrality of B_k/k for (p−1)∤k, needed for bernoulli_denominators, is a consequence of Kummer/Voronoi-type congruences. Read again 2026-12-31: both open, unchanged since 2026-12-07."
   - id: mathlib_prs_topology_misc_open
     kind: formalization
     title: Open mathlib PRs adjacent to homotopy of spheres (universal cover, relative singular homology, invariance of domain, isotopy)
@@ -87580,8 +87580,8 @@ efforts:
     about:
       - classical_vanishing
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/leanprover-community/mathlib4/pull/38292
         - https://github.com/leanprover-community/mathlib4/pull/44183
@@ -87593,7 +87593,7 @@ efforts:
         - https://github.com/leanprover-community/mathlib4/pull/36770
         - https://github.com/leanprover-community/mathlib4/pull/44028
         - https://github.com/leanprover-community/mathlib4/pull/44611
-    note: 'On 2026-12-26: #38292 (labelled LLM-generated) was closed on 2026-12-20 without merge and split for review into #44183 to #44186; all four are open; #44184 is labelled please-adopt and will-close-soon (2026-12-20), #44185 and #44186 are blocked by another PR. Also open: #37659 (updated 2026-07-02, awaiting author, merge conflict), #37480 (2026-04-17), #36770 (2026-07-01), #44028 (2026-10-23), #44611 (2026-10-09).'
+    note: "On 2026-12-26: #38292 (labelled LLM-generated) was closed on 2026-12-20 without merge and split for review into #44183 to #44186; all four are open; #44184 is labelled please-adopt and will-close-soon (2026-12-20), #44185 and #44186 are blocked by another PR. Also open: #37659 (updated 2026-07-02, awaiting author, merge conflict), #37480 (2026-04-17), #36770 (2026-07-01), #44028 (2026-10-23), #44611 (2026-10-09). Read again 2026-12-31: #44183 to #44186 and the others are open."
   - id: mathlib_prs_infinity_cosmos_mckoen
     kind: formalization
     title: Inner anodyne extensions and quasicategories
@@ -87608,13 +87608,13 @@ efforts:
       - Jack McKoen
     year: 2026
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/leanprover-community/mathlib4/pull/44254
         - https://github.com/leanprover-community/mathlib4/pull/44256
         - https://github.com/leanprover-community/mathlib4/pull/44257
-    note: 'All three open on 2026-12-26; #44254 opened 2026-09-27, updated 2026-12-07; #44256 and #44257 updated 2026-11-29, blocked by another PR and in conflict with master. The PRs do not name the infinity-cosmos project (infinity_cosmos).'
+    note: "All three open on 2026-12-26; #44254 opened 2026-09-27, updated 2026-12-07; #44256 and #44257 updated 2026-11-29, blocked by another PR and in conflict with master. The PRs do not name the infinity-cosmos project (infinity_cosmos). Read again 2026-12-31: all three open; #44254 updated 2026-12-30."
   - id: mathlib_pr_44556_nisnevich
     kind: formalization
     title: The big Nisnevich topology
@@ -87655,11 +87655,11 @@ efforts:
       - serre_stem_1
       - classical_hopf_iso
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://leanprover-community.github.io/archive/stream/287929-mathlib4/topic/Homotopy.20groups.20of.20spheres.html
-    note: "Cells: toda_unstable_table n3_i4. Thread dated 2025-06-29, with no later message in the archive, which ends 2026-02-28. No follow-up PR by Aaron Liu found; on 2026-12-26 the only open mathlib PR with homotopy groups in its title is #42435 (mathlib_pr_42435_kan_homotopy_groups). Older thread (#Is there code for X?, 2021-05-21, Buzzard, Carneiro, Topaz, van Doorn) concluded a port of Brunerie's HoTT proof would need a topological or simplicial model."
+    note: "Cells: toda_unstable_table n3_i4. Thread dated 2025-06-29, with no later message in the archive, which ends 2026-02-28. No follow-up PR by Aaron Liu found; on 2026-12-26 the only open mathlib PR with homotopy groups in its title is #42435 (mathlib_pr_42435_kan_homotopy_groups). Older thread (#Is there code for X?, 2021-05-21, Buzzard, Carneiro, Topaz, van Doorn) concluded a port of Brunerie's HoTT proof would need a topological or simplicial model. Read again 2026-12-31: no newer message in the archived thread."
   - id: tauceti_spheres_homotopy
     kind: formalization
     title: 'TauCeti: homotopy groups of spheres below and on the diagonal, simple connectivity, degree, circle'
@@ -87736,12 +87736,15 @@ efforts:
     title: 'TauCeti: suspension homomorphism of spheres and the stable stems as a colimit'
     system: lean4_project
     status: project_in_progress
-    what: 'Reduced suspension, ΣSⁿ≃ₜSⁿ⁺¹, suspension homomorphism E: π_{m+1}(Sⁿ)→π_{m+2}(Sⁿ⁺¹) natural and sending ιₙ to ιₙ₊₁; π_k^s := colim_j π_{k+j+2}(S^{j+2}) in AddCommGrpCat with universal property; no Freudenthal theorem yet.'
+    what: 'Reduced suspension, ΣSⁿ≃ₜSⁿ⁺¹, suspension homomorphism E: π_{m+1}(Sⁿ)→π_{m+2}(Sⁿ⁺¹) natural and sending ιₙ to ιₙ₊₁; π_k^s := colim_j π_{k+j+2}(S^{j+2}) in AddCommGrpCat with universal property; since 2026-12-30 the Freudenthal suspension theorem (CW complexes, spheres, and the stable range of the stems).'
     where:
       - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/StableHomotopy/StableStem.lean
       - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Sphere/Suspension.lean
+      - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Homotopy/Freudenthal.lean
+      - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Sphere/Freudenthal.lean
+      - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/StableHomotopy/Freudenthal.lean
       - url: https://github.com/TauCetiProject/TauCeti/tree/main-2026-12-06/TauCeti/AlgebraicTopology/StableHomotopy/StableStem.lean
-        label: tag main-2026-12-06, the atlas's pin
+        label: tag main-2026-12-06, the pin when the atlas first used it
         decls: [TauCeti.stableStem, TauCeti.stableStem.ι, TauCeti.sphereSuspensionHom, TauCeti.sphereNorthPole]
     people:
       - AI contributors under the Tau Ceti project
@@ -87754,12 +87757,15 @@ efforts:
       to_mathlib: yes
       note: a real definition; since 2026-12-07 it replaces the atlas's `axiom StableStem` and `AtlasMap "stab_classical"` (lean/AtlasOfSpheres/TauCeti.lean, `StableStem` and `stabClassical`). TauCeti does not upstream to mathlib.
     checked:
-      on: '2026-12-05'
-      by: claude-opus-5-5
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/StableHomotopy/StableStem.lean
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Sphere/Suspension.lean
-    note: "Cells: toda_stable_stems k0, toda_stable_stems k1. The atlas's Lean layer imports TauCeti.stableStem and TauCeti.sphereSuspensionHom since 2026-12-07. Freudenthal itself is scheduled in TauCeti's HomotopySpheres roadmap (Layer 3A.4) and its GeneralizedCohomology roadmap (G2.5); until it lands, freudenthal_iso, freudenthal_edge and the stable stem values stay sorry."
+        - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Homotopy/Freudenthal.lean
+        - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Sphere/Freudenthal.lean
+        - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/StableHomotopy/Freudenthal.lean
+    note: "Cells: toda_stable_stems k0, toda_stable_stems k1. The atlas's Lean layer imports TauCeti.stableStem and TauCeti.sphereSuspensionHom since 2026-12-07. Freudenthal's theorem is in TauCeti since 2026-12-30, after the atlas's pin: freudenthal_iso and freudenthal_edge can be tried against it when the pin is raised. The file headers were read, nothing was built."
   - id: tauceti_hurewicz_whitehead_fibrations
     kind: formalization
     title: "TauCeti: Hurewicz theorem (incl. Serre's mod-C version), Whitehead theorem, LES of Serre fibrations, Whitehead tower"
@@ -87796,9 +87802,10 @@ efforts:
     title: 'TauCeti: James reduced product, James–Hopf map, Adams–Atiyah arithmetic for Hopf invariant one'
     system: lean4_project
     status: project_in_progress
-    what: The James reduced product J X with its filtration and topological-monoid structure; the James–Hopf map J X→J(X∧X); the algebraic and arithmetic step of Adams–Atiyah (r∈{1,2,4} if H(f) odd), without the K-theory input.
+    what: The James reduced product J X with its filtration and topological-monoid structure; the James theorem (J X→Ω(ΣX) a weak equivalence for path-connected, well-pointed X; J X≃ΩΣX for CW type); the James–Hopf map J X→J(X∧X), the total James–Hopf map and the splitting map of ΣJ X; the algebraic and arithmetic step of Adams–Atiyah (r∈{1,2,4} if H(f) odd), without the K-theory input.
     where:
-      - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/JamesReducedProduct/JamesHopf.lean
+      - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/JamesReducedProduct/JamesHopf/Basic.lean
+      - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/JamesReducedProduct/JamesTheorem.lean
       - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/HopfInvariant/AdamsOperation.lean
     people:
       - AI contributors under the Tau Ceti project
@@ -87809,15 +87816,16 @@ efforts:
       - framed_manifolds_and_lie_groups
     translatable:
       to_mathlib: yes
-      note: (Lean 4/mathlib); J(X)≃ΩΣX is not yet proved there (HomotopySpheres status lists the James equivalence as remaining).
+      note: (Lean 4/mathlib).
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
-        - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/JamesReducedProduct/JamesHopf.lean
+        - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/JamesReducedProduct/JamesHopf/Basic.lean
+        - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/JamesReducedProduct/JamesTheorem.lean
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/HopfInvariant/AdamsOperation.lean
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/HomotopySpheres/STATUS.md
-    note: 'The James–Hopf map is the H of the EHP sequence; the James equivalence, EHP, Toda brackets and the K-theory input are listed as remaining in the HomotopySpheres roadmap status (2026-12-25). Its bearing on framed_manifolds_and_lie_groups is a reading of this atlas.'
+    note: "The James–Hopf map is the H of the EHP sequence. The James theorem was added on 2026-12-26, the total James–Hopf map and the splitting on 2026-12-30; the HomotopySpheres roadmap status of 2026-12-25 is older and still lists the James equivalence as remaining. Not there as of 2026-12-31, by the file names: the EHP sequence and Toda brackets. Its bearing on framed_manifolds_and_lie_groups is a reading of this atlas."
   - id: tauceti_witt_ring_quadratic_forms
     kind: formalization
     title: 'TauCeti: Witt–Grothendieck ring GW(K), Witt ring W(K), signature, Pfister forms, W of separably closed fields'
@@ -88019,8 +88027,8 @@ efforts:
       to_mathlib: yes
       note: (Lean 4/mathlib, metric-sphere model as in the atlas), but the code is AI-generated and of uneven style; best used as a proof sketch and cross-check.
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/Vilin97/homotopy-groups-lean
         - https://github.com/Vilin97/homotopy-groups-lean/blob/main/research/formalizations.json
@@ -88044,8 +88052,8 @@ efforts:
       to_mathlib: yes
       note: being upstreamed by its author (#42435 and prerequisites).
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/joelriou/topcat-model-category
     note: Completeness as the README and Test.lean state it (the latter prints the axioms of both model structures); not built for the atlas. Last push 2026-10-02. Riou noted on Zulip (2025-06-29) that the Kan-fibration LES formally gives the Serre-fibration LES.
@@ -88067,8 +88075,8 @@ efforts:
       to_mathlib: yes
       note: same author as the mathlib singular homology work.
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/joelriou/excision
     note: 'Cells: toda_unstable_table n2_i2. Last push 2026-12-22; the README is empty, and Excision.lean, MayerVietoris.lean and SmallSimplices.lean are there (names read, not contents).'
@@ -88087,8 +88095,8 @@ efforts:
       to_mathlib: yes
       note: (mathlib-based).
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/jzxia/WhiteheadTheorem
         - https://github.com/jzxia/WhiteheadTheorem/blob/main/WhiteheadTheorem/Basic.lean
@@ -88116,8 +88124,8 @@ efforts:
       to_mathlib: partly
       note: Lean 4, but rests on sorried foundations (Adams SS, machine computation certificates).
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/GAIR-NLP/Kervaire126
     note: Created 2026-11-05, last push 2026-11-06, still so on 2026-12-26. People as the README names them. A natural partner for the atlas's 126-stem entries.
@@ -88147,8 +88155,8 @@ efforts:
       to_mathlib: yes
       note: (Lean 4/mathlib).
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/robin-carlier/KMilnorWitt
     note: The only Milnor–Witt K-theory formalization found anywhere. Last push 2026-06-13, still so on 2026-12-26. Content from its README and files; partial.
@@ -88170,8 +88178,8 @@ efforts:
       to_mathlib: yes
       note: (statements only, mathlib-based).
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/FieldTheory/MilnorKTheory.lean
         - https://github.com/google-deepmind/formal-conjectures
@@ -88193,8 +88201,8 @@ efforts:
       to_mathlib: partly
       note: (Lean 4; completeness unknown).
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/kangxyz/motivic
         - https://github.com/kangxyz/motivic/blob/main/docs/INTERFACES.md
@@ -88219,8 +88227,8 @@ efforts:
       to_mathlib: yes
       note: being upstreamed.
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/chrisflav/pi1
     note: 'Weak bearing: the étale atlas needs étale homotopy types of varieties, not only π₁.'
@@ -88263,12 +88271,12 @@ efforts:
       - Paul Reichert
     year: 2025
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://codeberg.org/preichert/homotopy-lean
         - https://leanprover-community.github.io/archive/stream/116395-maths/topic/Project.3A.20Brunerie.20infinity-groupoids.html
-    note: 'The thread describes an early stage and links the repository on Codeberg. That has work in progress of June to September 2025 (last commit 2025-09-07, message "wip") and a README of one line; its Lean files were not read.'
+    note: "The thread describes an early stage and links the repository on Codeberg. That has work in progress of June to September 2025 (last commit 2025-09-07, message \"wip\") and a README of one line; its Lean files were not read. Read again 2026-12-31: the latest commit of the repository is of 2025-09-07."
   - id: pibase_lean
     kind: formalization
     title: π-Base in Lean 4 (the properties and implications of the π-Base topology database)
@@ -88341,8 +88349,8 @@ efforts:
       to_mathlib: partly
       note: (hypotheses stand in for missing theory).
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/AxiomMath/SupersingularCongruences
     note: 'Read: the README. It says that the cited results enter as hypotheses and interface structures, one step of a lemma among them. Tangential (β-family / Q(ℓ)-type questions); not built for the atlas. Last push 2026-11-10.'
@@ -88484,8 +88492,8 @@ efforts:
       to_mathlib: partly
       note: Lean syntax is close but the foundation is HoTT; statements and proof outlines transfer, not code.
     checked:
-      on: '2026-12-05'
-      by: claude-opus-5-5
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/leanprover/lean2/tree/master/hott/homotopy
     note: 'Cells: toda_unstable_table n2_i2, toda_unstable_table n2_i3. Archived repository and abandoned system. von Raumer as a contributor: unconfirmed.'
@@ -88515,8 +88523,8 @@ efforts:
       to_mathlib: partly
       note: exact-couple algebra transfers well; spectra and the Serre SS construction are synthetic.
     checked:
-      on: '2026-12-05'
-      by: claude-opus-5-5
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/cmu-phil/Spectral
         - https://arxiv.org/abs/1808.10690
@@ -88540,8 +88548,8 @@ efforts:
       to_mathlib: partly
       note: statements and proof outlines only (univalent foundations, spheres as HITs).
     checked:
-      on: '2026-12-05'
-      by: claude-opus-5-5
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/HoTT/Coq-HoTT/blob/master/theories/Homotopy/PiSpheres.v
     note: 'Cells: toda_unstable_table n1_i1, toda_unstable_table n2_i2, toda_unstable_table n2_i3, toda_unstable_table n3_i3. First commit 2026-08-08. No π₄(S³) in the library.'
@@ -88613,8 +88621,8 @@ efforts:
       to_mathlib: no
       note: (definitions only).
     checked:
-      on: '2026-12-05'
-      by: claude-opus-5-5
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/HoTT/Coq-HoTT/blob/master/theories/Spectra/Spectrum.v
   - id: coqhott_hurewicz_fork
@@ -88696,8 +88704,8 @@ efforts:
       to_mathlib: partly
       note: statements and proof outlines.
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/HoTT/HoTT-Agda
         - https://arxiv.org/abs/1605.03227
@@ -88724,8 +88732,8 @@ efforts:
     translatable:
       to_mathlib: partly
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/dlicata335/hott-agda
         - https://arxiv.org/abs/1301.3443
@@ -88752,8 +88760,8 @@ efforts:
     translatable:
       to_mathlib: partly
     checked:
-      on: '2026-12-05'
-      by: claude-opus-5-5
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://arxiv.org/abs/1710.10307
         - https://github.com/guillaumebrunerie/JamesConstruction
@@ -88780,8 +88788,8 @@ efforts:
       to_mathlib: partly
       note: the value is citable; the proof is univalent/cubical and would need a classical reformulation (Vilin97 has an upper-bound half classically).
     checked:
-      on: '2026-12-05'
-      by: claude-opus-5-5
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/agda/cubical/blob/master/Cubical/Homotopy/Group/Pi4S3/Summary.agda
         - https://arxiv.org/abs/2302.00151
@@ -88824,7 +88832,7 @@ efforts:
     what: "Barton–Campion's constructive proof that π_n(S^m) is finitely presented (Theorem-40: isFP (πSphere n m)); SAF types closed under connected covers; Puppe sequences and finite CW complexes."
     where:
       - url: https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.LICS.2026.16
-      - url: https://github.com/agda/cubical/blob/master/Cubical/Homotopy/Serre/Summary.agda
+      - url: https://github.com/agda/cubical/blob/master/Cubical/Papers/SerreFiniteness.agda
     people:
       - Reid Barton
       - Axel Ljungström
@@ -88838,12 +88846,12 @@ efforts:
       to_mathlib: partly
       note: statement yes; the finitely-presented-group algebra transfers; the synthetic proof needs reformulation.
     checked:
-      on: '2026-12-05'
-      by: claude-opus-5-5
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.LICS.2026.16
-        - https://github.com/agda/cubical/blob/master/Cubical/Homotopy/Serre/Summary.agda
-    note: Merged into agda/cubical under Cubical/Homotopy/Serre/ (earliest commit there 2026-12-01). Proves finite presentation, not Serre's finiteness of the higher groups; Campion's part of the proof per search only.
+        - https://github.com/agda/cubical/blob/master/Cubical/Papers/SerreFiniteness.agda
+    note: Merged into agda/cubical (first commit 2026-12-01; since 2026-12-07 under Cubical/Homotopy/SerreFiniteness/, summary in Cubical/Papers/). Proves finite presentation, not Serre's finiteness of the higher groups; Campion's part of the proof per search only.
   - id: cubical_cellular_hurewicz_cohomology
     kind: formalization
     title: Cubical Agda — cellular approximation, cellular homology, Hurewicz; synthetic cohomology rings, Gysin, Steenrod squares
@@ -88873,8 +88881,8 @@ efforts:
       to_mathlib: partly
       note: computed values and ring-structure algebra transfer.
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/aljungstrom/cubical/blob/b7100252476df18a765cc5f952627f2ce269d2e5/Cubical/Papers/Steenrod.agda
         - https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.LICS.2026.66
@@ -88903,8 +88911,8 @@ efforts:
     translatable:
       to_mathlib: partly
     checked:
-      on: '2026-12-05'
-      by: claude-opus-5-5
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/agda/cubical/tree/master/Cubical/HITs/James
         - https://arxiv.org/abs/2402.03523
@@ -88926,8 +88934,8 @@ efforts:
       to_mathlib: no
       note: (synthetic).
     checked:
-      on: '2026-12-05'
-      by: claude-opus-5-5
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/felixwellen/synthetic-geometry
     note: Closest thing to A¹-homotopy type theory found; nLab calls A¹-homotopy type theory hypothetical.
@@ -88947,8 +88955,8 @@ efforts:
     translatable:
       to_mathlib: partly
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/UniMath/agda-unimath/pull/2011
         - https://github.com/UniMath/agda-unimath/tree/master/src/synthetic-homotopy-theory
@@ -88976,8 +88984,8 @@ efforts:
       to_mathlib: partly
       note: synthetic proof; the AI-autoformalization method is the transferable part.
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://arxiv.org/abs/2608.23721
         - https://github.com/emilyriehl/Codex-Homotopy-Group
@@ -89000,8 +89008,8 @@ efforts:
     translatable:
       to_mathlib: partly
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/JetBrains/arend-lib/tree/master/src/Homotopy
     note: 'Cells: toda_unstable_table n1_i1. Read: Hopf.ard, Sphere/Circle.ard and the main statement of Localization/BlakersMassey.ard. The files name no authors. Last push 2025-02-28, Apache-2.0.'
@@ -89045,8 +89053,8 @@ efforts:
       to_mathlib: yes
       note: classical singular homology; homology of spheres is exactly what mathlib lacks for the diagonal πₙ(Sⁿ).
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/isabelle-prover/mirror-isabelle/tree/master/src/HOL/Homology
         - https://github.com/isabelle-prover/mirror-isabelle/blob/master/CONTRIBUTORS
@@ -89070,8 +89078,8 @@ efforts:
       to_mathlib: yes
       note: classical statements and proof structure.
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/jrh13/hol-light/blob/master/Multivariate/homology.ml
         - https://github.com/jrh13/hol-light/blob/master/Multivariate/paths.ml
@@ -89929,8 +89937,8 @@ efforts:
       to_mathlib: yes
       note: mathlib-only statements (homotopy equivalence ≃ₕ, Metric.sphere, ChartedSpace, IsManifold, Diffeomorph). The atlas problem `smooth_structures_on_spheres` can cite these declarations directly as its formal statement (for n ≥ 5, SmoothConjectureFor n ⇔ Θ_n = 0 needs the h-cobordism theorem, which is not formalized).
     checked:
-      on: '2026-12-27'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/Poincare.lean
     note: "The only formal-conjectures file found that touches the atlas's classical side. Its value set agrees with the atlas problem (odd n: 1,3,5,61 by Wang–Xu; even n < 140: 2,6,12,56 by Behrens–Hill–Hopkins–Mahowald for n ≠ 4, 126 excluded using Isaksen–Wang–Xu; n = 4 excluded by the Lean proofs of December 2026). For the dimensions other than 4 the file cites only Wang 2017 (Annals 186), the Clay page and MO 296171, for dimension 4 two preprints of OpenAI — the even-dimensional evidence (BHHM 2020, IWX 2023) is not referenced: a referencing PR is an easy contribution (see contribution_candidates). Hausdorffness is assumed; second countability is not, which should be harmless here (homotopy equivalence to Sⁿ forces compactness); not checked formally."
@@ -89989,8 +89997,8 @@ efforts:
       to_mathlib: yes
       note: (mathlib-only statements).
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/RegularPrimes.lean
         - https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/KummerVandiver.lean
@@ -90156,8 +90164,8 @@ efforts:
       to_mathlib: partly
       note: needs spectra, ANSS and E∞ machinery that neither mathlib nor TauCeti has yet.
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/EllipticCohomology/STATUS.md
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/EllipticCohomology/README.md
@@ -90610,8 +90618,8 @@ efforts:
       note: mathlib-based, on mathlib's `Metric.sphere` and `HomotopyGroup` as the atlas uses them; the mathlib pin differs from TauCeti's.
     license: Apache-2.0
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/FormalFrontier/sphere-topology
         - https://github.com/FormalFrontier/sphere-topology/blob/main/docs/CREDITS.md
@@ -90708,8 +90716,8 @@ efforts:
       to_mathlib: partly
       note: the values are citable; the proofs are synthetic (univalent, cubical) and would need a classical reformulation.
     checked:
-      on: '2026-12-26'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/jstriam0137/synthetic-hopf-and-bs3/blob/fcda0e195170f1d1624c62b891661634ec1bb7bf/Summary.agda
         - https://github.com/jstriam0137/synthetic-hopf-and-bs3/blob/fcda0e195170f1d1624c62b891661634ec1bb7bf/Verification.agda
@@ -90761,8 +90769,8 @@ efforts:
       to_mathlib: partly
       note: The spheres and homotopy groups are mathlib's, as in the atlas; the proof fills several hundred files on Lean v4.33.0, an older version than the atlas's.
     checked:
-      on: '2026-12-27'
-      by: claude-opus-5-6
+      on: '2026-12-31'
+      by: claude-sonnet-5-6
       sources:
         - https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Wikipedia/HomotopyGroupsOfSpheres/Statements.lean
         - https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/Wikipedia/HomotopyGroupsOfSpheres/SphereThreeSix.lean
