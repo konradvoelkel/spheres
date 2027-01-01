@@ -48,7 +48,12 @@ group scheme is smooth over `ℤ`. That the fibres are connected and semisimple 
 
 ## References
 
-None was read for this file.
+The theorem is known, for the automorphisms of the Jordan algebra: S. Garibaldi, H. Petersson and
+M. Racine, *Albert algebras over ℤ and other rings* (arXiv:2205.09896), Lemma 9.1, show that over
+every commutative ring the automorphism group scheme of the split algebra is obtained from the
+Chevalley group over `ℤ`, by the classification of such group schemes. S. Alsaody, *Albert algebras
+over rings and related torsors* (arXiv:1901.04459), Proposition 2.1, shows that it is semisimple of
+type `F₄`. The proof here is another one and uses neither.
 -/
 
 universe u
