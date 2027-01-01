@@ -238,7 +238,7 @@ This Hopf map is written with $\overline{uv}$ where the formula above has $a\bar
 
 As for $F_4/\operatorname{Spin}_9$: Lean shows, again over any $S$, that the plane given by these equations is the quotient, as a Nisnevich sheaf, of the group of automorphisms of the split Albert algebra by $\operatorname{Spin}_9$, the spin group of the split quadratic form of rank nine, which is the stabilizer of a point. These automorphisms are the linear bijections that preserve $1$ and the adjoint $x\mapsto x^\sharp$, so nothing is divided by 2 or 3. Lean also shows that this group is the Chevalley group of type $F_4$, over every commutative ring and naturally in the ring. That is a known theorem (Garibaldi, Petersson and Racine, [arXiv:2205.09896](https://arxiv.org/abs/2205.09896), Lemma 9.1); the proof in Lean is another one.
 
-The statements and the proofs were written by Claude; other instances of Claude looked for errors and found none in the mathematics. No mathematician has read them.
+The statements and the proofs were written by Claude; other instances of Claude looked for errors and found none in the mathematics. They are not refereed.
 
 ## Stably
 

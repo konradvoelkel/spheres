@@ -90,6 +90,7 @@ The project's working papers:
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | What was chosen and why, by subject. |
 | [`TODO.md`](TODO.md) | Open tasks. |
 | [`proofs/`](proofs/README.md) | The proofs behind the values concluded here. |
+| [`papers/`](papers/README.md) | Preprints whose theorems are proved in Lean here. |
 | [`research/`](research/README.md) | Open plans and notes; its README lists them. |
 | [`research/literature/README.md`](research/literature/README.md) | Runbook of the literature campaign (`scripts/lit.py`). |
 
