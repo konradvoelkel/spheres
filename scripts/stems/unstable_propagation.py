@@ -1212,7 +1212,7 @@ class Late:
                     if space & ~self.cycles[k.target]:
                         continue
                 elif (
-                    max(a[1], s) > LAST
+                    max(a[1], s + 1) > LAST  # F(a), in stem s + 1, is not built
                     or a[0] > a[1]
                     or (x, a) in self.undefined
                     or (x[0] == "∘" and a in self.unclear)

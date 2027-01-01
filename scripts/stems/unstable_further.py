@@ -3,7 +3,8 @@
     uv run python scripts/stems/unstable_further.py DIR STEM OUT
 
 DIR holds the tables and `pages.csv` of `programs/unadams`, computed to stem +
-filtration at least 90 for STEM = 56. The bounds are those of `Late` in
+filtration at least 90 for STEM = 56 (the run goes to
+STEM + 2). The bounds are those of `Late` in
 `unstable_propagation`, which hold against differentials of every length, run
 up to STEM instead of 50. Of the atlas only the stable groups are given; every
 other 2-primary group and order bound of the atlas in these stems is compared
@@ -24,8 +25,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main() -> None:
     folder, stem, out = Path(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3])
-    # the module is written for stems up to 50; LAST is one more
-    up.TOP_STEM, up.LAST = stem, stem + 1
+    # the module is written for stems up to 50; LAST is one more. Two stems
+    # beyond STEM are taken along, for what maps into them from STEM
+    up.TOP_STEM, up.LAST = stem + 2, stem + 3
     tables = load_plain(ROOT / "data" / "atlas.yaml")["tables"]
     known = up.atlas_groups(tables, derived=False)
     known |= up.atlas_groups(tables, derived=True)
@@ -69,7 +71,7 @@ def main() -> None:
         rows = csv.writer(file, lineterminator="\n")
         rows.writerow(["sphere", "stem", "log2_order_min", "log2_order_max"])
         for (n, s), x in sorted(orders.items(), key=lambda i: i[0][::-1]):
-            if s > 50:
+            if 50 < s <= stem:
                 rows.writerow([n, s, x.low, x.high])
 
 
