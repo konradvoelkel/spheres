@@ -342,12 +342,12 @@ theorem aww_rational_hopf_real (n q j : ℤ) (h : n ≥ 4 ∧ n % 2 = 0 ∧ q �
   sorry
 -- ATLAS-STUB-END: aww_rational_hopf_real
 
--- ATLAS-STUB-BEGIN: pi2_s1_gm_even_summand  sha256:8c029f84aabee9d9
-/-- Atlas family `pi2_s1_gm_even_summand`: $`\pi_2` of $`S^{i+1,i}`, even $`i`: a summand.
+-- ATLAS-STUB-BEGIN: pi2_s1_gm_even_summand  sha256:ab1d10f51367cc5a
+/-- Atlas family `pi2_s1_gm_even_summand`: $`\pi_{2+m,m}` of $`S^{i+1,i}`, even $`i`: a summand.
 Status `open_unknown`; verification `citation_checked`; base perfect field $`k` (requires: `char_ne_2`, `char_ne_3`).
-Value: ? (contains `K^M_@{i+2}/3`). See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/pi2_s1_gm_even_summand/). -/
-theorem pi2_s1_gm_even_summand (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (hchar3 : ringChar k ≠ 3) (i : ℤ) (h : i ≥ 4 ∧ i % 2 = 0) (h1 : 0 ≤ 1 + i) (h2 : 0 ≤ i) :
-    AbSheaf.Contains (UnstablePi k (MotSphere k (Int.toNat (1 + i)) i.toNat) 2 0) (AbSheaf.modN (KMSm k (i + 2)) 3) := by
+Value: ? (contains `K^M_@{i+2-m}/3`). See [the atlas](https://spheres.konradvoelkel.com/motivic-unstable/f/pi2_s1_gm_even_summand/). -/
+theorem pi2_s1_gm_even_summand (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (hchar3 : ringChar k ≠ 3) (i m : ℤ) (h : i ≥ 4 ∧ i % 2 = 0 ∧ m ≥ 0 ∧ m ≤ i + 2) (h1 : 0 ≤ 1 + i) (h2 : 0 ≤ i) (h3 : 0 ≤ 2 + m) (h4 : 0 ≤ m) :
+    AbSheaf.Contains (UnstablePi k (MotSphere k (Int.toNat (1 + i)) i.toNat) (Int.toNat (2 + m)) m.toNat) (AbSheaf.modN (KMSm k ((i + 2) - m)) 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi2_s1_gm_even_summand

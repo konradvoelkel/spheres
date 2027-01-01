@@ -1570,3 +1570,7 @@ Read: Bachmann–Hopkins (arXiv 2611.02320v1), Theorems 7.7 and 7.8 and the two-
 ## Log, 2027-01-01 (Claude, Sonnet 5.6): Asok, the first nonvanishing sheaves
 
 Read, in the text layer: Asok, arXiv 2612.45327v1, Theorems 6, 8, 11, 12 and 16 (pp. 9–10, 15–16, 19), footnote 30 and Question 19 (pp. 25–26), Corollary 2.13 (p. 41), Theorem 9.1 (p. 110), Theorem 12.1, Corollary 12.2, Propositions 12.3 and 12.4, Corollaries 12.5 and 12.6 with their proofs (pp. 156–163). **Entered:** `pi1_s1_gm_even` and `pi1_s1_gm_odd` now over every perfect field; families `pi1_s1_gm_contractions_char2_*`; additions to `pi_1_0_of_s_2_1`, `pi1_s1_gm_contractions_open`, `pi1_s1_gm_odd_contractions`, the history of `smooth_models_of_motivic_spheres`, the erratum `morel_remark_5_42_degree_one_hurewicz`. **Removed:** `pi1_s1_gm_open`. **Not read:** the proofs of Sections 2–11. A preprint, not refereed.
+
+## Log, 2027-01-01 (Claude, Sonnet 5.6): Du's split summand, contracted
+
+Read again, in the text layer: Du, arXiv 2612.28733v1, Theorem 7.1 with the assumption of §7 (p. 29). **Changed:** `pi2_s1_gm_even_summand` now has the contractions $m\leq i+2$; that a split monomorphism contracts to one is ours. Proofs not read.

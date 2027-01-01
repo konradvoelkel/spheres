@@ -30679,11 +30679,13 @@ families:
     added: '2026-12-22'
   - id: pi2_s1_gm_even_summand
     atlas: motivic_unstable
-    title: '$\pi_2$ of $S^{i+1,i}$, even $i$: a summand'
-    params: [i]
-    where: i >= 4 and i % 2 == 0
+    title: '$\pi_{2+m,m}$ of $S^{i+1,i}$, even $i$: a summand'
+    params: [i, m]
+
+    where: i >= 4 and i % 2 == 0 and m >= 0 and m <= i + 2
+
     target: {p: 1 + i, q: i}
-    source: {a: 2, b: 0}
+    source: {a: 2 + m, b: m}
     base: {id: perfect_field, requires: [char_ne_2, char_ne_3]}
     level: sheaf
     group_kind: abelian
@@ -30692,19 +30694,24 @@ families:
     value:
       latex: '?'
       plain: '?'
-      bounds: {contains: ['\KM_{@{i+2}}/3'], note: 'a split summand (Du 2026, Theorem 7.1)'}
+      bounds: {contains: ['\KM_{@{i+2-m}}/3'], note: 'a split summand (Du 2026, Theorem 7.1, contracted $m$ times)'}
     statement: >-
       Du's Theorem 7.1: over a perfect field of characteristic $\neq2,3$ and for every $i\geq2$ there is a split monomorphism
-      $\KM_{i+2}/3\to\pi^{\mathbb{A}^1}_2(S^{i+1,i})$. For $i=2$ see `pi_2_0_of_s_3_2`, for odd $i$ `pi2_s1_gm_odd_summands`.
+      $\KM_{i+2}/3\to\pi^{\mathbb{A}^1}_2(S^{i+1,i})$. Contracting it $m$ times gives a split summand $\KM_{i+2-m}/3$
+      of $\pi^{\mathbb{A}^1}_{2+m,m}(S^{i+1,i})$. For $i=2$ see `pi_2_0_of_s_3_2`, for odd $i$ `pi2_s1_gm_odd_summands`.
+        sketch: >-
+      Contraction is exact and keeps a retraction, so the split monomorphism of Theorem 7.1 contracts to one; for even $i$
+      this step is the atlas's.
     techniques: [{id: motivic_j_homomorphism, role: primary}]
     citations:
       - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem 7.1 (v1, p. 29); the standing assumption char ≠ 2, 3 of §7 (p. 29)', role: original}
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-22'
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
       note: >-
-        Theorem 7.1 and the assumption of §7 read in the text layer (p. 29). Proofs not read.
+        Theorem 7.1 and the assumption of §7 read in the text layer (p. 29), again on 2027-01-01; the contractions for even
+        $i$ are the atlas's step. Proofs not read.
     lean_weaker: 'It says only that the sheaf contains this subsheaf, not that it is a direct summand.'
     added: '2026-12-22'
   - id: pi1_s1_gm_odd_contractions
