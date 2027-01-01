@@ -110,6 +110,12 @@ import AtlasOfSpheres.Theory.Motivic.SplitAlbertAutomorphisms
 import AtlasOfSpheres.Theory.Motivic.AlbertTransitive
 import AtlasOfSpheres.Theory.Motivic.OctonionicPlaneQuotient
 import AtlasOfSpheres.Theory.Motivic.OctonionicPlaneSheaf
+import AtlasOfSpheres.Theory.Motivic.SpinNineVectors
+import AtlasOfSpheres.Theory.Motivic.SpinNineGenerate
+import AtlasOfSpheres.Theory.Motivic.SpinNineStabilizer
+import AtlasOfSpheres.Theory.Motivic.SpinNineExtend
+import AtlasOfSpheres.Theory.Motivic.SpinNineClifford
+import AtlasOfSpheres.Theory.Motivic.SpinNineGroup
 import AtlasOfSpheres.Theory.Conditional.OP2Cells
 import AtlasOfSpheres.Theory.Conditional.FilteredGroups
 import AtlasOfSpheres.Theory.Conditional.GroupInvariants

@@ -1,4 +1,4 @@
-# The stabilizer in F_4 of a point of the octonionic plane: what is missing for Spin_9
+# The split octonionic plane as $F_4/\operatorname{Spin}_9$: what is missing for the group $F_4$
 
 A plan; what has no Lean name here is not proved in Lean.
 
@@ -6,12 +6,11 @@ A plan; what has no Lean name here is not proved in Lean.
 
 - The group $F_4(R)$ of the linear automorphisms of the split Albert algebra over $R$ that preserve $1$ and the adjoint $x\mapsto x^\#$, functorial in $R$ (`SplitAlbertAutomorphisms.lean`). The definition does not divide by $2$ or $3$.
 - Its action on the plane is transitive Zariski-locally (`near` in `AlbertTransitive.lean`).
-- The plane is the Nisnevich sheaf quotient of $F_4$ by the stabilizer $H$ of a point (`existsUnique_orbitPts`), and the presheaf of cosets is $\mathbb A^1$-equivalent to it (`isA1Equiv_orbitMap`).
+- The stabilizer of a point is $\operatorname{Spin}_9$: the points of TauCeti's group scheme $\operatorname{Spin}(q)$ over $\mathbb Z$, $q$ the split form of rank nine, naturally in the ring (`spinSchemeEquiv` in `SpinNineGroup.lean`).
+- The plane is the Nisnevich sheaf quotient of $F_4$ by $\operatorname{Spin}_9$ (`existsUnique_of_spin_invariant`), and the presheaf of cosets is $\mathbb A^1$-equivalent to it (`isA1Equiv_orbitMap`).
 
 ## What is missing
 
-1. **$F_4$ as a group scheme.** The functor is given by polynomial equations in the entries of a matrix of size $27$ and its inverse, so it should be represented by an affine scheme of finite type over $\mathbb Z$. That it is smooth and connected with split fibres of type $F_4$ needs more: the dimension of the Lie algebra in every characteristic, and connectedness. A computation outside Lean gave the dimension $52$ modulo $2$, $3$, $5$ and $10007$.
-2. **The spin group.** mathlib's `spinGroup` is a group of units of a Clifford algebra, for one ring at a time. Needed is the spin group of a quadratic form of rank nine as a group functor that is right in characteristic $2$.
-3. **The comparison.** $H$ should act on the matrices of size two polar to the point, a quadratic space of rank ten with a fixed vector, and on the two other octonion entries, which should be the spin representation. Needed: the action on both together is faithful and its image is the spin group; on the first alone it should have the kernel $\mu_2$.
-
-Until 2 and 3 are done the Lean files say "stabilizer".
+1. **$F_4$ as a group scheme.** The functor is given by polynomial equations in the entries of a matrix of size $27$ and its inverse, so it should be represented by an affine scheme of finite type over $\mathbb Z$.
+2. **Smooth and connected, split of type $F_4$.** The plane is smooth, and $F_4$ is a torsor over it under $\operatorname{Spin}_9$, so once item 1 is done, smoothness follows from that of $\operatorname{Spin}_9$, and connected fibres from those of $\operatorname{Spin}_9$ and of the plane; TauCeti does not have them for $\operatorname{Spin}_9$ yet. The type then follows from a split maximal torus of rank four and its roots. A computation outside Lean gave a Lie algebra of dimension $52$ modulo $2$, $3$, $5$ and $10007$; its script is not in the repository.
+3. **The atlas's own $\operatorname{Spin}_9$.** `splitSpin R 9` in `MotivicSpin.lean` has the same definition, for the same form in other coordinates. An isomorphism of the two functors would carry the result over to the motivic space whose groups the atlas tabulates.

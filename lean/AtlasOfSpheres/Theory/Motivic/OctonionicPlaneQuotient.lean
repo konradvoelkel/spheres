@@ -18,7 +18,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 `OctonionicPlaneSheaf.lean` has the statement on sheaves.
 
-The stabilizer is not identified with any other group here, and no classifying space is formed. For
+`SpinNineGroup.lean` identifies the stabilizer with `Spin₉`. No classifying space is formed. For
 what is not proved about the group see `SplitAlbertAutomorphisms.lean`.
 
 ## Generality

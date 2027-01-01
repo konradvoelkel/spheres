@@ -20,7 +20,7 @@ So the plane is the homotopy cofibre of a map from `𝔸⁸ ∖ 0` to a space th
 line. That the line and `𝔸⁸ ∖ 0` are motivic spheres is proved in `OctonionicPlaneSpheres.lean`, and
 that the map is the octonionic Hopf map in `OctonionicHopf.lean`. `OctonionicPlaneSheaf.lean` shows
 that the plane is a quotient of the automorphisms of the split Albert algebra by the stabilizer of a
-point. Not proved: that this stabilizer is `Spin₉`.
+point, and `SpinNineGroup.lean` that this stabilizer is `Spin₉`.
 -/
 
 universe u
