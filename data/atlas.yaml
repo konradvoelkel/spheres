@@ -84867,7 +84867,7 @@ errata:
       From 2026-12-07 to 2026-12-21 the atlas followed reading (b) and recorded no bound. Since 2026-12-22
       `pi1_s1_gm_contractions_open` again records the bound `surjects_onto` $\KMW_{i-b}$, now from the proved
       epimorphism, and the sheaf itself is entered outside characteristic $2$ from Du 2026 (`pi1_s1_gm_even`,
-      `pi1_s1_gm_odd`); Since 2027-01-01 the same families cover characteristic $2$, from Asok 2026 (Theorems 11 and 12).
+      `pi1_s1_gm_odd`); the same families cover characteristic $2$, from Asok 2026 (Theorems 11 and 12).
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -87722,7 +87722,7 @@ errata:
     title: 'Debray, Ye and Yu, Proposition 1.29: the relation $\eta^3=0$ is missing from $\pi_*(ko)$'
     statement: >-
       The proposition prints $\pi_*(ko)\cong\mathbb{Z}[\eta,\alpha,\beta]/(2\eta,\eta\alpha,\alpha^2-4\beta)$. As printed $\eta^3$ would not vanish, but $\pi_3(ko)=0$.
-    correction: {ref: DebrayYeYu2026, place: 'Proposition 1.29 (1.30a)', printed: '$(2\\eta,\\eta\\alpha,\\alpha^2-4\\beta)$', correct: '$(2\\eta,\\eta^3,\\eta\\alpha,\\alpha^2-4\\beta)$'}
+    correction: {ref: DebrayYeYu2026, place: 'Proposition 1.29 (1.30a)', printed: '$(2\eta,\eta\alpha,\alpha^2-4\beta)$', correct: '$(2\eta,\eta^3,\eta\alpha,\alpha^2-4\beta)$'}
     sources:
       - {ref: DebrayYeYu2026, locator: 'Proposition 1.29 (v1, p. 11)', says: 'the presentation without the relation'}
     resolution:
