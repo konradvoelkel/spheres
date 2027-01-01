@@ -236,7 +236,7 @@ The same cofibre sequence is {{op2lean}} over any base scheme $S$, so also over 
 
 This Hopf map is written with $\overline{uv}$ where the formula above has $a\bar b$. Lean does not compare orientations: which element the map is between the two spheres depends on how the quadrics are identified with them, the cofibre does not.
 
-As for $F_4/\operatorname{Spin}_9$: Lean shows, again over any $S$, that the plane given by these equations is the quotient, as a Nisnevich sheaf, of the group of automorphisms of the split Albert algebra by the stabilizer of a point. These automorphisms are the linear bijections that preserve $1$ and the adjoint $x\mapsto x^\sharp$, so nothing is divided by 2 or 3. Not shown in Lean is that this group is the split group scheme of type $F_4$, and that the stabilizer is $\operatorname{Spin}_9$.
+As for $F_4/\operatorname{Spin}_9$: Lean shows, again over any $S$, that the plane given by these equations is the quotient, as a Nisnevich sheaf, of the group of automorphisms of the split Albert algebra by $\operatorname{Spin}_9$, the spin group of the split quadratic form of rank nine, which is the stabilizer of a point. These automorphisms are the linear bijections that preserve $1$ and the adjoint $x\mapsto x^\sharp$, so nothing is divided by 2 or 3. Not shown in Lean is that this group is the split group scheme of type $F_4$.
 
 The statements and the proofs were written by Claude; other instances of Claude looked for errors and found none in the mathematics. No mathematician has read them.
 
