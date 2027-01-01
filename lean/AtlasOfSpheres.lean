@@ -104,6 +104,7 @@ import AtlasOfSpheres.Theory.Motivic.JoinCover
 import AtlasOfSpheres.Theory.Motivic.PuncturedSpheres
 import AtlasOfSpheres.Theory.Motivic.SuspensionCover
 import AtlasOfSpheres.Theory.Motivic.QuadricSphere
+import AtlasOfSpheres.Theory.Motivic.OctonionicPlaneLine
 import AtlasOfSpheres.Theory.Motivic.OctonionicPlaneSpheres
 import AtlasOfSpheres.Theory.Motivic.OctonionicHopf
 import AtlasOfSpheres.Theory.Motivic.HomotopyPushoutPath
