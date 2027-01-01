@@ -19,16 +19,17 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
   the base point of the split octonionic plane* in the automorphisms of the split Albert algebra, as
   functors from commutative rings to groups.
 * `spinSpaceIsoStab S`: so the pointed motivic space `grpSpace S (spinFunctor 9)`, which the
-  motivic statements of the atlas on `Spin₉` are about, is the one of the stabilizer, over every base `S`.
+  motivic statements of the atlas on `Spin₉` are about, is the one of the stabilizer, over every
+  base `S`.
 * `existsUnique_of_splitSpin_invariant`: *the plane is the Nisnevich sheaf quotient of `OP2.F4` by
   the atlas's `Spin₉`*, on the smooth, quasi-compact, separated `S`-schemes, for every scheme `S`.
 
 ## What is not proved
 
 `OP2.F4` is the group of the linear automorphisms of the split Albert algebra that preserve the unit
-and the adjoint. The atlas's `f4Functor` (`MotivicExceptional.lean`) is the Chevalley group of type
-F₄. That the two are isomorphic is not proved, so nothing here is about the statements of the atlas
-on `F₄`. No homotopy sheaf is computed.
+and the adjoint. That it is isomorphic to the atlas's `f4Functor` (`MotivicExceptional.lean`), the
+Chevalley group of type F₄, is proved in `AlbertChevalley.lean`, not here. No homotopy sheaf is
+computed.
 
 ## Generality
 

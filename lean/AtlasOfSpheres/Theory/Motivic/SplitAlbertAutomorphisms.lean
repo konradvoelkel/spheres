@@ -22,9 +22,9 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The definition uses the unit and the adjoint and not the product `(xy + yx)/2`, which needs `1/2`;
 nothing in it or in the proofs divides by `2` or by `3`. That these maps are the automorphisms of
-the quadratic Jordan algebra, that they preserve the cubic norm, and that the functor is represented
-by a smooth, connected group scheme over `ℤ`, the split group of type F₄, is expected but
-*not proved here*. The name `F4` is a name for the group defined here. It is not
+the quadratic Jordan algebra, and that they preserve the cubic norm, is expected but *not proved
+here*. In `AlbertChevalley.lean` the functor is shown to be isomorphic to TauCeti's Chevalley group
+of type F₄. The name `F4` is a name for the group defined here. It is not
 the compact real group `AtlasOfSpheres.F4` of `ExceptionalGroups.lean`.
 
 ## Generality

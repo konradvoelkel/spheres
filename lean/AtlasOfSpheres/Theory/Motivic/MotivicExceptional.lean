@@ -46,12 +46,11 @@ whole weight lattice (`DynkinType.scChevalleyDatum_weightLattice`).
 
 ## What is not proved
 
-* That these group schemes are smooth over `ℤ` with split semisimple fibres. TauCeti proves that
-  they are flat and the closure of their generic fibre.
-* That the big cell `U⁻ × T × U` is an open subscheme.
-* That over a field the root subgroups generate all points. Classically they do, for a split simply
-  connected group. So the results above on the centre and on perfectness are about the generated
-  subgroup, not about all points.
+* That these group schemes have connected, split semisimple fibres. TauCeti proves that they are
+  smooth over `ℤ` (`ChevalleyDatum.smooth_groupScheme_X_hom`).
+* The results above on the centre and on perfectness are stated for the subgroup that the root
+  subgroups generate. That over a local ring it is the group of all points is a theorem of TauCeti
+  (`ChevalleyDatum.elementarySubgroup_eq_top_of_weightLattice_eq_top`) that is not used here.
 * That the group of type `G₂` of this construction is the automorphism group of the split octonions.
   Nothing here uses it.
 * That `U ↦ G(Γ(U, 𝒪_U))` is the presheaf represented by `G`, as for the other groups

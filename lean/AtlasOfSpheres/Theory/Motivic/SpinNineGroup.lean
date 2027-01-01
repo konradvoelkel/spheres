@@ -32,8 +32,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 An element of `Spin9 A` is an even unit `x` of the Clifford algebra over `A` with `x V x⁻¹ = V` for
 the space `V` of vectors and `reverse x * x = 1`. The definition is TauCeti's, after B. Conrad's
 *Reductive group schemes*, and right in characteristic `2`. That this group scheme is smooth,
-connected and simply connected is not proved here, and neither is that `F4` is the split group of
-type F₄ (see `SplitAlbertAutomorphisms.lean`).
+connected and simply connected is not proved here. That `F4` is the Chevalley group of type F₄ is
+in `AlbertChevalley.lean`.
 
 The atlas's own `splitSpin R 9` (`MotivicSpin.lean`) has the same definition for the same form in
 other coordinates; `SpinNineAtlas.lean` proves that the two functors are isomorphic.
