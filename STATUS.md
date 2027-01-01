@@ -13,7 +13,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 |---|---|
 | Atlases | 22: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale, classical_su, classical_so, classical_sp, classical_exceptional, c2_su, c2_spin, c2_sp, c2_exceptional, motivic_sl, motivic_sp, motivic_spin, motivic_exceptional, classical_spectra, motivic_spectra |
 | Entries | 224 (proved 193, open_unknown 31) |
-| Families | 515 |
+| Families | 518 |
 | Tables | 189, with 8228 values |
 | Rules | 89 |
 | Maps | 73 |
@@ -25,14 +25,14 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Errata | 239 (resolved 235, open 4) |
 | Efforts | 125 (formalization 101, tool 24; 2 partly unconfirmed) |
 | Formalization targets | 19 |
-| Lean statements | 8586 generated; 208 items without a statement (spectrum 194, localized 7, symbol 4, map 3); 5 open values, counted as open |
+| Lean statements | 8588 generated; 209 items without a statement (spectrum 194, localized 8, symbol 4, map 3); 5 open values, counted as open |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
 | Section | `citation_checked` | `unverified` |
 |---|---:|---:|
 | Entries | 223 | 1 |
-| Families | 515 | 0 |
+| Families | 518 | 0 |
 | Tables | 177 | 12 |
 | Rules | 89 | 0 |
 | Map rules | 124 | 1 |
@@ -102,7 +102,7 @@ and C (Claude drafts and reviews a pull request) are off (`research/leads-pipeli
     in the whole space, and the boundary map of that fibration is the doubling on $\pi_*(S^p)$ (the free 3-cell of $S^{3\sigma}$ is attached by degree 2);
   - <!--n:lean.proved.motivic-->9<!--/n--> motivic (`MotivicGmValues.lean`), the homotopy sheaves of $S^{1,1}=\mathbb{G}_m$: $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$, a point in
     $\pi_{b,b}$ for $b\ge2$, and $0$ off that line.
-- <!--n:lean.completed.statements-->411<!--/n--> of the statements (<!--n:lean.completed.items-->46<!--/n--> items of the stable motivic atlas) are about the sphere completed at a prime. They are stated for every
+- <!--n:lean.completed.statements-->413<!--/n--> of the statements (<!--n:lean.completed.items-->48<!--/n--> items of the stable motivic atlas) are about the sphere completed at a prime. They are stated for every
   completion of the sphere, an object of $\operatorname{SH}(k)$ with the universal property of the localization at $\mathbb{1}/\ell$
   (`MotivicCompletion.lean`); that a completion exists is not proved in Lean, and none of these statements is proved.
 - Also in Lean, but not a statement of the atlas: the dimension of $\operatorname{Ext}^{s,t}(\mathbb{F}_2,\mathbb{F}_2)$ over the Steenrod algebra for

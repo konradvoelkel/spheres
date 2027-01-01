@@ -38003,6 +38003,111 @@ families:
     lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
     added: '2026-12-30'
     localization: {kind: completion, at: 2, note: 'the source works with 2-completed groups over an algebraically closed field of characteristic 0'}
+  - id: hko_2011_complex_j_8s_plus_1_c
+    atlas: motivic_stable
+    title: 'The complex image of $J$ in $\pi_{8s+1,l}$ over $\mathbb{C}$, $2$-completed'
+    params: [s, l]
+    where: s >= 0 and l >= 0 and l <= 4*s + 1 and l < 8*s + 1
+    source: {s: 8*s + 1, w: l}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/2']
+        note: 'the image of the complex $J$-homomorphism (Hu–Kriz–Ormsby, Theorem 3); 2-completed'
+    statement: >-
+      **2-completed.** Over an algebraically closed field of characteristic 0 the motivic $J$-homomorphism has an image in $\pi_{n,l}$ that is isomorphic to the $2$-primary part of the image of the complex $J$-homomorphism in the stem $n$ (Hu–Kriz–Ormsby, Theorem 3). For $n=8s + 1$ this image contains $\mathbb{Z}/2$. The groups are not determined by this.
+    sketch: >-
+      Theorem 3, for $K_k$ with $k=n+1-2l$ even and $k+l>1$. The order is ours: realification $\pi_{n+1}BU\to\pi_{n+1}BO$ is surjective for $n\equiv1,3$ and has index 2 for $n\equiv7 \bmod 8$ (Bott), and Adams gives the order of the image of the real $J$.
+    techniques:
+      - {id: motivic_j_homomorphism, role: primary}
+    citations:
+      - {ref: HuKrizOrmsby2011AlgClosed, locator: 'Theorem 3 (preprint, p. 3)', note: 'the image of the motivic J-homomorphism, for all weights'}
+      - {ref: Adams1966, locator: 'Theorems 1.1–1.6 (pp. 21–22)', note: 'the orders of the image of the real J'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Theorem 3 and the maps (4) and (6) read on the page image of the preprint, not of the journal; the proof not verified. The orders are ours, from Bott periodicity and Adams's theorems as recorded before (Adams not re-read).
+    lean_weaker: 'It says only that the groups contain a cyclic group of this order, not that it is the image of J.'
+    added: '2027-01-01'
+    localization: {kind: completion, at: 2, note: 'the source works with 2-completed groups over an algebraically closed field of characteristic 0'}
+  - id: hko_2011_complex_j_8s_plus_3_c
+    atlas: motivic_stable
+    title: 'The complex image of $J$ in $\pi_{8s+3,l}$ over $\mathbb{C}$, $2$-completed'
+    params: [s, l]
+    where: s >= 0 and l >= 0 and l <= 4*s + 2
+    source: {s: 8*s + 3, w: l}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/8']
+        note: 'the image of the complex $J$-homomorphism (Hu–Kriz–Ormsby, Theorem 3); 2-completed'
+    statement: >-
+      **2-completed.** Over an algebraically closed field of characteristic 0 the motivic $J$-homomorphism has an image in $\pi_{n,l}$ that is isomorphic to the $2$-primary part of the image of the complex $J$-homomorphism in the stem $n$ (Hu–Kriz–Ormsby, Theorem 3). For $n=8s + 3$ this image contains $\mathbb{Z}/8$. The groups are not determined by this.
+    sketch: >-
+      Theorem 3, for $K_k$ with $k=n+1-2l$ even and $k+l>1$. The order is ours: realification $\pi_{n+1}BU\to\pi_{n+1}BO$ is surjective for $n\equiv1,3$ and has index 2 for $n\equiv7 \bmod 8$ (Bott), and Adams gives the order of the image of the real $J$.
+    techniques:
+      - {id: motivic_j_homomorphism, role: primary}
+    citations:
+      - {ref: HuKrizOrmsby2011AlgClosed, locator: 'Theorem 3 (preprint, p. 3)', note: 'the image of the motivic J-homomorphism, for all weights'}
+      - {ref: Adams1966, locator: 'Theorems 1.1–1.6 (pp. 21–22)', note: 'the orders of the image of the real J'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Theorem 3 and the maps (4) and (6) read on the page image of the preprint, not of the journal; the proof not verified. The orders are ours, from Bott periodicity and Adams's theorems as recorded before (Adams not re-read).
+    lean_weaker: 'It says only that the groups contain a cyclic group of this order, not that it is the image of J.'
+    added: '2027-01-01'
+    localization: {kind: completion, at: 2, note: 'the source works with 2-completed groups over an algebraically closed field of characteristic 0'}
+  - id: hko_2011_complex_j_8s_plus_7_c
+    atlas: motivic_stable
+    title: 'The complex image of $J$ in $\pi_{8s+7,l}$ over $\mathbb{C}$, $2$-completed'
+    params: [s, l]
+    where: s >= 0 and l >= 0 and l <= 4*s + 4
+    source: {s: 8*s + 7, w: l}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/@{two_part(adams_m(8*s + 7)) // 2}']
+        note: 'the image of the complex $J$-homomorphism, of half the order of the real one (Hu–Kriz–Ormsby, Theorem 3); 2-completed'
+    statement: >-
+      **2-completed.** Over an algebraically closed field of characteristic 0 the motivic $J$-homomorphism has an image in $\pi_{n,l}$ that is isomorphic to the $2$-primary part of the image of the complex $J$-homomorphism in the stem $n$ (Hu–Kriz–Ormsby, Theorem 3). For $n=8s + 7$ this image contains a cyclic group whose order is half the $2$-part of $m(4s+4)$, the order of the image of the real $J$ (Adams). The groups are not determined by this.
+    sketch: >-
+      Theorem 3, for $K_k$ with $k=n+1-2l$ even and $k+l>1$. The order is ours: realification $\pi_{n+1}BU\to\pi_{n+1}BO$ is surjective for $n\equiv1,3$ and has index 2 for $n\equiv7 \bmod 8$ (Bott), and Adams gives the order of the image of the real $J$.
+    techniques:
+      - {id: motivic_j_homomorphism, role: primary}
+    citations:
+      - {ref: HuKrizOrmsby2011AlgClosed, locator: 'Theorem 3 (preprint, p. 3)', note: 'the image of the motivic J-homomorphism, for all weights'}
+      - {ref: Adams1966, locator: 'Theorems 1.1–1.6 (pp. 21–22)', note: 'the orders of the image of the real J'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Theorem 3 and the maps (4) and (6) read on the page image of the preprint, not of the journal; the proof not verified. The orders are ours, from Bott periodicity and Adams's theorems as recorded before (Adams not re-read).
+    lean_weaker: 'It says only that the groups contain a cyclic group of this order, not that it is the image of J.'
+    added: '2027-01-01'
+    localization: {kind: completion, at: 2, note: 'the source works with 2-completed groups over an algebraically closed field of characteristic 0'}
 tables:
   - id: s32_away_from_2_char0
     atlas: motivic_unstable

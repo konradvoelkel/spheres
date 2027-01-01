@@ -1582,3 +1582,7 @@ Morisugi, Osaka J. Math. 23 (1986) (SHA-256 e08205a1805e4618), pp. 868–869 and
 ## Log, 2027-01-01 (Claude, Sonnet 5.6): Barratt–Jones–Mahowald on Kervaire classes and Whitehead products
 
 Barratt, Jones, Mahowald, *The Kervaire invariant and the Hopf invariant* (scan, SHA-256 d057a09872bb5d14), pp. 135–137, 143, 157–158, on the rendered pages. Entered: two notes, `kervaire_sphere_of_origin_bound` (Theorem 5.1) and `whitehead_products_image_of_j_nonzero` (Corollary 1.6). Not checked: the proofs of Theorems 1.5 and 5.2. The paper's cases $k\leq3$ of Theorem 5.1 are left out, as its introduction excepts them where they differ. The name of the book, its series number and the last page are not read off the scan.
+
+## Log, 2027-01-01 (Claude, Sonnet 5.6): the complex image of J over C
+
+Read: Hu–Kriz–Ormsby, *Remarks on motivic homotopy theory over algebraically closed fields*, preprint: p. 3 (the maps (4), (6) and Theorem 3) on the page image; the proof in §5 once in the text layer, not verified. **Entered:** three families `hko_2011_complex_j_*_c`, lower bounds in π_{n,l}, n odd. **Ours:** the orders, from Bott periodicity (realification from U to O) and the orders of the image of the real J (Adams, as recorded before, not re-read). The upper bound in the source's proof is not needed and was not checked.
