@@ -8690,6 +8690,14 @@ references:
       For cyclic $G$ every invertible $G$-spectrum is a representation sphere, and the group of them in closed form (Theorem A, p. 1).
     read: >-
       Read as arXiv v1: pp. 1–4.
+  - id: DebrayYeYu2026
+    type: preprint
+    authors: [Arun Debray, Weicheng Ye, Matthew Yu]
+    title: 'An Atiyah--Hirzebruch to Adams map and the hastened Adams spectral sequence for supercohomology'
+    year: 2026
+    arxiv: '2611.24725'
+    read: >-
+      Read as arXiv v1, in part, for a skim; the proofs were not checked.
   - id: SheppersonStrickland2012
     type: preprint
     authors: [Leigh Shepperson, Neil Strickland]
@@ -87708,6 +87716,54 @@ errata:
       date: '2027-01-01'
       note: >-
         Wan's pp. 9–10 and Ravenel's p. 369 read on the page images. The repair is ours, with proofs/odd-primes.md §2, and has no second reading.
+    added: '2027-01-01'
+  - id: debray_2026_proposition_1_29_eta_cubed
+    kind: misprint
+    title: 'Debray, Ye and Yu, Proposition 1.29: the relation $\eta^3=0$ is missing from $\pi_*(ko)$'
+    statement: >-
+      The proposition prints $\pi_*(ko)\cong\mathbb{Z}[\eta,\alpha,\beta]/(2\eta,\eta\alpha,\alpha^2-4\beta)$. As printed $\eta^3$ would not vanish, but $\pi_3(ko)=0$.
+    correction: {ref: DebrayYeYu2026, place: 'Proposition 1.29 (1.30a)', printed: '$(2\\eta,\\eta\\alpha,\\alpha^2-4\\beta)$', correct: '$(2\\eta,\\eta^3,\\eta\\alpha,\\alpha^2-4\\beta)$'}
+    sources:
+      - {ref: DebrayYeYu2026, locator: 'Proposition 1.29 (v1, p. 11)', says: 'the presentation without the relation'}
+    resolution:
+      state: resolved
+      text: >-
+        The paper itself has $\pi_3(ko)=0$ (Lemma 1.51).
+      by:
+        - {ref: DebrayYeYu2026, locator: 'Lemma 1.51 (v1)'}
+      basis: source
+    atlas_choice: >-
+      The atlas has $\pi_3(ko)=0$.
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Proposition 1.29 read in the extracted text and by a second reading of the rendered page.
+    added: '2027-01-01'
+  - id: burklund_hahn_senger_theorem_8_6_modulus
+    kind: misprint
+    title: 'Burklund, Hahn and Senger, Theorem 8.6: modulo 3 should be modulo 4'
+    statement: >-
+      The theorem prints the condition $k\equiv3$ modulo $3$; the proof treats $k\equiv3$ modulo $4$.
+    correction: {ref: BurklundHahnSenger2023, place: 'Theorem 8.6', printed: '$k\equiv3$ modulo $3$', correct: '$k\equiv3$ modulo $4$'}
+    sources:
+      - {ref: BurklundHahnSenger2023, locator: 'Theorem 8.6 and its proof (v3, p. 30)', says: 'modulo 3 in the statement, modulo 4 in the proof'}
+    resolution:
+      state: resolved
+      text: >-
+        The proof of the theorem.
+      by:
+        - {ref: BurklundHahnSenger2023, locator: 'proof of Theorem 8.6 (v3, p. 30)'}
+      basis: source
+    atlas_choice: >-
+      No value depends on it.
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Theorem 8.6 and its proof read in the text layer. The published version was not compared.
     added: '2027-01-01'
 efforts:
   - id: mathlib_homotopy_group
