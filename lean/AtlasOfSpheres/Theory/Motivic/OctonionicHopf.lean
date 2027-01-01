@@ -29,11 +29,11 @@ Main results, over every scheme `S`:
 
 The identifications of the source with `S^{15,8}` and of the target with `S^{8,4}` are those of
 `ptA1Iso_sph` and `ptA1Iso_quadric`; no orientation is compared, so the class of `hopf S` between
-the spheres is only defined up to the choice of these zigzags. The formula uses
-`conj (u v)` and not `u v`, and it is not compared with the join form of the Hopf construction. An
-automorphism of source or target changes the class, not the cofibre. The map `hopf S` is pointed;
-the homotopy moves the base point, and the equivalence of the plane with the cofibre is one of
-unpointed spaces.
+the spheres is only defined up to the choice of these zigzags. The formula uses `conj (u v)` and not
+`u v`; that it is the join form of the Hopf construction, up to pointed A¹-equivalences of source
+and target, is `hopfConstruction_iso_hopf` in `OctonionicHopfElement.lean`. An automorphism of
+source or target changes the class, not the cofibre. The map `hopf S` is pointed; the homotopy moves
+the base point, and the equivalence of the plane with the cofibre is one of unpointed spaces.
 -/
 
 universe u

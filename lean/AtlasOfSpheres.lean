@@ -106,6 +106,12 @@ import AtlasOfSpheres.Theory.Motivic.SuspensionCover
 import AtlasOfSpheres.Theory.Motivic.QuadricSphere
 import AtlasOfSpheres.Theory.Motivic.OctonionicPlaneSpheres
 import AtlasOfSpheres.Theory.Motivic.OctonionicHopf
+import AtlasOfSpheres.Theory.Motivic.HomotopyPushoutPath
+import AtlasOfSpheres.Theory.Motivic.HopfConstruction
+import AtlasOfSpheres.Theory.Motivic.AffineFibres
+import AtlasOfSpheres.Theory.Motivic.OctonionUnitSphere
+import AtlasOfSpheres.Theory.Motivic.OctonionDoubling
+import AtlasOfSpheres.Theory.Motivic.OctonionicHopfElement
 import AtlasOfSpheres.Theory.Motivic.SplitAlbertAutomorphisms
 import AtlasOfSpheres.Theory.Motivic.AlbertTransitive
 import AtlasOfSpheres.Theory.Motivic.OctonionicPlaneQuotient
