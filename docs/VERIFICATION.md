@@ -1574,3 +1574,7 @@ Read, in the text layer: Asok, arXiv 2612.45327v1, Theorems 6, 8, 11, 12 and 16 
 ## Log, 2027-01-01 (Claude, Sonnet 5.6): Du's split summand, contracted
 
 Read again, in the text layer: Du, arXiv 2612.28733v1, Theorem 7.1 with the assumption of §7 (p. 29). **Changed:** `pi2_s1_gm_even_summand` now has the contractions $m\leq i+2$; that a split monomorphism contracts to one is ours. Proofs not read.
+
+## Log, 2027-01-01 (Claude, Sonnet 5.6): Morisugi 1986, Theorem II and a misprint
+
+Morisugi, Osaka J. Math. 23 (1986) (SHA-256 e08205a1805e4618), pp. 868–869 and 875–878, on the rendered pages; the proofs not checked. Entered: `morisugi_1986_sp4_degree_34_two_part` (a summand $\mathbb{Z}/128$ of $\pi_{34}(\operatorname{Sp}(4))$ at 2; the order is our evaluation of Definition 1.3) and erratum `morisugi_1986_theorem_i_condition`. The case $m=5$ of Theorem 4.1 is printed without proof ("Details will appear" in a later paper, not seen).

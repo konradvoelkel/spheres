@@ -1035,4 +1035,14 @@ theorem morisugi_1986_sp3_two_part_summands.n3_i34 :
   sorry
 -- ATLAS-STUB-END: morisugi_1986_sp3_two_part_summands.n3_i34
 
+-- ATLAS-STUB-BEGIN: morisugi_1986_sp4_degree_34_two_part.n4_i34  sha256:7583c48601d48629
+/-- Atlas table cell `morisugi_1986_sp4_degree_34_two_part.n4_i34`: A summand of $`\pi_{34}(\operatorname{Sp}(4))` at 2 (Morisugi).
+Status `open_unknown`; verification `citation_checked`; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/128); completed at 2: the cell is `G ⊗ ℤ_[2]`. See [the atlas](https://spheres.konradvoelkel.com/classical-sp/t/morisugi_1986_sp4_degree_34_two_part/). -/
+theorem morisugi_1986_sp4_degree_34_two_part.n4_i34 :
+    ∃ f : ZMod 128 →+ TensorProduct ℤ (Additive (CompactSpPi 4 34)) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: morisugi_1986_sp4_degree_34_two_part.n4_i34
+
 end AtlasOfSpheres.ClassicalSp
