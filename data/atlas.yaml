@@ -8149,7 +8149,7 @@ references:
       A single-author preprint, not refereed; its Appendix B says it is the product of months of exchange with language
       models.
     read: >-
-      Read as arXiv v1 (28 Dec 2026), in the text layer: Theorems 6, 8, 11, 12, 16 (pp. 9–10, 15–16, 19), footnote 30 and
+      Read as arXiv v1 (28 Dec 2026): Theorems 6, 8, 11, 12, 16 (pp. 9–10, 15–16, 19), footnote 30 and
       Question 19 (pp. 25–26), Corollary 2.13 (p. 41), Theorem 9.1 (p. 110), Section 12 with its proofs (pp. 156–163).
       The proofs of Sections 2–11 were not checked.
     proofs_unchecked: true
@@ -9694,6 +9694,21 @@ references:
     contains: >-
       Completions of two arguments of Mahowald (1982), among them that of Theorem 1.5, which it restates.
     read: 'Read: pp. 298 and 302–304; p. 303 on the rendered page. The proofs not checked.'
+    proofs_unchecked: true
+  - id: BarrattJonesMahowald1987
+    type: incollection
+    authors: [M. G. Barratt, J. D. S. Jones, M. E. Mahowald]
+    title: The Kervaire invariant and the Hopf invariant
+    year: 1987
+    venue: Homotopy Theory (Durham 1985), London Mathematical Society Lecture Note Series
+    volume: '117'
+    pages: 135–173
+    contains: >-
+      A lower bound for the sphere of origin of an element of order 2 with Kervaire invariant one, and its Hopf invariant there (Theorem 5.1); nonzero Whitehead products $[\iota_n,\gamma]$ with $\gamma$ of the $e$-invariant of an image-of-J generator (Corollary 1.6).
+    notation: >-
+      $t(k)$ is the stem of the $k$-th nontrivial homotopy group of $\operatorname{SO}$ ($t=0,1,3,7$ for $k=0,\dots,3$ and $t(4b+c)=8b+t(c)$); $\pi_{i}S^n$ is the atlas's $\pi_i(S^n)$.
+    read: >-
+      Read: the introduction (pp. 135–138), Corollary 1.6 with its proof (p. 143) and §5 (pp. 157–158) on the rendered pages; the other proofs not checked.
     proofs_unchecked: true
   - id: Morisugi1987
     type: article
@@ -78497,6 +78512,29 @@ notes:
       date: '2026-12-27'
       note: >-
         A preprint; the proof was not checked. Isaksen's question is as Nishimura quotes it.
+  - id: kervaire_sphere_of_origin_bound
+    kind: beyond
+    title: How low a Kervaire class can live (Barratt–Jones–Mahowald)
+    text: >-
+      Let $\theta_k$, $k\geq4$, be an element of order 2 with Kervaire invariant one in the stem $2^{k+1}-2$, and $a=2^{k+1}-t(k)-1$, where $t(k)$ is the stem of the $k$-th nontrivial homotopy group of $\operatorname{SO}$. At the prime 2, $\theta_k$ does not come from $S^{a-1}$, and every element of $S^a$ that suspends to $\theta_k$ has a Hopf invariant with the $e$-invariant of an odd multiple of the image-of-J generator in the stem $t(k)$. So $\theta_4$ does not live below $S^{23}$, nor $\theta_5$ below $S^{54}$. The authors conjecture that $S^a$ is the sphere of origin; the theorem does not show that such an element exists there.
+    about:
+      - {atlas: classical_stable, source: {k: 30}}
+      - {atlas: classical_stable, source: {k: 62}}
+    citations:
+      - {ref: BarrattJonesMahowald1987, locator: 'Theorem 5.1 (p. 157); introduction, the conjecture after the Corollary (p. 136)', role: original}
+    verification: {level: citation_checked, by: claude-sonnet-5-6, date: '2027-01-01', note: 'read on the rendered pages; the proof not checked'}
+  - id: whitehead_products_image_of_j_nonzero
+    kind: beyond
+    title: Whitehead products with the image of J that are not zero
+    text: >-
+      Let $t=t(k)$ be the stem of the $k$-th nontrivial homotopy group of $\operatorname{SO}$, with $k\geq2$, and let $\gamma\in\pi_{n+t}(S^n)$ have the $e$-invariant of the image-of-J generator of that stem, modulo 2. Assume $3t-2\leq2n$. At the prime 2, the Whitehead product $[\iota_n,\gamma]\in\pi_{2n+t-1}(S^n)$ is not zero if $2^{k+1}$ divides $n+t+2$ and $n+t+2\neq2^{k+1}$. For example this gives nonzero elements of $\pi_{24}(S^{11})$ and $\pi_{52}(S^{23})$. The authors say that the result is implicit in Mahowald's paper of 1982 and give a proof.
+    about:
+      - {atlas: classical_unstable, target: {n: 11}, source: {i: 24}}
+      - {atlas: classical_unstable, target: {n: 23}, source: {i: 52}}
+    citations:
+      - {ref: BarrattJonesMahowald1987, locator: 'Corollary 1.6 (p. 143); introduction (p. 137)', role: original}
+    verification: {level: citation_checked, by: claude-sonnet-5-6, date: '2027-01-01', note: 'Corollary 1.6 and its short proof read on the rendered page; Theorem 1.5, on which it rests, not checked; the two examples are our evaluation'}
+
 problems:
   - id: exotic_complex_projective_spaces
     title: Exotic complex projective spaces
