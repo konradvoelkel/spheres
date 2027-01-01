@@ -1586,3 +1586,7 @@ Barratt, Jones, Mahowald, *The Kervaire invariant and the Hopf invariant* (scan,
 ## Log, 2027-01-01 (Claude, Sonnet 5.6): the complex image of J over C
 
 Read: Hu–Kriz–Ormsby, *Remarks on motivic homotopy theory over algebraically closed fields*, preprint: p. 3 (the maps (4), (6) and Theorem 3) on the page image; the proof in §5 once in the text layer, not verified. **Entered:** three families `hko_2011_complex_j_*_c`, lower bounds in π_{n,l}, n odd. **Ours:** the orders, from Bott periodicity (realification from U to O) and the orders of the image of the real J (Adams, as recorded before, not re-read). The upper bound in the source's proof is not needed and was not checked.
+
+## Log, 2027-01-01 (Claude, Sonnet 5.6): a fibre sequence in Hahn–Mitchell
+
+Read: Hahn–Mitchell, Trans. AMS 359, §2 (p. 5209) and §4.1 (p. 5215) on page images; Barthel–Beaudry, arXiv 1901.09004v2, p. 33, in the text layer. **Entered:** the erratum `hahn_mitchell_2007_fibre_sequence_odd_primes`; the argument is ours. The rest of the paper was not verified.

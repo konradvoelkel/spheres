@@ -9752,6 +9752,19 @@ references:
     read: >-
       Read: pp. 171–172 and 182–186.
     proofs_unchecked: true
+  - id: HahnMitchell2007
+    type: article
+    authors: [Rebekah Hahn, Stephen Mitchell]
+    title: 'Iwasawa theory for $K(1)$-local spectra'
+    year: 2007
+    venue: Transactions of the American Mathematical Society
+    volume: '359'
+    pages: 5207–5238
+    doi: 10.1090/S0002-9947-07-04204-3
+    contains: >-
+      $K(1)$-local spectra through modules over the Iwasawa algebra; the Brown–Comenetz dual of the $K(1)$-local sphere (Theorem 8.8) and the Picard group at $p=2$ (Theorem 7.4).
+    read: >-
+      Read: the journal's pages 5207–5238; §2 (p. 5209) and p. 5215 on the rendered pages. The proofs were not verified.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -87631,6 +87644,34 @@ errata:
       basis: source
     atlas_choice: The atlas uses the condition of Lemma 3.7.
     verification: {level: citation_checked, by: claude-sonnet-5-6, date: '2027-01-01', note: 'pp. 868 and 876 read on the rendered pages'}
+    added: '2027-01-01'
+  - id: hahn_mitchell_2007_fibre_sequence_odd_primes
+    kind: error
+    title: 'Hahn–Mitchell, p. 5215: for odd $p$ the fibre of $T=\gamma_0-1$ on $K$ is not the $K(1)$-local sphere'
+    statement: >-
+      §4.1 gives a fibre sequence $S^0\to K\xrightarrow{T}K$ in the $K(1)$-local category for odd $p$. By §2, $T=\gamma_0-1$ where $\gamma_0$ generates only the units congruent to $1$ mod $p$. The fibre of this map on all of $K$ has $\pi_{2n-1}\neq0$ for every $n\neq0$, also for $n$ not divisible by $p-1$, so it is not the sphere.
+    correction:
+      ref: HahnMitchell2007
+      place: '§4.1 (p. 5215)'
+      printed: '$S^0\to K\xrightarrow{T}K$ for $p$ odd'
+      correct: '$S^0\to e_0K\xrightarrow{T}e_0K$, with $e_0K$ the Adams summand'
+    sources:
+      - {ref: HahnMitchell2007, locator: '§2 (p. 5209) and §4.1 (p. 5215)', says: '$\gamma_0$ generates the units $1$ mod $p$, and $\gamma_0\mapsto T+1$'}
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', says: 'for odd $p$, $\pi_*$ of the sphere vanishes outside $0$ and degrees $-1$ mod $2(p-1)$'}
+    resolution:
+      state: resolved
+      text: >-
+        On $\pi_{2n}K=\mathbb{Z}_p$ the map $T$ is multiplication by $(1+p)^n-1$, whose cokernel is not $0$ for $n\neq0$. On the Adams summand only the $n$ divisible by $p-1$ occur, which gives the known groups; one may as well keep $K$ and take a topological generator of all $p$-adic units in place of $\gamma_0$. Our argument; nobody has refereed it.
+      by:
+        - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)'}
+      basis: atlas
+    atlas_choice: 'No value of the atlas is taken from this sequence.'
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Hahn–Mitchell pp. 5209 and 5215 read on the page images; the display of Barthel–Beaudry in the text layer of arXiv v2. The argument is ours, without a second reading.
     added: '2027-01-01'
 efforts:
   - id: mathlib_homotopy_group
