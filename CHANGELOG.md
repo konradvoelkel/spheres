@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Stem 123, two long computations, nothing decided** (2027-01-01): the cofibre of τ to stem 128 and the products and Massey products over $\mathbb{C}$ do not decide the open factor of 2 (`proofs/stems-push.md` §30). No value changes.
 - **A preprint on the split octonionic plane** ([PDF](papers/split-octonionic-plane.pdf)): its motivic cells over $\operatorname{Spec}\mathbb{Z}$, the Hopf map, the plane as $F_4/\operatorname{Spin}_9$, and an application to Albert algebras. Its main theorems are those of the next entries, proved in Lean; the preprint says which parts are not. Not refereed (2027-01-01).
 - **From the reading list:** lower bounds for the motivic stable stems over $\mathbb{C}$ from the image of $J$ (Hu, Kriz, Ormsby; the orders are our computation), a $\mathbb{Z}/128$ summand of $\pi_{34}(\operatorname{Sp}(4))$ (Morisugi), and new corrections to Hahn and Mitchell, Wan, Morisugi and two recent preprints (2027-01-01).
 - **Motivic first stem:** by a preprint of Asok (December 2026), not refereed, $\pi_1^{\mathbb{A}^1}$ of the first nonvanishing motivic spheres is given over every field, characteristic 2 included; the open entry for it is gone (2027-01-01).

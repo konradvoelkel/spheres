@@ -100,7 +100,7 @@ these questions; names from it. "Or permanent": no other differential is left.
 | Stem | Open | What we know |
 |---|---|---|
 | 104 | $d_6$ on $h_0h_3x_{97,7}$ (104,9), or permanent; the target is in stem 103 | the only target: $e_0g\,x_{66,7}$ (103,15); a longer one would go into the image of J |
-| 123 | $d_{12}$ on $x_{123,9}+h_0x_{123,8}$, or permanent; the target is in stem 122 | beyond the tables for $C\tau$; Lin–Wang–Xu study this class in the proof of their theorem on $h_6^2$ |
+| 123 | $d_{12}$ on $x_{123,9}+h_0x_{123,8}$, or permanent; the target is in stem 122 | $C\tau$ cannot see it, and no product or Massey product computed so far contains the source (`proofs/stems-push.md` §30); Lin–Wang–Xu study this class in the proof of their theorem on $h_6^2$ |
 
 **Which lengths are left** (2026-12-25). A target must be a permanent cycle that no shorter differential hits. In the data set there are few above each source, all in the table. In stem 101 tmf excludes one more, as it did in 105: all classes of
 the source bidegree go to 0 in $\mathrm{Ext}_{A(2)}$, so the value of the differential must go to 0 on that page of tmf; but the classes in (100,20), which is $g^5$, and in (105,21) go to classes of tmf that are never hit. All
