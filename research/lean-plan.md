@@ -134,7 +134,7 @@ the stable $J$ is built with the sign $+1$ (`JStableHom.lean`), its place in the
 rest on Adams' theorem (`JStable.lean`).
 
 What can make a statement false or weaker: completion is not a tensor product in general; complete the sphere, not its homotopy sheaves; where the data
-say "not known to be onto", the statement must not say more. The source of `pi1_s1_gm_open` has an epimorphism onto $K^{MW}_i$ that the entry does not
+say "not known to be onto", the statement must not say more. The source of the former entry `pi1_s1_gm_open` (Morel) has an epimorphism onto $K^{MW}_i$ that the entry does not
 record.
 
 ### 3.2 The theorems behind the definitions

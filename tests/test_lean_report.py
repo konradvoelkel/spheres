@@ -144,7 +144,7 @@ def test_report_counts_agree_with_the_generator() -> None:
     assert sm["statements"] == len(blocks) == len(REP["statements"])
     # an open value without a bound is counted as open, not as a missing statement (Konrad, 2026-12-18)
     assert sm["skipped"] == len(REP["skipped"])
-    assert sm["open"] == len(REP["open"]) == 6
+    assert sm["open"] == len(REP["open"]) == 5
     assert sm["skipped"] + sm["open"] == len(skipped)
     assert {s["category"] for s in REP["open"]} == {"open"}
     assert "open" not in sm["skipped_by_category"]
@@ -195,16 +195,14 @@ def test_statements_name_their_item() -> None:
 
 def test_skips_carry_a_category() -> None:
     sk = {s["key"]: s for s in REP["skipped"]}
-    # the six open values without a statement: five items and one table cell
+    # the five open values without a statement: four items and one table cell
     assert {s["key"] for s in REP["open"]} == {
         "abh_s3_first_stem_desuspends",
         "kgl_negative_weights_open",
         "kq_first_line_negative",
-        "pi1_s1_gm_open",
         "spec_z_pi_3_2_of_s_3_2",
         "yang_2026_so_28_n11.n11_i28",
     }
-    assert "pi1_s1_gm_open" not in sk
     # an open value with a bound has a statement: its bound
     assert not [s for s in REP["skipped"] if s["category"] == "bound"]
     # the Betti realization after completion, at 2 and also at (2, η), is stated on completed spheres

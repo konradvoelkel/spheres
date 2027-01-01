@@ -182,7 +182,8 @@ test(
     // 171 → 175: with the whole stems concluded here on 2026-12-26 (85, 93, 94, 109, 110)
     // 175 → 180: the 102-stem, and Lean titles of the values away from 6
     // 180 → 182: the tables of 2-primary orders have Lean pages, two of them with long titles
-    expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(182);
+    // 182 → 186: the contraction families in characteristic 2 and the new corrections of 2027-01-01
+    expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(186);
     expect(Math.max(...titles.map((t) => t.length))).toBeLessThanOrEqual(135);
     expect(new Set(titles).size).toBe(titles.length);
     // the heading of an item page keeps the whole title, never cut

@@ -8139,6 +8139,20 @@ references:
     arxiv: '2612.24342'
     read: >-
       Read as arXiv v1 (15 Dec 2026): the abstract and introduction (pp. 1–2) and Theorem 3.5 (p. 7).
+  - id: Asok2026FreeSheaf
+    type: preprint
+    authors: [Aravind Asok]
+    title: 'The first nonvanishing homotopy of motivic spheres: nonabelian cases via combinatorial group theory'
+    year: 2026
+    arxiv: '2612.45327'
+    contains: >-
+      A single-author preprint, not refereed; its Appendix B says it is the product of months of exchange with language
+      models.
+    read: >-
+      Read as arXiv v1 (28 Dec 2026): Theorems 6, 8, 11, 12, 16 (pp. 9–10, 15–16, 19), footnote 30 and
+      Question 19 (pp. 25–26), Corollary 2.13 (p. 41), Theorem 9.1 (p. 110), Section 12 with its proofs (pp. 156–163).
+      The proofs of Sections 2–11 were not checked.
+    proofs_unchecked: true
   - id: Du2026SheavesSimplicialDimensionOne
     type: preprint
     authors: [Peng Du]
@@ -8676,6 +8690,14 @@ references:
       For cyclic $G$ every invertible $G$-spectrum is a representation sphere, and the group of them in closed form (Theorem A, p. 1).
     read: >-
       Read as arXiv v1: pp. 1–4.
+  - id: DebrayYeYu2026
+    type: preprint
+    authors: [Arun Debray, Weicheng Ye, Matthew Yu]
+    title: 'An Atiyah--Hirzebruch to Adams map and the hastened Adams spectral sequence for supercohomology'
+    year: 2026
+    arxiv: '2611.24725'
+    read: >-
+      Read as arXiv v1, in part, for a skim; the proofs were not checked.
   - id: SheppersonStrickland2012
     type: preprint
     authors: [Leigh Shepperson, Neil Strickland]
@@ -9654,8 +9676,8 @@ references:
     volume: '23'
     pages: 867–880
     contains: >-
-      The 2-primary component of $\pi_{4n-2}(\operatorname{Sp}(m))$, $m\leq3$, as $\mathbb{Z}/2^{d}$ plus the torsion of $\pi_{4n-1}(\operatorname{Sp}/\operatorname{Sp}(m))$ (Theorem I).
-    read: 'Read: pp. 867–869 and 877–878 on the rendered pages; the proofs not checked.'
+      The 2-primary component of $\pi_{4n-2}(\operatorname{Sp}(m))$, $m\leq3$, as $\mathbb{Z}/2^{d}$ plus the torsion of $\pi_{4n-1}(\operatorname{Sp}/\operatorname{Sp}(m))$ (Theorem I); the same form for $\pi_{4n-2}(\operatorname{Sp}(n-m))$, $m\leq5$ (Theorem II).
+    read: 'Read: pp. 867–869 and 875–878 on the rendered pages; the proofs not checked.'
     proofs_unchecked: true
   - id: HoveySadofsky1999
     type: article
@@ -9680,6 +9702,21 @@ references:
     contains: >-
       Completions of two arguments of Mahowald (1982), among them that of Theorem 1.5, which it restates.
     read: 'Read: pp. 298 and 302–304; p. 303 on the rendered page. The proofs not checked.'
+    proofs_unchecked: true
+  - id: BarrattJonesMahowald1987
+    type: incollection
+    authors: [M. G. Barratt, J. D. S. Jones, M. E. Mahowald]
+    title: The Kervaire invariant and the Hopf invariant
+    year: 1987
+    venue: Homotopy Theory (Durham 1985), London Mathematical Society Lecture Note Series
+    volume: '117'
+    pages: 135–173
+    contains: >-
+      A lower bound for the sphere of origin of an element of order 2 with Kervaire invariant one, and its Hopf invariant there (Theorem 5.1); nonzero Whitehead products $[\iota_n,\gamma]$ with $\gamma$ of the $e$-invariant of an image-of-J generator (Corollary 1.6).
+    notation: >-
+      $t(k)$ is the stem of the $k$-th nontrivial homotopy group of $\operatorname{SO}$ ($t=0,1,3,7$ for $k=0,\dots,3$ and $t(4b+c)=8b+t(c)$); $\pi_{i}S^n$ is the atlas's $\pi_i(S^n)$.
+    read: >-
+      Read: the introduction (pp. 135–138), Corollary 1.6 with its proof (p. 143) and §5 (pp. 157–158) on the rendered pages; the other proofs not checked.
     proofs_unchecked: true
   - id: Morisugi1987
     type: article
@@ -9722,6 +9759,30 @@ references:
       Families of elements at $2$, periodic with period $8$, that are not zero in the homotopy of Stiefel manifolds of 2-frames (§6, pp. 182–186).
     read: >-
       Read: pp. 171–172 and 182–186.
+    proofs_unchecked: true
+  - id: HahnMitchell2007
+    type: article
+    authors: [Rebekah Hahn, Stephen Mitchell]
+    title: 'Iwasawa theory for $K(1)$-local spectra'
+    year: 2007
+    venue: Transactions of the American Mathematical Society
+    volume: '359'
+    pages: 5207–5238
+    doi: 10.1090/S0002-9947-07-04204-3
+    contains: >-
+      $K(1)$-local spectra through modules over the Iwasawa algebra; the Brown–Comenetz dual of the $K(1)$-local sphere (Theorem 8.8) and the Picard group at $p=2$ (Theorem 7.4).
+    read: >-
+      Read: the journal's pages 5207–5238; §2 (p. 5209) and p. 5215 on the rendered pages. The proofs were not verified.
+  - id: Wan2026
+    type: preprint
+    authors: [Zheyan Wan]
+    title: 'Permanence and $144$-periodicity of $x_{153,3}$ in the stable stems at the prime three'
+    year: 2026
+    arxiv: '2611.26621'
+    contains: >-
+      At the prime 3 the class $x_{153,3}$ is a permanent cycle, and each representative has order 3 and starts a family of period 144 (Theorem 1.1); the Hurewicz map to $\mathrm{j}^2$ in the stems $9+144s$ (Corollary 1.2).
+    read: >-
+      Read as arXiv v3 (12 December 2026). The proofs were read once and not verified; the computer data and the cited results were not opened. The paper says that its author used AI for language, exposition and technical details of the proofs, and takes responsibility.
     proofs_unchecked: true
 rules:
   - id: morel_vanishing
@@ -28344,47 +28405,6 @@ families:
       - {ref: Morel2012, locator: ms Cor. 5.43, note: '0 if m = n, j > 0 and i = 0'}
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
-  - id: pi1_s1_gm_open
-    atlas: motivic_unstable
-    title: $\pi_1$ of $S^1\wedge\mathbb{G}_m^{\wedge i}$, $i>2$, in characteristic $2$
-    params: [i]
-    where: i >= 3
-    target: {p: 1 + i, q: i}
-    source: {a: 1, b: 0}
-    base: {id: perfect_field}
-    level: sheaf
-    group_kind: group
-    regime: unstable
-    status: open_unknown
-    value: {latex: '?', plain: '?'}
-    statement: >-
-      Morel derives from his Hurewicz theorem a canonical epimorphism
-      $\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})\twoheadrightarrow\KMW_i$; it is an isomorphism for
-      $i=2$, has a non-trivial kernel for $i=1$, and Morel writes that he does not know the sheaf for $i>2$. The
-      epimorphism is proved over every perfect field (Wittich 2026, Corollary 2.4; Du 2026, Theorem 3.5; erratum
-      `morel_remark_5_42_degree_one_hurewicz`). Outside characteristic $2$ the sheaf is computed by Du (2026):
-      non-abelian of class $2$ for even $i$ and $3$ for odd $i$ (`pi1_s1_gm_even`, `pi1_s1_gm_odd`). Over a perfect field
-      of characteristic $2$ it is still unknown.
-    techniques:
-      - {id: a1_hurewicz, role: contributory}
-    citations:
-      - {ref: Morel2012, locator: 'ms Remark 5.42 (p. 196)', note: '"We don’t know π_1(S^1 ∧ (G_m)^{∧i}) for i > 2."'}
-      - {ref: Wittich2026Hurewicz, locator: 'Corollary 2.4 (v1, p. 4)', note: 'the Hurewicz map onto K^MW_i is an epimorphism over every perfect field'}
-      - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'p. 1 and §2 (v1)', note: 'Theorems A and B assume a perfect field of characteristic ≠ 2'}
-      - {ref: WendtWittich2026, locator: 'Remark 4.1, p. 11 (v1)', note: 'the state of the degree-1 Hurewicz map as of 2026'}
-    verification:
-      level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-07'
-      note: >-
-        Morel's Remark 5.42 read on the rendered ms p. 196, Wendt–Wittich Remark 4.1 on the rendered p. 11 of arXiv
-        2607.17716v1. Status as of both; follow-up literature searched on arXiv on 2026-12-04, nothing for $i>2$ found.
-        Searched again on 2026-12-08 (queries in docs/VERIFICATION.md): Asok–Wickelgren–Williams 2017
-        (arXiv 1507.05152v2) states nothing on $\pi_1(S^1\wedge\mathbb{G}_m^{\wedge i})$, $i\geq3$;
-        Asok–Bachmann–Elmanto–Hopkins 2025 use only the simplicial $S^2$ case ($\pi_1(BS^1\wedge\mathbb{G}_m^{\wedge i})$,
-        Corollary 6.8); no later paper found. On 2026-12-22 Wittich 2026 and
-        Du 2026 (two papers) read (docs/VERIFICATION.md); outside characteristic $2$ the sheaf is now entered.
-    added: '2026-12-04'
   - id: pi1_s1_gm_even
     atlas: motivic_unstable
     title: $\pi_1$ of $S^1\wedge\mathbb{G}_m^{\wedge i}$, even $i\geq4$
@@ -28392,7 +28412,7 @@ families:
     where: i >= 4 and i % 2 == 0
     target: {p: 1 + i, q: i}
     source: {a: 1, b: 0}
-    base: {id: perfect_field, requires: [char_ne_2]}
+    base: {id: perfect_field}
     level: sheaf
     group_kind: group
     regime: unstable
@@ -28402,13 +28422,12 @@ families:
       plain: P_@{i}
       extension: {sub: '\gamma_2\mathbf{P}_{@{i}}', quotient: '\KMW_{@{i}}', central: true, split: 'no', note: 'class 2: the commutator subgroup is central, of exponent 2, and the group is non-abelian (Du 2026, Theorem A)'}
     statement: >-
-      Over a perfect field of characteristic $\neq2$, for even $i\geq4$, the sheaf
+      Over a perfect field, for even $i\geq4$, the sheaf
       $\mathbf{P}_i=\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})$ is non-abelian of nilpotence class $2$. Its
       abelianization is $\KMW_i$, by the Hurewicz map. The commutator induces an isomorphism
       $\KMW_{2i}/\big((1+\varepsilon^i)\KMW_{2i}+\rho^{i-2}\KMW_{i+2}\big)\cong\gamma_2\mathbf{P}_i$, with $\rho=[-1]$ and
       $\varepsilon=-\langle-1\rangle$, and the commutator subgroup has exponent $2$. So
-      $1\to\gamma_2\mathbf{P}_i\to\mathbf{P}_i\to\KMW_i\to1$ is a central extension that does not split. Du also gives a
-      presentation: $\mathbf{P}_i$ is $\mathcal{S}(N_i)$ for the free nilpotent group sheaf $N_i$ of class $\leq3$ on
+      $1\to\gamma_2\mathbf{P}_i\to\mathbf{P}_i\to\KMW_i\to1$ is a central extension that does not split. Asok (2026, Theorems 11 and 9.1) proves the same over every field; in characteristic $2$ the commutator subgroup is $\KMW_{2i}/2\cong\mathbf{I}^{2i}$. Outside characteristic $2$ Du also gives a presentation: $\mathbf{P}_i$ is $\mathcal{S}(N_i)$ for the free nilpotent group sheaf $N_i$ of class $\leq3$ on
       $\mathbb{G}_m^{\wedge i}$ subject to the symbol relations of $\KMW_2$, and $N_i\to\mathbf{P}_i$ is an isomorphism of
       sheaves when $k$ is infinite.
     sketch: >-
@@ -28418,17 +28437,16 @@ families:
       - {id: a1_hurewicz, role: primary}
       - {id: milnor_witt_k_theory, role: contributory}
     citations:
+      - {ref: Asok2026FreeSheaf, locator: 'Theorem 11 (v1, p. 15–16); Theorem 9.1 (p. 110)', note: 'class exactly two; the commutator quotient, killed by two; I^{2i} in characteristic 2; every field, characteristic 2 included'}
       - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem A (v1, p. 2)', note: 'non-abelian for r ≥ 3; the commutator quotient; class 2 and commutator exponent 2 in even weight'}
       - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem B (v1, p. 2)', note: 'the presentation; (P_r)^ab ≅ K^MW_r by the Hurewicz map'}
       - {ref: Morel2012, locator: 'ms Remark 5.42 (p. 196)', note: 'the question for i > 2'}
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-22'
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
       note: >-
-        Theorems A and B and the standing assumption read on the page images of pp. 1–3 of arXiv 2612.28733v1; the proofs
-        (Sections 2–5) not read. A single-author preprint of 2026-12-17, not refereed; the paper says ChatGPT was used for
-        arguments and drafting.
+        Theorems A and B and the standing assumption read on the page images of pp. 1–3 of arXiv 2612.28733v1; the proofs (Sections 2–5) not read. A single-author preprint of 2026-12-17, not refereed; the paper says ChatGPT was used for arguments and drafting. Theorem 11 and Theorem 9.1 of arXiv 2612.45327v1 read in the text layer (2027-01-01): every field, so the restriction to characteristic ≠ 2 is dropped. Proofs not read; a preprint, not refereed.
     lean_weaker: 'It has the abelianization and the nilpotence class, not the description of the commutator subgroup $\gamma_2$.'
     added: '2026-12-22'
   - id: pi1_s1_gm_odd
@@ -28438,7 +28456,7 @@ families:
     where: i >= 3 and i % 2 == 1
     target: {p: 1 + i, q: i}
     source: {a: 1, b: 0}
-    base: {id: perfect_field, requires: [char_ne_2]}
+    base: {id: perfect_field}
     level: sheaf
     group_kind: group
     regime: unstable
@@ -28448,31 +28466,86 @@ families:
       plain: P_@{i}
       extension: {sub: '\gamma_2\mathbf{P}_{@{i}}', quotient: '\KMW_{@{i}}', central: false, split: 'no', note: 'class 3, with $\gamma_3\mathbf{P}_i\cong\KM_{3i}/3$ (Du 2026, Theorem A)'}
     statement: >-
-      Over a perfect field of characteristic $\neq2$, for odd $i\geq3$, the sheaf
-      $\mathbf{P}_i=\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})$ is non-abelian of nilpotence class $3$, with
-      commutators of infinite order over function fields. Its abelianization is $\KMW_i$, by the Hurewicz map; the
+      Over a perfect field, for odd $i\geq3$, the sheaf
+      $\mathbf{P}_i=\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})$ is non-abelian of nilpotence class $3$, with commutators of infinite order over function fields (Du, outside characteristic $2$). Asok (2026, Theorems 12 and 9.1) proves the class, the abelianization and both commutator quotients over every field, and that $\gamma_2\mathbf{P}_i$ is abelian and splits as $\gamma_2/\gamma_3\oplus\gamma_3$. Its abelianization is $\KMW_i$, by the Hurewicz map; the
       commutator induces
       $\KMW_{2i}/\big((1+\varepsilon^i)\KMW_{2i}+\rho^{i-2}\KMW_{i+2}\big)\cong\gamma_2\mathbf{P}_i/\gamma_3\mathbf{P}_i$
       ($\rho=[-1]$, $\varepsilon=-\langle-1\rangle$), and the triple commutator gives $\KM_{3i}/3\cong\gamma_3\mathbf{P}_i$.
-      Already $\pi^{\mathbb{A}^1}_1(S^{4,3})$ has class $3$. Over an algebraically closed or real closed base, sections over a field of transcendence degree $3i$, and no less, show the class $3$ (Corollary 4.8). Du's presentation $\mathcal{S}(N_i)\cong\mathbf{P}_i$ holds as for
-      even $i$ (`pi1_s1_gm_even`).
+      Already $\pi^{\mathbb{A}^1}_1(S^{4,3})$ has class $3$. Over an algebraically closed or real closed base, sections over a field of transcendence degree $3i$, and no less, show the class $3$ (Corollary 4.8). Du's presentation $\mathcal{S}(N_i)\cong\mathbf{P}_i$ holds, outside characteristic $2$, as for even $i$ (`pi1_s1_gm_even`).
     techniques:
       - {id: a1_hurewicz, role: primary}
       - {id: milnor_witt_k_theory, role: contributory}
     citations:
+      - {ref: Asok2026FreeSheaf, locator: 'Theorem 12 (v1, p. 16); Theorem 9.1 (p. 110)', note: 'class exactly three; the commutator quotient; Γ_3 ≅ K^M_{3i}/3; Γ_2 = gr_2 ⊕ Γ_3; every field, characteristic 2 included'}
       - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem A (v1, p. 2)', note: 'class 3 in odd weight, commutators of infinite order, γ_3 P_r ≅ K^M_{3r}/3'}
       - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem B (v1, p. 2)', note: 'the presentation; (P_r)^ab ≅ K^MW_r by the Hurewicz map'}
       - {ref: Morel2012, locator: 'ms Remark 5.42 (p. 196)', note: 'the question for i > 2'}
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-22'
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
       note: >-
-        Theorems A and B and the standing assumption read on the page images of pp. 1–3 of arXiv 2612.28733v1; the proofs
-        (Sections 2–5) not read. A single-author preprint of 2026-12-17, not refereed; the paper says ChatGPT was used for
-        arguments and drafting.
+        Theorems A and B and the standing assumption read on the page images of pp. 1–3 of arXiv 2612.28733v1; the proofs (Sections 2–5) not read. A single-author preprint of 2026-12-17, not refereed; the paper says ChatGPT was used for arguments and drafting. Theorem 12 and Theorem 9.1 of arXiv 2612.45327v1 read in the text layer (2027-01-01): every field, so the restriction to characteristic ≠ 2 is dropped. Proofs not read; a preprint, not refereed.
     lean_weaker: 'It has the abelianization and the nilpotence class, not the description of the commutator subgroups $\gamma_2$ and $\gamma_3$.'
     added: '2026-12-22'
+  - id: pi1_s1_gm_contractions_char2_even
+    atlas: motivic_unstable
+    title: '$\pi_{1+b,b}$ of $S^{i+1,i}$, even $i\geq4$, characteristic $2$'
+    params: [i, b]
+    where: i >= 4 and i % 2 == 0 and b >= 1
+    target: {p: 1 + i, q: i}
+    source: {a: 1 + b, b: b}
+    base: {id: char2_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\KMW_{@{i-b}}\oplus\KMW_{@{2*i-b}}/2', plain: 'K^MW_@{i-b} + K^MW_@{2*i-b}/2'}
+    statement: >-
+      Over a field of characteristic $2$, for even $i\geq4$ and $b\geq1$, Asok's Theorem 12.1 splits the $b$-fold contraction: $\pi_{1+b,b}(S^{i+1,i})\cong\KMW_{i-b}\oplus\KMW_{2i-b}/2$.
+    techniques:
+      - {id: contractions, role: primary}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: Asok2026FreeSheaf, locator: 'Theorem 12.1(2) and (3) (v1, pp. 156–157; proof pp. 159–160)', role: original}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Theorem 12.1, Proposition 12.3 and their proofs read in the text layer of arXiv 2612.45327v1 (pp. 156–160). The
+        theorem is stated for sections over every field; that the splitting is one of sheaves is said in Step 3 of the
+        proof. The proofs of the inputs (Sections 2–11) not read. A preprint, not refereed.
+    added: '2027-01-01'
+  - id: pi1_s1_gm_contractions_char2_odd
+    atlas: motivic_unstable
+    title: '$\pi_{1+b,b}$ of $S^{i+1,i}$, odd $i\geq3$, characteristic $2$'
+    params: [i, b]
+    where: i >= 3 and i % 2 == 1 and b >= 1 and b <= 3*i - 1
+    target: {p: 1 + i, q: i}
+    source: {a: 1 + b, b: b}
+    base: {id: char2_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\KMW_{@{i-b}}\oplus\KMW_{@{2*i-b}}\oplus\KM_{@{3*i-b}}/3', plain: 'K^MW_@{i-b} + K^MW_@{2*i-b} + K^M_@{3*i-b}/3'}
+    statement: >-
+      Over a field of characteristic $2$, for odd $i\geq3$ and $b\geq1$, Asok's Theorem 12.1 splits the $b$-fold contraction: $\pi_{1+b,b}(S^{i+1,i})\cong\KMW_{i-b}\oplus\KMW_{2i-b}\oplus\KM_{3i-b}/3$. Here $b<3i$; for $b=3i$ the third summand is $\mathbb{Z}/3$ and for $b>3i$ there is none (these are not shown in the table).
+    techniques:
+      - {id: contractions, role: primary}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: Asok2026FreeSheaf, locator: 'Theorem 12.1(2) and (3) (v1, pp. 156–157; proof pp. 159–160)', role: original}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Theorem 12.1, Proposition 12.3 and their proofs read in the text layer of arXiv 2612.45327v1 (pp. 156–160). The
+        theorem is stated for sections over every field; that the splitting is one of sheaves is said in Step 3 of the
+        proof. The proofs of the inputs (Sections 2–11) not read. A preprint, not refereed.
+    added: '2027-01-01'
   - id: abh_first_stem_punctured
     atlas: motivic_unstable
     title: First stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$
@@ -30503,8 +30576,7 @@ families:
       every perfect field (Wittich 2026, Corollary 2.4; Du 2026, Theorem 3.5; erratum
       `morel_remark_5_42_degree_one_hurewicz`). Contraction preserves exact sequences of strongly $\mathbb{A}^1$-invariant
       sheaves of groups, so $\pi_{1+b,b}(S^{1+i,i})=\pi_1(S^{1+i,i})_{-b}$ maps onto $(\KMW_i)_{-b}=\KMW_{i-b}$ for every
-      $b\geq1$. Outside characteristic $2$ Du (2026) says more (`pi1_s1_gm_odd_contractions`); the sheaves are not
-      known.
+      $b\geq1$. Outside characteristic $2$ Du (2026) says more (`pi1_s1_gm_odd_contractions`). Asok (2026, Theorem 12.1) determines the sheaf for $b\geq i-2$, outside characteristic $2$ as a direct sum $\KMW_{i-b}\oplus Q_{i,b}$, plus $\KM_{3i-b}/3$ for odd $i$, with $Q_{i,b}=\KMW_{2i-b}/\big((1+\varepsilon^i)\KMW_{2i-b}+\rho^{i-2}\KMW_{i+2-b}\big)$; for $i=3$ and every $b\geq1$ it is $\KMW_{3-b}\oplus\KMW_{6-b}/\rho\KMW_{5-b}\oplus\KM_{9-b}/3$ (Corollary 12.2). The atlas has no term for these quotients, so the cells show the bound. In characteristic $2$ the sheaves are entered for every $b\geq1$ (`pi1_s1_gm_contractions_char2_even`, `pi1_s1_gm_contractions_char2_odd`). For $b=i=n\geq3$ these are the endomorphisms of $S^{n+1,n}$: the degree onto $\mathrm{GW}(k)$ does not determine them in general (Theorem 16). Outside characteristic $2$ the sheaves with $b<i-2$, $i\geq4$, are not determined in the sources read.
     sketch: >-
       $\pi_{1+b,b}(X)\cong\pi_1(X)_{-b}$ (Morel's Theorem 5.13); the contraction of an epimorphism of strongly
       $\mathbb{A}^1$-invariant sheaves is an epimorphism. Applying both to this sphere is the atlas's step.
@@ -30512,6 +30584,7 @@ families:
       - {id: a1_hurewicz, role: primary}
       - {id: contractions, role: contributory}
     citations:
+      - {ref: Asok2026FreeSheaf, locator: 'Theorem 12.1 and Corollary 12.2 (v1, pp. 156–157); Theorem 16 (p. 19)', note: 'the sheaf for b ≥ i − 2, and for i = 3 every b ≥ 1'}
       - {ref: Morel2012, locator: 'ms Remark 5.42 (p. 196)', note: 'for n = 1 only a canonical epimorphism π_1(S^1 ∧ (G_m)^∧i) → K^MW_i; unknown for i > 2'}
       - {ref: Wittich2026Hurewicz, locator: 'Corollary 2.4 (v1, p. 4)', note: 'the degree-1 Hurewicz map is an epimorphism over every perfect field'}
       - {ref: Du2026Hurewicz, locator: 'Theorem 3.5 (v1, p. 7)', note: 'the same, for every pointed A¹-connected motivic space'}
@@ -30519,13 +30592,10 @@ families:
       - {ref: AsokBachmannHopkins2023, locator: '2.1.10 (v3, p. 8)', note: 'contraction is an endofunctor of strongly A¹-invariant sheaves of groups that preserves exact sequences (quoting Morel 2012, Lemmas 2.32 and 7.33); π_i(Ω^{1,1}X) ≅ π_i(X)_{−1}'}
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-04'
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
       note: >-
-        Remark 5.42 read on the page (ms p. 196); exactness of contraction read in ABH 2.1.10, which quotes Morel's
-        book (Lemma 7.33, not read in Morel). The cell is open as of Morel 2012; later literature on π_1(S^1 ∧ G_m^∧i),
-        i ≥ 3, was not found in the sources read. Until 2026-12-10 the family recorded the contracted epimorphism as a
-        bound; it was dropped that day, because no proof was known for $i\geq3$, and restored on 2026-12-22 after Wittich's Corollary 2.4 and Du's Theorem 3.5 were read.
+        Remark 5.42 read on the page (ms p. 196); exactness of contraction read in ABH 2.1.10, which quotes Morel's book (Lemma 7.33, not read in Morel). The cell is open as of Morel 2012; later literature on π_1(S^1 ∧ G_m^∧i), i ≥ 3, was not found in the sources read. Until 2026-12-10 the family recorded the contracted epimorphism as a bound; it was dropped that day, because no proof was known for $i\geq3$, and restored on 2026-12-22 after Wittich's Corollary 2.4 and Du's Theorem 3.5 were read. Asok's Theorem 12.1, Corollary 12.2 and Theorem 16 read in the text layer of arXiv 2612.45327v1 (2027-01-01); proofs of Sections 2–11 not read.
     lean_weaker: 'It says only that there is an epimorphism, not that it is the contracted Hurewicz map.'
     added: '2026-12-04'
   - id: pi2_sl2_contractions_nonsplit
@@ -30656,11 +30726,13 @@ families:
     added: '2026-12-22'
   - id: pi2_s1_gm_even_summand
     atlas: motivic_unstable
-    title: '$\pi_2$ of $S^{i+1,i}$, even $i$: a summand'
-    params: [i]
-    where: i >= 4 and i % 2 == 0
+    title: '$\pi_{2+m,m}$ of $S^{i+1,i}$, even $i$: a summand'
+    params: [i, m]
+
+    where: i >= 4 and i % 2 == 0 and m >= 0 and m <= i + 2
+
     target: {p: 1 + i, q: i}
-    source: {a: 2, b: 0}
+    source: {a: 2 + m, b: m}
     base: {id: perfect_field, requires: [char_ne_2, char_ne_3]}
     level: sheaf
     group_kind: abelian
@@ -30669,19 +30741,24 @@ families:
     value:
       latex: '?'
       plain: '?'
-      bounds: {contains: ['\KM_{@{i+2}}/3'], note: 'a split summand (Du 2026, Theorem 7.1)'}
+      bounds: {contains: ['\KM_{@{i+2-m}}/3'], note: 'a split summand (Du 2026, Theorem 7.1, contracted $m$ times)'}
     statement: >-
       Du's Theorem 7.1: over a perfect field of characteristic $\neq2,3$ and for every $i\geq2$ there is a split monomorphism
-      $\KM_{i+2}/3\to\pi^{\mathbb{A}^1}_2(S^{i+1,i})$. For $i=2$ see `pi_2_0_of_s_3_2`, for odd $i$ `pi2_s1_gm_odd_summands`.
+      $\KM_{i+2}/3\to\pi^{\mathbb{A}^1}_2(S^{i+1,i})$. Contracting it $m$ times gives a split summand $\KM_{i+2-m}/3$
+      of $\pi^{\mathbb{A}^1}_{2+m,m}(S^{i+1,i})$. For $i=2$ see `pi_2_0_of_s_3_2`, for odd $i$ `pi2_s1_gm_odd_summands`.
+        sketch: >-
+      Contraction is exact and keeps a retraction, so the split monomorphism of Theorem 7.1 contracts to one; for even $i$
+      this step is the atlas's.
     techniques: [{id: motivic_j_homomorphism, role: primary}]
     citations:
       - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorem 7.1 (v1, p. 29); the standing assumption char ≠ 2, 3 of §7 (p. 29)', role: original}
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-22'
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
       note: >-
-        Theorem 7.1 and the assumption of §7 read in the text layer (p. 29). Proofs not read.
+        Theorem 7.1 and the assumption of §7 read in the text layer (p. 29), again on 2027-01-01; the contractions for even
+        $i$ are the atlas's step. Proofs not read.
     lean_weaker: 'It says only that the sheaf contains this subsheaf, not that it is a direct summand.'
     added: '2026-12-22'
   - id: pi1_s1_gm_odd_contractions
@@ -30705,18 +30782,19 @@ families:
       $\KMW_{i-b}\oplus2\KM_{2i-b}\oplus\KM_{3i-b}/3$ by a sheaf killed by $2$; after inverting $2$ its abelianization is
       $\KMW_{i-b}[1/2]\oplus\KM_{2i-b}[1/2]\oplus\KM_{3i-b}/3$. By his Theorem 5.13, for $1\leq b<i-2$ it is abelian exactly when
       $\{-1\}^b=0$ in $\KM_b(k)$ (for even $i$: modulo $2$). By Corollary 4.2 and Theorem 5.14 it has a summand $\mathbb{Z}$ for
-      $b=2i$ ($\mathbb{Z}/2$ for even $i$) and $\mathbb{Z}/2$ for $b>2i$. The sheaves are not determined there.
+      $b=2i$ ($\mathbb{Z}/2$ for even $i$) and $\mathbb{Z}/2$ for $b>2i$. Du does not determine the sheaves there. Asok (2026, Theorem 12.1) determines the sheaf for $b\geq i-2$, outside characteristic $2$ as a direct sum $\KMW_{i-b}\oplus Q_{i,b}$, plus $\KM_{3i-b}/3$ for odd $i$, with $Q_{i,b}=\KMW_{2i-b}/\big((1+\varepsilon^i)\KMW_{2i-b}+\rho^{i-2}\KMW_{i+2-b}\big)$; for $i=3$ and every $b\geq1$ it is $\KMW_{3-b}\oplus\KMW_{6-b}/\rho\KMW_{5-b}\oplus\KM_{9-b}/3$ (Corollary 12.2). The atlas has no term for these quotients, so the cells show the bound. In characteristic $2$ the sheaves are entered for every $b\geq1$ (`pi1_s1_gm_contractions_char2_even`, `pi1_s1_gm_contractions_char2_odd`).
     techniques:
       - {id: contractions, role: contributory}
     citations:
+      - {ref: Asok2026FreeSheaf, locator: 'Theorem 12.1 and Corollary 12.2 (v1, pp. 156–157); Theorem 16 (p. 19)', note: 'the sheaf for b ≥ i − 2, and for i = 3 every b ≥ 1'}
       - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Corollaries 4.2 and 4.3 (v1, p. 10)', role: original}
       - {ref: Du2026SheavesSimplicialDimensionOne, locator: 'Theorems 5.13 and 5.14 (v1, p. 23); Introduction (p. 2)', note: 'when the contractions are abelian; the summand Z/2 above 2i'}
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-22'
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
       note: >-
-        Corollaries 4.2, 4.3 (p. 10) and Theorems 5.13, 5.14 (p. 23) read in the text layer; Du's notation $K_i=\KMW_i$, $\mathbf{k}_j(\ell)=\KM_j/\ell$ on pp. 1–2. Proofs not read.
+        Corollaries 4.2, 4.3 (p. 10) and Theorems 5.13, 5.14 (p. 23) read in the text layer; Du's notation $K_i=\KMW_i$, $\mathbf{k}_j(\ell)=\KM_j/\ell$ on pp. 1–2. Proofs not read. Asok's Theorem 12.1, Corollary 12.2 and Theorem 16 read in the text layer of arXiv 2612.45327v1 (2027-01-01); proofs of Sections 2–11 not read.
     lean_weaker: 'It says only that there is an epimorphism onto two of the summands; the summand $2\KM_{2i-b}$, the kernel, and that the extension is central are missing.'
     added: '2026-12-22'
   - id: pi1_s1_gm_far_contractions_odd
@@ -37956,6 +38034,111 @@ families:
         Read on the rendered pages of arXiv v2; the proofs not checked.
     lean_weaker: 'It says only that the groups are not zero, not that the class named in the text is not zero.'
     added: '2026-12-30'
+    localization: {kind: completion, at: 2, note: 'the source works with 2-completed groups over an algebraically closed field of characteristic 0'}
+  - id: hko_2011_complex_j_8s_plus_1_c
+    atlas: motivic_stable
+    title: 'The complex image of $J$ in $\pi_{8s+1,l}$ over $\mathbb{C}$, $2$-completed'
+    params: [s, l]
+    where: s >= 0 and l >= 0 and l <= 4*s + 1 and l < 8*s + 1
+    source: {s: 8*s + 1, w: l}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/2']
+        note: 'the image of the complex $J$-homomorphism (Hu–Kriz–Ormsby, Theorem 3); 2-completed'
+    statement: >-
+      **2-completed.** Over an algebraically closed field of characteristic 0 the motivic $J$-homomorphism has an image in $\pi_{n,l}$ that is isomorphic to the $2$-primary part of the image of the complex $J$-homomorphism in the stem $n$ (Hu–Kriz–Ormsby, Theorem 3). For $n=8s + 1$ this image contains $\mathbb{Z}/2$. The groups are not determined by this.
+    sketch: >-
+      Theorem 3, for $K_k$ with $k=n+1-2l$ even and $k+l>1$. The order is ours: realification $\pi_{n+1}BU\to\pi_{n+1}BO$ is surjective for $n\equiv1,3$ and has index 2 for $n\equiv7 \bmod 8$ (Bott), and Adams gives the order of the image of the real $J$.
+    techniques:
+      - {id: motivic_j_homomorphism, role: primary}
+    citations:
+      - {ref: HuKrizOrmsby2011AlgClosed, locator: 'Theorem 3 (preprint, p. 3)', note: 'the image of the motivic J-homomorphism, for all weights'}
+      - {ref: Adams1966, locator: 'Theorems 1.1–1.6 (pp. 21–22)', note: 'the orders of the image of the real J'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Theorem 3 and the maps (4) and (6) read on the page image of the preprint, not of the journal; the proof not verified. The orders are ours, from Bott periodicity and Adams's theorems as recorded before (Adams not re-read).
+    lean_weaker: 'It says only that the groups contain a cyclic group of this order, not that it is the image of J.'
+    added: '2027-01-01'
+    localization: {kind: completion, at: 2, note: 'the source works with 2-completed groups over an algebraically closed field of characteristic 0'}
+  - id: hko_2011_complex_j_8s_plus_3_c
+    atlas: motivic_stable
+    title: 'The complex image of $J$ in $\pi_{8s+3,l}$ over $\mathbb{C}$, $2$-completed'
+    params: [s, l]
+    where: s >= 0 and l >= 0 and l <= 4*s + 2
+    source: {s: 8*s + 3, w: l}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/8']
+        note: 'the image of the complex $J$-homomorphism (Hu–Kriz–Ormsby, Theorem 3); 2-completed'
+    statement: >-
+      **2-completed.** Over an algebraically closed field of characteristic 0 the motivic $J$-homomorphism has an image in $\pi_{n,l}$ that is isomorphic to the $2$-primary part of the image of the complex $J$-homomorphism in the stem $n$ (Hu–Kriz–Ormsby, Theorem 3). For $n=8s + 3$ this image contains $\mathbb{Z}/8$. The groups are not determined by this.
+    sketch: >-
+      Theorem 3, for $K_k$ with $k=n+1-2l$ even and $k+l>1$. The order is ours: realification $\pi_{n+1}BU\to\pi_{n+1}BO$ is surjective for $n\equiv1,3$ and has index 2 for $n\equiv7 \bmod 8$ (Bott), and Adams gives the order of the image of the real $J$.
+    techniques:
+      - {id: motivic_j_homomorphism, role: primary}
+    citations:
+      - {ref: HuKrizOrmsby2011AlgClosed, locator: 'Theorem 3 (preprint, p. 3)', note: 'the image of the motivic J-homomorphism, for all weights'}
+      - {ref: Adams1966, locator: 'Theorems 1.1–1.6 (pp. 21–22)', note: 'the orders of the image of the real J'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Theorem 3 and the maps (4) and (6) read on the page image of the preprint, not of the journal; the proof not verified. The orders are ours, from Bott periodicity and Adams's theorems as recorded before (Adams not re-read).
+    lean_weaker: 'It says only that the groups contain a cyclic group of this order, not that it is the image of J.'
+    added: '2027-01-01'
+    localization: {kind: completion, at: 2, note: 'the source works with 2-completed groups over an algebraically closed field of characteristic 0'}
+  - id: hko_2011_complex_j_8s_plus_7_c
+    atlas: motivic_stable
+    title: 'The complex image of $J$ in $\pi_{8s+7,l}$ over $\mathbb{C}$, $2$-completed'
+    params: [s, l]
+    where: s >= 0 and l >= 0 and l <= 4*s + 4
+    source: {s: 8*s + 7, w: l}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/@{two_part(adams_m(8*s + 7)) // 2}']
+        note: 'the image of the complex $J$-homomorphism, of half the order of the real one (Hu–Kriz–Ormsby, Theorem 3); 2-completed'
+    statement: >-
+      **2-completed.** Over an algebraically closed field of characteristic 0 the motivic $J$-homomorphism has an image in $\pi_{n,l}$ that is isomorphic to the $2$-primary part of the image of the complex $J$-homomorphism in the stem $n$ (Hu–Kriz–Ormsby, Theorem 3). For $n=8s + 7$ this image contains a cyclic group whose order is half the $2$-part of $m(4s+4)$, the order of the image of the real $J$ (Adams). The groups are not determined by this.
+    sketch: >-
+      Theorem 3, for $K_k$ with $k=n+1-2l$ even and $k+l>1$. The order is ours: realification $\pi_{n+1}BU\to\pi_{n+1}BO$ is surjective for $n\equiv1,3$ and has index 2 for $n\equiv7 \bmod 8$ (Bott), and Adams gives the order of the image of the real $J$.
+    techniques:
+      - {id: motivic_j_homomorphism, role: primary}
+    citations:
+      - {ref: HuKrizOrmsby2011AlgClosed, locator: 'Theorem 3 (preprint, p. 3)', note: 'the image of the motivic J-homomorphism, for all weights'}
+      - {ref: Adams1966, locator: 'Theorems 1.1–1.6 (pp. 21–22)', note: 'the orders of the image of the real J'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Theorem 3 and the maps (4) and (6) read on the page image of the preprint, not of the journal; the proof not verified. The orders are ours, from Bott periodicity and Adams's theorems as recorded before (Adams not re-read).
+    lean_weaker: 'It says only that the groups contain a cyclic group of this order, not that it is the image of J.'
+    added: '2027-01-01'
     localization: {kind: completion, at: 2, note: 'the source works with 2-completed groups over an algebraically closed field of characteristic 0'}
 tables:
   - id: s32_away_from_2_char0
@@ -53004,6 +53187,33 @@ tables:
     cells:
       - {target: {n: 3}, source: {i: 30}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/32']}}}
       - {target: {n: 3}, source: {i: 34}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/16']}}}
+  - id: morisugi_1986_sp4_degree_34_two_part
+    atlas: classical_sp
+    title: 'A summand of $\pi_{34}(\operatorname{Sp}(4))$ at 2 (Morisugi)'
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    statement: >-
+      The 2-primary component of $\pi_{34}(\operatorname{Sp}(4))$ has a direct summand $\mathbb{Z}/128$. The other summand is the torsion of
+      $\pi_{35}(\operatorname{Sp}/\operatorname{Sp}(4))$, which the paper does not compute; it shows that its exponent is at most $8$. So the group is not determined.
+    sketch: >-
+      Theorem II for $m=5$ and $n=9$: $\pi_{34}(\operatorname{Sp}(4))\cong\mathrm{Tor}(\pi_{35}(\operatorname{Sp}/\operatorname{Sp}(4)))\oplus\mathbb{Z}/2^{d}$ at 2, where $d=d^A_2(9,4)$ is the 2-adic valuation of the greatest common divisor of Definition 1.3; we computed $d=7$ from it. Proposition 4.2 gives $2^3\,\mathrm{Tor}=0$. The case $m=5$ uses Theorem 4.1, for which the author announces that details will appear later.
+    techniques: [{id: fibre_sequences, role: primary}]
+    citations:
+      - {ref: Morisugi1986, locator: 'Theorem II, 2) (p. 869); Definitions 1.1, 1.3 (p. 869)', note: 'the summand and its order'}
+      - {ref: Morisugi1986, locator: 'Theorem 4.1 and Proposition 4.2 (p. 878)', note: 'the case m = 5, details deferred by the author; exponent at most 8 of the other summand'}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Theorem II (p. 869), Theorem 4.1 and Proposition 4.2 (p. 878) read on the rendered pages; the proofs not checked, and the paper prints none for the case $m=5$ of Theorem 4.1 that is used here. $d^A_2(9,4)=7$ computed from Definition 1.3; each known group $\pi_{4n-2}(\operatorname{Sp}(k))$ of the atlas with $2\leq k\leq6$, $n-k\leq5$, up to degree 34 has a cyclic summand of the order that Theorem II gives.
+    lean_weaker: 'It says only that the group contains the named one; that it is a direct summand is missing.'
+    added: '2027-01-01'
+    cells:
+      - {target: {n: 4}, source: {i: 34}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/128']}}}
   - id: sp3_degrees_30_to_35_odd_part
     atlas: classical_sp
     title: 'The odd parts of $\pi_i(\operatorname{Sp}(3))$, $i=30,31,32,35$'
@@ -64321,7 +64531,7 @@ entries:
       extension: {sub: \KMW_2, quotient: \Gm, central: true, split: 'no', note: 'non-abelian (Morel), so the central extension cannot split'}
     statement: >-
       $\pi^{\mathbb{A}^1}_1(\mathbb{P}^1)=\mathbf{F}^{\mathbb{A}^1}(1)$, the free strongly $\mathbb{A}^1$-invariant sheaf of groups on
-      $\mathbb{G}_m$, sits in a central extension $1\to\KMW_2\to\mathbf{F}^{\mathbb{A}^1}(1)\to\Gm\to1$ and is never abelian.
+      $\mathbb{G}_m$, sits in a central extension $1\to\KMW_2\to\mathbf{F}^{\mathbb{A}^1}(1)\to\Gm\to1$ and is never abelian. Its commutators are $[x(a),x(b)]=h[a][b]$, $h=1+\langle-1\rangle$, so the commutator subgroup is $h\KMW_2$ and the nilpotence class is $2$ (Asok 2026, Corollary 2.13).
     sketch: >-
       Long exact sequence of $\mathbb{A}^2\smallsetminus0\to\mathbb{P}^1\to\mathbb{P}^\infty$ with
       $\pi_1(\mathbb{A}^2\smallsetminus0)=\KMW_2$ and $\pi_1(\mathbb{P}^\infty)=\Gm$.
@@ -64330,10 +64540,17 @@ entries:
       - {id: a1_coverings, role: contributory}
       - {id: milnor_witt_k_theory, role: contributory}
     citations:
+      - {ref: Asok2026FreeSheaf, locator: 'Corollary 2.13 (v1, p. 41)', note: 'the commutator subgroup h K^MW_2; class 2'}
       - {ref: Morel2012, locator: 'ms Thm 6.29(2) and (6.4)', note: central extension}
       - {ref: Morel2012, locator: ms Remark 6.31, note: never abelian}
       - {ref: Morel2012, locator: 'ms Lemma 6.23 (p. 219) and Introduction, Definition 7 (p. 8)', note: 'the free strongly A¹-invariant sheaf of groups on a pointed sheaf of sets, and strong A¹-invariance'}
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Read on 2026-12-04; Asok's Corollary 2.13 (arXiv 2612.45327v1, p. 41) and its proof read in the text layer on
+        2027-01-01.
     lean: {status: none}
     added: 2026-12-04
   - id: pi_2_1_of_s_2_1_alg_closed
@@ -78432,6 +78649,29 @@ notes:
       date: '2026-12-27'
       note: >-
         A preprint; the proof was not checked. Isaksen's question is as Nishimura quotes it.
+  - id: kervaire_sphere_of_origin_bound
+    kind: beyond
+    title: How low a Kervaire class can live (Barratt–Jones–Mahowald)
+    text: >-
+      Let $\theta_k$, $k\geq4$, be an element of order 2 with Kervaire invariant one in the stem $2^{k+1}-2$, and $a=2^{k+1}-t(k)-1$, where $t(k)$ is the stem of the $k$-th nontrivial homotopy group of $\operatorname{SO}$. At the prime 2, $\theta_k$ does not come from $S^{a-1}$, and every element of $S^a$ that suspends to $\theta_k$ has a Hopf invariant with the $e$-invariant of an odd multiple of the image-of-J generator in the stem $t(k)$. So $\theta_4$ does not live below $S^{23}$, nor $\theta_5$ below $S^{54}$. The authors conjecture that $S^a$ is the sphere of origin; the theorem does not show that such an element exists there.
+    about:
+      - {atlas: classical_stable, source: {k: 30}}
+      - {atlas: classical_stable, source: {k: 62}}
+    citations:
+      - {ref: BarrattJonesMahowald1987, locator: 'Theorem 5.1 (p. 157); introduction, the conjecture after the Corollary (p. 136)', role: original}
+    verification: {level: citation_checked, by: claude-sonnet-5-6, date: '2027-01-01', note: 'read on the rendered pages; the proof not checked'}
+  - id: whitehead_products_image_of_j_nonzero
+    kind: beyond
+    title: Whitehead products with the image of J that are not zero
+    text: >-
+      Let $t=t(k)$ be the stem of the $k$-th nontrivial homotopy group of $\operatorname{SO}$, with $k\geq2$, and let $\gamma\in\pi_{n+t}(S^n)$ have the $e$-invariant of the image-of-J generator of that stem, modulo 2. Assume $3t-2\leq2n$. At the prime 2, the Whitehead product $[\iota_n,\gamma]\in\pi_{2n+t-1}(S^n)$ is not zero if $2^{k+1}$ divides $n+t+2$ and $n+t+2\neq2^{k+1}$. For example this gives nonzero elements of $\pi_{24}(S^{11})$ and $\pi_{52}(S^{23})$. The authors say that the result is implicit in Mahowald's paper of 1982 and give a proof.
+    about:
+      - {atlas: classical_unstable, target: {n: 11}, source: {i: 24}}
+      - {atlas: classical_unstable, target: {n: 23}, source: {i: 52}}
+    citations:
+      - {ref: BarrattJonesMahowald1987, locator: 'Corollary 1.6 (p. 143); introduction (p. 137)', role: original}
+    verification: {level: citation_checked, by: claude-sonnet-5-6, date: '2027-01-01', note: 'Corollary 1.6 and its short proof read on the rendered page; Theorem 1.5, on which it rests, not checked; the two examples are our evaluation'}
+
 problems:
   - id: exotic_complex_projective_spaces
     title: Exotic complex projective spaces
@@ -79060,6 +79300,7 @@ problems:
     history:
       - {date: '2014-08', event: 'asked (Question 1); smooth models S^{2q−1,q} and S^{2q,q} (Theorem 2); none for p − q > q (Proposition 4)', ref: AsokDoranFasel2017, locator: 'Question 1, Theorem 2, Proposition 4 (v3, pp. 2–3); Theorem 2.2.5, Proposition 2.3.1 (v3, p. 9)', note: 'dated by arXiv v1 (2 Aug 2014); read in v3, v1 not compared'}
       - {date: '2015-11', event: 'conjectured: no smooth model for p − q < q − 1', ref: AsokDoranFasel2017, locator: 'Conjecture 2.3.3 (v3, p. 10)', note: 'dated by arXiv v3, the version read; whether v1 or v2 state it was not checked'}
+      - {date: '2026-12-28', event: 'announced without proof: S^{n+1,n}, n ≥ 3, has a smooth affine model, contrary to Conjecture 2.3.3', ref: Asok2026FreeSheaf, locator: 'footnote 30 (v1, p. 25); Question 19 (p. 26)', note: 'the body of the preprint still asks it as a question'}
     about:
       - {atlas: motivic_unstable}
       - {atlas: motivic_unstable, target: {p: 2, q: 2}, source: {a: 2, b: 2}}
@@ -79068,14 +79309,10 @@ problems:
       - {atlas: motivic_unstable, target: {p: 5, q: 2}, source: {a: 5, b: 2}}
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-05'
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
       note: >-
-        Read on the page images of arXiv 1408.0413v3, pp. 2–3 and 9–10. Their $S^i_s\wedge\mathbb{G}_m^{\wedge j}$ is the
-        atlas's $S^{i+j,j}$; so $i>j$ is $p>2q$, $i<j-1$ is $p<2q-1$, and the open range ($i,j\geq0$) is $q\le p\le2q-2$:
-        the translation and the choice of cells (the zeroth Milnor–Witt stem of each sphere named) are the atlas's. The introduction's Proposition 4 says
-        "smooth (affine) schemes", Proposition 2.3.1 "a smooth scheme". The odd quadric's model is recalled there from
-        Morel–Voevodsky (Example 2.20), not proved anew. Later literature on the conjecture was not searched.
+        Read on the page images of arXiv 1408.0413v3, pp. 2–3 and 9–10. Their $S^i_s\wedge\mathbb{G}_m^{\wedge j}$ is the atlas's $S^{i+j,j}$; so $i>j$ is $p>2q$, $i<j-1$ is $p<2q-1$, and the open range ($i,j\geq0$) is $q\le p\le2q-2$: the translation and the choice of cells (the zeroth Milnor–Witt stem of each sphere named) are the atlas's. The introduction's Proposition 4 says "smooth (affine) schemes", Proposition 2.3.1 "a smooth scheme". The odd quadric's model is recalled there from Morel–Voevodsky (Example 2.20), not proved anew. Later literature on the conjecture was not searched. Footnote 30 and Question 19 of arXiv 2612.45327v1 read in the text layer (2027-01-01): an announcement only, so the status stays.
     added: '2026-12-05'
   - id: hoyois_minus_one_over_z4
     title: Is $\langle-1\rangle=1$ in non-$\mathbb{A}^1$-invariant motivic spectra over $\mathbb{Z}/4$, with $2$ inverted?
@@ -84630,7 +84867,7 @@ errata:
       From 2026-12-07 to 2026-12-21 the atlas followed reading (b) and recorded no bound. Since 2026-12-22
       `pi1_s1_gm_contractions_open` again records the bound `surjects_onto` $\KMW_{i-b}$, now from the proved
       epimorphism, and the sheaf itself is entered outside characteristic $2$ from Du 2026 (`pi1_s1_gm_even`,
-      `pi1_s1_gm_odd`); `pi1_s1_gm_open` keeps characteristic $2$ open.
+      `pi1_s1_gm_odd`); the same families cover characteristic $2$, from Asok 2026 (Theorems 11 and 12).
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -87403,6 +87640,131 @@ errata:
     atlas_choice: 'The atlas does not use the remark.'
     verification: {level: citation_checked, by: claude-opus-5-6, date: '2026-12-27', note: 'read on the page image (p. 15) and in the text of v2 (pp. 6, 27)'}
     added: '2026-12-27'
+  - id: morisugi_1986_theorem_i_condition
+    kind: misprint
+    title: 'Morisugi 1986, Theorem I, 0): "$n\equiv3$ mod 3" should be "$n\equiv3$ mod 8"'
+    statement: >-
+      Theorem I, 0) gives $d^A_2(n,3)=5$ if $n\equiv3$ mod $3$ or $n$ is even. Lemma 3.7, which proves this line, has $n\equiv3$ mod $8$.
+    correction:
+      ref: Morisugi1986
+      place: 'Theorem I, 0) (p. 868)'
+      printed: '$d^A_2(n,3)=5$ if $n\equiv3$ mod $3$ or $n$ is even'
+      correct: '$5$ if $n\equiv3$ mod $8$ or $n$ is even'
+    sources:
+      - {ref: Morisugi1986, locator: 'Theorem I, 0) (p. 868)', says: 'the value 5 if $n\equiv3$ mod 3 or $n$ even'}
+      - {ref: Morisugi1986, locator: 'Lemma 3.7 (p. 876)', says: 'the value 5 if $n\equiv3$ mod 8 or $n$ even'}
+    about:
+      - {atlas: classical_sp, target: {n: 3}, source: {i: 30}}
+    resolution:
+      state: resolved
+      text: Lemma 3.7 of the same paper has the condition mod 8.
+      by:
+        - {ref: Morisugi1986, locator: 'Lemma 3.7 (p. 876)'}
+      basis: source
+    atlas_choice: The atlas uses the condition of Lemma 3.7.
+    verification: {level: citation_checked, by: claude-sonnet-5-6, date: '2027-01-01', note: 'pp. 868 and 876 read on the rendered pages'}
+    added: '2027-01-01'
+  - id: hahn_mitchell_2007_fibre_sequence_odd_primes
+    kind: error
+    title: 'Hahn–Mitchell, p. 5215: for odd $p$ the fibre of $T=\gamma_0-1$ on $K$ is not the $K(1)$-local sphere'
+    statement: >-
+      §4.1 gives a fibre sequence $S^0\to K\xrightarrow{T}K$ in the $K(1)$-local category for odd $p$. By §2, $T=\gamma_0-1$ where $\gamma_0$ generates only the units congruent to $1$ mod $p$. The fibre of this map on all of $K$ has $\pi_{2n-1}\neq0$ for every $n\neq0$, also for $n$ not divisible by $p-1$, so it is not the sphere.
+    correction:
+      ref: HahnMitchell2007
+      place: '§4.1 (p. 5215)'
+      printed: '$S^0\to K\xrightarrow{T}K$ for $p$ odd'
+      correct: '$S^0\to e_0K\xrightarrow{T}e_0K$, with $e_0K$ the Adams summand'
+    sources:
+      - {ref: HahnMitchell2007, locator: '§2 (p. 5209) and §4.1 (p. 5215)', says: '$\gamma_0$ generates the units $1$ mod $p$, and $\gamma_0\mapsto T+1$'}
+      - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)', says: 'for odd $p$, $\pi_*$ of the sphere vanishes outside $0$ and degrees $-1$ mod $2(p-1)$'}
+    resolution:
+      state: resolved
+      text: >-
+        On $\pi_{2n}K=\mathbb{Z}_p$ the map $T$ is multiplication by $(1+p)^n-1$, whose cokernel is not $0$ for $n\neq0$. On the Adams summand only the $n$ divisible by $p-1$ occur, which gives the known groups; one may as well keep $K$ and take a topological generator of all $p$-adic units in place of $\gamma_0$. Our argument; nobody has refereed it.
+      by:
+        - {ref: BarthelBeaudry2019, locator: '§4.3, display after (4.12) (v2, p. 33)'}
+      basis: atlas
+    atlas_choice: 'No value of the atlas is taken from this sequence.'
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Hahn–Mitchell pp. 5209 and 5215 read on the page images; the display of Barthel–Beaudry in the text layer of arXiv v2. The argument is ours, without a second reading.
+    added: '2027-01-01'
+  - id: wan_2026_lemma_5_1_group_of_stem_107
+    kind: gap
+    title: 'Wan 2026, proof of Lemma 5.1: the group of the stem 107 at 3 is not $\mathbb{Z}/81\oplus(\mathbb{Z}/3)^2$'
+    statement: >-
+      The proof takes the $3$-primary part of $\pi^s_{107}$ to be $\mathbb{Z}/81\oplus(\mathbb{Z}/3)^2$, from the two lines of Ravenel's Table A3.4, and concludes that the classes of the $E_2$ term in the filtrations $5$ and $13$ both survive. The two lines of the table are not independent (`ravenel_2003_table_a3_4_stem_107`), so this step does not give that conclusion.
+    sources:
+      - {ref: Wan2026, locator: 'proof of Lemma 5.1 (v3, pp. 9–10)', says: '"The known group order" $81\cdot3^2$ forces both classes to survive'}
+      - {ref: Ravenel2003, locator: 'Table A3.4 (p. 369), stem 107', says: '$\gamma_2\beta_2$ and $\beta_2x_{81}$ on two lines'}
+    about:
+      - {atlas: classical_stable, source: {k: 107}}
+    resolution:
+      state: resolved
+      text: >-
+        The rest of the proof uses of this step that the class $c$ in filtration $5$ survives and has a representative of order $3$. Both hold without the group order: $c$ is, up to a unit, $\beta_2$ times a permanent class of the stem $81$, and $\beta_2$ has order $3$; nothing can hit $c$, since a source would have filtration $0$. Our argument; nobody has refereed it, and the rest of the lemma was not verified.
+      by:
+        - {ref: Ravenel2003, locator: 'Table A3.4 (p. 369), stems 26, 81 and 107'}
+      basis: atlas
+    atlas_choice: 'The atlas has $\mathbb{Z}/81\oplus\mathbb{Z}/3$ in stem 107 at 3, and takes no value from this preprint: its stems begin at 153, beyond the window.'
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Wan's pp. 9–10 and Ravenel's p. 369 read on the page images. The repair is ours, with proofs/odd-primes.md §2, and has no second reading.
+    added: '2027-01-01'
+  - id: debray_2026_proposition_1_29_eta_cubed
+    kind: misprint
+    title: 'Debray, Ye and Yu, Proposition 1.29: the relation $\eta^3=0$ is missing from $\pi_*(ko)$'
+    statement: >-
+      The proposition prints $\pi_*(ko)\cong\mathbb{Z}[\eta,\alpha,\beta]/(2\eta,\eta\alpha,\alpha^2-4\beta)$. As printed $\eta^3$ would not vanish, but $\pi_3(ko)=0$.
+    correction: {ref: DebrayYeYu2026, place: 'Proposition 1.29 (1.30a)', printed: '$(2\eta,\eta\alpha,\alpha^2-4\beta)$', correct: '$(2\eta,\eta^3,\eta\alpha,\alpha^2-4\beta)$'}
+    sources:
+      - {ref: DebrayYeYu2026, locator: 'Proposition 1.29 (v1, p. 11)', says: 'the presentation without the relation'}
+    resolution:
+      state: resolved
+      text: >-
+        The paper itself has $\pi_3(ko)=0$ (Lemma 1.51).
+      by:
+        - {ref: DebrayYeYu2026, locator: 'Lemma 1.51 (v1)'}
+      basis: source
+    atlas_choice: >-
+      The atlas has $\pi_3(ko)=0$.
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Proposition 1.29 read in the extracted text and by a second reading of the rendered page.
+    added: '2027-01-01'
+  - id: burklund_hahn_senger_theorem_8_6_modulus
+    kind: misprint
+    title: 'Burklund, Hahn and Senger, Theorem 8.6: modulo 3 should be modulo 4'
+    statement: >-
+      The theorem prints the condition $k\equiv3$ modulo $3$; the proof treats $k\equiv3$ modulo $4$.
+    correction: {ref: BurklundHahnSenger2023, place: 'Theorem 8.6', printed: '$k\equiv3$ modulo $3$', correct: '$k\equiv3$ modulo $4$'}
+    sources:
+      - {ref: BurklundHahnSenger2023, locator: 'Theorem 8.6 and its proof (v3, p. 30)', says: 'modulo 3 in the statement, modulo 4 in the proof'}
+    resolution:
+      state: resolved
+      text: >-
+        The proof of the theorem.
+      by:
+        - {ref: BurklundHahnSenger2023, locator: 'proof of Theorem 8.6 (v3, p. 30)'}
+      basis: source
+    atlas_choice: >-
+      No value depends on it.
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Theorem 8.6 and its proof read in the text layer. The published version was not compared.
+    added: '2027-01-01'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization

@@ -21,7 +21,7 @@
  },
  "atlas-motivic-stable": {
   "path": "/motivic-stable/",
-  "inputs": "9c2f0ee9b264d6ae"
+  "inputs": "b8fc177055fe38b0"
  },
  "atlas-c2-stable": {
   "path": "/c2-stable/",
@@ -89,7 +89,7 @@
  },
  "section-maps": {
   "path": "/maps/",
-  "inputs": "1148200e9dd62730"
+  "inputs": "a853808e463189a8"
  },
  "section-open": {
   "path": "/open/",
@@ -109,7 +109,7 @@
  },
  "section-tables": {
   "path": "/tables/",
-  "inputs": "ce670f3c30fad8b6"
+  "inputs": "8ebbd2c7ec9c1255"
  },
  "section-notes": {
   "path": "/notes/",

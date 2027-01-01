@@ -591,4 +591,24 @@ theorem isaksen_et_al_2025_gamma_family_c (n : ℤ) (h : n ≥ 1) (S_ℂ : Spher
   sorry
 -- ATLAS-STUB-END: isaksen_et_al_2025_gamma_family_c
 
+-- ATLAS-STUB-BEGIN: hko_2011_complex_j_8s_plus_1_c  sha256:13f6ead356c2316c
+/-- Atlas family `hko_2011_complex_j_8s_plus_1_c`: The complex image of $`J` in $`\pi_{8s+1,l}` over $`\mathbb{C}`, $`2`-completed.
+Status `open_unknown`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: ? (contains Z/2); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/hko_2011_complex_j_8s_plus_1_c/). -/
+theorem hko_2011_complex_j_8s_plus_1_c (s l : ℤ) (h : s ≥ 0 ∧ l ≥ 0 ∧ l ≤ (4 * s) + 1 ∧ l < (8 * s) + 1) (S_ℂ : SphereCompletion ℂ 2) :
+    ∃ f : ZMod 2 →+ (CompletedStablePi ℂ S_ℂ ((8 * s) + 1) l).sections, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: hko_2011_complex_j_8s_plus_1_c
+
+-- ATLAS-STUB-BEGIN: hko_2011_complex_j_8s_plus_3_c  sha256:5c6596f80f14579c
+/-- Atlas family `hko_2011_complex_j_8s_plus_3_c`: The complex image of $`J` in $`\pi_{8s+3,l}` over $`\mathbb{C}`, $`2`-completed.
+Status `open_unknown`; verification `citation_checked`; base $`\mathbb{C}` (requires: none).
+Value: ? (contains Z/8); completed at 2: the cell is the homotopy of a 2-completion of the sphere, and the statement holds for every one. See [the atlas](https://spheres.konradvoelkel.com/motivic-stable/f/hko_2011_complex_j_8s_plus_3_c/). -/
+theorem hko_2011_complex_j_8s_plus_3_c (s l : ℤ) (h : s ≥ 0 ∧ l ≥ 0 ∧ l ≤ (4 * s) + 2) (S_ℂ : SphereCompletion ℂ 2) :
+    ∃ f : ZMod 8 →+ (CompletedStablePi ℂ S_ℂ ((8 * s) + 3) l).sections, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: hko_2011_complex_j_8s_plus_3_c
+
 end AtlasOfSpheres.MotivicStable

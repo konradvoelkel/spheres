@@ -967,6 +967,18 @@ test("progress: a bar per atlas, every group on demand, and what stands under th
   await ctx.close();
 });
 
+test("the address of a family that two others replaced names both and keeps its data file (SPEC §9.15)", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/motivic-unstable/f/pi1_s1_gm_open/");
+  await expect(page).toHaveURL(/pi1_s1_gm_open/);
+  for (const now of ["pi1_s1_gm_even", "pi1_s1_gm_odd"])
+    await expect(page.locator(`main a[href="/motivic-unstable/f/${now}/"]`)).toHaveCount(1);
+  const data = await (await request.get("/data/motivic-unstable/f/pi1_s1_gm_open.json")).json();
+  expect(data.replaced_by.map((r) => r.id)).toEqual(["pi1_s1_gm_even", "pi1_s1_gm_odd"]);
+});
+
 test("the address of a table that another replaced leads there, with the cell (SPEC §9.15)", async ({
   page,
   baseURL,
@@ -1032,7 +1044,10 @@ test("a recent preprint whose proofs were not checked is named under the answer 
 }) => {
   const line = "is a recent preprint; its proofs were not checked here.";
   const html = async (p) => (await request.get(p)).text();
-  expect(await html("/motivic-unstable/f/pi1_s1_gm_odd/")).toContain(line);
+  // two preprints cited: the line is in the plural
+  expect(await html("/motivic-unstable/f/pi1_s1_gm_odd/")).toContain(
+    "are recent preprints; their proofs were not checked here.",
+  );
   expect(await html("/motivic-unstable/e/pi_2_0_of_s_3_2/")).toContain(line);
   expect(await html("/classical-exceptional/t/g2_degree_25/")).not.toContain(line);
   expect(await html("/refs/")).toContain("recent preprint, proofs not checked here");

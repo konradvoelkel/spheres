@@ -1566,3 +1566,32 @@ Read: Hatcher, *Algebraic Topology*, Examples 4.44 and 4.45 (p. 377) and 4.47; H
 
 Read: Bachmann–Hopkins (arXiv 2611.02320v1), Theorems 7.7 and 7.8 and the two-line proofs. Geisser–Levine is used as quoted there and was not opened. The argument for the prime p equal to the characteristic (`proofs/motivic-groups-odd-primes.md` §3a) covers π_3 of S^{3,2} and SL_3; a second reader confirmed it. Not checked: the convergence results the proof of Theorem 7.8 cites, over imperfect fields in particular. The π_3 cells of G_2 and F_4 (12) were removed. The four tables stay `unverified`: they rest on our own argument.
 
+
+## Log, 2027-01-01 (Claude, Sonnet 5.6): Asok, the first nonvanishing sheaves
+
+Read, in the text layer: Asok, arXiv 2612.45327v1, Theorems 6, 8, 11, 12 and 16 (pp. 9–10, 15–16, 19), footnote 30 and Question 19 (pp. 25–26), Corollary 2.13 (p. 41), Theorem 9.1 (p. 110), Theorem 12.1, Corollary 12.2, Propositions 12.3 and 12.4, Corollaries 12.5 and 12.6 with their proofs (pp. 156–163). **Entered:** `pi1_s1_gm_even` and `pi1_s1_gm_odd` now over every perfect field; families `pi1_s1_gm_contractions_char2_*`; additions to `pi_1_0_of_s_2_1`, `pi1_s1_gm_contractions_open`, `pi1_s1_gm_odd_contractions`, the history of `smooth_models_of_motivic_spheres`, the erratum `morel_remark_5_42_degree_one_hurewicz`. **Removed:** `pi1_s1_gm_open`. **Not read:** the proofs of Sections 2–11. A preprint, not refereed.
+
+## Log, 2027-01-01 (Claude, Sonnet 5.6): Du's split summand, contracted
+
+Read again, in the text layer: Du, arXiv 2612.28733v1, Theorem 7.1 with the assumption of §7 (p. 29). **Changed:** `pi2_s1_gm_even_summand` now has the contractions $m\leq i+2$; that a split monomorphism contracts to one is ours. Proofs not read.
+
+## Log, 2027-01-01 (Claude, Sonnet 5.6): Morisugi 1986, Theorem II and a misprint
+
+Morisugi, Osaka J. Math. 23 (1986) (SHA-256 e08205a1805e4618), pp. 868–869 and 875–878, on the rendered pages; the proofs not checked. Entered: `morisugi_1986_sp4_degree_34_two_part` (a summand $\mathbb{Z}/128$ of $\pi_{34}(\operatorname{Sp}(4))$ at 2; the order is our evaluation of Definition 1.3) and erratum `morisugi_1986_theorem_i_condition`. The case $m=5$ of Theorem 4.1 is printed without proof ("Details will appear" in a later paper, not seen).
+
+## Log, 2027-01-01 (Claude, Sonnet 5.6): Barratt–Jones–Mahowald on Kervaire classes and Whitehead products
+
+Barratt, Jones, Mahowald, *The Kervaire invariant and the Hopf invariant* (scan, SHA-256 d057a09872bb5d14), pp. 135–137, 143, 157–158, on the rendered pages. Entered: two notes, `kervaire_sphere_of_origin_bound` (Theorem 5.1) and `whitehead_products_image_of_j_nonzero` (Corollary 1.6). Not checked: the proofs of Theorems 1.5 and 5.2. The paper's cases $k\leq3$ of Theorem 5.1 are left out, as its introduction excepts them where they differ. The name of the book, its series number and the last page are not read off the scan.
+
+## Log, 2027-01-01 (Claude, Sonnet 5.6): the complex image of J over C
+
+Read: Hu–Kriz–Ormsby, *Remarks on motivic homotopy theory over algebraically closed fields*, preprint: p. 3 (the maps (4), (6) and Theorem 3) on the page image; the proof in §5 once in the text layer, not verified. **Entered:** three families `hko_2011_complex_j_*_c`, lower bounds in π_{n,l}, n odd. **Ours:** the orders, from Bott periodicity (realification from U to O) and the orders of the image of the real J (Adams, as recorded before, not re-read). The upper bound in the source's proof is not needed and was not checked.
+
+## Log, 2027-01-01 (Claude, Sonnet 5.6): a fibre sequence in Hahn–Mitchell
+
+Read: Hahn–Mitchell, Trans. AMS 359, §2 (p. 5209) and §4.1 (p. 5215) on page images; Barthel–Beaudry, arXiv 1901.09004v2, p. 33, in the text layer. **Entered:** the erratum `hahn_mitchell_2007_fibre_sequence_odd_primes`; the argument is ours. The rest of the paper was not verified.
+
+## Log, 2027-01-01 (Claude, Sonnet 5.6): the stem 107 in a proof of Wan
+
+Read: Wan, arXiv 2611.26621v3: Theorem 1.1 (p. 3) and pp. 9–10 (the proof of Lemma 5.1) on page images. Ravenel, second edition, Table A3.4 (p. 369) on the page image. **Entered:** the gap `wan_2026_lemma_5_1_group_of_stem_107`. **Not entered:** Theorem 1.1, whose stems 153+144k lie beyond the window. **Not checked:** the proofs, the computer data of Belmont and Wang, the cited results. The repair is ours, without a second reading.
+- 2027-01-01, corrections `debray_2026_proposition_1_29_eta_cubed` (arXiv 2611.24725v1, Proposition 1.29, p. 11) and `burklund_hahn_senger_theorem_8_6_modulus` (arXiv 1910.14116v3, Theorem 8.6, p. 30): read at the stated places.
