@@ -967,6 +967,18 @@ test("progress: a bar per atlas, every group on demand, and what stands under th
   await ctx.close();
 });
 
+test("the address of a family that two others replaced names both and keeps its data file (SPEC §9.15)", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/motivic-unstable/f/pi1_s1_gm_open/");
+  await expect(page).toHaveURL(/pi1_s1_gm_open/);
+  for (const now of ["pi1_s1_gm_even", "pi1_s1_gm_odd"])
+    await expect(page.locator(`main a[href="/motivic-unstable/f/${now}/"]`)).toHaveCount(1);
+  const data = await (await request.get("/data/motivic-unstable/f/pi1_s1_gm_open.json")).json();
+  expect(data.replaced_by.map((r) => r.id)).toEqual(["pi1_s1_gm_even", "pi1_s1_gm_odd"]);
+});
+
 test("the address of a table that another replaced leads there, with the cell (SPEC §9.15)", async ({
   page,
   baseURL,
