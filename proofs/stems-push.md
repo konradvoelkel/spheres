@@ -618,3 +618,14 @@ The long differentials into the image of $J$ are excluded (§6).
 **What had been tried before**, without a result: natural maps between all of LWX's complexes, the products in stems to 49 (104), Massey products and Moss's theorem, the engine with one assumption at a time (104), tmf, weights, power operations (§§6, 24; `stem-bounds.md`).
 
 **What is missing:** for 104 a complex or a bracket that sees $d_6(x)$; for 123 the same, or a computation in that range that LWX have not made.
+
+## 29. Stems 95, 104 and 123 once more (2027-01-01; computed, readings ours, unrefereed, no second reading)
+
+**Nothing is decided, and no value changes.** Rows and products are LWX's tables; these are dead ends, written down so that nobody repeats them.
+
+**Stem 95: $\{g^3m\}$ is not visibly divisible by $\eta$, and not visibly indivisible (§26).**
+
+- *No factorisation.* On $E_2$, $g^3m$ (95,19) is a product of two basis classes in five ways only: $g\cdot g^2m$, $g^2\cdot gm$, $g^3\cdot m$, $\Delta h_2^2\cdot g\Delta h_1g$ and $\Delta h_1g\cdot g\Delta h_2^2$. In each, one factor supports a differential ($g^2m$, $gm$ and $g\Delta h_2^2$ a $d_4$, $\Delta h_2^2$ a $d_3$, $m$ a $d_2$). So no product of homotopy classes on these gives $\{g^3m\}$.
+- *The bracket does not shuffle.* $\beta$ can be taken to be $\theta^2$, with $\theta\in\pi_{45}$ on $\Delta h_1g$. But $\nu\theta$ is detected by $d_0^2g$: Isaksen–Wang–Xu, §7.4, have the hidden extension by $\nu$ from $\Delta h_1g$ to $\tau d_0^2g$, from mmf. So $\langle\eta,\nu,\theta\rangle$ is not defined. Juggling gives only $\langle\eta,\nu,\beta\rangle\subseteq\langle\eta,\nu\theta,\theta\rangle$, with the larger indeterminacy $\eta\pi_{94}+\pi_{50}\,\theta$, and we know no value of that bracket.
+
+**Stems 104 and 123: no product separates (§28).** Let $x$ be the source, $t$ the target and $r$ the length, 6 or 12. If $t\cdot c\ne0$ on $E_r$ for a class $c$ that survives past page $r$ and $d_r(x\cdot c)$ is known to be another value, then $d_r(x)\ne t$. We ran this for every class $c$ of the tables with $tc$ and $xc$ in their range, not only for stems to 49 (104) or 60 (123). In stem 104, 17 products $tc$ are nonzero on $E_2$, and all of them are zero on $E_6$. In stem 123 every $tc$ is zero on $E_2$.
