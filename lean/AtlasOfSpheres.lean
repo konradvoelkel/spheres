@@ -116,6 +116,7 @@ import AtlasOfSpheres.Theory.Motivic.SpinNineStabilizer
 import AtlasOfSpheres.Theory.Motivic.SpinNineExtend
 import AtlasOfSpheres.Theory.Motivic.SpinNineClifford
 import AtlasOfSpheres.Theory.Motivic.SpinNineGroup
+import AtlasOfSpheres.Theory.Motivic.SpinNineAtlas
 import AtlasOfSpheres.Theory.Conditional.OP2Cells
 import AtlasOfSpheres.Theory.Conditional.FilteredGroups
 import AtlasOfSpheres.Theory.Conditional.GroupInvariants

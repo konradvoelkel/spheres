@@ -36,7 +36,7 @@ connected and simply connected is not proved here, and neither is that `F4` is t
 type F₄ (see `SplitAlbertAutomorphisms.lean`).
 
 The atlas's own `splitSpin R 9` (`MotivicSpin.lean`) has the same definition for the same form in
-other coordinates; that the two functors are isomorphic is not proved here.
+other coordinates; `SpinNineAtlas.lean` proves that the two functors are isomorphic.
 
 ## Generality
 
