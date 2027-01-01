@@ -28502,7 +28502,7 @@ families:
     status: proved
     value: {latex: '\KMW_{@{i-b}}\oplus\KMW_{@{2*i-b}}/2', plain: 'K^MW_@{i-b} + K^MW_@{2*i-b}/2'}
     statement: >-
-      Over a field of characteristic $2$, for $even $i\geq4$$ and $b\geq1$, Asok's Theorem 12.1 splits the $b$-fold contraction: $\pi_{1+b,b}(S^{i+1,i})\cong\KMW_{i-b}\oplus\KMW_{2i-b}/2$.
+      Over a field of characteristic $2$, for even $i\geq4$ and $b\geq1$, Asok's Theorem 12.1 splits the $b$-fold contraction: $\pi_{1+b,b}(S^{i+1,i})\cong\KMW_{i-b}\oplus\KMW_{2i-b}/2$.
     techniques:
       - {id: contractions, role: primary}
       - {id: milnor_witt_k_theory, role: contributory}
@@ -28531,7 +28531,7 @@ families:
     status: proved
     value: {latex: '\KMW_{@{i-b}}\oplus\KMW_{@{2*i-b}}\oplus\KM_{@{3*i-b}}/3', plain: 'K^MW_@{i-b} + K^MW_@{2*i-b} + K^M_@{3*i-b}/3'}
     statement: >-
-      Over a field of characteristic $2$, for $odd $i\geq3$$ and $b\geq1$, Asok's Theorem 12.1 splits the $b$-fold contraction: $\pi_{1+b,b}(S^{i+1,i})\cong\KMW_{i-b}\oplus\KMW_{2i-b}\oplus\KM_{3i-b}/3$. Here $b<3i$; for $b=3i$ the third summand is $\mathbb{Z}/3$ and for $b>3i$ there is none (these are not shown in the table).
+      Over a field of characteristic $2$, for odd $i\geq3$ and $b\geq1$, Asok's Theorem 12.1 splits the $b$-fold contraction: $\pi_{1+b,b}(S^{i+1,i})\cong\KMW_{i-b}\oplus\KMW_{2i-b}\oplus\KM_{3i-b}/3$. Here $b<3i$; for $b=3i$ the third summand is $\mathbb{Z}/3$ and for $b>3i$ there is none (these are not shown in the table).
     techniques:
       - {id: contractions, role: primary}
       - {id: milnor_witt_k_theory, role: contributory}
