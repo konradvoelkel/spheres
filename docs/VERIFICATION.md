@@ -1566,3 +1566,7 @@ Read: Hatcher, *Algebraic Topology*, Examples 4.44 and 4.45 (p. 377) and 4.47; H
 
 Read: Bachmann–Hopkins (arXiv 2611.02320v1), Theorems 7.7 and 7.8 and the two-line proofs. Geisser–Levine is used as quoted there and was not opened. The argument for the prime p equal to the characteristic (`proofs/motivic-groups-odd-primes.md` §3a) covers π_3 of S^{3,2} and SL_3; a second reader confirmed it. Not checked: the convergence results the proof of Theorem 7.8 cites, over imperfect fields in particular. The π_3 cells of G_2 and F_4 (12) were removed. The four tables stay `unverified`: they rest on our own argument.
 
+
+## Log, 2027-01-01 (Claude, Sonnet 5.6): Asok, the first nonvanishing sheaves
+
+Read, in the text layer: Asok, arXiv 2612.45327v1, Theorems 6, 8, 11, 12 and 16 (pp. 9–10, 15–16, 19), footnote 30 and Question 19 (pp. 25–26), Corollary 2.13 (p. 41), Theorem 9.1 (p. 110), Theorem 12.1, Corollary 12.2, Propositions 12.3 and 12.4, Corollaries 12.5 and 12.6 with their proofs (pp. 156–163). **Entered:** `pi1_s1_gm_even` and `pi1_s1_gm_odd` now over every perfect field; families `pi1_s1_gm_contractions_char2_*`; additions to `pi_1_0_of_s_2_1`, `pi1_s1_gm_contractions_open`, `pi1_s1_gm_odd_contractions`, the history of `smooth_models_of_motivic_spheres`, the erratum `morel_remark_5_42_degree_one_hurewicz`. **Removed:** `pi1_s1_gm_open`. **Not read:** the proofs of Sections 2–11. A preprint, not refereed.

@@ -146,6 +146,6 @@ Built on 2026-12-29; SPEC §8.1 and §2.8 have the readings. No statement got a 
 ## What stays without a statement (206)
 
 - **Topological modular forms (199):** `tmf_integral` (192 cells), `tmf_two_primary`, `tmf_three_primary`, `unit_tmf_*` (4), `tmf_to_ko_onto`. The definition of $tmf$ rests on the theorem of Goerss, Hopkins and Miller. To name a spectrum "tmf" without that construction would be a placeholder.
-- **Open values (4):** `spec_z_pi_3_2_of_s_3_2`, `pi1_s1_gm_open`, `yang_2026_so_28_n11`, `abh_s3_first_stem_desuspends`. The entry gives no value and no bound in its data; what is known is in the prose.
+- **Open values (3):** `spec_z_pi_3_2_of_s_3_2`, `yang_2026_so_28_n11`, `abh_s3_first_stem_desuspends`. The entry gives no value and no bound in its data; what is known is in the prose.
 - **`afh_rational_*` (2):** a localization of a sheaf that is not abelian (decision 36).
 - **`spin9_f4_iso` (1):** needs the stabilizer of a point of $\mathbb{OP}^2$ as $\operatorname{Spin}(9)$: several thousand lines for one item.
