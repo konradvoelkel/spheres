@@ -92,6 +92,7 @@ import AtlasOfSpheres.Theory.Motivic.PoleCell
 import AtlasOfSpheres.Theory.Motivic.EtaleExcision
 import AtlasOfSpheres.Theory.Motivic.SequentialUnion
 import AtlasOfSpheres.Theory.Motivic.A1Closure
+import AtlasOfSpheres.Theory.Motivic.A1EquivNontrivial
 import AtlasOfSpheres.Theory.Motivic.Exhaustion
 import AtlasOfSpheres.Theory.Motivic.Resolution
 import AtlasOfSpheres.Theory.Motivic.RepDescent

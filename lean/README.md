@@ -552,6 +552,7 @@ V4 in the rows on `𝔾ₘ^{∧q}` is a route of `research/lean-plan.md` §3.6.
 | `CircleModel.lean` | The sheaf `C(-, Bℤ)` has no homotopy groups above `π₁` |
 | `MotivicTrivialFibration.lean` | The generating maps of the motivic model lift against objectwise trivial fibrations |
 | `MotivicWeakComparison.lean` | Two maps out of a fibrant replacement `R` of `A` that agree on `A`: if one is an objectwise weak equivalence, so is the other |
+| `A1EquivNontrivial.lean` | `bijective_of_isA1Equiv`: an A¹-equivalence between A¹-invariant sheaves of sets is bijective on points; so `𝔾ₘ` is not A¹-equivalent to the point, for example over `Spec ℤ` (`not_a1Contr_gm_int`), and `IsA1Equiv` is not true of every map |
 | `A1PiEquivalence.lean` | A map of pointed spaces that is an A¹-equivalence induces isomorphisms of all motivic homotopy sheaves, of sets and of groups |
 | `MotivicLeftProper.lean` | A¹-equivalences: the map to the fibrant replacement, objectwise weak equivalences, pushouts along monomorphisms, and the gluing lemma for pushouts |
 | `MotivicExcision.lean` | Zariski excision: for two open subschemes that cover, the maps from the homotopy pushout and from the strict pushout to the scheme, and the map of cofibres, are A¹-equivalences |
