@@ -917,3 +917,24 @@ With $(14,46,21)$ in `NOT_HIT` the exact sequences give $\pi_{61}(S^{14})$, the 
 **$(14,45)$ and $(14,46)$** stay conditional, on a short differential and not a long one: $d_4$ from $(14,46,5)$ to the class of $(14,45,9)$ that $E$ kills, which our pages leave open. The orders $2^6$ and $2^{13}$ hold if it vanishes, and are one less each if it does not. Write $x$ for the source and $\alpha\in\pi_{60}(S^{27})$ for an element detected by $H(x)$, the class $(27,33,4)$. The question is whether the Whitehead product $P(\alpha)\in\pi_{58}(S^{13})$ vanishes, and we found no argument either way. $E(x)$ is a permanent cycle, so naturality for $E$ says only that the target lies in the kernel of $E$, and it does.
 
 *A second reading* (another instance of Claude, asked to refute) refuted neither the argument for $S^{14}$ nor the orders that follow from it.
+
+## 31. Orders in the stems 51 to 56 (2027-01-01; ours, unrefereed, not entered)
+
+**The tables.** `unadams 90 --compositions --moore` (16 threads: 26 minutes, 12 GB at most), then `unstable_input.py 90` with the data of Lin, Wang and Xu, then `unadams-pages 90` on its output and `programs/unadams/decided.csv` (one thread: 16 minutes, 3 GB; no two rules contradict each other; 16 places are too wide and count as unknown). So: $E_2$ with $E$, $H$, $P$, compositions and the map to $S/2$, and $d_2$ to $d_8$, for all spheres to stem + filtration 90.
+
+**Checks of the tables.** Up to 84 they are line for line those of a run to 86; up to 76 those of an earlier run. In 736 places of the stable range the dimension of $E_2$ is that of the basis of Lin, Wang and Xu. Against Baer to 76: $E$, $E^k$, $P$ and $HP$ agree everywhere; dimensions and $H$ differ in the 600 places of $S^1$ explained in §21; in $d_2$ to $d_8$ no rank that both decide is different. Every class of the run to 86 in that range has the same or a sharper state at 90, except what is said of permanence beyond $d_8$ at some spheres at the edge of the run to 86, which nothing below uses.
+
+**The orders.** `scripts/stems/unstable_further.py` runs the bounds `Late` of §22 and later (every length of differential, the exact sequences, the images of $J$), written for the stems to 50, up to stem 56. Of the atlas it is given only stable groups. The result is `proofs/unstable-orders-51-56.csv`: for $2\le n\le s+2$, the groups with a $\mathbb{Z}$ left out, $\log_2$ of the order of the 2-primary part, as a lower and an upper bound.
+
+| stem | 51 | 52 | 53 | 54 | 55 | 56 | together |
+|---|---|---|---|---|---|---|---|
+| groups | 51 | 53 | 53 | 55 | 55 | 57 | 324 |
+| exact order | 38 | 33 | 37 | 39 | 43 | 36 | 226 |
+| a range | 13 | 20 | 16 | 16 | 12 | 21 | 98 |
+
+No range is wider than $2^{8}$. **Against the atlas:** no 2-primary group and no bound on an order in any table, in any stem to 56, lies outside (114 of the 324 groups are in the atlas, many by the metastable method of §9, which shares nothing with these pages but the stable input).
+
+**Why to stem 56.** $d_r$ on a class of stem $s$ and filtration $f$ has its target in stem $s-1$ and filtration $f+r$, and what hits a class of stem $s$ has its target at stem + filtration $s+f$. So stem $s$ is whole if $s+F(s)\le90$, $F(s)$ the highest filtration of $E_2$ in stem $s$ over all spheres, the towers under $h_0$ left out. In the tables $F(56)=28$, $F(57)=29$, $F(58)=30$. That no class of these stems lies higher than the tables reach is the vanishing line, observed here and not proved or read for this section. The margin is 6 at stem 56 and 2 at stem 58; 57 and 58 are left out.
+
+**Open.** In the 98 ranges: differentials among $d_2$ to $d_8$ that the rules do not decide, and any $d_9$ and later that `Late` does not exclude. Not read: the places of the rules of §§22 to 30 that were argued for stems to 50 and apply at none of the new places; whether a hand-decided differential of the kind of §28 would narrow the new ranges. Nothing here is compared with another computation above stem 50 except through the atlas's 114 groups.
+
