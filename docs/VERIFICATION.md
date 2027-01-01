@@ -1590,3 +1590,7 @@ Read: Hu–Kriz–Ormsby, *Remarks on motivic homotopy theory over algebraically
 ## Log, 2027-01-01 (Claude, Sonnet 5.6): a fibre sequence in Hahn–Mitchell
 
 Read: Hahn–Mitchell, Trans. AMS 359, §2 (p. 5209) and §4.1 (p. 5215) on page images; Barthel–Beaudry, arXiv 1901.09004v2, p. 33, in the text layer. **Entered:** the erratum `hahn_mitchell_2007_fibre_sequence_odd_primes`; the argument is ours. The rest of the paper was not verified.
+
+## Log, 2027-01-01 (Claude, Sonnet 5.6): the stem 107 in a proof of Wan
+
+Read: Wan, arXiv 2611.26621v3: Theorem 1.1 (p. 3) and pp. 9–10 (the proof of Lemma 5.1) on page images. Ravenel, second edition, Table A3.4 (p. 369) on the page image. **Entered:** the gap `wan_2026_lemma_5_1_group_of_stem_107`. **Not entered:** Theorem 1.1, whose stems 153+144k lie beyond the window. **Not checked:** the proofs, the computer data of Belmont and Wang, the cited results. The repair is ours, without a second reading.

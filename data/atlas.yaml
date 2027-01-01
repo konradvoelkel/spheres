@@ -9765,6 +9765,17 @@ references:
       $K(1)$-local spectra through modules over the Iwasawa algebra; the Brown–Comenetz dual of the $K(1)$-local sphere (Theorem 8.8) and the Picard group at $p=2$ (Theorem 7.4).
     read: >-
       Read: the journal's pages 5207–5238; §2 (p. 5209) and p. 5215 on the rendered pages. The proofs were not verified.
+  - id: Wan2026
+    type: preprint
+    authors: [Zheyan Wan]
+    title: 'Permanence and $144$-periodicity of $x_{153,3}$ in the stable stems at the prime three'
+    year: 2026
+    arxiv: '2611.26621'
+    contains: >-
+      At the prime 3 the class $x_{153,3}$ is a permanent cycle, and each representative has order 3 and starts a family of period 144 (Theorem 1.1); the Hurewicz map to $\mathrm{j}^2$ in the stems $9+144s$ (Corollary 1.2).
+    read: >-
+      Read as arXiv v3 (12 December 2026). The proofs were read once and not verified; the computer data and the cited results were not opened. The paper says that its author used AI for language, exposition and technical details of the proofs, and takes responsibility.
+    proofs_unchecked: true
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -87672,6 +87683,31 @@ errata:
       date: '2027-01-01'
       note: >-
         Hahn–Mitchell pp. 5209 and 5215 read on the page images; the display of Barthel–Beaudry in the text layer of arXiv v2. The argument is ours, without a second reading.
+    added: '2027-01-01'
+  - id: wan_2026_lemma_5_1_group_of_stem_107
+    kind: gap
+    title: 'Wan 2026, proof of Lemma 5.1: the group of the stem 107 at 3 is not $\mathbb{Z}/81\oplus(\mathbb{Z}/3)^2$'
+    statement: >-
+      The proof takes the $3$-primary part of $\pi^s_{107}$ to be $\mathbb{Z}/81\oplus(\mathbb{Z}/3)^2$, from the two lines of Ravenel's Table A3.4, and concludes that the classes of the $E_2$ term in the filtrations $5$ and $13$ both survive. The two lines of the table are not independent (`ravenel_2003_table_a3_4_stem_107`), so this step does not give that conclusion.
+    sources:
+      - {ref: Wan2026, locator: 'proof of Lemma 5.1 (v3, pp. 9–10)', says: '"The known group order" $81\cdot3^2$ forces both classes to survive'}
+      - {ref: Ravenel2003, locator: 'Table A3.4 (p. 369), stem 107', says: '$\gamma_2\beta_2$ and $\beta_2x_{81}$ on two lines'}
+    about:
+      - {atlas: classical_stable, source: {k: 107}}
+    resolution:
+      state: resolved
+      text: >-
+        The rest of the proof uses of this step that the class $c$ in filtration $5$ survives and has a representative of order $3$. Both hold without the group order: $c$ is, up to a unit, $\beta_2$ times a permanent class of the stem $81$, and $\beta_2$ has order $3$; nothing can hit $c$, since a source would have filtration $0$. Our argument; nobody has refereed it, and the rest of the lemma was not verified.
+      by:
+        - {ref: Ravenel2003, locator: 'Table A3.4 (p. 369), stems 26, 81 and 107'}
+      basis: atlas
+    atlas_choice: 'The atlas has $\mathbb{Z}/81\oplus\mathbb{Z}/3$ in stem 107 at 3, and takes no value from this preprint: its stems begin at 153, beyond the window.'
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-6
+      date: '2027-01-01'
+      note: >-
+        Wan's pp. 9–10 and Ravenel's p. 369 read on the page images. The repair is ours, with proofs/odd-primes.md §2, and has no second reading.
     added: '2027-01-01'
 efforts:
   - id: mathlib_homotopy_group
