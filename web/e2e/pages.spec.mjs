@@ -1032,7 +1032,8 @@ test("a recent preprint whose proofs were not checked is named under the answer 
 }) => {
   const line = "is a recent preprint; its proofs were not checked here.";
   const html = async (p) => (await request.get(p)).text();
-  expect(await html("/motivic-unstable/f/pi1_s1_gm_odd/")).toContain(line);
+  // two preprints cited: the line is in the plural
+  expect(await html("/motivic-unstable/f/pi1_s1_gm_odd/")).toContain("are recent preprints; their proofs were not checked here.");
   expect(await html("/motivic-unstable/e/pi_2_0_of_s_3_2/")).toContain(line);
   expect(await html("/classical-exceptional/t/g2_degree_25/")).not.toContain(line);
   expect(await html("/refs/")).toContain("recent preprint, proofs not checked here");
