@@ -1,6 +1,7 @@
 import AtlasOfSpheres.Interface.Values
 import AtlasOfSpheres.TauCeti
 import AtlasOfSpheres.Theory.Classical.AdamsFiltration
+import AtlasOfSpheres.Theory.Classical.AdamsOrders
 import AtlasOfSpheres.Theory.Classical.Freudenthal
 import AtlasOfSpheres.Theory.Classical.HopfSplitting
 import AtlasOfSpheres.Theory.Classical.FirstStem
