@@ -15,7 +15,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`stem-95-cofibres-of-4-and-8.md`](stem-95-cofibres-of-4-and-8.md) | why the cofibres of 4 and 8 do not decide the group in stem 95 |
 | [`stem-95-theta5-cofibre.md`](stem-95-theta5-cofibre.md) | stem 95: $\eta q\theta_5$ is in filtration 16 or more, and why $Q(3)$ very likely sees nothing; no value decided |
 | [`stems-procedure.md`](stems-procedure.md) | from Ext to the stems: which arguments are rules that a program can apply |
-| [`stem-95-matric-bracket.md`](stem-95-matric-bracket.md) | stem 95: $4\nu=\eta^3$ with $d_5(g_3)$; the bracket gives at most $b$, and $4c$ is the value of $\eta^2u$, open at one $d_5$ in $C\eta$, which the engine on $S$, $S/2$, $C\eta$ and a third complex does not decide |
+| [`stem-95-matric-bracket.md`](stem-95-matric-bracket.md) | stem 95: $4\nu=\eta^3$ with $d_5(g_3)$; the bracket gives at most $b$, and $4c$ is $\eta^2u$ up to $b$; open are one $d_5$ in $C\eta$ and, if it is 0, two places in filtration 16 or more; the $d_5$ is one that the engine on $S$, $S/2$, $C\eta$ and a third complex does not decide |
 | [`stem-95-kahn-priddy.md`](stem-95-kahn-priddy.md) | stem 95 lifted to $\mathbb{RP}^\infty$: nothing decided, and not worth building; $4c\ne0$ follows if two classes there, $e_2[15]$ and $v_{266}$, are no permanent cycles; a ranked list of other computations for $4c$ |
 | [`verified-programs.md`](verified-programs.md) | what the claims of our three programs rest on, what Lean has checked; §7 proposes the next steps |
 

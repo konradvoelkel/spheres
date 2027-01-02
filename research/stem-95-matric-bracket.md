@@ -1,6 +1,6 @@
 # Stem 95: does $4\nu=\eta^3$ with $d_5(g_3)=h_6d_0^2$ decide $4c=\nu\theta_4\theta_5$?
 
-> 2027-01-02, by Claude. Ours, unrefereed. At 2. A second instance of Claude answered the questions from the sources before it saw this note, with the same answers, except that it could not exclude a second case for the bracket; then it tried to refute the note. The result stood; its corrections are in the text, which has not been read again.
+> 2027-01-02, by Claude. Ours, unrefereed. At 2. A second instance of Claude answered the questions from the sources before it saw this note, with the same answers, except that it could not exclude a second case for the bracket; then it tried to refute the note. The result stood; a third instance reread the corrected text and found no step that fails. The corrections of both are in.
 > Notation as in [`proofs/stems-push.md`](../proofs/stems-push.md) §§21, 25 and [`proofs/stem-95-two-groups.md`](../proofs/stem-95-two-groups.md): $c$ on $h_2g_3$, $\beta$ on $h_1x_{94,8}$, $b=2\beta$ on $B=h_0x_{95,10}$, $A=h_2x_{92,10}$, $K$ the kernel of the $e$-invariant in $\pi_{95}$.
 > IWX = Isaksen, Wang, Xu, arXiv 2001.04511v3; LWX = the tables of Lin, Wang and Xu (Zenodo 14875701). $x[k]$ is a class over $x$ on the cell $k$.
 
@@ -66,7 +66,7 @@ One step lower there is nothing to compare: $\nu\theta_3=0$.
 
 *Argument.*
 
-- *$4c$ is not on $B$ or $A+B$.* $\sigma\cdot4c=0$ (§21), while $h_3B=h_3(A+B)=h_0^2g_2D_2$ (102,12) is permanent and not hit (LWX).
+- *$4c$ is not on $B$ or $A+B$.* $\sigma\cdot4c=0$ (§21), while $h_3B=h_3(A+B)=h_0^2g_2D_2$ (102,12) is permanent (LWX) and not hit. LWX leave two possible sources open, $x_{103,7}$ with $d_5$ and $h_3\Delta_1g_2$ (103,9) with $d_3$; both are permanent by arguments of ours ([`stem-bounds.md`](../proofs/stem-bounds.md) §6, `stems-push.md` §§13, 16).
 - $\eta u$ is on $h_1^2g_3$, and $\eta\cdot\eta u\in4c+\{0,b\}$ is in $F^{11}$. Two lifts of it to the tower agree already in filtration 7, because in stem 96 the filtrations up to 6 have only $ph_6$ and $h_0ph_6$, both permanent. So $d_r(h_1^2g_3[2])=0$ for $r<5$, and its $d_5$ is the class of $\eta^2u$ in (95,11), put on the bottom cell. There $B[0]$ is hit by a $d_2$, and $A[0]$ is not hit by a shorter differential (LWX).
 - If the $d_5$ is 0, then $\eta^2u$ and so $4c$ is not on $A$, and $4c\in F^{12}K=F^{16}K$. It has no part on $P^3c_0h_6$, as $\eta\cdot4c=0$ and $h_1P^3c_0h_6$ (96,17) survives. $\square$
 
@@ -77,7 +77,7 @@ One step lower there is nothing to compare: $\nu\theta_3=0$.
 
 *Tried, circular.* $4c=2w'$ with $w'\in\langle\eta,\eta\theta_4,\theta_5\rangle$, and $\eta^2u=2m$ with $m\in\langle\eta,2,u\rangle$; Toda's relation for five maps $\eta,2,\theta_4,2,\theta_5$ relates these to $\langle\eta_5,2,\theta_5\rangle$ and gives (2) again. $\eta\,\eta_5\theta_5=b$ exactly if $\sigma\eta^2u\ne0$, but we could not decide that: $\sigma\theta_4$ is on $x$ (37,5) (LWX), so $\langle\sigma,\theta_4,2\rangle$ does not exist.
 
-*Rests on:* the orders and $F^{11}K$, $b$ of `stems-push.md` §§13, 21, and the two-groups note, ours; LWX's rows for $S$, $C\eta$, $S/2$ and $P$ named above; Moss's theorem for a threefold bracket. *What would refute it:* an $A[0]$-term in $h_6d_0^2w$, or $\eta\,\eta_5\theta_5\notin\{0,b\}$.
+*Rests on:* the orders and $F^{11}K$, $b$ of `stems-push.md` §§13, 21, the two-groups note, and for “not on $B$” that $x_{103,7}$ and $h_3\Delta_1g_2$ are permanent, all ours; LWX's rows for $S$, $C\eta$, $S/2$ and $P$ named above; Moss's theorem for a threefold bracket. *What would refute it:* an $A[0]$-term in $h_6d_0^2w$, $\eta\,\eta_5\theta_5\notin\{0,b\}$, or a differential onto (102,12).
 
 ## 5. The engine on the four complexes (2027-01-02)
 
@@ -99,7 +99,7 @@ Added to the tables:
 
 The exclusions of §4 ($4c$ not on $B$ or $A+B$) add nothing here: $B[0]$ is hit by a $d_2$.
 
-**Control, in stem 23.** Without the two rows of $S/2$ for $d_3(h_0h_2g[1])=h_1Pd_0[0]$ the engine finds this differential again. $g\,w$ is permanent in $P$, so $d_4(h_0h_2g[1])=0$; $d_4(d_0\cdot h_0h_2g[1])=P^2d_0[2]\ne0$, so the class does not survive to $E_4$.
+**Control, in stem 23.** Without the two rows of $S/2$ for $d_3(h_0h_2g[1])=h_1Pd_0[0]$ the engine finds this differential again. $g\,w$ is permanent in $P$, so $d_4(h_0h_2g[1])=0$; $d_4(d_0\cdot h_0h_2g[1])=P^2d_0\cdot h_2^2[1]\ne0$, so the class does not survive to $E_4$.
 The second row is theirs (in stem 37); we did not check that their proof of it does not use the $d_3$ removed.
 
 **Result.** Neither value gives a contradiction, in $S/2$ or in $C\eta$: all stems to 98 studied, and again the stems 86 to 118. A value in $S/2$ forces the same value in $C\eta$ and conversely. With $d_5=0$ both classes survive to $E_{10}$.
