@@ -8,9 +8,9 @@
 
 > **Claim.** For every $x\in\pi_{95}(S)$ the element $4x$ maps to 0
 > (a) in $\pi_{95}$ of the $G$-fixed points of $MU^{((G))}=N_{C_2}^GMU_{\mathbb R}$ for $G=C_2,C_4,C_8$, and of every localisation or quotient that is an algebra over it, so also in $\pi_{95}\Omega$;
-> (b) in $\pi_{95}E_h^{hG}$ for every height $h$ not divisible by 8 and every finite subgroup $G$ of the Morava stabilizer group $\mathbb S_h$.
+> (b) in $\pi_{95}E_h^{hG}$ for every height $h$ and every finite subgroup $G$ of the Morava stabilizer group $\mathbb S_h$ that contains no $C_{16}$; in particular for every finite $G$ if $8\nmid h$.
 
-So $4c\mapsto0$ there, whether or not $4c=0$. **This zero says nothing about $4c$.** It says that these spectra cannot be used to prove $4c\ne0$. Open are only groups that contain $C_{16}$, which exist at heights divisible by 8 (§5).
+So $4c\mapsto0$ there, whether or not $4c=0$. **This zero says nothing about $4c$.** It says that these spectra cannot be used to prove $4c\ne0$. Open are only groups that contain $C_{16}$, which exist at heights divisible by 8, and the norms to $C_{16}$ and larger cyclic groups (§5).
 
 ## 2. What detection means (question 1)
 
@@ -58,7 +58,7 @@ because $x_{C_2}$ comes from $\pi_{95}(BP_{\mathbb R}^{C_2})=0$. The index is 1,
 
 **Step 4: (b).** For a finite 2-group $P\supset C_2=\{\pm1\}$ there is a $P$-equivariant ring map up to homotopy $N_{C_2}^PMU_{\mathbb R}\to E_h$ (Hahn–Shi, arXiv 1707.03413v3, end of §5), so steps 2 and 3 apply to $E_h^{hP}$.
 
-Let $P$ be a 2-Sylow subgroup of a finite $G\subset\mathbb S_h$. It lies in the units of the division algebra of invariant $1/h$ over $\mathbb Q_2$, so it is cyclic or generalized quaternion. If $C_{2^n}\subset P$, then $[\mathbb Q_2(\zeta_{2^n}):\mathbb Q_2]=2^{n-1}$ divides $h$. A quaternion group of order 16 or more would span the algebra $(-1,-1)$ over the field $\mathbb Q_2(\zeta+\zeta^{-1})$ of even degree, where it splits; so only $Q_8$ is possible, and only for $h\equiv2$ mod 4. This agrees with Hewett's classification, as quoted in Hill, §1. If $8\nmid h$, then $P$ is trivial, where $\pi_{95}E_h=0$, or one of the four groups. And $\pi_*E_h^{hG}\to\pi_*E_h^{hP}$ is injective, because $[G/P]$ is a unit: it is odd in $\pi_0E_h$, and the kernel of $\pi_0E_h^{hG}\to\pi_0E_h$ is nilpotent. $\square$
+Let $P$ be a 2-Sylow subgroup of a finite $G\subset\mathbb S_h$. It lies in the units of the division algebra of invariant $1/h$ over $\mathbb Q_2$, so it is cyclic or generalized quaternion. If $C_{2^n}\subset P$, then $[\mathbb Q_2(\zeta_{2^n}):\mathbb Q_2]=2^{n-1}$ divides $h$. A quaternion group of order 16 or more would span the algebra $(-1,-1)$ over the field $\mathbb Q_2(\zeta+\zeta^{-1})$ of even degree, where it splits; so only $Q_8$ is possible, and only for $h\equiv2$ mod 4. This agrees with Hewett's classification, as quoted in Hill, §1. If $P$ contains no $C_{16}$, which is automatic for $8\nmid h$, then $P$ is trivial, where $\pi_{95}E_h=0$, or one of the four groups. And $\pi_*E_h^{hG}\to\pi_*E_h^{hP}$ is injective, because $[G/P]$ is a unit: it is odd in $\pi_0E_h$, and the kernel of $\pi_0E_h^{hG}\to\pi_0E_h$ is nilpotent. $\square$
 
 **Checks against known cases.** In tmf, where $Q_8$ acts: $4\bar\kappa=\operatorname{tr}(\bar\kappa_{C_2})$ may be nonzero, as $\bar\kappa$ is seen by $BP_{\mathbb R}$, and it is nonzero; $8\bar\kappa=0$. Over $C_4$ the formula gives $4\nu\mapsto0$, which agrees with Hill's theorem that $\eta^3\mapsto0$ for all cyclic 2-groups. A harder test, by the second reader: for $Q_8$ step 3 says that torsion of order 8 or more in $\pi_n\mathrm{tmf}$ needs torsion in $\pi_nE_2^{hC_2}$. In the stems 0 to 191 of the atlas's table of tmf, $\mathbb Z/8$ occurs in 3, 20, 51, 99, 147 and 150, and all six pass. $\mathbb Z/4$ occurs also where $C_2$ sees nothing (27, 40, 60, 110, 123), so the factor 4 can not be improved for $Q_8$.
 In stem 95 tmf itself gives nothing, $\pi_{95}\mathrm{tmf}=0$ (`proofs/stems-push.md`, §25).
@@ -80,7 +80,7 @@ In stem 95 tmf itself gives nothing, $\pi_{95}\mathrm{tmf}=0$ (`proofs/stems-pus
 
 ## 6. Verdict (question 4)
 
-These spectra cannot decide $4c\ne0$: not $\Omega$, not any $E_h^{hG}$ with $8\nmid h$. No computation of their homotopy should be started for this purpose. For $8\mid h$ it is not excluded, but out of reach.
+These spectra cannot decide $4c\ne0$: not $\Omega$, not any $E_h^{hG}$ with $G$ without $C_{16}$. No computation of their homotopy should be started for this purpose. For $G\supset C_{16}$, which needs $8\mid h$, it is not excluded, but out of reach.
 
 **The general rule**, for later use: an element $4x$, $x\in\pi_nS$, can be seen over $C_8$ or $Q_8$ only if $x$ is seen in $\pi_n(BP_{\mathbb R}^{C_2})$; over $C_4$ already $2x$ only then, and $4x$ never; $8x$ never over $C_8$ or $Q_8$. Here $n>0$. (Over $C_2$ twice a torsion element is $\operatorname{tr}_e(\operatorname{res}_e)=0$, as $\pi_*BP$ is torsion-free.)
 
@@ -88,7 +88,7 @@ These spectra cannot decide $4c\ne0$: not $\Omega$, not any $E_h^{hG}$ with $8\n
 
 ## 7. Second reading
 
-A fresh instance of Claude first worked out $\pi_{95}(BP_{\mathbb R}^{C_2})=0$, the index formula and the conclusion before it saw this note, then tried to refute the note from the sources, and could not. It corrected one entry of the table, the remark on ε, the source for the subgroups and the wording of step 2, and added the test in tmf. The text above is the corrected one and was not read again.
+A fresh instance of Claude first worked out $\pi_{95}(BP_{\mathbb R}^{C_2})=0$, the index formula and the conclusion before it saw this note, then tried to refute the note from the sources, and could not. It corrected one entry of the table, the remark on ε, the source for the subgroups and the wording of step 2, and added the test in tmf. A third instance recomputed steps 1 to 3 and reread the corrected text; it found no step that fails, and widened (b) from $8\nmid h$ to all $G$ without $C_{16}$.
 
 ## 8. Rests on
 

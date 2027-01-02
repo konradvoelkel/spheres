@@ -17,7 +17,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`stems-procedure.md`](stems-procedure.md) | from Ext to the stems: which arguments are rules that a program can apply |
 | [`stem-95-matric-bracket.md`](stem-95-matric-bracket.md) | stem 95: $4\nu=\eta^3$ with $d_5(g_3)$; the bracket gives at most $b$, and $4c$ is $\eta^2u$ up to $b$; open are one $d_5$ in $C\eta$ and, if it is 0, two places in filtration 16 or more; the $d_5$ is one that the engine on $S$, $S/2$, $C\eta$ and a third complex does not decide; also $4c=\nu_4\,y$ with $y$ on $h_3^2h_6$, and why the search for a second description stops |
 | [`stem-95-kahn-priddy.md`](stem-95-kahn-priddy.md) | stem 95 lifted to $\mathbb{RP}^\infty$: nothing decided, and not worth building; $4c\ne0$ follows if two classes there, $e_2[15]$ and $v_{266}$, are no permanent cycles; a ranked list of other computations for $4c$ |
-| [`stem-95-real-bordism.md`](stem-95-real-bordism.md) | stem 95 in the spectra of the Kervaire invariant problem: $4c\mapsto0$ in $\Omega$ and in $E_h^{hG}$ for every height $h$ not divisible by 8, so they cannot show $4c\ne0$ |
+| [`stem-95-real-bordism.md`](stem-95-real-bordism.md) | stem 95 in the spectra of the Kervaire invariant problem: $4c\mapsto0$ in $\Omega$ and in $E_h^{hG}$ for every finite $G$ without $C_{16}$, so they cannot show $4c\ne0$ |
 | [`verified-programs.md`](verified-programs.md) | what the claims of our three programs rest on, what Lean has checked; §7 proposes the next steps |
 
 ## Lean
