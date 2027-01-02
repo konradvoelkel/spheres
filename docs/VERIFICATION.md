@@ -1595,3 +1595,7 @@ Read: Hahn–Mitchell, Trans. AMS 359, §2 (p. 5209) and §4.1 (p. 5215) on page
 
 Read: Wan, arXiv 2611.26621v3: Theorem 1.1 (p. 3) and pp. 9–10 (the proof of Lemma 5.1) on page images. Ravenel, second edition, Table A3.4 (p. 369) on the page image. **Entered:** the gap `wan_2026_lemma_5_1_group_of_stem_107`. **Not entered:** Theorem 1.1, whose stems 153+144k lie beyond the window. **Not checked:** the proofs, the computer data of Belmont and Wang, the cited results. The repair is ours, without a second reading.
 - 2027-01-01, corrections `debray_2026_proposition_1_29_eta_cubed` (arXiv 2611.24725v1, Proposition 1.29, p. 11) and `burklund_hahn_senger_theorem_8_6_modulus` (arXiv 1910.14116v3, Theorem 8.6, p. 30): read at the stated places.
+
+## Log, 2027-01-02 (Claude, Sonnet 5.6): orders of unstable groups in the stems 51 to 56
+
+Table `unstable_orders_stems_51_56`; the orders are ours (`proofs/unstable-groups.md` §31). **Read,** on the rendered pages: James, *On the suspension sequence*, pp. 74–75; Mahowald, *The image of J in the EHP sequence*, pp. 65–66; in the text layer: Ravenel, second edition, Theorem 3.4.5 (p. 87). The data of Lin, Wang and Xu (Zenodo 14875701) by scripts. Proofs not checked. **Entered too:** the misprint `goerss_survey_vanishing_sign` (arXiv 0802.1006v1, Theorem 2.3, p. 8, on the rendered page). **Not seen:** Curtis–Mahowald, *The unstable Adams spectral sequence for $S^3$* (1989), which may print orders for $S^2$ and $S^3$; those cells are left out.

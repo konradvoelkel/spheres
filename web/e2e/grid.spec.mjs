@@ -134,7 +134,7 @@ test("console: no wild-guess button, the guess is in the drawer of an open cell"
   const openRow = page.locator('tr[id="cell-classical_unstable-2_58"]');
   await expect(openRow).toHaveCount(1);
   await expect(openRow).toBeInViewport();
-  await expect(openRow.locator(".open-guess")).toContainText("⚂");
+  await expect(openRow.locator(".open-guess").first()).toContainText("⚂"); // one guess per base
   // /maps/: "proved" is the literature's, and the Lean link says how far Lean is (Konrad, 2026-12-07)
   await page.goto("/maps/#rule-heller_ormsby_iso"); // the address until 2026-12-23: forwarded to its map's page (SPEC §9.15)
   await expect(page).toHaveURL(/\/maps\/c2_stable_realization\/#rule-heller_ormsby_iso$/);

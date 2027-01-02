@@ -5,7 +5,7 @@ This page collects what the atlas concludes itself, area by area: what was known
 ## In short
 
 - **[Stable stems](#stable-stems).** The groups in the {{stems_n}} stems {{stems}}, for example $\pi_{85}^s\cong{{g85}}$, and short lists for the stems {{lists}}.
-- **[Unstable groups of spheres](#unstable-groups-of-spheres).** {{baer_n}} groups at the prime 2 in the stems {{baer_stems}}, {{near_n}} whole groups near the stable range in the stems {{near_stems}}, and {{three_n}} groups at the prime 3.
+- **[Unstable groups of spheres](#unstable-groups-of-spheres).** {{baer_n}} groups at the prime 2 in the stems {{baer_stems}}, the orders of {{far_n}} groups at 2 in the stems 51 to 56, {{near_n}} whole groups near the stable range in the stems {{near_stems}}, and {{three_n}} groups at the prime 3.
 - **[Classical and exceptional groups](#classical-and-exceptional-groups).** {{lie_n}} values, most of them odd parts, for example $\pi_{23}(F_4)\cong{{f4_23}}$ and the odd part ${{su5_31}}$ of $\pi_{31}(\operatorname{SU}(5))$.
 - **[With an action of $C_2$](#with-an-action-of-c-2).** {{c2u_n}} unstable groups, and one stable one, $\pi^{C_2}_{15,8}\cong{{c2_15_8}}$ after completion at 2.
 - **[Motivic homotopy](#motivic-homotopy).** The second and third unstable sheaves of $\operatorname{SL}_n$ (except for some residue classes of $n$ mod 8 in low weights), and of $\operatorname{Sp}_{2m}$, over fields that contain an algebraically closed field of characteristic 0; low sheaves of the exceptional groups, $\pi_3$ and $\pi_4$ of $\mathbb{A}^2\smallsetminus0$.
@@ -14,7 +14,7 @@ This page collects what the atlas concludes itself, area by area: what was known
 - **[Corrections](#corrections-to-published-papers).** {{corr_n}} corrections to papers that we found in no publication.
 - **[Open questions](#open-questions).** Three partial answers to a question of Hornbostel on nilpotence, and one step on Voevodsky's conjecture about the slices of the sphere.
 
-**The least certain:** $\pi_{96}^s$; the unstable stems 33 to 50, which rest on the rules of [Baer's preprint](/refs/#ref-Baer2026) and on our programs; the few unstable groups near the stable range with $s-n\geq17$, $s$ the stem.
+**The least certain:** $\pi_{96}^s$; the orders in the stems 51 to 56, which rest on our own programs; the unstable stems 33 to 50, which rest on the rules of [Baer's preprint](/refs/#ref-Baer2026) and on our programs; the few unstable groups near the stable range with $s-n\geq17$, $s$ the stem.
 
 {{lean}} The programs have [a page of their own](/tools/), and [another page](/how-known/) counts which values of the atlas need a program and which do not.
 
@@ -57,6 +57,18 @@ Lean checks only the last deduction: it [proves these groups from named hypothes
 {{list_whole}}
 
 {{list_orders}}
+
+### Orders in the stems 51 to 56
+
+**Before.** Curtis and Mahowald computed the groups of $S^3$ through the 52-stem, according to [Baer](/refs/#ref-Baer2026), whose own tables stop at stem 50. We have not seen their paper. Near the stable range and for large spheres, groups are known (some of them are listed in the next section); for the spheres between we found no table that reaches stem 51.
+
+**Here.** For {{far_n}} groups at the prime 2 that the atlas had nothing on, the order, exactly for 108 and between two powers of 2 for the others. The groups are not determined. The places of $S^2$ and $S^3$ that the paper of Curtis and Mahowald may cover are left out.
+
+**How.** [Our own program](/tools/) computes the unstable Adams spectral sequence of all spheres far enough, with $d_2$ to $d_8$ derived from the stable differentials of Lin, Wang and Xu; exact sequences between the spheres bound the orders. The argument is in the repository (`proofs/unstable-groups.md` §31).
+
+**How sure.** Not refereed, and no second computation of these stems is known to us. A second instance of Claude, asked to refute the table, did not; it derived the upper bounds again, not the lower ones, which rest on excluding the differentials $d_9$ and longer.
+
+{{list_far_orders}}
 
 ### Near the stable range, stems 35 to 89
 
