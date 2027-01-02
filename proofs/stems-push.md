@@ -420,7 +420,7 @@ At 2, given the orders of §§11, 13 and 14:
   $d_6$ of (100,12)[0], $d_5$ of (100,13)[2,3], $d_4$ of (100,14)[0]. We could not exclude them. The other direction has a gap.
 - **101.** The images in $C2$ of the classes of filtration 9, 9, 11 and 14 cannot be hit; the open sources are (102,7)[0] from $d_8$ and (102,8)[0] from $d_7$. So $2\pi_{101}\subseteq F^{15}=\mathbb{Z}/2$.
 - **95.** $\mathbb{Z}/64$ is the image of $J$, and $K$ has order $2^{10}$. $F^{11}K$ is elementary abelian of order $2^5$. An element on $d_1h_6$ has order 2; twice the one on $h_1x_{94,8}$ is $b$, on a class of $F^{11}$. With $c$ on $h_2g_3$ and $D$ on $\Delta h_1h_3h_6$ the group depends on $v=4c$ and $w=2D$ in $F^{11}K$ only: whether $v=0$, and on the span of $v,w,b$.
-  This leaves five groups. The fifth, $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^7$, needs $v$ on the class of $b$; then $\sigma v\neq0$, but $\sigma v=4\sigma c=0$, because $\pi_{102}$ has exponent 4 at 2 (§16, which does not use this list).
+  This leaves five groups; [`stem-95-two-groups.md`](stem-95-two-groups.md) excludes two of the four in the table, those with $w\notin\{0,b\}$. The fifth, $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^7$, needs $v$ on the class of $b$; then $\sigma v\neq0$, but $\sigma v=4\sigma c=0$, because $\pi_{102}$ has exponent 4 at 2 (§16, which does not use this list).
 
 A second instance of Claude read all three with a program of its own. **Weakest points:** the orders; for 98 the $d_3$ in $C\nu$ of §19; for 101 that the shorter differentials on the two open sources vanish, which LWX say.
 
@@ -507,7 +507,7 @@ The $d_{20}$ and $d_{43}$ that the engine leaves on (104,9) go into the image of
 
 ## 25. Stem 95 at 2: the group stays open, and what $2D$ now depends on (2026-12-28; ours, unrefereed)
 
-**The four groups of §21 all remain.** Notation as there and in §13: $c$ on $h_2g_3$, $D$ on $\Delta h_1h_3h_6$, $\beta$ on $h_1x_{94,8}$, $b=2\beta$ on $B=h_0x_{95,10}$, $A=h_2x_{92,10}$; open are $4c$ and $2D$. Everything is modulo the image of $J$, and $i\colon S\to C\eta$ is the bottom cell.
+**This section alone leaves the four groups of §21.** That $\eta q\theta_5=0$, so that two remain, has a proof by another way in [`stem-95-two-groups.md`](stem-95-two-groups.md), without the $d_{10}$ below. Notation as there and in §13: $c$ on $h_2g_3$, $D$ on $\Delta h_1h_3h_6$, $\beta$ on $h_1x_{94,8}$, $b=2\beta$ on $B=h_0x_{95,10}$, $A=h_2x_{92,10}$; open are $4c$ and $2D$. Everything is modulo the image of $J$, and $i\colon S\to C\eta$ is the bottom cell.
 
 **Claim.** Let $z\in\pi_{94}$ have Adams filtration at least 8. Then
 

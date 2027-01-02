@@ -76,7 +76,7 @@ Not with $S/4$ or $S/8$. Their $E_2$-pages follow from the sphere's, so a run wo
 One idea of the second reader, not worked out: use $4\nu=\eta^3$ together with $d_5(g_3)=h_6d_0^2$. With $T$ on $h_6d_0^2$ (91,9) in the Adams tower and $u$ on $h_1g_3$, $4c-\eta^2u$ should lie in a matric bracket built from $(4,\eta^2)$, $(\nu,\eta)$ and $T$, whose expected filtration is 11, where $h_2x_{92,10}$ and $h_0x_{95,10}$ sit.
 Missing are $\eta T=\nu T=0$ in the tower, the indeterminacy, and the value of $\eta^2u$, which LWX leave open in $C\eta$. This is a question about the sphere, not about $S/4$.
 
-**If $2D=0$.** A note of the same day, on $\theta_5$ by the quadratic construction (`stem-95-theta5-quadratic.md`, on a branch of its own when this was written), finds $2D\in\{0,b\}$. Nothing here contradicts it. Then only the first and the fourth row of §1 remain, and $S/4$ loses its one advantage over $S/2$:
+**If $2D=0$.** A note of the same day, on $\theta_5$ by the quadratic construction ([`stem-95-two-groups.md`](../proofs/stem-95-two-groups.md)), finds $2D\in\{0,b\}$. Nothing here contradicts it. Then only the first and the fourth row of §1 remain, and $S/4$ loses its one advantage over $S/2$:
 $4c=0$ exactly if $h_0h_2g_3[1]$ (96,6) is permanent in $S/2$. And $\Delta h_1h_3h_6[1]$ (96,7), which LWX leave open from $d_9$ on, has to be permanent there. We use that note as it stands and have not checked it.
 
 **Second reading.** A second instance of Claude answered the same questions from the tables before it saw this note, and came to the same table, lemma, steps and verdict. It supplied $\varepsilon=0$ in the lemma, and pointed to the lemma on $d_5(g_3)$, which a first version had called open. The corrected text has not been read again.

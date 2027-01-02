@@ -26,7 +26,7 @@ This page collects what the atlas concludes itself, area by area: what was known
 
 {{stems_table}}
 
-In stem 101 only the 2-primary part is ours; the 3-primary part, $(\mathbb{Z}/3)^2$, is [Nakamura's](/classical-stable/t/nakamura_1975_three_primary_stem_101/). In stem 95 the 2-primary part has order $2^{16}$ and is one of four groups, in stem 98 it has order $2^6$ and is one of two. Stem 106 contains a $\mathbb{Z}/4$. The first stem without a group is {{gap}}; [a page of its own](/first-unknown-stable-stem/) tells that story.
+In stem 101 only the 2-primary part is ours; the 3-primary part, $(\mathbb{Z}/3)^2$, is [Nakamura's](/classical-stable/t/nakamura_1975_three_primary_stem_101/). In stem 95 the 2-primary part has order $2^{16}$ and is one of two groups, in stem 98 it has order $2^6$ and is one of two. Stem 106 contains a $\mathbb{Z}/4$. The first stem without a group is {{gap}}; [a page of its own](/first-unknown-stable-stem/) tells that story.
 
 **How.** At 2, stem 109 needs a comparison over $\mathbb{C}$, and stem 110 a product in the homotopy of $\mathrm{tmf}$ ([Bruner and Rognes](/refs/#ref-BrunerRognes2021)). The others need an argument for a hidden extension or an open differential, by comparison with motivic homotopy over $\mathbb{C}$ or with small complexes such as the cofibre of 2. The 3-primary parts of 109 and 110 come from the Adams–Novikov spectral sequence, with our table of its $E_2$ page and published differentials.
 

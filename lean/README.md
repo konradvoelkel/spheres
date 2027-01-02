@@ -907,7 +907,7 @@ The theorems have hypotheses (printed theorems, rows of tables, steps of ours) t
 | `TwoPrimary124.lean` | *Conditional:* the 2-primary part of the stem 124 is one of five groups, and with one more hypothesis one of three, with a model of each |
 | `TwoPrimary123.lean` | *Conditional:* the 2-primary part of the stem 123 is one of three groups, with a model of each |
 | `TwoPrimary104.lean` | *Conditional:* the 2-primary part of the stem 104 is one of five groups, from the machine table alone, with a model of each |
-| `TwoPrimary95.lean` | *Conditional:* the 2-primary part of the stem 95 is `K × ℤ/64` for one of four groups `K` of order `2¹⁰`, with a model |
+| `TwoPrimary95.lean` | *Conditional:* the 2-primary part of the stem 95 is `K × ℤ/64` for one of two groups `K` of order `2¹⁰`, with a model |
 | `TwoPrimary98.lean` | *Conditional:* the 2-primary part of the stem 98 is `(ℤ/2)⁶` or `(ℤ/2)⁴ × ℤ/4` |
 | `TwoPrimary98Model.lean` | A model for each of the two groups |
 | `TwoPrimary101.lean` | *Conditional:* the 2-primary part of the stem 101 is `(ℤ/2)⁷` or `(ℤ/2)⁵ × ℤ/4` |

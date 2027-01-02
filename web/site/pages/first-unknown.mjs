@@ -93,7 +93,7 @@ page(PATH, {
     '<h2 id="edge">Past the edge of the map: stem 95, then stem ' +
     `${noBound}</h2>\n` +
     `<p><strong>From stem 95 on the atlas mostly has only orders and bounds.</strong> The 2-primary part of ${pi(95)} has ` +
-    `<a href="${itemUrl("classical_stable_pi_95_two_primary_order")}">${rangeText(95)}</a>; it is one of four groups, and we do not know which. The order and the list are conclusions of ours, unrefereed, ` +
+    `<a href="${itemUrl("classical_stable_pi_95_two_primary_order")}">${rangeText(95)}</a>; it is one of two groups, and we do not know which. The order and the list are conclusions of ours, unrefereed, ` +
     `like those in <a href="${itemUrl("classical_stable_pi_98_two_primary_order")}">stem 98</a>. In ` +
     `<a href="${itemUrl("classical_stable_pi_101")}">stem 101</a> we conclude the group, ${group(101)}; its 3-primary part is Nakamura’s. Up to stem ${lastRange} the dataset gives ` +
     `<a href="${LARGE.path}#ranges">a range for the order at 2 in every stem</a>, and in a few stems, like <a href="${itemUrl("classical_stable_pi_97_lwx")}">stem 97</a>, the group; in <a href="${itemUrl("classical_stable_pi_109")}">stem 109</a> and ` +

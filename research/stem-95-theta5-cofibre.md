@@ -3,7 +3,7 @@
 Notation as in `proofs/stems-push.md` §§21 and 25: $A=h_2x_{92,10}$, $B=h_0x_{95,10}$, $E=\Delta h_2^2Mg+h_1M(\Delta^2h_1)$ (95,16), $v=4c$ and $w=2D$, and $q$ on $\Delta h_1h_3$ (32,6).
 Tables are those of Lin, Wang and Xu (LWX, Zenodo 14875701).
 
-**Nothing is decided, and the list of four groups is unchanged.** But $\eta q\theta_5$ is in filtration 16 or more, so it is on neither $A$ nor $B$: one of the three ways of §25 to $2D\notin\{0,b\}$ goes, and half of another.
+**By itself this decides nothing.** That $\eta q\theta_5=0$, which leaves two of the four groups, is proved another way in [`stem-95-two-groups.md`](../proofs/stem-95-two-groups.md). Here: $\eta q\theta_5$ is in filtration 16 or more, so it is on neither $A$ nor $B$: one of the three ways of §25 to $2D\notin\{0,b\}$ goes, and half of another.
 
 ## 1. The two values of $\theta_5$
 

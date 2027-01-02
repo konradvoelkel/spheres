@@ -1,7 +1,7 @@
-# Stem 95: what $\theta_5\in\langle2,\theta_4,\theta_4,2\rangle$ says about $2D$ and $4c$
+# Stem 95 at 2: two groups, by $\theta_5\in\langle2,\theta_4,\theta_4,2\rangle$
 
-> 2027-01-02. Ours, unrefereed. Read twice by other instances of Claude. The first answered the question of §3 before it saw this note, with the same result, and then tried to refute the note. The second got §3 alone, without hearing of any other reading, and looked up every input; it found no wrong step. Their corrections are in the text. Both took the orders and the facts of §§13 and 21 as given.
-> Notation as in `proofs/stems-push.md` §§21 and 25. All groups are 2-primary. IWX = Isaksen–Wang–Xu, arXiv 2001.04511v3; LWX = the tables of Lin–Wang–Xu; BJM = Barratt–Jones–Mahowald 1984; Xu = arXiv 1410.6199v1.
+> 2027-01-02. Ours, unrefereed. Read three times by other instances of Claude. The first answered the question of §3 before it saw this note, with the same result, and then tried to refute the note. The second got §3 alone, without hearing of any other reading, and looked up every input; it found no wrong step. A third, asked to refute §3 from the sources, confirmed every step. Their corrections are in the text. All took the orders and the facts of §§13 and 21 as given.
+> Notation as in [`stems-push.md`](stems-push.md) §§21 and 25. All groups are 2-primary. IWX = Isaksen–Wang–Xu, arXiv 2001.04511v3; LWX = the tables of Lin–Wang–Xu; BJM = Barratt–Jones–Mahowald 1984; Xu = arXiv 1410.6199v1.
 
 ## 1. Result
 
@@ -73,11 +73,11 @@ The component of $D_0$ in the image of $J$ has order at most 2, so it is 32 time
 
 ## 4. Tests
 
-The general form: *if $2x=0$ and the $\gamma\in\langle x,2,\theta_{n-1}\rangle$ of (1) is in $2\pi_*$, then $x\theta_n\in\eta\theta_{n-1}\pi_*+2\pi_*$ and $\eta x\theta_n=0$*, for $n=4,5$.
+The general form: *if $2x=0$ and the $\gamma\in\langle x,2,\theta_{n-1}\rangle$ of (1) is in $2\pi_*$, then $x\theta_n\in\eta\theta_{n-1}\pi_*+2\pi_*$ and $\eta x\theta_n=0$*, for $n=4,5$. It uses $2\theta_{n-1}=0$, $\theta_{n-1}^2=0$, that the stem $2^{n+1}-3$ (29, 61) is zero, and that the stem $2^n$ (16, 32) has exponent 2.
 
 - *One step lower, $n=4$:* for $x=\theta_3$ we have $\gamma\in\pi_{29}=0$, so $\theta_3\theta_4$ must be divisible by 2. It is: LWX have it on $h_0^2g_2$ (44,6), which is $4\{g_2\}$. For $x=\kappa$ also $\gamma=0$, and $\kappa\theta_4=0$.
 - *$n=5$:* for $x=\theta_4$ we have $\gamma\in\pi_{61}=0$, and $\theta_4\theta_5$, on $h_0^2g_3$, is divisible by 2 (IWX, Lemma 5.83, by the same bracket).
-- *By machine.* We took all $x$ on a class of LWX to stem 60, with $2x=0$ and $xh_n=0$, for which no class survives where $\gamma$ could be, so that $\gamma$ can be taken to be 0. The products with $\theta_4$ (17 classes) and with $\theta_5$ (11 classes) agree with the rule; only $\theta_3\theta_4$ and $\theta_4\theta_5$ are not zero.
+- *By machine.* We took all $x$ on a class of LWX to stem 60, with $2x=0$ and $xh_n=0$, for which no class survives where $\gamma$ could be, so that $\gamma$ can be taken to be 0 (a change of $\gamma$ by $x\pi_*$ may change $\theta_n$; the rule holds for each). The products with $\theta_4$ (17 classes) and with $\theta_5$ (11 classes) agree with the rule; only $\theta_3\theta_4$ and $\theta_4\theta_5$ are not zero.
   Where $h_0x=0$ and LWX know the extension by 2 on $xh_{n+1}$, it is zero, as it must be: $h_1d_0h_5$, $h_1gh_5$, $h_2c_1h_5$, $h_0^5ih_6$ and $\Delta h_1gh_6$.
 - *What the tests do not cover:* in all these cases $\gamma=0$. No known case tests $\gamma=2u'\ne0$, which we can not exclude for $q$; there the proof, in two ways, has to stand alone. Only the threefold step has a known example: $\langle2\sigma,\eta,2\rangle=\eta^2\sigma$.
 - LWX leave $q\theta_5$ and twice $\Delta h_1h_3h_6$ (filtration 11 or more) open. So nothing there contradicts the result, and nothing confirms it.
@@ -99,23 +99,3 @@ We did not show that no other shuffle works.
 - Input (d), the $E_\infty$ page in stem 63, and the relation $h_5\Delta h_1h_3=0$ come from tables; (d) agrees with IWX's group, (f) has a proof by hand from other products in the tables. An element of $\langle q,2,\theta_4\rangle$ on $C'+X_2$ (63,7) or on $h_1H_1$ would break step 3.
 - Moss's theorem is used for threefold brackets only, in the form of IWX, Theorem 2.16.
 - *What would refute it:* a nonzero $\eta q\theta_5$, for instance seen in the cofibre of $\theta_5$; or $2D$ outside $\{0,b\}$ for a $D\in K$.
-
-## 7. Proposal for the atlas (nothing is changed yet)
-
-**The entry** is `classical_stable_pi_95_two_primary_order`. Order, status (`open_unknown`) and `conclusion: atlas` stay. The list goes from four groups to two:
-
-- $\mathbb{Z}/64\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^6$, if $\nu\theta_4\theta_5=0$,
-- $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$, if not.
-
-Out are the two groups with $2D\notin\{0,b\}$: $\mathbb{Z}/64\oplus(\mathbb{Z}/4)^3\oplus(\mathbb{Z}/2)^4$ and $\mathbb{Z}/64\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/4)^2\oplus(\mathbb{Z}/2)^3$.
-
-*Fields:* `value.bounds.note`, `statement`, `sketch` (with the argument of §3 and its weak points) and `verification`. New citations: Xu 2016, Theorem 1.2 and the proof of Lemma 4.4; IWX, Table 1, Table 10, Corollary 6.2, Lemma 7.19, Theorem 2.16; LWX, the sphere in stem 63.
-
-**The class (SPEC §9.18):** 3, derived by the atlas. LWX leave both $q\theta_5$ and twice $\Delta h_1h_3h_6$ open, and we read no source that settles this extension. The ingredients of the argument are known, and no program of ours is needed for it; but the list also rests on the order $2^{16}$, which is class 3. It stays in the kind `order`, because it is still no group.
-
-**What else says "four groups":**
-
-- `web/content/new-results.md` and `web/site/pages/first-unknown.mjs` (text); `web/content/news.md` only as a new line, its old one is dated;
-- `proofs/stems-push.md` §21 and §25; the argument of §3 moves there, or to a file of its own in `proofs/`, because a value rests on it;
-- `research/conditional-stems.md`, `TODO.md`, `CHANGELOG.md`, `docs/VERIFICATION.md`;
-- Lean: `TwoPrimary95.lean` proves the list of four from its hypotheses, and stays true. With one more hypothesis, $2D=0$ for an element $D$ on the class, it would prove the list of two. `tests/test_conditional_stems.py` compares the Lean list with the note of the entry and expects four, so entry, Lean and test change together.

@@ -2063,7 +2063,7 @@ def test_the_overview_of_all_stems_is_that_of_the_lean_files() -> None:
     )
 
 
-def test_the_four_groups_of_the_stem_95_are_those_of_the_entry() -> None:
+def test_the_two_groups_of_the_stem_95_are_those_of_the_entry() -> None:
     """TwoPrimary95.lean against the note of classical_stable_pi_95_two_primary_order."""
     text = (
         ROOT / "lean/AtlasOfSpheres/Theory/Conditional/TwoPrimary95.lean"
@@ -2096,7 +2096,7 @@ def test_the_four_groups_of_the_stem_95_are_those_of_the_entry() -> None:
             found[int(order).bit_length() - 1] += int(n.translate(powers) or 1)
         listed.add(tuple(sorted(found.elements())))
     assert "ℤ/64" in note
-    assert len(ours) == 4
+    assert len(ours) == 2
     assert all(sum(x) == 10 for x in ours)
     assert ours == listed
 

@@ -6428,18 +6428,20 @@ In Lean (`TwoPrimary95.lean`, `Stem95Two.four_c_mem`, fingerprint `7f654cbda6f1`
 
 ## `d-double-95`
 
-Stem 95: an element D on Delta h_1 h_3 h_6 in (95,7), a permanent class that is not hit. It is the only class left in this filtration. Its double has filtration at least 11: the row has no target and jump at least 4.
+Stem 95: there is an element D on Delta h_1 h_3 h_6 in (95,7) with 2D = 0. The class is permanent, not hit, and the only one left in this filtration. Reason: let q in stem 32 be on Delta h_1 h_3, and z in the bracket <2, theta_4, theta_4, 2>; then z is a theta_5. Every element of <q, 2, theta_4> in stem 63 is divisible by 2; eta q z lies in <q, 2, theta_4> pi_32, and 2 pi_32 = 0, so eta q z = 0. By Moss, with d_2(h_6) = h_0 h_5^2, the bracket <q, 2, z> has an element D on the class, and 2D lies in q <2, z, 2> = eta q z + 2 q pi_63 = 0.
 
-- Kind: table
+- Kind: ours, from print and a table
 - Used in: `twoPrimary_stableStem_95_or`
-- Source: Lin, Wang, Xu, Zenodo 14875701, cofseq_S0__C2__S0.csv, stem 95, iC = 2: (95,7), base 1, target [NULL], level 9996; S0_AdamsE2_ss.csv, (95,7), base 1: level 9000, and stem 96
-- Source: Lin, Wang, Xu, arXiv 2412.10876v2, (3.3) and (3.4) on p. 13, Notation 3.6 on p. 15
-- Read again on 2026-12-27 by a fresh agent (claude-opus-5-6): **confirmed**. the class is permanent and the other class of (95,7) supports a d_2. The only class of stem 96 below filtration 6 is (96,5), open from d_11 on, so nothing hits (95,7). A jump of at least 4 gives filtration at least 11. The row speaks of one element on the class, and the Lean fields ask for one element only, so no crossing problem arises.
+- Source: this atlas, proofs/stem-95-two-groups.md §3, steps 1 to 5
+- Source: Xu, arXiv 1410.6199v1, Theorem 1.2 (theta_4^2 = 0) and the proof of Lemma 4.4 (generators of the stem 33)
+- Source: Isaksen, Wang, Xu, arXiv 2001.04511v3, Table 1; Table 10; Corollary 6.2; Lemma 7.19 (1); Theorem 2.16
+- Source: Lin, Wang, Xu, Zenodo 14875701, S0_AdamsE2_ss.csv, stems 32, 33, 62 and 63; (95,7), base 1: level 9000, and stem 96; S0_AdamsE2_relations.csv, (32,7) and (63,7): h_0 Delta h_1 h_3 = 0 and h_5 Delta h_1 h_3 = 0; cofseq_S0__C2__S0.csv, (63,6) and (63,9)
+- Read again on 2027-01-02 by a fresh agent (claude-opus-5-6): **confirmed**. asked to refute it, with the argument at hand; no wrong step. 2D = 0 holds in the whole 2-primary stem, not only modulo the image of J. Brackets defined, indeterminacies and crossing differentials checked for each use of the theorem of Moss. The machine differentials of the table were not checked themselves, and the orders of stems-push.md §§13 and 21 were taken as given; this card does not use them, the list of two groups does. *Since then:* The reason for eta q z = 0 and the rows of the relations are on the card now, as the reader asked.
 
-In Lean (`TwoPrimary95.lean`, `Stem95Two.two_D_mem`, fingerprint `643c08709b0b`):
+In Lean (`TwoPrimary95.lean`, `Stem95Two.two_D`, fingerprint `45f3ec1bdf19`):
 
 ```lean
-  two_D_mem : 2 • D ∈ (filtration finite_S).stage 11
+  two_D : 2 • D = 0
 
   D_mem : D ∈ (filtration finite_S).stage 7
 
@@ -6448,7 +6450,7 @@ In Lean (`TwoPrimary95.lean`, `Stem95Two.two_D_mem`, fingerprint `643c08709b0b`)
 
 <details><summary>The comment in Lean</summary>
 
-*Its double* (table) has filtration at least $`11`.
+*It is killed by $`2`* (ours), because $`\eta q\theta_5 = 0` for $`q` on $`\Delta h_1h_3`.
 
 </details>
 

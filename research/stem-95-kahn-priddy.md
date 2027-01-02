@@ -83,7 +83,7 @@ Let $\tilde q\in\pi_{32}(\mathbb{RP}^4)$ lift $q$. If $2\tilde q=0$, then $\lang
 
 The two classes that §25 would need for $q\theta_5$, $x_{94,10}$ and $h_1x_{93,10}$, give $x_{94,10}[1]$ and $h_1x_{93,10}[1]$ in stem 95 of $\mathbb{RP}^\infty$. LWX have both as images of permanent cycles of the fibre. This says that η times *some* element on them, changed by higher filtration on $\mathbb{RP}^\infty$, is 0. As $g^3m$ has a lift of filtration 18, it does not exclude $\eta z$ on $g^3m$.
 
-The note of the same day on $\theta_5$ by the quadratic construction (`stem-95-theta5-quadratic.md`, on its own branch when this was written) finds $\eta q\theta_5=0$ and $2D\in\{0,b\}$. Nothing here contradicts it. With it only $4c$ is open, and §3 is about exactly that.
+The note of the same day on $\theta_5$ by the quadratic construction ([`stem-95-two-groups.md`](../proofs/stem-95-two-groups.md)) finds $\eta q\theta_5=0$ and $2D\in\{0,b\}$. Nothing here contradicts it. With it only $4c$ is open, and §3 is about exactly that.
 
 ## 6. Tests
 
