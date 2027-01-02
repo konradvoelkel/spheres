@@ -16,6 +16,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`stem-95-theta5-cofibre.md`](stem-95-theta5-cofibre.md) | stem 95: $\eta q\theta_5$ is in filtration 16 or more, and why $Q(3)$ very likely sees nothing; no value decided |
 | [`stems-procedure.md`](stems-procedure.md) | from Ext to the stems: which arguments are rules that a program can apply |
 | [`stem-95-kahn-priddy.md`](stem-95-kahn-priddy.md) | stem 95 lifted to $\mathbb{RP}^\infty$: nothing decided, and not worth building; $4c\ne0$ follows if two classes there, $e_2[15]$ and $v_{266}$, are no permanent cycles; a ranked list of other computations for $4c$ |
+| [`stem-95-real-bordism.md`](stem-95-real-bordism.md) | stem 95 in the spectra of the Kervaire invariant problem: $4c\mapsto0$ in $\Omega$ and in $E_h^{hG}$ for every height $h$ not divisible by 8, so they cannot show $4c\ne0$ |
 | [`verified-programs.md`](verified-programs.md) | what the claims of our three programs rest on, what Lean has checked; §7 proposes the next steps |
 
 ## Lean
