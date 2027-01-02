@@ -12,6 +12,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | Note | What it holds |
 |---|---|
 | [`stems-beyond-90.md`](stems-beyond-90.md) | the plan of the computation beyond stem 90, and which factor of 2 is open in which stem |
+| [`stem-95-cofibres-of-4-and-8.md`](stem-95-cofibres-of-4-and-8.md) | why the cofibres of 4 and 8 do not decide the group in stem 95 |
 | [`stems-procedure.md`](stems-procedure.md) | from Ext to the stems: which arguments are rules that a program can apply |
 | [`verified-programs.md`](verified-programs.md) | what the claims of our three programs rest on, what Lean has checked; §7 proposes the next steps |
 
