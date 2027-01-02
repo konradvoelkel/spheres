@@ -16,7 +16,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`stem-95-theta5-cofibre.md`](stem-95-theta5-cofibre.md) | stem 95: $\eta q\theta_5$ is in filtration 16 or more, and why $Q(3)$ very likely sees nothing; no value decided |
 | [`stems-procedure.md`](stems-procedure.md) | from Ext to the stems: which arguments are rules that a program can apply |
 | [`stem-95-kahn-priddy.md`](stem-95-kahn-priddy.md) | stem 95 lifted to $\mathbb{RP}^\infty$: nothing decided; $4c\ne0$ follows if five classes there are no permanent cycles |
-| [`stem-95-matric-bracket.md`](stem-95-matric-bracket.md) | stem 95: $4\nu=\eta^3$ with $d_5(g_3)$; the bracket gives at most $b$, and $4c$ is the value of $\eta^2u$, open at one $d_5$ in $C\eta$ |
+| [`stem-95-matric-bracket.md`](stem-95-matric-bracket.md) | stem 95: $4\nu=\eta^3$ with $d_5(g_3)$; the bracket gives at most $b$, and $4c$ is the value of $\eta^2u$, open at one $d_5$ in $C\eta$, which the engine on $S$, $S/2$, $C\eta$ and a third complex does not decide |
 | [`verified-programs.md`](verified-programs.md) | what the claims of our three programs rest on, what Lean has checked; §7 proposes the next steps |
 
 ## Lean

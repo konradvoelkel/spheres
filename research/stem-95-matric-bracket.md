@@ -78,3 +78,39 @@ One step lower there is nothing to compare: $\nu\theta_3=0$.
 *Tried, circular.* $4c=2w'$ with $w'\in\langle\eta,\eta\theta_4,\theta_5\rangle$, and $\eta^2u=2m$ with $m\in\langle\eta,2,u\rangle$; Toda's relation for five maps $\eta,2,\theta_4,2,\theta_5$ relates these to $\langle\eta_5,2,\theta_5\rangle$ and gives (2) again. $\eta\,\eta_5\theta_5=b$ exactly if $\sigma\eta^2u\ne0$, but we could not decide that: $\sigma\theta_4$ is on $x$ (37,5) (LWX), so $\langle\sigma,\theta_4,2\rangle$ does not exist.
 
 *Rests on:* the orders and $F^{11}K$, $b$ of `stems-push.md` §§13, 21, and the two-groups note, ours; LWX's rows for $S$, $C\eta$, $S/2$ and $P$ named above; Moss's theorem for a threefold bracket. *What would refute it:* an $A[0]$-term in $h_6d_0^2w$, or $\eta\,\eta_5\theta_5\notin\{0,b\}$.
+
+## 5. The engine on the four complexes (2027-01-02)
+
+> By Claude. Computed; the readings are ours and have had no second reader. **No value follows.**
+
+**Question.** $d_5$ of $h_1^2g_3[2]$ (96,6) in $C\eta$ and of $h_0h_2g_3[1]$ in $S/2$: $A[0]$ or 0.
+
+**Set-up.** The rules of `scripts/stems/spectra_engine.py` on $S$, $S/2$, $C\eta$ and $P$, with the four cofibre sequences between them and products by the generators of Ext to stem 45 that are permanent (`scripts/stems/lwx_engine.py`).
+Every row of LWX for the four is an input. Their file of bases of $P$ is empty; `scripts/stems/lwx_complexes.py` builds the bases from the relations. They agree with their files for $S/2$ and $C\eta$, the dimensions agree with their tables of differentials for all three complexes, and the four sequences are exact on $E_2$ at all 44688 places tested, to stem 97.
+
+Added to the tables:
+
+| Fact | From |
+|---|---|
+| $d_5(g_3)=h_6d_0^2$ | IWX, Lemma 5.65 |
+| $h_2g_3$, $h_1x_{94,8}$, $ph_6$, $\Delta_1g_2$ are permanent | ours, unrefereed |
+| the class over $\Delta h_1h_3h_6$ in $S/2$, $h_6$ on the generator over $\Delta h_1h_3$, is permanent ($2D=0$) | ours, unrefereed |
+| $d_5(g_3w)=0$ in $P$ | ours, unrefereed, §2 |
+
+The exclusions of §4 ($4c$ not on $B$ or $A+B$) add nothing here: $B[0]$ is hit by a $d_2$.
+
+**Control, in stem 23.** Without the two rows of $S/2$ for $d_3(h_0h_2g[1])=h_1Pd_0[0]$ the engine finds this differential again. $g\,w$ is permanent in $P$, so $d_4(h_0h_2g[1])=0$; $d_4(d_0\cdot h_0h_2g[1])=P^2d_0[2]\ne0$, so the class does not survive to $E_4$.
+The second row is theirs (in stem 37); we did not check that their proof of it does not use the $d_3$ removed.
+
+**Result.** Neither value gives a contradiction, in $S/2$ or in $C\eta$: all stems to 98 studied, and again the stems 86 to 118. A value in $S/2$ forces the same value in $C\eta$ and conversely. With $d_5=0$ both classes survive to $E_{10}$.
+A run that also studied the stems to 142 was stopped after 15 minutes, before it had drawn the conclusions from the tables alone; it says nothing.
+
+**The mechanism of the control, searched for directly** (scripts not kept).
+
+- *Products.* It needs a permanent $y$ with $y\,A\ne0$, or with $y\,h_0h_2g_3[1]$ of known fate. We took all permanent elements of the stems 1 to 100: none contradicts either value. $y\,A\ne0$ on $E_2$ only for $h_2$ (there $y\,A$ is hit by $d_2$ or $d_3$), $x_{92,10}$ and $[\Delta\Delta_1g]+h_3\Delta^2c_2$; for the last two the tables know nothing of the products.
+- *Maps out of $S/2$, $C\eta$ and $P$.* For each map in the data, and again after multiplying by permanent classes: $A$ or the class goes to 0, or the tables leave $d_5$ of the image of the class open. One map was not evaluated, to the quotient for $\theta_5$, whose tables are not there.
+- *Maps into $S/2$, $C\eta$ and $P$.* Where the class has a preimage, the tables know nothing of its $d_5$.
+
+**A further complex.** None with published tables that we looked at decides it. $A[0]$ is nonzero, and hit by nothing they know, in their $C2h_4$, $C2h_5$, CW_2_eta, CW_eta_nu and Joker; in each the $d_5$ of the image of the class is open.
+
+**What the silence means.** Little about the value. The engine knows naturality, exactness and products by permanent classes, applied to machine-made rows; it has no hidden extension and no bracket as input, and the question is one of the value of $\eta\cdot\eta u$ (§4). It is no evidence for 0.
