@@ -3,7 +3,7 @@
 > 2027-01-02, by Claude. Ours, unrefereed. Notation as in [`proofs/stems-push.md`](../proofs/stems-push.md) §§21, 25: $c$ on $h_2g_3$ (95,5), $D$ on $\Delta h_1h_3h_6$ (95,7), $\beta$ on $h_1x_{94,8}$, $b=2\beta$; $F^k$ is Adams filtration at least $k$. Everything is at 2.
 > LWX = the tables of Lin, Wang and Xu (Zenodo 14875701); IWX = Isaksen, Wang, Xu, arXiv 2001.04511v3. $x[k]$ is a class over $x$ on the cell $k$, in LWX's naming.
 
-**Result: nothing is decided.** What the route gives:
+**Result: nothing is decided, and the route is not worth building** (§8, which sharpens §3: only two classes matter, $e_2[15]$ and $v_{266}$; the others on its list are permanent). What the route gives:
 
 - Nothing is lost by lifting. By Kahn and Priddy $\pi_{95}(S)$ is a direct summand of $\pi_{95}(\mathbb{RP}^\infty)$, so $4c=0$ exactly if some lift $\tilde c$ has $4\tilde c=0$ (§1).
 - **A criterion for $4c\ne0$** (§3). In $\mathrm{Ext}(\mathbb{RP}^\infty)$ the extension by 4, hidden in the sphere, is visible on half of the possible lifts: $h_0^2\cdot g_3[3]=h_1^2g_3[1]$, which survives.
@@ -54,7 +54,7 @@ So $4\tilde c\neq0$, a contradiction. The other 8 are $L_0$. $\square$
 
 The relation comes from the bottom of $\mathbb{RP}^\infty$: $\pi_3(\mathbb{RP}^\infty)=\mathbb{Z}/8$ with generator $\iota_3$ on $[3]$, and $4\iota_3=i_1\eta^2$ lifts $4\nu=\eta^3$.
 
-**What would have to be shown.** That none of $h_1h_6[31]$, $e_2[15]$, $v_{266}$, $e_2[15]+y$, $v_{266}+y$ with $y=d_1[63]+h_6v_{28}$ is a permanent cycle. The next differentials have few possible values:
+**What would have to be shown** (superseded by §8: $h_1h_6[31]$ and $y$ are permanent, and only $e_2[15]$ and $v_{266}$ remain). That none of $h_1h_6[31]$, $e_2[15]$, $v_{266}$, $e_2[15]+y$, $v_{266}+y$ with $y=d_1[63]+h_6v_{28}$ is a permanent cycle. The next differentials have few possible values:
 
 - $d_5$ on the eight classes lies in the span of $h_0x_{91,8}[3]$ and $v_{294}$ in (94,9). $v_{295}$ is out, because it goes to $x_{94,10}$ under $\lambda$ and $\lambda(x)$ is permanent. $h_0^8h_6[31]$ (open from $d_4$) is out, because $h_0^2x=0$ on $E_3$ while $h_0^{10}h_6[31]$ (94,11) is not 0 on $E_5$.
   If $x_{94,10}[1]=h_1v_{294}$ (95,10) is not 0 on $E_5$, only 0 and $h_0x_{91,8}[3]$ remain, as $d_5(h_1x)=0$ for all eight. The proviso is real: LWX leave two classes of (96,7) open from $d_3$, which could hit it.
@@ -92,6 +92,8 @@ The note of the same day on $\theta_5$ by the quadratic construction ([`stem-95-
 
 ## 7. Is it worth going on?
 
+*First answer, before the check in §8, which says no.*
+
 Only for §3, and only to show that the nine classes are no permanent cycles. That is a question about differentials, which a program can treat, and not an extension problem; this is the gain.
 Needed: the sequences RP1_256 and Fphi in our engine with the facts of IWX that LWX do not have ($d_3(x_1)$, $d_5(g_3)$), then assume and refute on the five classes. We have not built this, and give no time for it. If one of the nine turns out to be permanent, the route is finished.
 A small resolver of our own for stunted projective spaces took 56 seconds for $\mathbb{RP}^\infty$ to stem 60 and filtration 10 on 8 threads; its last stems are wrong (it cuts the range too early), nothing here uses it, and as LWX's tables reach far enough it is not needed.
@@ -100,3 +102,81 @@ A small resolver of our own for stunted projective spaces took 56 seconds for $\
 
 *Rests on:* the theorem of Kahn and Priddy; LWX's Ext of $\mathbb{RP}^\infty$, their map to the sphere, and their rows in the degrees (95,2), (95,4) to (95,6), (96,3), (96,4); for the possible values of $d_3$ and $d_5$ also those in stem 94; for the remark on $\beta$ its permanence and §21; for §4 also IWX, Lemma 5.65. That $h_2g_3$ is permanent is `proofs/stem-bounds.md` §6. The claim of §3 does not use the orders of §13.
 *What would refute §3:* a differential onto $h_1^2g_3[1]$ in $\mathbb{RP}^\infty$, or an error in the relation $h_0^2[3]=h_1^2[1]$.
+
+## 8. Feasibility: is the route worth building? (2027-01-02)
+
+> By Claude; ours, unrefereed. Since §3 was written, $2D=0$ is proved for some $D$ ([`stem-95-two-groups.md`](../proofs/stem-95-two-groups.md)), so only $4c=\nu\theta_4\theta_5$ is open. $s$ is the additive section of §1, $\theta_4,\theta_5$ and all elements of $\pi_{32}$ have $2x=0$.
+
+**Result.** Four of the classes of §3 are permanent cycles, by Toda brackets on elements $s(x)$. Read literally, §3 is therefore empty: $h_1h_6[31]$ is permanent and nothing follows. But elements on these four can be subtracted, and a sharper claim is left with **two classes instead of nine**.
+
+**Claim.** In the Adams spectral sequence of $\mathbb{RP}^\infty$ at 2, $E_2^{s}$ in stem 95:
+
+1. $h_1h_6[31]$ (95,2), $d_1[63]$, $h_6v_{28}$ and $h_1h_4^2h_6[1]$ (95,4) are permanent cycles, and each carries an element $z$ with $4z=0$.
+2. If $4c=0$, then $e_2[15]$ or $v_{266}$ (95,4) is a permanent cycle.
+
+So $4c\ne0$ follows if $e_2[15]$ **and** $v_{266}$ both support a differential. If one of them is permanent, nothing follows.
+
+*Inputs.* Kahn–Priddy only in this form: a stable map $\lambda\colon\mathbb{RP}^\infty\to S^0$ that is η on the bottom cell has an additive section $s$ on $\pi_n$ at 2, $n\ge1$; used for $n=32,62,95$. $\lambda$ raises filtration by at least 1 and on $E_2$ is LWX's map. Neither Lin's theorem nor naturality of $s$ is used.
+$\pi_{32}$ has exponent 2 (IWX, Table 1); $2\theta_5=0$; $\langle2,\alpha,2\rangle\ni\eta\alpha$; Moss's theorem for threefold brackets, in the form with a module ($\mathbb{RP}^\infty$) in the first place; IWX, Theorem 2.16, state it for the sphere.
+
+*Part 1.*
+
+- *Elements on $h_5[1]$ have order at least 4.* One is $e\in\langle\iota_1,2,\theta_4\rangle$, with $\iota_1$ on the bottom cell. $2e=\iota_1\eta\theta_4$ is on $h_1h_4^2[1]$ (32,3), which nothing hits. All others differ from $e$ by $F^3$, as (32,2) is 0, and $2F^3\subset F^4$.
+- *$x=s(\eta_5)$*, with $\eta_5$ on $h_1h_5$, has filtration at most 1, and (32,0) is 0. Both $h_1[31]$ and $h_5[1]$ go to $h_1h_5$, so it is on one of them, and as $2x=0$ it is on $h_1[31]$. Let $z\in\langle x,2,\theta_5\rangle$. By Moss, with $d_2(h_6)=h_0h_5^2$, it is on $h_1h_6[31]$. No differential crosses: the sources would be in (33,0) and (33,1) of $\mathbb{RP}^\infty$ and in (63,0) of the sphere.
+  $2z=x\langle2,\theta_5,2\rangle=x\eta\theta_5$, so $4z=0$.
+- *$d_1[63]$.* $s(\theta_5)$ is on $h_5[31]$ (62,1), the only class of filtration at most 1, and $d_2([63])=h_0h_5[31]$. Let $\delta\in\pi_{32}$ be on $d_1$. Then $\langle s(\theta_5),2,\delta\rangle$ has an element on $d_1[63]$; twice it is $s(\theta_5)\eta\delta$.
+- *$h_6v_{28}$.* $s(\delta)$ has filtration at most 3. It is not on $h_1[31]+h_5[1]$, the one class of (32,1) that goes to 0: else its difference from $s(\eta_5)$ is an element of order 2 on $h_5[1]$. So $s(\delta)$ is on $v_{28}$, perhaps plus $h_1h_4^2[1]$, and $\langle s(\delta),2,\theta_5\rangle$ has an element on $h_6v_{28}$, perhaps plus $h_1h_4^2h_6[1]$; the last point removes that term.
+- *$h_1h_4^2h_6[1]$* carries $\iota_1y$ with $y\in\pi_{94}$, and $2\iota_1=0$.
+
+*Part 2.* Let $4c=0$ and $\tilde c=s(c)$. If $\tilde c$ is on $h_1h_6[31]$, subtract $z$. Here $\lambda(z)$ is not on $h_2g_3$ or $h_2g_3+d_1h_6$: otherwise $2\lambda(z)=\eta\cdot\eta_5\theta_5$ is on $h_0h_2g_3$ (95,6), but $h_0h_2g_3[0]$ is not 0 in $\mathrm{Ext}(C\eta)$ and nothing hits it, so no multiple of η is on $h_0h_2g_3$.
+So the rest $w$ still has $4w=0$ and $\lambda(w)$ on $h_2g_3$, perhaps plus $d_1h_6$; hence $w$ is on a class of (95,4) with an odd number of the terms $v_{266}$, $e_2[15]$, $g_3[3]$. Subtract elements on $d_1[63]$, $h_6v_{28}$ and $h_1h_4^2h_6[1]$, all killed by 4. If $g_3[3]$ is a term, $4w$ is on $h_1^2g_3[1]$, not 0, as in §3. So $w$ is on $e_2[15]$ or on $v_{266}$. $\square$
+
+*What we know about $4c$ by now* ($\eta^2u$ up to $b$; on $A$ or in $F^{16}$, in the note on the matric bracket) does not shorten the list, since the claim starts from $4c=0$.
+
+**The two classes that are left.** Neither is decided.
+
+- $h_0e_2[15]$, equal to $h_0v_{266}$ on $E_3$, is permanent: $s(\beta')$, with $\beta'$ on $h_0g_3$, is on $h_0v_{242}$ up to $h_0c_3[7]$, and ν times it is on $h_0e_2[15]$. LWX have it open from $d_5$. So $h_0$ sees no differential on either class.
+- *$d_5(e_2[15])$ is probably 0.* $e_2[15]=h_2X$ with $X=v_{242}+c_3[7]$ over $g_3$. If $X$ survives to $E_5$, then $\lambda(d_5X)=d_5(g_3)=h_6d_0^2$, so $d_5(X)$ contains $d_0^2[63]$ or $d_0h_6v_7$, and $h_2$ times each is hit by a $d_2$. What is missing is $d_3(X)=d_4(X)=0$; the other values are $h_4^2v_{92}$ (91,6) and $h_0h_4^2v_{92}$ (91,7). Only one of the two is possible, depending on whether $d_2(v_{255})$, which LWX leave open, hits the second.
+- After $d_5$ little is left. Of the classes of stem 94 with $\lambda=0$ these can be targets: $h_1x_{92,12}[1]$ ($d_9$), $v_{332}$ ($d_{10}$), $h_0^{15}h_6[31]$ ($d_{12}$), $\Delta^3h_1g[1]$ ($d_{13}$), and for $d_6$ the sum of the two classes over $h_1x_{93,10}$, which $h_1$ speaks against.
+  $h_0$ excludes the rest of the tower on $h_6[31]$, and $h_2$ excludes sums with $v_{304}$ (94,10), as $h_2v_{304}$ survives and $h_2$ kills both sources.
+- One step lower, in (47,4), both classes over $h_2g_2$, $[f_1][7]$ and $g_2[3]$, are permanent (LWX).
+
+So the route needs two long differentials of which nothing is seen, where the evidence points to permanent cycles.
+
+**What would have to be built.** Less than §7 says.
+
+- *Skeleton.* $\pi_{95}(\mathbb{RP}^{96})=\pi_{95}(\mathbb{RP}^\infty)$, and for the stems to 98 $\mathbb{RP}^{99}$ is enough. The 63-cell is needed, as it carries $d_1[63]$; whether fewer than 96 cells would do we did not ask. LWX's finite ones stop at $\mathbb{RP}^{12}$. Their $\mathbb{RP}^{256}$ serves.
+- *Ext and maps: all there*, to stem 98 in all filtrations. On $E_2$ the sequence Fphi → $\mathbb{RP}^{256}$ → $S^0$ is exact at $\mathbb{RP}^{256}$ in all 3880 degrees tested (stems 1 to 97, filtration below 40), with λ onto and Fphi injective.
+- *Code.* The engine on LWX's tables exists (`scripts/stems/lwx_engine.py`, branch `claude/stem95-d5-engine`, not merged). Missing: two modules, two maps, one cofibre sequence and the question in its list; and as facts the permanent classes above, since the engine has no brackets.
+- *Cost, measured.* Bases to stem 98: 4.0 s for $\mathbb{RP}^{256}$ (2791 classes), 2.6 s for Fphi (1001), with 0.3 GB. The engine as it is, with $S$, $S/2$, $C\eta$ and $P$ to stem 98 and one branch: 46 s, 0.6 GB. $P$ alone has 3267 classes, so the two new ones add less than what is there. Even at ten times this cost a run takes under 10 minutes and 6 GB.
+
+**How likely is a result.** That the engine proves $4c\ne0$ this way: a few percent at most, a judgement and not a computation. It would have to find a nonzero differential on both classes. It is silent on $S$, $S/2$, $C\eta$ and $P$, and LWX ran their own program on $\mathbb{RP}^{256}$ and Fphi too.
+What $\mathbb{RP}^\infty$ really adds is the section $s$: elements of order 2 and brackets on them, which gave all of part 1. That is work on paper. The likelier outcome of more work is that $e_2[15]$ or $v_{266}$ is permanent, and then the route is finished without an answer.
+
+### Other computations, also long ones
+
+*What a run must deliver.* $4c$ is 0, or on $A=h_2x_{92,10}$, or in $F^{16}$ on $E$ or $g^3m$ (note on the matric bracket, branch `claude/stem95-theta5-quadratic`, not merged). So a proof that $d_5(h_1^2g_3[2])\ne0$ in $C\eta$ settles the group, and a proof that it is 0 does **not**: two cases in $F^{16}$ stay. The chances are our judgement.
+
+| | Computation | What it would prove | Missing | Cost | Chance to settle $4c$ |
+|---|---|---|---|---|---|
+| 1 | The engine on $S,S/2,C\eta,P$ to stem 142 | contradiction to $d_5=0$: $4c\ne0$, done. Contradiction to $d_5=A[0]$: only $4c\in F^{16}$. No contradiction: nothing | nothing | 10 to 60 minutes, 3 to 5 GB, no disk | 1 % |
+| 2 | The same with $\mathbb{RP}^{256}$ and Fphi | both classes die: $4c\ne0$. One permanent: nothing. One way only | little code | to stem 98 minutes; to 142 some hours at most, below 15 GB | a few % at most |
+| 3 | Ext, products and maps of a new complex, such as the cofibre of $\eta\theta_4$, then the engine | $A[0]$ not hit there: $4c$ not on $A$, so only $F^{16}$. $A[0]$ hit from the upper cell: points to $4c\ne0$, still to be argued | the complex in a resolver, its maps, and a reason to pick it | 10 minutes to an hour and 3 to 11 GB per complex | 1 to 2 % each |
+| 4 | Massey products over $\mathbb C$ with value in (95,11) | a bracket for $4c$ of expected filtration 11 would show $A$ or not; we have none, and the one of the matric note gives 0 | a formula in homotopy, not a program | minutes to hours, 6 GB, from the stored resolution | 1 % |
+| 5 | The Novikov $d_3$ of $C\eta$ or $S/2$ near stem 95, that is, homotopy mod $\tau^2$ | whether $4c$ is on $A$, as the value is $\tau A$. Both ways, but 0 leaves $F^{16}$ | the whole method; we know no program for it | a research project, no estimate | not a run |
+| 6 | $d_2$ by secondary Steenrod operations | nothing on $4c$: what is open is a $d_5$ or longer. In $\mathbb{RP}^\infty$ it would give $d_2(v_{255})$, a step towards ending the route | modules in that program | not estimated | 0 |
+| 7 | `algnov` or $C\tau$ further out | nothing: $\tau A$ is 0 mod τ | nothing | 30 minutes, 11 GB to stem 129 (measured) | 0 |
+| 8 | $C_2$-equivariant Ext | nothing we can name; our tables end far below stem 95 | range and an argument | not estimated | 0 |
+
+*How the costs were found.* Row 1, measured with the engine as it is: to stem 98, 106, 112, 118 it took 46 (with one branch), 65, 90 and 131 s and 0.6, 0.7, 0.8 and 1.1 GB. That is a factor 1.4 to 1.5 in time and about 1.25 in memory for 6 stems, so about 10 minutes and 3 GB at 142; the earlier run was stopped after 15 minutes without an end, hence the wide range.
+Rows 2 and 3: the sizes above, and the earlier runs of `algnov` (6 minutes to stem 96 with four complexes, 30 minutes to 129). Rows 4 and 7: [`stems-push.md`](../proofs/stems-push.md) §30.
+
+*Why row 1 is so low.* The stems beyond 98 matter only through products with a permanent class. The branch `claude/stem95-d5-engine` searched these directly, for all permanent elements of the stems 1 to 100, and found none that decides.
+
+*Not a run, but perhaps worth a look:* a ring spectrum in which $\nu\theta_4\theta_5$ could be seen, such as the fixed points of the Real bordism spectra behind the Kervaire invariant theorem. A nonzero image would settle $4c\ne0$ at once; zero says nothing. tmf is no help ($\pi_{95}\mathrm{tmf}=0$ at 2). We have not checked what is known in stem 95 there.
+
+**So: stop.** None of these has a real chance, and no large run is worth starting for $4c$; length is not what is missing. The cheap rows 1 and 2 would only close a door. What could decide is a new relation in homotopy, a second description of $\eta_6\theta_4$ or of $\eta u$.
+
+**Second reading of this section.** A fresh instance of Claude answered the question of the claim before it read the draft, with the same result, and then could not refute it. It corrected a sentence on $s(\eta_5)$, and supplied $d_4(X)$, $v_{304}$ and the $d_{12}$. It did not check the costs, and the table of other computations was written after it. The corrected text has not been read again.
+
+*Rests on:* LWX's rows and products in the degrees named, machine-made; the theorem of Kahn and Priddy; IWX, Table 1, Lemmas 5.65 and 5.83.
