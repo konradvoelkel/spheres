@@ -193,6 +193,7 @@ const vars = {
   baer_stems: "33 to 50",
   whole_n: n("whole"),
   orders_n: n("orders"),
+  far_n: n("far_orders"),
   near_n: n("near"),
   near_stems: "38 to 87",
   theta_n: fmtN(count(item("metastable_groups_stems_61_67"))),

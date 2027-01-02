@@ -126,6 +126,7 @@ def test_every_order_is_stated() -> None:
         "own_page_orders_stem_50",
         "exact_orders_stems_48_50_all_inputs",
         "baer_orders_stems_33_50",
+        "unstable_orders_stems_51_56",
         "classical_stable_pi_95_two_primary_order",
         "classical_stable_pi_101_two_primary_order",
         "classical_stable_pi_105_two_primary_order",

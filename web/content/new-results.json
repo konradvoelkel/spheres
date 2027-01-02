@@ -84,6 +84,13 @@
       ]
     },
     {
+      "key": "far_orders",
+      "area": "spheres",
+      "kind": "order",
+      "title": "Orders in the stems 51 to 56",
+      "items": ["unstable_orders_stems_51_56"]
+    },
+    {
       "key": "three",
       "worked": 22,
       "area": "spheres",

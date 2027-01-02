@@ -41,6 +41,7 @@ How the tables of Ext were made, with commands: [`data/ext/README.md`](../data/e
 | [`sp3-degree-29.md`](sp3-degree-29.md) | $\pi_{29}(\operatorname{Sp}(3))$ at 2 is $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$: an Adams filtration decides which of two elements lies in the kernel of a boundary map |
 | [`nonzero-groups-odd-spheres.md`](nonzero-groups-odd-spheres.md) | a proof that $\pi_{n+k}(S^n)\neq0$ for $n\equiv3,5$ mod 8, $n>3$, $k\geq n$, without Theorem 1.5 of Mahowald 1982 |
 | [`unstable-groups.md`](unstable-groups.md) | from the published orders of the unstable groups in the stems 33 to 50 to the groups: stages, the lists of possible groups, 25 forced ones and 32 found by comparing spheres (in the atlas); §10: 217 more from all spheres at once; §11: a second way, which confirms 172 of them; §9: 233 groups in the stems 51 to 89 and four stable families, with the proof; §21: our own program for the $E_2$ page |
+| [`unstable-orders-51-56.csv`](unstable-orders-51-56.csv) | bounds for the 2-primary orders of 324 unstable groups in the stems 51 to 56, from our own programs run to stem + filtration 90 (`unstable-groups.md` §31); ours, unrefereed; 205 of them are the table `unstable_orders_stems_51_56` of the atlas |
 
 ## The split groups as motivic spaces
 

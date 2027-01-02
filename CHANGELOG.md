@@ -5,6 +5,7 @@ Important changes, newest first. Older entries: [v0.4.0 to v0.9.0](docs/CHANGELO
 
 ## Unreleased
 
+- **Orders of unstable groups in the stems 51 to 56:** 205 groups that had nothing now have the order of their 2-primary part, 108 exactly and 97 between two powers of 2, computed by our own unstable Adams program run to stem + filtration 90; ours and unrefereed (table `unstable_orders_stems_51_56`). A misprint in the sign of Adams's vanishing line in Goerss's survey is among the corrections (2027-01-02).
 - **A preprint on the split octonionic plane** ([PDF](papers/split-octonionic-plane.pdf)): its motivic cells over $\operatorname{Spec}\mathbb{Z}$, the Hopf map, the plane as $F_4/\operatorname{Spin}_9$, and an application to Albert algebras. Its main theorems are those of the next entries, proved in Lean; the preprint says which parts are not. Not refereed (2027-01-01).
 - **From the reading list:** lower bounds for the motivic stable stems over $\mathbb{C}$ from the image of $J$ (Hu, Kriz, Ormsby; the orders are our computation), a $\mathbb{Z}/128$ summand of $\pi_{34}(\operatorname{Sp}(4))$ (Morisugi), and new corrections to Hahn and Mitchell, Wan, Morisugi and two recent preprints (2027-01-01).
 - **Motivic first stem:** by a preprint of Asok (December 2026), not refereed, $\pi_1^{\mathbb{A}^1}$ of the first nonvanishing motivic spheres is given over every field, characteristic 2 included; the open entry for it is gone (2027-01-01).
