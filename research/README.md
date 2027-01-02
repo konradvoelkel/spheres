@@ -15,7 +15,7 @@ How each table was made, with commands: [`data/ext/README.md`](../data/ext/READM
 | [`stem-95-cofibres-of-4-and-8.md`](stem-95-cofibres-of-4-and-8.md) | why the cofibres of 4 and 8 do not decide the group in stem 95 |
 | [`stem-95-theta5-cofibre.md`](stem-95-theta5-cofibre.md) | stem 95: $\eta q\theta_5$ is in filtration 16 or more, and why $Q(3)$ very likely sees nothing; no value decided |
 | [`stems-procedure.md`](stems-procedure.md) | from Ext to the stems: which arguments are rules that a program can apply |
-| [`stem-95-kahn-priddy.md`](stem-95-kahn-priddy.md) | stem 95 lifted to $\mathbb{RP}^\infty$: nothing decided; $4c\ne0$ follows if five classes there are no permanent cycles |
+| [`stem-95-kahn-priddy.md`](stem-95-kahn-priddy.md) | stem 95 lifted to $\mathbb{RP}^\infty$: nothing decided, and not worth building; $4c\ne0$ follows if two classes there, $e_2[15]$ and $v_{266}$, are no permanent cycles; a ranked list of other computations for $4c$ |
 | [`verified-programs.md`](verified-programs.md) | what the claims of our three programs rest on, what Lean has checked; §7 proposes the next steps |
 
 ## Lean
