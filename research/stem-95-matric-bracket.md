@@ -114,3 +114,70 @@ A run that also studied the stems to 142 was stopped after 15 minutes, before it
 **A further complex.** None with published tables that we looked at decides it. $A[0]$ is nonzero, and hit by nothing they know, in their $C2h_4$, $C2h_5$, CW_2_eta, CW_eta_nu and Joker; in each the $d_5$ of the image of the class is open.
 
 **What the silence means.** Little about the value. The engine knows naturality, exactness and products by permanent classes, applied to machine-made rows; it has no hidden extension and no bracket as input, and the question is one of the value of $\eta\cdot\eta u$ (§4). It is no evidence for 0.
+
+## 6. Looking for a second description of $4c$ (2027-01-02)
+
+> By Claude; ours, unrefereed, **not read by a second instance**, since nothing is decided. Xu = arXiv 1410.6199v1. $\nu_4\in\pi_{18}$ is on $h_2h_4$ (also called $\nu^*$).
+
+**Result.** No value follows, and neither $E$ nor $g^3m$ is excluded. One factorisation is new here: $4c=\nu_4\,y$ for $y\in\langle\sigma,2\sigma,\theta_5\rangle\subset\pi_{77}$. It does not lead back to $\eta\cdot\eta u$, but nothing we have gives its value.
+
+**Excluded beforehand, because they end at the same product.**
+
+- $\theta_4\theta_5=2\beta'$, $4c=2\nu\beta'$; $\langle2\nu,\theta_4,2,\theta_4\rangle\theta_4$; $4c=2w'$; $\eta^2u=2m$; Toda's relation for $\eta,2,\theta_4,2,\theta_5$ (§4 and the two-groups note).
+- $\eta_6\theta_4$ against $\eta_5\theta_5$: both are on $h_1h_4^2h_6=h_1h_5^3$, as $h_4^2h_6=h_5^3$. Their sum is $\eta u$, for the elements of (1). So this is formula (2) again.
+- Xu, Remark 4.6, $\eta\eta_5+\nu\theta_4\in\langle2,\theta_4,\eta^2\rangle$, times $\theta_5$: again (2).
+
+### 6.1 Other names for $\eta_6\theta_4$
+
+**$4c=\nu_4\,y$ for every $y\in\langle\sigma,2\sigma,\theta_5\rangle$.** Signs play no role, as $2\cdot4c=0$.
+
+- $\theta_4=\langle\sigma,2\sigma,\sigma,2\sigma\rangle$ (Xu, §5) and $\nu_4\in\langle\nu,\sigma,2\sigma\rangle$ (IWX, Table 10), so $\nu\theta_4\in\langle\nu_4,\sigma,2\sigma\rangle$ and $4c=\nu\theta_4\theta_5\in\langle\nu_4,\sigma,2\sigma\rangle\theta_5=\nu_4\langle\sigma,2\sigma,\theta_5\rangle$.
+  Here $\nu_4\sigma=0$: with $\nu_4$ in the kernel of $e$, it lies in this kernel in $\pi_{25}$, which is 0.
+- *Indeterminacy.* $\langle\nu_4,\sigma,2\sigma\rangle\theta_5$ varies by $\nu_4\pi_{15}\theta_5$ and $2\sigma\pi_{26}\theta_5=0$. $\nu_4\eta\kappa=0$, because $\eta\nu_4=\langle\eta,\nu,\sigma\rangle2\sigma=0$ ($\pi_{12}=0$). $\nu_4\rho_{15}\in\pi_{33}$ has filtration at least 6 and is 0 in $KO$, so $\theta_5$ kills it (§1). On the other side $\nu_4\sigma\pi_{70}=0$. $\square$
+
+*Where it stops.*
+
+- $y$ can be taken in $\langle\sigma^2,2,\theta_5\rangle$, on $h_3^2h_6$ (77,3) (IWX, Table 10). The filtrations add up to 5 and $h_2h_4\cdot h_3^2h_6=0$; the value starts in 11. LWX have no table for the cofibre of $\nu_4$.
+- *Not by σ.* $\nu_4$ is an odd multiple of $\langle\sigma,\nu,\sigma\rangle$ (Xu, Lemma 4.4, proof), so if $\sigma y$ or $\nu y$ were 0, $4c$ would be in $\sigma\pi_{88}$. But $\sigma y$ is on $h_3^3h_6=h_2^2h_4h_6\ne0$ (84,4), and $\nu y=\nu_4\theta_5$ is on $h_0^2e_2$ (80,6), perhaps plus $h_0e_0h_6$ (IWX, Lemma 7.120).
+  What is left is $4c\in\langle\sigma,\nu,\sigma y\rangle$, modulo $\sigma\pi_{88}$, of expected filtration 5.
+- Changing $y$ gives nothing new: $\nu_4$ kills $\langle\kappa,2,\theta_5\rangle$ (on $h_6d_0$), $\rho_{15}\theta_5$ and the multiples of η in $\pi_{77}$. For elements on $h_1h_4D_3$ and $\tau^2m_1$ we do not know the product.
+- One step lower $\nu_4\theta_{4.5}=\nu\theta_4^2=0$, with $\theta_{4.5}\in\langle\sigma^2,2,\theta_4\rangle$ on $h_3^2h_5$: no comparison, because there $\sigma\theta_{4.5}$ has no $h_2^2h_4h_5$.
+- *Elements that kill $\theta_4$ or $\eta_6$.* $\sigma\cdot4c=0$ has been used (§4). κ, $\bar\kappa$ and the other permanent classes of low stem give no condition on $A$, $E$ or $g^3m$: the products are 0 or hit (§4, and [`stem-95-theta5-cofibre.md`](stem-95-theta5-cofibre.md) §2).
+
+### 6.2 $\eta u$ against stem 47
+
+Put $u'\in\langle\theta_3,2,\theta_4\rangle$ on $h_1g_2$. Formula (1) gives $\eta^2u'=\theta_3\,\eta\eta_5+\eta\,\eta_4\theta_4=\eta\,\eta_4\theta_4$, because $\eta\theta_3=0$. So the term that is $4c$ in stem 95 is not there. The same with $\bar\kappa_2$: $4\bar\kappa_2$ and $\theta_3\theta_4$ are both on $h_0^2g_2$, and $\nu\theta_3=0$.
+The method that gives the value in stem 47 is $\nu\sigma=0$. In stem 95 its place is taken by $\nu\theta_4$, on $p$, which is not 0. Nothing carries over. So stem 23 stays the only model, and there the input is $\eta^2\bar\kappa=\epsilon\kappa$, seen in tmf; stem 95 of tmf is 0 at 2.
+
+### 6.3 Power operations
+
+- *Degrees.* $4c=\nu\cdot\theta_4\cdot\theta_5$ is cubic in $\theta_4$, as $\theta_5$ is an operation on $\theta_4$. A Cartan formula for an operation on a product of two elements gives $\nu^2\theta_5$ (68) or $\theta_4^2$-terms, never this one. In the cubic construction $\theta_4\cdot P(\theta_4)$ is the transfer of an operation, and we found no relation on it.
+- *On $\bar\kappa_2$* (a sketch). $\bar\kappa_2\in\pi_{44}$ gives a map from $\Sigma^{44}\mathbb{RP}_{44}^{48}$, with cells 88 to 92; the top cell is on $Sq^0g_2=g_3$. It is attached by an odd multiple of ν to the cell 88, by $\tilde\eta$ to the Moore spectrum on 89 and 90, and by 2 to the cell 91. So with $q\colon\Sigma^{89}S/2\to S$ and $p\in\pi_{91}$
+  $$\nu\bar\kappa_2^2+q\tilde\eta+2p=0 .$$
+  By filtrations $p\in F^{12}$, since (91,5) is 0 and $\pi_{91}$ has nothing surviving in filtration 6 to 11.
+  If the three terms vanish one by one, then $c\in\langle q,\tilde\eta,\nu\rangle$ up to elements that do not change $4c$, which fits $d_5(g_3)=h_6d_0^2$ if $q$ is on $h_6h_2^2g$ (89,7) on the bottom cell. We did not prove that.
+  *Where it stops:* $4\langle q,\tilde\eta,\nu\rangle=q\langle\tilde\eta,\nu,4\rangle$ would need $4\nu=0$. With $4\nu=\eta^3$ one is back at $\eta^2\langle q,\tilde\eta,\eta\rangle$, that is, at $\eta^2u$. And $4\pi_{92}\nu=0$, so the choice of the null homotopy plays no role either.
+
+### 6.4 $E$ and $g^3m$
+
+If $4c$ is on $E$ or $g^3m$, the class on the bottom cell is hit in the cofibres of 2, η, ν, $\theta_4$ and $\theta_5$. LWX's rows allow it each time:
+
+| Cofibre of | $E[0]$ | $g^3m[0]$ | The class that carries $4c$ |
+|---|---|---|---|
+| 2 | not known to be hit | not known to be hit | $h_0h_2g_3[1]$ (96,6), open from $d_5$ |
+| η | hit by a $d_6$, as $E$ is on η times an element on $x_{94,10}$ | not known to be hit | $h_1h_4^2h_6[2]$ (96,4), open from $d_7$; after subtraction $h_1^2g_3[2]$ (96,6), open from $d_5$ |
+| ν | hit up to $h_1M(\Delta^2h_1)[0]$ | not known to be hit | $h_0^2g_3[4]$ (96,6), open from $d_5$ |
+| $\theta_4$ | not known to be hit | not known to be hit | the classes in (96,3), open from $d_6$ |
+| $\theta_5$ | not known to be hit | not known to be hit | the class in (96,4), open from $d_7$ |
+
+- *Engine* (§5, same facts, stems to 98, 46 seconds a run). Assume $d_{10}(h_0h_2g_3[1])=E[0]$ in $S/2$; or $d_{13}=g^3m[0]$ in $S/2$; or the same $d_{13}$ on $h_1^2g_3[2]$ in $C\eta$: no contradiction in any case, about 20 new facts each. In $C\eta$ the $d_{11}$ and $d_{12}$ of this class are 0. The sum $E+g^3m$ was not run.
+- *Products* with the permanent classes of the stems 1 to 31 are 0 or hit for both classes. *tmf* and *KO*: $\pi_{95}\mathrm{tmf}=0$ at 2, and $4c$ is in the kernel of $e$.
+- *Novikov filtration.* $4c$ has weight 50, filtration 5. $E$ and $g^3m$ in weight 50 are multiples of τ, of higher Novikov filtration. That a product jumps in this filtration is allowed, and $A$ does it too. To exclude the jump one would need $4c$ modulo a power of τ, for which we have no method ([`stem-95-kahn-priddy.md`](stem-95-kahn-priddy.md), table, row 5, for the first step).
+
+So the one $d_5$ still decides in one direction only.
+
+### 6.5 Is there a route left?
+
+None that we would pay for. A proof would have to see $\nu_4\,y$ in filtration 11, and the tables have neither the cofibre of $\nu_4$ nor that of $y$. Such a complex can be built, but by itself it shows the same open differential again, as the cofibres of $\theta_4$ and $\theta_5$ do. What would change this is a published hidden extension by $\nu_4$ on $h_3^2h_6$, or the value of $\eta\cdot\eta_6\theta_4$ from a theory other than tmf.
+
+*Rests on:* the brackets of Xu and IWX named above; $E_\infty$ of LWX in the stems 25, 77 and 91; §§1 and 4.
