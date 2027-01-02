@@ -613,7 +613,7 @@ The long differentials into the image of $J$ are excluded (§6).
 **Stem 123.** $x$ is a sum for a reason: $x_{123,9}$ and $h_0x_{123,8}$ both support a $d_3$, with the same value $h_0\,d_3(x_{123,8})$.
 
 - We multiplied source and target by 154 permanent classes of stem at most 60 and filtration at most 14. Every product of the target is zero or hit before page 12, so none of them gives a condition.
-- (123,9) is beyond our tables for the cofibre of τ and for Massey products. The estimate of an earlier attempt for the brackets there is some hours of computing; we did not start it.
+- (Both have been computed since, §30.) (123,9) was beyond our tables for the cofibre of τ and for Massey products. The estimate of an earlier attempt for the brackets there is some hours of computing; we did not start it.
 
 **What had been tried before**, without a result: natural maps between all of LWX's complexes, the products in stems to 49 (104), Massey products and Moss's theorem, the engine with one assumption at a time (104), tmf, weights, power operations (§§6, 24; `stem-bounds.md`).
 
@@ -629,3 +629,18 @@ The long differentials into the image of $J$ are excluded (§6).
 - *The bracket does not shuffle.* $\beta$ can be taken to be $\theta^2$, with $\theta\in\pi_{45}$ on $\Delta h_1g$. But $\nu\theta$ is detected by $d_0^2g$: Isaksen–Wang–Xu, §7.4, have the hidden extension by $\nu$ from $\Delta h_1g$ to $\tau d_0^2g$, from mmf. So $\langle\eta,\nu,\theta\rangle$ is not defined. Juggling gives only $\langle\eta,\nu,\beta\rangle\subseteq\langle\eta,\nu\theta,\theta\rangle$, with the larger indeterminacy $\eta\pi_{94}+\pi_{50}\,\theta$, and we know no value of that bracket.
 
 **Stems 104 and 123: no product separates (§28).** Let $x$ be the source, $t$ the target and $r$ the length, 6 or 12. If $t\cdot c\ne0$ on $E_r$ for a class $c$ that survives past page $r$ and $d_r(x\cdot c)$ is known to be another value, then $d_r(x)\ne t$. We ran this for every class $c$ of the tables with $tc$ and $xc$ in their range, not only for stems to 49 (104) or 60 (123). In stem 104, 17 products $tc$ are nonzero on $E_2$, and all of them are zero on $E_6$. In stem 123 every $tc$ is zero on $E_2$.
+
+## 30. Stem 123: two long computations (2027-01-01; computed, readings ours, unrefereed, no second reading)
+
+**$d_{12}(x)$ is not decided, and no value changes** (§28: $x$ in (123,9), target (122,21)).
+
+**The cofibre of τ, to stem 128.** `algnov` with stems to 129, $s\le40$, $r\le14$ (30 minutes, 11 GB), compared with the resolution of `cmot` to stem + filtration 170 (46 minutes, 6 GB; an isomorphism in all 21,970 degrees).
+- It agrees with the run to stem 180 in all 18,489 degrees up to stem 129 (the same program, so no independent check), and it reproduces the table to stem 115, with fewer unknowns.
+- **Nothing on $d_{12}$.** Over $\mathbb{C}$ both free classes of (123,9) have weight 64, and the images of both in $C\tau$ are cycles as far as the table goes. The value $\tau^3t$ vanishes mod τ, so $C\tau$ cannot see it.
+- The target: the free class of weight 67 in (122,21) has a nonzero $d_2$ over $\mathbb{C}$ (a class killed by τ), so what lives to $E_{12}$ is its τ-multiple, in weight 66.
+- **§18, weak point (a).** At its six places, (116,20,60), (116,21,60), (119,23,62), (120,21,62), (127,18,66) and (127,19,66), the new table has no differential arriving, but for the $d_7$ at (127,18,66) that the reading names. Again the same program.
+
+**Brackets and products over $\mathbb{C}$.** The stored resolution is enough; no new one was needed.
+- **Products:** over all pairs of basis classes, the only product in weight 64 of degree (123,9) is $h_0\cdot x_{123,8}$. So neither lift of $x$ is a product.
+- **Massey products** $\langle a,b,c\rangle$ on $E_2$: 3,280 triples of basis classes (times a power of τ) of the right degree, with $b$ of stem at most 40 and $c$ larger than $a$ and $b$ in stem + filtration. 2,261 are defined, and all of them are zero. A control at (48,9) finds nonzero brackets.
+- **Not computed:** brackets with the large class in the middle (one did not finish in 20 minutes), entries that are sums of basis classes or whose products vanish only after a power of τ, and brackets on $E_r$, $r\ge3$. Moss's theorem could only show that $x$ is permanent, never that $d_{12}(x)\ne0$.
